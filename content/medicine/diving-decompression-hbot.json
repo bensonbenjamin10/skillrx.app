@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "diving-decompression-hbot",
+    "title": "Diving injuries and hyperbaric oxygen: decompression sickness, gas embolism and carbon monoxide",
+    "book": "harrisons-21e",
+    "chapter": 463,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 15
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ],
+    "aliases": [
+      "Decompression sickness",
+      "The bends",
+      "Arterial gas embolism",
+      "Decompression illness",
+      "Hyperbaric oxygen therapy",
+      "HBOT",
+      "Barotrauma",
+      "Caisson disease",
+      "Carbon monoxide poisoning hyperbaric oxygen"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3623,
+      "to": 3629
+    },
+    "guidelines": [
+      "UHMS Hyperbaric Oxygen Therapy Indications, 15th edition, 2023",
+      "US Navy Diving Manual, revision 7 (Treatment Table 6)",
+      "Divers Alert Network flying after diving guidelines, 2002",
+      "ACEP clinical policy on carbon monoxide poisoning, 2017"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-dive-age",
+    "q-dive-co"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dive-gas",
+      "level": 1,
+      "text": "Pressure and gas: what happens underwater",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-dive-intro",
+      "content": [
+        {
+          "text": "A 30-year-old woman on her first dive holiday in the Andamans surfaces fast after running low on air. Ten minutes later she cannot move her right arm. To make sense of this, remember two gas laws. "
+        },
+        {
+          "text": "Boyle's law",
+          "bold": true
+        },
+        {
+          "text": ": every "
+        },
+        {
+          "text": "10 m of seawater adds one atmosphere",
+          "bold": true
+        },
+        {
+          "text": ", and gas volume shrinks as pressure rises and expands on the way up, most of all in the last 10 m. "
+        },
+        {
+          "text": "Henry's law",
+          "bold": true
+        },
+        {
+          "text": ": more nitrogen dissolves in the tissues at depth, and comes out as bubbles if the diver ascends too fast."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dive-injuries",
+      "caption": "Diving injuries by mechanism",
+      "rowHeaders": true,
+      "columns": [
+        "Injury",
+        "Mechanism",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Ear barotrauma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Middle ear cannot equalise on descent"
+              }
+            ],
+            [
+              {
+                "text": "Commonest diving injury; pain, deafness, vertigo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Pulmonary barotrauma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Breath-holding or fast ascent overexpands the lung"
+              }
+            ],
+            [
+              {
+                "text": "Pneumothorax, mediastinal emphysema, "
+              },
+              {
+                "text": "arterial gas embolism",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Decompression sickness",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dissolved nitrogen forms bubbles on ascent"
+              }
+            ],
+            [
+              {
+                "text": "Joint pain, rash, spinal cord or inner ear signs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Nitrogen narcosis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Nitrogen at high pressure acts like an anaesthetic"
+              }
+            ],
+            [
+              {
+                "text": "Drunk-like judgement beyond about 30 m; clears on ascent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Oxygen toxicity",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "High oxygen partial pressure"
+              }
+            ],
+            [
+              {
+                "text": "Seizures underwater, often without warning"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dive-shallow",
+      "content": [
+        {
+          "text": "Arterial gas embolism needs no deep dive.",
+          "bold": true
+        },
+        {
+          "text": " Holding the breath while rising from only a few metres, even in a swimming pool, can tear the lung and send air into the arteries."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dive-mech",
+      "questionId": "q-dive-mech"
+    },
+    {
+      "type": "heading",
+      "id": "h-dive-dci",
+      "level": 1,
+      "text": "Decompression illness: DCS and arterial gas embolism",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-dive-dci-table",
+      "caption": "The two forms of decompression illness",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Decompression sickness (DCS)",
+        "Arterial gas embolism (AGE)"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Cause"
+              }
+            ],
+            [
+              {
+                "text": "Nitrogen bubbles from tissues after deep or long dives"
+              }
+            ],
+            [
+              {
+                "text": "Lung barotrauma on ascent; can follow any depth"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Onset"
+              }
+            ],
+            [
+              {
+                "text": "Within 6 hours in most",
+                "bold": true
+              },
+              {
+                "text": ", almost all within 24 hours"
+              }
+            ],
+            [
+              {
+                "text": "Within 10 minutes of surfacing",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Picture"
+              }
+            ],
+            [
+              {
+                "text": "Joint pain",
+                "bold": true
+              },
+              {
+                "text": " (the bends), skin marbling, fatigue; "
+              },
+              {
+                "text": "spinal cord",
+                "bold": true
+              },
+              {
+                "text": " (back pain, numb legs, retention), "
+              },
+              {
+                "text": "inner ear",
+                "bold": true
+              },
+              {
+                "text": " vertigo; chest symptoms (the chokes)"
+              }
+            ],
+            [
+              {
+                "text": "Stroke-like",
+                "bold": true
+              },
+              {
+                "text": ": sudden hemiparesis, confusion, collapse, seizures; sometimes cardiac arrest"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Treatment"
+              }
+            ],
+            [
+              {
+                "text": "Recompression",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Recompression",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-dive-marmorata",
+      "kind": "photo",
+      "asset": {
+        "sha256": "3c5f7716cf656dc358920b943d6251a1dea238a78fbb12f4695533e2a1a02ee2",
+        "width": 709,
+        "height": 355
+      },
+      "alt": "Two photos of the same abdomen after a dive: A, a broad red-violet flush without a pattern; B, a pink-violet net of marbled patches with pale skin between them across the whole abdomen.",
+      "caption": "Skin DCS, cutis marmorata: a blotchy red-violet flush (A) that becomes a marbled net (B). It is not a trivial rash: it is linked to a PFO and to neurological DCS, so examine the nervous system and give oxygen.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Cutis marmorata in decompression sickness, flush then reticular marbling of the abdomen (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13063246/",
+        "licence": "agreement",
+        "credit": "Photo: Respirol Case Rep 2026;14(4):e70576, CC BY-NC-ND 4.0, via PMC",
+        "retrievedAt": "2026-12-18",
+        "agreement": "LEGAL-PENDING"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-dive-first",
+      "content": [
+        {
+          "text": "First aid is the same for both. Give "
+        },
+        {
+          "text": "100% oxygen",
+          "bold": true
+        },
+        {
+          "text": " by a tight mask at once and keep giving it until the chamber; it washes nitrogen out and shrinks bubbles. Lay the diver "
+        },
+        {
+          "text": "flat",
+          "bold": true
+        },
+        {
+          "text": " (head-down positions are no longer advised). Give fluids, oral if awake or "
+        },
+        {
+          "text": "isotonic IV saline",
+          "bold": true
+        },
+        {
+          "text": ", avoiding glucose solutions. Then "
+        },
+        {
+          "text": "recompression in a hyperbaric chamber",
+          "bold": true
+        },
+        {
+          "text": ", usually the US Navy Treatment Table 6 at 2.8 atmospheres for about 5 hours, repeated if symptoms remain. If flying to a chamber, use a helicopter at low altitude or an aircraft pressurised to sea level."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dive-pfo",
+      "content": [
+        {
+          "text": "Neurological DCS after a shallow, safe dive: think of a patent foramen ovale.",
+          "bold": true
+        },
+        {
+          "text": " Venous bubbles cross to the arteries through it. Divers with unexplained neurological DCS are often screened for a PFO before diving again."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dive-oxygen-trap",
+      "title": "Where people go wrong: oxygen off because the arm improved",
+      "content": [
+        {
+          "text": "A diver's weakness improves on oxygen during transfer, the oxygen is stopped and the chamber is cancelled. "
+        },
+        {
+          "text": "Improvement on surface oxygen does not mean cure",
+          "bold": true
+        },
+        {
+          "text": "; symptoms often return. Every case of decompression illness with neurological signs is discussed with a hyperbaric unit, and most need recompression."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dive-age",
+      "questionId": "q-dive-age"
+    },
+    {
+      "type": "heading",
+      "id": "h-dive-hbot",
+      "level": 1,
+      "text": "Hyperbaric oxygen: indications, including carbon monoxide",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-dive-hbot",
+      "content": [
+        {
+          "text": "Hyperbaric oxygen therapy (HBOT)",
+          "bold": true
+        },
+        {
+          "text": " means breathing 100% oxygen in a chamber at "
+        },
+        {
+          "text": "2 atmospheres or more",
+          "bold": true
+        },
+        {
+          "text": " (the UHMS definition), usually 2 to 3. It "
+        },
+        {
+          "text": "shrinks bubbles",
+          "bold": true
+        },
+        {
+          "text": " (Boyle), drives a huge amount of "
+        },
+        {
+          "text": "dissolved oxygen",
+          "bold": true
+        },
+        {
+          "text": " into plasma, "
+        },
+        {
+          "text": "speeds removal of carbon monoxide",
+          "bold": true
+        },
+        {
+          "text": ", constricts vessels to cut oedema, and helps leukocytes kill bacteria and wounds grow new vessels. In gas gangrene it is only an adjunct that never delays surgery (\"Gas gangrene and other clostridial infections: myonecrosis, penicillin plus clindamycin, debridement\")."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dive-ind",
+      "caption": "Accepted indications (UHMS list, grouped)",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Conditions"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Bubbles"
+              }
+            ],
+            [
+              {
+                "text": "Decompression sickness, arterial or venous gas embolism",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Poisoning"
+              }
+            ],
+            [
+              {
+                "text": "Carbon monoxide poisoning",
+                "bold": true
+              },
+              {
+                "text": ", including CO with cyanide poisoning from smoke"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Infection"
+              }
+            ],
+            [
+              {
+                "text": "Gas gangrene",
+                "bold": true
+              },
+              {
+                "text": ", necrotising soft tissue infection, refractory osteomyelitis, intracranial abscess"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Ischaemia and wounds"
+              }
+            ],
+            [
+              {
+                "text": "Crush injury, compromised flaps and grafts, problem diabetic foot ulcers, "
+              },
+              {
+                "text": "delayed radiation injury",
+                "bold": true
+              },
+              {
+                "text": " (osteoradionecrosis, radiation cystitis), thermal burns"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Others"
+              }
+            ],
+            [
+              {
+                "text": "Central retinal artery occlusion, "
+              },
+              {
+                "text": "sudden sensorineural hearing loss",
+                "bold": true
+              },
+              {
+                "text": ", avascular necrosis, severe anaemia when blood cannot be given"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dive-co",
+      "content": [
+        {
+          "text": "Carbon monoxide",
+          "bold": true
+        },
+        {
+          "text": " binds haemoglobin over 200 times more tightly than oxygen. It causes headache, nausea and confusion, then coma, seizures and myocardial injury. "
+        },
+        {
+          "text": "A pulse oximeter reads normal",
+          "bold": true
+        },
+        {
+          "text": "; only "
+        },
+        {
+          "text": "co-oximetry",
+          "bold": true
+        },
+        {
+          "text": " (COHb on a blood gas) shows it. The half-life of COHb is about 5 hours on room air, about "
+        },
+        {
+          "text": "1 hour on 100% oxygen",
+          "bold": true
+        },
+        {
+          "text": " and about "
+        },
+        {
+          "text": "20 minutes at 2.5 to 3 atmospheres",
+          "bold": true
+        },
+        {
+          "text": ". Give high-flow oxygen at once. "
+        },
+        {
+          "text": "HBOT is considered for loss of consciousness, neurological signs, cardiac ischaemia, severe acidosis, COHb above 25%, or pregnancy with COHb above 15%",
+          "bold": true
+        },
+        {
+          "text": ", mainly to reduce delayed memory and cognitive problems. The wider approach is in \"The poisoned patient: first hour, toxidromes, decontamination and antidotes\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dive-india-co",
+      "content": [
+        {
+          "text": "In north Indian winters, families sleep in closed rooms with a "
+        },
+        {
+          "text": "coal angithi or a charcoal brazier",
+          "bold": true
+        },
+        {
+          "text": ", and whole households are found unconscious or dead each year; an AIIMS autopsy series found about 95% of CO deaths in winter, mostly from coal-burning room heaters. Generators and gas geysers in unventilated bathrooms add cases. Most patients reach a hospital with no chamber, so "
+        },
+        {
+          "text": "high-flow oxygen for at least 6 hours",
+          "bold": true
+        },
+        {
+          "text": " is the realistic treatment, with HBOT where a chamber can be reached quickly."
+        }
+      ],
+      "sources": [
+        "Kumar R et al. J Family Med Prim Care 2024;13(8):3106-10: CO deaths, AIIMS New Delhi, 15 years",
+        "Sikary AK et al. J Family Med Prim Care 2017;6(4):791-4: fatal CO poisoning, AIIMS New Delhi",
+        "UHMS Hyperbaric Oxygen Therapy Indications, 15th edition, 2023"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dive-co",
+      "questionId": "q-dive-co"
+    },
+    {
+      "type": "heading",
+      "id": "h-dive-india",
+      "level": 1,
+      "text": "Chambers in India, and safety of HBOT",
+      "minutes": 3
+    },
+    {
+      "type": "india",
+      "id": "b-dive-india-hbot",
+      "content": [
+        {
+          "text": "Hyperbaric chambers are few in India",
+          "bold": true
+        },
+        {
+          "text": " and cluster in "
+        },
+        {
+          "text": "armed forces hospitals",
+          "bold": true
+        },
+        {
+          "text": " and large private hospitals in the metros. The "
+        },
+        {
+          "text": "Indian Navy",
+          "bold": true
+        },
+        {
+          "text": " runs diving medicine and recompression for its divers, with its main centre at "
+        },
+        {
+          "text": "INHS Asvini, Mumbai",
+          "bold": true
+        },
+        {
+          "text": "; offshore oil divers have chambers on site. Recreational diving has grown in the "
+        },
+        {
+          "text": "Andamans, Lakshadweep, Goa and Netrani",
+          "bold": true
+        },
+        {
+          "text": ", often hours from a chamber, so "
+        },
+        {
+          "text": "100% oxygen at the dive site",
+          "bold": true
+        },
+        {
+          "text": " matters most. Find your nearest chamber before you need it."
+        }
+      ],
+      "sources": [
+        "Indian Navy, Institute of Naval Medicine and INHS Asvini, Mumbai",
+        "Divers Alert Network Asia-Pacific, emergency hotline guidance"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dive-risks",
+      "caption": "Risks and contraindications of HBOT",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Commonest problem"
+              }
+            ],
+            [
+              {
+                "text": "Middle ear barotrauma",
+                "bold": true
+              },
+              {
+                "text": "; teach equalising, grommets if needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Others"
+              }
+            ],
+            [
+              {
+                "text": "Claustrophobia, temporary myopia, rare oxygen seizures, sinus pain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Absolute contraindication",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Untreated pneumothorax",
+                "bold": true
+              },
+              {
+                "text": ": it expands to tension on decompression"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Caution"
+              }
+            ],
+            [
+              {
+                "text": "Bleomycin history (lung toxicity), uncontrolled seizures, severe COPD with bullae"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dive-fly",
+      "content": [
+        {
+          "text": "Flying after diving",
+          "bold": true
+        },
+        {
+          "text": " lowers the pressure again and can provoke DCS. Wait at least "
+        },
+        {
+          "text": "12 hours after a single no-decompression dive",
+          "bold": true
+        },
+        {
+          "text": " and at least "
+        },
+        {
+          "text": "18 hours after repeated dives or several days of diving",
+          "bold": true
+        },
+        {
+          "text": "; longer after decompression dives or treated DCS."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dive-ptx",
+      "questionId": "q-dive-ptx"
+    },
+    {
+      "type": "question",
+      "id": "b-q-dive-fly",
+      "questionId": "q-dive-fly"
+    },
+    {
+      "type": "summary",
+      "id": "b-dive-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "10 m of seawater = 1 atmosphere",
+              "bold": true
+            },
+            {
+              "text": "; gas expands most in the last 10 m of ascent."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "AGE: within 10 minutes of surfacing, stroke-like",
+              "bold": true
+            },
+            {
+              "text": "; can follow a shallow dive. "
+            },
+            {
+              "text": "DCS: within hours, joints, cord, inner ear.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "First aid: "
+            },
+            {
+              "text": "100% oxygen, lie flat, isotonic fluids",
+              "bold": true
+            },
+            {
+              "text": ", then "
+            },
+            {
+              "text": "recompression",
+              "bold": true
+            },
+            {
+              "text": " (Table 6)."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "CO: "
+            },
+            {
+              "text": "normal pulse oximetry",
+              "bold": true
+            },
+            {
+              "text": ", check COHb; oxygen at once; "
+            },
+            {
+              "text": "HBOT for coma, neuro signs, ischaemia, COHb above 25%, pregnancy",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "HBOT: few chambers in India (Navy, metros); "
+            },
+            {
+              "text": "untreated pneumothorax is the absolute contraindication",
+              "bold": true
+            },
+            {
+              "text": "; no flying for 12 to 18 hours after diving."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dive-mech",
+      "stem": "A diver at 30 m depth is at what absolute pressure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 atmospheres"
+        },
+        {
+          "key": "B",
+          "text": "3 atmospheres"
+        },
+        {
+          "key": "C",
+          "text": "4 atmospheres"
+        },
+        {
+          "key": "D",
+          "text": "30 atmospheres"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Counting only 1 atmosphere per 15 m, or forgetting depth, gives a low answer; it is 1 atmosphere per 10 m.",
+          "B": "Three atmospheres is the water alone; the atmosphere above the sea adds one more.",
+          "D": "Thirty would be one atmosphere per metre; the rule is per 10 m."
+        },
+        "whyRight": "Each **10 m of seawater adds 1 atmosphere**, and the air above adds 1. At 30 m the absolute pressure is **4 atmospheres**. Gas volume there is a quarter of its surface volume, which is why a breath held from depth overexpands the lung on the way up.",
+        "memoryCues": [
+          "Depth in metres divided by 10, plus 1."
+        ],
+        "allOptions": {
+          "A": "Too low.",
+          "B": "Water only.",
+          "C": "Correct.",
+          "D": "Wrong rule."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hyperbaric and Diving Medicine"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "barotrauma"
+      ],
+      "teaches": [
+        "b-dive-intro"
+      ]
+    },
+    {
+      "id": "q-dive-age",
+      "stem": "A 30-year-old diver ascends rapidly from 12 m after running out of air. Five minutes after surfacing she collapses with right hemiparesis. What is the most likely diagnosis and immediate management?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ischaemic stroke; arrange thrombolysis"
+        },
+        {
+          "key": "B",
+          "text": "Arterial gas embolism; 100% oxygen, lie flat and urgent recompression"
+        },
+        {
+          "key": "C",
+          "text": "Nitrogen narcosis; observe until it wears off"
+        },
+        {
+          "key": "D",
+          "text": "Decompression sickness of the joints; NSAIDs and rest"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Sudden hemiparesis says stroke, but the timing, minutes after a fast ascent, says gas in the cerebral arteries, which thrombolysis does not treat.",
+          "C": "Narcosis happens at depth and clears on ascent; it does not cause focal weakness.",
+          "D": "DCS is the familiar diving illness, but it usually appears later and in the joints, not as sudden hemiparesis."
+        },
+        "whyRight": "Stroke-like signs **within 10 minutes of a rapid ascent** are **arterial gas embolism** from pulmonary barotrauma, possible even from shallow depth. Give **100% oxygen**, lay her **flat**, give isotonic fluids, and arrange **urgent recompression**.",
+        "memoryCues": [
+          "Minutes after surfacing, stroke-like: AGE."
+        ],
+        "allOptions": {
+          "A": "Wrong cause.",
+          "B": "Correct.",
+          "C": "Wrong setting.",
+          "D": "Wrong timing and site."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hyperbaric and Diving Medicine"
+          },
+          {
+            "source": "UHMS Hyperbaric Oxygen Therapy Indications, 15th edition, 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gas embolism"
+      ],
+      "teaches": [
+        "b-dive-dci-table",
+        "b-dive-first"
+      ]
+    },
+    {
+      "id": "q-dive-fly",
+      "stem": "A diver made several dives a day for 4 days in Goa without problems. How long should he wait before flying home?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No wait is needed if he feels well"
+        },
+        {
+          "key": "B",
+          "text": "At least 2 hours"
+        },
+        {
+          "key": "C",
+          "text": "At least 18 hours"
+        },
+        {
+          "key": "D",
+          "text": "At least 7 days"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Feeling well suggests no bubbles, but nitrogen is still leaving the tissues and cabin pressure is lower than sea level.",
+          "B": "Two hours is too short for repeated multi-day dives.",
+          "D": "A week is far longer than needed for uneventful recreational diving."
+        },
+        "whyRight": "After **repeated dives or several days of diving**, wait **at least 18 hours** before flying; after a **single no-decompression dive**, at least **12 hours**. Cabin pressure equals about 2,000 to 2,400 m of altitude and can bring out DCS.",
+        "memoryCues": [
+          "Diving then flying: 12 hours for one dive, 18 for many."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Too short.",
+          "C": "Correct.",
+          "D": "Too long."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hyperbaric and Diving Medicine"
+          },
+          {
+            "source": "Divers Alert Network flying after diving guidelines, 2002"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "flying after diving"
+      ],
+      "teaches": [
+        "b-dive-fly"
+      ]
+    },
+    {
+      "id": "q-dive-co",
+      "stem": "A family of five is found drowsy in a closed room with a coal angithi on a January morning in Lucknow. The mother, 7 months pregnant, has a headache and SpO2 of 99% on a pulse oximeter. Her COHb on co-oximetry is 18%. What is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SpO2 is 99%, so she needs no oxygen"
+        },
+        {
+          "key": "B",
+          "text": "Give high-flow oxygen now; hyperbaric oxygen is considered because she is pregnant with COHb above 15%"
+        },
+        {
+          "key": "C",
+          "text": "HBOT only if COHb exceeds 40%"
+        },
+        {
+          "key": "D",
+          "text": "Give sodium thiosulfate"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A reassuring oximeter reading feels like proof, but pulse oximetry cannot tell carboxyhaemoglobin from oxyhaemoglobin.",
+          "C": "High COHb is one criterion, but pregnancy lowers the threshold because fetal haemoglobin holds CO longer.",
+          "D": "Thiosulfate is a cyanide antidote, relevant in smoke from burning plastics, not in an angithi."
+        },
+        "whyRight": "**Pulse oximetry reads normal in CO poisoning**; trust **co-oximetry**. Start **100% oxygen** at once. **HBOT is considered in pregnancy with COHb above about 15%**, as well as for loss of consciousness, neurological signs, cardiac ischaemia, severe acidosis or COHb above 25%. If no chamber is near, continue high-flow oxygen for hours.",
+        "memoryCues": [
+          "CO: the oximeter lies; the blood gas tells."
+        ],
+        "allOptions": {
+          "A": "Oximeter misleads.",
+          "B": "Correct.",
+          "C": "Lower threshold in pregnancy.",
+          "D": "Cyanide antidote."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hyperbaric and Diving Medicine"
+          },
+          {
+            "source": "UHMS Hyperbaric Oxygen Therapy Indications, 15th edition, 2023"
+          },
+          {
+            "source": "Weaver LK et al. N Engl J Med 2002;347:1057-67"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "carbon monoxide",
+        "hbot"
+      ],
+      "teaches": [
+        "b-dive-co"
+      ]
+    },
+    {
+      "id": "q-dive-ptx",
+      "stem": "A 60-year-old man with osteoradionecrosis of the jaw is booked for hyperbaric oxygen. A pre-treatment chest X-ray shows a small untreated pneumothorax. What should happen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Proceed; small pneumothoraces are safe in a chamber"
+        },
+        {
+          "key": "B",
+          "text": "Treat the pneumothorax (chest drain) before any HBOT"
+        },
+        {
+          "key": "C",
+          "text": "Proceed at a lower pressure"
+        },
+        {
+          "key": "D",
+          "text": "Give prophylactic antibiotics and proceed"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A small, stable pneumothorax may be watched elsewhere, but in a chamber the air expands as pressure falls and can become a tension pneumothorax.",
+          "C": "Lower pressure feels safer, but any decompression expands the trapped gas.",
+          "D": "Infection is not the risk; trapped gas is."
+        },
+        "whyRight": "An **untreated pneumothorax** is the **absolute contraindication** to HBOT: during decompression the trapped air expands (Boyle's law) and can turn into a **tension pneumothorax** inside the chamber. Drain it first.",
+        "memoryCues": [
+          "Pneumothorax plus chamber: drain first."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Correct.",
+          "C": "Still expands.",
+          "D": "Wrong risk."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hyperbaric and Diving Medicine"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hbot",
+        "contraindications"
+      ],
+      "teaches": [
+        "b-dive-risks"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dive-boyle",
+      "front": "Pressure added by each 10 m of seawater?",
+      "back": "One atmosphere.",
+      "sourceBlockId": "b-dive-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dive-ear",
+      "front": "Commonest diving injury?",
+      "back": "Middle ear barotrauma.",
+      "sourceBlockId": "b-dive-injuries",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dive-shallow",
+      "front": "Can arterial gas embolism follow a shallow dive?",
+      "back": "Yes; a breath held while rising a few metres can do it.",
+      "sourceBlockId": "b-dive-shallow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dive-age",
+      "front": "AGE vs DCS timing?",
+      "back": "AGE within 10 minutes of surfacing; DCS mostly within 6 hours, almost all within 24.",
+      "sourceBlockId": "b-dive-dci-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dive-first",
+      "front": "First aid for decompression illness?",
+      "back": "100% oxygen, lie flat, isotonic fluids (no glucose), then recompression.",
+      "sourceBlockId": "b-dive-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dive-pfo",
+      "front": "Neurological DCS after a safe dive suggests what?",
+      "back": "A patent foramen ovale.",
+      "sourceBlockId": "b-dive-pfo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dive-hbot",
+      "front": "Definition of HBOT?",
+      "back": "100% oxygen in a chamber at 2 atmospheres or more (UHMS), usually 2 to 3.",
+      "sourceBlockId": "b-dive-hbot",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dive-cohalf",
+      "front": "COHb half-life: room air, 100% oxygen, HBOT?",
+      "back": "About 5 hours, 1 hour, 20 minutes.",
+      "sourceBlockId": "b-dive-co",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dive-coind",
+      "front": "When is HBOT considered in CO poisoning?",
+      "back": "Loss of consciousness, neuro signs, cardiac ischaemia, severe acidosis, COHb above 25%, pregnancy with COHb above 15%.",
+      "sourceBlockId": "b-dive-co",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dive-ptx",
+      "front": "Absolute contraindication to HBOT?",
+      "back": "Untreated pneumothorax.",
+      "sourceBlockId": "b-dive-risks",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dive-fly",
+      "front": "Wait before flying after diving?",
+      "back": "12 hours after one no-decompression dive; 18 hours after repeated dives or several days.",
+      "sourceBlockId": "b-dive-fly",
+      "kind": "manual"
+    }
+  ]
+}

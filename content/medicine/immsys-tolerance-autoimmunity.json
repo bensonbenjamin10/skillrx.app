@@ -1,0 +1,1035 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "immsys-tolerance-autoimmunity",
+    "title": "The immune system at the bedside: innate and adaptive arms, tolerance, autoimmunity and checkpoint inhibitors",
+    "book": "harrisons-21e",
+    "chapter": 349,
+    "alsoCovers": [350, 355],
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 13
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 11
+      }
+    ],
+    "aliases": [
+      "Innate and adaptive immunity",
+      "Immune tolerance",
+      "Regulatory T cells",
+      "Mechanisms of autoimmunity",
+      "Molecular mimicry",
+      "Checkpoint inhibitor toxicity",
+      "Immune-related adverse events",
+      "PD-1 and CTLA-4",
+      "MHC and HLA"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2671,
+      "to": 2700
+    },
+    "guidelines": [
+      "ASCO guideline: management of immune-related adverse events with checkpoint inhibitors, 2021",
+      "ESMO clinical practice guideline: management of toxicities from immunotherapy, 2022"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-is-defect",
+    "q-is-mimicry"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-is-arms",
+      "level": 1,
+      "text": "Two arms of immunity, read through the infection",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-is-case",
+      "content": [
+        {
+          "text": "Start with a bedside question. "
+        },
+        {
+          "text": "A 24-year-old has had pneumonia three times and keeps getting sinusitis: which part of the immune system has failed?",
+          "bold": true
+        },
+        {
+          "text": " The answer comes from knowing what each arm does. The "
+        },
+        {
+          "text": "innate",
+          "bold": true
+        },
+        {
+          "text": " arm (skin and mucosa, neutrophils, macrophages, NK cells, complement) acts within minutes, recognises patterns shared by microbes through receptors such as the Toll-like receptors, and has no memory. The "
+        },
+        {
+          "text": "adaptive",
+          "bold": true
+        },
+        {
+          "text": " arm (T and B cells) takes days, recognises one antigen precisely, and remembers it: this memory is what a vaccine builds."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-is-tb",
+      "content": [
+        {
+          "text": "T cells see antigen only as a peptide held in an HLA (MHC) molecule. "
+        },
+        {
+          "text": "CD8 cytotoxic T cells read class I, found on every nucleated cell, and kill infected or cancerous cells. CD4 helper T cells read class II, found on antigen-presenting cells",
+          "bold": true
+        },
+        {
+          "text": ", and direct the response: Th1 cells (interferon-gamma) arm macrophages against TB and other intracellular microbes, Th2 cells drive IgE and eosinophils, Th17 cells (IL-17) recruit neutrophils and guard skin and mucosa against Candida and staphylococci, and regulatory T cells damp everything down. B cells, helped by CD4 cells, become plasma cells that make antibody; class switching from IgM to IgG, IgA and IgE needs that help."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-is-defects",
+      "caption": "Which arm failed: read it from the infections",
+      "rowHeaders": true,
+      "columns": [
+        "Defect",
+        "Typical infections",
+        "Example"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Antibody (B cell)",
+            [
+              {
+                "text": "Encapsulated bacteria",
+                "bold": true
+              },
+              {
+                "text": " in sinuses and lungs (pneumococcus, Haemophilus), Giardia, enteroviruses"
+              }
+            ],
+            "CVID, X-linked agammaglobulinaemia"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "T cell",
+            [
+              {
+                "text": "Viruses, fungi, Pneumocystis, mycobacteria",
+                "bold": true
+              },
+              {
+                "text": ", live vaccines; often with antibody failure too"
+              }
+            ],
+            "SCID, HIV, steroids, transplant drugs"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Neutrophil",
+            [
+              {
+                "text": "Staphylococcus aureus, Gram-negative bacilli, Aspergillus, Candida",
+                "bold": true
+              },
+              {
+                "text": "; abscesses, poor pus"
+              }
+            ],
+            "Chemotherapy neutropenia, chronic granulomatous disease"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Early complement (C1, C2, C4)",
+            [
+              {
+                "text": "Encapsulated bacteria; "
+              },
+              {
+                "text": "lupus-like immune complex disease",
+                "bold": true
+              }
+            ],
+            "C2 deficiency"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Terminal complement (C5 to C9)",
+            [
+              {
+                "text": "Recurrent Neisseria",
+                "bold": true
+              },
+              {
+                "text": " (meningococcus, gonococcus)"
+              }
+            ],
+            "C5-C9 deficiency; eculizumab or ravulizumab (vaccinate against meningococcus first)"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "IFN-gamma and IL-12 axis",
+            "Disseminated BCG, nontuberculous mycobacteria, Salmonella",
+            "Mendelian susceptibility to mycobacterial disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-is-tol",
+      "level": 1,
+      "text": "Tolerance: how the body is kept from attacking itself",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-is-central",
+      "content": [
+        {
+          "text": "Central tolerance",
+          "bold": true
+        },
+        {
+          "text": " happens in the thymus (and marrow for B cells). Developing T cells that bind self-peptide too strongly are deleted. The transcription factor "
+        },
+        {
+          "text": "AIRE",
+          "bold": true
+        },
+        {
+          "text": " lets thymic cells display proteins from distant organs such as insulin and adrenal enzymes, so those self-reactive cells are deleted too. Loss of AIRE causes autoimmune polyendocrine syndrome type 1: candidiasis, hypoparathyroidism and Addison disease."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-is-periph",
+      "content": [
+        {
+          "text": "Some self-reactive cells always escape, so "
+        },
+        {
+          "text": "peripheral tolerance",
+          "bold": true
+        },
+        {
+          "text": " holds them in check. A T cell that meets antigen without a second signal (B7 on the antigen-presenting cell binding CD28) becomes "
+        },
+        {
+          "text": "anergic",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Regulatory T cells (CD4, CD25, FOXP3)",
+          "bold": true
+        },
+        {
+          "text": " suppress neighbours through IL-10, TGF-beta and CTLA-4; loss of FOXP3 causes IPEX (enteropathy, type 1 diabetes and eczema in infant boys). Activated cells also switch on brakes: "
+        },
+        {
+          "text": "CTLA-4",
+          "bold": true
+        },
+        {
+          "text": " competes with CD28 for B7 early in priming, and "
+        },
+        {
+          "text": "PD-1",
+          "bold": true
+        },
+        {
+          "text": " on tired T cells binds PD-L1 in the tissues and stops them. Fas-mediated death clears chronically stimulated cells (its loss gives autoimmune lymphoproliferative syndrome)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-is-break",
+      "content": [
+        {
+          "text": "Autoimmunity needs a susceptible host and a trigger. "
+        },
+        {
+          "text": "Genes",
+          "bold": true
+        },
+        {
+          "text": ": HLA alleles matter most (HLA-B27 in ankylosing spondylitis, DR3 and DR4 in type 1 diabetes, the DR4 shared epitope in rheumatoid arthritis), with many small-effect genes such as PTPN22. "
+        },
+        {
+          "text": "Sex",
+          "bold": true
+        },
+        {
+          "text": ": most autoimmune diseases favour women, lupus about 9 to 1. "
+        },
+        {
+          "text": "Environment",
+          "bold": true
+        },
+        {
+          "text": ": infection, smoking (citrullination in the lung in RA), drugs and sunlight. The infection link is often "
+        },
+        {
+          "text": "molecular mimicry",
+          "bold": true
+        },
+        {
+          "text": ", where antibodies or T cells raised against a microbe cross-react with self: streptococcal M protein and cardiac myosin in rheumatic fever, Campylobacter lipo-oligosaccharide and nerve gangliosides in Guillain-Barré syndrome. Once damage starts, "
+        },
+        {
+          "text": "epitope spreading",
+          "bold": true
+        },
+        {
+          "text": " widens the attack to new self-antigens."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-is-q-def",
+      "questionId": "q-is-defect"
+    },
+    {
+      "type": "trap",
+      "id": "b-is-ana-trap",
+      "title": "Where people go wrong: an autoantibody is not a disease",
+      "content": [
+        {
+          "text": "A positive ANA at 1:80 is found in up to about 1 in 7 healthy people, more in older women and relatives of patients. "
+        },
+        {
+          "text": "Autoimmunity (an autoantibody or autoreactive cell) is common; autoimmune disease (tissue damage) is not.",
+          "bold": true
+        },
+        {
+          "text": " Order autoantibodies for a clinical question, and interpret a titre with the picture. Autoantibodies also appear years before disease: anti-CCP before RA and anti-dsDNA before lupus."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-is-dis",
+      "level": 1,
+      "text": "Autoimmune diseases: how they damage and how they cluster",
+      "minutes": 3
+    },
+    {
+      "type": "table",
+      "id": "b-is-mech",
+      "caption": "How autoimmunity damages tissue",
+      "rowHeaders": true,
+      "columns": [
+        "Mechanism",
+        "What happens",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Antibody to a cell or tissue",
+            "Lysis, inflammation or removal of the target",
+            "Autoimmune haemolysis, immune thrombocytopenia, anti-GBM disease"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Antibody to a receptor",
+            [
+              {
+                "text": "Stimulates or blocks",
+                "bold": true
+              },
+              {
+                "text": " without destroying"
+              }
+            ],
+            [
+              {
+                "text": "Graves disease (TSH receptor stimulated), myasthenia gravis (acetylcholine receptor blocked)",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Immune complexes",
+            "Deposit in vessels, kidney, joints; fix complement",
+            "Lupus, cryoglobulinaemia"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "T cells",
+            "Cytotoxic or macrophage-driven destruction",
+            "Type 1 diabetes, multiple sclerosis, coeliac disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-is-cluster",
+      "content": [
+        {
+          "text": "Autoimmune diseases are organ-specific (thyroid, islet, adrenal) or systemic (lupus, Sjögren's, vasculitis). "
+        },
+        {
+          "text": "They cluster in a patient and in a family",
+          "bold": true
+        },
+        {
+          "text": ": a woman with type 1 diabetes deserves a TSH and coeliac serology, and one with Addison disease needs her thyroid checked. The clusters are covered in the lupus and rheumatoid arthritis notes; here the point is to look for the second disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-is-q-mim",
+      "questionId": "q-is-mimicry"
+    },
+    {
+      "type": "question",
+      "id": "b-is-q-mech",
+      "questionId": "q-is-mech"
+    },
+    {
+      "type": "heading",
+      "id": "h-is-ici",
+      "level": 1,
+      "text": "Checkpoint inhibitors: tolerance switched off on purpose",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-is-ici",
+      "content": [
+        {
+          "text": "Cancers survive by using the same brakes that protect us from autoimmunity. "
+        },
+        {
+          "text": "Checkpoint inhibitors release the brakes: anti-CTLA-4 (ipilimumab), anti-PD-1 (nivolumab, pembrolizumab) and anti-PD-L1 (atezolizumab, durvalumab).",
+          "bold": true
+        },
+        {
+          "text": " The price is "
+        },
+        {
+          "text": "immune-related adverse events (irAEs)",
+          "bold": true
+        },
+        {
+          "text": ": autoimmunity on demand. They can hit any organ, usually within the first 3 months but sometimes after treatment ends, and are commoner and harsher with combined ipilimumab and nivolumab."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-is-irae",
+      "caption": "Common and dangerous irAEs",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Clue",
+        "First move"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Skin",
+            "Rash, itch, vitiligo",
+            "Topical steroid; stop for blistering or mucosal disease"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Gut",
+            "Diarrhoea, colitis",
+            [
+              {
+                "text": "Rule out infection; steroids; "
+              },
+              {
+                "text": "infliximab or vedolizumab if steroid-refractory",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Thyroid",
+            [
+              {
+                "text": "Painless thyroiditis, then "
+              },
+              {
+                "text": "hypothyroidism",
+                "bold": true
+              }
+            ],
+            "Levothyroxine; steroids not needed"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Pituitary",
+            "Headache, fatigue, low ACTH (more with ipilimumab)",
+            "Hydrocortisone replacement"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Pancreas",
+            [
+              {
+                "text": "Sudden insulin-deficient diabetes, often DKA",
+                "bold": true
+              }
+            ],
+            "Insulin; steroids do not help"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Lung, liver",
+            "Cough and hypoxia; rising ALT",
+            "Imaging or liver tests; steroids by grade"
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            "Heart, muscle",
+            "Troponin rise, myositis, ptosis (myasthenia overlap)",
+            [
+              {
+                "text": "Admit: myocarditis is rare but often fatal",
+                "bold": true
+              },
+              {
+                "text": "; high-dose methylprednisolone"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-is-grade",
+      "content": [
+        {
+          "text": "Management follows the grade (ASCO and ESMO). "
+        },
+        {
+          "text": "Grade 1: continue with close watch. Grade 2: hold the drug and start prednisolone about 0.5 to 1 mg/kg. Grade 3: hold, admit, methylprednisolone 1 to 2 mg/kg (grade 4: usually stop the drug for good)",
+          "bold": true
+        },
+        {
+          "text": ", and add a second immunosuppressant if there is no response in 48 to 72 hours. Taper steroids over at least 4 to 6 weeks. Endocrine irAEs are the exception: replace the hormone and usually carry on with treatment. Response criteria and other cancer drug toxicity are in \"Principles of cancer treatment: response, chemotherapy toxicity, immunotherapy and radiotherapy\"; the heart in \"Myocarditis: viral, giant cell, checkpoint inhibitor and Indian causes\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-is-ici-trap",
+      "title": "Where people go wrong: treating the diarrhoea as just diarrhoea",
+      "content": [
+        {
+          "text": "A patient on pembrolizumab with loose stools is often given loperamide and sent home. "
+        },
+        {
+          "text": "Any new symptom in a patient on a checkpoint inhibitor is an irAE until shown otherwise",
+          "bold": true
+        },
+        {
+          "text": ": ask which drug and when it was last given, check stool for infection, and grade it. The same goes for fatigue (check cortisol and TSH) and thirst (check glucose)."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-is-india",
+      "content": [
+        {
+          "text": "In India, checkpoint inhibitors are spreading beyond big cancer centres, helped by price cuts and by a "
+        },
+        {
+          "text": "Tata Memorial randomised trial showing that low-dose nivolumab (20 mg every 3 weeks) added to oral metronomic chemotherapy improved survival in advanced head and neck cancer",
+          "bold": true
+        },
+        {
+          "text": ". So physicians in district hospitals now meet irAEs. Ask every patient with a new illness whether they are on 'immunotherapy', and keep their oncologist in the loop. Molecular mimicry is also a live Indian problem: "
+        },
+        {
+          "text": "rheumatic fever after streptococcal throat infection",
+          "bold": true
+        },
+        {
+          "text": " still drives most valve disease in young Indians."
+        }
+      ],
+      "sources": [
+        "Patil VM et al. Low-dose immunotherapy in head and neck cancer: a randomized study. J Clin Oncol 2023;41(2):222-32",
+        "Saxena A et al. Subclinical rheumatic heart disease in India: the RHEUMATIC study. Heart 2011;97:2018-22"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-is-q-ici",
+      "questionId": "q-is-ici"
+    },
+    {
+      "type": "question",
+      "id": "b-is-q-dm",
+      "questionId": "q-is-dka"
+    },
+    {
+      "type": "summary",
+      "id": "b-is-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Innate: fast, pattern-based, no memory. Adaptive: slow, specific, remembers. CD8 reads class I, CD4 reads class II."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Read the infection: encapsulated bacteria = antibody; viruses, fungi, PJP = T cell; Staph and Aspergillus = neutrophil; Neisseria = terminal complement."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Central tolerance: thymic deletion with AIRE. Peripheral: anergy, FOXP3 Tregs, CTLA-4, PD-1, Fas."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Autoimmunity = genes (HLA) + sex + trigger; mimicry in rheumatic fever and GBS. A positive ANA alone is not disease."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Checkpoint inhibitors cause irAEs: grade 2 hold and prednisolone, grade 3-4 hold (grade 4 usually stop) and IV methylprednisolone; replace hormones for endocrine irAEs; myocarditis kills."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-is-defect",
+      "stem": "A 26-year-old woman has had three pneumococcal pneumonias and chronic sinusitis in 4 years, plus Giardia once. HIV test is negative. Which defect fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neutrophil killing defect"
+        },
+        {
+          "key": "B",
+          "text": "Antibody deficiency"
+        },
+        {
+          "key": "C",
+          "text": "Terminal complement deficiency"
+        },
+        {
+          "key": "D",
+          "text": "Isolated T cell defect"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Neutrophil defects give staphylococcal abscesses and Aspergillus, not mainly sinopulmonary pneumococcus.",
+          "C": "Terminal complement loss gives Neisseria infections, not pneumonia and Giardia.",
+          "D": "T cell defects bring viruses, fungi and Pneumocystis."
+        },
+        "whyRight": "Recurrent sinus and chest infections with encapsulated bacteria, plus Giardia, are the signature of failed antibody production. In an adult, common variable immunodeficiency is the usual cause.",
+        "memoryCues": [
+          "Sinuses, lungs, Giardia: think antibodies."
+        ],
+        "allOptions": {
+          "A": "Wrong pattern.",
+          "B": "Correct.",
+          "C": "Neisseria pattern.",
+          "D": "Viral and fungal pattern."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Introduction to the Immune System; Mechanisms of Regulation and Dysregulation of the Immune System; Autoimmunity and Autoimmune Diseases"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "immune defects",
+        "antibody"
+      ],
+      "teaches": [
+        "b-is-defects"
+      ]
+    },
+    {
+      "id": "q-is-mimicry",
+      "stem": "Which pairing is a classic example of molecular mimicry?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HLA-B27 and ankylosing spondylitis"
+        },
+        {
+          "key": "B",
+          "text": "Campylobacter jejuni and Guillain-Barré syndrome"
+        },
+        {
+          "key": "C",
+          "text": "FOXP3 loss and IPEX"
+        },
+        {
+          "key": "D",
+          "text": "Smoking and anti-CCP antibodies"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "HLA-B27 is a genetic susceptibility, not a cross-reactive microbe.",
+          "C": "FOXP3 loss is a failure of regulatory T cells, a tolerance defect.",
+          "D": "Smoking drives citrullination of lung proteins, a new self-antigen, not mimicry of a microbe."
+        },
+        "whyRight": "Campylobacter lipo-oligosaccharide resembles gangliosides on peripheral nerve; antibodies raised against the bacterium attack the nerve. Streptococcus and rheumatic fever is the other classic.",
+        "memoryCues": [
+          "Mimicry: the microbe looks like self (Campylobacter-nerve, strep-heart)."
+        ],
+        "allOptions": {
+          "A": "Gene.",
+          "B": "Correct.",
+          "C": "Treg loss.",
+          "D": "Neo-antigen."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Introduction to the Immune System; Mechanisms of Regulation and Dysregulation of the Immune System; Autoimmunity and Autoimmune Diseases"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "molecular mimicry"
+      ],
+      "teaches": [
+        "b-is-break"
+      ]
+    },
+    {
+      "id": "q-is-mech",
+      "stem": "Graves disease and myasthenia gravis are both caused by antibodies. What do they share?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immune complex deposition in the target organ"
+        },
+        {
+          "key": "B",
+          "text": "Antibodies acting on a receptor without destroying the cell"
+        },
+        {
+          "key": "C",
+          "text": "T cell killing of the target cell"
+        },
+        {
+          "key": "D",
+          "text": "Complement deficiency"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Immune complex disease is lupus and cryoglobulinaemia.",
+          "C": "T cell destruction is type 1 diabetes and MS.",
+          "D": "Neither involves inherited complement loss."
+        },
+        "whyRight": "In Graves disease the antibody switches the TSH receptor on; in myasthenia it blocks and removes the acetylcholine receptor. Both work through a receptor.",
+        "memoryCues": [
+          "Receptor antibodies: Graves turns it on, myasthenia turns it off."
+        ],
+        "allOptions": {
+          "A": "Lupus.",
+          "B": "Correct.",
+          "C": "Type 1 diabetes.",
+          "D": "Unrelated."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Introduction to the Immune System; Mechanisms of Regulation and Dysregulation of the Immune System; Autoimmunity and Autoimmune Diseases"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "autoimmune mechanisms"
+      ],
+      "teaches": [
+        "b-is-mech"
+      ]
+    },
+    {
+      "id": "q-is-ici",
+      "stem": "A 60-year-old man on pembrolizumab for lung cancer has 8 watery stools a day above his baseline and cramps for 3 days. Stool tests for infection are negative. What is the best step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Loperamide and continue pembrolizumab"
+        },
+        {
+          "key": "B",
+          "text": "Hold pembrolizumab and start IV methylprednisolone 1 to 2 mg/kg"
+        },
+        {
+          "key": "C",
+          "text": "Stop pembrolizumab permanently and start infliximab at once"
+        },
+        {
+          "key": "D",
+          "text": "Oral vancomycin for presumed C. difficile"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Loperamide can mask a progressing colitis, and this is not grade 1.",
+          "C": "Infliximab is for colitis that has not responded to steroids in 48 to 72 hours.",
+          "D": "Stool tests are negative; this is immune colitis."
+        },
+        "whyRight": "Seven or more stools a day above baseline is grade 3 diarrhoea (CTCAE). Hold the drug, admit, give IV methylprednisolone 1 to 2 mg/kg, and add infliximab or vedolizumab if no response in 48 to 72 hours.",
+        "memoryCues": [
+          "Grade 3 irAE: stop, admit, IV steroids; refractory colitis gets infliximab."
+        ],
+        "allOptions": {
+          "A": "Under-treats.",
+          "B": "Correct.",
+          "C": "Too early.",
+          "D": "Not infection."
+        },
+        "references": [
+          {
+            "source": "ASCO guideline on management of immune-related adverse events, 2021; ESMO irAE guideline 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "checkpoint inhibitor",
+        "irAE"
+      ],
+      "teaches": [
+        "b-is-grade",
+        "b-is-irae"
+      ]
+    },
+    {
+      "id": "q-is-dka",
+      "stem": "Six weeks after starting nivolumab, a 55-year-old woman with melanoma has thirst and vomiting. Glucose is 520 mg/dL with ketones and pH 7.18; she had no diabetes before. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start high-dose steroids to rescue the islets"
+        },
+        {
+          "key": "B",
+          "text": "Treat DKA and start lifelong insulin; steroids do not help"
+        },
+        {
+          "key": "C",
+          "text": "Oral metformin and recheck in a week"
+        },
+        {
+          "key": "D",
+          "text": "This is steroid-induced hyperglycaemia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Steroids treat most irAEs, so they feel right, but islet destruction is already complete and steroids worsen glucose.",
+          "C": "This is insulin-deficient diabetes in DKA.",
+          "D": "She has had no steroids."
+        },
+        "whyRight": "Checkpoint inhibitor diabetes is abrupt T cell destruction of islets, like fulminant type 1 diabetes. Treat the DKA, start insulin for life, and consider continuing the cancer drug.",
+        "memoryCues": [
+          "ICI diabetes: insulin, not steroids."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Introduction to the Immune System; Mechanisms of Regulation and Dysregulation of the Immune System; Autoimmunity and Autoimmune Diseases"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "checkpoint inhibitor",
+        "diabetes"
+      ],
+      "teaches": [
+        "b-is-irae"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-is-arms",
+      "front": "Innate vs adaptive immunity: speed and memory?",
+      "back": "Innate: minutes, pattern receptors, no memory. Adaptive: days, antigen-specific, memory.",
+      "sourceBlockId": "b-is-case",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-mhc",
+      "front": "CD8 and CD4 T cells read which HLA class?",
+      "back": "CD8: class I (all nucleated cells). CD4: class II (antigen-presenting cells).",
+      "sourceBlockId": "b-is-tb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-cluster",
+      "front": "Woman with type 1 diabetes: which other autoimmune tests?",
+      "back": "TSH and coeliac serology: autoimmune diseases cluster.",
+      "sourceBlockId": "b-is-cluster",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-neiss",
+      "front": "Recurrent Neisseria infection: which defect?",
+      "back": "Terminal complement (C5 to C9), or eculizumab.",
+      "sourceBlockId": "b-is-defects",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-recep",
+      "front": "Graves disease and myasthenia gravis: shared mechanism?",
+      "back": "Antibody to a receptor: stimulates (TSH receptor) or blocks (acetylcholine receptor) without destroying the cell.",
+      "sourceBlockId": "b-is-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-aire",
+      "front": "AIRE loss causes?",
+      "back": "APS-1: chronic candidiasis, hypoparathyroidism, Addison disease.",
+      "sourceBlockId": "b-is-central",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-foxp3",
+      "front": "FOXP3 marks which cell; its loss causes?",
+      "back": "Regulatory T cells; IPEX syndrome.",
+      "sourceBlockId": "b-is-periph",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-mimic",
+      "front": "Two classic examples of molecular mimicry?",
+      "back": "Strep M protein and cardiac myosin (rheumatic fever); Campylobacter and gangliosides (GBS).",
+      "sourceBlockId": "b-is-break",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-ana",
+      "front": "Positive ANA in a well person: disease?",
+      "back": "No: autoimmunity is common, autoimmune disease is not. Interpret with the clinical picture.",
+      "sourceBlockId": "b-is-ana-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-ici",
+      "front": "Checkpoint inhibitor targets and drugs?",
+      "back": "CTLA-4: ipilimumab. PD-1: nivolumab, pembrolizumab. PD-L1: atezolizumab, durvalumab.",
+      "sourceBlockId": "b-is-ici",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-grade",
+      "front": "irAE grade 2 vs grade 3-4?",
+      "back": "Grade 2: hold, prednisolone 0.5-1 mg/kg. Grade 3-4: hold (grade 4 usually stop for good), admit, methylprednisolone 1-2 mg/kg.",
+      "sourceBlockId": "b-is-grade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-endo",
+      "front": "Endocrine irAEs: treat with steroids?",
+      "back": "No: replace the hormone (levothyroxine, hydrocortisone, insulin); treatment usually continues.",
+      "sourceBlockId": "b-is-grade",
+      "kind": "manual"
+    }
+  ]
+}

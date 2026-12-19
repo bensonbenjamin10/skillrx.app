@@ -1,0 +1,2322 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "aud-alcohol-use-disorder",
+    "title": "Alcohol use disorder: screening, withdrawal, Wernicke and relapse prevention",
+    "book": "harrisons-21e",
+    "chapter": 453,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "AUDIT",
+      "CIWA-Ar",
+      "Alcohol withdrawal",
+      "Delirium tremens",
+      "Wernicke encephalopathy",
+      "Korsakoff syndrome",
+      "Thiamine",
+      "Chlordiazepoxide",
+      "Naltrexone",
+      "Acamprosate",
+      "Baclofen",
+      "Disulfiram"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3556,
+      "to": 3562
+    },
+    "guidelines": [
+      "WHO AUDIT: The Alcohol Use Disorders Identification Test, guidelines for use in primary care, 2nd ed, 2001",
+      "DSM-5-TR criteria for alcohol use disorder (American Psychiatric Association, 2022)",
+      "ASAM Clinical Practice Guideline on Alcohol Withdrawal Management, 2020",
+      "NICE CG100 Alcohol-use disorders: diagnosis and management of physical complications (updated 2017) and CG115 (2011)",
+      "EFNS guidelines for diagnosis, therapy and prevention of Wernicke encephalopathy, 2010",
+      "APA Practice Guideline for the Pharmacological Treatment of Patients With Alcohol Use Disorder, 2018",
+      "Indian Psychiatric Society clinical practice guidelines for alcohol use disorders, 2018",
+      "Magnitude of Substance Use in India 2019, Ministry of Social Justice and Empowerment and NDDTC AIIMS"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T10:00:00Z"
+  },
+  "warmup": [
+    "q-aud-thiamine",
+    "q-aud-timeline"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-aud-measure",
+      "level": 1,
+      "text": "Alcohol in the body, and finding the patient who drinks too much",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-aud-drink",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "standard drink in India and for WHO is 10 g of ethanol",
+          "bold": true
+        },
+        {
+          "text": ". One small 30 mL peg of 42.8% whisky holds about 10 g; a 650 mL bottle of regular beer about 25 g; a strong beer of the same size about 40 g; a full 750 mL bottle of whisky about 250 g. Ask about pegs, bottles and days a week, then convert to grams: grams per day predicts harm, the brand does not. The liver clears roughly "
+        },
+        {
+          "text": "one standard drink an hour",
+          "bold": true
+        },
+        {
+          "text": ", mostly by alcohol dehydrogenase to acetaldehyde, then aldehyde dehydrogenase to acetate. Heavy drinking adds the inducible CYP2E1 route, which is why heavy drinkers tolerate more alcohol and some drugs worse."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aud-brain",
+      "content": [
+        {
+          "text": "Alcohol enhances "
+        },
+        {
+          "text": "GABA-A",
+          "bold": true
+        },
+        {
+          "text": " inhibition and blocks "
+        },
+        {
+          "text": "NMDA",
+          "bold": true
+        },
+        {
+          "text": " glutamate receptors. With daily drinking the brain adapts: fewer and less sensitive GABA-A receptors, more NMDA receptors. Take the alcohol away and the adapted brain is left over-excited. That single idea explains withdrawal tremor, seizures and delirium, and why a drug that acts on GABA-A, a benzodiazepine, is the treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aud-dsm",
+      "caption": "Alcohol use disorder: how DSM-5-TR grades it",
+      "rowHeaders": true,
+      "columns": [
+        "Criteria met in 12 months",
+        "Severity",
+        "What it usually means in practice"
+      ],
+      "rows": [
+        {
+          "id": "r-mild",
+          "cells": [
+            "2 to 3 of 11",
+            "Mild",
+            "Brief intervention, follow-up, consider medication"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "4 to 5 of 11",
+            "Moderate",
+            "Brief intervention plus medication and structured psychological help"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            "6 or more of 11",
+            "Severe",
+            "Plan withdrawal care, medication for relapse prevention, specialist follow-up"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aud-crit",
+      "content": [
+        {
+          "text": "The 11 criteria fall into four groups: "
+        },
+        {
+          "text": "impaired control",
+          "bold": true
+        },
+        {
+          "text": " (more than intended, failed attempts to cut down, time spent, craving), "
+        },
+        {
+          "text": "social impairment",
+          "bold": true
+        },
+        {
+          "text": " (failed roles, drinking despite relationship problems, activities given up), "
+        },
+        {
+          "text": "risky use",
+          "bold": true
+        },
+        {
+          "text": " (hazardous situations, drinking despite a physical or mental problem it causes) and "
+        },
+        {
+          "text": "pharmacological",
+          "bold": true
+        },
+        {
+          "text": " (tolerance and withdrawal). ICD-11 uses two labels instead: a harmful pattern of use, and alcohol dependence."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aud-audit",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "AUDIT",
+          "bold": true
+        },
+        {
+          "text": " is a 10-item WHO questionnaire scored 0 to 40: three items on amount, three on dependence and four on harm. A total of "
+        },
+        {
+          "text": "8 or more",
+          "bold": true
+        },
+        {
+          "text": " flags hazardous or harmful drinking. The WHO zones guide the response: "
+        },
+        {
+          "text": "8 to 15",
+          "bold": true
+        },
+        {
+          "text": " simple advice, "
+        },
+        {
+          "text": "16 to 19",
+          "bold": true
+        },
+        {
+          "text": " brief counselling with monitoring, "
+        },
+        {
+          "text": "20 or more",
+          "bold": true
+        },
+        {
+          "text": " assess for dependence and refer. The first three items alone (AUDIT-C, 0 to 12) make a quick screen in a busy clinic. Blood tests support but never replace the history: "
+        },
+        {
+          "text": "GGT, MCV and an AST:ALT ratio above 2",
+          "bold": true
+        },
+        {
+          "text": " suggest heavy drinking; carbohydrate-deficient transferrin and phosphatidylethanol (PEth) are more specific where available."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aud-brief",
+      "content": [
+        {
+          "text": "Asking costs a minute and changes drinking.",
+          "bold": true
+        },
+        {
+          "text": " A brief intervention after a positive screen (feedback on the score, a clear recommendation, a menu of goals, and a follow-up date) reduces drinking in hazardous drinkers in primary care and on medical wards. It is not enough for severe dependence, which needs withdrawal planning and relapse-prevention treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aud-audit",
+      "questionId": "q-aud-audit"
+    },
+    {
+      "type": "india",
+      "id": "b-aud-india",
+      "content": [
+        {
+          "text": "India's national survey found that about "
+        },
+        {
+          "text": "1 in 7 people aged 10 to 75 (14.6%) currently drink alcohol",
+          "bold": true
+        },
+        {
+          "text": ", and about "
+        },
+        {
+          "text": "5% of the population need help for harmful or dependent use",
+          "bold": true
+        },
+        {
+          "text": "; most of them never receive treatment. Drinking is heavily male, often of spirits, and in the pattern of drinking to intoxication. Indian Psychiatric Society guidelines endorse AUDIT for screening, chlordiazepoxide or lorazepam for withdrawal, routine thiamine, and family involvement in relapse prevention. Government de-addiction centres and the NDDTC drug treatment clinics offer free care."
+        }
+      ],
+      "sources": [
+        "Magnitude of Substance Use in India 2019, Ministry of Social Justice and Empowerment and NDDTC AIIMS",
+        "Basu D et al. IPS clinical practice guidelines for alcohol use disorders. Indian J Psychiatry 2018"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aud-dsm",
+      "questionId": "q-aud-dsm"
+    },
+    {
+      "type": "heading",
+      "id": "h-aud-withdrawal",
+      "level": 1,
+      "text": "Withdrawal: the clock, CIWA-Ar and benzodiazepines",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-aud-clock",
+      "caption": "Alcohol withdrawal by hours since the last drink",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "Usual onset",
+        "What you see"
+      ],
+      "rows": [
+        {
+          "id": "r-minor",
+          "cells": [
+            "Minor withdrawal",
+            "6 to 24 hours",
+            "Tremor, sweating, anxiety, nausea, insomnia, fast pulse, raised blood pressure"
+          ]
+        },
+        {
+          "id": "r-seiz",
+          "cells": [
+            "Withdrawal seizures",
+            "12 to 48 hours",
+            "Generalised tonic-clonic, often one or a short cluster, sometimes before other signs"
+          ]
+        },
+        {
+          "id": "r-halluc",
+          "cells": [
+            "Alcoholic hallucinosis",
+            "12 to 48 hours",
+            "Hallucinations, often auditory or visual, with a clear sensorium and orientation intact"
+          ]
+        },
+        {
+          "id": "r-dt",
+          "cells": [
+            "Delirium tremens",
+            "48 to 96 hours",
+            "Delirium with fluctuating attention, disorientation, vivid hallucinations, fever, tachycardia, sweating, hypertension"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aud-dt",
+      "content": [
+        {
+          "text": "Delirium tremens",
+          "bold": true
+        },
+        {
+          "text": " affects a small minority of people in withdrawal but carries a real mortality, from arrhythmia, aspiration, hyperthermia and the illness that brought the patient in. Its predictors are a past episode of delirium tremens or withdrawal seizures, heavy daily drinking for years, older age, a low platelet count or potassium, and a concurrent illness such as pneumonia, pancreatitis or a head injury. A patient who is still confused after 4 or 5 days, or who has focal signs, needs a search for another cause: subdural haematoma, meningitis, hepatic encephalopathy, Wernicke encephalopathy or hypoglycaemia."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aud-ciwa",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "CIWA-Ar",
+          "bold": true
+        },
+        {
+          "text": " scores 10 items (nausea and vomiting, tremor, sweating, anxiety, agitation, tactile, auditory and visual disturbance, headache, and orientation) to a maximum of 67. Common bands: "
+        },
+        {
+          "text": "below 8 to 10 minimal",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "8 to 15 moderate",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "above 15 severe",
+          "bold": true
+        },
+        {
+          "text": " with a high risk of seizures and delirium. It needs a patient who can talk: it is not valid once delirium has set in, or for a patient who is sedated or ventilated, where a sedation scale such as RASS is used instead."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aud-benzo",
+      "content": [
+        {
+          "text": "Benzodiazepines are the treatment",
+          "bold": true
+        },
+        {
+          "text": ": they prevent seizures and delirium and settle symptoms. Two approaches work. "
+        },
+        {
+          "text": "Symptom-triggered",
+          "bold": true
+        },
+        {
+          "text": " dosing gives a dose whenever the CIWA-Ar is above the unit's threshold (commonly 8 to 10), re-scoring every 1 to 4 hours; it uses less drug over a shorter course when nurses can score reliably. A "
+        },
+        {
+          "text": "fixed tapering schedule",
+          "bold": true
+        },
+        {
+          "text": " suits wards without that capacity: for moderate withdrawal, for example, chlordiazepoxide 25 mg four times a day on day 1, tapered to stop over 5 to 7 days, with extra doses for breakthrough. Long-acting "
+        },
+        {
+          "text": "chlordiazepoxide or diazepam",
+          "bold": true
+        },
+        {
+          "text": " taper themselves smoothly. In "
+        },
+        {
+          "text": "liver failure, old age or after a head injury, use lorazepam or oxazepam",
+          "bold": true
+        },
+        {
+          "text": ", which are glucuronidated without active metabolites."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aud-under",
+      "content": [
+        {
+          "text": "Undertreatment, not overtreatment, kills in withdrawal.",
+          "bold": true
+        },
+        {
+          "text": " Severe withdrawal can need very large benzodiazepine doses. Give boluses until the patient is calm but rousable, and keep reassessing; do not cap the dose by habit. If boluses of diazepam fail (resistant withdrawal), add phenobarbital in a monitored bed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aud-timeline",
+      "questionId": "q-aud-timeline"
+    },
+    {
+      "type": "trap",
+      "id": "b-aud-trap-cirr",
+      "title": "Where people go wrong: chlordiazepoxide in the jaundiced drinker",
+      "content": [
+        {
+          "text": "The Indian ward default is chlordiazepoxide, and it is a good drug for most patients. In "
+        },
+        {
+          "text": "decompensated cirrhosis or alcohol-associated hepatitis",
+          "bold": true
+        },
+        {
+          "text": " its long-acting metabolites pile up, and a patient sedated on day 3 looks exactly like hepatic encephalopathy. "
+        },
+        {
+          "text": "Switch to lorazepam or oxazepam",
+          "bold": true
+        },
+        {
+          "text": " and use symptom-triggered doses. The liver side of these patients is covered in "
+        },
+        {
+          "text": "alcohol-associated liver disease",
+          "bold": true
+        },
+        {
+          "text": " (ald-alcohol-liver-disease)."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-aud-lesson",
+      "title": "Day 2 on the medical ward",
+      "minutes": 6,
+      "reason": "Withdrawal care is a sequence of timed calls: read the clock, score, pick the drug for this liver, give thiamine before glucose, and spot delirium. Making each call on one patient teaches the order better than a table does.",
+      "intro": "Walk one patient from the first tremor to delirium tremens, making each call.",
+      "case": [
+        {
+          "text": "A 46-year-old man was admitted yesterday with "
+        },
+        {
+          "text": "cellulitis of the leg",
+          "bold": true
+        },
+        {
+          "text": ". He drinks about 180 mL of whisky a day. It is now "
+        },
+        {
+          "text": "30 hours",
+          "bold": true
+        },
+        {
+          "text": " since his last drink. He has "
+        },
+        {
+          "text": "cirrhosis with ascites",
+          "bold": true
+        },
+        {
+          "text": ", albumin 2.6 g/dL and INR 1.8."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-aud-sort",
+          "prompt": "Sort his findings: expected in alcohol withdrawal at 30 hours, or a reason to look for something else?",
+          "hint": "Withdrawal is generalised and leaves orientation intact this early.",
+          "why": [
+            {
+              "text": "Tremor, sweating, a fast pulse and hallucinations with a clear mind fit withdrawal at 30 hours. "
+            },
+            {
+              "text": "Neck stiffness, a focal deficit or a fall in conscious level",
+              "bold": true
+            },
+            {
+              "text": " point to meningitis, a subdural haematoma or encephalopathy and need their own work-up."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-wd",
+              "label": "Fits withdrawal now"
+            },
+            {
+              "id": "bin-else",
+              "label": "Look for another cause"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-tremor",
+              "text": "Coarse tremor of outstretched hands",
+              "bin": "bin-wd",
+              "why": "Tremor is the earliest and commonest sign, from 6 hours."
+            },
+            {
+              "id": "it-sweat",
+              "text": "Drenching sweats and pulse 118/min",
+              "bin": "bin-wd",
+              "why": "Autonomic overactivity is withdrawal."
+            },
+            {
+              "id": "it-insects",
+              "text": "Sees insects on the wall but knows where he is",
+              "bin": "bin-wd",
+              "why": "Hallucinations with clear orientation at 12 to 48 hours are hallucinosis, not delirium tremens."
+            },
+            {
+              "id": "it-neck",
+              "text": "Neck stiffness",
+              "bin": "bin-else",
+              "why": "Meningitis must be excluded; withdrawal does not stiffen the neck."
+            },
+            {
+              "id": "it-hemi",
+              "text": "New weakness of the left arm",
+              "bin": "bin-else",
+              "why": "A focal deficit in a drinker who falls is a subdural haematoma until a CT says otherwise."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-aud-drug",
+          "prompt": "His CIWA-Ar is 18. Which benzodiazepine plan fits him?",
+          "hint": "Think about his liver.",
+          "why": [
+            {
+              "text": "Lorazepam",
+              "bold": true
+            },
+            {
+              "text": ", symptom-triggered and re-scored every hour or two at this severity. Long-acting drugs accumulate in his liver failure and would blur the picture if encephalopathy develops."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-lzp",
+              "text": "Lorazepam by CIWA-Ar, reassessing every 1 to 2 hours",
+              "right": true
+            },
+            {
+              "id": "op-cdp",
+              "text": "Chlordiazepoxide 50 mg six-hourly for 7 days",
+              "why": "Active metabolites accumulate in cirrhosis; a fixed high dose risks oversedation."
+            },
+            {
+              "id": "op-halo",
+              "text": "Haloperidol 5 mg IV for the hallucinations",
+              "why": "Haloperidol alone does not treat withdrawal and lowers the seizure threshold."
+            },
+            {
+              "id": "op-none",
+              "text": "Nothing yet; wait for a score above 25",
+              "why": "A score above 15 is already severe and at high risk of seizures and delirium."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-aud-thiamine",
+          "prompt": "He is vomiting and a dextrose drip is being set up. What comes first?",
+          "hint": "Glucose metabolism uses up thiamine.",
+          "why": [
+            {
+              "text": "Parenteral thiamine before or with the glucose.",
+              "bold": true
+            },
+            {
+              "text": " He is malnourished and vomiting, so he is at high risk of Wernicke encephalopathy, and oral thiamine is poorly absorbed in heavy drinkers."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-iv-thia",
+              "text": "IV thiamine now, then the dextrose",
+              "right": true
+            },
+            {
+              "id": "op-oral",
+              "text": "Oral thiamine 100 mg once a day",
+              "why": "Absorption is poor in heavy drinkers and he is vomiting."
+            },
+            {
+              "id": "op-later",
+              "text": "Thiamine only if he develops ophthalmoplegia",
+              "why": "The full triad is uncommon; waiting for eye signs means treating late."
+            },
+            {
+              "id": "op-dex",
+              "text": "Dextrose first; thiamine with the morning bloods",
+              "why": "Glucose given to a thiamine-depleted patient can precipitate Wernicke encephalopathy."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-aud-dt",
+          "prompt": "At 64 hours he is disorientated, picking at the sheets, temperature 38.4 °C, pulse 140/min. What is happening, and what do you do?",
+          "why": [
+            {
+              "text": "Delirium at 48 to 96 hours with autonomic storm is "
+            },
+            {
+              "text": "delirium tremens",
+              "bold": true
+            },
+            {
+              "text": ". Its mortality is from arrhythmia, aspiration and missed concurrent illness."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Delirium tremens.",
+              "bold": true
+            },
+            {
+              "text": " Move him to a monitored bed, give IV benzodiazepine boluses titrated to calm but rousable (adding phenobarbital if they fail), correct fluids, potassium, magnesium and phosphate, keep thiamine going, and look for infection, since his cellulitis or a new pneumonia may be driving the fever."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A man with cirrhosis is in alcohol withdrawal 30 hours after his last drink: tremor, sweating, tachycardia and hallucinations with a clear mind fit withdrawal; neck stiffness or focal weakness need their own work-up. With a CIWA-Ar of 18 and a failing liver, give lorazepam by symptom-triggered dosing. Give parenteral thiamine before glucose. Delirium with fever and tachycardia at 64 hours is delirium tremens: monitored bed, IV benzodiazepine boluses, phenobarbital if needed, electrolytes, thiamine and a search for infection."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aud-liver",
+      "questionId": "q-aud-liver"
+    },
+    {
+      "type": "heading",
+      "id": "h-aud-wernicke",
+      "level": 1,
+      "text": "Wernicke encephalopathy and Korsakoff syndrome",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-aud-we",
+      "content": [
+        {
+          "text": "Thiamine is a cofactor for enzymes of glucose metabolism. Heavy drinkers eat poorly, absorb less, store less and use more. When thiamine runs out, the regions with the highest metabolic demand fail: the "
+        },
+        {
+          "text": "medial thalami, mammillary bodies, periaqueductal grey and floor of the fourth ventricle",
+          "bold": true
+        },
+        {
+          "text": ". Wernicke encephalopathy is the acute result. The classic "
+        },
+        {
+          "text": "triad of confusion, eye signs (nystagmus, lateral rectus palsy, gaze palsy) and ataxia is present in a minority",
+          "bold": true
+        },
+        {
+          "text": "; post-mortem series show that most cases were never diagnosed in life."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aud-caine",
+      "content": [
+        {
+          "text": "For drinkers, the "
+        },
+        {
+          "text": "Caine criteria",
+          "bold": true
+        },
+        {
+          "text": " make the diagnosis when "
+        },
+        {
+          "text": "two of four",
+          "bold": true
+        },
+        {
+          "text": " are present: dietary deficiency, eye signs, cerebellar dysfunction, and either altered mental state or mild memory impairment. MRI may show symmetric T2/FLAIR signal in the medial thalami, mammillary bodies and periaqueductal region, but a normal scan does not exclude it. Wernicke encephalopathy is a "
+        },
+        {
+          "text": "clinical diagnosis treated on suspicion",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-aud-we-mri-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "9c658d62ad47456c6610de8a16eb9334dea61e5e188a2ffb5d3641e18cbe2578",
+        "width": 1599,
+        "height": 1439
+      },
+      "alt": "Four columns of axial FLAIR brain MRI, three slices each. The first column looks normal; the second shows bright symmetric signal around the third ventricle, in the mammillary bodies, the tectum and around the aqueduct (arrows); the third and fourth columns show the signal fading.",
+      "caption": "Wernicke encephalopathy on serial FLAIR MRI. The first scan was normal; a week later symmetric signal appeared around the third ventricle, mammillary bodies and aqueduct, then faded on thiamine. A normal scan does not exclude it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Serial FLAIR MRI in Wernicke encephalopathy, periventricular and periaqueductal signal (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13764814/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Cureus 2026;18(10):e117928, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-aud-thia",
+      "content": [
+        {
+          "text": "Treatment is "
+        },
+        {
+          "text": "high-dose parenteral thiamine, given before or with glucose",
+          "bold": true
+        },
+        {
+          "text": ". A widely used regimen for suspected Wernicke encephalopathy is "
+        },
+        {
+          "text": "500 mg IV three times a day for 2 to 3 days, then 250 mg daily for a further 3 to 5 days",
+          "bold": true
+        },
+        {
+          "text": "; European guidance gives 200 mg three times a day until improvement stops. For prevention in a heavy drinker who is malnourished, vomiting or in withdrawal, give 250 mg IV or IM daily for 3 to 5 days, then oral thiamine. Correct "
+        },
+        {
+          "text": "magnesium",
+          "bold": true
+        },
+        {
+          "text": ", which thiamine-dependent enzymes need. Eye signs improve in hours to days; ataxia and memory recover slowly and often incompletely."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aud-caine",
+      "questionId": "q-aud-caine"
+    },
+    {
+      "type": "text",
+      "id": "b-aud-korsakoff",
+      "content": [
+        {
+          "text": "Korsakoff syndrome",
+          "bold": true
+        },
+        {
+          "text": " is the chronic amnestic state that can follow: severe "
+        },
+        {
+          "text": "anterograde amnesia",
+          "bold": true
+        },
+        {
+          "text": " with patchy retrograde loss, "
+        },
+        {
+          "text": "confabulation",
+          "bold": true
+        },
+        {
+          "text": " that fills the gaps, and relatively preserved alertness and other intellect. It reflects damage to the mammillary bodies and medial thalamus and improves only partly with thiamine and abstinence. Prevention is the treatment, which is why every at-risk drinker gets parenteral thiamine."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aud-trap-glu",
+      "title": "Where people go wrong: the sugar drip before the vitamin",
+      "content": [
+        {
+          "text": "A confused, vomiting drinker on a casualty trolley gets a dextrose infusion and is sent to the ward. Glucose metabolism burns the last of the thiamine, and Wernicke encephalopathy appears or worsens overnight. "
+        },
+        {
+          "text": "Give parenteral thiamine before or alongside glucose in every at-risk drinker.",
+          "bold": true
+        },
+        {
+          "text": " The opposite error is just as dangerous: never delay glucose in true hypoglycaemia while thiamine is being found; give both."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aud-thiamine",
+      "questionId": "q-aud-thiamine"
+    },
+    {
+      "type": "heading",
+      "id": "h-aud-relapse",
+      "level": 1,
+      "text": "Staying stopped: medicines and support for relapse prevention",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-aud-detox-not",
+      "content": [
+        {
+          "text": "Withdrawal care is not treatment of the disorder: "
+        },
+        {
+          "text": "without relapse-prevention treatment, most patients drink again within months",
+          "bold": true
+        },
+        {
+          "text": ". Every patient with moderate or severe AUD should be offered a medicine alongside psychological support: motivational interviewing, cognitive behavioural therapy, family involvement and mutual-help groups such as Alcoholics Anonymous. Set a goal with the patient; abstinence is the safest goal when there is liver disease, pregnancy or severe dependence."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aud-meds",
+      "caption": "Medicines that help people stay stopped",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "How it works",
+        "Usual dose",
+        "Avoid or take care"
+      ],
+      "rows": [
+        {
+          "id": "r-ntx",
+          "cells": [
+            "Naltrexone",
+            "Opioid antagonist; blunts the reward of drinking and cuts heavy-drinking days",
+            "50 mg once a day",
+            "Patients taking or needing opioids; acute hepatitis or liver failure; check liver tests"
+          ]
+        },
+        {
+          "id": "r-acam",
+          "cells": [
+            "Acamprosate",
+            "Rebalances glutamate and GABA; helps maintain abstinence",
+            "666 mg three times a day (333 mg tablets, 2 at a time); less below 60 kg",
+            "Severe kidney impairment (creatinine clearance below 30 mL/min); reduce dose at 30 to 50. Not metabolised by the liver; usable in liver disease, but avoid in severe (Child-Pugh C) failure"
+          ]
+        },
+        {
+          "id": "r-disulf",
+          "cells": [
+            "Disulfiram",
+            "Blocks aldehyde dehydrogenase: drinking causes flushing, nausea, palpitations and hypotension",
+            "250 mg once a day, started at least 24 hours after the last drink",
+            "Heart disease, psychosis, pregnancy, cirrhosis; works only if taken, so supervised dosing"
+          ]
+        },
+        {
+          "id": "r-bacl",
+          "cells": [
+            "Baclofen",
+            "GABA-B agonist; reduces craving",
+            "Start 5 mg three times a day, titrate (often 30 to 60 mg a day)",
+            "Kidney impairment, sedation; option in alcohol-related cirrhosis"
+          ]
+        },
+        {
+          "id": "r-topi",
+          "cells": [
+            "Topiramate, gabapentin",
+            "Off-label options with trial evidence",
+            "Titrated",
+            "Cognitive slowing (topiramate); misuse (gabapentin)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aud-liver-choice",
+      "content": [
+        {
+          "text": "Liver disease changes the choice.",
+          "bold": true
+        },
+        {
+          "text": " In alcohol-related cirrhosis, "
+        },
+        {
+          "text": "acamprosate (kidney cleared) and baclofen",
+          "bold": true
+        },
+        {
+          "text": " are the usual options; naltrexone is avoided in decompensated disease and disulfiram is avoided in cirrhosis. The details sit in ald-alcohol-liver-disease."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aud-trap-ntx",
+      "title": "Where people go wrong: naltrexone for the patient on tramadol",
+      "content": [
+        {
+          "text": "Naltrexone blocks opioid receptors. Started in someone taking tramadol, codeine syrup or heroin, it precipitates "
+        },
+        {
+          "text": "opioid withdrawal",
+          "bold": true
+        },
+        {
+          "text": ", and it makes opioid analgesia fail after an injury or operation. "
+        },
+        {
+          "text": "Ask about every opioid, prescribed or not, and stop naltrexone 72 hours before planned surgery.",
+          "bold": true
+        },
+        {
+          "text": " For a patient who uses opioids too, see opioid use disorder (oud-opioid-use-disorder)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aud-relapse",
+      "questionId": "q-aud-relapse"
+    },
+    {
+      "type": "question",
+      "id": "b-q-aud-disulf",
+      "questionId": "q-aud-disulf"
+    },
+    {
+      "type": "summary",
+      "id": "b-aud-summary",
+      "points": [
+        {
+          "id": "p-drink",
+          "text": [
+            {
+              "text": "Standard drink 10 g ethanol (one 30 mL peg of whisky). Ask in grams per day."
+            }
+          ]
+        },
+        {
+          "id": "p-audit",
+          "text": [
+            {
+              "text": "AUDIT 0 to 40: 8 or more harmful; 8 to 15 advice, 16 to 19 counselling, 20 or more refer. DSM-5-TR: 2 to 3 mild, 4 to 5 moderate, 6 or more severe."
+            }
+          ]
+        },
+        {
+          "id": "p-wd",
+          "text": [
+            {
+              "text": "Withdrawal: tremor from 6 hours, seizures 12 to 48, hallucinosis 12 to 48 with clear mind, delirium tremens 48 to 96."
+            }
+          ]
+        },
+        {
+          "id": "p-ciwa",
+          "text": [
+            {
+              "text": "CIWA-Ar: 10 items, max 67; above 15 severe. Symptom-triggered benzodiazepines where nurses can score; fixed taper elsewhere."
+            }
+          ]
+        },
+        {
+          "id": "p-lzp",
+          "text": [
+            {
+              "text": "Chlordiazepoxide or diazepam usually; lorazepam or oxazepam in liver failure, old age or head injury. Phenytoin does not prevent withdrawal seizures."
+            }
+          ]
+        },
+        {
+          "id": "p-we",
+          "text": [
+            {
+              "text": "Wernicke: full triad uncommon; Caine 2 of 4. High-dose IV thiamine (for example 500 mg three times a day) before glucose; correct magnesium."
+            }
+          ]
+        },
+        {
+          "id": "p-relapse",
+          "text": [
+            {
+              "text": "Relapse prevention: naltrexone 50 mg, acamprosate 666 mg three times a day, disulfiram supervised; in cirrhosis acamprosate or baclofen. Plus psychosocial support."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-aud-audit",
+      "stem": [
+        {
+          "text": "A 38-year-old bank clerk attending for hypertension scores 17 on the AUDIT. He has never had withdrawal symptoms. What is the right response under the WHO zones?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "No action; only scores above 20 matter"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Brief counselling with continued monitoring"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Admit for inpatient detoxification"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Start disulfiram today"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "20 is where dependence becomes likely, but 8 or more is already hazardous or harmful drinking, and a 17 is well into the harm range."
+            }
+          ],
+          "C": [
+            {
+              "text": "Detoxification is planned for dependence with withdrawal; he has none, and most patients with AUD never need admission."
+            }
+          ],
+          "D": [
+            {
+              "text": "Disulfiram is an aversive drug for a motivated, supervised, abstinent patient after assessment, not a first response to a screening score."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "AUDIT "
+          },
+          {
+            "text": "16 to 19 is zone III: brief counselling plus continued monitoring",
+            "bold": true
+          },
+          {
+            "text": ". Scores of 8 to 15 get simple advice; 20 or more prompts a full assessment for dependence and referral. A score is a screen, so check the dependence items and his liver tests too."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "AUDIT: 8 flags, 16 counsels, 20 refers."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Ignores harmful drinking below 20."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: zone III, 16 to 19."
+            }
+          ],
+          "C": [
+            {
+              "text": "Admission is for dependence with risky withdrawal."
+            }
+          ],
+          "D": [
+            {
+              "text": "Medication is not a screening response."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO AUDIT guidelines for use in primary care, 2001"
+          },
+          {
+            "source": "Harrison's 21e, Alcohol and Alcohol Use Disorders"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "alcohol",
+        "screening"
+      ],
+      "teaches": [
+        "b-aud-audit"
+      ]
+    },
+    {
+      "id": "q-aud-dsm",
+      "stem": [
+        {
+          "text": "A 50-year-old man drinks more than he means to, has tried twice to cut down, spends weekends recovering, and gets morning tremor relieved by a drink. How is his alcohol use disorder graded under DSM-5-TR?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Mild: 2 to 3 criteria"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Moderate: 4 to 5 criteria"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Severe: 6 or more criteria"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Not a disorder until the liver is affected"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Count again: more than intended, failed attempts to cut down, time spent recovering and withdrawal are four separate criteria."
+            }
+          ],
+          "C": [
+            {
+              "text": "Six would need two more, for example craving and giving up activities; none is described."
+            }
+          ],
+          "D": [
+            {
+              "text": "Organ damage is not a criterion; the disorder is defined by behaviour and pharmacological change."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "He meets "
+          },
+          {
+            "text": "four criteria",
+            "bold": true
+          },
+          {
+            "text": ": larger amounts than intended, unsuccessful efforts to cut down, much time spent recovering, and withdrawal relieved by drinking. "
+          },
+          {
+            "text": "Four to five is moderate.",
+            "bold": true
+          },
+          {
+            "text": " Note that withdrawal makes withdrawal planning necessary whatever the grade."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "2-3 mild, 4-5 moderate, 6+ severe."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too few."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: four criteria."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too many."
+            }
+          ],
+          "D": [
+            {
+              "text": "Liver disease is not a criterion."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "DSM-5-TR, American Psychiatric Association 2022"
+          },
+          {
+            "source": "Harrison's 21e, Alcohol and Alcohol Use Disorders"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "alcohol",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-aud-dsm",
+        "b-aud-crit"
+      ]
+    },
+    {
+      "id": "q-aud-timeline",
+      "stem": [
+        {
+          "text": "A 44-year-old man admitted for a fractured wrist has a generalised seizure 20 hours after his last drink. He is now drowsy but orientated, tremulous and sweating, with a normal glucose and no focal signs. What is it most likely to be, and what prevents a recurrence?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Delirium tremens; start haloperidol"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A withdrawal seizure; give a benzodiazepine"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "New epilepsy; load phenytoin"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Wernicke encephalopathy; thiamine alone is enough"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Delirium tremens comes later, at 48 to 96 hours, with disorientation. Haloperidol alone lowers the seizure threshold and does not treat withdrawal."
+            }
+          ],
+          "C": [
+            {
+              "text": "A first seizure 6 to 48 hours after stopping heavy drinking is withdrawal until proved otherwise, and phenytoin does not prevent withdrawal seizures."
+            }
+          ],
+          "D": [
+            {
+              "text": "He needs thiamine, but thiamine does not stop a withdrawal seizure or the withdrawal driving it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A seizure "
+          },
+          {
+            "text": "12 to 48 hours after the last drink",
+            "bold": true
+          },
+          {
+            "text": " in a tremulous, sweaty patient is a "
+          },
+          {
+            "text": "withdrawal seizure",
+            "bold": true
+          },
+          {
+            "text": ". A "
+          },
+          {
+            "text": "benzodiazepine",
+            "bold": true
+          },
+          {
+            "text": " (for example lorazepam IV) prevents recurrence and treats the withdrawal. Phenytoin does not help. Give thiamine as well, and image the head if the seizure is focal, the first ever with a head injury, or the patient does not recover."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Seizure at 1 day, delirium at 3 days."
+            }
+          ],
+          [
+            {
+              "text": "GABA-A problem, GABA-A answer: benzodiazepine, not phenytoin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too early for delirium tremens; wrong drug."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Phenytoin fails in withdrawal seizures."
+            }
+          ],
+          "D": [
+            {
+              "text": "Thiamine is needed but does not stop seizures."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ASAM Alcohol Withdrawal Management Guideline 2020"
+          },
+          {
+            "source": "Harrison's 21e, Alcohol and Alcohol Use Disorders"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "alcohol",
+        "withdrawal"
+      ],
+      "teaches": [
+        "b-aud-clock",
+        "b-aud-benzo"
+      ]
+    },
+    {
+      "id": "q-aud-liver",
+      "stem": [
+        {
+          "text": "A 52-year-old man with ascites, bilirubin 6 mg/dL and INR 2.0 is in moderate alcohol withdrawal (CIWA-Ar 14). Which benzodiazepine fits best?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Chlordiazepoxide by a fixed high-dose schedule"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Diazepam 20 mg hourly until asleep"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Lorazepam, symptom-triggered"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No benzodiazepine; it will precipitate encephalopathy"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Chlordiazepoxide is the usual choice, but its active metabolites accumulate when the liver fails, and a fixed schedule ignores how he actually is."
+            }
+          ],
+          "B": [
+            {
+              "text": "Diazepam is also long-acting with active metabolites, and sedating to sleep is the wrong end-point."
+            }
+          ],
+          "D": [
+            {
+              "text": "Untreated withdrawal can progress to seizures and delirium; the answer is a safer benzodiazepine, not none."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In advanced liver disease choose "
+          },
+          {
+            "text": "lorazepam (or oxazepam)",
+            "bold": true
+          },
+          {
+            "text": ": glucuronidation is preserved and there are no active metabolites. Give it "
+          },
+          {
+            "text": "symptom-triggered",
+            "bold": true
+          },
+          {
+            "text": ", aiming for calm but rousable, so you can still recognise hepatic encephalopathy."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Liver failing? L-O-T: lorazepam, oxazepam, temazepam."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Accumulates in liver failure."
+            }
+          ],
+          "B": [
+            {
+              "text": "Accumulates, and wrong goal."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Withdrawal still needs treatment."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ASAM Alcohol Withdrawal Management Guideline 2020"
+          },
+          {
+            "source": "Indian Psychiatric Society AUD guidelines 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "alcohol",
+        "withdrawal",
+        "liver"
+      ],
+      "teaches": [
+        "b-aud-benzo",
+        "b-aud-trap-cirr"
+      ]
+    },
+    {
+      "id": "q-aud-caine",
+      "stem": [
+        {
+          "text": "A 40-year-old woman who drinks heavily is admitted with vomiting for a week. She is muddled and cannot walk heel to toe, but her eye movements are full. Glucose is 64 mg/dL. What should happen?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Wernicke excluded because there is no ophthalmoplegia"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Dextrose now; thiamine once the MRI confirms Wernicke"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "High-dose IV thiamine now, then dextrose, treating as Wernicke encephalopathy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Oral thiamine 100 mg daily on discharge"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The full triad is the exception. Confusion plus ataxia plus poor diet already meets the Caine criteria."
+            }
+          ],
+          "B": [
+            {
+              "text": "MRI can be normal in Wernicke encephalopathy, and glucose without thiamine can make it worse."
+            }
+          ],
+          "D": [
+            {
+              "text": "Oral absorption is poor and the dose is a maintenance dose, not treatment."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "She meets "
+          },
+          {
+            "text": "three of four Caine criteria",
+            "bold": true
+          },
+          {
+            "text": " (dietary deficiency, cerebellar signs, altered mental state). Treat as "
+          },
+          {
+            "text": "Wernicke encephalopathy now with high-dose IV thiamine",
+            "bold": true
+          },
+          {
+            "text": ", and give dextrose straight after: thiamine first, but never let a low glucose wait."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Two of four Caine criteria: treat."
+            }
+          ],
+          [
+            {
+              "text": "No eye signs does not mean no Wernicke."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Triad is incomplete in most."
+            }
+          ],
+          "B": [
+            {
+              "text": "Do not wait for the scan; thiamine first."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too little, too late, wrong route."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "EFNS Wernicke encephalopathy guideline 2010"
+          },
+          {
+            "source": "NICE CG100"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "alcohol",
+        "wernicke"
+      ],
+      "teaches": [
+        "b-aud-we",
+        "b-aud-caine"
+      ]
+    },
+    {
+      "id": "q-aud-thiamine",
+      "stem": [
+        {
+          "text": "Which thiamine plan fits a heavy drinker with suspected Wernicke encephalopathy?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "100 mg oral once daily"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "100 mg IV once, then stop"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "500 mg IV three times a day for 2 to 3 days, then 250 mg daily"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No thiamine until the red cell transketolase result returns"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That is a long-term maintenance dose; oral absorption is poor in heavy drinkers."
+            }
+          ],
+          "B": [
+            {
+              "text": "One 100 mg dose is far below what is needed to treat established deficiency."
+            }
+          ],
+          "D": [
+            {
+              "text": "Treatment is given on clinical suspicion; waiting for a test risks permanent memory loss."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Suspected Wernicke encephalopathy needs "
+          },
+          {
+            "text": "high-dose parenteral thiamine",
+            "bold": true
+          },
+          {
+            "text": ": a common regimen is "
+          },
+          {
+            "text": "500 mg IV three times a day for 2 to 3 days, then 250 mg daily",
+            "bold": true
+          },
+          {
+            "text": " for several more days, with magnesium corrected. Then oral thiamine long term."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Treat Wernicke big, IV and early: 500 three times."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Maintenance, not treatment."
+            }
+          ],
+          "B": [
+            {
+              "text": "Too little."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Never wait for a test."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NICE CG100"
+          },
+          {
+            "source": "EFNS Wernicke encephalopathy guideline 2010"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "alcohol",
+        "wernicke",
+        "thiamine"
+      ],
+      "teaches": [
+        "b-aud-thia"
+      ]
+    },
+    {
+      "id": "q-aud-relapse",
+      "stem": [
+        {
+          "text": "A 48-year-old man with alcohol-related cirrhosis and ascites has completed withdrawal and wants help to stay abstinent. Creatinine is normal. Which medicine fits best?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Disulfiram 250 mg daily"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Naltrexone 50 mg daily"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Acamprosate 666 mg three times a day"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Chlordiazepoxide continued for 3 months"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Disulfiram is hepatotoxic and the reaction can be dangerous; it is avoided in cirrhosis."
+            }
+          ],
+          "B": [
+            {
+              "text": "Naltrexone is a first-line drug in people with healthy livers, but it is avoided in decompensated cirrhosis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Benzodiazepines are for the withdrawal week; long-term use adds dependence and, in cirrhosis, encephalopathy."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With ascites but normal kidneys and short of Child-Pugh C failure, "
+          },
+          {
+            "text": "acamprosate",
+            "bold": true
+          },
+          {
+            "text": " is a sound choice: it is "
+          },
+          {
+            "text": "cleared by the kidney, not the liver",
+            "bold": true
+          },
+          {
+            "text": ". Baclofen is the other option. Pair the medicine with psychosocial support."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Acamprosate: kidney drug, liver-safe."
+            }
+          ],
+          [
+            {
+              "text": "Naltrexone: no opioids, no failing liver."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Avoided in cirrhosis."
+            }
+          ],
+          "B": [
+            {
+              "text": "Avoided in decompensated cirrhosis."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Benzodiazepines are not relapse prevention."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "APA Practice Guideline for the Pharmacological Treatment of AUD 2018"
+          },
+          {
+            "source": "ACG Clinical Guideline: Alcohol-associated liver disease 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "alcohol",
+        "relapse prevention",
+        "liver"
+      ],
+      "teaches": [
+        "b-aud-meds",
+        "b-aud-liver-choice"
+      ]
+    },
+    {
+      "id": "q-aud-disulf",
+      "stem": [
+        {
+          "text": "A patient on disulfiram drinks at a wedding and develops flushing, throbbing headache, vomiting and a blood pressure of 84/50 mmHg. What causes it?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Accumulation of acetaldehyde from blocked aldehyde dehydrogenase"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Opioid receptor blockade"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Serotonin syndrome"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Methanol in the drink"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "That is naltrexone's action; it causes no reaction with alcohol."
+            }
+          ],
+          "C": [
+            {
+              "text": "Disulfiram is not serotonergic; serotonin syndrome brings clonus and hyperthermia."
+            }
+          ],
+          "D": [
+            {
+              "text": "Methanol causes visual loss and acidosis hours later, not an immediate flush."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Disulfiram blocks aldehyde dehydrogenase",
+            "bold": true
+          },
+          {
+            "text": ", so acetaldehyde accumulates: flushing, headache, nausea, palpitations and "
+          },
+          {
+            "text": "hypotension",
+            "bold": true
+          },
+          {
+            "text": ", which can be severe. Treatment is supportive with fluids. It is the same flush that people with the ALDH2 variant get naturally."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Disulfiram: acetaldehyde builds up, the face goes red, the pressure goes down."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Naltrexone, not disulfiram."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong mechanism."
+            }
+          ],
+          "D": [
+            {
+              "text": "Different poisoning and timing."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Alcohol and Alcohol Use Disorders"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "alcohol",
+        "pharmacology"
+      ],
+      "teaches": [
+        "b-aud-meds"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-aud-clock",
+      "front": [
+        {
+          "text": "When do withdrawal seizures and delirium tremens occur?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Seizures 12 to 48 hours after the last drink; delirium tremens 48 to 96 hours."
+        }
+      ],
+      "sourceBlockId": "b-aud-clock",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-ciwa",
+      "front": [
+        {
+          "text": "What does a CIWA-Ar above 15 mean?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Severe withdrawal, high risk of seizures and delirium. It has 10 items, maximum 67; not valid once delirious."
+        }
+      ],
+      "sourceBlockId": "b-aud-ciwa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-lzp",
+      "front": [
+        {
+          "text": "Which benzodiazepine for withdrawal in liver failure or old age?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Lorazepam or oxazepam: glucuronidated, no active metabolites."
+        }
+      ],
+      "sourceBlockId": "b-aud-benzo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-phenytoin",
+      "front": [
+        {
+          "text": "Does phenytoin prevent alcohol withdrawal seizures?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. A benzodiazepine does."
+        }
+      ],
+      "sourceBlockId": "b-aud-clock",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-caine",
+      "front": [
+        {
+          "text": "What are the Caine criteria for Wernicke encephalopathy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Two of four: dietary deficiency, eye signs, cerebellar dysfunction, altered mental state or memory impairment."
+        }
+      ],
+      "sourceBlockId": "b-aud-caine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-thia-dose",
+      "front": [
+        {
+          "text": "Thiamine dose for suspected Wernicke encephalopathy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "High-dose IV, for example 500 mg three times a day for 2 to 3 days, then 250 mg daily; before or with glucose; correct magnesium."
+        }
+      ],
+      "sourceBlockId": "b-aud-thia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-korsakoff",
+      "front": [
+        {
+          "text": "What defines Korsakoff syndrome?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Anterograde amnesia with confabulation and preserved alertness, after thiamine deficiency damages mammillary bodies and medial thalamus."
+        }
+      ],
+      "sourceBlockId": "b-aud-korsakoff",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-triad",
+      "front": [
+        {
+          "text": "How often is the full Wernicke triad seen?"
+        }
+      ],
+      "back": [
+        {
+          "text": "In a minority. Most cases lack one of confusion, eye signs and ataxia; treat on suspicion."
+        }
+      ],
+      "sourceBlockId": "b-aud-we",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-drink",
+      "front": [
+        {
+          "text": "How much ethanol is a standard drink in India and for WHO?"
+        }
+      ],
+      "back": [
+        {
+          "text": "10 g: about one 30 mL peg of 42.8% whisky."
+        }
+      ],
+      "sourceBlockId": "b-aud-drink",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-audit",
+      "front": [
+        {
+          "text": "AUDIT score thresholds?"
+        }
+      ],
+      "back": [
+        {
+          "text": "8 or more harmful; 8 to 15 advice, 16 to 19 brief counselling, 20 or more assess for dependence and refer."
+        }
+      ],
+      "sourceBlockId": "b-aud-audit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-dsm",
+      "front": [
+        {
+          "text": "DSM-5-TR AUD severity grading?"
+        }
+      ],
+      "back": [
+        {
+          "text": "2 to 3 criteria mild, 4 to 5 moderate, 6 or more severe (of 11, within 12 months)."
+        }
+      ],
+      "sourceBlockId": "b-aud-dsm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-gaba",
+      "front": [
+        {
+          "text": "Why do benzodiazepines treat alcohol withdrawal?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Chronic alcohol downregulates GABA-A and upregulates NMDA; benzodiazepines restore GABA-A inhibition."
+        }
+      ],
+      "sourceBlockId": "b-aud-brain",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-acam",
+      "front": [
+        {
+          "text": "Which relapse-prevention drug is safe in liver disease but needs kidney dosing?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Acamprosate, 666 mg three times a day; avoid below creatinine clearance 30 mL/min."
+        }
+      ],
+      "sourceBlockId": "b-aud-meds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-ntx",
+      "front": [
+        {
+          "text": "Main cautions with naltrexone in AUD?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Opioid use (precipitated withdrawal, blocked analgesia) and acute hepatitis or liver failure."
+        }
+      ],
+      "sourceBlockId": "b-aud-trap-ntx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-disulf",
+      "front": [
+        {
+          "text": "How does disulfiram work?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Blocks aldehyde dehydrogenase: acetaldehyde causes flushing, nausea and hypotension when the patient drinks."
+        }
+      ],
+      "sourceBlockId": "b-aud-meds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aud-cirr",
+      "front": [
+        {
+          "text": "Relapse-prevention options in alcohol-related cirrhosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Acamprosate or baclofen; avoid naltrexone in decompensated disease and disulfiram."
+        }
+      ],
+      "sourceBlockId": "b-aud-liver-choice",
+      "kind": "manual"
+    }
+  ]
+}

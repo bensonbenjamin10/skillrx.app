@@ -1,0 +1,1898 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ecg-reading-patterns",
+    "title": "The ECG: a reading routine, axis, hypertrophy and the patterns that matter",
+    "book": "harrisons-21e",
+    "chapter": 240,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "ECG",
+      "EKG",
+      "12-lead ECG",
+      "Cardiac axis",
+      "LVH voltage criteria",
+      "Bundle branch block",
+      "Hyperkalaemia ECG",
+      "QT prolongation",
+      "Digoxin toxicity ECG"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1824,
+      "to": 1831
+    },
+    "guidelines": [
+      "Fourth Universal Definition of Myocardial Infarction (2018)",
+      "2022 ESC Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death",
+      "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG (2009)",
+      "NTEP Guidelines for Programmatic Management of Drug-Resistant TB in India 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-ecg-axis",
+    "q-ecg-hyperk"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ecg-routine",
+      "level": 1,
+      "text": "How the ECG is built, and a routine for every tracing",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ecg-leads",
+      "content": [
+        {
+          "text": "The ECG records the heart's electrical activity from two planes. The "
+        },
+        {
+          "text": "six limb leads",
+          "bold": true
+        },
+        {
+          "text": " (I, II, III, aVR, aVL, aVF) look at the heart in the frontal plane; the "
+        },
+        {
+          "text": "six chest leads",
+          "bold": true
+        },
+        {
+          "text": " (V1 to V6) look at it in the horizontal plane, from the right ventricle (V1, V2) round to the lateral left ventricle (V5, V6). A wave moving "
+        },
+        {
+          "text": "towards",
+          "bold": true
+        },
+        {
+          "text": " a lead's positive pole writes an upward deflection; one moving away writes a downward one. P is atrial depolarisation, QRS is ventricular depolarisation, and the ST segment and T wave are ventricular repolarisation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ecg-paper",
+      "caption": "The paper and the normal numbers (standard speed 25 mm/s, 10 mm per mV)",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "Value",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "id": "r-small",
+          "cells": [
+            "One small square",
+            "0.04 s (40 ms), 0.1 mV",
+            "The unit for PR, QRS and QT"
+          ]
+        },
+        {
+          "id": "r-big",
+          "cells": [
+            "One large square",
+            "0.20 s (200 ms)",
+            "Rate = 300 divided by large squares between R waves"
+          ]
+        },
+        {
+          "id": "r-pr",
+          "cells": [
+            "PR interval",
+            "120 to 200 ms",
+            "Longer: first-degree AV block. Shorter: pre-excitation or a junctional rhythm"
+          ]
+        },
+        {
+          "id": "r-qrs",
+          "cells": [
+            "QRS duration",
+            "Under 120 ms (usually 100 ms or less)",
+            "120 ms or more: bundle branch block, ventricular rhythm, pre-excitation, hyperkalaemia or drugs"
+          ]
+        },
+        {
+          "id": "r-qtc",
+          "cells": [
+            "Corrected QT (QTc)",
+            "About 450 ms or less in men, 460 ms or less in women",
+            "Over 500 ms: high risk of torsades de pointes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ecg-rate-pearl",
+      "content": [
+        {
+          "text": "For a regular rhythm, "
+        },
+        {
+          "text": "rate = 300 divided by the number of large squares",
+          "bold": true
+        },
+        {
+          "text": " between two R waves (or 1500 divided by small squares). For an irregular rhythm, "
+        },
+        {
+          "text": "count the QRS complexes on a 10-second strip and multiply by 6",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ecg-routine-list",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-rate",
+          "text": [
+            {
+              "text": "Rate",
+              "bold": true
+            },
+            {
+              "text": ": under 60 is bradycardia, over 100 tachycardia."
+            }
+          ]
+        },
+        {
+          "id": "i-rhythm",
+          "text": [
+            {
+              "text": "Rhythm",
+              "bold": true
+            },
+            {
+              "text": ": is there a P wave before every QRS and a QRS after every P? Regular or irregular?"
+            }
+          ]
+        },
+        {
+          "id": "i-intervals",
+          "text": [
+            {
+              "text": "Intervals",
+              "bold": true
+            },
+            {
+              "text": ": PR, QRS width, QT corrected for rate."
+            }
+          ]
+        },
+        {
+          "id": "i-axis",
+          "text": [
+            {
+              "text": "Axis",
+              "bold": true
+            },
+            {
+              "text": ": from leads I and aVF (next section)."
+            }
+          ]
+        },
+        {
+          "id": "i-p",
+          "text": [
+            {
+              "text": "P waves and QRS shape",
+              "bold": true
+            },
+            {
+              "text": ": atrial enlargement, bundle branch block, hypertrophy, Q waves, voltage."
+            }
+          ]
+        },
+        {
+          "id": "i-st",
+          "text": [
+            {
+              "text": "ST segment and T waves",
+              "bold": true
+            },
+            {
+              "text": ": elevation, depression, inversion, peaking."
+            }
+          ]
+        },
+        {
+          "id": "i-compare",
+          "text": [
+            {
+              "text": "Compare",
+              "bold": true
+            },
+            {
+              "text": " with an old ECG, and read it against the patient in front of you."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ecg-machine-trap",
+      "title": "Where people go wrong: trusting the machine's report",
+      "content": [
+        {
+          "text": "The printed computer report is quick and often right on intervals, but it "
+        },
+        {
+          "text": "misses and over-calls rhythms and infarcts",
+          "bold": true
+        },
+        {
+          "text": ": it may label artefact as VT, miss a posterior MI, or call a paced rhythm normal. Read every tracing yourself with the routine, then look at the report. A second common slip is "
+        },
+        {
+          "text": "limb lead reversal",
+          "bold": true
+        },
+        {
+          "text": ": if P, QRS and T are all negative in lead I and upright in aVR, swap the arm leads and repeat before you diagnose dextrocardia."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ecg-qtc",
+      "content": [
+        {
+          "text": "The QT shortens as the heart rate rises, so it is corrected. "
+        },
+        {
+          "text": "Bazett's formula",
+          "bold": true
+        },
+        {
+          "text": " (QT divided by the square root of the RR interval in seconds) is the usual one but "
+        },
+        {
+          "text": "over-corrects at fast rates",
+          "bold": true
+        },
+        {
+          "text": " and under-corrects at slow ones; Fridericia (cube root) is steadier and is the one drug-safety programmes use. Measure QT in lead II or V5, from the start of the QRS to where the T wave's steepest down-slope meets the baseline, and leave out a separate U wave."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ecg-q-rate",
+      "questionId": "q-ecg-rate"
+    },
+    {
+      "type": "question",
+      "id": "b-ecg-q-machine",
+      "questionId": "q-ecg-machine"
+    },
+    {
+      "type": "heading",
+      "id": "h-ecg-axis",
+      "level": 1,
+      "text": "Axis, bundle branch blocks and hypertrophy",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ecg-axis",
+      "content": [
+        {
+          "text": "The mean QRS axis is the main direction of ventricular depolarisation in the frontal plane. The normal axis runs from about "
+        },
+        {
+          "text": "minus 30 to plus 90 degrees",
+          "bold": true
+        },
+        {
+          "text": ". The quick method uses two leads: "
+        },
+        {
+          "text": "QRS upright in I and in aVF: normal",
+          "bold": true
+        },
+        {
+          "text": ". Upright in I but down in aVF: look at lead II. If II is still upright, the axis is between 0 and minus 30, still normal; if II is negative, it is "
+        },
+        {
+          "text": "left axis deviation",
+          "bold": true
+        },
+        {
+          "text": " (beyond minus 30). Down in I and up in aVF: "
+        },
+        {
+          "text": "right axis deviation",
+          "bold": true
+        },
+        {
+          "text": " (beyond plus 90). Down in both: an extreme axis, which suggests a ventricular rhythm or lead error."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ecg-axis-causes",
+      "caption": "What moves the axis",
+      "rowHeaders": true,
+      "columns": [
+        "Axis",
+        "Common causes"
+      ],
+      "rows": [
+        {
+          "id": "r-lad",
+          "cells": [
+            "Left axis deviation (beyond minus 30)",
+            "Left anterior fascicular block (the commonest), inferior MI, LVH, pre-excitation with some pathways, paced right ventricle, ostium primum ASD"
+          ]
+        },
+        {
+          "id": "r-rad",
+          "cells": [
+            "Right axis deviation (beyond plus 90)",
+            "Right ventricular hypertrophy or strain (mitral stenosis, pulmonary hypertension, COPD, acute PE), left posterior fascicular block, lateral MI, dextrocardia, arm lead reversal; mild RAD can be normal in tall, thin young adults"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ecg-bbb",
+      "caption": "Bundle branch blocks and fascicular blocks",
+      "rowHeaders": true,
+      "columns": [
+        "Block",
+        "Key features"
+      ],
+      "rows": [
+        {
+          "id": "r-rbbb",
+          "cells": [
+            "Right bundle branch block",
+            "QRS 120 ms or more; **rsR' ('M') in V1**; wide, slurred S in I and V6; T waves opposite the terminal QRS in V1 to V3. Can be normal; new RBBB raises the thought of acute PE or anterior MI"
+          ]
+        },
+        {
+          "id": "r-lbbb",
+          "cells": [
+            "Left bundle branch block",
+            "QRS 120 ms or more; **broad, notched R in I, aVL, V5 and V6** with no septal q waves; deep QS or rS in V1; ST and T go opposite the QRS. Almost always means heart disease; hides ischaemia and hypertrophy (Sgarbossa in the STEMI note)"
+          ]
+        },
+        {
+          "id": "r-lafb",
+          "cells": [
+            "Left anterior fascicular block",
+            "Axis beyond minus 45, qR in aVL, rS in II, III and aVF; QRS not much widened"
+          ]
+        },
+        {
+          "id": "r-lpfb",
+          "cells": [
+            "Left posterior fascicular block",
+            "Right axis deviation with rS in I and qR in III, once RVH and lateral MI are excluded"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ecg-lvh",
+      "content": [
+        {
+          "text": "Left ventricular hypertrophy",
+          "bold": true
+        },
+        {
+          "text": " adds voltage and delays repolarisation. Voltage criteria are specific but "
+        },
+        {
+          "text": "insensitive",
+          "bold": true
+        },
+        {
+          "text": ": an ECG misses many hearts that echocardiography calls thick, and in a thin young adult tall chest-lead voltage can be normal. The two to know are "
+        },
+        {
+          "text": "Sokolow-Lyon",
+          "bold": true
+        },
+        {
+          "text": ": S in V1 plus R in V5 or V6 "
+        },
+        {
+          "text": "over 35 mm",
+          "bold": true
+        },
+        {
+          "text": "; and "
+        },
+        {
+          "text": "Cornell",
+          "bold": true
+        },
+        {
+          "text": ": R in aVL plus S in V3 "
+        },
+        {
+          "text": "over 28 mm in men, over 20 mm in women",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "strain pattern",
+          "bold": true
+        },
+        {
+          "text": ", downsloping ST depression with asymmetric T inversion in I, aVL, V5 and V6, marks a thicker, more scarred ventricle and a worse outlook. Left atrial enlargement often comes with it: a broad, notched P in II (120 ms or more) and a deep negative terminal P in V1."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ecg-q-axis",
+      "questionId": "q-ecg-axis"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ecg-lowvolt-pearl",
+      "content": [
+        {
+          "text": "Low voltage",
+          "bold": true
+        },
+        {
+          "text": " (QRS under 5 mm in every limb lead, or under 10 mm in every chest lead) means something is between the heart and the electrode or replacing muscle: "
+        },
+        {
+          "text": "pericardial effusion",
+          "bold": true
+        },
+        {
+          "text": ", obesity, COPD, hypothyroidism, or an infiltrated heart. Low voltage with a thick wall on echo is the classic clue to "
+        },
+        {
+          "text": "cardiac amyloidosis",
+          "bold": true
+        },
+        {
+          "text": "; true LVH would have high voltage."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ecg-rvh",
+      "content": [
+        {
+          "text": "Right ventricular hypertrophy",
+          "bold": true
+        },
+        {
+          "text": " shows as right axis deviation, a "
+        },
+        {
+          "text": "dominant R in V1",
+          "bold": true
+        },
+        {
+          "text": " (R taller than S), and right atrial enlargement: a "
+        },
+        {
+          "text": "tall, peaked P over 2.5 mm in II",
+          "bold": true
+        },
+        {
+          "text": " (P pulmonale). A tall R in V1 has a short differential: RVH, posterior MI, RBBB, pre-excitation with a left-sided pathway, dextrocardia and some young normals. In India the usual stories behind RVH are "
+        },
+        {
+          "text": "rheumatic mitral stenosis",
+          "bold": true
+        },
+        {
+          "text": ", COPD and pulmonary hypertension."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ecg-q-lvh",
+      "questionId": "q-ecg-lvh"
+    },
+    {
+      "type": "heading",
+      "id": "h-ecg-ischaemia",
+      "level": 1,
+      "text": "Ischaemia, infarction and the patterns that mimic it",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ecg-evolution",
+      "content": [
+        {
+          "text": "Acute transmural ischaemia moves the ST segment "
+        },
+        {
+          "text": "towards",
+          "bold": true
+        },
+        {
+          "text": " the injured wall. The usual evolution of an occluded artery: "
+        },
+        {
+          "text": "hyperacute T waves",
+          "bold": true
+        },
+        {
+          "text": " (minutes), then "
+        },
+        {
+          "text": "ST elevation",
+          "bold": true
+        },
+        {
+          "text": " in the leads over the territory with reciprocal depression opposite, then "
+        },
+        {
+          "text": "Q waves",
+          "bold": true
+        },
+        {
+          "text": " over hours to a day, then "
+        },
+        {
+          "text": "T inversion",
+          "bold": true
+        },
+        {
+          "text": " as the ST settles. Subendocardial ischaemia, as in NSTE-ACS or demand ischaemia, gives "
+        },
+        {
+          "text": "ST depression",
+          "bold": true
+        },
+        {
+          "text": " that does not localise the artery. The STEMI thresholds, the territories and the STEMI equivalents are taught in the note on STEMI; this section is about reading the shapes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ecg-qwave",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "pathological Q wave",
+          "bold": true
+        },
+        {
+          "text": " marks a wall that no longer conducts, usually old infarction. The Fourth Universal Definition counts a Q wave of "
+        },
+        {
+          "text": "30 ms or more and 1 mm deep",
+          "bold": true
+        },
+        {
+          "text": ", or a QS complex, in two contiguous leads of one group (I and aVL, the inferior leads, or V4 to V6), or any Q wave over 20 ms or a QS complex in V2 and V3, as evidence of prior MI. Small, narrow q waves in I, aVL, V5 and V6 are "
+        },
+        {
+          "text": "normal septal q waves",
+          "bold": true
+        },
+        {
+          "text": ". Q waves without infarction occur in hypertrophic cardiomyopathy, LBBB, pre-excitation and infiltration (amyloid)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ecg-mimics",
+      "caption": "ST elevation that is not an occluded artery",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "How to tell it apart"
+      ],
+      "rows": [
+        {
+          "id": "r-peri",
+          "cells": [
+            "Acute pericarditis",
+            "**Diffuse concave** ST elevation across many territories, **PR depression**, ST depression only in aVR and V1, no Q waves"
+          ]
+        },
+        {
+          "id": "r-er",
+          "cells": [
+            "Early repolarisation",
+            "Young, often male, athletic; J-point notch or slur, concave ST in V2 to V5; unchanged on serial ECGs"
+          ]
+        },
+        {
+          "id": "r-brugada",
+          "cells": [
+            "Brugada pattern (type 1)",
+            "**Coved** ST elevation of 2 mm or more in V1 or V2 ending in a negative T; risk of VF, worse with fever"
+          ]
+        },
+        {
+          "id": "r-lvh-st",
+          "cells": [
+            "LVH and LBBB",
+            "Discordant ST elevation in V1 to V3 opposite deep S waves; expected, not new"
+          ]
+        },
+        {
+          "id": "r-aneurysm",
+          "cells": [
+            "Old LV aneurysm",
+            "Persistent ST elevation with deep Q waves weeks after an anterior MI"
+          ]
+        },
+        {
+          "id": "r-hyperk",
+          "cells": [
+            "Hyperkalaemia",
+            "Can raise ST in V1 and V2 with peaked T and wide QRS; settles with treatment"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ecg-peri-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "c3ad54d64ef6ecafdb04ece67aa8469bbc9799cf45a3e50e740e9f987696e6d8",
+        "width": 750,
+        "height": 368
+      },
+      "alt": "12-lead ECG in sinus rhythm with small QRS complexes. Black arrows mark mild ST elevation in II, III, aVF and V3 to V6.",
+      "caption": "Acute pericarditis with an effusion: mild ST elevation across inferior and lateral leads at once (arrows), more than one coronary territory, with small QRS voltages in the chest leads. Compare with the single territory and reciprocal change of a STEMI.",
+      "source": {
+        "origin": "open-licence",
+        "title": "ECG of acute pericarditis: diffuse ST elevation with low precordial voltage (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13090043/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2026;18(3):e105459, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-ecg-pe",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "acute pulmonary embolism",
+          "bold": true
+        },
+        {
+          "text": " the commonest ECG is only "
+        },
+        {
+          "text": "sinus tachycardia",
+          "bold": true
+        },
+        {
+          "text": ". Signs of right ventricular strain may join it: new RBBB, right axis shift, T inversion in V1 to V4 and in III, and the "
+        },
+        {
+          "text": "S1 Q3 T3",
+          "bold": true
+        },
+        {
+          "text": " pattern (S in I, Q and inverted T in III). These are specific but uncommon, so a normal ECG never excludes PE."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ecg-q-peri",
+      "questionId": "q-ecg-peri"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ecg-serial-pearl",
+      "content": [
+        {
+          "text": "One ECG is a snapshot.",
+          "bold": true
+        },
+        {
+          "text": " If the story is ischaemic and the first tracing is normal or equivocal, repeat it every 15 to 30 minutes while pain goes on and compare with any old tracing. A change between two ECGs carries more weight than any single finding."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ecg-metabolic",
+      "level": 1,
+      "text": "Electrolytes, drugs and the QT",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-ecg-lytes",
+      "caption": "Electrolytes and temperature on the ECG",
+      "rowHeaders": true,
+      "columns": [
+        "Disturbance",
+        "ECG changes, roughly in order of severity"
+      ],
+      "rows": [
+        {
+          "id": "r-hyperk",
+          "cells": [
+            "Hyperkalaemia",
+            "**Tall, peaked, narrow-based T waves**; then PR lengthens and P flattens or vanishes; then the QRS widens; then a **sine wave**, VF or asystole. Bradycardia and AV block are common"
+          ]
+        },
+        {
+          "id": "r-hypok",
+          "cells": [
+            "Hypokalaemia",
+            "ST depression, **flat T waves, prominent U waves**, an apparently long QT (really QU); ectopy and torsades"
+          ]
+        },
+        {
+          "id": "r-hyperca",
+          "cells": [
+            "Hypercalcaemia",
+            "**Short QT** from a short ST segment; very high levels can give Osborn-like J waves and AV block"
+          ]
+        },
+        {
+          "id": "r-hypoca",
+          "cells": [
+            "Hypocalcaemia",
+            "**Long QT** from a **long, flat ST segment** with a normal T wave"
+          ]
+        },
+        {
+          "id": "r-hypomg",
+          "cells": [
+            "Hypomagnesaemia",
+            "Long QT and torsades; often travels with low potassium"
+          ]
+        },
+        {
+          "id": "r-cold",
+          "cells": [
+            "Hypothermia",
+            "Sinus bradycardia, **Osborn (J) waves** at the end of the QRS, long intervals, shivering artefact, then AF and VF"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ecg-k-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "172f065e0cda93a925462eafbc70645e1bf6ba1ef166e9b500be4648bad92172",
+        "width": 1600,
+        "height": 898
+      },
+      "alt": "A 12-lead ECG with a slow rhythm. Tall, narrow, pointed T waves in V3 and V4 are circled in red.",
+      "caption": "Hyperkalaemia on the ECG: tall, narrow-based, peaked T waves (circled in V3 and V4) with a slow rate, in a patient with kidney injury on digoxin. The T waves are tent-shaped, not just large.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Hyperkalaemia ECG with bradycardia and peaked T waves (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13708270/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2026;18(9):e116978, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-ecg-k-pearl",
+      "content": [
+        {
+          "text": "The ECG and the serum potassium "
+        },
+        {
+          "text": "correlate poorly",
+          "bold": true
+        },
+        {
+          "text": ". A normal ECG does not make a potassium of 7 mmol/L safe, and "
+        },
+        {
+          "text": "any",
+          "bold": true
+        },
+        {
+          "text": " hyperkalaemic ECG change is an emergency for "
+        },
+        {
+          "text": "IV calcium",
+          "bold": true
+        },
+        {
+          "text": " to protect the membrane, before insulin with glucose lowers the level (the note on potassium covers the treatment)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ecg-digoxin",
+      "content": [
+        {
+          "text": "Digoxin effect",
+          "bold": true
+        },
+        {
+          "text": " is not toxicity: a "
+        },
+        {
+          "text": "sagging, scooped ST depression",
+          "bold": true
+        },
+        {
+          "text": " ('reverse tick') in the lateral leads, a short QT and a flattened T, all at therapeutic levels. "
+        },
+        {
+          "text": "Digoxin toxicity",
+          "bold": true
+        },
+        {
+          "text": " is suggested by new rhythms that combine increased automaticity with block: frequent ventricular ectopics and bigeminy, "
+        },
+        {
+          "text": "atrial tachycardia with AV block",
+          "bold": true
+        },
+        {
+          "text": ", a regular junctional rhythm in a patient with AF ('regularised AF'), and "
+        },
+        {
+          "text": "bidirectional VT",
+          "bold": true
+        },
+        {
+          "text": ". Low potassium, renal failure and amiodarone or verapamil make it more likely."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ecg-q-hyperk",
+      "questionId": "q-ecg-hyperk"
+    },
+    {
+      "type": "table",
+      "id": "b-ecg-qt-drugs",
+      "caption": "Common drugs that prolong the QT",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-aa",
+          "cells": [
+            "Antiarrhythmics",
+            "Class IA (quinidine, procainamide, disopyramide) and class III (sotalol, dofetilide, amiodarone, though amiodarone rarely causes torsades)"
+          ]
+        },
+        {
+          "id": "r-anti",
+          "cells": [
+            "Anti-infectives",
+            "Macrolides (azithromycin, clarithromycin), fluoroquinolones (levofloxacin, moxifloxacin), **bedaquiline**, delamanid, chloroquine and hydroxychloroquine, pentamidine"
+          ]
+        },
+        {
+          "id": "r-psych",
+          "cells": [
+            "Psychiatric drugs",
+            "Haloperidol, other antipsychotics, citalopram and escitalopram, tricyclics"
+          ]
+        },
+        {
+          "id": "r-gi",
+          "cells": [
+            "Antiemetics and others",
+            "**Ondansetron**, domperidone, methadone"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ecg-tdp",
+      "content": [
+        {
+          "text": "The danger of a long QT is "
+        },
+        {
+          "text": "torsades de pointes",
+          "bold": true
+        },
+        {
+          "text": ", a polymorphic VT whose QRS axis twists around the baseline. Risk climbs with a "
+        },
+        {
+          "text": "QTc over 500 ms",
+          "bold": true
+        },
+        {
+          "text": " or a rise of more than 60 ms on a drug, and with the add-ons: "
+        },
+        {
+          "text": "low potassium or magnesium, bradycardia, female sex, structural heart disease, and two QT drugs together",
+          "bold": true
+        },
+        {
+          "text": ". Before starting a QT-prolonging drug in someone at risk, take a baseline ECG and correct potassium and magnesium; stop or switch the drug if the QTc crosses 500 ms."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ecg-q-digoxin",
+      "questionId": "q-ecg-digoxin"
+    },
+    {
+      "type": "india",
+      "id": "b-ecg-india",
+      "content": [
+        {
+          "text": "India's commonest QT problem is a "
+        },
+        {
+          "text": "combination",
+          "bold": true
+        },
+        {
+          "text": ", not a single drug. A patient on "
+        },
+        {
+          "text": "bedaquiline and delamanid for drug-resistant TB",
+          "bold": true
+        },
+        {
+          "text": " (often with a fluoroquinolone and clofazimine, which also lengthen the QT) needs a baseline ECG and repeat ECGs during treatment under the NTEP drug-resistant TB guidelines, with the QT drugs held if the "
+        },
+        {
+          "text": "QTcF passes 500 ms",
+          "bold": true
+        },
+        {
+          "text": " and electrolytes corrected. In general wards the everyday stack is "
+        },
+        {
+          "text": "ondansetron or domperidone with azithromycin or levofloxacin",
+          "bold": true
+        },
+        {
+          "text": ", often in an elderly patient with diarrhoea and low potassium. ECG machines are now in most primary health centres, so the routine above is a skill for every doctor, not only for cardiologists."
+        }
+      ],
+      "sources": [
+        "NTEP Guidelines for Programmatic Management of Drug-Resistant TB in India 2021",
+        "WHO consolidated guidelines on tuberculosis, Module 4: treatment (2022)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ecg-q-qt",
+      "questionId": "q-ecg-qt"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ecg-lesson",
+      "title": "Reading one ECG in a man on dialysis",
+      "minutes": 6,
+      "reason": "Reading an ECG is a routine done in order, and the hyperkalaemic ECG rewards doing every step: rate, rhythm, intervals, axis, shape. Making each call in turn teaches the routine better than a list.",
+      "intro": "Walk one tracing through the routine, then decide what it means for the patient.",
+      "case": [
+        {
+          "text": "A 58-year-old man on haemodialysis "
+        },
+        {
+          "text": "missed two sessions",
+          "bold": true
+        },
+        {
+          "text": ". He feels weak. His ECG is in front of you; the potassium is not back yet."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "order",
+          "id": "st-routine",
+          "prompt": "Put the routine in order before you look closely.",
+          "hint": "Start with the numbers any rhythm strip gives you.",
+          "why": [
+            {
+              "text": "Rate and rhythm first, then the intervals, then the axis, then the shapes of P, QRS, ST and T. Doing it in order stops the eye jumping to the most striking wave and missing the rest."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-rate",
+              "text": "Rate"
+            },
+            {
+              "id": "o-rhythm",
+              "text": "Rhythm and the P-QRS relationship"
+            },
+            {
+              "id": "o-int",
+              "text": "PR, QRS and QT intervals"
+            },
+            {
+              "id": "o-axis",
+              "text": "Axis"
+            },
+            {
+              "id": "o-shape",
+              "text": "P, QRS, ST and T shapes"
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-rate",
+          "prompt": "The rhythm is regular with 6 large squares between R waves. What is the rate?",
+          "hint": "300 divided by the large squares.",
+          "why": [
+            {
+              "text": "300 divided by 6 is "
+            },
+            {
+              "text": "50 per minute",
+              "bold": true
+            },
+            {
+              "text": ": a bradycardia, which hyperkalaemia often causes."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-50",
+              "text": "50 per minute",
+              "right": true
+            },
+            {
+              "id": "op-60",
+              "text": "60 per minute",
+              "why": "That would be 5 large squares."
+            },
+            {
+              "id": "op-36",
+              "text": "36 per minute",
+              "why": "That would need about 8 large squares between R waves; 300 divided by 6 is 50."
+            },
+            {
+              "id": "op-75",
+              "text": "75 per minute",
+              "why": "That would be 4 large squares."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-findings",
+          "prompt": "Sort what you see: in keeping with hyperkalaemia, or not?",
+          "hint": "Think of the order: T, then P and PR, then QRS.",
+          "why": [
+            {
+              "text": "Peaked T waves, a long PR with flat P waves and a widening QRS are the hyperkalaemic sequence. Prominent U waves and a long, flat ST segment point the other way: low potassium and low calcium."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-k",
+              "label": "Fits a high potassium"
+            },
+            {
+              "id": "bin-not",
+              "label": "Does not fit"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-t",
+              "text": "Tall, narrow, peaked T waves in V2 to V4",
+              "bin": "bin-k",
+              "why": "The first and commonest change."
+            },
+            {
+              "id": "it-pr",
+              "text": "PR 240 ms with small, flat P waves",
+              "bin": "bin-k",
+              "why": "Atrial conduction slows as potassium rises."
+            },
+            {
+              "id": "it-qrs",
+              "text": "QRS 140 ms",
+              "bin": "bin-k",
+              "why": "A widening QRS is a late and dangerous sign."
+            },
+            {
+              "id": "it-u",
+              "text": "Prominent U waves",
+              "bin": "bin-not",
+              "why": "U waves belong to hypokalaemia."
+            },
+            {
+              "id": "it-st",
+              "text": "A long, flat ST segment with a normal T",
+              "bin": "bin-not",
+              "why": "That is hypocalcaemia's long QT."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What do you give first, before the potassium result returns?",
+          "hint": "Protect the heart before you lower the number.",
+          "why": [
+            {
+              "text": "IV calcium",
+              "bold": true
+            },
+            {
+              "text": " (calcium gluconate 10%, 30 mL, or calcium chloride 10%, 10 mL) stabilises the membrane within minutes. Insulin with glucose and salbutamol then shift potassium into cells, and dialysis removes it."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ca",
+              "text": "IV calcium gluconate, with ECG monitoring",
+              "right": true
+            },
+            {
+              "id": "op-atropine",
+              "text": "Atropine for the bradycardia",
+              "why": "The slow rate is from the potassium; atropine does not treat the cause and rarely helps."
+            },
+            {
+              "id": "op-wait",
+              "text": "Wait for the serum potassium",
+              "why": "A hyperkalaemic ECG is itself the emergency; the number can follow."
+            },
+            {
+              "id": "op-resin",
+              "text": "An oral potassium binder",
+              "why": "Binders act over hours; they are not the first move with a wide QRS."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-after",
+          "prompt": "After calcium and insulin with glucose, the QRS narrows. What next?",
+          "adds": "Potassium returns at 7.4 mmol/L.",
+          "why": [
+            {
+              "text": "Calcium and shifting drugs buy time; they do not remove potassium."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Urgent haemodialysis",
+              "bold": true
+            },
+            {
+              "text": " to remove the potassium, with repeat ECGs and potassium checks, because the shift wears off in 4 to 6 hours."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Read every ECG in order: rate, rhythm, intervals, axis, shapes. In a dialysis patient who missed sessions, a slow rate with peaked T waves, a long PR with flat P waves and a widening QRS mean hyperkalaemia. Give IV calcium first to stabilise the membrane, then insulin with glucose to shift potassium into cells, then dialysis to remove it. Prominent U waves would point instead to a low potassium, and a long flat ST segment to a low calcium."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ecg-summary",
+      "points": [
+        {
+          "id": "p-paper",
+          "text": [
+            {
+              "text": "Small square 40 ms, large square 200 ms; rate = 300 / large squares, or QRS count in 10 s x 6."
+            }
+          ]
+        },
+        {
+          "id": "p-normal",
+          "text": [
+            {
+              "text": "PR 120 to 200 ms; QRS under 120 ms; QTc up to about 450 ms (men) or 460 ms (women); over 500 ms is dangerous."
+            }
+          ]
+        },
+        {
+          "id": "p-axis",
+          "text": [
+            {
+              "text": "Axis: I and aVF both up is normal; I up and aVF down, check II. Commonest LAD cause: left anterior fascicular block."
+            }
+          ]
+        },
+        {
+          "id": "p-bbb",
+          "text": [
+            {
+              "text": "RBBB: rsR' in V1. LBBB: broad notched R in V6, no septal q, ST opposite the QRS."
+            }
+          ]
+        },
+        {
+          "id": "p-lvh",
+          "text": [
+            {
+              "text": "LVH: Sokolow-Lyon SV1 + RV5/6 over 35 mm; Cornell RaVL + SV3 over 28 mm (men), 20 mm (women). Strain worsens the outlook."
+            }
+          ]
+        },
+        {
+          "id": "p-mimic",
+          "text": [
+            {
+              "text": "Pericarditis: diffuse concave ST elevation with PR depression. Brugada: coved ST in V1 to V2."
+            }
+          ]
+        },
+        {
+          "id": "p-lytes",
+          "text": [
+            {
+              "text": "High K: peaked T, long PR, wide QRS, sine wave. Low K: U waves. Low Ca: long ST. High Ca: short QT. Cold: Osborn waves."
+            }
+          ]
+        },
+        {
+          "id": "p-qt",
+          "text": [
+            {
+              "text": "Torsades risk: QTc over 500 ms, low K or Mg, bradycardia, two QT drugs together."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ecg-rate",
+      "stem": "An ECG recorded at 25 mm/s shows an irregularly irregular rhythm with no P waves. There are 14 QRS complexes in the 10-second rhythm strip. What is the ventricular rate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 84 per minute"
+        },
+        {
+          "key": "B",
+          "text": "About 140 per minute"
+        },
+        {
+          "key": "C",
+          "text": "About 70 per minute"
+        },
+        {
+          "key": "D",
+          "text": "It cannot be estimated without a regular RR interval"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Multiplying by 10 feels natural, but it treats the strip as 6 seconds long. A 10-second strip is one-sixth of a minute, so multiply by 6.",
+          "C": "Halving the count is the method for a 5-second strip, not a 10-second one.",
+          "D": "The large-square method needs a regular rhythm, but counting complexes over a fixed time works for any rhythm."
+        },
+        "whyRight": "A standard 12-lead ECG prints a **10-second** rhythm strip. For an irregular rhythm, count the QRS complexes on it and **multiply by 6**: 14 x 6 = 84 per minute.",
+        "memoryCues": [
+          "Irregular rhythm: count in 10 seconds, times 6.",
+          "Regular rhythm: 300 divided by large squares."
+        ],
+        "allOptions": {
+          "A": "Correct: 14 x 6.",
+          "B": "Wrong multiplier.",
+          "C": "Treats the strip as 5 seconds.",
+          "D": "Counting works for any rhythm."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Electrocardiography"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ecg",
+        "rate"
+      ],
+      "teaches": [
+        "b-ecg-rate-pearl"
+      ]
+    },
+    {
+      "id": "q-ecg-axis",
+      "stem": "A 62-year-old man's ECG shows a QRS that is upright in lead I, negative in aVF and negative in lead II, with a QRS of 100 ms and qR in aVL. What is the most likely finding?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left anterior fascicular block"
+        },
+        {
+          "key": "B",
+          "text": "Right axis deviation from left posterior fascicular block"
+        },
+        {
+          "key": "C",
+          "text": "A normal axis"
+        },
+        {
+          "key": "D",
+          "text": "Left bundle branch block"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A negative aVF tempts 'right', but right axis needs a negative lead I. Here lead I is upright: the axis swings left, not right.",
+          "C": "With I up and aVF down, a positive lead II would keep the axis normal (0 to minus 30). Lead II is negative, so the axis is beyond minus 30.",
+          "D": "LBBB can come with left axis deviation, but it needs a QRS of 120 ms or more; this QRS is 100 ms."
+        },
+        "whyRight": "Upright in I, negative in aVF and **negative in II** puts the axis beyond minus 30: **left axis deviation**. With a near-normal QRS width and qR in aVL, the commonest cause is **left anterior fascicular block**.",
+        "memoryCues": [
+          "I up, aVF down: look at II. II down means left axis deviation.",
+          "LAFB: axis beyond minus 45, qR in aVL, narrow QRS."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Needs a negative lead I.",
+          "C": "Lead II decides; it is negative.",
+          "D": "QRS too narrow."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Electrocardiography"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ecg",
+        "axis"
+      ],
+      "teaches": [
+        "b-ecg-axis",
+        "b-ecg-bbb"
+      ]
+    },
+    {
+      "id": "q-ecg-lvh",
+      "stem": "A 70-year-old woman with heart failure has an echocardiogram showing a septum of 17 mm with a granular, sparkling myocardium. Her ECG shows QRS amplitude under 5 mm in every limb lead and Q waves in V1 to V3. Which diagnosis fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hypertensive left ventricular hypertrophy"
+        },
+        {
+          "key": "B",
+          "text": "Cardiac amyloidosis"
+        },
+        {
+          "key": "C",
+          "text": "Old anterior myocardial infarction"
+        },
+        {
+          "key": "D",
+          "text": "Large pericardial effusion"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A thick wall usually means high voltage in hypertensive LVH. Here the voltage is low: the wall is thick with infiltrate, not muscle.",
+          "C": "Q waves in V1 to V3 look like an old anterior infarct, but amyloid causes a pseudo-infarct pattern and an infarct would not thicken the wall.",
+          "D": "Low voltage fits an effusion, but the echo shows a thick wall, not fluid around the heart."
+        },
+        "whyRight": "**Low voltage with a thick ventricular wall** is the classic mismatch of **cardiac amyloidosis**: the wall is thickened by protein, not muscle, so the ECG voltage falls. Pseudo-infarct Q waves are common.",
+        "memoryCues": [
+          "Thick wall, low voltage: think amyloid.",
+          "True LVH: thick wall, high voltage."
+        ],
+        "allOptions": {
+          "A": "Expect high voltage.",
+          "B": "Correct.",
+          "C": "Pseudo-infarct pattern.",
+          "D": "No effusion on echo."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Electrocardiography"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ecg",
+        "voltage",
+        "amyloid"
+      ],
+      "teaches": [
+        "b-ecg-lowvolt-pearl",
+        "b-ecg-lvh"
+      ]
+    },
+    {
+      "id": "q-ecg-peri",
+      "stem": "A 24-year-old man has had sharp chest pain for two days, worse lying flat, after a viral illness. His ECG shows concave ST elevation in I, II, aVL, aVF and V2 to V6, PR depression in II, and ST depression in aVR. Which feature most supports pericarditis over STEMI?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ST elevation in more than one territory with PR depression and no reciprocal depression except aVR"
+        },
+        {
+          "key": "B",
+          "text": "The ST elevation is concave"
+        },
+        {
+          "key": "C",
+          "text": "His young age"
+        },
+        {
+          "key": "D",
+          "text": "Pain worse lying flat"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Concave ST elevation is typical of pericarditis, but early STEMI can be concave too; shape alone does not decide.",
+          "C": "Young people do have STEMI, especially in India; age only shifts the odds.",
+          "D": "Positional pain is a strong clinical clue, but the question asks which ECG feature separates them."
+        },
+        "whyRight": "Elevation that crosses **several coronary territories**, with **PR depression** and no reciprocal ST depression apart from aVR and V1, is the pattern of diffuse epicardial inflammation. An occluded artery gives elevation in one territory with **reciprocal depression** opposite.",
+        "memoryCues": [
+          "Pericarditis: everywhere, concave, PR down.",
+          "STEMI: one territory, reciprocal change."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Supportive but not decisive.",
+          "C": "Shifts odds only.",
+          "D": "Clinical, not ECG."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Electrocardiography"
+          },
+          {
+            "source": "2015 ESC Guidelines on pericardial diseases"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ecg",
+        "pericarditis",
+        "mimics"
+      ],
+      "teaches": [
+        "b-ecg-mimics"
+      ]
+    },
+    {
+      "id": "q-ecg-hyperk",
+      "stem": "A 66-year-old woman with CKD stage 4 takes ramipril and spironolactone. Her ECG shows tall peaked T waves and a QRS of 150 ms; the potassium is pending. What is the first drug to give?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV calcium gluconate"
+        },
+        {
+          "key": "B",
+          "text": "IV insulin with glucose"
+        },
+        {
+          "key": "C",
+          "text": "Nebulised salbutamol"
+        },
+        {
+          "key": "D",
+          "text": "IV sodium bicarbonate"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Insulin with glucose is the fastest way to lower serum potassium, so it feels first. But a wide QRS means the membrane needs protecting now, and calcium does that within minutes.",
+          "C": "Salbutamol shifts potassium too, and adds to insulin, but it does not protect the heart.",
+          "D": "Bicarbonate helps only with severe acidosis, and it is the weakest shifter."
+        },
+        "whyRight": "Any hyperkalaemic ECG change, above all a **wide QRS**, calls for **IV calcium** first: it stabilises the cardiac membrane within minutes without lowering potassium. Then shift (insulin with glucose, salbutamol) and remove (stop the drugs, dialysis).",
+        "memoryCues": [
+          "Calcium protects, insulin shifts, dialysis removes.",
+          "Wide QRS with high K: calcium now."
+        ],
+        "allOptions": {
+          "A": "Correct: membrane first.",
+          "B": "Second step: shift.",
+          "C": "Adjunct shift.",
+          "D": "Only with acidosis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Electrocardiography"
+          },
+          {
+            "source": "UK Kidney Association clinical practice guideline: hyperkalaemia (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ecg",
+        "potassium"
+      ],
+      "teaches": [
+        "b-ecg-k-pearl",
+        "b-ecg-lytes"
+      ]
+    },
+    {
+      "id": "q-ecg-digoxin",
+      "stem": "An 80-year-old woman with AF on digoxin has nausea and yellow-tinged vision. Her creatinine has risen. The ECG now shows a regular rhythm at 50 per minute with narrow QRS complexes and no P waves. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Digoxin toxicity with a junctional rhythm (regularised AF)"
+        },
+        {
+          "key": "B",
+          "text": "Spontaneous return to sinus rhythm"
+        },
+        {
+          "key": "C",
+          "text": "Expected digoxin effect"
+        },
+        {
+          "key": "D",
+          "text": "Hypokalaemia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A regular rhythm feels like AF has stopped, but sinus rhythm would have P waves before each QRS. Here there are none.",
+          "C": "Digoxin effect is the scooped ST and short QT, not a new rhythm; a new rhythm means toxicity.",
+          "D": "Low potassium makes toxicity more likely, but it is not the rhythm itself."
+        },
+        "whyRight": "In a patient with AF, a **regular, slow, narrow rhythm with no P waves** means complete AV block with a junctional escape: **'regularised AF', a sign of digoxin toxicity**. The renal decline raised the level. Stop digoxin, check potassium, and use digoxin-specific antibody fragments for life-threatening toxicity.",
+        "memoryCues": [
+          "AF on digoxin that turns regular: toxicity until proved otherwise.",
+          "Effect = reverse tick; toxicity = new rhythm."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No P waves.",
+          "C": "Effect is ST shape only.",
+          "D": "A risk factor, not the rhythm."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Electrocardiography"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ecg",
+        "digoxin"
+      ],
+      "teaches": [
+        "b-ecg-digoxin"
+      ]
+    },
+    {
+      "id": "q-ecg-qt",
+      "stem": "A 72-year-old woman with diarrhoea is on azithromycin and ondansetron. Potassium is 2.9 mmol/L. Her QTc is 530 ms. Which step most reduces her immediate risk of torsades de pointes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop the QT-prolonging drugs and correct potassium and magnesium"
+        },
+        {
+          "key": "B",
+          "text": "Start a beta-blocker"
+        },
+        {
+          "key": "C",
+          "text": "Recheck the QTc using Bazett's formula"
+        },
+        {
+          "key": "D",
+          "text": "Add amiodarone to prevent arrhythmia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Beta-blockers protect in congenital long QT, but drug-induced long QT is treated by removing the cause; slowing the rate can even lengthen the QT.",
+          "C": "Recalculating does not lower risk, and Bazett over-corrects at fast rates rather than being the safer measure.",
+          "D": "Amiodarone itself prolongs the QT; adding it stacks the risk."
+        },
+        "whyRight": "Her QTc is over 500 ms with **two QT drugs and a low potassium**: remove the drugs and **correct potassium and magnesium**. IV magnesium is the first treatment if torsades starts.",
+        "memoryCues": [
+          "QTc over 500: stop the drugs, fix K and Mg.",
+          "Two QT drugs plus low K is the common stack."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For congenital LQT.",
+          "C": "Does not change risk.",
+          "D": "Adds QT prolongation."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Electrocardiography"
+          },
+          {
+            "source": "2022 ESC Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ecg",
+        "qt",
+        "drugs"
+      ],
+      "teaches": [
+        "b-ecg-tdp",
+        "b-ecg-qt-drugs"
+      ]
+    },
+    {
+      "id": "q-ecg-machine",
+      "stem": "A healthy 30-year-old's ECG shows inverted P, QRS and T waves in lead I and upright complexes in aVR. The chest leads show normal R-wave progression. What is the most likely explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left and right arm leads swapped"
+        },
+        {
+          "key": "B",
+          "text": "Dextrocardia"
+        },
+        {
+          "key": "C",
+          "text": "Lateral myocardial infarction"
+        },
+        {
+          "key": "D",
+          "text": "Right ventricular hypertrophy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dextrocardia also inverts lead I, but the R waves would shrink from V1 to V6 instead of progressing normally.",
+          "C": "An infarct does not invert the P wave.",
+          "D": "RVH swings the axis right but does not invert the P wave in lead I."
+        },
+        "whyRight": "An inverted **P wave** and QRS in lead I with upright aVR, and **normal chest-lead progression**, means the **arm leads are reversed**. Swap them and repeat the tracing.",
+        "memoryCues": [
+          "Upside-down lead I, normal chest leads: check the electrodes.",
+          "Dextrocardia: chest leads lose R waves across V1 to V6."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Chest leads would be abnormal.",
+          "C": "P wave unaffected by MI.",
+          "D": "P wave not inverted."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Electrocardiography"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ecg",
+        "artefact"
+      ],
+      "teaches": [
+        "b-ecg-machine-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ecg-squares",
+      "front": "Duration of one small and one large ECG square at 25 mm/s?",
+      "back": "Small 0.04 s (40 ms); large 0.20 s (200 ms).",
+      "sourceBlockId": "b-ecg-paper",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ecg-rate",
+      "front": "Rate for an irregular rhythm on a 12-lead ECG?",
+      "back": "Count QRS complexes on the 10-second strip and multiply by 6.",
+      "sourceBlockId": "b-ecg-rate-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ecg-reversal",
+      "front": "Lead I all negative and aVR upright, chest leads normal?",
+      "back": "Arm lead reversal. Dextrocardia would also lose R-wave progression in V1 to V6.",
+      "sourceBlockId": "b-ecg-machine-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ecg-bazett",
+      "front": "Weakness of Bazett's QT correction?",
+      "back": "Over-corrects at fast heart rates and under-corrects at slow ones; Fridericia is steadier.",
+      "sourceBlockId": "b-ecg-qtc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ecg-axis-method",
+      "front": "Quick axis: I up, aVF down. What next?",
+      "back": "Look at lead II. Up: normal (0 to minus 30). Down: left axis deviation.",
+      "sourceBlockId": "b-ecg-axis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ecg-lbbb",
+      "front": "LBBB in V6 and V1?",
+      "back": "V6: broad notched R with no septal q. V1: deep QS or rS. ST and T opposite the QRS.",
+      "sourceBlockId": "b-ecg-bbb",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ecg-sokolow",
+      "front": "Sokolow-Lyon and Cornell criteria for LVH?",
+      "back": "Sokolow-Lyon: SV1 + RV5 or V6 over 35 mm. Cornell: RaVL + SV3 over 28 mm (men), 20 mm (women).",
+      "sourceBlockId": "b-ecg-lvh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ecg-tallr",
+      "front": "Causes of a dominant R in V1?",
+      "back": "RVH, posterior MI, RBBB, left-sided accessory pathway, dextrocardia, some normal young people.",
+      "sourceBlockId": "b-ecg-rvh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ecg-amyloid",
+      "front": "Thick wall on echo with low ECG voltage?",
+      "back": "Cardiac amyloidosis (infiltration, not muscle).",
+      "sourceBlockId": "b-ecg-lowvolt-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ecg-qwave",
+      "front": "Pathological Q wave (Fourth Universal Definition, most leads)?",
+      "back": "30 ms or more and 1 mm deep, or QS, in two contiguous leads; in V2 and V3, any Q over 20 ms or a QS.",
+      "sourceBlockId": "b-ecg-qwave",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ecg-peri",
+      "front": "ECG of acute pericarditis?",
+      "back": "Diffuse concave ST elevation, PR depression, ST depression only in aVR and V1, no Q waves.",
+      "sourceBlockId": "b-ecg-mimics",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ecg-pe",
+      "front": "Commonest ECG finding in acute PE?",
+      "back": "Sinus tachycardia. S1 Q3 T3 is specific but uncommon.",
+      "sourceBlockId": "b-ecg-pe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ecg-hyperk",
+      "front": "Order of ECG change as potassium rises?",
+      "back": "Peaked T, then long PR and flat P, then wide QRS, then sine wave, VF or asystole.",
+      "sourceBlockId": "b-ecg-lytes",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ecg-ca",
+      "front": "Calcium and the QT?",
+      "back": "High calcium: short QT. Low calcium: long QT from a long, flat ST segment.",
+      "sourceBlockId": "b-ecg-lytes",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ecg-digtox",
+      "front": "ECG signs of digoxin toxicity?",
+      "back": "Ectopics and bigeminy, atrial tachycardia with block, regularised AF (junctional rhythm), bidirectional VT.",
+      "sourceBlockId": "b-ecg-digoxin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ecg-tdp",
+      "front": "Risk factors for torsades on a QT drug?",
+      "back": "QTc over 500 ms, low K or Mg, bradycardia, female sex, heart disease, two QT drugs together.",
+      "sourceBlockId": "b-ecg-tdp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ecg-bdq",
+      "front": "QT rule for bedaquiline and delamanid in India's DR-TB programme?",
+      "back": "Baseline and repeat ECGs; hold the QT drugs if QTcF passes 500 ms and correct electrolytes.",
+      "sourceBlockId": "b-ecg-india",
+      "kind": "manual"
+    }
+  ]
+}

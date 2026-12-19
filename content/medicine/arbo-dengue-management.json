@@ -1,0 +1,1434 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "arbo-dengue-management",
+    "title": "Managing dengue: triage, fluids, platelets and prevention",
+    "book": "harrisons-21e",
+    "chapter": 209,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Dengue management",
+      "Dengue fluid therapy",
+      "Dengue shock management",
+      "Platelet transfusion in dengue",
+      "Dengue vaccine"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1623,
+      "to": 1643
+    },
+    "guidelines": [
+      "WHO Guidelines for clinical management of arboviral diseases: dengue, chikungunya, Zika and yellow fever, 2025",
+      "WHO Handbook for clinical management of dengue, 2012",
+      "WHO Dengue: guidelines for diagnosis, treatment, prevention and control, 2009",
+      "WHO SEARO Comprehensive guidelines for prevention and control of dengue and DHF, 2011",
+      "NCVBDC (MoHFW): National Guidelines for Clinical Management of Dengue Fever, 2023",
+      "WHO SAGE position on dengue vaccines, 2023-2024"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-adm-bolus",
+    "q-adm-plt"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-adm-triage",
+      "level": 1,
+      "text": "Triage: home, ward or resuscitation",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-adm-groups",
+      "content": [
+        {
+          "text": "WHO sorts every patient with dengue into one of three groups at each visit. "
+        },
+        {
+          "text": "Group A, home",
+          "bold": true
+        },
+        {
+          "text": ": no warning signs, drinking well and passing urine at least every 6 hours, no high-risk condition. "
+        },
+        {
+          "text": "Group B, ward",
+          "bold": true
+        },
+        {
+          "text": ": any warning sign, or a condition that makes dengue riskier or home care unsafe. "
+        },
+        {
+          "text": "Group C, emergency",
+          "bold": true
+        },
+        {
+          "text": ": severe dengue (shock, severe bleeding, organ failure, or fluid overload with breathlessness). A patient's group can change daily, most often on days 3 to 7."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-adm-home",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-oral",
+          "text": [
+            {
+              "text": "Oral fluids",
+              "bold": true
+            },
+            {
+              "text": " through the day: ORS, coconut water, rice water, soups and juices, not plain water alone; urine at least every 4 to 6 hours is the target."
+            }
+          ]
+        },
+        {
+          "id": "i-pcm",
+          "text": [
+            {
+              "text": "Paracetamol",
+              "bold": true
+            },
+            {
+              "text": " for fever and pain, within the daily maximum (adult 4 g; child 10 to 15 mg/kg per dose); tepid sponging."
+            }
+          ]
+        },
+        {
+          "id": "i-cbc",
+          "text": [
+            {
+              "text": "Daily review with a blood count",
+              "bold": true
+            },
+            {
+              "text": " (haematocrit and platelets) from day 3 until 24 to 48 hours after the fever ends."
+            }
+          ]
+        },
+        {
+          "id": "i-return",
+          "text": [
+            {
+              "text": "Come back at once",
+              "bold": true
+            },
+            {
+              "text": " with any warning sign, no urine for 6 hours, cold hands or feet, or bleeding."
+            }
+          ]
+        },
+        {
+          "id": "i-net",
+          "text": [
+            {
+              "text": "Sleep under a bed net during the fever, so local mosquitoes do not carry the virus on."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-adm-nsaid",
+      "title": "Where people go wrong: the injection and the painkiller",
+      "content": [
+        {
+          "text": "Patients with breakbone pain are often given diclofenac, ibuprofen or an IM injection for fever. "
+        },
+        {
+          "text": "No NSAIDs, no aspirin and no intramuscular injections in suspected dengue",
+          "bold": true
+        },
+        {
+          "text": ": they add to platelet dysfunction, gastric bleeding and haematomas, and NSAIDs can injure the kidney in a dry patient. WHO 2025 also advises "
+        },
+        {
+          "text": "against corticosteroids",
+          "bold": true
+        },
+        {
+          "text": "; they do not prevent shock or raise platelets in any useful way. Paracetamol is the drug."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-adm-home",
+      "questionId": "q-adm-home"
+    },
+    {
+      "type": "list",
+      "id": "b-adm-admit",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ws",
+          "text": [
+            {
+              "text": "Any warning sign."
+            }
+          ]
+        },
+        {
+          "id": "i-host",
+          "text": [
+            {
+              "text": "Pregnancy, infancy or old age, obesity, diabetes, hypertension, heart or kidney disease, chronic liver disease, haemolytic disease (thalassaemia, sickle cell), peptic ulcer, anticoagulant use."
+            }
+          ]
+        },
+        {
+          "id": "i-social",
+          "text": [
+            {
+              "text": "Living alone, far from care, or with no one to watch for warning signs."
+            }
+          ]
+        },
+        {
+          "id": "i-intake",
+          "text": [
+            {
+              "text": "Cannot drink enough, or has not passed urine for 6 hours."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-adm-fluids",
+      "level": 1,
+      "text": "Fluids for warning signs and shock",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-adm-principle",
+      "content": [
+        {
+          "text": "The aim is to "
+        },
+        {
+          "text": "carry the circulation through a 24 to 48 hour leak with the least fluid that keeps the organs perfused",
+          "bold": true
+        },
+        {
+          "text": ". Too little and the patient goes into shock; too much and, once the leak stops, the same fluid floods the lungs and abdomen. So: "
+        },
+        {
+          "text": "isotonic crystalloid",
+          "bold": true
+        },
+        {
+          "text": " (normal saline or Ringer's lactate), given in steps, with a reassessment after each step of pulse, pulse pressure, capillary refill, urine output and haematocrit. Calculate by "
+        },
+        {
+          "text": "ideal body weight",
+          "bold": true
+        },
+        {
+          "text": " in obese patients. Most patients need IV fluid for no more than 24 to 48 hours."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-adm-ws-fluid",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-start",
+          "text": [
+            {
+              "text": "Start crystalloid at "
+            },
+            {
+              "text": "5 to 7 mL/kg/h for 1 to 2 hours",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-down",
+          "text": [
+            {
+              "text": "Then "
+            },
+            {
+              "text": "3 to 5 mL/kg/h for 2 to 4 hours",
+              "bold": true
+            },
+            {
+              "text": ", then "
+            },
+            {
+              "text": "2 to 3 mL/kg/h",
+              "bold": true
+            },
+            {
+              "text": " or less, as the patient allows."
+            }
+          ]
+        },
+        {
+          "id": "i-up",
+          "text": [
+            {
+              "text": "If vital signs worsen and the haematocrit rises, step up to 5 to 10 mL/kg/h for 1 to 2 hours."
+            }
+          ]
+        },
+        {
+          "id": "i-target",
+          "text": [
+            {
+              "text": "Aim for urine about "
+            },
+            {
+              "text": "0.5 mL/kg/h",
+              "bold": true
+            },
+            {
+              "text": "; check the haematocrit every 4 to 6 hours."
+            }
+          ]
+        },
+        {
+          "id": "i-stop",
+          "text": [
+            {
+              "text": "Taper and stop as the leak ends, usually by 24 to 48 hours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-adm-shock-alg",
+      "title": "Dengue with compensated shock: the first hours (WHO 2012)",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "Compensated shock (narrow pulse pressure, slow refill, tachycardia, normal systolic). Take a haematocrit, then crystalloid 5 to 10 mL/kg over 1 hour. Better?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Step down: 5 to 7 mL/kg/h for 1 to 2 h, 3 to 5 for 2 to 4 h, 2 to 3 for 2 to 4 h, then stop over 24 to 48 h as the patient allows."
+            },
+            {
+              "label": "No",
+              "to": "n-hct"
+            }
+          ]
+        },
+        {
+          "id": "n-hct",
+          "text": "Still in shock. Compare the haematocrit with the one before the bolus.",
+          "branches": [
+            {
+              "label": "Rising or still high",
+              "to": "n-second"
+            },
+            {
+              "label": "Falling",
+              "outcome": "Suspect hidden bleeding: cross-match and transfuse (packed cells 5 to 10 mL/kg or fresh whole blood 10 to 20 mL/kg)."
+            }
+          ]
+        },
+        {
+          "id": "n-second",
+          "text": "Second bolus: crystalloid (or colloid) 10 to 20 mL/kg over 1 hour. Better?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Step down to 7 to 10 mL/kg/h for 1 to 2 h, then continue the taper."
+            },
+            {
+              "label": "No",
+              "outcome": "Repeat the haematocrit; bleeding or ongoing leak decides blood or a further colloid bolus. Move to ICU; check glucose, calcium and acidosis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-adm-hct-fall",
+      "content": [
+        {
+          "text": "A falling haematocrit in a patient who is still in shock means bleeding, not success.",
+          "bold": true
+        },
+        {
+          "text": " If the patient has improved, a falling haematocrit is dilution and recovery; if the patient is still cold and tachycardic, give blood."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-adm-bolus",
+      "questionId": "q-adm-bolus"
+    },
+    {
+      "type": "text",
+      "id": "b-adm-hypo",
+      "content": [
+        {
+          "text": "Hypotensive shock",
+          "bold": true
+        },
+        {
+          "text": " (low or unrecordable systolic pressure) is an emergency: "
+        },
+        {
+          "text": "20 mL/kg of crystalloid or colloid over 15 minutes",
+          "bold": true
+        },
+        {
+          "text": ", then the same reassess-and-step-down logic, with the haematocrit deciding between more fluid and blood. Correct the hidden killers: "
+        },
+        {
+          "text": "hypoglycaemia, hypocalcaemia and metabolic acidosis",
+          "bold": true
+        },
+        {
+          "text": ". WHO 2025 suggests crystalloids rather than colloids for severe disease; the 2012 handbook keeps colloids for shock that does not respond. India's 2023 national guideline uses larger first boluses (10 to 20 mL/kg over an hour in compensated shock); whichever regimen your unit follows, reassess after every bolus."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-adm-lesson",
+      "title": "One woman in dengue shock, from the door to day 7",
+      "minutes": 6,
+      "reason": "Choosing the bolus, reading the haematocrit after it and recognising the recovery phase in one patient teaches the order and the turning points, which the algorithm only lists.",
+      "intro": "Take one patient through the leak and out of it, deciding the fluid at each turn.",
+      "case": [
+        {
+          "text": "A 26-year-old woman, 60 kg, NS1 positive, fever since day 1 settled this morning (day 5). She is vomiting and has right upper abdominal pain. Pulse 120/min, BP 98/84 mmHg, capillary refill 3 seconds, cold feet. Haematocrit 46% (38% on day 2), platelets 22,000/µL."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-state",
+          "prompt": "Where does she stand?",
+          "hint": "Look at the gap between the two pressures.",
+          "why": [
+            {
+              "text": "A pulse pressure of 14 mmHg, cold peripheries and slow refill with a preserved systolic pressure is "
+            },
+            {
+              "text": "compensated shock",
+              "bold": true
+            },
+            {
+              "text": ": severe dengue (dengue shock syndrome, DHF grade III)."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-comp",
+              "text": "Compensated shock: severe dengue",
+              "right": true
+            },
+            {
+              "id": "op-ws",
+              "text": "Dengue with warning signs, not yet shock",
+              "why": "She has warning signs, but the narrow pulse pressure and cold peripheries already mean shock."
+            },
+            {
+              "id": "op-hypo",
+              "text": "Hypotensive shock",
+              "why": "Her systolic is still 98; hypotension is the later stage."
+            },
+            {
+              "id": "op-rec",
+              "text": "Early recovery, since the fever has gone",
+              "why": "Defervescence opens the critical phase; recovery brings a slow pulse and appetite, not cold feet."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-bolus",
+          "prompt": "What do you start?",
+          "hint": "Compensated shock has its own rate.",
+          "why": [
+            {
+              "text": "Crystalloid 5 to 10 mL/kg over 1 hour: "
+            },
+            {
+              "text": "300 to 600 mL of normal saline or Ringer's lactate",
+              "bold": true
+            },
+            {
+              "text": ", then reassess."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-cryst",
+              "text": "Ringer's lactate 600 mL over 1 hour",
+              "right": true
+            },
+            {
+              "id": "op-push",
+              "text": "1.2 L pushed over 15 minutes",
+              "why": "20 mL/kg over 15 minutes is for hypotensive shock; here it overshoots and later floods her."
+            },
+            {
+              "id": "op-plt",
+              "text": "Platelet transfusion first",
+              "why": "Platelets do not refill a leaking circulation; she is not bleeding."
+            },
+            {
+              "id": "op-dns",
+              "text": "Dextrose saline at 80 mL/h",
+              "why": "Maintenance fluid at that rate cannot treat shock."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-after",
+          "prompt": "After an hour she is no better: pulse 124/min, BP 96/82 mmHg. What next?",
+          "adds": [
+            {
+              "text": "Repeat haematocrit: 50%."
+            }
+          ],
+          "hint": "Which way did the haematocrit move?",
+          "why": [
+            {
+              "text": "A rising haematocrit in persistent shock means the leak is outrunning the fluid: "
+            },
+            {
+              "text": "a second bolus of 10 to 20 mL/kg over 1 hour",
+              "bold": true
+            },
+            {
+              "text": " (crystalloid, or colloid if it fails). Had it fallen instead, she would need blood."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-second",
+              "text": "Second bolus, 10 to 20 mL/kg over 1 hour",
+              "right": true
+            },
+            {
+              "id": "op-blood",
+              "text": "Packed red cells",
+              "why": "Blood is for shock with a falling haematocrit (hidden bleeding); hers is rising."
+            },
+            {
+              "id": "op-stop",
+              "text": "Stop fluids to avoid overload",
+              "why": "She is still in shock in the middle of the leak; stopping now lets her slide into hypotension."
+            },
+            {
+              "id": "op-steroid",
+              "text": "IV hydrocortisone",
+              "why": "Steroids have no place in dengue shock."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-day7",
+          "prompt": "She improved, and fluids were tapered over 36 hours. On day 7 she is hungry and passing lots of urine, pulse 62/min, BP 132/84 mmHg, respiratory rate 28/min, crackles at both bases. What now?",
+          "adds": [
+            {
+              "text": "Haematocrit 35%, platelets 48,000/µL."
+            }
+          ],
+          "hint": "Which phase is she in now?",
+          "why": [
+            {
+              "text": "Appetite, diuresis, bradycardia and a falling haematocrit with good pressure mean the "
+            },
+            {
+              "text": "recovery phase",
+              "bold": true
+            },
+            {
+              "text": ": the leaked fluid is coming back. Stop IV fluids; if breathless, give "
+            },
+            {
+              "text": "furosemide",
+              "bold": true
+            },
+            {
+              "text": " (0.1 to 0.5 mg/kg)."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-furo",
+              "text": "Stop IV fluids and give furosemide",
+              "right": true
+            },
+            {
+              "id": "op-more",
+              "text": "Another fluid bolus for the falling haematocrit",
+              "why": "With high blood pressure and crackles, the fall is dilution, not bleeding; more fluid worsens overload."
+            },
+            {
+              "id": "op-plt2",
+              "text": "Platelet transfusion",
+              "why": "48,000 and rising without bleeding needs nothing; the volume would add to overload."
+            },
+            {
+              "id": "op-rbc",
+              "text": "Packed red cells",
+              "why": "She is not bleeding: she is haemodiluted as the leak reverses."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "This woman on day 5 has a pulse pressure of 14 mmHg, cold feet and slow capillary refill with a systolic of 98: compensated shock, which is severe dengue. Start isotonic crystalloid at 5 to 10 mL/kg over one hour (about 600 mL of Ringer's lactate), then reassess. If she is still in shock, compare haematocrits: a rising haematocrit means more leak and a second bolus of 10 to 20 mL/kg over an hour; a falling one means hidden bleeding and blood. Once she improves, step the rate down and stop within 24 to 48 hours. When appetite, diuresis, a slow pulse and a falling haematocrit with good pressure arrive, she is in recovery: stop IV fluids, and if she is breathless with crackles, give furosemide. Platelets and steroids play no part."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-adm-hct",
+      "questionId": "q-adm-hct"
+    },
+    {
+      "type": "heading",
+      "id": "h-adm-platelets",
+      "level": 1,
+      "text": "Bleeding, platelets and the recovery phase",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-adm-platelets",
+      "content": [
+        {
+          "text": "The platelet count is the number families watch, but it "
+        },
+        {
+          "text": "predicts bleeding poorly",
+          "bold": true
+        },
+        {
+          "text": ". In the "
+        },
+        {
+          "text": "ADEPT trial",
+          "bold": true
+        },
+        {
+          "text": " in Singapore (2017), adults with platelets of 20,000/µL or less and no bleeding were randomised to prophylactic platelets or none: transfusion did not reduce bleeding, did not speed recovery and caused more adverse events. WHO 2025 "
+        },
+        {
+          "text": "advises against prophylactic platelet transfusion",
+          "bold": true
+        },
+        {
+          "text": " in dengue. Platelets recover on their own within a few days of the critical phase."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-adm-india-plt",
+      "content": [
+        {
+          "text": "India's national dengue guideline allows a "
+        },
+        {
+          "text": "prophylactic platelet transfusion only when the count is below 10,000/µL with no bleeding",
+          "bold": true
+        },
+        {
+          "text": ", and platelets with red cells for significant bleeding. In practice, platelets are among the commonest blood components used in the Indian monsoon, often against these rules, at a cost to families and to blood banks. The guideline also lists don'ts: no NSAIDs, no IM injections, no steroids, and no transfusion on the platelet count alone."
+        }
+      ],
+      "sources": [
+        "NCVBDC (MoHFW): National Guidelines for Clinical Management of Dengue Fever, 2023",
+        "National Blood Transfusion Council (NACO/MoHFW): guidelines for the clinical use of blood components"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-adm-bleed",
+      "content": [
+        {
+          "text": "Significant bleeding",
+          "bold": true
+        },
+        {
+          "text": " (haematemesis, melaena, heavy menstrual bleeding, or a falling haematocrit in shock) is treated with "
+        },
+        {
+          "text": "red cells: packed cells 5 to 10 mL/kg or fresh whole blood 10 to 20 mL/kg",
+          "bold": true
+        },
+        {
+          "text": ". Platelets, FFP or cryoprecipitate are added for massive bleeding with coagulopathy. Avoid nasogastric tubes, arterial punctures and IM injections, and give a PPI if there is upper GI bleeding. Severe bleeding usually follows prolonged shock, so the best prevention of bleeding is early correction of shock."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-adm-plt",
+      "questionId": "q-adm-plt"
+    },
+    {
+      "type": "text",
+      "id": "b-adm-recovery",
+      "content": [
+        {
+          "text": "The recovery phase announces itself",
+          "bold": true
+        },
+        {
+          "text": ": appetite returns, urine flows, the pulse slows (sometimes to a bradycardia), the haematocrit falls by dilution, platelets start to rise and an itchy convalescent rash may appear. Leaked fluid is pouring back into the circulation. "
+        },
+        {
+          "text": "Stop IV fluids.",
+          "bold": true
+        },
+        {
+          "text": " Fluid overload shows as breathlessness, a rising respiratory rate, crackles, large effusions, tense ascites and a high pressure. If the haematocrit is normal and the circulation stable, give "
+        },
+        {
+          "text": "furosemide 0.1 to 0.5 mg/kg",
+          "bold": true
+        },
+        {
+          "text": "; if the patient is still in shock with a high haematocrit, overload with leak needs a careful colloid bolus and ICU care."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-adm-overload",
+      "title": "Where people go wrong: the drip that nobody stopped",
+      "content": [
+        {
+          "text": "On a busy ward the shock is corrected on day 5 and the infusion is left running at the same rate for two more days. "
+        },
+        {
+          "text": "Once shock is corrected well, fluid overload becomes a leading avoidable cause of death.",
+          "bold": true
+        },
+        {
+          "text": " Write a step-down plan with times, reassess every few hours, and look for the recovery signs every day. A bounding pulse, a falling haematocrit and new crackles mean the drip should already have been off."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-adm-discharge",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-afeb",
+          "text": [
+            {
+              "text": "No fever for 24 to 48 hours without paracetamol."
+            }
+          ]
+        },
+        {
+          "id": "i-well",
+          "text": [
+            {
+              "text": "Eating, passing good amounts of urine, no breathlessness."
+            }
+          ]
+        },
+        {
+          "id": "i-hct",
+          "text": [
+            {
+              "text": "Haematocrit stable without IV fluid; platelets rising (around 50,000/µL or more)."
+            }
+          ]
+        },
+        {
+          "id": "i-shock",
+          "text": [
+            {
+              "text": "At least 2 days since recovery from shock."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-adm-overload",
+      "questionId": "q-adm-overload"
+    },
+    {
+      "type": "text",
+      "id": "b-adm-pregnancy",
+      "content": [
+        {
+          "text": "Pregnancy",
+          "bold": true
+        },
+        {
+          "text": " needs extra care: the normal pregnant pulse is faster, the pressure lower and the haematocrit lower, so shock and leak are easy to miss; use her own early haematocrit as baseline. Admit with any warning sign. Dengue near term can pass to the baby, which may become ill in its first week. Avoid elective delivery or surgery in the critical phase if possible; if labour comes, have blood ready and watch for postpartum bleeding."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-adm-prevent",
+      "level": 1,
+      "text": "Prevention and vaccines",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-adm-vector",
+      "content": [
+        {
+          "text": "Dengue is prevented by removing Aedes breeding sites more than by anything else: "
+        },
+        {
+          "text": "empty, scrub and cover water containers once a week",
+          "bold": true
+        },
+        {
+          "text": " (the eggs survive dry for months on container walls), keep coolers dry when not in use, clear tyres and junk, and use larvicide (temephos) or larvivorous fish in water that cannot be emptied. "
+        },
+        {
+          "text": "Fogging",
+          "bold": true
+        },
+        {
+          "text": " kills only adult mosquitoes for a short time and is an outbreak measure, not prevention. Personal protection: repellents, full sleeves, screens and nets, including for daytime sleep."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-adm-vaccines",
+      "content": [
+        {
+          "text": "CYD-TDV (Dengvaxia)",
+          "bold": true
+        },
+        {
+          "text": " raised the risk of severe dengue in people who had never been infected, because the vaccine acted as a silent first infection; it is used only after a test shows past infection. "
+        },
+        {
+          "text": "TAK-003 (Qdenga)",
+          "bold": true
+        },
+        {
+          "text": ", a live attenuated tetravalent vaccine given as two doses 3 months apart, is recommended by WHO SAGE for children aged 6 to 16 in high-transmission settings, irrespective of past infection. A single-dose vaccine, Butantan-DV, was licensed in Brazil in 2025."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-adm-india-prevent",
+      "content": [
+        {
+          "text": "In July 2026 the CDSCO licensed Qdenga for people aged 4 to 60 (two doses, 3 months apart), the first dengue vaccine approved in India; it is not part of the Universal Immunisation Programme. An indigenous single-dose tetravalent vaccine (DengiAll, ICMR with Panacea Biotec) has completed phase 3 enrolment, with results awaited. Prevention still rests on the NCVBDC's "
+        },
+        {
+          "text": "source reduction and community action",
+          "bold": true
+        },
+        {
+          "text": ": weekly dry days, house-to-house Aedes surveys by ASHAs and municipal workers, legal penalties for breeding sites in several cities, and "
+        },
+        {
+          "text": "National Dengue Day on 16 May",
+          "bold": true
+        },
+        {
+          "text": " before the monsoon."
+        }
+      ],
+      "sources": [
+        "NCVBDC (MoHFW): Dengue prevention and control, National Dengue Day",
+        "MoHFW (PIB) press release: CDSCO marketing authorisation for Qdenga, 21 July 2026",
+        "ICMR press release: phase 3 trial of indigenous dengue vaccine, August 2024"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-adm-vaccine",
+      "questionId": "q-adm-vaccine"
+    },
+    {
+      "type": "summary",
+      "id": "b-adm-summary",
+      "points": [
+        {
+          "id": "p-groups",
+          "text": [
+            {
+              "text": "Group A home (drinks, urinates, no warning sign); B ward (warning sign or high-risk host); C emergency (severe dengue)."
+            }
+          ]
+        },
+        {
+          "id": "p-donts",
+          "text": [
+            {
+              "text": "Paracetamol only; no NSAIDs, aspirin, IM injections or steroids."
+            }
+          ]
+        },
+        {
+          "id": "p-ws",
+          "text": [
+            {
+              "text": "Warning signs: crystalloid 5 to 7 mL/kg/h, then 3 to 5, then 2 to 3; reassess with haematocrit."
+            }
+          ]
+        },
+        {
+          "id": "p-shock",
+          "text": [
+            {
+              "text": "Compensated shock: 5 to 10 mL/kg over 1 hour. Hypotensive shock: 20 mL/kg over 15 minutes."
+            }
+          ]
+        },
+        {
+          "id": "p-hct",
+          "text": [
+            {
+              "text": "Still in shock: rising haematocrit, second bolus; falling haematocrit, give blood."
+            }
+          ]
+        },
+        {
+          "id": "p-plt",
+          "text": [
+            {
+              "text": "No prophylactic platelets (ADEPT, WHO 2025); India's guideline: only below 10,000 without bleeding."
+            }
+          ]
+        },
+        {
+          "id": "p-rec",
+          "text": [
+            {
+              "text": "Recovery phase: stop IV fluids; overload is treated with furosemide."
+            }
+          ]
+        },
+        {
+          "id": "p-prevent",
+          "text": [
+            {
+              "text": "Weekly removal of stored water; Dengvaxia only for seropositive; TAK-003 for 6 to 16 in high-transmission areas; Qdenga licensed in India (2026, ages 4 to 60) but not in the UIP."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-adm-home",
+      "stem": "A 22-year-old student has had dengue (NS1 positive) for 3 days. He is drinking well and passed urine 3 hours ago. No warning signs. Haematocrit 41%, platelets 1.1 lakh/µL. He lives in a hostel with friends near the hospital. What is the plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Home with oral fluids, paracetamol and daily review with a blood count"
+        },
+        {
+          "key": "B",
+          "text": "Admit for IV fluids because platelets are falling"
+        },
+        {
+          "key": "C",
+          "text": "Ibuprofen for the myalgia and review in a week"
+        },
+        {
+          "key": "D",
+          "text": "Admit and start oral prednisolone to prevent shock"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Falling platelets worry everyone, but without warning signs and with good intake, he is Group A. IV fluid is for those who cannot drink or who leak.",
+          "C": "Myalgia is miserable, but NSAIDs add bleeding risk; and a week is far too long in the days around defervescence.",
+          "D": "Steroids feel protective, but they have no proven benefit in dengue and WHO advises against them."
+        },
+        "whyRight": "No warning signs, good oral intake and urine, and safe social circumstances place him in Group A. The safety net is the daily review through the critical days and a clear list of reasons to return.",
+        "memoryCues": [
+          "Group A: drinks, pees, no warning sign, someone watching.",
+          "Review daily until 48 hours after the fever ends."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Platelets alone do not admit.",
+          "C": "NSAID and too long a gap.",
+          "D": "Steroids not recommended."
+        },
+        "references": [
+          {
+            "source": "WHO Handbook for clinical management of dengue, 2012"
+          },
+          {
+            "source": "WHO Guidelines for clinical management of arboviral diseases: dengue, chikungunya, Zika and yellow fever, 2025"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dengue",
+        "triage"
+      ],
+      "teaches": [
+        "b-adm-groups",
+        "b-adm-home"
+      ]
+    },
+    {
+      "id": "q-adm-bolus",
+      "stem": "A 60 kg woman on day 5 of dengue has pulse 122/min, BP 102/86 mmHg, cold hands and capillary refill of 3 seconds. Haematocrit 47% (baseline 39%). Following the WHO 2012 handbook, what is the first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal saline or Ringer's lactate, 300 to 600 mL over 1 hour, then reassess"
+        },
+        {
+          "key": "B",
+          "text": "20 mL/kg of fluid pushed over 15 minutes"
+        },
+        {
+          "key": "C",
+          "text": "Four units of random-donor platelets"
+        },
+        {
+          "key": "D",
+          "text": "5% dextrose at 100 mL/h as maintenance"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A rapid 20 mL/kg push is the regimen for hypotensive shock. She is in compensated shock; over-fast fluid risks overload once the leak stops.",
+          "C": "Her haemoconcentration may come with low platelets, but platelets do not refill a leaking circulation.",
+          "D": "Maintenance fluid sounds gentle and safe, but dextrose is not a resuscitation fluid and 100 mL/h is far too little for shock."
+        },
+        "whyRight": "Compensated shock is treated with isotonic crystalloid 5 to 10 mL/kg over one hour (300 to 600 mL for 60 kg), then a reassessment of perfusion and haematocrit decides the next step.",
+        "memoryCues": [
+          "Compensated: 5 to 10 mL/kg over 1 hour. Hypotensive: 20 mL/kg over 15 minutes.",
+          "Every bolus is followed by a look and a haematocrit."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Hypotensive shock dose.",
+          "C": "Does not treat shock.",
+          "D": "Wrong fluid and dose."
+        },
+        "references": [
+          {
+            "source": "WHO Handbook for clinical management of dengue, 2012"
+          },
+          {
+            "source": "WHO SEARO Comprehensive guidelines for prevention and control of dengue and DHF, 2011"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dengue",
+        "fluids"
+      ],
+      "teaches": [
+        "b-adm-shock-alg"
+      ]
+    },
+    {
+      "id": "q-adm-hct",
+      "stem": "A man in dengue shock has had a 10 mL/kg crystalloid bolus over an hour. He is still cold, pulse 130/min, BP 90/76 mmHg. His haematocrit has fallen from 48% to 37%. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transfuse blood: packed red cells or fresh whole blood"
+        },
+        {
+          "key": "B",
+          "text": "A second crystalloid bolus of 20 mL/kg"
+        },
+        {
+          "key": "C",
+          "text": "Furosemide, as the haematocrit shows he is overloaded"
+        },
+        {
+          "key": "D",
+          "text": "Continue at 3 mL/kg/h; the falling haematocrit shows recovery"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A second bolus is right when the haematocrit stays high. Here the fall points to blood loss.",
+          "C": "A falling haematocrit is how recovery-phase overload looks, but that patient is warm with a good pressure. He is still in shock.",
+          "D": "A falling haematocrit feels like improvement, but he is cold and tachycardic. Improvement is judged by the patient, not by the number."
+        },
+        "whyRight": "Persistent shock with a falling haematocrit means significant, often hidden (gastrointestinal), bleeding. He needs packed red cells (5 to 10 mL/kg) or fresh whole blood (10 to 20 mL/kg) now.",
+        "memoryCues": [
+          "Shock plus falling haematocrit: bleeding, give blood.",
+          "Well plus falling haematocrit: recovery."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For a rising haematocrit.",
+          "C": "He is in shock, not overload.",
+          "D": "Misreads the number."
+        },
+        "references": [
+          {
+            "source": "WHO Handbook for clinical management of dengue, 2012"
+          },
+          {
+            "source": "WHO SEARO Comprehensive guidelines for prevention and control of dengue and DHF, 2011"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "dengue",
+        "bleeding"
+      ],
+      "teaches": [
+        "b-adm-shock-alg",
+        "b-adm-hct-fall"
+      ]
+    },
+    {
+      "id": "q-adm-plt",
+      "stem": "A 34-year-old with dengue on day 6 is warm and well perfused, BP 118/76 mmHg, haematocrit stable at 40%. Platelets 14,000/µL. No bleeding apart from a few petechiae on the shins. Her family asks for platelets. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No transfusion; continue monitoring, as prophylactic platelets do not prevent bleeding"
+        },
+        {
+          "key": "B",
+          "text": "Transfuse platelets, as the count is below 20,000/µL"
+        },
+        {
+          "key": "C",
+          "text": "Transfuse platelets and fresh frozen plasma"
+        },
+        {
+          "key": "D",
+          "text": "Give oral papaya leaf extract and transfuse if the count falls below 15,000"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "20,000 is a number many units use, and the family is anxious. But ADEPT showed no benefit and more harm from prophylaxis at 20,000 or less.",
+          "C": "Plasma adds volume at a time when overload is a risk, and there is no coagulopathic bleeding.",
+          "D": "Papaya leaf extract is popular and may raise counts a little, but it has no proven effect on bleeding or outcome; the transfusion trigger is also wrong."
+        },
+        "whyRight": "She is stable with no significant bleeding. Prophylactic transfusion does not reduce bleeding and causes adverse events; WHO 2025 advises against it. Even India's more cautious guideline sets the prophylactic threshold below 10,000/µL. Explain this to the family and keep watching.",
+        "memoryCues": [
+          "Treat the patient, not the platelet count.",
+          "Platelets for bleeding, not for numbers."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not supported by trial evidence.",
+          "C": "Volume without indication.",
+          "D": "No outcome benefit; wrong trigger."
+        },
+        "references": [
+          {
+            "source": "Lye DC et al. Prophylactic platelet transfusion in dengue (ADEPT). Lancet 2017;389:1611-8"
+          },
+          {
+            "source": "WHO Guidelines for clinical management of arboviral diseases: dengue, chikungunya, Zika and yellow fever, 2025"
+          },
+          {
+            "source": "NCVBDC (MoHFW): National Guidelines for Clinical Management of Dengue Fever, 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dengue",
+        "platelets"
+      ],
+      "teaches": [
+        "b-adm-platelets",
+        "b-adm-india-plt"
+      ]
+    },
+    {
+      "id": "q-adm-overload",
+      "stem": "On day 8 a man who was treated for dengue shock is breathless. Pulse 64/min, BP 138/88 mmHg, SpO2 92%, crackles at both bases. IV fluid is still running at 2 mL/kg/h. Haematocrit 33% (it was 49% at the peak). What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop IV fluids and give furosemide"
+        },
+        {
+          "key": "B",
+          "text": "Transfuse packed red cells for the fall in haematocrit"
+        },
+        {
+          "key": "C",
+          "text": "Increase IV fluids because the haematocrit is falling"
+        },
+        {
+          "key": "D",
+          "text": "Start ceftriaxone for hospital-acquired pneumonia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A 16-point fall in haematocrit looks like a bleed. But with a high pressure, slow pulse and crackles it is dilution by returning fluid.",
+          "C": "A falling haematocrit means the leak has stopped; more fluid is exactly what caused this.",
+          "D": "Crackles and hypoxia suggest pneumonia, but the timing, slow pulse and high pressure fit overload far better."
+        },
+        "whyRight": "He is in the recovery phase with fluid overload: slow pulse, high pressure, falling haematocrit and pulmonary oedema. Stop the drip and give a diuretic; review why the infusion was not stopped earlier.",
+        "memoryCues": [
+          "Recovery: hungry, peeing, slow pulse, falling haematocrit: stop the drip.",
+          "Overload kills in the recovery phase."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not bleeding.",
+          "C": "Worsens overload.",
+          "D": "Overload is far likelier."
+        },
+        "references": [
+          {
+            "source": "WHO Handbook for clinical management of dengue, 2012"
+          },
+          {
+            "source": "WHO Dengue: guidelines for diagnosis, treatment, prevention and control, 2009"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dengue",
+        "recovery-phase"
+      ],
+      "teaches": [
+        "b-adm-recovery",
+        "b-adm-overload"
+      ]
+    },
+    {
+      "id": "q-adm-vaccine",
+      "stem": "Why is CYD-TDV (Dengvaxia) given only to people with evidence of a past dengue infection?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In people never infected it raises the risk of severe dengue at their first natural infection"
+        },
+        {
+          "key": "B",
+          "text": "It does not produce antibodies in seronegative people"
+        },
+        {
+          "key": "C",
+          "text": "It contains live virus that is unsafe without prior immunity"
+        },
+        {
+          "key": "D",
+          "text": "It protects only against DENV-2"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It does produce antibodies in seronegative people; the problem is what those antibodies do later.",
+          "C": "It is a live vaccine, but the harm is not vaccine-virus disease: it is later enhancement of natural infection.",
+          "D": "Its efficacy differs by serotype, but it covers all four."
+        },
+        "whyRight": "In seronegative recipients the vaccine acts like a first infection, so their first natural infection behaves like a second one, with antibody-dependent enhancement and more severe dengue. Hence pre-vaccination screening.",
+        "memoryCues": [
+          "Dengvaxia: seropositive only, because it mimics a first infection."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "It is immunogenic.",
+          "C": "Not the reason.",
+          "D": "It is tetravalent."
+        },
+        "references": [
+          {
+            "source": "WHO SAGE position on dengue vaccines, 2023-2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dengue",
+        "vaccine"
+      ],
+      "teaches": [
+        "b-adm-vaccines"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-adm-groupa",
+      "front": "Who can be managed at home with dengue (Group A)?",
+      "back": "No warning signs, drinking well, urine at least every 6 hours, no high-risk condition, someone to watch.",
+      "sourceBlockId": "b-adm-groups",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-pcm",
+      "front": "Antipyretic of choice in dengue, and what to avoid?",
+      "back": "Paracetamol; avoid NSAIDs, aspirin, IM injections and steroids.",
+      "sourceBlockId": "b-adm-nsaid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-ws",
+      "front": "Starting fluid rate for dengue with warning signs?",
+      "back": "Crystalloid 5 to 7 mL/kg/h for 1 to 2 h, then 3 to 5 for 2 to 4 h, then 2 to 3.",
+      "sourceBlockId": "b-adm-ws-fluid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-comp",
+      "front": "First bolus in dengue compensated shock?",
+      "back": "Crystalloid 5 to 10 mL/kg over 1 hour, then reassess.",
+      "sourceBlockId": "b-adm-shock-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-hypo",
+      "front": "First bolus in dengue hypotensive shock?",
+      "back": "20 mL/kg crystalloid or colloid over 15 minutes.",
+      "sourceBlockId": "b-adm-hypo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-second",
+      "front": "Still in shock after the first bolus, haematocrit rising: next?",
+      "back": "Second bolus 10 to 20 mL/kg over 1 hour.",
+      "sourceBlockId": "b-adm-shock-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-hctfall",
+      "front": "Still in shock with a falling haematocrit means?",
+      "back": "Hidden bleeding: packed cells 5 to 10 mL/kg or whole blood 10 to 20 mL/kg.",
+      "sourceBlockId": "b-adm-hct-fall",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-adept",
+      "front": "What did the ADEPT trial show?",
+      "back": "Prophylactic platelets at 20,000/µL or less without bleeding did not reduce bleeding and caused more adverse events.",
+      "sourceBlockId": "b-adm-platelets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-india-plt",
+      "front": "India's national threshold for prophylactic platelets in dengue?",
+      "back": "Below 10,000/µL with no bleeding.",
+      "sourceBlockId": "b-adm-india-plt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-recovery",
+      "front": "Signs of the recovery phase?",
+      "back": "Appetite, diuresis, slow pulse, falling haematocrit, rising platelets, convalescent rash.",
+      "sourceBlockId": "b-adm-recovery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-furo",
+      "front": "Fluid overload in recovery with stable circulation: treat with?",
+      "back": "Stop IV fluids; furosemide 0.1 to 0.5 mg/kg.",
+      "sourceBlockId": "b-adm-recovery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-discharge",
+      "front": "Discharge criteria in dengue?",
+      "back": "Afebrile 24 to 48 h without paracetamol, eating, good urine, stable haematocrit, rising platelets, 2 days after shock.",
+      "sourceBlockId": "b-adm-discharge",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-fogging",
+      "front": "Why is fogging not dengue prevention?",
+      "back": "It kills only adult mosquitoes briefly; eggs and larvae in containers survive. Source reduction is the prevention.",
+      "sourceBlockId": "b-adm-vector",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-qdenga",
+      "front": "TAK-003 (Qdenga): schedule and WHO target group?",
+      "back": "Two doses 3 months apart; children 6 to 16 years in high-transmission settings.",
+      "sourceBlockId": "b-adm-vaccines",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adm-ndd",
+      "front": "National Dengue Day in India?",
+      "back": "16 May.",
+      "sourceBlockId": "b-adm-india-prevent",
+      "kind": "manual"
+    }
+  ]
+}

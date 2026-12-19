@@ -1,12 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
-import { reminders } from '@skillrx/db/schema/engagement';
+import { nudgeSettings, reminders } from '@skillrx/db/schema/engagement';
 import { eq } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { DoctorEraser } from '../../../platform/erasure';
 
-/** Account deletion (platform/erasure.ts): the log of reminders sent to the doctor. Engagement keeps nothing. */
-const TABLES = [reminders] as const;
+/** Account deletion (platform/erasure.ts): the log of nudges sent to the doctor, and their nudge settings. Engagement keeps nothing. */
+const TABLES = [reminders, nudgeSettings] as const;
 
 @Injectable()
 export class EngagementEraser implements DoctorEraser {

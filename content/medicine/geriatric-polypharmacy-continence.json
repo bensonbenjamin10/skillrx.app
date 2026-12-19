@@ -1,0 +1,1744 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "geriatric-polypharmacy-continence",
+    "title": "Older patients: polypharmacy and deprescribing, incontinence and pressure injuries",
+    "book": "harrisons-21e",
+    "chapter": 477,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 21
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Beers Criteria 2023",
+      "STOPP/START",
+      "Deprescribing",
+      "Prescribing cascade",
+      "Urinary incontinence",
+      "Pressure ulcer",
+      "Bedsore"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3739,
+      "to": 3760
+    },
+    "guidelines": [
+      "American Geriatrics Society 2023 Updated AGS Beers Criteria for potentially inappropriate medication use in older adults",
+      "STOPP/START criteria version 3, O'Mahony D et al., Eur Geriatr Med 2023",
+      "NICE NG123 Urinary incontinence and pelvic organ prolapse in women, 2019",
+      "NPIAP/EPUAP/PPPIA International Guideline on prevention and treatment of pressure ulcers/injuries, 2019",
+      "National Programme for Health Care of the Elderly (NPHCE), MoHFW"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-gp-beers",
+    "q-gp-ui"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gp-why",
+      "level": 1,
+      "text": "Why drugs harm older people",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-gp-pk",
+      "content": [
+        {
+          "text": "Ageing changes what the body does to a drug and what the drug does to the body. "
+        },
+        {
+          "text": "Kidney clearance falls",
+          "bold": true
+        },
+        {
+          "text": " even when serum creatinine looks normal, because muscle mass is low: estimate creatinine clearance (Cockcroft-Gault) for dosing drugs such as DOACs, gabapentin, digoxin and antibiotics. "
+        },
+        {
+          "text": "Body fat rises and water falls",
+          "bold": true
+        },
+        {
+          "text": ", so fat-soluble drugs (diazepam) last longer and water-soluble drugs (lithium, digoxin) reach higher levels. The brain is "
+        },
+        {
+          "text": "more sensitive",
+          "bold": true
+        },
+        {
+          "text": " to sedatives, anticholinergics and opioids; baroreflexes are blunted, so antihypertensives cause falls."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gp-poly",
+      "content": [
+        {
+          "text": "Polypharmacy",
+          "bold": true
+        },
+        {
+          "text": ", usually defined as "
+        },
+        {
+          "text": "5 or more regular drugs",
+          "bold": true
+        },
+        {
+          "text": ", is a risk in itself: each added drug raises the chance of an adverse event, an interaction and non-adherence. Adverse drug reactions cause a large share of hospital admissions in older people. Not every long list is wrong; the question for each drug is whether it still helps "
+        },
+        {
+          "text": "this patient, now, toward their goals",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gp-cascade-pearl",
+      "content": [
+        {
+          "text": "A prescribing cascade",
+          "bold": true
+        },
+        {
+          "text": " is a side effect mistaken for a new disease and treated with a new drug. Amlodipine causes ankle oedema, and furosemide is added; a cholinesterase inhibitor causes urge incontinence, and an antimuscarinic is added; metoclopramide causes parkinsonism, and levodopa is added. "
+        },
+        {
+          "text": "Any new symptom in an older patient: ask first whether a drug caused it.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gp-acb",
+      "content": [
+        {
+          "text": "Anticholinergic burden",
+          "bold": true
+        },
+        {
+          "text": " adds up across drugs that do not look anticholinergic: oxybutynin, amitriptyline, chlorphenamine, paroxetine, olanzapine, promethazine, some antispasmodics. The total load causes "
+        },
+        {
+          "text": "confusion, constipation, urinary retention, dry mouth, blurred vision and falls",
+          "bold": true
+        },
+        {
+          "text": ", and long-term use is linked with dementia. Scales such as the Anticholinergic Cognitive Burden score help count it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gp-cascade",
+      "questionId": "q-gp-cascade"
+    },
+    {
+      "type": "heading",
+      "id": "h-gp-criteria",
+      "level": 1,
+      "text": "Beers 2023, STOPP/START v3 and deprescribing",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-gp-tools",
+      "content": [
+        {
+          "text": "Two sets of explicit criteria guide a medicine review. The "
+        },
+        {
+          "text": "AGS Beers Criteria (updated 2023)",
+          "bold": true
+        },
+        {
+          "text": " list drugs to avoid or use with caution in people aged 65 and over, drugs to avoid with certain diseases, interactions, and dose changes for kidney function. "
+        },
+        {
+          "text": "STOPP/START version 3 (2023)",
+          "bold": true
+        },
+        {
+          "text": " has about 190 criteria: STOPP lists drugs that are potentially inappropriate; "
+        },
+        {
+          "text": "START lists drugs that are wrongly omitted",
+          "bold": true
+        },
+        {
+          "text": ", a kind of harm Beers does not address."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gp-beers",
+      "caption": "High-yield examples from Beers 2023 and STOPP/START v3",
+      "rowHeaders": true,
+      "columns": [
+        "Drug or situation",
+        "Why it harms",
+        "Better choice"
+      ],
+      "rows": [
+        {
+          "id": "r-bzd",
+          "cells": [
+            [
+              {
+                "text": "Benzodiazepines and Z-drugs"
+              }
+            ],
+            [
+              {
+                "text": "Falls, fractures, delirium, car crashes"
+              }
+            ],
+            [
+              {
+                "text": "Sleep hygiene, CBT for insomnia; taper slowly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-antichol",
+          "cells": [
+            [
+              {
+                "text": "First-generation antihistamines (chlorphenamine, promethazine), oxybutynin, tricyclics"
+              }
+            ],
+            [
+              {
+                "text": "Anticholinergic: confusion, retention, constipation"
+              }
+            ],
+            [
+              {
+                "text": "Non-sedating antihistamine; mirabegron; SSRI or mirtazapine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-su",
+          "cells": [
+            [
+              {
+                "text": "Sulfonylureas"
+              }
+            ],
+            [
+              {
+                "text": "Prolonged hypoglycaemia",
+                "bold": true
+              },
+              {
+                "text": "; Beers 2023 advises against them as first- or second-line"
+              }
+            ],
+            [
+              {
+                "text": "Metformin, DPP-4 inhibitor, SGLT2 inhibitor; if one is unavoidable, a short-acting one such as gliclazide or glipizide"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ssi",
+          "cells": [
+            [
+              {
+                "text": "Sliding-scale insulin alone"
+              }
+            ],
+            [
+              {
+                "text": "Hypoglycaemia and hyperglycaemia without benefit"
+              }
+            ],
+            [
+              {
+                "text": "Basal insulin with correction doses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nsaid",
+          "cells": [
+            [
+              {
+                "text": "Long-term NSAIDs"
+              }
+            ],
+            [
+              {
+                "text": "GI bleeding, kidney injury, heart failure, high BP"
+              }
+            ],
+            [
+              {
+                "text": "Paracetamol, topical NSAID"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppi",
+          "cells": [
+            [
+              {
+                "text": "PPI beyond 8 weeks without a clear reason"
+              }
+            ],
+            [
+              {
+                "text": "C. difficile, fractures, low magnesium and B12"
+              }
+            ],
+            [
+              {
+                "text": "Step down, stop"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aspirin",
+          "cells": [
+            [
+              {
+                "text": "Aspirin for primary prevention"
+              }
+            ],
+            [
+              {
+                "text": "Bleeding exceeds benefit"
+              }
+            ],
+            [
+              {
+                "text": "Avoid starting; consider stopping",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-warf",
+          "cells": [
+            [
+              {
+                "text": "Warfarin or rivaroxaban for AF or VTE"
+              }
+            ],
+            [
+              {
+                "text": "More bleeding than apixaban"
+              }
+            ],
+            [
+              {
+                "text": "Apixaban",
+                "bold": true
+              },
+              {
+                "text": " is preferred in Beers 2023; dabigatran with caution"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-antipsy",
+          "cells": [
+            [
+              {
+                "text": "Antipsychotics for behaviour in dementia"
+              }
+            ],
+            [
+              {
+                "text": "Stroke, death, falls"
+              }
+            ],
+            [
+              {
+                "text": "Look for pain, delirium, environment; non-drug approaches"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-start",
+          "cells": [
+            [
+              {
+                "text": "START examples"
+              }
+            ],
+            [
+              {
+                "text": "Wrongly omitted drugs"
+              }
+            ],
+            [
+              {
+                "text": "Anticoagulant in AF; ACE inhibitor and beta-blocker in HFrEF; bone treatment after fragility fracture; laxative with a regular opioid"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gp-sulfo-trap",
+      "title": "Where people go wrong: tight glucose targets in frail old age",
+      "content": [
+        {
+          "text": "An HbA1c of 6.5% in a frail 82-year-old on a sulfonylurea or insulin is a warning, not a success: it often means hidden hypoglycaemia, which causes falls, arrhythmias and confusion. For frail older adults, ADA targets are looser (HbA1c below 8.0% in complex health; in very complex or poor health, no HbA1c target), and the aim is to "
+        },
+        {
+          "text": "avoid hypoglycaemia",
+          "bold": true
+        },
+        {
+          "text": ". Deintensify first."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gp-beers",
+      "questionId": "q-gp-beers"
+    },
+    {
+      "type": "text",
+      "id": "b-gp-deprescribe",
+      "content": [
+        {
+          "text": "Deprescribing",
+          "bold": true
+        },
+        {
+          "text": " is the planned, supervised reduction or stopping of a drug whose harms outweigh its benefits. Do it with the patient: list every drug and its purpose, weigh each against the patient's goals and life expectancy (statins for primary prevention take years to help), "
+        },
+        {
+          "text": "stop or reduce one or two at a time",
+          "bold": true
+        },
+        {
+          "text": ", taper drugs that cause withdrawal or rebound (benzodiazepines, antidepressants, beta-blockers, PPIs, gabapentinoids), and follow up. Most stopped drugs are not restarted, and deprescribing does not increase deaths."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gp-india-poly",
+      "content": [
+        {
+          "text": "In India, polypharmacy is driven also by "
+        },
+        {
+          "text": "over-the-counter NSAIDs and antihistamines, unregulated fixed-dose combinations and traditional remedies",
+          "bold": true
+        },
+        {
+          "text": ", and by patients seeing several specialists who do not see each other's prescriptions. The government banned "
+        },
+        {
+          "text": "over 300 irrational fixed-dose combinations in 2018",
+          "bold": true
+        },
+        {
+          "text": " (and more in 2023 and 2024), including combinations containing NSAIDs, antihistamines and antibiotics; many are still sold. Ask every older patient to bring "
+        },
+        {
+          "text": "all",
+          "bold": true
+        },
+        {
+          "text": " their medicine strips to the visit (a \"brown bag\" review), including Ayurvedic and homeopathic preparations, and give one written list. The "
+        },
+        {
+          "text": "National List of Essential Medicines",
+          "bold": true
+        },
+        {
+          "text": " and Jan Aushadhi generics make a short, cheap list easier to keep."
+        }
+      ],
+      "sources": [
+        "CDSCO and MoHFW notifications prohibiting fixed-dose combinations, September 2018, June 2023 and August 2024",
+        "National List of Essential Medicines 2022",
+        "National Programme for Health Care of the Elderly, MoHFW"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-gp-lesson",
+      "title": "Review one older patient's medicines",
+      "minutes": 6,
+      "reason": "Deprescribing is a judgement made drug by drug against criteria; sorting a real list and ordering the steps teaches it far better than reading the criteria.",
+      "intro": "Sort an 82-year-old's nine medicines, then plan the taper.",
+      "case": [
+        {
+          "text": "An 82-year-old woman, CFS 5, with two falls in 3 months. Hypertension, type 2 diabetes (HbA1c 6.4%), knee osteoarthritis, reflux, poor sleep, AF diagnosed last year (CHA2DS2-VASc 5). eGFR 48. BP 118/66 lying, 100/60 standing."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Sort each medicine: stop or taper, keep, or a medicine she should be on but is not.",
+          "hint": "Ask of each drug: is it causing harm, is it still needed, and is something missing?",
+          "why": [
+            {
+              "text": "Glibenclamide, long-term alprazolam, diclofenac and a PPI with no current indication all appear in Beers 2023 and STOPP v3. Metformin (dose for eGFR) and paracetamol help her. START asks for anticoagulation in AF with this risk: a DOAC such as apixaban, not aspirin."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-stop",
+              "label": "Stop or taper"
+            },
+            {
+              "id": "bin-keep",
+              "label": "Keep"
+            },
+            {
+              "id": "bin-start",
+              "label": "Start"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-glib",
+              "text": "Glibenclamide 5 mg twice daily",
+              "bin": "bin-stop",
+              "why": "A long-acting sulfonylurea in an 82-year-old with HbA1c 6.4% and falls: hypoglycaemia risk; Beers 2023 says avoid."
+            },
+            {
+              "id": "it-alpra",
+              "text": "Alprazolam 0.5 mg at night for 4 years",
+              "bin": "bin-stop",
+              "why": "Benzodiazepines cause falls, fractures and confusion in older people; taper, do not stop suddenly."
+            },
+            {
+              "id": "it-diclo",
+              "text": "Diclofenac 50 mg twice daily",
+              "bin": "bin-stop",
+              "why": "An NSAID with eGFR 48, hypertension and age 82: kidney injury, bleeding and heart failure risk."
+            },
+            {
+              "id": "it-ppi",
+              "text": "Pantoprazole 40 mg for 3 years, no ulcer or Barrett's",
+              "bin": "bin-stop",
+              "why": "A PPI beyond 8 weeks without a clear indication: Beers 2023 advises against; step down."
+            },
+            {
+              "id": "it-met",
+              "text": "Metformin 500 mg twice daily",
+              "bin": "bin-keep",
+              "why": "Safe at eGFR 48 at this dose, does not cause hypoglycaemia; keep and check B12."
+            },
+            {
+              "id": "it-para",
+              "text": "Paracetamol 1 g up to three times daily",
+              "bin": "bin-keep",
+              "why": "The safest analgesic for osteoarthritis in old age."
+            },
+            {
+              "id": "it-doac",
+              "text": "Anticoagulant for AF (apixaban)",
+              "bin": "bin-start",
+              "why": "CHA2DS2-VASc 5: anticoagulation prevents stroke; falls are not a reason to withhold it."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-aspirin",
+          "prompt": "She also takes aspirin 75 mg \"for the heart\", with no vascular disease. Now that apixaban starts, what happens to the aspirin?",
+          "hint": "Two antithrombotics, no vascular indication for one.",
+          "why": [
+            {
+              "text": "Aspirin does not prevent stroke in AF and adds bleeding to apixaban. Beers 2023 advises against starting aspirin for primary prevention in older adults and considering stopping it."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-stop-asp",
+              "text": "Stop it",
+              "right": true
+            },
+            {
+              "id": "op-keep-asp",
+              "text": "Keep it for extra protection",
+              "why": "With no vascular disease, aspirin adds bleeding risk without benefit on top of a DOAC."
+            },
+            {
+              "id": "op-asp-alone",
+              "text": "Use aspirin instead of apixaban, because she falls",
+              "why": "Aspirin does not prevent AF stroke and bleeds nearly as much in old age; falls do not cancel the benefit of a DOAC."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-taper",
+          "prompt": "Put the deprescribing steps in order.",
+          "hint": "Deprescribing is a plan agreed with the patient, one change at a time.",
+          "why": [
+            {
+              "text": "Talk with her first, change one drug at a time starting with the most harmful, taper drugs that cause withdrawal, then follow up for return of symptoms."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-list",
+              "text": "List every drug and its reason, with the patient and family"
+            },
+            {
+              "id": "o-agree",
+              "text": "Agree priorities with her: falls and hypoglycaemia first"
+            },
+            {
+              "id": "o-stop",
+              "text": "Stop glibenclamide and diclofenac; begin the alprazolam taper"
+            },
+            {
+              "id": "o-taper",
+              "text": "Reduce alprazolam by about a quarter every 2 weeks, with sleep advice"
+            },
+            {
+              "id": "o-review",
+              "text": "Review in 2 to 4 weeks: glucose, pain, sleep, falls, BP"
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "For each drug ask: is it causing harm, is it still needed, is something missing? Here glibenclamide (hypoglycaemia), long-term alprazolam (falls, confusion), diclofenac (kidney, bleeding) and a PPI with no indication should be stopped or tapered; metformin and paracetamol are kept; an anticoagulant such as apixaban should be started for AF with CHA2DS2-VASc 5, and aspirin for primary prevention stopped. Deprescribe as a plan: list, agree priorities with the patient, change one or two drugs at a time, taper benzodiazepines (about a quarter every 2 weeks), and review in 2 to 4 weeks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gp-deprescribe",
+      "questionId": "q-gp-deprescribe"
+    },
+    {
+      "type": "heading",
+      "id": "h-gp-continence",
+      "level": 1,
+      "text": "Urinary incontinence",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gp-ui",
+      "content": [
+        {
+          "text": "Urinary incontinence affects about a third of older women and many older men, is not a normal part of ageing, and is "
+        },
+        {
+          "text": "rarely volunteered",
+          "bold": true
+        },
+        {
+          "text": ": ask. It causes falls (rushing to the toilet), skin breakdown, isolation and admission to care. First look for "
+        },
+        {
+          "text": "transient, reversible causes",
+          "bold": true
+        },
+        {
+          "text": ", especially after a new onset or a hospital stay."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-gp-diappers",
+      "mnemonic": "DIAPPERS: transient causes of incontinence",
+      "expansion": [
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "elirium, "
+        },
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": "nfection (symptomatic UTI), "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "trophic vaginitis and urethritis, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "harmaceuticals (diuretics, sedatives, anticholinergics, alpha-blockers in women), "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "sychological (depression), "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "xcess urine output (hyperglycaemia, hypercalcaemia, heart failure at night), "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "estricted mobility, "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "tool impaction."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gp-ui-types",
+      "caption": "Types of established incontinence",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Story",
+        "Mechanism",
+        "First treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-urge",
+          "cells": [
+            [
+              {
+                "text": "Urge"
+              }
+            ],
+            [
+              {
+                "text": "Sudden need, cannot reach the toilet in time; frequency, nocturia"
+              }
+            ],
+            [
+              {
+                "text": "Detrusor overactivity",
+                "bold": true
+              },
+              {
+                "text": ", the commonest type in old age"
+              }
+            ],
+            [
+              {
+                "text": "Bladder training, cut caffeine, timed voiding; then "
+              },
+              {
+                "text": "mirabegron",
+                "bold": true
+              },
+              {
+                "text": " in preference to antimuscarinics"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-stress",
+          "cells": [
+            [
+              {
+                "text": "Stress"
+              }
+            ],
+            [
+              {
+                "text": "Leaks on coughing, laughing, lifting"
+              }
+            ],
+            [
+              {
+                "text": "Weak pelvic floor or urethral sphincter (women; men after prostatectomy)"
+              }
+            ],
+            [
+              {
+                "text": "Supervised pelvic floor muscle training for at least 3 months",
+                "bold": true
+              },
+              {
+                "text": "; then a mid-urethral sling or other surgery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-overflow",
+          "cells": [
+            [
+              {
+                "text": "Overflow"
+              }
+            ],
+            [
+              {
+                "text": "Dribbling, poor stream, incomplete emptying, a palpable bladder"
+              }
+            ],
+            [
+              {
+                "text": "Outlet obstruction (BPH, stricture, faecal loading) or an underactive detrusor (diabetes, spinal disease, anticholinergics)"
+              }
+            ],
+            [
+              {
+                "text": "Treat the cause; alpha-blocker for BPH; intermittent catheterisation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-functional",
+          "cells": [
+            [
+              {
+                "text": "Functional"
+              }
+            ],
+            [
+              {
+                "text": "Bladder works, but the person cannot get to the toilet"
+              }
+            ],
+            [
+              {
+                "text": "Mobility, cognition, environment"
+              }
+            ],
+            [
+              {
+                "text": "Toileting schedule, commode, clear path"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gp-pvr-pearl",
+      "content": [
+        {
+          "text": "Check a post-void residual (bladder scan) before starting any bladder relaxant.",
+          "bold": true
+        },
+        {
+          "text": " A residual above about 200 mL suggests retention: an antimuscarinic or mirabegron would make overflow worse."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gp-ui",
+      "questionId": "q-gp-ui"
+    },
+    {
+      "type": "trap",
+      "id": "b-gp-catheter-trap",
+      "title": "Where people go wrong: a long-term catheter for incontinence",
+      "content": [
+        {
+          "text": "An indwelling catheter is not a treatment for incontinence. It causes infection, stones, urethral injury and delirium. Keep it for "
+        },
+        {
+          "text": "retention that cannot be managed otherwise, healing of a pressure injury in an incontinent patient, or comfort at the end of life",
+          "bold": true
+        },
+        {
+          "text": ". Pads, toileting and treating the type come first."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gp-ui-drugs",
+      "content": [
+        {
+          "text": "For urge incontinence that does not respond to bladder training, "
+        },
+        {
+          "text": "mirabegron",
+          "bold": true
+        },
+        {
+          "text": " (a beta-3 agonist) avoids anticholinergic effects; check BP, as it can raise it. Antimuscarinics (oxybutynin, tolterodine, solifenacin) work but add to anticholinergic burden; "
+        },
+        {
+          "text": "avoid oxybutynin",
+          "bold": true
+        },
+        {
+          "text": " in older people. Vaginal oestrogen helps urgency and recurrent UTIs in postmenopausal women. Intravesical botulinum toxin is an option when drugs fail, with a risk of retention. Nocturia: reduce evening fluid and caffeine, treat heart failure and sleep apnoea; desmopressin causes hyponatraemia in older people and is avoided."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gp-catheter",
+      "questionId": "q-gp-catheter"
+    },
+    {
+      "type": "heading",
+      "id": "h-gp-pressure",
+      "level": 1,
+      "text": "Pressure injuries",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-gp-pi-what",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "pressure injury",
+          "bold": true
+        },
+        {
+          "text": " (pressure ulcer, bedsore) is damage to skin and underlying tissue from "
+        },
+        {
+          "text": "sustained pressure, often with shear",
+          "bold": true
+        },
+        {
+          "text": ", over a bony prominence: the sacrum, heels, hips, ischia. Muscle and fat are more sensitive to pressure than skin, so damage can start deep and appear later. Risk is highest in people who are immobile, malnourished, incontinent, sedated, or have diabetes or vascular disease; a hip fracture patient can develop one in the first 24 hours."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gp-pi-stages",
+      "caption": "Pressure injury stages (NPIAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "What you see"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            [
+              {
+                "text": "Stage 1"
+              }
+            ],
+            [
+              {
+                "text": "Intact skin with "
+              },
+              {
+                "text": "non-blanchable redness",
+                "bold": true
+              },
+              {
+                "text": " (may look purple or darker on brown skin; feel for warmth, firmness)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            [
+              {
+                "text": "Stage 2"
+              }
+            ],
+            [
+              {
+                "text": "Partial-thickness loss with exposed dermis: a shallow pink wound or an intact or broken blister"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "Stage 3"
+              }
+            ],
+            [
+              {
+                "text": "Full-thickness skin loss",
+                "bold": true
+              },
+              {
+                "text": ": fat visible, granulation tissue, slough possible; no fascia, muscle, tendon or bone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            [
+              {
+                "text": "Stage 4"
+              }
+            ],
+            [
+              {
+                "text": "Full-thickness loss with "
+              },
+              {
+                "text": "exposed fascia, muscle, tendon, cartilage or bone",
+                "bold": true
+              },
+              {
+                "text": "; osteomyelitis risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-unst",
+          "cells": [
+            [
+              {
+                "text": "Unstageable"
+              }
+            ],
+            [
+              {
+                "text": "Base hidden by slough or eschar; stage 3 or 4 underneath"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dtpi",
+          "cells": [
+            [
+              {
+                "text": "Deep tissue pressure injury"
+              }
+            ],
+            [
+              {
+                "text": "Persistent non-blanchable deep red, maroon or purple discoloration, or a blood-filled blister, over intact skin"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-gp-pi-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "afb0e094186e75fd9fd3920dcbe32c789b9deedf511622bab4134db02dbfd9f1",
+        "width": 1600,
+        "height": 2072
+      },
+      "alt": "Sacral skin with a large open wound below a paper ruler: a bed of bright red granulation tissue, a few small yellow patches of slough, and darkened skin at the edges.",
+      "caption": "A stage 3 sacral pressure injury: full-thickness skin loss with a red granulating base and small patches of yellow slough. No bone, tendon or muscle is visible, which would make it stage 4.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Recurrent stage 3 sacral pressure injury (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13499435/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2026;18(8):e114973, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-gp-pi-prevent",
+      "content": [
+        {
+          "text": "Prevention",
+          "bold": true
+        },
+        {
+          "text": " works better than treatment: assess risk on admission (the "
+        },
+        {
+          "text": "Braden scale",
+          "bold": true
+        },
+        {
+          "text": "; 18 or less means at risk), inspect the skin daily, "
+        },
+        {
+          "text": "reposition regularly",
+          "bold": true
+        },
+        {
+          "text": " (commonly every 2 hours in bed, adjusted to the person and the surface), use a "
+        },
+        {
+          "text": "pressure-redistributing mattress",
+          "bold": true
+        },
+        {
+          "text": ", float the heels, keep skin clean and dry, and correct nutrition. "
+        },
+        {
+          "text": "Treatment",
+          "bold": true
+        },
+        {
+          "text": ": offload the area completely, debride dead tissue (not stable dry heel eschar), keep the wound moist and clean, treat infection (suspect "
+        },
+        {
+          "text": "osteomyelitis",
+          "bold": true
+        },
+        {
+          "text": " in a stage 4 sacral wound with bone exposed or a non-healing base: probe to bone, MRI, bone biopsy), control pain, and refer for surgical flap repair where it suits the patient's goals."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gp-pi-trap",
+      "title": "Where people go wrong: reverse staging",
+      "content": [
+        {
+          "text": "A healing stage 4 is not \"now a stage 2\": "
+        },
+        {
+          "text": "pressure injuries are not reverse-staged",
+          "bold": true
+        },
+        {
+          "text": ". It is a healing stage 4, because the tissue that fills it is scar, not normal skin, and breaks down easily. And a black eschar on a heel that is dry and stable is left alone; removing it opens a wound that may never heal in poor circulation."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gp-india-pi",
+      "content": [
+        {
+          "text": "Pressure injuries are common in Indian homes, where family members provide most care for bed-bound relatives without air mattresses or training in turning. Teaching the family to "
+        },
+        {
+          "text": "turn every 2 hours, keep the skin dry, use pillows between the knees and under the calves",
+          "bold": true
+        },
+        {
+          "text": " to float the heels, and feed well prevents most of them. The NPHCE funds geriatric wards and home-based care, and many palliative care units teach families to prevent and dress pressure injuries at home."
+        }
+      ],
+      "sources": [
+        "National Programme for Health Care of the Elderly, MoHFW",
+        "Indian Association of Palliative Care: home care training material"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gp-pi",
+      "questionId": "q-gp-pi"
+    },
+    {
+      "type": "summary",
+      "id": "b-gp-summary",
+      "points": [
+        {
+          "id": "p-pk",
+          "text": [
+            {
+              "text": "Older kidneys clear less despite normal creatinine; dose by creatinine clearance."
+            }
+          ]
+        },
+        {
+          "id": "p-cascade",
+          "text": [
+            {
+              "text": "New symptom on a new drug: suspect a prescribing cascade."
+            }
+          ]
+        },
+        {
+          "id": "p-acb",
+          "text": [
+            {
+              "text": "Anticholinergic burden adds up: confusion, retention, constipation, falls."
+            }
+          ]
+        },
+        {
+          "id": "p-beers",
+          "text": [
+            {
+              "text": "Beers 2023: avoid benzodiazepines, sulfonylureas, long-term NSAIDs and PPIs, aspirin for primary prevention; prefer apixaban."
+            }
+          ]
+        },
+        {
+          "id": "p-start",
+          "text": [
+            {
+              "text": "STOPP/START v3 also finds drugs wrongly left out."
+            }
+          ]
+        },
+        {
+          "id": "p-depres",
+          "text": [
+            {
+              "text": "Deprescribe one drug at a time, taper hypnotics, and follow up."
+            }
+          ]
+        },
+        {
+          "id": "p-diappers",
+          "text": [
+            {
+              "text": "Incontinence: DIAPPERS first; urge (mirabegron), stress (pelvic floor), overflow (relieve, find cause)."
+            }
+          ]
+        },
+        {
+          "id": "p-pvr",
+          "text": [
+            {
+              "text": "Check a post-void residual before any bladder relaxant."
+            }
+          ]
+        },
+        {
+          "id": "p-pi",
+          "text": [
+            {
+              "text": "Pressure injury stages 1 to 4, unstageable, deep tissue; never reverse-stage."
+            }
+          ]
+        },
+        {
+          "id": "p-pi-prev",
+          "text": [
+            {
+              "text": "Prevent with risk scoring, turning, the right mattress, dry skin and nutrition."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gp-cascade",
+      "stem": "An 81-year-old woman with Alzheimer disease started donepezil 3 months ago. She now has urgency and leaks urine. Her GP is about to prescribe oxybutynin. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oxybutynin is appropriate for urge incontinence"
+        },
+        {
+          "key": "B",
+          "text": "Consider that donepezil caused the urgency; review it before adding an antimuscarinic"
+        },
+        {
+          "key": "C",
+          "text": "Switch to tolterodine, which is safer"
+        },
+        {
+          "key": "D",
+          "text": "Insert a long-term urinary catheter"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Oxybutynin is a standard drug for urge incontinence. But it crosses into the brain, blocks the effect of donepezil and worsens cognition.",
+          "C": "Tolterodine is less brain-penetrant, which sounds safer. But it is still an antimuscarinic treating a side effect, and the cascade continues.",
+          "D": "A catheter removes the leaking. But it brings infection and discomfort and treats a drug effect with a device."
+        },
+        "whyRight": "Cholinesterase inhibitors increase bladder contractility and can cause urge incontinence. Treating it with an antimuscarinic is a prescribing cascade that also undoes the donepezil. Review the donepezil first; if a bladder drug is needed, mirabegron avoids anticholinergic effects.",
+        "memoryCues": [
+          "New symptom on a new drug: suspect the drug.",
+          "Donepezil plus oxybutynin cancel out."
+        ],
+        "allOptions": {
+          "A": "Prescribing cascade; harms cognition.",
+          "B": "Correct.",
+          "C": "Still a cascade.",
+          "D": "Device for a drug effect."
+        },
+        "references": [
+          {
+            "source": "AGS Beers Criteria 2023"
+          },
+          {
+            "source": "Gill SS et al. Arch Intern Med 2005 (cholinesterase inhibitors and anticholinergic prescribing)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "polypharmacy",
+        "incontinence"
+      ],
+      "teaches": [
+        "b-gp-cascade-pearl"
+      ]
+    },
+    {
+      "id": "q-gp-beers",
+      "stem": "A 79-year-old man with AF (CHA2DS2-VASc 4), eGFR 52 and no history of bleeding is starting an anticoagulant. Which choice do the 2023 Beers Criteria favour?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Warfarin, because it is cheap and reversible"
+        },
+        {
+          "key": "B",
+          "text": "Rivaroxaban 20 mg daily"
+        },
+        {
+          "key": "C",
+          "text": "Apixaban"
+        },
+        {
+          "key": "D",
+          "text": "Aspirin 75 mg, because of his age"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Warfarin is cheap and well known. But Beers 2023 advises against starting it as first choice unless DOACs are contraindicated or unaffordable, because of more bleeding.",
+          "B": "Rivaroxaban is once daily and convenient. But Beers 2023 advises avoiding it for long-term AF and VTE in older adults in favour of safer options.",
+          "D": "Aspirin feels gentler for an old man. But it does not prevent AF strokes well and bleeds nearly as much in old age."
+        },
+        "whyRight": "Beers 2023 prefers apixaban for AF and VTE in older adults because it causes less major and GI bleeding than warfarin and rivaroxaban. Check the dose criteria (age, weight, creatinine).",
+        "memoryCues": [
+          "Old age and AF: apixaban first (Beers 2023)."
+        ],
+        "allOptions": {
+          "A": "Not first choice.",
+          "B": "Avoid for long-term use.",
+          "C": "Correct.",
+          "D": "Ineffective for AF stroke."
+        },
+        "references": [
+          {
+            "source": "AGS Beers Criteria 2023, J Am Geriatr Soc 2023;71:2052-81"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Beers",
+        "anticoagulation"
+      ],
+      "teaches": [
+        "b-gp-beers"
+      ]
+    },
+    {
+      "id": "q-gp-deprescribe",
+      "stem": "A 75-year-old woman has taken zolpidem 10 mg every night for 6 years. She agrees to stop after a fall. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop it today; zolpidem does not cause withdrawal"
+        },
+        {
+          "key": "B",
+          "text": "Taper gradually over weeks, with sleep advice or CBT for insomnia"
+        },
+        {
+          "key": "C",
+          "text": "Switch to diazepam 10 mg at night"
+        },
+        {
+          "key": "D",
+          "text": "Switch to promethazine at night"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Z-drugs are marketed as different from benzodiazepines. But they act at the same receptor and stopping suddenly after years causes rebound insomnia and withdrawal.",
+          "C": "Switching to a long-acting benzodiazepine is used in alcohol withdrawal. In an older woman, diazepam's long half-life adds falls and confusion.",
+          "D": "An antihistamine feels like a gentle hypnotic. But promethazine is strongly anticholinergic and on the Beers list."
+        },
+        "whyRight": "Long-term hypnotics are tapered over weeks (for example a quarter of the dose every 2 weeks, slower near the end) with sleep hygiene and CBT for insomnia, which works in older people. Most stay off.",
+        "memoryCues": [
+          "Hypnotic after years: taper, plus CBT-I."
+        ],
+        "allOptions": {
+          "A": "Rebound and withdrawal.",
+          "B": "Correct.",
+          "C": "Long half-life worsens falls.",
+          "D": "Anticholinergic; Beers list."
+        },
+        "references": [
+          {
+            "source": "AGS Beers Criteria 2023"
+          },
+          {
+            "source": "Deprescribing.org benzodiazepine receptor agonist algorithm, Pottie K et al. Can Fam Physician 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "deprescribing"
+      ],
+      "teaches": [
+        "b-gp-deprescribe"
+      ]
+    },
+    {
+      "id": "q-gp-ui",
+      "stem": "A 77-year-old man with diabetes has dribbling incontinence day and night, a weak stream and a feeling of incomplete emptying. A bladder scan after voiding shows 480 mL. What is the most appropriate first action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start oxybutynin"
+        },
+        {
+          "key": "B",
+          "text": "Start mirabegron"
+        },
+        {
+          "key": "C",
+          "text": "Relieve retention with a catheter and look for obstruction and drug causes"
+        },
+        {
+          "key": "D",
+          "text": "Pelvic floor muscle training"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Leaking and frequency suggest an overactive bladder. But a residual of 480 mL is retention; an antimuscarinic would worsen it.",
+          "B": "Mirabegron is the safer bladder drug in older people. But it also relaxes the detrusor and would worsen overflow.",
+          "D": "Pelvic floor training treats stress incontinence. This is overflow."
+        },
+        "whyRight": "A large post-void residual with dribbling means overflow incontinence. Decompress the bladder, then look for the cause: prostatic obstruction, faecal impaction, anticholinergic drugs, or an underactive detrusor from diabetic neuropathy.",
+        "memoryCues": [
+          "Big residual: overflow, never a bladder relaxant."
+        ],
+        "allOptions": {
+          "A": "Worsens retention.",
+          "B": "Worsens retention.",
+          "C": "Correct.",
+          "D": "Wrong type."
+        },
+        "references": [
+          {
+            "source": "NICE CG97 Lower urinary tract symptoms in men 2010 (updated 2015)"
+          },
+          {
+            "source": "AUA/SUFU non-neurogenic chronic urinary retention 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "incontinence"
+      ],
+      "teaches": [
+        "b-gp-ui-types"
+      ]
+    },
+    {
+      "id": "q-gp-catheter",
+      "stem": "A 70-year-old woman leaks small amounts when she coughs or lifts her grandchild. She has no urgency and a normal post-void residual. What is the first-line treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mirabegron"
+        },
+        {
+          "key": "B",
+          "text": "Supervised pelvic floor muscle training for at least 3 months"
+        },
+        {
+          "key": "C",
+          "text": "Long-term urethral catheter"
+        },
+        {
+          "key": "D",
+          "text": "Immediate mid-urethral sling surgery"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Mirabegron is the preferred bladder drug in old age. But it treats urge incontinence, and she has stress incontinence.",
+          "C": "A catheter stops the leak. But it is not a treatment for incontinence and causes infection and injury.",
+          "D": "Slings work well for stress incontinence. They are offered after pelvic floor training fails."
+        },
+        "whyRight": "Leaking with coughing and lifting is stress incontinence. Supervised pelvic floor muscle training for at least 3 months is first-line, at any age; surgery follows if it fails.",
+        "memoryCues": [
+          "Stress: pelvic floor first."
+        ],
+        "allOptions": {
+          "A": "For urge.",
+          "B": "Correct.",
+          "C": "Not a treatment.",
+          "D": "Second-line."
+        },
+        "references": [
+          {
+            "source": "NICE NG123 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "incontinence"
+      ],
+      "teaches": [
+        "b-gp-ui-types"
+      ]
+    },
+    {
+      "id": "q-gp-pi",
+      "stem": "A bed-bound 85-year-old has a sacral wound in which bone can be felt with a sterile probe. The wound has not healed in 3 months despite good offloading. What is the stage, and what must be excluded?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage 3; cellulitis"
+        },
+        {
+          "key": "B",
+          "text": "Stage 4; osteomyelitis"
+        },
+        {
+          "key": "C",
+          "text": "Unstageable; deep tissue injury"
+        },
+        {
+          "key": "D",
+          "text": "Stage 2; candida infection"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A deep wound with granulation looks like stage 3. But bone that can be felt means stage 4.",
+          "C": "Unstageable is for a base hidden by slough or eschar. Here the base can be probed down to bone.",
+          "D": "Moist sacral skin often grows candida. But stage 2 is partial thickness only."
+        },
+        "whyRight": "Exposed or palpable bone makes it stage 4. A non-healing stage 4 wound over bone needs osteomyelitis excluded: probe to bone, MRI and ideally a bone biopsy for culture.",
+        "memoryCues": [
+          "Bone felt: stage 4, think osteomyelitis."
+        ],
+        "allOptions": {
+          "A": "Too shallow a stage.",
+          "B": "Correct.",
+          "C": "Base is visible.",
+          "D": "Partial thickness only."
+        },
+        "references": [
+          {
+            "source": "NPIAP/EPUAP/PPPIA International Guideline 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pressure injury"
+      ],
+      "teaches": [
+        "b-gp-pi-stages",
+        "b-gp-pi-prevent"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gp-crcl",
+      "front": "Why use creatinine clearance rather than serum creatinine for dosing in the old?",
+      "back": "Low muscle mass keeps creatinine normal while clearance is reduced; Cockcroft-Gault estimates it.",
+      "sourceBlockId": "b-gp-pk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-poly",
+      "front": "Definition of polypharmacy?",
+      "back": "Usually 5 or more regular drugs.",
+      "sourceBlockId": "b-gp-poly",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-cascade",
+      "front": "What is a prescribing cascade? One example.",
+      "back": "A side effect treated as a new disease with another drug: amlodipine oedema treated with furosemide.",
+      "sourceBlockId": "b-gp-cascade-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-acb",
+      "front": "Effects of high anticholinergic burden?",
+      "back": "Confusion, constipation, urinary retention, dry mouth, blurred vision, falls; linked with dementia.",
+      "sourceBlockId": "b-gp-acb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-start",
+      "front": "What does START add that Beers does not?",
+      "back": "Drugs wrongly omitted, such as anticoagulation in AF or a laxative with an opioid.",
+      "sourceBlockId": "b-gp-tools",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-su",
+      "front": "Beers 2023 on sulfonylureas?",
+      "back": "Avoid as first- or second-line; if unavoidable, use a short-acting one; prolonged hypoglycaemia risk.",
+      "sourceBlockId": "b-gp-beers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-doac",
+      "front": "Preferred anticoagulant for AF in older adults per Beers 2023?",
+      "back": "Apixaban; avoid starting warfarin first-line and avoid rivaroxaban long term.",
+      "sourceBlockId": "b-gp-beers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-hba1c",
+      "front": "HbA1c target for a frail older adult?",
+      "back": "Below 8.0% if health is complex; in very complex or poor health, no HbA1c target; avoid hypoglycaemia.",
+      "sourceBlockId": "b-gp-sulfo-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-taper",
+      "front": "Which drugs must be tapered when deprescribing?",
+      "back": "Benzodiazepines and Z-drugs, antidepressants, beta-blockers, PPIs, gabapentinoids.",
+      "sourceBlockId": "b-gp-deprescribe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-diappers",
+      "front": "DIAPPERS stands for?",
+      "back": "Delirium, Infection, Atrophic vaginitis, Pharmaceuticals, Psychological, Excess urine output, Restricted mobility, Stool impaction.",
+      "sourceBlockId": "b-gp-diappers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-urge",
+      "front": "Commonest type of incontinence in old age and its mechanism?",
+      "back": "Urge incontinence, from detrusor overactivity.",
+      "sourceBlockId": "b-gp-ui-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-stress-rx",
+      "front": "First-line treatment of stress incontinence?",
+      "back": "Supervised pelvic floor muscle training for at least 3 months.",
+      "sourceBlockId": "b-gp-ui-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-pvr",
+      "front": "What must you check before a bladder relaxant?",
+      "back": "Post-void residual; above about 200 mL suggests retention.",
+      "sourceBlockId": "b-gp-pvr-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-catheter",
+      "front": "Three reasons for a long-term catheter in an older person?",
+      "back": "Unmanageable retention, healing a pressure injury in incontinence, comfort at the end of life.",
+      "sourceBlockId": "b-gp-catheter-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-pi-stages",
+      "front": "Stage 3 versus stage 4 pressure injury?",
+      "back": "Stage 3: full-thickness skin loss, fat visible. Stage 4: fascia, muscle, tendon or bone exposed.",
+      "sourceBlockId": "b-gp-pi-stages",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-braden",
+      "front": "Pressure injury risk score and its cut-off?",
+      "back": "Braden scale; 18 or less means at risk.",
+      "sourceBlockId": "b-gp-pi-prevent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-reverse",
+      "front": "Can a healing stage 4 be called stage 2?",
+      "back": "No: pressure injuries are not reverse-staged; it is a healing stage 4.",
+      "sourceBlockId": "b-gp-pi-trap",
+      "kind": "manual"
+    }
+  ]
+}

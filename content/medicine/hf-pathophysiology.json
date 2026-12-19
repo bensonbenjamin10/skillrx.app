@@ -1,0 +1,1513 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hf-pathophysiology",
+    "title": "Heart failure: definitions, causes and mechanisms",
+    "book": "harrisons-21e",
+    "chapter": 257,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 17
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 11
+      }
+    ],
+    "aliases": [
+      "HFrEF",
+      "HFpEF",
+      "HFmrEF",
+      "HFimpEF",
+      "Congestive cardiac failure",
+      "Peripartum cardiomyopathy",
+      "Cardiac remodelling"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1930,
+      "to": 1939
+    },
+    "guidelines": [
+      "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure",
+      "ESC 2023 Focused Update of the 2021 heart failure guidelines",
+      "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure",
+      "Universal Definition and Classification of Heart Failure (HFSA/HFA/JHFS), 2021",
+      "ESC HFA position statement on peripartum cardiomyopathy, 2019",
+      "Cardiological Society of India position statement on management of heart failure in India, 2018"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T21:00:00Z"
+  },
+  "warmup": [
+    "q-hfp-classes",
+    "q-hfp-np"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hfp-define",
+      "level": 1,
+      "text": "What heart failure is, and how EF divides it",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-define",
+      "content": [
+        {
+          "text": "Heart failure is a "
+        },
+        {
+          "text": "clinical syndrome, not a diagnosis on its own",
+          "bold": true
+        },
+        {
+          "text": ". The 2021 universal definition needs three things: symptoms or signs (breathlessness, fatigue, oedema, a raised JVP), caused by a structural or functional abnormality of the heart, and backed by either a raised natriuretic peptide or objective evidence of congestion in the lungs or the body (on X-ray, echo or catheter). A raised BNP alone is not heart failure, and nor is a low EF in a patient who has no symptoms. Every diagnosis of heart failure should go on to name its cause."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-ef-classes",
+      "content": [
+        {
+          "text": "Treatment trials sort patients by the left ventricular ejection fraction (LVEF), so the guidelines do too. "
+        },
+        {
+          "text": "HFrEF",
+          "bold": true
+        },
+        {
+          "text": " (reduced) is an LVEF of 40% or less. "
+        },
+        {
+          "text": "HFmrEF",
+          "bold": true
+        },
+        {
+          "text": " (mildly reduced) is 41 to 49%. "
+        },
+        {
+          "text": "HFpEF",
+          "bold": true
+        },
+        {
+          "text": " (preserved) is 50% or more, with evidence of a structural or functional abnormality that explains raised filling pressures, such as LV hypertrophy, a large left atrium or a raised natriuretic peptide. A fourth group, "
+        },
+        {
+          "text": "HFimpEF",
+          "bold": true
+        },
+        {
+          "text": " (improved), is a patient whose LVEF was 40% or less, has risen by at least 10 points, and is now above 40%."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hfp-ef-table",
+      "caption": "The EF classes of heart failure (ESC 2021, ACC/AHA 2022, universal definition)",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "LVEF",
+        "What else is needed",
+        "Typical patient"
+      ],
+      "rows": [
+        {
+          "id": "r-hfref",
+          "cells": [
+            [
+              {
+                "text": "HFrEF"
+              }
+            ],
+            [
+              {
+                "text": "40% or less"
+              }
+            ],
+            [
+              {
+                "text": "Symptoms or signs"
+              }
+            ],
+            [
+              {
+                "text": "Younger, often male; after an MI or with a dilated cardiomyopathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hfmref",
+          "cells": [
+            [
+              {
+                "text": "HFmrEF"
+              }
+            ],
+            [
+              {
+                "text": "41 to 49%"
+              }
+            ],
+            [
+              {
+                "text": "Symptoms or signs; structural disease supports it"
+              }
+            ],
+            [
+              {
+                "text": "Behaves more like HFrEF; often ischaemic"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hfpef",
+          "cells": [
+            [
+              {
+                "text": "HFpEF"
+              }
+            ],
+            [
+              {
+                "text": "50% or more"
+              }
+            ],
+            [
+              {
+                "text": "Structural or functional abnormality with raised filling pressure or raised natriuretic peptide"
+              }
+            ],
+            [
+              {
+                "text": "Older, often female, with hypertension, obesity, diabetes, AF or CKD"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hfimpef",
+          "cells": [
+            [
+              {
+                "text": "HFimpEF"
+              }
+            ],
+            [
+              {
+                "text": "Was 40% or less; now above 40% after a rise of 10 points or more"
+              }
+            ],
+            [
+              {
+                "text": "Keeps its HF label"
+              }
+            ],
+            [
+              {
+                "text": "A cardiomyopathy that recovered on treatment"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfp-impef-trap",
+      "title": "Where people go wrong: 'improved' means 'cured'",
+      "content": [
+        {
+          "text": "An LVEF that rises from 30% to 50% on treatment tempts a label of HFpEF and a stop to the drugs. "
+        },
+        {
+          "text": "HFimpEF stays HFimpEF: the myocardium is still abnormal, and stopping treatment lets the EF fall again.",
+          "bold": true
+        },
+        {
+          "text": " It is not reclassified as HFpEF, which is a different disease with different drugs. Management details are in the next chapter's note."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-epi",
+      "content": [
+        {
+          "text": "Heart failure affects about "
+        },
+        {
+          "text": "1 to 2% of adults",
+          "bold": true
+        },
+        {
+          "text": " in high-income countries and more than one in ten people over 70. About half have a preserved EF, and that share grows as populations age and grow heavier. After a first admission for heart failure, death and readmission are common within a year, so the syndrome carries a prognosis worse than many cancers."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfp-q-classes",
+      "questionId": "q-hfp-classes"
+    },
+    {
+      "type": "india",
+      "id": "b-hfp-india-epi",
+      "content": [
+        {
+          "text": "Indian patients with heart failure are about a decade younger than Western patients",
+          "bold": true
+        },
+        {
+          "text": " and are more often men. The Trivandrum Heart Failure Registry and the ICMR National Heart Failure Registry found a mean age near 60, ischaemic heart disease as the commonest cause (about seven in ten), and high in-hospital and one-year mortality. Few patients left hospital on full guideline-directed therapy. The burden of heart failure in India is estimated in the millions, but no community survey has yet measured it well."
+        }
+      ],
+      "sources": [
+        "Harikrishnan S et al. Trivandrum Heart Failure Registry, Eur J Heart Fail 2015",
+        "Harikrishnan S et al. ICMR National Heart Failure Registry of India, Nat Commun 2025",
+        "Cardiological Society of India position statement on heart failure, Indian Heart J 2018"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfp-q-define",
+      "questionId": "q-hfp-define"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfp-causes",
+      "level": 1,
+      "text": "Causes and precipitants",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-causes-intro",
+      "content": [
+        {
+          "text": "Any disease of the myocardium, valves, pericardium, conduction system or great vessels can end in heart failure; so can a heart that is normal but asked to pump too much. In most of the world, including India, "
+        },
+        {
+          "text": "coronary artery disease and hypertension",
+          "bold": true
+        },
+        {
+          "text": " cause most cases. Ask two questions of every patient: what damaged the heart (the cause), and what tipped it over now (the precipitant)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hfp-causes-table",
+      "caption": "Causes of heart failure, grouped by mechanism",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples",
+        "A clue at the bedside"
+      ],
+      "rows": [
+        {
+          "id": "r-ischaemic",
+          "cells": [
+            [
+              {
+                "text": "Ischaemic"
+              }
+            ],
+            [
+              {
+                "text": "Prior MI, hibernating myocardium, ischaemic cardiomyopathy"
+              }
+            ],
+            [
+              {
+                "text": "Angina, Q waves, regional wall-motion loss on echo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pressure",
+          "cells": [
+            [
+              {
+                "text": "Pressure overload"
+              }
+            ],
+            [
+              {
+                "text": "Hypertension, aortic stenosis"
+              }
+            ],
+            [
+              {
+                "text": "Concentric LVH; an ejection systolic murmur"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-volume",
+          "cells": [
+            [
+              {
+                "text": "Volume overload"
+              }
+            ],
+            [
+              {
+                "text": "Mitral or aortic regurgitation, rheumatic heart disease"
+              }
+            ],
+            [
+              {
+                "text": "A pansystolic or early diastolic murmur"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dcm",
+          "cells": [
+            [
+              {
+                "text": "Dilated cardiomyopathy"
+              }
+            ],
+            [
+              {
+                "text": "Genetic (titin and others), alcohol, myocarditis, peripartum, anthracyclines and trastuzumab, persistent tachycardia"
+              }
+            ],
+            [
+              {
+                "text": "Big LV with global hypokinesia; family history"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-infiltrative",
+          "cells": [
+            [
+              {
+                "text": "Infiltrative and restrictive"
+              }
+            ],
+            [
+              {
+                "text": "Amyloidosis (AL, transthyretin), sarcoidosis, haemochromatosis, endomyocardial fibrosis"
+              }
+            ],
+            [
+              {
+                "text": "Thick walls with low ECG voltage; preserved EF"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pericardial",
+          "cells": [
+            [
+              {
+                "text": "Pericardial"
+              }
+            ],
+            [
+              {
+                "text": "Constrictive pericarditis (in India, often after tuberculosis)"
+              }
+            ],
+            [
+              {
+                "text": "Raised JVP with a clear chest; Kussmaul sign"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-high-output",
+          "cells": [
+            [
+              {
+                "text": "High output"
+              }
+            ],
+            [
+              {
+                "text": "Severe anaemia, thyrotoxicosis, AV fistula, beriberi, Paget disease"
+              }
+            ],
+            [
+              {
+                "text": "Warm peripheries, bounding pulse, wide pulse pressure"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hfp-dcm-list",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-genetic",
+          "text": [
+            {
+              "text": "Genetic:",
+              "bold": true
+            },
+            {
+              "text": " truncating variants in titin (TTN) are the commonest single cause of familial DCM; lamin A/C (LMNA) and filamin C carry a high risk of arrhythmic death. Screen first-degree relatives with ECG and echo."
+            }
+          ]
+        },
+        {
+          "id": "i-alcohol",
+          "text": [
+            {
+              "text": "Alcohol:",
+              "bold": true
+            },
+            {
+              "text": " heavy drinking for years; may recover with abstinence."
+            }
+          ]
+        },
+        {
+          "id": "i-toxic",
+          "text": [
+            {
+              "text": "Cardiotoxic cancer drugs:",
+              "bold": true
+            },
+            {
+              "text": " anthracyclines cause dose-related, largely permanent damage; trastuzumab causes dysfunction that usually recovers when it is stopped."
+            }
+          ]
+        },
+        {
+          "id": "i-tachy",
+          "text": [
+            {
+              "text": "Tachycardia-induced:",
+              "bold": true
+            },
+            {
+              "text": " weeks of fast AF, flutter or incessant tachycardia; the EF recovers once the rate is controlled."
+            }
+          ]
+        },
+        {
+          "id": "i-myocarditis",
+          "text": [
+            {
+              "text": "Myocarditis:",
+              "bold": true
+            },
+            {
+              "text": " viral, autoimmune, or from immune checkpoint inhibitors."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfp-q-highoutput",
+      "questionId": "q-hfp-highoutput"
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-ppcm",
+      "content": [
+        {
+          "text": "Peripartum cardiomyopathy",
+          "bold": true
+        },
+        {
+          "text": " is heart failure from LV systolic dysfunction (LVEF below 45%) that appears towards the end of pregnancy or in the months after delivery, mostly in the first month postpartum, with no other cause found. Risks include pre-eclampsia and hypertension, twin pregnancy, older maternal age and multiparity. One proposed mechanism is a cleaved 16-kDa fragment of prolactin that damages the endothelium and myocytes. About half recover their EF; "
+        },
+        {
+          "text": "a later pregnancy can bring it back",
+          "bold": true
+        },
+        {
+          "text": ", especially if the EF has not recovered."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hfp-india-causes",
+      "content": [
+        {
+          "text": "Indian practice sees causes that Western textbooks treat as rare. "
+        },
+        {
+          "text": "Rheumatic heart disease",
+          "bold": true
+        },
+        {
+          "text": " is still a leading cause of heart failure in young Indian adults, from mitral stenosis and mixed valve disease. "
+        },
+        {
+          "text": "Endomyocardial fibrosis",
+          "bold": true
+        },
+        {
+          "text": " was once common in Kerala and coastal South India, though it is now seen far less. "
+        },
+        {
+          "text": "Tuberculous constrictive pericarditis",
+          "bold": true
+        },
+        {
+          "text": " mimics heart failure with a clear chest. Wet "
+        },
+        {
+          "text": "beriberi",
+          "bold": true
+        },
+        {
+          "text": " (thiamine deficiency) still occurs with polished-rice diets and alcohol, and reverses quickly with thiamine. Peripartum cardiomyopathy is well documented in Indian series."
+        }
+      ],
+      "sources": [
+        "Cardiological Society of India position statement on heart failure, Indian Heart J 2018",
+        "Harikrishnan S et al. Trivandrum Heart Failure Registry, Eur J Heart Fail 2015"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hfp-ms-xray",
+      "kind": "scan",
+      "asset": {
+        "sha256": "1bd284919e0297bbc835434993d92f00d21ba0d29d1c12eb87a5d8333cfab1f7",
+        "width": 750,
+        "height": 868
+      },
+      "alt": "Frontal (PA) chest X-ray of a young adult: the left heart border is straight to slightly convex below the aortic knuckle, marked by an arrow, with fullness at both hila.",
+      "caption": "Severe rheumatic mitral stenosis on a PA film: the enlarged left atrium straightens the left heart border (arrow), the 'mitralised' heart. This film was first read as normal.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray in severe rheumatic mitral stenosis, straightened left heart border (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13225464/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Cureus 2026;18(6):e110054, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-precipitants",
+      "content": [
+        {
+          "text": "A patient with stable, compensated heart failure is usually tipped into decompensation by something new. The commonest are "
+        },
+        {
+          "text": "stopping drugs or eating salt",
+          "bold": true
+        },
+        {
+          "text": ", uncontrolled blood pressure, new AF or another arrhythmia, acute ischaemia, infection (pneumonia above all), and drugs that retain sodium or depress the heart: NSAIDs, glitazones, non-dihydropyridine calcium-channel blockers. Anaemia, thyroid disease, pulmonary embolism, kidney injury, alcohol and pregnancy add to the list."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-hfp-precip-mnemonic",
+      "mnemonic": "FAILURE",
+      "expansion": [
+        {
+          "text": "Precipitants of decompensation: "
+        },
+        {
+          "text": "F",
+          "bold": true
+        },
+        {
+          "text": "orgot medication (or salt and fluid excess); "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "rrhythmia (AF above all), anaemia; "
+        },
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": "schaemia, infection; "
+        },
+        {
+          "text": "L",
+          "bold": true
+        },
+        {
+          "text": "ifestyle (alcohol, salt); "
+        },
+        {
+          "text": "U",
+          "bold": true
+        },
+        {
+          "text": "pregulators (pregnancy, thyroid); "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "enal failure; "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "mbolism (pulmonary) and endocarditis."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfp-nsaid-trap",
+      "title": "Where people go wrong: the painkiller for the swollen knee",
+      "content": [
+        {
+          "text": "An older patient on diuretics comes back breathless a week after an orthopaedic visit. "
+        },
+        {
+          "text": "Ask about NSAIDs every time:",
+          "bold": true
+        },
+        {
+          "text": " they retain sodium, blunt diuretics and harm the kidney. Diclofenac, ibuprofen and over-the-counter combinations are common in India and are rarely mentioned unless asked."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfp-q-precipitant",
+      "questionId": "q-hfp-precipitant"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfp-mechanisms",
+      "level": 1,
+      "text": "How a failing heart compensates, and why that harms it",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-index",
+      "content": [
+        {
+          "text": "Heart failure starts with an "
+        },
+        {
+          "text": "index event",
+          "bold": true
+        },
+        {
+          "text": " that damages or overloads the heart: an infarct, a long period of high blood pressure, a leaky valve, a toxin, a gene. Cardiac output starts to fall. The body reads this as a fall in effective blood volume and responds as it would to bleeding: it holds salt and water, tightens the arteries and drives the heart harder. These responses keep pressure and output up for a while, which is why a patient may be free of symptoms for years after the injury."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-neurohormonal",
+      "content": [
+        {
+          "text": "Three systems carry the response. The "
+        },
+        {
+          "text": "sympathetic system",
+          "bold": true
+        },
+        {
+          "text": " raises heart rate and contractility and constricts arteries and veins. The "
+        },
+        {
+          "text": "renin-angiotensin-aldosterone system",
+          "bold": true
+        },
+        {
+          "text": " (RAAS) is switched on by low renal perfusion and by sympathetic stimulation of the kidney: angiotensin II constricts arteries and drives thirst, and aldosterone holds sodium and causes myocardial fibrosis. "
+        },
+        {
+          "text": "Vasopressin",
+          "bold": true
+        },
+        {
+          "text": " (ADH) holds free water, which is why hyponatraemia marks advanced disease. Over months, each of these becomes "
+        },
+        {
+          "text": "toxic to the myocardium",
+          "bold": true
+        },
+        {
+          "text": ": noradrenaline and angiotensin II promote myocyte death, hypertrophy and fibrosis, and the excess salt and water become congestion. This is why the drugs that improve survival in HFrEF are the ones that block them."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-np",
+      "content": [
+        {
+          "text": "The heart fights back with its own hormones. Stretched ventricular myocytes release "
+        },
+        {
+          "text": "B-type natriuretic peptide",
+          "bold": true
+        },
+        {
+          "text": " (BNP) and the atria release ANP. They cause natriuresis and vasodilatation and oppose RAAS. BNP is made as proBNP and split into active BNP and an inactive fragment, NT-proBNP, released in equal amounts. "
+        },
+        {
+          "text": "Neprilysin",
+          "bold": true
+        },
+        {
+          "text": " breaks down BNP but not NT-proBNP: so on sacubitril, BNP rises from the drug itself while NT-proBNP still tracks the disease. The counter-regulation is real but outmatched, and it gives us the best blood test for heart failure."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hfp-np-pearl",
+      "content": [
+        {
+          "text": "Natriuretic peptides are released by "
+        },
+        {
+          "text": "wall stress",
+          "bold": true
+        },
+        {
+          "text": ". Anything that stretches a chamber raises them, which is why they help diagnose heart failure and why they rise in other conditions too (AF, PE, kidney failure, age)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-remodelling",
+      "content": [
+        {
+          "text": "Remodelling",
+          "bold": true
+        },
+        {
+          "text": " is the change in the size, shape and structure of the ventricle that follows. A pressure load thickens the wall with little dilatation (concentric hypertrophy); a volume load or myocyte loss dilates the chamber (eccentric remodelling). The dilated LV becomes "
+        },
+        {
+          "text": "spherical rather than elliptical",
+          "bold": true
+        },
+        {
+          "text": ": wall stress rises (Laplace), the papillary muscles are pulled apart and the mitral valve leaks (functional mitral regurgitation), which adds more volume load. Remodelling usually starts before symptoms and predicts outcome; drugs that reverse it improve survival."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-cellular",
+      "content": [
+        {
+          "text": "Inside the myocyte, the failing heart handles calcium badly: the sarcoplasmic reticulum pump ("
+        },
+        {
+          "text": "SERCA2a",
+          "bold": true
+        },
+        {
+          "text": ") is down-regulated and the ryanodine receptor leaks, so less calcium is released with each beat and less is taken back up. Beta-receptors are down-regulated after years of sympathetic drive. Myocytes are lost to necrosis, apoptosis and autophagy, replaced by fibrosis, and the fetal gene programme switches back on. Energy supply also fails: the failing heart has been called an "
+        },
+        {
+          "text": "engine out of fuel",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfp-q-np",
+      "questionId": "q-hfp-np"
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-starling",
+      "content": [
+        {
+          "text": "On the "
+        },
+        {
+          "text": "Frank-Starling curve",
+          "bold": true
+        },
+        {
+          "text": ", stretching a normal ventricle with more filling gives a stronger beat. A failing ventricle's curve is lower and flatter: more filling adds little output but raises the filling pressure, and that pressure, passed back to the lungs, is what makes the patient breathless. "
+        },
+        {
+          "text": "Symptoms come from congestion far more often than from low output.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-hfpef",
+      "content": [
+        {
+          "text": "HFpEF",
+          "bold": true
+        },
+        {
+          "text": " is not just 'diastolic HFrEF'. The ventricle contracts normally at rest but is "
+        },
+        {
+          "text": "stiff and relaxes slowly",
+          "bold": true
+        },
+        {
+          "text": ", so it needs a high filling pressure to fill, most of all during exercise, when a fast heart rate shortens diastole. Stiffness comes from concentric hypertrophy, fibrosis and changes in the giant protein titin. The current model holds that comorbidities (obesity, diabetes, hypertension, CKD) cause "
+        },
+        {
+          "text": "systemic inflammation that damages the coronary microvascular endothelium",
+          "bold": true
+        },
+        {
+          "text": ", which then stiffens the myocytes. Left atrial dysfunction, AF, pulmonary hypertension, chronotropic incompetence and skeletal muscle disease add to exercise intolerance."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfp-mr-trap",
+      "title": "Where people go wrong: the murmur that is the result, not the cause",
+      "content": [
+        {
+          "text": "A dilated LV with a pansystolic murmur tempts a diagnosis of primary mitral valve disease and a referral to the surgeon. "
+        },
+        {
+          "text": "In a dilated cardiomyopathy, the mitral regurgitation is usually functional",
+          "bold": true
+        },
+        {
+          "text": ": the valve leaflets are normal but the annulus is stretched and the papillary muscles pulled apart. It improves as the ventricle is treated. Echo tells the two apart by the leaflets themselves."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-symptoms-mech",
+      "content": [
+        {
+          "text": "Each symptom has a mechanism. "
+        },
+        {
+          "text": "Breathlessness",
+          "bold": true
+        },
+        {
+          "text": " comes from raised pulmonary venous pressure: fluid enters the interstitium, the lungs stiffen and J receptors fire. "
+        },
+        {
+          "text": "Orthopnoea",
+          "bold": true
+        },
+        {
+          "text": " follows the shift of blood from the legs and splanchnic bed into the chest on lying flat. "
+        },
+        {
+          "text": "Fatigue",
+          "bold": true
+        },
+        {
+          "text": " reflects low output and deconditioned muscle. Poor kidney perfusion and renal venous congestion together give the "
+        },
+        {
+          "text": "cardiorenal syndrome",
+          "bold": true
+        },
+        {
+          "text": ". Slow circulation and sensitised chemoreceptors give "
+        },
+        {
+          "text": "Cheyne-Stokes breathing",
+          "bold": true
+        },
+        {
+          "text": " in advanced disease. How these appear at the bedside is in the next topic."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfp-q-hfpef",
+      "questionId": "q-hfp-hfpef"
+    },
+    {
+      "type": "summary",
+      "id": "b-hfp-summary",
+      "points": [
+        {
+          "id": "p-define",
+          "text": [
+            {
+              "text": "Heart failure: symptoms or signs, from a cardiac abnormality, backed by a raised natriuretic peptide or objective congestion. Always name the cause."
+            }
+          ]
+        },
+        {
+          "id": "p-ef",
+          "text": [
+            {
+              "text": "HFrEF 40% or less; HFmrEF 41 to 49%; HFpEF 50% or more with structural or functional evidence; HFimpEF was 40% or less, rose 10 points or more, now above 40%."
+            }
+          ]
+        },
+        {
+          "id": "p-impef",
+          "text": [
+            {
+              "text": "HFimpEF is not HFpEF: keep the treatment going."
+            }
+          ]
+        },
+        {
+          "id": "p-causes",
+          "text": [
+            {
+              "text": "Ischaemic heart disease and hypertension cause most HF; in India also RHD, TB constriction, peripartum cardiomyopathy, beriberi and, now less often, EMF."
+            }
+          ]
+        },
+        {
+          "id": "p-precip",
+          "text": [
+            {
+              "text": "Precipitants: nonadherence and salt, AF, ischaemia, infection, uncontrolled BP, NSAIDs, anaemia, PE."
+            }
+          ]
+        },
+        {
+          "id": "p-neuro",
+          "text": [
+            {
+              "text": "Sympathetic, RAAS and vasopressin activation keep output up at first, then damage the heart; the drugs that block them save lives in HFrEF."
+            }
+          ]
+        },
+        {
+          "id": "p-np",
+          "text": [
+            {
+              "text": "BNP and NT-proBNP come from wall stress. Neprilysin breaks down BNP, not NT-proBNP."
+            }
+          ]
+        },
+        {
+          "id": "p-remodel",
+          "text": [
+            {
+              "text": "Remodelling: a spherical, dilated LV with functional MR; it begins before symptoms."
+            }
+          ]
+        },
+        {
+          "id": "p-hfpef",
+          "text": [
+            {
+              "text": "HFpEF: a stiff, slow-relaxing LV, driven by comorbidity-induced inflammation; filling pressure rises most on exercise."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfp-pointer",
+      "content": [
+        {
+          "text": "Treatment of each EF class, acute heart failure and devices are in the heart failure management note, which follows this chapter."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hfp-classes",
+      "stem": "A 58-year-old man had an anterior MI two years ago with an LVEF of 30%. After a year on full guideline therapy, his echo shows an LVEF of 48% and he has no symptoms. How is his heart failure now classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HFmrEF"
+        },
+        {
+          "key": "B",
+          "text": "HFpEF"
+        },
+        {
+          "key": "C",
+          "text": "HFimpEF"
+        },
+        {
+          "key": "D",
+          "text": "Heart failure resolved"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An EF of 48% sits in the 41 to 49% band, so HFmrEF feels right by the number. But his history decides it: an EF that was 40% or less and has risen by 10 points or more to above 40% is HFimpEF.",
+          "B": "He is symptom-free with a near-normal EF, which looks like HFpEF. But HFpEF is a separate disease of stiff ventricles, and 48% is not a preserved EF.",
+          "D": "No symptoms and an almost normal EF feels like a cure. The myocardium remains abnormal and the EF falls again if treatment stops."
+        },
+        "whyRight": "His LVEF was 40% or less, rose by more than 10 points, and is now above 40%: **HFimpEF**. The label tells everyone to keep his treatment going.",
+        "memoryCues": [
+          "Improved is still heart failure.",
+          "HFimpEF: was 40 or less, up 10, now above 40."
+        ],
+        "allOptions": {
+          "A": "Ignores the history.",
+          "B": "Wrong disease; and 48% is not preserved.",
+          "C": "Correct.",
+          "D": "Stopping treatment risks relapse."
+        },
+        "references": [
+          {
+            "source": "Universal Definition and Classification of Heart Failure (HFSA/HFA/JHFS), 2021"
+          },
+          {
+            "source": "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heart-failure",
+        "classification"
+      ],
+      "teaches": [
+        "b-hfp-ef-classes",
+        "b-hfp-impef-trap"
+      ]
+    },
+    {
+      "id": "q-hfp-define",
+      "stem": "Which of these patients meets the universal definition of heart failure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An asymptomatic 60-year-old with an LVEF of 35% found on a screening echo"
+        },
+        {
+          "key": "B",
+          "text": "A breathless 70-year-old with COPD and an NT-proBNP of 600 pg/mL, with a normal echo"
+        },
+        {
+          "key": "C",
+          "text": "A 65-year-old with exertional breathlessness, LV hypertrophy, a dilated left atrium and an NT-proBNP of 900 pg/mL"
+        },
+        {
+          "key": "D",
+          "text": "A 55-year-old with ankle oedema from amlodipine and a normal NT-proBNP"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A low EF feels like heart failure by definition. With no symptoms or signs, he is stage B, pre-heart failure.",
+          "B": "Breathlessness with a raised peptide looks like two of three. But there is no cardiac abnormality on echo to explain it.",
+          "D": "Oedema is a sign of heart failure, but here a drug explains it, the heart is not shown to be abnormal and the peptide is normal."
+        },
+        "whyRight": "This patient has symptoms, a structural abnormality (LVH, large LA) and a raised natriuretic peptide: all three parts of the definition. With a preserved EF, this is likely HFpEF.",
+        "memoryCues": [
+          "Symptoms + a sick heart + proof (peptide or congestion)."
+        ],
+        "allOptions": {
+          "A": "Stage B, pre-HF.",
+          "B": "No cardiac abnormality.",
+          "C": "Correct.",
+          "D": "Drug oedema, not HF."
+        },
+        "references": [
+          {
+            "source": "Universal Definition and Classification of Heart Failure (HFSA/HFA/JHFS), 2021"
+          },
+          {
+            "source": "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heart-failure",
+        "definition"
+      ],
+      "teaches": [
+        "b-hfp-define"
+      ]
+    },
+    {
+      "id": "q-hfp-highoutput",
+      "stem": "A 32-year-old man who drinks heavily and eats mainly polished rice presents with breathlessness, oedema, warm hands, a bounding pulse and a wide pulse pressure. Echo shows a dilated heart with a normal EF. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Alcoholic dilated cardiomyopathy"
+        },
+        {
+          "key": "B",
+          "text": "Thiamine deficiency (wet beriberi)"
+        },
+        {
+          "key": "C",
+          "text": "Constrictive pericarditis"
+        },
+        {
+          "key": "D",
+          "text": "Rheumatic mitral stenosis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Heavy drinking points to alcoholic cardiomyopathy. But that lowers the EF and gives cool peripheries, not a high-output state.",
+          "C": "Constriction gives a raised JVP and oedema, but with a small, normal-sized heart and no high-output signs.",
+          "D": "RHD is common in young Indians, but mitral stenosis gives a low-output picture with a diastolic murmur."
+        },
+        "whyRight": "Warm peripheries, a bounding pulse and a wide pulse pressure with oedema are **high-output failure**. In a drinker on a polished-rice diet, that is wet beriberi. IV thiamine reverses it, often within days.",
+        "memoryCues": [
+          "Warm and wet with a wide pulse pressure: think high output.",
+          "High output: anaemia, thyroid, fistula, beriberi, Paget."
+        ],
+        "allOptions": {
+          "A": "Low EF, low output.",
+          "B": "Correct.",
+          "C": "Small heart, no high output.",
+          "D": "Low output, diastolic murmur."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Pathophysiology and Diagnosis"
+          },
+          {
+            "source": "Cardiological Society of India position statement on heart failure, Indian Heart J 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heart-failure",
+        "causes",
+        "beriberi"
+      ],
+      "teaches": [
+        "b-hfp-causes-table"
+      ]
+    },
+    {
+      "id": "q-hfp-precipitant",
+      "stem": "A 72-year-old woman with HFrEF, stable for a year on her drugs, is admitted with pulmonary oedema. Her pulse is irregular at 140 per minute. She took ibuprofen for back pain last week. Her troponin is normal. Which is the most likely precipitant to correct first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "New atrial fibrillation with a fast ventricular rate"
+        },
+        {
+          "key": "B",
+          "text": "An acute coronary syndrome"
+        },
+        {
+          "key": "C",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "D",
+          "text": "Progression of her underlying cardiomyopathy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Ischaemia is a common precipitant, but a normal troponin and no chest pain make an ACS unlikely.",
+          "C": "Thyroid disease can precipitate HF, but an irregular pulse at 140 points away from hypothyroidism.",
+          "D": "Slow progression is possible, but a sudden decompensation after a year of stability nearly always has a trigger."
+        },
+        "whyRight": "An irregular pulse of 140 is new fast AF: the lost atrial kick and short diastole tip a failing heart into oedema. Correct the rate and look for the other trigger too: her **NSAID** will have held salt and water.",
+        "memoryCues": [
+          "Sudden decompensation: look for a trigger, often more than one.",
+          "FAILURE: Forgot, Arrhythmia, Ischaemia, Lifestyle, Upregulators, Renal, Embolism."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Normal troponin.",
+          "C": "Does not fit a pulse of 140.",
+          "D": "Assume a trigger first."
+        },
+        "references": [
+          {
+            "source": "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "Harrison's 21e, Heart Failure: Pathophysiology and Diagnosis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "heart-failure",
+        "precipitants"
+      ],
+      "teaches": [
+        "b-hfp-precipitants",
+        "b-hfp-precip-mnemonic"
+      ]
+    },
+    {
+      "id": "q-hfp-np",
+      "stem": "A patient with HFrEF has been switched from enalapril to sacubitril-valsartan. Which test best tracks his heart failure on follow-up?",
+      "options": [
+        {
+          "key": "A",
+          "text": "BNP"
+        },
+        {
+          "key": "B",
+          "text": "NT-proBNP"
+        },
+        {
+          "key": "C",
+          "text": "Plasma renin activity"
+        },
+        {
+          "key": "D",
+          "text": "Serum aldosterone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "BNP is the classic heart failure marker. But neprilysin breaks down BNP, so sacubitril raises it whatever the heart is doing.",
+          "C": "RAAS is central to heart failure, but renin changes with every drug that blocks the system and is not a disease marker.",
+          "D": "Aldosterone drives fibrosis, but its level does not track heart failure in practice."
+        },
+        "whyRight": "Neprilysin degrades BNP but not NT-proBNP. On a neprilysin inhibitor, BNP rises from the drug, while **NT-proBNP still reflects wall stress**.",
+        "memoryCues": [
+          "Sacubitril saves BNP from neprilysin: follow NT-proBNP instead."
+        ],
+        "allOptions": {
+          "A": "Raised by the drug.",
+          "B": "Correct.",
+          "C": "Not a disease marker.",
+          "D": "Not used to monitor."
+        },
+        "references": [
+          {
+            "source": "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heart-failure",
+        "natriuretic-peptides"
+      ],
+      "teaches": [
+        "b-hfp-np"
+      ]
+    },
+    {
+      "id": "q-hfp-hfpef",
+      "stem": "Which mechanism best explains why a patient with HFpEF becomes breathless on climbing stairs but not at rest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Systolic contraction fails during exercise"
+        },
+        {
+          "key": "B",
+          "text": "A stiff, slow-relaxing LV needs a high filling pressure, which rises further as tachycardia shortens diastole"
+        },
+        {
+          "key": "C",
+          "text": "Natriuretic peptides fall during exercise"
+        },
+        {
+          "key": "D",
+          "text": "The right ventricle dilates on exercise"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Breathlessness on effort sounds like pump failure. But in HFpEF the EF is preserved; it is filling, not emptying, that fails.",
+          "C": "Peptides are central to diagnosis, but they rise, not fall, with stretch.",
+          "D": "RV dysfunction can contribute late, but it is not the core mechanism."
+        },
+        "whyRight": "In HFpEF the LV is **stiff and relaxes slowly**. Exercise speeds the heart and shortens diastole, so filling needs a still higher pressure, which backs up into the lungs. That is why many HFpEF patients have normal filling pressures at rest and need a stress test to show the problem.",
+        "memoryCues": [
+          "HFpEF: fills badly, empties well.",
+          "The stiff ventricle shows itself on exercise."
+        ],
+        "allOptions": {
+          "A": "EF is preserved.",
+          "B": "Correct.",
+          "C": "They rise.",
+          "D": "Not the core mechanism."
+        },
+        "references": [
+          {
+            "source": "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "Harrison's 21e, Heart Failure: Pathophysiology and Diagnosis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heart-failure",
+        "hfpef",
+        "pathophysiology"
+      ],
+      "teaches": [
+        "b-hfp-hfpef"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hfp-define",
+      "front": "Universal definition of heart failure: the three parts?",
+      "back": "Symptoms or signs; caused by a structural or functional cardiac abnormality; backed by a raised natriuretic peptide or objective congestion.",
+      "sourceBlockId": "b-hfp-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-ef",
+      "front": "EF cut-offs for HFrEF, HFmrEF and HFpEF?",
+      "back": "HFrEF 40% or less; HFmrEF 41 to 49%; HFpEF 50% or more.",
+      "sourceBlockId": "b-hfp-ef-classes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-impef",
+      "front": "Definition of HFimpEF?",
+      "back": "LVEF was 40% or less, has risen by 10 points or more, and is now above 40%. Keep treatment going.",
+      "sourceBlockId": "b-hfp-impef-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-india-age",
+      "front": "How do Indian HF patients differ from Western ones in registries?",
+      "back": "About a decade younger (mean age near 60), mostly ischaemic, with high one-year mortality.",
+      "sourceBlockId": "b-hfp-india-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-high-output",
+      "front": "Causes of high-output heart failure?",
+      "back": "Severe anaemia, thyrotoxicosis, AV fistula, wet beriberi, Paget disease (also pregnancy, sepsis, liver disease).",
+      "sourceBlockId": "b-hfp-causes-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-ppcm",
+      "front": "Peripartum cardiomyopathy: definition?",
+      "back": "LVEF below 45% towards the end of pregnancy or in the months after delivery (mostly the first month), no other cause.",
+      "sourceBlockId": "b-hfp-ppcm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-india-causes",
+      "front": "Causes of HF more common in India than the West?",
+      "back": "Rheumatic heart disease, tuberculous constriction, endomyocardial fibrosis (Kerala, now less common), wet beriberi, peripartum cardiomyopathy.",
+      "sourceBlockId": "b-hfp-india-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-nsaid",
+      "front": "Which common drugs precipitate heart failure?",
+      "back": "NSAIDs, glitazones, non-dihydropyridine calcium-channel blockers (verapamil, diltiazem) in HFrEF.",
+      "sourceBlockId": "b-hfp-precipitants",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-neuro",
+      "front": "Three neurohormonal systems activated in heart failure?",
+      "back": "Sympathetic system, renin-angiotensin-aldosterone system, vasopressin (ADH).",
+      "sourceBlockId": "b-hfp-neurohormonal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-neprilysin",
+      "front": "Which natriuretic peptide does neprilysin break down?",
+      "back": "BNP, not NT-proBNP. On sacubitril, follow NT-proBNP.",
+      "sourceBlockId": "b-hfp-np",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-remodel",
+      "front": "What is LV remodelling in HFrEF?",
+      "back": "Dilatation with a spherical shape, higher wall stress and functional mitral regurgitation; it starts before symptoms.",
+      "sourceBlockId": "b-hfp-remodelling",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-hfpef",
+      "front": "Core mechanism of HFpEF?",
+      "back": "A stiff, slow-relaxing LV (hypertrophy, fibrosis, titin), driven by comorbidity-induced microvascular inflammation.",
+      "sourceBlockId": "b-hfp-hfpef",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfp-functional-mr",
+      "front": "MR with a dilated LV and normal leaflets?",
+      "back": "Functional (secondary) MR from annular dilatation and papillary muscle displacement; it improves as the LV is treated.",
+      "sourceBlockId": "b-hfp-mr-trap",
+      "kind": "manual"
+    }
+  ]
+}

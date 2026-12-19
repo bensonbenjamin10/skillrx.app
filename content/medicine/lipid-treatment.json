@@ -1,0 +1,1976 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "lipid-treatment",
+    "title": "Lowering LDL and triglycerides: risk, targets and the drugs",
+    "book": "harrisons-21e",
+    "chapter": 407,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Lipid-lowering therapy",
+      "Statins",
+      "LDL targets",
+      "PCSK9 inhibitors",
+      "Inclisiran",
+      "Bempedoic acid",
+      "Ezetimibe",
+      "Icosapent ethyl",
+      "Statin intolerance"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3135,
+      "to": 3149
+    },
+    "guidelines": [
+      "2019 ESC/EAS Guidelines for the management of dyslipidaemias",
+      "2025 ESC/EAS focused update of the 2019 dyslipidaemia guidelines",
+      "2026 ACC/AHA multisociety guideline on the management of dyslipidemia",
+      "Lipid Association of India expert consensus statement 2023",
+      "Cholesterol Treatment Trialists' Collaboration meta-analyses",
+      "National List of Essential Medicines 2022 (India)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-lipidtx-target",
+    "q-lipidtx-sams"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-lipidtx-risk",
+      "level": 1,
+      "text": "Whose LDL to lower, and how far",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-lipidtx-principle",
+      "content": [
+        {
+          "text": "Two rules drive every lipid decision. "
+        },
+        {
+          "text": "The lower the LDL, the lower the risk",
+          "bold": true
+        },
+        {
+          "text": ", with no floor yet found: trials took LDL below 30 mg/dL safely. And "
+        },
+        {
+          "text": "the higher the absolute risk, the more an LDL fall is worth",
+          "bold": true
+        },
+        {
+          "text": ": the same 40 mg/dL drop prevents far more events in a man after a heart attack than in a healthy 35-year-old. So a patient's target comes from their "
+        },
+        {
+          "text": "risk category",
+          "bold": true
+        },
+        {
+          "text": ", not from the laboratory's \"normal range\"."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lipidtx-esc-goals",
+      "caption": "ESC/EAS LDL goals by risk (2019, kept in the 2025 focused update)",
+      "rowHeaders": true,
+      "columns": [
+        "Risk category",
+        "Who",
+        "LDL goal"
+      ],
+      "rows": [
+        {
+          "id": "r-eg-vh",
+          "cells": [
+            [
+              {
+                "text": "Very high"
+              }
+            ],
+            [
+              {
+                "text": "Established ASCVD (clinical or unequivocal on imaging); diabetes with organ damage; eGFR below 30; FH with ASCVD; SCORE2 or SCORE2-OP 20% or more"
+              }
+            ],
+            [
+              {
+                "text": "Below 55 mg/dL",
+                "bold": true
+              },
+              {
+                "text": " (1.4 mmol/L) "
+              },
+              {
+                "text": "and a fall of at least 50%",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eg-rec",
+          "cells": [
+            [
+              {
+                "text": "Very high, with a second event within 2 years on maximal statin"
+              }
+            ],
+            [
+              {
+                "text": "Recurrent event"
+              }
+            ],
+            [
+              {
+                "text": "Below 40 mg/dL",
+                "bold": true
+              },
+              {
+                "text": " (1.0 mmol/L) may be considered"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eg-h",
+          "cells": [
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "A single markedly raised factor (LDL above 190, BP 180/110 or more); FH without other risk; most diabetes; eGFR 30 to 59; SCORE2 10 to under 20%"
+              }
+            ],
+            [
+              {
+                "text": "Below 70 mg/dL",
+                "bold": true
+              },
+              {
+                "text": " (1.8 mmol/L) and a 50% fall"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eg-m",
+          "cells": [
+            [
+              {
+                "text": "Moderate"
+              }
+            ],
+            [
+              {
+                "text": "Young type 1 or short-duration type 2 diabetes without other risk; SCORE2 2 to under 10%"
+              }
+            ],
+            [
+              {
+                "text": "Below 100 mg/dL (2.6 mmol/L)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eg-l",
+          "cells": [
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "SCORE2 below 2%"
+              }
+            ],
+            [
+              {
+                "text": "Below 116 mg/dL (3.0 mmol/L)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lipidtx-acc",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ACC/AHA 2026",
+          "bold": true
+        },
+        {
+          "text": " dyslipidaemia guideline, which updates the 2018 cholesterol guideline, brings back LDL goals and "
+        },
+        {
+          "text": "sorts patients into groups",
+          "bold": true
+        },
+        {
+          "text": ": (1) "
+        },
+        {
+          "text": "clinical ASCVD",
+          "bold": true
+        },
+        {
+          "text": ": high-intensity statin, goal LDL below 70, and "
+        },
+        {
+          "text": "below 55 mg/dL in very high risk",
+          "bold": true
+        },
+        {
+          "text": "; (2) "
+        },
+        {
+          "text": "LDL 190 mg/dL or more",
+          "bold": true
+        },
+        {
+          "text": ": high-intensity statin with no risk calculation; (3) "
+        },
+        {
+          "text": "diabetes aged 40 to 75",
+          "bold": true
+        },
+        {
+          "text": ": at least a moderate-intensity statin; (4) "
+        },
+        {
+          "text": "primary prevention",
+          "bold": true
+        },
+        {
+          "text": ", aged 30 to 79: decide on the 10-year PREVENT risk (5 to under 10% intermediate, 10% or more high, goal below 70), weighed with "
+        },
+        {
+          "text": "risk enhancers",
+          "bold": true
+        },
+        {
+          "text": " and, when unsure, a "
+        },
+        {
+          "text": "coronary calcium score",
+          "bold": true
+        },
+        {
+          "text": " (zero favours waiting; 100 or more, or the 75th centile or above, favours treating)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-lipidtx-southasian",
+      "content": [
+        {
+          "text": "South Asian ancestry is itself a risk enhancer",
+          "bold": true
+        },
+        {
+          "text": " in the ACC/AHA list (as higher-risk ancestry), with Lp(a) of 50 mg/dL or more, cardiometabolic disease, CKD, chronic inflammatory disease, premature family history and a persistent LDL of 160 or more. Western risk scores tend to "
+        },
+        {
+          "text": "underestimate",
+          "bold": true
+        },
+        {
+          "text": " risk in Indians."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-lipidtx-lai",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Lipid Association of India (2023)",
+          "bold": true
+        },
+        {
+          "text": " sets stricter goals for Indians, who get coronary disease about a decade earlier: "
+        },
+        {
+          "text": "low and moderate risk below 100 mg/dL, high risk below 70, very high risk below 50",
+          "bold": true
+        },
+        {
+          "text": ", and for the "
+        },
+        {
+          "text": "extreme-risk",
+          "bold": true
+        },
+        {
+          "text": " group (for example ASCVD with diabetes, recurrent events or FH with ASCVD) "
+        },
+        {
+          "text": "below 50, or 30 or less",
+          "bold": true
+        },
+        {
+          "text": " for the highest. Non-HDL cholesterol is a co-primary target, set "
+        },
+        {
+          "text": "30 mg/dL above",
+          "bold": true
+        },
+        {
+          "text": " the LDL goal. For targets in stable coronary disease see the ihd-ccs-treatment note, and for statins in diabetes the dm-type2-treatment note."
+        }
+      ],
+      "sources": [
+        "Lipid Association of India expert consensus statement 2023",
+        "LAI risk stratification algorithm for Indians"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lipidtx-q-target",
+      "questionId": "q-lipidtx-target"
+    },
+    {
+      "type": "trap",
+      "id": "b-lipidtx-normal-trap",
+      "title": "Where people go wrong: \"his LDL is normal\"",
+      "content": [
+        {
+          "text": "A laboratory flag of \"normal\" (often below 130 mg/dL) means nothing for a patient after a heart attack, stroke or with diabetes and organ damage. An LDL of 90 mg/dL in such a patient is "
+        },
+        {
+          "text": "well above goal",
+          "bold": true
+        },
+        {
+          "text": ". Read the risk category first, then the number."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lipidtx-q-accaha",
+      "questionId": "q-lipidtx-accaha"
+    },
+    {
+      "type": "heading",
+      "id": "h-lipidtx-statins",
+      "level": 1,
+      "text": "Statins: the base of every regimen",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-lipidtx-statin-how",
+      "content": [
+        {
+          "text": "Statins block "
+        },
+        {
+          "text": "HMG-CoA reductase",
+          "bold": true
+        },
+        {
+          "text": ", the rate-limiting step of cholesterol synthesis. The liver cell, short of cholesterol, makes more "
+        },
+        {
+          "text": "LDL receptors",
+          "bold": true
+        },
+        {
+          "text": " and pulls LDL out of the blood. Across trials, each "
+        },
+        {
+          "text": "39 mg/dL (1 mmol/L) fall in LDL cuts major vascular events by about a fifth",
+          "bold": true
+        },
+        {
+          "text": " (Cholesterol Treatment Trialists), whatever the starting LDL. Take the statin daily; atorvastatin and rosuvastatin work at any time of day, simvastatin best at night."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lipidtx-intensity",
+      "caption": "Statin intensity",
+      "rowHeaders": true,
+      "columns": [
+        "Intensity",
+        "Expected LDL fall",
+        "Doses"
+      ],
+      "rows": [
+        {
+          "id": "r-in-high",
+          "cells": [
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "50% or more",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Atorvastatin 40 to 80 mg; rosuvastatin 20 to 40 mg",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-in-mod",
+          "cells": [
+            [
+              {
+                "text": "Moderate"
+              }
+            ],
+            [
+              {
+                "text": "30 to 49%"
+              }
+            ],
+            [
+              {
+                "text": "Atorvastatin 10 to 20 mg; rosuvastatin 5 to 10 mg; simvastatin 20 to 40 mg; pravastatin 40 to 80 mg; pitavastatin 2 to 4 mg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-in-low",
+          "cells": [
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Under 30%"
+              }
+            ],
+            [
+              {
+                "text": "Simvastatin 10 mg; pravastatin 10 to 20 mg"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lipidtx-safety",
+      "content": [
+        {
+          "text": "Statins are safe for most. "
+        },
+        {
+          "text": "Muscle symptoms",
+          "bold": true
+        },
+        {
+          "text": " are reported often, but in blinded trials they occur almost as often on placebo; true "
+        },
+        {
+          "text": "myopathy",
+          "bold": true
+        },
+        {
+          "text": " is uncommon and "
+        },
+        {
+          "text": "rhabdomyolysis",
+          "bold": true
+        },
+        {
+          "text": " rare (well under 1 in 10,000 patients a year on a statin alone). Check CK only with symptoms; stop if CK is above 10 times normal or symptoms are severe. A "
+        },
+        {
+          "text": "transaminase",
+          "bold": true
+        },
+        {
+          "text": " rise above 3 times normal is uncommon; check ALT at baseline and when symptoms suggest it. Statins raise the chance of "
+        },
+        {
+          "text": "new diabetes",
+          "bold": true
+        },
+        {
+          "text": " slightly, mostly in people already near the threshold; the vascular benefit far outweighs it. Stop statins "
+        },
+        {
+          "text": "before a planned pregnancy",
+          "bold": true
+        },
+        {
+          "text": " and while breastfeeding."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-lipidtx-interaction-trap",
+      "title": "Where people go wrong: the CYP3A4 partner",
+      "content": [
+        {
+          "text": "Simvastatin, lovastatin and, less so, atorvastatin",
+          "bold": true
+        },
+        {
+          "text": " are cleared by CYP3A4. Clarithromycin, azole antifungals, ritonavir-boosted antivirals and ciclosporin raise their levels and cause rhabdomyolysis; verapamil, diltiazem, amiodarone and amlodipine cap the simvastatin dose. "
+        },
+        {
+          "text": "Gemfibrozil",
+          "bold": true
+        },
+        {
+          "text": " blocks statin clearance: use fenofibrate instead. Rosuvastatin and pravastatin avoid CYP3A4, and a statin can be paused for a short macrolide course."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-lipidtx-rosuva-asian",
+      "content": [
+        {
+          "text": "Asian patients reach about twice the blood level of rosuvastatin",
+          "bold": true
+        },
+        {
+          "text": " for the same dose. The label advises starting at "
+        },
+        {
+          "text": "5 mg",
+          "bold": true
+        },
+        {
+          "text": ", and the highest dose needs care, especially with CKD or ciclosporin."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lipidtx-q-interaction",
+      "questionId": "q-lipidtx-interaction"
+    },
+    {
+      "type": "text",
+      "id": "b-lipidtx-intolerance",
+      "content": [
+        {
+          "text": "Statin intolerance",
+          "bold": true
+        },
+        {
+          "text": " is not one bad week on atorvastatin 80 mg. Rule out hypothyroidism, vitamin D deficiency, interacting drugs and heavy exercise; stop until symptoms settle; then "
+        },
+        {
+          "text": "rechallenge",
+          "bold": true
+        },
+        {
+          "text": " with another statin at a low dose, or the same one on alternate days. Most patients then tolerate some statin. The "
+        },
+        {
+          "text": "nocebo effect",
+          "bold": true
+        },
+        {
+          "text": " is large: in the SAMSON trial, most symptoms on statins came back on placebo too. Truly intolerant patients still need their LDL lowered: ezetimibe, "
+        },
+        {
+          "text": "bempedoic acid",
+          "bold": true
+        },
+        {
+          "text": " or a PCSK9 inhibitor."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-lipidtx-beyond",
+      "level": 1,
+      "text": "Beyond statins: ezetimibe, PCSK9 inhibitors, inclisiran and bempedoic acid",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-lipidtx-addons",
+      "caption": "Non-statin LDL-lowering drugs",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "How it works",
+        "LDL fall",
+        "Outcome evidence and cautions"
+      ],
+      "rows": [
+        {
+          "id": "r-ad-eze",
+          "cells": [
+            [
+              {
+                "text": "Ezetimibe",
+                "bold": true
+              },
+              {
+                "text": " 10 mg daily"
+              }
+            ],
+            [
+              {
+                "text": "Blocks NPC1L1, the gut cholesterol transporter"
+              }
+            ],
+            [
+              {
+                "text": "About 20 to 25% (added to a statin)"
+              }
+            ],
+            [
+              {
+                "text": "IMPROVE-IT: fewer events after ACS. Cheap, oral, well tolerated"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ad-pcsk9",
+          "cells": [
+            [
+              {
+                "text": "PCSK9 antibodies",
+                "bold": true
+              },
+              {
+                "text": ": evolocumab 140 mg every 2 weeks or 420 mg monthly; alirocumab 75 to 150 mg every 2 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Bind PCSK9 so LDL receptors survive"
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "60%",
+                "bold": true
+              },
+              {
+                "text": " on top of a statin"
+              }
+            ],
+            [
+              {
+                "text": "FOURIER, ODYSSEY OUTCOMES: about 15% fewer major events. Injection-site reactions; costly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ad-incl",
+          "cells": [
+            [
+              {
+                "text": "Inclisiran",
+                "bold": true
+              },
+              {
+                "text": " 284 mg SC: day 0, 3 months, then every "
+              },
+              {
+                "text": "6 months",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Small interfering RNA that silences PCSK9 mRNA in the liver"
+              }
+            ],
+            [
+              {
+                "text": "About 50%"
+              }
+            ],
+            [
+              {
+                "text": "Given in clinic twice a year; ORION-4 top-line results (November 2026) showed fewer major events, full results awaited"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ad-bemp",
+          "cells": [
+            [
+              {
+                "text": "Bempedoic acid",
+                "bold": true
+              },
+              {
+                "text": " 180 mg daily"
+              }
+            ],
+            [
+              {
+                "text": "Blocks ATP citrate lyase, upstream of HMG-CoA reductase; activated "
+              },
+              {
+                "text": "only in the liver",
+                "bold": true
+              },
+              {
+                "text": ", not in muscle"
+              }
+            ],
+            [
+              {
+                "text": "About 15 to 25%; more with ezetimibe"
+              }
+            ],
+            [
+              {
+                "text": "CLEAR Outcomes: 13% fewer events in statin-intolerant patients. Raises "
+              },
+              {
+                "text": "uric acid (gout)",
+                "bold": true
+              },
+              {
+                "text": "; tendon rupture rarely"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ad-bas",
+          "cells": [
+            [
+              {
+                "text": "Bile acid sequestrants (colesevelam, cholestyramine)"
+              }
+            ],
+            [
+              {
+                "text": "Bind bile acids in the gut"
+              }
+            ],
+            [
+              {
+                "text": "15 to 25%"
+              }
+            ],
+            [
+              {
+                "text": "Raise triglyceride; gut side effects; bind other drugs. Safe in pregnancy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lipidtx-q-sams",
+      "questionId": "q-lipidtx-sams"
+    },
+    {
+      "type": "text",
+      "id": "b-lipidtx-steps",
+      "content": [
+        {
+          "text": "The order follows evidence, cost and convenience. Start a "
+        },
+        {
+          "text": "high-intensity statin",
+          "bold": true
+        },
+        {
+          "text": " at the highest tolerated dose. Recheck lipids in "
+        },
+        {
+          "text": "4 to 12 weeks",
+          "bold": true
+        },
+        {
+          "text": ". Not at goal: "
+        },
+        {
+          "text": "add ezetimibe",
+          "bold": true
+        },
+        {
+          "text": ". Still not at goal in very high risk: "
+        },
+        {
+          "text": "add a PCSK9 inhibitor",
+          "bold": true
+        },
+        {
+          "text": " (antibody or inclisiran). Statin-intolerant: ezetimibe, then "
+        },
+        {
+          "text": "bempedoic acid",
+          "bold": true
+        },
+        {
+          "text": " or a PCSK9 inhibitor. Once at goal, check lipids yearly, and sooner if adherence is in doubt."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-lipidtx-combo-pearl",
+      "content": [
+        {
+          "text": "Do not climb the ladder slowly in very high risk.",
+          "bold": true
+        },
+        {
+          "text": " A statin alone rarely brings an LDL of 150 mg/dL below 55; the ESC 2025 focused update supports starting a "
+        },
+        {
+          "text": "statin with ezetimibe together",
+          "bold": true
+        },
+        {
+          "text": " in such patients, and intensifying during the admission for an acute coronary syndrome rather than months later."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-lipidtx-algorithm",
+      "title": "Very high-risk patient (for example after a myocardial infarction)",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "Start a high-intensity statin now (consider adding ezetimibe at once if the LDL is far from goal). Recheck at 4 to 12 weeks: LDL below 55 mg/dL and 50% lower?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Continue; check adherence and lipids yearly."
+            },
+            {
+              "label": "No",
+              "to": "n-tolerate"
+            }
+          ]
+        },
+        {
+          "id": "n-tolerate",
+          "text": "Is the statin tolerated at full dose?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-eze"
+            },
+            {
+              "label": "No, after rechallenge",
+              "outcome": "Highest tolerated statin plus ezetimibe; then bempedoic acid or a PCSK9 inhibitor."
+            }
+          ]
+        },
+        {
+          "id": "n-eze",
+          "text": "Ezetimibe added: at goal after 4 to 12 weeks?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Continue the combination."
+            },
+            {
+              "label": "No",
+              "outcome": "Add a PCSK9 antibody or inclisiran."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lipidtx-q-bempedoic",
+      "questionId": "q-lipidtx-bempedoic"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-lipidtx-lesson",
+      "title": "After the heart attack: getting the LDL to goal",
+      "minutes": 6,
+      "reason": "Lipid treatment after an MI is a sequence: set the goal, start strong, recheck, add in the right order, and handle intolerance. Making the calls in order teaches the ladder better than reading the table.",
+      "intro": "Take one patient from the coronary care unit to his LDL goal.",
+      "case": [
+        {
+          "text": "A 52-year-old man with diabetes is in the coronary care unit after a "
+        },
+        {
+          "text": "primary PCI for an anterior STEMI",
+          "bold": true
+        },
+        {
+          "text": ". He takes no lipid drug. His LDL is "
+        },
+        {
+          "text": "150 mg/dL",
+          "bold": true
+        },
+        {
+          "text": ", triglyceride 180, HDL 34."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-goal",
+          "prompt": "What is his LDL goal by ESC/EAS?",
+          "hint": "He has established ASCVD.",
+          "why": [
+            {
+              "text": "He is "
+            },
+            {
+              "text": "very high risk",
+              "bold": true
+            },
+            {
+              "text": ": the goal is an LDL "
+            },
+            {
+              "text": "below 55 mg/dL and at least 50% lower",
+              "bold": true
+            },
+            {
+              "text": " than baseline (here, 75 mg/dL or less from 150, so below 55 is the binding number)."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-100",
+              "text": "Below 100 mg/dL",
+              "why": "That is the moderate-risk goal; he has had an MI."
+            },
+            {
+              "id": "op-70",
+              "text": "Below 70 mg/dL",
+              "why": "That is the high-risk goal, and the ACC/AHA goal for ASCVD that is not very high risk; after an MI with diabetes both ESC and ACC/AHA 2026 aim below 55."
+            },
+            {
+              "id": "op-55",
+              "text": "Below 55 mg/dL and a fall of at least 50%",
+              "right": true
+            },
+            {
+              "id": "op-40",
+              "text": "Below 40 mg/dL",
+              "why": "Kept for a second event within 2 years on maximal statin."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-start",
+          "prompt": "What do you start before discharge?",
+          "hint": "He needs a fall of almost two-thirds.",
+          "why": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "high-intensity statin",
+              "bold": true
+            },
+            {
+              "text": " gives about a 50% fall, which leaves him near 75 mg/dL. Starting "
+            },
+            {
+              "text": "ezetimibe with it",
+              "bold": true
+            },
+            {
+              "text": " is reasonable in very high risk when the gap is this large (ESC 2025)."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-hi",
+              "text": "Atorvastatin 80 mg, with ezetimibe 10 mg from the start",
+              "right": true
+            },
+            {
+              "id": "op-mod",
+              "text": "Atorvastatin 10 mg and recheck in 3 months",
+              "why": "Moderate intensity gives about 30 to 40%; far too little after an MI."
+            },
+            {
+              "id": "op-diet",
+              "text": "Diet for 3 months, then decide",
+              "why": "Diet helps, but statins after an MI start before discharge."
+            },
+            {
+              "id": "op-fib",
+              "text": "Fenofibrate for the low HDL and high triglyceride",
+              "why": "Fibrates do not cut events on top of a statin, and LDL is the target."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-muscle",
+          "prompt": "At 6 weeks he reports aching thighs. Sort these findings: true statin myopathy, or not?",
+          "adds": "6 weeks: LDL 48 mg/dL. He describes aching thighs.",
+          "hint": "Myopathy is symmetrical, proximal and comes with a raised CK or goes when the drug stops.",
+          "why": [
+            {
+              "text": "Symptoms that are symmetrical and proximal, start within weeks, go off the drug and come back on rechallenge suggest true statin muscle symptoms. A one-sided calf cramp or symptoms years in are unlikely to be the statin."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-statin",
+              "label": "Fits statin muscle symptoms"
+            },
+            {
+              "id": "bin-not",
+              "label": "Points elsewhere"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-sym",
+              "text": "Symmetrical aching of both thighs",
+              "bin": "bin-statin",
+              "why": "Proximal and symmetrical is the typical pattern."
+            },
+            {
+              "id": "it-ck",
+              "text": "CK 12 times the upper limit",
+              "bin": "bin-statin",
+              "why": "A CK above 10 times normal is myopathy: stop the statin."
+            },
+            {
+              "id": "it-calf",
+              "text": "Cramp in one calf after a long walk",
+              "bin": "bin-not",
+              "why": "One-sided exercise cramp suggests claudication or a local cause."
+            },
+            {
+              "id": "it-tsh",
+              "text": "TSH 18 mU/L",
+              "bin": "bin-not",
+              "why": "Hypothyroidism causes myopathy itself and raises statin risk; treat it first."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-ladder",
+          "prompt": "His TSH was the cause. A clinic patient with true statin intolerance needs the same goal. Order the steps.",
+          "hint": "Prove it, retry, then add non-statins.",
+          "why": [
+            {
+              "text": "Stop and let symptoms settle, rechallenge with a different statin at a low dose, then add "
+            },
+            {
+              "text": "ezetimibe",
+              "bold": true
+            },
+            {
+              "text": ", then "
+            },
+            {
+              "text": "bempedoic acid",
+              "bold": true
+            },
+            {
+              "text": " or a PCSK9 inhibitor to reach the goal."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-stop",
+              "text": "Stop the statin until symptoms settle; check CK and TSH"
+            },
+            {
+              "id": "o-rechallenge",
+              "text": "Rechallenge with rosuvastatin 5 mg, or alternate days"
+            },
+            {
+              "id": "o-eze",
+              "text": "Add ezetimibe"
+            },
+            {
+              "id": "o-next",
+              "text": "Add bempedoic acid or a PCSK9 inhibitor if still above goal"
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "After an MI the patient is very high risk: the ESC goal is LDL below 55 mg/dL with at least a 50% fall. Start a high-intensity statin before discharge, with ezetimibe at once if the gap is large. Muscle symptoms that are symmetrical and proximal, with a CK above 10 times normal, mean true myopathy; check TSH, because hypothyroidism raises the risk. For true intolerance: stop, rechallenge at a low dose or on alternate days, then add ezetimibe, then bempedoic acid or a PCSK9 inhibitor."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lipidtx-q-pcsk9",
+      "questionId": "q-lipidtx-pcsk9"
+    },
+    {
+      "type": "heading",
+      "id": "h-lipidtx-tg",
+      "level": 1,
+      "text": "Treating high triglycerides",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-lipidtx-tg-approach",
+      "content": [
+        {
+          "text": "First fix what raises triglyceride: "
+        },
+        {
+          "text": "alcohol, uncontrolled diabetes, weight, refined carbohydrate",
+          "bold": true
+        },
+        {
+          "text": " and culprit drugs; check thyroid and kidneys. For "
+        },
+        {
+          "text": "moderate",
+          "bold": true
+        },
+        {
+          "text": " hypertriglyceridaemia (150 to about 500 mg/dL), the risk is vascular, so the "
+        },
+        {
+          "text": "statin and the LDL goal come first",
+          "bold": true
+        },
+        {
+          "text": "; non-HDL is the second target. For "
+        },
+        {
+          "text": "severe",
+          "bold": true
+        },
+        {
+          "text": " hypertriglyceridaemia (above about 880 to 1000 mg/dL), the aim is to prevent "
+        },
+        {
+          "text": "pancreatitis",
+          "bold": true
+        },
+        {
+          "text": ": a very low fat diet, no alcohol, and a fibrate with omega-3."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lipidtx-tg-drugs",
+      "caption": "Triglyceride-lowering drugs",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "TG fall",
+        "Evidence and cautions"
+      ],
+      "rows": [
+        {
+          "id": "r-tg-ipe",
+          "cells": [
+            [
+              {
+                "text": "Icosapent ethyl",
+                "bold": true
+              },
+              {
+                "text": " (purified EPA) 2 g twice daily"
+              }
+            ],
+            [
+              {
+                "text": "About 20%"
+              }
+            ],
+            [
+              {
+                "text": "REDUCE-IT",
+                "bold": true
+              },
+              {
+                "text": ": about 25% fewer events in statin-treated patients with ASCVD or diabetes and TG 135 to 499 mg/dL. Atrial fibrillation and bleeding slightly more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-fib",
+          "cells": [
+            [
+              {
+                "text": "Fibrates (fenofibrate)"
+              }
+            ],
+            [
+              {
+                "text": "30 to 50%"
+              }
+            ],
+            [
+              {
+                "text": "Prevent pancreatitis in severe HTG; "
+              },
+              {
+                "text": "no clear event reduction on top of a statin",
+                "bold": true
+              },
+              {
+                "text": " (ACCORD Lipid; PROMINENT with pemafibrate). Use fenofibrate, not gemfibrozil, with a statin; raise creatinine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-o3",
+          "cells": [
+            [
+              {
+                "text": "Mixed omega-3 (EPA plus DHA)"
+              }
+            ],
+            [
+              {
+                "text": "20 to 30% at 2 to 4 g"
+              }
+            ],
+            [
+              {
+                "text": "Lower TG, but no event benefit (STRENGTH); low-dose supplements do nothing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-niacin",
+          "cells": [
+            [
+              {
+                "text": "Niacin"
+              }
+            ],
+            [
+              {
+                "text": "20 to 40%"
+              }
+            ],
+            [
+              {
+                "text": "No benefit on a statin, more harm (flushing, diabetes, gout); now rarely used"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-lipidtx-ipe-pearl",
+      "content": [
+        {
+          "text": "Only purified EPA (icosapent ethyl) has cut events",
+          "bold": true
+        },
+        {
+          "text": " in statin-treated patients with raised triglyceride. Fish-oil capsules from the pharmacy are not the same drug."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-lipidtx-india-drugs",
+      "content": [
+        {
+          "text": "Cost decides adherence in India. "
+        },
+        {
+          "text": "Generic atorvastatin and rosuvastatin are cheap",
+          "bold": true
+        },
+        {
+          "text": " and widely available (atorvastatin is on the National List of Essential Medicines, and Jan Aushadhi stores sell generics), so cost is no reason for a low dose. Ezetimibe is cheap too. PCSK9 antibodies, inclisiran and icosapent ethyl are expensive and mostly paid out of pocket. "
+        },
+        {
+          "text": "Saroglitazar",
+          "bold": true
+        },
+        {
+          "text": ", a PPAR alpha and gamma agonist approved in India for diabetic dyslipidaemia with high triglyceride, is widely used; it lowers triglyceride but has no outcome trial."
+        }
+      ],
+      "sources": [
+        "National List of Essential Medicines 2022 (India)",
+        "Lipid Association of India expert consensus statement 2023"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lipidtx-q-ipe",
+      "questionId": "q-lipidtx-ipe"
+    },
+    {
+      "type": "summary",
+      "id": "b-lipidtx-summary",
+      "points": [
+        {
+          "id": "p-rule",
+          "text": [
+            {
+              "text": "Lower LDL is better, and the higher the risk, the more each fall is worth."
+            }
+          ]
+        },
+        {
+          "id": "p-esc",
+          "text": [
+            {
+              "text": "ESC: very high risk below 55 mg/dL and 50% lower (below 40 after a second event in 2 years); high below 70; moderate below 100; low below 116."
+            }
+          ]
+        },
+        {
+          "id": "p-acc",
+          "text": [
+            {
+              "text": "ACC/AHA 2026: ASCVD (below 70; below 55 if very high risk), LDL 190 or more, diabetes 40 to 75, or PREVENT risk 5% or more with enhancers; South Asian ancestry is an enhancer; CAC when unsure."
+            }
+          ]
+        },
+        {
+          "id": "p-lai",
+          "text": [
+            {
+              "text": "LAI 2023: very high risk below 50; extreme risk below 50 or 30 or less; non-HDL goal is LDL goal plus 30."
+            }
+          ]
+        },
+        {
+          "id": "p-statin",
+          "text": [
+            {
+              "text": "High intensity: atorvastatin 40 to 80, rosuvastatin 20 to 40. Each 39 mg/dL fall cuts events by about a fifth."
+            }
+          ]
+        },
+        {
+          "id": "p-safety",
+          "text": [
+            {
+              "text": "Myopathy uncommon, rhabdomyolysis rare; CYP3A4 partners and gemfibrozil raise risk; start rosuvastatin at 5 mg in Asians."
+            }
+          ]
+        },
+        {
+          "id": "p-ladder",
+          "text": [
+            {
+              "text": "Statin, then ezetimibe, then PCSK9 antibody or inclisiran; bempedoic acid for intolerance; combine early in very high risk."
+            }
+          ]
+        },
+        {
+          "id": "p-tg",
+          "text": [
+            {
+              "text": "Moderate TG: statin and LDL first; icosapent ethyl in selected patients. Severe TG: fibrate, no alcohol, very low fat to prevent pancreatitis."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-lipidtx-target",
+      "stem": "A 60-year-old woman had an ischaemic stroke from carotid atherosclerosis a year ago. On atorvastatin 40 mg her LDL is 82 mg/dL, down from 170. By ESC/EAS, what is her LDL goal?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Below 116 mg/dL"
+        },
+        {
+          "key": "B",
+          "text": "Below 100 mg/dL"
+        },
+        {
+          "key": "C",
+          "text": "Below 70 mg/dL"
+        },
+        {
+          "key": "D",
+          "text": "Below 55 mg/dL and at least 50% lower"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is well below this, which feels reassuring, but it is the low-risk goal.",
+          "B": "Below 100 is the moderate-risk goal; atherosclerotic stroke puts her higher.",
+          "C": "Below 70 is the high-risk goal, close to older advice; established ASCVD is very high risk."
+        },
+        "whyRight": "Atherosclerotic stroke is **established ASCVD**, so she is **very high risk**: LDL **below 55 mg/dL** and at least a 50% fall. At 82 mg/dL she has achieved the fall but not the level: raise the statin dose and add **ezetimibe**.",
+        "memoryCues": [
+          "ASCVD anywhere = very high = below 55.",
+          "Two-part goal: the level and the 50%."
+        ],
+        "allOptions": {
+          "A": "Low risk.",
+          "B": "Moderate risk.",
+          "C": "High risk.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "2019 ESC/EAS Guidelines for the management of dyslipidaemias"
+          },
+          {
+            "source": "2025 ESC/EAS focused update of the 2019 dyslipidaemia guidelines"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "lipids",
+        "ldl-goals"
+      ],
+      "teaches": [
+        "b-lipidtx-esc-goals"
+      ]
+    },
+    {
+      "id": "q-lipidtx-accaha",
+      "stem": "A 45-year-old man of Indian origin has no diabetes or vascular disease. LDL is 140 mg/dL, Lp(a) 75 mg/dL and his 10-year PREVENT ASCVD risk is 6%. He is unsure about a statin. Under the 2026 ACC/AHA guideline, what is the most useful next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No statin: his risk is below 10%"
+        },
+        {
+          "key": "B",
+          "text": "A coronary artery calcium score to refine the decision"
+        },
+        {
+          "key": "C",
+          "text": "High-intensity statin because his LDL is above 130"
+        },
+        {
+          "key": "D",
+          "text": "PCSK9 inhibitor for the Lp(a)"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Below 10% sounds like a clear cut-off, but at intermediate risk (5 to under 10%) risk enhancers favour a statin, and he has two (South Asian ancestry and Lp(a) of 50 or more).",
+          "C": "An LDL of 140 is not in the 190-or-more group that gets a statin without a risk calculation.",
+          "D": "PCSK9 inhibitors lower Lp(a) a little, but they are not used for primary prevention in this setting."
+        },
+        "whyRight": "At intermediate risk (5 to under 10%) with **risk enhancers** (South Asian ancestry, Lp(a) of 50 mg/dL or more), a statin is reasonable, with an LDL goal below 100 mg/dL. When the patient is unsure, a **coronary calcium score** helps: zero favours waiting, 100 or more favours a statin.",
+        "memoryCues": [
+          "Borderline risk + enhancers: talk, and score the calcium if unsure.",
+          "South Asian ancestry is an enhancer."
+        ],
+        "allOptions": {
+          "A": "Ignores enhancers.",
+          "B": "Correct.",
+          "C": "Not the 190 group.",
+          "D": "Not indicated."
+        },
+        "references": [
+          {
+            "source": "2026 ACC/AHA multisociety guideline on the management of dyslipidemia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lipids",
+        "risk",
+        "acc-aha"
+      ],
+      "teaches": [
+        "b-lipidtx-acc",
+        "b-lipidtx-southasian"
+      ]
+    },
+    {
+      "id": "q-lipidtx-interaction",
+      "stem": "A 66-year-old man on simvastatin 40 mg is given clarithromycin for pneumonia. A week later he has weak, painful thighs and dark urine. CK is 25,000 U/L. What caused this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clarithromycin directly damages muscle"
+        },
+        {
+          "key": "B",
+          "text": "Clarithromycin inhibits CYP3A4 and raised simvastatin levels"
+        },
+        {
+          "key": "C",
+          "text": "Pneumonia-related viral myositis only"
+        },
+        {
+          "key": "D",
+          "text": "Simvastatin taken in the morning"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Drugs can be myotoxic, which feels like the answer. But clarithromycin does not damage muscle on its own; it raises the statin level.",
+          "C": "Infections can cause myositis, but the timing with a CYP3A4 inhibitor and a simvastatin dose is the classic story.",
+          "D": "Timing of simvastatin changes its LDL effect a little; it does not cause rhabdomyolysis."
+        },
+        "whyRight": "Simvastatin is cleared by **CYP3A4**. Clarithromycin blocks it, so simvastatin levels rise steeply and cause **rhabdomyolysis**. Stop the statin, give fluids, watch the kidneys. Next time pause the statin for the course or use azithromycin, and consider rosuvastatin or pravastatin.",
+        "memoryCues": [
+          "Simva + clarithro = rhabdo.",
+          "Rosuva and prava avoid CYP3A4."
+        ],
+        "allOptions": {
+          "A": "Not the mechanism.",
+          "B": "Correct.",
+          "C": "Timing points to the interaction.",
+          "D": "Irrelevant to rhabdomyolysis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Disorders of Lipoprotein Metabolism"
+          },
+          {
+            "source": "2019 ESC/EAS Guidelines for the management of dyslipidaemias"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "statins",
+        "interactions"
+      ],
+      "teaches": [
+        "b-lipidtx-interaction-trap"
+      ]
+    },
+    {
+      "id": "q-lipidtx-sams",
+      "stem": "A 58-year-old woman with coronary disease stopped atorvastatin 40 mg because of leg aches. CK and TSH are normal. Her LDL is 140 mg/dL. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accept she cannot take statins and stop lipid therapy"
+        },
+        {
+          "key": "B",
+          "text": "Rechallenge with a low dose of another statin, adding non-statins as needed"
+        },
+        {
+          "key": "C",
+          "text": "Start a fibrate instead"
+        },
+        {
+          "key": "D",
+          "text": "Start coenzyme Q10 and restart atorvastatin 80 mg"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Her symptoms were real to her, but most people who stop a statin for aches can take one again; and her LDL must still be lowered.",
+          "C": "Fibrates lower triglyceride and do little for LDL or events.",
+          "D": "Coenzyme Q10 is popular, but trials do not show it prevents statin muscle symptoms, and a higher dose is the wrong direction."
+        },
+        "whyRight": "Most muscle symptoms on statins are not caused by the statin (**nocebo**, as in SAMSON). With normal CK and TSH, **rechallenge** with another statin at a low dose or on alternate days, then add **ezetimibe**, and **bempedoic acid** or a PCSK9 inhibitor if she is still above goal.",
+        "memoryCues": [
+          "Intolerance is a ladder, not a stop sign.",
+          "Normal CK, normal TSH: rechallenge."
+        ],
+        "allOptions": {
+          "A": "Leaves her untreated.",
+          "B": "Correct.",
+          "C": "Wrong target.",
+          "D": "No evidence; wrong dose direction."
+        },
+        "references": [
+          {
+            "source": "2025 ESC/EAS focused update of the 2019 dyslipidaemia guidelines"
+          },
+          {
+            "source": "SAMSON trial (N Engl J Med 2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "statins",
+        "intolerance"
+      ],
+      "teaches": [
+        "b-lipidtx-intolerance"
+      ]
+    },
+    {
+      "id": "q-lipidtx-bempedoic",
+      "stem": "Why does bempedoic acid cause fewer muscle symptoms than statins?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It does not lower LDL"
+        },
+        {
+          "key": "B",
+          "text": "It is activated by an enzyme found in the liver but not in skeletal muscle"
+        },
+        {
+          "key": "C",
+          "text": "It acts only in the gut"
+        },
+        {
+          "key": "D",
+          "text": "It raises coenzyme Q10"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It lowers LDL less than a statin, but it does lower it by about 15 to 25%.",
+          "C": "Acting in the gut is ezetimibe's mechanism.",
+          "D": "Coenzyme Q10 is a popular explanation for statin myalgia, but it is not how bempedoic acid differs."
+        },
+        "whyRight": "Bempedoic acid is a **prodrug** activated by an acyl-CoA synthetase present in the **liver but not in skeletal muscle**, so it blocks cholesterol synthesis (at ATP citrate lyase) where it matters and not in muscle. CLEAR Outcomes showed fewer events in statin-intolerant patients. Watch for **gout**.",
+        "memoryCues": [
+          "Bempedoic: liver-only activation.",
+          "Side effect to remember: uric acid up."
+        ],
+        "allOptions": {
+          "A": "It lowers LDL.",
+          "B": "Correct.",
+          "C": "That is ezetimibe.",
+          "D": "Not the mechanism."
+        },
+        "references": [
+          {
+            "source": "2025 ESC/EAS focused update of the 2019 dyslipidaemia guidelines"
+          },
+          {
+            "source": "CLEAR Outcomes trial (N Engl J Med 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bempedoic-acid"
+      ],
+      "teaches": [
+        "b-lipidtx-addons"
+      ]
+    },
+    {
+      "id": "q-lipidtx-pcsk9",
+      "stem": "A 49-year-old man with heterozygous FH and a previous MI takes rosuvastatin 40 mg and ezetimibe 10 mg. His LDL is 98 mg/dL. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add fenofibrate"
+        },
+        {
+          "key": "B",
+          "text": "Add a PCSK9 inhibitor (antibody or inclisiran)"
+        },
+        {
+          "key": "C",
+          "text": "Switch to atorvastatin 80 mg"
+        },
+        {
+          "key": "D",
+          "text": "Add icosapent ethyl"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Adding another lipid drug feels logical, but fibrates hardly lower LDL and do not cut events on a statin.",
+          "C": "Switching between high-intensity statins changes LDL very little.",
+          "D": "Icosapent ethyl reduces events in high triglyceride, not by lowering LDL."
+        },
+        "whyRight": "He is very high risk (FH with ASCVD) and above the 55 mg/dL goal on maximal statin plus ezetimibe. A **PCSK9 inhibitor** lowers LDL by about **60%** more and reduced events in FOURIER and ODYSSEY OUTCOMES. Inclisiran, given twice a year, is an alternative.",
+        "memoryCues": [
+          "Statin, ezetimibe, then PCSK9.",
+          "PCSK9: another 50 to 60% off."
+        ],
+        "allOptions": {
+          "A": "Little LDL effect.",
+          "B": "Correct.",
+          "C": "Little gain.",
+          "D": "Wrong target."
+        },
+        "references": [
+          {
+            "source": "2019 ESC/EAS Guidelines for the management of dyslipidaemias"
+          },
+          {
+            "source": "2025 ESC/EAS focused update of the 2019 dyslipidaemia guidelines"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pcsk9",
+        "fh"
+      ],
+      "teaches": [
+        "b-lipidtx-steps",
+        "b-lipidtx-addons"
+      ]
+    },
+    {
+      "id": "q-lipidtx-ipe",
+      "stem": "A 62-year-old woman with type 2 diabetes and a previous MI has LDL 52 mg/dL on atorvastatin 80 mg and ezetimibe. Her fasting triglyceride is 260 mg/dL. Which addition has outcome evidence for reducing cardiovascular events?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fenofibrate"
+        },
+        {
+          "key": "B",
+          "text": "Icosapent ethyl 2 g twice daily"
+        },
+        {
+          "key": "C",
+          "text": "Over-the-counter fish oil 1 g daily"
+        },
+        {
+          "key": "D",
+          "text": "Niacin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fibrates are the classic triglyceride drug, but on top of a statin they did not reduce events (ACCORD Lipid, PROMINENT).",
+          "C": "Fish oil sounds the same as icosapent ethyl, but low-dose mixed omega-3 has not reduced events.",
+          "D": "Niacin lowers triglyceride and raises HDL, but added no benefit to statins and caused harm."
+        },
+        "whyRight": "In **REDUCE-IT**, purified EPA (**icosapent ethyl** 2 g twice daily) cut major events by about a quarter in statin-treated patients with ASCVD or diabetes and triglyceride 135 to 499 mg/dL. Watch for atrial fibrillation and bleeding.",
+        "memoryCues": [
+          "Only purified EPA has the outcome trial.",
+          "Fibrate on a statin: TG falls, events do not."
+        ],
+        "allOptions": {
+          "A": "No event benefit on a statin.",
+          "B": "Correct.",
+          "C": "No benefit.",
+          "D": "Harm without benefit."
+        },
+        "references": [
+          {
+            "source": "2019 ESC/EAS Guidelines for the management of dyslipidaemias"
+          },
+          {
+            "source": "2025 ESC/EAS focused update of the 2019 dyslipidaemia guidelines"
+          },
+          {
+            "source": "REDUCE-IT trial (N Engl J Med 2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "triglycerides",
+        "icosapent-ethyl"
+      ],
+      "teaches": [
+        "b-lipidtx-tg-drugs",
+        "b-lipidtx-ipe-pearl"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-lipidtx-esc",
+      "front": "ESC/EAS LDL goals by risk?",
+      "back": "Very high below 55 mg/dL and 50% lower; high below 70; moderate below 100; low below 116. Below 40 after a second event in 2 years.",
+      "sourceBlockId": "b-lipidtx-esc-goals",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-acc",
+      "front": "ACC/AHA 2026: who gets a statin?",
+      "back": "Clinical ASCVD (LDL below 70, or below 55 if very high risk); LDL 190 or more; diabetes aged 40 to 75; primary prevention by PREVENT 10-year risk, 5% or more with enhancers or 10% or more (CAC if unsure).",
+      "sourceBlockId": "b-lipidtx-acc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-cac",
+      "front": "How does a coronary calcium score guide statins?",
+      "back": "Zero favours waiting (unless high-risk features); 100 or more, or 75th centile or above, favours a statin.",
+      "sourceBlockId": "b-lipidtx-acc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-enhancers",
+      "front": "Risk enhancers relevant to Indian patients?",
+      "back": "South Asian ancestry, Lp(a) 50 mg/dL or more, metabolic syndrome, CKD, premature family history, LDL 160 or more.",
+      "sourceBlockId": "b-lipidtx-southasian",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-lai",
+      "front": "LAI 2023 LDL goals?",
+      "back": "Low and moderate below 100; high below 70; very high below 50; extreme below 50 or 30 or less. Non-HDL goal = LDL goal + 30.",
+      "sourceBlockId": "b-lipidtx-lai",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-ctt",
+      "front": "Benefit per 39 mg/dL (1 mmol/L) LDL fall?",
+      "back": "About a fifth fewer major vascular events (CTT).",
+      "sourceBlockId": "b-lipidtx-statin-how",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-high",
+      "front": "High-intensity statin doses?",
+      "back": "Atorvastatin 40 to 80 mg; rosuvastatin 20 to 40 mg (50% or more LDL fall).",
+      "sourceBlockId": "b-lipidtx-intensity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-cyp",
+      "front": "Which statins interact through CYP3A4?",
+      "back": "Simvastatin, lovastatin, and less so atorvastatin. Rosuvastatin and pravastatin do not. Avoid gemfibrozil with any statin.",
+      "sourceBlockId": "b-lipidtx-interaction-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-rosuva",
+      "front": "Rosuvastatin in Asian patients?",
+      "back": "About twice the blood level; start at 5 mg.",
+      "sourceBlockId": "b-lipidtx-rosuva-asian",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-intol",
+      "front": "Approach to statin intolerance?",
+      "back": "Exclude hypothyroidism and interactions; stop, rechallenge low dose or alternate days; add ezetimibe, then bempedoic acid or PCSK9 inhibitor.",
+      "sourceBlockId": "b-lipidtx-intolerance",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-eze",
+      "front": "Ezetimibe: mechanism and effect?",
+      "back": "Blocks NPC1L1 in the gut; about 20 to 25% more LDL fall; IMPROVE-IT benefit after ACS.",
+      "sourceBlockId": "b-lipidtx-addons",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-pcsk9",
+      "front": "PCSK9 antibody doses and effect?",
+      "back": "Evolocumab 140 mg every 2 weeks or 420 mg monthly; alirocumab 75 to 150 mg every 2 weeks; about 60% LDL fall.",
+      "sourceBlockId": "b-lipidtx-addons",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-incl",
+      "front": "Inclisiran: what and how often?",
+      "back": "siRNA against PCSK9 mRNA; 284 mg SC at day 0, 3 months, then every 6 months; about 50% LDL fall.",
+      "sourceBlockId": "b-lipidtx-addons",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-bemp",
+      "front": "Bempedoic acid: target, advantage, side effect?",
+      "back": "ATP citrate lyase; activated only in liver, so few muscle symptoms; raises uric acid (gout).",
+      "sourceBlockId": "b-lipidtx-addons",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-combo",
+      "front": "Statin plus ezetimibe from the start: when?",
+      "back": "Very high risk with LDL far from goal, such as after an acute coronary syndrome (ESC 2025).",
+      "sourceBlockId": "b-lipidtx-combo-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-ipe",
+      "front": "Which triglyceride drug has outcome evidence on a statin?",
+      "back": "Icosapent ethyl 2 g twice daily (REDUCE-IT).",
+      "sourceBlockId": "b-lipidtx-tg-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-fibrate",
+      "front": "Role of fibrates today?",
+      "back": "Prevent pancreatitis in severe hypertriglyceridaemia; no event benefit on a statin; use fenofibrate, not gemfibrozil.",
+      "sourceBlockId": "b-lipidtx-tg-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lipidtx-saro",
+      "front": "Saroglitazar?",
+      "back": "PPAR alpha and gamma agonist approved in India for diabetic dyslipidaemia; lowers TG; no outcome trial.",
+      "sourceBlockId": "b-lipidtx-india-drugs",
+      "kind": "manual"
+    }
+  ]
+}

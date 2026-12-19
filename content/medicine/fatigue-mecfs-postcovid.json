@@ -1,0 +1,913 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "fatigue-mecfs-postcovid",
+    "title": "Fatigue and ME/CFS: the work-up, the IOM and NICE criteria, pacing and long COVID",
+    "book": "harrisons-21e",
+    "chapter": 23,
+    "alsoCovers": [450],
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 15
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ],
+    "aliases": [
+      "Tired all the time",
+      "Chronic fatigue syndrome",
+      "ME/CFS",
+      "Myalgic encephalomyelitis",
+      "Post-exertional malaise",
+      "Long COVID fatigue",
+      "Pacing"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 162,
+      "to": 164
+    },
+    "guidelines": [
+      "NICE NG206: ME/CFS diagnosis and management (2021)",
+      "IOM (National Academy of Medicine): Beyond ME/CFS, redefining an illness (2015)",
+      "WHO clinical case definition of post COVID-19 condition (2021)",
+      "NICE NG188: managing the long-term effects of COVID-19"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T17:00:00Z"
+  },
+  "warmup": [
+    "q-fat-weak",
+    "q-fat-pem"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-fat-approach",
+      "level": 1,
+      "text": "Tired all the time: what the patient means",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-fat-def",
+      "content": [
+        {
+          "text": "Fatigue is a lack of energy for physical or mental effort, out of proportion to what was done, and not fully relieved by rest. It is one of the commonest complaints in any clinic. Separate it from three things it is confused with: "
+        },
+        {
+          "text": "weakness",
+          "bold": true
+        },
+        {
+          "text": " (a true loss of muscle power: myopathy, myasthenia, neuropathy), "
+        },
+        {
+          "text": "sleepiness",
+          "bold": true
+        },
+        {
+          "text": " (falling asleep in the day: sleep apnoea, narcolepsy, sedatives) and "
+        },
+        {
+          "text": "breathlessness",
+          "bold": true
+        },
+        {
+          "text": " on effort (heart, lungs, anaemia). Fatigue under 1 month is usually after an infection; over 6 months it is "
+        },
+        {
+          "text": "chronic",
+          "bold": true
+        },
+        {
+          "text": ", and depression, poor sleep and several illnesses together become the usual causes."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fat-history",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Sleep",
+              "bold": true
+            },
+            {
+              "text": ": snoring and witnessed apnoeas, insomnia, shift work, a new baby."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Mood",
+              "bold": true
+            },
+            {
+              "text": ": two screening questions for low mood and loss of interest; anxiety; alcohol and other substances."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Drugs",
+              "bold": true
+            },
+            {
+              "text": ": beta-blockers, antihistamines, benzodiazepines, opioids, antiepileptics, antidepressants, antipsychotics."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Red flags",
+              "bold": true
+            },
+            {
+              "text": ": weight loss, fever, night sweats, lumps, cough, bleeding: think of "
+            },
+            {
+              "text": "TB, HIV, cancer and lymphoma",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Organ clues",
+              "bold": true
+            },
+            {
+              "text": ": polyuria (diabetes, hypercalcaemia), heavy periods (iron deficiency), cold intolerance (hypothyroidism), breathlessness or oedema (heart, kidney), jaundice, joint pain or rash."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fat-pearl",
+      "content": [
+        {
+          "text": "Ask 'what do you mean by tired?' before ordering a single test.",
+          "bold": true
+        },
+        {
+          "text": " Sleepy, weak, breathless or drained each lead somewhere different; a patient who cannot rise from a chair has weakness, not fatigue."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fat-q-weak",
+      "questionId": "q-fat-weak"
+    },
+    {
+      "type": "heading",
+      "id": "h-fat-tests",
+      "level": 1,
+      "text": "Tests: a short first panel, then follow the clues",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-fat-tests",
+      "content": [
+        {
+          "text": "With a full history and examination, a "
+        },
+        {
+          "text": "short first panel",
+          "bold": true
+        },
+        {
+          "text": " is enough: "
+        },
+        {
+          "text": "full blood count, ESR or CRP, glucose or HbA1c, creatinine and electrolytes, calcium, liver tests, TSH, ferritin and a urine dipstick",
+          "bold": true
+        },
+        {
+          "text": ". Add tests only for a clue: HIV and hepatitis serology, a chest X-ray and sputum for TB, B12, coeliac serology, CK for weakness, a morning cortisol for weight loss and low BP, a pregnancy test. Without clues, blood tests rarely find the cause, and a long panel mostly finds noise (a low vitamin D, a borderline ANA) that leads nowhere."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-fat-india",
+      "content": [
+        {
+          "text": "In India the first panel finds something more often than in Western series. "
+        },
+        {
+          "text": "Anaemia",
+          "bold": true
+        },
+        {
+          "text": " affects 57% of women and 25% of men aged 15 to 49 (NFHS-5, 2019 to 2021), mostly from iron deficiency; Anemia Mukt Bharat makes iron-folic acid and testing free in the public system. About "
+        },
+        {
+          "text": "101 million adults have diabetes",
+          "bold": true
+        },
+        {
+          "text": " (ICMR-INDIAB, 2023), many undiagnosed, and "
+        },
+        {
+          "text": "hypothyroidism",
+          "bold": true
+        },
+        {
+          "text": " is found in about 1 in 10 adults in city surveys. "
+        },
+        {
+          "text": "TB",
+          "bold": true
+        },
+        {
+          "text": " still belongs in every fatigue with weight loss or cough: test it through the Ni-kshay network."
+        }
+      ],
+      "sources": [
+        "NFHS-5 (2019-21), Ministry of Health and Family Welfare and IIPS",
+        "ICMR-INDIAB-17: Anjana RM et al. Lancet Diabetes Endocrinol 2023",
+        "Unnikrishnan AG et al. Thyroid disorders in eight Indian cities. Indian J Endocrinol Metab 2013"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fat-q-anaemia",
+      "questionId": "q-fat-anaemia"
+    },
+    {
+      "type": "heading",
+      "id": "h-fat-mecfs",
+      "level": 1,
+      "text": "ME/CFS: recognising it and the criteria",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-fat-mecfs-what",
+      "content": [
+        {
+          "text": "Myalgic encephalomyelitis/chronic fatigue syndrome (ME/CFS)",
+          "bold": true
+        },
+        {
+          "text": " is a chronic, multisystem illness that affects perhaps 0.2 to 1% of people, women two to three times as often as men. It often begins "
+        },
+        {
+          "text": "after an infection",
+          "bold": true
+        },
+        {
+          "text": " (Epstein-Barr virus, Q fever, and now SARS-CoV-2) and its cause is unknown; immune, autonomic and energy-metabolism changes are found, and it is "
+        },
+        {
+          "text": "not a psychological illness",
+          "bold": true
+        },
+        {
+          "text": ". A quarter of patients are housebound or bedbound at some point; full recovery in adults is uncommon. There is no diagnostic test: the diagnosis rests on the pattern and on excluding other causes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fat-criteria",
+      "caption": "Two current definitions of ME/CFS",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "IOM 2015 (US National Academy of Medicine)",
+        "NICE 2021 (UK, NG206)"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Duration",
+            "6 months or more",
+            "Suspect at 6 weeks in adults (4 in children); diagnose at 3 months"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Fatigue",
+            "Substantial loss of activity with profound fatigue, of new onset, not from exertion, not relieved by rest",
+            "Debilitating fatigue made worse by activity, not caused by excess effort, not much relieved by rest"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Post-exertional malaise",
+            "Required",
+            "Required"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Sleep",
+            "Unrefreshing sleep required",
+            "Unrefreshing sleep or sleep disturbance required"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Also needed",
+            "Cognitive impairment or orthostatic intolerance (at least one)",
+            "Cognitive difficulties ('brain fog') required"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Other causes",
+            "Excluded by assessment",
+            "Excluded by assessment"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fat-pem",
+      "content": [
+        {
+          "text": "Post-exertional malaise is the hallmark of ME/CFS.",
+          "bold": true
+        },
+        {
+          "text": " After physical, mental or emotional effort that was once easy, symptoms flare "
+        },
+        {
+          "text": "hours to a day or two later",
+          "bold": true
+        },
+        {
+          "text": " and last days or weeks (a 'crash'). Ask about it directly: it separates ME/CFS from depression and from deconditioning, where exercise makes people feel better."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fat-q-pem",
+      "questionId": "q-fat-pem"
+    },
+    {
+      "type": "heading",
+      "id": "h-fat-manage",
+      "level": 1,
+      "text": "Managing ME/CFS and post-COVID fatigue",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-fat-pacing",
+      "content": [
+        {
+          "text": "NICE 2021",
+          "bold": true
+        },
+        {
+          "text": " changed practice. The core is "
+        },
+        {
+          "text": "energy management (pacing)",
+          "bold": true
+        },
+        {
+          "text": ": keep activity within the patient's own energy limit, plan rest before a crash, and build up only when stable and only as the patient chooses. "
+        },
+        {
+          "text": "Do not offer graded exercise therapy",
+          "bold": true
+        },
+        {
+          "text": " or any programme with fixed increases in activity; planned rest is part of the plan, but bed rest is not a treatment. "
+        },
+        {
+          "text": "CBT may be offered for coping",
+          "bold": true
+        },
+        {
+          "text": ", not as a cure. Treat what can be treated: sleep, pain, low mood, and "
+        },
+        {
+          "text": "orthostatic intolerance",
+          "bold": true
+        },
+        {
+          "text": " with fluids, salt and the POTS measures. No drug cures ME/CFS. People with severe ME/CFS need care at home and help with daily living."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fat-trap-get",
+      "title": "Where people go wrong: 'push through it'",
+      "content": [
+        {
+          "text": "A student with ME/CFS is told to walk 10 minutes more each week whatever her symptoms. Each increase brings a crash, and by month three she cannot attend college. "
+        },
+        {
+          "text": "Fixed, escalating exercise worsens post-exertional malaise.",
+          "bold": true
+        },
+        {
+          "text": " Older guidance rested largely on the PACE trial (2011), whose methods NICE 2021 judged weak; patient surveys reported harm. Older textbook chapters and some exam keys still name CBT and graded exercise as the treatments; know that, but pacing, not pushing, is the current advice."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fat-longcovid",
+      "content": [
+        {
+          "text": "Post-COVID condition",
+          "bold": true
+        },
+        {
+          "text": " (WHO) is symptoms that start within 3 months of COVID-19, last at least 2 months and have no other explanation; NICE calls symptoms beyond 12 weeks "
+        },
+        {
+          "text": "post-COVID-19 syndrome",
+          "bold": true
+        },
+        {
+          "text": ". Fatigue, post-exertional malaise, breathlessness, palpitations and brain fog lead; a share of patients meet ME/CFS criteria and some have "
+        },
+        {
+          "text": "POTS",
+          "bold": true
+        },
+        {
+          "text": ". First "
+        },
+        {
+          "text": "exclude what can be fixed or what can kill",
+          "bold": true
+        },
+        {
+          "text": ": anaemia, thyroid disease, diabetes, "
+        },
+        {
+          "text": "pulmonary embolism, myocarditis and lung fibrosis",
+          "bold": true
+        },
+        {
+          "text": " (check oxygen saturation on a 1-minute sit-to-stand test), depression. Then manage with pacing as for ME/CFS. The acute disease and its treatment are in 'COVID-19: severity, treatment and long COVID'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fat-q-get",
+      "questionId": "q-fat-get"
+    },
+    {
+      "type": "question",
+      "id": "b-fat-q-longcovid",
+      "questionId": "q-fat-longcovid"
+    },
+    {
+      "type": "summary",
+      "id": "b-fat-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Ask what 'tired' means: weak, sleepy, breathless or drained. Chronic fatigue is usually mood, sleep and several illnesses together."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "First panel: FBC, ESR or CRP, glucose, renal, calcium, liver tests, TSH, ferritin, urine; then follow clues (TB, HIV)."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "In India: anaemia (57% of women, NFHS-5), diabetes and hypothyroidism are common findings."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "ME/CFS: disabling fatigue, post-exertional malaise, unrefreshing sleep and brain fog; IOM 2015 needs 6 months, NICE 2021 diagnoses at 3 months."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Manage with pacing; NICE 2021 says no graded exercise therapy; CBT for coping only. In long COVID, exclude PE, myocarditis and lung disease first."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-fat-weak",
+      "stem": "A 58-year-old man says he has been 'tired' for 3 months. On questioning he cannot climb stairs or lift his arms to comb his hair. He has no rash. Examination shows weakness of hip and shoulder muscles. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure him and recommend better sleep"
+        },
+        {
+          "key": "B",
+          "text": "Check CK and evaluate for a myopathy"
+        },
+        {
+          "key": "C",
+          "text": "Arrange a sleep study"
+        },
+        {
+          "key": "D",
+          "text": "Start an antidepressant"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Tiredness is often benign, but he has a true loss of power, which is weakness, not fatigue.",
+          "C": "Sleep apnoea causes daytime sleepiness and tiredness, but not measurable proximal weakness.",
+          "D": "Depression causes fatigue, but not objective proximal muscle weakness."
+        },
+        "whyRight": "Difficulty climbing stairs and combing hair with weak proximal muscles is weakness. CK, thyroid function, calcium and drug review start the work-up for a myopathy such as polymyositis, hypothyroid or statin myopathy.",
+        "memoryCues": [
+          "Can't rise from a chair: weakness, not fatigue."
+        ],
+        "allOptions": {
+          "A": "Misses weakness.",
+          "B": "Correct.",
+          "C": "Sleepiness, not weakness.",
+          "D": "No objective weakness in depression."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Fatigue"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fatigue",
+        "weakness"
+      ],
+      "teaches": [
+        "b-fat-def"
+      ]
+    },
+    {
+      "id": "q-fat-anaemia",
+      "stem": "A 27-year-old woman from rural Jharkhand has been tired and breathless on effort for 6 months. Her periods are heavy. She looks pale. Hb is 8.2 g/dL with MCV 66 fL. Which test best confirms the likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum ferritin"
+        },
+        {
+          "key": "B",
+          "text": "Serum B12"
+        },
+        {
+          "key": "C",
+          "text": "TSH"
+        },
+        {
+          "key": "D",
+          "text": "Haemoglobin electrophoresis before anything else"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "B12 deficiency causes anaemia and fatigue, but with a high MCV, not 66 fL.",
+          "C": "Hypothyroidism causes fatigue and heavy periods, but its anaemia is usually normocytic; it does not explain an MCV of 66.",
+          "D": "Thalassaemia trait is common in India and also gives a low MCV, but with heavy periods iron deficiency comes first; electrophoresis is best read once iron is replete."
+        },
+        "whyRight": "Microcytic anaemia with heavy periods in a young Indian woman is iron deficiency until shown otherwise; a low ferritin confirms it. Treat with iron and manage the bleeding.",
+        "memoryCues": [
+          "Low MCV, heavy periods: ferritin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Macrocytic.",
+          "C": "Normocytic.",
+          "D": "After iron studies."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Fatigue"
+          },
+          {
+            "source": "Iron deficiency anaemia: iron balance, causes, diagnosis and treatment (SkillRx note)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fatigue",
+        "anaemia",
+        "India"
+      ],
+      "teaches": [
+        "b-fat-tests"
+      ]
+    },
+    {
+      "id": "q-fat-pem",
+      "stem": "A 31-year-old teacher has been exhausted for 8 months since glandular fever. Rest does not restore her. After a family wedding she was bedbound for a week, starting two days later. She wakes unrefreshed and loses her words in class. Examination, FBC, ESR, TSH, glucose and ferritin are normal. Her mood is low but she still enjoys reading. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Major depressive disorder"
+        },
+        {
+          "key": "B",
+          "text": "ME/CFS"
+        },
+        {
+          "key": "C",
+          "text": "Fibromyalgia"
+        },
+        {
+          "key": "D",
+          "text": "Subclinical hypothyroidism"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Low mood is present, but she keeps her interests, and depression does not bring a delayed crash after effort.",
+          "C": "Fibromyalgia shares fatigue, poor sleep and fog, but its core is widespread pain, and post-exertional malaise is not its hallmark.",
+          "D": "Her TSH is normal, which rules this out."
+        },
+        "whyRight": "Disabling fatigue not relieved by rest, post-exertional malaise (a crash two days after effort), unrefreshing sleep and cognitive difficulty for over 6 months after an infection, with normal tests, meets both IOM 2015 and NICE 2021 criteria for ME/CFS.",
+        "memoryCues": [
+          "Crash a day or two after effort: ME/CFS."
+        ],
+        "allOptions": {
+          "A": "No PEM; anhedonia absent.",
+          "B": "Correct.",
+          "C": "Pain-led.",
+          "D": "TSH normal."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Myalgic Encephalomyelitis/Chronic Fatigue Syndrome"
+          },
+          {
+            "source": "Fibromyalgia: diagnose it positively, treat with exercise first (SkillRx note)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ME/CFS",
+        "criteria"
+      ],
+      "teaches": [
+        "b-fat-criteria",
+        "b-fat-mecfs-what"
+      ]
+    },
+    {
+      "id": "q-fat-get",
+      "stem": "The teacher with ME/CFS asks what she should do about activity. Which advice follows NICE 2021?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Graded exercise therapy: increase walking by a fixed 10% each week"
+        },
+        {
+          "key": "B",
+          "text": "Energy management: stay within her energy limit, plan rest, and build up only when stable"
+        },
+        {
+          "key": "C",
+          "text": "Complete bed rest until the fatigue resolves"
+        },
+        {
+          "key": "D",
+          "text": "CBT as the treatment that will cure the illness"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Graded exercise was once standard, but NICE 2021 advises against fixed increases because they provoke post-exertional malaise.",
+          "C": "Rest feels protective, and planned rest is part of pacing, but open-ended bed rest deconditions and cures nothing.",
+          "D": "CBT can help coping and distress, but NICE 2021 says it should not be offered as a cure."
+        },
+        "whyRight": "NICE 2021 makes energy management (pacing) the base of care: an individual plan that keeps activity within the patient's energy envelope, avoids crashes and increases only when stable.",
+        "memoryCues": [
+          "Pace, don't push."
+        ],
+        "allOptions": {
+          "A": "Not recommended.",
+          "B": "Correct.",
+          "C": "Not advised.",
+          "D": "Supportive only."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Myalgic Encephalomyelitis/Chronic Fatigue Syndrome"
+          },
+          {
+            "source": "NICE NG206 (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ME/CFS",
+        "management"
+      ],
+      "teaches": [
+        "b-fat-pacing",
+        "b-fat-trap-get"
+      ]
+    },
+    {
+      "id": "q-fat-longcovid",
+      "stem": "A 46-year-old man is tired and breathless on effort 3 months after COVID-19. At rest his SpO2 is 97%; after a 1-minute sit-to-stand test it falls to 91%. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Label it post-COVID fatigue and teach pacing"
+        },
+        {
+          "key": "B",
+          "text": "Investigate promptly for pulmonary embolism, lung fibrosis or a cardiac cause"
+        },
+        {
+          "key": "C",
+          "text": "Start graded exercise therapy"
+        },
+        {
+          "key": "D",
+          "text": "Start an SSRI for post-viral low mood"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fatigue and breathlessness are common in long COVID, but a fall in saturation on exertion is not explained by it and needs a cause.",
+          "C": "Exercise is not the answer to unexplained desaturation, and fixed increases can harm if ME/CFS develops.",
+          "D": "Low mood may coexist, but an SSRI does not explain or treat desaturation."
+        },
+        "whyRight": "A fall in saturation on exertion (here 6 points; a fall of 3% or more is the cut-off commonly used) is a red flag, and NICE advises urgent referral for it: assess for pulmonary embolism, interstitial lung disease, myocarditis or heart failure before calling it long COVID.",
+        "memoryCues": [
+          "Desaturates on standing: find the cause first."
+        ],
+        "allOptions": {
+          "A": "Premature label.",
+          "B": "Correct.",
+          "C": "Wrong and risky.",
+          "D": "Does not explain hypoxia."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Myalgic Encephalomyelitis/Chronic Fatigue Syndrome"
+          },
+          {
+            "source": "COVID-19: severity, treatment and long COVID (SkillRx note)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "long COVID",
+        "red flags"
+      ],
+      "teaches": [
+        "b-fat-longcovid"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-fat-def",
+      "front": "Fatigue vs weakness vs sleepiness?",
+      "back": "Fatigue: lack of energy, not relieved by rest. Weakness: loss of power. Sleepiness: falling asleep (OSA, narcolepsy, sedatives).",
+      "sourceBlockId": "b-fat-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fat-drugs",
+      "front": "Drugs that cause fatigue?",
+      "back": "Beta-blockers, antihistamines, benzodiazepines, opioids, antiepileptics, antidepressants, antipsychotics.",
+      "sourceBlockId": "b-fat-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fat-ask",
+      "front": "First question in a tired patient?",
+      "back": "What do you mean by tired: sleepy, weak, breathless or drained?",
+      "sourceBlockId": "b-fat-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fat-panel",
+      "front": "Fatigue first panel?",
+      "back": "FBC, ESR or CRP, glucose or HbA1c, creatinine and electrolytes, calcium, liver tests, TSH, ferritin, urine dipstick.",
+      "sourceBlockId": "b-fat-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fat-india",
+      "front": "NFHS-5 anaemia in adults 15 to 49?",
+      "back": "57% of women, 25% of men.",
+      "sourceBlockId": "b-fat-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fat-mecfs",
+      "front": "ME/CFS: who and after what?",
+      "back": "0.2 to 1%, women 2 to 3 times men; often after infection (EBV, Q fever, SARS-CoV-2); not psychological.",
+      "sourceBlockId": "b-fat-mecfs-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fat-iom",
+      "front": "IOM 2015 ME/CFS criteria?",
+      "back": "6 months of disabling fatigue, PEM, unrefreshing sleep, plus cognitive impairment or orthostatic intolerance.",
+      "sourceBlockId": "b-fat-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fat-pem",
+      "front": "Post-exertional malaise?",
+      "back": "Delayed flare (hours to 1 to 2 days) after effort, lasting days or weeks; the hallmark of ME/CFS.",
+      "sourceBlockId": "b-fat-pem",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fat-nice",
+      "front": "NICE 2021 ME/CFS: timing and treatment stance?",
+      "back": "Suspect at 6 weeks, diagnose at 3 months; pacing; no graded exercise therapy; CBT for coping only.",
+      "sourceBlockId": "b-fat-pacing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fat-who",
+      "front": "WHO post-COVID condition?",
+      "back": "Symptoms within 3 months of COVID-19, lasting 2 months or more, not otherwise explained.",
+      "sourceBlockId": "b-fat-longcovid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fat-redflag",
+      "front": "Long COVID: test before the label?",
+      "back": "1-minute sit-to-stand SpO2; desaturation means look for PE, lung fibrosis, myocarditis.",
+      "sourceBlockId": "b-fat-longcovid",
+      "kind": "manual"
+    }
+  ]
+}

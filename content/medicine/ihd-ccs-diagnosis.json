@@ -1,0 +1,2230 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ihd-ccs-diagnosis",
+    "title": "Chronic coronary syndromes: angina and choosing the test",
+    "book": "harrisons-21e",
+    "chapter": 273,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Stable angina",
+      "Chronic coronary syndrome",
+      "Chronic coronary disease",
+      "Angina pectoris",
+      "CT coronary angiography",
+      "Stress testing",
+      "Treadmill test",
+      "Pretest probability of CAD",
+      "Canadian Cardiovascular Society angina class",
+      "Fractional flow reserve",
+      "Premature coronary artery disease"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2030,
+      "to": 2045
+    },
+    "guidelines": [
+      "ESC 2024 Guidelines for the management of chronic coronary syndromes",
+      "2023 AHA/ACC multisociety guideline for the management of chronic coronary disease",
+      "2021 AHA/ACC multisociety guideline for the evaluation and diagnosis of chest pain"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-ihdd-test-choice",
+    "q-ihdd-ffr"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ihdd-what",
+      "level": 1,
+      "text": "What a chronic coronary syndrome is",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-define",
+      "content": [
+        {
+          "text": "Coronary artery disease is a lifelong process with calm phases and acute events. The ESC calls the calm phases "
+        },
+        {
+          "text": "chronic coronary syndromes (CCS)",
+          "bold": true
+        },
+        {
+          "text": "; the 2023 ACC/AHA guideline calls them "
+        },
+        {
+          "text": "chronic coronary disease",
+          "bold": true
+        },
+        {
+          "text": ". Both cover the patient with suspected disease and stable exertional angina or breathlessness, the patient after an acute coronary syndrome or a stent, angina from spasm or small vessels, and disease found by chance on a scan. The ESC 2024 definition is broad on purpose: symptoms can come from the "
+        },
+        {
+          "text": "epicardial arteries, the microcirculation, or both",
+          "bold": true
+        },
+        {
+          "text": ". The acute phases (NSTE-ACS and STEMI) have their own notes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-supply",
+      "content": [
+        {
+          "text": "Angina is "
+        },
+        {
+          "text": "ischaemia from a mismatch of supply and demand",
+          "bold": true
+        },
+        {
+          "text": ". Demand rises with heart rate, contractility and wall stress, so exercise, emotion, cold and a heavy meal bring it on. Supply depends on coronary flow, which runs mostly in "
+        },
+        {
+          "text": "diastole",
+          "bold": true
+        },
+        {
+          "text": ": a fast heart rate cuts filling time just as demand climbs. A fixed stenosis of about "
+        },
+        {
+          "text": "70% of the diameter",
+          "bold": true
+        },
+        {
+          "text": " usually limits flow on exertion; one of about 90% can limit it at rest. The "
+        },
+        {
+          "text": "subendocardium",
+          "bold": true
+        },
+        {
+          "text": " is the most vulnerable layer, because it is squeezed hardest in systole and sits at the end of the supply."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ihdd-cascade",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ischaemic cascade",
+          "bold": true
+        },
+        {
+          "text": " runs in a fixed order: perfusion becomes uneven first, then the wall relaxes and contracts poorly, then the ECG changes, and "
+        },
+        {
+          "text": "angina comes last",
+          "bold": true
+        },
+        {
+          "text": ". This is why perfusion and wall-motion imaging pick up ischaemia that an exercise ECG misses, and why a patient can have silent ischaemia."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ihdd-india",
+      "content": [
+        {
+          "text": "South Asians get coronary disease "
+        },
+        {
+          "text": "early",
+          "bold": true
+        },
+        {
+          "text": ". In INTERHEART the first heart attack came about "
+        },
+        {
+          "text": "five years earlier",
+          "bold": true
+        },
+        {
+          "text": " in South Asia than elsewhere, and in India a large share of patients are under 50. The drivers are the familiar ones, but in a particular mix: "
+        },
+        {
+          "text": "diabetes and prediabetes, central obesity, smoking and smokeless tobacco, and an atherogenic lipid pattern",
+          "bold": true
+        },
+        {
+          "text": " of low HDL, high triglycerides and small dense LDL, often with a high "
+        },
+        {
+          "text": "lipoprotein(a)",
+          "bold": true
+        },
+        {
+          "text": ". So take chest pain in a 40-year-old Indian man seriously, ask about family history of early disease (before 55 in a male relative, before 65 in a female one), and check lipoprotein(a) once."
+        }
+      ],
+      "sources": [
+        "Joshi P et al. INTERHEART South Asia. JAMA 2007;297:286-94",
+        "Lipid Association of India expert consensus statements",
+        "Prabhakaran D et al. Cardiovascular diseases in India. Circulation 2016"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-mechanisms",
+      "content": [
+        {
+          "text": "A tight stenosis is not the only cause. "
+        },
+        {
+          "text": "Coronary microvascular dysfunction",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "epicardial spasm",
+          "bold": true
+        },
+        {
+          "text": " cause angina with open arteries (INOCA, in the treatment note). Demand can also outrun normal supply: "
+        },
+        {
+          "text": "aortic stenosis, hypertrophic cardiomyopathy, severe anaemia, thyrotoxicosis and fast arrhythmias",
+          "bold": true
+        },
+        {
+          "text": ". One more point shapes treatment: the plaques that cause stable angina are usually thick-capped and stable, while most heart attacks start in "
+        },
+        {
+          "text": "plaques that were not tight",
+          "bold": true
+        },
+        {
+          "text": " before they ruptured. That is why opening a stable stenosis relieves angina but does little to prevent infarction, while statins and antiplatelets act on every plaque."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ihdd-q-cascade",
+      "questionId": "q-ihdd-cascade"
+    },
+    {
+      "type": "question",
+      "id": "b-ihdd-q-lipid",
+      "questionId": "q-ihdd-lipid-pattern"
+    },
+    {
+      "type": "heading",
+      "id": "h-ihdd-angina",
+      "level": 1,
+      "text": "Angina at the bedside",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-typical",
+      "content": [
+        {
+          "text": "Ask three questions. Is the discomfort "
+        },
+        {
+          "text": "constricting",
+          "bold": true
+        },
+        {
+          "text": ", felt in the front of the chest, neck, jaw, shoulder or arm? Is it "
+        },
+        {
+          "text": "brought on by exertion",
+          "bold": true
+        },
+        {
+          "text": " or emotion? Does it "
+        },
+        {
+          "text": "ease within about 5 minutes",
+          "bold": true
+        },
+        {
+          "text": " of rest or sublingual nitrate? All three make typical angina, two make atypical angina, and one or none make non-anginal pain. The US chest pain guideline prefers \"cardiac, possibly cardiac, non-cardiac\", because \"atypical\" is too often heard as \"harmless\". Episodes last "
+        },
+        {
+          "text": "minutes",
+          "bold": true
+        },
+        {
+          "text": ", not seconds and not all day. Against angina: sharp or stabbing pain, pain that changes with breathing or posture, pain pointed at with one finger, or pain reproduced by pressing the chest wall."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-equivalents",
+      "content": [
+        {
+          "text": "Many patients never say \"pain\". "
+        },
+        {
+          "text": "Breathlessness on exertion",
+          "bold": true
+        },
+        {
+          "text": ", heaviness, fatigue or a burning in the throat can be the ischaemic symptom, most often in "
+        },
+        {
+          "text": "women, older people and diabetics",
+          "bold": true
+        },
+        {
+          "text": ", and ESC 2024 counts exertional breathlessness in its likelihood model. Some patterns are worth knowing by name: angina that comes after a meal, walk-through angina that fades as the patient keeps going, and "
+        },
+        {
+          "text": "decubitus angina",
+          "bold": true
+        },
+        {
+          "text": " on lying flat, which suggests severe disease or a failing ventricle."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ihdd-ccs-grade",
+      "caption": "Canadian Cardiovascular Society grading of angina",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "What brings on angina"
+      ],
+      "rows": [
+        {
+          "id": "r-ccs1",
+          "cells": [
+            [
+              {
+                "text": "I"
+              }
+            ],
+            [
+              {
+                "text": "Only strenuous, rapid or prolonged exertion. Ordinary walking and climbing stairs are free of angina."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ccs2",
+          "cells": [
+            [
+              {
+                "text": "II"
+              }
+            ],
+            [
+              {
+                "text": "Slight limit: walking or climbing stairs quickly, uphill, after meals, in cold or under stress; or walking more than two blocks on the level."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ccs3",
+          "cells": [
+            [
+              {
+                "text": "III"
+              }
+            ],
+            [
+              {
+                "text": "Marked limit: walking one or two blocks on the level, or one flight of stairs at a normal pace."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ccs4",
+          "cells": [
+            [
+              {
+                "text": "IV"
+              }
+            ],
+            [
+              {
+                "text": "Any physical activity, or angina at rest."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-exam",
+      "content": [
+        {
+          "text": "The examination is usually "
+        },
+        {
+          "text": "normal",
+          "bold": true
+        },
+        {
+          "text": ", so its job is to find causes and risk. Look for the "
+        },
+        {
+          "text": "ejection systolic murmur of aortic stenosis",
+          "bold": true
+        },
+        {
+          "text": " or HCM, pallor, a goitre or tremor, high blood pressure, and the marks of hypercholesterolaemia: "
+        },
+        {
+          "text": "xanthelasma, tendon xanthomas",
+          "bold": true
+        },
+        {
+          "text": " and a corneal arcus before 45 (think of familial hypercholesterolaemia). Check peripheral pulses and listen for carotid and femoral bruits: vascular disease elsewhere raises the coronary risk. During an attack you may hear an S4 or a brief mitral regurgitant murmur."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ihdd-q-ccs",
+      "questionId": "q-ihdd-ccs-class"
+    },
+    {
+      "type": "list",
+      "id": "b-ihdd-baseline",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ecg",
+          "text": [
+            {
+              "text": "Resting 12-lead ECG",
+              "bold": true
+            },
+            {
+              "text": " for everyone: often normal, but Q waves, ST-T changes, LBBB or LVH change the likelihood and the choice of test."
+            }
+          ]
+        },
+        {
+          "id": "i-echo",
+          "text": [
+            {
+              "text": "Resting echocardiogram",
+              "bold": true
+            },
+            {
+              "text": ": LV function, regional wall motion, valves (aortic stenosis) and hypertrophy."
+            }
+          ]
+        },
+        {
+          "id": "i-blood",
+          "text": [
+            {
+              "text": "Bloods",
+              "bold": true
+            },
+            {
+              "text": ": haemoglobin, HbA1c or fasting glucose, lipid profile, creatinine with eGFR, and TSH if thyroid disease is suspected."
+            }
+          ]
+        },
+        {
+          "id": "i-lpa",
+          "text": [
+            {
+              "text": "Lipoprotein(a) once",
+              "bold": true
+            },
+            {
+              "text": " in a lifetime (ESC/EAS consensus; CSI 2023), as it adds risk that the routine panel does not show."
+            }
+          ]
+        },
+        {
+          "id": "i-trop",
+          "text": [
+            {
+              "text": "Troponin only if an acute syndrome is suspected",
+              "bold": true
+            },
+            {
+              "text": ": rest pain or a recent change in pattern belongs to the acute pathway."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ihdd-unstable-trap",
+      "title": "Where people go wrong: an acute syndrome booked as an outpatient test",
+      "content": [
+        {
+          "text": "Angina that is "
+        },
+        {
+          "text": "new and already severe",
+          "bold": true
+        },
+        {
+          "text": ", angina that is "
+        },
+        {
+          "text": "coming more often, at less effort or lasting longer",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "rest pain over 20 minutes",
+          "bold": true
+        },
+        {
+          "text": " are unstable patterns. These patients need an ECG and troponin today and the acute pathway (see the NSTE-ACS note), not a treadmill test next week."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ihdd-as-trap",
+      "title": "Where people go wrong: the murmur that was not heard",
+      "content": [
+        {
+          "text": "Exertional angina with syncope or breathlessness in an older patient may be "
+        },
+        {
+          "text": "aortic stenosis",
+          "bold": true
+        },
+        {
+          "text": ", not coronary disease. Miss the murmur and two harms follow: an exercise test in "
+        },
+        {
+          "text": "severe symptomatic aortic stenosis",
+          "bold": true
+        },
+        {
+          "text": " is contraindicated and can cause collapse, and generous nitrates and vasodilators drop the pressure in a heart that cannot raise its output. Listen first, and get the echo before the stress test."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ihdd-q-unstable",
+      "questionId": "q-ihdd-unstable"
+    },
+    {
+      "type": "heading",
+      "id": "h-ihdd-testing",
+      "level": 1,
+      "text": "Choosing the test: CT angiography or functional imaging",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-likelihood",
+      "content": [
+        {
+          "text": "The first test depends on how likely obstructive disease is. ESC 2024 uses a "
+        },
+        {
+          "text": "risk-factor-weighted clinical likelihood",
+          "bold": true
+        },
+        {
+          "text": " model: start from "
+        },
+        {
+          "text": "age, sex and the type of symptom",
+          "bold": true
+        },
+        {
+          "text": ", then adjust for the number of risk factors (family history of early disease, smoking, dyslipidaemia, hypertension, diabetes). Clinical modifiers move it further: an abnormal resting ECG, reduced LV function, peripheral arterial disease, or a coronary artery calcium score push it up; a calcium score of zero pulls it down. The old Diamond-Forrester tables "
+        },
+        {
+          "text": "overestimated",
+          "bold": true
+        },
+        {
+          "text": " the likelihood, which led to too many tests in people with normal arteries."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ihdd-likelihood-table",
+      "caption": "From clinical likelihood to the first test (ESC 2024, simplified)",
+      "rowHeaders": true,
+      "columns": [
+        "Likelihood of obstructive disease",
+        "First step"
+      ],
+      "rows": [
+        {
+          "id": "r-lk-vlow",
+          "cells": [
+            [
+              {
+                "text": "5% or less (very low)"
+              }
+            ],
+            [
+              {
+                "text": "Defer testing",
+                "bold": true
+              },
+              {
+                "text": "; treat risk factors and look for another cause of the symptoms."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lk-low",
+          "cells": [
+            [
+              {
+                "text": "Above 5% to 15% (low)"
+              }
+            ],
+            [
+              {
+                "text": "A "
+              },
+              {
+                "text": "coronary calcium score",
+                "bold": true
+              },
+              {
+                "text": " can reclassify; CT angiography if testing is chosen."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lk-lowmod",
+          "cells": [
+            [
+              {
+                "text": "Above 15% to 50% (moderate)"
+              }
+            ],
+            [
+              {
+                "text": "CT coronary angiography",
+                "bold": true
+              },
+              {
+                "text": " is the preferred first test."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lk-modhigh",
+          "cells": [
+            [
+              {
+                "text": "Above 50% to 85% (high)"
+              }
+            ],
+            [
+              {
+                "text": "Functional imaging",
+                "bold": true
+              },
+              {
+                "text": " (stress echo, SPECT, PET or stress CMR); CT angiography is still reasonable."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lk-vhigh",
+          "cells": [
+            [
+              {
+                "text": "Above 85%, or angina at low workload, or high-risk features"
+              }
+            ],
+            [
+              {
+                "text": "Invasive coronary angiography",
+                "bold": true
+              },
+              {
+                "text": ", with pressure-wire assessment of intermediate lesions."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-ctca",
+      "content": [
+        {
+          "text": "CT coronary angiography (CTCA)",
+          "bold": true
+        },
+        {
+          "text": " shows the anatomy. Its strength is "
+        },
+        {
+          "text": "ruling disease out",
+          "bold": true
+        },
+        {
+          "text": ": a normal CTCA has a very high negative predictive value. It also finds non-obstructive plaque, which is a reason to start a statin and aspirin; in SCOT-HEART, adding CTCA to standard care "
+        },
+        {
+          "text": "reduced coronary death and non-fatal MI at 5 years",
+          "bold": true
+        },
+        {
+          "text": ", mainly because more patients got preventive treatment. It works less well with "
+        },
+        {
+          "text": "heavy calcium",
+          "bold": true
+        },
+        {
+          "text": " (blooming hides the lumen), "
+        },
+        {
+          "text": "fast or irregular rhythm",
+          "bold": true
+        },
+        {
+          "text": " (it needs a heart rate of about 60 to 65, often with a beta-blocker or ivabradine), stents, obesity, poor kidney function and contrast allergy. A stenosis of 50% to 90% on CT says nothing about flow: settle it with "
+        },
+        {
+          "text": "CT-derived FFR",
+          "bold": true
+        },
+        {
+          "text": " or a functional test."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-functional",
+      "content": [
+        {
+          "text": "Functional imaging",
+          "bold": true
+        },
+        {
+          "text": " shows ischaemia. "
+        },
+        {
+          "text": "Stress echo",
+          "bold": true
+        },
+        {
+          "text": " looks for a new wall-motion abnormality; "
+        },
+        {
+          "text": "SPECT",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "PET",
+          "bold": true
+        },
+        {
+          "text": " look for a perfusion defect that appears on stress and fills in at rest (reversible); "
+        },
+        {
+          "text": "stress CMR",
+          "bold": true
+        },
+        {
+          "text": " shows perfusion and also scar. The stress is exercise when the patient can, or a drug: "
+        },
+        {
+          "text": "dobutamine",
+          "bold": true
+        },
+        {
+          "text": " raises demand (used with echo), while "
+        },
+        {
+          "text": "adenosine, regadenoson or dipyridamole",
+          "bold": true
+        },
+        {
+          "text": " dilate normal vessels so the diseased territory receives less (used with perfusion imaging). These tests suit patients with known disease, a higher likelihood, heavy calcium or an equivocal CT, and they "
+        },
+        {
+          "text": "measure the ischaemic burden",
+          "bold": true
+        },
+        {
+          "text": ": ischaemia in 10% or more of the LV is high risk. PET also measures absolute flow, which helps when small vessels are the problem."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ihdd-spect-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "86cb4f5180e21accea6ea64ca18477f4989ed1bbf411bbdfb2c833e3368673f3",
+        "width": 800,
+        "height": 417
+      },
+      "alt": "Myocardial perfusion SPECT. Top row, stress images: rings and horseshoes of tracer uptake with a paler, thinner segment in the anterior wall. Second row, rest images: even, complete uptake all round. Below, three bull's-eye polar maps labelled SSS 11, SRS 0 and SDS 11, with darker anterior segments on the stress and difference maps.",
+      "caption": "A reversible perfusion defect on SPECT: the anterior wall takes up less tracer under stress (top row) than at rest (second row). The difference score of 11 means about 16% of the left ventricle is ischaemic, above the 10% that marks high risk. This patient had an anomalous left coronary artery, but stenosis gives the same pattern.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Myocardial perfusion SPECT: reversible anterior wall ischaemia on stress versus rest (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690465/",
+        "licence": "cc-by-4.0",
+        "credit": "SPECT: Eur Heart J Case Rep 2025;9(11):ytaf511, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-ihdd-compare",
+      "caption": "CT angiography and functional imaging side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "CT coronary angiography",
+        "Functional imaging"
+      ],
+      "rows": [
+        {
+          "id": "r-cmp-shows",
+          "cells": [
+            [
+              {
+                "text": "Shows"
+              }
+            ],
+            [
+              {
+                "text": "Anatomy: plaque and stenosis"
+              }
+            ],
+            [
+              {
+                "text": "Ischaemia: wall motion or perfusion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cmp-best",
+          "cells": [
+            [
+              {
+                "text": "Best for"
+              }
+            ],
+            [
+              {
+                "text": "Younger patients, lower likelihood, ruling disease out"
+              }
+            ],
+            [
+              {
+                "text": "Higher likelihood, known disease, deciding if a lesion matters"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cmp-weak",
+          "cells": [
+            [
+              {
+                "text": "Weak when"
+              }
+            ],
+            [
+              {
+                "text": "Heavy calcium, AF or fast rate, stents, low eGFR"
+              }
+            ],
+            [
+              {
+                "text": "Balanced three-vessel ischaemia (SPECT), poor echo windows"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cmp-bonus",
+          "cells": [
+            [
+              {
+                "text": "Extra it gives"
+              }
+            ],
+            [
+              {
+                "text": "Non-obstructive plaque: start prevention"
+              }
+            ],
+            [
+              {
+                "text": "Size of ischaemic territory: guides revascularisation"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ihdd-q-ctca",
+      "questionId": "q-ihdd-ctca-limit"
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-tmt",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "exercise ECG (treadmill test)",
+          "bold": true
+        },
+        {
+          "text": " is cheap and everywhere, but its sensitivity and specificity are both modest, so ESC uses it to diagnose disease "
+        },
+        {
+          "text": "only when imaging is not available",
+          "bold": true
+        },
+        {
+          "text": ". It still gives useful facts: exercise capacity, the blood pressure response, symptoms and arrhythmias. A positive test is "
+        },
+        {
+          "text": "1 mm or more of horizontal or downsloping ST depression",
+          "bold": true
+        },
+        {
+          "text": " at 60 to 80 ms after the J point. High-risk responses: depression of 2 mm or more, at a "
+        },
+        {
+          "text": "low workload",
+          "bold": true
+        },
+        {
+          "text": ", lasting well into recovery, ST elevation in leads without Q waves, a "
+        },
+        {
+          "text": "fall in systolic pressure",
+          "bold": true
+        },
+        {
+          "text": ", or sustained ventricular tachycardia. The "
+        },
+        {
+          "text": "Duke treadmill score",
+          "bold": true
+        },
+        {
+          "text": " (exercise minutes minus 5 times the ST deviation in mm minus 4 times the angina index) puts 5 or more at low risk and minus 11 or less at high risk."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ihdd-ecg-trap",
+      "title": "Where people go wrong: a treadmill test on an ECG that cannot be read",
+      "content": [
+        {
+          "text": "The ST segment cannot be read on exercise when the resting ECG already has "
+        },
+        {
+          "text": "LBBB, a paced rhythm, pre-excitation (WPW), 1 mm or more of resting ST depression, LVH with strain, or digoxin effect",
+          "bold": true
+        },
+        {
+          "text": ". Choose an imaging test instead. Also do not exercise a patient with an acute coronary syndrome, severe symptomatic aortic stenosis, decompensated heart failure, uncontrolled arrhythmia, or acute myocarditis, pericarditis, pulmonary embolism or aortic dissection."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ihdd-lesson",
+      "title": "Exertional chest pain in a 48-year-old: from story to test",
+      "minutes": 5,
+      "reason": "Choosing a test is a chain of calls: decide whether the story is angina, estimate the likelihood, pick the test the patient can have, then act on its result. Making each call teaches the chain better than reading the table.",
+      "intro": "Take one patient from the history to the right test and the next step.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "48-year-old",
+          "bold": true
+        },
+        {
+          "text": " man, a smoker with "
+        },
+        {
+          "text": "type 2 diabetes",
+          "bold": true
+        },
+        {
+          "text": ", has had a tight feeling across the chest when climbing to his third-floor office for "
+        },
+        {
+          "text": "two months",
+          "bold": true
+        },
+        {
+          "text": ". It settles after "
+        },
+        {
+          "text": "3 minutes",
+          "bold": true
+        },
+        {
+          "text": " of standing still. Resting ECG and echo are normal."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-feature",
+          "prompt": "Sort these features of chest pain: do they point towards angina or away from it?",
+          "hint": "Think of the three questions: character, trigger, relief.",
+          "why": [
+            {
+              "text": "Constricting pain on exertion that settles in minutes with rest or nitrate is angina. Pain that is sharp, positional, pleuritic, pinpoint, reproduced by pressure or lasting seconds is not."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-for",
+              "label": "Towards angina"
+            },
+            {
+              "id": "bin-against",
+              "label": "Away from angina"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-tight",
+              "text": "A tight band across the chest on climbing stairs",
+              "bin": "bin-for",
+              "why": "Constricting and exertional: two of the three features."
+            },
+            {
+              "id": "it-rest",
+              "text": "Settles within 3 minutes of standing still",
+              "bin": "bin-for",
+              "why": "Relief with rest within about 5 minutes is the third feature."
+            },
+            {
+              "id": "it-press",
+              "text": "Reproduced by pressing on the sternum",
+              "bin": "bin-against",
+              "why": "Chest-wall tenderness points to a musculoskeletal cause."
+            },
+            {
+              "id": "it-breath",
+              "text": "Sharp, and worse on deep breathing",
+              "bin": "bin-against",
+              "why": "Pleuritic pain suggests pleura or pericardium."
+            },
+            {
+              "id": "it-seconds",
+              "text": "Lasts a few seconds at a time",
+              "bin": "bin-against",
+              "why": "Angina lasts minutes, not seconds."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-test",
+          "prompt": "His likelihood of obstructive disease comes out at about 25%. Which first test?",
+          "hint": "Look up the band in the ESC 2024 table.",
+          "why": [
+            {
+              "text": "Above 15% to 50%, "
+            },
+            {
+              "text": "CT coronary angiography",
+              "bold": true
+            },
+            {
+              "text": " is the preferred first test: it rules disease out well and shows plaque that needs prevention."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ctca",
+              "text": "CT coronary angiography",
+              "right": true
+            },
+            {
+              "id": "op-icta",
+              "text": "Invasive coronary angiography",
+              "why": "Kept for very high likelihood, angina at low workload or high-risk findings; too invasive as a first step here."
+            },
+            {
+              "id": "op-none",
+              "text": "No test: treat risk factors only",
+              "why": "Deferring the test is for a likelihood of 5% or less."
+            },
+            {
+              "id": "op-trop",
+              "text": "Serial troponins today",
+              "why": "Troponin is for a suspected acute syndrome; his pattern is stable."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-result",
+          "prompt": "CTCA shows a 60% stenosis in the mid right coronary artery and mild plaque elsewhere. What next?",
+          "adds": [
+            {
+              "text": "CTCA: 60% mid RCA stenosis, mild non-obstructive plaque in the LAD."
+            }
+          ],
+          "hint": "A 50% to 90% stenosis on CT tells you the anatomy, not the flow.",
+          "why": [
+            {
+              "text": "An intermediate stenosis needs a "
+            },
+            {
+              "text": "functional answer",
+              "bold": true
+            },
+            {
+              "text": ": CT-derived FFR or a stress imaging test. Start aspirin, a high-intensity statin and an anti-anginal now, whatever the answer."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-func",
+              "text": "CT-FFR or stress imaging to see whether the lesion limits flow",
+              "right": true
+            },
+            {
+              "id": "op-stent",
+              "text": "Book a stent for the RCA lesion",
+              "why": "An intermediate lesion may not limit flow, and a stent for a non-limiting lesion helps no one."
+            },
+            {
+              "id": "op-reassure",
+              "text": "Reassure him: no left main disease, so nothing more",
+              "why": "He has angina, diabetes and plaque: he needs prevention, symptom control and an answer on the RCA lesion."
+            },
+            {
+              "id": "op-repeat",
+              "text": "Repeat the CTCA in one year",
+              "why": "Routine repeat imaging does not change management; the question now is ischaemia."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-caffeine",
+          "prompt": "He is booked for an adenosine perfusion scan tomorrow. What must he avoid tonight and tomorrow morning?",
+          "why": [
+            {
+              "text": "Caffeine and other methylxanthines block adenosine receptors, so the vasodilator does not work and the scan can be falsely normal."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Caffeine",
+              "bold": true
+            },
+            {
+              "text": " (tea, coffee, colas, chocolate) for 12 to 24 hours, and theophylline. Also check he has no severe asthma or high-grade AV block, which bar adenosine."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Decide first whether the story is angina: constricting pain, brought on by exertion, relieved within about 5 minutes by rest or nitrate. Estimate the likelihood of obstructive disease from age, sex, symptoms and risk factors. Above 15% to 50%, CT coronary angiography is the preferred first test. A 50% to 90% stenosis on CT needs a functional answer, by CT-FFR or stress imaging, while prevention and anti-anginal treatment start at once. Before an adenosine or regadenoson scan, the patient avoids caffeine for 12 to 24 hours."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ihdd-q-lbbb",
+      "questionId": "q-ihdd-lbbb"
+    },
+    {
+      "type": "question",
+      "id": "b-ihdd-q-choice",
+      "questionId": "q-ihdd-test-choice"
+    },
+    {
+      "type": "heading",
+      "id": "h-ihdd-risk",
+      "level": 1,
+      "text": "After the test: event risk and the next step",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-ihdd-highrisk",
+      "caption": "Findings that mark a high risk of events (ESC 2024, simplified)",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "High-risk finding"
+      ],
+      "rows": [
+        {
+          "id": "r-hr-ct",
+          "cells": [
+            [
+              {
+                "text": "CT or invasive angiography"
+              }
+            ],
+            [
+              {
+                "text": "Left main stenosis of 50% or more",
+                "bold": true
+              },
+              {
+                "text": "; three-vessel disease with severe stenoses; severe "
+              },
+              {
+                "text": "proximal LAD",
+                "bold": true
+              },
+              {
+                "text": " disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hr-spect",
+          "cells": [
+            [
+              {
+                "text": "SPECT or PET"
+              }
+            ],
+            [
+              {
+                "text": "Ischaemia in "
+              },
+              {
+                "text": "10% or more of the LV",
+                "bold": true
+              },
+              {
+                "text": " myocardium"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hr-echo",
+          "cells": [
+            [
+              {
+                "text": "Stress echo"
+              }
+            ],
+            [
+              {
+                "text": "Three or more of 16 segments with stress-induced hypokinesia or akinesia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hr-cmr",
+          "cells": [
+            [
+              {
+                "text": "Stress CMR"
+              }
+            ],
+            [
+              {
+                "text": "Perfusion defect in two or more of 16 segments, or three or more dobutamine-induced dysfunctional segments"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hr-ett",
+          "cells": [
+            [
+              {
+                "text": "Exercise ECG"
+              }
+            ],
+            [
+              {
+                "text": "Duke treadmill score of minus 11 or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hr-lv",
+          "cells": [
+            [
+              {
+                "text": "Resting echo"
+              }
+            ],
+            [
+              {
+                "text": "LV ejection fraction "
+              },
+              {
+                "text": "below 35%",
+                "bold": true
+              },
+              {
+                "text": " from coronary disease"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-ffr",
+      "content": [
+        {
+          "text": "Invasive coronary angiography",
+          "bold": true
+        },
+        {
+          "text": " is for a very high likelihood, angina that is not controlled by medicines, or a high-risk finding on a non-invasive test. Angiography alone judges a stenosis by eye, which misleads for intermediate lesions. A "
+        },
+        {
+          "text": "pressure wire",
+          "bold": true
+        },
+        {
+          "text": " measures what matters: a "
+        },
+        {
+          "text": "fractional flow reserve (FFR) of 0.80 or less",
+          "bold": true
+        },
+        {
+          "text": ", or an "
+        },
+        {
+          "text": "instantaneous wave-free ratio (iFR) of 0.89 or less",
+          "bold": true
+        },
+        {
+          "text": ", means the lesion limits flow. Lesions above these values can safely be left on medical treatment (DEFER, FAME)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ihdd-q-highrisk",
+      "questionId": "q-ihdd-highrisk"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ihdd-after-ct",
+      "title": "Acting on the CT coronary angiogram",
+      "nodes": [
+        {
+          "id": "n-ct",
+          "text": "What does the CTCA show?",
+          "branches": [
+            {
+              "label": "No plaque",
+              "outcome": "Obstructive disease ruled out: look for another cause; treat risk factors. Consider INOCA if angina persists."
+            },
+            {
+              "label": "Plaque, under 50%",
+              "outcome": "Non-obstructive disease: aspirin and statin for prevention, anti-anginals for symptoms."
+            },
+            {
+              "label": "50% to 90% stenosis",
+              "to": "n-func"
+            },
+            {
+              "label": "High-risk anatomy",
+              "outcome": "Left main 50% or more, three-vessel or proximal LAD disease: invasive angiography with pressure wire, and a Heart Team discussion."
+            }
+          ]
+        },
+        {
+          "id": "n-func",
+          "text": "Does the lesion limit flow (CT-FFR, stress imaging or invasive FFR or iFR)?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Medical therapy: prevention plus anti-anginals."
+            },
+            {
+              "label": "Yes, small territory",
+              "outcome": "Medical therapy first; revascularise if angina persists despite it."
+            },
+            {
+              "label": "Yes, large ischaemia or symptoms despite drugs",
+              "outcome": "Invasive angiography and revascularisation (see the treatment note)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ihdd-q-ffr",
+      "questionId": "q-ihdd-ffr"
+    },
+    {
+      "type": "text",
+      "id": "b-ihdd-followup",
+      "content": [
+        {
+          "text": "Once the diagnosis is made, follow-up is clinical: symptoms, activity, blood pressure, lipids, glucose, weight, smoking and adherence, at least once a year. The 2023 ACC/AHA guideline advises "
+        },
+        {
+          "text": "against routine periodic stress or CT testing",
+          "bold": true
+        },
+        {
+          "text": " in a patient whose symptoms and function have not changed. Test again when the angina changes, a new symptom appears, or the ventricle weakens."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ihdd-test-pearl",
+      "content": [
+        {
+          "text": "Order a test only if its answer would change what you do.",
+          "bold": true
+        },
+        {
+          "text": " A stable patient on full medical treatment gains nothing from a yearly treadmill test."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ihdd-q-followup",
+      "questionId": "q-ihdd-followup"
+    },
+    {
+      "type": "summary",
+      "id": "b-ihdd-summary",
+      "points": [
+        {
+          "id": "p-ccs",
+          "text": [
+            {
+              "text": "CCS (ESC) and chronic coronary disease (ACC/AHA) are the calm phases of coronary disease; symptoms come from epicardial stenosis, small vessels or spasm."
+            }
+          ]
+        },
+        {
+          "id": "p-cascade",
+          "text": [
+            {
+              "text": "Ischaemic cascade: perfusion, then wall motion, then ECG, then pain. Imaging sees ischaemia before the ECG does."
+            }
+          ]
+        },
+        {
+          "id": "p-typical",
+          "text": [
+            {
+              "text": "Typical angina: constricting, exertional, eased within about 5 minutes by rest or nitrate. Breathlessness may be the only symptom."
+            }
+          ]
+        },
+        {
+          "id": "p-unstable",
+          "text": [
+            {
+              "text": "New severe, crescendo or prolonged rest angina is an acute syndrome: troponin today, not a treadmill next week."
+            }
+          ]
+        },
+        {
+          "id": "p-likelihood",
+          "text": [
+            {
+              "text": "Likelihood 5% or less: no test. Above 15% to 50%: CTCA first. Above 50% to 85%: functional imaging. Above 85%: invasive angiography."
+            }
+          ]
+        },
+        {
+          "id": "p-tmt",
+          "text": [
+            {
+              "text": "Exercise ECG only when imaging is not available, and never on LBBB, pacing, WPW, resting ST depression or digoxin."
+            }
+          ]
+        },
+        {
+          "id": "p-highrisk",
+          "text": [
+            {
+              "text": "High risk: left main 50% or more, three-vessel or proximal LAD disease, ischaemia in 10% or more of the LV, EF below 35%."
+            }
+          ]
+        },
+        {
+          "id": "p-ffr",
+          "text": [
+            {
+              "text": "FFR 0.80 or less, or iFR 0.89 or less, means a lesion limits flow."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "South Asians have their first infarct years earlier; check lipoprotein(a) once."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ihdd-cascade",
+      "stem": "A 55-year-old man undergoes a dobutamine stress echo with continuous ECG. As the dose rises, which change is expected to appear first in the area supplied by a tight LAD stenosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ST-segment depression in V2 to V5"
+        },
+        {
+          "key": "B",
+          "text": "Chest tightness"
+        },
+        {
+          "key": "C",
+          "text": "Uneven myocardial perfusion"
+        },
+        {
+          "key": "D",
+          "text": "Reduced systolic wall thickening"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "ST depression is the classic sign of ischaemia, so it feels like an early one. In the cascade it comes after the perfusion and wall-motion changes.",
+          "B": "Pain is what the patient notices, so it seems first. It is actually the last step, and it may never come (silent ischaemia).",
+          "D": "Wall-motion change is early, and it is what a stress echo looks for. But uneven perfusion comes before it."
+        },
+        "whyRight": "The ischaemic cascade runs: **perfusion heterogeneity**, diastolic then systolic dysfunction, ECG changes, and angina last. This is why perfusion imaging and stress echo are more sensitive than an exercise ECG.",
+        "memoryCues": [
+          "Cascade: flow, wall, wire (ECG), words (pain).",
+          "Pain is the last domino."
+        ],
+        "allOptions": {
+          "A": "Third step.",
+          "B": "Last step.",
+          "C": "Correct: the first step.",
+          "D": "Second step."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ischemic Heart Disease"
+          },
+          {
+            "source": "ESC 2024 Guidelines for the management of chronic coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ccs",
+        "pathophysiology"
+      ],
+      "teaches": [
+        "b-ihdd-cascade"
+      ]
+    },
+    {
+      "id": "q-ihdd-lipid-pattern",
+      "stem": "A 41-year-old software engineer from Bengaluru has exertional angina. He does not smoke. Which lipid pattern is most typical of premature coronary disease in South Asians?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Very high LDL cholesterol with normal triglycerides"
+        },
+        {
+          "key": "B",
+          "text": "Low HDL, high triglycerides and often a high lipoprotein(a)"
+        },
+        {
+          "key": "C",
+          "text": "High HDL with low triglycerides"
+        },
+        {
+          "key": "D",
+          "text": "Isolated low total cholesterol"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Very high LDL is the picture of familial hypercholesterolaemia, which does occur, but it is not the common Indian pattern.",
+          "C": "High HDL and low triglycerides are protective features, the opposite of the usual Indian profile.",
+          "D": "A low total cholesterol can hide risk, but it is not a typical pattern of disease."
+        },
+        "whyRight": "The usual South Asian pattern is **atherogenic dyslipidaemia**: low HDL, high triglycerides, small dense LDL, often with a high lipoprotein(a), on a background of insulin resistance and central obesity. LDL may look only modestly raised.",
+        "memoryCues": [
+          "South Asian lipids: low good, high fat, small dense, plus Lp(a)."
+        ],
+        "allOptions": {
+          "A": "FH pattern.",
+          "B": "Correct: atherogenic dyslipidaemia.",
+          "C": "Protective.",
+          "D": "Not a typical pattern."
+        },
+        "references": [
+          {
+            "source": "Joshi P et al. INTERHEART South Asia. JAMA 2007"
+          },
+          {
+            "source": "Lipid Association of India expert consensus statements"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ccs",
+        "india",
+        "lipids"
+      ],
+      "teaches": [
+        "b-ihdd-india"
+      ]
+    },
+    {
+      "id": "q-ihdd-ccs-class",
+      "stem": "A 60-year-old woman gets chest tightness after walking one block on level ground at a normal pace, or climbing one flight of stairs. She has no symptoms at rest. What is her Canadian Cardiovascular Society class?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Class I"
+        },
+        {
+          "key": "B",
+          "text": "Class II"
+        },
+        {
+          "key": "C",
+          "text": "Class III"
+        },
+        {
+          "key": "D",
+          "text": "Class IV"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Class I is angina only with strenuous or prolonged effort; she has it with ordinary walking.",
+          "B": "Class II is a slight limit, such as walking quickly or uphill, or more than two blocks. Her limit is tighter.",
+          "D": "Class IV is angina with any activity or at rest; she is free at rest and with lighter effort."
+        },
+        "whyRight": "Angina after **one or two blocks on the level or one flight of stairs at a normal pace** is a marked limit of ordinary activity: **CCS class III**.",
+        "memoryCues": [
+          "I strenuous, II brisk, III one block or one flight, IV any effort or rest."
+        ],
+        "allOptions": {
+          "A": "Strenuous exertion only.",
+          "B": "Slight limit of ordinary activity.",
+          "C": "Correct: marked limit.",
+          "D": "Any activity or rest."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ischemic Heart Disease"
+          },
+          {
+            "source": "Canadian Cardiovascular Society angina grading (Campeau 1976)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ccs",
+        "grading"
+      ],
+      "teaches": [
+        "b-ihdd-ccs-grade"
+      ]
+    },
+    {
+      "id": "q-ihdd-unstable",
+      "stem": "A 58-year-old man with known stable angina for two years says that over the last week his angina comes after walking 50 metres instead of 500, and last night it woke him for 25 minutes. His ECG in clinic is normal. What is the right next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Book an exercise ECG for next week"
+        },
+        {
+          "key": "B",
+          "text": "Add a long-acting nitrate and review in a month"
+        },
+        {
+          "key": "C",
+          "text": "Send him for urgent assessment with ECGs and high-sensitivity troponin as a possible acute coronary syndrome"
+        },
+        {
+          "key": "D",
+          "text": "Arrange an outpatient CT coronary angiogram"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He has known angina, so testing feels routine. But crescendo angina with prolonged rest pain is unstable, and exercising him is unsafe.",
+          "B": "More anti-anginal drug is the answer for stable angina that is poorly controlled. A sudden change with rest pain is a different disease.",
+          "D": "CTCA is a good test for stable chest pain, but an outpatient test delays care of a likely acute syndrome."
+        },
+        "whyRight": "Angina that is **coming at less effort** and a **rest episode over 20 minutes** are unstable patterns. A normal ECG does not exclude NSTE-ACS: he needs serial ECGs and high-sensitivity troponin today on the acute pathway (see the NSTE-ACS note).",
+        "memoryCues": [
+          "Changed pattern equals acute pathway.",
+          "Crescendo or rest pain: troponin today."
+        ],
+        "allOptions": {
+          "A": "Unsafe in unstable angina.",
+          "B": "Wrong disease.",
+          "C": "Correct.",
+          "D": "Too slow."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ischemic Heart Disease"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ccs",
+        "acs"
+      ],
+      "teaches": [
+        "b-ihdd-unstable-trap"
+      ]
+    },
+    {
+      "id": "q-ihdd-ctca-limit",
+      "stem": "A 66-year-old man with suspected angina has permanent atrial fibrillation with a ventricular rate of 95 to 120 and a coronary calcium score of 1,400 from an earlier scan. Which first test suits him best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT coronary angiography"
+        },
+        {
+          "key": "B",
+          "text": "Stress perfusion imaging (SPECT, PET or CMR) or stress echo"
+        },
+        {
+          "key": "C",
+          "text": "Exercise ECG"
+        },
+        {
+          "key": "D",
+          "text": "Repeat calcium score"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "CTCA is often the preferred first test, so it comes to mind. But a fast irregular rhythm and very heavy calcium are exactly where its images fail.",
+          "C": "The treadmill is available and cheap, but it is used only when imaging is not available, and AF with rate-control drugs makes the ST segment harder to read.",
+          "D": "A calcium score shows plaque burden, and his is already very high; repeating it gives no answer about ischaemia."
+        },
+        "whyRight": "Heavy calcium blooms over the lumen and AF with a fast rate blurs the images, so **CTCA is a poor test here**. **Functional imaging** answers the question of ischaemia regardless of calcium.",
+        "memoryCues": [
+          "Calcium and chaos (AF) defeat CT."
+        ],
+        "allOptions": {
+          "A": "Limited by calcium and rhythm.",
+          "B": "Correct.",
+          "C": "Only when imaging is unavailable.",
+          "D": "Adds nothing."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of chronic coronary syndromes"
+          },
+          {
+            "source": "Harrison's 21e, Ischemic Heart Disease"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ccs",
+        "testing"
+      ],
+      "teaches": [
+        "b-ihdd-ctca",
+        "b-ihdd-functional"
+      ]
+    },
+    {
+      "id": "q-ihdd-lbbb",
+      "stem": "A 63-year-old woman with exertional chest tightness has left bundle branch block on her resting ECG. Her echo is normal. Which test should be avoided as the diagnostic test for ischaemia?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Exercise ECG"
+        },
+        {
+          "key": "B",
+          "text": "Vasodilator stress perfusion imaging"
+        },
+        {
+          "key": "C",
+          "text": "CT coronary angiography"
+        },
+        {
+          "key": "D",
+          "text": "Stress CMR"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Perfusion imaging is a sensible choice; vasodilator stress is in fact preferred over exercise in LBBB, because exercise can cause false septal defects.",
+          "C": "CTCA reads the anatomy and is unaffected by the bundle branch block.",
+          "D": "Stress CMR images perfusion and is not misled by the ECG."
+        },
+        "whyRight": "In LBBB the ST segment is already abnormal, so exercise-induced ST depression **cannot be interpreted**. The same applies to paced rhythm, WPW, resting ST depression of 1 mm or more, LVH with strain and digoxin.",
+        "memoryCues": [
+          "Bundle block blocks the treadmill."
+        ],
+        "allOptions": {
+          "A": "Correct: uninterpretable.",
+          "B": "Suitable.",
+          "C": "Suitable.",
+          "D": "Suitable."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of chronic coronary syndromes"
+          },
+          {
+            "source": "Harrison's 21e, Ischemic Heart Disease"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ccs",
+        "testing",
+        "ecg"
+      ],
+      "teaches": [
+        "b-ihdd-ecg-trap"
+      ]
+    },
+    {
+      "id": "q-ihdd-test-choice",
+      "stem": "A 45-year-old woman has exertional chest tightness relieved by rest. She has hypertension and a family history of early coronary disease. Her clinical likelihood of obstructive disease is estimated at 22%. Which first test does ESC 2024 prefer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Invasive coronary angiography"
+        },
+        {
+          "key": "B",
+          "text": "No test; treat risk factors"
+        },
+        {
+          "key": "C",
+          "text": "CT coronary angiography"
+        },
+        {
+          "key": "D",
+          "text": "Coronary calcium score alone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Invasive angiography gives the clearest picture, but it is for a likelihood above 85% or high-risk features.",
+          "B": "Deferring testing is right at 5% or less; she is well above that.",
+          "D": "A calcium score helps reclassify at a low likelihood (above 5% to 15%); at 22% a CTCA shows the plaque and the lumen."
+        },
+        "whyRight": "For a likelihood **above 15% to 50%**, ESC 2024 prefers **CT coronary angiography**: it rules out disease well and finds plaque that needs prevention. Functional imaging fits better above 50% to 85%.",
+        "memoryCues": [
+          "Low or moderate: look (CT). Moderate or high: stress it."
+        ],
+        "allOptions": {
+          "A": "Very high likelihood only.",
+          "B": "5% or less.",
+          "C": "Correct.",
+          "D": "Low band reclassification."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of chronic coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ccs",
+        "testing"
+      ],
+      "teaches": [
+        "b-ihdd-likelihood-table"
+      ]
+    },
+    {
+      "id": "q-ihdd-highrisk",
+      "stem": "Which non-invasive result marks the highest risk of cardiac events and points to invasive angiography in a patient with stable angina?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A reversible perfusion defect in 4% of the LV on SPECT"
+        },
+        {
+          "key": "B",
+          "text": "Ischaemia in 12% of the LV on SPECT"
+        },
+        {
+          "key": "C",
+          "text": "A coronary calcium score of 120"
+        },
+        {
+          "key": "D",
+          "text": "A Duke treadmill score of plus 6"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Any reversible defect shows ischaemia, but a small one carries a low risk and is treated medically.",
+          "C": "Calcium shows plaque and raises the likelihood, but a modest score is not a high-risk finding.",
+          "D": "A positive number sounds alarming, but a Duke score of 5 or more is low risk; minus 11 or less is high risk."
+        },
+        "whyRight": "**Ischaemia in 10% or more of the LV** on SPECT or PET is a high-risk finding, alongside left main or three-vessel disease, an EF below 35% and a Duke score of minus 11 or less.",
+        "memoryCues": [
+          "Ten percent of the ventricle is the line."
+        ],
+        "allOptions": {
+          "A": "Small ischaemia.",
+          "B": "Correct: large ischaemia.",
+          "C": "Plaque, not ischaemia.",
+          "D": "Low risk."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of chronic coronary syndromes"
+          },
+          {
+            "source": "Harrison's 21e, Ischemic Heart Disease"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ccs",
+        "risk"
+      ],
+      "teaches": [
+        "b-ihdd-highrisk"
+      ]
+    },
+    {
+      "id": "q-ihdd-ffr",
+      "stem": "At angiography a 52-year-old man with exertional angina has a 60% stenosis of the mid LAD. The fractional flow reserve across it is 0.86. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The lesion limits flow; stent it"
+        },
+        {
+          "key": "B",
+          "text": "The lesion does not limit flow; continue medical therapy"
+        },
+        {
+          "key": "C",
+          "text": "The test is invalid without an iFR"
+        },
+        {
+          "key": "D",
+          "text": "He needs bypass surgery"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A 60% stenosis looks significant by eye, but FFR measures flow, and 0.86 is above the 0.80 cut-off.",
+          "C": "FFR and iFR are alternatives; one valid measurement is enough.",
+          "D": "Surgery is for extensive, flow-limiting disease; a single non-limiting lesion needs no revascularisation."
+        },
+        "whyRight": "An **FFR above 0.80** means the lesion does not limit flow, so revascularising it does not help. Deferring such lesions is safe (DEFER, FAME). The cut-offs are **FFR 0.80 or less** and **iFR 0.89 or less**.",
+        "memoryCues": [
+          "FFR 0.8, iFR 0.89: at or below, it matters."
+        ],
+        "allOptions": {
+          "A": "Wrong: not flow-limiting.",
+          "B": "Correct.",
+          "C": "Not needed.",
+          "D": "No indication."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of chronic coronary syndromes"
+          },
+          {
+            "source": "Tonino PA et al. FAME. N Engl J Med 2009"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ccs",
+        "ffr"
+      ],
+      "teaches": [
+        "b-ihdd-ffr"
+      ]
+    },
+    {
+      "id": "q-ihdd-followup",
+      "stem": "A 64-year-old man had a stent three years ago. He walks 5 km daily without symptoms, takes his medicines and his risk factors are at goal. He asks for his yearly treadmill test. What does the 2023 ACC/AHA guideline advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A yearly exercise ECG"
+        },
+        {
+          "key": "B",
+          "text": "A CT coronary angiogram every two years"
+        },
+        {
+          "key": "C",
+          "text": "No routine stress or anatomical testing while he stays well; review clinically"
+        },
+        {
+          "key": "D",
+          "text": "Stress perfusion imaging every year because he has a stent"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A yearly test feels like careful follow-up, and many patients expect it. It does not improve outcomes and leads to needless procedures.",
+          "B": "CTCA is poor at seeing inside stents and adds radiation without changing care in a well patient.",
+          "D": "Having a stent is not on its own a reason for routine testing."
+        },
+        "whyRight": "In stable chronic coronary disease with no change in symptoms or function, the 2023 ACC/AHA guideline advises **against routine periodic testing**. Review clinically at least yearly, and test when something changes.",
+        "memoryCues": [
+          "Test the change, not the calendar."
+        ],
+        "allOptions": {
+          "A": "Not advised.",
+          "B": "Not advised.",
+          "C": "Correct.",
+          "D": "Not advised."
+        },
+        "references": [
+          {
+            "source": "2023 AHA/ACC multisociety guideline for the management of chronic coronary disease"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ccs",
+        "follow-up"
+      ],
+      "teaches": [
+        "b-ihdd-followup"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ihdd-ccs",
+      "front": "What does the ESC term chronic coronary syndrome cover?",
+      "back": "The calm phases of coronary disease: suspected CAD with stable symptoms, after ACS or revascularisation, spasm or microvascular angina, and disease found on screening.",
+      "sourceBlockId": "b-ihdd-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-diastole",
+      "front": "Why does tachycardia worsen ischaemia twice over?",
+      "back": "It raises demand and shortens diastole, when most coronary flow happens.",
+      "sourceBlockId": "b-ihdd-supply",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-cascade",
+      "front": "Order of the ischaemic cascade?",
+      "back": "Perfusion heterogeneity, diastolic then systolic dysfunction, ECG change, angina last.",
+      "sourceBlockId": "b-ihdd-cascade",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ihdd-plaque",
+      "front": "Why do stents for stable angina do little to prevent MI?",
+      "back": "Most infarcts start in plaques that were not tight; stenting one stable lesion does not treat them. Statins and antiplatelets act on all plaques.",
+      "sourceBlockId": "b-ihdd-mechanisms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-india",
+      "front": "Typical lipid pattern in South Asians with early CAD?",
+      "back": "Low HDL, high triglycerides, small dense LDL, often high lipoprotein(a).",
+      "sourceBlockId": "b-ihdd-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-typical",
+      "front": "Three features of typical angina?",
+      "back": "Constricting discomfort in chest, neck, jaw or arm; brought on by exertion; eased within about 5 minutes by rest or nitrate.",
+      "sourceBlockId": "b-ihdd-typical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-ccsgrade",
+      "front": "CCS angina class III?",
+      "back": "Angina on walking one or two blocks on the level or one flight of stairs at a normal pace.",
+      "sourceBlockId": "b-ihdd-ccs-grade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-unstable",
+      "front": "Which angina patterns are unstable?",
+      "back": "New severe angina, crescendo angina (more often, less effort, longer), rest pain over 20 minutes.",
+      "sourceBlockId": "b-ihdd-unstable-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-as",
+      "front": "Why listen for aortic stenosis before a stress test?",
+      "back": "Exercise testing is contraindicated in severe symptomatic aortic stenosis, and it can mimic angina.",
+      "sourceBlockId": "b-ihdd-as-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-bands",
+      "front": "ESC 2024 likelihood bands and the first test?",
+      "back": "5% or less: defer. Above 5 to 15%: calcium score. Above 15 to 50%: CTCA. Above 50 to 85%: functional imaging. Above 85%: invasive angiography.",
+      "sourceBlockId": "b-ihdd-likelihood-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-ctca-weak",
+      "front": "When does CTCA perform poorly?",
+      "back": "Heavy calcium, fast or irregular rhythm, stents, obesity, low eGFR or contrast allergy.",
+      "sourceBlockId": "b-ihdd-ctca",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-caffeine",
+      "front": "What must a patient avoid before adenosine or regadenoson stress?",
+      "back": "Caffeine and theophylline for 12 to 24 hours: they block adenosine receptors.",
+      "sourceBlockId": "b-ihdd-lesson",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-tmt-pos",
+      "front": "Positive exercise ECG?",
+      "back": "1 mm or more horizontal or downsloping ST depression 60 to 80 ms after the J point.",
+      "sourceBlockId": "b-ihdd-tmt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-uninterp",
+      "front": "Resting ECGs that make an exercise ECG unreadable?",
+      "back": "LBBB, paced rhythm, WPW, 1 mm or more resting ST depression, LVH with strain, digoxin.",
+      "sourceBlockId": "b-ihdd-ecg-trap",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ihdd-ffr",
+      "front": "Cut-offs for a flow-limiting lesion on a pressure wire?",
+      "back": "FFR 0.80 or less, or iFR 0.89 or less.",
+      "sourceBlockId": "b-ihdd-ffr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-highrisk",
+      "front": "High-risk findings in chronic coronary syndrome?",
+      "back": "Left main 50% or more, three-vessel or proximal LAD disease, ischaemia in 10% or more of the LV, EF below 35%, Duke score minus 11 or less.",
+      "sourceBlockId": "b-ihdd-highrisk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ihdd-follow",
+      "front": "Routine yearly stress test in a well patient with chronic coronary disease?",
+      "back": "No (ACC/AHA 2023). Review clinically; test when symptoms or function change.",
+      "sourceBlockId": "b-ihdd-followup",
+      "kind": "manual"
+    }
+  ]
+}

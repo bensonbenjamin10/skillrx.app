@@ -1,0 +1,884 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pci-stents-tavi-teer",
+    "title": "PCI and structural interventions: stents, DAPT, TAVI, TEER and LAA closure",
+    "book": "harrisons-21e",
+    "chapter": 276,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 8
+      }
+    ],
+    "aliases": [
+      "PCI",
+      "Coronary angioplasty",
+      "Coronary stent",
+      "Drug-eluting stent",
+      "DAPT duration",
+      "Dual antiplatelet therapy after stent",
+      "TAVI",
+      "TAVR",
+      "TEER",
+      "Transcatheter mitral repair",
+      "Left atrial appendage occlusion",
+      "Stent price cap"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2066,
+      "to": 2071
+    },
+    "guidelines": [
+      "ESC Guidelines for the management of acute coronary syndromes, 2023",
+      "ESC Guidelines for the management of chronic coronary syndromes, 2024",
+      "ESC Guidelines for the management of atrial fibrillation, 2024",
+      "ESC/EACTS Guidelines for the management of valvular heart disease, 2025"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-pci-stable",
+    "q-pci-acs"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pci-what",
+      "level": 1,
+      "text": "PCI: what it does, and when it helps",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pci-intro",
+      "content": [
+        {
+          "text": "Percutaneous coronary intervention (PCI) opens a narrowed coronary artery with a balloon and holds it open with a stent. Today that means a "
+        },
+        {
+          "text": "drug-eluting stent",
+          "bold": true
+        },
+        {
+          "text": ": newer-generation stents release an antiproliferative drug (everolimus, zotarolimus or sirolimus) that stops the neointima from regrowing, so restenosis and repeat procedures are much rarer than with bare-metal stents. "
+        },
+        {
+          "text": "Radial access is the default",
+          "bold": true
+        },
+        {
+          "text": ", because it causes less bleeding than femoral access and, in acute coronary syndromes, fewer deaths. Pressure wire tests (FFR or iFR) decide whether an intermediate stenosis limits flow, and intravascular imaging (IVUS or OCT) guides stenting of complex lesions such as the left main and long or bifurcation lesions."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pci-when",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "STEMI:",
+              "bold": true
+            },
+            {
+              "text": " primary PCI within 120 minutes of diagnosis saves lives. See \"STEMI: recognise it and open the artery\"."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "NSTE-ACS:",
+              "bold": true
+            },
+            {
+              "text": " an invasive strategy, timed by risk. See \"NSTE-ACS: troponin, risk and timing\"."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Chronic coronary syndrome:",
+              "bold": true
+            },
+            {
+              "text": " PCI relieves angina that persists despite medicines. It does "
+            },
+            {
+              "text": "not",
+              "bold": true
+            },
+            {
+              "text": " reduce death or myocardial infarction compared with good medical therapy in most stable patients (ISCHEMIA, 2020)."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Left main or three-vessel disease, especially with diabetes:",
+              "bold": true
+            },
+            {
+              "text": " bypass surgery often does better; a heart team decides. See \"Chronic coronary syndromes: drugs, revascularisation and INOCA\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pci-trap",
+      "title": "Where people go wrong: the stable blockage",
+      "content": [
+        {
+          "text": "An 80% stenosis on an angiogram for stable angina feels like a heart attack waiting to happen. "
+        },
+        {
+          "text": "Most infarcts arise from plaques that were not tight",
+          "bold": true
+        },
+        {
+          "text": ", so stenting a stable lesion relieves symptoms but does not prevent infarction. Medicines (antiplatelet, statin, blood pressure control) protect; the stent treats the angina."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pci-complications",
+      "content": [
+        {
+          "text": "Complications to know: "
+        },
+        {
+          "text": "stent thrombosis",
+          "bold": true
+        },
+        {
+          "text": " (sudden occlusion, usually a STEMI; most often when antiplatelets are stopped early), "
+        },
+        {
+          "text": "in-stent restenosis",
+          "bold": true
+        },
+        {
+          "text": " (gradual return of angina months later), bleeding at the access site, contrast-associated kidney injury, periprocedural infarction, and rarely coronary dissection or perforation with tamponade."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pci-india",
+      "content": [
+        {
+          "text": "India does a very large and rising number of PCIs. In "
+        },
+        {
+          "text": "February 2017 the National Pharmaceutical Pricing Authority (NPPA) capped coronary stent prices",
+          "bold": true
+        },
+        {
+          "text": " after adding stents to the National List of Essential Medicines: Rs 7,260 for a bare-metal stent and Rs 29,600 for a drug-eluting stent, plus GST. The caps are revised yearly with the wholesale price index; from April 2026 they are about Rs 10,760 and Rs 39,190. The cap cut what patients paid for the stent, though hospital and procedure charges vary. Under "
+        },
+        {
+          "text": "Ayushman Bharat PM-JAY",
+          "bold": true
+        },
+        {
+          "text": ", PCI is covered as a package for eligible families."
+        }
+      ],
+      "sources": [
+        "NPPA price notification for coronary stents, Ministry of Chemicals and Fertilizers, Government of India, 13 Feb 2017",
+        "NPPA revision of ceiling prices for coronary stents, effective 1 April 2026",
+        "Ayushman Bharat PM-JAY Health Benefit Packages, National Health Authority"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pci-q-stable",
+      "questionId": "q-pci-stable"
+    },
+    {
+      "type": "heading",
+      "id": "h-pci-dapt",
+      "level": 1,
+      "text": "Antiplatelets after a stent: which, and how long",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pci-dapt",
+      "content": [
+        {
+          "text": "After a stent, "
+        },
+        {
+          "text": "dual antiplatelet therapy (DAPT)",
+          "bold": true
+        },
+        {
+          "text": ", aspirin plus a P2Y12 inhibitor, prevents stent thrombosis and new events, at the cost of bleeding. The duration depends on why the stent was placed and on the bleeding risk. After DAPT ends, a "
+        },
+        {
+          "text": "single antiplatelet continues for life",
+          "bold": true
+        },
+        {
+          "text": ": aspirin, or clopidogrel as an alternative."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pci-dapt-table",
+      "caption": "DAPT after PCI: the defaults (ESC 2023 and 2024)",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Default",
+        "When bleeding risk is high"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Chronic coronary syndrome, elective PCI",
+            "Aspirin plus clopidogrel for 6 months",
+            "1 to 3 months, then single antiplatelet"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Acute coronary syndrome",
+            "Aspirin plus prasugrel or ticagrelor for 12 months",
+            "About 1 month, then single antiplatelet"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "ACS, not at high ischaemic risk",
+            "May shorten after 3 to 6 months to single antiplatelet, often a P2Y12 inhibitor",
+            "As above"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Atrial fibrillation needing anticoagulation",
+            "Triple therapy (DOAC, aspirin, clopidogrel) for up to 1 week, then DOAC plus clopidogrel to 12 months after ACS or 6 months after elective PCI, then DOAC alone",
+            "Keep triple therapy to a week or less; after ACS, the antiplatelet may stop at 6 months"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pci-dapt-notes",
+      "content": [
+        {
+          "text": "In ACS, "
+        },
+        {
+          "text": "prasugrel or ticagrelor is preferred to clopidogrel",
+          "bold": true
+        },
+        {
+          "text": "; prasugrel is avoided after a stroke or TIA. In atrial fibrillation, "
+        },
+        {
+          "text": "clopidogrel is the P2Y12 inhibitor to pair with an anticoagulant",
+          "bold": true
+        },
+        {
+          "text": ", and a DOAC is preferred to warfarin. Triple therapy may run up to 30 days when the thrombotic risk is high. For the drugs themselves, see \"Antiplatelet drugs: aspirin, P2Y12 inhibitors and GP IIb/IIIa antagonists\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pci-dapt-trap",
+      "title": "Where people go wrong: stopping DAPT for a procedure",
+      "content": [
+        {
+          "text": "Early stopping of DAPT is the main cause of stent thrombosis.",
+          "bold": true
+        },
+        {
+          "text": " Elective non-cardiac surgery waits about 6 months after an elective PCI and 12 months after an ACS. Most dental work, cataract surgery and endoscopy can go ahead on aspirin, and often on DAPT; ask the cardiologist before stopping the P2Y12 inhibitor, and never stop both drugs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pci-q-acs",
+      "questionId": "q-pci-acs"
+    },
+    {
+      "type": "question",
+      "id": "b-pci-q-af",
+      "questionId": "q-pci-af"
+    },
+    {
+      "type": "heading",
+      "id": "h-pci-structural",
+      "level": 1,
+      "text": "Beyond the coronaries: TAVI, TEER and LAA closure",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-pci-tavi",
+      "content": [
+        {
+          "text": "Transcatheter aortic valve implantation (TAVI)",
+          "bold": true
+        },
+        {
+          "text": " places a new valve inside the old one, usually through the femoral artery. It is now the usual choice for "
+        },
+        {
+          "text": "older patients with severe aortic stenosis",
+          "bold": true
+        },
+        {
+          "text": ": ESC/EACTS 2025 favour it from "
+        },
+        {
+          "text": "70 years",
+          "bold": true
+        },
+        {
+          "text": ", and for anyone at high surgical risk; younger, low-risk patients generally have surgery. Its complications are stroke, "
+        },
+        {
+          "text": "heart block needing a pacemaker",
+          "bold": true
+        },
+        {
+          "text": ", paravalvular leak and vascular injury. See \"Aortic stenosis: when to replace the valve, and how\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pci-teer",
+      "content": [
+        {
+          "text": "Transcatheter edge-to-edge repair (TEER)",
+          "bold": true
+        },
+        {
+          "text": " clips the mitral leaflets together. In "
+        },
+        {
+          "text": "primary",
+          "bold": true
+        },
+        {
+          "text": " (degenerative) mitral regurgitation it is for patients too high-risk for surgery. In "
+        },
+        {
+          "text": "secondary",
+          "bold": true
+        },
+        {
+          "text": " mitral regurgitation from heart failure, it helps those who stay symptomatic on full medical therapy, with an LVEF of 20 to 50% and a ventricle that is not too dilated: in COAPT it cut heart failure admissions and deaths, and ESC/EACTS 2025 makes it a class I option for such patients. Tricuspid TEER improves symptoms in severe tricuspid regurgitation. See \"Mitral regurgitation: primary or secondary, and when to fix the valve\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pci-laao",
+      "content": [
+        {
+          "text": "Left atrial appendage occlusion",
+          "bold": true
+        },
+        {
+          "text": " seals the appendage, where most clots in non-valvular atrial fibrillation form. It is considered when stroke risk is high and "
+        },
+        {
+          "text": "long-term anticoagulation cannot be taken",
+          "bold": true
+        },
+        {
+          "text": ", for example after a major bleed (ESC 2024). A short course of antithrombotic therapy follows the implant. Other catheter procedures include closure of an ASD or a PFO after cryptogenic stroke, balloon mitral valvotomy, and alcohol septal ablation for obstructive HCM. See \"Atrial fibrillation: preventing the stroke\"."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pci-pearl",
+      "content": [
+        {
+          "text": "After TAVI, watch the ECG: new left bundle branch block or AV block is the commonest reason for a pacemaker.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pci-q-teer",
+      "questionId": "q-pci-teer"
+    },
+    {
+      "type": "question",
+      "id": "b-pci-q-laao",
+      "questionId": "q-pci-laao"
+    },
+    {
+      "type": "summary",
+      "id": "b-pci-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Modern PCI: drug-eluting stent, radial access, physiology for intermediate lesions, imaging for complex ones."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "PCI saves lives in STEMI and high-risk ACS; in stable disease it relieves angina but does not prevent death or infarction."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "DAPT: 6 months after elective PCI, 12 months after ACS (prasugrel or ticagrelor), shorter if bleeding risk is high; then lifelong single antiplatelet."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "AF plus stent: up to a week of triple therapy, then DOAC plus clopidogrel; DOAC alone after 12 months."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "TAVI for older or high-risk aortic stenosis; TEER for high-risk primary or selected secondary MR; LAA occlusion when anticoagulation is not possible."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "India: stent prices capped by the NPPA since 2017."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pci-stable",
+      "stem": "A 58-year-old man has stable angina twice a week on exertion, controlled to once a month after a beta-blocker and nitrate were added. Angiography shows an 80% stenosis in the mid circumflex artery and normal LV function. He asks whether a stent will prevent a heart attack. What is the best answer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, stenting the stenosis lowers his risk of infarction and death"
+        },
+        {
+          "key": "B",
+          "text": "No; a stent would relieve angina but does not lower infarction or death in stable disease; continue medicines"
+        },
+        {
+          "key": "C",
+          "text": "Yes, but only with a drug-eluting stent"
+        },
+        {
+          "key": "D",
+          "text": "No, because the circumflex is never stented"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It seems logical that opening a tight lesion prevents its occlusion, but most infarcts arise from non-tight plaques, and ISCHEMIA showed no reduction in death or infarction.",
+          "C": "Drug-eluting stents reduce restenosis, not infarction or death in stable disease.",
+          "D": "The circumflex is stented routinely when needed; the point is the indication."
+        },
+        "whyRight": "In chronic coronary syndromes, PCI relieves angina that persists despite medicines; it does not reduce death or myocardial infarction compared with optimal medical therapy. His angina is now controlled, so medicines and risk-factor control continue.",
+        "memoryCues": [
+          "Stable plaque: stent for symptoms, medicines for survival."
+        ],
+        "allOptions": {
+          "A": "Not supported by trials.",
+          "B": "Correct.",
+          "C": "Restenosis, not prognosis.",
+          "D": "Wrong reason."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Percutaneous Coronary Interventions and Other Interventional Procedures"
+          },
+          {
+            "source": "ESC Guidelines for the management of chronic coronary syndromes, 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "PCI",
+        "chronic coronary syndrome"
+      ],
+      "teaches": [
+        "b-pci-when",
+        "b-pci-trap"
+      ]
+    },
+    {
+      "id": "q-pci-acs",
+      "stem": "A 52-year-old man has a drug-eluting stent placed for an NSTEMI. He has no bleeding risk factors and no history of stroke. Which antiplatelet plan is the default?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Aspirin plus clopidogrel for 1 month"
+        },
+        {
+          "key": "B",
+          "text": "Aspirin plus ticagrelor or prasugrel for 12 months, then a single antiplatelet"
+        },
+        {
+          "key": "C",
+          "text": "Aspirin alone from the start"
+        },
+        {
+          "key": "D",
+          "text": "Aspirin plus clopidogrel for 6 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "One month of DAPT is for high bleeding risk, which he does not have.",
+          "C": "Aspirin alone after a fresh stent in ACS invites stent thrombosis.",
+          "D": "Six months of aspirin plus clopidogrel is the default after elective PCI for stable disease, not after ACS."
+        },
+        "whyRight": "After ACS, the default is 12 months of DAPT with a potent P2Y12 inhibitor (prasugrel or ticagrelor), then lifelong single antiplatelet therapy. Shorter courses suit high bleeding risk.",
+        "memoryCues": [
+          "ACS: twelve months, strong P2Y12. Elective: six months, clopidogrel."
+        ],
+        "allOptions": {
+          "A": "High bleeding risk only.",
+          "B": "Correct.",
+          "C": "Unsafe.",
+          "D": "Elective PCI default."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Percutaneous Coronary Interventions and Other Interventional Procedures"
+          },
+          {
+            "source": "ESC Guidelines for the management of acute coronary syndromes, 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "DAPT",
+        "ACS"
+      ],
+      "teaches": [
+        "b-pci-dapt-table",
+        "b-pci-dapt-notes"
+      ]
+    },
+    {
+      "id": "q-pci-af",
+      "stem": "A 70-year-old woman with atrial fibrillation (CHA2DS2-VA score 3) on apixaban has a stent placed for stable angina. What antithrombotic plan is best after discharge?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Apixaban plus aspirin plus ticagrelor for 12 months"
+        },
+        {
+          "key": "B",
+          "text": "Stop apixaban and give aspirin plus clopidogrel"
+        },
+        {
+          "key": "C",
+          "text": "Apixaban plus clopidogrel, after up to a week of triple therapy, then apixaban alone"
+        },
+        {
+          "key": "D",
+          "text": "Aspirin plus clopidogrel plus warfarin for 6 months"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ticagrelor with an anticoagulant raises bleeding sharply; prolonged triple therapy is avoided.",
+          "B": "DAPT does not protect against AF strokes as an anticoagulant does.",
+          "D": "Warfarin bleeds more than a DOAC, and six months of triple therapy is too long."
+        },
+        "whyRight": "With AF and a stent, give triple therapy for up to a week, then a DOAC plus clopidogrel (to 6 months after elective PCI, 12 after ACS), then the DOAC alone.",
+        "memoryCues": [
+          "AF plus stent: DOAC plus clopidogrel, short triple."
+        ],
+        "allOptions": {
+          "A": "Too much bleeding.",
+          "B": "Loses stroke protection.",
+          "C": "Correct.",
+          "D": "Wrong drug and too long."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Percutaneous Coronary Interventions and Other Interventional Procedures"
+          },
+          {
+            "source": "ESC Guidelines for the management of atrial fibrillation, 2024"
+          },
+          {
+            "source": "ESC Guidelines for the management of chronic coronary syndromes, 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DAPT",
+        "atrial fibrillation"
+      ],
+      "teaches": [
+        "b-pci-dapt-table",
+        "b-pci-dapt-notes"
+      ]
+    },
+    {
+      "id": "q-pci-teer",
+      "stem": "A 66-year-old man with ischaemic cardiomyopathy (LVEF 32%) has severe secondary mitral regurgitation and stays breathless despite full medical therapy and resynchronisation. The LV end-systolic diameter is 58 mm. What intervention is most appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transcatheter edge-to-edge mitral repair"
+        },
+        {
+          "key": "B",
+          "text": "TAVI"
+        },
+        {
+          "key": "C",
+          "text": "Left atrial appendage occlusion"
+        },
+        {
+          "key": "D",
+          "text": "Balloon mitral valvotomy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "TAVI treats aortic stenosis, not a leaking mitral valve.",
+          "C": "LAA occlusion prevents strokes in AF; it does nothing for regurgitation.",
+          "D": "Valvotomy splits fused commissures in stenosis; it would worsen regurgitation."
+        },
+        "whyRight": "Selected patients with symptomatic secondary MR despite full medical therapy, an LVEF of 20 to 50% and a ventricle that is not too dilated benefit from TEER, which reduced heart failure admissions and death in COAPT.",
+        "memoryCues": [
+          "Secondary MR, still breathless on full therapy: think TEER."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Aortic valve.",
+          "C": "Stroke prevention.",
+          "D": "For stenosis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Percutaneous Coronary Interventions and Other Interventional Procedures"
+          },
+          {
+            "source": "ESC/EACTS Guidelines for the management of valvular heart disease, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "TEER",
+        "mitral regurgitation"
+      ],
+      "teaches": [
+        "b-pci-teer"
+      ]
+    },
+    {
+      "id": "q-pci-laao",
+      "stem": "A 76-year-old man with atrial fibrillation has had a major intracranial bleed on anticoagulation. His stroke risk is high, and the neurologist advises against restarting long-term anticoagulation. Which option best lowers his stroke risk?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Aspirin alone"
+        },
+        {
+          "key": "B",
+          "text": "Left atrial appendage occlusion"
+        },
+        {
+          "key": "C",
+          "text": "Rate control alone"
+        },
+        {
+          "key": "D",
+          "text": "Dual antiplatelet therapy for life"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Aspirin offers little stroke protection in AF and still bleeds.",
+          "C": "Rate control treats symptoms, not stroke risk.",
+          "D": "DAPT bleeds almost as much as an anticoagulant while protecting less."
+        },
+        "whyRight": "When stroke risk is high and long-term anticoagulation cannot be taken, left atrial appendage occlusion is the option to consider; it needs only a short course of antithrombotic therapy afterwards.",
+        "memoryCues": [
+          "Cannot anticoagulate: close the appendage."
+        ],
+        "allOptions": {
+          "A": "Weak protection.",
+          "B": "Correct.",
+          "C": "No stroke benefit.",
+          "D": "Bleeds, protects less."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Percutaneous Coronary Interventions and Other Interventional Procedures"
+          },
+          {
+            "source": "ESC Guidelines for the management of atrial fibrillation, 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "LAA occlusion",
+        "atrial fibrillation"
+      ],
+      "teaches": [
+        "b-pci-laao"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pci-des",
+      "front": "Why drug-eluting rather than bare-metal stents?",
+      "back": "The drug stops neointimal regrowth, so restenosis and repeat procedures are much rarer.",
+      "sourceBlockId": "b-pci-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pci-radial",
+      "front": "Preferred access for PCI and why?",
+      "back": "Radial: less bleeding, and fewer deaths in ACS.",
+      "sourceBlockId": "b-pci-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pci-ischemia",
+      "front": "Does PCI prevent death or MI in stable coronary disease?",
+      "back": "No (ISCHEMIA 2020); it relieves angina despite medicines.",
+      "sourceBlockId": "b-pci-when",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pci-st",
+      "front": "Commonest cause of stent thrombosis?",
+      "back": "Stopping antiplatelet therapy early.",
+      "sourceBlockId": "b-pci-dapt-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pci-dapt-ccs",
+      "front": "DAPT after elective PCI for stable disease?",
+      "back": "Aspirin plus clopidogrel for 6 months (1 to 3 if bleeding risk is high).",
+      "sourceBlockId": "b-pci-dapt-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pci-dapt-acs",
+      "front": "DAPT after ACS?",
+      "back": "Aspirin plus prasugrel or ticagrelor for 12 months; then single antiplatelet for life.",
+      "sourceBlockId": "b-pci-dapt-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pci-af",
+      "front": "AF plus stent: the plan?",
+      "back": "Up to 1 week triple, then DOAC plus clopidogrel; DOAC alone after 12 months (6 after elective PCI).",
+      "sourceBlockId": "b-pci-dapt-notes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pci-surgery",
+      "front": "Elective non-cardiac surgery after a stent: how long to wait?",
+      "back": "About 6 months after elective PCI, 12 months after ACS.",
+      "sourceBlockId": "b-pci-dapt-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pci-cap",
+      "front": "India's coronary stent price cap?",
+      "back": "NPPA, February 2017: Rs 7,260 bare-metal, Rs 29,600 drug-eluting (plus GST); revised yearly, about Rs 10,760 and Rs 39,190 from April 2026.",
+      "sourceBlockId": "b-pci-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pci-tavi",
+      "front": "Commonest complication of TAVI that needs a device?",
+      "back": "Heart block (new LBBB or AV block) needing a pacemaker.",
+      "sourceBlockId": "b-pci-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pci-coapt",
+      "front": "Who benefits from TEER in secondary MR?",
+      "back": "Symptomatic on full medical therapy, LVEF 20 to 50%, LV not too dilated (COAPT).",
+      "sourceBlockId": "b-pci-teer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pci-laao",
+      "front": "When is LAA occlusion considered?",
+      "back": "AF with high stroke risk when long-term anticoagulation cannot be taken.",
+      "sourceBlockId": "b-pci-laao",
+      "kind": "manual"
+    }
+  ]
+}

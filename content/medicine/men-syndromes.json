@@ -1,0 +1,1649 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "men-syndromes",
+    "title": "Multiple endocrine neoplasia: MEN1, MEN2 and MEN4",
+    "book": "harrisons-21e",
+    "chapter": 388,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "MEN1",
+      "MEN2A",
+      "MEN2B",
+      "MEN4",
+      "Wermer syndrome",
+      "Sipple syndrome",
+      "RET mutation",
+      "Menin",
+      "Prophylactic thyroidectomy in RET carriers"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2983,
+      "to": 2991
+    },
+    "guidelines": [
+      "Clinical practice guidelines for multiple endocrine neoplasia type 1 (Thakker RV et al, J Clin Endocrinol Metab 2012)",
+      "Revised ATA guidelines for the management of medullary thyroid carcinoma (Wells SA et al, Thyroid 2015)",
+      "Endocrine Society: pheochromocytoma and paraganglioma guideline (2014)",
+      "Fifth Workshop on primary hyperparathyroidism: guidelines (Bilezikian JP et al, J Bone Miner Res 2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-men-criteria",
+    "q-men-ret-age"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-men-what",
+      "level": 1,
+      "text": "What MEN is and when to suspect it",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-men-intro",
+      "content": [
+        {
+          "text": "Multiple endocrine neoplasia (MEN) is an inherited tendency to grow tumours in "
+        },
+        {
+          "text": "two or more endocrine glands",
+          "bold": true
+        },
+        {
+          "text": ", at a young age, often in several glands at once and often more than one tumour in a gland. Each syndrome is "
+        },
+        {
+          "text": "autosomal dominant",
+          "bold": true
+        },
+        {
+          "text": ": half of a carrier's children inherit it, and the tumours can appear at any point over a lifetime. The pattern of glands names the syndrome and the gene."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-men-table",
+      "caption": "The MEN syndromes at a glance",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "Gene and type",
+        "Main tumours"
+      ],
+      "rows": [
+        {
+          "id": "r-men1",
+          "cells": [
+            [
+              {
+                "text": "MEN1 (Wermer)"
+              }
+            ],
+            [
+              {
+                "text": "MEN1 (menin); tumour suppressor"
+              }
+            ],
+            [
+              {
+                "text": "Parathyroid (about 95%), pancreatic and duodenal NETs (30 to 80%), anterior pituitary (30 to 40%); also thymic and bronchial NETs, adrenal cortex, skin lesions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-men2a",
+          "cells": [
+            [
+              {
+                "text": "MEN2A (Sipple)"
+              }
+            ],
+            [
+              {
+                "text": "RET; proto-oncogene, gain of function"
+              }
+            ],
+            [
+              {
+                "text": "Medullary thyroid cancer (MTC, nearly all), phaeochromocytoma (up to half), parathyroid (up to 20 to 30%, mainly codon 634)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-men2b",
+          "cells": [
+            [
+              {
+                "text": "MEN2B (sometimes called MEN3)"
+              }
+            ],
+            [
+              {
+                "text": "RET, mostly M918T"
+              }
+            ],
+            [
+              {
+                "text": "Early aggressive MTC, phaeochromocytoma, mucosal neuromas, marfanoid habitus, gut ganglioneuromatosis; no parathyroid disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-men4",
+          "cells": [
+            [
+              {
+                "text": "MEN4"
+              }
+            ],
+            [
+              {
+                "text": "CDKN1B (p27Kip1); tumour suppressor"
+              }
+            ],
+            [
+              {
+                "text": "MEN1-like: parathyroid, pituitary, pancreatic NETs; usually later in life"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-men-suspect",
+      "content": [
+        {
+          "text": "Think of MEN when an endocrine tumour comes "
+        },
+        {
+          "text": "early, in more than one gland, or with a family history",
+          "bold": true
+        },
+        {
+          "text": ": primary hyperparathyroidism under 30 or with multigland hyperplasia, a gastrinoma, any medullary thyroid cancer, or a phaeochromocytoma in a young patient."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-men-genetics",
+      "content": [
+        {
+          "text": "MEN1 and CDKN1B are tumour suppressors",
+          "bold": true
+        },
+        {
+          "text": ": a person inherits one faulty copy and a tumour grows when the second copy is lost in a cell (the two-hit model), which is why tumours are multiple and appear one by one. "
+        },
+        {
+          "text": "RET is a proto-oncogene",
+          "bold": true
+        },
+        {
+          "text": ": one activating mutation is enough, so almost every RET carrier develops medullary cancer. This difference drives management: in MEN2 the thyroid is removed before cancer forms; in MEN1 there is no organ to remove in advance, so carriers are watched."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-criteria",
+      "questionId": "q-men-criteria"
+    },
+    {
+      "type": "heading",
+      "id": "h-men-1",
+      "level": 1,
+      "text": "MEN1: parathyroid, pancreas, pituitary",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-men1-dx",
+      "content": [
+        {
+          "text": "MEN1 is diagnosed in one of three ways: "
+        },
+        {
+          "text": "clinically",
+          "bold": true
+        },
+        {
+          "text": ", with two of the three main tumours (parathyroid, pancreatic or duodenal NET, pituitary); "
+        },
+        {
+          "text": "familially",
+          "bold": true
+        },
+        {
+          "text": ", with one of them in a first-degree relative of a known case; or "
+        },
+        {
+          "text": "genetically",
+          "bold": true
+        },
+        {
+          "text": ", as a carrier of an MEN1 mutation even before any tumour. Germline testing finds a mutation in most clinical cases; a patient with the picture but no mutation may be a phenocopy or carry another gene (CDKN1B)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-men1-pth",
+      "content": [
+        {
+          "text": "Primary hyperparathyroidism",
+          "bold": true
+        },
+        {
+          "text": " is the first and commonest feature, present in about 95% by age 50, usually starting in the 20s, decades earlier than sporadic disease. It is "
+        },
+        {
+          "text": "multigland hyperplasia",
+          "bold": true
+        },
+        {
+          "text": ", not a single adenoma, so a focused one-gland operation fails. The usual operation is a "
+        },
+        {
+          "text": "subtotal (three-and-a-half gland) parathyroidectomy",
+          "bold": true
+        },
+        {
+          "text": " or a total parathyroidectomy with forearm autotransplant, with a "
+        },
+        {
+          "text": "transcervical thymectomy",
+          "bold": true
+        },
+        {
+          "text": " to remove extra parathyroid tissue and lower the risk of a thymic NET. Recurrence is common over the years."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-men1-pth-trap",
+      "title": "Where people go wrong: one gland in MEN1",
+      "content": [
+        {
+          "text": "An ultrasound or sestamibi scan that lights up one gland tempts a minimally invasive single-gland operation. "
+        },
+        {
+          "text": "In MEN1 every gland is abnormal",
+          "bold": true
+        },
+        {
+          "text": ": removing one leaves persistent or early recurrent hypercalcaemia. Plan a bilateral neck exploration by an experienced surgeon."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-men1-pnet",
+      "content": [
+        {
+          "text": "Pancreatic and duodenal NETs",
+          "bold": true
+        },
+        {
+          "text": " are the leading cause of death in MEN1. "
+        },
+        {
+          "text": "Non-functioning tumours are the commonest",
+          "bold": true
+        },
+        {
+          "text": " and are found by imaging. Of the functioning ones, "
+        },
+        {
+          "text": "gastrinoma",
+          "bold": true
+        },
+        {
+          "text": " is the commonest: it causes Zollinger-Ellison syndrome (severe, recurrent or distal ulcers, diarrhoea) and in MEN1 it is usually "
+        },
+        {
+          "text": "many small tumours in the duodenal wall",
+          "bold": true
+        },
+        {
+          "text": ", often already in lymph nodes. "
+        },
+        {
+          "text": "Insulinoma",
+          "bold": true
+        },
+        {
+          "text": " comes next (about 10%), often in younger patients. Glucagonoma, VIPoma and somatostatinoma are rare. About a quarter (20 to 25%) of patients with Zollinger-Ellison syndrome have MEN1, so every gastrinoma patient deserves a calcium and family history (see the note on gut and pancreatic neuroendocrine tumours)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-men1-gastrin-trap",
+      "title": "Where people go wrong: reading gastrin",
+      "content": [
+        {
+          "text": "Hypercalcaemia raises gastrin, and so do proton pump inhibitors",
+          "bold": true
+        },
+        {
+          "text": " and atrophic gastritis. A raised gastrin in a hypercalcaemic patient on a PPI proves nothing. Correct the calcium first, then measure fasting gastrin with gastric pH (a gastrin above 10 times normal with a pH below 2 is diagnostic); stop the PPI only with care, under cover of an H2 blocker, because ulcers bleed and perforate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-surgery",
+      "questionId": "q-men-surgery"
+    },
+    {
+      "type": "text",
+      "id": "b-men1-pit",
+      "content": [
+        {
+          "text": "Pituitary tumours",
+          "bold": true
+        },
+        {
+          "text": " occur in 30 to 40%: "
+        },
+        {
+          "text": "prolactinoma",
+          "bold": true
+        },
+        {
+          "text": " is the commonest, then somatotroph (acromegaly) and non-functioning adenomas. They tend to be larger and less responsive to treatment than sporadic ones, but treatment is the same (cabergoline first for prolactinoma). Other MEN1 tumours: "
+        },
+        {
+          "text": "thymic NETs",
+          "bold": true
+        },
+        {
+          "text": " (mainly in men who smoke; aggressive, a major cause of death), bronchial and gastric NETs, adrenal cortical tumours, meningiomas, and skin signs such as "
+        },
+        {
+          "text": "facial angiofibromas, collagenomas and lipomas",
+          "bold": true
+        },
+        {
+          "text": ", which can be a clue."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-men1-screen",
+      "caption": "Screening a known MEN1 carrier (Thakker 2012, simplified)",
+      "rowHeaders": true,
+      "columns": [
+        "What",
+        "Test",
+        "From about age"
+      ],
+      "rows": [
+        {
+          "id": "r-sc-pth",
+          "cells": [
+            [
+              {
+                "text": "Hyperparathyroidism"
+              }
+            ],
+            [
+              {
+                "text": "Calcium and PTH yearly"
+              }
+            ],
+            [
+              {
+                "text": "8"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-pnet",
+          "cells": [
+            [
+              {
+                "text": "Pancreatic NETs"
+              }
+            ],
+            [
+              {
+                "text": "Fasting glucose and insulin (insulinoma) yearly from 5; gastrin yearly from 20; MRI, CT or EUS of the pancreas yearly"
+              }
+            ],
+            [
+              {
+                "text": "Under 10 for imaging"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-pit",
+          "cells": [
+            [
+              {
+                "text": "Pituitary"
+              }
+            ],
+            [
+              {
+                "text": "Prolactin and IGF-1 yearly; pituitary MRI every 3 years"
+              }
+            ],
+            [
+              {
+                "text": "5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-thym",
+          "cells": [
+            [
+              {
+                "text": "Thymic and bronchial NETs"
+              }
+            ],
+            [
+              {
+                "text": "CT or MRI of the chest every 1 to 2 years"
+              }
+            ],
+            [
+              {
+                "text": "15"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-gastrinoma",
+      "questionId": "q-men-gastrinoma"
+    },
+    {
+      "type": "heading",
+      "id": "h-men-2",
+      "level": 1,
+      "text": "MEN2: RET, medullary cancer and the timed thyroidectomy",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-men2-ret",
+      "content": [
+        {
+          "text": "MEN2 is caused by "
+        },
+        {
+          "text": "activating RET mutations",
+          "bold": true
+        },
+        {
+          "text": ", and the codon predicts the disease. "
+        },
+        {
+          "text": "MEN2A",
+          "bold": true
+        },
+        {
+          "text": " (about 95% of MEN2) brings "
+        },
+        {
+          "text": "medullary thyroid cancer (MTC) in nearly all",
+          "bold": true
+        },
+        {
+          "text": ", phaeochromocytoma in up to half (more with codon 634) and primary hyperparathyroidism in up to 20 to 30% (mostly codon 634; fewer with other codons). Codon 634 carriers may have "
+        },
+        {
+          "text": "cutaneous lichen amyloidosis",
+          "bold": true
+        },
+        {
+          "text": " (an itchy patch between the shoulder blades); some exon 10 carriers have "
+        },
+        {
+          "text": "Hirschsprung disease",
+          "bold": true
+        },
+        {
+          "text": ". Familial MTC, with medullary cancer alone, is now treated as a MEN2A variant."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-men2b",
+      "content": [
+        {
+          "text": "MEN2B",
+          "bold": true
+        },
+        {
+          "text": " is rarer and more aggressive: "
+        },
+        {
+          "text": "M918T in about 95%",
+          "bold": true
+        },
+        {
+          "text": ", often a new mutation. MTC starts in infancy and spreads early. The look is the clue: "
+        },
+        {
+          "text": "mucosal neuromas",
+          "bold": true
+        },
+        {
+          "text": " of the lips and tongue (bumpy lips), "
+        },
+        {
+          "text": "marfanoid habitus",
+          "bold": true
+        },
+        {
+          "text": " without lens or aortic disease, thickened corneal nerves, and "
+        },
+        {
+          "text": "intestinal ganglioneuromatosis",
+          "bold": true
+        },
+        {
+          "text": " with constipation or megacolon in childhood. Phaeochromocytoma occurs in about half. "
+        },
+        {
+          "text": "MEN2B has no hyperparathyroidism.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-men2b-neuroma-img",
+      "kind": "photo",
+      "asset": {
+        "sha256": "aaee45e105abd2f2a795b7fc886a4d8ead94684296208e56a264a00c78113cd1",
+        "width": 644,
+        "height": 479
+      },
+      "alt": "Lower face with the tongue out: small, glossy, pale nodules line the edges and tip of the tongue, and the lips look full and slightly lumpy.",
+      "caption": "MEN2B: mucosal neuromas as glossy nodules along the edges and tip of the tongue, with full, bumpy lips. This look in a child should prompt a RET test and a calcitonin.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Mucosal neuromas of the tongue in MEN2B, multiple glossy nodules (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12260187/",
+        "licence": "agreement",
+        "credit": "Photo: Endocr J 2025;72(7):839-845, CC BY-NC-ND 4.0, via PMC",
+        "retrievedAt": "2026-12-18",
+        "agreement": "LEGAL-PENDING"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-men2-everymtc",
+      "content": [
+        {
+          "text": "Every patient with medullary thyroid cancer gets a germline RET test",
+          "bold": true
+        },
+        {
+          "text": ", even with no family history: a fair share of apparently sporadic MTC is hereditary. A positive test turns one patient into a family to screen (see the note on thyroid cancer)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-men2-ata",
+      "caption": "RET risk groups and when to remove the thyroid (ATA 2015)",
+      "rowHeaders": true,
+      "columns": [
+        "ATA risk",
+        "Codons",
+        "Thyroidectomy",
+        "Start phaeo and PTH screening"
+      ],
+      "rows": [
+        {
+          "id": "r-ata-hst",
+          "cells": [
+            [
+              {
+                "text": "Highest"
+              }
+            ],
+            [
+              {
+                "text": "M918T (MEN2B)"
+              }
+            ],
+            [
+              {
+                "text": "In the first year of life"
+              }
+            ],
+            [
+              {
+                "text": "Phaeo from 11 (no PTH: MEN2B)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ata-h",
+          "cells": [
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "C634, A883F"
+              }
+            ],
+            [
+              {
+                "text": "At or before age 5, timed by calcitonin"
+              }
+            ],
+            [
+              {
+                "text": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ata-mod",
+          "cells": [
+            [
+              {
+                "text": "Moderate"
+              }
+            ],
+            [
+              {
+                "text": "All other RET codons"
+              }
+            ],
+            [
+              {
+                "text": "When calcitonin starts to rise; yearly exam, ultrasound and calcitonin from age 5"
+              }
+            ],
+            [
+              {
+                "text": "16"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-men2-order",
+      "content": [
+        {
+          "text": "Before "
+        },
+        {
+          "text": "any",
+          "bold": true
+        },
+        {
+          "text": " operation on a MEN2 patient, including the thyroidectomy, "
+        },
+        {
+          "text": "exclude phaeochromocytoma with plasma or urine metanephrines",
+          "bold": true
+        },
+        {
+          "text": ". If one is present, it is removed first, after alpha-blockade (see the phaeochromocytoma note), because an unprepared anaesthetic can trigger a fatal crisis. Check calcium and PTH too, so any enlarged parathyroids are dealt with at the neck operation. In pregnancy, screen for phaeochromocytoma before delivery."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-ret-age",
+      "questionId": "q-men-ret-age"
+    },
+    {
+      "type": "text",
+      "id": "b-men2-treat",
+      "content": [
+        {
+          "text": "For a patient who already has MTC, the operation is "
+        },
+        {
+          "text": "total thyroidectomy with central neck dissection",
+          "bold": true
+        },
+        {
+          "text": ", plus lateral dissection if nodes are involved. "
+        },
+        {
+          "text": "Calcitonin and CEA",
+          "bold": true
+        },
+        {
+          "text": " follow the disease after surgery; their doubling times give the prognosis. MTC does not take up radioiodine and is not TSH-dependent. Progressive metastatic disease is treated with a "
+        },
+        {
+          "text": "selective RET inhibitor (selpercatinib)",
+          "bold": true
+        },
+        {
+          "text": " or the older multikinase inhibitors vandetanib and cabozantinib."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "id": "b-men-lesson",
+      "title": "One RET family, from the first case to the children",
+      "minutes": 6,
+      "reason": "MEN2 care is a sequence of decisions in a fixed order (metanephrines before the neck, adrenal before thyroid, codon sets the child's surgery age). Making each call teaches the order better than reading it.",
+      "intro": "Take a mother with medullary thyroid cancer and her two children through the right order of tests and operations.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "36-year-old woman",
+          "bold": true
+        },
+        {
+          "text": " has a 2 cm thyroid nodule. Fine-needle aspiration shows "
+        },
+        {
+          "text": "medullary thyroid carcinoma",
+          "bold": true
+        },
+        {
+          "text": "; calcitonin is 850 pg/mL. Her blood pressure is 150/96 mmHg and she has episodes of palpitations."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "Before her thyroid operation is booked, which test must come first?",
+          "hint": "Think of what could kill her on the operating table.",
+          "why": [
+            {
+              "text": "Every MTC patient is screened for phaeochromocytoma with "
+            },
+            {
+              "text": "plasma or urine metanephrines",
+              "bold": true
+            },
+            {
+              "text": " before surgery. Hers has symptoms that fit."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-meta",
+              "text": "Plasma free metanephrines",
+              "right": true
+            },
+            {
+              "id": "op-rai",
+              "text": "A radioiodine uptake scan",
+              "why": "MTC does not take up iodine; the scan adds nothing."
+            },
+            {
+              "id": "op-tg",
+              "text": "Serum thyroglobulin",
+              "why": "Thyroglobulin is a marker of follicular-cell cancers, not of C-cell cancer."
+            },
+            {
+              "id": "op-pet",
+              "text": "FDG-PET of the whole body",
+              "why": "Staging imaging can wait; a missed phaeochromocytoma cannot."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-sequence",
+          "prompt": "Metanephrines are four times the upper limit and CT shows a 3 cm left adrenal mass. Put her care in order.",
+          "adds": [
+            {
+              "text": "Plasma normetanephrine and metanephrine both raised; 3 cm left adrenal mass on CT. Calcium normal."
+            }
+          ],
+          "hint": "The adrenal tumour is dealt with before the neck.",
+          "why": [
+            {
+              "text": "Alpha-blockade for 7 to 14 days, then "
+            },
+            {
+              "text": "adrenalectomy first",
+              "bold": true
+            },
+            {
+              "text": ", then the thyroidectomy with central neck dissection, then germline RET testing to start family screening (the test can be sent at any time, but its result drives the family's care)."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-alpha",
+              "text": "Alpha-blockade for 7 to 14 days"
+            },
+            {
+              "id": "o-adrenal",
+              "text": "Laparoscopic left adrenalectomy"
+            },
+            {
+              "id": "o-thyroid",
+              "text": "Total thyroidectomy with central neck dissection"
+            },
+            {
+              "id": "o-family",
+              "text": "Germline RET result shared and relatives offered testing"
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-children",
+          "prompt": "Her germline test shows RET C634R. Her son (3 years) and daughter (8 months) are tested. Sort each plan by the child's result.",
+          "adds": [
+            {
+              "text": "Son: RET C634R positive, calcitonin normal. Daughter: RET negative."
+            }
+          ],
+          "hint": "A negative child of a known familial mutation needs nothing more.",
+          "why": [
+            {
+              "text": "C634 is ATA high risk: thyroidectomy at or before 5, by calcitonin, and phaeochromocytoma and PTH screening from 11. A child who tested negative for the family mutation has the population risk and needs no screening."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bn-son",
+              "label": "Son (C634R positive)"
+            },
+            {
+              "id": "bn-dau",
+              "label": "Daughter (negative)"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-thy5",
+              "text": "Total thyroidectomy at or before age 5",
+              "bin": "bn-son",
+              "why": "That is the plan for a C634 carrier."
+            },
+            {
+              "id": "it-meta11",
+              "text": "Yearly metanephrines and calcium from age 11",
+              "bin": "bn-son",
+              "why": "High-risk carriers start adrenal and parathyroid screening at 11."
+            },
+            {
+              "id": "it-none",
+              "text": "No further RET-related screening",
+              "bin": "bn-dau",
+              "why": "A negative test for a known family mutation removes the risk."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-918",
+          "prompt": "If the son had instead carried M918T, when would his thyroid come out, and why?",
+          "why": [
+            {
+              "text": "M918T (MEN2B) is ATA highest risk: MTC starts in infancy and spreads early."
+            }
+          ],
+          "answer": [
+            {
+              "text": "In the first year of life",
+              "bold": true
+            },
+            {
+              "text": ", by an experienced paediatric thyroid surgeon. He would also have no parathyroid disease to screen for, but would need phaeochromocytoma screening from 11."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A patient with medullary thyroid cancer is always screened for phaeochromocytoma with plasma or urine metanephrines before any surgery. If a phaeochromocytoma is found, she is alpha-blocked for 7 to 14 days and the adrenal tumour is removed first; the total thyroidectomy with central neck dissection follows. Every MTC patient has a germline RET test. Relatives are tested for the family mutation: a carrier of C634 (ATA high risk) has a thyroidectomy at or before age 5, timed by calcitonin, with phaeochromocytoma and PTH screening from 11; a carrier of M918T (MEN2B, highest risk) has the thyroid removed in the first year of life; other codons are moderate risk, operated on when calcitonin rises, with screening from 16. A child who tests negative for the family mutation needs no further screening."
+        }
+      ],
+      "type": "active-lesson"
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-phaeo-first",
+      "questionId": "q-men-phaeo-first"
+    },
+    {
+      "type": "heading",
+      "id": "h-men-4",
+      "level": 1,
+      "text": "MEN4, look-alikes and Indian practice",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-men4",
+      "content": [
+        {
+          "text": "MEN4",
+          "bold": true
+        },
+        {
+          "text": " looks like MEN1 but has no MEN1 mutation: it is caused by germline "
+        },
+        {
+          "text": "CDKN1B",
+          "bold": true
+        },
+        {
+          "text": " mutations (the cell-cycle inhibitor p27Kip1). Hyperparathyroidism is the commonest feature, then pituitary tumours; pancreatic NETs and other tumours are less frequent, and disease tends to begin later. Test for CDKN1B when a patient meets the MEN1 picture and the MEN1 gene is normal."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-men-others",
+      "caption": "Other inherited syndromes with endocrine tumours",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "Gene",
+        "Endocrine tumours"
+      ],
+      "rows": [
+        {
+          "id": "r-o-vhl",
+          "cells": [
+            [
+              {
+                "text": "Von Hippel-Lindau"
+              }
+            ],
+            [
+              {
+                "text": "VHL"
+              }
+            ],
+            [
+              {
+                "text": "Phaeochromocytoma, pancreatic NET (with CNS and retinal haemangioblastoma, clear-cell renal cancer)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-nf1",
+          "cells": [
+            [
+              {
+                "text": "Neurofibromatosis type 1"
+              }
+            ],
+            [
+              {
+                "text": "NF1"
+              }
+            ],
+            [
+              {
+                "text": "Phaeochromocytoma, duodenal somatostatinoma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-carney",
+          "cells": [
+            [
+              {
+                "text": "Carney complex"
+              }
+            ],
+            [
+              {
+                "text": "PRKAR1A"
+              }
+            ],
+            [
+              {
+                "text": "Primary pigmented nodular adrenocortical disease (Cushing), GH-secreting pituitary tumours, thyroid and testicular tumours, with cardiac myxomas and spotty skin pigmentation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-hptjt",
+          "cells": [
+            [
+              {
+                "text": "Hyperparathyroidism-jaw tumour"
+              }
+            ],
+            [
+              {
+                "text": "CDC73"
+              }
+            ],
+            [
+              {
+                "text": "Parathyroid adenoma or carcinoma, ossifying jaw fibromas, kidney lesions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-mas",
+          "cells": [
+            [
+              {
+                "text": "McCune-Albright"
+              }
+            ],
+            [
+              {
+                "text": "GNAS (mosaic, not inherited)"
+              }
+            ],
+            [
+              {
+                "text": "Precocious puberty, GH excess, thyrotoxicosis, Cushing, with fibrous dysplasia and cafe-au-lait spots"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-men-india",
+      "content": [
+        {
+          "text": "In India MEN often comes to light late, through a "
+        },
+        {
+          "text": "complication",
+          "bold": true
+        },
+        {
+          "text": ": a kidney stone, a fracture, a perforated ulcer or a hypertensive crisis. The Indian primary hyperparathyroidism registry shows how symptomatic parathyroid disease still is here, which makes a young patient with stones and high calcium the person to ask about family and other glands. Germline testing for MEN1 and RET is now offered by several Indian academic centres and private laboratories; when it is not affordable for the whole family, test the index patient first and then each relative for that one known mutation, which is far cheaper."
+        }
+      ],
+      "sources": [
+        "Indian Primary Hyperparathyroidism Registry (Bhadada SK et al, PGIMER Chandigarh)",
+        "Revised ATA guidelines for the management of medullary thyroid carcinoma (Wells SA et al, Thyroid 2015)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-men4",
+      "questionId": "q-men-men4"
+    },
+    {
+      "type": "summary",
+      "id": "b-men-summary",
+      "points": [
+        {
+          "id": "p-auto",
+          "text": [
+            {
+              "text": "All MEN syndromes are autosomal dominant. MEN1 and MEN4 genes are tumour suppressors; RET is an activating proto-oncogene."
+            }
+          ]
+        },
+        {
+          "id": "p-men1",
+          "text": [
+            {
+              "text": "MEN1: parathyroid (about 95%, multigland), pancreatic and duodenal NETs (gastrinoma commonest functioning, mostly duodenal), pituitary (prolactinoma). Diagnosis: two of three, or one plus a relative, or a mutation."
+            }
+          ]
+        },
+        {
+          "id": "p-men1-op",
+          "text": [
+            {
+              "text": "MEN1 neck: subtotal or total parathyroidectomy with transcervical thymectomy, never a single-gland operation."
+            }
+          ]
+        },
+        {
+          "id": "p-gastrin",
+          "text": [
+            {
+              "text": "Correct hypercalcaemia and consider PPIs before reading a gastrin."
+            }
+          ]
+        },
+        {
+          "id": "p-men2",
+          "text": [
+            {
+              "text": "MEN2A: MTC, phaeochromocytoma, hyperparathyroidism. MEN2B (M918T): MTC, phaeo, neuromas, marfanoid habitus; no hyperparathyroidism."
+            }
+          ]
+        },
+        {
+          "id": "p-ata",
+          "text": [
+            {
+              "text": "ATA 2015: M918T thyroidectomy in year 1; C634 and A883F at or before 5; others when calcitonin rises."
+            }
+          ]
+        },
+        {
+          "id": "p-phaeo",
+          "text": [
+            {
+              "text": "Metanephrines before any MEN2 operation; the adrenal comes first, after alpha-blockade."
+            }
+          ]
+        },
+        {
+          "id": "p-men4",
+          "text": [
+            {
+              "text": "MEN4 is CDKN1B: MEN1 look, normal MEN1 gene, later onset."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-men-criteria",
+      "stem": "A 34-year-old man has primary hyperparathyroidism with four enlarged glands at surgery. Two years later he presents with recurrent duodenal ulcers and a fasting gastrin ten times the upper limit. His sister has a prolactinoma. Which gene is most likely mutated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RET"
+        },
+        {
+          "key": "B",
+          "text": "MEN1"
+        },
+        {
+          "key": "C",
+          "text": "VHL"
+        },
+        {
+          "key": "D",
+          "text": "CDC73"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Hyperparathyroidism is part of MEN2A, so RET is tempting. But MEN2 does not cause gastrinoma or pituitary tumours, and medullary cancer would be its main tumour.",
+          "C": "VHL does cause pancreatic NETs, but it does not cause hyperparathyroidism or gastrinoma.",
+          "D": "CDC73 causes familial hyperparathyroidism with jaw tumours, but not gastrinoma or pituitary tumours."
+        },
+        "whyRight": "Multigland parathyroid disease plus a gastrinoma (Zollinger-Ellison syndrome) plus a pituitary tumour in a first-degree relative is MEN1. Two of the three main MEN1 tumours make the clinical diagnosis; a relative with one is familial MEN1.",
+        "memoryCues": [
+          "MEN1 is the three Ps: parathyroid, pancreas, pituitary.",
+          "MEN2 is the thyroid's C cells and the adrenal medulla."
+        ],
+        "allOptions": {
+          "A": "MEN2: MTC, phaeochromocytoma, parathyroid (2A).",
+          "B": "Correct.",
+          "C": "VHL: haemangioblastoma, renal cancer, phaeochromocytoma, pancreatic NET.",
+          "D": "Hyperparathyroidism-jaw tumour syndrome."
+        },
+        "references": [
+          {
+            "source": "Thakker RV et al, MEN1 clinical practice guidelines, J Clin Endocrinol Metab 2012"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "men1",
+        "genetics"
+      ],
+      "teaches": [
+        "b-men-table"
+      ]
+    },
+    {
+      "id": "q-men-surgery",
+      "stem": "A 28-year-old woman with genetically confirmed MEN1 has symptomatic hypercalcaemia (calcium 11.8 mg/dL, raised PTH). Sestamibi shows uptake in the left inferior gland only. What operation is most appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Focused excision of the left inferior gland"
+        },
+        {
+          "key": "B",
+          "text": "Subtotal parathyroidectomy with transcervical thymectomy"
+        },
+        {
+          "key": "C",
+          "text": "No surgery; cinacalcet for life"
+        },
+        {
+          "key": "D",
+          "text": "Total thyroidectomy with central neck dissection"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The scan shows one gland and the sporadic operation works for a single adenoma. But MEN1 is hyperplasia of every gland; one-gland surgery leaves her hypercalcaemic.",
+          "C": "Cinacalcet lowers calcium and is used when surgery is unsuitable, but a young symptomatic patient needs the operation.",
+          "D": "Central neck dissection belongs to medullary thyroid cancer in MEN2, not to MEN1 parathyroid disease."
+        },
+        "whyRight": "MEN1 hyperparathyroidism is multigland. Subtotal (three-and-a-half gland) parathyroidectomy, or total with autotransplant, plus transcervical thymectomy, is the usual operation; the thymectomy removes supernumerary glands and thymic NET risk.",
+        "memoryCues": [
+          "MEN1 neck: all four glands, plus the thymus."
+        ],
+        "allOptions": {
+          "A": "Fails in multigland disease.",
+          "B": "Correct.",
+          "C": "For those who cannot have surgery.",
+          "D": "An MTC operation."
+        },
+        "references": [
+          {
+            "source": "Thakker RV et al, MEN1 clinical practice guidelines, J Clin Endocrinol Metab 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "men1",
+        "parathyroid"
+      ],
+      "teaches": [
+        "b-men1-pth"
+      ]
+    },
+    {
+      "id": "q-men-gastrinoma",
+      "stem": "A 40-year-old man with MEN1 has Zollinger-Ellison syndrome. Where is his gastrinoma most likely to be?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A single tumour in the head of the pancreas"
+        },
+        {
+          "key": "B",
+          "text": "Multiple small tumours in the duodenal wall"
+        },
+        {
+          "key": "C",
+          "text": "The body of the stomach"
+        },
+        {
+          "key": "D",
+          "text": "The tail of the pancreas"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Pancreatic NETs are common in MEN1, so the pancreas feels right. But the gastrinomas of MEN1 sit mostly in the duodenum.",
+          "C": "Gastric NETs do occur in MEN1 (driven by gastrin), but they are a result of the gastrinoma, not its source.",
+          "D": "Tail tumours in MEN1 are usually non-functioning NETs or insulinomas."
+        },
+        "whyRight": "In MEN1 gastrinomas are usually multiple small submucosal duodenal tumours, often with node spread at diagnosis. That is why surgery rarely cures them and high-dose PPIs are the mainstay.",
+        "memoryCues": [
+          "MEN1 gastrin: duodenum, many, small."
+        ],
+        "allOptions": {
+          "A": "Sporadic pattern, sometimes.",
+          "B": "Correct.",
+          "C": "Gastric NETs follow the gastrin.",
+          "D": "Non-functioning NET or insulinoma."
+        },
+        "references": [
+          {
+            "source": "Thakker RV et al, MEN1 clinical practice guidelines, J Clin Endocrinol Metab 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "men1",
+        "gastrinoma"
+      ],
+      "teaches": [
+        "b-men1-pnet"
+      ]
+    },
+    {
+      "id": "q-men-ret-age",
+      "stem": "A healthy 2-year-old is found on family screening to carry RET C634R. Her calcitonin is normal for age. What is the recommended plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Total thyroidectomy in the first year of life, so now, at once"
+        },
+        {
+          "key": "B",
+          "text": "Total thyroidectomy at or before age 5, timed by calcitonin"
+        },
+        {
+          "key": "C",
+          "text": "Yearly ultrasound; operate only if a nodule appears"
+        },
+        {
+          "key": "D",
+          "text": "Thyroidectomy at 16, when phaeochromocytoma screening begins"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Surgery in the first year is for the highest-risk codon, M918T of MEN2B. C634 is high, not highest, risk.",
+          "C": "Waiting for a nodule means waiting for a cancer that may already have spread; RET carriers are operated on before cancer forms.",
+          "D": "Age 16 is when phaeochromocytoma screening starts for moderate-risk codons, not when to operate on a C634 carrier."
+        },
+        "whyRight": "C634 is ATA high risk: total thyroidectomy at or before age 5, earlier if calcitonin rises. Highest risk (M918T) is operated on in the first year; moderate risk when calcitonin begins to rise.",
+        "memoryCues": [
+          "918: before 1. 634: by 5. The rest: follow calcitonin."
+        ],
+        "allOptions": {
+          "A": "M918T.",
+          "B": "Correct.",
+          "C": "Too late for a RET carrier.",
+          "D": "Wrong test and wrong age."
+        },
+        "references": [
+          {
+            "source": "Wells SA et al, Revised ATA guidelines for MTC, Thyroid 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "men2",
+        "ret"
+      ],
+      "teaches": [
+        "b-men2-ata"
+      ]
+    },
+    {
+      "id": "q-men-phaeo-first",
+      "stem": "A 30-year-old man with MEN2A and a 1.5 cm medullary thyroid cancer also has raised plasma metanephrines and a 4 cm right adrenal mass. What is the correct order of treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thyroidectomy first, because MTC is the cancer that kills"
+        },
+        {
+          "key": "B",
+          "text": "Alpha-blockade, adrenalectomy, then thyroidectomy"
+        },
+        {
+          "key": "C",
+          "text": "Thyroidectomy and adrenalectomy at one operation without alpha-blockade"
+        },
+        {
+          "key": "D",
+          "text": "Beta-blocker, then thyroidectomy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "MTC is the long-term threat, so it feels like the priority. But anaesthesia with an untreated phaeochromocytoma risks a hypertensive crisis and death.",
+          "C": "Combining operations sounds efficient, but no unprepared phaeochromocytoma should go to theatre.",
+          "D": "A beta-blocker alone, before alpha-blockade, leaves alpha-vasoconstriction unopposed and can precipitate a crisis."
+        },
+        "whyRight": "The phaeochromocytoma is treated first: alpha-blockade for 7 to 14 days, then adrenalectomy, then the thyroid operation.",
+        "memoryCues": [
+          "Adrenal before neck; alpha before beta."
+        ],
+        "allOptions": {
+          "A": "Risks a crisis on the table.",
+          "B": "Correct.",
+          "C": "Unprepared phaeo.",
+          "D": "Unopposed alpha."
+        },
+        "references": [
+          {
+            "source": "Wells SA et al, Revised ATA guidelines for MTC, Thyroid 2015"
+          },
+          {
+            "source": "Endocrine Society PPGL guideline 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "men2",
+        "phaeochromocytoma"
+      ],
+      "teaches": [
+        "b-men2-order"
+      ]
+    },
+    {
+      "id": "q-men-men4",
+      "stem": "A 52-year-old woman has multigland primary hyperparathyroidism and a non-functioning pituitary macroadenoma. MEN1 gene sequencing is normal. Which gene should be tested next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RET"
+        },
+        {
+          "key": "B",
+          "text": "CDKN1B"
+        },
+        {
+          "key": "C",
+          "text": "PRKAR1A"
+        },
+        {
+          "key": "D",
+          "text": "SDHB"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "RET mutations cause hyperparathyroidism in MEN2A, but not pituitary tumours.",
+          "C": "PRKAR1A (Carney complex) can give pituitary GH tumours, but not multigland hyperparathyroidism.",
+          "D": "SDHB causes paragangliomas and, rarely, pituitary adenomas, but not hyperparathyroidism."
+        },
+        "whyRight": "An MEN1 picture with a normal MEN1 gene points to MEN4, from CDKN1B (p27Kip1) mutations. It tends to start later than MEN1.",
+        "memoryCues": [
+          "MEN4: MEN1 look, p27 cause."
+        ],
+        "allOptions": {
+          "A": "MEN2.",
+          "B": "Correct.",
+          "C": "Carney complex.",
+          "D": "Paraganglioma syndromes."
+        },
+        "references": [
+          {
+            "source": "Thakker RV et al, MEN1 clinical practice guidelines, J Clin Endocrinol Metab 2012"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "men4",
+        "genetics"
+      ],
+      "teaches": [
+        "b-men4"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-men-autosomal",
+      "front": "How are the MEN syndromes inherited?",
+      "back": "Autosomal dominant: half of a carrier's children inherit the mutation.",
+      "sourceBlockId": "b-men-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-twohit",
+      "front": "Why is MEN1 a watch-and-screen syndrome but MEN2 a remove-the-thyroid one?",
+      "back": "MEN1 is a tumour suppressor (two hits, tumours appear one by one in many organs); RET is an activating proto-oncogene that gives MTC in nearly every carrier, so the thyroid is removed early.",
+      "sourceBlockId": "b-men-genetics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-suspect",
+      "front": "When should you suspect MEN?",
+      "back": "Endocrine tumours at a young age, in more than one gland, multigland parathyroid disease, any gastrinoma or MTC, or a family history.",
+      "sourceBlockId": "b-men-suspect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men1-dx",
+      "front": "Three ways to diagnose MEN1?",
+      "back": "Clinical: two of parathyroid, pancreatic/duodenal NET, pituitary. Familial: one, in a first-degree relative of a case. Genetic: an MEN1 mutation carrier.",
+      "sourceBlockId": "b-men1-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men1-pth",
+      "front": "MEN1 hyperparathyroidism: pathology and operation?",
+      "back": "Multigland hyperplasia; subtotal (3.5 gland) or total parathyroidectomy with autotransplant, plus transcervical thymectomy.",
+      "sourceBlockId": "b-men1-pth",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men1-death",
+      "front": "Commonest cause of death in MEN1?",
+      "back": "Malignant pancreatic and duodenal NETs (then thymic NETs).",
+      "sourceBlockId": "b-men1-pnet",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men1-gastrin",
+      "front": "What raises gastrin besides a gastrinoma?",
+      "back": "Hypercalcaemia, PPIs (and H2 blockers), atrophic gastritis, renal failure. Correct the calcium before testing.",
+      "sourceBlockId": "b-men1-gastrin-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men1-pit",
+      "front": "Commonest pituitary tumour in MEN1?",
+      "back": "Prolactinoma.",
+      "sourceBlockId": "b-men1-pit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men2a",
+      "front": "MEN2A: tumours and their frequency?",
+      "back": "MTC (nearly all), phaeochromocytoma (up to half), primary hyperparathyroidism (up to 20 to 30%, mainly codon 634).",
+      "sourceBlockId": "b-men2-ret",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men2b",
+      "front": "MEN2B: features that give it away?",
+      "back": "Mucosal neuromas of lips and tongue, marfanoid habitus, intestinal ganglioneuromatosis, early MTC, phaeo; no hyperparathyroidism. M918T.",
+      "sourceBlockId": "b-men2b",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men2-ata",
+      "front": "ATA 2015 thyroidectomy timing by RET codon?",
+      "back": "M918T: first year of life. C634 or A883F: at or before 5, by calcitonin. Others: when calcitonin rises.",
+      "sourceBlockId": "b-men2-ata",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men2-order",
+      "front": "First test before any MEN2 operation?",
+      "back": "Plasma or urine metanephrines; a phaeochromocytoma is removed first, after alpha-blockade.",
+      "sourceBlockId": "b-men2-order",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men2-mtc-germline",
+      "front": "Who needs a germline RET test?",
+      "back": "Every patient with medullary thyroid cancer, and relatives of a carrier.",
+      "sourceBlockId": "b-men2-everymtc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men4",
+      "front": "MEN4: gene and picture?",
+      "back": "CDKN1B (p27Kip1); MEN1-like hyperparathyroidism and pituitary tumours, later onset, MEN1 gene normal.",
+      "sourceBlockId": "b-men4",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-carney",
+      "front": "Carney complex: gene and endocrine lesion?",
+      "back": "PRKAR1A; primary pigmented nodular adrenocortical disease (Cushing), plus cardiac myxomas and spotty pigmentation.",
+      "sourceBlockId": "b-men-others",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-india-cascade",
+      "front": "Cheapest way to test a family for MEN?",
+      "back": "Find the mutation in the index patient, then test each relative only for that known mutation.",
+      "sourceBlockId": "b-men-india",
+      "kind": "manual"
+    }
+  ]
+}

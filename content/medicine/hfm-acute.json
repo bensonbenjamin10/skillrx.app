@@ -1,0 +1,2908 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hfm-acute",
+    "title": "Acute heart failure: profile, decongest, support and hand over",
+    "book": "harrisons-21e",
+    "chapter": 258,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Acute decompensated heart failure",
+      "ADHF",
+      "Acute pulmonary oedema",
+      "Warm and wet",
+      "Cold and wet",
+      "Diuretic resistance",
+      "Inotropes in heart failure",
+      "STRONG-HF",
+      "Cardiogenic shock management"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1940,
+      "to": 1953
+    },
+    "guidelines": [
+      "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
+      "2023 Focused Update of the 2021 ESC heart failure guidelines",
+      "2022 AHA/ACC/HFSA Guideline for the management of heart failure",
+      "STRONG-HF (Lancet 2022)",
+      "ICMR National Heart Failure Registry"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T21:00:00Z"
+  },
+  "warmup": [
+    "q-hfma-profile",
+    "q-hfma-urine-na"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hfma-profile",
+      "level": 1,
+      "text": "Profile the patient at the door",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hfma-intro",
+      "content": [
+        {
+          "text": "Acute heart failure is a "
+        },
+        {
+          "text": "new or rapidly worsening",
+          "bold": true
+        },
+        {
+          "text": " set of heart failure symptoms that brings a patient to hospital. Most admissions are a known chronic patient who has decompensated; fewer are a first presentation. ESC 2021 sorts them into four pictures: "
+        },
+        {
+          "text": "acute decompensated HF",
+          "bold": true
+        },
+        {
+          "text": " (the commonest, congestion building over days), "
+        },
+        {
+          "text": "acute pulmonary oedema",
+          "bold": true
+        },
+        {
+          "text": " (sudden, often with high blood pressure), "
+        },
+        {
+          "text": "isolated right ventricular failure",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "cardiogenic shock",
+          "bold": true
+        },
+        {
+          "text": ". How heart failure is diagnosed and typed by ejection fraction is in the chapter before this one; here the question is what to do next."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hfma-triggers",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-acs",
+          "text": [
+            {
+              "text": "Acute coronary syndrome",
+              "bold": true
+            },
+            {
+              "text": ": an ECG and troponin in every patient."
+            }
+          ]
+        },
+        {
+          "id": "i-htn",
+          "text": [
+            {
+              "text": "Hypertension",
+              "bold": true
+            },
+            {
+              "text": " surge, the usual driver of flash pulmonary oedema."
+            }
+          ]
+        },
+        {
+          "id": "i-arrhythmia",
+          "text": [
+            {
+              "text": "Arrhythmia",
+              "bold": true
+            },
+            {
+              "text": ", most often fast atrial fibrillation; also bradycardia and heart block."
+            }
+          ]
+        },
+        {
+          "id": "i-mech",
+          "text": [
+            {
+              "text": "Mechanical",
+              "bold": true
+            },
+            {
+              "text": " causes: acute mitral regurgitation, septal rupture, prosthetic valve failure, aortic dissection."
+            }
+          ]
+        },
+        {
+          "id": "i-pe",
+          "text": [
+            {
+              "text": "Pulmonary embolism",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-infection",
+          "text": [
+            {
+              "text": "Infection",
+              "bold": true
+            },
+            {
+              "text": ": pneumonia, sepsis, infective endocarditis."
+            }
+          ]
+        },
+        {
+          "id": "i-tamponade",
+          "text": [
+            {
+              "text": "Tamponade",
+              "bold": true
+            },
+            {
+              "text": ", which mimics right heart failure."
+            }
+          ]
+        },
+        {
+          "id": "i-other",
+          "text": [
+            {
+              "text": "Also common: missed tablets, a salt or fluid binge, NSAIDs, non-dihydropyridine calcium blockers, pioglitazone, anaemia, thyroid disease and alcohol."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-hfma-champit",
+      "mnemonic": "CHAMPIT",
+      "expansion": [
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "oronary syndrome, "
+        },
+        {
+          "text": "H",
+          "bold": true
+        },
+        {
+          "text": "ypertension emergency, "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "rrhythmia, "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "echanical cause, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "ulmonary embolism, "
+        },
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": "nfection, "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "amponade: the causes of acute heart failure that need their own treatment, found in the first hour."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfma-profiles-text",
+      "content": [
+        {
+          "text": "At the bedside, ask two questions. "
+        },
+        {
+          "text": "Is the patient wet?",
+          "bold": true
+        },
+        {
+          "text": " Congestion shows as a raised JVP, orthopnoea, crackles, oedema, ascites or a positive hepatojugular reflux. "
+        },
+        {
+          "text": "Is the patient cold?",
+          "bold": true
+        },
+        {
+          "text": " Low perfusion shows as cool, clammy peripheries, a narrow pulse pressure, drowsiness, a low urine output and a rising lactate. The answers give four profiles, and each profile has its own first treatment. Most patients are "
+        },
+        {
+          "text": "warm and wet",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hfma-profiles",
+      "caption": "The four haemodynamic profiles and the first move",
+      "rowHeaders": true,
+      "columns": [
+        "Profile",
+        "What you find",
+        "First move"
+      ],
+      "rows": [
+        {
+          "id": "r-warm-wet",
+          "cells": [
+            [
+              {
+                "text": "Warm and wet"
+              }
+            ],
+            [
+              {
+                "text": "Congested, peripheries warm, BP normal or high"
+              }
+            ],
+            [
+              {
+                "text": "IV loop diuretic; add an IV vasodilator if BP is high"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cold-wet",
+          "cells": [
+            [
+              {
+                "text": "Cold and wet"
+              }
+            ],
+            [
+              {
+                "text": "Congested and poorly perfused: cool limbs, low BP, oliguria, raised lactate"
+              }
+            ],
+            [
+              {
+                "text": "Find the cause; inotrope if hypoperfused, vasopressor if hypotension persists; diuretic once perfusion improves"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-warm-dry",
+          "cells": [
+            [
+              {
+                "text": "Warm and dry"
+              }
+            ],
+            [
+              {
+                "text": "Compensated: no congestion, perfused"
+              }
+            ],
+            [
+              {
+                "text": "Adjust oral therapy; no IV treatment needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cold-dry",
+          "cells": [
+            [
+              {
+                "text": "Cold and dry"
+              }
+            ],
+            [
+              {
+                "text": "Poorly perfused without congestion"
+              }
+            ],
+            [
+              {
+                "text": "Look for hypovolaemia (over-diuresis, vomiting); a cautious fluid challenge"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfma-profile-trap",
+      "title": "Where people go wrong: treating the BP, not the perfusion",
+      "content": [
+        {
+          "text": "A systolic BP of 95 mmHg in a warm, alert patient passing urine is not shock; give the diuretic. A BP of 105 mmHg in a confused patient with cold, mottled knees and a lactate of 4 mmol/L is "
+        },
+        {
+          "text": "cold and wet",
+          "bold": true
+        },
+        {
+          "text": ", even though the number looks safe. Perfusion is judged at the skin, the brain and the kidney, not on the monitor alone."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hfma-cold-pearl",
+      "content": [
+        {
+          "text": "Clear lungs do not mean a dry patient. In chronic heart failure the lymphatics adapt, so "
+        },
+        {
+          "text": "crackles are often absent",
+          "bold": true
+        },
+        {
+          "text": " even with high filling pressures. The JVP, orthopnoea and oedema are better guides to congestion; cool limbs and a narrow pulse pressure are the guides to perfusion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfma-first-hour",
+      "content": [
+        {
+          "text": "In the first hour: give "
+        },
+        {
+          "text": "oxygen only if SpO2 is below 90%",
+          "bold": true
+        },
+        {
+          "text": " (or PaO2 below 60 mmHg). For respiratory distress with pulmonary oedema, start "
+        },
+        {
+          "text": "non-invasive ventilation",
+          "bold": true
+        },
+        {
+          "text": " (CPAP or BiPAP) early: it cuts the work of breathing and lowers preload and afterload. Record an ECG, send troponin, a natriuretic peptide, electrolytes, creatinine, glucose and a blood count, and get an echocardiogram (urgently in shock or a suspected mechanical cause). Bedside lung ultrasound shows B-lines of interstitial oedema. "
+        },
+        {
+          "text": "Morphine is not given routinely",
+          "bold": true
+        },
+        {
+          "text": ": it causes nausea and respiratory depression and was linked to more ventilation and deaths in registries."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfma-q-profile",
+      "questionId": "q-hfma-profile"
+    },
+    {
+      "type": "question",
+      "id": "b-hfma-q-first-hour",
+      "questionId": "q-hfma-first-hour"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfma-decongest",
+      "level": 1,
+      "text": "Decongest: loop diuretics, natriuresis and vasodilators",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hfma-loop",
+      "content": [
+        {
+          "text": "Every wet patient gets an "
+        },
+        {
+          "text": "IV loop diuretic",
+          "bold": true
+        },
+        {
+          "text": ". Oral furosemide is poorly absorbed when the gut wall is oedematous, so go IV. For a patient new to diuretics, give "
+        },
+        {
+          "text": "furosemide 20 to 40 mg IV",
+          "bold": true
+        },
+        {
+          "text": " (or the equivalent bumetanide or torsemide). For a patient already on one, give "
+        },
+        {
+          "text": "1 to 2 times the daily oral dose",
+          "bold": true
+        },
+        {
+          "text": " as IV (ESC 2021); the DOSE trial used 2.5 times and found faster relief, with only a transient creatinine rise. Bolus twice a day and a continuous infusion worked equally well in DOSE."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfma-natriuresis",
+      "content": [
+        {
+          "text": "Do not wait a day to learn whether the dose worked. ESC 2021 checks the response early: a "
+        },
+        {
+          "text": "spot urine sodium at 2 hours of 50 to 70 mmol/L or more",
+          "bold": true
+        },
+        {
+          "text": ", or a "
+        },
+        {
+          "text": "urine output above 100 to 150 mL per hour",
+          "bold": true
+        },
+        {
+          "text": " over the first 6 hours, means an adequate response. If the response is poor, "
+        },
+        {
+          "text": "double the loop dose",
+          "bold": true
+        },
+        {
+          "text": ". If it is still poor, block the nephron at a second site: add "
+        },
+        {
+          "text": "acetazolamide",
+          "bold": true
+        },
+        {
+          "text": " (ADVOR, 500 mg IV daily, acts in the proximal tubule) or a "
+        },
+        {
+          "text": "thiazide",
+          "bold": true
+        },
+        {
+          "text": " such as metolazone or hydrochlorothiazide (CLOROTIC, acts in the distal tubule). Watch potassium, magnesium and sodium closely with a thiazide."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hfma-diuretic-algorithm",
+      "title": "Congested patient: escalating the diuretic",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "IV loop diuretic given (20 to 40 mg furosemide if naive; 1 to 2 times the oral dose if on one). Spot urine sodium at 2 hours: 50 to 70 mmol/L or more?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-six"
+            },
+            {
+              "label": "No",
+              "to": "n-double"
+            }
+          ]
+        },
+        {
+          "id": "n-six",
+          "text": "Urine output above 100 to 150 mL per hour over 6 hours?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Continue the dose twice daily; reassess urine sodium and output each day until euvolaemic."
+            },
+            {
+              "label": "No",
+              "to": "n-double"
+            }
+          ]
+        },
+        {
+          "id": "n-double",
+          "text": "Double the loop dose (ESC maximum about 400 to 600 mg furosemide a day). Response now adequate?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Continue; reassess daily."
+            },
+            {
+              "label": "No",
+              "to": "n-second"
+            }
+          ]
+        },
+        {
+          "id": "n-second",
+          "text": "Add a second-site diuretic: acetazolamide or a thiazide. Response now adequate?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Continue with close electrolyte checks; stop the add-on once euvolaemic."
+            },
+            {
+              "label": "No",
+              "outcome": "Refractory congestion: look for low output (cold profile), consider ultrafiltration or renal replacement, and involve an advanced HF team."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hfma-wrf-pearl",
+      "content": [
+        {
+          "text": "A creatinine that rises while the patient is "
+        },
+        {
+          "text": "losing fluid and getting better",
+          "bold": true
+        },
+        {
+          "text": " is not a reason to stop. This haemoconcentration or pseudo-worsening of renal function carries no bad prognosis. Stopping diuretics early and "
+        },
+        {
+          "text": "sending the patient home still congested",
+          "bold": true
+        },
+        {
+          "text": " is what predicts readmission and death."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfma-wrf-trap",
+      "title": "Where people go wrong: the creatinine bump",
+      "content": [
+        {
+          "text": "On day 3 the creatinine goes from 1.2 to 1.5 mg/dL, and the team halves the furosemide and stops the ACE inhibitor. But the patient is still oedematous, the JVP is still up and the weight is falling well. That rise reflects decongestion, not kidney injury. Keep decongesting to euvolaemia. Worry instead if the creatinine climbs while the patient stays congested or turns cold."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfma-q-urine-na",
+      "questionId": "q-hfma-urine-na"
+    },
+    {
+      "type": "text",
+      "id": "b-hfma-vasodilators",
+      "content": [
+        {
+          "text": "IV vasodilators",
+          "bold": true
+        },
+        {
+          "text": " suit the hypertensive patient with pulmonary oedema. "
+        },
+        {
+          "text": "Glyceryl trinitrate (nitroglycerin)",
+          "bold": true
+        },
+        {
+          "text": " infusion dilates veins at low doses and arteries at higher ones: it lowers preload and afterload and clears the lungs quickly. ESC 2021 considers it when the "
+        },
+        {
+          "text": "systolic BP is above 110 mmHg",
+          "bold": true
+        },
+        {
+          "text": "; avoid it when the systolic BP is below 90 mmHg, and use it carefully in severe aortic stenosis. Tolerance develops within a day. "
+        },
+        {
+          "text": "Nitroprusside",
+          "bold": true
+        },
+        {
+          "text": " is a stronger arterial dilator for severe hypertension or acute mitral regurgitation, given with arterial line monitoring; thiocyanate builds up in renal failure. Neither drug has been shown to lower mortality."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfma-other-decongest",
+      "content": [
+        {
+          "text": "Two more tools. "
+        },
+        {
+          "text": "Tolvaptan",
+          "bold": true
+        },
+        {
+          "text": ", a vasopressin V2 blocker, raises serum sodium in hyponatraemic congestion but does not change outcomes; correct slowly. "
+        },
+        {
+          "text": "Ultrafiltration",
+          "bold": true
+        },
+        {
+          "text": " removes fluid when diuretics fail but has not beaten a well-run diuretic protocol in trials, so it is kept for refractory cases. Restrict fluids only in hyponatraemia or refractory congestion; strict salt and fluid restriction did not help in trials such as SODIUM-HF."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfma-q-wrf",
+      "questionId": "q-hfma-wrf"
+    },
+    {
+      "type": "question",
+      "id": "b-hfma-q-vasodilator",
+      "questionId": "q-hfma-vasodilator"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfma-cold",
+      "level": 1,
+      "text": "When the patient is cold: inotropes, vasopressors and shock",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hfma-cold-approach",
+      "content": [
+        {
+          "text": "A cold patient has low cardiac output. First, rule out the cold and dry patient who is simply "
+        },
+        {
+          "text": "hypovolaemic",
+          "bold": true
+        },
+        {
+          "text": " after too much diuretic. Next, treat a reversible cause at once: reperfuse an acute coronary syndrome, cardiovert a fast arrhythmia, drain tamponade, operate on a mechanical lesion. "
+        },
+        {
+          "text": "Inotropes",
+          "bold": true
+        },
+        {
+          "text": " are for hypoperfusion, not for congestion: ESC 2021 gives them only when the systolic BP is low and organs are underperfused. In a patient with normal perfusion they add arrhythmias and deaths. If hypotension persists despite an inotrope, add a vasopressor, preferably "
+        },
+        {
+          "text": "noradrenaline (norepinephrine)",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hfma-inotropes",
+      "caption": "Drugs for the cold patient",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "How it acts",
+        "Usual dose range",
+        "Points to know"
+      ],
+      "rows": [
+        {
+          "id": "r-dobutamine",
+          "cells": [
+            [
+              {
+                "text": "Dobutamine"
+              }
+            ],
+            [
+              {
+                "text": "Beta-1 agonist: more contractility and heart rate"
+              }
+            ],
+            [
+              {
+                "text": "2 to 20 mcg/kg/min"
+              }
+            ],
+            [
+              {
+                "text": "First choice for many. Tachycardia and arrhythmias; effect blunted in a patient on a beta-blocker."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-milrinone",
+          "cells": [
+            [
+              {
+                "text": "Milrinone"
+              }
+            ],
+            [
+              {
+                "text": "Phosphodiesterase-3 inhibitor: more cAMP, so inotropy and vasodilation (an inodilator)"
+              }
+            ],
+            [
+              {
+                "text": "0.375 to 0.75 mcg/kg/min"
+              }
+            ],
+            [
+              {
+                "text": "Works despite a beta-blocker. Lowers BP; renally cleared, so cut the dose in kidney failure."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-levosimendan",
+          "cells": [
+            [
+              {
+                "text": "Levosimendan"
+              }
+            ],
+            [
+              {
+                "text": "Calcium sensitiser and K-ATP opener: inotropy with vasodilation"
+              }
+            ],
+            [
+              {
+                "text": "0.05 to 0.2 mcg/kg/min, usually 24 hours"
+              }
+            ],
+            [
+              {
+                "text": "Works despite a beta-blocker. An active metabolite lasts about a week. Avoid if the BP is already low."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-noradrenaline",
+          "cells": [
+            [
+              {
+                "text": "Noradrenaline"
+              }
+            ],
+            [
+              {
+                "text": "Alpha-1 agonist with some beta-1: raises vascular tone"
+              }
+            ],
+            [
+              {
+                "text": "Titrated to blood pressure and perfusion"
+              }
+            ],
+            [
+              {
+                "text": "The preferred vasopressor in cardiogenic shock; fewer arrhythmias than dopamine in SOAP II."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dopamine",
+          "cells": [
+            [
+              {
+                "text": "Dopamine"
+              }
+            ],
+            [
+              {
+                "text": "Dose-dependent dopaminergic, beta and alpha effects"
+              }
+            ],
+            [
+              {
+                "text": "Not first choice"
+              }
+            ],
+            [
+              {
+                "text": "More arrhythmias and, in cardiogenic shock, more deaths than noradrenaline; no proven renal benefit at low dose."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfma-inotrope-trap",
+      "title": "Where people go wrong: the inotrope for a wet patient",
+      "content": [
+        {
+          "text": "A breathless, congested patient with a BP of 130/80 mmHg and warm hands does not need dobutamine because the EF is 20%. The EF is not the indication; "
+        },
+        {
+          "text": "hypoperfusion",
+          "bold": true
+        },
+        {
+          "text": " is. An inotrope in a warm patient adds oxygen demand and ventricular arrhythmias with no survival gain. Give the diuretic and a vasodilator."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfma-q-inotrope",
+      "questionId": "q-hfma-inotrope"
+    },
+    {
+      "type": "text",
+      "id": "b-hfma-shock",
+      "content": [
+        {
+          "text": "Cardiogenic shock",
+          "bold": true
+        },
+        {
+          "text": " is hypotension (systolic below 90 mmHg, or vasopressors needed) with signs of hypoperfusion despite adequate filling. The SCAI stages (A at risk, B beginning, C classic, D deteriorating, E extremis) describe how sick the patient is. When an acute MI causes shock, "
+        },
+        {
+          "text": "open the culprit artery at once",
+          "bold": true
+        },
+        {
+          "text": "; the STEMI chapter covers this. Mechanical support is chosen by a shock team: routine "
+        },
+        {
+          "text": "intra-aortic balloon pumping",
+          "bold": true
+        },
+        {
+          "text": " did not lower mortality (IABP-SHOCK II), and "
+        },
+        {
+          "text": "VA-ECMO",
+          "bold": true
+        },
+        {
+          "text": " did not lower it in infarct-related shock either (ECLS-SHOCK). A microaxial flow pump lowered 180-day mortality in selected STEMI shock (DanGer Shock), at the price of more bleeding, limb ischaemia and kidney injury."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hfma-india",
+      "content": [
+        {
+          "text": "Indian patients with acute heart failure are "
+        },
+        {
+          "text": "about a decade younger",
+          "bold": true
+        },
+        {
+          "text": " than those in Western registries, and "
+        },
+        {
+          "text": "rheumatic heart disease",
+          "bold": true
+        },
+        {
+          "text": " remains a common cause next to ischaemic heart disease. The Trivandrum Heart Failure Registry and the ICMR National Heart Failure Registry found high death rates in the months after discharge, and "
+        },
+        {
+          "text": "low use of guideline-directed drugs",
+          "bold": true
+        },
+        {
+          "text": ", which was linked to worse survival. Furosemide, glyceryl trinitrate, dobutamine and noradrenaline are cheap and on the National List of Essential Medicines; levosimendan and mechanical support are costly and found mainly in tertiary centres. For a small hospital, getting the diuretic, NIV and the referral right matters more than the expensive drug."
+        }
+      ],
+      "sources": [
+        "Harikrishnan S et al. Trivandrum Heart Failure Registry",
+        "ICMR National Heart Failure Registry (Harikrishnan S et al.)",
+        "National List of Essential Medicines 2022 (India)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfma-q-shock",
+      "questionId": "q-hfma-shock"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfma-discharge",
+      "level": 1,
+      "text": "Before discharge: start the drugs, titrate fast, follow up early",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hfma-continue",
+      "content": [
+        {
+          "text": "Admission is the moment to build the long-term regimen, not to pause it. "
+        },
+        {
+          "text": "Continue the beta-blocker",
+          "bold": true
+        },
+        {
+          "text": " through a decompensation unless the patient is in shock or severely hypoperfused; stopping it was linked to more deaths. Hold or reduce an ACE inhibitor, ARNI or MRA only for hypotension, hyperkalaemia or a real kidney injury. Once the patient is stable, "
+        },
+        {
+          "text": "start the missing drugs before discharge",
+          "bold": true
+        },
+        {
+          "text": ": an SGLT2 inhibitor can be started in hospital (EMPULSE, SOLOIST-WHF), and sacubitril/valsartan can be started after stabilisation (PIONEER-HF)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfma-strong",
+      "content": [
+        {
+          "text": "The weeks after discharge are the "
+        },
+        {
+          "text": "vulnerable phase",
+          "bold": true
+        },
+        {
+          "text": ": readmission and death peak in the first 30 to 90 days. "
+        },
+        {
+          "text": "STRONG-HF",
+          "bold": true
+        },
+        {
+          "text": " (2022) randomised patients admitted with acute heart failure who were not on full doses. The high-intensity arm started the drugs before discharge and pushed "
+        },
+        {
+          "text": "beta-blocker, ACE inhibitor or ARB or ARNI, and MRA to full doses within 2 weeks",
+          "bold": true
+        },
+        {
+          "text": ", with visits at 1, 2, 3 and 6 weeks that checked symptoms, congestion, BP, heart rate, potassium, creatinine and NT-proBNP. Death or heart failure readmission at 180 days fell from "
+        },
+        {
+          "text": "23.3% to 15.2%",
+          "bold": true
+        },
+        {
+          "text": ", and the trial stopped early. The "
+        },
+        {
+          "text": "2023 ESC focused update",
+          "bold": true
+        },
+        {
+          "text": " made this intensive strategy a "
+        },
+        {
+          "text": "class I",
+          "bold": true
+        },
+        {
+          "text": " recommendation."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hfma-checklist",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-euvolaemic",
+          "text": [
+            {
+              "text": "Euvolaemic",
+              "bold": true
+            },
+            {
+              "text": ": no oedema, JVP normal, a dry weight recorded."
+            }
+          ]
+        },
+        {
+          "id": "i-oral",
+          "text": [
+            {
+              "text": "On an "
+            },
+            {
+              "text": "oral diuretic",
+              "bold": true
+            },
+            {
+              "text": " dose that held the weight steady for 24 to 48 hours."
+            }
+          ]
+        },
+        {
+          "id": "i-gdmt",
+          "text": [
+            {
+              "text": "Disease-modifying drugs started",
+              "bold": true
+            },
+            {
+              "text": ", with a written plan for the next dose step."
+            }
+          ]
+        },
+        {
+          "id": "i-visit",
+          "text": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "first visit within 1 to 2 weeks",
+              "bold": true
+            },
+            {
+              "text": ", with potassium and creatinine."
+            }
+          ]
+        },
+        {
+          "id": "i-teach",
+          "text": [
+            {
+              "text": "Taught to "
+            },
+            {
+              "text": "weigh daily",
+              "bold": true
+            },
+            {
+              "text": " and to call or raise the diuretic if weight rises by 2 kg in 3 days; salt kept moderate; NSAIDs avoided."
+            }
+          ]
+        },
+        {
+          "id": "i-precipitant",
+          "text": [
+            {
+              "text": "The "
+            },
+            {
+              "text": "precipitant treated",
+              "bold": true
+            },
+            {
+              "text": " and a vaccination and rehabilitation plan made."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hfma-vulnerable-pearl",
+      "content": [
+        {
+          "text": "The highest risk comes "
+        },
+        {
+          "text": "after",
+          "bold": true
+        },
+        {
+          "text": " the patient leaves. A discharge with residual congestion, no disease-modifying drugs and no visit for a month is how a readmission is built. STRONG-HF's message: "
+        },
+        {
+          "text": "start before discharge, reach full doses in weeks, see the patient often",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-hfma-lesson",
+      "title": "Acute heart failure from the emergency room to discharge",
+      "minutes": 6,
+      "reason": "Acute heart failure care is a chain of bedside calls: profile, dose, check the response, escalate, then plan discharge. Making each call in order teaches it better than reading the thresholds.",
+      "intro": "Walk one patient from the emergency room to the first clinic visit, making each call.",
+      "case": [
+        {
+          "text": "A 64-year-old man with ischaemic cardiomyopathy (EF 25%) comes in with "
+        },
+        {
+          "text": "5 days of worsening breathlessness",
+          "bold": true
+        },
+        {
+          "text": " and swollen legs. He takes furosemide "
+        },
+        {
+          "text": "40 mg",
+          "bold": true
+        },
+        {
+          "text": " twice a day, ramipril and bisoprolol."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-findings",
+          "prompt": "Sort his findings: do they tell you he is wet, or tell you about perfusion?",
+          "hint": "Congestion is about filling pressure; perfusion is about output reaching the organs.",
+          "why": [
+            {
+              "text": "JVP, orthopnoea and oedema point to congestion. Warm hands, normal mentation and a lactate of 1.4 mmol/L say perfusion is adequate. He is "
+            },
+            {
+              "text": "warm and wet",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-wet",
+              "label": "Congestion"
+            },
+            {
+              "id": "bin-perf",
+              "label": "Perfusion"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-jvp",
+              "text": "JVP 8 cm above the sternal angle",
+              "bin": "bin-wet",
+              "why": "A raised JVP reflects high right-sided filling pressure: congestion."
+            },
+            {
+              "id": "it-orthopnoea",
+              "text": "Sleeps on three pillows",
+              "bin": "bin-wet",
+              "why": "Orthopnoea is a symptom of raised left-sided filling pressure."
+            },
+            {
+              "id": "it-oedema",
+              "text": "Pitting oedema to the knees",
+              "bin": "bin-wet",
+              "why": "Peripheral oedema is salt and water retention: congestion."
+            },
+            {
+              "id": "it-hands",
+              "text": "Warm hands, capillary refill 2 seconds",
+              "bin": "bin-perf",
+              "why": "Warm, quickly refilling peripheries mean the output is reaching the skin."
+            },
+            {
+              "id": "it-lactate",
+              "text": "Alert, lactate 1.4 mmol/L, BP 124/78 mmHg",
+              "bin": "bin-perf",
+              "why": "Normal mentation, lactate and BP say organs are perfused."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-dose",
+          "prompt": "What first dose of IV furosemide?",
+          "hint": "He already takes 80 mg a day by mouth.",
+          "why": [
+            {
+              "text": "For a patient already on a loop diuretic, give "
+            },
+            {
+              "text": "1 to 2 times the daily oral dose",
+              "bold": true
+            },
+            {
+              "text": " IV: here 80 to 160 mg a day, split twice daily or as a bolus now."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-20",
+              "text": "20 mg IV once",
+              "why": "20 to 40 mg is the dose for a patient new to diuretics; he will not respond to less than his oral dose."
+            },
+            {
+              "id": "op-80",
+              "text": "80 mg IV now, repeated in 12 hours",
+              "right": true
+            },
+            {
+              "id": "op-oral",
+              "text": "Increase oral furosemide to 80 mg twice daily",
+              "why": "Gut oedema blunts absorption; acute congestion needs the IV route."
+            },
+            {
+              "id": "op-dobutamine",
+              "text": "Start dobutamine to improve renal perfusion",
+              "why": "He is warm with a normal lactate; an inotrope adds risk without benefit."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-response",
+          "prompt": "At 2 hours his spot urine sodium is 38 mmol/L and he has passed 150 mL. What now?",
+          "adds": [
+            {
+              "text": "2 hours: urine sodium "
+            },
+            {
+              "text": "38 mmol/L",
+              "bold": true
+            },
+            {
+              "text": ", urine output "
+            },
+            {
+              "text": "150 mL",
+              "bold": true
+            },
+            {
+              "text": " in total."
+            }
+          ],
+          "hint": "Compare with the ESC threshold of 50 to 70 mmol/L.",
+          "why": [
+            {
+              "text": "A urine sodium below 50 to 70 mmol/L at 2 hours is an inadequate natriuretic response. "
+            },
+            {
+              "text": "Double the loop dose",
+              "bold": true
+            },
+            {
+              "text": " now, rather than waiting until tomorrow."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-double",
+              "text": "Double the IV furosemide to 160 mg",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "Keep the same dose and reassess tomorrow",
+              "why": "Waiting a day with an inadequate response only prolongs congestion and the stay."
+            },
+            {
+              "id": "op-fluid",
+              "text": "Give a fluid bolus to improve kidney perfusion",
+              "why": "He is congested and perfused; fluid will worsen the oedema."
+            },
+            {
+              "id": "op-stop-acei",
+              "text": "Stop ramipril and bisoprolol",
+              "why": "Neither stops the diuretic working; stopping the beta-blocker is linked to more deaths."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-day3",
+          "prompt": "Day 3: weight down 4 kg, still oedematous, creatinine 1.2 to 1.5 mg/dL. Stop the diuretic?",
+          "adds": [
+            {
+              "text": "Day 3: "
+            },
+            {
+              "text": "4 kg lost",
+              "bold": true
+            },
+            {
+              "text": ", oedema to mid-shin, creatinine "
+            },
+            {
+              "text": "1.5 mg/dL",
+              "bold": true
+            },
+            {
+              "text": " (from 1.2)."
+            }
+          ],
+          "why": [
+            {
+              "text": "A modest creatinine rise during effective decongestion is not kidney injury."
+            }
+          ],
+          "answer": [
+            {
+              "text": "No. Keep decongesting to euvolaemia.",
+              "bold": true
+            },
+            {
+              "text": " The rise reflects decongestion, not damage; residual congestion is what predicts readmission. Recheck electrolytes daily."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-discharge",
+          "prompt": "He is euvolaemic on day 6. Put the discharge plan in order.",
+          "hint": "Stable first, then drugs, then the visit that titrates them.",
+          "why": [
+            {
+              "text": "Confirm a stable oral diuretic dose, add the missing drugs before he leaves, then see him within 1 to 2 weeks and titrate to full doses within weeks, as STRONG-HF did."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-oral",
+              "text": "Oral diuretic dose holds the weight steady for 24 to 48 hours"
+            },
+            {
+              "id": "o-add",
+              "text": "Add an SGLT2 inhibitor and an MRA; plan the ramipril to ARNI switch"
+            },
+            {
+              "id": "o-visit",
+              "text": "Clinic visit at 1 to 2 weeks with potassium and creatinine"
+            },
+            {
+              "id": "o-titrate",
+              "text": "Step up doses at each visit to reach full doses within weeks"
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Profile first: a raised JVP, orthopnoea and oedema mean congestion; warm hands, normal mentation and a normal lactate mean adequate perfusion. A warm and wet patient on oral furosemide 80 mg a day gets 1 to 2 times that dose IV. Check the spot urine sodium at 2 hours: below 50 to 70 mmol/L means double the dose, and if still poor, add acetazolamide or a thiazide. A small creatinine rise while decongesting is not a reason to stop; go on to euvolaemia. Before discharge, confirm a stable oral diuretic dose, add the missing disease-modifying drugs, and see the patient within 1 to 2 weeks to reach full doses within weeks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfma-q-strong",
+      "questionId": "q-hfma-strong"
+    },
+    {
+      "type": "question",
+      "id": "b-hfma-q-beta",
+      "questionId": "q-hfma-beta"
+    },
+    {
+      "type": "summary",
+      "id": "b-hfma-summary",
+      "points": [
+        {
+          "id": "p-types",
+          "text": [
+            {
+              "text": "Acute HF: decompensated chronic HF (commonest), pulmonary oedema, isolated RV failure, cardiogenic shock."
+            }
+          ]
+        },
+        {
+          "id": "p-champit",
+          "text": [
+            {
+              "text": "Find the cause in the first hour: CHAMPIT (coronary syndrome, hypertension, arrhythmia, mechanical, PE, infection, tamponade)."
+            }
+          ]
+        },
+        {
+          "id": "p-profiles",
+          "text": [
+            {
+              "text": "Wet or dry (JVP, orthopnoea, oedema), warm or cold (skin, pulse pressure, mentation, urine, lactate). Most are warm and wet."
+            }
+          ]
+        },
+        {
+          "id": "p-first-hour",
+          "text": [
+            {
+              "text": "Oxygen only below SpO2 90%; early CPAP or BiPAP for pulmonary oedema; no routine morphine."
+            }
+          ]
+        },
+        {
+          "id": "p-loop",
+          "text": [
+            {
+              "text": "IV furosemide 20 to 40 mg if naive, 1 to 2 times the oral dose if not; bolus and infusion are equal."
+            }
+          ]
+        },
+        {
+          "id": "p-natriuresis",
+          "text": [
+            {
+              "text": "Urine sodium at 2 hours under 50 to 70 mmol/L, or output under 100 to 150 mL/h: double the dose, then add acetazolamide or a thiazide."
+            }
+          ]
+        },
+        {
+          "id": "p-wrf",
+          "text": [
+            {
+              "text": "A creatinine rise during good decongestion is benign; residual congestion is not."
+            }
+          ]
+        },
+        {
+          "id": "p-nitrate",
+          "text": [
+            {
+              "text": "IV nitrate for systolic BP above 110 mmHg; avoid below 90; no mortality benefit."
+            }
+          ]
+        },
+        {
+          "id": "p-inotrope",
+          "text": [
+            {
+              "text": "Inotropes only for hypoperfusion; milrinone or levosimendan work despite a beta-blocker; noradrenaline is the vasopressor."
+            }
+          ]
+        },
+        {
+          "id": "p-strong",
+          "text": [
+            {
+              "text": "Continue the beta-blocker; start missing drugs before discharge; STRONG-HF: full doses within 2 weeks with close visits (ESC 2023 class I)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hfma-profile",
+      "stem": [
+        {
+          "text": "A 70-year-old woman with dilated cardiomyopathy is drowsy, with cold, mottled knees, a JVP to the angle of the jaw and bibasal crackles. BP 98/70 mmHg, urine output 15 mL/h, lactate 4.2 mmol/L. Which profile is she?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Warm and wet"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cold and wet"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Cold and dry"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Warm and dry"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "She is clearly wet and her systolic BP is near 100 mmHg, which can look acceptable. But perfusion is judged at the skin, brain and kidney: mottling, drowsiness, oliguria and lactate mean she is cold."
+            }
+          ],
+          "C": [
+            {
+              "text": "Cold is right, but a JVP to the jaw and crackles mean she is congested, not dry. Cold and dry is the hypovolaemic patient."
+            }
+          ],
+          "D": [
+            {
+              "text": "Neither half fits: she is congested and hypoperfused."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Raised JVP and crackles make her "
+          },
+          {
+            "text": "wet",
+            "bold": true
+          },
+          {
+            "text": "; mottled skin, drowsiness, oliguria, a narrow pulse pressure and a high lactate make her "
+          },
+          {
+            "text": "cold",
+            "bold": true
+          },
+          {
+            "text": ". Cold and wet is low output with congestion: look for the cause and support perfusion with an inotrope before pushing diuretics."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Wet is about pressure; cold is about flow."
+            }
+          ],
+          [
+            {
+              "text": "Judge cold at the skin, the brain and the kidney, not on the monitor."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Congested but perfused: diuretic and vasodilator."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: congested and hypoperfused."
+            }
+          ],
+          "C": [
+            {
+              "text": "Hypoperfused without congestion: often hypovolaemia."
+            }
+          ],
+          "D": [
+            {
+              "text": "Compensated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "acute-hf",
+        "profiles"
+      ],
+      "teaches": [
+        "b-hfma-profiles-text",
+        "b-hfma-profiles",
+        "b-hfma-profile-trap"
+      ]
+    },
+    {
+      "id": "q-hfma-first-hour",
+      "stem": [
+        {
+          "text": "A 66-year-old man arrives with acute pulmonary oedema: RR 32/min, SpO2 86% on air, BP 188/104 mmHg, warm peripheries. Which first step is NOT recommended routinely?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "CPAP or BiPAP"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "IV morphine for breathlessness"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "IV glyceryl trinitrate infusion"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "IV furosemide"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A mask on a panicking patient can feel like the wrong move, but early non-invasive ventilation is recommended for distress with hypoxaemia; it also lowers preload."
+            }
+          ],
+          "C": [
+            {
+              "text": "His systolic BP is well above 110 mmHg, the setting where an IV nitrate is considered to unload the ventricle."
+            }
+          ],
+          "D": [
+            {
+              "text": "He is wet; an IV loop diuretic is given to every congested patient."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Morphine was once standard for pulmonary oedema, but it depresses breathing, causes vomiting and was linked to more ventilation and deaths in registries. ESC 2021 does "
+          },
+          {
+            "text": "not recommend it routinely",
+            "bold": true
+          },
+          {
+            "text": ". He needs NIV, a nitrate for the high BP, and IV furosemide."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Pulmonary oedema with high BP: NIV, nitrate, furosemide. Leave the morphine."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Recommended early for distress and hypoxaemia."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: not routine."
+            }
+          ],
+          "C": [
+            {
+              "text": "Suits systolic BP above 110 mmHg."
+            }
+          ],
+          "D": [
+            {
+              "text": "For every congested patient."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute-hf",
+        "first-hour"
+      ],
+      "teaches": [
+        "b-hfma-first-hour"
+      ]
+    },
+    {
+      "id": "q-hfma-urine-na",
+      "stem": [
+        {
+          "text": "A congested patient on furosemide 40 mg twice daily at home received 80 mg IV. At 2 hours, spot urine sodium is 32 mmol/L. What is the next step per ESC 2021?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Repeat the same dose in 12 hours and review tomorrow"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Double the IV loop diuretic dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Start ultrafiltration"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Give 500 mL of saline to improve renal perfusion"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Giving the dose time to work sounds patient, but a 2-hour urine sodium below 50 to 70 mmol/L already says the response is inadequate. Waiting wastes a day."
+            }
+          ],
+          "C": [
+            {
+              "text": "Ultrafiltration is for congestion that resists an escalated diuretic plan, and it has not beaten a good diuretic protocol in trials."
+            }
+          ],
+          "D": [
+            {
+              "text": "A low urine sodium can look like a dry kidney, but this patient is congested; fluid makes it worse."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ESC 2021 judges the loop diuretic early: a spot urine sodium of 50 to 70 mmol/L or more at 2 hours, or 100 to 150 mL/h of urine over 6 hours, is adequate. Below that, "
+          },
+          {
+            "text": "double the dose",
+            "bold": true
+          },
+          {
+            "text": "; if still poor, add acetazolamide or a thiazide."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Two hours, fifty to seventy: below it, double it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wastes a day of decongestion."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: double the loop dose."
+            }
+          ],
+          "C": [
+            {
+              "text": "Refractory congestion only."
+            }
+          ],
+          "D": [
+            {
+              "text": "Harmful in a congested patient."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "Mullens W et al. ADVOR. N Engl J Med 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute-hf",
+        "diuretics"
+      ],
+      "teaches": [
+        "b-hfma-natriuresis",
+        "b-hfma-diuretic-algorithm"
+      ]
+    },
+    {
+      "id": "q-hfma-wrf",
+      "stem": [
+        {
+          "text": "On day 3 of IV diuretics, a patient has lost 3.5 kg and breathes better but still has oedema to the knees and a raised JVP. Creatinine has risen from 1.1 to 1.4 mg/dL; potassium is 4.3 mmol/L. What should you do?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stop the diuretic until the creatinine falls"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue decongestion to euvolaemia and monitor"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stop the ACE inhibitor and give IV fluids"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Switch to oral furosemide and discharge today"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A rising creatinine is reflexively read as kidney injury. Here it comes with good decongestion and clinical improvement, which carries no bad prognosis."
+            }
+          ],
+          "C": [
+            {
+              "text": "Fluids reverse the treatment in a still-congested patient, and a small creatinine rise is no reason to stop the ACE inhibitor."
+            }
+          ],
+          "D": [
+            {
+              "text": "He is better, so discharge is tempting, but residual congestion at discharge is the strongest predictor of readmission."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A modest creatinine rise while the patient decongests and improves is "
+          },
+          {
+            "text": "haemoconcentration",
+            "bold": true
+          },
+          {
+            "text": ", not kidney damage. Continue to euvolaemia. Stop and rethink only if the creatinine rises with persisting congestion or signs of low output."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Creatinine up, weight down, patient better: keep going."
+            }
+          ],
+          [
+            {
+              "text": "Send them home dry, not damp."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Leaves him congested."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Reverses decongestion."
+            }
+          ],
+          "D": [
+            {
+              "text": "Residual congestion predicts readmission."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute-hf",
+        "renal"
+      ],
+      "teaches": [
+        "b-hfma-wrf-pearl",
+        "b-hfma-wrf-trap"
+      ]
+    },
+    {
+      "id": "q-hfma-vasodilator",
+      "stem": [
+        {
+          "text": "Which patient with acute heart failure is the best candidate for an IV glyceryl trinitrate infusion?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "BP 84/60 mmHg, cold peripheries, lactate 3.5 mmol/L"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "BP 176/98 mmHg, pulmonary oedema, warm peripheries"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "BP 118/70 mmHg with severe aortic stenosis and syncope"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "BP 132/80 mmHg, took sildenafil 6 hours ago"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Nitrates ease congestion, but this patient is hypotensive and hypoperfused; a vasodilator would drop the pressure further."
+            }
+          ],
+          "C": [
+            {
+              "text": "Her BP may look adequate, but a fixed outflow obstruction makes her preload-dependent; a nitrate can cause sudden hypotension."
+            }
+          ],
+          "D": [
+            {
+              "text": "The BP is fine, but a recent phosphodiesterase-5 inhibitor with a nitrate can cause profound hypotension."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "IV nitrate lowers preload and afterload and suits "
+          },
+          {
+            "text": "hypertensive pulmonary oedema",
+            "bold": true
+          },
+          {
+            "text": "; ESC 2021 considers it when systolic BP is above 110 mmHg. It is avoided below 90 mmHg, used with care in severe aortic stenosis, and not combined with a PDE5 inhibitor."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Nitrate for the high-pressure, wet lung; never for the cold, low-pressure patient."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Cold and hypotensive: no vasodilator."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Fixed obstruction: hypotension risk."
+            }
+          ],
+          "D": [
+            {
+              "text": "PDE5 inhibitor plus nitrate: hypotension."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "acute-hf",
+        "vasodilators"
+      ],
+      "teaches": [
+        "b-hfma-vasodilators"
+      ]
+    },
+    {
+      "id": "q-hfma-inotrope",
+      "stem": [
+        {
+          "text": "A man on carvedilol 25 mg twice daily is cold and wet with BP 88/62 mmHg and rising lactate. He needs inotropic support. Which agent's effect is least blunted by his beta-blocker?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Dobutamine"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Milrinone"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Low-dose dopamine"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Digoxin IV"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Dobutamine is the most familiar inotrope, but it works through beta-1 receptors, which carvedilol is occupying."
+            }
+          ],
+          "C": [
+            {
+              "text": "Dopamine also acts through adrenergic receptors, causes more arrhythmias, and low-dose 'renal' dopamine has no proven benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "Digoxin is a weak inotrope used for rate control and symptoms in chronic HF; it does not rescue shock."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Milrinone inhibits phosphodiesterase-3, raising cAMP "
+          },
+          {
+            "text": "beyond the beta-receptor",
+            "bold": true
+          },
+          {
+            "text": ", so a beta-blocker does not blunt it. Levosimendan is the other option. Both vasodilate, so watch the BP; add noradrenaline if hypotension persists."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "On a beta-blocker? Go past the receptor: milrinone or levosimendan."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Beta-1 agonist: blunted."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: PDE3 inhibitor."
+            }
+          ],
+          "C": [
+            {
+              "text": "Adrenergic; more arrhythmias."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a shock drug."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute-hf",
+        "inotropes"
+      ],
+      "teaches": [
+        "b-hfma-inotropes"
+      ]
+    },
+    {
+      "id": "q-hfma-shock",
+      "stem": [
+        {
+          "text": "In cardiogenic shock from an acute anterior STEMI, which statement is supported by trial evidence?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Routine intra-aortic balloon pump lowers 30-day mortality"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Routine VA-ECMO lowers 30-day mortality"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A microaxial flow pump lowered 180-day mortality in selected patients, with more complications"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Dopamine is the preferred vasopressor"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The balloon pump was standard for decades, but IABP-SHOCK II found no mortality benefit."
+            }
+          ],
+          "B": [
+            {
+              "text": "ECMO gives full support and seems logical, but ECLS-SHOCK found no fall in 30-day mortality and more bleeding."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dopamine was traditional, but SOAP II found more arrhythmias and more deaths in cardiogenic shock than with noradrenaline."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "DanGer Shock (2024) showed a "
+          },
+          {
+            "text": "microaxial flow pump",
+            "bold": true
+          },
+          {
+            "text": " lowered 180-day death in selected STEMI shock, with more bleeding, limb ischaemia and kidney injury. Routine IABP and routine VA-ECMO did not lower mortality. The first step is still to open the culprit artery."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Balloon: no. ECMO routinely: no. Microaxial pump in selected STEMI shock: yes, at a cost."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "IABP-SHOCK II: no benefit."
+            }
+          ],
+          "B": [
+            {
+              "text": "ECLS-SHOCK: no benefit."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct: DanGer Shock."
+            }
+          ],
+          "D": [
+            {
+              "text": "Noradrenaline is preferred."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "Thiele H et al. ECLS-SHOCK. N Engl J Med 2023"
+          },
+          {
+            "source": "Moller JE et al. DanGer Shock. N Engl J Med 2024"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "acute-hf",
+        "shock"
+      ],
+      "teaches": [
+        "b-hfma-shock"
+      ]
+    },
+    {
+      "id": "q-hfma-strong",
+      "stem": [
+        {
+          "text": "What did the STRONG-HF trial test after admission for acute heart failure?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Continuous infusion versus bolus furosemide"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Rapid up-titration of disease-modifying drugs to full doses within 2 weeks with close follow-up"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Ultrafiltration versus diuretics"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Routine levosimendan before discharge"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Bolus versus infusion is the DOSE trial, which found them equal."
+            }
+          ],
+          "C": [
+            {
+              "text": "Ultrafiltration was tested in trials such as CARRESS-HF, not STRONG-HF."
+            }
+          ],
+          "D": [
+            {
+              "text": "Inotropes are not part of the discharge plan; STRONG-HF was about oral disease-modifying drugs."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "STRONG-HF pushed beta-blocker, RAS inhibitor and MRA to "
+          },
+          {
+            "text": "full doses within 2 weeks",
+            "bold": true
+          },
+          {
+            "text": " of discharge, with visits at 1, 2, 3 and 6 weeks. Death or HF readmission at 180 days fell from 23.3% to 15.2%. The 2023 ESC update made this class I."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "STRONG-HF: start before discharge, full doses in 2 weeks, see them often."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "DOSE trial."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not STRONG-HF."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not tested."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2023 Focused Update of the 2021 ESC heart failure guidelines"
+          },
+          {
+            "source": "Mebazaa A et al. STRONG-HF. Lancet 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "acute-hf",
+        "transition"
+      ],
+      "teaches": [
+        "b-hfma-strong"
+      ]
+    },
+    {
+      "id": "q-hfma-beta",
+      "stem": [
+        {
+          "text": "A warm, wet patient with HFrEF on bisoprolol 5 mg is admitted with decompensation. BP 112/70 mmHg, heart rate 92/min. What should happen to the bisoprolol?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stop it until he is euvolaemic"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue it"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Switch it to IV metoprolol"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Replace it with ivabradine"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Beta-blockers are negative inotropes, so stopping them in decompensation seems safe. But withdrawal in a non-shocked patient is linked to more deaths, and restarting is often forgotten."
+            }
+          ],
+          "C": [
+            {
+              "text": "There is no need to change route or drug in a patient who can swallow."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ivabradine is an add-on for sinus rhythm at 70/min or more on a maximal beta-blocker, not a replacement."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Continue the beta-blocker",
+            "bold": true
+          },
+          {
+            "text": " through a decompensation unless the patient is in shock or severely hypoperfused; reduce the dose if needed. He is warm with an acceptable BP, so keep it and decongest."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Warm and wet: keep the beta-blocker. Cold and shocked: hold it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Linked to worse outcomes."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Unnecessary."
+            }
+          ],
+          "D": [
+            {
+              "text": "Add-on only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "2022 AHA/ACC/HFSA Guideline for the management of heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute-hf",
+        "beta-blocker"
+      ],
+      "teaches": [
+        "b-hfma-continue"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hfma-four-types",
+      "front": [
+        {
+          "text": "The four presentations of acute HF (ESC 2021)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Acute decompensated HF, acute pulmonary oedema, isolated RV failure, cardiogenic shock."
+        }
+      ],
+      "sourceBlockId": "b-hfma-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-champit",
+      "front": [
+        {
+          "text": "CHAMPIT: causes of acute HF to find in the first hour?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Coronary syndrome, Hypertension, Arrhythmia, Mechanical cause, Pulmonary embolism, Infection, Tamponade."
+        }
+      ],
+      "sourceBlockId": "b-hfma-champit",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hfma-cold-signs",
+      "front": [
+        {
+          "text": "Signs that a patient is cold (low perfusion)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cool, mottled peripheries, narrow pulse pressure, drowsiness, oliguria, rising lactate."
+        }
+      ],
+      "sourceBlockId": "b-hfma-profiles-text",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-crackles",
+      "front": [
+        {
+          "text": "Do clear lungs rule out congestion in chronic HF?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. Adapted lymphatics hide crackles; use JVP, orthopnoea and oedema."
+        }
+      ],
+      "sourceBlockId": "b-hfma-cold-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hfma-oxygen",
+      "front": [
+        {
+          "text": "When is oxygen given in acute HF?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Only if SpO2 is below 90% or PaO2 below 60 mmHg. Morphine is not routine."
+        }
+      ],
+      "sourceBlockId": "b-hfma-first-hour",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-loop-dose",
+      "front": [
+        {
+          "text": "First IV furosemide dose in acute HF?"
+        }
+      ],
+      "back": [
+        {
+          "text": "20 to 40 mg if diuretic-naive; 1 to 2 times the daily oral dose if already on one."
+        }
+      ],
+      "sourceBlockId": "b-hfma-loop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-urine-na",
+      "front": [
+        {
+          "text": "ESC 2021 check of an adequate diuretic response?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Spot urine sodium 50 to 70 mmol/L or more at 2 hours, or urine 100 to 150 mL/h over 6 hours. Otherwise double the dose."
+        }
+      ],
+      "sourceBlockId": "b-hfma-natriuresis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-second-site",
+      "front": [
+        {
+          "text": "Second-site diuretics for a poor loop response?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Acetazolamide (ADVOR, proximal tubule) or a thiazide such as hydrochlorothiazide (CLOROTIC) or metolazone (distal tubule)."
+        }
+      ],
+      "sourceBlockId": "b-hfma-natriuresis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-wrf",
+      "front": [
+        {
+          "text": "Creatinine rises during good decongestion: stop?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. It is benign haemoconcentration; continue to euvolaemia."
+        }
+      ],
+      "sourceBlockId": "b-hfma-wrf-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hfma-nitrate",
+      "front": [
+        {
+          "text": "When to use an IV nitrate in acute HF?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Systolic BP above 110 mmHg, e.g. hypertensive pulmonary oedema. Avoid below 90 mmHg, with a PDE5 inhibitor, and use with care in severe AS."
+        }
+      ],
+      "sourceBlockId": "b-hfma-vasodilators",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-inotrope-indication",
+      "front": [
+        {
+          "text": "What is the indication for an inotrope in acute HF?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Hypoperfusion with low BP, not a low EF or congestion alone."
+        }
+      ],
+      "sourceBlockId": "b-hfma-cold-approach",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-milrinone",
+      "front": [
+        {
+          "text": "Inotropes that work despite a beta-blocker?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Milrinone (PDE3 inhibitor) and levosimendan (calcium sensitiser)."
+        }
+      ],
+      "sourceBlockId": "b-hfma-inotropes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-pressor",
+      "front": [
+        {
+          "text": "Preferred vasopressor in cardiogenic shock?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Noradrenaline; dopamine caused more arrhythmias and deaths in SOAP II."
+        }
+      ],
+      "sourceBlockId": "b-hfma-inotropes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-mcs",
+      "front": [
+        {
+          "text": "Mechanical support trials in infarct-related shock?"
+        }
+      ],
+      "back": [
+        {
+          "text": "IABP-SHOCK II: no benefit. ECLS-SHOCK (VA-ECMO): no benefit. DanGer Shock (microaxial pump): lower 180-day mortality, more complications."
+        }
+      ],
+      "sourceBlockId": "b-hfma-shock",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-beta",
+      "front": [
+        {
+          "text": "Stop the beta-blocker in decompensated HF?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No, unless in shock or severe hypoperfusion; reduce the dose if needed."
+        }
+      ],
+      "sourceBlockId": "b-hfma-continue",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-strong",
+      "front": [
+        {
+          "text": "STRONG-HF in one line?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Full doses of beta-blocker, RAS inhibitor and MRA within 2 weeks of discharge with visits at 1, 2, 3, 6 weeks: 180-day death or readmission 23.3% to 15.2%. ESC 2023 class I."
+        }
+      ],
+      "sourceBlockId": "b-hfma-strong",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfma-vulnerable",
+      "front": [
+        {
+          "text": "When is the vulnerable phase after an HF admission?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The first 30 to 90 days after discharge."
+        }
+      ],
+      "sourceBlockId": "b-hfma-vulnerable-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hfma-weight",
+      "front": [
+        {
+          "text": "Weight rule to teach at discharge?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Weigh daily; a rise of 2 kg in 3 days means call or raise the diuretic."
+        }
+      ],
+      "sourceBlockId": "b-hfma-checklist",
+      "kind": "manual"
+    }
+  ]
+}

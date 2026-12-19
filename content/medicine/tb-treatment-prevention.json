@@ -1,0 +1,1895 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "tb-treatment-prevention",
+    "title": "Treating and preventing tuberculosis",
+    "book": "harrisons-21e",
+    "chapter": 178,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "ATT",
+      "Anti-tubercular treatment",
+      "MDR-TB",
+      "TB preventive treatment",
+      "BPaLM"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1357,
+      "to": 1381
+    },
+    "guidelines": [
+      "WHO TB guidelines Module 4: treatment (2022, 2025)",
+      "WHO TB guidelines Module 1: prevention (2024)",
+      "Guidelines for PMDT in India 2021",
+      "NTEP Training Modules and 2024-25 updates",
+      "ATS/CDC/ERS/IDSA 2016 drug-susceptible TB"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T19:00:00Z"
+  },
+  "warmup": [
+    "q-tbt-weightband",
+    "q-tbt-hepatitis"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tbt-regimen",
+      "level": 1,
+      "text": "The standard regimen for drug-susceptible TB",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-principles",
+      "content": [
+        {
+          "text": "A TB lesion holds three kinds of bacilli: fast-dividing ones in the walls of cavities, slow ones that wake in bursts in caseous material, and dormant ones in acidic, inflamed tissue. Each drug works best on one of them. "
+        },
+        {
+          "text": "Isoniazid kills the fast ones in the first days; rifampicin and pyrazinamide sterilise the slow and dormant ones",
+          "bold": true
+        },
+        {
+          "text": ". Treatment therefore has two phases. The "
+        },
+        {
+          "text": "intensive phase",
+          "bold": true
+        },
+        {
+          "text": " uses four drugs to kill the bulk quickly and stop resistant mutants from being selected. The "
+        },
+        {
+          "text": "continuation phase",
+          "bold": true
+        },
+        {
+          "text": " uses fewer drugs for longer to kill the survivors, which is what prevents relapse. One drug alone, or one drug added to a failing regimen, selects resistance."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbt-drugs",
+      "caption": "The four first-line drugs",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "How it works",
+        "Daily dose",
+        "Adverse effects to know"
+      ],
+      "rows": [
+        {
+          "id": "r-inh",
+          "cells": [
+            "Isoniazid (H)",
+            "Blocks mycolic acid synthesis; a prodrug activated by KatG, acting on InhA",
+            "5 mg/kg (usually 300 mg)",
+            "Hepatitis; peripheral neuropathy (prevented by pyridoxine); rarely lupus-like syndrome, seizures in overdose"
+          ]
+        },
+        {
+          "id": "r-rif",
+          "cells": [
+            "Rifampicin (R)",
+            "Blocks bacterial RNA polymerase (rpoB)",
+            "10 mg/kg (usually 600 mg)",
+            "Hepatitis (mostly cholestatic); orange urine, tears and sweat; flu-like illness, thrombocytopenia and haemolysis (mainly with intermittent dosing); many drug interactions"
+          ]
+        },
+        {
+          "id": "r-pza",
+          "cells": [
+            "Pyrazinamide (Z)",
+            "Pyrazinoic acid, active at acid pH inside macrophages and caseum",
+            "25 mg/kg",
+            "The most hepatotoxic of the four; raised uric acid, arthralgia and gout; nausea"
+          ]
+        },
+        {
+          "id": "r-emb",
+          "cells": [
+            "Ethambutol (E)",
+            "Blocks arabinosyl transferase (embB), so the cell wall is not built; bacteriostatic",
+            "15 mg/kg",
+            "Optic neuritis: blurred vision, then loss of red-green colour vision; dose-related and worse in kidney disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-standard",
+      "content": [
+        {
+          "text": "The standard regimen is written "
+        },
+        {
+          "text": "2HRZE/4HR",
+          "bold": true
+        },
+        {
+          "text": ": two months of isoniazid, rifampicin, pyrazinamide and ethambutol, then four months of isoniazid and rifampicin. India's NTEP gives "
+        },
+        {
+          "text": "2HRZE/4HRE",
+          "bold": true
+        },
+        {
+          "text": ", keeping ethambutol in the continuation phase. Every dose is daily: thrice-weekly regimens relapsed more often and bred rifampicin resistance, especially in people with HIV. The number is months, the letters are drugs. The continuation phase is lengthened for TB meningitis and for bone, joint and spinal TB, and ATS extends it to 7 months (9 in all) for cavitary disease whose culture is still positive at 2 months."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbt-ethambutol-pearl",
+      "content": [
+        {
+          "text": "Ethambutol's job in the intensive phase is to "
+        },
+        {
+          "text": "protect rifampicin while susceptibility to isoniazid is unknown",
+          "bold": true
+        },
+        {
+          "text": ". ATS stops it once the isolate is known to be susceptible to isoniazid and rifampicin. NTEP keeps it through the whole six months, which covers isoniazid resistance that was not tested for."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbt-weight-bands",
+      "caption": "NTEP adult daily fixed-dose combination by weight band",
+      "rowHeaders": true,
+      "columns": [
+        "Weight",
+        "Intensive phase, 2 months (HRZE 75/150/400/275 mg)",
+        "Continuation phase, 4 months (HRE 75/150/275 mg)"
+      ],
+      "rows": [
+        {
+          "id": "r-25",
+          "cells": [
+            "25 to 34 kg",
+            "2 tablets",
+            "2 tablets"
+          ]
+        },
+        {
+          "id": "r-35",
+          "cells": [
+            "35 to 49 kg",
+            "3 tablets",
+            "3 tablets"
+          ]
+        },
+        {
+          "id": "r-50",
+          "cells": [
+            "50 to 64 kg",
+            "4 tablets",
+            "4 tablets"
+          ]
+        },
+        {
+          "id": "r-65",
+          "cells": [
+            "65 to 75 kg",
+            "5 tablets",
+            "5 tablets"
+          ]
+        },
+        {
+          "id": "r-75",
+          "cells": [
+            "Above 75 kg",
+            "6 tablets",
+            "6 tablets"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tbt-india-ntep",
+      "content": [
+        {
+          "text": "NTEP treats everyone, public or private, with the same "
+        },
+        {
+          "text": "daily fixed-dose combination, dosed by weight band",
+          "bold": true
+        },
+        {
+          "text": ", free of cost. Weigh the patient at every visit: when the weight crosses into a new band, the number of tablets changes. Each patient is notified on "
+        },
+        {
+          "text": "Ni-kshay",
+          "bold": true
+        },
+        {
+          "text": ", has a treatment supporter, and adherence may be tracked digitally (99DOTS, medication monitors). Children have their own dispersible FDCs and weight bands. Rifampicin resistance is tested for in every diagnosed patient (universal drug susceptibility testing) before or soon after treatment starts."
+        }
+      ],
+      "sources": [
+        "NTEP Training Modules, Central TB Division",
+        "Technical and Operational Guidelines for TB Control in India 2016"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-hpmz",
+      "content": [
+        {
+          "text": "Shorter regimens exist. WHO (2022) recommends a "
+        },
+        {
+          "text": "4-month HPMZ regimen",
+          "bold": true
+        },
+        {
+          "text": " for people aged 12 years and over with drug-susceptible pulmonary TB: 2 months of isoniazid, rifapentine, moxifloxacin and pyrazinamide, then 2 months of isoniazid, rifapentine and moxifloxacin (Study 31/A5349). It was not tested in, and is not used for, people weighing under 40 kg, pregnant women, most extrapulmonary TB, or HIV with a CD4 count below 100. Children aged 3 months to 16 years with non-severe TB can take 4 months (2HRZ(E)/2HR) instead of 6 (SHINE trial). In India the 6-month NTEP regimen remains the standard."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbt-q-weightband",
+      "questionId": "q-tbt-weightband"
+    },
+    {
+      "type": "trap",
+      "id": "b-tbt-adding-trap",
+      "title": "Where people go wrong: the patient who is not improving",
+      "content": [
+        {
+          "text": "A patient worse at 2 months tempts you to add a drug, or to give streptomycin. Do neither. First ask whether the tablets are being taken, whether the dose fits the current weight, and whether this is resistance, IRIS or another disease. "
+        },
+        {
+          "text": "Send a sample for NAAT, culture and drug susceptibility testing",
+          "bold": true
+        },
+        {
+          "text": ". Adding one drug to a failing regimen is monotherapy with that drug, and it is how resistance to it is made."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbt-q-hpmz",
+      "questionId": "q-tbt-hpmz"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbt-adverse",
+      "level": 1,
+      "text": "Adverse effects, monitoring and outcomes",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-hepatitis",
+      "content": [
+        {
+          "text": "Drug-induced hepatitis is the commonest serious adverse effect. Pyrazinamide causes it most, then isoniazid and rifampicin. Risk rises with age, alcohol, hepatitis B or C, HIV, undernutrition, and pregnancy or the months after delivery: check liver tests at baseline in these patients. "
+        },
+        {
+          "text": "Stop isoniazid, rifampicin and pyrazinamide when ALT is more than 3 times the upper limit with symptoms or jaundice, or more than 5 times without symptoms",
+          "bold": true
+        },
+        {
+          "text": ". If the patient is very ill or infectious, cover with drugs that spare the liver, such as ethambutol and a fluoroquinolone. When ALT falls below twice the upper limit, reintroduce the drugs one at a time, rifampicin first, then isoniazid about a week later, checking liver tests each time. If the hepatitis was severe, pyrazinamide is usually left out and treatment is lengthened to 9 months (2HRE/7HR)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbt-hep-pearl",
+      "content": [
+        {
+          "text": "A mild rise in ALT with no symptoms is common in the first weeks, especially with isoniazid, and usually settles. "
+        },
+        {
+          "text": "Three times with symptoms, five times without",
+          "bold": true
+        },
+        {
+          "text": ": below that line, continue and watch."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbt-ae-table",
+      "caption": "Other adverse effects: the culprit and what to do",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Usual culprit",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-neuro",
+          "cells": [
+            "Peripheral neuropathy",
+            "Isoniazid",
+            "Prevent with pyridoxine 10 to 25 mg daily in those at risk: diabetes, HIV, alcohol, undernutrition, pregnancy, kidney disease. Treat established neuropathy with a higher dose."
+          ]
+        },
+        {
+          "id": "r-eye",
+          "cells": [
+            "Blurred vision, loss of red-green colour vision",
+            "Ethambutol",
+            "Stop ethambutol at once and refer to an ophthalmologist. Check acuity and colour vision at baseline and ask about vision at every visit."
+          ]
+        },
+        {
+          "id": "r-joint",
+          "cells": [
+            "Joint pain, gout",
+            "Pyrazinamide",
+            "Analgesics; a raised uric acid without symptoms needs no treatment. Stop for true gout that does not settle."
+          ]
+        },
+        {
+          "id": "r-orange",
+          "cells": [
+            "Orange urine, tears, sweat",
+            "Rifampicin",
+            "Harmless; warn the patient beforehand. It stains soft contact lenses."
+          ]
+        },
+        {
+          "id": "r-immune",
+          "cells": [
+            "Flu-like illness, thrombocytopenia, haemolysis, acute kidney injury",
+            "Rifampicin",
+            "Stop rifampicin; do not give it again after thrombocytopenia, haemolysis or kidney injury."
+          ]
+        },
+        {
+          "id": "r-rash",
+          "cells": [
+            "Rash",
+            "Any drug",
+            "Itch alone: antihistamine and continue. Rash: stop all drugs and reintroduce one at a time. Stevens-Johnson syndrome or mucosal involvement: never give the culprit again."
+          ]
+        },
+        {
+          "id": "r-gi",
+          "cells": [
+            "Nausea, vomiting",
+            "Pyrazinamide, rifampicin",
+            "Check liver tests first. Then give the doses with a light meal or at bedtime."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbt-q-hepatitis",
+      "questionId": "q-tbt-hepatitis"
+    },
+    {
+      "type": "trap",
+      "id": "b-tbt-rif-trap",
+      "title": "Where people go wrong: rifampicin and the other medicines",
+      "content": [
+        {
+          "text": "Rifampicin is a strong inducer of liver enzymes (CYP3A4 and others), so it "
+        },
+        {
+          "text": "lowers the levels of many drugs",
+          "bold": true
+        },
+        {
+          "text": ": oral contraceptives (use another method), warfarin, sulfonylureas, corticosteroids, azole antifungals, methadone, several antiretrovirals and immunosuppressants. The effect lasts about two weeks after rifampicin stops. Review every medicine on the first day."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-monitoring",
+      "content": [
+        {
+          "text": "Review the patient every month: symptoms, weight (adjust the dose when the band changes), adherence and adverse effects. In pulmonary TB, "
+        },
+        {
+          "text": "examine sputum at the end of the intensive phase and at the end of treatment",
+          "bold": true
+        },
+        {
+          "text": ". A positive sample at 2 months is a warning: check adherence and send the sample for culture and drug susceptibility testing. A culture still positive at 4 months or later is treatment failure until shown otherwise. NTEP follows patients after cure, at 6, 12, 18 and 24 months, to catch relapse."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tbt-outcomes",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-cured",
+          "text": [
+            {
+              "text": "Cured: ",
+              "bold": true
+            },
+            {
+              "text": "bacteriologically confirmed pulmonary TB at the start, treatment completed, with evidence of bacteriological response and no evidence of failure."
+            }
+          ]
+        },
+        {
+          "id": "i-completed",
+          "text": [
+            {
+              "text": "Treatment completed: ",
+              "bold": true
+            },
+            {
+              "text": "the course finished, without the evidence needed to call it cured, and no evidence of failure."
+            }
+          ]
+        },
+        {
+          "id": "i-failed",
+          "text": [
+            {
+              "text": "Treatment failed: ",
+              "bold": true
+            },
+            {
+              "text": "the regimen had to be stopped or permanently changed (no response, bacteriological reversion, adverse reaction or resistance)."
+            }
+          ]
+        },
+        {
+          "id": "i-died",
+          "text": [
+            {
+              "text": "Died: ",
+              "bold": true
+            },
+            {
+              "text": "death from any cause before or during treatment."
+            }
+          ]
+        },
+        {
+          "id": "i-ltfu",
+          "text": [
+            {
+              "text": "Lost to follow-up: ",
+              "bold": true
+            },
+            {
+              "text": "treatment not started, or interrupted for 2 consecutive months or more."
+            }
+          ]
+        },
+        {
+          "id": "i-success",
+          "text": [
+            {
+              "text": "Treatment success: ",
+              "bold": true
+            },
+            {
+              "text": "cured plus treatment completed. The rest is not evaluated (no outcome known, for example transferred out)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbt-q-ethambutol",
+      "questionId": "q-tbt-ethambutol"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbt-special",
+      "level": 1,
+      "text": "Special situations, and TB with HIV",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-tbt-special-table",
+      "caption": "Changing the regimen for the patient",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "What changes",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-preg",
+          "cells": [
+            "Pregnancy and breastfeeding",
+            "Nothing: give the standard HRZE regimen with pyridoxine. Breastfeeding continues. Avoid streptomycin and other aminoglycosides.",
+            "Untreated TB harms mother and baby far more than the drugs. Aminoglycosides damage the fetal ear."
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            "Chronic liver disease",
+            "Fewer liver-toxic drugs: leave out pyrazinamide (2HRE/7HR); in advanced disease, one liver-toxic drug or none, with a specialist.",
+            "Pyrazinamide is the most hepatotoxic drug, and a sick liver tolerates hepatitis poorly."
+          ]
+        },
+        {
+          "id": "r-ckd",
+          "cells": [
+            "Kidney failure (creatinine clearance below 30 mL/min, or dialysis)",
+            "Isoniazid and rifampicin unchanged. Pyrazinamide 25 mg/kg and ethambutol 15 mg/kg three times a week, after dialysis.",
+            "Pyrazinamide's metabolites and ethambutol are cleared by the kidney and build up."
+          ]
+        },
+        {
+          "id": "r-tbm",
+          "cells": [
+            "TB meningitis",
+            "2HRZE then 10HR: 12 months in all (NTEP keeps ethambutol: 2HRZE/10HRE). Add dexamethasone or prednisolone, tapered over 6 to 8 weeks.",
+            "Steroids reduce death and disability. Drug penetration into the CSF is limited and relapse is costly."
+          ]
+        },
+        {
+          "id": "r-spine",
+          "cells": [
+            "Spinal, bone and joint TB",
+            "Continuation phase often lengthened, to about 9 to 12 months in all, guided by response.",
+            "Slow response in bone; relapse risk."
+          ]
+        },
+        {
+          "id": "r-pericard",
+          "cells": [
+            "TB pericarditis",
+            "Standard regimen. Steroids may be added, mainly in HIV-negative patients, to reduce constriction.",
+            "In the IMPI trial prednisolone reduced constriction but not death, and raised cancers in people with HIV."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbt-tbm-pearl",
+      "content": [
+        {
+          "text": "TB meningitis is the one form where the drugs, the length and the extra all change: "
+        },
+        {
+          "text": "12 months, a steroid, and ART delayed",
+          "bold": true
+        },
+        {
+          "text": " if the patient has HIV."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbt-q-pregnancy",
+      "questionId": "q-tbt-pregnancy"
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-hiv",
+      "content": [
+        {
+          "text": "TB is the leading cause of death in people with HIV. Treat TB with the same 6-month daily regimen, add co-trimoxazole prophylaxis, and "
+        },
+        {
+          "text": "start ART within 2 weeks of starting TB treatment, whatever the CD4 count",
+          "bold": true
+        },
+        {
+          "text": " (WHO 2021). Early ART saves lives, most clearly when the CD4 count is low. The exception is "
+        },
+        {
+          "text": "TB meningitis",
+          "bold": true
+        },
+        {
+          "text": ": there ART waits 4 to 8 weeks, because early ART did not reduce deaths and caused more severe adverse events in trials."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-interactions",
+      "content": [
+        {
+          "text": "Rifampicin lowers the levels of key antiretrovirals. "
+        },
+        {
+          "text": "Dolutegravir is given as 50 mg twice daily",
+          "bold": true
+        },
+        {
+          "text": " instead of once, during rifampicin and for 2 weeks after. Efavirenz needs no change. Boosted protease inhibitors cannot be given with rifampicin; rifabutin replaces rifampicin when a protease inhibitor is needed."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-iris",
+      "content": [
+        {
+          "text": "Weeks after ART starts, returning immunity can make TB look worse: new fever, larger nodes, a new effusion, a worse chest X-ray. This is "
+        },
+        {
+          "text": "paradoxical TB-IRIS",
+          "bold": true
+        },
+        {
+          "text": ". It is likeliest with a low CD4 count, disseminated TB and ART started early. First exclude drug-resistant TB, poor adherence and another infection. Then continue both TB treatment and ART; give an NSAID for mild IRIS and prednisolone for moderate or severe IRIS; drain large collections. Unmasking IRIS is different: TB that was not known about declares itself after ART starts."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tbt-iris-cxr-before",
+      "kind": "scan",
+      "asset": {
+        "sha256": "e9a5f0a633bf243b4cfca2af12b531ea7c8f1913ed3e05da78c0e90f31f281f6",
+        "width": 661,
+        "height": 594
+      },
+      "alt": "Frontal chest X-ray at TB diagnosis. Both lungs are aerated; the only abnormality is blunting of the left costophrenic angle by a small effusion.",
+      "caption": "Paradoxical reaction, before: at diagnosis of TB, only a small left effusion blunts the costophrenic angle.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray at TB diagnosis: left costophrenic angle obliteration (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12793031/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Clin Case Rep 2026;14(1):e71843, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-tbt-iris-cxr-after",
+      "kind": "scan",
+      "asset": {
+        "sha256": "a394b069ca4254b9733b519b3cb1a6c17efad41c12c1dd68c3403d5ae31d4c75",
+        "width": 661,
+        "height": 587
+      },
+      "alt": "Frontal chest X-ray of the same patient one month later. A dense white opacity fills the lower two-thirds of the left hemithorax, with only the left upper zone still aerated; the right lung is clear.",
+      "caption": "After: one month into correct TB treatment, the effusion has grown to fill most of the left chest. The TB was rifampicin-sensitive and the patient adherent, so this was a paradoxical reaction: TB treatment continued, with drainage and prednisolone. After ART the same picture is TB-IRIS.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray 1 month into TB treatment: marked increase in left pleural effusion (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12793031/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Clin Case Rep 2026;14(1):e71843, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-tbt-q-art",
+      "questionId": "q-tbt-art"
+    },
+    {
+      "type": "trap",
+      "id": "b-tbt-iris-trap",
+      "title": "Where people go wrong: stopping ART for IRIS",
+      "content": [
+        {
+          "text": "IRIS feels like a reaction to the drugs, so the urge is to stop them. "
+        },
+        {
+          "text": "Do not stop ART",
+          "bold": true
+        },
+        {
+          "text": " except in life-threatening IRIS. Stopping it loses the immune recovery, and the patient is back where TB and HIV killed people."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbt-q-tbm",
+      "questionId": "q-tbt-tbm"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbt-drtb",
+      "level": 1,
+      "text": "Drug-resistant TB",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-tbt-dr-defs",
+      "caption": "Drug-resistant TB: the WHO 2021 definitions",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-rr",
+          "cells": [
+            "RR-TB",
+            "Resistant to rifampicin, with or without resistance to other drugs."
+          ]
+        },
+        {
+          "id": "r-mdr",
+          "cells": [
+            "MDR-TB",
+            "Resistant to at least isoniazid and rifampicin."
+          ]
+        },
+        {
+          "id": "r-hr",
+          "cells": [
+            "Hr-TB",
+            "Resistant to isoniazid, susceptible to rifampicin. Treated with 6 months of levofloxacin, rifampicin, pyrazinamide and ethambutol."
+          ]
+        },
+        {
+          "id": "r-prexdr",
+          "cells": [
+            "Pre-XDR-TB",
+            "MDR or RR-TB that is also resistant to any fluoroquinolone (levofloxacin or moxifloxacin)."
+          ]
+        },
+        {
+          "id": "r-xdr",
+          "cells": [
+            "XDR-TB",
+            "Pre-XDR-TB that is also resistant to at least one of bedaquiline or linezolid."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tbt-dr-trap",
+      "title": "Where people go wrong: the old XDR",
+      "content": [
+        {
+          "text": "The pre-2021 definition of XDR was MDR plus resistance to a fluoroquinolone and a second-line injectable. Injectables have since left the regimens, so "
+        },
+        {
+          "text": "injectables no longer appear in any definition",
+          "bold": true
+        },
+        {
+          "text": ": bedaquiline and linezolid took their place, and pre-XDR is the new step between. And a rifampicin-resistant NAAT is not the end of testing: send the sample for fluoroquinolone (and isoniazid) resistance before the regimen is chosen."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbt-q-xdr",
+      "questionId": "q-tbt-xdr"
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-bpalm",
+      "content": [
+        {
+          "text": "For MDR/RR-TB, WHO (2022) recommends "
+        },
+        {
+          "text": "BPaLM for 6 months",
+          "bold": true
+        },
+        {
+          "text": ": bedaquiline, pretomanid, linezolid (600 mg daily) and moxifloxacin, all by mouth, for people aged 14 years and over. If the isolate is fluoroquinolone-resistant (pre-XDR), moxifloxacin is dropped and the regimen is BPaL. It is not used after more than a month of earlier exposure to bedaquiline, pretomanid, linezolid or delamanid, nor in TB of the brain, bones or disseminated TB, nor in pregnancy, for which pretomanid safety data are lacking. Those who cannot take it get a 9-month all-oral bedaquiline-containing regimen or a longer individualised one; later WHO updates added further 6- and 9-month all-oral options."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-dr-toxicity",
+      "content": [
+        {
+          "text": "The second-line drugs bring their own monitoring. "
+        },
+        {
+          "text": "Bedaquiline, moxifloxacin and clofazimine prolong the QT interval",
+          "bold": true
+        },
+        {
+          "text": ": ECG at baseline and during treatment, and check potassium and magnesium. "
+        },
+        {
+          "text": "Linezolid",
+          "bold": true
+        },
+        {
+          "text": " suppresses the marrow and causes peripheral and optic neuropathy: monthly blood counts and vision checks; the dose may be reduced if toxicity appears. Clofazimine darkens the skin."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tbt-india-dr",
+      "content": [
+        {
+          "text": "NTEP tests every diagnosed patient for rifampicin resistance with a NAAT (CBNAAT or Truenat), and every rifampicin-resistant one for fluoroquinolone resistance by line probe assay. Its 2021 guidelines give a "
+        },
+        {
+          "text": "shorter oral bedaquiline-containing regimen of 9 to 11 months",
+          "bold": true
+        },
+        {
+          "text": " to MDR/RR-TB without fluoroquinolone resistance, and a "
+        },
+        {
+          "text": "longer oral regimen of 18 to 20 months",
+          "bold": true
+        },
+        {
+          "text": " to the rest. Hr-TB gets 6 months of levofloxacin, rifampicin, pyrazinamide and ethambutol. India approved the 6-month BPaLM regimen in 2024 and is rolling it out under NTEP. Treatment is free, notified on Ni-kshay, and started at a DR-TB centre."
+        }
+      ],
+      "sources": [
+        "Guidelines for Programmatic Management of Drug-Resistant TB in India 2021",
+        "NTEP 2024-25 updates (BPaLM roll-out)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbt-q-bpalm",
+      "questionId": "q-tbt-bpalm"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbt-prevention",
+      "level": 1,
+      "text": "Preventing TB: preventive treatment, BCG and support",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-tpt-who",
+      "content": [
+        {
+          "text": "TB preventive treatment (TPT) treats TB infection before it becomes disease. Give it to "
+        },
+        {
+          "text": "people with HIV",
+          "bold": true
+        },
+        {
+          "text": " (adults and children), "
+        },
+        {
+          "text": "household contacts of pulmonary TB",
+          "bold": true
+        },
+        {
+          "text": " (children under 5 without needing a test; older contacts after a positive test for infection, or, under NTEP, where no test is available), and people on anti-TNF therapy, on dialysis, awaiting a transplant, or with silicosis. "
+        },
+        {
+          "text": "The rule before every course: rule out active TB first",
+          "bold": true
+        },
+        {
+          "text": ", by symptom screen and chest X-ray. TPT given to active TB is monotherapy, and it breeds resistance."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbt-tpt-table",
+      "caption": "TPT regimens (WHO 2024; NTEP)",
+      "rowHeaders": true,
+      "columns": [
+        "Regimen",
+        "What it is",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-6h",
+          "cells": [
+            "6H",
+            "Isoniazid daily for 6 months",
+            "Any age, including pregnancy. Long, so completion is the problem. Add pyridoxine."
+          ]
+        },
+        {
+          "id": "r-3hp",
+          "cells": [
+            "3HP",
+            "Isoniazid and rifapentine once a week, 12 doses",
+            "Age 2 years and over. Short and well completed; watch for flu-like reactions. Used by NTEP."
+          ]
+        },
+        {
+          "id": "r-1hp",
+          "cells": [
+            "1HP",
+            "Isoniazid and rifapentine daily for 28 days",
+            "Age 13 years and over. NTEP added it in 2024."
+          ]
+        },
+        {
+          "id": "r-3hr",
+          "cells": [
+            "3HR",
+            "Isoniazid and rifampicin daily for 3 months",
+            "Suits children; child-friendly FDCs exist. NTEP uses it under 15 years."
+          ]
+        },
+        {
+          "id": "r-4r",
+          "cells": [
+            "4R",
+            "Rifampicin daily for 4 months",
+            "An alternative for adults; mind rifampicin's interactions."
+          ]
+        },
+        {
+          "id": "r-mdr",
+          "cells": [
+            "Contacts of MDR-TB",
+            "Levofloxacin daily for 6 months",
+            "Isoniazid and rifampicin will not work; WHO 2024 recommends levofloxacin."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbt-bcg",
+      "content": [
+        {
+          "text": "BCG",
+          "bold": true
+        },
+        {
+          "text": " is live attenuated "
+        },
+        {
+          "text": "M. bovis"
+        },
+        {
+          "text": ", given intradermally in the left upper arm at birth, or as early as possible up to 1 year (0.05 mL under 1 month of age, 0.1 mL after). It "
+        },
+        {
+          "text": "protects young children against severe forms, TB meningitis and miliary TB",
+          "bold": true
+        },
+        {
+          "text": ", but protection against adult pulmonary TB is weak and variable, which is why it does not control TB in a country like India. It is not repeated. It is not given to infants with known HIV infection or other immunodeficiency, in whom the live organism can disseminate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbt-q-tpt",
+      "questionId": "q-tbt-tpt"
+    },
+    {
+      "type": "india",
+      "id": "b-tbt-india-support",
+      "content": [
+        {
+          "text": "Undernutrition is India's largest single driver of TB. Under "
+        },
+        {
+          "text": "Ni-kshay Poshan Yojana",
+          "bold": true
+        },
+        {
+          "text": " every notified TB patient, public or private, receives money for nutrition by direct bank transfer for the whole treatment: Rs 500 a month from 2018, "
+        },
+        {
+          "text": "raised to Rs 1,000 a month in 2024",
+          "bold": true
+        },
+        {
+          "text": ". Ni-kshay Mitra donors under the Pradhan Mantri TB Mukt Bharat Abhiyaan add food baskets. Food works: in the RATIONS trial in Jharkhand, food support for household contacts cut new TB by about two fifths (39%; 48% for microbiologically confirmed TB). Notification on Ni-kshay is mandatory, including by private doctors and chemists."
+        }
+      ],
+      "sources": [
+        "Ni-kshay Poshan Yojana, Central TB Division (2024 revision)",
+        "Bhargava A et al. RATIONS trial. Lancet 2023"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbt-q-bcg",
+      "questionId": "q-tbt-bcg"
+    },
+    {
+      "type": "summary",
+      "id": "b-tbt-summary",
+      "points": [
+        {
+          "id": "p-regimen",
+          "text": "Drug-susceptible TB: 2HRZE/4HR daily (NTEP 2HRZE/4HRE, FDC by weight band: 2, 3, 4, 5 or 6 tablets from 25 to above 75 kg)."
+        },
+        {
+          "id": "p-short",
+          "text": "4-month HPMZ for age 12 and over with drug-susceptible pulmonary TB; not under 40 kg, pregnancy, most extrapulmonary TB or CD4 below 100."
+        },
+        {
+          "id": "p-hep",
+          "text": "Stop H, R, Z at ALT over 3 times with symptoms or over 5 times without; restart one at a time, rifampicin first."
+        },
+        {
+          "id": "p-ae",
+          "text": "Ethambutol: vision, stop it. Isoniazid: neuropathy, pyridoxine. Rifampicin: orange fluids, interactions. Pyrazinamide: liver, gout."
+        },
+        {
+          "id": "p-special",
+          "text": "Pregnancy: standard regimen. Kidney failure: Z and E thrice weekly after dialysis. TBM: 12 months and a steroid."
+        },
+        {
+          "id": "p-hiv",
+          "text": "HIV: ART within 2 weeks of TB treatment (TBM: wait 4 to 8 weeks); dolutegravir twice daily with rifampicin; IRIS: continue both."
+        },
+        {
+          "id": "p-dr",
+          "text": "Pre-XDR = MDR/RR + fluoroquinolone. XDR = pre-XDR + bedaquiline or linezolid. BPaLM for 6 months, age 14 and over."
+        },
+        {
+          "id": "p-tpt",
+          "text": "TPT only after active TB is excluded: 6H, 3HP, 1HP, 3HR, 4R; levofloxacin for MDR contacts."
+        },
+        {
+          "id": "p-bcg",
+          "text": "BCG at birth protects children against TBM and miliary TB, not adults against pulmonary TB. Ni-kshay Poshan Yojana: Rs 1,000 a month."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tbt-weightband",
+      "stem": "A 52 kg man has newly diagnosed, rifampicin-sensitive pulmonary TB. He is treated under NTEP. What is his regimen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 tablets of HRZE daily for 2 months, then 4 tablets of HRE daily for 4 months"
+        },
+        {
+          "key": "B",
+          "text": "3 tablets of HRZE daily for 2 months, then 3 tablets of HR daily for 4 months"
+        },
+        {
+          "key": "C",
+          "text": "4 tablets of HRZE three times a week for 2 months, then HR three times a week for 4 months"
+        },
+        {
+          "key": "D",
+          "text": "4 tablets of HRZE daily for 2 months, then 2 tablets of HRE daily for 4 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Three tablets is the band below (35 to 49 kg), and HR is the WHO continuation phase; NTEP keeps ethambutol.",
+          "C": "Thrice-weekly dosing was the old DOTS schedule. It relapsed more and bred rifampicin resistance, so NTEP moved to daily dosing.",
+          "D": "The tablet count does not fall in the continuation phase: it follows the weight band throughout."
+        },
+        "whyRight": "50 to 64 kg is the four-tablet band. NTEP gives 2HRZE/4HRE, daily, with the same number of tablets in both phases, changed only if the weight crosses a band.",
+        "memoryCues": [
+          "NTEP bands: 25, 35, 50, 65, 75 kg give 2, 3, 4, 5, 6 tablets.",
+          "Daily, always; E stays in NTEP's continuation phase."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong band, and the WHO continuation phase.",
+          "C": "Intermittent dosing is no longer used.",
+          "D": "Tablets follow weight, not phase."
+        },
+        "references": [
+          {
+            "source": "NTEP Training Modules, Central TB Division, India"
+          },
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 4: treatment (2022 and 2025 updates)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tuberculosis",
+        "treatment",
+        "ntep"
+      ],
+      "teaches": [
+        "b-tbt-weight-bands",
+        "b-tbt-standard"
+      ]
+    },
+    {
+      "id": "q-tbt-hpmz",
+      "stem": "Which patient is suited to the 4-month regimen of isoniazid, rifapentine, moxifloxacin and pyrazinamide?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 24-year-old, 58 kg, HIV-negative, with drug-susceptible pulmonary TB"
+        },
+        {
+          "key": "B",
+          "text": "A 30-year-old woman, 20 weeks pregnant, with drug-susceptible pulmonary TB"
+        },
+        {
+          "key": "C",
+          "text": "A 35-year-old with HIV, CD4 count 70, with drug-susceptible pulmonary TB"
+        },
+        {
+          "key": "D",
+          "text": "A 40-year-old with TB meningitis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pregnancy feels like a reason for the shortest course, but pregnant women were not studied, so they take the standard regimen.",
+          "C": "Shorter sounds kinder in a sick patient, but people with HIV and a CD4 count below 100 were excluded from the trial.",
+          "D": "A short regimen in meningitis is the opposite of what is needed: TBM gets 12 months and a steroid."
+        },
+        "whyRight": "HPMZ was shown non-inferior in Study 31/A5349 for drug-susceptible pulmonary TB in people aged 12 and over. Those under 40 kg, pregnant women, most extrapulmonary TB and HIV with CD4 below 100 were not studied.",
+        "memoryCues": [
+          "HPMZ: 12 years and over, 40 kg and over, lungs only, not pregnant, CD4 100 or more."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not studied in pregnancy.",
+          "C": "CD4 below 100 excluded.",
+          "D": "TBM: 12 months."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 4: treatment (2022 and 2025 updates)"
+          },
+          {
+            "source": "Harrison's 21e, Tuberculosis (ch. 178)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "treatment",
+        "shorter-regimen"
+      ],
+      "teaches": [
+        "b-tbt-hpmz"
+      ]
+    },
+    {
+      "id": "q-tbt-hepatitis",
+      "stem": "A 45-year-old on HRZE for 3 weeks has nausea, vomiting and right upper quadrant pain. ALT is 4 times the upper limit of normal; bilirubin is normal. What should be done?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue all drugs and repeat liver tests in 2 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Stop isoniazid, rifampicin and pyrazinamide; reintroduce them one at a time once ALT is below twice the upper limit"
+        },
+        {
+          "key": "C",
+          "text": "Stop only pyrazinamide and continue the rest"
+        },
+        {
+          "key": "D",
+          "text": "Stop all TB treatment permanently and observe"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Four times sounds below the five-times threshold, but that threshold is for patients without symptoms. With symptoms the line is three.",
+          "C": "Pyrazinamide is the likeliest culprit, but isoniazid and rifampicin also cause hepatitis, and you cannot tell which one it is until they are stopped and reintroduced.",
+          "D": "Stopping for good leaves active TB untreated. The drugs are reintroduced, usually successfully."
+        },
+        "whyRight": "With symptoms, an ALT over 3 times the upper limit means stop the three liver-toxic drugs. Reintroduce them one at a time when ALT is under twice the limit, rifampicin first, then isoniazid; pyrazinamide is often left out after severe hepatitis and treatment lengthened.",
+        "memoryCues": [
+          "Three with symptoms, five without.",
+          "Restart R, then H; leave Z out if it was severe."
+        ],
+        "allOptions": {
+          "A": "Unsafe with symptoms.",
+          "B": "Correct.",
+          "C": "Cannot pick the culprit yet.",
+          "D": "Leaves TB untreated."
+        },
+        "references": [
+          {
+            "source": "ATS/CDC/ERS/IDSA 2016 guideline: treatment of drug-susceptible tuberculosis"
+          },
+          {
+            "source": "NTEP Training Modules, Central TB Division, India"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "adverse-effects",
+        "hepatitis"
+      ],
+      "teaches": [
+        "b-tbt-hepatitis"
+      ]
+    },
+    {
+      "id": "q-tbt-ethambutol",
+      "stem": "A 60-year-old on the second month of NTEP treatment says that reds and greens look faded and his reading is blurred. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop ethambutol and refer to an ophthalmologist"
+        },
+        {
+          "key": "B",
+          "text": "Start pyridoxine and continue all drugs"
+        },
+        {
+          "key": "C",
+          "text": "Stop isoniazid, which causes optic neuritis"
+        },
+        {
+          "key": "D",
+          "text": "Reassure him; it is a rifampicin colour effect"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pyridoxine prevents isoniazid's peripheral neuropathy, not the optic neuritis of ethambutol.",
+          "C": "Isoniazid can rarely affect the optic nerve, but loss of red-green vision on TB treatment is ethambutol until proved otherwise.",
+          "D": "Rifampicin colours body fluids orange; it does not change how colours are seen."
+        },
+        "whyRight": "Ethambutol causes a dose-related optic neuritis, first seen as reduced acuity and loss of red-green colour vision. Stop it at once; vision usually recovers if it is stopped early.",
+        "memoryCues": [
+          "E for Eyes: ethambutol, red-green first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Pyridoxine is for neuropathy.",
+          "C": "Wrong drug.",
+          "D": "Orange fluids, not colour vision."
+        },
+        "references": [
+          {
+            "source": "ATS/CDC/ERS/IDSA 2016 guideline: treatment of drug-susceptible tuberculosis"
+          },
+          {
+            "source": "Harrison's 21e, Tuberculosis (ch. 178)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tuberculosis",
+        "adverse-effects"
+      ],
+      "teaches": [
+        "b-tbt-ae-table"
+      ]
+    },
+    {
+      "id": "q-tbt-pregnancy",
+      "stem": "A woman 14 weeks pregnant has smear-positive, rifampicin-sensitive pulmonary TB. What treatment is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Standard HRZE regimen with pyridoxine"
+        },
+        {
+          "key": "B",
+          "text": "Delay treatment until after delivery"
+        },
+        {
+          "key": "C",
+          "text": "HRE without pyrazinamide, for 9 months"
+        },
+        {
+          "key": "D",
+          "text": "Add streptomycin to strengthen the regimen"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fear of drugs in pregnancy is natural, but untreated TB harms mother and baby far more.",
+          "C": "Some older guidance left out pyrazinamide in pregnancy; WHO and NTEP give the standard regimen.",
+          "D": "Streptomycin is the one drug to avoid: it damages the fetal ear."
+        },
+        "whyRight": "The standard regimen is safe in pregnancy and breastfeeding. Add pyridoxine, since pregnancy raises the risk of isoniazid neuropathy. Avoid aminoglycosides.",
+        "memoryCues": [
+          "Pregnant: treat now, standard regimen, add B6, no streptomycin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Unsafe delay.",
+          "C": "Not needed.",
+          "D": "Ototoxic to the fetus."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 4: treatment (2022 and 2025 updates)"
+          },
+          {
+            "source": "NTEP Training Modules, Central TB Division, India"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tuberculosis",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-tbt-special-table"
+      ]
+    },
+    {
+      "id": "q-tbt-art",
+      "stem": "A 32-year-old with newly diagnosed HIV has pulmonary TB. CD4 count is 150. TB treatment started today. When should ART start?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Within 2 weeks of starting TB treatment"
+        },
+        {
+          "key": "B",
+          "text": "After the 2-month intensive phase"
+        },
+        {
+          "key": "C",
+          "text": "After TB treatment is complete"
+        },
+        {
+          "key": "D",
+          "text": "Only if the CD4 count falls below 50"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Waiting for the intensive phase to finish feels like it limits pills and IRIS, but delay costs lives.",
+          "C": "Waiting 6 months leaves HIV untreated through the riskiest period.",
+          "D": "An older rule tied early ART to a CD4 below 50; WHO now advises it within 2 weeks whatever the count."
+        },
+        "whyRight": "WHO advises ART within 2 weeks of starting TB treatment in everyone with HIV, regardless of CD4 count, except TB meningitis, where ART waits 4 to 8 weeks.",
+        "memoryCues": [
+          "TB first, ART within 2 weeks; the brain waits 4 to 8."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too late.",
+          "C": "Far too late.",
+          "D": "Outdated threshold."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 4: treatment (2022 and 2025 updates)"
+          },
+          {
+            "source": "Harrison's 21e, Tuberculosis (ch. 178)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "hiv"
+      ],
+      "teaches": [
+        "b-tbt-hiv"
+      ]
+    },
+    {
+      "id": "q-tbt-tbm",
+      "stem": "A 28-year-old HIV-negative woman has TB meningitis. Which plan is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2HRZE/10HR with dexamethasone tapered over 6 to 8 weeks"
+        },
+        {
+          "key": "B",
+          "text": "2HRZE/4HR with dexamethasone"
+        },
+        {
+          "key": "C",
+          "text": "2HRZE/10HR without steroids"
+        },
+        {
+          "key": "D",
+          "text": "2HRZE/4HR without steroids"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The steroid is right, but 6 months is the pulmonary regimen; TBM gets 12.",
+          "C": "The length is right, but steroids reduce death and disability in TBM and should be added.",
+          "D": "This is the pulmonary regimen; it under-treats meningitis on both counts."
+        },
+        "whyRight": "TB meningitis needs 12 months (2HRZE then 10HR) and an adjunctive steroid, dexamethasone or prednisolone, tapered over 6 to 8 weeks.",
+        "memoryCues": [
+          "TBM: 12 months and a steroid."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too short.",
+          "C": "Misses the steroid.",
+          "D": "Too short, no steroid."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 4: treatment (2022 and 2025 updates)"
+          },
+          {
+            "source": "ATS/CDC/ERS/IDSA 2016 guideline: treatment of drug-susceptible tuberculosis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tuberculosis",
+        "meningitis"
+      ],
+      "teaches": [
+        "b-tbt-special-table",
+        "b-tbt-tbm-pearl"
+      ]
+    },
+    {
+      "id": "q-tbt-xdr",
+      "stem": "An isolate is resistant to isoniazid, rifampicin, levofloxacin and linezolid. How is it classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "XDR-TB"
+        },
+        {
+          "key": "B",
+          "text": "Pre-XDR-TB"
+        },
+        {
+          "key": "C",
+          "text": "MDR-TB"
+        },
+        {
+          "key": "D",
+          "text": "Hr-TB"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pre-XDR stops at a fluoroquinolone; linezolid resistance takes it one step further.",
+          "C": "MDR is right as a start, but fluoroquinolone and linezolid resistance move it on.",
+          "D": "Hr-TB is isoniazid-resistant and rifampicin-susceptible; this isolate is rifampicin-resistant."
+        },
+        "whyRight": "WHO 2021: MDR plus any fluoroquinolone is pre-XDR; pre-XDR plus bedaquiline or linezolid is XDR.",
+        "memoryCues": [
+          "MDR + FQ = pre-XDR; + B or L = XDR.",
+          "Injectables are no longer in any definition."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "One step short.",
+          "C": "Two steps short.",
+          "D": "Rifampicin-susceptible by definition."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 4: treatment (2022 and 2025 updates)"
+          },
+          {
+            "source": "Guidelines for Programmatic Management of Drug-Resistant TB in India 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "drug-resistance"
+      ],
+      "teaches": [
+        "b-tbt-dr-defs"
+      ]
+    },
+    {
+      "id": "q-tbt-bpalm",
+      "stem": "A 30-year-old man has rifampicin-resistant pulmonary TB. Line probe assay shows no fluoroquinolone resistance. He has never had second-line drugs and is not on any interacting medicines. What does WHO recommend?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bedaquiline, pretomanid, linezolid and moxifloxacin for 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Standard 2HRZE/4HR with a longer continuation phase"
+        },
+        {
+          "key": "C",
+          "text": "An 18 to 20 month injectable-containing regimen"
+        },
+        {
+          "key": "D",
+          "text": "Bedaquiline, pretomanid and linezolid without moxifloxacin for 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Rifampicin is the backbone of the standard regimen; it fails when the organism is resistant to it.",
+          "C": "Long injectable regimens were standard for years; they are now replaced by all-oral regimens.",
+          "D": "BPaL is for pre-XDR, where moxifloxacin will not work; here it is susceptible, so it is kept."
+        },
+        "whyRight": "WHO 2022 recommends BPaLM for 6 months for MDR/RR-TB in people aged 14 and over; moxifloxacin is dropped (BPaL) only when the isolate is fluoroquinolone-resistant.",
+        "memoryCues": [
+          "BPaLM: 6 months, all oral, M stays if the FQ works."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Rifampicin-resistant.",
+          "C": "Injectables are gone.",
+          "D": "For pre-XDR."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 4: treatment (2022 and 2025 updates)"
+          },
+          {
+            "source": "Guidelines for Programmatic Management of Drug-Resistant TB in India 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "drug-resistance"
+      ],
+      "teaches": [
+        "b-tbt-bpalm"
+      ]
+    },
+    {
+      "id": "q-tbt-tpt",
+      "stem": "A 3-year-old lives with her father, who has smear-positive pulmonary TB. She is well, gaining weight, has no cough or fever, and her chest X-ray is normal. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TB preventive treatment, for example 6H or 3HR"
+        },
+        {
+          "key": "B",
+          "text": "Full HRZE treatment for 6 months"
+        },
+        {
+          "key": "C",
+          "text": "No treatment; she has had BCG"
+        },
+        {
+          "key": "D",
+          "text": "Do a TST first and treat only if it is positive"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Full treatment is for disease; she has no symptoms and a normal X-ray, so this is infection at most.",
+          "C": "BCG protects against severe forms but does not prevent infection or reliably prevent disease.",
+          "D": "Testing older contacts makes sense, but children under 5 who are household contacts get TPT without needing a test."
+        },
+        "whyRight": "Active TB has been excluded by symptoms and X-ray. A household contact under 5 gets TPT without testing, with 6H or 3HR (3HP from age 2).",
+        "memoryCues": [
+          "Under 5 in the house: exclude disease, then TPT, no test needed."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Over-treatment.",
+          "C": "BCG is not enough.",
+          "D": "Testing not needed under 5."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 1: prevention, TB preventive treatment (2024)"
+          },
+          {
+            "source": "NTEP Training Modules, Central TB Division, India"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tuberculosis",
+        "prevention"
+      ],
+      "teaches": [
+        "b-tbt-tpt-who",
+        "b-tbt-tpt-table"
+      ]
+    },
+    {
+      "id": "q-tbt-bcg",
+      "stem": "What does BCG given at birth protect against best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TB meningitis and miliary TB in young children"
+        },
+        {
+          "key": "B",
+          "text": "Pulmonary TB in adults"
+        },
+        {
+          "key": "C",
+          "text": "Infection with M. tuberculosis at any age"
+        },
+        {
+          "key": "D",
+          "text": "Reactivation of latent TB in people with HIV"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Adult pulmonary TB drives transmission, but BCG protects against it weakly and variably.",
+          "C": "BCG does not reliably prevent infection; its benefit is against severe disease.",
+          "D": "BCG is not used for this, and it is not given to infants with known HIV."
+        },
+        "whyRight": "BCG's clearest benefit is protecting infants and young children from severe, disseminated forms of TB: meningitis and miliary TB.",
+        "memoryCues": [
+          "BCG saves babies from the brain and the miliary, not adults from the lung."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Weak, variable protection.",
+          "C": "Does not prevent infection.",
+          "D": "Not its role."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Tuberculosis (ch. 178)"
+          },
+          {
+            "source": "NTEP Training Modules, Central TB Division, India"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tuberculosis",
+        "bcg"
+      ],
+      "teaches": [
+        "b-tbt-bcg"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tbt-phases",
+      "front": "Why does TB treatment have two phases?",
+      "back": "Intensive phase (4 drugs) kills the bulk fast and stops resistance; continuation phase sterilises the survivors and prevents relapse.",
+      "sourceBlockId": "b-tbt-principles",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-regimen",
+      "front": "Standard drug-susceptible TB regimen (WHO and NTEP)?",
+      "back": "WHO and ATS: 2HRZE/4HR. NTEP: 2HRZE/4HRE. Daily throughout.",
+      "sourceBlockId": "b-tbt-standard",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-bands",
+      "front": "NTEP adult FDC: tablets by weight band?",
+      "back": "25-34 kg: 2; 35-49: 3; 50-64: 4; 65-75: 5; above 75: 6. Same count in both phases.",
+      "sourceBlockId": "b-tbt-weight-bands",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-hpmz",
+      "front": "4-month HPMZ: who can take it?",
+      "back": "Drug-susceptible pulmonary TB, age 12 and over, 40 kg and over; not in pregnancy, most extrapulmonary TB or HIV with CD4 below 100.",
+      "sourceBlockId": "b-tbt-hpmz",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-hep-rule",
+      "front": "When do you stop H, R and Z for hepatitis?",
+      "back": "ALT over 3 times the upper limit with symptoms or jaundice, or over 5 times without symptoms.",
+      "sourceBlockId": "b-tbt-hepatitis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-reintro",
+      "front": "After TB drug hepatitis: how are drugs restarted?",
+      "back": "When ALT is below twice the upper limit, one at a time: rifampicin first, then isoniazid; pyrazinamide often left out (2HRE/7HR).",
+      "sourceBlockId": "b-tbt-hepatitis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-pyridoxine",
+      "front": "Who needs pyridoxine with isoniazid?",
+      "back": "Those at risk of neuropathy: diabetes, HIV, alcohol, undernutrition, pregnancy, kidney disease.",
+      "sourceBlockId": "b-tbt-ae-table",
+      "kind": "manual",
+      "sourcePart": "r-neuro"
+    },
+    {
+      "id": "c-tbt-eye",
+      "front": "Loss of red-green vision on TB treatment?",
+      "back": "Ethambutol optic neuritis: stop ethambutol and refer.",
+      "sourceBlockId": "b-tbt-ae-table",
+      "kind": "manual",
+      "sourcePart": "r-eye"
+    },
+    {
+      "id": "c-tbt-ltfu",
+      "front": "TB outcome: lost to follow-up?",
+      "back": "Treatment not started, or interrupted for 2 consecutive months or more.",
+      "sourceBlockId": "b-tbt-outcomes",
+      "kind": "manual",
+      "sourcePart": "i-ltfu"
+    },
+    {
+      "id": "c-tbt-ckd",
+      "front": "TB drugs in kidney failure or dialysis?",
+      "back": "H and R unchanged; Z 25 mg/kg and E 15 mg/kg three times a week, after dialysis.",
+      "sourceBlockId": "b-tbt-special-table",
+      "kind": "manual",
+      "sourcePart": "r-ckd"
+    },
+    {
+      "id": "c-tbt-tbm",
+      "front": "TB meningitis regimen?",
+      "back": "2HRZE/10HR (12 months) with dexamethasone or prednisolone tapered over 6 to 8 weeks.",
+      "sourceBlockId": "b-tbt-special-table",
+      "kind": "manual",
+      "sourcePart": "r-tbm"
+    },
+    {
+      "id": "c-tbt-art",
+      "front": "TB with HIV: when to start ART?",
+      "back": "Within 2 weeks of starting TB treatment, whatever the CD4; in TB meningitis, wait 4 to 8 weeks.",
+      "sourceBlockId": "b-tbt-hiv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-dtg",
+      "front": "Dolutegravir with rifampicin?",
+      "back": "50 mg twice daily, during rifampicin and for 2 weeks after.",
+      "sourceBlockId": "b-tbt-interactions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-prexdr",
+      "front": "Pre-XDR-TB (WHO 2021)?",
+      "back": "MDR or RR-TB plus resistance to any fluoroquinolone.",
+      "sourceBlockId": "b-tbt-dr-defs",
+      "kind": "manual",
+      "sourcePart": "r-prexdr"
+    },
+    {
+      "id": "c-tbt-xdr",
+      "front": "XDR-TB (WHO 2021)?",
+      "back": "Pre-XDR plus resistance to at least one of bedaquiline or linezolid.",
+      "sourceBlockId": "b-tbt-dr-defs",
+      "kind": "manual",
+      "sourcePart": "r-xdr"
+    },
+    {
+      "id": "c-tbt-bpalm",
+      "front": "BPaLM: what and for whom?",
+      "back": "Bedaquiline, pretomanid, linezolid, moxifloxacin for 6 months; MDR/RR-TB, age 14 and over. Drop M (BPaL) if fluoroquinolone-resistant.",
+      "sourceBlockId": "b-tbt-bpalm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-qt",
+      "front": "Which DR-TB drugs prolong QT?",
+      "back": "Bedaquiline, moxifloxacin and clofazimine: ECG at baseline and during treatment.",
+      "sourceBlockId": "b-tbt-dr-toxicity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-tpt-rule",
+      "front": "The rule before any TB preventive treatment?",
+      "back": "Exclude active TB first (symptoms and chest X-ray): TPT given to disease is monotherapy.",
+      "sourceBlockId": "b-tbt-tpt-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-3hp",
+      "front": "3HP?",
+      "back": "Isoniazid and rifapentine once weekly for 12 doses; age 2 years and over.",
+      "sourceBlockId": "b-tbt-tpt-table",
+      "kind": "manual",
+      "sourcePart": "r-3hp"
+    },
+    {
+      "id": "c-tbt-mdr-contact",
+      "front": "TPT for a contact of MDR-TB?",
+      "back": "Levofloxacin daily for 6 months (WHO 2024).",
+      "sourceBlockId": "b-tbt-tpt-table",
+      "kind": "manual",
+      "sourcePart": "r-mdr"
+    },
+    {
+      "id": "c-tbt-bcg",
+      "front": "What does BCG protect against?",
+      "back": "Severe childhood TB, meningitis and miliary; weak and variable against adult pulmonary TB.",
+      "sourceBlockId": "b-tbt-bcg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbt-poshan",
+      "front": "Ni-kshay Poshan Yojana?",
+      "back": "Nutrition support by direct bank transfer to every notified TB patient for the whole treatment: Rs 1,000 a month since 2024 (Rs 500 before).",
+      "sourceBlockId": "b-tbt-india-support",
+      "kind": "manual"
+    }
+  ]
+}

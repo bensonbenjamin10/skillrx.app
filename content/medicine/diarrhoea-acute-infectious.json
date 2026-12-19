@@ -1,0 +1,2061 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "diarrhoea-acute-infectious",
+    "title": "Acute infectious diarrhoea and food poisoning: approach and treatment",
+    "book": "harrisons-21e",
+    "chapter": 133,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 11
+      }
+    ],
+    "aliases": [
+      "Acute gastroenteritis",
+      "Infectious diarrhoea",
+      "Food poisoning",
+      "Travellers' diarrhoea",
+      "Dysentery",
+      "Oral rehydration solution",
+      "Shigellosis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1061,
+      "to": 1065
+    },
+    "guidelines": [
+      "IDSA Clinical Practice Guidelines for Infectious Diarrhea, 2017",
+      "ACG Clinical Guideline: Acute Diarrheal Infections in Adults, 2016",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019",
+      "WHO. The Treatment of Diarrhoea: a manual for physicians and other senior health workers, 2005",
+      "ISTM expert consensus on travelers' diarrhea (Riddle et al., J Travel Med 2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-dia-type",
+    "q-dia-ors"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dia-approach",
+      "level": 1,
+      "text": "Two kinds of acute diarrhoea",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-dia-define",
+      "content": [
+        {
+          "text": "Acute diarrhoea is three or more loose stools a day for "
+        },
+        {
+          "text": "less than 14 days",
+          "bold": true
+        },
+        {
+          "text": ". From 14 to 30 days it is persistent, and beyond 30 days chronic, which points away from most infections. Nearly all acute diarrhoea is infectious and most of it settles on its own within a week. The bedside job is to answer two questions: "
+        },
+        {
+          "text": "how dry is the patient",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "is the gut inflamed",
+          "bold": true
+        },
+        {
+          "text": "? The first decides the fluid; the second decides whether a stool test or an antibiotic might help."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dia-mechanism",
+      "caption": "Non-inflammatory or inflammatory: what each looks like",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Non-inflammatory (secretory)",
+        "Inflammatory (invasive)"
+      ],
+      "rows": [
+        {
+          "id": "r-site",
+          "cells": [
+            "Site",
+            "Small bowel",
+            "Colon"
+          ]
+        },
+        {
+          "id": "r-how",
+          "cells": [
+            "Mechanism",
+            "Enterotoxin or a virus disturbs salt and water transport; the lining stays intact",
+            "Organisms invade or release cytotoxins that damage the lining"
+          ]
+        },
+        {
+          "id": "r-stool",
+          "cells": [
+            "Stool",
+            "Large volume, watery, no blood",
+            "Small volume, frequent, with blood or mucus; tenesmus"
+          ]
+        },
+        {
+          "id": "r-fever",
+          "cells": [
+            "Fever",
+            "Usually absent",
+            "Common"
+          ]
+        },
+        {
+          "id": "r-cells",
+          "cells": [
+            "Stool leucocytes or lactoferrin",
+            "Absent",
+            "Present"
+          ]
+        },
+        {
+          "id": "r-bugs",
+          "cells": [
+            "Usual causes",
+            "V. cholerae, ETEC, norovirus, rotavirus, Giardia, Cryptosporidium, preformed toxins",
+            "Shigella, Campylobacter, non-typhoidal Salmonella, STEC, C. difficile, Entamoeba histolytica"
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            "Main danger",
+            "Dehydration",
+            "Dysentery, sepsis, complications such as HUS"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dia-pearl",
+      "content": [
+        {
+          "text": "Blood and fever mean an inflamed colon.",
+          "bold": true
+        },
+        {
+          "text": " Watery, high-volume stool without fever means a toxin in the small bowel, and the danger there is fluid loss, not the organism. A third, penetrating pattern (Salmonella Typhi, Yersinia) causes fever with little diarrhoea."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dia-history",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-food",
+          "text": [
+            {
+              "text": "Food and timing:",
+              "bold": true
+            },
+            {
+              "text": " a shared meal, how long before the first symptom, who else is ill."
+            }
+          ]
+        },
+        {
+          "id": "i-travel",
+          "text": [
+            {
+              "text": "Travel:",
+              "bold": true
+            },
+            {
+              "text": " ETEC first in travellers; also Campylobacter, Shigella and Giardia."
+            }
+          ]
+        },
+        {
+          "id": "i-abx",
+          "text": [
+            {
+              "text": "Antibiotics in the last 3 months or a hospital stay:",
+              "bold": true
+            },
+            {
+              "text": " think of C. difficile."
+            }
+          ]
+        },
+        {
+          "id": "i-immune",
+          "text": [
+            {
+              "text": "Immunosuppression:",
+              "bold": true
+            },
+            {
+              "text": " HIV with a low CD4 count adds Cryptosporidium, Cyclospora, Cystoisospora, microsporidia and CMV."
+            }
+          ]
+        },
+        {
+          "id": "i-water",
+          "text": [
+            {
+              "text": "Water and seafood:",
+              "bold": true
+            },
+            {
+              "text": " cholera after unsafe water; V. parahaemolyticus after raw shellfish."
+            }
+          ]
+        },
+        {
+          "id": "i-age",
+          "text": [
+            {
+              "text": "Age and frailty:",
+              "bold": true
+            },
+            {
+              "text": " infants, older adults and those on diuretics dry out fastest."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dia-stec-trap",
+      "title": "Where people go wrong: bloody diarrhoea with no fever",
+      "content": [
+        {
+          "text": "Bloody diarrhoea with severe cramps but little or no fever is the classic picture of "
+        },
+        {
+          "text": "Shiga toxin-producing E. coli (STEC, including O157:H7)",
+          "bold": true
+        },
+        {
+          "text": ". Antibiotics can increase toxin release and the risk of haemolytic uraemic syndrome (HUS), so "
+        },
+        {
+          "text": "no antibiotic and no antimotility drug",
+          "bold": true
+        },
+        {
+          "text": " until STEC is excluded. Watch the platelet count, haemoglobin and creatinine for a week; HUS usually appears as the diarrhoea settles."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dia-complications",
+      "content": [
+        {
+          "text": "Infections can leave a mark after the stool settles. "
+        },
+        {
+          "text": "Reactive arthritis",
+          "bold": true
+        },
+        {
+          "text": " follows Shigella, Salmonella, Campylobacter and Yersinia, more often in HLA-B27 carriers. "
+        },
+        {
+          "text": "Guillain-Barré syndrome",
+          "bold": true
+        },
+        {
+          "text": " follows Campylobacter jejuni. "
+        },
+        {
+          "text": "HUS",
+          "bold": true
+        },
+        {
+          "text": " follows STEC and, less often, Shigella dysenteriae type 1. "
+        },
+        {
+          "text": "Post-infectious irritable bowel syndrome",
+          "bold": true
+        },
+        {
+          "text": " follows a bout of any cause in a minority of patients."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dia-q-type",
+      "questionId": "q-dia-type"
+    },
+    {
+      "type": "question",
+      "id": "b-dia-q-stec",
+      "questionId": "q-dia-stec"
+    },
+    {
+      "type": "heading",
+      "id": "h-dia-food",
+      "level": 1,
+      "text": "Food poisoning: the clock names the toxin",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-dia-food-intro",
+      "content": [
+        {
+          "text": "When several people fall ill after one meal, the gap between eating and the first symptom tells you the mechanism. A "
+        },
+        {
+          "text": "toxin already made in the food",
+          "bold": true
+        },
+        {
+          "text": " acts within hours and causes mainly vomiting. Organisms that "
+        },
+        {
+          "text": "make their toxin inside the gut",
+          "bold": true
+        },
+        {
+          "text": " take 8 to 16 hours. Organisms that must "
+        },
+        {
+          "text": "multiply or invade",
+          "bold": true
+        },
+        {
+          "text": " take a day or more and may cause fever or blood."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dia-food-table",
+      "caption": "Food poisoning by incubation period",
+      "rowHeaders": true,
+      "columns": [
+        "Onset after the meal",
+        "Organism",
+        "Typical food",
+        "Main picture"
+      ],
+      "rows": [
+        {
+          "id": "r-f1",
+          "cells": [
+            "1 to 6 hours",
+            "Staphylococcus aureus; Bacillus cereus (emetic toxin)",
+            "S. aureus: milk sweets, custard, cream, ham handled by a carrier. B. cereus: rice cooked earlier and kept warm, then fried",
+            "Sudden vomiting and cramps; little fever; over within a day"
+          ]
+        },
+        {
+          "id": "r-f2",
+          "cells": [
+            "8 to 16 hours",
+            "Clostridium perfringens; Bacillus cereus (diarrhoeal toxin)",
+            "Meat, gravies and dals cooked in bulk and cooled slowly",
+            "Cramps and watery diarrhoea; vomiting uncommon"
+          ]
+        },
+        {
+          "id": "r-f3",
+          "cells": [
+            "More than 16 hours",
+            "Salmonella, Campylobacter, Shigella, STEC, ETEC, Vibrio, norovirus",
+            "Eggs, poultry, raw milk, seafood, contaminated water or salads",
+            "Diarrhoea, often fever; blood with invasive organisms"
+          ]
+        },
+        {
+          "id": "r-f4",
+          "cells": [
+            "12 to 72 hours, neurological",
+            "Clostridium botulinum",
+            "Home-canned or fermented food",
+            "Descending flaccid paralysis with clear mind; an emergency"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dia-food-pearl",
+      "content": [
+        {
+          "text": "Vomiting within 6 hours of a meal means a preformed toxin",
+          "bold": true
+        },
+        {
+          "text": " (S. aureus or emetic B. cereus). The organism does not need to grow in the patient, so antibiotics do nothing; give fluids and wait a day."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dia-food-other",
+      "content": [
+        {
+          "text": "Some food illnesses are not diarrhoea at all. "
+        },
+        {
+          "text": "Scombroid",
+          "bold": true
+        },
+        {
+          "text": " (flushing, headache and itch within an hour of spoiled tuna or mackerel) is histamine poisoning and responds to antihistamines. "
+        },
+        {
+          "text": "Listeria",
+          "bold": true
+        },
+        {
+          "text": " after soft cheese or deli meat causes fever and can cost a pregnancy. Any cluster linked to a meal is an outbreak: report it through IDSP and keep samples of the food and stool."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dia-q-food",
+      "questionId": "q-dia-food"
+    },
+    {
+      "type": "question",
+      "id": "b-dia-q-perfringens",
+      "questionId": "q-dia-perfringens"
+    },
+    {
+      "type": "heading",
+      "id": "h-dia-fluids",
+      "level": 1,
+      "text": "Dehydration and oral rehydration",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-dia-dehyd-table",
+      "caption": "WHO dehydration assessment: two or more signs in a column place the patient",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "No dehydration",
+        "Some dehydration",
+        "Severe dehydration"
+      ],
+      "rows": [
+        {
+          "id": "r-d1",
+          "cells": [
+            "General condition",
+            "Well, alert",
+            "Restless, irritable",
+            "Lethargic or unconscious"
+          ]
+        },
+        {
+          "id": "r-d2",
+          "cells": [
+            "Eyes",
+            "Normal",
+            "Sunken",
+            "Sunken"
+          ]
+        },
+        {
+          "id": "r-d3",
+          "cells": [
+            "Thirst",
+            "Drinks normally",
+            "Thirsty, drinks eagerly",
+            "Drinks poorly or cannot drink"
+          ]
+        },
+        {
+          "id": "r-d4",
+          "cells": [
+            "Skin pinch",
+            "Goes back quickly",
+            "Goes back slowly",
+            "Goes back very slowly (more than 2 seconds)"
+          ]
+        },
+        {
+          "id": "r-d5",
+          "cells": [
+            "Plan",
+            "Plan A: ORS at home",
+            "Plan B: ORS 75 mL/kg over 4 hours, supervised",
+            "Plan C: intravenous Ringer lactate"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dia-dehyd-adult",
+      "content": [
+        {
+          "text": "In adults the same signs work, but add the numbers: a "
+        },
+        {
+          "text": "postural rise in pulse of 30 per minute or a fall in systolic pressure",
+          "bold": true
+        },
+        {
+          "text": ", low urine output, and confusion all point to severe depletion. Check creatinine, sodium, potassium and bicarbonate in anyone who needs intravenous fluid. Older adults, people on diuretics and those with diabetes or kidney disease decompensate early."
+        }
+      ],
+      "segments": [
+        "resident"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dia-ors",
+      "content": [
+        {
+          "text": "Oral rehydration works because "
+        },
+        {
+          "text": "sodium-glucose co-transport (SGLT1) in the small bowel keeps working",
+          "bold": true
+        },
+        {
+          "text": " even when a toxin is driving secretion: each glucose molecule carries sodium, and water follows. "
+        },
+        {
+          "text": "Low-osmolarity ORS (245 mOsm/L)",
+          "bold": true
+        },
+        {
+          "text": " replaced the older 311 mOsm/L formula in 2002 because it reduces stool output, vomiting and the need for intravenous fluid. One packet is dissolved in one litre of clean water, and the mixture is thrown away after 24 hours."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dia-ors-list",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-na",
+          "text": [
+            {
+              "text": "Sodium 75 mmol/L"
+            }
+          ]
+        },
+        {
+          "id": "i-cl",
+          "text": [
+            {
+              "text": "Chloride 65 mmol/L"
+            }
+          ]
+        },
+        {
+          "id": "i-glu",
+          "text": [
+            {
+              "text": "Glucose 75 mmol/L"
+            }
+          ]
+        },
+        {
+          "id": "i-k",
+          "text": [
+            {
+              "text": "Potassium 20 mmol/L"
+            }
+          ]
+        },
+        {
+          "id": "i-cit",
+          "text": [
+            {
+              "text": "Citrate 10 mmol/L"
+            }
+          ]
+        },
+        {
+          "id": "i-osm",
+          "text": [
+            {
+              "text": "Total "
+            },
+            {
+              "text": "245 mOsm/L",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dia-q-dehyd",
+      "questionId": "q-dia-dehyd"
+    },
+    {
+      "type": "trap",
+      "id": "b-dia-ors-trap",
+      "title": "Where people go wrong: anything sweet and wet",
+      "content": [
+        {
+          "text": "Fruit juice, soft drinks, glucose water and sports or energy drinks are "
+        },
+        {
+          "text": "hyperosmolar and low in sodium",
+          "bold": true
+        },
+        {
+          "text": "; they draw water into the gut and can worsen diarrhoea. So does a packet mixed in half the water. Use WHO low-osmolarity ORS made up exactly, or a properly made home fluid only until ORS is to hand."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dia-iv",
+      "content": [
+        {
+          "text": "Give intravenous fluid for severe dehydration, shock, confusion, ileus or vomiting that defeats ORS. "
+        },
+        {
+          "text": "Ringer lactate",
+          "bold": true
+        },
+        {
+          "text": " is the best ready fluid because it brings potassium and a base; normal saline will do if nothing else is there. Switch to ORS as soon as the patient can drink. "
+        },
+        {
+          "text": "Keep feeding",
+          "bold": true
+        },
+        {
+          "text": ": breastfeeding continues throughout, and children and adults eat normal meals once rehydrated."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dia-zinc",
+      "content": [
+        {
+          "text": "Children aged 6 months to 5 years get "
+        },
+        {
+          "text": "zinc 20 mg once daily for 10 to 14 days",
+          "bold": true
+        },
+        {
+          "text": " (10 mg under 6 months). It shortens the episode and lowers the chance of another in the next 2 to 3 months. Adults do not need zinc."
+        }
+      ],
+      "segments": [
+        "pg",
+        "mbbs"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dia-symptomatic",
+      "content": [
+        {
+          "text": "Loperamide",
+          "bold": true
+        },
+        {
+          "text": " (4 mg, then 2 mg after each loose stool, up to 16 mg a day) shortens watery diarrhoea in adults. "
+        },
+        {
+          "text": "Do not use it with blood in the stool, high fever or suspected STEC or C. difficile",
+          "bold": true
+        },
+        {
+          "text": ", nor in children. Racecadotril, an enkephalinase inhibitor, reduces secretion without slowing the gut. A single dose of ondansetron helps a vomiting child take ORS. Probiotics are not recommended for adults (ACG 2016)."
+        }
+      ],
+      "segments": [
+        "resident"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dia-india-ors",
+      "content": [
+        {
+          "text": "India packs "
+        },
+        {
+          "text": "ORS and zinc together",
+          "bold": true
+        },
+        {
+          "text": " for children with diarrhoea and runs a yearly monsoon campaign, the Intensified Diarrhoea Control Fortnight, renamed the "
+        },
+        {
+          "text": "Stop Diarrhoea Campaign",
+          "bold": true
+        },
+        {
+          "text": " in 2024, in which ASHAs deliver co-packs to every home with a child under five. NFHS-5 (2019 to 2021) found that only about six in ten children with diarrhoea received ORS and about three in ten received zinc. Diarrhoea remains a leading cause of death in Indian children under five."
+        }
+      ],
+      "sources": [
+        "MoHFW: Stop Diarrhoea Campaign operational guidelines, 2024",
+        "National Family Health Survey (NFHS-5), 2019 to 2021",
+        "MoHFW: Intensified Diarrhoea Control Fortnight guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dia-q-ors",
+      "questionId": "q-dia-ors"
+    },
+    {
+      "type": "question",
+      "id": "b-dia-q-loperamide",
+      "questionId": "q-dia-loperamide"
+    },
+    {
+      "type": "heading",
+      "id": "h-dia-drugs",
+      "level": 1,
+      "text": "Tests and antibiotics: who needs them",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-dia-test-who",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-t1",
+          "text": [
+            {
+              "text": "Fever, bloody or mucoid stool, severe cramps or tenderness, or signs of sepsis."
+            }
+          ]
+        },
+        {
+          "id": "i-t2",
+          "text": [
+            {
+              "text": "Diarrhoea lasting more than 7 days, or severe enough to need admission."
+            }
+          ]
+        },
+        {
+          "id": "i-t3",
+          "text": [
+            {
+              "text": "Immunosuppression, infancy, or old age with frailty."
+            }
+          ]
+        },
+        {
+          "id": "i-t4",
+          "text": [
+            {
+              "text": "An outbreak, a food handler, or a health or child-care worker."
+            }
+          ]
+        },
+        {
+          "id": "i-t5",
+          "text": [
+            {
+              "text": "Antibiotics in the last 3 months or onset in hospital: test for C. difficile."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dia-test-how",
+      "content": [
+        {
+          "text": "IDSA 2017 advises a stool test only for the patients in that list; "
+        },
+        {
+          "text": "watery diarrhoea of less than a week in a well adult needs none",
+          "bold": true
+        },
+        {
+          "text": ". Culture finds Salmonella, Shigella and Campylobacter and gives susceptibilities. Multiplex PCR panels are fast and broad but detect carriage and dead organisms, and they give no susceptibility, so a positive bacterial panel should be followed by culture. Diarrhoea that starts after 3 days in hospital is rarely Salmonella or Shigella: "
+        },
+        {
+          "text": "test for C. difficile toxin instead of sending a routine culture.",
+          "bold": true
+        },
+        {
+          "text": " C. difficile infection has its own note (chapter 134)."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dia-cdiff-pearl",
+      "content": [
+        {
+          "text": "Antibiotics in the last 3 months, or a new diarrhoea after 3 days in hospital: test for C. difficile.",
+          "bold": true
+        },
+        {
+          "text": " Stop the inciting antibiotic if you can, and avoid loperamide until the result is back."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dia-abx",
+      "content": [
+        {
+          "text": "Most acute diarrhoea needs "
+        },
+        {
+          "text": "no antibiotic",
+          "bold": true
+        },
+        {
+          "text": " (IDSA 2017, ACG 2016): it settles on its own, and antibiotics add side effects, resistance and, in STEC, harm. Give an empirical antibiotic for "
+        },
+        {
+          "text": "dysentery with fever",
+          "bold": true
+        },
+        {
+          "text": " (presumed Shigella), "
+        },
+        {
+          "text": "suspected cholera with dehydration",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "moderate to severe travellers' diarrhoea",
+          "bold": true
+        },
+        {
+          "text": ", sepsis, infants under 3 months, and people with significant immunosuppression. In India and the rest of South Asia, "
+        },
+        {
+          "text": "azithromycin",
+          "bold": true
+        },
+        {
+          "text": " is the usual oral choice because Shigella and Campylobacter are now mostly resistant to fluoroquinolones; ceftriaxone is used for those too ill to take tablets."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dia-q-cdiff",
+      "questionId": "q-dia-cdiff"
+    },
+    {
+      "type": "table",
+      "id": "b-dia-abx-table",
+      "caption": "Directed treatment once the organism is known",
+      "rowHeaders": true,
+      "columns": [
+        "Organism",
+        "Antibiotic?",
+        "Usual choice"
+      ],
+      "rows": [
+        {
+          "id": "r-a1",
+          "cells": [
+            "Shigella",
+            "Yes, always",
+            "Azithromycin 500 mg daily for 3 days, or ceftriaxone; ciprofloxacin only if shown susceptible"
+          ]
+        },
+        {
+          "id": "r-a2",
+          "cells": [
+            "Campylobacter",
+            "If severe, bloody or prolonged, or immunosuppressed",
+            "Azithromycin 500 mg daily for 3 days"
+          ]
+        },
+        {
+          "id": "r-a3",
+          "cells": [
+            "Non-typhoidal Salmonella",
+            "No, unless high risk: infants under 3 months, over 50 with vascular disease or prostheses, immunosuppression, sepsis",
+            "Ceftriaxone or azithromycin; treatment otherwise prolongs carriage"
+          ]
+        },
+        {
+          "id": "r-a4",
+          "cells": [
+            "STEC (O157:H7)",
+            "No",
+            "Fluids and watch for HUS"
+          ]
+        },
+        {
+          "id": "r-a5",
+          "cells": [
+            "Vibrio cholerae",
+            "Yes, with dehydration",
+            "Doxycycline 300 mg once, or azithromycin 1 g once"
+          ]
+        },
+        {
+          "id": "r-a6",
+          "cells": [
+            "Giardia",
+            "Yes",
+            "Tinidazole 2 g once, or metronidazole for 5 to 7 days"
+          ]
+        },
+        {
+          "id": "r-a7",
+          "cells": [
+            "Entamoeba histolytica colitis",
+            "Yes",
+            "Metronidazole, then a luminal agent (paromomycin or diloxanide furoate)"
+          ]
+        },
+        {
+          "id": "r-a8",
+          "cells": [
+            "C. difficile",
+            "Yes",
+            "Oral vancomycin or fidaxomicin (see chapter 134)"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-dia-algorithm",
+      "title": "Acute diarrhoea in an adult: the first decisions",
+      "nodes": [
+        {
+          "id": "n-dry",
+          "text": "Severe dehydration: shock, confusion or unable to drink?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Intravenous Ringer lactate now (Plan C), then ORS; blood tests; reassess the stool once stable."
+            },
+            {
+              "label": "No",
+              "to": "n-blood"
+            }
+          ]
+        },
+        {
+          "id": "n-blood",
+          "text": "Blood in the stool?",
+          "branches": [
+            {
+              "label": "Yes, with fever",
+              "outcome": "Dysentery: stool culture, then empirical azithromycin; no loperamide."
+            },
+            {
+              "label": "Yes, little or no fever",
+              "outcome": "Suspect STEC: stool for Shiga toxin and culture; no antibiotic, no loperamide; watch for HUS."
+            },
+            {
+              "label": "No",
+              "to": "n-risk"
+            }
+          ]
+        },
+        {
+          "id": "n-risk",
+          "text": "Recent antibiotics or hospital stay, immunosuppression, or more than 7 days?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Targeted stool tests (C. difficile toxin, culture, parasites by setting) and treat what is found."
+            },
+            {
+              "label": "No",
+              "outcome": "ORS and food; loperamide if watery and afebrile; no test, no antibiotic. Return if blood, fever or dehydration."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dia-q-shigella",
+      "questionId": "q-dia-shigella"
+    },
+    {
+      "type": "text",
+      "id": "b-dia-travel",
+      "content": [
+        {
+          "text": "Travellers' diarrhoea",
+          "bold": true
+        },
+        {
+          "text": " is mostly ETEC, with Campylobacter, Shigella and norovirus behind it. The 2017 ISTM consensus and ACG 2016 grade it by its effect on the trip: "
+        },
+        {
+          "text": "mild",
+          "bold": true
+        },
+        {
+          "text": " (tolerable): fluids and loperamide, no antibiotic; "
+        },
+        {
+          "text": "moderate",
+          "bold": true
+        },
+        {
+          "text": " (plans disrupted): an antibiotic may be used; "
+        },
+        {
+          "text": "severe",
+          "bold": true
+        },
+        {
+          "text": " (incapacitating, or any dysentery): an antibiotic should be used. "
+        },
+        {
+          "text": "Azithromycin 1 g once",
+          "bold": true
+        },
+        {
+          "text": " (or 500 mg daily for 3 days) is the choice for severe illness, dysentery and travel in South or Southeast Asia, where fluoroquinolone-resistant Campylobacter is common. Rifaximin suits only non-invasive watery diarrhoea. Routine prophylaxis is not advised."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dia-india-icmr",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ICMR 2019 treatment guidelines",
+          "bold": true
+        },
+        {
+          "text": " advise ORS and no antibiotic for acute watery diarrhoea, and keep antibiotics for dysentery, suspected cholera and the very ill, chosen by local resistance data. ICMR's AMR surveillance network reports "
+        },
+        {
+          "text": "Shigella largely resistant to fluoroquinolones",
+          "bold": true
+        },
+        {
+          "text": ", with ceftriaxone and azithromycin resistance now emerging, and widespread fluoroquinolone resistance in non-typhoidal Salmonella and Campylobacter. That makes the common fixed-dose combinations of a fluoroquinolone with a nitroimidazole (ofloxacin-ornidazole and similar) a poor and resistance-driving choice for loose stools."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019",
+        "ICMR Antimicrobial Resistance Research and Surveillance Network annual reports"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dia-q-travel",
+      "questionId": "q-dia-travel"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-dia-lesson",
+      "title": "A wedding feast, then bloody diarrhoea",
+      "minutes": 5,
+      "reason": "Acute diarrhoea is managed by a short chain of calls: what kind it is, how dry the patient is, and whether an antibiotic helps. Making each call on one patient teaches the order better than reading the rules.",
+      "intro": "Take one adult from the first history to the culture result.",
+      "case": [
+        {
+          "text": "A 30-year-old man comes in "
+        },
+        {
+          "text": "36 hours after a wedding feast",
+          "bold": true
+        },
+        {
+          "text": " with 12 stools a day, cramps and a temperature of "
+        },
+        {
+          "text": "38.8 °C",
+          "bold": true
+        },
+        {
+          "text": ". Several other guests are ill."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-type",
+          "prompt": "Sort these findings: do they point to an inflamed colon or to a toxin in the small bowel?",
+          "hint": "Ask whether the lining is damaged.",
+          "why": [
+            {
+              "text": "Blood, mucus, tenesmus, fever and stool leucocytes mean invasion of the colon. Large watery stools without fever, and vomiting soon after a meal, mean a toxin acting on an intact lining."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-inflam",
+              "label": "Inflamed colon"
+            },
+            {
+              "id": "bin-toxin",
+              "label": "Toxin, intact lining"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-blood",
+              "text": "Small stools with blood and mucus",
+              "bin": "bin-inflam",
+              "why": "Blood means the mucosa is breached."
+            },
+            {
+              "id": "it-tenesmus",
+              "text": "Tenesmus",
+              "bin": "bin-inflam",
+              "why": "Tenesmus comes from an inflamed rectum."
+            },
+            {
+              "id": "it-lacto",
+              "text": "Stool lactoferrin positive",
+              "bin": "bin-inflam",
+              "why": "Lactoferrin marks neutrophils in the stool, so inflammation."
+            },
+            {
+              "id": "it-rice",
+              "text": "Litres of painless watery stool",
+              "bin": "bin-toxin",
+              "why": "High-volume watery stool is secretory, from the small bowel."
+            },
+            {
+              "id": "it-vomit",
+              "text": "Vomiting 3 hours after the meal",
+              "bin": "bin-toxin",
+              "why": "Vomiting within 6 hours means a preformed toxin."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-dry",
+          "prompt": "He is restless and thirsty, his eyes are sunken and a skin pinch goes back slowly. He can drink. What fluid plan?",
+          "adds": [
+            {
+              "text": "Pulse 104, blood pressure 118/76 mmHg lying, drinking eagerly."
+            }
+          ],
+          "hint": "Count the signs in the WHO columns.",
+          "why": [
+            {
+              "text": "Restless, sunken eyes, thirsty and a slow skin pinch: "
+            },
+            {
+              "text": "some dehydration",
+              "bold": true
+            },
+            {
+              "text": ". Plan B: ORS about 75 mL/kg over 4 hours, then reassess."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-planb",
+              "text": "ORS about 75 mL/kg over 4 hours, then reassess",
+              "right": true
+            },
+            {
+              "id": "op-planc",
+              "text": "Ringer lactate 100 mL/kg over 3 hours",
+              "why": "Plan C is for severe dehydration: lethargy, shock or inability to drink."
+            },
+            {
+              "id": "op-juice",
+              "text": "Plenty of fruit juice and coconut water at home",
+              "why": "Juices are hyperosmolar and low in sodium; this is Plan B, not home fluids."
+            },
+            {
+              "id": "op-nil",
+              "text": "Nil by mouth to rest the gut",
+              "why": "Starving the gut helps nothing; ORS absorbs even in active diarrhoea."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-abx",
+          "prompt": "Stool sent for culture. Which treatment now?",
+          "hint": "Think of Indian Shigella resistance.",
+          "why": [
+            {
+              "text": "Fever with bloody diarrhoea is dysentery, presumed Shigella, which deserves an antibiotic. In India, "
+            },
+            {
+              "text": "azithromycin",
+              "bold": true
+            },
+            {
+              "text": " is the oral choice because most Shigella resist fluoroquinolones."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-azi",
+              "text": "Azithromycin 500 mg daily for 3 days",
+              "right": true
+            },
+            {
+              "id": "op-cipro",
+              "text": "Ciprofloxacin 500 mg twice daily",
+              "why": "Most Shigella in India resist fluoroquinolones; use it only if the culture shows susceptibility."
+            },
+            {
+              "id": "op-oflo",
+              "text": "Ofloxacin-ornidazole combination",
+              "why": "A fluoroquinolone again, plus a drug he does not need; it breeds resistance."
+            },
+            {
+              "id": "op-lop",
+              "text": "Loperamide to cut the stool frequency",
+              "why": "Antimotility drugs in dysentery can prolong the illness and risk toxic megacolon."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-culture",
+          "prompt": "On day 3 the culture grows Shigella flexneri, resistant to ciprofloxacin and susceptible to azithromycin and ceftriaxone. What do you tell the team?",
+          "adds": [
+            {
+              "text": "Day 3: afebrile, 4 stools a day, no blood."
+            }
+          ],
+          "why": [
+            {
+              "text": "The culture confirms the empirical choice, and the cluster after the feast is an outbreak."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Complete 3 days of azithromycin",
+              "bold": true
+            },
+            {
+              "text": ", keep ORS going, and report the cluster to IDSP. Shigella spreads with a tiny dose: hand washing with soap and keeping him away from food handling until his stools are normal."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Sort first: blood, mucus, tenesmus and fever mean an inflamed colon; high-volume watery stool or early vomiting means a toxin on an intact lining. Grade dehydration with the WHO signs: restless, sunken eyes, thirsty and a slow skin pinch is some dehydration, treated with ORS about 75 mL/kg over 4 hours. Fever with bloody diarrhoea is presumed Shigella: in India give azithromycin, since most Shigella resist fluoroquinolones, and avoid loperamide. When the culture confirms susceptibility, finish 3 days, report the cluster to IDSP and stress hand washing."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-dia-summary",
+      "points": [
+        {
+          "id": "p-1",
+          "text": [
+            {
+              "text": "Acute diarrhoea is under 14 days. Ask how dry, and whether the colon is inflamed (blood, fever, tenesmus)."
+            }
+          ]
+        },
+        {
+          "id": "p-2",
+          "text": [
+            {
+              "text": "Preformed toxin (S. aureus, emetic B. cereus): vomiting in 1 to 6 hours. C. perfringens: 8 to 16 hours. Infection: over 16 hours."
+            }
+          ]
+        },
+        {
+          "id": "p-3",
+          "text": [
+            {
+              "text": "Bloody diarrhoea with little fever: think STEC; no antibiotic, no loperamide, watch for HUS."
+            }
+          ]
+        },
+        {
+          "id": "p-4",
+          "text": [
+            {
+              "text": "WHO signs set the plan: A at home, B ORS 75 mL/kg over 4 hours, C intravenous Ringer lactate."
+            }
+          ]
+        },
+        {
+          "id": "p-5",
+          "text": [
+            {
+              "text": "Low-osmolarity ORS: 245 mOsm/L, sodium 75 and glucose 75 mmol/L. Zinc 20 mg for 10 to 14 days in children."
+            }
+          ]
+        },
+        {
+          "id": "p-6",
+          "text": [
+            {
+              "text": "Most acute diarrhoea needs no test and no antibiotic (IDSA 2017, ACG 2016)."
+            }
+          ]
+        },
+        {
+          "id": "p-7",
+          "text": [
+            {
+              "text": "Dysentery with fever: azithromycin in India; Shigella resists fluoroquinolones."
+            }
+          ]
+        },
+        {
+          "id": "p-8",
+          "text": [
+            {
+              "text": "Recent antibiotics or hospital onset: test for C. difficile."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dia-type",
+      "stem": "A 25-year-old woman has had 6 small stools a day for 2 days with visible blood, mucus, tenesmus and a temperature of 38.6 °C. Where is the disease, and what is the likely mechanism?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Small bowel; an enterotoxin raising cyclic AMP"
+        },
+        {
+          "key": "B",
+          "text": "Colon; invasion of the mucosa"
+        },
+        {
+          "key": "C",
+          "text": "Small bowel; a preformed toxin in food"
+        },
+        {
+          "key": "D",
+          "text": "Colon; osmotic diarrhoea from unabsorbed sugars"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Toxin-mediated diarrhoea is the commonest kind, so it feels like a safe default. But it gives large watery stools without blood or fever.",
+          "C": "Food poisoning comes to mind with any acute diarrhoea, but preformed toxins cause early vomiting, not dysentery.",
+          "D": "Osmotic diarrhoea is a real mechanism, but it stops with fasting and has no blood or fever."
+        },
+        "whyRight": "Small frequent stools with blood, mucus and tenesmus come from an inflamed colon. Fever adds to the picture of an invasive organism such as Shigella or Campylobacter.",
+        "memoryCues": [
+          "Blood plus fever: the colon is inflamed.",
+          "Watery and large: small bowel toxin."
+        ],
+        "allOptions": {
+          "A": "Secretory, small bowel: cholera, ETEC.",
+          "B": "Correct.",
+          "C": "Early vomiting, no blood.",
+          "D": "Stops with fasting."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for Infectious Diarrhea, 2017"
+          },
+          {
+            "source": "Harrison's 21e, Acute Infectious Diarrheal Diseases and Bacterial Food Poisoning"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "diarrhoea",
+        "approach"
+      ],
+      "teaches": [
+        "b-dia-mechanism"
+      ]
+    },
+    {
+      "id": "q-dia-stec",
+      "stem": "A 22-year-old has had bloody diarrhoea and severe cramps for 3 days after eating a street burger. He is afebrile. Platelets and creatinine are normal. Which plan is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ciprofloxacin for 3 days"
+        },
+        {
+          "key": "B",
+          "text": "Azithromycin and loperamide"
+        },
+        {
+          "key": "C",
+          "text": "Stool for Shiga toxin and culture, fluids, no antibiotic, recheck blood counts and creatinine"
+        },
+        {
+          "key": "D",
+          "text": "Metronidazole for presumed amoebic colitis"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Bloody diarrhoea feels like it needs an antibiotic. In STEC, antibiotics may raise the risk of haemolytic uraemic syndrome.",
+          "B": "Azithromycin is the Indian choice for dysentery, but this afebrile picture suggests STEC, and loperamide adds to the risk of HUS.",
+          "D": "Amoebic colitis does cause bloody stools in India, but it comes on more slowly and the burger and missing fever point to STEC."
+        },
+        "whyRight": "Bloody diarrhoea with marked cramps and little fever is STEC until proven otherwise. Antibiotics and antimotility drugs are avoided, and the platelet count, haemoglobin and creatinine are watched for HUS.",
+        "memoryCues": [
+          "Blood without fever: think STEC, hold the antibiotic."
+        ],
+        "allOptions": {
+          "A": "May increase HUS risk.",
+          "B": "Both are wrong in STEC.",
+          "C": "Correct.",
+          "D": "Slower onset; not the best fit."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for Infectious Diarrhea, 2017"
+          },
+          {
+            "source": "Harrison's 21e, Acute Infectious Diarrheal Diseases and Bacterial Food Poisoning"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diarrhoea",
+        "STEC"
+      ],
+      "teaches": [
+        "b-dia-stec-trap"
+      ]
+    },
+    {
+      "id": "q-dia-food",
+      "stem": "Twelve people at a hostel start vomiting about 2 hours after a breakfast of fried rice made from the previous night's rice. None has a fever. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clostridium perfringens"
+        },
+        {
+          "key": "B",
+          "text": "Bacillus cereus emetic toxin"
+        },
+        {
+          "key": "C",
+          "text": "Salmonella enterica"
+        },
+        {
+          "key": "D",
+          "text": "Norovirus"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "C. perfringens is the classic bulk-cooked food bug, but it takes 8 to 16 hours and causes diarrhoea more than vomiting.",
+          "C": "Salmonella is the food poisoning everyone remembers, but it needs a day or more to incubate and usually causes fever.",
+          "D": "Norovirus causes vomiting outbreaks in hostels, but its incubation is 12 to 48 hours."
+        },
+        "whyRight": "Vomiting within a few hours of reheated rice is the emetic toxin of B. cereus, made in the rice before it is eaten. It needs no antibiotic.",
+        "memoryCues": [
+          "Rice kept warm, then fried: B. cereus, vomiting in hours."
+        ],
+        "allOptions": {
+          "A": "8 to 16 hours, diarrhoea.",
+          "B": "Correct.",
+          "C": "Over 16 hours, fever.",
+          "D": "12 to 48 hours."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Infectious Diarrheal Diseases and Bacterial Food Poisoning"
+          },
+          {
+            "source": "CDC: Bacillus cereus food poisoning"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "food poisoning"
+      ],
+      "teaches": [
+        "b-dia-food-table"
+      ]
+    },
+    {
+      "id": "q-dia-perfringens",
+      "stem": "Guests at a function develop cramps and watery diarrhoea, with little vomiting, about 10 hours after a meal of mutton curry cooked in bulk the day before and cooled slowly. Which statement about the cause is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A toxin made in the food before it was eaten; antibiotics are needed"
+        },
+        {
+          "key": "B",
+          "text": "Spores survived cooking, grew as the food cooled, and released toxin in the gut; no antibiotic is needed"
+        },
+        {
+          "key": "C",
+          "text": "An invasive organism; expect fever and blood"
+        },
+        {
+          "key": "D",
+          "text": "A neurotoxin; watch for paralysis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A preformed toxin fits food poisoning in general, but that causes vomiting within 6 hours, and antibiotics would not help anyway.",
+          "C": "Organisms that invade take longer than 16 hours and cause fever, which these guests do not have.",
+          "D": "Botulism follows slowly cooled or preserved food, but it presents with descending paralysis, not cramps and diarrhoea."
+        },
+        "whyRight": "Ten hours and diarrhoea after bulk-cooked meat cooled slowly is Clostridium perfringens. Spores survive cooking, multiply as the food cools, and the organism releases its enterotoxin in the gut. It settles within a day.",
+        "memoryCues": [
+          "8 to 16 hours, diarrhoea after bulk meat: C. perfringens."
+        ],
+        "allOptions": {
+          "A": "That is S. aureus or emetic B. cereus timing.",
+          "B": "Correct.",
+          "C": "Wrong timing and picture.",
+          "D": "Botulism is neurological."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Infectious Diarrheal Diseases and Bacterial Food Poisoning"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "food poisoning"
+      ],
+      "teaches": [
+        "b-dia-food-intro",
+        "b-dia-food-table"
+      ]
+    },
+    {
+      "id": "q-dia-dehyd",
+      "stem": "A 3-year-old with diarrhoea for 2 days is lethargic and drinks poorly. Her eyes are sunken and a skin pinch goes back very slowly. What is her plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Plan A: ORS after each loose stool at home"
+        },
+        {
+          "key": "B",
+          "text": "Plan B: ORS 75 mL/kg over 4 hours in the clinic"
+        },
+        {
+          "key": "C",
+          "text": "Plan C: intravenous Ringer lactate"
+        },
+        {
+          "key": "D",
+          "text": "Admit and give zinc alone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She still has diarrhoea and is not in shock, which can tempt home care, but lethargy and very slow skin pinch are severe signs.",
+          "B": "Sunken eyes are a sign of some dehydration too, so Plan B is tempting, but lethargy, poor drinking and very slow skin pinch move her to severe.",
+          "D": "Zinc is right for a child with diarrhoea, but it treats nothing urgent; fluid comes first."
+        },
+        "whyRight": "Two or more signs from the severe column (lethargic, drinks poorly, very slow skin pinch) mean severe dehydration: Plan C, intravenous Ringer lactate, then ORS when she can drink.",
+        "memoryCues": [
+          "Lethargic and cannot drink: Plan C."
+        ],
+        "allOptions": {
+          "A": "No dehydration only.",
+          "B": "Some dehydration.",
+          "C": "Correct.",
+          "D": "Zinc is an add-on."
+        },
+        "references": [
+          {
+            "source": "WHO. The Treatment of Diarrhoea: a manual for physicians and other senior health workers, 2005"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dehydration",
+        "children"
+      ],
+      "teaches": [
+        "b-dia-dehyd-table"
+      ]
+    },
+    {
+      "id": "q-dia-ors",
+      "stem": "Why is low-osmolarity ORS (245 mOsm/L) preferred to the older 311 mOsm/L formula?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It contains more glucose, so more sodium is absorbed"
+        },
+        {
+          "key": "B",
+          "text": "It reduces stool output, vomiting and the need for intravenous fluid"
+        },
+        {
+          "key": "C",
+          "text": "It contains no potassium, so it is safe in renal failure"
+        },
+        {
+          "key": "D",
+          "text": "It works without SGLT1"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Glucose drives sodium uptake, so more glucose sounds better. But extra glucose raises osmolarity and pulls water into the gut; the new ORS has less.",
+          "C": "The new formula still has potassium, 20 mmol/L; only sodium and glucose were cut.",
+          "D": "All ORS depends on SGLT1 co-transport; that is why it works in cholera."
+        },
+        "whyRight": "Cutting sodium and glucose to 75 mmol/L each brought osmolarity to 245 mOsm/L. Trials showed less stool output, less vomiting and fewer intravenous drips, and WHO switched in 2002.",
+        "memoryCues": [
+          "245: less is more.",
+          "Sodium 75, glucose 75."
+        ],
+        "allOptions": {
+          "A": "It has less glucose.",
+          "B": "Correct.",
+          "C": "Potassium is 20 mmol/L.",
+          "D": "SGLT1 is the whole point."
+        },
+        "references": [
+          {
+            "source": "WHO. The Treatment of Diarrhoea: a manual for physicians and other senior health workers, 2005"
+          },
+          {
+            "source": "WHO/UNICEF joint statement on reduced osmolarity ORS, 2004"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ORS"
+      ],
+      "teaches": [
+        "b-dia-ors"
+      ]
+    },
+    {
+      "id": "q-dia-loperamide",
+      "stem": "In which patient is loperamide reasonable?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 30-year-old with watery diarrhoea for 1 day, afebrile, no blood"
+        },
+        {
+          "key": "B",
+          "text": "A 4-year-old with watery diarrhoea"
+        },
+        {
+          "key": "C",
+          "text": "A 60-year-old on day 6 of clindamycin with new diarrhoea"
+        },
+        {
+          "key": "D",
+          "text": "A 25-year-old with fever and bloody stools"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Watery diarrhoea seems the right setting, but loperamide is not used in young children because of ileus and drowsiness.",
+          "C": "Slowing the stool sounds kind, but this is likely C. difficile; antimotility drugs can precipitate toxic megacolon.",
+          "D": "Fewer stools would help comfort, but in dysentery, holding back an invasive organism can prolong the illness."
+        },
+        "whyRight": "Loperamide suits an adult with watery, non-bloody diarrhoea and no fever. It is avoided in children, in dysentery and in suspected STEC or C. difficile.",
+        "memoryCues": [
+          "Loperamide: adult, watery, afebrile, no blood."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not in young children.",
+          "C": "Likely C. difficile.",
+          "D": "Dysentery."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for Infectious Diarrhea, 2017"
+          },
+          {
+            "source": "ACG Clinical Guideline: Acute Diarrheal Infections in Adults, 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "diarrhoea",
+        "treatment"
+      ],
+      "teaches": [
+        "b-dia-symptomatic"
+      ]
+    },
+    {
+      "id": "q-dia-cdiff",
+      "stem": "A 68-year-old admitted for pneumonia develops 5 watery stools a day on hospital day 6. He finished ceftriaxone yesterday. What is the most useful stool test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Routine stool culture for Salmonella and Shigella"
+        },
+        {
+          "key": "B",
+          "text": "C. difficile testing (GDH or NAAT with toxin)"
+        },
+        {
+          "key": "C",
+          "text": "Ova and cysts, three samples"
+        },
+        {
+          "key": "D",
+          "text": "No test; give loperamide"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Culture is the reflex stool test, but diarrhoea that starts after 3 days in hospital is rarely Salmonella or Shigella.",
+          "C": "Parasites are common in India, but they do not start on day 6 of an admission.",
+          "D": "It may be antibiotic-associated diarrhoea, but C. difficile must be excluded, and loperamide can do harm if it is."
+        },
+        "whyRight": "New diarrhoea after 3 days in hospital, on antibiotics, is C. difficile until shown otherwise. Test for it and skip the routine culture.",
+        "memoryCues": [
+          "Hospital day 3 or later: C. difficile, not culture."
+        ],
+        "allOptions": {
+          "A": "Low yield after 3 days.",
+          "B": "Correct.",
+          "C": "Wrong setting.",
+          "D": "Unsafe until C. difficile is excluded."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for Infectious Diarrhea, 2017"
+          },
+          {
+            "source": "IDSA/SHEA Clostridioides difficile guideline, 2017 and 2021 update"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "C. difficile"
+      ],
+      "teaches": [
+        "b-dia-test-how"
+      ]
+    },
+    {
+      "id": "q-dia-shigella",
+      "stem": "A 35-year-old in Pune has fever, tenesmus and bloody stools for 2 days. He is not dehydrated and can take tablets. Which empirical antibiotic is best while the culture is awaited?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ciprofloxacin"
+        },
+        {
+          "key": "B",
+          "text": "Azithromycin"
+        },
+        {
+          "key": "C",
+          "text": "Ofloxacin-ornidazole"
+        },
+        {
+          "key": "D",
+          "text": "Amoxicillin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ciprofloxacin was the textbook dysentery drug for years, but most Shigella in India are now resistant.",
+          "C": "The combination is sold everywhere for loose stools, but it is a fluoroquinolone and Shigella resist it.",
+          "D": "Amoxicillin is safe and familiar, but Shigella is widely resistant to ampicillin."
+        },
+        "whyRight": "Dysentery with fever is presumed Shigella. With high fluoroquinolone resistance in India, azithromycin is the oral choice; ceftriaxone if he cannot take tablets.",
+        "memoryCues": [
+          "Indian dysentery: azithromycin first."
+        ],
+        "allOptions": {
+          "A": "Resistance is common.",
+          "B": "Correct.",
+          "C": "Fluoroquinolone again.",
+          "D": "Ampicillin resistance."
+        },
+        "references": [
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019"
+          },
+          {
+            "source": "IDSA Clinical Practice Guidelines for Infectious Diarrhea, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dysentery",
+        "Shigella"
+      ],
+      "teaches": [
+        "b-dia-abx",
+        "b-dia-abx-table"
+      ]
+    },
+    {
+      "id": "q-dia-travel",
+      "stem": "A visitor to Delhi has 6 watery stools on day 3 of her trip with fever of 38.5 °C and is confined to her hotel room. Which treatment fits current guidance?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fluids only; antibiotics are never used for travellers' diarrhoea"
+        },
+        {
+          "key": "B",
+          "text": "Azithromycin 1 g once, with fluids"
+        },
+        {
+          "key": "C",
+          "text": "Rifaximin for 3 days"
+        },
+        {
+          "key": "D",
+          "text": "Ciprofloxacin 500 mg twice daily for 7 days"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Most travellers' diarrhoea does settle on its own, but incapacitating illness is severe and should be treated.",
+          "C": "Rifaximin is licensed for travellers' diarrhoea, but not for fever or invasive disease.",
+          "D": "A fluoroquinolone used to be standard, but Campylobacter in South Asia is mostly resistant, and 7 days is longer than needed."
+        },
+        "whyRight": "Incapacitating travellers' diarrhoea with fever is severe. Azithromycin 1 g once (or 500 mg daily for 3 days) is the choice in South Asia.",
+        "memoryCues": [
+          "Severe travellers' diarrhoea in Asia: azithromycin."
+        ],
+        "allOptions": {
+          "A": "Severe illness is treated.",
+          "B": "Correct.",
+          "C": "Not with fever.",
+          "D": "Resistance, and too long."
+        },
+        "references": [
+          {
+            "source": "ISTM expert consensus on travelers' diarrhea (Riddle et al., J Travel Med 2017)"
+          },
+          {
+            "source": "ACG Clinical Guideline: Acute Diarrheal Infections in Adults, 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "travellers' diarrhoea"
+      ],
+      "teaches": [
+        "b-dia-travel"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dia-define",
+      "front": "Acute, persistent and chronic diarrhoea: the cut-offs?",
+      "back": "Acute under 14 days; persistent 14 to 30 days; chronic over 30 days.",
+      "sourceBlockId": "b-dia-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-inflam",
+      "front": "Signs of inflammatory (invasive) diarrhoea?",
+      "back": "Fever, blood or mucus, tenesmus, small frequent stools, faecal leucocytes or lactoferrin. Site: colon.",
+      "sourceBlockId": "b-dia-mechanism",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-stec",
+      "front": "Bloody diarrhoea, severe cramps, little fever: what and what not to do?",
+      "back": "Suspect STEC: no antibiotic, no loperamide; watch platelets, haemoglobin and creatinine for HUS.",
+      "sourceBlockId": "b-dia-stec-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-gbs",
+      "front": "Which diarrhoeal infection precedes Guillain-Barré syndrome?",
+      "back": "Campylobacter jejuni.",
+      "sourceBlockId": "b-dia-complications",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-food-early",
+      "front": "Vomiting 1 to 6 hours after a meal?",
+      "back": "Preformed toxin: S. aureus or emetic B. cereus (reheated fried rice). No antibiotic.",
+      "sourceBlockId": "b-dia-food-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-food-mid",
+      "front": "Watery diarrhoea 8 to 16 hours after bulk-cooked meat?",
+      "back": "Clostridium perfringens (or diarrhoeal B. cereus).",
+      "sourceBlockId": "b-dia-food-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-scombroid",
+      "front": "Flushing and headache within an hour of spoiled tuna?",
+      "back": "Scombroid: histamine poisoning; antihistamines.",
+      "sourceBlockId": "b-dia-food-other",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-plans",
+      "front": "WHO dehydration plans?",
+      "back": "A: no dehydration, ORS at home. B: some, ORS 75 mL/kg over 4 hours. C: severe, intravenous Ringer lactate.",
+      "sourceBlockId": "b-dia-dehyd-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-ors",
+      "front": "Low-osmolarity ORS composition?",
+      "back": "Na 75, Cl 65, glucose 75, K 20, citrate 10 mmol/L; 245 mOsm/L.",
+      "sourceBlockId": "b-dia-ors-list",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-sglt",
+      "front": "Why does ORS work in secretory diarrhoea?",
+      "back": "Sodium-glucose co-transport (SGLT1) stays intact; water follows the absorbed sodium.",
+      "sourceBlockId": "b-dia-ors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-zinc",
+      "front": "Zinc dose in childhood diarrhoea?",
+      "back": "20 mg daily for 10 to 14 days (10 mg under 6 months).",
+      "sourceBlockId": "b-dia-zinc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-lop",
+      "front": "When not to give loperamide?",
+      "back": "Blood, high fever, suspected STEC or C. difficile, and young children.",
+      "sourceBlockId": "b-dia-symptomatic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-cdiff",
+      "front": "Diarrhoea after 3 days in hospital: which test?",
+      "back": "C. difficile testing, not a routine stool culture.",
+      "sourceBlockId": "b-dia-cdiff-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-shig",
+      "front": "Empirical antibiotic for dysentery in India?",
+      "back": "Azithromycin (ceftriaxone if unable to take tablets); Shigella mostly resists fluoroquinolones.",
+      "sourceBlockId": "b-dia-abx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-nts",
+      "front": "Non-typhoidal Salmonella: when to treat?",
+      "back": "Only high risk: infants under 3 months, over 50 with vascular disease or prostheses, immunosuppression, sepsis.",
+      "sourceBlockId": "b-dia-abx-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-travel",
+      "front": "Severe travellers' diarrhoea in South Asia?",
+      "back": "Azithromycin 1 g once or 500 mg daily for 3 days.",
+      "sourceBlockId": "b-dia-travel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dia-fdc",
+      "front": "Why avoid ofloxacin-ornidazole for loose stools?",
+      "back": "Most diarrhoea needs no antibiotic, and Indian Shigella and Campylobacter resist fluoroquinolones; it drives resistance.",
+      "sourceBlockId": "b-dia-india-icmr",
+      "kind": "manual"
+    }
+  ]
+}

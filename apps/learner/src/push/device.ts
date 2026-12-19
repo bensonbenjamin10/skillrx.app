@@ -7,6 +7,7 @@ import type { PushAccess } from './port';
 export const push: PushAccess = {
   supported: false,
   ask: () => Promise.resolve({ status: 'unavailable', device: null }),
+  permission: () => Promise.resolve('unavailable'),
   current: () => Promise.resolve(null),
   onOpen: () => () => undefined,
   openSettings: null,

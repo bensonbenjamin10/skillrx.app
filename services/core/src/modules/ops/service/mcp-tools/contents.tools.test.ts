@@ -1,6 +1,6 @@
 import type { ContentsChapterState, ContentsPreview } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { chapterLine, contentsCard } from './contents.tools';
+import { chapterLine, contentsCard, notesCell } from './contents.tools';
 
 const state = (over: Partial<ContentsChapterState> = {}): ContentsChapterState => ({ title: 'Fever of Unknown Origin', part: 'Cardinal Manifestations', partNumber: 2, section: 2, pageFrom: 145, pageTo: 151, ...over });
 const preview: ContentsPreview = {
@@ -44,5 +44,14 @@ describe('the confirm card of a contents import', () => {
     expect(card.warnings).toEqual(['The live note fuo was written from pages 137–143.']);
     expect(card.impact).toContain('Learners will see this');
     expect(contentsCard({ ...preview, warningsLeftOut: 12 }).warnings.at(-1)).toBe('And 12 more of the same kinds.');
+  });
+});
+
+describe('a chapter’s Notes cell in get_book_contents', () => {
+  it('counts its own notes; else names the note that covers it, live before draft; else a dash', () => {
+    expect(notesCell({ notes: { live: 1, drafts: 0 }, coveredBy: [{ slug: 'other', kind: 'live' }] })).toBe('1 live · 0 draft');
+    expect(notesCell({ notes: { live: 0, drafts: 0 }, coveredBy: [{ slug: 'prev-draft', kind: 'draft' }, { slug: 'prev', kind: 'live' }] })).toBe('Covered in prev');
+    expect(notesCell({ notes: { live: 0, drafts: 0 }, coveredBy: [{ slug: 'prev', kind: 'draft' }] })).toBe('Covered in prev (draft)');
+    expect(notesCell({ notes: { live: 0, drafts: 0 }, coveredBy: [] })).toBe('—');
   });
 });

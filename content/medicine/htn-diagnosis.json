@@ -1,0 +1,1970 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "htn-diagnosis",
+    "title": "Hypertension: measure it right, then find the damage",
+    "book": "harrisons-21e",
+    "chapter": 277,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 17
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "High blood pressure",
+      "HTN",
+      "ABPM",
+      "White-coat hypertension",
+      "Masked hypertension",
+      "Hypertensive retinopathy",
+      "Liddle syndrome"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2072,
+      "to": 2087
+    },
+    "guidelines": [
+      "ESC 2024 elevated blood pressure and hypertension",
+      "ACC/AHA 2025 high blood pressure guideline",
+      "ISH 2020 global hypertension guidelines",
+      "Indian Guideline on Hypertension (IGH-V, API 2026)",
+      "NFHS-5; India Hypertension Control Initiative"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T20:00:00Z"
+  },
+  "warmup": [
+    "q-htn-masked",
+    "q-htn-liddle"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-htn-measure",
+      "level": 1,
+      "text": "What counts as hypertension, and how to measure it",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-htn-continuous",
+      "content": [
+        {
+          "text": "Blood pressure carries risk along a "
+        },
+        {
+          "text": "continuous line",
+          "bold": true
+        },
+        {
+          "text": ": there is no level at which risk suddenly starts. From about 115/75 mmHg upward, every "
+        },
+        {
+          "text": "20 mmHg of systolic or 10 mmHg of diastolic",
+          "bold": true
+        },
+        {
+          "text": " pressure roughly "
+        },
+        {
+          "text": "doubles",
+          "bold": true
+        },
+        {
+          "text": " the risk of death from stroke and coronary disease. A threshold for \"hypertension\" is therefore a decision about where treatment does more good than harm, not a line drawn by biology. That is why guidelines draw it in different places."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-htn-thresholds",
+      "caption": "Office blood pressure categories in the four guidelines you will meet (mmHg)",
+      "rowHeaders": true,
+      "columns": [
+        "Guideline",
+        "Normal or non-elevated",
+        "In-between band",
+        "Hypertension"
+      ],
+      "rows": [
+        {
+          "id": "r-acc",
+          "cells": [
+            "ACC/AHA 2025 (categories as in 2017)",
+            "Below 120 and below 80",
+            "Elevated: 120 to 129 and below 80",
+            "Stage 1: 130 to 139 or 80 to 89. Stage 2: 140 or more, or 90 or more"
+          ]
+        },
+        {
+          "id": "r-esc",
+          "cells": [
+            "ESC 2024",
+            "Non-elevated: below 120/70",
+            "Elevated: 120 to 139 or 70 to 89",
+            "140/90 or more"
+          ]
+        },
+        {
+          "id": "r-ish",
+          "cells": [
+            "ISH 2020",
+            "Normal: below 130/85",
+            "High-normal: 130 to 139 or 85 to 89",
+            "Grade 1: 140 to 159 or 90 to 99. Grade 2: 160/100 or more"
+          ]
+        },
+        {
+          "id": "r-igh",
+          "cells": [
+            "Indian Guideline (IGH-V, 2026)",
+            "Normal: below 130/85 (optimal below 120/80)",
+            "High-normal: 130 to 139 or 85 to 89",
+            "Mild: 140 to 159 or 90 to 99. Moderate: 160 to 179 or 100 to 109. Severe: 180/110 or more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-htn-why-differ",
+      "content": [
+        {
+          "text": "The ACC/AHA line sits at "
+        },
+        {
+          "text": "130/80",
+          "bold": true
+        },
+        {
+          "text": "; ESC, ISH and the Indian guidelines keep "
+        },
+        {
+          "text": "140/90",
+          "bold": true
+        },
+        {
+          "text": " for the diagnosis. The difference matters less than it looks. ESC 2024 created its \"elevated\" band (120 to 139 systolic) so that a high-risk patient in that band gets treated too, and ACC/AHA starts drugs in stage 1 only if risk is high. In Indian practice and in exams, "
+        },
+        {
+          "text": "140/90 on repeated office readings",
+          "bold": true
+        },
+        {
+          "text": " is the working diagnosis, and it must be confirmed before a lifelong label is given."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-htn-technique",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-rest",
+          "text": [
+            {
+              "text": "Seated, back supported, feet flat, legs uncrossed, after "
+            },
+            {
+              "text": "5 minutes of quiet rest",
+              "bold": true
+            },
+            {
+              "text": "; no caffeine, smoking or exercise in the 30 minutes before."
+            }
+          ]
+        },
+        {
+          "id": "i-arm",
+          "text": [
+            {
+              "text": "Bare arm supported at "
+            },
+            {
+              "text": "heart level",
+              "bold": true
+            },
+            {
+              "text": "; no talking during the reading."
+            }
+          ]
+        },
+        {
+          "id": "i-cuff",
+          "text": [
+            {
+              "text": "A cuff whose "
+            },
+            {
+              "text": "bladder encircles at least 80% of the arm",
+              "bold": true
+            },
+            {
+              "text": "; use a large cuff for a thick arm."
+            }
+          ]
+        },
+        {
+          "id": "i-repeat",
+          "text": [
+            {
+              "text": "Take "
+            },
+            {
+              "text": "2 to 3 readings 1 to 2 minutes apart",
+              "bold": true
+            },
+            {
+              "text": " and average them; diagnose on readings from "
+            },
+            {
+              "text": "2 or more visits",
+              "bold": true
+            },
+            {
+              "text": ", unless BP is very high or damage is present."
+            }
+          ]
+        },
+        {
+          "id": "i-both",
+          "text": [
+            {
+              "text": "At the first visit measure "
+            },
+            {
+              "text": "both arms",
+              "bold": true
+            },
+            {
+              "text": " and use the higher arm from then on; a consistent difference above 10 to 15 mmHg suggests subclavian or peripheral arterial disease."
+            }
+          ]
+        },
+        {
+          "id": "i-standing",
+          "text": [
+            {
+              "text": "Check "
+            },
+            {
+              "text": "standing BP",
+              "bold": true
+            },
+            {
+              "text": " after 1 and 3 minutes in the elderly, diabetics and anyone dizzy: a fall of "
+            },
+            {
+              "text": "20 systolic or 10 diastolic",
+              "bold": true
+            },
+            {
+              "text": " is orthostatic hypotension."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-htn-cuff-trap",
+      "title": "Where people go wrong: the cuff and the arm",
+      "content": [
+        {
+          "text": "A cuff that is "
+        },
+        {
+          "text": "too small reads too high",
+          "bold": true
+        },
+        {
+          "text": "; in an obese arm it can turn a normal pressure into \"hypertension\". An arm that hangs below heart level also reads high, and one held above it reads low. Talking, a full bladder and a crossed leg each add a few mmHg. Many \"uncontrolled\" patients in clinic are really a technique problem."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-htn-oob",
+      "content": [
+        {
+          "text": "Office readings miss two things: the effect of the clinic itself, and the pressure the patient lives with. "
+        },
+        {
+          "text": "Out-of-office measurement",
+          "bold": true
+        },
+        {
+          "text": " fixes both. "
+        },
+        {
+          "text": "Ambulatory BP monitoring (ABPM)",
+          "bold": true
+        },
+        {
+          "text": " records every 15 to 30 minutes for 24 hours, including sleep. "
+        },
+        {
+          "text": "Home BP monitoring (HBPM)",
+          "bold": true
+        },
+        {
+          "text": " uses a validated upper-arm device, "
+        },
+        {
+          "text": "2 readings morning and evening for at least 3 days, ideally 7",
+          "bold": true
+        },
+        {
+          "text": ", discarding day one. Out-of-office thresholds are "
+        },
+        {
+          "text": "lower",
+          "bold": true
+        },
+        {
+          "text": " than office ones: by ESC 2024 and ISH, hypertension is a "
+        },
+        {
+          "text": "24-hour mean of 130/80",
+          "bold": true
+        },
+        {
+          "text": " or more, "
+        },
+        {
+          "text": "daytime 135/85",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "night-time 120/70",
+          "bold": true
+        },
+        {
+          "text": ", or a "
+        },
+        {
+          "text": "home average of 135/85",
+          "bold": true
+        },
+        {
+          "text": ". ACC/AHA pairs its office 130/80 with daytime and home values of 130/80 too."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-htn-cuff",
+      "questionId": "q-htn-cuff"
+    },
+    {
+      "type": "table",
+      "id": "b-htn-phenotypes",
+      "caption": "Office versus out-of-office: four patterns",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Office",
+        "Out of office",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "id": "r-normo",
+          "cells": [
+            "True normotension",
+            "Normal",
+            "Normal",
+            "No hypertension"
+          ]
+        },
+        {
+          "id": "r-sustained",
+          "cells": [
+            "Sustained hypertension",
+            "High",
+            "High",
+            "Treat"
+          ]
+        },
+        {
+          "id": "r-whitecoat",
+          "cells": [
+            "White-coat hypertension",
+            "High",
+            "Normal",
+            "Lower risk than sustained, but higher than normal; lifestyle advice and repeat out-of-office checks, because many progress"
+          ]
+        },
+        {
+          "id": "r-masked",
+          "cells": [
+            "Masked hypertension",
+            "Normal",
+            "High",
+            "Risk close to sustained hypertension and easily missed; common in smokers, diabetics, CKD, obesity and sleep apnoea"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-htn-dipping-pearl",
+      "content": [
+        {
+          "text": "BP normally falls "
+        },
+        {
+          "text": "10 to 20% at night",
+          "bold": true
+        },
+        {
+          "text": ". A patient whose BP does not fall ("
+        },
+        {
+          "text": "non-dipper",
+          "bold": true
+        },
+        {
+          "text": ") or rises at night ("
+        },
+        {
+          "text": "reverse dipper",
+          "bold": true
+        },
+        {
+          "text": ") carries more risk than the daytime figure suggests. Think of "
+        },
+        {
+          "text": "sleep apnoea, CKD, diabetes with autonomic neuropathy",
+          "bold": true
+        },
+        {
+          "text": " and secondary hypertension. Only ABPM sees this."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-htn-masked",
+      "questionId": "q-htn-masked"
+    },
+    {
+      "type": "text",
+      "id": "b-htn-isolated",
+      "content": [
+        {
+          "text": "Two shapes of hypertension depend on age. "
+        },
+        {
+          "text": "Isolated systolic hypertension",
+          "bold": true
+        },
+        {
+          "text": " (systolic high, diastolic normal) is the commonest form after 60: a stiff aorta widens the pulse pressure. It is treated the same way and carries real risk. "
+        },
+        {
+          "text": "Isolated diastolic hypertension",
+          "bold": true
+        },
+        {
+          "text": " is a pattern of younger people. In some older patients a calcified artery the cuff cannot compress gives a falsely high reading ("
+        },
+        {
+          "text": "pseudohypertension",
+          "bold": true
+        },
+        {
+          "text": "); suspect it when high readings come with no organ damage and dizziness on treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-htn-whitecoat",
+      "questionId": "q-htn-whitecoat"
+    },
+    {
+      "type": "heading",
+      "id": "h-htn-epi",
+      "level": 1,
+      "text": "Who gets it, and why the pressure rises",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-htn-global",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "1.4 billion adults",
+          "bold": true
+        },
+        {
+          "text": " aged 30 to 79 worldwide have hypertension (WHO 2025). Nearly half do not know they have it, and only about "
+        },
+        {
+          "text": "one in five",
+          "bold": true
+        },
+        {
+          "text": " has it controlled. Hypertension is the leading modifiable risk factor for death worldwide: it drives "
+        },
+        {
+          "text": "stroke, coronary disease, heart failure, chronic kidney disease, atrial fibrillation and dementia",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-htn-india-epi",
+      "content": [
+        {
+          "text": "In India, "
+        },
+        {
+          "text": "NFHS-5 (2019 to 2021)",
+          "bold": true
+        },
+        {
+          "text": " found raised BP in about "
+        },
+        {
+          "text": "24% of men and 21% of women",
+          "bold": true
+        },
+        {
+          "text": " aged 15 and over. The "
+        },
+        {
+          "text": "ICMR-INDIAB",
+          "bold": true
+        },
+        {
+          "text": " study put hypertension at about "
+        },
+        {
+          "text": "35% of adults",
+          "bold": true
+        },
+        {
+          "text": ". The gaps follow the "
+        },
+        {
+          "text": "rule of halves",
+          "bold": true
+        },
+        {
+          "text": ": many are never diagnosed, many diagnosed are not treated, and a minority of those treated reach control. The "
+        },
+        {
+          "text": "India Hypertension Control Initiative (IHCI)",
+          "bold": true
+        },
+        {
+          "text": ", run by the Health Ministry, ICMR, state governments and WHO India since 2017, tackles this with a fixed drug protocol, free drugs at primary care and simple follow-up records."
+        }
+      ],
+      "sources": [
+        "NFHS-5 National Report, MoHFW 2021",
+        "Anjana RM et al. ICMR-INDIAB. Lancet Diabetes Endocrinol 2023",
+        "India Hypertension Control Initiative, MoHFW and ICMR"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-htn-primary",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "90 to 95%",
+          "bold": true
+        },
+        {
+          "text": " of patients no single cause is found: this is "
+        },
+        {
+          "text": "primary (essential) hypertension",
+          "bold": true
+        },
+        {
+          "text": ", the product of genes and environment. The main drivers are "
+        },
+        {
+          "text": "age, excess salt, obesity, low potassium intake, alcohol, physical inactivity",
+          "bold": true
+        },
+        {
+          "text": " and a family history. The remaining "
+        },
+        {
+          "text": "5 to 10%",
+          "bold": true
+        },
+        {
+          "text": " have "
+        },
+        {
+          "text": "secondary hypertension",
+          "bold": true
+        },
+        {
+          "text": ", with a cause that can be found and sometimes cured (the third topic of this chapter)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-htn-patho",
+      "content": [
+        {
+          "text": "Blood pressure is "
+        },
+        {
+          "text": "cardiac output times systemic vascular resistance",
+          "bold": true
+        },
+        {
+          "text": ". Whatever starts the rise, chronic hypertension needs the "
+        },
+        {
+          "text": "kidney",
+          "bold": true
+        },
+        {
+          "text": ": normally a higher pressure makes the kidney excrete more salt and water ("
+        },
+        {
+          "text": "pressure natriuresis",
+          "bold": true
+        },
+        {
+          "text": ") until volume and pressure fall back. In hypertension this curve is "
+        },
+        {
+          "text": "reset to a higher pressure",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "renin-angiotensin-aldosterone system",
+          "bold": true
+        },
+        {
+          "text": " (vasoconstriction, sodium retention, vascular and cardiac remodelling) and the "
+        },
+        {
+          "text": "sympathetic nervous system",
+          "bold": true
+        },
+        {
+          "text": " (raised in obesity, sleep apnoea and stress) both push the reset. Over years, the small arteries thicken and the large ones stiffen, which keeps the pressure up even if the first trigger goes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-htn-patho-more",
+      "content": [
+        {
+          "text": "Other pieces fit into the same picture. "
+        },
+        {
+          "text": "Salt sensitivity",
+          "bold": true
+        },
+        {
+          "text": " (BP that rises with salt intake) is commoner in the elderly, people of African descent, diabetics and CKD. "
+        },
+        {
+          "text": "Obesity",
+          "bold": true
+        },
+        {
+          "text": " raises BP through sympathetic drive, leptin, insulin resistance, aldosterone and compression of the kidney. "
+        },
+        {
+          "text": "Endothelial dysfunction",
+          "bold": true
+        },
+        {
+          "text": " (less nitric oxide, more endothelin) favours constriction. Being born small, with "
+        },
+        {
+          "text": "fewer nephrons",
+          "bold": true
+        },
+        {
+          "text": ", raises later BP, which matters in a country with many low-birth-weight babies. With age, "
+        },
+        {
+          "text": "aortic stiffening",
+          "bold": true
+        },
+        {
+          "text": " returns the reflected pulse wave early, in systole, so systolic pressure rises while diastolic falls."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-htn-kidney-pearl",
+      "content": [
+        {
+          "text": "Every sustained hypertension runs through the kidney.",
+          "bold": true
+        },
+        {
+          "text": " A kidney transplanted from a normotensive donor tends to lower the recipient's BP; one from a hypertensive donor tends to raise it. That is why diuretics, salt restriction and drugs acting on the RAAS sit at the centre of treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-htn-systolic",
+      "questionId": "q-htn-systolic"
+    },
+    {
+      "type": "table",
+      "id": "b-htn-monogenic",
+      "caption": "Single-gene hypertension: all low renin, most with low potassium",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Defect",
+        "Aldosterone and potassium",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-liddle",
+          "cells": [
+            "Liddle syndrome",
+            "Gain of function of the epithelial sodium channel (ENaC) in the collecting duct; dominant",
+            "Aldosterone low; potassium low, metabolic alkalosis",
+            "Amiloride or triamterene (block ENaC); spironolactone does not work"
+          ]
+        },
+        {
+          "id": "r-gra",
+          "cells": [
+            "Glucocorticoid-remediable aldosteronism (familial hyperaldosteronism type I)",
+            "Chimeric CYP11B1/CYP11B2 gene puts aldosterone synthase under ACTH control",
+            "Aldosterone high; potassium often normal",
+            "Low-dose glucocorticoid; screen for intracranial aneurysm, as early haemorrhagic stroke is typical"
+          ]
+        },
+        {
+          "id": "r-ame",
+          "cells": [
+            "Apparent mineralocorticoid excess",
+            "11-beta-hydroxysteroid dehydrogenase type 2 deficiency lets cortisol act on the mineralocorticoid receptor; liquorice does the same",
+            "Aldosterone low; potassium low",
+            "Mineralocorticoid receptor antagonist; stop liquorice"
+          ]
+        },
+        {
+          "id": "r-gordon",
+          "cells": [
+            "Gordon syndrome (pseudohypoaldosteronism type II)",
+            "WNK1, WNK4, KLHL3 or CUL3 variants overdrive the thiazide-sensitive sodium-chloride cotransporter",
+            "Aldosterone normal or low; potassium HIGH, metabolic acidosis",
+            "Thiazide, which works dramatically"
+          ]
+        },
+        {
+          "id": "r-cah",
+          "cells": [
+            "Congenital adrenal hyperplasia (11-beta- or 17-alpha-hydroxylase deficiency)",
+            "Precursors with mineralocorticoid action accumulate",
+            "Aldosterone low; potassium low",
+            "Glucocorticoid replacement"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-htn-monogenic-pearl",
+      "content": [
+        {
+          "text": "Young patient, low renin, low potassium: first measure "
+        },
+        {
+          "text": "aldosterone",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "High",
+          "bold": true
+        },
+        {
+          "text": " points to primary aldosteronism or glucocorticoid-remediable aldosteronism; "
+        },
+        {
+          "text": "low",
+          "bold": true
+        },
+        {
+          "text": " points to Liddle syndrome, apparent mineralocorticoid excess (ask about liquorice) or congenital adrenal hyperplasia. The odd one out is "
+        },
+        {
+          "text": "Gordon syndrome, with high potassium",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-htn-liddle",
+      "questionId": "q-htn-liddle"
+    },
+    {
+      "type": "heading",
+      "id": "h-htn-evaluate",
+      "level": 1,
+      "text": "Evaluating the patient: risk, organ damage and clues",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-htn-eval-aims",
+      "content": [
+        {
+          "text": "The first work-up has three aims: "
+        },
+        {
+          "text": "confirm",
+          "bold": true
+        },
+        {
+          "text": " the diagnosis (repeat and out-of-office readings), "
+        },
+        {
+          "text": "grade the risk",
+          "bold": true
+        },
+        {
+          "text": " (other risk factors, organ damage, established disease) and "
+        },
+        {
+          "text": "look for a secondary cause",
+          "bold": true
+        },
+        {
+          "text": " in the patients whose story suggests one. The history covers family history, salt, alcohol, sleep and snoring, drugs that raise BP (NSAIDs, steroids, oral contraceptives, decongestants), and symptoms of past stroke, angina or heart failure. Examination covers weight and waist, pulses, the radio-femoral delay of coarctation, renal bruits, the thyroid and the fundi."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-htn-baseline",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-renal",
+          "text": [
+            {
+              "text": "Serum creatinine with eGFR",
+              "bold": true
+            },
+            {
+              "text": ", sodium and potassium."
+            }
+          ]
+        },
+        {
+          "id": "i-urine",
+          "text": [
+            {
+              "text": "Urine dipstick",
+              "bold": true
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "urine albumin-to-creatinine ratio (UACR)",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-metabolic",
+          "text": [
+            {
+              "text": "Fasting glucose or HbA1c",
+              "bold": true
+            },
+            {
+              "text": " and a "
+            },
+            {
+              "text": "lipid profile",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-ecg",
+          "text": [
+            {
+              "text": "12-lead ECG",
+              "bold": true
+            },
+            {
+              "text": ": LVH, atrial fibrillation, old infarction."
+            }
+          ]
+        },
+        {
+          "id": "i-more",
+          "text": [
+            {
+              "text": "Often added: haemoglobin, uric acid, TSH and calcium. "
+            },
+            {
+              "text": "Echocardiography",
+              "bold": true
+            },
+            {
+              "text": " if the ECG is abnormal, there are cardiac symptoms, or the result would change treatment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-htn-hmod",
+      "caption": "Hypertension-mediated organ damage: what to look for",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "What it shows",
+        "How to find it"
+      ],
+      "rows": [
+        {
+          "id": "r-heart",
+          "cells": [
+            "Heart",
+            "Left ventricular hypertrophy, left atrial enlargement, diastolic dysfunction; later heart failure (often with preserved ejection fraction) and atrial fibrillation",
+            "ECG voltage criteria; echocardiographic LV mass index above about 115 g/m2 in men and 95 g/m2 in women"
+          ]
+        },
+        {
+          "id": "r-kidney",
+          "cells": [
+            "Kidney",
+            "Albuminuria, falling eGFR, nephrosclerosis",
+            "UACR of 30 mg/g (3 mg/mmol) or more; eGFR below 60"
+          ]
+        },
+        {
+          "id": "r-arteries",
+          "cells": [
+            "Large arteries",
+            "Stiffening, plaque, peripheral arterial disease",
+            "Pulse wave velocity above 10 m/s; ankle-brachial index below 0.9; carotid plaque"
+          ]
+        },
+        {
+          "id": "r-eye",
+          "cells": [
+            "Retina",
+            "Arteriolar narrowing and nicking, then haemorrhages, exudates and cotton-wool spots, then disc swelling",
+            "Fundoscopy"
+          ]
+        },
+        {
+          "id": "r-brain",
+          "cells": [
+            "Brain",
+            "Silent lacunes, white matter changes, microbleeds, cognitive decline; stroke and haemorrhage",
+            "MRI when there are symptoms; cognitive screening in the elderly"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-htn-lvh-ecg",
+      "content": [
+        {
+          "text": "LVH on the ECG is "
+        },
+        {
+          "text": "specific but insensitive",
+          "bold": true
+        },
+        {
+          "text": ": a normal ECG does not exclude it. The two criteria to know: "
+        },
+        {
+          "text": "Sokolow-Lyon",
+          "bold": true
+        },
+        {
+          "text": ", S in V1 plus the taller R in V5 or V6 "
+        },
+        {
+          "text": "above 35 mm",
+          "bold": true
+        },
+        {
+          "text": "; and "
+        },
+        {
+          "text": "Cornell voltage",
+          "bold": true
+        },
+        {
+          "text": ", R in aVL plus S in V3 "
+        },
+        {
+          "text": "above 28 mm in men or 20 mm in women",
+          "bold": true
+        },
+        {
+          "text": ". A "
+        },
+        {
+          "text": "strain pattern",
+          "bold": true
+        },
+        {
+          "text": " (downsloping ST depression and asymmetrical T inversion in the lateral leads) marks advanced hypertrophy and a worse outlook. Echocardiography is far more sensitive. LVH regresses with treatment, and "
+        },
+        {
+          "text": "regression lowers risk",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-htn-acr-pearl",
+      "content": [
+        {
+          "text": "The two cheapest damage tests are the "
+        },
+        {
+          "text": "urine albumin-to-creatinine ratio",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "ECG",
+          "bold": true
+        },
+        {
+          "text": ". Albuminuria is an early sign of kidney and vessel damage, it moves a patient into a higher risk group, and it is the reason to choose an ACE inhibitor or ARB."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-htn-lvh",
+      "questionId": "q-htn-lvh"
+    },
+    {
+      "type": "table",
+      "id": "b-htn-retinopathy",
+      "caption": "Grading hypertensive retinopathy",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Keith-Wagener-Barker",
+        "Wong-Mitchell",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-g1",
+          "cells": [
+            "1",
+            "Generalised arteriolar narrowing",
+            "Mild: narrowing, arteriovenous nicking, copper wiring",
+            "Chronic change; modest added risk"
+          ]
+        },
+        {
+          "id": "r-g2",
+          "cells": [
+            "2",
+            "Focal narrowing and arteriovenous nicking",
+            "(in mild)",
+            "Chronic change"
+          ]
+        },
+        {
+          "id": "r-g3",
+          "cells": [
+            "3",
+            "Flame haemorrhages, hard exudates, cotton-wool spots",
+            "Moderate: haemorrhages, microaneurysms, cotton-wool spots, exudates",
+            "Acute or severe damage; higher stroke risk"
+          ]
+        },
+        {
+          "id": "r-g4",
+          "cells": [
+            "4",
+            "Grade 3 plus papilloedema",
+            "Malignant: moderate signs plus optic disc swelling",
+            "With severe BP, a hypertensive emergency (malignant hypertension)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-htn-fundus-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "4880e9ceedfba9fc6aceae8f8602b606da837179488104f0a8085aa33d7335d9",
+        "width": 767,
+        "height": 361
+      },
+      "alt": "Colour fundus photographs of the right and left eyes: in each, yellow-white hard exudates radiate around the macula in a star, the optic disc margins are blurred and the arterioles are narrow.",
+      "caption": "Severe hypertensive retinopathy in a young woman with end-stage kidney disease and resistant hypertension: a star of hard exudates around each macula, swollen disc margins and narrow arterioles. Neuroretinitis can look similar, so the fundus is always read with the BP.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Fundus photographs: bilateral macular star and optic disc swelling in severe hypertension (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12873304/",
+        "licence": "cc-by-4.0",
+        "credit": "Fundus: Front Neurol 2026;17:1745094, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-htn-fundus-pearl",
+      "content": [
+        {
+          "text": "Grades 1 and 2 are "
+        },
+        {
+          "text": "chronic",
+          "bold": true
+        },
+        {
+          "text": " and common; they barely change management. "
+        },
+        {
+          "text": "Haemorrhages, exudates or a swollen disc",
+          "bold": true
+        },
+        {
+          "text": " with very high BP are "
+        },
+        {
+          "text": "acute",
+          "bold": true
+        },
+        {
+          "text": " damage: that patient has "
+        },
+        {
+          "text": "malignant hypertension",
+          "bold": true
+        },
+        {
+          "text": ", an emergency, even if they feel well."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-htn-retina",
+      "questionId": "q-htn-retina"
+    },
+    {
+      "type": "text",
+      "id": "b-htn-risk",
+      "content": [
+        {
+          "text": "Treatment decisions in the grey zone rest on "
+        },
+        {
+          "text": "total cardiovascular risk",
+          "bold": true
+        },
+        {
+          "text": ", not BP alone. ESC 2024 uses "
+        },
+        {
+          "text": "SCORE2",
+          "bold": true
+        },
+        {
+          "text": " (and SCORE2-OP over 70): a 10-year risk of "
+        },
+        {
+          "text": "10% or more",
+          "bold": true
+        },
+        {
+          "text": " is high. ACC/AHA 2025 uses the "
+        },
+        {
+          "text": "PREVENT",
+          "bold": true
+        },
+        {
+          "text": " equations: a 10-year risk of "
+        },
+        {
+          "text": "7.5% or more",
+          "bold": true
+        },
+        {
+          "text": " tips stage 1 hypertension toward drugs. Patients with "
+        },
+        {
+          "text": "established cardiovascular disease, diabetes, CKD or organ damage",
+          "bold": true
+        },
+        {
+          "text": " are high risk by definition, with no calculator needed."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-htn-india-risk",
+      "content": [
+        {
+          "text": "Western risk scores were not built on South Asians and tend to "
+        },
+        {
+          "text": "underestimate",
+          "bold": true
+        },
+        {
+          "text": " their risk: Indians develop coronary disease younger and at lower body weights. In primary care, India's national NCD programme uses the "
+        },
+        {
+          "text": "WHO risk charts",
+          "bold": true
+        },
+        {
+          "text": " for the South-East Asia region, which work without a cholesterol value. At any score, a patient with diabetes, CKD or organ damage is treated as high risk."
+        }
+      ],
+      "sources": [
+        "National Programme for Prevention and Control of NCDs (NP-NCD), MoHFW",
+        "WHO CVD Risk Chart Working Group. Lancet Glob Health 2019"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-htn-baseline",
+      "questionId": "q-htn-baseline"
+    },
+    {
+      "type": "summary",
+      "id": "b-htn-summary",
+      "points": [
+        {
+          "id": "p-line",
+          "text": [
+            {
+              "text": "Risk is continuous: each 20/10 mmHg above 115/75 doubles cardiovascular death."
+            }
+          ]
+        },
+        {
+          "id": "p-thresholds",
+          "text": [
+            {
+              "text": "Hypertension: 140/90 (ESC, ISH, Indian guidelines) or 130/80 (ACC/AHA), on repeated, well-taken office readings."
+            }
+          ]
+        },
+        {
+          "id": "p-oob",
+          "text": [
+            {
+              "text": "Out of office: 24-hour 130/80, daytime 135/85, night 120/70, home 135/85."
+            }
+          ]
+        },
+        {
+          "id": "p-phenotypes",
+          "text": [
+            {
+              "text": "White-coat: high only in clinic. Masked: normal in clinic, high outside, with near-sustained risk."
+            }
+          ]
+        },
+        {
+          "id": "p-cuff",
+          "text": [
+            {
+              "text": "A small cuff or a dangling arm reads high."
+            }
+          ]
+        },
+        {
+          "id": "p-patho",
+          "text": [
+            {
+              "text": "Primary in 90 to 95%; the kidney's reset pressure natriuresis, RAAS and sympathetic drive keep it up; aortic stiffness causes isolated systolic hypertension in the old."
+            }
+          ]
+        },
+        {
+          "id": "p-mono",
+          "text": [
+            {
+              "text": "Low renin plus low potassium: Liddle (amiloride), AME (liquorice), GRA (glucocorticoid); Gordon has high potassium (thiazide)."
+            }
+          ]
+        },
+        {
+          "id": "p-tests",
+          "text": [
+            {
+              "text": "Baseline: creatinine and eGFR, electrolytes, glucose, lipids, urine dipstick and UACR, ECG."
+            }
+          ]
+        },
+        {
+          "id": "p-damage",
+          "text": [
+            {
+              "text": "LVH (Sokolow-Lyon above 35 mm), albuminuria, retinopathy, stiff arteries; haemorrhages or papilloedema with severe BP is malignant hypertension."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-htn-cuff",
+      "stem": "A 52-year-old man with a mid-arm circumference of 42 cm has office readings of 154/96 mmHg, taken with a standard adult cuff on an arm resting on his lap. He has no organ damage, and his home readings with a large cuff average 128/80. What best explains the office readings?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Masked hypertension"
+        },
+        {
+          "key": "B",
+          "text": "A cuff too small for his arm, with the arm below heart level"
+        },
+        {
+          "key": "C",
+          "text": "Pseudohypertension from calcified arteries"
+        },
+        {
+          "key": "D",
+          "text": "Isolated systolic hypertension"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Masked hypertension is the reverse: normal in the clinic and high at home. His home readings are the normal ones.",
+          "C": "Pseudohypertension needs an artery the cuff cannot compress, usually in the very old. A big arm and a small cuff are the commoner, simpler cause.",
+          "D": "His diastolic is also raised in the clinic, and both readings fall to normal with a proper cuff at home."
+        },
+        "whyRight": "A bladder that does not wrap 80% of the arm needs more pressure to occlude the artery, so it reads high. An arm resting below heart level adds hydrostatic pressure. Both push office readings up; with a large cuff at home he is normal. Repeat the office reading correctly before labelling him.",
+        "memoryCues": [
+          "Small cuff, big number.",
+          "Arm below the heart reads high; above it reads low."
+        ],
+        "allOptions": {
+          "A": "Normal office, high out-of-office readings.",
+          "B": "Correct: technique error.",
+          "C": "Incompressible calcified artery in the elderly.",
+          "D": "High systolic with normal diastolic, mostly after 60."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypertension"
+          },
+          {
+            "source": "ESC 2024 Guidelines for the management of elevated blood pressure and hypertension"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hypertension",
+        "measurement"
+      ],
+      "teaches": [
+        "b-htn-technique",
+        "b-htn-cuff-trap"
+      ]
+    },
+    {
+      "id": "q-htn-masked",
+      "stem": "A 45-year-old smoker with type 2 diabetes has office BP of 128/82 mmHg on three visits. His echocardiogram shows left ventricular hypertrophy and his UACR is 80 mg/g. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure: his office BP is below 140/90"
+        },
+        {
+          "key": "B",
+          "text": "24-hour ambulatory BP monitoring"
+        },
+        {
+          "key": "C",
+          "text": "Plasma renin and aldosterone"
+        },
+        {
+          "key": "D",
+          "text": "Start a beta-blocker for LVH"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Organ damage with a normal office BP is the classic clue that the office reading is not the real one.",
+          "C": "Screening for primary aldosteronism comes after the diagnosis of hypertension is made; first find out what his BP really is.",
+          "D": "Treating LVH without knowing his true BP is backwards, and beta-blockers are the weakest class at regressing LVH."
+        },
+        "whyRight": "Normal office BP with LVH and albuminuria, in a smoker with diabetes, suggests masked hypertension: high pressure outside the clinic. ABPM (or home monitoring) confirms it. Masked hypertension carries a risk close to sustained hypertension and is treated.",
+        "memoryCues": [
+          "Damage without a high office BP: measure outside the clinic.",
+          "Masked: smokers, diabetics, CKD, sleep apnoea."
+        ],
+        "allOptions": {
+          "A": "False reassurance.",
+          "B": "Correct: confirm masked hypertension.",
+          "C": "Later, if indicated.",
+          "D": "Wrong order and wrong drug."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypertension"
+          },
+          {
+            "source": "ESC 2024 Guidelines for the management of elevated blood pressure and hypertension"
+          },
+          {
+            "source": "ISH 2020 Global Hypertension Practice Guidelines"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypertension",
+        "masked hypertension",
+        "ABPM"
+      ],
+      "teaches": [
+        "b-htn-phenotypes"
+      ]
+    },
+    {
+      "id": "q-htn-whitecoat",
+      "stem": "A 38-year-old woman has office readings of 150/94 mmHg on two visits. Her 24-hour ABPM shows a mean of 122/76, daytime 127/80 and night-time 110/66 mmHg. Her ECG and UACR are normal. What is the right plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start amlodipine"
+        },
+        {
+          "key": "B",
+          "text": "Lifestyle advice and repeat out-of-office measurement every year or two"
+        },
+        {
+          "key": "C",
+          "text": "Discharge: she does not have hypertension and needs no follow-up"
+        },
+        {
+          "key": "D",
+          "text": "Start an ACE inhibitor and a diuretic as a single pill"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Drugs given for office readings alone in white-coat hypertension lower a BP that is already normal for most of the day, with no proven benefit.",
+          "C": "White-coat hypertension carries more risk than true normotension and often becomes sustained, so she needs follow-up.",
+          "D": "Combination therapy is for confirmed hypertension; her out-of-office values are all below threshold."
+        },
+        "whyRight": "Office BP is high but all ABPM values are below 130/80 (24 hours), 135/85 (day) and 120/70 (night): white-coat hypertension. With no organ damage and low risk, the plan is lifestyle change and periodic out-of-office checks, because a good share progress to sustained hypertension.",
+        "memoryCues": [
+          "White coat: high in clinic only; watch, don't drug.",
+          "ABPM thresholds: 130/80 day-and-night, 135/85 day, 120/70 night."
+        ],
+        "allOptions": {
+          "A": "Not indicated.",
+          "B": "Correct.",
+          "C": "Ignores her raised risk of progression.",
+          "D": "Not indicated."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of elevated blood pressure and hypertension"
+          },
+          {
+            "source": "ISH 2020 Global Hypertension Practice Guidelines"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypertension",
+        "white-coat",
+        "ABPM"
+      ],
+      "teaches": [
+        "b-htn-oob",
+        "b-htn-phenotypes"
+      ]
+    },
+    {
+      "id": "q-htn-systolic",
+      "stem": "A 74-year-old woman has a BP of 168/72 mmHg on repeated readings. What is the main mechanism of this pattern?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raised cardiac output from hyperthyroidism"
+        },
+        {
+          "key": "B",
+          "text": "Stiffening of the aorta and large arteries"
+        },
+        {
+          "key": "C",
+          "text": "High renin from renal artery stenosis"
+        },
+        {
+          "key": "D",
+          "text": "Increased tone of small resistance arterioles alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Hyperthyroidism can cause systolic hypertension, but at 74 with a wide pulse pressure the common cause is arterial stiffness; check TSH, but do not expect it.",
+          "C": "Renovascular disease raises both systolic and diastolic pressure and is a secondary cause, not the usual mechanism of this common pattern.",
+          "D": "Arteriolar constriction raises diastolic pressure; hers is low."
+        },
+        "whyRight": "Isolated systolic hypertension with a wide pulse pressure is the hypertension of the elderly. A stiff aorta cannot cushion each beat, and the reflected wave returns in systole: systolic rises, diastolic falls. It carries real risk and is treated.",
+        "memoryCues": [
+          "Old and wide pulse pressure: stiff aorta.",
+          "Resistance arterioles drive diastolic; the stiff aorta drives systolic."
+        ],
+        "allOptions": {
+          "A": "A cause of high output systolic hypertension.",
+          "B": "Correct.",
+          "C": "Secondary cause, both pressures raised.",
+          "D": "Raises diastolic pressure."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypertension"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hypertension",
+        "pathophysiology",
+        "isolated systolic"
+      ],
+      "teaches": [
+        "b-htn-patho-more",
+        "b-htn-isolated"
+      ]
+    },
+    {
+      "id": "q-htn-liddle",
+      "stem": "A 19-year-old man has BP of 170/104 mmHg, serum potassium 2.9 mmol/L and metabolic alkalosis. Plasma renin and aldosterone are both suppressed. His father had hypertension from his teens. Spironolactone does not lower his BP. Which drug is most likely to work?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amiloride"
+        },
+        {
+          "key": "B",
+          "text": "Dexamethasone"
+        },
+        {
+          "key": "C",
+          "text": "Hydrochlorothiazide"
+        },
+        {
+          "key": "D",
+          "text": "Eplerenone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Glucocorticoids treat glucocorticoid-remediable aldosteronism, where aldosterone is HIGH. His is suppressed.",
+          "C": "Thiazides are dramatic in Gordon syndrome, which has HIGH potassium. In him a thiazide would drop potassium further.",
+          "D": "Eplerenone, like spironolactone, blocks the mineralocorticoid receptor; the defect in Liddle syndrome lies downstream, in the sodium channel itself."
+        },
+        "whyRight": "Low renin, low aldosterone, hypokalaemia, dominant inheritance and no response to a mineralocorticoid receptor blocker: Liddle syndrome. The epithelial sodium channel is stuck open, so block it directly with amiloride or triamterene.",
+        "memoryCues": [
+          "Liddle: the channel, so amiloride.",
+          "Low aldosterone with low potassium: Liddle, AME, CAH."
+        ],
+        "allOptions": {
+          "A": "Correct: blocks ENaC.",
+          "B": "For glucocorticoid-remediable aldosteronism.",
+          "C": "For Gordon syndrome.",
+          "D": "Receptor blocker; no help when the channel is the defect."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypertension"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypertension",
+        "monogenic",
+        "Liddle"
+      ],
+      "teaches": [
+        "b-htn-monogenic"
+      ]
+    },
+    {
+      "id": "q-htn-lvh",
+      "stem": "A 58-year-old man with hypertension has an ECG with S in V1 of 16 mm and R in V5 of 24 mm, with downsloping ST depression and asymmetrical T inversion in V5 and V6. What does this ECG show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left ventricular hypertrophy with a strain pattern"
+        },
+        {
+          "key": "B",
+          "text": "Lateral ST-elevation infarction"
+        },
+        {
+          "key": "C",
+          "text": "Normal voltage for a man of his age"
+        },
+        {
+          "key": "D",
+          "text": "Right ventricular hypertrophy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The ST segments are depressed, not elevated, and the change follows tall voltages, which points to secondary repolarisation change.",
+          "C": "16 plus 24 is 40 mm, above the Sokolow-Lyon cut-off of 35 mm.",
+          "D": "Right ventricular hypertrophy gives a dominant R in V1 and right axis deviation, not a deep S in V1 and tall R in V5."
+        },
+        "whyRight": "Sokolow-Lyon: S in V1 plus R in V5 or V6 above 35 mm. Here it is 40 mm, with lateral strain (downsloping ST depression, asymmetrical T inversion). This is hypertension-mediated damage, a marker of higher risk, and an indication to confirm on echo and control BP well.",
+        "memoryCues": [
+          "Sokolow-Lyon: SV1 plus RV5 or RV6 above 35.",
+          "Strain: down-sloping ST, lopsided T, lateral leads."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Would show ST elevation.",
+          "C": "Above the cut-off.",
+          "D": "Opposite pattern."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypertension"
+          },
+          {
+            "source": "ESC 2024 Guidelines for the management of elevated blood pressure and hypertension"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hypertension",
+        "LVH",
+        "ECG"
+      ],
+      "teaches": [
+        "b-htn-lvh-ecg"
+      ]
+    },
+    {
+      "id": "q-htn-retina",
+      "stem": "A 41-year-old man with headache has BP 220/130 mmHg. Fundoscopy shows flame haemorrhages, cotton-wool spots and bilateral disc swelling. He is alert, with no focal deficit. How should this be classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grade 2 retinopathy; adjust his oral drugs in clinic"
+        },
+        {
+          "key": "B",
+          "text": "Hypertensive urgency, as he has no neurological deficit"
+        },
+        {
+          "key": "C",
+          "text": "Malignant hypertension, a hypertensive emergency"
+        },
+        {
+          "key": "D",
+          "text": "Idiopathic intracranial hypertension"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Grade 2 is arteriolar narrowing and nicking. Haemorrhages, exudates and disc swelling are grade 4.",
+          "B": "Urgency means severe BP without acute organ damage. A swollen disc with haemorrhages is acute damage, even if he looks well.",
+          "D": "Disc swelling with flame haemorrhages, cotton-wool spots and a BP of 220/130 is hypertensive until proved otherwise."
+        },
+        "whyRight": "Severe BP with grade 4 (Keith-Wagener-Barker) or malignant (Wong-Mitchell) retinopathy is malignant hypertension: a hypertensive emergency, admitted for controlled lowering, often with kidney injury and microangiopathy to look for.",
+        "memoryCues": [
+          "Haemorrhages or a swollen disc plus severe BP: emergency.",
+          "KWB: narrowing, nicking, haemorrhage, disc."
+        ],
+        "allOptions": {
+          "A": "Wrong grade and wrong urgency.",
+          "B": "Acute damage is present.",
+          "C": "Correct.",
+          "D": "A different cause of disc swelling."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypertension"
+          },
+          {
+            "source": "ESC 2024 Guidelines for the management of elevated blood pressure and hypertension"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypertension",
+        "retinopathy",
+        "malignant hypertension"
+      ],
+      "teaches": [
+        "b-htn-retinopathy"
+      ]
+    },
+    {
+      "id": "q-htn-baseline",
+      "stem": "A 44-year-old woman has newly confirmed hypertension of 152/94 mmHg, with no clues to a secondary cause. Which test belongs in her routine baseline work-up?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urine albumin-to-creatinine ratio"
+        },
+        {
+          "key": "B",
+          "text": "Renal artery Doppler"
+        },
+        {
+          "key": "C",
+          "text": "Plasma metanephrines"
+        },
+        {
+          "key": "D",
+          "text": "Overnight polysomnography"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Renal artery imaging is for clues to renovascular disease: flash pulmonary oedema, a bruit, a creatinine rise on an ACE inhibitor.",
+          "C": "Metanephrines are for episodes of headache, sweating and palpitations, an adrenal mass or a family syndrome.",
+          "D": "Sleep studies are for snoring, daytime sleepiness or resistant hypertension."
+        },
+        "whyRight": "Every new hypertensive needs creatinine with eGFR, electrolytes, glucose or HbA1c, lipids, a urine dipstick, a UACR and an ECG. UACR finds early kidney damage, raises the risk grade and favours an ACE inhibitor or ARB.",
+        "memoryCues": [
+          "Everyone: kidney, sugar, lipids, urine albumin, ECG.",
+          "Special tests need special clues."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Only with renovascular clues.",
+          "C": "Only with pheochromocytoma clues.",
+          "D": "Only with sleep apnoea clues."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of elevated blood pressure and hypertension"
+          },
+          {
+            "source": "2025 AHA/ACC guideline for the prevention, detection, evaluation and management of high blood pressure in adults"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hypertension",
+        "evaluation"
+      ],
+      "teaches": [
+        "b-htn-baseline",
+        "b-htn-acr-pearl"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-htn-doubling",
+      "front": "How does cardiovascular risk change with BP above 115/75?",
+      "back": "It roughly doubles for every 20 mmHg systolic or 10 mmHg diastolic.",
+      "sourceBlockId": "b-htn-continuous",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-thresholds",
+      "front": "Office threshold for hypertension: ESC 2024 and Indian guidelines vs ACC/AHA?",
+      "back": "140/90 (ESC, ISH, IGH) vs 130/80 (ACC/AHA stage 1).",
+      "sourceBlockId": "b-htn-thresholds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-cuff",
+      "front": "What does a too-small cuff do to the BP reading?",
+      "back": "Overestimates it. The bladder should encircle at least 80% of the arm.",
+      "sourceBlockId": "b-htn-cuff-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-oob",
+      "front": "Out-of-office thresholds for hypertension (ESC/ISH)?",
+      "back": "24-hour 130/80; daytime 135/85; night 120/70; home 135/85.",
+      "sourceBlockId": "b-htn-oob",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-masked",
+      "front": "Masked hypertension?",
+      "back": "Normal office BP, high out-of-office BP; risk close to sustained hypertension. Suspect it when there is organ damage with normal office readings.",
+      "sourceBlockId": "b-htn-phenotypes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-global",
+      "front": "Worldwide: how many adults have hypertension, and how many are controlled?",
+      "back": "About 1.4 billion aged 30 to 79; only about 1 in 5 controlled (WHO 2025).",
+      "sourceBlockId": "b-htn-global",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-nfhs",
+      "front": "Raised BP in NFHS-5 (age 15 and over)?",
+      "back": "About 24% of men and 21% of women.",
+      "sourceBlockId": "b-htn-india-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-natriuresis",
+      "front": "What must reset for hypertension to be sustained?",
+      "back": "The kidney's pressure natriuresis curve, to a higher pressure.",
+      "sourceBlockId": "b-htn-kidney-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-htn-liddle",
+      "front": "Liddle syndrome: defect, labs and drug?",
+      "back": "ENaC gain of function; low renin, low aldosterone, low potassium; amiloride or triamterene.",
+      "sourceBlockId": "b-htn-monogenic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-gordon",
+      "front": "Which monogenic hypertension has high potassium, and what treats it?",
+      "back": "Gordon syndrome (pseudohypoaldosteronism type II); thiazide.",
+      "sourceBlockId": "b-htn-monogenic-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-htn-baseline",
+      "front": "Baseline tests in every new hypertensive?",
+      "back": "Creatinine and eGFR, sodium and potassium, glucose or HbA1c, lipids, urine dipstick, UACR, 12-lead ECG.",
+      "sourceBlockId": "b-htn-baseline",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-sokolow",
+      "front": "Sokolow-Lyon criterion for LVH?",
+      "back": "S in V1 plus R in V5 or V6 above 35 mm.",
+      "sourceBlockId": "b-htn-lvh-ecg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-cornell",
+      "front": "Cornell voltage criterion for LVH?",
+      "back": "R in aVL plus S in V3 above 28 mm (men) or 20 mm (women).",
+      "sourceBlockId": "b-htn-lvh-ecg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-kwb",
+      "front": "Keith-Wagener-Barker grades 1 to 4?",
+      "back": "1 narrowing; 2 AV nicking; 3 haemorrhages, exudates, cotton-wool spots; 4 papilloedema.",
+      "sourceBlockId": "b-htn-retinopathy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htn-risk-tools",
+      "front": "Risk tool and high-risk cut-off: ESC 2024 vs ACC/AHA 2025?",
+      "back": "SCORE2, 10% or more at 10 years; PREVENT, 7.5% or more at 10 years.",
+      "sourceBlockId": "b-htn-risk",
+      "kind": "manual"
+    }
+  ]
+}

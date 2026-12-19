@@ -20,7 +20,9 @@ import type { LibraryContents } from './library-book';
  *   the title matches; an alias matches; the printed chapter name matches. A chapter with no note is found only by
  *   its printed name, so it comes after the notes found by their own names, in book order.
  *
- * A chapter with live notes is listed as those notes; a chapter with none as itself. A chapter or note whose own
+ * A chapter with live notes is listed as those notes; a chapter with none but covered by a note of another chapter
+ * (`coveredBy`) as that note, found through the chapter (`chapter` is the covered chapter, `inChapter` true); any other
+ * chapter with none as itself. A note is listed once, by its best match. A chapter or note whose own
  * name matches is listed even when its section matched too; rows inside a matched section that do not match are not.
  * Grouping "three each" and "Show all" are the screen's, over these ordered rows.
  *
@@ -36,7 +38,10 @@ export const FoundRow = z.discriminatedUnion('kind', [
     part: z.number().int(),
     /** The alias that matched, as written ("Also called AKI"); null unless the match came through an alias. */
     also: z.string().nullable(),
-    /** The match came through the printed chapter name and the note's own title does not show it ("In Ch 130 · …"). */
+    /**
+     * The match came through the printed chapter name and the note's own title does not show it ("In Ch 130 · …"). For
+     * a note found through a chapter it covers, `chapter` and `part` are that chapter's.
+     */
     inChapter: z.boolean(),
   }),
   z.object({ kind: z.literal('chapter'), chapter: z.number().int(), part: z.number().int() }),
@@ -99,6 +104,8 @@ interface ChapterIx {
   to: number | null;
   title: Name;
   notes: NoteIx[];
+  /** The note of another chapter that covers this one, when it has none of its own. */
+  covered: NoteIx | null;
 }
 interface Index {
   last: number;
@@ -117,12 +124,17 @@ const indexes = new WeakMap<LibraryContents, Index>();
 function indexOf(contents: LibraryContents): Index {
   const had = indexes.get(contents);
   if (had) return had;
-  const chapters: ChapterIx[] = contents.chapters.map((c) => ({ number: c.number, part: c.part, section: c.section, from: c.pages.from, to: c.pages.to, title: name(c.title), notes: [] }));
+  const chapters: ChapterIx[] = contents.chapters.map((c) => ({ number: c.number, part: c.part, section: c.section, from: c.pages.from, to: c.pages.to, title: name(c.title), notes: [], covered: null }));
   const byNumber = new Map(chapters.map((c) => [c.number, c] as const));
   contents.notes.forEach((n, seq) => {
     const c = byNumber.get(n.chapter);
     if (!c) return; // a note of a chapter the contents do not hold cannot be placed; the server never sends one
     c.notes.push({ slug: n.slug, chapter: n.chapter, part: c.part, seq, title: name(n.title), aliases: n.aliases.map((as) => ({ as, ...name(as) })) });
+  });
+  const notes = new Map(chapters.flatMap((c) => c.notes.map((n) => [n.slug, n] as const)));
+  contents.chapters.forEach((c, i) => {
+    const by = c.coveredBy ? notes.get(c.coveredBy) : undefined;
+    if (by && !chapters[i]!.notes.length) chapters[i]!.covered = by;
   });
   const index: Index = {
     last: chapters.reduce((m, c) => Math.max(m, c.number), 0),
@@ -139,14 +151,24 @@ const matches = (n: Name, words: string[]): boolean => words.every((w) => n.word
 
 const nothing = (kind: LibraryFound['kind'], page: number | null = null): LibraryFound => ({ kind, page, parts: [], sections: [], rows: [] });
 
-/** A chapter as rows: its notes, or itself when it has none. */
+/** A chapter as rows: its notes; the note that covers it, found through it; or itself. */
 const rowsOf = (c: ChapterIx): FoundRow[] =>
-  c.notes.length ? c.notes.map((n) => ({ kind: 'note', slug: n.slug, chapter: c.number, part: c.part, also: null, inChapter: false })) : [{ kind: 'chapter', chapter: c.number, part: c.part }];
+  c.notes.length
+    ? c.notes.map((n) => ({ kind: 'note', slug: n.slug, chapter: c.number, part: c.part, also: null, inChapter: false }))
+    : c.covered
+      ? [{ kind: 'note', slug: c.covered.slug, chapter: c.number, part: c.part, also: null, inChapter: true }]
+      : [{ kind: 'chapter', chapter: c.number, part: c.part }];
+
+/** Each note once, where it first comes. */
+const onceEach = (rows: FoundRow[]): FoundRow[] => {
+  const seen = new Set<string>();
+  return rows.filter((r) => r.kind !== 'note' || (!seen.has(r.slug) && !!seen.add(r.slug)));
+};
 
 function byWords(ix: Index, text: string, words: string[], inPart: (part: number) => boolean, limited: boolean): LibraryFound {
-  type Ranked = { row: FoundRow; rank: number; chapter: number; seq: number };
-  const groups = new Map<number, Ranked[]>();
-  const put = (part: number, r: Ranked) => (groups.get(part) ?? groups.set(part, []).get(part)!).push(r);
+  type Ranked = { row: FoundRow; rank: number; chapter: number; seq: number; part: number };
+  const found: Ranked[] = [];
+  const put = (part: number, r: Omit<Ranked, 'part'>) => found.push({ ...r, part });
 
   for (const c of ix.chapters) {
     if (!inPart(c.part)) continue;
@@ -154,7 +176,7 @@ function byWords(ix: Index, text: string, words: string[], inPart: (part: number
     // Found through the printed chapter name: after every note found by its own names, in book order.
     const byChapter = 3;
     if (!c.notes.length) {
-      if (chapterMatches) put(c.part, { row: { kind: 'chapter', chapter: c.number, part: c.part }, rank: byChapter, chapter: c.number, seq: 0 });
+      if (chapterMatches) put(c.part, { row: rowsOf(c)[0]!, rank: byChapter, chapter: c.number, seq: c.covered?.seq ?? 0 });
       continue;
     }
     for (const n of c.notes) {
@@ -165,6 +187,16 @@ function byWords(ix: Index, text: string, words: string[], inPart: (part: number
       else if (chapterMatches) put(c.part, { row: { ...base, also: null, inChapter: true }, rank: byChapter, chapter: c.number, seq: n.seq });
     }
   }
+
+  // A note found more than once (by its own names and through a chapter it covers) keeps its best match.
+  const best = new Map<string, Ranked>();
+  for (const r of found) {
+    if (r.row.kind !== 'note') continue;
+    const had = best.get(r.row.slug);
+    if (!had || r.rank < had.rank) best.set(r.row.slug, r);
+  }
+  const groups = new Map<number, Ranked[]>();
+  for (const r of found) if (r.row.kind !== 'note' || best.get(r.row.slug) === r) (groups.get(r.part) ?? groups.set(r.part, []).get(r.part)!).push(r);
 
   // The part with the most rows first; ties in book order, the chapters with no part (0) last.
   const bookOrder = (a: number, b: number) => (a === 0 ? 1 : b === 0 ? -1 : a - b);
@@ -199,13 +231,13 @@ export function findInLibrary(contents: LibraryContents, query: string, options:
     case 'page': {
       const page = a.n;
       const holds = ix.chapters.filter((c) => inPart(c.part) && c.from <= page && (c.to === null || page <= c.to));
-      return { ...nothing('page', page), rows: holds.flatMap(rowsOf) };
+      return { ...nothing('page', page), rows: onceEach(holds.flatMap(rowsOf)) };
     }
     case 'number': {
       const digits = String(a.n);
       const exact = ix.chapters.filter((c) => inPart(c.part) && c.number === a.n);
       const starts = ix.chapters.filter((c) => inPart(c.part) && c.number !== a.n && String(c.number).startsWith(digits)).sort((x, y) => x.number - y.number);
-      return { ...nothing('number'), rows: [...exact, ...starts].flatMap(rowsOf) };
+      return { ...nothing('number'), rows: onceEach([...exact, ...starts].flatMap(rowsOf)) };
     }
     case 'words':
       return byWords(ix, a.text, a.words, inPart, limited);

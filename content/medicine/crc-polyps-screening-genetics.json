@@ -1,0 +1,1643 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "crc-polyps-screening-genetics",
+    "title": "Colorectal cancer: polyps, inherited syndromes and screening",
+    "book": "harrisons-21e",
+    "chapter": 81,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Colorectal cancer screening",
+      "Colon polyps",
+      "Adenomatous polyp",
+      "Lynch syndrome",
+      "HNPCC",
+      "Familial adenomatous polyposis",
+      "MUTYH-associated polyposis",
+      "Adenoma-carcinoma sequence",
+      "Colonoscopy surveillance"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 636,
+      "to": 642
+    },
+    "guidelines": [
+      "USPSTF recommendation: screening for colorectal cancer (2021)",
+      "US Multi-Society Task Force: colonoscopy surveillance after polypectomy (2020)",
+      "US Multi-Society Task Force: screening with a family history (2017)",
+      "ACG clinical guideline: hereditary GI cancer syndromes (2015)",
+      "NCCN guidelines: genetic/familial high-risk assessment, colorectal",
+      "ICMR-NCDIR National Cancer Registry Programme report (2020)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-crcs-age",
+    "q-crcs-mlh1"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-crcs-burden",
+      "level": 1,
+      "text": "Who gets colorectal cancer, and why",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-crcs-epi",
+      "content": [
+        {
+          "text": "Colorectal cancer is the third commonest cancer in the world and the second commonest cause of cancer death. Almost all are adenocarcinomas, and almost all start as a benign polyp that grows slowly for about "
+        },
+        {
+          "text": "10 years or more before it turns malignant",
+          "bold": true
+        },
+        {
+          "text": ". That long, visible pre-cancer stage is why screening works: removing a polyp prevents the cancer, not just finds it early. Risk rises with age, but cases under 50 are rising in many countries, and these young patients often present late with rectal or left-sided tumours."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-crcs-risk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-diet",
+          "text": "Diet and body: red and processed meat, obesity, physical inactivity, smoking, alcohol, type 2 diabetes. Physical activity and a fibre-rich diet are linked to lower risk."
+        },
+        {
+          "id": "i-family",
+          "text": "Family history: one first-degree relative raises risk about twofold, more if diagnosed young. Inherited syndromes cause about 5%."
+        },
+        {
+          "id": "i-ibd",
+          "text": "Long-standing ulcerative colitis or Crohn colitis, especially with primary sclerosing cholangitis."
+        },
+        {
+          "id": "i-other",
+          "text": "Others: previous adenoma or colorectal cancer, abdominal radiation in childhood, acromegaly, ureterosigmoidostomy."
+        },
+        {
+          "id": "i-aspirin",
+          "text": "Regular aspirin lowers the risk of adenomas and cancer, but bleeding risk means it is not given to the average person for this alone."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-crcs-pathways",
+      "caption": "Three molecular roads from normal mucosa to cancer",
+      "rowHeaders": true,
+      "columns": [
+        "Pathway",
+        "Share",
+        "Key events",
+        "Typical lesion"
+      ],
+      "rows": [
+        {
+          "id": "r-cin",
+          "cells": [
+            "Chromosomal instability",
+            "About 70 to 85%",
+            [
+              {
+                "text": "APC loss first",
+                "bold": true
+              },
+              {
+                "text": ", then KRAS activation, then 18q loss and TP53 loss; aneuploid tumours"
+              }
+            ],
+            "Tubular or villous adenoma, often left-sided"
+          ]
+        },
+        {
+          "id": "r-msi",
+          "cells": [
+            "Microsatellite instability (dMMR)",
+            "About 15%",
+            "Faulty mismatch repair (MLH1, MSH2, MSH6, PMS2): about 3% inherited (Lynch), the rest sporadic MLH1 silencing by promoter methylation",
+            "Right-sided, mucinous, lymphocyte-rich tumours"
+          ]
+        },
+        {
+          "id": "r-serrated",
+          "cells": [
+            "Serrated (CIMP)",
+            "About 15 to 20%, overlapping with MSI",
+            "BRAF V600E mutation and widespread CpG island methylation",
+            "Sessile serrated lesion in the right colon, flat and easy to miss"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-crcs-sgallo",
+      "content": [
+        {
+          "text": "Bacteraemia or endocarditis with "
+        },
+        {
+          "text": "Streptococcus gallolyticus (formerly S. bovis biotype I) means colonoscopy",
+          "bold": true
+        },
+        {
+          "text": ". A colonic tumour or adenoma is found in a large share of these patients. Clostridium septicum sepsis carries the same message."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crcs-q-pathway",
+      "questionId": "q-crcs-pathway"
+    },
+    {
+      "type": "india",
+      "id": "b-crcs-india",
+      "content": [
+        {
+          "text": "India's rates of colorectal cancer are several times lower than those of Western countries, but they are rising in cities. Indian series show two differences from the textbook picture: "
+        },
+        {
+          "text": "a larger share of patients under 40, and a larger share of rectal cancers",
+          "bold": true
+        },
+        {
+          "text": ". Rectal bleeding in a young adult is often put down to piles and treated for months without a rectal examination. A digital rectal exam and proctoscopy cost nothing and find many of these cancers."
+        }
+      ],
+      "sources": [
+        "ICMR-NCDIR National Cancer Registry Programme report (2020)",
+        "GLOBOCAN 2022, IARC",
+        "ICMR consensus document for management of colorectal cancer (2014)"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-crcs-polyps",
+      "level": 1,
+      "text": "Polyps: which ones matter",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-crcs-polyp-types",
+      "content": [
+        {
+          "text": "A polyp is any growth that bulges into the lumen. Only two families matter for cancer: "
+        },
+        {
+          "text": "adenomas and serrated lesions",
+          "bold": true
+        },
+        {
+          "text": ". Adenomas are tubular (most), tubulovillous or villous, and all are dysplastic by definition. They are found in about a third of people over 50 at colonoscopy, but only a small fraction ever become cancer. Hyperplastic polyps in the rectum and sigmoid, inflammatory polyps in colitis and hamartomas outside the polyposis syndromes carry little or no risk. Most polyps cause no symptoms; a large villous adenoma may bleed or, rarely, secrete enough mucus to cause hypokalaemia."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-crcs-advanced",
+      "content": [
+        {
+          "text": "An adenoma is "
+        },
+        {
+          "text": "advanced if it is 10 mm or more, has a villous component, or shows high-grade dysplasia",
+          "bold": true
+        },
+        {
+          "text": ". Size is the strongest single marker: cancer is rare in an adenoma under 1 cm and much commoner above 2 cm. An advanced adenoma in a parent or sibling counts like a cancer when deciding when the family should be screened."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-crcs-serrated",
+      "content": [
+        {
+          "text": "Sessile serrated lesions are flat, pale, mucus-capped and sit in the right colon, so they are easily missed and are thought to cause many of the cancers that appear between colonoscopies. They carry BRAF mutations and progress through the serrated pathway. A good colonoscopy reaches the caecum, uses a good bowel preparation and a slow withdrawal; an endoscopist's "
+        },
+        {
+          "text": "adenoma detection rate",
+          "bold": true
+        },
+        {
+          "text": " is the quality measure that tracks interval cancer."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crcs-q-advanced",
+      "questionId": "q-crcs-advanced"
+    },
+    {
+      "type": "table",
+      "id": "b-crcs-surv-table",
+      "caption": "When to repeat colonoscopy after a clean polypectomy (USMSTF 2020, simplified)",
+      "rowHeaders": true,
+      "columns": [
+        "Finding at a complete, good-quality colonoscopy",
+        "Next colonoscopy"
+      ],
+      "rows": [
+        {
+          "id": "r-none",
+          "cells": [
+            "Normal, or small hyperplastic polyps in the rectum and sigmoid",
+            "10 years"
+          ]
+        },
+        {
+          "id": "r-1-2",
+          "cells": [
+            "1 or 2 tubular adenomas under 10 mm",
+            "7 to 10 years"
+          ]
+        },
+        {
+          "id": "r-3-4",
+          "cells": [
+            "3 or 4 tubular adenomas under 10 mm",
+            "3 to 5 years"
+          ]
+        },
+        {
+          "id": "r-adv",
+          "cells": [
+            [
+              {
+                "text": "5 to 10 adenomas, or any adenoma 10 mm or more, villous or with high-grade dysplasia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "3 years",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ssl",
+          "cells": [
+            "Sessile serrated lesion 10 mm or more or with dysplasia, or a traditional serrated adenoma",
+            "3 years"
+          ]
+        },
+        {
+          "id": "r-many",
+          "cells": [
+            "More than 10 adenomas",
+            "1 year, and think of a polyposis syndrome"
+          ]
+        },
+        {
+          "id": "r-piece",
+          "cells": [
+            "Adenoma 20 mm or more removed piecemeal",
+            "6 months, to check the site"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-crcs-hyperplastic-trap",
+      "title": "Where people go wrong: surveillance too often",
+      "content": [
+        {
+          "text": "Repeating colonoscopy every year or two after one or two small adenomas adds risk and cost and uses scarce endoscopy time, without benefit. The interval is set by "
+        },
+        {
+          "text": "the worst lesion found and whether the colon was fully seen",
+          "bold": true
+        },
+        {
+          "text": ". A poor bowel preparation is the reason to repeat early, usually within a year, not the polyp. Surveillance stops when the patient is too old or too ill to gain from it, usually after 75 to 85."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crcs-q-surv",
+      "questionId": "q-crcs-surv"
+    },
+    {
+      "type": "heading",
+      "id": "h-crcs-hered",
+      "level": 1,
+      "text": "Inherited colorectal cancer",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-crcs-hered-intro",
+      "content": [
+        {
+          "text": "About 1 patient in 20 with colorectal cancer carries a germline cause. Suspect one when cancer comes "
+        },
+        {
+          "text": "young (under 50), more than once in the same person, in several relatives, or with many polyps",
+          "bold": true
+        },
+        {
+          "text": ". The two big syndromes run on the two main pathways: Lynch syndrome on mismatch repair, familial adenomatous polyposis (FAP) on APC."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-crcs-lynch",
+      "content": [
+        {
+          "text": "Lynch syndrome (formerly HNPCC) is the commonest inherited colorectal cancer. It is autosomal dominant, caused by a germline variant in "
+        },
+        {
+          "text": "MLH1, MSH2, MSH6 or PMS2, or an EPCAM deletion that silences MSH2",
+          "bold": true
+        },
+        {
+          "text": ". There are only a few polyps, but each adenoma turns malignant fast, in 1 to 3 years rather than 10. Cancers are often right-sided and arise in the 40s. The lifetime colorectal risk is highest with MLH1 and MSH2 and lower with MSH6 and PMS2. "
+        },
+        {
+          "text": "Endometrial cancer is the commonest cancer outside the colon",
+          "bold": true
+        },
+        {
+          "text": "; others are ovary, stomach, small bowel, upper urinary tract, pancreas and bile ducts, and sebaceous skin tumours (Muir-Torre variant)."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-crcs-amsterdam",
+      "mnemonic": "3-2-1 (Amsterdam II)",
+      "expansion": [
+        {
+          "text": "3",
+          "bold": true
+        },
+        {
+          "text": " relatives with a Lynch cancer (colorectal, endometrial, small bowel, ureter or renal pelvis), one a first-degree relative of the other two; "
+        },
+        {
+          "text": "2",
+          "bold": true
+        },
+        {
+          "text": " successive generations; "
+        },
+        {
+          "text": "1",
+          "bold": true
+        },
+        {
+          "text": " diagnosed before 50; and FAP excluded. These criteria miss many families, which is why tumours are now tested instead."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-crcs-universal",
+      "content": [
+        {
+          "text": "Guidelines now advise "
+        },
+        {
+          "text": "testing every colorectal cancer for mismatch repair deficiency",
+          "bold": true
+        },
+        {
+          "text": ", by immunohistochemistry for the four proteins or by microsatellite PCR, whatever the family history. The result also guides treatment. Loss of MSH2 or MSH6 points straight to germline testing. "
+        },
+        {
+          "text": "Loss of MLH1 (with PMS2) is usually sporadic",
+          "bold": true
+        },
+        {
+          "text": ": the MLH1 promoter is methylated in an older patient's tumour, which also carries BRAF V600E. So test the tumour for BRAF V600E or MLH1 methylation first; if both are absent, offer germline testing. A proven carrier's relatives are offered testing for the same variant (cascade testing)."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-crcs-lynch-surv",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-colo",
+          "text": "Colonoscopy every 1 to 2 years, from age 20 to 25 for MLH1 and MSH2 carriers, later (about 30 to 35) for MSH6 and PMS2."
+        },
+        {
+          "id": "i-gyn",
+          "text": "Risk-reducing hysterectomy with removal of both ovaries once childbearing is complete, often around 40; until then, prompt biopsy of abnormal bleeding."
+        },
+        {
+          "id": "i-asp",
+          "text": "Daily aspirin lowers the cancer risk in carriers (CAPP2 trial); dose and duration are agreed with the patient."
+        },
+        {
+          "id": "i-hp",
+          "text": "Upper endoscopy with H. pylori testing and treatment is often advised in carriers, especially where gastric cancer is common."
+        },
+        {
+          "id": "i-surg",
+          "text": "If colon cancer develops, a more extensive colectomy may be weighed against segmental resection with close follow-up."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crcs-q-lynch",
+      "questionId": "q-crcs-mlh1"
+    },
+    {
+      "type": "table",
+      "id": "b-crcs-polyposis",
+      "caption": "The polyposis syndromes",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "Gene and inheritance",
+        "Polyps",
+        "Clues and other risks"
+      ],
+      "rows": [
+        {
+          "id": "r-fap",
+          "cells": [
+            "FAP",
+            "APC (5q21), autosomal dominant; a quarter are new mutations",
+            [
+              {
+                "text": "Hundreds to thousands of adenomas from the teens; cancer almost certain by 40 to 50 without colectomy",
+                "bold": true
+              }
+            ],
+            "Duodenal and periampullary adenomas, desmoid tumours, fundic gland polyps, osteomas and dental anomalies (Gardner), CHRPE in the retina, thyroid cancer, medulloblastoma (Turcot)"
+          ]
+        },
+        {
+          "id": "r-afap",
+          "cells": [
+            "Attenuated FAP",
+            "APC, autosomal dominant",
+            "Fewer than 100 adenomas, often right-sided, later onset",
+            "Looks like sporadic polyps in a young patient"
+          ]
+        },
+        {
+          "id": "r-map",
+          "cells": [
+            "MUTYH-associated polyposis",
+            [
+              {
+                "text": "MUTYH, autosomal recessive",
+                "bold": true
+              }
+            ],
+            "Tens to hundreds of adenomas, sometimes serrated",
+            "Parents unaffected; siblings at risk"
+          ]
+        },
+        {
+          "id": "r-pjs",
+          "cells": [
+            "Peutz-Jeghers",
+            "STK11, autosomal dominant",
+            "Hamartomas, mostly small bowel",
+            "Dark freckles on lips and buccal mucosa; intussusception; breast, pancreas, ovary and testis cancers"
+          ]
+        },
+        {
+          "id": "r-jps",
+          "cells": [
+            "Juvenile polyposis",
+            "SMAD4 or BMPR1A, autosomal dominant",
+            "Many juvenile (hamartomatous) polyps in the colon and stomach",
+            "Bleeding and anaemia in children; SMAD4 overlaps with hereditary haemorrhagic telangiectasia"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-crcs-fap-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "6a17af9eac22d714c6f39858d545eab243b419baf0cff36e10ac6a9eb16aeecf",
+        "width": 750,
+        "height": 584
+      },
+      "alt": "Colonoscopy view down the transverse colon: the lining is carpeted with dozens of red, rounded polyps of different sizes, with one larger pale-pink polyp in the lower right foreground.",
+      "caption": [
+        {
+          "text": "Familial adenomatous polyposis at colonoscopy: the transverse colon is "
+        },
+        {
+          "text": "carpeted with adenomas",
+          "bold": true
+        },
+        {
+          "text": ". With this many polyps, removing them one by one is impossible and colectomy is the treatment. The patient, a woman of 33, presented with iron deficiency anaemia."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Colonoscopy of the transverse colon in familial adenomatous polyposis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9138202/",
+        "licence": "cc-by-4.0",
+        "credit": "Colonoscopy: Cureus 2022;14(4):e24603, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-crcs-fap-pearl",
+      "content": [
+        {
+          "text": "In FAP, children of a carrier start flexible sigmoidoscopy or colonoscopy at 10 to 12 years, and colectomy is usually planned in the late teens or early 20s. Once the colon is out, "
+        },
+        {
+          "text": "duodenal and periampullary cancer and desmoid tumours become the main causes of death",
+          "bold": true
+        },
+        {
+          "text": ", so upper endoscopy with a side-viewing scope continues for life."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-crcs-ibd",
+      "content": [
+        {
+          "text": "In ulcerative colitis or Crohn colitis involving at least a third of the colon, cancer risk rises with "
+        },
+        {
+          "text": "duration, extent and inflammation",
+          "bold": true
+        },
+        {
+          "text": ". Surveillance colonoscopy starts about 8 years after symptoms began, with chromoendoscopy or high-definition targeted biopsies, every 1 to 5 years by risk. Primary sclerosing cholangitis is the exception: surveillance starts at its diagnosis and is yearly. Dysplasia in colitis that cannot be removed endoscopically means colectomy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crcs-q-fap",
+      "questionId": "q-crcs-fap"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-crcs-lynch-lesson",
+      "title": "From one tumour to a family plan",
+      "minutes": 5,
+      "reason": "Choosing the tumour test, reading an MLH1 loss and sorting Lynch from FAP features teaches the order of testing and its traps by doing, which the prose alone does not.",
+      "intro": "Follow one young patient's tumour result to a plan for her whole family.",
+      "case": [
+        {
+          "text": "A 41-year-old woman has a right hemicolectomy for a caecal adenocarcinoma. Her mother had endometrial cancer at 48 and a maternal uncle had colon cancer at 55."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first-test",
+          "prompt": "Which test comes first?",
+          "hint": "Start with the tissue you already have.",
+          "why": "Every colorectal cancer is tested for mismatch repair deficiency, by immunohistochemistry or MSI PCR. It screens for Lynch and also guides treatment.",
+          "options": [
+            {
+              "id": "op-ihc",
+              "text": "Mismatch repair immunohistochemistry on the tumour",
+              "right": true
+            },
+            {
+              "id": "op-apc",
+              "text": "Germline APC testing",
+              "why": "She had a single tumour, not hundreds of polyps; APC is the FAP gene."
+            },
+            {
+              "id": "op-cea",
+              "text": "Serum CEA",
+              "why": "CEA follows a known cancer; it says nothing about inheritance."
+            },
+            {
+              "id": "op-wait",
+              "text": "No test unless Amsterdam criteria are fully met",
+              "why": "Amsterdam criteria miss many carriers; every tumour is tested."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-mlh1",
+          "prompt": "MLH1 and PMS2 are absent; MSH2 and MSH6 are present. What next?",
+          "adds": [
+            {
+              "text": "Immunohistochemistry: loss of MLH1 and PMS2."
+            }
+          ],
+          "hint": "Which kind of MLH1 loss is the commonest?",
+          "why": "MLH1 loss is often sporadic, from promoter methylation with BRAF V600E. If the tumour has neither, germline testing follows.",
+          "options": [
+            {
+              "id": "op-braf",
+              "text": "Test the tumour for BRAF V600E or MLH1 promoter methylation",
+              "right": true
+            },
+            {
+              "id": "op-tell",
+              "text": "Tell her she has Lynch syndrome",
+              "why": "Loss of MLH1 alone does not prove a germline cause; sporadic methylation is commoner."
+            },
+            {
+              "id": "op-msh2",
+              "text": "Germline MSH2 testing",
+              "why": "MSH2 is present; the missing proteins point to MLH1."
+            },
+            {
+              "id": "op-none",
+              "text": "Nothing more: the cancer is resected",
+              "why": "The answer changes her surveillance and her relatives' lives."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-plan",
+          "prompt": "No BRAF mutation, no methylation; germline MLH1 pathogenic variant found. What is her plan?",
+          "adds": [
+            {
+              "text": "Germline test: pathogenic MLH1 variant."
+            }
+          ],
+          "why": "Lynch care covers the colon, the uterus and ovaries, and the family.",
+          "answer": [
+            {
+              "text": "Colonoscopy every 1 to 2 years; risk-reducing hysterectomy and removal of both ovaries when childbearing is done; consider daily aspirin; "
+            },
+            {
+              "text": "cascade testing for her first-degree relatives",
+              "bold": true
+            },
+            {
+              "text": ", with carriers starting colonoscopy at 20 to 25."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-spectrum",
+          "prompt": "Her cousin asks about other syndromes. Sort each finding to the syndrome it suggests.",
+          "hint": "Lynch is about mismatch repair cancers; FAP is about APC and polyps.",
+          "why": "Lynch brings endometrial, upper urinary tract and sebaceous tumours; FAP brings desmoids, CHRPE and duodenal adenomas.",
+          "bins": [
+            {
+              "id": "bn-lynch",
+              "label": "Lynch syndrome"
+            },
+            {
+              "id": "bn-fap",
+              "label": "FAP"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-endo",
+              "text": "Endometrial cancer at 46",
+              "bin": "bn-lynch",
+              "why": "Endometrial cancer is the commonest Lynch cancer outside the colon."
+            },
+            {
+              "id": "it-ureter",
+              "text": "Urothelial cancer of the renal pelvis",
+              "bin": "bn-lynch",
+              "why": "Upper urinary tract cancer is part of the Lynch spectrum."
+            },
+            {
+              "id": "it-seb",
+              "text": "Sebaceous adenomas on the face",
+              "bin": "bn-lynch",
+              "why": "Sebaceous tumours with colon cancer are the Muir-Torre variant of Lynch."
+            },
+            {
+              "id": "it-desmoid",
+              "text": "Desmoid tumour after colectomy",
+              "bin": "bn-fap",
+              "why": "Desmoids are a leading cause of death in FAP after colectomy."
+            },
+            {
+              "id": "it-chrpe",
+              "text": "Pigmented patches in the retina (CHRPE)",
+              "bin": "bn-fap",
+              "why": "CHRPE is a classic marker of APC mutation."
+            },
+            {
+              "id": "it-duod",
+              "text": "Periampullary adenoma at 35",
+              "bin": "bn-fap",
+              "why": "Duodenal and periampullary adenomas are near universal in FAP."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Every colorectal cancer is tested for mismatch repair deficiency, by immunohistochemistry or MSI PCR, whatever the family history. Loss of MLH1 and PMS2 is often sporadic, so the tumour is tested next for BRAF V600E or MLH1 promoter methylation; if neither is found, germline testing follows. A germline MLH1 variant means Lynch syndrome: colonoscopy every 1 to 2 years, risk-reducing hysterectomy and removal of both ovaries once childbearing is complete, aspirin to consider, and cascade testing of first-degree relatives, with carriers starting colonoscopy at 20 to 25. Endometrial, upper urinary tract and sebaceous tumours belong to Lynch; desmoids, CHRPE and periampullary adenomas belong to FAP."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-crcs-screen",
+      "level": 1,
+      "text": "Screening",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-crcs-why",
+      "content": [
+        {
+          "text": "Screening lowers both the incidence of colorectal cancer, by removing polyps, and its death rate, by finding cancers at stage I or II. Stool tests have cut mortality in randomised trials; colonoscopy and sigmoidoscopy prevent cancers as well as find them. "
+        },
+        {
+          "text": "The best test is the one the person will actually do",
+          "bold": true
+        },
+        {
+          "text": ", repeated at the right interval."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-crcs-uspstf",
+      "content": [
+        {
+          "text": "The USPSTF (2021) advises screening adults at average risk "
+        },
+        {
+          "text": "from 45 to 75",
+          "bold": true
+        },
+        {
+          "text": ". It moved the start from 50 to 45 because of rising cancer in younger adults. From 76 to 85 the decision is individual, guided by health, life expectancy and past screening; after 85 screening is not advised. Average risk means no personal history of polyps, cancer or colitis, and no strong family history."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-crcs-tests",
+      "caption": "Screening tests for average risk and how often to repeat them",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Interval if normal",
+        "Strength and weakness"
+      ],
+      "rows": [
+        {
+          "id": "r-fit",
+          "cells": [
+            "Faecal immunochemical test (FIT)",
+            "Every year",
+            "Cheap, done at home, no diet change; detects human globin only, so not fooled by meat. Misses many advanced adenomas"
+          ]
+        },
+        {
+          "id": "r-gfobt",
+          "cells": [
+            "High-sensitivity guaiac stool test",
+            "Every year",
+            "Needs diet and drug restrictions; largely replaced by FIT"
+          ]
+        },
+        {
+          "id": "r-sdna",
+          "cells": [
+            "Stool DNA plus FIT",
+            "Every 1 to 3 years",
+            "More sensitive than FIT, more false positives and costlier"
+          ]
+        },
+        {
+          "id": "r-ctc",
+          "cells": [
+            "CT colonography",
+            "Every 5 years",
+            "No sedation; needs bowel preparation; radiation; extracolonic findings"
+          ]
+        },
+        {
+          "id": "r-sig",
+          "cells": [
+            "Flexible sigmoidoscopy",
+            "Every 5 years (or 10 with yearly FIT)",
+            "Sees only the left colon"
+          ]
+        },
+        {
+          "id": "r-colo",
+          "cells": [
+            [
+              {
+                "text": "Colonoscopy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Every 10 years",
+                "bold": true
+              }
+            ],
+            "Sees and removes in one sitting; needs preparation and sedation; perforation about 1 in 2,000 to 3,000"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-crcs-stool-trap",
+      "title": "Where people go wrong: explaining away a positive stool test",
+      "content": [
+        {
+          "text": "Any positive stool test or abnormal CT colonography "
+        },
+        {
+          "text": "needs a colonoscopy, ideally within a few months",
+          "bold": true
+        },
+        {
+          "text": ". Repeating the FIT, or blaming haemorrhoids, delays the diagnosis. The follow-up colonoscopy is part of screening, and a programme with poor follow-up loses most of its benefit."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crcs-q-age",
+      "questionId": "q-crcs-age"
+    },
+    {
+      "type": "list",
+      "id": "b-crcs-family",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-fdr-young",
+          "text": "A first-degree relative with colorectal cancer or an advanced adenoma before 60, or two first-degree relatives at any age: colonoscopy from 40, or 10 years before the youngest relative's diagnosis, whichever is earlier, then every 5 years."
+        },
+        {
+          "id": "i-fdr-old",
+          "text": "One first-degree relative diagnosed at 60 or older: start at 40, then screen as for average risk."
+        },
+        {
+          "id": "i-syndrome",
+          "text": "Lynch, FAP and the other syndromes: the schedules in the section above, not population screening."
+        },
+        {
+          "id": "i-colitis",
+          "text": "Colitis: surveillance colonoscopy by disease duration, not by age."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-crcs-ida",
+      "content": [
+        {
+          "text": "Screening is for people without symptoms. "
+        },
+        {
+          "text": "Iron deficiency anaemia in a man or a postmenopausal woman, rectal bleeding with a change in bowel habit, or weight loss calls for diagnostic colonoscopy",
+          "bold": true
+        },
+        {
+          "text": ", plus an upper endoscopy for the anaemia. A stool test has no role here: a negative one does not rule out cancer."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crcs-q-family",
+      "questionId": "q-crcs-family"
+    },
+    {
+      "type": "india",
+      "id": "b-crcs-india-screen",
+      "content": [
+        {
+          "text": "India has "
+        },
+        {
+          "text": "no national colorectal cancer screening programme",
+          "bold": true
+        },
+        {
+          "text": ". The population-based screening under the National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD) covers oral, breast and cervical cancer in adults from 30. With low incidence and limited endoscopy capacity, the practical tasks are to investigate symptoms promptly, to examine the rectum in anyone with rectal bleeding, and to screen high-risk families by colonoscopy. Where an individual asks for average-risk screening, FIT is the affordable start."
+        }
+      ],
+      "sources": [
+        "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD), MoHFW, operational guidelines",
+        "ICMR consensus document for management of colorectal cancer (2014)"
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-crcs-algorithm",
+      "title": "Who gets which colon test",
+      "nodes": [
+        {
+          "id": "n-symptom",
+          "text": "Symptoms: bleeding, iron deficiency anaemia, change in bowel habit, weight loss?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Diagnostic colonoscopy now; this is not screening."
+            },
+            {
+              "label": "No",
+              "to": "n-syndrome"
+            }
+          ]
+        },
+        {
+          "id": "n-syndrome",
+          "text": "Known or suspected Lynch, polyposis or colitis?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Syndrome or colitis surveillance schedule, colonoscopy based."
+            },
+            {
+              "label": "No",
+              "to": "n-family"
+            }
+          ]
+        },
+        {
+          "id": "n-family",
+          "text": "First-degree relative with cancer or advanced adenoma before 60, or two relatives?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Colonoscopy from 40 (or 10 years before the youngest case), every 5 years."
+            },
+            {
+              "label": "No",
+              "to": "n-age"
+            }
+          ]
+        },
+        {
+          "id": "n-age",
+          "text": "Age 45 to 75?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Average risk: FIT yearly, or colonoscopy every 10 years, or another listed test. A positive non-colonoscopy test means colonoscopy."
+            },
+            {
+              "label": "76 to 85",
+              "outcome": "Decide with the person: health, life expectancy, past screening."
+            },
+            {
+              "label": "Under 45 or over 85",
+              "outcome": "No routine screening."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crcs-q-ida",
+      "questionId": "q-crcs-ida"
+    },
+    {
+      "type": "summary",
+      "id": "b-crcs-summary",
+      "points": [
+        {
+          "id": "p-seq",
+          "text": "Most colorectal cancers grow from an adenoma over about 10 years; removing it prevents the cancer."
+        },
+        {
+          "id": "p-path",
+          "text": "Pathways: chromosomal instability (APC, KRAS, TP53), MSI (mismatch repair) and serrated (BRAF, CIMP)."
+        },
+        {
+          "id": "p-adv",
+          "text": "Advanced adenoma: 10 mm or more, villous, or high-grade dysplasia. Surveillance at 3 years; 1 or 2 small tubular adenomas, 7 to 10 years."
+        },
+        {
+          "id": "p-lynch",
+          "text": "Lynch: MLH1, MSH2, MSH6, PMS2, EPCAM; endometrial cancer the commonest outside the colon; colonoscopy every 1 to 2 years from 20 to 25."
+        },
+        {
+          "id": "p-test",
+          "text": "Test every colorectal cancer for mismatch repair deficiency. MLH1 loss: check BRAF or methylation before germline testing."
+        },
+        {
+          "id": "p-fap",
+          "text": "FAP: APC, thousands of adenomas, colectomy in the late teens or 20s; then duodenal cancer and desmoids kill. MUTYH polyposis is recessive."
+        },
+        {
+          "id": "p-screen",
+          "text": "USPSTF 2021: screen average risk from 45 to 75; FIT yearly or colonoscopy every 10 years. Positive stool test means colonoscopy."
+        },
+        {
+          "id": "p-family",
+          "text": "First-degree relative before 60: colonoscopy from 40 or 10 years before the youngest case, every 5 years."
+        },
+        {
+          "id": "p-india",
+          "text": "India: no national colorectal screening programme; younger patients and more rectal cancers; examine the rectum in every rectal bleed."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-crcs-pathway",
+      "stem": "A 74-year-old woman has a mucinous adenocarcinoma of the caecum, rich in tumour-infiltrating lymphocytes. She has no family history of cancer. Which molecular finding is most likely in her tumour?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Germline APC mutation"
+        },
+        {
+          "key": "B",
+          "text": "Loss of MLH1 expression from promoter methylation, with BRAF V600E"
+        },
+        {
+          "key": "C",
+          "text": "Germline MSH2 mutation"
+        },
+        {
+          "key": "D",
+          "text": "Chromosomal instability with early APC loss"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "APC is the gene most linked with colorectal cancer, but a germline APC mutation causes FAP, with hundreds of polyps in youth.",
+          "C": "A right-sided, mucinous, lymphocyte-rich tumour is the MSI picture, and MSH2 is a Lynch gene. But Lynch cancers come young and run in families; at 74 with no family history, sporadic MLH1 methylation is far commoner.",
+          "D": "Chromosomal instability is the commonest pathway overall, so it feels like the safe answer. But it typically gives left-sided, non-mucinous tumours."
+        },
+        "whyRight": "Right-sided, mucinous, lymphocyte-rich tumours in an older woman are the classic sporadic MSI-high cancer: MLH1 silenced by promoter methylation, usually arising from a sessile serrated lesion with BRAF V600E.",
+        "memoryCues": [
+          "Old, right-sided, mucinous, lymphocytes, no family: methylated MLH1 plus BRAF. Young with a family: think Lynch."
+        ],
+        "allOptions": {
+          "A": "FAP: young, polyposis.",
+          "B": "Correct: sporadic MSI through the serrated pathway.",
+          "C": "Lynch: young, family history.",
+          "D": "Commonest pathway, but left-sided and not mucinous."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Lower Gastrointestinal Cancers (ch. 81)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "colorectal-cancer",
+        "msi",
+        "pathways"
+      ],
+      "teaches": [
+        "b-crcs-pathways"
+      ]
+    },
+    {
+      "id": "q-crcs-advanced",
+      "stem": "At screening colonoscopy, a 52-year-old man has three polyps removed. Which finding makes one of them an advanced adenoma?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 6 mm tubular adenoma with low-grade dysplasia"
+        },
+        {
+          "key": "B",
+          "text": "An 8 mm hyperplastic polyp in the rectum"
+        },
+        {
+          "key": "C",
+          "text": "A 7 mm adenoma with high-grade dysplasia"
+        },
+        {
+          "key": "D",
+          "text": "A pedunculated 9 mm tubular adenoma"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "All adenomas are dysplastic, so dysplasia feels like a warning. Low-grade dysplasia is the norm, though, and 6 mm is small.",
+          "B": "It is the largest of the small ones and sits in the rectum, but a small rectal hyperplastic polyp is not an adenoma and carries little risk.",
+          "D": "A stalk looks dramatic, but shape does not make an adenoma advanced; it is under 10 mm and tubular."
+        },
+        "whyRight": "An advanced adenoma is 10 mm or more, has a villous component, or has high-grade dysplasia. High-grade dysplasia alone makes even a small adenoma advanced, and sets surveillance at 3 years.",
+        "memoryCues": [
+          "Advanced: ten millimetres, villous, or high grade."
+        ],
+        "allOptions": {
+          "A": "Small tubular, low grade: not advanced.",
+          "B": "Not an adenoma.",
+          "C": "Correct: high-grade dysplasia.",
+          "D": "Under 10 mm and tubular: not advanced."
+        },
+        "references": [
+          {
+            "source": "US Multi-Society Task Force: colonoscopy surveillance after polypectomy (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "polyps",
+        "adenoma"
+      ],
+      "teaches": [
+        "b-crcs-advanced"
+      ]
+    },
+    {
+      "id": "q-crcs-surv",
+      "stem": "A 58-year-old woman's first colonoscopy, with an excellent preparation and caecum reached, finds two tubular adenomas of 4 and 6 mm, both removed completely. When should her next colonoscopy be?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 year"
+        },
+        {
+          "key": "B",
+          "text": "3 years"
+        },
+        {
+          "key": "C",
+          "text": "7 to 10 years"
+        },
+        {
+          "key": "D",
+          "text": "No further colonoscopy is needed"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Finding any adenoma feels like a reason to look again soon. A one-year repeat is for more than 10 adenomas or a poor preparation.",
+          "B": "Three years is the classic answer for an adenoma you worry about, but that is for advanced adenomas or 5 to 10 of them.",
+          "D": "Having polyps removed puts her above average risk for a while, so surveillance does continue."
+        },
+        "whyRight": "USMSTF 2020 lengthened the interval for 1 or 2 tubular adenomas under 10 mm to 7 to 10 years, because the risk of later advanced disease is close to that of a normal colonoscopy.",
+        "memoryCues": [
+          "One or two small tubulars: seven to ten. Advanced or five-plus: three."
+        ],
+        "allOptions": {
+          "A": "Too soon.",
+          "B": "For advanced or 5 to 10 adenomas.",
+          "C": "Correct.",
+          "D": "Surveillance continues."
+        },
+        "references": [
+          {
+            "source": "US Multi-Society Task Force: colonoscopy surveillance after polypectomy (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "polyps",
+        "surveillance"
+      ],
+      "teaches": [
+        "b-crcs-surv-table"
+      ]
+    },
+    {
+      "id": "q-crcs-mlh1",
+      "stem": "A 68-year-old man's ascending colon cancer shows loss of MLH1 and PMS2 on immunohistochemistry. He has no family history of cancer. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Germline testing of MLH1"
+        },
+        {
+          "key": "B",
+          "text": "Test the tumour for BRAF V600E or MLH1 promoter methylation"
+        },
+        {
+          "key": "C",
+          "text": "Tell his children to start colonoscopy at 20"
+        },
+        {
+          "key": "D",
+          "text": "No further testing, as he has no family history"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "MLH1 is missing, so testing the MLH1 gene feels direct. But most MLH1 loss in older patients is sporadic methylation, and germline testing first wastes money and causes worry.",
+          "C": "If he had Lynch, his children would need early colonoscopy; that is not yet shown.",
+          "D": "Family history misses many Lynch families; that is why every tumour is tested."
+        },
+        "whyRight": "MLH1 and PMS2 loss is usually caused by somatic MLH1 promoter methylation, often with BRAF V600E. Finding either makes Lynch unlikely; finding neither leads to germline testing.",
+        "memoryCues": [
+          "MLH1 lost: check BRAF or methylation before the germline. MSH2 or MSH6 lost: go straight to the germline."
+        ],
+        "allOptions": {
+          "A": "After BRAF or methylation testing is negative.",
+          "B": "Correct.",
+          "C": "Premature.",
+          "D": "Universal testing ignores family history."
+        },
+        "references": [
+          {
+            "source": "ACG clinical guideline: hereditary GI cancer syndromes (2015)"
+          },
+          {
+            "source": "NCCN guidelines: genetic/familial high-risk assessment, colorectal"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lynch",
+        "mmr",
+        "genetics"
+      ],
+      "teaches": [
+        "b-crcs-universal"
+      ]
+    },
+    {
+      "id": "q-crcs-fap",
+      "stem": "A 34-year-old man had a total colectomy for familial adenomatous polyposis at 19. What is now the commonest cause of cancer death in men like him?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cancer in the retained rectal or pouch mucosa"
+        },
+        {
+          "key": "B",
+          "text": "Duodenal or periampullary cancer"
+        },
+        {
+          "key": "C",
+          "text": "Medulloblastoma"
+        },
+        {
+          "key": "D",
+          "text": "Papillary thyroid cancer"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Retained rectum or pouch can develop adenomas and is watched, but with surveillance cancer there is less common than in the duodenum.",
+          "C": "Medulloblastoma with FAP (Turcot) is a memorable exam pairing, but it is rare and occurs in childhood.",
+          "D": "Thyroid cancer is more frequent in FAP, mostly in young women, and rarely fatal."
+        },
+        "whyRight": "After colectomy, duodenal and periampullary adenocarcinoma, with desmoid tumours, are the leading causes of death in FAP. That is why lifelong side-viewing upper endoscopy is part of FAP care.",
+        "memoryCues": [
+          "FAP after the colon goes: watch the duodenum and the desmoid."
+        ],
+        "allOptions": {
+          "A": "Watched, less often fatal.",
+          "B": "Correct.",
+          "C": "Rare, childhood.",
+          "D": "More common in FAP, rarely fatal."
+        },
+        "references": [
+          {
+            "source": "ACG clinical guideline: hereditary GI cancer syndromes (2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fap",
+        "polyposis"
+      ],
+      "teaches": [
+        "b-crcs-fap-pearl",
+        "b-crcs-polyposis"
+      ]
+    },
+    {
+      "id": "q-crcs-age",
+      "stem": "A healthy 46-year-old man with no symptoms and no family history asks about bowel cancer screening. What does the USPSTF 2021 recommendation advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No screening until 50"
+        },
+        {
+          "key": "B",
+          "text": "Begin screening now, with a stool test yearly or colonoscopy every 10 years, among the options"
+        },
+        {
+          "key": "C",
+          "text": "Colonoscopy every 5 years from now"
+        },
+        {
+          "key": "D",
+          "text": "Serum CEA every year"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fifty was the starting age for decades and is still taught in older books. USPSTF lowered it to 45 in 2021.",
+          "C": "Five-yearly colonoscopy is for people with a first-degree relative diagnosed young, not average risk.",
+          "D": "CEA is a familiar colorectal marker, but it is too insensitive for screening and is used only after a diagnosis."
+        },
+        "whyRight": "USPSTF 2021 recommends screening average-risk adults from 45 to 75. Acceptable strategies include FIT every year and colonoscopy every 10 years.",
+        "memoryCues": [
+          "Forty-five to seventy-five; FIT every year or scope every ten."
+        ],
+        "allOptions": {
+          "A": "Out of date.",
+          "B": "Correct.",
+          "C": "Family-history schedule.",
+          "D": "Not a screening test."
+        },
+        "references": [
+          {
+            "source": "USPSTF recommendation: screening for colorectal cancer (2021)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "screening",
+        "uspstf"
+      ],
+      "teaches": [
+        "b-crcs-uspstf",
+        "b-crcs-tests"
+      ]
+    },
+    {
+      "id": "q-crcs-family",
+      "stem": "A 32-year-old woman's brother was diagnosed with colon cancer at 44. Their tumour testing showed normal mismatch repair. When should she start colonoscopy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Now, at 32"
+        },
+        {
+          "key": "B",
+          "text": "At 34, which is 10 years before her brother's diagnosis"
+        },
+        {
+          "key": "C",
+          "text": "At 40"
+        },
+        {
+          "key": "D",
+          "text": "At 45, as for average risk"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Worry makes 'now' feel safe, but there is a rule, and it gives an age two years away.",
+          "C": "Forty is the start for a relative diagnosed before 60, unless 10 years before the youngest case comes earlier, as here.",
+          "D": "A first-degree relative under 60 takes her out of average risk."
+        },
+        "whyRight": "With a first-degree relative diagnosed before 60, colonoscopy starts at 40 or 10 years before the youngest relative's diagnosis, whichever is earlier: 44 minus 10 is 34. Then every 5 years.",
+        "memoryCues": [
+          "Relative under 60: forty, or ten years before them, whichever comes first."
+        ],
+        "allOptions": {
+          "A": "Earlier than needed.",
+          "B": "Correct.",
+          "C": "Later than the 10-year rule allows.",
+          "D": "Average risk does not apply."
+        },
+        "references": [
+          {
+            "source": "US Multi-Society Task Force: screening with a family history (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "screening",
+        "family-history"
+      ],
+      "teaches": [
+        "b-crcs-family"
+      ]
+    },
+    {
+      "id": "q-crcs-ida",
+      "stem": "A 63-year-old man has haemoglobin 9.2 g/dL, MCV 71 fL and ferritin 6 ng/mL. He has no symptoms. A FIT test done by his family doctor is negative. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral iron and repeat FIT in a year"
+        },
+        {
+          "key": "B",
+          "text": "Colonoscopy and upper endoscopy"
+        },
+        {
+          "key": "C",
+          "text": "CT colonography only"
+        },
+        {
+          "key": "D",
+          "text": "Serum CEA; scope only if raised"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A negative stool test feels reassuring, but FIT is a screening test for people without findings; it misses tumours that bleed intermittently.",
+          "C": "CT colonography sees the colon but cannot biopsy, and it does not look at the stomach or duodenum.",
+          "D": "CEA is normal in many cancers and cannot exclude one."
+        },
+        "whyRight": "Iron deficiency anaemia in a man or a postmenopausal woman is a reason for diagnostic bidirectional endoscopy whatever the stool test shows. Right-sided colon cancer often presents this way, without symptoms.",
+        "memoryCues": [
+          "Iron-deficient man: scope both ends. A negative FIT does not clear him."
+        ],
+        "allOptions": {
+          "A": "Delays a likely cancer diagnosis.",
+          "B": "Correct.",
+          "C": "No biopsy, no upper look.",
+          "D": "Not a diagnostic test."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Lower Gastrointestinal Cancers (ch. 81)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "anaemia",
+        "colonoscopy"
+      ],
+      "teaches": [
+        "b-crcs-ida"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-crcs-pathways",
+      "front": "Three molecular pathways to colorectal cancer?",
+      "back": "Chromosomal instability (APC, KRAS, TP53), microsatellite instability (mismatch repair), serrated (BRAF V600E, CIMP).",
+      "sourceBlockId": "b-crcs-pathways",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-sgallo",
+      "front": "Streptococcus gallolyticus bacteraemia: what test?",
+      "back": "Colonoscopy: colonic tumour or adenoma is common.",
+      "sourceBlockId": "b-crcs-sgallo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-india",
+      "front": "How does colorectal cancer in India differ from the West?",
+      "back": "Lower incidence, but more patients under 40 and more rectal cancers. Examine the rectum in every rectal bleed.",
+      "sourceBlockId": "b-crcs-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-advanced",
+      "front": "What makes an adenoma advanced?",
+      "back": "10 mm or more, a villous component, or high-grade dysplasia.",
+      "sourceBlockId": "b-crcs-advanced",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-small",
+      "front": "Next colonoscopy after 1 or 2 tubular adenomas under 10 mm?",
+      "back": "7 to 10 years (USMSTF 2020).",
+      "sourceBlockId": "b-crcs-surv-table",
+      "sourcePart": "r-1-2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-adv-int",
+      "front": "Next colonoscopy after an advanced adenoma or 5 to 10 adenomas?",
+      "back": "3 years.",
+      "sourceBlockId": "b-crcs-surv-table",
+      "sourcePart": "r-adv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-ssl",
+      "front": "Where are sessile serrated lesions, and why do they matter?",
+      "back": "Right colon, flat and mucus-capped; easily missed; cause many interval cancers through BRAF and CIMP.",
+      "sourceBlockId": "b-crcs-serrated",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-lynch-genes",
+      "front": "Lynch syndrome genes?",
+      "back": "MLH1, MSH2, MSH6, PMS2, and EPCAM deletion (silences MSH2). Autosomal dominant.",
+      "sourceBlockId": "b-crcs-lynch",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-mlh1",
+      "front": "Tumour shows MLH1 and PMS2 loss. Next?",
+      "back": "Test for BRAF V600E or MLH1 promoter methylation; if neither, germline testing.",
+      "sourceBlockId": "b-crcs-universal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-lynch-colo",
+      "front": "Colonoscopy in Lynch syndrome?",
+      "back": "Every 1 to 2 years from 20 to 25 (MLH1, MSH2); later for MSH6 and PMS2.",
+      "sourceBlockId": "b-crcs-lynch-surv",
+      "sourcePart": "i-colo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-fap",
+      "front": "FAP: gene, inheritance, and when is the colon removed?",
+      "back": "APC on 5q21, autosomal dominant; colectomy usually late teens or early 20s.",
+      "sourceBlockId": "b-crcs-polyposis",
+      "sourcePart": "r-fap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-fap-death",
+      "front": "Commonest causes of death in FAP after colectomy?",
+      "back": "Duodenal or periampullary cancer, and desmoid tumours.",
+      "sourceBlockId": "b-crcs-fap-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-uspstf",
+      "front": "USPSTF 2021: colorectal screening ages?",
+      "back": "45 to 75; 76 to 85 individual; not after 85.",
+      "sourceBlockId": "b-crcs-uspstf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-intervals",
+      "front": "Screening intervals: FIT, stool DNA-FIT, CT colonography, colonoscopy?",
+      "back": "FIT yearly; stool DNA-FIT 1 to 3 years; CT colonography 5 years; colonoscopy 10 years.",
+      "sourceBlockId": "b-crcs-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-fdr",
+      "front": "First-degree relative with colorectal cancer before 60: screening?",
+      "back": "Colonoscopy from 40 or 10 years before the youngest case, whichever is earlier; every 5 years.",
+      "sourceBlockId": "b-crcs-family",
+      "sourcePart": "i-fdr-young",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crcs-india-screen",
+      "front": "Does India have a national colorectal cancer screening programme?",
+      "back": "No. NP-NCD screens oral, breast and cervical cancer from 30.",
+      "sourceBlockId": "b-crcs-india-screen",
+      "kind": "manual"
+    }
+  ]
+}

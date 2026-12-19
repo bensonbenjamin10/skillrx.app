@@ -1,0 +1,1305 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "all-diagnosis-treatment",
+    "title": "Acute lymphoblastic leukaemia: diagnosis, risk and treatment",
+    "book": "harrisons-21e",
+    "chapter": 106,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "ALL",
+      "Philadelphia-positive ALL",
+      "Blinatumomab",
+      "CAR-T cell therapy",
+      "MRD in leukaemia",
+      "T-ALL",
+      "ICiCLe protocol"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 828,
+      "to": 833
+    },
+    "guidelines": [
+      "WHO Classification of Haematolymphoid Tumours, 5th edition, 2022",
+      "International Consensus Classification of Myeloid Neoplasms and Acute Leukemias, 2022",
+      "NCCN Guidelines: Acute Lymphoblastic Leukemia, 2025",
+      "ESMO Clinical Practice Guideline: Acute lymphoblastic leukaemia in adult patients, 2016 and updates",
+      "ICiCLe-ALL-14 (InPOG-ALL-15-01) protocol, Indian Childhood Collaborative Leukaemia Group"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T11:30:00Z"
+  },
+  "warmup": [
+    "q-all-tdt",
+    "q-all-ph"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-all-present",
+      "level": 1,
+      "text": "Who gets ALL and how it presents",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-all-what",
+      "content": [
+        {
+          "text": "Acute lymphoblastic leukaemia is a clonal disease of B or T lymphoid precursors. It is "
+        },
+        {
+          "text": "the commonest cancer of childhood",
+          "bold": true
+        },
+        {
+          "text": ", peaking at 2 to 5 years, with a second, smaller rise after 50. About three-quarters of cases are B-ALL. The outlook depends on age: with modern protocols about 90% of children are cured in high-income settings, but fewer than half of adults over 40 and far fewer over 60, because adult disease carries worse genetics and adults tolerate intensive treatment less well."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-all-features",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-failure",
+          "text": [
+            {
+              "text": "Marrow failure:",
+              "bold": true
+            },
+            {
+              "text": " pallor, fever, bruising, over days to weeks."
+            }
+          ]
+        },
+        {
+          "id": "i-bone",
+          "text": [
+            {
+              "text": "Bone pain:",
+              "bold": true
+            },
+            {
+              "text": " a child who limps or refuses to walk, often mistaken for arthritis."
+            }
+          ]
+        },
+        {
+          "id": "i-nodes",
+          "text": [
+            {
+              "text": "Organ infiltration:",
+              "bold": true
+            },
+            {
+              "text": " lymph nodes, liver and spleen are commoner than in AML."
+            }
+          ]
+        },
+        {
+          "id": "i-mediastinum",
+          "text": [
+            {
+              "text": "Mediastinal mass:",
+              "bold": true
+            },
+            {
+              "text": " typical of T-ALL in adolescent boys, with a high white count; it can compress the airway and the superior vena cava."
+            }
+          ]
+        },
+        {
+          "id": "i-sanctuary",
+          "text": [
+            {
+              "text": "Sanctuary sites:",
+              "bold": true
+            },
+            {
+              "text": " CNS (headache, cranial nerve palsies) and testis, where drugs penetrate poorly and relapse hides."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-all-cxr-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "aa47fb28d8c46aa5c7c422703e334d721a9ea083c04bc396a5450f07ac9ee755",
+        "width": 1600,
+        "height": 937
+      },
+      "alt": "Two chest X-rays side by side. Left, frontal view: the upper mediastinum is widened on both sides, with green arrows at its edges, and the heart shadow is enlarged. Right, lateral view: a green arrow points to soft-tissue opacity filling the space in front of the heart and great vessels.",
+      "caption": "T-ALL presenting as a mediastinal mass: a widened upper mediastinum on the frontal film and anterior opacity on the lateral. Before sedation or anaesthesia for a biopsy, ask whether the airway is compressed.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray with mediastinal widening in T-cell ALL (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13539339/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Cureus 2026;18(8):e113920, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-all-trap-steroid",
+      "title": "Where people go wrong: steroids before the diagnosis",
+      "content": [
+        {
+          "text": "A child with joint pains and fever is started on prednisolone for presumed juvenile arthritis, or a breathless adolescent with a mediastinal mass is given steroids before a biopsy. "
+        },
+        {
+          "text": "Steroids kill lymphoblasts fast",
+          "bold": true
+        },
+        {
+          "text": ": they blur the diagnosis, can trigger tumour lysis, and partial pre-treatment may change the risk group. Get a smear, and a marrow, before any steroid in unexplained bone pain or cytopenias. If an airway-threatening mass forces steroids, take blood, effusion fluid or marrow first."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-all-q-limp",
+      "questionId": "q-all-limp"
+    },
+    {
+      "type": "heading",
+      "id": "h-all-dx",
+      "level": 1,
+      "text": "Diagnosis, genetics and risk",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-all-flow",
+      "content": [
+        {
+          "text": "Diagnosis rests on "
+        },
+        {
+          "text": "flow cytometry of blood or marrow",
+          "bold": true
+        },
+        {
+          "text": ", usually with 20% or more lymphoblasts in the marrow. Lymphoblasts are small to medium cells with scanty cytoplasm and no Auer rods; they are "
+        },
+        {
+          "text": "TdT positive and MPO negative",
+          "bold": true
+        },
+        {
+          "text": ". B-ALL expresses CD19, CD22, CD79a and often CD10; T-ALL expresses cytoplasmic CD3 and CD7. Every patient also needs karyotype, FISH or PCR for BCR::ABL1 and KMT2A, a lumbar puncture for CSF blasts (timed with the first intrathecal dose, by an experienced operator, once platelets are adequate), and testicular examination in boys."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-all-smear-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "966c6c7989357ae9aa42ac5b6e76097a9574ce5c38359f892e83adbc42fdfaa6",
+        "width": 716,
+        "height": 475
+      },
+      "alt": "Marrow aspirate at high power: a crowded field of round purple cells with high nuclear-to-cytoplasmic ratio and fine chromatin, a few with irregular nuclei, one cell in mitosis with clumped chromosomes, and a yellow arrow on a distorted cell, among pale red cells.",
+      "caption": "Lymphoblasts filling the marrow: small to medium cells, scanty cytoplasm, fine chromatin and no granules or Auer rods. Morphology suggests ALL; flow cytometry proves the lineage.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Bone marrow aspirate packed with lymphoblasts in ALL (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13437295/",
+        "licence": "cc-by-4.0",
+        "credit": "Aspirate: Front Oncol 2026;16:1910421, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-all-genetics",
+      "caption": "Genetics that change the plan in B-ALL",
+      "rowHeaders": true,
+      "columns": [
+        "Lesion",
+        "Who has it",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "id": "r-hyper",
+          "cells": [
+            "High hyperdiploidy (51 to 65 chromosomes)",
+            "About a quarter of children",
+            "Favourable"
+          ]
+        },
+        {
+          "id": "r-etv6",
+          "cells": [
+            "t(12;21) ETV6::RUNX1",
+            "About a quarter of children",
+            "Favourable"
+          ]
+        },
+        {
+          "id": "r-ph",
+          "cells": [
+            "t(9;22) BCR::ABL1 (Philadelphia)",
+            "Under 5% of children; about a quarter of adults, rising to half over 60",
+            "Add a tyrosine kinase inhibitor to every phase"
+          ]
+        },
+        {
+          "id": "r-phlike",
+          "cells": [
+            "Ph-like (BCR::ABL1-like)",
+            "Adolescents and young adults, about a fifth",
+            "High risk; some have targetable kinase fusions (ABL-class, JAK-STAT)"
+          ]
+        },
+        {
+          "id": "r-kmt2a",
+          "cells": [
+            "KMT2A rearrangement, often t(4;11)",
+            "Infants under 1; some adults",
+            "High risk"
+          ]
+        },
+        {
+          "id": "r-hypo",
+          "cells": [
+            "Low hypodiploidy, iAMP21, TCF3::HLF",
+            "Uncommon",
+            "High risk; low hypodiploidy links to germline TP53"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-all-pearl-nci",
+      "content": [
+        {
+          "text": "In children, the first sort is the NCI risk: "
+        },
+        {
+          "text": "age 1 to 9 years and a white count below 50,000/mm3 is standard risk",
+          "bold": true
+        },
+        {
+          "text": "; older age, a higher count, CNS or testicular disease, adverse genetics and, above all, a slow response raise it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-all-q-tdt",
+      "questionId": "q-all-tdt"
+    },
+    {
+      "type": "text",
+      "id": "b-all-mrd",
+      "content": [
+        {
+          "text": "The strongest single predictor of relapse is "
+        },
+        {
+          "text": "measurable residual disease (MRD)",
+          "bold": true
+        },
+        {
+          "text": ": leukaemia below what a microscope can see, measured by flow cytometry (to about 1 cell in 10,000), PCR of the patient's own immunoglobulin or T-cell receptor rearrangements, or next-generation sequencing (to 1 in a million). It is measured at the end of induction and after consolidation. A level of 0.01% (10^-4) or more is MRD positive and moves the patient to more treatment: blinatumomab, a transplant or both."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-all-q-nci",
+      "questionId": "q-all-nci"
+    },
+    {
+      "type": "heading",
+      "id": "h-all-treat",
+      "level": 1,
+      "text": "The treatment backbone",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-all-phases",
+      "content": [
+        {
+          "text": "ALL treatment is long and layered, about "
+        },
+        {
+          "text": "2 to 3 years in all",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Induction",
+          "bold": true
+        },
+        {
+          "text": " (4 to 6 weeks) uses a steroid, vincristine and asparaginase, with an anthracycline in higher risk, to reach remission. "
+        },
+        {
+          "text": "Consolidation and delayed intensification",
+          "bold": true
+        },
+        {
+          "text": " use high-dose methotrexate, cyclophosphamide, cytarabine and re-induction to deepen it. "
+        },
+        {
+          "text": "Maintenance",
+          "bold": true
+        },
+        {
+          "text": " is daily oral 6-mercaptopurine with weekly oral methotrexate, often with pulses of vincristine and steroid, for about two years. CNS-directed therapy (intrathecal methotrexate, sometimes with cytarabine and hydrocortisone, plus high-dose systemic methotrexate) runs through all phases; cranial radiation is now kept for few."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-all-pearl-aya",
+      "content": [
+        {
+          "text": "Adolescents and young adults, roughly 15 to 39, do better on "
+        },
+        {
+          "text": "paediatric-inspired protocols",
+          "bold": true
+        },
+        {
+          "text": " (more asparaginase, steroid and vincristine, less myelosuppression) than on adult regimens, as CALGB 10403 showed. Hyper-CVAD is the common adult alternative."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-all-toxicity",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-asp",
+          "text": [
+            {
+              "text": "Asparaginase:",
+              "bold": true
+            },
+            {
+              "text": " allergy and silent inactivation (check asparaginase activity), pancreatitis, venous thrombosis including cerebral venous sinus thrombosis, low fibrinogen, liver injury, high glucose. Switch to Erwinia asparaginase if allergic."
+            }
+          ]
+        },
+        {
+          "id": "i-vcr",
+          "text": [
+            {
+              "text": "Vincristine:",
+              "bold": true
+            },
+            {
+              "text": " neuropathy and constipation; azoles raise its levels. It is fatal if given intrathecally: label, and never on the same tray as intrathecal drugs."
+            }
+          ]
+        },
+        {
+          "id": "i-steroid",
+          "text": [
+            {
+              "text": "Steroids:",
+              "bold": true
+            },
+            {
+              "text": " high glucose, osteonecrosis of the hip in adolescents, infection."
+            }
+          ]
+        },
+        {
+          "id": "i-mtx",
+          "text": [
+            {
+              "text": "High-dose methotrexate:",
+              "bold": true
+            },
+            {
+              "text": " kidney injury and mucositis; needs alkaline fluids, level monitoring and folinic acid rescue; glucarpidase if levels stay high."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-all-trap-nudt15",
+      "title": "Where people go wrong: full-dose 6-mercaptopurine in every child",
+      "content": [
+        {
+          "text": "Thiopurines are inactivated by TPMT, and their active metabolites are broken down by NUDT15. "
+        },
+        {
+          "text": "NUDT15 variants are common in South Asians",
+          "bold": true
+        },
+        {
+          "text": " (and East Asians), far commoner than TPMT variants, and cause profound marrow suppression on standard 6-mercaptopurine. Genotype TPMT and NUDT15 where available, and dose by counts; do not push the dose blindly to the protocol number in a child whose counts crash."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-all-q-asp",
+      "questionId": "q-all-asp"
+    },
+    {
+      "type": "india",
+      "id": "b-all-india-icicle",
+      "content": [
+        {
+          "text": "Childhood ALL in India was long lost not to resistant leukaemia but to "
+        },
+        {
+          "text": "infection, toxic deaths and abandonment of treatment",
+          "bold": true
+        },
+        {
+          "text": ". The Indian Childhood Collaborative Leukaemia group's ICiCLe-ALL-14 protocol, run at centres across India, stratifies risk with tests most centres can do (NCI risk, genetics, day 8 blood response and end-induction MRD) and lowers treatment intensity for the standard-risk majority to cut toxic deaths, with intensified arms kept for the high risk. Cost-adapted protocols, generic drugs, government and charity schemes (for example Ayushman Bharat PM-JAY and state schemes) and parent support to prevent abandonment have pushed survival at Indian centres much closer to high-income results."
+        }
+      ],
+      "sources": [
+        "Das N, Banavali S, Bakhshi S et al. Protocol for ICiCLe-ALL-14 (InPOG-ALL-15-01). Trials 2022;23:102",
+        "Indian Pediatric Oncology Group (InPOG) reports on childhood ALL outcomes"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-all-q-nudt15",
+      "questionId": "q-all-nudt15"
+    },
+    {
+      "type": "heading",
+      "id": "h-all-ph",
+      "level": 1,
+      "text": "Philadelphia-positive ALL",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-all-ph",
+      "content": [
+        {
+          "text": "Ph-positive ALL was once the worst subtype. A "
+        },
+        {
+          "text": "BCR::ABL1 tyrosine kinase inhibitor (TKI) added to every phase",
+          "bold": true
+        },
+        {
+          "text": " changed that. Imatinib was first; dasatinib (which also enters the CSF) and ponatinib give deeper responses, and in PhALLCON ponatinib produced more MRD-negative remissions than imatinib. The TKI is paired with a steroid and reduced-intensity chemotherapy, which brings remission to over 90% even in older adults. Chemotherapy-free induction with a TKI and blinatumomab (as in D-ALBA) is now studied and used, and fewer patients in deep molecular remission need a transplant."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-all-pearl-t315i",
+      "content": [
+        {
+          "text": "Relapse on a TKI needs an ABL1 kinase-domain mutation test. The "
+        },
+        {
+          "text": "T315I mutation resists imatinib, dasatinib and nilotinib; ponatinib covers it",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-all-q-ph",
+      "questionId": "q-all-ph"
+    },
+    {
+      "type": "heading",
+      "id": "h-all-immuno",
+      "level": 1,
+      "text": "MRD and immunotherapy: blinatumomab, inotuzumab and CAR-T",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-all-immuno-table",
+      "caption": "Immunotherapy for B-ALL",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "What it is",
+        "Where it fits",
+        "Toxicity to watch"
+      ],
+      "rows": [
+        {
+          "id": "r-blin",
+          "cells": [
+            "Blinatumomab",
+            "Bispecific T-cell engager: CD19 on the blast, CD3 on the T cell; continuous IV infusion, 28-day cycles",
+            "MRD-positive remission; relapsed or refractory disease (TOWER); added to consolidation in MRD-negative adults (E1910)",
+            "Cytokine release syndrome; neurotoxicity (tremor, confusion, seizures)"
+          ]
+        },
+        {
+          "id": "r-ino",
+          "cells": [
+            "Inotuzumab ozogamicin",
+            "Anti-CD22 antibody carrying calicheamicin",
+            "Relapsed or refractory B-ALL (INO-VATE); bridge to transplant",
+            "Sinusoidal obstruction syndrome (veno-occlusive disease), worse with a transplant soon after"
+          ]
+        },
+        {
+          "id": "r-cart",
+          "cells": [
+            "CD19 CAR-T cells (tisagenlecleucel up to age 25; brexucabtagene and obecabtagene autoleucel in adults)",
+            "The patient's own T cells engineered to kill CD19-positive cells; a single infusion",
+            "Relapsed or refractory B-ALL, including after transplant",
+            "Cytokine release syndrome; ICANS; long B-cell aplasia needing immunoglobulin"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-all-crs",
+      "content": [
+        {
+          "text": "Cytokine release syndrome after CAR-T or blinatumomab starts with "
+        },
+        {
+          "text": "fever, then low blood pressure and hypoxia",
+          "bold": true
+        },
+        {
+          "text": ", usually in the first days. It is graded (ASTCT) and treated with "
+        },
+        {
+          "text": "tocilizumab",
+          "bold": true
+        },
+        {
+          "text": " (anti-IL-6) for grade 2 or more, with steroids if it does not settle. Neurotoxicity (ICANS) shows as word-finding difficulty, handwriting change, confusion and seizures, and is treated with steroids, not tocilizumab alone. Fever after these drugs is still treated as neutropenic sepsis until shown otherwise."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-all-trap-cd19",
+      "title": "Where people go wrong: relapse after CD19 therapy",
+      "content": [
+        {
+          "text": "Blinatumomab and CD19 CAR-T both target CD19, so leukaemia can relapse "
+        },
+        {
+          "text": "CD19 negative",
+          "bold": true
+        },
+        {
+          "text": " and be missed by a flow panel gated on CD19. Ask the laboratory to use CD22 or CD24 gating, and consider inotuzumab (CD22) for such a relapse."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-all-q-mrd",
+      "questionId": "q-all-mrd"
+    },
+    {
+      "type": "text",
+      "id": "b-all-tall",
+      "content": [
+        {
+          "text": "T-ALL does not express CD19 or CD22, so these drugs do not apply. Relapsed T-ALL is treated with "
+        },
+        {
+          "text": "nelarabine",
+          "bold": true
+        },
+        {
+          "text": " (watch for neurotoxicity) or combination salvage, then a transplant. Allogeneic transplant in first remission is kept for high-risk genetics or persisting MRD in both B and T disease."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-all-india-cart",
+      "content": [
+        {
+          "text": "India approved its own CD19 CAR-T, "
+        },
+        {
+          "text": "actalycabtagene autoleucel (NexCAR19)",
+          "bold": true
+        },
+        {
+          "text": ", developed by IIT Bombay with Tata Memorial Centre, through CDSCO in 2023 for relapsed or refractory B-cell lymphoma and B-ALL. It is made in India at a fraction of the price of imported products, which brings CAR-T within reach of more patients, though it is still costly and given at few centres. Generic imatinib and dasatinib make Ph-positive ALL treatable across the country."
+        }
+      ],
+      "sources": [
+        "Central Drugs Standard Control Organisation (CDSCO) approval of actalycabtagene autoleucel, 2023",
+        "Indian Council of Medical Research and IIT Bombay public releases on NexCAR19, 2023 to 2024"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-all-q-crs",
+      "questionId": "q-all-crs"
+    },
+    {
+      "type": "summary",
+      "id": "b-all-summary",
+      "points": [
+        {
+          "id": "p-what",
+          "text": "ALL: commonest childhood cancer, peak 2 to 5 years; adults fare worse. Bone pain, nodes, mediastinal mass (T-ALL), CNS and testis."
+        },
+        {
+          "id": "p-dx",
+          "text": "Flow: TdT positive, MPO negative; B: CD19, CD22, CD10; T: cytoplasmic CD3. Karyotype and BCR::ABL1 in all; CSF examined."
+        },
+        {
+          "id": "p-risk",
+          "text": "Favourable: hyperdiploidy, ETV6::RUNX1. Adverse: KMT2A, Ph-like, hypodiploidy. MRD 10^-4 or more is the strongest adverse sign."
+        },
+        {
+          "id": "p-treat",
+          "text": "Induction, consolidation, maintenance (6-MP daily, methotrexate weekly) over 2 to 3 years, with CNS therapy throughout. Paediatric regimens for AYA."
+        },
+        {
+          "id": "p-tox",
+          "text": "Asparaginase: pancreatitis, thrombosis, allergy. Vincristine never intrathecal. Check NUDT15 and TPMT in South Asians."
+        },
+        {
+          "id": "p-ph",
+          "text": "Ph-positive: TKI in every phase; T315I needs ponatinib."
+        },
+        {
+          "id": "p-immuno",
+          "text": "Blinatumomab (CD19 x CD3) for MRD and relapse; inotuzumab (CD22) with SOS risk; CAR-T with CRS (tocilizumab) and ICANS (steroids)."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-all-limp",
+      "stem": "A 4-year-old boy has limped and cried with leg pain for 3 weeks, with low-grade fevers. ESR 60 mm/h, haemoglobin 8.9 g/dL, platelets 85,000/mm3, white count 6,000/mm3. A clinician suspects juvenile arthritis. What should happen before any treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A peripheral smear and a bone marrow examination"
+        },
+        {
+          "key": "B",
+          "text": "A trial of oral prednisolone for 2 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Ibuprofen and review in a month"
+        },
+        {
+          "key": "D",
+          "text": "Antinuclear antibody and rheumatoid factor, then start methotrexate"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroids would relieve arthritis quickly. In ALL they partly treat and mask the leukaemia, and can cause tumour lysis.",
+          "C": "Bone pain in children is often benign, so waiting feels reasonable. Falling platelets and haemoglobin are not explained by arthritis.",
+          "D": "Serology is the arthritis work-up. Methotrexate would also partly treat ALL and delay the diagnosis."
+        },
+        "whyRight": "Bone pain with two low cell lines in a child is ALL until proven otherwise. A smear and marrow come before steroids or disease-modifying drugs.",
+        "memoryCues": [
+          "Limp plus low platelets: marrow before steroids."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Masks ALL.",
+          "C": "Delays diagnosis.",
+          "D": "Misses the cytopenias."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Acute Lymphoblastic Leukemia, 2025"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "all",
+        "presentation",
+        "paediatrics"
+      ],
+      "teaches": [
+        "b-all-features"
+      ]
+    },
+    {
+      "id": "q-all-tdt",
+      "stem": "Flow cytometry of a marrow with 80% blasts shows TdT, CD19, CD10 and CD79a positive, with myeloperoxidase negative. What is the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "B-lymphoblastic leukaemia"
+        },
+        {
+          "key": "B",
+          "text": "T-lymphoblastic leukaemia"
+        },
+        {
+          "key": "C",
+          "text": "Acute myeloid leukaemia"
+        },
+        {
+          "key": "D",
+          "text": "Chronic lymphocytic leukaemia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "TdT marks both B and T lymphoblasts, so T-ALL is possible on TdT alone. CD19, CD10 and CD79a are B markers; T-ALL would show cytoplasmic CD3.",
+          "C": "AML is the commonest adult acute leukaemia. But MPO negativity with B markers and TdT excludes it.",
+          "D": "CLL is a B-cell disease with CD19. It is a mature cell, TdT negative, and does not make blasts."
+        },
+        "whyRight": "TdT shows an immature lymphoid blast; CD19, CD10 and CD79a make it B lineage. MPO negative excludes myeloid.",
+        "memoryCues": [
+          "TdT plus CD19: B-ALL.",
+          "TdT plus cytoplasmic CD3: T-ALL."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Needs T markers.",
+          "C": "MPO negative.",
+          "D": "Mature cells, TdT negative."
+        },
+        "references": [
+          {
+            "source": "WHO Classification of Haematolymphoid Tumours, 5th edition, 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "all",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-all-flow"
+      ]
+    },
+    {
+      "id": "q-all-nci",
+      "stem": "Which child with B-ALL is in the most favourable risk group at diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 4-year-old with a white count of 12,000/mm3 and ETV6::RUNX1"
+        },
+        {
+          "key": "B",
+          "text": "A 6-month-old with KMT2A rearrangement"
+        },
+        {
+          "key": "C",
+          "text": "A 14-year-old with a white count of 80,000/mm3"
+        },
+        {
+          "key": "D",
+          "text": "A 7-year-old with low hypodiploidy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The youngest child might seem the best placed to survive. Infant ALL with KMT2A rearrangement has among the worst outcomes.",
+          "C": "Adolescents tolerate treatment well, so this may sound favourable. Age over 10 and a count over 50,000 both raise risk.",
+          "D": "A 7-year-old is in the favourable age band, but low hypodiploidy is a high-risk lesion, often with germline TP53."
+        },
+        "whyRight": "Age 1 to 9, a white count under 50,000 and ETV6::RUNX1 are all favourable features. End-induction MRD will refine the risk.",
+        "memoryCues": [
+          "1 to 9 years, under 50,000: NCI standard risk."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Infant KMT2A: high risk.",
+          "C": "Age and count: high risk.",
+          "D": "Hypodiploid: high risk."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Pediatric Acute Lymphoblastic Leukemia, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "all",
+        "risk"
+      ],
+      "teaches": [
+        "b-all-genetics",
+        "b-all-pearl-nci"
+      ]
+    },
+    {
+      "id": "q-all-asp",
+      "stem": "A 17-year-old in ALL induction develops severe headache and a left-sided seizure on day 20. Fibrinogen is low and platelets are 60,000/mm3. Which drug is the most likely culprit and what is the likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Asparaginase; cerebral venous sinus thrombosis"
+        },
+        {
+          "key": "B",
+          "text": "Vincristine; peripheral neuropathy"
+        },
+        {
+          "key": "C",
+          "text": "Prednisolone; steroid psychosis"
+        },
+        {
+          "key": "D",
+          "text": "Methotrexate; chemical arachnoiditis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Vincristine is the classic neurotoxic drug in ALL. Its toxicity is neuropathy and constipation, not focal seizures with headache.",
+          "C": "Steroids cause mood change, but not focal seizures with low fibrinogen.",
+          "D": "Intrathecal methotrexate can cause headache and seizures. The low fibrinogen and timing point to asparaginase-induced thrombosis."
+        },
+        "whyRight": "Asparaginase lowers antithrombin, protein C and S and fibrinogen; venous thrombosis, including cerebral venous sinus thrombosis, is a known complication. MR venography confirms.",
+        "memoryCues": [
+          "Asparaginase: pancreas, clots, allergy, low fibrinogen."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong syndrome.",
+          "C": "Not focal.",
+          "D": "Less likely here."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Acute Lymphoblastic Leukemia, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "all",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-all-toxicity"
+      ]
+    },
+    {
+      "id": "q-all-nudt15",
+      "stem": "A 6-year-old from Chennai on ALL maintenance has neutrophils of 200/mm3 and platelets of 30,000/mm3 three weeks after starting standard-dose 6-mercaptopurine. TPMT activity is normal. What is the likely explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A NUDT15 variant causing thiopurine intolerance"
+        },
+        {
+          "key": "B",
+          "text": "Relapse of ALL in the marrow"
+        },
+        {
+          "key": "C",
+          "text": "Folate deficiency from methotrexate"
+        },
+        {
+          "key": "D",
+          "text": "Non-adherence to 6-mercaptopurine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Falling counts raise fear of relapse. It must be checked, but a crash weeks after starting a thiopurine, with normal TPMT, points to NUDT15 first.",
+          "C": "Methotrexate is a folate antagonist, which sounds relevant. Weekly low-dose maintenance rarely causes this degree of aplasia alone.",
+          "D": "Not taking the drug would raise counts, not lower them."
+        },
+        "whyRight": "NUDT15 variants are common in South and East Asians and cause severe myelosuppression on standard thiopurine doses despite normal TPMT. Genotype and reduce the dose.",
+        "memoryCues": [
+          "Normal TPMT, crashing counts, South Asian: think NUDT15."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Check, but less likely.",
+          "C": "Unlikely at this dose.",
+          "D": "Would raise counts."
+        },
+        "references": [
+          {
+            "source": "CPIC guideline for thiopurine dosing based on TPMT and NUDT15 genotypes, 2018 update"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "all",
+        "pharmacogenomics",
+        "india"
+      ],
+      "teaches": [
+        "b-all-trap-nudt15"
+      ]
+    },
+    {
+      "id": "q-all-ph",
+      "stem": "A 58-year-old with newly diagnosed B-ALL has BCR::ABL1 detected by PCR. What should be added to his induction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A BCR::ABL1 tyrosine kinase inhibitor such as dasatinib or ponatinib"
+        },
+        {
+          "key": "B",
+          "text": "Rituximab only"
+        },
+        {
+          "key": "C",
+          "text": "All-trans retinoic acid"
+        },
+        {
+          "key": "D",
+          "text": "Nothing extra; proceed to transplant without induction"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Rituximab is used in CD20-positive B-ALL, so it sounds like a B-ALL add-on. It does not target the BCR::ABL1 driver.",
+          "C": "ATRA is the targeted drug for a fusion-driven leukaemia, but that fusion is PML::RARA in APL.",
+          "D": "Transplant was the old answer for Ph-positive ALL. Remission first, with a TKI, is essential."
+        },
+        "whyRight": "A TKI in every phase is the backbone of Ph-positive ALL. With steroids and reduced chemotherapy, remission exceeds 90% even in older adults.",
+        "memoryCues": [
+          "Philadelphia in ALL: a TKI in every phase."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Does not target BCR::ABL1.",
+          "C": "APL drug.",
+          "D": "Needs remission first."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Acute Lymphoblastic Leukemia, 2025"
+          },
+          {
+            "source": "Jabbour E et al. PhALLCON, JAMA 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "all",
+        "ph-positive"
+      ],
+      "teaches": [
+        "b-all-ph"
+      ]
+    },
+    {
+      "id": "q-all-mrd",
+      "stem": "A 30-year-old with B-ALL is in morphological complete remission after consolidation, but MRD by flow is 0.05%. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Blinatumomab, then consider allogeneic transplant"
+        },
+        {
+          "key": "B",
+          "text": "Continue standard maintenance; morphology shows remission"
+        },
+        {
+          "key": "C",
+          "text": "Cranial radiation"
+        },
+        {
+          "key": "D",
+          "text": "Repeat MRD in 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Under 5% blasts is a complete remission, which sounds reassuring. MRD 0.05% is above the 0.01% cut-off and predicts relapse.",
+          "C": "CNS relapse is a worry in ALL, but MRD is measured in the marrow; cranial radiation does not treat it.",
+          "D": "Watchful waiting lets the clone grow; MRD positivity is acted on now."
+        },
+        "whyRight": "MRD at or above 10^-4 after treatment predicts relapse. Blinatumomab clears MRD in most such patients and is followed by transplant where suitable.",
+        "memoryCues": [
+          "MRD positive in ALL: blinatumomab."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Ignores MRD.",
+          "C": "Wrong target.",
+          "D": "Delays treatment."
+        },
+        "references": [
+          {
+            "source": "Gökbuget N et al. BLAST trial, Blood 2018"
+          },
+          {
+            "source": "NCCN Guidelines: Acute Lymphoblastic Leukemia, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "all",
+        "mrd",
+        "immunotherapy"
+      ],
+      "teaches": [
+        "b-all-mrd",
+        "b-all-immuno-table"
+      ]
+    },
+    {
+      "id": "q-all-crs",
+      "stem": "Two days after CD19 CAR-T cells, a patient has a temperature of 39.4 C, BP 84/50 despite 1 L of fluid, and SpO2 93% on 2 L of oxygen. Cultures are sent and broad-spectrum antibiotics started. What is the key next drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tocilizumab"
+        },
+        {
+          "key": "B",
+          "text": "Rituximab"
+        },
+        {
+          "key": "C",
+          "text": "Intrathecal methotrexate"
+        },
+        {
+          "key": "D",
+          "text": "G-CSF"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Rituximab is a familiar anti-B-cell antibody, but it neither blocks IL-6 nor treats cytokine release.",
+          "C": "Intrathecal drugs are part of ALL care, but they do not treat cytokine release syndrome.",
+          "D": "Infection and low counts suggest G-CSF. It may worsen cytokine release and is generally avoided early after CAR-T."
+        },
+        "whyRight": "Fever with hypotension needing fluids and oxygen early after CAR-T is cytokine release syndrome of grade 2 or more. Tocilizumab, an anti-IL-6 receptor antibody, is first-line, with steroids if it does not respond.",
+        "memoryCues": [
+          "CRS: tocilizumab. ICANS: steroids."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong target.",
+          "C": "Irrelevant here.",
+          "D": "Avoid early."
+        },
+        "references": [
+          {
+            "source": "ASTCT consensus grading for CRS and ICANS (Lee DW et al, 2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "all",
+        "car-t",
+        "immunotherapy"
+      ],
+      "teaches": [
+        "b-all-crs"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-all-peak",
+      "front": "Peak age of ALL?",
+      "back": "2 to 5 years, with a second rise after 50.",
+      "sourceBlockId": "b-all-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-tall",
+      "front": "Typical T-ALL presentation?",
+      "back": "Adolescent boy, high white count, mediastinal mass that may compress the airway or SVC.",
+      "sourceBlockId": "b-all-features",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-sanctuary",
+      "front": "Sanctuary sites in ALL?",
+      "back": "CNS and testis.",
+      "sourceBlockId": "b-all-features",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-steroid",
+      "front": "Why no steroid before diagnosing unexplained bone pain with cytopenias?",
+      "back": "Steroids kill lymphoblasts, masking ALL, triggering tumour lysis and changing risk assessment.",
+      "sourceBlockId": "b-all-trap-steroid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-flow",
+      "front": "Flow markers of B-ALL versus T-ALL?",
+      "back": "Both TdT positive, MPO negative. B: CD19, CD22, CD79a, CD10. T: cytoplasmic CD3, CD7.",
+      "sourceBlockId": "b-all-flow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-fav",
+      "front": "Favourable genetics in childhood B-ALL?",
+      "back": "High hyperdiploidy and ETV6::RUNX1, t(12;21).",
+      "sourceBlockId": "b-all-genetics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-ph-age",
+      "front": "How common is Ph-positive ALL in adults?",
+      "back": "About a quarter of adults, rising to about half over 60; under 5% of children.",
+      "sourceBlockId": "b-all-genetics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-nci",
+      "front": "NCI standard risk in childhood ALL?",
+      "back": "Age 1 to 9 years and white count below 50,000/mm3.",
+      "sourceBlockId": "b-all-pearl-nci",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-mrd",
+      "front": "MRD positive cut-off in ALL?",
+      "back": "0.01% (10^-4) or more; the strongest predictor of relapse.",
+      "sourceBlockId": "b-all-mrd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-maint",
+      "front": "ALL maintenance?",
+      "back": "Daily oral 6-mercaptopurine and weekly oral methotrexate, often with vincristine-steroid pulses, for about 2 years.",
+      "sourceBlockId": "b-all-phases",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-asp",
+      "front": "Asparaginase toxicities?",
+      "back": "Allergy and silent inactivation, pancreatitis, thrombosis (including CVST), low fibrinogen, liver injury, hyperglycaemia.",
+      "sourceBlockId": "b-all-toxicity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-vcr",
+      "front": "Vincristine's never-event?",
+      "back": "Intrathecal administration: fatal.",
+      "sourceBlockId": "b-all-toxicity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-nudt15",
+      "front": "Which thiopurine gene variant is common in South Asians?",
+      "back": "NUDT15: severe myelosuppression on standard 6-mercaptopurine despite normal TPMT.",
+      "sourceBlockId": "b-all-trap-nudt15",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-icicle",
+      "front": "What is ICiCLe-ALL-14?",
+      "back": "An Indian multicentre childhood ALL protocol stratifying risk with widely available tests and reducing toxicity for standard risk.",
+      "sourceBlockId": "b-all-india-icicle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-tki",
+      "front": "Ph-positive ALL backbone?",
+      "back": "A BCR::ABL1 TKI (imatinib, dasatinib, ponatinib) in every phase, with steroid and reduced chemotherapy.",
+      "sourceBlockId": "b-all-ph",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-t315i",
+      "front": "Which TKI covers T315I?",
+      "back": "Ponatinib.",
+      "sourceBlockId": "b-all-pearl-t315i",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-blin",
+      "front": "Blinatumomab: target and main toxicities?",
+      "back": "CD19 x CD3 T-cell engager; cytokine release syndrome and neurotoxicity.",
+      "sourceBlockId": "b-all-immuno-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-ino",
+      "front": "Inotuzumab ozogamicin: target and key toxicity?",
+      "back": "CD22; sinusoidal obstruction syndrome (veno-occlusive disease).",
+      "sourceBlockId": "b-all-immuno-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-crs",
+      "front": "Treatment of CRS versus ICANS?",
+      "back": "CRS: tocilizumab, then steroids. ICANS: steroids.",
+      "sourceBlockId": "b-all-crs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-all-nexcar",
+      "front": "India's own CAR-T?",
+      "back": "Actalycabtagene autoleucel (NexCAR19), IIT Bombay and Tata Memorial, CDSCO-approved 2023.",
+      "sourceBlockId": "b-all-india-cart",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1393 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pvc-nsvt-aivr",
+    "title": "Ventricular ectopics, NSVT and AIVR: when extra beats matter",
+    "book": "harrisons-21e",
+    "chapter": 253,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "PVC",
+      "Premature ventricular complex",
+      "Ventricular ectopic",
+      "VPC",
+      "Ventricular bigeminy",
+      "PVC burden",
+      "PVC-induced cardiomyopathy",
+      "Nonsustained VT",
+      "NSVT",
+      "Accelerated idioventricular rhythm",
+      "AIVR",
+      "Reperfusion arrhythmia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1915,
+      "to": 1918
+    },
+    "guidelines": [
+      "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death",
+      "2017 AHA/ACC/HRS Guideline for ventricular arrhythmias and the prevention of sudden cardiac death",
+      "2019 HRS/EHRA/APHRS/LAHRS expert consensus statement on catheter ablation of ventricular arrhythmias",
+      "ESC 2023 Guidelines for the management of acute coronary syndromes",
+      "CAST investigators. Cardiac Arrhythmia Suppression Trial. NEJM 1989"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-pvc-origin",
+    "q-pvc-aivr"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pvc-recognise",
+      "level": 1,
+      "text": "Recognising and assessing PVCs",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pvc-what",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "premature ventricular complex (PVC)",
+          "bold": true
+        },
+        {
+          "text": " is an early beat from the ventricle: a "
+        },
+        {
+          "text": "wide QRS (usually 120 ms or more) with no P wave before it",
+          "bold": true
+        },
+        {
+          "text": ", a T wave pointing the opposite way, and usually a "
+        },
+        {
+          "text": "full compensatory pause",
+          "bold": true
+        },
+        {
+          "text": " because the sinus node is not reset. Patterns: "
+        },
+        {
+          "text": "bigeminy",
+          "bold": true
+        },
+        {
+          "text": " (every other beat), trigeminy (every third), couplets (two in a row). PVCs are common: a 24-hour Holter finds some in most healthy adults, and they rise with age, caffeine, alcohol, stimulants, sleep loss, low potassium or magnesium, thyroid excess and any heart disease."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pvc-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "794de28639ac3659fb9d4a73ca60796b4ea8ed16cf3f68a3041ee0782291380a",
+        "width": 750,
+        "height": 348
+      },
+      "alt": "A 12-lead ECG on pink grid paper. In every lead a narrow sinus beat alternates with a wide, early, bizarre QRS complex followed by a pause; the wide beats are tall in the inferior and lateral leads.",
+      "caption": "Ventricular bigeminy: every second beat is a wide premature complex with no P wave before it, followed by a pause.",
+      "source": {
+        "origin": "open-licence",
+        "title": "12-lead electrocardiogram showing ventricular bigeminy (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10241988/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2023;15(5):e38650, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-pvc-origin",
+      "content": [
+        {
+          "text": "The PVC's shape on a 12-lead ECG points to where it starts. "
+        },
+        {
+          "text": "LBBB-like with an inferior axis",
+          "bold": true
+        },
+        {
+          "text": " (tall in II, III and aVF) means the "
+        },
+        {
+          "text": "right ventricular outflow tract (RVOT)",
+          "bold": true
+        },
+        {
+          "text": ", the commonest site of idiopathic PVCs. "
+        },
+        {
+          "text": "RBBB-like",
+          "bold": true
+        },
+        {
+          "text": " means the left ventricle (LV outflow, fascicles or papillary muscles). Many shapes (multiform PVCs) suggest diseased muscle more than one irritable focus."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pvc-workup",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-12lead",
+          "text": [
+            {
+              "text": "12-lead ECG",
+              "bold": true
+            },
+            {
+              "text": " with a PVC on it: shape and origin; QT, Brugada, pre-excitation or Q waves in the sinus beats."
+            }
+          ]
+        },
+        {
+          "id": "i-holter",
+          "text": [
+            {
+              "text": "24 to 48-hour Holter",
+              "bold": true
+            },
+            {
+              "text": ": the "
+            },
+            {
+              "text": "burden",
+              "bold": true
+            },
+            {
+              "text": " (PVCs as a percentage of all beats), number of shapes, couplets and runs of NSVT."
+            }
+          ]
+        },
+        {
+          "id": "i-echo",
+          "text": [
+            {
+              "text": "Echocardiogram",
+              "bold": true
+            },
+            {
+              "text": ": is the heart structurally normal and is the LVEF normal? This one test sorts most patients."
+            }
+          ]
+        },
+        {
+          "id": "i-more",
+          "text": [
+            {
+              "text": "Potassium, magnesium, thyroid function. "
+            },
+            {
+              "text": "Cardiac MRI",
+              "bold": true
+            },
+            {
+              "text": " if the echo or ECG hints at scar (sarcoid, myocarditis, ARVC); an exercise test if symptoms come with effort."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pvc-pearl",
+      "content": [
+        {
+          "text": "The heart, not the ectopic, decides the prognosis.",
+          "bold": true
+        },
+        {
+          "text": " Frequent monomorphic PVCs in a structurally normal heart are usually benign; the same PVCs with scar, a low LVEF or a family history of sudden death are a reason to look harder."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pvc-cast-trap",
+      "title": "Where people go wrong: suppressing PVCs after an infarct",
+      "content": [
+        {
+          "text": "PVCs after a myocardial infarction predict death, so suppressing them seemed logical. "
+        },
+        {
+          "text": "In CAST, flecainide and encainide abolished the PVCs and increased mortality.",
+          "bold": true
+        },
+        {
+          "text": " Do not treat asymptomatic PVCs after an MI with class I drugs. Treat the substrate: beta-blockers, revascularisation, heart failure therapy, and an ICD when the LVEF criteria are met."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pvc-q-origin",
+      "questionId": "q-pvc-origin"
+    },
+    {
+      "type": "question",
+      "id": "b-pvc-q-cast",
+      "questionId": "q-pvc-cast"
+    },
+    {
+      "type": "heading",
+      "id": "h-pvc-burden",
+      "level": 1,
+      "text": "PVC burden and PVC-induced cardiomyopathy",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pvc-cmp",
+      "content": [
+        {
+          "text": "Frequent PVCs can weaken a normal ventricle by dyssynchrony and irregular filling: "
+        },
+        {
+          "text": "PVC-induced cardiomyopathy",
+          "bold": true
+        },
+        {
+          "text": ". Risk rises with "
+        },
+        {
+          "text": "burden: about 10% or more of beats",
+          "bold": true
+        },
+        {
+          "text": " is where it becomes a concern, and the risk climbs further above about 20%. Other risk markers are a "
+        },
+        {
+          "text": "wide PVC QRS (about 150 ms or more)",
+          "bold": true
+        },
+        {
+          "text": ", interpolated PVCs, an epicardial origin, and many years of ectopy. The key test: "
+        },
+        {
+          "text": "the LVEF recovers, often within months, once the PVCs are suppressed",
+          "bold": true
+        },
+        {
+          "text": ". ESC 2022 advises suspecting it in anyone with unexplained LV dysfunction and a PVC burden of at least 10%, and a cardiac MRI to look for another cause."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pvc-treat-table",
+      "caption": "Treating PVCs by the heart they come from",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "First choice",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-benign",
+          "cells": [
+            [
+              {
+                "text": "Rare PVCs, normal heart, mild symptoms"
+              }
+            ],
+            [
+              {
+                "text": "Reassurance",
+                "bold": true
+              },
+              {
+                "text": ", cut caffeine, alcohol and stimulants, correct K and Mg"
+              }
+            ],
+            [
+              {
+                "text": "Explain the pause: the thump is the beat after the PVC"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sympt",
+          "cells": [
+            [
+              {
+                "text": "Troublesome symptoms, normal heart"
+              }
+            ],
+            [
+              {
+                "text": "Beta-blocker or non-dihydropyridine calcium channel blocker",
+                "bold": true
+              },
+              {
+                "text": "; "
+              },
+              {
+                "text": "catheter ablation",
+                "bold": true
+              },
+              {
+                "text": " for RVOT or fascicular PVCs, often first-line"
+              }
+            ],
+            [
+              {
+                "text": "Flecainide is an option only with a structurally normal heart"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cmp",
+          "cells": [
+            [
+              {
+                "text": "High burden with falling LVEF (PVC-induced cardiomyopathy)"
+              }
+            ],
+            [
+              {
+                "text": "Catheter ablation",
+                "bold": true
+              },
+              {
+                "text": "; amiodarone if ablation fails or is not possible"
+              }
+            ],
+            [
+              {
+                "text": "Add heart failure therapy; recheck LVEF after suppression"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-shd",
+          "cells": [
+            [
+              {
+                "text": "PVCs with structural heart disease"
+              }
+            ],
+            [
+              {
+                "text": "Treat the disease; beta-blocker; ablation if PVCs block CRT pacing or drive symptoms"
+              }
+            ],
+            [
+              {
+                "text": "Avoid class IC drugs"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pvc-crt-pearl",
+      "content": [
+        {
+          "text": "In a patient with CRT, frequent PVCs steal biventricular pacing.",
+          "bold": true
+        },
+        {
+          "text": " Below about 98% pacing the benefit falls; ablating the PVCs can restore it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pvc-q-burden",
+      "questionId": "q-pvc-burden"
+    },
+    {
+      "type": "text",
+      "id": "b-pvc-shortcoupled",
+      "content": [
+        {
+          "text": "One PVC pattern is dangerous in a normal heart: a "
+        },
+        {
+          "text": "short-coupled PVC (coupling interval under about 300 ms)",
+          "bold": true
+        },
+        {
+          "text": " that lands on the T wave and triggers polymorphic VT or VF, called short-coupled torsades or idiopathic VF. Syncope with such PVCs needs an electrophysiologist; it is taught with polymorphic VT in the note vt-polymorphic-vf."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-pvc-lesson",
+      "title": "A 42-year-old with palpitations and a falling ejection fraction",
+      "minutes": 6,
+      "reason": "Deciding what to do with PVCs is a sequence: measure the burden, judge the heart, then match treatment to cause. Making each call teaches the logic better than reading the thresholds.",
+      "intro": "Decide, step by step, whether these extra beats are harmless or are damaging the heart.",
+      "case": [
+        {
+          "text": "A 42-year-old accountant has had "
+        },
+        {
+          "text": "skipped beats for three years",
+          "bold": true
+        },
+        {
+          "text": ". He now gets breathless climbing two floors. His ECG shows "
+        },
+        {
+          "text": "frequent PVCs, LBBB-like with an inferior axis",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-markers",
+          "prompt": "Sort these features: reassuring, or a reason to look harder?",
+          "hint": "Think about burden, the heart behind the PVCs and how they behave.",
+          "why": [
+            {
+              "text": "Monomorphic RVOT PVCs that fade with exercise in a normal heart are reassuring. High burden, multiform PVCs, a low LVEF, scar and a family history of sudden death all need more."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-calm",
+              "label": "Reassuring"
+            },
+            {
+              "id": "bin-worry",
+              "label": "Look harder"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-mono",
+              "text": "One PVC shape, RVOT origin",
+              "bin": "bin-calm",
+              "why": "Monomorphic RVOT ectopy is the commonest benign form."
+            },
+            {
+              "id": "it-exercise",
+              "text": "PVCs disappear at peak exercise",
+              "bin": "bin-calm",
+              "why": "Suppression by exercise is reassuring; ectopy rising with effort is not."
+            },
+            {
+              "id": "it-burden",
+              "text": "Holter burden 24%",
+              "bin": "bin-worry",
+              "why": "Above about 10%, and especially above 20%, PVCs can cause cardiomyopathy."
+            },
+            {
+              "id": "it-lvef",
+              "text": "LVEF 38% on echo",
+              "bin": "bin-worry",
+              "why": "A falling LVEF with high burden suggests PVC-induced cardiomyopathy."
+            },
+            {
+              "id": "it-family",
+              "text": "Brother died suddenly at 35",
+              "bin": "bin-worry",
+              "why": "Family sudden death points to inherited disease; look for it."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-mri",
+          "prompt": "His burden is 24% and LVEF 38%. What test comes next?",
+          "adds": [
+            {
+              "text": "Holter: PVC burden 24%, monomorphic. Echo: LVEF 38%, no valve disease."
+            }
+          ],
+          "hint": "Before blaming the PVCs, exclude another cause of a weak ventricle.",
+          "why": [
+            {
+              "text": "Cardiac MRI",
+              "bold": true
+            },
+            {
+              "text": " looks for scar (myocarditis, sarcoid, ARVC, old infarct). No scar supports PVC-induced cardiomyopathy; scar means the PVCs may be the result, not the cause."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-mri",
+              "text": "Cardiac MRI with gadolinium",
+              "right": true
+            },
+            {
+              "id": "op-icd",
+              "text": "ICD for an LVEF under 40%",
+              "why": "ICD criteria need LVEF 35% or less after 3 months of therapy, and this LVEF may recover."
+            },
+            {
+              "id": "op-flec",
+              "text": "Start flecainide",
+              "why": "Not with a reduced LVEF until structural disease is excluded."
+            },
+            {
+              "id": "op-repeat",
+              "text": "Repeat the Holter in a year",
+              "why": "The ventricle is already weakening; waiting risks further loss."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-treat",
+          "prompt": "MRI shows no scar. What is the best treatment?",
+          "adds": [
+            {
+              "text": "MRI: LV dilated, LVEF 39%, no late gadolinium enhancement."
+            }
+          ],
+          "why": [
+            {
+              "text": "Catheter ablation of a monomorphic RVOT focus succeeds in most patients and lets the LVEF recover; heart failure drugs support the ventricle meanwhile."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ablate",
+              "text": "Catheter ablation of the RVOT focus, with heart failure therapy",
+              "right": true
+            },
+            {
+              "id": "op-amio",
+              "text": "Amiodarone for life",
+              "why": "Amiodarone works but has long-term toxicity; it is the fallback when ablation fails."
+            },
+            {
+              "id": "op-reassure",
+              "text": "Reassure: PVCs in a normal heart are benign",
+              "why": "His heart is no longer normal; the high burden is weakening it."
+            },
+            {
+              "id": "op-ivabradine",
+              "text": "Ivabradine",
+              "why": "Ivabradine slows the sinus node; it does not suppress PVCs."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-proof",
+          "prompt": "Three months after ablation, what result proves the diagnosis?",
+          "why": [
+            {
+              "text": "PVC-induced cardiomyopathy is defined by its reversibility."
+            }
+          ],
+          "answer": [
+            {
+              "text": "The LVEF recovers once the PVCs are gone.",
+              "bold": true
+            },
+            {
+              "text": " A repeat Holter shows the burden under 1% and the echo shows the LVEF back towards normal. If the LVEF does not recover, look again for another cardiomyopathy."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Reassuring PVCs are monomorphic, often from the RVOT, fade with exercise and sit in a normal heart. Look harder when the burden is high (about 10% or more), the PVCs are multiform, the LVEF is low, or there is scar or family sudden death. With high burden and low LVEF, get a cardiac MRI: no scar supports PVC-induced cardiomyopathy, best treated by catheter ablation with heart failure therapy; amiodarone is the fallback. Recovery of the LVEF after suppression proves the diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pvc-q-cmp",
+      "questionId": "q-pvc-cmp"
+    },
+    {
+      "type": "heading",
+      "id": "h-pvc-nsvt",
+      "level": 1,
+      "text": "Nonsustained VT",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-pvc-nsvt",
+      "content": [
+        {
+          "text": "Nonsustained VT (NSVT)",
+          "bold": true
+        },
+        {
+          "text": " is three or more consecutive ventricular beats at over 100 per minute that stop by themselves within 30 seconds. It is found on many Holters, and "
+        },
+        {
+          "text": "its meaning depends entirely on the heart",
+          "bold": true
+        },
+        {
+          "text": ". In a normal heart, short monomorphic runs from the outflow tract behave like PVCs and are treated the same way. With "
+        },
+        {
+          "text": "structural heart disease",
+          "bold": true
+        },
+        {
+          "text": " (old infarct, cardiomyopathy, HCM), NSVT marks a higher risk of sudden death, but on its own it is rarely the reason for an ICD."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pvc-nsvt-steps",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-heart",
+          "text": [
+            {
+              "text": "Image the heart",
+              "bold": true
+            },
+            {
+              "text": ": echo, and cardiac MRI if the echo is normal but the ECG or history is not."
+            }
+          ]
+        },
+        {
+          "id": "i-ischaemia",
+          "text": [
+            {
+              "text": "Look for ischaemia",
+              "bold": true
+            },
+            {
+              "text": " when NSVT comes with exercise or is polymorphic; check K, Mg and drugs that lengthen the QT."
+            }
+          ]
+        },
+        {
+          "id": "i-risk",
+          "text": [
+            {
+              "text": "Use it in a risk model, not alone",
+              "bold": true
+            },
+            {
+              "text": ": NSVT counts in the HCM sudden-death score; after an MI with LVEF 40% or less, NSVT may lead to an electrophysiology study, and an ICD if sustained VT is inducible."
+            }
+          ]
+        },
+        {
+          "id": "i-treat",
+          "text": [
+            {
+              "text": "Beta-blocker for symptoms; treat the disease; ablation when runs are frequent and symptomatic."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pvc-nsvt-trap",
+      "title": "Where people go wrong: an ICD for every run",
+      "content": [
+        {
+          "text": "A Holter run of six beats in a 30-year-old with a normal heart alarms everyone. "
+        },
+        {
+          "text": "NSVT in a structurally normal heart, monomorphic and from the outflow tract, does not need an ICD",
+          "bold": true
+        },
+        {
+          "text": "; it needs the same calm assessment as PVCs. Conversely, do not dismiss NSVT that is polymorphic, comes with exercise or sits in a scarred heart."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pvc-q-nsvt",
+      "questionId": "q-pvc-nsvt"
+    },
+    {
+      "type": "heading",
+      "id": "h-pvc-aivr",
+      "level": 1,
+      "text": "Accelerated idioventricular rhythm",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-pvc-aivr",
+      "content": [
+        {
+          "text": "Accelerated idioventricular rhythm (AIVR)",
+          "bold": true
+        },
+        {
+          "text": " is a regular wide-complex rhythm from a ventricular focus at "
+        },
+        {
+          "text": "about 50 to 110 per minute",
+          "bold": true
+        },
+        {
+          "text": ": faster than a ventricular escape, slower than VT. It starts gently when the sinus rate falls below it, and stops when the sinus rate overtakes it, so "
+        },
+        {
+          "text": "fusion and capture beats",
+          "bold": true
+        },
+        {
+          "text": " are common at the edges. Its classic setting is "
+        },
+        {
+          "text": "reperfusion of an infarct artery",
+          "bold": true
+        },
+        {
+          "text": ", after fibrinolysis or primary PCI; it also occurs with digoxin toxicity, cocaine, myocarditis, cardiomyopathy and in fit athletes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pvc-aivr-table",
+      "caption": "Three wide regular ventricular rhythms, told apart by rate",
+      "rowHeaders": true,
+      "columns": [
+        "Rhythm",
+        "Rate",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "id": "r-escape",
+          "cells": [
+            [
+              {
+                "text": "Idioventricular escape"
+              }
+            ],
+            [
+              {
+                "text": "Under about 50",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A backup pacemaker in complete heart block or sinus arrest; never suppress"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aivr",
+          "cells": [
+            [
+              {
+                "text": "AIVR"
+              }
+            ],
+            [
+              {
+                "text": "About 50 to 110",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "An enhanced ventricular focus, often after reperfusion; benign"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vt",
+          "cells": [
+            [
+              {
+                "text": "Ventricular tachycardia"
+              }
+            ],
+            [
+              {
+                "text": "Usually over 120, often 150 to 250",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Re-entry in scar or a triggered focus; treat (vt-sustained)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pvc-aivr-pearl",
+      "content": [
+        {
+          "text": "AIVR after reperfusion is usually a good sign and needs no drug.",
+          "bold": true
+        },
+        {
+          "text": " It is self-limiting and rarely degenerates. Treat the patient, not the rhythm: if loss of atrial kick drops the blood pressure, raise the sinus rate with atropine or atrial pacing so the sinus node takes over."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pvc-aivr-trap",
+      "title": "Where people go wrong: lidocaine for slow VT",
+      "content": [
+        {
+          "text": "AIVR looks like VT on the monitor. But "
+        },
+        {
+          "text": "suppressing it with lidocaine or amiodarone can remove the only active pacemaker",
+          "bold": true
+        },
+        {
+          "text": " while the sinus node is slow, leaving asystole. Check the rate: under about 110 with a calm patient after reperfusion is AIVR. Sustained VT at faster rates is taught in the note vt-sustained."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pvc-india",
+      "content": [
+        {
+          "text": "In India, much STEMI reperfusion is still by "
+        },
+        {
+          "text": "fibrinolysis, often tenecteplase or streptokinase given at a district hospital",
+          "bold": true
+        },
+        {
+          "text": " before transfer, in the pharmaco-invasive pathway. Nurses and junior doctors watching the monitor after lysis should know AIVR as a sign that the artery may have opened, not as VT to be shocked or suppressed. Record a 12-lead ECG, check ST resolution at 60 to 90 minutes, and call for help only if the patient is unstable or the rate is in the VT range."
+        }
+      ],
+      "sources": [
+        "Xavier D et al. Treatment and outcomes of acute coronary syndromes in India (CREATE registry). Lancet 2008",
+        "Alexander T et al. A STEMI system of care in Tamil Nadu. JAMA Cardiology 2017",
+        "ESC 2023 Guidelines for the management of acute coronary syndromes"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pvc-q-aivr",
+      "questionId": "q-pvc-aivr"
+    },
+    {
+      "type": "summary",
+      "id": "b-pvc-summary",
+      "points": [
+        {
+          "id": "p-pvc",
+          "text": [
+            {
+              "text": "PVC: early wide QRS, no P wave, compensatory pause. LBBB with inferior axis means RVOT, the commonest benign source."
+            }
+          ]
+        },
+        {
+          "id": "p-workup",
+          "text": [
+            {
+              "text": "Work-up: 12-lead, Holter for burden, echo; MRI if scar is suspected."
+            }
+          ]
+        },
+        {
+          "id": "p-cast",
+          "text": [
+            {
+              "text": "CAST: suppressing post-MI PVCs with class IC drugs raised mortality."
+            }
+          ]
+        },
+        {
+          "id": "p-burden",
+          "text": [
+            {
+              "text": "Burden of about 10% or more can cause cardiomyopathy; LVEF recovery after suppression proves it. Ablation is first-line for it."
+            }
+          ]
+        },
+        {
+          "id": "p-nsvt",
+          "text": [
+            {
+              "text": "NSVT: 3 or more beats over 100, under 30 seconds. Normal heart: benign; scarred heart: a risk marker used within risk models."
+            }
+          ]
+        },
+        {
+          "id": "p-aivr",
+          "text": [
+            {
+              "text": "AIVR: wide regular rhythm at 50 to 110 after reperfusion; benign; never suppress it."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pvc-origin",
+      "stem": "A 28-year-old woman has palpitations. Her ECG shows frequent monomorphic PVCs with an LBBB-like shape, tall in II, III and aVF. Echo is normal. Where do the PVCs most likely come from?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Right ventricular outflow tract"
+        },
+        {
+          "key": "B",
+          "text": "Left posterior fascicle"
+        },
+        {
+          "key": "C",
+          "text": "LV apex scar"
+        },
+        {
+          "key": "D",
+          "text": "Mitral annulus"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fascicular ectopy is the other classic idiopathic source, but it is RBBB-like with a superior axis.",
+          "C": "Scar-related PVCs need structural disease; her echo is normal.",
+          "D": "Mitral annular PVCs arise from the left side and are RBBB-like."
+        },
+        "whyRight": "LBBB morphology means a right-sided or septal origin; an inferior axis means the beat starts high and travels down: the RVOT, the commonest source of idiopathic PVCs.",
+        "memoryCues": [
+          "LBBB plus inferior axis: RVOT."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "RBBB, superior axis.",
+          "C": "Needs scar.",
+          "D": "RBBB-like."
+        },
+        "references": [
+          {
+            "source": "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pvc"
+      ],
+      "teaches": [
+        "b-pvc-origin"
+      ]
+    },
+    {
+      "id": "q-pvc-cast",
+      "stem": "A 64-year-old man is recovering from an anterior MI. His LVEF is 45% and Holter shows frequent asymptomatic PVCs. What is the right approach to the PVCs?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No antiarrhythmic: continue beta-blocker and secondary prevention"
+        },
+        {
+          "key": "B",
+          "text": "Flecainide to suppress them"
+        },
+        {
+          "key": "C",
+          "text": "Mexiletine to suppress them"
+        },
+        {
+          "key": "D",
+          "text": "An ICD now"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Suppressing a marker of risk seems to lower the risk, but CAST showed flecainide raised mortality after MI.",
+          "C": "Another class I drug carries the same problem; suppression does not save lives.",
+          "D": "Frequent PVCs raise concern, but his LVEF is 45% and he is early after an MI; ICD criteria are not met."
+        },
+        "whyRight": "PVCs after MI are a marker, not a target. Treat the substrate with beta-blockers and secondary prevention; class I drugs increase mortality.",
+        "memoryCues": [
+          "After MI: treat the heart, not the ectopics."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "CAST: harm.",
+          "C": "Class I: harm.",
+          "D": "Criteria not met."
+        },
+        "references": [
+          {
+            "source": "CAST investigators. Cardiac Arrhythmia Suppression Trial. NEJM 1989"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pvc",
+        "mi"
+      ],
+      "teaches": [
+        "b-pvc-cast-trap"
+      ]
+    },
+    {
+      "id": "q-pvc-burden",
+      "stem": "Above roughly what PVC burden on Holter should you start to worry about PVC-induced cardiomyopathy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 10% of beats"
+        },
+        {
+          "key": "B",
+          "text": "About 1% of beats"
+        },
+        {
+          "key": "C",
+          "text": "Any couplet"
+        },
+        {
+          "key": "D",
+          "text": "About 50% of beats"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "One per cent sounds like a lot of beats in a day, but it is within the range of many healthy people.",
+          "C": "Couplets show complexity but are not themselves the measure of cardiomyopathy risk.",
+          "D": "Fifty per cent is certainly high, but cardiomyopathy appears well below it."
+        },
+        "whyRight": "Risk of PVC-induced cardiomyopathy starts at a burden of about 10% and rises further above about 20%.",
+        "memoryCues": [
+          "Ten per cent: watch the LVEF."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too low.",
+          "C": "Not the measure.",
+          "D": "Too high a threshold."
+        },
+        "references": [
+          {
+            "source": "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pvc",
+        "cardiomyopathy"
+      ],
+      "teaches": [
+        "b-pvc-cmp"
+      ]
+    },
+    {
+      "id": "q-pvc-cmp",
+      "stem": "A 50-year-old woman has a PVC burden of 22%, LVEF 40% and no scar on MRI. Which finding after successful ablation would confirm PVC-induced cardiomyopathy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Recovery of the LVEF over the following months"
+        },
+        {
+          "key": "B",
+          "text": "Disappearance of palpitations"
+        },
+        {
+          "key": "C",
+          "text": "A fall in NT-proBNP"
+        },
+        {
+          "key": "D",
+          "text": "Absence of inducible VT on EP study"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Feeling better is welcome, but symptoms do not measure the ventricle.",
+          "C": "Natriuretic peptides fall as the heart improves, but they are not specific proof.",
+          "D": "Inducibility is about VT risk, not about whether PVCs weakened the heart."
+        },
+        "whyRight": "The diagnosis rests on reversibility: when the PVCs stop, the ventricle recovers.",
+        "memoryCues": [
+          "PVC cardiomyopathy: proved by recovery."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Symptoms only.",
+          "C": "Not specific.",
+          "D": "Different question."
+        },
+        "references": [
+          {
+            "source": "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pvc",
+        "cardiomyopathy"
+      ],
+      "teaches": [
+        "b-pvc-cmp",
+        "b-pvc-treat-table"
+      ]
+    },
+    {
+      "id": "q-pvc-nsvt",
+      "stem": "A 30-year-old man has a 6-beat run of monomorphic VT, LBBB-like with an inferior axis, on a Holter. Echo and cardiac MRI are normal; there is no family history. What is the best management?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure, treat symptoms with a beta-blocker, and consider ablation if runs are frequent"
+        },
+        {
+          "key": "B",
+          "text": "ICD implantation"
+        },
+        {
+          "key": "C",
+          "text": "Amiodarone for life"
+        },
+        {
+          "key": "D",
+          "text": "Electrophysiology study to decide on an ICD"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "VT sounds dangerous, but outflow tract NSVT in a normal heart has a good prognosis; an ICD is not indicated.",
+          "C": "Amiodarone suppresses runs but its toxicity is not justified in a benign condition.",
+          "D": "EP study to guide an ICD is for NSVT after MI with reduced LVEF, not for a normal heart."
+        },
+        "whyRight": "Monomorphic outflow tract NSVT in a structurally normal heart behaves like PVCs: reassurance, beta-blocker for symptoms, ablation if needed.",
+        "memoryCues": [
+          "Normal heart, outflow NSVT: treat like PVCs."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not indicated.",
+          "C": "Toxicity not justified.",
+          "D": "For post-MI low LVEF."
+        },
+        "references": [
+          {
+            "source": "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nsvt"
+      ],
+      "teaches": [
+        "b-pvc-nsvt",
+        "b-pvc-nsvt-steps"
+      ]
+    },
+    {
+      "id": "q-pvc-aivr",
+      "stem": "Forty minutes after tenecteplase for an inferior STEMI, the monitor shows a regular wide-complex rhythm at 85 per minute. Blood pressure is 118/72 mmHg and the chest pain has eased. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Observe: this is AIVR, likely a sign of reperfusion"
+        },
+        {
+          "key": "B",
+          "text": "IV lidocaine"
+        },
+        {
+          "key": "C",
+          "text": "Synchronised DC cardioversion"
+        },
+        {
+          "key": "D",
+          "text": "IV amiodarone 300 mg"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A wide rhythm after an MI looks like VT, but lidocaine can remove the only active pacemaker and cause asystole.",
+          "C": "Cardioversion is for unstable VT; this rhythm is slow and he is stable.",
+          "D": "Amiodarone is for VT; this rhythm is self-limiting and benign."
+        },
+        "whyRight": "A wide regular rhythm at 50 to 110 after reperfusion, with pain easing, is AIVR. It is self-limiting and needs no drug.",
+        "memoryCues": [
+          "Slow wide rhythm after lysis: AIVR, leave it."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Risks asystole.",
+          "C": "Not unstable VT.",
+          "D": "Not VT."
+        },
+        "references": [
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aivr",
+        "stemi"
+      ],
+      "teaches": [
+        "b-pvc-aivr",
+        "b-pvc-aivr-pearl"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pvc-ecg",
+      "front": "ECG features of a PVC?",
+      "back": "Early wide QRS, no preceding P, opposite T wave, full compensatory pause.",
+      "sourceBlockId": "b-pvc-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-rvot",
+      "front": "PVC LBBB-like with inferior axis?",
+      "back": "RVOT origin; the commonest idiopathic PVC.",
+      "sourceBlockId": "b-pvc-origin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-workup",
+      "front": "Three core tests for frequent PVCs?",
+      "back": "12-lead ECG, Holter for burden, echocardiogram.",
+      "sourceBlockId": "b-pvc-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-cast",
+      "front": "Lesson of CAST?",
+      "back": "Suppressing post-MI PVCs with flecainide or encainide increased mortality.",
+      "sourceBlockId": "b-pvc-cast-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-burden",
+      "front": "PVC burden that risks cardiomyopathy?",
+      "back": "About 10% or more of beats; higher risk above about 20%.",
+      "sourceBlockId": "b-pvc-cmp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-cmp-proof",
+      "front": "What proves PVC-induced cardiomyopathy?",
+      "back": "LVEF recovers after the PVCs are suppressed.",
+      "sourceBlockId": "b-pvc-cmp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-cmp-rx",
+      "front": "Treatment of PVC-induced cardiomyopathy?",
+      "back": "Catheter ablation plus heart failure therapy; amiodarone if ablation fails.",
+      "sourceBlockId": "b-pvc-treat-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-crt",
+      "front": "Why ablate PVCs in a CRT patient?",
+      "back": "They reduce biventricular pacing below about 98%.",
+      "sourceBlockId": "b-pvc-crt-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-nsvt-def",
+      "front": "Definition of NSVT?",
+      "back": "3 or more ventricular beats over 100 per minute, ending by itself within 30 seconds.",
+      "sourceBlockId": "b-pvc-nsvt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-nsvt-meaning",
+      "front": "What decides the meaning of NSVT?",
+      "back": "The heart: benign in a normal heart; a risk marker in scar or cardiomyopathy.",
+      "sourceBlockId": "b-pvc-nsvt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-nsvt-ep",
+      "front": "NSVT after MI with LVEF 40% or less?",
+      "back": "Consider an EP study; ICD if sustained VT is inducible.",
+      "sourceBlockId": "b-pvc-nsvt-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-aivr",
+      "front": "AIVR rate and setting?",
+      "back": "About 50 to 110 per minute; classically after reperfusion of an infarct artery.",
+      "sourceBlockId": "b-pvc-aivr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pvc-aivr-rx",
+      "front": "Treatment of AIVR?",
+      "back": "None usually; if hypotensive from lost atrial kick, atropine or atrial pacing. Never lidocaine.",
+      "sourceBlockId": "b-pvc-aivr-pearl",
+      "kind": "manual"
+    }
+  ]
+}

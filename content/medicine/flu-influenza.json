@@ -1,0 +1,1816 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "flu-influenza",
+    "title": "Influenza: drift, shift, antivirals and vaccines",
+    "book": "harrisons-21e",
+    "chapter": 200,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "Flu",
+      "Seasonal influenza",
+      "Swine flu",
+      "H1N1",
+      "Bird flu",
+      "H5N1",
+      "Oseltamivir",
+      "Baloxavir",
+      "Influenza vaccine"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1515,
+      "to": 1520
+    },
+    "guidelines": [
+      "IDSA Clinical Practice Guidelines on Seasonal Influenza, 2018 (Uyeki et al.)",
+      "MoHFW/NCDC: Seasonal Influenza, Guidelines for Categorisation of Patients and Treatment",
+      "WHO position paper on vaccines against influenza, 2022",
+      "WHO Clinical practice guidelines for influenza, 2024",
+      "CDC/ACIP Prevention and Control of Seasonal Influenza with Vaccines, 2025-26"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-flu-shift",
+    "q-flu-category"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-flu-virus",
+      "level": 1,
+      "text": "The virus: drift, shift and bird flu",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-flu-virus",
+      "content": [
+        {
+          "text": "Influenza viruses are enveloped, single-stranded, negative-sense RNA viruses of the family Orthomyxoviridae. Types A and B cause human epidemics; C causes mild colds; D infects cattle. The genome of A and B is split into "
+        },
+        {
+          "text": "eight segments",
+          "bold": true
+        },
+        {
+          "text": ", and the envelope carries two spike proteins: "
+        },
+        {
+          "text": "haemagglutinin (HA)",
+          "bold": true
+        },
+        {
+          "text": ", which binds sialic acid on airway cells and is the main target of neutralising antibody, and "
+        },
+        {
+          "text": "neuraminidase (NA)",
+          "bold": true
+        },
+        {
+          "text": ", which cuts new virions free from the cell and is the target of oseltamivir. Influenza A is named by its HA and NA subtype, for example A(H1N1) or A(H3N2). Wild aquatic birds carry almost every subtype, and pigs can be infected by both bird and human strains."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-flu-drift-shift",
+      "caption": "Antigenic drift and antigenic shift",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Drift",
+        "Shift"
+      ],
+      "rows": [
+        {
+          "id": "r-mech",
+          "cells": [
+            "What happens",
+            "Point mutations in the HA and NA genes, picked out by population immunity",
+            "Reassortment of gene segments (or direct jump from an animal) gives a new HA, with or without a new NA"
+          ]
+        },
+        {
+          "id": "r-types",
+          "cells": [
+            "Which types",
+            "A and B",
+            "A only"
+          ]
+        },
+        {
+          "id": "r-result",
+          "cells": [
+            "Result",
+            "Seasonal epidemics every year; the vaccine is updated every year",
+            "A pandemic, because almost no one has immunity to the new HA"
+          ]
+        },
+        {
+          "id": "r-eg",
+          "cells": [
+            "Examples",
+            "Each season's A(H3N2) and B variants",
+            "1918 H1N1, 1957 H2N2, 1968 H3N2, 2009 H1N1pdm09"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-flu-shift-pearl",
+      "content": [
+        {
+          "text": "Drift makes epidemics; shift makes pandemics.",
+          "bold": true
+        },
+        {
+          "text": " Only influenza A shifts, because only A has a large animal reservoir to swap segments with."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-flu-current",
+      "content": [
+        {
+          "text": "Today three lineages circulate in people: A(H1N1)pdm09, A(H3N2) and B/Victoria. The other B lineage, B/Yamagata, has not been confirmed in circulation since March 2020, so WHO now advises "
+        },
+        {
+          "text": "trivalent",
+          "bold": true
+        },
+        {
+          "text": " vaccines without it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-flu-q-shift",
+      "questionId": "q-flu-shift"
+    },
+    {
+      "type": "heading",
+      "id": "h-flu-h5n1",
+      "level": 2,
+      "text": "Bird flu: A(H5N1), 2024 to 2026"
+    },
+    {
+      "type": "text",
+      "id": "b-flu-h5n1",
+      "content": [
+        {
+          "text": "Highly pathogenic avian influenza A(H5N1), clade 2.3.4.4b, spread across wild birds and poultry worldwide from 2020 and reached mammals, including sea mammals and, from March 2024, "
+        },
+        {
+          "text": "dairy cattle in the United States",
+          "bold": true
+        },
+        {
+          "text": ". Human cases since then have mostly been farm and poultry workers with "
+        },
+        {
+          "text": "conjunctivitis",
+          "bold": true
+        },
+        {
+          "text": " or mild respiratory illness, after close contact with infected birds, cows or raw milk. Severe and fatal cases still occur, mostly after contact with backyard poultry, and Cambodia has reported fatal cases from an older clade. There has been "
+        },
+        {
+          "text": "no sustained human-to-human spread",
+          "bold": true
+        },
+        {
+          "text": ". The concern is that a reassortant or a few adaptive mutations could change that."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-flu-h5n1-pearl",
+      "content": [
+        {
+          "text": "Ask every patient with influenza-like illness or conjunctivitis about "
+        },
+        {
+          "text": "sick or dead poultry, wild birds, cattle or raw milk",
+          "bold": true
+        },
+        {
+          "text": " in the last 10 days. A yes means isolation, a swab for influenza A subtyping through the state surveillance unit, and oseltamivir at once."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-flu-india-h5n1",
+      "content": [
+        {
+          "text": "India reports H5N1 outbreaks in poultry most years, handled by culling in a 1 km zone and surveillance in a 10 km zone under the Department of Animal Husbandry's Action Plan. Sporadic human H5N1 cases, including deaths in children, have been confirmed by "
+        },
+        {
+          "text": "ICMR-National Institute of Virology, Pune",
+          "bold": true
+        },
+        {
+          "text": ", the National Influenza Centre. Suspected human cases are notified through IDSP."
+        }
+      ],
+      "sources": [
+        "DAHD: Action Plan for Prevention, Control and Containment of Avian Influenza (revised 2021)",
+        "ICMR-NIV Pune, National Influenza Centre",
+        "Integrated Disease Surveillance Programme (IDSP), NCDC"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-flu-q-h5n1",
+      "questionId": "q-flu-h5n1"
+    },
+    {
+      "type": "heading",
+      "id": "h-flu-clinical",
+      "level": 1,
+      "text": "The illness and its complications",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-flu-clinical",
+      "content": [
+        {
+          "text": "Influenza spreads by droplets, small aerosols and hands. The incubation period is "
+        },
+        {
+          "text": "1 to 4 days",
+          "bold": true
+        },
+        {
+          "text": ", usually 2. Adults shed virus from the day before symptoms for about 5 to 7 days; young children and the immunocompromised shed for longer. The illness starts "
+        },
+        {
+          "text": "abruptly",
+          "bold": true
+        },
+        {
+          "text": ": fever, chills, headache, myalgia and malaise, with a dry cough, sore throat and nasal stuffiness. Fever lasts about 3 days, but cough and tiredness can last two weeks or more. Older adults may have only fever, confusion or a fall; infants may present with fever alone or apnoea."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-flu-complications",
+      "caption": "Complications and when they appear",
+      "rowHeaders": true,
+      "columns": [
+        "Complication",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-viral",
+          "cells": [
+            "Primary viral pneumonia",
+            "Relentless progression from the first days to hypoxia and bilateral infiltrates; ARDS. Highest risk in heart disease and pregnancy"
+          ]
+        },
+        {
+          "id": "r-bact",
+          "cells": [
+            "Secondary bacterial pneumonia",
+            "Improvement for a few days, then fever and productive cough return. S. pneumoniae, S. aureus (including MRSA) and H. influenzae"
+          ]
+        },
+        {
+          "id": "r-myo",
+          "cells": [
+            "Myositis",
+            "Calf pain and tenderness in children, more with influenza B; CK high; rarely rhabdomyolysis"
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            "Heart",
+            "Myocarditis, pericarditis, and a higher risk of myocardial infarction in the week after infection"
+          ]
+        },
+        {
+          "id": "r-cns",
+          "cells": [
+            "Nervous system",
+            "Encephalopathy, febrile seizures, Guillain-Barré syndrome; Reye syndrome with aspirin in children"
+          ]
+        },
+        {
+          "id": "r-chronic",
+          "cells": [
+            "Worse chronic disease",
+            "Exacerbations of asthma, COPD, heart failure and diabetes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-flu-ct-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "8064bc04ae5f0dcc3c5c15bcd89098adcdc21f311d68278a3c940fed4540e52c",
+        "width": 1600,
+        "height": 1323
+      },
+      "alt": "Four panels with white arrows. A: axial chest CT with patchy ground-glass opacities in both lungs. B: chest X-ray with small scattered nodules. C: axial CT with ground-glass shadowing in the left lung. D: chest X-ray with patchy right-sided opacification.",
+      "caption": [
+        {
+          "text": "Panel A is influenza viral pneumonia on CT: patchy ground-glass opacities in both lungs",
+          "bold": true
+        },
+        {
+          "text": " (arrows), not a single lobar consolidation. For comparison: B, calcified nodules after varicella pneumonia; C, segmental ground glass in herpes simplex pneumonia; D, patchy right-sided shadowing in adenovirus pneumonia."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Viral pneumonia on CT and X-ray: influenza, varicella, herpes simplex, adenovirus (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687686/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Cureus 2026;18(9):e116685, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-flu-bact-trap",
+      "title": "Where people go wrong: the second fever",
+      "content": [
+        {
+          "text": "A patient who was getting better and then worsens on day 5 to 7 is not simply \"still having flu\". "
+        },
+        {
+          "text": "Return of fever after improvement means secondary bacterial pneumonia until shown otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Take cultures, get a chest X-ray and give antibiotics that cover S. aureus as well as the pneumococcus (see the community-acquired pneumonia notes). Staphylococcal pneumonia after influenza can cavitate and kill quickly in young adults."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-flu-highrisk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-age",
+          "text": [
+            {
+              "text": "Age:",
+              "bold": true
+            },
+            {
+              "text": " children under 5 (most of all under 2) and adults 65 and over."
+            }
+          ]
+        },
+        {
+          "id": "i-preg",
+          "text": [
+            {
+              "text": "Pregnancy",
+              "bold": true
+            },
+            {
+              "text": " and the first 2 weeks after delivery."
+            }
+          ]
+        },
+        {
+          "id": "i-chronic",
+          "text": [
+            {
+              "text": "Chronic disease:",
+              "bold": true
+            },
+            {
+              "text": " lung (including asthma), heart, kidney, liver, blood, metabolic (including diabetes) and neurological disease."
+            }
+          ]
+        },
+        {
+          "id": "i-immuno",
+          "text": [
+            {
+              "text": "Immunosuppression:",
+              "bold": true
+            },
+            {
+              "text": " HIV, cancer chemotherapy, transplant, long-term steroids."
+            }
+          ]
+        },
+        {
+          "id": "i-other",
+          "text": [
+            {
+              "text": "Others:",
+              "bold": true
+            },
+            {
+              "text": " morbid obesity (BMI 40 or more), residents of nursing homes, children on long-term aspirin."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-flu-q-bact",
+      "questionId": "q-flu-bact"
+    },
+    {
+      "type": "heading",
+      "id": "h-flu-triage",
+      "level": 1,
+      "text": "Testing and the India A, B, C triage",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-flu-testing",
+      "content": [
+        {
+          "text": "Influenza is a clinical diagnosis during a season, but a test changes management in people who are admitted or at high risk. IDSA advises "
+        },
+        {
+          "text": "molecular tests (RT-PCR or rapid molecular assays)",
+          "bold": true
+        },
+        {
+          "text": " on a nasopharyngeal swab in preference to rapid antigen tests, whose sensitivity is low: a negative antigen test does not rule influenza out. In ventilated patients send a lower-respiratory sample, because the upper airway can clear first. "
+        },
+        {
+          "text": "Never delay antivirals in a sick or high-risk patient while waiting for a result.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-flu-categories",
+      "caption": "MoHFW categories for seasonal influenza",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Who",
+        "Test?",
+        "Oseltamivir?",
+        "Where"
+      ],
+      "rows": [
+        {
+          "id": "r-cat-a",
+          "cells": [
+            "A",
+            "Mild fever with cough or sore throat, with or without body ache, headache, vomiting or diarrhoea",
+            "No",
+            "No",
+            "Home; symptomatic care; review in 24 to 48 hours"
+          ]
+        },
+        {
+          "id": "r-cat-b1",
+          "cells": [
+            "B (i)",
+            "Category A with high-grade fever and severe sore throat",
+            "No",
+            "Yes, on the doctor's judgement",
+            "Home isolation"
+          ]
+        },
+        {
+          "id": "r-cat-b2",
+          "cells": [
+            "B (ii)",
+            "Category A with a high-risk condition: child under 5, pregnancy, age 65 or more, chronic lung, heart, liver, kidney, blood or neurological disease, diabetes, cancer, HIV, long-term steroids",
+            "No",
+            "Yes, at once",
+            "Home isolation"
+          ]
+        },
+        {
+          "id": "r-cat-c",
+          "cells": [
+            "C",
+            "Category A or B with a red flag: breathlessness, chest pain, drowsiness, falling blood pressure, blood in sputum, cyanosis; in children, somnolence, persistent high fever, poor feeding, convulsions or fast breathing; or worsening of a chronic disease",
+            "Yes",
+            "Yes, at once",
+            "Admit"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-flu-india-triage",
+      "content": [
+        {
+          "text": "The categories come from the 2009 H1N1 pandemic and are still the MoHFW and NCDC rule for seasonal influenza. Their point is to "
+        },
+        {
+          "text": "keep tests for the sick and give oseltamivir by category, not by test result",
+          "bold": true
+        },
+        {
+          "text": ": category B and C patients are treated without waiting for a swab. India's influenza peaks mostly in the "
+        },
+        {
+          "text": "monsoon",
+          "bold": true
+        },
+        {
+          "text": " (July to September) in most states, with a winter peak in the northern hill states; ILI and SARI are reported through IDSP on the IHIP portal, and the ICMR Virus Research and Diagnostic Laboratory network tests samples."
+        }
+      ],
+      "sources": [
+        "MoHFW/NCDC: Seasonal Influenza, Guidelines for Categorisation of Patients and Treatment",
+        "Integrated Health Information Platform (IHIP), IDSP",
+        "ICMR Virus Research and Diagnostic Laboratories Network (VRDLN)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-flu-q-antigen",
+      "questionId": "q-flu-antigen"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-flu-lesson",
+      "title": "An influenza clinic day: sort, test, treat",
+      "minutes": 5,
+      "reason": "Triage is a sorting skill. Placing real patients into A, B and C, then choosing the drug and dose, teaches the categories better than reading the table.",
+      "intro": "Triage four patients in a monsoon outbreak, then treat the one who needs it most.",
+      "case": [
+        {
+          "text": "It is August at a district hospital fever clinic. Influenza A(H1N1)pdm09 and A(H3N2) are both circulating. "
+        },
+        {
+          "text": "Four patients",
+          "bold": true
+        },
+        {
+          "text": " are waiting."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Put each patient in their MoHFW category.",
+          "hint": "Look first for a red flag, then for a high-risk condition.",
+          "why": [
+            {
+              "text": "Red flags such as breathlessness or a fall in blood pressure make "
+            },
+            {
+              "text": "category C",
+              "bold": true
+            },
+            {
+              "text": ". A high-risk condition without a red flag makes "
+            },
+            {
+              "text": "B (ii)",
+              "bold": true
+            },
+            {
+              "text": ". Mild illness in a healthy adult is "
+            },
+            {
+              "text": "A",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-a",
+              "label": "Category A"
+            },
+            {
+              "id": "bin-b",
+              "label": "Category B"
+            },
+            {
+              "id": "bin-c",
+              "label": "Category C"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-student",
+              "text": "A 22-year-old student with fever, sore throat and body ache for a day, eating and drinking well",
+              "bin": "bin-a",
+              "why": "Healthy and mild, no red flag: category A, symptomatic care at home."
+            },
+            {
+              "id": "it-pregnant",
+              "text": "A woman 28 weeks pregnant with fever and cough for 2 days, breathing comfortably",
+              "bin": "bin-b",
+              "why": "Pregnancy is a high-risk condition: B (ii), oseltamivir at once."
+            },
+            {
+              "id": "it-diabetic",
+              "text": "A 58-year-old with diabetes, fever and cough, SpO2 98%",
+              "bin": "bin-b",
+              "why": "Diabetes is high-risk; no red flag yet: B (ii)."
+            },
+            {
+              "id": "it-copd",
+              "text": "A 66-year-old with COPD, fever, breathless at rest, SpO2 88%",
+              "bin": "bin-c",
+              "why": "Breathlessness and hypoxia are red flags: category C, admit."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-test",
+          "prompt": "For the 66-year-old with COPD, what do you do about testing and treatment?",
+          "adds": [
+            {
+              "text": "Chest X-ray: patchy bilateral shadows. BP 104/68 mmHg."
+            }
+          ],
+          "hint": "Category C is treated before any result is back.",
+          "why": [
+            {
+              "text": "Category C: "
+            },
+            {
+              "text": "swab for RT-PCR, admit, and start oseltamivir at once",
+              "bold": true
+            },
+            {
+              "text": ", without waiting for the result."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-both",
+              "text": "Nasopharyngeal swab for RT-PCR and start oseltamivir now",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "Swab now and start oseltamivir only if positive",
+              "why": "Benefit falls with every hour of delay; a sick patient is treated on suspicion."
+            },
+            {
+              "id": "op-antigen",
+              "text": "Rapid antigen test; treat only if positive",
+              "why": "Antigen tests miss many cases; a negative result would wrongly stop treatment."
+            },
+            {
+              "id": "op-none",
+              "text": "No antiviral, because he is past 48 hours of illness",
+              "why": "The 48-hour window applies to healthy outpatients. Admitted patients benefit whenever they present."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-dose",
+          "prompt": "His creatinine clearance is 45 mL/min. What dose of oseltamivir?",
+          "hint": "Oseltamivir is cleared by the kidney.",
+          "why": [
+            {
+              "text": "For creatinine clearance above 30 and up to 60 mL/min the dose is "
+            },
+            {
+              "text": "30 mg twice daily",
+              "bold": true
+            },
+            {
+              "text": ". The usual adult dose is 75 mg twice daily for 5 days."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-75bd",
+              "text": "75 mg twice daily",
+              "why": "The full dose for normal kidney function; it accumulates at this clearance."
+            },
+            {
+              "id": "op-30bd",
+              "text": "30 mg twice daily",
+              "right": true
+            },
+            {
+              "id": "op-30od",
+              "text": "30 mg once daily",
+              "why": "That is the dose for a clearance of 10 to 30 mL/min."
+            },
+            {
+              "id": "op-150bd",
+              "text": "150 mg twice daily",
+              "why": "Double doses gave no benefit in trials and are not advised."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-day5",
+          "prompt": "On day 5 he had been improving, but now spikes 39.5 °C with purulent sputum. What is happening and what do you add?",
+          "adds": [
+            {
+              "text": "Day 5: fever back, new right lower-zone consolidation."
+            }
+          ],
+          "why": [
+            {
+              "text": "A second fever after improvement is the pattern of secondary bacterial pneumonia."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Secondary bacterial pneumonia.",
+              "bold": true
+            },
+            {
+              "text": " Send blood and sputum cultures and add antibiotics that cover S. pneumoniae and S. aureus; add MRSA cover if he is very ill or the sputum shows clusters of Gram-positive cocci."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Category A is mild illness in a healthy person: home care, no test, no oseltamivir. Category B is A with high fever and severe sore throat, or with a high-risk condition (child under 5, pregnancy, 65 or over, chronic disease, immunosuppression): oseltamivir at once, home isolation, no test needed. Category C has a red flag (breathlessness, hypoxia, chest pain, drowsiness, low blood pressure, blood in sputum): swab for RT-PCR, admit and start oseltamivir without waiting. Oseltamivir is 75 mg twice daily for 5 days; 30 mg twice daily at creatinine clearance 30 to 60 mL/min. A fever that returns after improvement means secondary bacterial pneumonia: culture and cover S. pneumoniae and S. aureus."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-flu-q-category",
+      "questionId": "q-flu-category"
+    },
+    {
+      "type": "heading",
+      "id": "h-flu-treatment",
+      "level": 1,
+      "text": "Antivirals: who to treat, and with what",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-flu-whotreat",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-t-admit",
+          "text": [
+            {
+              "text": "Every patient "
+            },
+            {
+              "text": "admitted",
+              "bold": true
+            },
+            {
+              "text": " with suspected or confirmed influenza."
+            }
+          ]
+        },
+        {
+          "id": "i-t-severe",
+          "text": [
+            {
+              "text": "Outpatients with "
+            },
+            {
+              "text": "severe or progressive",
+              "bold": true
+            },
+            {
+              "text": " illness."
+            }
+          ]
+        },
+        {
+          "id": "i-t-risk",
+          "text": [
+            {
+              "text": "Outpatients at "
+            },
+            {
+              "text": "high risk",
+              "bold": true
+            },
+            {
+              "text": " of complications, including children under 2, adults 65 and over, and pregnant women up to 2 weeks after delivery."
+            }
+          ]
+        },
+        {
+          "id": "i-t-consider",
+          "text": [
+            {
+              "text": "Consider for healthy outpatients seen "
+            },
+            {
+              "text": "within 48 hours",
+              "bold": true
+            },
+            {
+              "text": " of onset, and for those who live with a high-risk person."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-flu-48h-pearl",
+      "content": [
+        {
+          "text": "The 48-hour limit is for "
+        },
+        {
+          "text": "healthy outpatients only",
+          "bold": true
+        },
+        {
+          "text": ". In anyone admitted, severely ill or at high risk, "
+        },
+        {
+          "text": "start an antiviral whenever they present",
+          "bold": true
+        },
+        {
+          "text": ", even on day 4 or 5: observational data show lower mortality even with late treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-flu-drugs",
+      "caption": "Influenza antivirals",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "How it works",
+        "Adult dose",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-osel",
+          "cells": [
+            "Oseltamivir (oral)",
+            "Neuraminidase inhibitor: stops release of new virions",
+            "75 mg twice daily for 5 days; prophylaxis 75 mg once daily",
+            "The drug of choice in hospital, pregnancy and infants. Nausea and vomiting; take with food. Reduce dose in kidney failure"
+          ]
+        },
+        {
+          "id": "r-zan",
+          "cells": [
+            "Zanamivir (inhaled)",
+            "Neuraminidase inhibitor",
+            "10 mg (two inhalations) twice daily for 5 days",
+            "Can cause bronchospasm: avoid in asthma and COPD"
+          ]
+        },
+        {
+          "id": "r-pera",
+          "cells": [
+            "Peramivir (intravenous)",
+            "Neuraminidase inhibitor",
+            "600 mg once",
+            "For outpatients who cannot take oral or inhaled drugs"
+          ]
+        },
+        {
+          "id": "r-balox",
+          "cells": [
+            "Baloxavir marboxil (oral)",
+            "Inhibits the cap-dependent endonuclease of the viral polymerase",
+            "Single dose: 40 mg if 40 to under 80 kg, 80 mg if 80 kg or more",
+            "Uncomplicated influenza from age 5, including high-risk outpatients, and post-exposure prophylaxis. Not with milk, calcium, iron or antacids. Not advised alone in pregnancy or for admitted patients; resistance (PA I38T) can emerge"
+          ]
+        },
+        {
+          "id": "r-adam",
+          "cells": [
+            "Amantadine, rimantadine",
+            "M2 ion channel blockers",
+            "Not used",
+            "Circulating influenza A is resistant, and B has no M2 target"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-flu-amantadine-trap",
+      "title": "Where people go wrong: amantadine",
+      "content": [
+        {
+          "text": "Amantadine still appears in exam options and old textbooks as an influenza drug. "
+        },
+        {
+          "text": "Do not use adamantanes for influenza",
+          "bold": true
+        },
+        {
+          "text": ": almost all circulating A(H1N1)pdm09 and A(H3N2) strains are resistant, and they never acted on influenza B."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-flu-severe",
+      "content": [
+        {
+          "text": "In severe disease give "
+        },
+        {
+          "text": "oral or nasogastric oseltamivir",
+          "bold": true
+        },
+        {
+          "text": "; it is absorbed even in critical illness. Double doses and combinations have not improved outcomes. Continue beyond 5 days in the immunocompromised or the critically ill who are still shedding virus. Corticosteroids are "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " advised for influenza pneumonia unless there is another reason, because observational studies link them to longer shedding and higher mortality."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-flu-q-who",
+      "questionId": "q-flu-who"
+    },
+    {
+      "type": "pearl",
+      "id": "b-flu-balox-pearl",
+      "content": [
+        {
+          "text": "Baloxavir's advantage is "
+        },
+        {
+          "text": "one dose",
+          "bold": true
+        },
+        {
+          "text": " and faster fall in viral load; it shortens symptoms about as much as oseltamivir. A 2025 trial (CENTERSTONE) showed it also reduced spread to household contacts."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-flu-q-drug",
+      "questionId": "q-flu-drug"
+    },
+    {
+      "type": "heading",
+      "id": "h-flu-prevention",
+      "level": 1,
+      "text": "Vaccines and chemoprophylaxis",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-flu-vaccines",
+      "content": [
+        {
+          "text": "WHO picks the vaccine strains twice a year: in February for the northern hemisphere and in September for the southern hemisphere. Most vaccines are "
+        },
+        {
+          "text": "inactivated",
+          "bold": true
+        },
+        {
+          "text": " (split or subunit), given intramuscularly every year. Others are recombinant HA vaccines, high-dose and adjuvanted vaccines for older adults, and "
+        },
+        {
+          "text": "live attenuated",
+          "bold": true
+        },
+        {
+          "text": " intranasal vaccine for healthy non-pregnant people aged 2 to 49. Protection starts about "
+        },
+        {
+          "text": "2 weeks",
+          "bold": true
+        },
+        {
+          "text": " after the dose and wanes within a year, and vaccine effectiveness ranges from about 40 to 60% in a well-matched year. Children under 9 having their first vaccine need two doses 4 weeks apart."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-flu-vacc-who",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-v-preg",
+          "text": [
+            {
+              "text": "Pregnant women",
+              "bold": true
+            },
+            {
+              "text": ", in any trimester: protects the mother and, through antibody, the baby for the first months."
+            }
+          ]
+        },
+        {
+          "id": "i-v-hcw",
+          "text": [
+            {
+              "text": "Health workers",
+              "bold": true
+            },
+            {
+              "text": ", to protect themselves and their patients."
+            }
+          ]
+        },
+        {
+          "id": "i-v-old",
+          "text": [
+            {
+              "text": "Older adults",
+              "bold": true
+            },
+            {
+              "text": " and anyone with a chronic disease or immunosuppression."
+            }
+          ]
+        },
+        {
+          "id": "i-v-child",
+          "text": [
+            {
+              "text": "Young children",
+              "bold": true
+            },
+            {
+              "text": " from 6 months."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-flu-vacc-trap",
+      "title": "Where people go wrong: contraindications",
+      "content": [
+        {
+          "text": "Egg allergy is no longer a reason to withhold influenza vaccine",
+          "bold": true
+        },
+        {
+          "text": ": any vaccine suited to the person's age can be given. The real contraindication is a previous severe allergic reaction to an influenza vaccine. Live attenuated vaccine is the one to avoid in pregnancy and immunosuppression, and in children on aspirin."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-flu-india-vacc",
+      "content": [
+        {
+          "text": "India has no universal influenza vaccination programme. Because most of India peaks in the monsoon, NCDC advises the "
+        },
+        {
+          "text": "southern hemisphere vaccine",
+          "bold": true
+        },
+        {
+          "text": ", given ideally in April to June before the rains, while the northern hill states with a winter peak may use the northern hemisphere vaccine. MoHFW guidance prioritises health workers, pregnant women, older people, young children and people with chronic illness."
+        }
+      ],
+      "sources": [
+        "MoHFW/NCDC: Seasonal Influenza, Guidelines for Categorisation of Patients and Treatment",
+        "NCDC: Seasonal Influenza, vaccination advisory",
+        "ICMR studies of influenza seasonality in India (Koul et al., Saha et al.)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-flu-prophylaxis",
+      "content": [
+        {
+          "text": "Chemoprophylaxis",
+          "bold": true
+        },
+        {
+          "text": " does not replace vaccination. It is used after exposure for people at very high risk who cannot be vaccinated or were vaccinated within 2 weeks, and to stop outbreaks in institutions such as nursing homes. Oseltamivir 75 mg once daily for "
+        },
+        {
+          "text": "7 days after the last exposure",
+          "bold": true
+        },
+        {
+          "text": "; in an institutional outbreak, for at least 2 weeks and until a week after the last case. A single dose of baloxavir also works as post-exposure prophylaxis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-flu-q-vacc",
+      "questionId": "q-flu-vacc"
+    },
+    {
+      "type": "summary",
+      "id": "b-flu-summary",
+      "points": [
+        {
+          "id": "p-drift",
+          "text": [
+            {
+              "text": "Drift: point mutations in HA and NA, yearly epidemics, yearly vaccine. Shift: reassortment, new HA, pandemics; influenza A only."
+            }
+          ]
+        },
+        {
+          "id": "p-h5n1",
+          "text": [
+            {
+              "text": "H5N1 clade 2.3.4.4b: birds, mammals and US dairy cattle since 2024; human cases mostly mild conjunctivitis in farm workers; no sustained human spread. Ask about birds, cattle and raw milk."
+            }
+          ]
+        },
+        {
+          "id": "p-clinical",
+          "text": [
+            {
+              "text": "Abrupt fever, myalgia, headache and dry cough after 1 to 4 days' incubation. Fever back after improvement means secondary bacterial pneumonia: cover S. aureus."
+            }
+          ]
+        },
+        {
+          "id": "p-test",
+          "text": [
+            {
+              "text": "RT-PCR on a nasopharyngeal swab; a negative antigen test does not rule influenza out; never wait for a result to treat the sick."
+            }
+          ]
+        },
+        {
+          "id": "p-cat",
+          "text": [
+            {
+              "text": "MoHFW: A home care; B (high fever or high risk) oseltamivir, no test; C (red flags) test, admit, oseltamivir."
+            }
+          ]
+        },
+        {
+          "id": "p-who",
+          "text": [
+            {
+              "text": "Treat all admitted, severe or high-risk patients whenever they present; consider healthy outpatients within 48 hours."
+            }
+          ]
+        },
+        {
+          "id": "p-drugs",
+          "text": [
+            {
+              "text": "Oseltamivir 75 mg twice daily for 5 days (30 mg twice daily at CrCl 30 to 60); baloxavir one dose; zanamivir not in airway disease; no adamantanes."
+            }
+          ]
+        },
+        {
+          "id": "p-vacc",
+          "text": [
+            {
+              "text": "Annual vaccine; egg allergy is no bar; pregnancy any trimester. India: southern hemisphere vaccine before the monsoon."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-flu-shift",
+      "stem": "A new influenza A virus appears with an H subtype that has not circulated in people for decades, and it spreads around the world within months. Which process best explains it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassortment of gene segments between animal and human viruses"
+        },
+        {
+          "key": "B",
+          "text": "Point mutations in the haemagglutinin gene"
+        },
+        {
+          "key": "C",
+          "text": "Mutation of the neuraminidase active site"
+        },
+        {
+          "key": "D",
+          "text": "Recombination between influenza A and B"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Point mutations are how influenza changes every year, so they feel like the answer to any new strain. They cause drift and seasonal epidemics, not a new subtype.",
+          "C": "Neuraminidase changes matter for drug resistance, which makes them feel important. They do not create a new H subtype.",
+          "D": "Mixing of two viruses sounds right, but A and B do not reassort with each other; reassortment happens between influenza A viruses."
+        },
+        "whyRight": "A new HA subtype against which few people have immunity comes from antigenic shift: the segmented genome of influenza A swaps segments with an animal virus (or the animal virus jumps directly). That is how pandemics arise.",
+        "memoryCues": [
+          "Shift is a new HA: pandemic. Drift is a changed HA: epidemic.",
+          "Only A shifts."
+        ],
+        "allOptions": {
+          "A": "Correct: antigenic shift.",
+          "B": "Antigenic drift.",
+          "C": "Relevant to oseltamivir resistance, not to a new subtype.",
+          "D": "A and B do not reassort."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 200"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "influenza",
+        "virology"
+      ],
+      "teaches": [
+        "b-flu-drift-shift"
+      ]
+    },
+    {
+      "id": "q-flu-bact",
+      "stem": "A 30-year-old man with influenza felt better on day 3, but on day 6 his fever returns with rigors and rusty sputum. Chest X-ray shows a right lower-lobe consolidation with a small cavity. Which organism must the antibiotic cover in addition to the pneumococcus?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Staphylococcus aureus"
+        },
+        {
+          "key": "B",
+          "text": "Mycoplasma pneumoniae"
+        },
+        {
+          "key": "C",
+          "text": "Pseudomonas aeruginosa"
+        },
+        {
+          "key": "D",
+          "text": "Pneumocystis jirovecii"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Mycoplasma is a common cause of pneumonia in young adults, so it comes to mind. It does not follow influenza in this way or cavitate.",
+          "C": "Cavitation suggests a destructive Gram-negative to some. Pseudomonas needs structural lung disease or recent admission.",
+          "D": "Pneumocystis causes diffuse ground-glass shadows in immunosuppression, not a lobar cavity in a healthy man."
+        },
+        "whyRight": "A second fever after initial improvement is secondary bacterial pneumonia. After influenza, S. aureus (including MRSA) is a classic cause and can cavitate; S. pneumoniae and H. influenzae are the others.",
+        "memoryCues": [
+          "Better, then worse after flu: think Staph.",
+          "Post-influenza cavitation: S. aureus."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Atypical, not a post-influenza cavitating pneumonia.",
+          "C": "Needs structural lung disease.",
+          "D": "Immunosuppressed host, diffuse pattern."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines on Seasonal Influenza, 2018 (Uyeki et al.)"
+          },
+          {
+            "source": "ATS/IDSA Community-acquired Pneumonia Guideline 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "influenza",
+        "complications"
+      ],
+      "teaches": [
+        "b-flu-complications",
+        "b-flu-bact-trap"
+      ]
+    },
+    {
+      "id": "q-flu-category",
+      "stem": "During a monsoon influenza outbreak, a 70-year-old woman has had fever and cough for 2 days. She is alert, breathing comfortably, SpO2 97%, BP 130/80. Under the MoHFW categories, what should be done?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start oseltamivir at home without waiting for a test"
+        },
+        {
+          "key": "B",
+          "text": "Symptomatic care only and review in 48 hours"
+        },
+        {
+          "key": "C",
+          "text": "Swab for RT-PCR and start oseltamivir only if positive"
+        },
+        {
+          "key": "D",
+          "text": "Admit and start intravenous antibiotics"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "She looks well, so she feels like category A. But age 65 or more is a high-risk condition, which makes her category B.",
+          "C": "Testing first feels careful. In category B no test is needed and the drug should not wait.",
+          "D": "Her age makes some want to admit, but she has no red flag, so she does not need admission."
+        },
+        "whyRight": "Mild influenza plus a high-risk condition (age 65 or over) is category B (ii): oseltamivir at once, home isolation, no test required.",
+        "memoryCues": [
+          "A: home. B: oseltamivir. C: test and admit.",
+          "High risk without red flags is B."
+        ],
+        "allOptions": {
+          "A": "Correct: category B.",
+          "B": "Category A care, but she is high risk.",
+          "C": "Category B does not need a test.",
+          "D": "No red flags for category C."
+        },
+        "references": [
+          {
+            "source": "MoHFW/NCDC: Seasonal Influenza, Guidelines for Categorisation of Patients and Treatment"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "influenza",
+        "india",
+        "triage"
+      ],
+      "teaches": [
+        "b-flu-categories"
+      ]
+    },
+    {
+      "id": "q-flu-who",
+      "stem": "A 34-year-old woman, 30 weeks pregnant, comes on day 4 of a febrile illness with cough and myalgia during the influenza season. She is not breathless. What is the right step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start oseltamivir now"
+        },
+        {
+          "key": "B",
+          "text": "No antiviral, because she is past 48 hours"
+        },
+        {
+          "key": "C",
+          "text": "Give baloxavir as a single dose"
+        },
+        {
+          "key": "D",
+          "text": "Wait for an RT-PCR result before deciding"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The 48-hour rule is well known and seems to apply. It is meant for healthy outpatients; pregnancy is high risk and late treatment still helps.",
+          "C": "A single dose is attractive in pregnancy for adherence. Baloxavir is not advised in pregnancy because data are lacking.",
+          "D": "A result sounds safer, but high-risk patients are treated empirically without waiting."
+        },
+        "whyRight": "Pregnancy (and up to 2 weeks after delivery) is a high-risk group. IDSA advises treating high-risk patients as soon as possible, whatever the duration of illness. Oseltamivir is the drug of choice in pregnancy.",
+        "memoryCues": [
+          "High risk: treat at any day.",
+          "Pregnancy: oseltamivir, not baloxavir."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "The 48-hour limit is for healthy outpatients.",
+          "C": "Not advised in pregnancy.",
+          "D": "Never delay treatment in a high-risk patient."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines on Seasonal Influenza, 2018 (Uyeki et al.)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "influenza",
+        "treatment",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-flu-whotreat",
+        "b-flu-48h-pearl"
+      ]
+    },
+    {
+      "id": "q-flu-drug",
+      "stem": "A 40-year-old with asthma has influenza confirmed on day 1. Which antiviral should be avoided?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inhaled zanamivir"
+        },
+        {
+          "key": "B",
+          "text": "Oral oseltamivir"
+        },
+        {
+          "key": "C",
+          "text": "Oral baloxavir marboxil"
+        },
+        {
+          "key": "D",
+          "text": "Intravenous peramivir"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Oseltamivir causes nausea, which some confuse with bronchial side effects. It is safe in asthma.",
+          "C": "Baloxavir is newer, so it feels riskier. It has no airway effect and is approved for high-risk outpatients, including asthma.",
+          "D": "An intravenous drug feels like too much for an outpatient, but it is not dangerous in asthma."
+        },
+        "whyRight": "Inhaled zanamivir can trigger bronchospasm and is not advised in asthma or COPD.",
+        "memoryCues": [
+          "Zanamivir is inhaled: keep it away from twitchy airways."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Safe; nausea is its main side effect.",
+          "C": "Safe in asthma.",
+          "D": "Safe; used when oral and inhaled routes cannot be."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines on Seasonal Influenza, 2018 (Uyeki et al.)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "influenza",
+        "antivirals"
+      ],
+      "teaches": [
+        "b-flu-drugs"
+      ]
+    },
+    {
+      "id": "q-flu-vacc",
+      "stem": "A 26-year-old nurse is 14 weeks pregnant and has a history of hives after eating eggs. She asks about the influenza vaccine in May. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inactivated influenza vaccine now"
+        },
+        {
+          "key": "B",
+          "text": "Wait until after delivery"
+        },
+        {
+          "key": "C",
+          "text": "Live attenuated intranasal vaccine"
+        },
+        {
+          "key": "D",
+          "text": "No vaccine because of the egg allergy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Avoiding vaccines in pregnancy feels cautious. Inactivated influenza vaccine is safe in any trimester and protects both mother and baby.",
+          "C": "The nasal spray avoids an injection, but live vaccine is not given in pregnancy.",
+          "D": "Egg allergy was once a contraindication, so it still feels like one. It no longer is."
+        },
+        "whyRight": "Pregnancy and health work are both priority groups. Inactivated vaccine can be given in any trimester, egg allergy is not a contraindication, and in most of India May is the right time, before the monsoon peak.",
+        "memoryCues": [
+          "Pregnant: inactivated, any trimester.",
+          "Egg allergy: vaccinate anyway."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Leaves mother and newborn unprotected.",
+          "C": "Live vaccine is avoided in pregnancy.",
+          "D": "No longer a contraindication."
+        },
+        "references": [
+          {
+            "source": "WHO position paper on vaccines against influenza, 2022"
+          },
+          {
+            "source": "MoHFW/NCDC: Seasonal Influenza, Guidelines for Categorisation of Patients and Treatment"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "influenza",
+        "vaccination"
+      ],
+      "teaches": [
+        "b-flu-vacc-who",
+        "b-flu-vacc-trap"
+      ]
+    },
+    {
+      "id": "q-flu-h5n1",
+      "stem": "A 35-year-old dairy farm worker in a district with H5N1 in cattle has a red, watery left eye and a mild cough for 2 days. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Isolate him, swab the eye and nose for influenza A with subtyping, and start oseltamivir"
+        },
+        {
+          "key": "B",
+          "text": "Topical antibiotic drops for bacterial conjunctivitis"
+        },
+        {
+          "key": "C",
+          "text": "Reassure: bird flu in people is always severe pneumonia"
+        },
+        {
+          "key": "D",
+          "text": "Treat only if a chest X-ray shows pneumonia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A red eye is usually treated as conjunctivitis, and drops are the routine answer. The farm exposure changes that.",
+          "C": "Older H5N1 cases were severe, which is why many expect pneumonia. Recent cattle-linked cases have mostly been conjunctivitis.",
+          "D": "Waiting for pneumonia feels proportionate, but treatment and isolation are for suspected cases, before spread or worsening."
+        },
+        "whyRight": "Recent human H5N1 infections linked to cattle and poultry have mostly been conjunctivitis or mild respiratory illness. An exposed worker with these symptoms is a suspected case: isolate, take conjunctival and nasopharyngeal swabs for influenza A subtyping through surveillance, and start oseltamivir.",
+        "memoryCues": [
+          "Red eye plus cows or birds: think H5N1.",
+          "Suspect, isolate, swab, oseltamivir."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Misses a notifiable zoonosis.",
+          "C": "Most recent cases are mild.",
+          "D": "Treat on suspicion."
+        },
+        "references": [
+          {
+            "source": "WHO: Avian influenza A(H5N1) case definitions and clinical management, 2024"
+          },
+          {
+            "source": "Integrated Disease Surveillance Programme (IDSP), NCDC"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "influenza",
+        "h5n1",
+        "zoonosis"
+      ],
+      "teaches": [
+        "b-flu-h5n1",
+        "b-flu-h5n1-pearl"
+      ]
+    },
+    {
+      "id": "q-flu-antigen",
+      "stem": "A 50-year-old with heart failure is admitted in January with fever, cough and breathlessness. A rapid influenza antigen test is negative. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Send a molecular test (RT-PCR) and start oseltamivir meanwhile"
+        },
+        {
+          "key": "B",
+          "text": "Influenza is excluded; stop considering it"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the antigen test after 48 hours before deciding"
+        },
+        {
+          "key": "D",
+          "text": "Send paired serology for influenza"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A negative test feels final. Antigen tests miss many cases, so a negative result cannot exclude influenza in a sick patient.",
+          "C": "Repeating seems thorough, but it wastes 48 hours of treatment benefit.",
+          "D": "Serology confirms infection weeks later; it does not help an admitted patient now."
+        },
+        "whyRight": "Rapid antigen tests have low sensitivity. In an admitted patient, send a molecular test and start oseltamivir while waiting.",
+        "memoryCues": [
+          "Antigen negative is not influenza negative.",
+          "Admitted: PCR and treat."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Sensitivity is too low to exclude.",
+          "C": "Delays treatment.",
+          "D": "Retrospective only."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines on Seasonal Influenza, 2018 (Uyeki et al.)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "influenza",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-flu-testing"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-flu-ha-na",
+      "front": "Influenza: which surface protein binds the cell, and which releases new virus?",
+      "back": "Haemagglutinin binds sialic acid; neuraminidase releases virions (and is blocked by oseltamivir).",
+      "sourceBlockId": "b-flu-virus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-drift-shift",
+      "front": "Drift versus shift?",
+      "back": "Drift: point mutations, A and B, yearly epidemics. Shift: reassortment giving a new HA, A only, pandemics.",
+      "sourceBlockId": "b-flu-drift-shift",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-yamagata",
+      "front": "Why are influenza vaccines now trivalent?",
+      "back": "B/Yamagata has not been confirmed in circulation since March 2020.",
+      "sourceBlockId": "b-flu-current",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-h5n1",
+      "front": "H5N1 in US dairy cattle: commonest human presentation?",
+      "back": "Conjunctivitis or mild respiratory illness in farm workers; no sustained human-to-human spread.",
+      "sourceBlockId": "b-flu-h5n1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-incubation",
+      "front": "Influenza incubation period?",
+      "back": "1 to 4 days, usually 2.",
+      "sourceBlockId": "b-flu-clinical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-second-fever",
+      "front": "Fever returns on day 5 after influenza improved. Think?",
+      "back": "Secondary bacterial pneumonia: S. pneumoniae, S. aureus (including MRSA), H. influenzae.",
+      "sourceBlockId": "b-flu-bact-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-reye",
+      "front": "Influenza in a child given aspirin: risk?",
+      "back": "Reye syndrome (acute liver failure and encephalopathy).",
+      "sourceBlockId": "b-flu-complications",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-test",
+      "front": "Best test for influenza in an admitted patient?",
+      "back": "Molecular test (RT-PCR) on a nasopharyngeal swab; lower-airway sample if ventilated.",
+      "sourceBlockId": "b-flu-testing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-cat-b",
+      "front": "MoHFW category B for influenza?",
+      "back": "A plus high fever and severe sore throat, or A plus a high-risk condition: oseltamivir, home isolation, no test.",
+      "sourceBlockId": "b-flu-categories",
+      "kind": "manual",
+      "sourcePart": "r-cat-b2"
+    },
+    {
+      "id": "c-flu-cat-c",
+      "front": "MoHFW category C red flags?",
+      "back": "Breathlessness, chest pain, drowsiness, low BP, blood in sputum, cyanosis, worsening chronic disease: test, admit, oseltamivir.",
+      "sourceBlockId": "b-flu-categories",
+      "kind": "manual",
+      "sourcePart": "r-cat-c"
+    },
+    {
+      "id": "c-flu-48h",
+      "front": "Who gets an antiviral even after 48 hours?",
+      "back": "Admitted, severely ill or high-risk patients: treat whenever they present.",
+      "sourceBlockId": "b-flu-48h-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-osel-dose",
+      "front": "Oseltamivir adult treatment dose?",
+      "back": "75 mg twice daily for 5 days; 30 mg twice daily at CrCl 30 to 60 mL/min.",
+      "sourceBlockId": "b-flu-drugs",
+      "kind": "manual",
+      "sourcePart": "r-osel"
+    },
+    {
+      "id": "c-flu-balox",
+      "front": "Baloxavir: target and dosing?",
+      "back": "Cap-dependent endonuclease of the viral polymerase; a single oral dose by weight.",
+      "sourceBlockId": "b-flu-drugs",
+      "kind": "manual",
+      "sourcePart": "r-balox"
+    },
+    {
+      "id": "c-flu-zanamivir",
+      "front": "Which influenza antiviral is avoided in asthma and COPD?",
+      "back": "Inhaled zanamivir (bronchospasm).",
+      "sourceBlockId": "b-flu-drugs",
+      "kind": "manual",
+      "sourcePart": "r-zan"
+    },
+    {
+      "id": "c-flu-steroids",
+      "front": "Steroids for influenza pneumonia?",
+      "back": "Not advised without another indication: linked to longer shedding and higher mortality.",
+      "sourceBlockId": "b-flu-severe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-egg",
+      "front": "Egg allergy and influenza vaccine?",
+      "back": "Not a contraindication; give any age-appropriate vaccine.",
+      "sourceBlockId": "b-flu-vacc-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-india-season",
+      "front": "Which influenza vaccine formulation for most of India, and when?",
+      "back": "Southern hemisphere vaccine, ideally April to June before the monsoon peak.",
+      "sourceBlockId": "b-flu-india-vacc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flu-prophylaxis",
+      "front": "Oseltamivir post-exposure prophylaxis?",
+      "back": "75 mg once daily for 7 days after the last exposure; at least 2 weeks in an institutional outbreak.",
+      "sourceBlockId": "b-flu-prophylaxis",
+      "kind": "manual"
+    }
+  ]
+}

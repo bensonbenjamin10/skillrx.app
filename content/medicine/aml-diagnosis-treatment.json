@@ -1,0 +1,1375 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "aml-diagnosis-treatment",
+    "title": "Acute myeloid leukaemia: diagnosis, risk and treatment",
+    "book": "harrisons-21e",
+    "chapter": 104,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "AML",
+      "ELN 2022 risk",
+      "7+3 induction",
+      "Venetoclax azacitidine",
+      "FLT3 inhibitor",
+      "Auer rods"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 809,
+      "to": 817
+    },
+    "guidelines": [
+      "WHO Classification of Haematolymphoid Tumours, 5th edition, 2022",
+      "International Consensus Classification of Myeloid Neoplasms and Acute Leukemias, 2022",
+      "ELN 2022 recommendations for diagnosis and management of AML in adults (Döhner et al, Blood 2022)",
+      "NCCN Guidelines: Acute Myeloid Leukemia, 2025",
+      "ESMO Clinical Practice Guideline: Acute myeloid leukaemia in adult patients, 2020 and 2023 update"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-aml-auer",
+    "q-aml-eln"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-aml-present",
+      "level": 1,
+      "text": "Who gets AML and how it presents",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-aml-what",
+      "content": [
+        {
+          "text": "Acute myeloid leukaemia is a clonal disease of myeloid precursors that stop maturing and pile up as "
+        },
+        {
+          "text": "blasts",
+          "bold": true
+        },
+        {
+          "text": ". The blasts crowd out normal marrow, so the patient presents with what is missing: anaemia, bleeding from low platelets and infection from too few working neutrophils. It is the commonest acute leukaemia of adults; in Western series the median age at diagnosis is close to 70, and risk rises with prior chemotherapy or radiation, benzene, smoking, Down syndrome, Fanconi anaemia and an earlier MDS or myeloproliferative neoplasm."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-aml-signs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-marrow",
+          "text": [
+            {
+              "text": "Marrow failure:",
+              "bold": true
+            },
+            {
+              "text": " fatigue and pallor, petechiae and gum bleeding, fever and infections that do not settle. Symptoms usually run weeks, not months."
+            }
+          ]
+        },
+        {
+          "id": "i-mono",
+          "text": [
+            {
+              "text": "Monocytic AML:",
+              "bold": true
+            },
+            {
+              "text": " gum hypertrophy, skin deposits (leukaemia cutis) and CNS spread are commoner."
+            }
+          ]
+        },
+        {
+          "id": "i-sarcoma",
+          "text": [
+            {
+              "text": "Myeloid sarcoma (chloroma):",
+              "bold": true
+            },
+            {
+              "text": " a solid mass of blasts in skin, orbit, bone or lymph node, sometimes before the marrow shows disease. It counts as AML."
+            }
+          ]
+        },
+        {
+          "id": "i-dic",
+          "text": [
+            {
+              "text": "DIC:",
+              "bold": true
+            },
+            {
+              "text": " most marked in acute promyelocytic leukaemia, which is an emergency of its own."
+            }
+          ]
+        },
+        {
+          "id": "i-leukostasis",
+          "text": [
+            {
+              "text": "Leukostasis:",
+              "bold": true
+            },
+            {
+              "text": " breathlessness, hypoxia, headache or confusion when the white count is very high, usually above 100,000/mm3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aml-pearl-blood",
+      "content": [
+        {
+          "text": "A blood count with blasts, or with two cell lines low and no cause, needs "
+        },
+        {
+          "text": "a peripheral smear read the same day",
+          "bold": true
+        },
+        {
+          "text": ". The smear decides whether this is an emergency (APL, leukostasis, tumour lysis) before the marrow is done."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aml-trap-count",
+      "title": "Where people go wrong: a normal or low white count",
+      "content": [
+        {
+          "text": "Many patients with AML have a "
+        },
+        {
+          "text": "normal or low total white count",
+          "bold": true
+        },
+        {
+          "text": " with few circulating blasts (aleukaemic presentation). Pancytopenia is read as aplastic anaemia or B12 deficiency and the marrow is delayed. Any unexplained pancytopenia in an adult needs a smear and, if unexplained, a marrow."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aml-q-gums",
+      "questionId": "q-aml-gums"
+    },
+    {
+      "type": "heading",
+      "id": "h-aml-diagnosis",
+      "level": 1,
+      "text": "Making the diagnosis: smear, flow and genetics",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-aml-blasts",
+      "content": [
+        {
+          "text": "The classical threshold is "
+        },
+        {
+          "text": "20% or more myeloid blasts in blood or marrow",
+          "bold": true
+        },
+        {
+          "text": ". Myeloblasts are large cells with fine chromatin, nucleoli and scanty cytoplasm; "
+        },
+        {
+          "text": "Auer rods",
+          "bold": true
+        },
+        {
+          "text": " (pink needle-shaped granule fusions) prove the blasts are myeloid. Blasts are myeloperoxidase positive in at least 3% (cytochemistry), and flow cytometry shows myeloid markers such as CD13, CD33, CD117 and MPO, often with CD34. Monocytic blasts are non-specific esterase positive."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aml-workup",
+      "content": [
+        {
+          "text": "The work-up every patient needs before treatment: marrow aspirate and trephine, flow cytometry, "
+        },
+        {
+          "text": "karyotype, FISH and a rapid molecular panel",
+          "bold": true
+        },
+        {
+          "text": " (FLT3-ITD and TKD, NPM1, IDH1, IDH2, CEBPA, TP53 and the myelodysplasia-related genes), coagulation screen with fibrinogen, uric acid, potassium, phosphate, calcium and creatinine, LDH, viral serology, HLA typing of the patient and siblings if transplant is possible, an ECHO before anthracycline, and a pregnancy test. ELN 2022 asks for FLT3, NPM1 and IDH results within 3 to 5 days, because they change induction."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aml-acute-table",
+      "caption": "Myeloid or lymphoid: telling the blasts apart",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "AML",
+        "ALL"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            "Typical age",
+            "Older adults",
+            "Children; second peak after 50"
+          ]
+        },
+        {
+          "id": "r-auer",
+          "cells": [
+            "Auer rods",
+            "Present in many",
+            "Never"
+          ]
+        },
+        {
+          "id": "r-mpo",
+          "cells": [
+            "MPO or Sudan black",
+            "Positive",
+            "Negative"
+          ]
+        },
+        {
+          "id": "r-tdt",
+          "cells": [
+            "TdT",
+            "Usually negative",
+            "Positive"
+          ]
+        },
+        {
+          "id": "r-flow",
+          "cells": [
+            "Flow markers",
+            "CD13, CD33, CD117, MPO",
+            "B: CD19, CD22, CD79a, CD10. T: cytoplasmic CD3, CD7"
+          ]
+        },
+        {
+          "id": "r-sites",
+          "cells": [
+            "Extramedullary",
+            "Gums, skin, myeloid sarcoma",
+            "Mediastinum (T-ALL), CNS, testis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-aml-smear-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "aa000cadb7eecd6bb1ee903117b8d3bbc33fda7aecaeef0d333a8b5904709b31",
+        "width": 661,
+        "height": 402
+      },
+      "alt": "Marrow aspirate at high power: sheets of large cells with fine purple chromatin, visible nucleoli and pale blue-grey cytoplasm; a black arrowhead points to a thin pink needle-shaped rod in one cell.",
+      "caption": "Myeloblasts in the marrow: large cells, fine chromatin, nucleoli, a rim of cytoplasm. The arrowhead marks an Auer rod, which settles that the blasts are myeloid.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Bone marrow myeloblasts with an Auer rod in AML (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10965747/",
+        "licence": "cc-by-4.0",
+        "credit": "Aspirate: Clin Case Rep 2024;12(4):e8717, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-aml-q-auer",
+      "questionId": "q-aml-auer"
+    },
+    {
+      "type": "trap",
+      "id": "b-aml-trap-wait",
+      "title": "Where people go wrong: waiting for genetics in APL",
+      "content": [
+        {
+          "text": "Genetics guide AML treatment, so it is tempting to wait for every result. "
+        },
+        {
+          "text": "Not in suspected APL:",
+          "bold": true
+        },
+        {
+          "text": " a smear with hypergranular promyelocytes and a DIC screen with low fibrinogen is enough to start ATRA the same hour, before PML::RARA is confirmed."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-aml-risk",
+      "level": 1,
+      "text": "Classification and ELN 2022 risk",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-aml-who-icc",
+      "content": [
+        {
+          "text": "Two classifications appeared in 2022 and both put genetics first. "
+        },
+        {
+          "text": "WHO 2022 (5th edition)",
+          "bold": true
+        },
+        {
+          "text": " defines AML with a defining genetic abnormality (such as NPM1, RUNX1::RUNX1T1, CBFB::MYH11, PML::RARA or KMT2A rearrangement) at any blast count, except BCR::ABL1 and CEBPA, which still need 20%. It adds AML, myelodysplasia-related (AML-MR), defined by MR cytogenetics or mutations in genes such as ASXL1, BCOR, EZH2, SF3B1, SRSF2, STAG2, U2AF1 and ZRSR2. The "
+        },
+        {
+          "text": "International Consensus Classification (ICC)",
+          "bold": true
+        },
+        {
+          "text": " sets a 10% blast threshold for the recurrent genetic types, creates MDS/AML for 10 to 19% blasts, and keeps TP53-mutated AML as its own group."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aml-eln-table",
+      "caption": "ELN 2022 genetic risk at diagnosis (main entries)",
+      "rowHeaders": true,
+      "columns": [
+        "Risk",
+        "Genetics",
+        "What it usually means"
+      ],
+      "rows": [
+        {
+          "id": "r-fav",
+          "cells": [
+            "Favourable",
+            "t(8;21) RUNX1::RUNX1T1; inv(16) or t(16;16) CBFB::MYH11; NPM1 mutated without FLT3-ITD; in-frame bZIP CEBPA mutation",
+            "Chemotherapy consolidation; transplant kept for relapse or persisting MRD"
+          ]
+        },
+        {
+          "id": "r-int",
+          "cells": [
+            "Intermediate",
+            "NPM1 mutated with FLT3-ITD; FLT3-ITD with wild-type NPM1; t(9;11) MLLT3::KMT2A; karyotype not otherwise classed",
+            "Allogeneic transplant in first remission if a donor and fitness allow"
+          ]
+        },
+        {
+          "id": "r-adv",
+          "cells": [
+            "Adverse",
+            "Complex (3 or more) or monosomal karyotype; -5 or del(5q), -7, 17p; inv(3) or t(3;3); t(6;9); KMT2A rearranged other than t(9;11); t(9;22); mutated TP53; mutated ASXL1, BCOR, EZH2, RUNX1, SF3B1, SRSF2, STAG2, U2AF1 or ZRSR2",
+            "Transplant in first remission; trials; low cure with chemotherapy alone"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aml-pearl-flt3",
+      "content": [
+        {
+          "text": "ELN 2022 dropped the FLT3-ITD allelic ratio: "
+        },
+        {
+          "text": "any FLT3-ITD now makes the patient intermediate risk",
+          "bold": true
+        },
+        {
+          "text": ", with or without NPM1. And the core-binding factor leukaemias, t(8;21) and inv(16), stay favourable even with a KIT mutation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aml-mrd",
+      "content": [
+        {
+          "text": "Risk is not fixed at diagnosis. "
+        },
+        {
+          "text": "Measurable residual disease (MRD)",
+          "bold": true
+        },
+        {
+          "text": " after treatment, by quantitative PCR for NPM1 or the CBF fusions, or by multiparameter flow, refines it: a favourable patient whose NPM1 transcripts do not clear, or rise again, behaves like a high-risk one and is moved towards transplant."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aml-q-eln",
+      "questionId": "q-aml-eln"
+    },
+    {
+      "type": "question",
+      "id": "b-aml-q-who",
+      "questionId": "q-aml-who"
+    },
+    {
+      "type": "heading",
+      "id": "h-aml-fit",
+      "level": 1,
+      "text": "Intensive treatment for the fit patient",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-aml-fitness",
+      "content": [
+        {
+          "text": "The first decision is fitness, not age alone. Performance status, heart, lung, kidney and liver function, infection and the patient's wishes decide whether they can survive intensive induction, which leaves them without neutrophils for about four weeks. "
+        },
+        {
+          "text": "Fit patients aim for cure",
+          "bold": true
+        },
+        {
+          "text": " with induction, consolidation and, for many, an allogeneic transplant."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aml-7plus3",
+      "content": [
+        {
+          "text": "Standard induction is "
+        },
+        {
+          "text": "7+3",
+          "bold": true
+        },
+        {
+          "text": ": cytarabine 100 to 200 mg/m2 a day by continuous infusion for 7 days, with daunorubicin 60 to 90 mg/m2 (or idarubicin 12 mg/m2) on days 1 to 3. A marrow around day 14 to 21 checks clearance, and remission is judged on recovery. About 60 to 80% of younger patients reach complete remission. Additions follow the genetics:"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aml-addon-table",
+      "caption": "What the genetics add to induction in a fit adult",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Added to or instead of 7+3",
+        "Trial behind it"
+      ],
+      "rows": [
+        {
+          "id": "r-flt3",
+          "cells": [
+            "FLT3 mutation (ITD or TKD)",
+            "Midostaurin from day 8, through consolidation",
+            "RATIFY"
+          ]
+        },
+        {
+          "id": "r-flt3itd",
+          "cells": [
+            "FLT3-ITD",
+            "Quizartinib is an alternative to midostaurin, and is continued as maintenance",
+            "QuANTUM-First"
+          ]
+        },
+        {
+          "id": "r-cbf",
+          "cells": [
+            "CD33-positive favourable or intermediate risk, especially CBF AML",
+            "Gemtuzumab ozogamicin (anti-CD33 drug conjugate)",
+            "ALFA-0701 and the individual-patient meta-analysis"
+          ]
+        },
+        {
+          "id": "r-mr",
+          "cells": [
+            "AML-MR or therapy-related AML, roughly 60 to 75 years",
+            "CPX-351 (liposomal daunorubicin and cytarabine) instead of 7+3",
+            "CPX-351 phase 3"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aml-consol",
+      "content": [
+        {
+          "text": "Complete remission is not cure. Without further treatment almost all patients relapse. "
+        },
+        {
+          "text": "Consolidation",
+          "bold": true
+        },
+        {
+          "text": " is intermediate- or high-dose cytarabine for 3 to 4 cycles in favourable risk. Intermediate and adverse risk patients are referred for "
+        },
+        {
+          "text": "allogeneic stem cell transplant in first remission",
+          "bold": true
+        },
+        {
+          "text": " when a donor is available, because the graft-versus-leukaemia effect lowers relapse more than it adds transplant deaths. Oral azacitidine maintenance (QUAZAR) helps patients in remission who are not going to transplant."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aml-pearl-cr",
+      "content": [
+        {
+          "text": "Complete remission means "
+        },
+        {
+          "text": "marrow blasts under 5%, no Auer rods, no extramedullary disease, neutrophils at least 1,000/mm3 and platelets at least 100,000/mm3",
+          "bold": true
+        },
+        {
+          "text": ", with no blasts in the blood. CR with only partial count recovery is labelled CRh or CRi."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aml-q-midostaurin",
+      "questionId": "q-aml-midostaurin"
+    },
+    {
+      "type": "text",
+      "id": "b-aml-support",
+      "content": [
+        {
+          "text": "Supportive care decides who survives induction. Prophylaxis against tumour lysis (fluids and allopurinol, rasburicase if high risk), "
+        },
+        {
+          "text": "posaconazole antifungal prophylaxis",
+          "bold": true
+        },
+        {
+          "text": " during induction, red cells and platelets by threshold (platelets usually below 10,000/mm3, higher if bleeding or febrile), and an anti-pseudomonal beta-lactam within an hour of any fever while neutropenic. These emergencies are taught in the note on APL and the emergencies of AML; the sepsis bundle is in the note on sepsis management."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-aml-india-cost",
+      "content": [
+        {
+          "text": "In India AML presents younger, often in the 40s, and "
+        },
+        {
+          "text": "infection, not leukaemia, is the leading cause of death during induction",
+          "bold": true
+        },
+        {
+          "text": ". Indian centres report high rates of carbapenem-resistant gram-negative bacteraemia and induction deaths well above Western trials. Many families cannot meet the cost of intensive treatment and a transplant, so the choice between curative and low-intensity treatment is made with the family's means in view. Generic azacitidine, cytarabine and venetoclax from Indian manufacturers have widened what can be offered. Empirical antibiotics should follow the hospital antibiogram and the ICMR treatment guidelines, not a Western default."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019 (updated 2022)",
+        "Indian single-centre series of AML induction outcomes (for example Tata Memorial Centre and CMC Vellore reports)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aml-q-consol",
+      "questionId": "q-aml-consol"
+    },
+    {
+      "type": "heading",
+      "id": "h-aml-unfit",
+      "level": 1,
+      "text": "The older or unfit patient, and relapse",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-aml-venaza",
+      "content": [
+        {
+          "text": "For patients 75 or older, or younger but unfit for intensive induction, the standard is "
+        },
+        {
+          "text": "venetoclax with azacitidine",
+          "bold": true
+        },
+        {
+          "text": " (VIALE-A): it raised median survival from about 10 to about 15 months and composite remission from under 30% to about two-thirds, compared with azacitidine alone. Venetoclax with low-dose cytarabine is the alternative (VIALE-C). Venetoclax inhibits BCL-2; it deepens cytopenias, so a marrow after cycle 1 decides whether to shorten its days per cycle, and the dose falls when it is given with an azole such as posaconazole."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aml-trap-ven",
+      "title": "Where people go wrong: venetoclax and the azole",
+      "content": [
+        {
+          "text": "Venetoclax is a CYP3A4 substrate. With "
+        },
+        {
+          "text": "posaconazole the venetoclax dose is cut sharply (to about 70 mg a day)",
+          "bold": true
+        },
+        {
+          "text": "; given at full dose alongside it, levels rise several-fold, with tumour lysis and prolonged aplasia. Start venetoclax with a dose ramp over 3 days, a white count brought below 25,000/mm3 first, fluids and allopurinol."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aml-target-table",
+      "caption": "Targeted drugs by mutation",
+      "rowHeaders": true,
+      "columns": [
+        "Target",
+        "Drug",
+        "Where it is used"
+      ],
+      "rows": [
+        {
+          "id": "r-t-flt3",
+          "cells": [
+            "FLT3",
+            "Midostaurin, quizartinib; gilteritinib",
+            "Newly diagnosed with 7+3; gilteritinib for relapsed or refractory FLT3-mutated AML (ADMIRAL)"
+          ]
+        },
+        {
+          "id": "r-t-idh1",
+          "cells": [
+            "IDH1",
+            "Ivosidenib, olutasidenib",
+            "Ivosidenib with azacitidine for unfit newly diagnosed (AGILE); relapsed disease"
+          ]
+        },
+        {
+          "id": "r-t-idh2",
+          "cells": [
+            "IDH2",
+            "Enasidenib",
+            "Relapsed or refractory"
+          ]
+        },
+        {
+          "id": "r-t-cd33",
+          "cells": [
+            "CD33",
+            "Gemtuzumab ozogamicin",
+            "With induction in favourable or intermediate risk"
+          ]
+        },
+        {
+          "id": "r-t-menin",
+          "cells": [
+            "Menin (KMT2A rearranged, NPM1 mutated)",
+            "Revumenib (KMT2A or NPM1); ziftomenib (NPM1)",
+            "Relapsed or refractory"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aml-pearl-ds",
+      "content": [
+        {
+          "text": "IDH inhibitors and menin inhibitors work by making blasts mature, so they share APL's complication: "
+        },
+        {
+          "text": "differentiation syndrome",
+          "bold": true
+        },
+        {
+          "text": " (fever, breathlessness, infiltrates, effusions, weight gain, kidney injury). Treat with dexamethasone 10 mg twice daily at the first sign."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aml-q-venaza",
+      "questionId": "q-aml-venaza"
+    },
+    {
+      "type": "text",
+      "id": "b-aml-relapse",
+      "content": [
+        {
+          "text": "Relapse is treated by repeating the genetics, because the clone changes. A FLT3 mutation at relapse earns gilteritinib; IDH1 or IDH2, the IDH inhibitors; KMT2A or NPM1, a menin inhibitor; fit patients get salvage chemotherapy and a transplant if a second remission is reached. Many older patients at relapse are better served by "
+        },
+        {
+          "text": "transfusion, antibiotics and palliative care",
+          "bold": true
+        },
+        {
+          "text": ", and that conversation belongs early."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aml-q-ivosidenib",
+      "questionId": "q-aml-ivosidenib"
+    },
+    {
+      "type": "summary",
+      "id": "b-aml-summary",
+      "points": [
+        {
+          "id": "p-present",
+          "text": "AML presents with marrow failure over weeks; the count can be low; gums, skin and chloroma point to monocytic disease."
+        },
+        {
+          "id": "p-dx",
+          "text": "20% blasts (less for defining genetic types), Auer rods and MPO prove myeloid; karyotype and a rapid FLT3, NPM1, IDH panel before treatment."
+        },
+        {
+          "id": "p-eln",
+          "text": "ELN 2022: CBF and NPM1 without FLT3-ITD favourable; any FLT3-ITD intermediate; TP53, complex karyotype and MR gene mutations adverse."
+        },
+        {
+          "id": "p-fit",
+          "text": "Fit: 7+3, plus midostaurin or quizartinib for FLT3, gemtuzumab for CBF, CPX-351 for AML-MR; then cytarabine or transplant by risk and MRD."
+        },
+        {
+          "id": "p-unfit",
+          "text": "Unfit or 75 and older: venetoclax with azacitidine; cut venetoclax with posaconazole; ramp up to avoid tumour lysis."
+        },
+        {
+          "id": "p-relapse",
+          "text": "Relapse: repeat genetics; gilteritinib, IDH and menin inhibitors; differentiation syndrome is treated with dexamethasone."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-aml-gums",
+      "stem": "A 52-year-old man has had 3 weeks of tiredness and swollen bleeding gums. Haemoglobin 7.8 g/dL, white count 2,900/mm3, platelets 34,000/mm3. The dentist suggested chlorhexidine. What is the right next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Peripheral smear today, and a marrow if it shows blasts or no cause"
+        },
+        {
+          "key": "B",
+          "text": "Vitamin B12 and folate levels, and review in a month"
+        },
+        {
+          "key": "C",
+          "text": "Treat as gingivitis and repeat the count after the course"
+        },
+        {
+          "key": "D",
+          "text": "Start oral iron and recheck in 6 weeks"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Megaloblastic anaemia can cause pancytopenia, so testing vitamins feels thorough. But gum swelling with pancytopenia points to monocytic leukaemia, and a month's wait is dangerous.",
+          "C": "Swollen gums sound dental. But a dental cause does not lower all three cell lines.",
+          "D": "Anaemia is common and iron is a reflex. Iron deficiency does not cause low white cells and platelets with gum infiltration."
+        },
+        "whyRight": "Three low cell lines with gum hypertrophy suggest acute leukaemia, often monocytic AML. A same-day smear looks for blasts and for emergencies such as APL; a marrow confirms.",
+        "memoryCues": [
+          "Gums plus pancytopenia: think monocytic AML.",
+          "A low white count does not rule out leukaemia."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Delays a likely leukaemia.",
+          "C": "Misses the marrow failure.",
+          "D": "Iron does not explain pancytopenia."
+        },
+        "references": [
+          {
+            "source": "ELN 2022 recommendations for diagnosis and management of AML in adults"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "aml",
+        "presentation"
+      ],
+      "teaches": [
+        "b-aml-signs",
+        "b-aml-pearl-blood"
+      ]
+    },
+    {
+      "id": "q-aml-auer",
+      "stem": "A marrow shows 46% blasts. Some blasts contain pink needle-shaped inclusions in the cytoplasm. Which finding fits these cells best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Myeloperoxidase positive, TdT negative"
+        },
+        {
+          "key": "B",
+          "text": "TdT positive, CD19 and CD10 positive"
+        },
+        {
+          "key": "C",
+          "text": "Cytoplasmic CD3 and CD7 positive, MPO negative"
+        },
+        {
+          "key": "D",
+          "text": "PAS block positivity with MPO negative"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "TdT is a classic blast marker, so it sounds right for any acute leukaemia. It marks lymphoblasts; Auer rods never appear in ALL.",
+          "C": "T markers turn up in some AML, which makes this tempting. But Auer rods mean myeloid, and myeloid blasts are MPO positive.",
+          "D": "PAS block positivity is a textbook ALL feature. It is the opposite of what Auer rods tell you."
+        },
+        "whyRight": "Auer rods are fused primary granules, found only in myeloid blasts. Myeloid blasts are MPO positive and usually TdT negative.",
+        "memoryCues": [
+          "Auer rod equals myeloid.",
+          "MPO for myeloid, TdT for lymphoid."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "B-ALL.",
+          "C": "T-ALL.",
+          "D": "Lymphoid pattern."
+        },
+        "references": [
+          {
+            "source": "WHO Classification of Haematolymphoid Tumours, 5th edition, 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "aml",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-aml-blasts",
+        "b-aml-acute-table"
+      ]
+    },
+    {
+      "id": "q-aml-eln",
+      "stem": "A 40-year-old woman with AML has a normal karyotype, an NPM1 mutation and an FLT3-ITD mutation. What is her ELN 2022 genetic risk?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intermediate"
+        },
+        {
+          "key": "B",
+          "text": "Favourable, because NPM1 is mutated"
+        },
+        {
+          "key": "C",
+          "text": "Favourable if the FLT3-ITD allelic ratio is below 0.5"
+        },
+        {
+          "key": "D",
+          "text": "Adverse, because FLT3-ITD is present"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "NPM1 is the classic good-risk mutation. But only NPM1 without FLT3-ITD is favourable.",
+          "C": "This was the ELN 2017 rule, still in older books. ELN 2022 dropped the allelic ratio.",
+          "D": "FLT3-ITD feels like bad news, and it does raise relapse risk. Under ELN 2022 it is intermediate, not adverse, with or without NPM1."
+        },
+        "whyRight": "ELN 2022 places any FLT3-ITD in intermediate risk, whatever the NPM1 status or allelic ratio, unless an adverse-risk lesion is also present.",
+        "memoryCues": [
+          "2022: ITD is intermediate, ratio retired."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Needs no FLT3-ITD.",
+          "C": "The old 2017 rule.",
+          "D": "Not adverse under 2022."
+        },
+        "references": [
+          {
+            "source": "Döhner H et al. ELN 2022 recommendations, Blood 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aml",
+        "risk"
+      ],
+      "teaches": [
+        "b-aml-eln-table",
+        "b-aml-pearl-flt3"
+      ]
+    },
+    {
+      "id": "q-aml-who",
+      "stem": "A marrow shows 12% blasts with an inv(16) CBFB::MYH11 fusion. The blood count is otherwise stable. How is this classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AML with CBFB::MYH11, despite fewer than 20% blasts"
+        },
+        {
+          "key": "B",
+          "text": "Myelodysplastic syndrome with excess blasts, since blasts are under 20%"
+        },
+        {
+          "key": "C",
+          "text": "Chronic myelomonocytic leukaemia"
+        },
+        {
+          "key": "D",
+          "text": "Not leukaemia until a repeat marrow shows 20% blasts"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Under 20% blasts was MDS by the old rule. WHO 2022 and ICC both call a defining fusion AML below that line.",
+          "C": "inv(16) AML is often myelomonocytic, which makes CMML come to mind. The fusion defines AML, not CMML.",
+          "D": "Waiting for 20% follows the old threshold and delays curative treatment."
+        },
+        "whyRight": "WHO 2022 needs no blast threshold for AML with CBFB::MYH11; ICC sets 10%. Either way this is AML, favourable risk.",
+        "memoryCues": [
+          "The fusion, not the count, makes it AML."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Old blast rule.",
+          "C": "Wrong entity.",
+          "D": "Delays treatment."
+        },
+        "references": [
+          {
+            "source": "WHO Classification of Haematolymphoid Tumours, 5th edition, 2022"
+          },
+          {
+            "source": "International Consensus Classification of Myeloid Neoplasms and Acute Leukemias, 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aml",
+        "classification"
+      ],
+      "teaches": [
+        "b-aml-who-icc"
+      ]
+    },
+    {
+      "id": "q-aml-midostaurin",
+      "stem": "A fit 45-year-old with newly diagnosed AML has an FLT3-TKD mutation on the rapid panel. Which induction is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "7+3 with midostaurin from day 8"
+        },
+        {
+          "key": "B",
+          "text": "Venetoclax with azacitidine"
+        },
+        {
+          "key": "C",
+          "text": "7+3 with gilteritinib"
+        },
+        {
+          "key": "D",
+          "text": "7+3 alone; FLT3 drugs are only for relapse"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Venetoclax with azacitidine is the modern regimen, but it is for patients who cannot take intensive induction. A fit 45-year-old aims for cure with 7+3.",
+          "C": "Gilteritinib is the best-known FLT3 drug for relapse, so it feels like the strongest choice. It is licensed for relapsed or refractory disease, not first-line induction.",
+          "D": "FLT3 drugs were once relapse-only. RATIFY showed midostaurin added to induction improves survival."
+        },
+        "whyRight": "RATIFY: midostaurin added to 7+3 and consolidation in FLT3-mutated AML (ITD or TKD) improved overall survival. Quizartinib is an alternative for ITD only.",
+        "memoryCues": [
+          "FLT3 at diagnosis: 7+3 plus midostaurin.",
+          "Quizartinib for ITD only."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For unfit patients.",
+          "C": "Relapse drug.",
+          "D": "Misses survival benefit."
+        },
+        "references": [
+          {
+            "source": "Stone RM et al. RATIFY, N Engl J Med 2017"
+          },
+          {
+            "source": "NCCN Guidelines: Acute Myeloid Leukemia, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aml",
+        "treatment"
+      ],
+      "teaches": [
+        "b-aml-addon-table",
+        "b-aml-7plus3"
+      ]
+    },
+    {
+      "id": "q-aml-consol",
+      "stem": "A 35-year-old with AML with t(8;21) is in complete remission after 7+3 with gemtuzumab, and becomes MRD negative. What is the usual next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "High- or intermediate-dose cytarabine consolidation, with MRD monitoring"
+        },
+        {
+          "key": "B",
+          "text": "Allogeneic transplant in first remission"
+        },
+        {
+          "key": "C",
+          "text": "Stop treatment and follow up"
+        },
+        {
+          "key": "D",
+          "text": "Two years of oral 6-mercaptopurine and methotrexate maintenance"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Transplant is the strongest anti-leukaemia treatment. In favourable-risk, MRD-negative AML its own deaths outweigh the small fall in relapse; it is kept for relapse or rising MRD.",
+          "C": "Complete remission sounds like cure. Without consolidation almost everyone relapses.",
+          "D": "Long oral maintenance is the ALL pattern, not AML."
+        },
+        "whyRight": "Core-binding factor AML is favourable risk. Consolidation is 3 to 4 cycles of cytarabine, with PCR monitoring of the fusion transcript to catch molecular relapse.",
+        "memoryCues": [
+          "Favourable AML: cytarabine, not transplant, in CR1.",
+          "Remission is not cure."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For intermediate or adverse risk.",
+          "C": "Relapse is near certain.",
+          "D": "ALL maintenance."
+        },
+        "references": [
+          {
+            "source": "ELN 2022 recommendations for diagnosis and management of AML in adults"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aml",
+        "treatment"
+      ],
+      "teaches": [
+        "b-aml-consol"
+      ]
+    },
+    {
+      "id": "q-aml-venaza",
+      "stem": "A 78-year-old woman with newly diagnosed AML (no FLT3 or IDH mutation), ECOG 2 and heart failure, wants treatment. Which is most appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Venetoclax with azacitidine"
+        },
+        {
+          "key": "B",
+          "text": "7+3 with daunorubicin 90 mg/m2"
+        },
+        {
+          "key": "C",
+          "text": "Hydroxyurea alone"
+        },
+        {
+          "key": "D",
+          "text": "Azacitidine alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "7+3 is the standard induction, but anthracycline with heart failure at 78 carries a high risk of death and no better survival.",
+          "C": "Hydroxyurea controls the count gently and feels safe. It is palliation only, and she wants treatment.",
+          "D": "Azacitidine alone was the old standard. Adding venetoclax raises remission and lengthens survival."
+        },
+        "whyRight": "For patients 75 or older or unfit for intensive treatment, venetoclax with azacitidine (VIALE-A) gives the best remission rates and survival.",
+        "memoryCues": [
+          "Old or unfit AML: ven-aza."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too toxic for her.",
+          "C": "Palliative only.",
+          "D": "Inferior to the combination."
+        },
+        "references": [
+          {
+            "source": "DiNardo CD et al. VIALE-A, N Engl J Med 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "aml",
+        "treatment",
+        "elderly"
+      ],
+      "teaches": [
+        "b-aml-venaza"
+      ]
+    },
+    {
+      "id": "q-aml-ivosidenib",
+      "stem": "A 66-year-old on ivosidenib for relapsed IDH1-mutated AML develops fever, breathlessness, a 4 kg weight gain and bilateral pulmonary infiltrates on day 20. Blood cultures are sent. What else should be done now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start dexamethasone 10 mg twice daily"
+        },
+        {
+          "key": "B",
+          "text": "Stop ivosidenib permanently"
+        },
+        {
+          "key": "C",
+          "text": "Give furosemide only and continue observation"
+        },
+        {
+          "key": "D",
+          "text": "Add gilteritinib"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Blaming the drug and stopping it feels safe. The drug is held only if the syndrome is severe, and usually restarted once it settles.",
+          "C": "Weight gain and infiltrates look like fluid overload. Diuretics help, but without steroids differentiation syndrome can kill.",
+          "D": "Adding a second targeted drug feels active. Gilteritinib is for FLT3 mutations, which she does not have, and it does not treat the syndrome."
+        },
+        "whyRight": "Fever, dyspnoea, infiltrates and weight gain on an IDH inhibitor suggest differentiation syndrome. Start dexamethasone 10 mg twice daily at once, alongside antibiotics for possible infection.",
+        "memoryCues": [
+          "Differentiating drug plus lungs and weight gain: dexamethasone."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Only hold if severe.",
+          "C": "Steroid is missing.",
+          "D": "Wrong target."
+        },
+        "references": [
+          {
+            "source": "Ivosidenib prescribing information, US FDA"
+          },
+          {
+            "source": "NCCN Guidelines: Acute Myeloid Leukemia, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aml",
+        "targeted therapy"
+      ],
+      "teaches": [
+        "b-aml-pearl-ds"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-aml-signs",
+      "front": "Which AML subtype brings gum hypertrophy and skin deposits?",
+      "back": "Monocytic (myelomonocytic or monocytic) AML.",
+      "sourceBlockId": "b-aml-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-sarcoma",
+      "front": "What is a myeloid sarcoma?",
+      "back": "A solid mass of myeloid blasts outside the marrow (chloroma). It counts as AML.",
+      "sourceBlockId": "b-aml-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-aleuk",
+      "front": "Does a low white count rule out AML?",
+      "back": "No. Many present with a normal or low count and few circulating blasts; unexplained pancytopenia needs a smear and marrow.",
+      "sourceBlockId": "b-aml-trap-count",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-threshold",
+      "front": "Classical blast threshold for AML?",
+      "back": "20% myeloid blasts in blood or marrow; lower for defining genetic types (none in WHO 2022, 10% in ICC).",
+      "sourceBlockId": "b-aml-blasts",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-auer",
+      "front": "What do Auer rods prove?",
+      "back": "That the blasts are myeloid. They never occur in ALL.",
+      "sourceBlockId": "b-aml-blasts",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-panel",
+      "front": "Which mutations must be back within 3 to 5 days in AML?",
+      "back": "FLT3 (ITD and TKD), NPM1 and IDH1/IDH2, because they change induction.",
+      "sourceBlockId": "b-aml-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-mr",
+      "front": "AML-MR (WHO 2022) is defined by?",
+      "back": "Myelodysplasia-related cytogenetics or mutations in genes such as ASXL1, BCOR, EZH2, SF3B1, SRSF2, STAG2, U2AF1, ZRSR2.",
+      "sourceBlockId": "b-aml-who-icc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-fav",
+      "front": "ELN 2022 favourable risk AML?",
+      "back": "t(8;21), inv(16) or t(16;16), NPM1 without FLT3-ITD, in-frame bZIP CEBPA.",
+      "sourceBlockId": "b-aml-eln-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-adv",
+      "front": "Name four ELN 2022 adverse-risk features.",
+      "back": "Complex or monosomal karyotype; -7, -5/del(5q), 17p; TP53 mutation; MR gene mutations (ASXL1, RUNX1 and others); inv(3); t(6;9).",
+      "sourceBlockId": "b-aml-eln-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-itd",
+      "front": "FLT3-ITD in ELN 2022?",
+      "back": "Intermediate risk whatever the NPM1 status; the allelic ratio is no longer used.",
+      "sourceBlockId": "b-aml-pearl-flt3",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-7plus3",
+      "front": "What is 7+3?",
+      "back": "Cytarabine continuous infusion for 7 days with daunorubicin (60 to 90 mg/m2) or idarubicin on days 1 to 3.",
+      "sourceBlockId": "b-aml-7plus3",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-cpx",
+      "front": "When is CPX-351 used instead of 7+3?",
+      "back": "AML-MR or therapy-related AML in fit patients of roughly 60 to 75.",
+      "sourceBlockId": "b-aml-addon-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-cr",
+      "front": "Criteria for complete remission in AML?",
+      "back": "Marrow blasts under 5%, no Auer rods, no extramedullary disease, neutrophils 1,000 or more, platelets 100,000 or more, no circulating blasts.",
+      "sourceBlockId": "b-aml-pearl-cr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-transplant",
+      "front": "Who gets an allogeneic transplant in first remission?",
+      "back": "Intermediate and adverse risk, and favourable patients with persisting or rising MRD, if fit with a donor.",
+      "sourceBlockId": "b-aml-consol",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-india",
+      "front": "Leading cause of death during AML induction in Indian centres?",
+      "back": "Infection, often carbapenem-resistant gram-negative bacteraemia.",
+      "sourceBlockId": "b-aml-india-cost",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-venaza",
+      "front": "Standard for AML in those 75 or older or unfit?",
+      "back": "Venetoclax with azacitidine (VIALE-A); venetoclax with low-dose cytarabine is the alternative.",
+      "sourceBlockId": "b-aml-venaza",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-posa",
+      "front": "Venetoclax with posaconazole?",
+      "back": "Cut venetoclax sharply (about 70 mg a day): CYP3A4 inhibition raises its level several-fold.",
+      "sourceBlockId": "b-aml-trap-ven",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-ds",
+      "front": "Which AML drugs besides ATRA and arsenic cause differentiation syndrome?",
+      "back": "IDH inhibitors (ivosidenib, enasidenib, olutasidenib) and menin inhibitors (revumenib, ziftomenib).",
+      "sourceBlockId": "b-aml-pearl-ds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aml-gilt",
+      "front": "Relapsed FLT3-mutated AML: which drug?",
+      "back": "Gilteritinib (ADMIRAL).",
+      "sourceBlockId": "b-aml-target-table",
+      "kind": "manual"
+    }
+  ]
+}

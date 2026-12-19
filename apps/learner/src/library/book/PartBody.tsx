@@ -70,7 +70,8 @@ export function PartBody({ number, load, retry, show, setShow, wide, items, open
     <View style={styles.body}>
       {two ? null : <PartHead part={part} onToday={onToday} />}
       {part.counts.notes > 0 ? <ShowChips show={show} onShow={setShow} counts={wide ? part.counts : undefined} /> : null}
-      {part.counts.notes === 0 ? (
+      {/* A part whose chapters are all covered by notes of other parts has nothing on the way: its rows say so. */}
+      {part.counts.notes === 0 && part.counts.chaptersWithNotes === 0 ? (
         <StatePanel level={2} fill announce="status" title="Notes for this part are on the way" body="Each note appears here as soon as a doctor has reviewed it. Your plan does not wait for them." />
       ) : empty ? (
         <StatePanel level={2} announce="status" title={empty.title} body={empty.body ?? undefined} actions={[{ label: empty.action.label, onPress: () => setShow(empty.action.show), kind: 'secondary' }]} />
@@ -78,7 +79,7 @@ export function PartBody({ number, load, retry, show, setShow, wide, items, open
       {/* A filter with nothing in it shows its panel alone (LibStates). */}
       {empty ? null : (
         <InkCountsContext.Provider value={inkCounts}>
-          <PartList items={items} highYield={show.hy} opened={opened} onRun={onRun} onNote={onNote} onChapter={onChapter} headRef={headRef} onLayout={onListLayout} stick={stick} selected={two ? selected : undefined} />
+          <PartList items={items} highYield={show.hy} opened={opened} onRun={onRun} onNote={onNote} onChapter={onChapter} onCovered={onToday} headRef={headRef} onLayout={onListLayout} stick={stick} selected={two ? selected : undefined} />
         </InkCountsContext.Provider>
       )}
       <PartFoot part={part} onPart={onPart} />

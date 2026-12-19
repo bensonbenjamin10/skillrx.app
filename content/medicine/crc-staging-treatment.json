@@ -1,0 +1,1106 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "crc-staging-treatment",
+    "title": "Colorectal and anal cancer: diagnosis, staging and treatment",
+    "book": "harrisons-21e",
+    "chapter": 81,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Colon cancer",
+      "Rectal cancer",
+      "Carcinoma colon",
+      "CEA",
+      "Colorectal cancer staging",
+      "MSI-high colorectal cancer",
+      "Metastatic colorectal cancer",
+      "Anal cancer",
+      "Total mesorectal excision"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 636,
+      "to": 642
+    },
+    "guidelines": [
+      "AJCC Cancer Staging Manual, 8th edition: colon and rectum",
+      "NCCN guidelines: colon cancer, rectal cancer, anal carcinoma",
+      "ESMO clinical practice guidelines: localised colon cancer (2020), metastatic colorectal cancer (2023)",
+      "ASCO guideline: CEA and surveillance after colorectal cancer",
+      "ICMR consensus document for management of colorectal cancer (2014)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:30:00Z"
+  },
+  "warmup": [
+    "q-crct-cea",
+    "q-crct-msi"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-crct-present",
+      "level": 1,
+      "text": "How it presents",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-crct-site",
+      "caption": "Where the tumour sits decides how it shows itself",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Why it behaves this way",
+        "Typical presentation"
+      ],
+      "rows": [
+        {
+          "id": "r-right",
+          "cells": [
+            "Caecum and ascending colon",
+            "Wide lumen, liquid stool; tumour grows large and oozes",
+            [
+              {
+                "text": "Iron deficiency anaemia, fatigue, a right iliac fossa mass",
+                "bold": true
+              },
+              {
+                "text": "; obstruction is late"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-left",
+          "cells": [
+            "Descending and sigmoid colon",
+            "Narrow lumen, formed stool; tumour encircles the wall (apple-core)",
+            "Change in bowel habit, colicky pain, obstruction, blood mixed with stool"
+          ]
+        },
+        {
+          "id": "r-rectum",
+          "cells": [
+            "Rectum",
+            "Tumour fills the rectal ampulla",
+            "Fresh bleeding, tenesmus, a feeling of incomplete emptying, narrow stools; often felt on a rectal exam"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-crct-spread",
+      "content": [
+        {
+          "text": "Colorectal cancer spreads through the wall to lymph nodes and then by blood. Colon cancer drains through the portal vein, so "
+        },
+        {
+          "text": "the liver is the commonest site of distant spread",
+          "bold": true
+        },
+        {
+          "text": ". The lower rectum also drains into the systemic veins, so rectal cancer can reach the lungs without liver disease. About 1 in 5 patients has distant metastases at diagnosis. Emergency presentations, obstruction or perforation, carry a worse outlook than elective ones."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-crct-piles-trap",
+      "title": "Where people go wrong: it's only piles",
+      "content": [
+        {
+          "text": "Haemorrhoids are common, and so they get the blame for every rectal bleed. Bleeding that is new after 40, mixed with stool, comes with a change in habit or anaemia, or persists after treatment of piles "
+        },
+        {
+          "text": "needs a rectal exam and a look at the whole colon",
+          "bold": true
+        },
+        {
+          "text": ". Finding piles does not explain away a cancer higher up."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crct-q-site",
+      "questionId": "q-crct-site"
+    },
+    {
+      "type": "pearl",
+      "id": "b-crct-young",
+      "content": [
+        {
+          "text": "A young adult with colorectal cancer raises two questions: "
+        },
+        {
+          "text": "is there an inherited syndrome, and is the tumour mismatch repair deficient",
+          "bold": true
+        },
+        {
+          "text": "? Both are answered by testing the tumour, which every colorectal cancer now gets (see the note on colorectal cancer polyps, inherited syndromes and screening)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-crct-stage",
+      "level": 1,
+      "text": "Diagnosis, staging and CEA",
+      "minutes": 5
+    },
+    {
+      "type": "list",
+      "id": "b-crct-workup",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-colo",
+          "text": "Colonoscopy with biopsy, seeing the whole colon to find a second (synchronous) cancer, present in a few per cent. If an obstructing tumour stops the scope, CT colonography or a colonoscopy within months of surgery checks the rest."
+        },
+        {
+          "id": "i-ct",
+          "text": "Contrast CT of chest, abdomen and pelvis for distant spread."
+        },
+        {
+          "id": "i-mri",
+          "text": "Rectal cancer: pelvic MRI to stage depth, nodes, the circumferential resection margin and extramural venous invasion; endoscopic ultrasound for early tumours."
+        },
+        {
+          "id": "i-cea",
+          "text": "Baseline CEA."
+        },
+        {
+          "id": "i-mmr",
+          "text": "Tumour mismatch repair or MSI status for all; in metastatic disease also RAS (KRAS and NRAS), BRAF V600E and HER2."
+        },
+        {
+          "id": "i-pet",
+          "text": "PET-CT is not routine; it helps when surgery for apparently limited metastases is planned or CEA rises with a normal CT."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-crct-tnm",
+      "caption": "TNM staging in practice (AJCC 8th edition, simplified)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "What it means",
+        "Rough 5-year survival"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            "I",
+            "T1 (submucosa) or T2 (muscularis propria), nodes negative",
+            "More than 90%"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            "II",
+            "T3 (through the muscle) or T4 (serosa or other organs), nodes negative",
+            "About 70 to 85%"
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "III",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Any T with regional lymph nodes involved",
+                "bold": true
+              }
+            ],
+            "About 50 to 80%, by T and number of nodes"
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            "IV",
+            "Distant metastases (liver, lung, peritoneum)",
+            "About 15% overall; higher when metastases can be removed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-crct-nodes",
+      "content": [
+        {
+          "text": "Lymph node involvement is the strongest prognostic factor and the line between surgery alone and adjuvant chemotherapy. A good resection removes "
+        },
+        {
+          "text": "at least 12 lymph nodes",
+          "bold": true
+        },
+        {
+          "text": "; fewer means the stage may be underestimated. Poor prognosis also comes with T4 tumours, obstruction or perforation, lymphovascular or perineural invasion, a positive margin, a high preoperative CEA and BRAF V600E."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crct-q-stage",
+      "questionId": "q-crct-stage"
+    },
+    {
+      "type": "pearl",
+      "id": "b-crct-cea",
+      "content": [
+        {
+          "text": "CEA is "
+        },
+        {
+          "text": "not for screening or diagnosis",
+          "bold": true
+        },
+        {
+          "text": ": it is normal in many early cancers and raised by smoking, cirrhosis, inflammatory bowel disease, pancreatitis and other cancers. Its uses are prognosis (a high preoperative level is worse), checking it falls to normal after surgery, and follow-up: a rising CEA after resection prompts a search for recurrence."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-crct-followup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-cea-fu",
+          "text": "CEA every 3 to 6 months for 2 years, then every 6 months to 5 years, for stage II and III."
+        },
+        {
+          "id": "i-ct-fu",
+          "text": "CT chest, abdomen and pelvis every 6 to 12 months for up to 5 years."
+        },
+        {
+          "id": "i-colo-fu",
+          "text": "Colonoscopy 1 year after surgery (or 3 to 6 months after, if the colon was not fully seen before), then at 3 years and every 5 years if clear."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crct-q-cea",
+      "questionId": "q-crct-cea"
+    },
+    {
+      "type": "heading",
+      "id": "h-crct-treat",
+      "level": 1,
+      "text": "Treating colon and rectal cancer",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-crct-colon-surg",
+      "content": [
+        {
+          "text": "Colon cancer: "
+        },
+        {
+          "text": "resection of the segment with its blood supply and lymph nodes",
+          "bold": true
+        },
+        {
+          "text": " (right hemicolectomy, left hemicolectomy, sigmoid colectomy), laparoscopic or open. Stage I needs nothing more. A malignant polyp removed whole at colonoscopy, with a clear margin and no high-risk features, may need no surgery. An obstructing left-sided cancer may be stented as a bridge to planned surgery."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-crct-adjuvant",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-s3",
+          "text": "Stage III: adjuvant fluoropyrimidine with oxaliplatin (CAPOX or FOLFOX). For low-risk stage III (T1 to T3 and N1), 3 months of CAPOX is as good as 6, with far less nerve damage (IDEA collaboration)."
+        },
+        {
+          "id": "i-s2",
+          "text": "Stage II: chemotherapy only for high-risk disease (T4, fewer than 12 nodes, obstruction or perforation, poor differentiation, vascular invasion)."
+        },
+        {
+          "id": "i-dmmr2",
+          "text": "Stage II with dMMR: a good prognosis, and fluorouracil alone does not help; usually no adjuvant chemotherapy (a T4 tumour may still get oxaliplatin-based treatment)."
+        },
+        {
+          "id": "i-dmmr3",
+          "text": "Stage III with dMMR: adding atezolizumab to FOLFOX improved disease-free survival in the ATOMIC trial (NEJM 2026); check current NCCN guidance before using it."
+        },
+        {
+          "id": "i-neuro",
+          "text": "Oxaliplatin causes cumulative sensory neuropathy, made worse by cold; capecitabine causes hand-foot syndrome and diarrhoea."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-crct-msi",
+      "content": [
+        {
+          "text": "Mismatch repair deficient (MSI-high) tumours are full of mutations and so of neoantigens. "
+        },
+        {
+          "text": "Immune checkpoint inhibitors work very well in them",
+          "bold": true
+        },
+        {
+          "text": ": pembrolizumab first-line in metastatic MSI-high cancer beat chemotherapy (KEYNOTE-177), and nivolumab with ipilimumab is another first-line choice. In locally advanced dMMR rectal cancer, 6 months of dostarlimab alone gave a complete clinical response in every patient who finished it in a phase 2 trial (Cercek, NEJM 2022 and 2025), sparing radiation and surgery; NCCN now prefers a checkpoint inhibitor first for these tumours. These tumours rarely respond to fluorouracil alone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-crct-rectal",
+      "content": [
+        {
+          "text": "Rectal cancer is treated by a team because the pelvis is tight and local recurrence is the enemy. The operation is "
+        },
+        {
+          "text": "total mesorectal excision (TME)",
+          "bold": true
+        },
+        {
+          "text": ": removing the rectum with its fatty envelope and nodes intact, as a low anterior resection or, for tumours involving the sphincters, an abdominoperineal resection with a permanent colostomy. Stage II and III tumours, or a threatened margin on MRI, get treatment before surgery: chemoradiation or short-course radiation (25 Gy in 5 fractions), now usually with all the chemotherapy given before surgery too (total neoadjuvant therapy, preferred by NCCN for most stage II and III tumours). A dMMR rectal tumour starts with a checkpoint inhibitor instead (see above). A patient with a complete clinical response may be watched closely instead of operated on, to keep the rectum."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crct-q-adjuvant",
+      "questionId": "q-crct-adjuvant"
+    },
+    {
+      "type": "list",
+      "id": "b-crct-metastatic",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-resect",
+          "text": "Liver or lung metastases that can be removed: resection (often with chemotherapy before or after) cures a real minority, with 5-year survival around 40% after liver resection. Ablation helps for small lesions."
+        },
+        {
+          "id": "i-chemo",
+          "text": "Otherwise: FOLFOX or FOLFIRI (or CAPOX), with a biological agent; median survival is now around 2.5 to 3 years."
+        },
+        {
+          "id": "i-egfr",
+          "text": "Anti-EGFR antibodies (cetuximab, panitumumab) work only in RAS wild-type tumours, and best when the primary is left-sided."
+        },
+        {
+          "id": "i-bev",
+          "text": "Bevacizumab (anti-VEGF) works regardless of RAS; it risks bleeding, perforation, poor wound healing and hypertension."
+        },
+        {
+          "id": "i-braf",
+          "text": "BRAF V600E: a poor prognosis; encorafenib with cetuximab, now also first-line with chemotherapy. HER2-amplified: HER2-directed drugs."
+        },
+        {
+          "id": "i-io",
+          "text": "MSI-high: immunotherapy first, as above."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-crct-egfr-trap",
+      "title": "Where people go wrong: anti-EGFR for everyone",
+      "content": [
+        {
+          "text": "A KRAS or NRAS mutation switches the pathway on below the receptor, so "
+        },
+        {
+          "text": "blocking EGFR does nothing and can even harm",
+          "bold": true
+        },
+        {
+          "text": ". Test the tumour for extended RAS before giving cetuximab or panitumumab. Right-sided primaries do poorly with anti-EGFR drugs even when RAS is wild-type."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crct-q-msi",
+      "questionId": "q-crct-msi"
+    },
+    {
+      "type": "india",
+      "id": "b-crct-india",
+      "content": [
+        {
+          "text": "In India, "
+        },
+        {
+          "text": "generic oxaliplatin, capecitabine and irinotecan make standard chemotherapy affordable",
+          "bold": true
+        },
+        {
+          "text": " in public and charitable cancer centres; monoclonal antibodies and checkpoint inhibitors remain costly, though biosimilars of bevacizumab are available. Ayushman Bharat PM-JAY packages cover surgery, chemotherapy and radiotherapy for colorectal cancer. Because many rectal cancers present low and late, Indian centres see more abdominoperineal resections; stoma care and support matter as much as the operation."
+        }
+      ],
+      "sources": [
+        "ICMR consensus document for management of colorectal cancer (2014)",
+        "Ayushman Bharat PM-JAY health benefit packages, National Health Authority"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crct-q-egfr",
+      "questionId": "q-crct-egfr"
+    },
+    {
+      "type": "heading",
+      "id": "h-crct-anal",
+      "level": 1,
+      "text": "Anal cancer, briefly",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-crct-anal",
+      "content": [
+        {
+          "text": "Most anal cancers are "
+        },
+        {
+          "text": "squamous cell carcinomas caused by HPV, mainly type 16",
+          "bold": true
+        },
+        {
+          "text": ". Risk is highest in people living with HIV, especially men who have sex with men, after receptive anal intercourse, with a history of cervical or vulval neoplasia, and in transplant recipients. It presents with bleeding, pain, a mass or itching, and is often mistaken for piles or a fissure. Tumours below the dentate line spread to the inguinal nodes, above it to pelvic nodes."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-crct-nigro",
+      "content": [
+        {
+          "text": "Anal squamous cancer is treated with "
+        },
+        {
+          "text": "chemoradiation (fluorouracil or capecitabine with mitomycin), not surgery",
+          "bold": true
+        },
+        {
+          "text": ", and most patients keep their sphincter. Abdominoperineal resection is kept for disease that persists or recurs. Response is judged late, up to about 6 months after treatment, because tumours keep shrinking."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-crct-anal-prev",
+      "content": [
+        {
+          "text": "HPV vaccination prevents anal as well as cervical cancer. In people living with HIV, finding and treating high-grade anal squamous intraepithelial lesions lowered the rate of cancer in the ANCHOR trial, so screening with anal cytology and high-resolution anoscopy is offered where it exists. Adenocarcinoma of the anal canal is treated like rectal cancer."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-crct-anal-exam",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-dre",
+          "text": "Examine the anus and rectum, and feel both groins, in every patient with a perianal symptom that does not settle."
+        },
+        {
+          "id": "i-bx",
+          "text": "Biopsy any non-healing fissure off the midline, an indurated ulcer or a mass."
+        },
+        {
+          "id": "i-hiv",
+          "text": "Test for HIV in anyone with anal cancer or high-grade anal dysplasia."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-crct-q-anal",
+      "questionId": "q-crct-anal"
+    },
+    {
+      "type": "summary",
+      "id": "b-crct-summary",
+      "points": [
+        {
+          "id": "p-site",
+          "text": "Right colon: iron deficiency anaemia. Left colon: change of habit and obstruction. Rectum: bleeding and tenesmus."
+        },
+        {
+          "id": "p-spread",
+          "text": "Liver is the commonest metastatic site (portal drainage); low rectal cancer can reach the lungs directly."
+        },
+        {
+          "id": "p-work",
+          "text": "Whole colonoscopy, CT chest-abdomen-pelvis, pelvic MRI for rectum, CEA, MMR for all; RAS, BRAF, HER2 if metastatic."
+        },
+        {
+          "id": "p-stage",
+          "text": "Stage III means nodes; at least 12 nodes should be examined."
+        },
+        {
+          "id": "p-cea",
+          "text": "CEA: prognosis and follow-up after resection, never screening or diagnosis."
+        },
+        {
+          "id": "p-adj",
+          "text": "Stage III: CAPOX or FOLFOX (3 months CAPOX for low risk). Stage II only if high risk; dMMR stage II needs none."
+        },
+        {
+          "id": "p-rectal",
+          "text": "Rectal: TME; chemoradiation or short-course radiation, often total neoadjuvant therapy; watch and wait after complete response."
+        },
+        {
+          "id": "p-msi",
+          "text": "MSI-high: checkpoint inhibitors (pembrolizumab first-line; dostarlimab in dMMR rectal cancer)."
+        },
+        {
+          "id": "p-ras",
+          "text": "Anti-EGFR only for RAS wild-type, left-sided tumours. Resect liver metastases when possible."
+        },
+        {
+          "id": "p-anal",
+          "text": "Anal SCC: HPV 16, HIV; chemoradiation with fluorouracil and mitomycin; surgery only for failure."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-crct-site",
+      "stem": "A 67-year-old woman has 3 months of tiredness. Haemoglobin 8.1 g/dL, MCV 68 fL. She has no change in bowel habit and has seen no blood. Where is a colorectal cancer, if present, most likely to be?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rectum"
+        },
+        {
+          "key": "B",
+          "text": "Sigmoid colon"
+        },
+        {
+          "key": "C",
+          "text": "Caecum or ascending colon"
+        },
+        {
+          "key": "D",
+          "text": "Descending colon"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The rectum is the single commonest site of colorectal cancer, but rectal tumours bleed visibly and cause tenesmus.",
+          "B": "Sigmoid cancers are common, but they narrow the lumen and change bowel habit, and the blood is usually seen.",
+          "D": "Descending colon tumours tend to obstruct, with formed stool passing a narrow lumen."
+        },
+        "whyRight": "Right-sided tumours grow in a wide lumen full of liquid stool, so they rarely obstruct. They ooze blood unseen, and the first sign is often iron deficiency anaemia.",
+        "memoryCues": [
+          "Right bleeds unseen; left blocks; rectum bleeds and strains."
+        ],
+        "allOptions": {
+          "A": "Visible bleeding, tenesmus.",
+          "B": "Habit change, obstruction.",
+          "C": "Correct: occult bleeding, anaemia.",
+          "D": "Obstruction."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Lower Gastrointestinal Cancers (ch. 81)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "colorectal-cancer",
+        "presentation"
+      ],
+      "teaches": [
+        "b-crct-site"
+      ]
+    },
+    {
+      "id": "q-crct-stage",
+      "stem": "After sigmoid colectomy, pathology shows a tumour through the muscularis propria into pericolic fat (T3), 2 of 18 lymph nodes positive, and no distant spread on CT. What is the stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage I"
+        },
+        {
+          "key": "B",
+          "text": "Stage II"
+        },
+        {
+          "key": "C",
+          "text": "Stage III"
+        },
+        {
+          "key": "D",
+          "text": "Stage IV"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Only 2 of 18 nodes are involved, which feels minor, but any node makes it stage III.",
+          "B": "T3 without nodes would be stage II; the nodes change it.",
+          "D": "Lymph nodes are regional spread, not distant metastasis."
+        },
+        "whyRight": "Any regional lymph node involvement, whatever the T stage, is stage III. That is the threshold for adjuvant oxaliplatin-based chemotherapy.",
+        "memoryCues": [
+          "Nodes make it three; distant makes it four."
+        ],
+        "allOptions": {
+          "A": "T1 or T2, no nodes.",
+          "B": "T3 or T4, no nodes.",
+          "C": "Correct.",
+          "D": "Distant metastases."
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition: colon and rectum"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "staging",
+        "tnm"
+      ],
+      "teaches": [
+        "b-crct-tnm"
+      ]
+    },
+    {
+      "id": "q-crct-cea",
+      "stem": "A 55-year-old smoker's family doctor finds a CEA of 7 ng/mL (normal below 5) on a health check package. He is well, with normal blood counts. What is the right interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Colorectal cancer is likely; start chemotherapy work-up"
+        },
+        {
+          "key": "B",
+          "text": "CEA is not a screening test; smoking can raise it; offer age-appropriate screening, not a cancer hunt based on CEA"
+        },
+        {
+          "key": "C",
+          "text": "A normal CEA would have ruled out colorectal cancer, so this result must be followed with PET-CT"
+        },
+        {
+          "key": "D",
+          "text": "Repeat CEA monthly until it normalises"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "CEA is the colorectal cancer marker, so a raised value feels like a diagnosis. But it is neither sensitive nor specific in a well person.",
+          "C": "PET-CT is a strong test, so it feels thorough. A normal CEA never rules cancer out, and scanning on CEA alone finds false positives and radiation, not cancers.",
+          "D": "Monthly repeats feel cautious but answer nothing; CEA has no role here."
+        },
+        "whyRight": "CEA is raised by smoking, liver disease, IBD and other conditions, and is normal in many early cancers. It is used for prognosis and follow-up after a colorectal cancer, not for screening. This man should be offered standard screening for his age.",
+        "memoryCues": [
+          "CEA follows a known cancer; it never finds one."
+        ],
+        "allOptions": {
+          "A": "Over-reads a nonspecific marker.",
+          "B": "Correct.",
+          "C": "Wrong premise and wrong test.",
+          "D": "No value."
+        },
+        "references": [
+          {
+            "source": "ASCO guideline: CEA and surveillance after colorectal cancer"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cea",
+        "tumour-markers"
+      ],
+      "teaches": [
+        "b-crct-cea"
+      ]
+    },
+    {
+      "id": "q-crct-adjuvant",
+      "stem": "A 60-year-old man has a right hemicolectomy for a T3 N0 caecal cancer, with 22 nodes examined, no high-risk features, and deficient mismatch repair (loss of MLH1 and PMS2). What adjuvant treatment is advised?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None: follow-up only"
+        },
+        {
+          "key": "B",
+          "text": "Capecitabine alone for 6 months"
+        },
+        {
+          "key": "C",
+          "text": "CAPOX for 3 months"
+        },
+        {
+          "key": "D",
+          "text": "Pembrolizumab for 1 year"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Single-agent fluoropyrimidine is the usual choice when stage II needs treatment, but dMMR stage II tumours have a good prognosis and do not benefit from fluorouracil alone.",
+          "C": "Three months of CAPOX is the right answer for low-risk stage III, but his nodes are negative.",
+          "D": "Checkpoint inhibitors transform dMMR metastatic disease, which makes them tempting here, but they are not standard adjuvant treatment for resected stage II colon cancer."
+        },
+        "whyRight": "Stage II colon cancer with dMMR has a low recurrence risk, and fluorouracil alone gives no benefit. With adequate nodes and no high-risk features, observation is standard.",
+        "memoryCues": [
+          "Stage II plus dMMR: good news, no chemo."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No benefit in dMMR stage II.",
+          "C": "For stage III.",
+          "D": "For metastatic MSI-high disease."
+        },
+        "references": [
+          {
+            "source": "ESMO clinical practice guidelines: localised colon cancer (2020)"
+          },
+          {
+            "source": "NCCN guidelines: colon cancer"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "adjuvant",
+        "dmmr"
+      ],
+      "teaches": [
+        "b-crct-adjuvant",
+        "b-crct-msi"
+      ]
+    },
+    {
+      "id": "q-crct-msi",
+      "stem": "A 49-year-old woman has newly diagnosed colon cancer with multiple liver metastases that cannot be removed. The tumour is MSI-high. What is the preferred first-line treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FOLFOX with bevacizumab"
+        },
+        {
+          "key": "B",
+          "text": "Pembrolizumab"
+        },
+        {
+          "key": "C",
+          "text": "FOLFIRI with cetuximab"
+        },
+        {
+          "key": "D",
+          "text": "Capecitabine alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "FOLFOX with bevacizumab is the standard backbone for most metastatic colorectal cancer, but MSI-high tumours do better with checkpoint blockade first.",
+          "C": "Cetuximab helps RAS wild-type, left-sided tumours; nothing here says so, and MSI-high tumours are usually right-sided.",
+          "D": "Single-agent fluoropyrimidine is for frail patients, and MSI-high tumours respond poorly to it."
+        },
+        "whyRight": "In KEYNOTE-177, first-line pembrolizumab doubled progression-free survival over chemotherapy in MSI-high metastatic colorectal cancer with fewer side effects. Nivolumab with ipilimumab is another option.",
+        "memoryCues": [
+          "MSI-high: many mutations, many neoantigens, checkpoint first."
+        ],
+        "allOptions": {
+          "A": "Standard for most, not MSI-high.",
+          "B": "Correct.",
+          "C": "Needs RAS wild-type, left-sided.",
+          "D": "Weak option."
+        },
+        "references": [
+          {
+            "source": "ESMO clinical practice guidelines: metastatic colorectal cancer (2023)"
+          },
+          {
+            "source": "KEYNOTE-177, N Engl J Med 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "msi",
+        "immunotherapy",
+        "metastatic"
+      ],
+      "teaches": [
+        "b-crct-msi"
+      ]
+    },
+    {
+      "id": "q-crct-egfr",
+      "stem": "A 58-year-old man has metastatic sigmoid cancer. Tumour testing: MSS, KRAS G12D mutation, BRAF wild-type. Which drug should NOT be added to his chemotherapy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bevacizumab"
+        },
+        {
+          "key": "B",
+          "text": "Cetuximab"
+        },
+        {
+          "key": "C",
+          "text": "Oxaliplatin"
+        },
+        {
+          "key": "D",
+          "text": "Irinotecan"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Bevacizumab has its own risks, bleeding and perforation, but it works whatever the RAS status.",
+          "C": "Oxaliplatin causes neuropathy, but it is a backbone drug for all.",
+          "D": "Irinotecan causes diarrhoea and neutropenia, but it is a standard backbone drug."
+        },
+        "whyRight": "A KRAS mutation activates the pathway downstream of EGFR, so cetuximab and panitumumab do not work and may harm. Extended RAS testing comes before any anti-EGFR antibody.",
+        "memoryCues": [
+          "RAS mutant: EGFR antibodies are useless."
+        ],
+        "allOptions": {
+          "A": "Usable.",
+          "B": "Correct: contraindicated by KRAS mutation.",
+          "C": "Usable.",
+          "D": "Usable."
+        },
+        "references": [
+          {
+            "source": "ESMO clinical practice guidelines: metastatic colorectal cancer (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "metastatic",
+        "ras",
+        "egfr"
+      ],
+      "teaches": [
+        "b-crct-metastatic",
+        "b-crct-egfr-trap"
+      ]
+    },
+    {
+      "id": "q-crct-anal",
+      "stem": "A 44-year-old man living with HIV has a 3 cm biopsy-proven squamous cell carcinoma of the anal canal with one enlarged inguinal node and no distant spread. What is the treatment of choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Abdominoperineal resection"
+        },
+        {
+          "key": "B",
+          "text": "Chemoradiation with fluorouracil and mitomycin"
+        },
+        {
+          "key": "C",
+          "text": "FOLFOX chemotherapy alone"
+        },
+        {
+          "key": "D",
+          "text": "Wide local excision"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A low rectal adenocarcinoma might need it, and it was once standard for anal cancer, but now it is only salvage after chemoradiation fails.",
+          "C": "FOLFOX is the colorectal regimen; anal SCC is a different disease and is cured with radiation.",
+          "D": "Local excision suits only small, well-differentiated tumours at the anal margin, not a 3 cm canal tumour with a node."
+        },
+        "whyRight": "Chemoradiation with fluorouracil (or capecitabine) and mitomycin cures most anal squamous cancers and keeps the sphincter. HIV is not a reason to withhold it when the patient is well on ART.",
+        "memoryCues": [
+          "Anal squamous: radiate and keep the sphincter; cut only if it fails."
+        ],
+        "allOptions": {
+          "A": "Salvage only.",
+          "B": "Correct.",
+          "C": "Wrong disease.",
+          "D": "Only small margin tumours."
+        },
+        "references": [
+          {
+            "source": "NCCN guidelines: anal carcinoma"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anal-cancer",
+        "hpv"
+      ],
+      "teaches": [
+        "b-crct-nigro"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-crct-right",
+      "front": "Right-sided colon cancer: usual presentation?",
+      "back": "Iron deficiency anaemia and fatigue; obstruction is late.",
+      "sourceBlockId": "b-crct-site",
+      "sourcePart": "r-right",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-left",
+      "front": "Left-sided colon cancer: usual presentation?",
+      "back": "Change in bowel habit, colicky pain, obstruction; apple-core lesion.",
+      "sourceBlockId": "b-crct-site",
+      "sourcePart": "r-left",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-liver",
+      "front": "Commonest site of distant spread of colon cancer, and why?",
+      "back": "Liver, through portal venous drainage.",
+      "sourceBlockId": "b-crct-spread",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-mri",
+      "front": "Rectal cancer local staging test?",
+      "back": "Pelvic MRI: depth, nodes, circumferential resection margin, extramural venous invasion.",
+      "sourceBlockId": "b-crct-workup",
+      "sourcePart": "i-mri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-stage3",
+      "front": "What makes colorectal cancer stage III?",
+      "back": "Any regional lymph node involvement.",
+      "sourceBlockId": "b-crct-tnm",
+      "sourcePart": "r-s3",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-12",
+      "front": "Minimum lymph nodes in a good colon cancer resection?",
+      "back": "12.",
+      "sourceBlockId": "b-crct-nodes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-cea",
+      "front": "Uses of CEA in colorectal cancer?",
+      "back": "Prognosis before surgery and follow-up after it. Never screening or diagnosis.",
+      "sourceBlockId": "b-crct-cea",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-cea-fu",
+      "front": "CEA follow-up after resection of stage II or III?",
+      "back": "Every 3 to 6 months for 2 years, then every 6 months to 5 years.",
+      "sourceBlockId": "b-crct-followup",
+      "sourcePart": "i-cea-fu",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-capox",
+      "front": "Adjuvant treatment for low-risk stage III colon cancer?",
+      "back": "CAPOX for 3 months (IDEA).",
+      "sourceBlockId": "b-crct-adjuvant",
+      "sourcePart": "i-s3",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-tme",
+      "front": "What is total mesorectal excision?",
+      "back": "Removal of the rectum with its intact fatty envelope and nodes; the standard rectal cancer operation.",
+      "sourceBlockId": "b-crct-rectal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-msi",
+      "front": "First-line treatment of metastatic MSI-high colorectal cancer?",
+      "back": "Pembrolizumab (KEYNOTE-177); nivolumab with ipilimumab is an alternative.",
+      "sourceBlockId": "b-crct-msi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-egfr",
+      "front": "Anti-EGFR antibodies in colorectal cancer: who benefits?",
+      "back": "RAS wild-type tumours, best when left-sided.",
+      "sourceBlockId": "b-crct-egfr-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-liver-resect",
+      "front": "Resectable colorectal liver metastases: outlook after resection?",
+      "back": "About 40% alive at 5 years.",
+      "sourceBlockId": "b-crct-metastatic",
+      "sourcePart": "i-resect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-anal-cause",
+      "front": "Anal squamous cancer: cause and highest-risk group?",
+      "back": "HPV 16; people living with HIV, especially men who have sex with men.",
+      "sourceBlockId": "b-crct-anal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-nigro",
+      "front": "Treatment of anal squamous cell carcinoma?",
+      "back": "Chemoradiation with fluorouracil or capecitabine plus mitomycin; APR only for failure.",
+      "sourceBlockId": "b-crct-nigro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-crct-young",
+      "front": "Two questions for a young adult with colorectal cancer?",
+      "back": "Inherited syndrome? Mismatch repair deficient? Tumour testing answers both.",
+      "sourceBlockId": "b-crct-young",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1470 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "haemolysis-immune-pnh",
+    "title": "Immune haemolysis and paroxysmal nocturnal haemoglobinuria",
+    "book": "harrisons-21e",
+    "chapter": 100,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 11
+      }
+    ],
+    "aliases": [
+      "Autoimmune haemolytic anaemia",
+      "AIHA",
+      "Cold agglutinin disease",
+      "PNH",
+      "Coombs test",
+      "Evans syndrome",
+      "Paroxysmal cold haemoglobinuria"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 776,
+      "to": 790
+    },
+    "guidelines": [
+      "First International Consensus Meeting: diagnosis and management of AIHA (Jäger et al., Blood Rev 2020)",
+      "British Society for Haematology: guidelines on warm and cold AIHA, 2017",
+      "International PNH Interest Group: diagnosis and monitoring of PNH by flow cytometry",
+      "National Blood Transfusion Council / NACO: transfusion reaction guidance"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T15:00:00Z"
+  },
+  "warmup": [
+    "q-hip-dat",
+    "q-hip-pnh-test"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hip-aiha",
+      "level": 1,
+      "text": "Autoimmune haemolysis: warm and cold",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hip-aiha",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "autoimmune haemolytic anaemia (AIHA)",
+          "bold": true
+        },
+        {
+          "text": " the patient makes an antibody against their own red cells, and the "
+        },
+        {
+          "text": "direct antiglobulin test (DAT) is positive",
+          "bold": true
+        },
+        {
+          "text": ". The antibody's best temperature splits it in two. "
+        },
+        {
+          "text": "Warm AIHA",
+          "bold": true
+        },
+        {
+          "text": " (most cases) is driven by "
+        },
+        {
+          "text": "IgG",
+          "bold": true
+        },
+        {
+          "text": " that binds at body temperature; coated cells are nibbled by splenic macrophages into "
+        },
+        {
+          "text": "spherocytes",
+          "bold": true
+        },
+        {
+          "text": " and then destroyed, so the haemolysis is mainly extravascular. "
+        },
+        {
+          "text": "Cold agglutinin disease",
+          "bold": true
+        },
+        {
+          "text": " is driven by "
+        },
+        {
+          "text": "IgM",
+          "bold": true
+        },
+        {
+          "text": " that binds in the cool peripheral circulation, fixes complement and leaves "
+        },
+        {
+          "text": "C3d",
+          "bold": true
+        },
+        {
+          "text": " on the cells; some cells burst in the vessels and C3-coated cells are cleared in the liver. About half of warm AIHA is "
+        },
+        {
+          "text": "secondary",
+          "bold": true
+        },
+        {
+          "text": ": to CLL and lymphomas, SLE and other autoimmune disease, immunodeficiency, drugs (including checkpoint inhibitors) and stem cell transplant. AIHA with immune thrombocytopenia is "
+        },
+        {
+          "text": "Evans syndrome",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hip-warm-cold",
+      "caption": "Warm and cold autoimmune haemolysis side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Warm AIHA",
+        "Cold agglutinin disease"
+      ],
+      "rows": [
+        {
+          "id": "r-wc-ab",
+          "cells": [
+            "Antibody",
+            "**IgG**, active at 37 °C",
+            "**IgM**, active below 37 °C"
+          ]
+        },
+        {
+          "id": "r-wc-dat",
+          "cells": [
+            "DAT pattern",
+            "IgG, with or without C3d",
+            "**C3d only**"
+          ]
+        },
+        {
+          "id": "r-wc-site",
+          "cells": [
+            "Where cells die",
+            "Spleen (extravascular)",
+            "Liver (C3-coated cells) and in the vessels"
+          ]
+        },
+        {
+          "id": "r-wc-smear",
+          "cells": [
+            "Smear",
+            "**Spherocytes**, polychromasia",
+            "**Agglutinates**"
+          ]
+        },
+        {
+          "id": "r-wc-clues",
+          "cells": [
+            "Clues",
+            "Any age; look for CLL, lymphoma, SLE",
+            "Older adults; **acrocyanosis and worse haemolysis in cold weather**; a clonal B-cell disorder in most primary cases; Mycoplasma and EBV cause transient forms"
+          ]
+        },
+        {
+          "id": "r-wc-steroids",
+          "cells": [
+            "Steroids",
+            "**Work** (first line)",
+            "**Do not work**"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hip-dat-detail",
+      "content": [
+        {
+          "text": "Two practical points. "
+        },
+        {
+          "text": "DAT-negative AIHA",
+          "bold": true
+        },
+        {
+          "text": " exists, in about 5 to 10% of cases, when the antibody is too sparse, low-affinity or IgA; more sensitive methods can find it. And cold agglutinins play havoc with the analyser: the clumps are counted as large single cells, so the "
+        },
+        {
+          "text": "red cell count falls, the MCV rises and the MCHC becomes impossibly high",
+          "bold": true
+        },
+        {
+          "text": ". Warming the sample to 37 °C corrects the count. Blood for a cold agglutinin titre is kept at 37 °C from the vein to the laboratory."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hip-agglut-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "ed52b8715da38e8f0f639adb62c5a1d41667e2afd0efe7abc76529c7d222a317",
+        "width": 661,
+        "height": 678
+      },
+      "alt": "Circular microscope field of a stained blood film: red cells are not separate but fused into large irregular grey-pink clumps with branching outlines, with a few scattered round purple nucleated white cells between them.",
+      "caption": [
+        {
+          "text": "Red cell "
+        },
+        {
+          "text": "agglutination",
+          "bold": true
+        },
+        {
+          "text": " in cold agglutinin syndrome: the cells lie in large irregular clumps instead of a monolayer. The nucleated cells are leukaemic blasts; here the cold agglutinins were the first sign of an acute myeloid leukaemia, a reminder to "
+        },
+        {
+          "text": "look for an underlying disease",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Peripheral blood smear with red cell agglutination in cold agglutinin syndrome (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12480438/",
+        "licence": "cc-by-4.0",
+        "credit": "Smear: Clin Case Rep 2025;13(10):e71061, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-hip-pearl-mchc",
+      "content": [
+        {
+          "text": "An MCHC above about 37 g/dL with a high MCV is an analyser artefact until proved otherwise",
+          "bold": true
+        },
+        {
+          "text": ": think cold agglutinins (or lipaemia, or spherocytes in HS at the upper edge). Warm the sample and repeat."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hip-transfuse-trap",
+      "title": "Where people go wrong: no 'compatible' blood, so no blood",
+      "content": [
+        {
+          "text": "A woman with warm AIHA has a haemoglobin of 4 g/dL, angina and confusion. The blood bank reports that every unit is incompatible, and transfusion is postponed. "
+        },
+        {
+          "text": "The autoantibody reacts with all donor cells; that does not make transfusion unsafe.",
+          "bold": true
+        },
+        {
+          "text": " After the laboratory excludes hidden alloantibodies, give the "
+        },
+        {
+          "text": "least incompatible ABO and RhD-matched units, slowly",
+          "bold": true
+        },
+        {
+          "text": ", while treatment starts. In cold agglutinin disease, warm the patient and use a blood warmer. Never let a life-threatening anaemia wait for a perfect match."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hip-q-dat",
+      "questionId": "q-hip-dat"
+    },
+    {
+      "type": "question",
+      "id": "b-hip-q-transfuse",
+      "questionId": "q-hip-transfuse"
+    },
+    {
+      "type": "heading",
+      "id": "h-hip-treat",
+      "level": 1,
+      "text": "Treating autoimmune haemolysis",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hip-warm-tx",
+      "content": [
+        {
+          "text": "Warm AIHA.",
+          "bold": true
+        },
+        {
+          "text": " Start "
+        },
+        {
+          "text": "prednisolone about 1 mg/kg daily",
+          "bold": true
+        },
+        {
+          "text": ". Most patients respond within about three weeks; once the haemoglobin is stable, taper slowly over months. "
+        },
+        {
+          "text": "Rituximab",
+          "bold": true
+        },
+        {
+          "text": " is the main second-line drug and is increasingly added at the start in severe disease, since it lengthens remission. Relapsing or refractory disease is treated with splenectomy, which helps a majority, or with azathioprine, mycophenolate or cyclophosphamide; newer agents are under trial. Give "
+        },
+        {
+          "text": "folic acid",
+          "bold": true
+        },
+        {
+          "text": ", treat the underlying disease, and consider "
+        },
+        {
+          "text": "thromboprophylaxis",
+          "bold": true
+        },
+        {
+          "text": ": active haemolysis carries a real risk of venous thrombosis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hip-cold-tx",
+      "content": [
+        {
+          "text": "Cold agglutinin disease.",
+          "bold": true
+        },
+        {
+          "text": " Keep the patient warm, including warmed intravenous fluids and blood. "
+        },
+        {
+          "text": "Steroids and splenectomy do not help",
+          "bold": true
+        },
+        {
+          "text": ": the cells are cleared in the liver and the antibody comes from a B-cell clone. "
+        },
+        {
+          "text": "Rituximab",
+          "bold": true
+        },
+        {
+          "text": ", alone or with bendamustine, treats the clone. "
+        },
+        {
+          "text": "Sutimlimab",
+          "bold": true
+        },
+        {
+          "text": ", an antibody against complement C1s, stops the classical pathway and with it the haemolysis, for as long as it is given. Plasma exchange buys time before surgery under hypothermia. Transient cold agglutinins after Mycoplasma pneumonia or infectious mononucleosis settle with the infection."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hip-tx-table",
+      "caption": "Treatment ladder in autoimmune haemolysis",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Warm AIHA",
+        "Cold agglutinin disease"
+      ],
+      "rows": [
+        {
+          "id": "r-t-1",
+          "cells": [
+            "First",
+            "Prednisolone 1 mg/kg/day (with rituximab if severe)",
+            "Avoid cold; treat only if symptomatic or transfusion-dependent"
+          ]
+        },
+        {
+          "id": "r-t-2",
+          "cells": [
+            "Second",
+            "Rituximab",
+            "Rituximab, with or without bendamustine"
+          ]
+        },
+        {
+          "id": "r-t-3",
+          "cells": [
+            "Third",
+            "Splenectomy or immunosuppressants",
+            "Sutimlimab (anti-C1s); trials"
+          ]
+        },
+        {
+          "id": "r-t-no",
+          "cells": [
+            "Avoid",
+            "Delaying blood in life-threatening anaemia",
+            "**Steroids, splenectomy**, cold fluids"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hip-q-cad",
+      "questionId": "q-hip-cad"
+    },
+    {
+      "type": "text",
+      "id": "b-hip-pch",
+      "content": [
+        {
+          "text": "Paroxysmal cold haemoglobinuria (PCH)",
+          "bold": true
+        },
+        {
+          "text": " is the third form: a "
+        },
+        {
+          "text": "biphasic IgG (Donath-Landsteiner) antibody",
+          "bold": true
+        },
+        {
+          "text": ", usually against the P antigen, binds in the cold and fixes complement that lyses the cells on rewarming. It now occurs mainly in "
+        },
+        {
+          "text": "young children after a viral infection",
+          "bold": true
+        },
+        {
+          "text": ", with sudden intravascular haemolysis and dark urine; historically it followed syphilis. The DAT shows C3 only. It is self-limited: warmth and transfusion if needed."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hip-india-aiha",
+      "content": [
+        {
+          "text": "Indian tertiary-centre series of AIHA show the same split as elsewhere, with warm AIHA the majority, and a sizeable share "
+        },
+        {
+          "text": "secondary to SLE and other autoimmune disease in young women",
+          "bold": true
+        },
+        {
+          "text": " and to lymphoproliferative disorders in older adults; Evans syndrome is not rare. Screen with ANA, a peripheral smear for lymphocytosis and abdominal imaging for nodes and spleen. Because rituximab is costlier than azathioprine or cyclophosphamide, the order of second-line drugs in Indian practice is often set by cost and by "
+        },
+        {
+          "text": "infection risk in a country with high tuberculosis and hepatitis B prevalence",
+          "bold": true
+        },
+        {
+          "text": ": test for hepatitis B (HBsAg and anti-HBc) before rituximab and screen for TB before long immunosuppression."
+        }
+      ],
+      "sources": [
+        "Indian Journal of Hematology and Blood Transfusion: Indian AIHA case series",
+        "ICMR / NTEP guidance on TB screening before immunosuppression"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hip-q-pch",
+      "questionId": "q-hip-pch"
+    },
+    {
+      "type": "heading",
+      "id": "h-hip-drug",
+      "level": 1,
+      "text": "Drugs, transfusion and the alloimmune haemolyses",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hip-drug",
+      "content": [
+        {
+          "text": "Drugs cause immune haemolysis in three ways. "
+        },
+        {
+          "text": "Drug-dependent antibodies",
+          "bold": true
+        },
+        {
+          "text": " react with red cells only while the drug is present: the classic modern culprits are "
+        },
+        {
+          "text": "ceftriaxone, piperacillin and other cephalosporins",
+          "bold": true
+        },
+        {
+          "text": ", and the haemolysis can be sudden, intravascular and fatal, sometimes within minutes of a dose in someone exposed before. "
+        },
+        {
+          "text": "Drug adsorption",
+          "bold": true
+        },
+        {
+          "text": " (high-dose penicillin) coats cells with the drug and an antibody to it, giving a slower extravascular haemolysis. "
+        },
+        {
+          "text": "True autoimmune",
+          "bold": true
+        },
+        {
+          "text": " haemolysis, indistinguishable from warm AIHA, follows methyldopa, fludarabine and immune checkpoint inhibitors. In every form the first step is to "
+        },
+        {
+          "text": "stop the drug",
+          "bold": true
+        },
+        {
+          "text": "; the drug must never be given again."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hip-transfusion",
+      "content": [
+        {
+          "text": "Alloimmune haemolysis",
+          "bold": true
+        },
+        {
+          "text": " is antibody against someone else's red cells. An "
+        },
+        {
+          "text": "acute haemolytic transfusion reaction",
+          "bold": true
+        },
+        {
+          "text": ", almost always an ABO mismatch from a labelling or identification error, begins within minutes: fever, rigors, back or loin pain, hypotension, haemoglobinuria, then DIC and kidney injury. A "
+        },
+        {
+          "text": "delayed haemolytic transfusion reaction",
+          "bold": true
+        },
+        {
+          "text": " comes 3 to 14 days later, when an antibody from an earlier transfusion or pregnancy returns: a falling haemoglobin, jaundice and a new positive DAT. "
+        },
+        {
+          "text": "Haemolytic disease of the fetus and newborn",
+          "bold": true
+        },
+        {
+          "text": " is the same mechanism across the placenta."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hip-reaction-trap",
+      "title": "Where people go wrong: slowing the transfusion and carrying on",
+      "content": [
+        {
+          "text": "Twenty minutes into a unit, the patient has a fever, loin pain and a falling blood pressure, and the drip is slowed while paracetamol is given. "
+        },
+        {
+          "text": "Fever with pain or hypotension during a transfusion means stop the transfusion at once",
+          "bold": true
+        },
+        {
+          "text": ", keep the line open with saline, check the patient's and the bag's identity, and send the bag with fresh samples (DAT, haemoglobin, bilirubin, LDH, clotting, urine) to the blood bank. Treat shock, and keep the urine output up."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hip-q-ceftriaxone",
+      "questionId": "q-hip-ceftriaxone"
+    },
+    {
+      "type": "heading",
+      "id": "h-hip-pnh",
+      "level": 1,
+      "text": "Paroxysmal nocturnal haemoglobinuria",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hip-pnh-mech",
+      "content": [
+        {
+          "text": "Paroxysmal nocturnal haemoglobinuria (PNH)",
+          "bold": true
+        },
+        {
+          "text": " is an acquired clonal disorder of a haematopoietic stem cell. A somatic mutation in "
+        },
+        {
+          "text": "PIGA",
+          "bold": true
+        },
+        {
+          "text": ", an X-linked gene, blocks the building of the "
+        },
+        {
+          "text": "GPI anchor",
+          "bold": true
+        },
+        {
+          "text": ", so all the cell's progeny lack the proteins that hang on it. Two of them, "
+        },
+        {
+          "text": "CD55",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "CD59",
+          "bold": true
+        },
+        {
+          "text": ", protect cells from complement; without them red cells are lysed by the membrane attack complex, in the vessels, all the time, with flares at infection or surgery. The clone grows best when the normal marrow is under immune attack, which is why "
+        },
+        {
+          "text": "PNH and aplastic anaemia travel together",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hip-pnh-triad",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-p-haem",
+          "text": [
+            {
+              "text": "Haemolysis",
+              "bold": true
+            },
+            {
+              "text": ": intravascular, Coombs-negative, with haemoglobinuria that is classically darkest in the morning urine but often not nocturnal at all; chronic urinary loss leads to "
+            },
+            {
+              "text": "iron deficiency",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-p-thromb",
+          "text": [
+            {
+              "text": "Thrombosis",
+              "bold": true
+            },
+            {
+              "text": ": the commonest cause of death, often in "
+            },
+            {
+              "text": "unusual sites",
+              "bold": true
+            },
+            {
+              "text": ": hepatic veins ("
+            },
+            {
+              "text": "Budd-Chiari syndrome",
+              "bold": true
+            },
+            {
+              "text": "), mesenteric and portal veins, cerebral venous sinuses, dermal veins."
+            }
+          ]
+        },
+        {
+          "id": "i-p-marrow",
+          "text": [
+            {
+              "text": "Marrow failure",
+              "bold": true
+            },
+            {
+              "text": ": from mild cytopenias to frank aplastic anaemia."
+            }
+          ]
+        },
+        {
+          "id": "i-p-smooth",
+          "text": [
+            {
+              "text": "Smooth muscle symptoms",
+              "bold": true
+            },
+            {
+              "text": " from free haemoglobin scavenging nitric oxide: dysphagia, abdominal pain, erectile dysfunction, fatigue; also pulmonary hypertension and chronic kidney disease."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hip-pnh-dx",
+      "content": [
+        {
+          "text": "The test is "
+        },
+        {
+          "text": "flow cytometry of peripheral blood",
+          "bold": true
+        },
+        {
+          "text": ": it shows red cells, granulocytes and monocytes lacking GPI-anchored proteins (CD59 on red cells; "
+        },
+        {
+          "text": "FLAER",
+          "bold": true
+        },
+        {
+          "text": ", which binds the anchor itself, with CD24 on granulocytes or CD14 on monocytes). The "
+        },
+        {
+          "text": "granulocyte clone size",
+          "bold": true
+        },
+        {
+          "text": " is the best measure of the disease, because transfused and lysed red cells blur the red cell result. The old Ham (acidified serum) and sucrose lysis tests are obsolete. Test for PNH in: "
+        },
+        {
+          "text": "Coombs-negative intravascular haemolysis",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "aplastic anaemia or hypoplastic myelodysplasia",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "thrombosis in an unusual site or with cytopenias or haemolysis",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hip-pnh-tx",
+      "content": [
+        {
+          "text": "Complement inhibitors",
+          "bold": true
+        },
+        {
+          "text": " changed PNH. The anti-C5 antibodies "
+        },
+        {
+          "text": "eculizumab",
+          "bold": true
+        },
+        {
+          "text": " (every 2 weeks) and "
+        },
+        {
+          "text": "ravulizumab",
+          "bold": true
+        },
+        {
+          "text": " (every 8 weeks) stop intravascular haemolysis, cut thrombosis and bring survival close to normal. They leave C3 working, so some patients have "
+        },
+        {
+          "text": "extravascular haemolysis",
+          "bold": true
+        },
+        {
+          "text": " of C3-coated cells (the DAT becomes positive for C3); "
+        },
+        {
+          "text": "proximal inhibitors",
+          "bold": true
+        },
+        {
+          "text": " answer this: pegcetacoplan (C3), oral "
+        },
+        {
+          "text": "iptacopan",
+          "bold": true
+        },
+        {
+          "text": " (factor B), and danicopan (factor D) added to a C5 inhibitor. "
+        },
+        {
+          "text": "Allogeneic stem cell transplant",
+          "bold": true
+        },
+        {
+          "text": " is the only cure and is kept for severe marrow failure. Thrombosis is treated with anticoagulation, alongside complement inhibition. Give folate and replace iron."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hip-q-pnh-test",
+      "questionId": "q-hip-pnh-test"
+    },
+    {
+      "type": "trap",
+      "id": "b-hip-mening-trap",
+      "title": "Where people go wrong: the fever on eculizumab",
+      "content": [
+        {
+          "text": "A man on eculizumab for PNH has a fever and a headache and is told to take paracetamol and see how he is tomorrow. "
+        },
+        {
+          "text": "Blocking C5 removes the membrane attack complex that kills Neisseria: the risk of meningococcal disease rises around a thousand-fold.",
+          "bold": true
+        },
+        {
+          "text": " Vaccinate against meningococcus (ACWY and B) at least two weeks before the first dose or cover with antibiotics until then, give a patient alert card, and treat fever as possible meningococcal sepsis that day."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hip-india-pnh",
+      "content": [
+        {
+          "text": "Indian PNH cohorts report patients presenting younger than in Western series and "
+        },
+        {
+          "text": "more often with marrow failure or with a small clone found during work-up of aplastic anaemia",
+          "bold": true
+        },
+        {
+          "text": ", which is common in India. "
+        },
+        {
+          "text": "Hepatic vein and cerebral venous thrombosis",
+          "bold": true
+        },
+        {
+          "text": " are the thromboses to look for. Complement inhibitors are approved in India but cost far more than most patients can pay, so many are treated with transfusion, iron and folate, anticoagulation for thrombosis, and immunosuppression (antithymocyte globulin and ciclosporin) or transplant when marrow failure leads. Flow cytometry with FLAER is available at major centres; send the sample promptly."
+        }
+      ],
+      "sources": [
+        "Indian Journal of Hematology and Blood Transfusion: Indian PNH cohorts",
+        "International PNH Interest Group guidance on flow cytometry"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hip-q-mening",
+      "questionId": "q-hip-mening"
+    },
+    {
+      "type": "summary",
+      "id": "b-hip-summary",
+      "points": [
+        {
+          "id": "p-aiha",
+          "text": [
+            {
+              "text": "AIHA: DAT positive. Warm IgG (spherocytes, spleen); cold IgM with C3d (agglutinates, liver, acrocyanosis)."
+            }
+          ]
+        },
+        {
+          "id": "p-secondary",
+          "text": [
+            {
+              "text": "Look for CLL, lymphoma, SLE, drugs; AIHA with ITP is Evans syndrome."
+            }
+          ]
+        },
+        {
+          "id": "p-artefact",
+          "text": [
+            {
+              "text": "Cold agglutinins: high MCV and impossible MCHC; warm the sample."
+            }
+          ]
+        },
+        {
+          "id": "p-warm-tx",
+          "text": [
+            {
+              "text": "Warm: prednisolone 1 mg/kg, rituximab second (or first in severe), splenectomy; folate, thromboprophylaxis."
+            }
+          ]
+        },
+        {
+          "id": "p-cold-tx",
+          "text": [
+            {
+              "text": "Cold: keep warm; steroids and splenectomy fail; rituximab with or without bendamustine; sutimlimab."
+            }
+          ]
+        },
+        {
+          "id": "p-transfuse",
+          "text": [
+            {
+              "text": "Never withhold blood in life-threatening AIHA; give least incompatible units slowly."
+            }
+          ]
+        },
+        {
+          "id": "p-drug",
+          "text": [
+            {
+              "text": "Drug-induced: ceftriaxone and piperacillin; stop the drug for good."
+            }
+          ]
+        },
+        {
+          "id": "p-pnh",
+          "text": [
+            {
+              "text": "PNH: PIGA, no GPI anchor, no CD55/CD59; haemolysis, thrombosis, marrow failure; flow cytometry with FLAER; C5 inhibitors with meningococcal vaccination."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hip-dat",
+      "stem": "A 68-year-old woman has anaemia every winter, blue fingertips in the cold and a DAT positive for C3d only. Her analyser report shows an MCV of 118 fL and an MCHC of 41 g/dL. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Warm autoimmune haemolytic anaemia"
+        },
+        {
+          "key": "B",
+          "text": "Cold agglutinin disease"
+        },
+        {
+          "key": "C",
+          "text": "Hereditary spherocytosis"
+        },
+        {
+          "key": "D",
+          "text": "Megaloblastic anaemia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Warm AIHA is the commonest AIHA and the default answer; its DAT is IgG, with or without C3d, and the cold has no effect.",
+          "C": "A raised MCHC is a classic clue to HS; an MCHC of 41 is beyond any real cell and the DAT would be negative in HS.",
+          "D": "An MCV of 118 points to B12 or folate deficiency; here it is clumps counted as single big cells."
+        },
+        "whyRight": "IgM cold agglutinins fix complement and leave C3d on the cells. Clumps are counted as large single cells, giving a falsely high MCV and an impossible MCHC; warming the sample corrects it. Cold weather and acrocyanosis complete the picture.",
+        "memoryCues": [
+          "C3d only, cold weather, impossible MCHC: cold agglutinins."
+        ],
+        "allOptions": {
+          "A": "IgG DAT, no cold link.",
+          "B": "Correct.",
+          "C": "DAT negative; MCHC not 41.",
+          "D": "Artefactual MCV here."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "AIHA",
+        "cold agglutinin"
+      ],
+      "teaches": [
+        "b-hip-warm-cold",
+        "b-hip-dat-detail"
+      ]
+    },
+    {
+      "id": "q-hip-transfuse",
+      "stem": "A 30-year-old woman with warm AIHA has a haemoglobin of 3.9 g/dL, chest pain and confusion. Cross-match shows all units incompatible due to a panreactive autoantibody; no alloantibody is found. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait for steroids to raise the haemoglobin"
+        },
+        {
+          "key": "B",
+          "text": "Transfuse the least incompatible ABO and RhD-matched units slowly"
+        },
+        {
+          "key": "C",
+          "text": "Give IV immunoglobulin and avoid transfusion"
+        },
+        {
+          "key": "D",
+          "text": "Proceed to emergency splenectomy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Steroids work in warm AIHA and the blood bank sounds alarmed, so waiting feels safe; they take days, and her brain and heart cannot wait.",
+          "C": "IVIG is an immune therapy used in some autoimmune cytopenias; its effect in AIHA is modest and does not replace oxygen now.",
+          "D": "Splenectomy is a treatment for refractory warm AIHA, but it is not an emergency rescue for a haemoglobin of 4."
+        },
+        "whyRight": "Autoantibodies make every unit look incompatible. Once alloantibodies are excluded, the least incompatible matched units are given slowly. Life-threatening anaemia is never left untreated for want of a perfect match.",
+        "memoryCues": [
+          "Symptomatic AIHA: transfuse; the antibody is not a contraindication."
+        ],
+        "allOptions": {
+          "A": "Too slow.",
+          "B": "Correct.",
+          "C": "Not a substitute.",
+          "D": "Not an emergency treatment."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "AIHA",
+        "transfusion"
+      ],
+      "teaches": [
+        "b-hip-transfuse-trap"
+      ]
+    },
+    {
+      "id": "q-hip-cad",
+      "stem": "A 72-year-old man with primary cold agglutinin disease is transfusion-dependent. Which treatment is least likely to help?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rituximab"
+        },
+        {
+          "key": "B",
+          "text": "Rituximab with bendamustine"
+        },
+        {
+          "key": "C",
+          "text": "Sutimlimab"
+        },
+        {
+          "key": "D",
+          "text": "High-dose prednisolone"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Rituximab is a lymphoma drug, so it can feel off-target; it treats the B-cell clone that makes the IgM.",
+          "B": "Chemotherapy for anaemia feels excessive; the combination gives deeper and longer responses in CAD.",
+          "C": "A complement antibody may be unfamiliar; it blocks C1s, where the haemolysis starts."
+        },
+        "whyRight": "Steroids, so useful in warm AIHA, rarely help in cold agglutinin disease, and splenectomy does not help either: the cells are cleared in the liver. Treat the clone (rituximab, with or without bendamustine) or block complement (sutimlimab).",
+        "memoryCues": [
+          "Cold: no steroids, no splenectomy."
+        ],
+        "allOptions": {
+          "A": "Useful.",
+          "B": "Useful.",
+          "C": "Useful.",
+          "D": "Correct: least likely to help."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cold agglutinin",
+        "treatment"
+      ],
+      "teaches": [
+        "b-hip-cold-tx"
+      ]
+    },
+    {
+      "id": "q-hip-pch",
+      "stem": "A 4-year-old boy has sudden pallor and cola-coloured urine a week after a cold. The DAT is positive for C3 only. Which antibody is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Warm IgG autoantibody"
+        },
+        {
+          "key": "B",
+          "text": "Biphasic IgG Donath-Landsteiner antibody"
+        },
+        {
+          "key": "C",
+          "text": "IgM anti-I cold agglutinin"
+        },
+        {
+          "key": "D",
+          "text": "Anti-D alloantibody"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Warm AIHA is the commonest AIHA, but it is usually IgG on the DAT and not sudden intravascular haemolysis after a cold.",
+          "C": "A C3-only DAT is the cold agglutinin pattern, so this fits at first sight; cold agglutinins after an infection follow Mycoplasma or EBV, mostly in adults.",
+          "D": "Anti-D causes haemolysis in newborns and transfused patients, not in a child after a virus."
+        },
+        "whyRight": "Paroxysmal cold haemoglobinuria follows viral infections in young children. A biphasic IgG antibody binds in the cold and fixes complement, which lyses cells as they rewarm. It is self-limited.",
+        "memoryCues": [
+          "Child, virus, dark urine, C3 only: PCH."
+        ],
+        "allOptions": {
+          "A": "Wrong age and pattern.",
+          "B": "Correct.",
+          "C": "Adult pattern.",
+          "D": "Alloantibody."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "AIHA",
+        "PCH"
+      ],
+      "teaches": [
+        "b-hip-pch"
+      ]
+    },
+    {
+      "id": "q-hip-ceftriaxone",
+      "stem": "Ten minutes after a ceftriaxone injection, a man who had the same drug a month earlier develops back pain, hypotension and red urine. His haemoglobin falls from 12 to 7 g/dL within hours. What is the mechanism?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Drug adsorption onto red cells, as with high-dose penicillin"
+        },
+        {
+          "key": "B",
+          "text": "A drug-dependent antibody causing intravascular haemolysis"
+        },
+        {
+          "key": "C",
+          "text": "Oxidant haemolysis from G6PD deficiency"
+        },
+        {
+          "key": "D",
+          "text": "An acute haemolytic transfusion reaction"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The penicillin hapten mechanism is the textbook drug haemolysis; it is slow and extravascular, over days.",
+          "C": "A drug and haemolysis together suggest G6PD; ceftriaxone is not an oxidant and the speed is wrong.",
+          "D": "Fever, loin pain, hypotension and red urine are the picture of a transfusion reaction; he received no blood."
+        },
+        "whyRight": "Ceftriaxone can form drug-dependent antibodies that destroy red cells only in the drug's presence. Re-exposure can cause sudden, severe intravascular haemolysis. Stop the drug and never give it again.",
+        "memoryCues": [
+          "Ceftriaxone again, haemolysis in minutes: drug-dependent antibody."
+        ],
+        "allOptions": {
+          "A": "Slower, extravascular.",
+          "B": "Correct.",
+          "C": "Not an oxidant.",
+          "D": "No transfusion."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "drug-induced haemolysis"
+      ],
+      "teaches": [
+        "b-hip-drug"
+      ]
+    },
+    {
+      "id": "q-hip-pnh-test",
+      "stem": "A 32-year-old man has hepatic vein thrombosis, a haemoglobin of 8.5 g/dL, platelets of 90,000, a high LDH and a negative DAT. Which test is most likely to give the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ham's acidified serum test"
+        },
+        {
+          "key": "B",
+          "text": "Flow cytometry for GPI-anchored proteins including FLAER"
+        },
+        {
+          "key": "C",
+          "text": "JAK2 V617F mutation"
+        },
+        {
+          "key": "D",
+          "text": "Bone marrow biopsy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The Ham test is the classic named test for PNH; it is obsolete and less sensitive.",
+          "C": "Budd-Chiari prompts a JAK2 test for a myeloproliferative neoplasm, which is right to send; a raised LDH with cytopenias and haemolysis fits PNH better.",
+          "D": "Cytopenias prompt a marrow, which shows associated aplasia but cannot show the clone."
+        },
+        "whyRight": "Coombs-negative haemolysis with thrombosis in an unusual site and cytopenias is PNH until proved otherwise. Flow cytometry shows cells lacking CD59 and FLAER binding; the granulocyte clone gives its size.",
+        "memoryCues": [
+          "Unusual clot plus haemolysis plus low counts: send PNH flow."
+        ],
+        "allOptions": {
+          "A": "Obsolete.",
+          "B": "Correct.",
+          "C": "Reasonable but less likely here.",
+          "D": "Does not show the clone."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "PNH"
+      ],
+      "teaches": [
+        "b-hip-pnh-dx"
+      ]
+    },
+    {
+      "id": "q-hip-mening",
+      "stem": "Before starting eculizumab for PNH, which measure is essential?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pneumococcal vaccination only"
+        },
+        {
+          "key": "B",
+          "text": "Meningococcal vaccination (ACWY and B) at least two weeks before, or antibiotic cover"
+        },
+        {
+          "key": "C",
+          "text": "Hepatitis A vaccination"
+        },
+        {
+          "key": "D",
+          "text": "Lifelong anticoagulation in everyone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Pneumococcal vaccine is the classic one for asplenia, so it comes to mind; the C5 inhibitor risk is Neisseria.",
+          "C": "Vaccinations before a biologic sound routine, but hepatitis A is not the special risk here.",
+          "D": "Thrombosis kills in PNH, so anticoagulation feels essential; it is given for thrombosis, not to everyone starting eculizumab."
+        },
+        "whyRight": "C5 blockade prevents the membrane attack complex that kills Neisseria, so meningococcal infection becomes far more likely. Vaccinate against serogroups A, C, W, Y and B at least two weeks before, or cover with antibiotics, and teach the patient to act on fever.",
+        "memoryCues": [
+          "Block C5, guard against Neisseria."
+        ],
+        "allOptions": {
+          "A": "Not the main risk.",
+          "B": "Correct.",
+          "C": "Not essential.",
+          "D": "Not routine."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "PNH",
+        "eculizumab"
+      ],
+      "teaches": [
+        "b-hip-mening-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hip-warm",
+      "front": "Warm AIHA: antibody and smear?",
+      "back": "IgG at 37 °C; spherocytes; extravascular (spleen).",
+      "sourceBlockId": "b-hip-aiha",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-evans",
+      "front": "Evans syndrome?",
+      "back": "AIHA with immune thrombocytopenia.",
+      "sourceBlockId": "b-hip-aiha",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-cold-dat",
+      "front": "DAT in cold agglutinin disease?",
+      "back": "C3d only (IgM falls off in the warm).",
+      "sourceBlockId": "b-hip-warm-cold",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-artefact",
+      "front": "Cold agglutinins and the analyser?",
+      "back": "Low red cell count, high MCV, impossibly high MCHC; warm the sample to 37 °C.",
+      "sourceBlockId": "b-hip-dat-detail",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-transfuse",
+      "front": "Life-threatening anaemia in AIHA with no compatible blood?",
+      "back": "Give least incompatible ABO/RhD-matched units slowly, after excluding alloantibodies.",
+      "sourceBlockId": "b-hip-transfuse-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-warm-tx",
+      "front": "First- and second-line treatment of warm AIHA?",
+      "back": "Prednisolone about 1 mg/kg/day; rituximab.",
+      "sourceBlockId": "b-hip-warm-tx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-cad-no",
+      "front": "Two treatments that fail in cold agglutinin disease?",
+      "back": "Steroids and splenectomy.",
+      "sourceBlockId": "b-hip-cold-tx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-sutim",
+      "front": "Sutimlimab targets?",
+      "back": "Complement C1s (classical pathway).",
+      "sourceBlockId": "b-hip-cold-tx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-pch",
+      "front": "Donath-Landsteiner antibody?",
+      "back": "Biphasic IgG (anti-P) of paroxysmal cold haemoglobinuria, in children after viral infection.",
+      "sourceBlockId": "b-hip-pch",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-rtx-hbv",
+      "front": "Test before rituximab in India?",
+      "back": "Hepatitis B (HBsAg and anti-HBc); screen for TB before long immunosuppression.",
+      "sourceBlockId": "b-hip-india-aiha",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-drugs",
+      "front": "Drugs causing drug-dependent immune haemolysis?",
+      "back": "Ceftriaxone, piperacillin and other cephalosporins.",
+      "sourceBlockId": "b-hip-drug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-ahtr",
+      "front": "Acute haemolytic transfusion reaction: cause and first act?",
+      "back": "ABO mismatch from identification error; stop the transfusion at once.",
+      "sourceBlockId": "b-hip-reaction-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-dhtr",
+      "front": "Delayed haemolytic transfusion reaction: when?",
+      "back": "3 to 14 days after transfusion; new positive DAT.",
+      "sourceBlockId": "b-hip-transfusion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-pnh-gene",
+      "front": "PNH: gene and missing proteins?",
+      "back": "PIGA; GPI-anchored CD55 and CD59.",
+      "sourceBlockId": "b-hip-pnh-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-pnh-triad",
+      "front": "PNH triad?",
+      "back": "Intravascular haemolysis, thrombosis in unusual sites, marrow failure.",
+      "sourceBlockId": "b-hip-pnh-triad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-pnh-dx",
+      "front": "Diagnostic test for PNH?",
+      "back": "Peripheral blood flow cytometry (CD59, FLAER with CD24 or CD14); granulocyte clone size.",
+      "sourceBlockId": "b-hip-pnh-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-c5",
+      "front": "C5 inhibitors in PNH and their main risk?",
+      "back": "Eculizumab, ravulizumab; meningococcal infection.",
+      "sourceBlockId": "b-hip-pnh-tx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hip-proximal",
+      "front": "Proximal complement inhibitors for PNH?",
+      "back": "Pegcetacoplan (C3), iptacopan (factor B), danicopan (factor D).",
+      "sourceBlockId": "b-hip-pnh-tx",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { Linking, Platform } from 'react-native';
+import { messageId } from './opens';
 import type { PushAccess, PushAnswer } from './port';
 
 /**
@@ -47,6 +48,14 @@ export const push: PushAccess = {
     if (!granted) return { status: 'denied', device: null };
     return { status: 'granted', device: await token() };
   },
+  async permission() {
+    try {
+      const p = await Notifications.getPermissionsAsync();
+      return p.granted ? 'granted' : p.canAskAgain ? 'undetermined' : 'denied';
+    } catch {
+      return 'unavailable';
+    }
+  },
   async current(): Promise<PushAnswer['device']> {
     try {
       if (!(await Notifications.getPermissionsAsync()).granted) return null;
@@ -65,9 +74,9 @@ export const push: PushAccess = {
       } catch {
         // Nothing to clear on this platform: the set above still hands it over once.
       }
-      const url = (r.notification.request.content.data as { url?: unknown } | undefined)?.url;
+      const data = r.notification.request.content.data as { url?: unknown; m?: unknown } | undefined;
       // Only an app route: a notification never sends the app to an outside address.
-      if (typeof url === 'string' && /^\/[a-z0-9/-]*$/.test(url)) open(url);
+      if (typeof data?.url === 'string' && /^\/[a-z0-9/-]*$/.test(data.url)) open(data.url, messageId(data.m));
     };
     void Notifications.getLastNotificationResponseAsync().then(go).catch(() => undefined);
     const sub = Notifications.addNotificationResponseReceivedListener(go);

@@ -1,0 +1,914 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "giapp-approach-endoscopy",
+    "title": "Approach to GI disease and endoscopy: alarm features, choosing the scope and anticoagulants",
+    "book": "harrisons-21e",
+    "chapter": 321,
+    "alsoCovers": [322],
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ],
+    "aliases": [
+      "GI endoscopy",
+      "Upper GI endoscopy",
+      "Colonoscopy",
+      "ERCP",
+      "Endoscopic ultrasound",
+      "Alarm features dyspepsia",
+      "Anticoagulation before endoscopy",
+      "Bowel preparation",
+      "Post-ERCP pancreatitis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2381,
+      "to": 2386
+    },
+    "guidelines": [
+      "BSG/ESGE guideline on endoscopy in patients on antiplatelet or anticoagulant therapy, 2021 update",
+      "ESGE guideline on non-variceal upper GI haemorrhage, 2021",
+      "ESGE guideline on ERCP-related adverse events, 2020",
+      "ACG/CAG clinical guideline on dyspepsia, 2017",
+      "Rome IV criteria, 2016"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-gi-alarm",
+    "q-gi-doac"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gi-hx",
+      "level": 1,
+      "text": "The GI history: symptoms, alarm features and first tests",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-gi-hx",
+      "content": [
+        {
+          "text": "Most gut complaints are a short list: "
+        },
+        {
+          "text": "pain, dysphagia, heartburn, nausea and vomiting, a change in bowel habit, bleeding, jaundice and weight loss",
+          "bold": true
+        },
+        {
+          "text": ". For each, ask how long, how it relates to meals and defecation, what makes it better, and what has changed. Take a drug history (NSAIDs, aspirin, iron, metformin, opioids, herbal remedies), alcohol, travel, and family history of GI cancer or inflammatory bowel disease. The examination looks for pallor, jaundice, nodes, a mass, organ enlargement, ascites and a rectal examination when there is bleeding or a bowel change."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-gi-alarm",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-age",
+          "text": "New dyspepsia or bowel change in an older patient (most guidelines use about 60 for dyspepsia, 50 for a bowel change; many Indian units scope earlier)."
+        },
+        {
+          "id": "i-wt",
+          "text": "Unintended weight loss."
+        },
+        {
+          "id": "i-dys",
+          "text": "Dysphagia, or persistent vomiting."
+        },
+        {
+          "id": "i-bleed",
+          "text": "Blood in vomit or stool, melaena, or iron deficiency anaemia."
+        },
+        {
+          "id": "i-mass",
+          "text": "A palpable mass, jaundice or nodes."
+        },
+        {
+          "id": "i-fh",
+          "text": "A family history of GI cancer."
+        },
+        {
+          "id": "i-noct",
+          "text": "Diarrhoea that wakes the patient at night, or fever."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gi-func",
+      "content": [
+        {
+          "text": "No alarm features means a functional diagnosis can be made positively",
+          "bold": true
+        },
+        {
+          "text": ", by symptom criteria (Rome IV), not by excluding everything with tests. Irritable bowel syndrome and functional dyspepsia are the commonest GI diagnoses in clinic. See \"Irritable bowel syndrome: Rome IV diagnosis and treatment by symptom\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gi-q-alarm",
+      "questionId": "q-gi-alarm"
+    },
+    {
+      "type": "heading",
+      "id": "h-gi-scope",
+      "level": 1,
+      "text": "Endoscopy: which scope, for what",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-gi-scopes",
+      "caption": "Choosing the procedure",
+      "rowHeaders": true,
+      "columns": [
+        "Procedure",
+        "Reaches",
+        "Main uses"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Upper GI endoscopy (OGD)",
+            "Oesophagus, stomach, duodenum to D2",
+            "Dysphagia, alarm dyspepsia, upper GI bleeding, duodenal biopsy for coeliac disease, varices"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Colonoscopy",
+            "Whole colon and terminal ileum",
+            "Rectal bleeding, iron deficiency, chronic diarrhoea, polyps and cancer screening, ileocaecal TB and Crohn's biopsies"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Capsule endoscopy",
+            "Small bowel",
+            "Small-bowel bleeding after a negative OGD and colonoscopy; small-bowel Crohn's (check patency first)"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Device-assisted enteroscopy",
+            "Deep small bowel",
+            "Treating or biopsying what the capsule found"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "ERCP",
+            "Bile and pancreatic ducts",
+            [
+              {
+                "text": "Therapy",
+                "bold": true
+              },
+              {
+                "text": ": stones, stents for obstruction, cholangitis drainage"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "EUS",
+            "Wall layers and organs next to the gut",
+            "Small pancreatic lesions and tissue (FNA or FNB), staging GI cancers, microlithiasis, CBD stones"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gi-ercp-trap",
+      "title": "Where people go wrong: ERCP to make a diagnosis",
+      "content": [
+        {
+          "text": "ERCP carries a real risk of pancreatitis, bleeding, perforation and cholangitis. "
+        },
+        {
+          "text": "MRCP or EUS answer the diagnostic question; ERCP is kept for therapy",
+          "bold": true
+        },
+        {
+          "text": ", such as clearing a stone already shown or stenting a malignant obstruction. A patient with a dilated duct and a low chance of a stone goes to MRCP or EUS first."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gi-bleed",
+      "content": [
+        {
+          "text": "In an upper GI bleed, "
+        },
+        {
+          "text": "resuscitate first, then scope within 24 hours",
+          "bold": true
+        },
+        {
+          "text": " (ESGE 2021); a scope in the first few hours does not improve outcomes in most patients, but suspected variceal bleeding and an unstable patient go sooner once resuscitated. Unexplained iron deficiency anaemia in a man or a postmenopausal woman needs both an upper endoscopy and a colonoscopy. Details are in \"GI bleeding: where from, how sick, and the upper GI sources\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gi-q-ercp",
+      "questionId": "q-gi-ercp"
+    },
+    {
+      "type": "heading",
+      "id": "h-gi-prep",
+      "level": 1,
+      "text": "Preparing the patient, and the risks",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-gi-prep",
+      "content": [
+        {
+          "text": "Before sedation, "
+        },
+        {
+          "text": "no solids for about 6 hours and clear fluids up to 2 hours",
+          "bold": true
+        },
+        {
+          "text": ". Take consent that names the specific risks of the procedure planned. Colonoscopy needs a clean bowel: a low-residue diet the day before and a "
+        },
+        {
+          "text": "split-dose",
+          "bold": true
+        },
+        {
+          "text": " preparation (polyethylene glycol, half the evening before and half on the morning), which cleans better than a single dose. A poor preparation misses polyps and means a repeat. Check diabetes medication (reduce insulin while fasting) and iron (stop a week before colonoscopy, as it blackens the stool and coats the mucosa)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gi-pep",
+      "content": [
+        {
+          "text": "Rectal indomethacin or diclofenac 100 mg around ERCP lowers the risk of post-ERCP pancreatitis",
+          "bold": true
+        },
+        {
+          "text": " (ESGE 2020), unless contraindicated, along with aggressive hydration with lactated Ringer's and a pancreatic stent in high-risk cases."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gi-risk",
+      "caption": "Approximate risks",
+      "rowHeaders": true,
+      "columns": [
+        "Procedure",
+        "Main risk",
+        "Rough size"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Diagnostic OGD",
+            "Sedation reactions, perforation",
+            "Perforation very rare, well under 1 in 1,000"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Diagnostic colonoscopy",
+            "Perforation",
+            "About 1 in 1,000 to 3,000"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Polypectomy",
+            "Bleeding, immediate or up to 2 weeks later",
+            "Up to about 1%"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "ERCP",
+            "Post-ERCP pancreatitis",
+            "About 3 to 10%, higher in young women and with a difficult cannulation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gi-q-pep",
+      "questionId": "q-gi-pep"
+    },
+    {
+      "type": "heading",
+      "id": "h-gi-ac",
+      "level": 1,
+      "text": "Anticoagulants and antiplatelets around endoscopy (BSG/ESGE 2021)",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-gi-ac-risk",
+      "content": [
+        {
+          "text": "Two questions decide every case: "
+        },
+        {
+          "text": "how likely is the procedure to bleed, and how likely is a clot if the drug stops",
+          "bold": true
+        },
+        {
+          "text": ". Low bleeding-risk procedures include diagnostic endoscopy with biopsy, biliary or pancreatic stenting, capsule and enteroscopy without therapy. High-risk ones include "
+        },
+        {
+          "text": "polypectomy, sphincterotomy, EMR and ESD, dilatation, variceal therapy, PEG, EUS-guided sampling and ampullectomy",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gi-ac-table",
+      "caption": "What to do with each drug",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Low-risk procedure",
+        "High-risk procedure"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Aspirin",
+            "Continue",
+            "Continue (decide case by case only for ampullectomy)"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Clopidogrel, prasugrel, ticagrelor",
+            "Continue",
+            [
+              {
+                "text": "Low clot risk",
+                "bold": true
+              },
+              {
+                "text": ": stop 7 days before, keep aspirin. "
+              },
+              {
+                "text": "High clot risk",
+                "bold": true
+              },
+              {
+                "text": " (recent coronary stent): ask the cardiologist; keep aspirin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Warfarin",
+            "Continue; check the INR is not above range in the week before",
+            [
+              {
+                "text": "Low clot risk",
+                "bold": true
+              },
+              {
+                "text": ": stop 5 days before, INR under 1.5. "
+              },
+              {
+                "text": "High clot risk",
+                "bold": true
+              },
+              {
+                "text": " (mechanical mitral or aortic valve, prosthetic valve with AF, AF with mitral stenosis, VTE in the last 3 months): stop 5 days before and bridge with LMWH, last dose at least 24 hours before"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "DOACs (apixaban, rivaroxaban, edoxaban, dabigatran)",
+            "Omit the morning dose",
+            [
+              {
+                "text": "Last dose 3 days before the procedure; "
+              },
+              {
+                "text": "dabigatran with creatinine clearance 30 to 50 mL/min: last dose 5 days before",
+                "bold": true
+              },
+              {
+                "text": ". No bridging"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gi-ac-restart",
+      "content": [
+        {
+          "text": "After a high-risk procedure, restart warfarin that evening at the usual dose (with LMWH until the INR is back in range if bridging was needed). Restart a DOAC usually within 2 to 3 days, once the endoscopist is happy with haemostasis. In an "
+        },
+        {
+          "text": "acute GI bleed",
+          "bold": true
+        },
+        {
+          "text": ", stop the anticoagulant and resuscitate; reversal is for life-threatening bleeding (see \"DIC, vitamin K, liver disease and reversing anticoagulants\")."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gi-stent-trap",
+      "title": "Where people go wrong: stopping the P2Y12 inhibitor after a new stent",
+      "content": [
+        {
+          "text": "Stopping clopidogrel or ticagrelor within months of a coronary stent risks "
+        },
+        {
+          "text": "stent thrombosis, which often presents as a STEMI and kills",
+          "bold": true
+        },
+        {
+          "text": ". Never stop dual antiplatelet therapy for an elective procedure without the cardiologist; defer the procedure if it can wait, and keep aspirin."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gi-q-doac",
+      "questionId": "q-gi-doac"
+    },
+    {
+      "type": "question",
+      "id": "b-gi-q-warf",
+      "questionId": "q-gi-warf"
+    },
+    {
+      "type": "india",
+      "id": "b-gi-india",
+      "content": [
+        {
+          "text": "India has a younger GI cancer profile than the West, and "
+        },
+        {
+          "text": "stomach and oesophageal cancer are concentrated in the north-east",
+          "bold": true
+        },
+        {
+          "text": " (Mizoram, Meghalaya, Assam) in national cancer registry data, so many Indian gastroenterologists scope alarm-free dyspepsia earlier than the age of 60 used abroad. Endoscopy here also answers Indian questions: duodenal biopsies for coeliac disease in the wheat-eating north, and "
+        },
+        {
+          "text": "ileocaecal biopsies for TB culture and GeneXpert",
+          "bold": true
+        },
+        {
+          "text": " when colonoscopy shows ulcers that could be TB or Crohn's (see \"IBD: mimics, intestinal TB, and complications\")."
+        }
+      ],
+      "sources": [
+        "ICMR-NCDIR. Report of National Cancer Registry Programme 2020",
+        "Indian Society of Gastroenterology consensus statements on Crohn's disease in India (Indian J Gastroenterol 2015)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-gi-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Alarm features (age, weight loss, dysphagia, bleeding or iron deficiency, mass, family history) earn an endoscopy; without them, diagnose functional disorders positively."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Upper GI bleed: resuscitate, then scope within 24 hours. Iron deficiency: scope top and bottom."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "ERCP is for therapy; MRCP and EUS make the diagnosis. Rectal NSAID cuts post-ERCP pancreatitis."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "BSG/ESGE 2021: aspirin continues; P2Y12 stops 7 days before high-risk procedures only when clot risk is low; warfarin stops 5 days (bridge only if high clot risk); DOAC last dose 3 days before (dabigatran with CrCl 30 to 50: 5 days), no bridging."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gi-alarm",
+      "stem": "A 52-year-old man in Assam has 6 weeks of epigastric discomfort after meals and has lost 5 kg. He takes no NSAIDs. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Test and treat for H. pylori"
+        },
+        {
+          "key": "B",
+          "text": "Upper GI endoscopy"
+        },
+        {
+          "key": "C",
+          "text": "A 4-week trial of a proton pump inhibitor"
+        },
+        {
+          "key": "D",
+          "text": "Ultrasound of the abdomen only"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Test and treat suits young patients without alarm features, but weight loss is an alarm feature.",
+          "C": "Empirical PPI is the usual first step for plain dyspepsia, but it can heal and hide a gastric cancer.",
+          "D": "Ultrasound looks for gallstones, which do not explain weight loss with dyspepsia."
+        },
+        "whyRight": "Weight loss is an alarm feature, and he lives in a high-incidence region for stomach and oesophageal cancer. He needs an endoscopy with biopsies, not an empirical trial.",
+        "memoryCues": [
+          "Alarm feature: scope, do not trial."
+        ],
+        "allOptions": {
+          "A": "Not with alarm features.",
+          "B": "Correct.",
+          "C": "Can mask cancer.",
+          "D": "Wrong question."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Gastrointestinal Disease; Gastrointestinal Endoscopy"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dyspepsia",
+        "alarm features"
+      ],
+      "teaches": [
+        "b-gi-alarm"
+      ]
+    },
+    {
+      "id": "q-gi-ercp",
+      "stem": "A 45-year-old woman had biliary colic last week. Liver tests are now normal. Ultrasound shows gallstones and a common bile duct of 8 mm with no stone seen. What is the best next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ERCP"
+        },
+        {
+          "key": "B",
+          "text": "MRCP or EUS"
+        },
+        {
+          "key": "C",
+          "text": "HIDA scan"
+        },
+        {
+          "key": "D",
+          "text": "CT abdomen with contrast"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A dilated duct suggests a stone, and ERCP can remove one, but it carries a risk of pancreatitis and is for therapy once a stone is shown.",
+          "C": "HIDA tests cystic duct patency in acute cholecystitis, not duct stones.",
+          "D": "CT misses many non-calcified duct stones."
+        },
+        "whyRight": "With an intermediate chance of a duct stone, MRCP or EUS confirms or excludes it safely. ERCP follows only if a stone is found.",
+        "memoryCues": [
+          "Diagnose with MRCP or EUS; treat with ERCP."
+        ],
+        "allOptions": {
+          "A": "Therapy, not diagnosis.",
+          "B": "Correct.",
+          "C": "Wrong question.",
+          "D": "Insensitive."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Gastrointestinal Disease; Gastrointestinal Endoscopy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ERCP",
+        "bile duct stone"
+      ],
+      "teaches": [
+        "b-gi-ercp-trap",
+        "b-gi-scopes"
+      ]
+    },
+    {
+      "id": "q-gi-pep",
+      "stem": "A 28-year-old woman is to have ERCP to remove a bile duct stone. She has no allergy and normal kidney function. Which single measure best lowers her risk of post-ERCP pancreatitis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Octreotide infusion"
+        },
+        {
+          "key": "B",
+          "text": "Rectal indomethacin 100 mg"
+        },
+        {
+          "key": "C",
+          "text": "Prophylactic antibiotics"
+        },
+        {
+          "key": "D",
+          "text": "Keeping her nil by mouth for 48 hours afterwards"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Octreotide reduces pancreatic secretion, which sounds protective, but trials have not shown benefit.",
+          "C": "Antibiotics prevent cholangitis in incomplete drainage, not pancreatitis.",
+          "D": "Fasting does not prevent pancreatitis and delays recovery."
+        },
+        "whyRight": "Rectal indomethacin or diclofenac 100 mg around ERCP reduces post-ERCP pancreatitis and is recommended for all patients without a contraindication. Young women are at higher risk, so it matters most here.",
+        "memoryCues": [
+          "ERCP: NSAID per rectum."
+        ],
+        "allOptions": {
+          "A": "No benefit.",
+          "B": "Correct.",
+          "C": "Prevents cholangitis.",
+          "D": "No benefit."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Gastrointestinal Disease; Gastrointestinal Endoscopy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ERCP",
+        "pancreatitis"
+      ],
+      "teaches": [
+        "b-gi-pep"
+      ]
+    },
+    {
+      "id": "q-gi-doac",
+      "stem": "A 70-year-old man on apixaban for atrial fibrillation (CHA2DS2-VASc 3), creatinine clearance 70 mL/min, is booked for colonoscopy with removal of a 2 cm polyp. What should he do with apixaban?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue it unchanged"
+        },
+        {
+          "key": "B",
+          "text": "Take the last dose 3 days before; no bridging"
+        },
+        {
+          "key": "C",
+          "text": "Stop 5 days before and bridge with LMWH"
+        },
+        {
+          "key": "D",
+          "text": "Omit only the morning dose of the procedure day"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Many procedures go ahead on anticoagulants, but polypectomy of a 2 cm polyp is high risk for bleeding.",
+          "C": "Five days and bridging is the warfarin rule for high clot risk; DOACs wear off fast and bridging only adds bleeding.",
+          "D": "Omitting the morning dose is the rule for low-risk procedures."
+        },
+        "whyRight": "For a high-risk procedure, BSG/ESGE 2021 advise taking the last DOAC dose 3 days before (5 days for dabigatran with creatinine clearance 30 to 50). No bridging.",
+        "memoryCues": [
+          "DOAC, high risk: last dose 3 days before, no bridge."
+        ],
+        "allOptions": {
+          "A": "Bleeding risk.",
+          "B": "Correct.",
+          "C": "Warfarin rule.",
+          "D": "Low-risk rule."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Gastrointestinal Disease; Gastrointestinal Endoscopy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anticoagulation",
+        "endoscopy"
+      ],
+      "teaches": [
+        "b-gi-ac-table"
+      ]
+    },
+    {
+      "id": "q-gi-warf",
+      "stem": "A 60-year-old woman with a mechanical mitral valve on warfarin needs an oesophageal stricture dilatation. What is the right plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue warfarin and proceed"
+        },
+        {
+          "key": "B",
+          "text": "Stop warfarin 5 days before and bridge with LMWH"
+        },
+        {
+          "key": "C",
+          "text": "Stop warfarin 5 days before with no bridging"
+        },
+        {
+          "key": "D",
+          "text": "Switch to a DOAC for the procedure"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Diagnostic endoscopy can go ahead on warfarin, but dilatation is a high bleeding-risk procedure.",
+          "C": "No bridging is right for low clot risk, such as AF alone; a mechanical mitral valve is high clot risk.",
+          "D": "DOACs are contraindicated with mechanical valves."
+        },
+        "whyRight": "High-risk procedure, high clot risk: stop warfarin 5 days before and bridge with LMWH, the last dose at least 24 hours before. Restart warfarin that evening, with LMWH until the INR is in range.",
+        "memoryCues": [
+          "Mechanical mitral valve: always bridge."
+        ],
+        "allOptions": {
+          "A": "High-risk procedure.",
+          "B": "Correct.",
+          "C": "High clot risk.",
+          "D": "Contraindicated."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Gastrointestinal Disease; Gastrointestinal Endoscopy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "warfarin",
+        "bridging"
+      ],
+      "teaches": [
+        "b-gi-ac-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gi-alarm",
+      "front": "Alarm features that earn an endoscopy?",
+      "back": "Older age with new symptoms, weight loss, dysphagia, persistent vomiting, bleeding or iron deficiency, mass or jaundice, family history of GI cancer.",
+      "sourceBlockId": "b-gi-alarm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gi-func",
+      "front": "How are IBS and functional dyspepsia diagnosed?",
+      "back": "Positively, by Rome IV symptom criteria when there are no alarm features.",
+      "sourceBlockId": "b-gi-func",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gi-ugib",
+      "front": "When should an upper GI bleed be scoped (ESGE 2021)?",
+      "back": "Within 24 hours, after resuscitation.",
+      "sourceBlockId": "b-gi-bleed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gi-ercp",
+      "front": "ERCP: diagnosis or therapy?",
+      "back": "Therapy. MRCP or EUS make the diagnosis.",
+      "sourceBlockId": "b-gi-ercp-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gi-capsule",
+      "front": "Small-bowel bleeding after a negative OGD and colonoscopy: next test?",
+      "back": "Capsule endoscopy, then device-assisted enteroscopy to treat.",
+      "sourceBlockId": "b-gi-scopes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gi-prep",
+      "front": "Best colonoscopy preparation schedule?",
+      "back": "Split dose: half the evening before, half on the morning.",
+      "sourceBlockId": "b-gi-prep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gi-pep",
+      "front": "Drug to prevent post-ERCP pancreatitis?",
+      "back": "Rectal indomethacin or diclofenac 100 mg.",
+      "sourceBlockId": "b-gi-pep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gi-doac",
+      "front": "DOAC before a high-risk endoscopy?",
+      "back": "Last dose 3 days before (dabigatran, CrCl 30-50: 5 days before). No bridging.",
+      "sourceBlockId": "b-gi-ac-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gi-p2y12",
+      "front": "Clopidogrel before polypectomy, low clot risk?",
+      "back": "Stop 7 days before; continue aspirin.",
+      "sourceBlockId": "b-gi-ac-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gi-warf",
+      "front": "Warfarin before a high-risk endoscopy with a mechanical mitral valve?",
+      "back": "Stop 5 days before and bridge with LMWH.",
+      "sourceBlockId": "b-gi-ac-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gi-stent",
+      "front": "Recent coronary stent, elective endoscopy, P2Y12 needed to stop?",
+      "back": "Defer if possible; never stop without the cardiologist; keep aspirin.",
+      "sourceBlockId": "b-gi-stent-trap",
+      "kind": "manual"
+    }
+  ]
+}

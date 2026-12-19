@@ -1,0 +1,1822 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "dm-diagnosis-types",
+    "title": "Diabetes: diagnosis, types and how it develops",
+    "book": "harrisons-21e",
+    "chapter": 403,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Diabetes mellitus",
+      "Diagnosis of diabetes",
+      "Prediabetes",
+      "Type 1 diabetes",
+      "MODY",
+      "LADA",
+      "Fibrocalculous pancreatic diabetes",
+      "Gestational diabetes",
+      "HbA1c"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3094,
+      "to": 3103
+    },
+    "guidelines": [
+      "ADA Standards of Care in Diabetes 2026",
+      "RSSDI Clinical Practice Recommendations for the Management of Type 2 Diabetes 2022",
+      "Anjana RM et al. ICMR-INDIAB national study, Lancet Diabetes Endocrinol 2023",
+      "MoHFW: Diagnosis and Management of Gestational Diabetes Mellitus, 2018",
+      "ISPAD Clinical Practice Consensus Guidelines 2022: monogenic diabetes"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-dmd-confirm",
+    "q-dmd-mody"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dmd-diagnose",
+      "level": 1,
+      "text": "Diagnosing diabetes and prediabetes",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-what",
+      "content": [
+        {
+          "text": "Diabetes mellitus is a group of disorders that share one finding: "
+        },
+        {
+          "text": "hyperglycaemia from too little insulin, too little insulin action, or both",
+          "bold": true
+        },
+        {
+          "text": ". The diagnostic cut-offs are not arbitrary. They sit where the risk of diabetic retinopathy starts to climb steeply, so a person above them carries the risk of the specific microvascular complications of diabetes. Below them, but above normal, lies prediabetes: a state of high risk for diabetes and for cardiovascular disease, not a disease of its own."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dmd-criteria",
+      "caption": "Diagnostic cut-offs for diabetes and prediabetes in non-pregnant adults (ADA)",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Diabetes",
+        "Prediabetes",
+        "How it is done"
+      ],
+      "rows": [
+        {
+          "id": "r-fpg",
+          "cells": [
+            "Fasting plasma glucose",
+            "**126 mg/dL (7.0 mmol/L) or more**",
+            "100 to 125 mg/dL: impaired fasting glucose (WHO starts at 110)",
+            "No calories for at least 8 hours"
+          ]
+        },
+        {
+          "id": "r-ogtt",
+          "cells": [
+            "2-hour plasma glucose on a 75 g OGTT",
+            "**200 mg/dL (11.1 mmol/L) or more**",
+            "140 to 199 mg/dL: impaired glucose tolerance",
+            "75 g anhydrous glucose in water, in the morning after an overnight fast"
+          ]
+        },
+        {
+          "id": "r-a1c",
+          "cells": [
+            "HbA1c",
+            "**6.5% (48 mmol/mol) or more**",
+            "5.7% to 6.4% (ADA)",
+            "A laboratory method certified by NGSP and standardised to the DCCT assay"
+          ]
+        },
+        {
+          "id": "r-random",
+          "cells": [
+            "Random plasma glucose",
+            "**200 mg/dL or more with classic symptoms** or a hyperglycaemic crisis",
+            "Not used",
+            "Symptoms: polyuria, polydipsia, weight loss"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-confirm",
+      "content": [
+        {
+          "text": "A single abnormal value in a person who feels well is not yet a diagnosis. "
+        },
+        {
+          "text": "Without unequivocal hyperglycaemia, diabetes needs two abnormal results",
+          "bold": true
+        },
+        {
+          "text": ": two different tests from the same sample (say fasting glucose and HbA1c), or the same test on two separate days. If two different tests disagree, the one above the cut-off is repeated, and diabetes is diagnosed if it is abnormal again. A random glucose of 200 mg/dL or more with polyuria, thirst and weight loss, or a hyperglycaemic crisis, needs no second test. Capillary meters and point-of-care HbA1c devices are for monitoring, not diagnosis, unless the device is approved for it."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dmd-confirm-pearl",
+      "content": [
+        {
+          "text": "Two abnormal results, unless the patient is symptomatic or in crisis.",
+          "bold": true
+        },
+        {
+          "text": " One high fasting glucose in a well person is repeated, or confirmed with an HbA1c on the same sample."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-hba1c",
+      "content": [
+        {
+          "text": "HbA1c is glucose stuck to haemoglobin, so it reflects the average glucose of the red cells' lifespan, "
+        },
+        {
+          "text": "about the last 2 to 3 months",
+          "bold": true
+        },
+        {
+          "text": ", weighted to the most recent weeks. It needs no fasting and varies little day to day. But anything that changes red-cell age or haemoglobin structure changes it. "
+        },
+        {
+          "text": "Older red cells read high",
+          "bold": true
+        },
+        {
+          "text": ": iron, vitamin B12 or folate deficiency, and asplenia. "
+        },
+        {
+          "text": "Younger red cells read low",
+          "bold": true
+        },
+        {
+          "text": ": haemolysis, recent bleeding or transfusion, pregnancy, treatment of anaemia with iron or erythropoietin, and haemodialysis. Haemoglobin variants (HbS, HbE, HbD) disturb some assays. Where HbA1c cannot be trusted, diagnose on plasma glucose; fructosamine reflects the last 2 to 3 weeks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmd-q-confirm",
+      "questionId": "q-dmd-confirm"
+    },
+    {
+      "type": "trap",
+      "id": "b-dmd-hba1c-trap",
+      "title": "Where people go wrong: trusting an HbA1c in an anaemic patient",
+      "content": [
+        {
+          "text": "A young woman with heavy periods and a haemoglobin of 8.5 g/dL has an HbA1c of 6.6%. It is tempting to label her diabetic. But "
+        },
+        {
+          "text": "iron deficiency raises HbA1c independently of glucose",
+          "bold": true
+        },
+        {
+          "text": ", by an amount that can cross the 6.5% line. Check her fasting glucose or do an OGTT; correct the iron and recheck. The reverse error is as common: an HbA1c of 5.4% in a patient on dialysis or just after a transfusion does not exclude diabetes."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dmd-india-hba1c",
+      "content": [
+        {
+          "text": "In India the HbA1c caveats are the rule, not the exception. "
+        },
+        {
+          "text": "NFHS-5 (2019 to 2021) found about 57% of women aged 15 to 49 anaemic",
+          "bold": true
+        },
+        {
+          "text": ", mostly from iron deficiency; beta-thalassaemia trait is common in western and northern India, and HbE in the North-East. RSSDI advises confirming a borderline HbA1c with plasma glucose where anaemia or a haemoglobinopathy is likely, and using the OGTT where available. The national NCD programme screens adults aged 30 and over with a random capillary glucose and confirms with venous plasma glucose."
+        }
+      ],
+      "sources": [
+        "NFHS-5 National Report 2019 to 2021, MoHFW",
+        "RSSDI Clinical Practice Recommendations for the Management of Type 2 Diabetes 2022",
+        "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD) operational guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmd-q-hba1c",
+      "questionId": "q-dmd-hba1c"
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-screen",
+      "content": [
+        {
+          "text": "Whom to screen (ADA):",
+          "bold": true
+        },
+        {
+          "text": " every adult from age 35; at any age, adults who are overweight (BMI 25 or more, "
+        },
+        {
+          "text": "23 or more in Asian people",
+          "bold": true
+        },
+        {
+          "text": ") with one more risk factor: a first-degree relative with diabetes, a high-risk ethnic group, cardiovascular disease, hypertension, HDL below 35 mg/dL or triglycerides above 250 mg/dL, polycystic ovary syndrome, physical inactivity, or acanthosis nigricans. Also screen people with prediabetes (yearly), women with past gestational diabetes (at least every 3 years for life), people with HIV, and those on drugs that raise glucose, such as glucocorticoids and atypical antipsychotics. A normal result is repeated at least every 3 years."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-gdm",
+      "content": [
+        {
+          "text": "Gestational diabetes (GDM)",
+          "bold": true
+        },
+        {
+          "text": " is diabetes first found in the second or third trimester that was not clearly present before pregnancy. Diabetes found at the first antenatal visit by the standard non-pregnant cut-offs is overt diabetes in pregnancy, not GDM. ADA tests at 24 to 28 weeks, either by the "
+        },
+        {
+          "text": "one-step 75 g OGTT",
+          "bold": true
+        },
+        {
+          "text": " (GDM if fasting 92 mg/dL or more, 1 hour 180 or more, or 2 hours 153 or more; any one value is enough) or by a two-step test (50 g screen, then 100 g OGTT). After delivery, a 75 g OGTT at 4 to 12 weeks, then lifelong screening: past GDM is one of the strongest predictors of type 2 diabetes."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dmd-india-dipsi",
+      "content": [
+        {
+          "text": "India uses a simpler test. The MoHFW national guideline (2018) adopts the "
+        },
+        {
+          "text": "DIPSI single-step test: 75 g oral glucose whatever the time of the last meal, and a 2-hour plasma glucose of 140 mg/dL or more is GDM",
+          "bold": true
+        },
+        {
+          "text": ". It needs one visit and no fasting, so it suits a primary health centre. Test at the first antenatal visit, and again at 24 to 28 weeks if the first is normal. GDM managed under the programme gets medical nutrition therapy first, then metformin or insulin."
+        }
+      ],
+      "sources": [
+        "MoHFW: Diagnosis and Management of Gestational Diabetes Mellitus, Technical and Operational Guidelines, 2018",
+        "Diabetes in Pregnancy Study Group India (DIPSI)"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dmd-gdm-pearl",
+      "content": [
+        {
+          "text": "Past gestational diabetes is a lifelong risk marker.",
+          "bold": true
+        },
+        {
+          "text": " Test 4 to 12 weeks after delivery, then at least every 3 years, and counsel on weight and activity: a large share of these women develop type 2 diabetes within a decade or two."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmd-q-gdm",
+      "questionId": "q-dmd-gdm"
+    },
+    {
+      "type": "heading",
+      "id": "h-dmd-types",
+      "level": 1,
+      "text": "Types of diabetes, and how to tell them apart",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-classes",
+      "content": [
+        {
+          "text": "The ADA sorts diabetes into four groups. "
+        },
+        {
+          "text": "Type 1",
+          "bold": true
+        },
+        {
+          "text": ": autoimmune destruction of beta cells, usually ending in absolute insulin deficiency; latent autoimmune diabetes in adults (LADA) belongs here. "
+        },
+        {
+          "text": "Type 2",
+          "bold": true
+        },
+        {
+          "text": ": a progressive loss of beta-cell insulin secretion on a background of insulin resistance; about 90% of adult diabetes. "
+        },
+        {
+          "text": "Specific types from other causes",
+          "bold": true
+        },
+        {
+          "text": ": monogenic diabetes, diseases of the exocrine pancreas, endocrinopathies, drugs. "
+        },
+        {
+          "text": "Gestational diabetes",
+          "bold": true
+        },
+        {
+          "text": ". The label guides treatment, but at diagnosis the overlap is large: obese children get type 1, lean adults get type 2, and adults of any age get type 1."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-t1-stages",
+      "content": [
+        {
+          "text": "Type 1 diabetes begins long before symptoms. "
+        },
+        {
+          "text": "Stage 1",
+          "bold": true
+        },
+        {
+          "text": ": two or more islet autoantibodies with normal glucose. "
+        },
+        {
+          "text": "Stage 2",
+          "bold": true
+        },
+        {
+          "text": ": autoantibodies with dysglycaemia. "
+        },
+        {
+          "text": "Stage 3",
+          "bold": true
+        },
+        {
+          "text": ": symptomatic diabetes. The antibodies are against "
+        },
+        {
+          "text": "GAD65, IA-2, insulin and zinc transporter 8 (ZnT8)",
+          "bold": true
+        },
+        {
+          "text": "; the more antibodies, the higher the risk of progressing. Teplizumab, an anti-CD3 antibody, delays stage 3 by a median of about 2 to 3 years when given in stage 2. Onset peaks in childhood and early adolescence, but "
+        },
+        {
+          "text": "more than half of new type 1 diabetes now starts in adults",
+          "bold": true
+        },
+        {
+          "text": ", where it is often mislabelled type 2."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dmd-types-table",
+      "caption": "Type 1, type 2, LADA and MODY side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Type 1",
+        "Type 2",
+        "LADA",
+        "MODY"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            "Usual onset",
+            "Childhood to young adult, but any age",
+            "Usually over 30 (earlier in Indians)",
+            "Over 30",
+            "Before 25 to 35"
+          ]
+        },
+        {
+          "id": "r-build",
+          "cells": [
+            "Build",
+            "Usually lean",
+            "Usually overweight or with central fat",
+            "Often lean",
+            "Lean or average"
+          ]
+        },
+        {
+          "id": "r-ketosis",
+          "cells": [
+            "Ketoacidosis",
+            "Common, may be the first sign",
+            "Rare, under stress",
+            "Late, once insulin-deficient",
+            "Rare"
+          ]
+        },
+        {
+          "id": "r-ab",
+          "cells": [
+            "Islet autoantibodies",
+            "**Positive**",
+            "Negative",
+            "**Positive (often GAD65 alone)**",
+            "Negative"
+          ]
+        },
+        {
+          "id": "r-cpep",
+          "cells": [
+            "C-peptide",
+            "Low, falls to undetectable",
+            "Normal or high early",
+            "Falls over months to years",
+            "**Preserved**"
+          ]
+        },
+        {
+          "id": "r-family",
+          "cells": [
+            "Family history",
+            "Uncommon",
+            "Common",
+            "Variable",
+            "**Autosomal dominant: 2 or 3 generations**"
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            "Treatment",
+            "Insulin from diagnosis",
+            "Lifestyle and oral or injectable drugs",
+            "Insulin early; avoid sulfonylureas",
+            "By gene: often sulfonylurea or nothing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dmd-cpeptide-pearl",
+      "content": [
+        {
+          "text": "C-peptide separates the types once the honeymoon is over. More than 3 years after diagnosis, "
+        },
+        {
+          "text": "a random C-peptide below 200 pmol/L (0.6 ng/mL) means type 1; above 600 pmol/L means type 2 or MODY is likely",
+          "bold": true
+        },
+        {
+          "text": ". Islet antibodies are best measured at diagnosis; GAD65 is the one to send first."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmd-q-lada",
+      "questionId": "q-dmd-lada"
+    },
+    {
+      "type": "table",
+      "id": "b-dmd-mody-table",
+      "caption": "Monogenic diabetes: the forms to know",
+      "rowHeaders": true,
+      "columns": [
+        "Gene",
+        "Clue",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-hnf1a",
+          "cells": [
+            "HNF1A (MODY 3)",
+            "Young, lean, antibody-negative, strong family history; glycosuria at normal glucose (low renal threshold); low hs-CRP",
+            "**Very sensitive to sulfonylureas**: low-dose gliclazide often replaces insulin"
+          ]
+        },
+        {
+          "id": "r-gck",
+          "cells": [
+            "GCK (MODY 2)",
+            "Mild, stable fasting hyperglycaemia (about 100 to 145 mg/dL) from birth; HbA1c rarely above 7.5%; small rise on OGTT",
+            "**None** outside pregnancy; complications are rare"
+          ]
+        },
+        {
+          "id": "r-hnf4a",
+          "cells": [
+            "HNF4A (MODY 1)",
+            "As HNF1A, plus macrosomia and neonatal hypoglycaemia in the baby",
+            "Sulfonylureas"
+          ]
+        },
+        {
+          "id": "r-hnf1b",
+          "cells": [
+            "HNF1B (MODY 5)",
+            "Renal cysts, genital tract malformations, pancreatic atrophy, low magnesium",
+            "Usually insulin"
+          ]
+        },
+        {
+          "id": "r-neonatal",
+          "cells": [
+            "KCNJ11 or ABCC8 (neonatal diabetes)",
+            "Diabetes before 6 months of age, often with DKA",
+            "**High-dose sulfonylurea**, which often replaces insulin"
+          ]
+        },
+        {
+          "id": "r-mito",
+          "cells": [
+            "Mitochondrial m.3243A>G",
+            "Maternal inheritance, sensorineural deafness, short stature",
+            "Insulin often needed; avoid metformin"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dmd-mody-trap",
+      "title": "Where people go wrong: a lifetime of insulin for a gene that needed a tablet",
+      "content": [
+        {
+          "text": "A 24-year-old has been on insulin for 6 years as \"type 1\". She has never had ketoacidosis, needs only small doses, and her mother and grandmother had diabetes in their twenties. "
+        },
+        {
+          "text": "Antibody-negative diabetes with preserved C-peptide across generations is MODY until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Genetic testing can move an HNF1A patient to a sulfonylurea and spare a GCK patient any treatment. Every infant diagnosed before 6 months of age needs genetic testing at once."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmd-q-mody",
+      "questionId": "q-dmd-mody"
+    },
+    {
+      "type": "list",
+      "id": "b-dmd-secondary",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pancreas",
+          "text": [
+            {
+              "text": "Exocrine pancreas:",
+              "bold": true
+            },
+            {
+              "text": " chronic pancreatitis (including fibrocalculous), pancreatectomy, cystic fibrosis, haemochromatosis, pancreatic cancer."
+            }
+          ]
+        },
+        {
+          "id": "i-endo",
+          "text": [
+            {
+              "text": "Endocrinopathies:",
+              "bold": true
+            },
+            {
+              "text": " Cushing syndrome, acromegaly, phaeochromocytoma, glucagonoma, somatostatinoma, hyperthyroidism, primary aldosteronism."
+            }
+          ]
+        },
+        {
+          "id": "i-drugs",
+          "text": [
+            {
+              "text": "Drugs:",
+              "bold": true
+            },
+            {
+              "text": " glucocorticoids, thiazides, atypical antipsychotics (olanzapine, clozapine), tacrolimus and other calcineurin inhibitors (post-transplant diabetes), some HIV protease inhibitors, niacin; immune checkpoint inhibitors cause an abrupt, insulin-deficient diabetes that often presents as DKA."
+            }
+          ]
+        },
+        {
+          "id": "i-syndromes",
+          "text": [
+            {
+              "text": "Genetic syndromes:",
+              "bold": true
+            },
+            {
+              "text": " Down, Turner, Klinefelter, Prader-Willi, Wolfram (diabetes insipidus, diabetes mellitus, optic atrophy, deafness)."
+            }
+          ]
+        },
+        {
+          "id": "i-ir",
+          "text": [
+            {
+              "text": "Severe insulin resistance:",
+              "bold": true
+            },
+            {
+              "text": " insulin receptor mutations, lipodystrophies, anti-insulin-receptor antibodies."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dmd-india-fcpd",
+      "content": [
+        {
+          "text": "Fibrocalculous pancreatic diabetes (FCPD)",
+          "bold": true
+        },
+        {
+          "text": " is a form of tropical chronic pancreatitis described mostly from southern India (Kerala, Tamil Nadu), Bangladesh and parts of Africa. The picture: a "
+        },
+        {
+          "text": "young, lean person from a poor background, recurrent abdominal pain from childhood, steatorrhoea, and large calculi in the pancreatic ducts on a plain abdominal X-ray",
+          "bold": true
+        },
+        {
+          "text": ". Diabetes appears in the teens or twenties, usually needs insulin, yet "
+        },
+        {
+          "text": "ketoacidosis is rare",
+          "bold": true
+        },
+        {
+          "text": ", because some beta-cell function remains and glucagon is also lost. The risk of pancreatic cancer is high. SPINK1 variants are common; the old cassava theory has not held up. FCPD is becoming less common as nutrition improves."
+        }
+      ],
+      "sources": [
+        "Mohan V, Premalatha G, Pitchumoni CS. Tropical chronic pancreatitis: an update. J Clin Gastroenterol 2003",
+        "Barman KK, Premalatha G, Mohan V. Tropical chronic pancreatitis. Postgrad Med J 2003"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-dmd-fcpd-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "f99b862aaf269d2c43a6e4ec23e2d07f15f09884d2404d800dffa42a313eba42",
+        "width": 800,
+        "height": 480
+      },
+      "alt": "Axial plain CT of the upper abdomen: a chain of bright white calcific densities runs along the line of the pancreas in front of the spine, with a red arrow on the largest one.",
+      "caption": "Fibrocalculous pancreatic diabetes on plain CT: dense calculi along the pancreas (arrow), in a young patient with SPINK1 variants. Stones this large often show on a plain abdominal X-ray too.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Plain CT showing multiple pancreatic calcifications and a dilated main pancreatic duct in fibrocalculous pancreatic diabetes (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12499759/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Medicine (Baltimore) 2025;104(40):e44613, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-dmd-pancca-pearl",
+      "content": [
+        {
+          "text": "New diabetes after 50 with weight loss and no family history: think of pancreatic cancer.",
+          "bold": true
+        },
+        {
+          "text": " Diabetes can precede the cancer's symptoms by months."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmd-q-fcpd",
+      "questionId": "q-dmd-fcpd"
+    },
+    {
+      "type": "heading",
+      "id": "h-dmd-patho",
+      "level": 1,
+      "text": "How type 1 and type 2 diabetes develop",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-secretion",
+      "content": [
+        {
+          "text": "How a beta cell secretes insulin.",
+          "bold": true
+        },
+        {
+          "text": " Glucose enters the beta cell and is phosphorylated by "
+        },
+        {
+          "text": "glucokinase, the cell's glucose sensor",
+          "bold": true
+        },
+        {
+          "text": " (which is why a GCK mutation resets the glucose set-point). Its metabolism raises the ATP to ADP ratio, which "
+        },
+        {
+          "text": "closes the ATP-sensitive potassium channel",
+          "bold": true
+        },
+        {
+          "text": " (Kir6.2, gene KCNJ11, with its regulator SUR1, gene ABCC8). The membrane depolarises, voltage-gated calcium channels open, and insulin granules are released. Sulfonylureas close the same channel by binding SUR1; activating mutations that hold it open cause neonatal diabetes. Proinsulin is cut into insulin and "
+        },
+        {
+          "text": "C-peptide in equal amounts",
+          "bold": true
+        },
+        {
+          "text": "; C-peptide escapes first-pass hepatic clearance, so it measures the body's own insulin even in a patient injecting insulin."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-incretin",
+      "content": [
+        {
+          "text": "Oral glucose releases far more insulin than the same glucose given intravenously. This "
+        },
+        {
+          "text": "incretin effect",
+          "bold": true
+        },
+        {
+          "text": " comes from GLP-1 (from L cells of the distal gut) and GIP (from K cells of the proximal gut), which amplify glucose-dependent insulin secretion; GLP-1 also suppresses glucagon, slows gastric emptying and reduces appetite. "
+        },
+        {
+          "text": "In type 2 diabetes the incretin effect is blunted",
+          "bold": true
+        },
+        {
+          "text": ", which is the basis of GLP-1 receptor agonists, DPP-4 inhibitors and tirzepatide (a dual GIP and GLP-1 agonist)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-action",
+      "content": [
+        {
+          "text": "How insulin acts.",
+          "bold": true
+        },
+        {
+          "text": " Insulin binds a tyrosine kinase receptor; through insulin receptor substrates and the PI3K and Akt pathway it moves "
+        },
+        {
+          "text": "GLUT4 transporters to the surface of muscle and fat cells",
+          "bold": true
+        },
+        {
+          "text": ", so muscle takes up most of a meal's glucose. It stops the liver making glucose (gluconeogenesis and glycogen breakdown), stops fat breaking down (lipolysis) and, at low levels, stops ketone production. That last action needs the least insulin, which is why ketoacidosis means near-absent insulin, and why a little basal insulin prevents it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmd-q-katp",
+      "questionId": "q-dmd-katp"
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-t1-path",
+      "content": [
+        {
+          "text": "Type 1 diabetes",
+          "bold": true
+        },
+        {
+          "text": " is a T-cell mediated autoimmune attack on beta cells (insulitis); the antibodies are markers, not the weapon. About half the genetic risk lies in the "
+        },
+        {
+          "text": "HLA region on chromosome 6: DR3-DQ2 and DR4-DQ8 carry the most risk",
+          "bold": true
+        },
+        {
+          "text": ", highest in the heterozygote, and DQB1*0602 protects. Identical twins are far from always concordant, so an environmental trigger, perhaps an enteroviral infection, is thought to start it. After insulin is begun, a \"honeymoon\" of low insulin needs may follow for months. Other autoimmune diseases cluster with it: "
+        },
+        {
+          "text": "screen for thyroid disease and coeliac disease",
+          "bold": true
+        },
+        {
+          "text": ", and think of Addison disease, pernicious anaemia and vitiligo."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-t2-path",
+      "content": [
+        {
+          "text": "Type 2 diabetes",
+          "bold": true
+        },
+        {
+          "text": " needs two defects. "
+        },
+        {
+          "text": "Insulin resistance",
+          "bold": true
+        },
+        {
+          "text": " in muscle, liver and fat comes from genes, central and ectopic fat, inactivity and ageing. For years the beta cells compensate with hyperinsulinaemia. "
+        },
+        {
+          "text": "Diabetes appears only when the beta cells fail to keep up",
+          "bold": true
+        },
+        {
+          "text": ", and their function keeps falling after diagnosis: glucose toxicity, lipotoxicity, amyloid made from islet amyloid polypeptide (amylin), and fewer cells. Genetics is polygenic, with TCF7L2 the strongest common locus, and family history is strong: concordance in identical twins is much higher than in type 1."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dmd-octet",
+      "caption": "The defects of type 2 diabetes and the drugs that target them",
+      "rowHeaders": true,
+      "columns": [
+        "Organ or defect",
+        "What goes wrong",
+        "Drugs that act here"
+      ],
+      "rows": [
+        {
+          "id": "r-beta",
+          "cells": [
+            "Beta cell",
+            "Too little insulin, lost first phase",
+            "GLP-1 RA, tirzepatide, DPP-4 inhibitors, sulfonylureas"
+          ]
+        },
+        {
+          "id": "r-alpha",
+          "cells": [
+            "Alpha cell",
+            "Too much glucagon",
+            "GLP-1 RA, DPP-4 inhibitors"
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            "Liver",
+            "Glucose output not suppressed",
+            "Metformin, pioglitazone"
+          ]
+        },
+        {
+          "id": "r-muscle",
+          "cells": [
+            "Muscle",
+            "Poor glucose uptake",
+            "Pioglitazone; exercise"
+          ]
+        },
+        {
+          "id": "r-fat",
+          "cells": [
+            "Fat",
+            "Excess lipolysis, free fatty acids",
+            "Pioglitazone"
+          ]
+        },
+        {
+          "id": "r-gut",
+          "cells": [
+            "Gut",
+            "Blunted incretin effect",
+            "GLP-1 RA, DPP-4 inhibitors"
+          ]
+        },
+        {
+          "id": "r-kidney",
+          "cells": [
+            "Kidney",
+            "More glucose reabsorbed (SGLT2 up-regulated)",
+            "SGLT2 inhibitors"
+          ]
+        },
+        {
+          "id": "r-brain",
+          "cells": [
+            "Brain",
+            "Appetite, insulin resistance",
+            "GLP-1 RA, tirzepatide"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dmd-ir-trap",
+      "title": "Where people go wrong: type 2 as \"just insulin resistance\"",
+      "content": [
+        {
+          "text": "Most obese, insulin-resistant people never develop diabetes. "
+        },
+        {
+          "text": "What turns insulin resistance into diabetes is beta-cell failure.",
+          "bold": true
+        },
+        {
+          "text": " That is why type 2 diabetes progresses despite good adherence, why most patients need more drugs over time, and why many eventually need insulin. It is the natural history, not the patient's failure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmd-q-t2path",
+      "questionId": "q-dmd-t2path"
+    },
+    {
+      "type": "pearl",
+      "id": "b-dmd-an-pearl",
+      "content": [
+        {
+          "text": "Acanthosis nigricans",
+          "bold": true
+        },
+        {
+          "text": ", velvety brown thickening in the neck folds and axillae, is a visible marker of hyperinsulinaemia and a reason to screen for diabetes. Sudden, widespread acanthosis in an older adult who is not obese points instead to an internal cancer, classically gastric adenocarcinoma."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-dmd-an-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "f51e735b8344337ed4ec4b5f895b33aed0105d3e448a70730c48a2843a06f697",
+        "width": 1600,
+        "height": 2533
+      },
+      "alt": "The back of a child's neck below the hairline: the skin is dark brown, thickened and finely ridged, a velvety band from ear to ear above the collar of a pink shirt.",
+      "caption": "Acanthosis nigricans on the back of the neck: dark, thickened, velvety skin. Here it marks severe insulin resistance from an insulin receptor disorder; far more often it marks the hyperinsulinaemia of obesity and type 2 diabetes.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Severe acanthosis nigricans of the neck (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13695952/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Oxf Med Case Reports 2026;2026(10):omag199, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "heading",
+      "id": "h-dmd-india",
+      "level": 1,
+      "text": "Diabetes in India: numbers and phenotypes",
+      "minutes": 5
+    },
+    {
+      "type": "india",
+      "id": "b-dmd-india-indiab",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ICMR-INDIAB study",
+          "bold": true
+        },
+        {
+          "text": ", a national survey of about 113,000 adults across every state and union territory (2008 to 2020), found "
+        },
+        {
+          "text": "diabetes in 11.4% and prediabetes in 15.3%",
+          "bold": true
+        },
+        {
+          "text": ": about 101 million people with diabetes and 136 million with prediabetes in 2021. Prevalence was highest in Goa, Puducherry and Kerala, and higher in towns than villages. In several less developed states prediabetes far exceeded diabetes, a sign of the wave still to come. Generalised obesity (28.6%), abdominal obesity (39.5%) and hypertension (35.5%) were common alongside."
+        }
+      ],
+      "sources": [
+        "Anjana RM et al. ICMR-INDIAB national study, Lancet Diabetes Endocrinol 2023",
+        "ICMR-INDIAB: Indian Council of Medical Research, India Diabetes study"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-phenotype",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Asian Indian phenotype",
+          "bold": true
+        },
+        {
+          "text": ": at the same BMI, Indians carry more body fat, more of it visceral and in the liver, and less muscle than white Europeans, and they are more insulin resistant. Diabetes comes about a decade earlier and at a lower BMI. Hence Asian cut-offs: "
+        },
+        {
+          "text": "BMI 23 is overweight and 25 is obese",
+          "bold": true
+        },
+        {
+          "text": ", and a waist of "
+        },
+        {
+          "text": "90 cm in men and 80 cm in women",
+          "bold": true
+        },
+        {
+          "text": " marks abdominal obesity. A 2025 Indian consensus goes further: BMI 23 or more is obesity, staged by abdominal fat and by its effects on organs and function. The \"thin-fat\" baby (Yajnik): Indian newborns are small but relatively fat, and low birth weight followed by rapid weight gain in childhood raises later risk; maternal vitamin B12 deficiency is implicated."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmd-lean",
+      "content": [
+        {
+          "text": "Lean diabetes.",
+          "bold": true
+        },
+        {
+          "text": " A substantial share of Indians with diabetes have a BMI below 23. Many are not type 1: they are antibody-negative and do not readily develop ketosis, but their "
+        },
+        {
+          "text": "beta-cell secretion is poor",
+          "bold": true
+        },
+        {
+          "text": " and they often need insulin early. Data-driven clustering of Indian patients (the INSPIRED study, Chennai) found the "
+        },
+        {
+          "text": "severe insulin-deficient cluster far more common than in Europeans",
+          "bold": true
+        },
+        {
+          "text": ", alongside insulin-resistant obese, combined, and mild age-related clusters. Undernutrition in early life is one proposed cause, and the International Diabetes Federation recognised malnutrition-related diabetes as \"type 5 diabetes\" in 2025."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmd-q-asian",
+      "questionId": "q-dmd-asian"
+    },
+    {
+      "type": "trap",
+      "id": "b-dmd-lean-trap",
+      "title": "Where people go wrong: a lean young Indian with diabetes",
+      "content": [
+        {
+          "text": "Labelling every lean young patient \"type 1\" commits them to lifelong insulin; labelling them \"type 2\" may miss autoimmune disease. "
+        },
+        {
+          "text": "Sort them with islet antibodies and C-peptide, an abdominal X-ray for pancreatic calculi, and a family history for MODY.",
+          "bold": true
+        },
+        {
+          "text": " Each answer changes treatment: insulin for type 1, a sulfonylurea for HNF1A-MODY, pancreatic enzymes with insulin for FCPD, and early insulin for severe insulin-deficient type 2."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-dmd-summary",
+      "points": [
+        {
+          "id": "p-criteria",
+          "text": [
+            {
+              "text": "Diabetes: fasting glucose 126 or more, 2-hour OGTT 200 or more, HbA1c 6.5% or more, or random 200 or more with symptoms."
+            }
+          ]
+        },
+        {
+          "id": "p-confirm",
+          "text": [
+            {
+              "text": "Two abnormal results are needed unless the patient is symptomatic or in crisis."
+            }
+          ]
+        },
+        {
+          "id": "p-a1c",
+          "text": [
+            {
+              "text": "HbA1c reads high in iron deficiency and low after haemolysis, bleeding, transfusion, pregnancy and dialysis: use glucose then."
+            }
+          ]
+        },
+        {
+          "id": "p-gdm",
+          "text": [
+            {
+              "text": "GDM in India: DIPSI, 75 g glucose non-fasting, 2-hour value 140 or more."
+            }
+          ]
+        },
+        {
+          "id": "p-t1",
+          "text": [
+            {
+              "text": "Type 1 is autoimmune (GAD65, IA-2, insulin, ZnT8), staged by antibodies and glucose; half of new cases are adults."
+            }
+          ]
+        },
+        {
+          "id": "p-cpep",
+          "text": [
+            {
+              "text": "C-peptide below 200 pmol/L after 3 years means type 1."
+            }
+          ]
+        },
+        {
+          "id": "p-mody",
+          "text": [
+            {
+              "text": "MODY: HNF1A and HNF4A respond to sulfonylureas; GCK needs no treatment; neonatal KATP diabetes needs high-dose sulfonylurea."
+            }
+          ]
+        },
+        {
+          "id": "p-fcpd",
+          "text": [
+            {
+              "text": "FCPD: young, lean, abdominal pain, pancreatic calculi, insulin-requiring but ketosis-resistant."
+            }
+          ]
+        },
+        {
+          "id": "p-t2",
+          "text": [
+            {
+              "text": "Type 2 is insulin resistance plus progressive beta-cell failure."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: 11.4% diabetes, 15.3% prediabetes (ICMR-INDIAB); BMI 23 overweight, 25 obese; lean insulin-deficient diabetes is common."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dmd-confirm",
+      "stem": "A 46-year-old office worker has a fasting plasma glucose of 134 mg/dL on a routine check. He has no symptoms. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diagnose type 2 diabetes and start metformin"
+        },
+        {
+          "key": "B",
+          "text": "Repeat the fasting glucose on another day, or measure HbA1c"
+        },
+        {
+          "key": "C",
+          "text": "Capillary glucose with a home meter for a week"
+        },
+        {
+          "key": "D",
+          "text": "Tell him it is prediabetes and recheck in a year"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "134 is above 126, so it feels diagnostic. But one abnormal value in a symptom-free person needs confirming.",
+          "C": "A meter feels like a quick confirmation, but meters are for monitoring, not diagnosis.",
+          "D": "Prediabetes is fasting glucose 100 to 125; 134 is in the diabetes range and must be confirmed, not downgraded."
+        },
+        "whyRight": "Without symptoms or a crisis, diabetes needs two abnormal results: the same test repeated on another day, or a second test such as HbA1c, which can be run on the same sample.",
+        "memoryCues": [
+          "Two strikes, unless symptomatic.",
+          "One high fasting glucose: confirm, then treat."
+        ],
+        "allOptions": {
+          "A": "Premature: one value.",
+          "B": "Correct.",
+          "C": "Meters do not diagnose.",
+          "D": "Wrong range: 134 is diabetic range."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "diabetes",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-dmd-confirm"
+      ]
+    },
+    {
+      "id": "q-dmd-hba1c",
+      "stem": "A 32-year-old woman with menorrhagia has haemoglobin 8.2 g/dL, MCV 68 fL and an HbA1c of 6.7%. Her fasting plasma glucose is 92 mg/dL. What best explains the HbA1c?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Early type 2 diabetes with normal fasting glucose"
+        },
+        {
+          "key": "B",
+          "text": "Iron deficiency prolonging red-cell lifespan"
+        },
+        {
+          "key": "C",
+          "text": "Recent blood loss"
+        },
+        {
+          "key": "D",
+          "text": "Laboratory error; repeat the HbA1c"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Isolated high HbA1c can be early diabetes, but here a clear reason to distrust the HbA1c sits in front of you.",
+          "C": "Bleeding is her problem, but acute blood loss makes young red cells and lowers HbA1c.",
+          "D": "Repeating the same test repeats the same bias."
+        },
+        "whyRight": "Iron deficiency anaemia raises HbA1c independently of glucose, because the red cells circulate longer and glycate more. Diagnose on plasma glucose or an OGTT and recheck HbA1c after iron.",
+        "memoryCues": [
+          "Old red cells, high HbA1c; young red cells, low HbA1c.",
+          "Anaemic? Trust glucose."
+        ],
+        "allOptions": {
+          "A": "Glucose is normal; the HbA1c is biased.",
+          "B": "Correct.",
+          "C": "Acute loss lowers HbA1c.",
+          "D": "The bias is biological, not an error."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          },
+          {
+            "source": "RSSDI Clinical Practice Recommendations for the Management of Type 2 Diabetes 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diabetes",
+        "hba1c"
+      ],
+      "teaches": [
+        "b-dmd-hba1c"
+      ]
+    },
+    {
+      "id": "q-dmd-gdm",
+      "stem": "At 26 weeks a pregnant woman at a primary health centre in Bihar has her DIPSI test. Two hours after 75 g of glucose, taken after breakfast, her plasma glucose is 148 mg/dL. How should this be read?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal: the test is invalid because she was not fasting"
+        },
+        {
+          "key": "B",
+          "text": "Gestational diabetes"
+        },
+        {
+          "key": "C",
+          "text": "Repeat as a 100 g three-hour OGTT"
+        },
+        {
+          "key": "D",
+          "text": "Overt diabetes in pregnancy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Most OGTTs need a fast, but the DIPSI test is designed to be done whatever the time of the last meal.",
+          "C": "The two-step 100 g test is a US option, not the Indian national method.",
+          "D": "Overt diabetes uses the non-pregnant cut-offs (2-hour 200 or more, or fasting 126); 148 is below them."
+        },
+        "whyRight": "The MoHFW 2018 guideline uses a single non-fasting 75 g test: a 2-hour plasma glucose of 140 mg/dL or more is gestational diabetes.",
+        "memoryCues": [
+          "DIPSI: 75 g, any time, 140 at 2 hours."
+        ],
+        "allOptions": {
+          "A": "DIPSI needs no fast.",
+          "B": "Correct.",
+          "C": "Not the Indian method.",
+          "D": "Below overt cut-offs."
+        },
+        "references": [
+          {
+            "source": "MoHFW: Diagnosis and Management of Gestational Diabetes Mellitus, Technical and Operational Guidelines, 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "gestational diabetes",
+        "india"
+      ],
+      "teaches": [
+        "b-dmd-india-dipsi"
+      ]
+    },
+    {
+      "id": "q-dmd-lada",
+      "stem": "A 41-year-old lean man was diagnosed with type 2 diabetes a year ago. Despite metformin and glimepiride his HbA1c has risen from 7.8% to 10.4% and he has lost 5 kg. GAD65 antibodies are strongly positive. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add a DPP-4 inhibitor"
+        },
+        {
+          "key": "B",
+          "text": "Increase glimepiride to the maximum dose"
+        },
+        {
+          "key": "C",
+          "text": "Start insulin"
+        },
+        {
+          "key": "D",
+          "text": "Add pioglitazone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Adding a tablet is the usual step in type 2 diabetes, but this is autoimmune diabetes with failing beta cells.",
+          "B": "Pushing the sulfonylurea feels logical, but it flogs beta cells that are being destroyed and fails soon.",
+          "D": "An insulin sensitiser does not help a patient who is running out of insulin."
+        },
+        "whyRight": "Rapid failure of oral drugs, weight loss and GAD65 antibodies in a lean adult mean LADA, a slow form of type 1 diabetes. He needs insulin now; sulfonylureas may hasten beta-cell loss.",
+        "memoryCues": [
+          "Lean, failing tablets, GAD positive: LADA, give insulin."
+        ],
+        "allOptions": {
+          "A": "Too weak for insulin deficiency.",
+          "B": "Fails fast; may hasten loss.",
+          "C": "Correct.",
+          "D": "Wrong defect."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          },
+          {
+            "source": "ADA/EASD consensus report on the management of type 1 diabetes in adults 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diabetes",
+        "classification",
+        "lada"
+      ],
+      "teaches": [
+        "b-dmd-types-table"
+      ]
+    },
+    {
+      "id": "q-dmd-mody",
+      "stem": "A 19-year-old lean student has diabetes found on a check-up. Islet antibodies are negative and C-peptide is normal. Her father and grandmother were diagnosed in their twenties. Genetic testing shows an HNF1A mutation. What is the best treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Basal-bolus insulin"
+        },
+        {
+          "key": "B",
+          "text": "Low-dose sulfonylurea such as gliclazide"
+        },
+        {
+          "key": "C",
+          "text": "No treatment; it is a benign form"
+        },
+        {
+          "key": "D",
+          "text": "An SGLT2 inhibitor"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Insulin feels safe in a young patient with diabetes, but HNF1A-MODY is exquisitely sensitive to sulfonylureas and rarely needs it early.",
+          "C": "No treatment is right for GCK-MODY, not HNF1A, which causes complications if untreated.",
+          "D": "SGLT2 inhibitors are modern and weight-friendly, but they are not the targeted drug, and HNF1A patients already have glycosuria."
+        },
+        "whyRight": "HNF1A-MODY responds to a low dose of sulfonylurea, which often controls glucose for years and can replace insulin.",
+        "memoryCues": [
+          "HNF1A: a little sulfonylurea goes a long way.",
+          "GCK: leave it alone."
+        ],
+        "allOptions": {
+          "A": "Usually unnecessary.",
+          "B": "Correct.",
+          "C": "That is GCK.",
+          "D": "Not the targeted therapy."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          },
+          {
+            "source": "ISPAD Clinical Practice Consensus Guidelines 2022: monogenic diabetes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mody",
+        "classification"
+      ],
+      "teaches": [
+        "b-dmd-mody-table"
+      ]
+    },
+    {
+      "id": "q-dmd-fcpd",
+      "stem": "A 22-year-old thin man from Kerala has had bouts of upper abdominal pain since childhood and bulky, oily stools. His diabetes needs 40 units of insulin a day, yet he has never had ketoacidosis. Which test is most likely to show the cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "GAD65 antibodies"
+        },
+        {
+          "key": "B",
+          "text": "Plain X-ray of the abdomen"
+        },
+        {
+          "key": "C",
+          "text": "Genetic testing for HNF1A"
+        },
+        {
+          "key": "D",
+          "text": "Serum cortisol after dexamethasone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An insulin-treated young patient suggests type 1, but the pain, steatorrhoea and absence of ketosis point to the pancreas.",
+          "C": "Young and lean fits MODY, but MODY does not cause pain or steatorrhoea.",
+          "D": "Cushing syndrome causes diabetes, but not with steatorrhoea and abdominal pain from childhood."
+        },
+        "whyRight": "This is fibrocalculous pancreatic diabetes. Large ductal calculi are visible on a plain abdominal X-ray. Diabetes needs insulin but ketosis is rare.",
+        "memoryCues": [
+          "Pain, steatorrhoea, stones, diabetes: FCPD."
+        ],
+        "allOptions": {
+          "A": "Type 1 does not explain pain or steatorrhoea.",
+          "B": "Correct.",
+          "C": "MODY has no exocrine features.",
+          "D": "No features of Cushing."
+        },
+        "references": [
+          {
+            "source": "Mohan V, Premalatha G, Pitchumoni CS. Tropical chronic pancreatitis: an update. J Clin Gastroenterol 2003"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fcpd",
+        "india",
+        "classification"
+      ],
+      "teaches": [
+        "b-dmd-india-fcpd"
+      ]
+    },
+    {
+      "id": "q-dmd-katp",
+      "stem": "A 3-month-old infant presents in diabetic ketoacidosis. Genetic testing finds an activating mutation in KCNJ11. Once stable, what is the best long-term treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lifelong insulin"
+        },
+        {
+          "key": "B",
+          "text": "High-dose oral sulfonylurea"
+        },
+        {
+          "key": "C",
+          "text": "Metformin"
+        },
+        {
+          "key": "D",
+          "text": "Diazoxide"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Insulin is the default for a baby in DKA, but this mutation has a targeted oral fix.",
+          "C": "Metformin works on the liver, not on the channel defect.",
+          "D": "Diazoxide opens KATP channels and causes hyperglycaemia: the opposite of what is needed."
+        },
+        "whyRight": "The mutation holds the beta-cell KATP channel open, so the cell cannot depolarise. Sulfonylureas close the channel through SUR1 and restore insulin secretion; most children come off insulin.",
+        "memoryCues": [
+          "Channel stuck open: close it with a sulfonylurea."
+        ],
+        "allOptions": {
+          "A": "Often not needed after the switch.",
+          "B": "Correct.",
+          "C": "Wrong mechanism.",
+          "D": "Opens the channel: worsens it."
+        },
+        "references": [
+          {
+            "source": "ISPAD Clinical Practice Consensus Guidelines 2022: monogenic diabetes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neonatal diabetes",
+        "physiology"
+      ],
+      "teaches": [
+        "b-dmd-secretion"
+      ]
+    },
+    {
+      "id": "q-dmd-t2path",
+      "stem": "A 52-year-old man with type 2 diabetes for 8 years has taken metformin and glimepiride faithfully and his weight is stable, but his HbA1c has risen year after year. What mainly explains this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rising insulin resistance from ageing"
+        },
+        {
+          "key": "B",
+          "text": "Progressive decline in beta-cell function"
+        },
+        {
+          "key": "C",
+          "text": "Antibodies against insulin"
+        },
+        {
+          "key": "D",
+          "text": "Tolerance to metformin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Insulin resistance matters, but it changes little with stable weight; it does not explain a steady rise.",
+          "C": "Insulin antibodies are a feature of type 1 or of insulin therapy, not this.",
+          "D": "Metformin does not lose effect by tolerance."
+        },
+        "whyRight": "Beta-cell function keeps falling after diagnosis in type 2 diabetes. That is why drugs must be added over time.",
+        "memoryCues": [
+          "Type 2 progresses because beta cells fail."
+        ],
+        "allOptions": {
+          "A": "Not the main driver.",
+          "B": "Correct.",
+          "C": "Not a feature.",
+          "D": "No tolerance."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          },
+          {
+            "source": "UK Prospective Diabetes Study (UKPDS)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "type 2 diabetes",
+        "pathophysiology"
+      ],
+      "teaches": [
+        "b-dmd-t2-path"
+      ]
+    },
+    {
+      "id": "q-dmd-asian",
+      "stem": "A 29-year-old software engineer from Pune has a BMI of 24 kg/m2, a waist of 94 cm and a father with type 2 diabetes. Should he be screened for diabetes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No: he is under 35"
+        },
+        {
+          "key": "B",
+          "text": "No: his BMI is under 25"
+        },
+        {
+          "key": "C",
+          "text": "Yes: for an Asian Indian his BMI and waist count as excess weight, and he has a risk factor"
+        },
+        {
+          "key": "D",
+          "text": "Only if he develops symptoms"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Age 35 is the universal starting age, but overweight people with a risk factor are screened at any age.",
+          "B": "25 is the cut-off for most people; for Asian people it is 23.",
+          "D": "Waiting for symptoms misses years of silent hyperglycaemia."
+        },
+        "whyRight": "BMI 23 or more counts as overweight in Asian people, and his waist exceeds 90 cm. With a first-degree relative with diabetes, he should be screened now.",
+        "memoryCues": [
+          "Asian Indians: 23, 25, 90 and 80."
+        ],
+        "allOptions": {
+          "A": "Risk factors lower the age.",
+          "B": "Wrong cut-off for Asians.",
+          "C": "Correct.",
+          "D": "Screening is for the symptom-free."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          },
+          {
+            "source": "Misra A et al. Consensus statement for diagnosis of obesity, abdominal obesity and the metabolic syndrome for Asian Indians. J Assoc Physicians India 2009"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "screening",
+        "india"
+      ],
+      "teaches": [
+        "b-dmd-screen",
+        "b-dmd-phenotype"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dmd-criteria",
+      "front": "Four ways to diagnose diabetes?",
+      "back": "Fasting glucose 126 mg/dL or more; 2-hour OGTT 200 or more; HbA1c 6.5% or more; random 200 or more with symptoms or crisis.",
+      "sourceBlockId": "b-dmd-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-prediabetes",
+      "front": "Prediabetes ranges (ADA)?",
+      "back": "Fasting 100 to 125 mg/dL; 2-hour OGTT 140 to 199; HbA1c 5.7% to 6.4%.",
+      "sourceBlockId": "b-dmd-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-confirm",
+      "front": "When does one abnormal result diagnose diabetes?",
+      "back": "Only with classic symptoms and random glucose 200 or more, or a hyperglycaemic crisis. Otherwise, two abnormal results.",
+      "sourceBlockId": "b-dmd-confirm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-a1c-bias",
+      "front": "What makes HbA1c read falsely high, and falsely low?",
+      "back": "High: iron, B12 or folate deficiency, asplenia. Low: haemolysis, bleeding, transfusion, pregnancy, iron or EPO therapy, dialysis.",
+      "sourceBlockId": "b-dmd-hba1c",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-dipsi",
+      "front": "DIPSI test for GDM?",
+      "back": "75 g oral glucose whatever the last meal; 2-hour plasma glucose 140 mg/dL or more is GDM.",
+      "sourceBlockId": "b-dmd-india-dipsi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-t1-ab",
+      "front": "The four islet autoantibodies?",
+      "back": "GAD65, IA-2, insulin (IAA) and zinc transporter 8 (ZnT8).",
+      "sourceBlockId": "b-dmd-t1-stages",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-cpeptide",
+      "front": "C-peptide cut-offs to separate type 1 from type 2?",
+      "back": "After 3 years: below 200 pmol/L, type 1; above 600 pmol/L, type 2 or MODY likely.",
+      "sourceBlockId": "b-dmd-cpeptide-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-hnf1a",
+      "front": "HNF1A-MODY: clue and treatment?",
+      "back": "Lean, antibody-negative, dominant family history, glycosuria; low-dose sulfonylurea.",
+      "sourceBlockId": "b-dmd-mody-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-gck",
+      "front": "GCK-MODY?",
+      "back": "Mild stable fasting hyperglycaemia from birth; no treatment outside pregnancy.",
+      "sourceBlockId": "b-dmd-mody-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-fcpd",
+      "front": "Fibrocalculous pancreatic diabetes: the picture?",
+      "back": "Young, lean, South India, abdominal pain, steatorrhoea, pancreatic calculi on X-ray; insulin-requiring but ketosis-resistant.",
+      "sourceBlockId": "b-dmd-india-fcpd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-katp",
+      "front": "How does glucose trigger insulin release?",
+      "back": "Glucokinase, rising ATP, KATP channel (Kir6.2/SUR1) closes, depolarisation, calcium entry, exocytosis.",
+      "sourceBlockId": "b-dmd-secretion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-hla",
+      "front": "HLA types of type 1 diabetes?",
+      "back": "Risk: DR3-DQ2 and DR4-DQ8 (heterozygote highest). Protective: DQB1*0602.",
+      "sourceBlockId": "b-dmd-t1-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-t2-two",
+      "front": "The two defects of type 2 diabetes?",
+      "back": "Insulin resistance, and beta-cell failure that turns it into diabetes and keeps progressing.",
+      "sourceBlockId": "b-dmd-t2-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-indiab",
+      "front": "ICMR-INDIAB prevalence?",
+      "back": "Diabetes 11.4%, prediabetes 15.3% of Indian adults: about 101 and 136 million (2021).",
+      "sourceBlockId": "b-dmd-india-indiab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-asian-cutoffs",
+      "front": "Asian Indian obesity cut-offs?",
+      "back": "BMI 23 overweight, 25 obese; waist 90 cm men, 80 cm women.",
+      "sourceBlockId": "b-dmd-phenotype",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmd-lean",
+      "front": "How to sort a lean young Indian with diabetes?",
+      "back": "Islet antibodies, C-peptide, abdominal X-ray for calculi, family history for MODY.",
+      "sourceBlockId": "b-dmd-lean-trap",
+      "kind": "manual"
+    }
+  ]
+}

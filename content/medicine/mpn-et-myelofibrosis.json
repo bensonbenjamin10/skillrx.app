@@ -1,0 +1,1542 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "mpn-et-myelofibrosis",
+    "title": "Essential thrombocythaemia and myelofibrosis",
+    "book": "harrisons-21e",
+    "chapter": 103,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 23
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "ET",
+      "Essential thrombocytosis",
+      "Primary myelofibrosis",
+      "PMF",
+      "Thrombocytosis",
+      "Ruxolitinib",
+      "Teardrop cells",
+      "Agnogenic myeloid metaplasia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 802,
+      "to": 808
+    },
+    "guidelines": [
+      "ELN 2021 recommendations for PV and ET (Marchetti et al., Lancet Haematol 2022)",
+      "WHO Classification of Haematolymphoid Tumours, 5th edition (2022); ICC 2022",
+      "NCCN Guidelines: Myeloproliferative Neoplasms (2025)",
+      "British Society for Haematology: guideline for the diagnosis and management of myelofibrosis (2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T16:30:00Z"
+  },
+  "warmup": [
+    "q-mef-reactive",
+    "q-mef-momelotinib"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mef-et",
+      "level": 1,
+      "text": "Essential thrombocythaemia: is the high count clonal?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mef-et-intro",
+      "content": [
+        {
+          "text": "Essential thrombocythaemia (ET)",
+          "bold": true
+        },
+        {
+          "text": " is the MPN of too many platelets. It is often found by chance on a routine count, in middle age, with a second peak in "
+        },
+        {
+          "text": "young women",
+          "bold": true
+        },
+        {
+          "text": ". Some patients have "
+        },
+        {
+          "text": "vasomotor symptoms",
+          "bold": true
+        },
+        {
+          "text": " (headache, visual flicker, erythromelalgia, digital ischaemia) that respond to aspirin. The real risks are "
+        },
+        {
+          "text": "arterial and venous thrombosis",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "bleeding",
+          "bold": true
+        },
+        {
+          "text": " when the count is very high, "
+        },
+        {
+          "text": "pregnancy loss",
+          "bold": true
+        },
+        {
+          "text": ", and a slow drift to myelofibrosis. Survival is close to normal for most."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mef-reactive",
+      "content": [
+        {
+          "text": "Most high platelet counts are "
+        },
+        {
+          "text": "reactive",
+          "bold": true
+        },
+        {
+          "text": ", not ET. The marrow is answering a signal: "
+        },
+        {
+          "text": "iron deficiency",
+          "bold": true
+        },
+        {
+          "text": ", infection and inflammation (tuberculosis, rheumatoid arthritis, inflammatory bowel disease), "
+        },
+        {
+          "text": "malignancy",
+          "bold": true
+        },
+        {
+          "text": ", recent "
+        },
+        {
+          "text": "surgery or trauma",
+          "bold": true
+        },
+        {
+          "text": ", haemolysis, and the absent spleen ("
+        },
+        {
+          "text": "post-splenectomy or hyposplenism",
+          "bold": true
+        },
+        {
+          "text": "). Look for these first: ferritin, CRP or ESR, the smear and the history. A reactive count rarely climbs above about 1,000 × 10⁹/L and falls when the cause is treated."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mef-et-criteria",
+      "caption": "WHO 2022 criteria for essential thrombocythaemia",
+      "rowHeaders": true,
+      "columns": [
+        "Criterion",
+        "What it requires"
+      ],
+      "rows": [
+        {
+          "id": "r-etc-1",
+          "cells": [
+            "Major 1",
+            "**Platelets 450 × 10⁹/L or more**, sustained"
+          ]
+        },
+        {
+          "id": "r-etc-2",
+          "cells": [
+            "Major 2",
+            "**Bone marrow**: proliferation mainly of **large, mature megakaryocytes with hyperlobulated (staghorn) nuclei**; no real rise in red or granulocyte precursors; reticulin fibrosis grade 0 to 1 at most"
+          ]
+        },
+        {
+          "id": "r-etc-3",
+          "cells": [
+            "Major 3",
+            "Not meeting criteria for CML (**BCR::ABL1 negative**), PV, PMF, MDS or another myeloid neoplasm"
+          ]
+        },
+        {
+          "id": "r-etc-4",
+          "cells": [
+            "Major 4",
+            "**JAK2, CALR or MPL** mutation"
+          ]
+        },
+        {
+          "id": "r-etc-5",
+          "cells": [
+            "Minor",
+            "Another clonal marker, **or** no evidence of reactive thrombocytosis"
+          ]
+        },
+        {
+          "id": "r-etc-6",
+          "cells": [
+            "Diagnosis",
+            "**All four major**, or **the first three major plus the minor** (the triple-negative patient)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mef-prefib-trap",
+      "title": "Where people go wrong: every high platelet count with a JAK2 mutation is ET",
+      "content": [
+        {
+          "text": "Prefibrotic myelofibrosis",
+          "bold": true
+        },
+        {
+          "text": " can present with a platelet count that looks exactly like ET. The marrow tells them apart: in prefibrotic MF the "
+        },
+        {
+          "text": "megakaryocytes are atypical and clustered",
+          "bold": true
+        },
+        {
+          "text": ", with "
+        },
+        {
+          "text": "hypercellular",
+          "bold": true
+        },
+        {
+          "text": " marrow and granulocytic proliferation; anaemia, leucocytosis, a raised LDH or a palpable spleen may hint at it. It matters: prefibrotic MF has more thrombosis, more progression to overt fibrosis and shorter survival. "
+        },
+        {
+          "text": "A marrow biopsy belongs in the work-up of suspected ET.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mef-q-reactive",
+      "questionId": "q-mef-reactive"
+    },
+    {
+      "type": "heading",
+      "id": "h-mef-et-tx",
+      "level": 1,
+      "text": "Treating ET by thrombosis risk",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-mef-ipset",
+      "caption": "Revised IPSET-thrombosis: risk groups and treatment in ET (ELN 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Who",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-ips-1",
+          "cells": [
+            "Very low",
+            "60 or under, no thrombosis, **JAK2 unmutated**",
+            "**Observation**; aspirin only for vasomotor symptoms or cardiovascular risk factors"
+          ]
+        },
+        {
+          "id": "r-ips-2",
+          "cells": [
+            "Low",
+            "60 or under, no thrombosis, **JAK2 V617F**",
+            "**Aspirin 75 to 100 mg daily**"
+          ]
+        },
+        {
+          "id": "r-ips-3",
+          "cells": [
+            "Intermediate",
+            "Over 60, no thrombosis, JAK2 unmutated",
+            "Aspirin; cytoreduction is weighed case by case"
+          ]
+        },
+        {
+          "id": "r-ips-4",
+          "cells": [
+            "High",
+            "**Prior thrombosis at any age**, or **over 60 with JAK2 V617F**",
+            "**Aspirin plus cytoreduction**: hydroxyurea first line; interferon in the young; anagrelide second line"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mef-et-drugs",
+      "content": [
+        {
+          "text": "Hydroxyurea with aspirin",
+          "bold": true
+        },
+        {
+          "text": " is the first-line cytoreduction for high-risk ET: in the PT-1 trial it beat "
+        },
+        {
+          "text": "anagrelide with aspirin",
+          "bold": true
+        },
+        {
+          "text": " on arterial thrombosis, serious bleeding and transformation to myelofibrosis, though anagrelide prevented more venous clots. "
+        },
+        {
+          "text": "Anagrelide",
+          "bold": true
+        },
+        {
+          "text": " blocks megakaryocyte maturation; its side effects are "
+        },
+        {
+          "text": "palpitations, headache, fluid retention and heart failure",
+          "bold": true
+        },
+        {
+          "text": ", so it is a second-line drug and needs a cardiac check first. "
+        },
+        {
+          "text": "Interferon alfa",
+          "bold": true
+        },
+        {
+          "text": " is the choice in pregnancy and in young patients. The usual target is a platelet count "
+        },
+        {
+          "text": "below about 400 × 10⁹/L",
+          "bold": true
+        },
+        {
+          "text": " with normal white cells, though ELN treats the target as a guide, not a rule."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mef-calr-asa",
+      "content": [
+        {
+          "text": "CALR-mutated, low-risk ET may not need aspirin.",
+          "bold": true
+        },
+        {
+          "text": " Observational data suggest aspirin adds bleeding without clear protection from thrombosis in CALR-mutated patients who have no cardiovascular risk factors; ELN 2021 accepts observation for them."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mef-extreme",
+      "content": [
+        {
+          "text": "At "
+        },
+        {
+          "text": "platelets above about 1,000 to 1,500 × 10⁹/L",
+          "bold": true
+        },
+        {
+          "text": ", the risk turns from clotting to "
+        },
+        {
+          "text": "bleeding",
+          "bold": true
+        },
+        {
+          "text": ", through "
+        },
+        {
+          "text": "acquired von Willebrand syndrome",
+          "bold": true
+        },
+        {
+          "text": " (loss of large VWF multimers). Check ristocetin cofactor activity before starting aspirin, and lower the count with cytoreduction if bleeding occurs or the count is extreme. In "
+        },
+        {
+          "text": "pregnancy",
+          "bold": true
+        },
+        {
+          "text": ", ET carries a higher risk of first-trimester loss; aspirin through pregnancy, low molecular weight heparin after delivery (and before, in high-risk women), and interferon if cytoreduction is needed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mef-q-ipset",
+      "questionId": "q-mef-ipset"
+    },
+    {
+      "type": "question",
+      "id": "b-mef-q-anagrelide",
+      "questionId": "q-mef-anagrelide"
+    },
+    {
+      "type": "heading",
+      "id": "h-mef-mf",
+      "level": 1,
+      "text": "Primary myelofibrosis: a scarred marrow and a big spleen",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mef-mf-intro",
+      "content": [
+        {
+          "text": "Primary myelofibrosis (PMF)",
+          "bold": true
+        },
+        {
+          "text": " is the MPN with the worst outlook. Clonal megakaryocytes release cytokines (TGF-β, PDGF) that make the marrow stroma lay down "
+        },
+        {
+          "text": "reticulin and then collagen fibrosis",
+          "bold": true
+        },
+        {
+          "text": ". The marrow fails, and blood formation moves out to the spleen and liver ("
+        },
+        {
+          "text": "extramedullary haematopoiesis",
+          "bold": true
+        },
+        {
+          "text": "). The same end stage, called "
+        },
+        {
+          "text": "post-PV or post-ET myelofibrosis",
+          "bold": true
+        },
+        {
+          "text": ", can follow the other two MPNs. Median age is about 65."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mef-mf-features",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-mff-1",
+          "text": [
+            {
+              "text": "Anaemia",
+              "bold": true
+            },
+            {
+              "text": " and fatigue, often transfusion-dependent with time."
+            }
+          ]
+        },
+        {
+          "id": "i-mff-2",
+          "text": [
+            {
+              "text": "Massive splenomegaly",
+              "bold": true
+            },
+            {
+              "text": " (early satiety, left upper quadrant pain, splenic infarcts) and hepatomegaly; portal hypertension in some."
+            }
+          ]
+        },
+        {
+          "id": "i-mff-3",
+          "text": [
+            {
+              "text": "Constitutional symptoms",
+              "bold": true
+            },
+            {
+              "text": ": fever, night sweats, weight loss, bone pain, itch."
+            }
+          ]
+        },
+        {
+          "id": "i-mff-4",
+          "text": [
+            {
+              "text": "Smear: "
+            },
+            {
+              "text": "leucoerythroblastic picture",
+              "bold": true
+            },
+            {
+              "text": " (nucleated red cells and myelocytes) with "
+            },
+            {
+              "text": "teardrop red cells (dacrocytes)",
+              "bold": true
+            },
+            {
+              "text": " and giant platelets."
+            }
+          ]
+        },
+        {
+          "id": "i-mff-5",
+          "text": [
+            {
+              "text": "Marrow: "
+            },
+            {
+              "text": "dry tap",
+              "bold": true
+            },
+            {
+              "text": " on aspiration; the trephine shows clustered atypical megakaryocytes with "
+            },
+            {
+              "text": "reticulin fibrosis grade 2 or 3",
+              "bold": true
+            },
+            {
+              "text": " (collagen on trichrome)."
+            }
+          ]
+        },
+        {
+          "id": "i-mff-6",
+          "text": [
+            {
+              "text": "Extramedullary masses: in the spine (cord compression), lung, pleura and peritoneum."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mef-teardrop-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "278ff42391e4a42c660701466eea05c8268b2dee200c2ec31cd3023e00860ec3",
+        "width": 709,
+        "height": 585
+      },
+      "alt": "Blood film at high power: pale pink red cells of uneven size, many drawn out at one end into a tail like a teardrop, with a black pointer at the left aimed at one of them.",
+      "caption": [
+        {
+          "text": "Teardrop red cells (dacrocytes)",
+          "bold": true
+        },
+        {
+          "text": ": each cell is drawn out to a single tail. They form when red cells squeeze out of a fibrosed or infiltrated marrow, so they are the smear clue to "
+        },
+        {
+          "text": "myelofibrosis",
+          "bold": true
+        },
+        {
+          "text": ". They are not specific: this film is from a young man with pernicious anaemia, and marrow infiltration and megaloblastic anaemia produce them too."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Peripheral blood smear with numerous teardrop cells (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8346596/",
+        "licence": "cc-by-4.0",
+        "credit": "Smear: Clin Case Rep 2021;9(8):e04593, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-mef-mf-criteria",
+      "caption": "WHO 2022 criteria for overt primary myelofibrosis",
+      "rowHeaders": true,
+      "columns": [
+        "Criterion",
+        "What it requires"
+      ],
+      "rows": [
+        {
+          "id": "r-mfc-1",
+          "cells": [
+            "Major 1",
+            "**Megakaryocytic proliferation and atypia** with **reticulin or collagen fibrosis grade 2 or 3**"
+          ]
+        },
+        {
+          "id": "r-mfc-2",
+          "cells": [
+            "Major 2",
+            "Not meeting criteria for ET, PV, **CML (BCR::ABL1 negative)**, MDS or another myeloid neoplasm"
+          ]
+        },
+        {
+          "id": "r-mfc-3",
+          "cells": [
+            "Major 3",
+            "**JAK2, CALR or MPL** mutation, or another clonal marker (ASXL1, EZH2, IDH1/2, SRSF2, SF3B1), or no reactive cause of fibrosis"
+          ]
+        },
+        {
+          "id": "r-mfc-4",
+          "cells": [
+            "Minor (at least one, on two readings)",
+            "**Anaemia** not from another cause; **leucocytosis 11 × 10⁹/L or more**; **palpable splenomegaly**; **LDH above normal**; **leucoerythroblastosis**"
+          ]
+        },
+        {
+          "id": "r-mfc-5",
+          "cells": [
+            "Diagnosis",
+            "**All three major plus at least one minor**"
+          ]
+        },
+        {
+          "id": "r-mfc-6",
+          "cells": [
+            "Prefibrotic PMF",
+            "Same, but fibrosis grade 0 to 1 with hypercellular marrow"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mef-fibrosis-ddx",
+      "content": [
+        {
+          "text": "A fibrotic marrow is not always PMF. "
+        },
+        {
+          "text": "Secondary marrow fibrosis",
+          "bold": true
+        },
+        {
+          "text": " comes with "
+        },
+        {
+          "text": "CML",
+          "bold": true
+        },
+        {
+          "text": ", hairy cell leukaemia, lymphoma, MDS, acute megakaryoblastic leukaemia, "
+        },
+        {
+          "text": "metastatic carcinoma",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "tuberculosis",
+          "bold": true
+        },
+        {
+          "text": " and other granulomatous infection, renal osteodystrophy, vitamin D deficiency and autoimmune myelofibrosis (in SLE). Teardrops on a smear send you to the marrow, and BCR::ABL1 is always sent."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mef-india-spleen",
+      "content": [
+        {
+          "text": "In India, "
+        },
+        {
+          "text": "massive splenomegaly",
+          "bold": true
+        },
+        {
+          "text": " has a long list before PMF: "
+        },
+        {
+          "text": "CML",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "chronic malaria",
+          "bold": true
+        },
+        {
+          "text": " (hyper-reactive malarial splenomegaly), "
+        },
+        {
+          "text": "visceral leishmaniasis (kala-azar)",
+          "bold": true
+        },
+        {
+          "text": " in Bihar, Jharkhand, West Bengal and eastern Uttar Pradesh, "
+        },
+        {
+          "text": "thalassaemia",
+          "bold": true
+        },
+        {
+          "text": " major and intermedia, "
+        },
+        {
+          "text": "non-cirrhotic portal fibrosis",
+          "bold": true
+        },
+        {
+          "text": " and extrahepatic portal vein obstruction, lymphoma and tuberculosis. A smear with teardrops and nucleated red cells, a BCR::ABL1 test and a trephine biopsy sort most of these. Tuberculosis can also cause marrow fibrosis, so a granuloma on the trephine changes the diagnosis."
+        }
+      ],
+      "sources": [
+        "NCVBDC: kala-azar elimination programme, endemic in Bihar, Jharkhand, West Bengal and Uttar Pradesh"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mef-q-teardrop",
+      "questionId": "q-mef-teardrop"
+    },
+    {
+      "type": "question",
+      "id": "b-mef-q-dry",
+      "questionId": "q-mef-dry"
+    },
+    {
+      "type": "heading",
+      "id": "h-mef-mf-tx",
+      "level": 1,
+      "text": "Myelofibrosis: risk scores, JAK inhibitors and transplant",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mef-scores",
+      "content": [
+        {
+          "text": "Risk sets treatment. The "
+        },
+        {
+          "text": "DIPSS",
+          "bold": true
+        },
+        {
+          "text": " (Dynamic International Prognostic Scoring System) counts "
+        },
+        {
+          "text": "age over 65, haemoglobin below 10 g/dL, white cells above 25 × 10⁹/L, circulating blasts 1% or more and constitutional symptoms",
+          "bold": true
+        },
+        {
+          "text": " (haemoglobin scores 2). DIPSS-plus adds transfusion need, platelets below 100 × 10⁹/L and an unfavourable karyotype. "
+        },
+        {
+          "text": "MIPSS70",
+          "bold": true
+        },
+        {
+          "text": " and its successors add molecular risk: "
+        },
+        {
+          "text": "high-molecular-risk mutations",
+          "bold": true
+        },
+        {
+          "text": " (ASXL1, SRSF2, EZH2, IDH1/2, U2AF1) and the absence of a type 1 CALR mutation worsen the outlook. Median survival ranges from more than 15 years in low risk to under 2 years in high risk."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mef-jaki",
+      "caption": "JAK inhibitors in myelofibrosis",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Best for",
+        "What to watch"
+      ],
+      "rows": [
+        {
+          "id": "r-jak-1",
+          "cells": [
+            "**Ruxolitinib** (JAK1/2)",
+            "Spleen and symptoms; platelets 50 × 10⁹/L or more; improved survival in the COMFORT trials",
+            "**Anaemia and thrombocytopenia**; infections (**herpes zoster, TB reactivation, hepatitis B**); taper, do not stop abruptly (withdrawal flare)"
+          ]
+        },
+        {
+          "id": "r-jak-2",
+          "cells": [
+            "**Fedratinib** (JAK2)",
+            "First line, or after ruxolitinib",
+            "**Wernicke encephalopathy**: check and replace thiamine; gastrointestinal upset"
+          ]
+        },
+        {
+          "id": "r-jak-3",
+          "cells": [
+            "**Pacritinib** (JAK2, IRAK1)",
+            "**Platelets below 50 × 10⁹/L**",
+            "Diarrhoea, bleeding, QT"
+          ]
+        },
+        {
+          "id": "r-jak-4",
+          "cells": [
+            "**Momelotinib** (JAK1/2 and ACVR1)",
+            "**Anaemic patients**: lowers hepcidin, so more patients become transfusion independent (MOMENTUM); approved 2023",
+            "Thrombocytopenia, peripheral neuropathy"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mef-cure",
+      "content": [
+        {
+          "text": "Allogeneic stem cell transplant is the only cure for myelofibrosis.",
+          "bold": true
+        },
+        {
+          "text": " Offer it to fit patients with intermediate-2 or high-risk disease (or high molecular risk); JAK inhibitors shrink the spleen and ease symptoms but do not remove the clone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mef-anaemia",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "anaemia",
+          "bold": true
+        },
+        {
+          "text": ": transfusion with iron chelation when heavily transfused, "
+        },
+        {
+          "text": "erythropoiesis-stimulating agents",
+          "bold": true
+        },
+        {
+          "text": " if the EPO level is low, "
+        },
+        {
+          "text": "danazol",
+          "bold": true
+        },
+        {
+          "text": ", low-dose thalidomide or lenalidomide (in del(5q)), and "
+        },
+        {
+          "text": "momelotinib",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Luspatercept",
+          "bold": true
+        },
+        {
+          "text": " lowered the transfusion burden in the phase 3 INDEPENDENCE trial but missed its primary end point, and is not approved for MF. Splenectomy and splenic radiation are rarely used now: splenectomy carries high operative risk and can cause rapid liver enlargement. A rising blast count of "
+        },
+        {
+          "text": "20% or more is blast phase",
+          "bold": true
+        },
+        {
+          "text": ", which behaves like a resistant AML; only transplant offers a chance."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mef-rux-trap",
+      "title": "Where people go wrong: stopping ruxolitinib overnight",
+      "content": [
+        {
+          "text": "A patient on ruxolitinib is admitted with sepsis, and the drug is stopped abruptly. Within days the spleen swells, fever and constitutional symptoms flare, and the patient looks sicker than the infection explains. "
+        },
+        {
+          "text": "Stopping a JAK inhibitor suddenly can cause a cytokine rebound.",
+          "bold": true
+        },
+        {
+          "text": " Taper it, or continue at a lower dose while the infection is treated; before starting, "
+        },
+        {
+          "text": "screen for latent TB and hepatitis B",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mef-india-rux",
+      "content": [
+        {
+          "text": "Ruxolitinib is sold in India, but the cost of long-term therapy is a barrier for many. Because it suppresses immunity, apply the logic of India's TB preventive treatment guidelines, which list people on immunosuppressive therapy among those to test and treat for latent TB: "
+        },
+        {
+          "text": "screen for latent tuberculosis",
+          "bold": true
+        },
+        {
+          "text": " (IGRA or tuberculin test and chest X-ray) and "
+        },
+        {
+          "text": "hepatitis B",
+          "bold": true
+        },
+        {
+          "text": " before starting, and a low threshold to investigate fever on treatment."
+        }
+      ],
+      "sources": [
+        "Central TB Division, MoHFW: Guidelines for Programmatic Management of TB Preventive Treatment in India, 2021"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mef-q-momelotinib",
+      "questionId": "q-mef-momelotinib"
+    },
+    {
+      "type": "question",
+      "id": "b-mef-q-fedratinib",
+      "questionId": "q-mef-fedratinib"
+    },
+    {
+      "type": "summary",
+      "id": "b-mef-summary",
+      "points": [
+        {
+          "id": "p-mef-1",
+          "text": [
+            {
+              "text": "Most high platelet counts are reactive: iron deficiency, inflammation, cancer, no spleen."
+            }
+          ]
+        },
+        {
+          "id": "p-mef-2",
+          "text": [
+            {
+              "text": "ET: platelets 450 or more, staghorn megakaryocytes, JAK2/CALR/MPL, BCR::ABL1 negative; biopsy to exclude prefibrotic MF."
+            }
+          ]
+        },
+        {
+          "id": "p-mef-3",
+          "text": [
+            {
+              "text": "ET risk: high if prior thrombosis or over 60 with JAK2; aspirin plus hydroxyurea; anagrelide second line; interferon in pregnancy."
+            }
+          ]
+        },
+        {
+          "id": "p-mef-4",
+          "text": [
+            {
+              "text": "Platelets above 1,000 to 1,500: acquired von Willebrand syndrome, bleeding risk."
+            }
+          ]
+        },
+        {
+          "id": "p-mef-5",
+          "text": [
+            {
+              "text": "PMF: anaemia, massive spleen, teardrops, leucoerythroblastic film, dry tap, reticulin grade 2 to 3."
+            }
+          ]
+        },
+        {
+          "id": "p-mef-6",
+          "text": [
+            {
+              "text": "Risk by DIPSS and molecular scores (ASXL1, SRSF2, EZH2, IDH, U2AF1)."
+            }
+          ]
+        },
+        {
+          "id": "p-mef-7",
+          "text": [
+            {
+              "text": "Ruxolitinib for spleen and symptoms; fedratinib (thiamine); pacritinib for low platelets; momelotinib for anaemia."
+            }
+          ]
+        },
+        {
+          "id": "p-mef-8",
+          "text": [
+            {
+              "text": "Allogeneic transplant is the only cure."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mef-reactive",
+      "stem": "A 34-year-old woman with heavy periods has a platelet count of 720,000/µL, haemoglobin 9.8 g/dL, MCV 68 fL and ferritin 4 µg/L. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "JAK2 V617F and CALR testing"
+        },
+        {
+          "key": "B",
+          "text": "Bone marrow biopsy"
+        },
+        {
+          "key": "C",
+          "text": "Treat the iron deficiency and repeat the count"
+        },
+        {
+          "key": "D",
+          "text": "Start aspirin 75 mg daily"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Driver testing is right for a sustained, unexplained thrombocytosis; here there is an obvious cause.",
+          "B": "A biopsy is part of the ET work-up, but reactive thrombocytosis should be excluded first.",
+          "D": "Aspirin treats ET, which she has not been shown to have."
+        },
+        "whyRight": "Iron deficiency is one of the commonest causes of reactive thrombocytosis. Replace iron, treat the bleeding cause, and recheck: a reactive count falls. If it stays high, start the MPN work-up.",
+        "memoryCues": [
+          "High platelets: think iron first."
+        ],
+        "allOptions": {
+          "A": "Too early.",
+          "B": "Too early.",
+          "C": "Correct.",
+          "D": "No diagnosis yet."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 103 Polycythemia Vera and Other Myeloproliferative Neoplasms"
+          },
+          {
+            "source": "WHO Classification of Haematolymphoid Tumours, 5th edition (2022); ICC 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "thrombocytosis",
+        "ET",
+        "iron deficiency"
+      ],
+      "teaches": [
+        "b-mef-reactive"
+      ]
+    },
+    {
+      "id": "q-mef-ipset",
+      "stem": "A 66-year-old man with JAK2-mutated ET and no past thrombosis has a platelet count of 820,000/µL. What does ELN 2021 recommend?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Observation only"
+        },
+        {
+          "key": "B",
+          "text": "Aspirin alone"
+        },
+        {
+          "key": "C",
+          "text": "Aspirin plus hydroxyurea"
+        },
+        {
+          "key": "D",
+          "text": "Warfarin"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Observation is for very-low-risk patients: 60 or under, no thrombosis, JAK2 unmutated.",
+          "B": "Aspirin alone suits low-risk patients 60 or under with JAK2; over 60 with JAK2 puts him in high risk.",
+          "D": "Anticoagulation is for a venous thrombosis that has happened, not prevention."
+        },
+        "whyRight": "In the revised IPSET-thrombosis model, age over 60 with a JAK2 mutation is high risk, the same as a past thrombosis. High-risk ET gets low-dose aspirin plus cytoreduction, with hydroxyurea first line.",
+        "memoryCues": [
+          "Over 60 plus JAK2 equals high risk."
+        ],
+        "allOptions": {
+          "A": "Very low risk only.",
+          "B": "Low risk.",
+          "C": "Correct.",
+          "D": "Not for prevention."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 103 Polycythemia Vera and Other Myeloproliferative Neoplasms"
+          },
+          {
+            "source": "ELN 2021 recommendations for PV and ET (Marchetti et al., Lancet Haematol 2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ET",
+        "IPSET"
+      ],
+      "teaches": [
+        "b-mef-ipset",
+        "b-mef-et-drugs"
+      ]
+    },
+    {
+      "id": "q-mef-anagrelide",
+      "stem": "A 58-year-old woman with high-risk ET cannot tolerate hydroxyurea. Anagrelide is considered. Which check is most important before starting it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ophthalmology review"
+        },
+        {
+          "key": "B",
+          "text": "Echocardiogram and cardiac assessment"
+        },
+        {
+          "key": "C",
+          "text": "Pulmonary function tests"
+        },
+        {
+          "key": "D",
+          "text": "Thiamine level"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Eye checks matter for some drugs, but anagrelide's main danger is cardiac.",
+          "C": "Lung function is not the issue with anagrelide.",
+          "D": "Thiamine is checked before fedratinib in myelofibrosis, not anagrelide."
+        },
+        "whyRight": "Anagrelide is a phosphodiesterase III inhibitor: it causes palpitations, tachyarrhythmias, fluid retention and heart failure. A cardiac assessment, usually including an echocardiogram, comes first.",
+        "memoryCues": [
+          "Anagrelide hits the heart."
+        ],
+        "allOptions": {
+          "A": "Not the main risk.",
+          "B": "Correct.",
+          "C": "Not relevant.",
+          "D": "Fedratinib."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 103 Polycythemia Vera and Other Myeloproliferative Neoplasms"
+          },
+          {
+            "source": "ELN 2021 recommendations for PV and ET (Marchetti et al., Lancet Haematol 2022)"
+          },
+          {
+            "source": "PT-1 trial (Harrison et al., NEJM 2005)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ET",
+        "anagrelide"
+      ],
+      "teaches": [
+        "b-mef-et-drugs"
+      ]
+    },
+    {
+      "id": "q-mef-teardrop",
+      "stem": "A 67-year-old man has fatigue, weight loss and a spleen 14 cm below the costal margin. Haemoglobin 8.6 g/dL, white cells 14,000/µL with myelocytes and nucleated red cells, many teardrop cells. The aspirate is a dry tap. What is the most important test to send before calling this primary myelofibrosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum erythropoietin"
+        },
+        {
+          "key": "B",
+          "text": "BCR::ABL1"
+        },
+        {
+          "key": "C",
+          "text": "Haemoglobin electrophoresis"
+        },
+        {
+          "key": "D",
+          "text": "Serum B12"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "EPO helps decide on erythropoietin therapy for anaemia, not the diagnosis.",
+          "C": "Thalassaemia can cause a big spleen, but not a dry tap with teardrops in a 67-year-old.",
+          "D": "B12 may be raised in MPNs but does not separate them."
+        },
+        "whyRight": "CML can present with a massive spleen and marrow fibrosis. Every MPN diagnosis requires BCR::ABL1 to be excluded; it is a major criterion for PMF, PV and ET.",
+        "memoryCues": [
+          "Every MPN work-up: exclude BCR::ABL1."
+        ],
+        "allOptions": {
+          "A": "Treatment, not diagnosis.",
+          "B": "Correct.",
+          "C": "Wrong age and picture.",
+          "D": "Non-specific."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 103 Polycythemia Vera and Other Myeloproliferative Neoplasms"
+          },
+          {
+            "source": "WHO Classification of Haematolymphoid Tumours, 5th edition (2022); ICC 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "myelofibrosis",
+        "CML",
+        "BCR::ABL1"
+      ],
+      "teaches": [
+        "b-mef-mf-criteria",
+        "b-mef-fibrosis-ddx"
+      ]
+    },
+    {
+      "id": "q-mef-dry",
+      "stem": "Which marrow finding defines overt primary myelofibrosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reticulin fibrosis grade 2 or 3 with atypical megakaryocytes"
+        },
+        {
+          "key": "B",
+          "text": "Hypocellular marrow with fat replacement"
+        },
+        {
+          "key": "C",
+          "text": "Ringed sideroblasts above 15%"
+        },
+        {
+          "key": "D",
+          "text": "Large staghorn megakaryocytes with no fibrosis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A hypocellular, fatty marrow is aplastic anaemia.",
+          "C": "Ringed sideroblasts point to MDS with SF3B1 mutation.",
+          "D": "Large mature hyperlobulated megakaryocytes without fibrosis are typical of ET."
+        },
+        "whyRight": "Overt PMF needs megakaryocytic proliferation and atypia with reticulin or collagen fibrosis of grade 2 or 3. Grade 0 to 1 with hypercellular marrow is prefibrotic PMF.",
+        "memoryCues": [
+          "Overt MF: fibrosis 2 or 3."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Aplastic anaemia.",
+          "C": "MDS.",
+          "D": "ET."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 103 Polycythemia Vera and Other Myeloproliferative Neoplasms"
+          },
+          {
+            "source": "WHO Classification of Haematolymphoid Tumours, 5th edition (2022); ICC 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "myelofibrosis",
+        "marrow"
+      ],
+      "teaches": [
+        "b-mef-mf-criteria",
+        "b-mef-mf-features"
+      ]
+    },
+    {
+      "id": "q-mef-momelotinib",
+      "stem": "A 70-year-old woman with intermediate-2 myelofibrosis has a large spleen and needs two units of blood a month. Platelets are 140,000/µL. Which JAK inhibitor is most likely to reduce her transfusion need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ruxolitinib"
+        },
+        {
+          "key": "B",
+          "text": "Fedratinib"
+        },
+        {
+          "key": "C",
+          "text": "Pacritinib"
+        },
+        {
+          "key": "D",
+          "text": "Momelotinib"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ruxolitinib is the standard for spleen and symptoms, but it worsens anaemia early.",
+          "B": "Fedratinib controls spleen and symptoms but does not improve anaemia.",
+          "C": "Pacritinib is chosen for platelets below 50,000; hers are 140,000."
+        },
+        "whyRight": "Momelotinib also inhibits ACVR1 (ALK2), which lowers hepcidin and frees stored iron for red cells. In the MOMENTUM and SIMPLIFY trials more patients became transfusion independent, and it was approved in 2023 for MF with anaemia.",
+        "memoryCues": [
+          "Momelotinib for the anaemic MF patient."
+        ],
+        "allOptions": {
+          "A": "Worsens anaemia.",
+          "B": "No anaemia benefit.",
+          "C": "For low platelets.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 103 Polycythemia Vera and Other Myeloproliferative Neoplasms"
+          },
+          {
+            "source": "NCCN Guidelines: Myeloproliferative Neoplasms (2025)"
+          },
+          {
+            "source": "MOMENTUM trial (Verstovsek et al., Lancet 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "myelofibrosis",
+        "JAK inhibitor"
+      ],
+      "teaches": [
+        "b-mef-jaki"
+      ]
+    },
+    {
+      "id": "q-mef-fedratinib",
+      "stem": "A patient starting fedratinib for myelofibrosis develops confusion, ataxia and abnormal eye movements. What should be given at once?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intravenous thiamine"
+        },
+        {
+          "key": "B",
+          "text": "Intravenous dexamethasone"
+        },
+        {
+          "key": "C",
+          "text": "Platelet transfusion"
+        },
+        {
+          "key": "D",
+          "text": "Intravenous acyclovir"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroids are used in some JAK-inhibitor withdrawal flares, not in this picture.",
+          "C": "Thrombocytopenia occurs, but this triad is not a bleed.",
+          "D": "Zoster and other infections occur on JAK inhibitors, but the triad of confusion, ataxia and ophthalmoplegia is Wernicke encephalopathy."
+        },
+        "whyRight": "Fedratinib carries a warning for Wernicke encephalopathy. Check thiamine before and during treatment, and give intravenous thiamine at once if it is suspected.",
+        "memoryCues": [
+          "Fedratinib: think thiamine."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong problem.",
+          "C": "Wrong problem.",
+          "D": "Wrong problem."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 103 Polycythemia Vera and Other Myeloproliferative Neoplasms"
+          },
+          {
+            "source": "NCCN Guidelines: Myeloproliferative Neoplasms (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "myelofibrosis",
+        "fedratinib"
+      ],
+      "teaches": [
+        "b-mef-jaki"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mef-reactive",
+      "front": "Three common causes of reactive thrombocytosis?",
+      "back": "Iron deficiency, infection or inflammation, splenectomy (also cancer, surgery).",
+      "sourceBlockId": "b-mef-reactive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-et-plt",
+      "front": "ET platelet threshold (WHO)?",
+      "back": "450 × 10⁹/L or more, sustained.",
+      "sourceBlockId": "b-mef-et-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-staghorn",
+      "front": "ET marrow megakaryocytes?",
+      "back": "Large, mature, hyperlobulated (staghorn) nuclei; little or no fibrosis.",
+      "sourceBlockId": "b-mef-et-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-prefib",
+      "front": "ET look-alike with worse outlook?",
+      "back": "Prefibrotic myelofibrosis: atypical clustered megakaryocytes on biopsy.",
+      "sourceBlockId": "b-mef-prefib-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-ipset-high",
+      "front": "High-risk ET (revised IPSET)?",
+      "back": "Prior thrombosis, or age over 60 with JAK2 V617F.",
+      "sourceBlockId": "b-mef-ipset",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-et-tx",
+      "front": "First-line cytoreduction in high-risk ET?",
+      "back": "Hydroxyurea with aspirin (beat anagrelide in PT-1).",
+      "sourceBlockId": "b-mef-et-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-anag",
+      "front": "Main toxicity of anagrelide?",
+      "back": "Cardiac: palpitations, fluid retention, heart failure.",
+      "sourceBlockId": "b-mef-et-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-calr-asa",
+      "front": "Low-risk CALR-mutated ET and aspirin?",
+      "back": "May be observed; aspirin adds bleeding without clear benefit.",
+      "sourceBlockId": "b-mef-calr-asa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-smear",
+      "front": "Smear in myelofibrosis?",
+      "back": "Teardrop cells, leucoerythroblastic picture, giant platelets.",
+      "sourceBlockId": "b-mef-mf-features",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-drytap",
+      "front": "Dry tap with massive spleen?",
+      "back": "Myelofibrosis (also hairy cell leukaemia, CML, metastases).",
+      "sourceBlockId": "b-mef-mf-features",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-minor",
+      "front": "PMF minor criteria?",
+      "back": "Anaemia, WBC 11 or more, palpable spleen, raised LDH, leucoerythroblastosis.",
+      "sourceBlockId": "b-mef-mf-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-ddx",
+      "front": "Two infections that can fibrose the marrow or enlarge the spleen massively in India?",
+      "back": "Tuberculosis (fibrosis); kala-azar and chronic malaria (spleen).",
+      "sourceBlockId": "b-mef-india-spleen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-dipss",
+      "front": "DIPSS factors?",
+      "back": "Age over 65, Hb below 10 (2 points), WBC above 25, blasts 1% or more, constitutional symptoms.",
+      "sourceBlockId": "b-mef-scores",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-momelo",
+      "front": "JAK inhibitor for MF with anaemia?",
+      "back": "Momelotinib (ACVR1 inhibition lowers hepcidin).",
+      "sourceBlockId": "b-mef-jaki",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-fedra",
+      "front": "Fedratinib warning?",
+      "back": "Wernicke encephalopathy: check thiamine.",
+      "sourceBlockId": "b-mef-jaki",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-cure",
+      "front": "Only cure for myelofibrosis?",
+      "back": "Allogeneic stem cell transplant.",
+      "sourceBlockId": "b-mef-cure",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mef-taper",
+      "front": "Stopping ruxolitinib?",
+      "back": "Taper; abrupt stop can cause a cytokine rebound.",
+      "sourceBlockId": "b-mef-rux-trap",
+      "kind": "manual"
+    }
+  ]
+}

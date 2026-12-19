@@ -1,0 +1,1591 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "mucor-mucormycosis",
+    "title": "Mucormycosis: ROCM, CAM and treatment",
+    "book": "harrisons-21e",
+    "chapter": 218,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Black fungus",
+      "ROCM",
+      "Zygomycosis",
+      "COVID-associated mucormycosis",
+      "Rhinocerebral mucormycosis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1680,
+      "to": 1684
+    },
+    "guidelines": [
+      "ECMM/MSG ERC global guideline for the diagnosis and management of mucormycosis, Lancet Infect Dis 2019",
+      "ICMR evidence-based advisory: screening, diagnosis and management of mucormycosis in COVID-19, May 2021",
+      "MoHFW advisory making mucormycosis a notifiable disease, May 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-mucor-hyphae",
+    "q-mucor-firstdrug"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mucor-host",
+      "level": 1,
+      "text": "The fungus, the host and India's burden",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-organism",
+      "content": [
+        {
+          "text": "Mucormycosis is infection by moulds of the order "
+        },
+        {
+          "text": "Mucorales",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Rhizopus arrhizus",
+          "bold": true
+        },
+        {
+          "text": " causes most cases worldwide and in India; Apophysomyces, Rhizopus microsporus, Lichtheimia and Mucor follow. The spores are everywhere: soil, rotting plants, bread, compost and hospital dust. They are inhaled into the nose and lungs, or driven into the skin by a wound. A healthy person clears them; the disease is the story of a host who cannot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-angio",
+      "content": [
+        {
+          "text": "The hallmark is "
+        },
+        {
+          "text": "angioinvasion",
+          "bold": true
+        },
+        {
+          "text": ". Hyphae grow into the walls of arteries, the vessel thromboses, and the tissue it feeds dies. This explains the whole disease: "
+        },
+        {
+          "text": "black, dry, necrotic tissue",
+          "bold": true
+        },
+        {
+          "text": " (the eschar), rapid spread along vessels and nerves, and poor drug delivery into dead tissue, which is why surgery is needed. Endothelial invasion uses a host receptor, GRP78, that high glucose and free iron increase, and a fungal spore-coat protein, CotH."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-iron",
+      "content": [
+        {
+          "text": "Iron drives growth.",
+          "bold": true
+        },
+        {
+          "text": " Mucorales need free iron, and three situations hand it to them. In "
+        },
+        {
+          "text": "ketoacidosis",
+          "bold": true
+        },
+        {
+          "text": ", acid loosens iron from transferrin, so serum free iron rises. "
+        },
+        {
+          "text": "Deferoxamine",
+          "bold": true
+        },
+        {
+          "text": " acts as a siderophore the fungus can use: Rhizopus strips iron from the drug-iron complex. Iron overload from transfusion adds more. Hyperglycaemia also blunts neutrophil killing, and neutrophils and macrophages are the main defence."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mucor-risk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-dm",
+          "text": [
+            {
+              "text": "Uncontrolled diabetes",
+              "bold": true
+            },
+            {
+              "text": ", above all diabetic ketoacidosis: the leading risk in India."
+            }
+          ]
+        },
+        {
+          "id": "i-steroid",
+          "text": [
+            {
+              "text": "Glucocorticoids",
+              "bold": true
+            },
+            {
+              "text": ", even short courses at high dose, which raise glucose and weaken phagocytes."
+            }
+          ]
+        },
+        {
+          "id": "i-heme",
+          "text": [
+            {
+              "text": "Haematological cancer with prolonged neutropenia, stem cell and solid organ transplant."
+            }
+          ]
+        },
+        {
+          "id": "i-iron",
+          "text": [
+            {
+              "text": "Deferoxamine therapy and iron overload."
+            }
+          ]
+        },
+        {
+          "id": "i-trauma",
+          "text": [
+            {
+              "text": "Trauma, burns and contaminated wounds, which cause cutaneous disease even in healthy people."
+            }
+          ]
+        },
+        {
+          "id": "i-vori",
+          "text": [
+            {
+              "text": "Antifungal prophylaxis with voriconazole or an echinocandin, which has no activity against Mucorales."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mucor-host",
+      "questionId": "q-mucor-host"
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-cam",
+      "content": [
+        {
+          "text": "COVID-associated mucormycosis (CAM)",
+          "bold": true
+        },
+        {
+          "text": " struck India in the second wave of 2021. The pattern was consistent: "
+        },
+        {
+          "text": "diabetes, often uncontrolled or newly found, plus glucocorticoids",
+          "bold": true
+        },
+        {
+          "text": ", frequently given in mild disease or at high dose, with rhino-orbital disease appearing during or within weeks of COVID-19. SARS-CoV-2 itself added endothelial injury, lymphopenia and high ferritin. Oxygen humidifier water and industrial oxygen were widely blamed, but no study showed them to be a cause."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mucor-india",
+      "content": [
+        {
+          "text": "India carries the "
+        },
+        {
+          "text": "largest burden of mucormycosis in the world",
+          "bold": true
+        },
+        {
+          "text": ". A modelled estimate before COVID-19 put it near 14 cases per 100,000 people, many times the rate in high-income countries, mostly rhino-orbital-cerebral disease in people with diabetes. In 2021 more than 45,000 cases of CAM were reported, and in May 2021 the Ministry of Health asked states to make mucormycosis a "
+        },
+        {
+          "text": "notifiable disease",
+          "bold": true
+        },
+        {
+          "text": " under the Epidemic Diseases Act. In the national COSMIC series of CAM, most patients had diabetes and most had received glucocorticoids. A multicentre study of 287 patients in 2021 found uncontrolled diabetes the commonest risk, steroids given at an appropriate dose in only about a third of those who got them, and close to half dead by 12 weeks. Apophysomyces, rare elsewhere, is a frequent cause of cutaneous and renal disease in India."
+        }
+      ],
+      "sources": [
+        "Prakash H, Chakrabarti A. Global epidemiology of mucormycosis. J Fungi 2019",
+        "Sen M et al. COSMIC report 1, Indian J Ophthalmol 2021",
+        "Patel A et al. Multicentre observational study of mucormycosis in India, Clin Microbiol Infect 2020",
+        "Patel A et al. Multicenter epidemiologic study of COVID-19-associated mucormycosis, India, Emerg Infect Dis 2021",
+        "MoHFW letter to states on notifying mucormycosis under the Epidemic Diseases Act, May 2021",
+        "ICMR evidence-based advisory on mucormycosis in COVID-19, May 2021"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mucor-cam",
+      "questionId": "q-mucor-cam"
+    },
+    {
+      "type": "heading",
+      "id": "h-mucor-forms",
+      "level": 1,
+      "text": "Clinical forms: rhino-orbital-cerebral first",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-rocm",
+      "content": [
+        {
+          "text": "Rhino-orbital-cerebral mucormycosis (ROCM)",
+          "bold": true
+        },
+        {
+          "text": " is the classic form in diabetes and the commonest in India. It starts in the nose and sinuses: one-sided facial pain or numbness, nasal block, a "
+        },
+        {
+          "text": "blackish or blood-stained nasal discharge",
+          "bold": true
+        },
+        {
+          "text": ", toothache or loose upper teeth, and fever. It then spreads into the orbit through the ethmoids and orbital apex: periorbital swelling, proptosis, ptosis, "
+        },
+        {
+          "text": "ophthalmoplegia",
+          "bold": true
+        },
+        {
+          "text": " and loss of vision. From the orbit and sinuses it reaches the cavernous sinus and brain: cranial nerve palsies, internal carotid thrombosis, stroke and altered consciousness."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mucor-eschar-pearl",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "black eschar on the palate or turbinate is a late sign",
+          "bold": true
+        },
+        {
+          "text": ". Do not wait for it. In a person with diabetes or on steroids, one-sided facial pain, swelling or a new ocular palsy is ROCM until a nasal endoscopy says otherwise."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mucor-stage",
+      "caption": "Staging ROCM by extent (Honavar, used across India in 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Extent",
+        "What it means for care"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            "Stage 1",
+            "Nasal mucosa only",
+            "Endoscopic debridement and antifungals; best outcome"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            "Stage 2",
+            "Paranasal sinuses",
+            "Endoscopic sinus surgery, sometimes maxillectomy"
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            "Stage 3",
+            "Orbit: medial, diffuse, orbital apex or central retinal artery occlusion",
+            "Orbital debridement; exenteration for a blind, spreading orbit"
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            "Stage 4",
+            "Brain: focal or diffuse, cavernous sinus or carotid involvement",
+            "Neurosurgical input; highest mortality"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mucor-rocm",
+      "questionId": "q-mucor-rocm"
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-pulm",
+      "content": [
+        {
+          "text": "Pulmonary mucormycosis",
+          "bold": true
+        },
+        {
+          "text": " is the form of neutropenia, leukaemia and transplant. It looks like invasive aspergillosis: fever, cough, pleuritic pain and haemoptysis, which can be massive when hyphae erode a pulmonary artery. On CT a "
+        },
+        {
+          "text": "reversed halo sign",
+          "bold": true
+        },
+        {
+          "text": " (a ring of consolidation around central ground glass), many nodules (10 or more), or a pleural effusion in a neutropenic patient points to Mucorales rather than Aspergillus."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-other",
+      "content": [
+        {
+          "text": "Cutaneous",
+          "bold": true
+        },
+        {
+          "text": " disease follows burns, trauma, injections or contaminated dressings and can become necrotising fasciitis; Apophysomyces often causes it in healthy hosts. "
+        },
+        {
+          "text": "Gastrointestinal",
+          "bold": true
+        },
+        {
+          "text": " disease affects premature neonates and the malnourished, with necrotic ulcers and perforation. "
+        },
+        {
+          "text": "Disseminated",
+          "bold": true
+        },
+        {
+          "text": " disease spreads by blood from any site, often to the brain, and is nearly always fatal. Isolated renal mucormycosis is reported mainly from India."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mucor-pulm",
+      "questionId": "q-mucor-pulm"
+    },
+    {
+      "type": "heading",
+      "id": "h-mucor-diagnosis",
+      "level": 1,
+      "text": "Diagnosis: tissue first, scans for extent",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-tissue",
+      "content": [
+        {
+          "text": "Diagnosis rests on tissue.",
+          "bold": true
+        },
+        {
+          "text": " In suspected ROCM, do an urgent "
+        },
+        {
+          "text": "diagnostic nasal endoscopy",
+          "bold": true
+        },
+        {
+          "text": " and biopsy any pale, dusky or black mucosa. Look at the sample the same day with KOH or calcofluor white. Mucorales hyphae are "
+        },
+        {
+          "text": "broad (about 6 to 16 micrometres), ribbon-like, with few or no septa and wide-angle branching",
+          "bold": true
+        },
+        {
+          "text": ", often near 90 degrees. Histopathology shows the same hyphae invading vessels with infarction around them. Mention the suspicion on the request so the laboratory looks for them."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mucor-koh-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "51414718f29be3a2c4856968e6381a45e64151db448c6103ff4b86169430e75f",
+        "width": 1064,
+        "height": 271
+      },
+      "alt": "Four panels in a row: a blue-stained KOH mount with broad ribbon-like hyphae; a pink H and E tissue section with broad hyphae in necrotic tissue; a culture plate covered by fluffy grey-white growth; and a lactophenol cotton blue mount with dark round sporangia on long stalks.",
+      "caption": "Mucorales, four ways: broad ribbon-like hyphae on KOH (a) and in necrotic tissue on H and E (b), fluffy growth that fills the plate in days (c), and dark sporangia on a cotton blue mount (d). The broad, nearly aseptate hyphae are what make the diagnosis on the day of the biopsy.",
+      "source": {
+        "origin": "open-licence",
+        "title": "KOH mount, tissue section, culture and sporangia of Mucorales (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13635613/",
+        "licence": "cc-by-4.0",
+        "credit": "Micrograph: Clin Case Rep 2026;14(10):e73683, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-mucor-vs-asp",
+      "caption": "Mucorales or Aspergillus: what the slide shows",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Mucorales",
+        "Aspergillus"
+      ],
+      "rows": [
+        {
+          "id": "r-width",
+          "cells": [
+            "Width",
+            "Broad, 6 to 16 micrometres, uneven",
+            "Narrow, 3 to 6 micrometres, even"
+          ]
+        },
+        {
+          "id": "r-septa",
+          "cells": [
+            "Septa",
+            "Few or none (pauciseptate)",
+            "Regular septa"
+          ]
+        },
+        {
+          "id": "r-branch",
+          "cells": [
+            "Branching",
+            "Wide-angle, near 90 degrees, irregular",
+            "Acute-angle, about 45 degrees, dichotomous"
+          ]
+        },
+        {
+          "id": "r-gm",
+          "cells": [
+            "Galactomannan and beta-D-glucan",
+            "Negative",
+            "Usually positive in invasive disease"
+          ]
+        },
+        {
+          "id": "r-vori",
+          "cells": [
+            "Voriconazole",
+            "No activity",
+            "First-line drug"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-culture",
+      "content": [
+        {
+          "text": "Culture is often negative",
+          "bold": true
+        },
+        {
+          "text": " even when the slide is full of hyphae, because the wide, nonseptate hyphae are easily killed by grinding: tissue should be cut into pieces, not homogenised. A positive culture gives the species and, in reference laboratories, susceptibility. "
+        },
+        {
+          "text": "Galactomannan and beta-D-glucan are negative",
+          "bold": true
+        },
+        {
+          "text": " in mucormycosis: Mucorales lack them in their walls. PCR on tissue or blood for Mucorales DNA is growing and can come positive days before other tests, but is not yet standard."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mucor-gm-pearl",
+      "content": [
+        {
+          "text": "In a neutropenic patient with a mould pneumonia, "
+        },
+        {
+          "text": "a negative galactomannan and beta-D-glucan with a reversed halo sign is mucormycosis until proven otherwise",
+          "bold": true
+        },
+        {
+          "text": ". Voriconazole will not treat it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mucor-hyphae",
+      "questionId": "q-mucor-hyphae"
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-imaging",
+      "content": [
+        {
+          "text": "Imaging maps the extent; it does not make the diagnosis.",
+          "bold": true
+        },
+        {
+          "text": " Contrast MRI of the sinuses, orbits and brain is the best study for ROCM: it shows orbital, cavernous sinus and brain spread, and the "
+        },
+        {
+          "text": "black turbinate sign",
+          "bold": true
+        },
+        {
+          "text": ", a non-enhancing turbinate of dead mucosa, which can appear early. CT shows bone erosion and is quicker. Chest CT is done in every case of suspected pulmonary disease. Repeat imaging guides further surgery and the length of treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mucor-gm",
+      "questionId": "q-mucor-gm"
+    },
+    {
+      "type": "heading",
+      "id": "h-mucor-treat",
+      "level": 1,
+      "text": "Treatment: four things at once",
+      "minutes": 5
+    },
+    {
+      "type": "list",
+      "id": "b-mucor-pillars",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-early",
+          "text": [
+            {
+              "text": "Start early.",
+              "bold": true
+            },
+            {
+              "text": " Do not wait for culture. Delaying amphotericin by even a few days raises mortality."
+            }
+          ]
+        },
+        {
+          "id": "i-surgery",
+          "text": [
+            {
+              "text": "Surgical debridement",
+              "bold": true
+            },
+            {
+              "text": " of all dead tissue, repeated as needed."
+            }
+          ]
+        },
+        {
+          "id": "i-amb",
+          "text": [
+            {
+              "text": "Liposomal amphotericin B",
+              "bold": true
+            },
+            {
+              "text": " as first-line antifungal."
+            }
+          ]
+        },
+        {
+          "id": "i-reverse",
+          "text": [
+            {
+              "text": "Reverse the host defect",
+              "bold": true
+            },
+            {
+              "text": ": correct ketoacidosis and glucose, stop or taper steroids, stop deferoxamine, and support neutrophil recovery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-lamb",
+      "content": [
+        {
+          "text": "The ECMM/MSG global guideline of 2019 strongly recommends "
+        },
+        {
+          "text": "liposomal amphotericin B 5 mg/kg/day",
+          "bold": true
+        },
+        {
+          "text": ", raised to "
+        },
+        {
+          "text": "10 mg/kg/day when the brain is involved",
+          "bold": true
+        },
+        {
+          "text": ". Amphotericin B deoxycholate (1 to 1.5 mg/kg/day) is used only when nothing else is available: nephrotoxicity, hypokalaemia, hypomagnesaemia and infusion reactions limit it. Give saline before each dose, and check creatinine, potassium and magnesium daily. "
+        },
+        {
+          "text": "Isavuconazole",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "posaconazole",
+          "bold": true
+        },
+        {
+          "text": " (IV or delayed-release tablets) are the alternatives when amphotericin cannot be used, the salvage drugs when disease progresses, and the oral "
+        },
+        {
+          "text": "step-down",
+          "bold": true
+        },
+        {
+          "text": " drugs once the patient is stable. Posaconazole needs trough levels."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mucor-vori-trap",
+      "title": "Where people go wrong: reaching for voriconazole",
+      "content": [
+        {
+          "text": "Voriconazole is the drug for invasive aspergillosis and many doctors reach for it in any mould infection. "
+        },
+        {
+          "text": "Voriconazole, fluconazole and the echinocandins have no useful activity against Mucorales.",
+          "bold": true
+        },
+        {
+          "text": " Mucormycosis breaking through voriconazole prophylaxis is a known pattern in leukaemia and transplant units. When the hyphae are broad and the galactomannan is negative, give amphotericin."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-surgery",
+      "content": [
+        {
+          "text": "Surgery is not optional.",
+          "bold": true
+        },
+        {
+          "text": " Amphotericin does not reach dead, thrombosed tissue. In ROCM this means endoscopic sinus debridement to bleeding tissue, sometimes maxillectomy, and orbital exenteration for a blind eye with spreading disease. Pulmonary lesions are resected when localised. Look again with endoscopy every few days and debride again if needed. In India, retrobulbar injection of amphotericin was used in 2021 to save eyes with limited orbital disease; the evidence for it is weak."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mucor-duration",
+      "content": [
+        {
+          "text": "Treatment runs for "
+        },
+        {
+          "text": "weeks to months",
+          "bold": true
+        },
+        {
+          "text": ": until the signs and symptoms have gone, imaging no longer shows active disease, and the host defect has been reversed. Most patients go from amphotericin to oral isavuconazole or posaconazole once stable. Mortality is lowest in ROCM in diabetes caught early and highest in pulmonary and disseminated disease in haematological cancer."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mucor-india-rx",
+      "content": [
+        {
+          "text": "In 2021 "
+        },
+        {
+          "text": "liposomal amphotericin B ran short across India",
+          "bold": true
+        },
+        {
+          "text": ", and the government rationed it and scaled up production. Centres used amphotericin B deoxycholate, lipid emulsion forms and posaconazole where liposomal drug could not be had. The lasting lesson for Indian practice is prevention: "
+        },
+        {
+          "text": "use glucocorticoids only when indicated, at the right dose, and control glucose in every patient who gets them",
+          "bold": true
+        },
+        {
+          "text": ", with a high suspicion of ROCM in any diabetic patient with facial pain or an eye sign."
+        }
+      ],
+      "sources": [
+        "ICMR evidence-based advisory on mucormycosis in COVID-19, May 2021",
+        "MoHFW and Department of Pharmaceuticals statements on amphotericin B supply, 2021",
+        "Honavar SG. Code Mucor: ROCM in COVID-19, Indian J Ophthalmol 2021"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-mucor-lesson",
+      "title": "A diabetic man with a swollen face: ROCM from door to drug",
+      "minutes": 5,
+      "reason": "ROCM is won or lost on acting in the right order without waiting for culture. Making each call on one patient teaches the order better than a list.",
+      "intro": "Manage one patient from the emergency door to step-down.",
+      "case": [
+        {
+          "text": "A 52-year-old man with diabetes was discharged 2 weeks ago after COVID-19 treated with dexamethasone. He now has "
+        },
+        {
+          "text": "left facial pain and swelling",
+          "bold": true
+        },
+        {
+          "text": ", a blood-stained nasal discharge and drooping of the left eyelid. Glucose 410 mg/dL, pH 7.21, ketones positive."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What is the most useful first test?",
+          "hint": "You need to see the fungus, today.",
+          "why": [
+            {
+              "text": "Nasal endoscopy with biopsy and same-day KOH or calcofluor microscopy gives the answer in hours. Everything else maps extent or comes too late."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-endo",
+              "text": "Diagnostic nasal endoscopy with biopsy for KOH and histology",
+              "right": true
+            },
+            {
+              "id": "op-gm",
+              "text": "Serum galactomannan",
+              "why": "Galactomannan is negative in mucormycosis; a negative result would falsely reassure."
+            },
+            {
+              "id": "op-culture",
+              "text": "Blood culture and wait for growth",
+              "why": "Mucorales almost never grow in blood culture, and waiting costs days."
+            },
+            {
+              "id": "op-ct-only",
+              "text": "CT of the sinuses alone, then decide",
+              "why": "Imaging shows extent but cannot prove the fungus; it does not replace tissue."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-slide",
+          "prompt": "The slide is back. Sort each finding to the mould it suggests.",
+          "why": [
+            {
+              "text": "Broad, pauciseptate, right-angled hyphae are Mucorales; narrow, septate, acute-angled ones are Aspergillus."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-mucor",
+              "label": "Mucorales"
+            },
+            {
+              "id": "bin-asp",
+              "label": "Aspergillus"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-broad",
+              "text": "Broad, ribbon-like hyphae",
+              "bin": "bin-mucor",
+              "why": "Mucorales hyphae are wide and uneven."
+            },
+            {
+              "id": "it-pauci",
+              "text": "Few or no septa",
+              "bin": "bin-mucor",
+              "why": "Pauciseptate hyphae belong to Mucorales."
+            },
+            {
+              "id": "it-90",
+              "text": "Branching near 90 degrees",
+              "bin": "bin-mucor",
+              "why": "Wide-angle branching is the Mucorales pattern."
+            },
+            {
+              "id": "it-45",
+              "text": "Acute-angle dichotomous branching",
+              "bin": "bin-asp",
+              "why": "Branching at about 45 degrees is Aspergillus."
+            },
+            {
+              "id": "it-septate",
+              "text": "Narrow hyphae with regular septa",
+              "bin": "bin-asp",
+              "why": "Narrow septate hyphae are Aspergillus."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-drug",
+          "prompt": "Broad pauciseptate hyphae invading vessels. Which antifungal now?",
+          "adds": [
+            {
+              "text": "MRI: left maxillary and ethmoid sinus disease with medial orbital spread; brain clear."
+            }
+          ],
+          "why": [
+            {
+              "text": "Liposomal amphotericin B 5 mg/kg/day is first-line; 10 mg/kg/day if the brain is involved."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-lamb",
+              "text": "Liposomal amphotericin B 5 mg/kg/day",
+              "right": true
+            },
+            {
+              "id": "op-vori",
+              "text": "Voriconazole",
+              "why": "Voriconazole has no useful activity against Mucorales."
+            },
+            {
+              "id": "op-casp",
+              "text": "Caspofungin",
+              "why": "Echinocandins do not treat mucormycosis."
+            },
+            {
+              "id": "op-flu",
+              "text": "Fluconazole",
+              "why": "Fluconazole has no activity against moulds."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-order",
+          "prompt": "Put the first day in order.",
+          "why": [
+            {
+              "text": "Resuscitate and correct the ketoacidosis, start amphotericin without waiting, then take him to surgery, and keep debriding as needed."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-dka",
+              "text": "Fluids and insulin for ketoacidosis"
+            },
+            {
+              "id": "o-amb",
+              "text": "Start liposomal amphotericin B"
+            },
+            {
+              "id": "o-surg",
+              "text": "Endoscopic debridement of dead tissue"
+            },
+            {
+              "id": "o-relook",
+              "text": "Relook endoscopy and further debridement"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-step",
+          "prompt": "Three weeks on he is stable and the relook is clean. What next for his antifungal?",
+          "why": [
+            {
+              "text": "Oral step-down continues until imaging and clinical signs settle and the host defect is controlled, often for months."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Step down to "
+            },
+            {
+              "text": "oral isavuconazole or posaconazole",
+              "bold": true
+            },
+            {
+              "text": " (with posaconazole levels), keep glucose controlled, and continue until there is no active disease on imaging."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "In suspected ROCM, do a nasal endoscopy and biopsy the same day. Broad, pauciseptate hyphae branching near 90 degrees are Mucorales. Correct ketoacidosis, start liposomal amphotericin B 5 mg/kg/day (10 if the brain is involved) without waiting for culture, debride all dead tissue and relook. Voriconazole, fluconazole and echinocandins do not work. Step down to oral isavuconazole or posaconazole once stable, and continue until imaging is clear."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mucor-firstdrug",
+      "questionId": "q-mucor-firstdrug"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mucor-vori",
+      "questionId": "q-mucor-vori"
+    },
+    {
+      "type": "summary",
+      "id": "b-mucor-summary",
+      "points": [
+        {
+          "id": "p-host",
+          "text": [
+            {
+              "text": "Mucorales invade vessels and kill tissue; uncontrolled diabetes, steroids, neutropenia and deferoxamine are the hosts."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India has the world's largest burden; CAM in 2021 was diabetes plus steroids, and mucormycosis became notifiable."
+            }
+          ]
+        },
+        {
+          "id": "p-rocm",
+          "text": [
+            {
+              "text": "ROCM: one-sided facial pain, black discharge, eye signs; the black eschar is late."
+            }
+          ]
+        },
+        {
+          "id": "p-dx",
+          "text": [
+            {
+              "text": "Diagnose on tissue: broad, pauciseptate, right-angled hyphae; galactomannan and beta-D-glucan are negative."
+            }
+          ]
+        },
+        {
+          "id": "p-mri",
+          "text": [
+            {
+              "text": "Contrast MRI maps the extent; black turbinate sign is early."
+            }
+          ]
+        },
+        {
+          "id": "p-rx",
+          "text": [
+            {
+              "text": "Liposomal amphotericin B 5 mg/kg/day (10 in CNS), surgery, reverse the host defect, all at once."
+            }
+          ]
+        },
+        {
+          "id": "p-azole",
+          "text": [
+            {
+              "text": "Isavuconazole or posaconazole for salvage and step-down; voriconazole does not work."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mucor-host",
+      "stem": "A 19-year-old with beta-thalassaemia major on regular transfusions develops rhino-orbital mucormycosis. Which of his drugs most directly fed the fungus?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deferoxamine"
+        },
+        {
+          "key": "B",
+          "text": "Deferasirox"
+        },
+        {
+          "key": "C",
+          "text": "Folic acid"
+        },
+        {
+          "key": "D",
+          "text": "Oral penicillin prophylaxis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Deferasirox is also an iron chelator, so it feels the same. But Rhizopus cannot use it as a siderophore; it is deferoxamine the fungus exploits.",
+          "C": "Folic acid is routine in thalassaemia and feels like a common factor, but it has no effect on fungal growth.",
+          "D": "Antibiotics can upset normal flora, but they do not supply iron to Mucorales."
+        },
+        "whyRight": "Deferoxamine binds iron, and Rhizopus takes the iron back from the drug-iron complex: the drug works as a siderophore for the fungus. Free iron is what Mucorales need to grow.",
+        "memoryCues": [
+          "Deferoxamine feeds the fungus; deferasirox does not.",
+          "Iron is fuel for Mucorales."
+        ],
+        "allOptions": {
+          "A": "Correct: a siderophore the fungus can use.",
+          "B": "A chelator Rhizopus cannot use.",
+          "C": "No link.",
+          "D": "No link."
+        },
+        "references": [
+          {
+            "source": "ECMM/MSG ERC global guideline for mucormycosis, Lancet Infect Dis 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mucormycosis",
+        "risk factors"
+      ],
+      "teaches": [
+        "b-mucor-iron"
+      ]
+    },
+    {
+      "id": "q-mucor-cam",
+      "stem": "During the 2021 wave in India, which combination was most consistently linked with COVID-associated mucormycosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diabetes with glucocorticoid use"
+        },
+        {
+          "key": "B",
+          "text": "Remdesivir with tocilizumab"
+        },
+        {
+          "key": "C",
+          "text": "Industrial oxygen and humidifier water"
+        },
+        {
+          "key": "D",
+          "text": "Zinc and vitamin supplements"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "These drugs marked severe COVID-19 and were widely used, so they look guilty by association. The consistent signal was diabetes and steroids.",
+          "C": "This theory spread fast in 2021, but no study showed oxygen or humidifier water caused CAM.",
+          "D": "Supplements were taken by almost everyone, so they fit any case; no link was shown."
+        },
+        "whyRight": "National series found that most patients had diabetes, often uncontrolled or newly diagnosed, and most had received glucocorticoids, often at high dose or without a clear indication.",
+        "memoryCues": [
+          "CAM = sugar + steroids."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the consistent factor.",
+          "C": "Unproven theory.",
+          "D": "No link."
+        },
+        "references": [
+          {
+            "source": "Sen M et al. COSMIC report 1, Indian J Ophthalmol 2021"
+          },
+          {
+            "source": "ICMR evidence-based advisory on mucormycosis in COVID-19, May 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "mucormycosis",
+        "COVID-19",
+        "India"
+      ],
+      "teaches": [
+        "b-mucor-cam",
+        "b-mucor-risk"
+      ]
+    },
+    {
+      "id": "q-mucor-rocm",
+      "stem": "A 60-year-old woman with poorly controlled diabetes has 4 days of right facial pain, a dark nasal discharge and swelling around the right eye. The right eye does not move laterally. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rhino-orbital-cerebral mucormycosis"
+        },
+        {
+          "key": "B",
+          "text": "Bacterial orbital cellulitis from sinusitis"
+        },
+        {
+          "key": "C",
+          "text": "Herpes zoster ophthalmicus"
+        },
+        {
+          "key": "D",
+          "text": "Diabetic sixth nerve palsy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Orbital cellulitis also gives periorbital swelling after sinusitis, but a dark discharge in uncontrolled diabetes points to necrosis from Mucorales.",
+          "C": "Facial pain and eye signs fit zoster, but zoster gives a vesicular rash in a dermatome, not a dark nasal discharge.",
+          "D": "Diabetic nerve palsies are common and painful, but they do not cause swelling or nasal discharge."
+        },
+        "whyRight": "One-sided facial pain, a dark nasal discharge, periorbital swelling and an ocular palsy in a person with uncontrolled diabetes are ROCM until proven otherwise. Nasal endoscopy and biopsy come next.",
+        "memoryCues": [
+          "Diabetes + face pain + black nose + eye sign = ROCM."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Less likely with a dark discharge in this host.",
+          "C": "No rash.",
+          "D": "Does not explain swelling or discharge."
+        },
+        "references": [
+          {
+            "source": "ECMM/MSG ERC global guideline for mucormycosis, Lancet Infect Dis 2019"
+          },
+          {
+            "source": "Honavar SG. Code Mucor, Indian J Ophthalmol 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "mucormycosis",
+        "ROCM"
+      ],
+      "teaches": [
+        "b-mucor-rocm"
+      ]
+    },
+    {
+      "id": "q-mucor-pulm",
+      "stem": "A man with acute myeloid leukaemia, neutropenic for 3 weeks on voriconazole prophylaxis, develops fever and haemoptysis. Chest CT shows a ring of consolidation around central ground glass. Serum galactomannan is negative. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pulmonary mucormycosis"
+        },
+        {
+          "key": "B",
+          "text": "Invasive aspergillosis"
+        },
+        {
+          "key": "C",
+          "text": "Pneumocystis pneumonia"
+        },
+        {
+          "key": "D",
+          "text": "Candida pneumonia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Invasive aspergillosis is the commonest mould in neutropenia, so it is the reflex answer. But voriconazole prophylaxis, a negative galactomannan and a reversed halo point away from it.",
+          "C": "Ground glass suggests Pneumocystis, but Pneumocystis gives diffuse ground glass, not a focal ring lesion with haemoptysis.",
+          "D": "Candida in the lungs is almost always colonisation; true Candida pneumonia is very rare."
+        },
+        "whyRight": "A reversed halo sign in a neutropenic patient, with breakthrough on voriconazole and a negative galactomannan, points to Mucorales.",
+        "memoryCues": [
+          "Reversed halo + vori breakthrough + GM negative = Mucorales."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Less likely here.",
+          "C": "Wrong pattern.",
+          "D": "Very rare."
+        },
+        "references": [
+          {
+            "source": "ECMM/MSG ERC global guideline for mucormycosis, Lancet Infect Dis 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mucormycosis",
+        "pulmonary"
+      ],
+      "teaches": [
+        "b-mucor-pulm",
+        "b-mucor-risk"
+      ]
+    },
+    {
+      "id": "q-mucor-hyphae",
+      "stem": "A biopsy from a black turbinate is examined with calcofluor white. Which appearance confirms Mucorales?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Broad, ribbon-like hyphae with few septa and right-angle branching"
+        },
+        {
+          "key": "B",
+          "text": "Narrow septate hyphae with 45-degree branching"
+        },
+        {
+          "key": "C",
+          "text": "Budding yeasts with pseudohyphae"
+        },
+        {
+          "key": "D",
+          "text": "Encapsulated round yeasts"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This is the mould most doctors know, so it comes to mind first. It is Aspergillus.",
+          "C": "This is Candida, which is common on mucosa but does not cause a black turbinate.",
+          "D": "This is Cryptococcus, seen in CSF, not a necrotic turbinate."
+        },
+        "whyRight": "Mucorales hyphae are broad, ribbon-like, pauciseptate and branch at wide angles, near 90 degrees.",
+        "memoryCues": [
+          "Mucor: broad, bare, right angles. Aspergillus: narrow, septate, acute angles."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Aspergillus.",
+          "C": "Candida.",
+          "D": "Cryptococcus."
+        },
+        "references": [
+          {
+            "source": "ECMM/MSG ERC global guideline for mucormycosis, Lancet Infect Dis 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "mucormycosis",
+        "microbiology"
+      ],
+      "teaches": [
+        "b-mucor-tissue"
+      ]
+    },
+    {
+      "id": "q-mucor-gm",
+      "stem": "In suspected ROCM, why is serum galactomannan not useful?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mucorales do not release galactomannan, so the test is negative"
+        },
+        {
+          "key": "B",
+          "text": "It is positive in every diabetic patient"
+        },
+        {
+          "key": "C",
+          "text": "It becomes positive only after 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Amphotericin makes it falsely positive"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Diabetes is the key risk factor, so linking it to the test feels natural, but diabetes does not make galactomannan positive.",
+          "C": "Some fungal tests are slow, but galactomannan is not delayed; it is simply absent in mucormycosis.",
+          "D": "Some drugs did once cause false positives, but that does not make it useful here; the fungus does not make it."
+        },
+        "whyRight": "Galactomannan and beta-D-glucan are not found in useful amounts in Mucorales. A negative test does not exclude mucormycosis; tissue does the diagnosis.",
+        "memoryCues": [
+          "Mucor is invisible to galactomannan and beta-D-glucan."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "False.",
+          "C": "False.",
+          "D": "Not the reason."
+        },
+        "references": [
+          {
+            "source": "ECMM/MSG ERC global guideline for mucormycosis, Lancet Infect Dis 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mucormycosis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-mucor-culture"
+      ]
+    },
+    {
+      "id": "q-mucor-firstdrug",
+      "stem": "A patient with ROCM has cavernous sinus thrombosis and a frontal lobe lesion on MRI. What is the first-line antifungal and dose?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Liposomal amphotericin B 10 mg/kg/day"
+        },
+        {
+          "key": "B",
+          "text": "Liposomal amphotericin B 1 mg/kg/day"
+        },
+        {
+          "key": "C",
+          "text": "Voriconazole 6 mg/kg twice a day"
+        },
+        {
+          "key": "D",
+          "text": "Isavuconazole alone, by mouth"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "1 mg/kg is near the dose of conventional amphotericin, so it looks familiar. Liposomal amphotericin is given at 5 mg/kg, and 10 mg/kg for the brain.",
+          "C": "Voriconazole crosses into the brain well and is the mould drug most used, but it does not treat Mucorales.",
+          "D": "Isavuconazole is active and used for salvage and step-down. For CNS disease the strong first-line choice is high-dose liposomal amphotericin."
+        },
+        "whyRight": "The ECMM/MSG guideline recommends liposomal amphotericin B, 5 mg/kg/day, and 10 mg/kg/day when the central nervous system is involved, with surgery and reversal of the host defect.",
+        "memoryCues": [
+          "Mucor: lipo-AmB 5, brain 10."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too low.",
+          "C": "Inactive.",
+          "D": "Salvage or step-down."
+        },
+        "references": [
+          {
+            "source": "ECMM/MSG ERC global guideline for mucormycosis, Lancet Infect Dis 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mucormycosis",
+        "treatment"
+      ],
+      "teaches": [
+        "b-mucor-lamb"
+      ]
+    },
+    {
+      "id": "q-mucor-vori",
+      "stem": "A transplant patient develops proven mucormycosis while on voriconazole. What explains the breakthrough?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mucorales are intrinsically resistant to voriconazole"
+        },
+        {
+          "key": "B",
+          "text": "The voriconazole level was too low"
+        },
+        {
+          "key": "C",
+          "text": "Voriconazole interacted with tacrolimus"
+        },
+        {
+          "key": "D",
+          "text": "The fungus developed resistance during prophylaxis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Low levels cause failure of voriconazole against Aspergillus, so this is the usual reasoning; but no level of voriconazole treats Mucorales.",
+          "C": "The interaction is real and important, but it raises tacrolimus levels; it does not explain a fungal breakthrough.",
+          "D": "Acquired resistance happens with Candida and Aspergillus. Mucorales were never susceptible."
+        },
+        "whyRight": "Voriconazole has no useful activity against Mucorales. Prophylaxis with it selects for them, and breakthrough mucormycosis is a known pattern.",
+        "memoryCues": [
+          "Vori protects against Aspergillus, not Mucor."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the cause.",
+          "C": "Real but irrelevant.",
+          "D": "Never susceptible."
+        },
+        "references": [
+          {
+            "source": "ECMM/MSG ERC global guideline for mucormycosis, Lancet Infect Dis 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mucormycosis",
+        "treatment"
+      ],
+      "teaches": [
+        "b-mucor-vori-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mucor-angio",
+      "front": "What single process explains the black necrosis of mucormycosis?",
+      "back": "Angioinvasion: hyphae invade arteries, which thrombose, and the tissue infarcts.",
+      "sourceBlockId": "b-mucor-angio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-iron",
+      "front": "Why does deferoxamine, but not deferasirox, predispose to mucormycosis?",
+      "back": "Rhizopus uses deferoxamine as a siderophore and takes its iron.",
+      "sourceBlockId": "b-mucor-iron",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-dka",
+      "front": "Why is ketoacidosis a strong risk for mucormycosis?",
+      "back": "Acidosis releases iron from transferrin, and hyperglycaemia blunts neutrophils.",
+      "sourceBlockId": "b-mucor-iron",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-cam",
+      "front": "CAM in India, 2021: the two consistent risk factors?",
+      "back": "Diabetes (often uncontrolled or new) and glucocorticoids.",
+      "sourceBlockId": "b-mucor-cam",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-notify",
+      "front": "When did India make mucormycosis notifiable?",
+      "back": "May 2021, under the Epidemic Diseases Act, at the Ministry of Health's request.",
+      "sourceBlockId": "b-mucor-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-eschar",
+      "front": "Is a palatal black eschar an early sign of ROCM?",
+      "back": "No, it is late. Act on facial pain, swelling or an eye sign in a diabetic.",
+      "sourceBlockId": "b-mucor-eschar-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-stage",
+      "front": "Honavar stages of ROCM?",
+      "back": "1 nasal mucosa, 2 sinuses, 3 orbit, 4 brain.",
+      "sourceBlockId": "b-mucor-stage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-revhalo",
+      "front": "Reversed halo sign in a neutropenic patient suggests?",
+      "back": "Pulmonary mucormycosis rather than aspergillosis.",
+      "sourceBlockId": "b-mucor-pulm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-hyphae",
+      "front": "Mucorales hyphae on KOH?",
+      "back": "Broad, ribbon-like, pauciseptate, branching near 90 degrees.",
+      "sourceBlockId": "b-mucor-tissue",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-culture",
+      "front": "Why is culture often negative in mucormycosis?",
+      "back": "Fragile nonseptate hyphae die when tissue is ground; mince, do not homogenise.",
+      "sourceBlockId": "b-mucor-culture",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-gm",
+      "front": "Galactomannan and beta-D-glucan in mucormycosis?",
+      "back": "Both negative.",
+      "sourceBlockId": "b-mucor-culture",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-black-turbinate",
+      "front": "Black turbinate sign?",
+      "back": "A non-enhancing turbinate on contrast MRI: early invasive fungal sinusitis.",
+      "sourceBlockId": "b-mucor-imaging",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-lamb",
+      "front": "First-line drug and dose for mucormycosis?",
+      "back": "Liposomal amphotericin B 5 mg/kg/day; 10 mg/kg/day with CNS disease.",
+      "sourceBlockId": "b-mucor-lamb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-stepdown",
+      "front": "Step-down and salvage drugs for mucormycosis?",
+      "back": "Isavuconazole or posaconazole (posaconazole with levels).",
+      "sourceBlockId": "b-mucor-lamb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-vori",
+      "front": "Which antifungals do not treat Mucorales?",
+      "back": "Voriconazole, fluconazole and the echinocandins.",
+      "sourceBlockId": "b-mucor-vori-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mucor-pillars",
+      "front": "Four pillars of mucormycosis treatment?",
+      "back": "Start early, debride surgically, liposomal amphotericin B, reverse the host defect.",
+      "sourceBlockId": "b-mucor-pillars",
+      "kind": "manual"
+    }
+  ]
+}

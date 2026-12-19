@@ -15,8 +15,8 @@ type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-ex
 
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
-const adminPhone = `+9183${run}`;
-const doctorPhone = `+9182${run}`;
+const adminPhone = `+91966${run.slice(1)}`; // 96… is a mobile range (83… and 82… are not, for some runs)
+const doctorPhone = `+91967${run.slice(1)}`;
 const book = `bulk-book-${run}`;
 const CLAUDE = 'https://claude.ai/api/mcp/auth_callback';
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
