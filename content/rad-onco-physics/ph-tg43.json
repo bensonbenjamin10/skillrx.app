@@ -1,0 +1,1757 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ph-tg43",
+    "title": "The TG-43 dose formalism, dose-rate classes and implant systems",
+    "book": "khan-physics-6e",
+    "chapter": 900,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "TG-43 formalism",
+      "TG-43U1",
+      "Radial dose function",
+      "Anisotropy function",
+      "Dose-rate constant",
+      "Paris system",
+      "Paterson-Parker system"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AAPM TG-43 (Nath 1995)",
+      "AAPM TG-43U1 (Rivard 2004) and supplements (2007, 2017)",
+      "AAPM/ESTRO HEBD report (Perez-Calatayud 2012)",
+      "AAPM TG-186 (Beaulieu 2012)",
+      "ICRU Report 38 (1985)",
+      "ICRU Report 58 (1997)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-19T12:00:00Z"
+  },
+  "warmup": [
+    "q-tg-refpoint",
+    "q-tg-ldr"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tg-why",
+      "level": 1,
+      "text": "Why TG-43 replaced the old dose calculation",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-tg-old",
+      "content": [
+        {
+          "text": "Older dose calculations started from the source's "
+        },
+        {
+          "text": "activity",
+          "bold": true
+        },
+        {
+          "text": " and worked outward with physics constants: an exposure rate constant, a roentgen-to-cGy factor, filtration by the capsule (the Sievert integral for a line source) and a correction for attenuation and scatter in tissue. Each step used generic coefficients, not data for the actual source. For high-energy sources the errors were small; for "
+        },
+        {
+          "text": "low-energy seeds",
+          "bold": true
+        },
+        {
+          "text": ", whose output depends on the exact capsule, end welds and internal markers, different seed models with the same stated activity gave noticeably different doses."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tg-idea",
+      "content": [
+        {
+          "text": "AAPM Task Group 43",
+          "bold": true
+        },
+        {
+          "text": " (Nath and colleagues, 1995) replaced this with a formalism built on quantities "
+        },
+        {
+          "text": "measured or Monte Carlo calculated in water for each source model",
+          "bold": true
+        },
+        {
+          "text": ", starting from the measured "
+        },
+        {
+          "text": "air kerma strength",
+          "bold": true
+        },
+        {
+          "text": ". The physicist enters a consensus dataset for the model into the planning system, and the system multiplies the factors for each point. How S_K itself is defined and measured is in \"Brachytherapy sources, source strength and calibration\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tg-equation",
+      "content": [
+        {
+          "text": "The 2D equation for a cylindrically symmetric source is "
+        },
+        {
+          "text": "Ḋ(r, θ) = S_K × Λ × [G_L(r, θ) / G_L(r₀, θ₀)] × g_L(r) × F(r, θ)",
+          "bold": true
+        },
+        {
+          "text": ". Here r is the distance from the source centre and θ the angle from its long axis. Everything is referred to the "
+        },
+        {
+          "text": "reference point r₀ = 1 cm, θ₀ = 90°",
+          "bold": true
+        },
+        {
+          "text": ", on the transverse bisector, where every factor except S_K × Λ equals 1."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tg-five-pearl",
+      "content": [
+        {
+          "text": "Five factors: S_K, Λ, G, g, F.",
+          "bold": true
+        },
+        {
+          "text": " Strength, the constant, geometry, distance in water, angle. At 1 cm on the transverse axis, dose rate = S_K × Λ."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tg-refpoint",
+      "questionId": "q-tg-refpoint"
+    },
+    {
+      "type": "heading",
+      "id": "h-tg-terms",
+      "level": 1,
+      "text": "The terms one by one, and a worked dose",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-tg-terms",
+      "caption": "The TG-43 factors (AAPM TG-43U1)",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "What it carries",
+        "Key facts"
+      ],
+      "rows": [
+        {
+          "id": "r-tg-sk",
+          "cells": [
+            [
+              {
+                "text": "S_K, air kerma strength (U)"
+              }
+            ],
+            [
+              {
+                "text": "How strong this source is today"
+              }
+            ],
+            [
+              {
+                "text": "From the certificate, verified by the physicist, decay-corrected"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-lam",
+          "cells": [
+            [
+              {
+                "text": "Λ, dose-rate constant (cGy h⁻¹ U⁻¹)"
+              }
+            ],
+            [
+              {
+                "text": "Dose rate in water at 1 cm, 90°, per unit S_K"
+              }
+            ],
+            [
+              {
+                "text": "Specific to the source model: capsule, spectrum, the air-to-water step"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-geo",
+          "cells": [
+            [
+              {
+                "text": "G(r, θ), geometry function"
+              }
+            ],
+            [
+              {
+                "text": "Inverse square and the spread of activity along the source only"
+              }
+            ],
+            [
+              {
+                "text": "Point source 1/r²; line source β / (L r sin θ); no attenuation, no scatter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-g",
+          "cells": [
+            [
+              {
+                "text": "g(r), radial dose function"
+              }
+            ],
+            [
+              {
+                "text": "Attenuation and scatter in water along the transverse axis"
+              }
+            ],
+            [
+              {
+                "text": "Equals 1 at 1 cm; near 1 out to several cm for Ir-192; falls steeply for I-125 and Pd-103"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-f",
+          "cells": [
+            [
+              {
+                "text": "F(r, θ), anisotropy function"
+              }
+            ],
+            [
+              {
+                "text": "Change of dose with angle at a fixed distance"
+              }
+            ],
+            [
+              {
+                "text": "Equals 1 at 90°; lowest along the long axis, from self-absorption and end-weld filtration"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tg-geometry",
+      "content": [
+        {
+          "text": "The geometry function is divided out on purpose. By removing the pure inverse-square fall-off, g(r) and F(r, θ) are left to carry "
+        },
+        {
+          "text": "only the physics",
+          "bold": true
+        },
+        {
+          "text": " (attenuation, scatter, filtration), so they vary slowly and can be tabulated and interpolated accurately. For a source about 3.5 mm long, the line-source geometry ratio at 2 cm on the transverse axis is "
+        },
+        {
+          "text": "within 1% of inverse square",
+          "bold": true
+        },
+        {
+          "text": "; close to the source, and off-axis, the line form matters."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tg-radial",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "radial dose function",
+          "bold": true
+        },
+        {
+          "text": " shows how energy changes the physics. For "
+        },
+        {
+          "text": "Ir-192 and Co-60",
+          "bold": true
+        },
+        {
+          "text": ", attenuation in water is roughly balanced by scatter build-up, so g(r) stays close to 1 out to several centimetres. For "
+        },
+        {
+          "text": "I-125 and Pd-103",
+          "bold": true
+        },
+        {
+          "text": ", photoelectric absorption dominates and g(r) falls well below 1 within a few centimetres, on top of inverse square. That extra fall-off is why seed implants spare the rectum so well and why a seed placed a few millimetres wrong leaves a cold spot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tg-1d",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "1D formalism",
+          "bold": true
+        },
+        {
+          "text": " drops the angle: "
+        },
+        {
+          "text": "Ḋ(r) = S_K × Λ × [G(r, θ₀) / G(r₀, θ₀)] × g(r) × φ_an(r)",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "anisotropy factor φ_an(r)",
+          "bold": true
+        },
+        {
+          "text": " is the dose rate averaged over all directions (weighted by solid angle) at distance r, divided by the dose rate on the transverse axis at that distance. It is used for "
+        },
+        {
+          "text": "seeds in a permanent implant",
+          "bold": true
+        },
+        {
+          "text": ", whose orientations in the gland are random and unknown; for an HDR source, whose orientation along the catheter is known, the 2D form is used."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tg-terms-pearl",
+      "content": [
+        {
+          "text": "G carries geometry, g carries water, F carries angle.",
+          "bold": true
+        },
+        {
+          "text": " Λ carries the source model; S_K carries the day."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tg-g",
+      "questionId": "q-tg-g"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tg-aniso",
+      "questionId": "q-tg-aniso"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tg-lambda",
+      "questionId": "q-tg-lambda"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-tg-lesson",
+      "title": "A TG-43 point dose and a decay correction, by hand",
+      "minutes": 6,
+      "reason": "The TG-43 equation is learnt by putting numbers through it. Working one dwell position by hand, then correcting it for decay, is also exactly the independent check a physicist does before an HDR treatment.",
+      "intro": "Work out how long one Ir-192 dwell must last to give 7 Gy at a point, then redo it a month later.",
+      "case": [
+        {
+          "text": "An Ir-192 HDR source of "
+        },
+        {
+          "text": "40,000 U",
+          "bold": true
+        },
+        {
+          "text": " on its calibration day, with a consensus dose-rate constant of "
+        },
+        {
+          "text": "1.109 cGy h⁻¹ U⁻¹",
+          "bold": true
+        },
+        {
+          "text": " for its model, sits at a single dwell position. Point P lies "
+        },
+        {
+          "text": "2 cm away on the transverse bisector",
+          "bold": true
+        },
+        {
+          "text": " (θ = 90°). From the consensus tables, "
+        },
+        {
+          "text": "g(2 cm) = 1.00",
+          "bold": true
+        },
+        {
+          "text": ", and for this 3.5 mm source the line-source geometry ratio G_L(2 cm, 90°) / G_L(1 cm, 90°) is "
+        },
+        {
+          "text": "0.252",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-tg-f",
+          "prompt": "Which factor in the 2D TG-43 equation can you set to 1 at point P without looking it up?",
+          "hint": "Look at the angle of P.",
+          "why": [
+            {
+              "text": "The anisotropy function is "
+            },
+            {
+              "text": "normalised to 1 at θ = 90°",
+              "bold": true
+            },
+            {
+              "text": " at every distance, and P is on the transverse bisector, so "
+            },
+            {
+              "text": "F(2 cm, 90°) = 1",
+              "bold": true
+            },
+            {
+              "text": ". g(r) is 1 only at r₀ = 1 cm, and Λ and S_K are never 1."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-tg-f",
+              "text": "F(r, θ), the anisotropy function",
+              "right": true
+            },
+            {
+              "id": "op-tg-g",
+              "text": "g(r), the radial dose function",
+              "why": "g is 1 at 1 cm by definition; at 2 cm it comes from the table (here it happens to be 1.00)."
+            },
+            {
+              "id": "op-tg-lam",
+              "text": "Λ, the dose-rate constant",
+              "why": "Λ is a measured property of the source model, 1.109 here."
+            },
+            {
+              "id": "op-tg-sk",
+              "text": "S_K, the air kerma strength",
+              "why": "S_K is the strength of this source on this day."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-tg-geo",
+          "prompt": "Why is the geometry ratio 0.252 rather than exactly 0.25?",
+          "hint": "Compare the source length with the distance.",
+          "why": [
+            {
+              "text": "Inverse square alone gives (1/2)² = 0.25. The line-source geometry function spreads the activity along 3.5 mm, which matters slightly more at 1 cm than at 2 cm, so the ratio is "
+            },
+            {
+              "text": "within 1% of inverse square",
+              "bold": true
+            },
+            {
+              "text": " at 2 cm. Attenuation and scatter are not in G at all: they are in g(r)."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-geo-line",
+              "text": "The activity is spread along a line, not concentrated at a point",
+              "right": true
+            },
+            {
+              "id": "op-geo-att",
+              "text": "Water attenuates the photons between 1 and 2 cm",
+              "why": "Attenuation and scatter belong to g(r), not to the geometry function."
+            },
+            {
+              "id": "op-geo-aniso",
+              "text": "The capsule absorbs photons at oblique angles",
+              "why": "That is anisotropy, carried by F(r, θ), which is 1 at 90°."
+            },
+            {
+              "id": "op-geo-air",
+              "text": "S_K is measured in air, not water",
+              "why": "The air-to-water step is inside Λ."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-tg-rate",
+          "prompt": "Work out the dose rate at P and the dwell time for 7 Gy.",
+          "why": [
+            {
+              "text": "Ḋ = S_K × Λ × G ratio × g(r) × F = 40,000 × 1.109 × 0.252 × 1.00 × 1 = "
+            },
+            {
+              "text": "about 11,180 cGy per hour",
+              "bold": true
+            },
+            {
+              "text": ", which is about 186 cGy per minute. Time = 700 cGy ÷ 186 cGy per minute."
+            }
+          ],
+          "answer": [
+            {
+              "text": "About 3.8 minutes.",
+              "bold": true
+            },
+            {
+              "text": " At 1 cm the dose rate would simply be S_K × Λ = 44,360 cGy per hour, about 7.4 Gy per minute."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-tg-decay",
+          "prompt": "Thirty days later the same plan is used for another fraction. About how long must the same dwell now last?",
+          "adds": "Decay factor e^(−0.693 × 30 / 73.8) = e^(−0.282) = 0.755, so S_K is about 30,200 U.",
+          "hint": "Dwell time scales as 1 / S_K.",
+          "why": [
+            {
+              "text": "Dose rate falls with S_K to 0.755 of its value, so the time rises by 1 / 0.755: 3.76 ÷ 0.755 = "
+            },
+            {
+              "text": "about 5.0 minutes",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-dec-same",
+              "text": "3.8 minutes",
+              "why": "That ignores 30 days of decay, about 1% per day."
+            },
+            {
+              "id": "op-dec-5",
+              "text": "5.0 minutes",
+              "right": true
+            },
+            {
+              "id": "op-dec-75",
+              "text": "7.5 minutes",
+              "why": "Doubling the time is right only after one full half-life, 73.8 days."
+            },
+            {
+              "id": "op-dec-28",
+              "text": "2.8 minutes",
+              "why": "A weaker source needs longer, not shorter, dwells."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-tg-check",
+          "prompt": "Your hand check says 5.0 minutes but the planning system shows 3.8 minutes for that dwell. What is the likely cause and what do you do?",
+          "hint": "Which input would make the system think the source is still at full strength?",
+          "why": [
+            {
+              "text": "A planning time equal to the day-zero time means the system is using the "
+            },
+            {
+              "text": "calibration-day strength",
+              "bold": true
+            },
+            {
+              "text": ": a wrong source date or an un-updated source file. Treating would give about 0.755 × 7 = "
+            },
+            {
+              "text": "5.3 Gy instead of 7 Gy",
+              "bold": true
+            },
+            {
+              "text": ", a 25% underdose. Stop, correct the source data and re-plan; an independent check is meant to catch exactly this."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-chk-treat",
+              "text": "Treat: the planning system is more accurate than a hand calculation",
+              "why": "A 25% difference is not rounding; one of the inputs is wrong."
+            },
+            {
+              "id": "op-chk-stop",
+              "text": "Stop: the system is probably using the undecayed source strength; correct the source data and re-plan",
+              "right": true
+            },
+            {
+              "id": "op-chk-avg",
+              "text": "Average the two times",
+              "why": "Averaging delivers a wrong dose either way."
+            },
+            {
+              "id": "op-chk-add",
+              "text": "Treat, then add the missing dose next fraction",
+              "why": "Knowingly delivering a wrong fraction is an error, not a plan."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "TG-43 in 2D: Ḋ(r, θ) = S_K × Λ × [G_L(r, θ) / G_L(1 cm, 90°)] × g_L(r) × F(r, θ). On the transverse axis F = 1; g = 1 at 1 cm; the geometry ratio at 2 cm is close to 0.25. For a 40,000 U Ir-192 source with Λ 1.109: 40,000 × 1.109 × 0.252 × 1.00 = about 11,180 cGy per hour, so 7 Gy at 2 cm takes about 3.8 minutes. After 30 days S_K falls by e^(−0.693 × 30 / 73.8) = 0.755 and the time rises to about 5.0 minutes. A planning time that has not lengthened means the source strength has not been decay-corrected: stop and re-plan."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-tg-updates",
+      "level": 1,
+      "text": "TG-43U1, its limits, and model-based dose calculation",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tg-u1",
+      "content": [
+        {
+          "text": "TG-43U1",
+          "bold": true
+        },
+        {
+          "text": " (Rivard and colleagues, 2004) updated the protocol: it published "
+        },
+        {
+          "text": "consensus datasets",
+          "bold": true
+        },
+        {
+          "text": " for each seed model, defined S_K with a "
+        },
+        {
+          "text": "5 keV cut-off",
+          "bold": true
+        },
+        {
+          "text": ", adopted the 1999 NIST seed standard, dropped apparent activity and the single anisotropy constant, recommended the "
+        },
+        {
+          "text": "line-source",
+          "bold": true
+        },
+        {
+          "text": " geometry function, and gave rules for extrapolating g and F beyond the tabulated range. Supplements followed (2007, 2017) for newer seeds. For high-energy sources (Ir-192, Co-60, Cs-137) the joint "
+        },
+        {
+          "text": "AAPM/ESTRO HEBD report",
+          "bold": true
+        },
+        {
+          "text": " (Perez-Calatayud and colleagues, 2012) gives consensus data, including the common cobalt-60 HDR models."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tg-limits",
+      "content": [
+        {
+          "text": "TG-43 assumes the source sits in a "
+        },
+        {
+          "text": "large sphere of liquid water",
+          "bold": true
+        },
+        {
+          "text": ". It ignores "
+        },
+        {
+          "text": "tissue heterogeneity",
+          "bold": true
+        },
+        {
+          "text": " (bone, air, lung, calcifications), "
+        },
+        {
+          "text": "applicator materials and shields",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "interseed attenuation",
+          "bold": true
+        },
+        {
+          "text": " between seeds, and "
+        },
+        {
+          "text": "missing scatter",
+          "bold": true
+        },
+        {
+          "text": " near the body surface. Where these matter it errs: near the "
+        },
+        {
+          "text": "skin and lung in breast",
+          "bold": true
+        },
+        {
+          "text": " brachytherapy it overestimates dose because scatter is missing; behind a "
+        },
+        {
+          "text": "shielded applicator",
+          "bold": true
+        },
+        {
+          "text": " it overestimates dose; for low-energy seeds in calcified prostate tissue the errors grow."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tg-186",
+      "content": [
+        {
+          "text": "AAPM TG-186",
+          "bold": true
+        },
+        {
+          "text": " (Beaulieu and colleagues, 2012) guides the use of "
+        },
+        {
+          "text": "model-based dose calculation algorithms",
+          "bold": true
+        },
+        {
+          "text": ": collapsed-cone convolution, grid-based Boltzmann solvers and Monte Carlo, which use the patient's CT to account for tissues and applicators. It asks for careful assignment of tissue composition and, during the transition, for "
+        },
+        {
+          "text": "reporting the TG-43 dose alongside",
+          "bold": true
+        },
+        {
+          "text": " the model-based dose, because clinical prescriptions and outcome data were built on TG-43."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tg-limits-trap",
+      "title": "Where people go wrong: trusting a TG-43 skin dose in breast brachytherapy",
+      "content": [
+        {
+          "text": "A balloon or catheter close to the skin gives a planned skin dose that looks too high. TG-43 assumes full scatter that is not there near the surface, so the real skin dose is "
+        },
+        {
+          "text": "lower",
+          "bold": true
+        },
+        {
+          "text": " than planned; the error runs the other way behind a shielded applicator. Know which way TG-43 errs before you re-plan."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tg-india",
+      "content": [
+        {
+          "text": "Indian centres using "
+        },
+        {
+          "text": "cobalt-60 HDR",
+          "bold": true
+        },
+        {
+          "text": " must load the TG-43 dataset for their exact source model; the AAPM/ESTRO HEBD report includes consensus data for the common Co-60 models. Sources made in India have their own TG-43 data: BARC physicists computed Monte Carlo parameters for BARC's Occu-Prosta iodine-125 seed, and Indian centres have used them to plan eye plaques (Journal of Medical Physics, the journal of AMPI, 2008). AERB expects the planning system's source data to be checked at commissioning and at every source change."
+        }
+      ],
+      "sources": [
+        "AAPM/ESTRO HEBD report on high-energy brachytherapy dosimetry (Perez-Calatayud 2012)",
+        "Chaudhari S et al. Occu-Prosta I-125 seeds for intraocular lesions. J Med Phys 2008;33(1):14-18",
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tg-limit",
+      "questionId": "q-tg-limit"
+    },
+    {
+      "type": "heading",
+      "id": "h-tg-systems",
+      "level": 1,
+      "text": "Dose-rate classes and the classical implant systems",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-tg-rates",
+      "caption": "Dose-rate classes (ICRU Report 38)",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "Dose rate at the prescription point",
+        "What it means in practice"
+      ],
+      "rows": [
+        {
+          "id": "r-tg-ldr",
+          "cells": [
+            [
+              {
+                "text": "Low dose rate (LDR)"
+              }
+            ],
+            [
+              {
+                "text": "0.4 to 2 Gy per hour"
+              }
+            ],
+            [
+              {
+                "text": "Continuous over hours to days; repair during treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-mdr",
+          "cells": [
+            [
+              {
+                "text": "Medium dose rate (MDR)"
+              }
+            ],
+            [
+              {
+                "text": "2 to 12 Gy per hour"
+              }
+            ],
+            [
+              {
+                "text": "Little used; needed dose reduction to match LDR outcomes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-hdr",
+          "cells": [
+            [
+              {
+                "text": "High dose rate (HDR)"
+              }
+            ],
+            [
+              {
+                "text": "More than 12 Gy per hour"
+              }
+            ],
+            [
+              {
+                "text": "Minutes per fraction; fractionated, outpatient"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-pdr",
+          "cells": [
+            [
+              {
+                "text": "Pulsed dose rate (PDR)"
+              }
+            ],
+            [
+              {
+                "text": "HDR-like source given in short pulses, usually hourly"
+              }
+            ],
+            [
+              {
+                "text": "Imitates LDR radiobiology with a stepping source"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tg-pp",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Paterson-Parker (Manchester) system",
+          "bold": true
+        },
+        {
+          "text": ", written for radium, aimed for a "
+        },
+        {
+          "text": "uniform dose, within about ±10%",
+          "bold": true
+        },
+        {
+          "text": ", over the treated plane or volume. It got it by spreading the activity "
+        },
+        {
+          "text": "non-uniformly, with more at the periphery",
+          "bold": true
+        },
+        {
+          "text": ". For a planar implant, treated at 0.5 cm from the source plane, the share of activity at the edge depends on area: "
+        },
+        {
+          "text": "two-thirds at the periphery for areas under 25 cm², one-half for 25 to 100 cm², one-third for over 100 cm²",
+          "bold": true
+        },
+        {
+          "text": ". Tables gave the milligram-hours needed for a stated dose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tg-quimby",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Quimby system",
+          "bold": true
+        },
+        {
+          "text": " did the opposite: "
+        },
+        {
+          "text": "sources of equal strength spaced uniformly",
+          "bold": true
+        },
+        {
+          "text": ", accepting a "
+        },
+        {
+          "text": "non-uniform dose",
+          "bold": true
+        },
+        {
+          "text": ", highest in the centre. Its tables gave the milligram-hours for a stated dose: for a planar implant the maximum dose in the treatment plane (at its centre), for a volume implant the minimum dose in the volume. The "
+        },
+        {
+          "text": "Memorial system",
+          "bold": true
+        },
+        {
+          "text": " extended Quimby's approach with computer-calculated tables."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tg-paris",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Paris system",
+          "bold": true
+        },
+        {
+          "text": ", developed for iridium-192 wires, gives rules for both placing and specifying an implant. The lines are "
+        },
+        {
+          "text": "straight, parallel and equidistant",
+          "bold": true
+        },
+        {
+          "text": ", of "
+        },
+        {
+          "text": "equal and uniform linear activity",
+          "bold": true
+        },
+        {
+          "text": ", and their centres lie in one "
+        },
+        {
+          "text": "central plane",
+          "bold": true
+        },
+        {
+          "text": " perpendicular to them; in a volume they form "
+        },
+        {
+          "text": "equilateral triangles or squares",
+          "bold": true
+        },
+        {
+          "text": ". Spacing is wider for longer lines: about 8 to 15 mm for short lines and 15 to 22 mm for long ones. The "
+        },
+        {
+          "text": "basal dose",
+          "bold": true
+        },
+        {
+          "text": " is the mean of the minimum doses between the sources in the central plane, and the "
+        },
+        {
+          "text": "reference dose is 85% of the basal dose",
+          "bold": true
+        },
+        {
+          "text": ". Because the reference isodose falls short of the ends of the lines, the "
+        },
+        {
+          "text": "sources must be longer than the target",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tg-paris-pearl",
+      "content": [
+        {
+          "text": "Paris: reference dose = 85% of basal dose.",
+          "bold": true
+        },
+        {
+          "text": " Manchester spreads the activity to even out the dose; Quimby evens out the activity and accepts an uneven dose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tg-icru58",
+      "content": [
+        {
+          "text": "ICRU Report 58",
+          "bold": true
+        },
+        {
+          "text": " (1997) set out how to report interstitial implants: the "
+        },
+        {
+          "text": "mean central dose",
+          "bold": true
+        },
+        {
+          "text": " (in effect the Paris basal dose), the "
+        },
+        {
+          "text": "minimum target dose",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "high-dose volume",
+          "bold": true
+        },
+        {
+          "text": " (inside 150% of the mean central dose) and the "
+        },
+        {
+          "text": "low-dose volume",
+          "bold": true
+        },
+        {
+          "text": " (inside 90% of the prescribed dose), with dose uniformity measures. A stepping HDR source makes the classical loading rules less binding, because "
+        },
+        {
+          "text": "dwell times are optimised",
+          "bold": true
+        },
+        {
+          "text": " to the target, but the Paris geometry still makes a good implant. For cervix the same idea runs from point A to the DVH, in \"Cervical cancer: image-guided adaptive brachytherapy\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tg-paris",
+      "questionId": "q-tg-paris"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tg-pp",
+      "questionId": "q-tg-pp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tg-ldr",
+      "questionId": "q-tg-ldr"
+    },
+    {
+      "type": "summary",
+      "id": "b-tg-summary",
+      "points": [
+        {
+          "id": "p-tg-eq",
+          "text": [
+            {
+              "text": "Ḋ(r, θ) = S_K × Λ × [G_L(r, θ) / G_L(1 cm, 90°)] × g_L(r) × F(r, θ); reference point 1 cm, 90°."
+            }
+          ]
+        },
+        {
+          "id": "p-tg-terms",
+          "text": [
+            {
+              "text": "Λ: dose rate per U at the reference point (model-specific); G: geometry only; g: attenuation and scatter along the transverse axis, 1 at 1 cm; F: angle, 1 at 90°."
+            }
+          ]
+        },
+        {
+          "id": "p-tg-g",
+          "text": [
+            {
+              "text": "g(r) stays near 1 for Ir-192 and Co-60, falls steeply for I-125 and Pd-103."
+            }
+          ]
+        },
+        {
+          "id": "p-tg-1d",
+          "text": [
+            {
+              "text": "1D form with φ_an(r) for seeds of unknown orientation; 2D for HDR."
+            }
+          ]
+        },
+        {
+          "id": "p-tg-u1",
+          "text": [
+            {
+              "text": "TG-43U1 (2004): consensus data, 5 keV cut-off, line source; HEBD report (2012) for Ir-192 and Co-60."
+            }
+          ]
+        },
+        {
+          "id": "p-tg-186",
+          "text": [
+            {
+              "text": "TG-43 assumes water; TG-186 model-based algorithms handle tissue, applicators and missing scatter."
+            }
+          ]
+        },
+        {
+          "id": "p-tg-rates",
+          "text": [
+            {
+              "text": "LDR 0.4 to 2, MDR 2 to 12, HDR over 12 Gy per hour (ICRU 38); PDR in hourly pulses."
+            }
+          ]
+        },
+        {
+          "id": "p-tg-systems",
+          "text": [
+            {
+              "text": "Manchester: non-uniform activity for uniform dose; Quimby: uniform activity; Paris: reference dose 85% of basal dose."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tg-refpoint",
+      "stem": "Where is the TG-43 reference point, at which dose rate equals S_K × Λ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 cm from the source centre on the transverse bisector"
+        },
+        {
+          "key": "B",
+          "text": "1 cm from the source tip along its long axis"
+        },
+        {
+          "key": "C",
+          "text": "At the surface of the capsule"
+        },
+        {
+          "key": "D",
+          "text": "1 m from the source in air"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Along the long axis the anisotropy function is lowest; the reference is chosen where F is 1, at 90°.",
+          "C": "At the capsule surface the gradients are too steep to define a stable reference.",
+          "D": "1 m in air is where the reference air kerma rate is defined, an air kerma quantity, not a dose in water."
+        },
+        "whyRight": "The reference point is **r₀ = 1 cm, θ₀ = 90°**, on the transverse bisector, in water. There the geometry ratio, g(r) and F(r, θ) all equal 1, so **Ḋ = S_K × Λ**.",
+        "memoryCues": [
+          "1 cm, 90°, in water."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Long axis.",
+          "C": "Too steep.",
+          "D": "Air kerma, not dose."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-43U1 (Rivard 2004)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "tg-43"
+      ],
+      "teaches": [
+        "b-tg-equation"
+      ]
+    },
+    {
+      "id": "q-tg-g",
+      "stem": "In the TG-43 formalism, which factor accounts for attenuation and scatter of photons in water along the transverse axis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The geometry function G(r, θ)"
+        },
+        {
+          "key": "B",
+          "text": "The radial dose function g(r)"
+        },
+        {
+          "key": "C",
+          "text": "The anisotropy function F(r, θ)"
+        },
+        {
+          "key": "D",
+          "text": "The dose-rate constant Λ"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Distance fall-off feels like attenuation, but G carries only inverse square and the spread of activity; it is pure geometry.",
+          "C": "F also involves attenuation, but in the capsule at oblique angles; it describes variation with angle, not with distance.",
+          "D": "Λ fixes the dose rate at the single reference point; it does not change with distance."
+        },
+        "whyRight": "**g(r)** carries attenuation and scatter in water along the transverse axis, normalised to 1 at 1 cm. Because G has removed inverse square, g changes slowly and can be tabulated.",
+        "memoryCues": [
+          "g for water, G for geometry."
+        ],
+        "allOptions": {
+          "A": "Geometry only.",
+          "B": "Correct.",
+          "C": "Angle.",
+          "D": "Reference point only."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-43U1 (Rivard 2004)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "tg-43"
+      ],
+      "teaches": [
+        "b-tg-terms",
+        "b-tg-radial"
+      ]
+    },
+    {
+      "id": "q-tg-aniso",
+      "stem": "Why is the dose along the long axis of an I-125 seed lower than at the same distance on its transverse axis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Self-absorption and filtration by the end welds and internal structure"
+        },
+        {
+          "key": "B",
+          "text": "Inverse square is stronger along the axis"
+        },
+        {
+          "key": "C",
+          "text": "Scatter in water is absent along the axis"
+        },
+        {
+          "key": "D",
+          "text": "The air kerma strength is defined along the axis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Inverse square depends on distance, not direction; at the same distance it is the same.",
+          "C": "Water scatters equally in all directions around the seed.",
+          "D": "S_K is defined on the transverse bisector, not the long axis."
+        },
+        "whyRight": "Photons leaving along the axis pass through more source material and the **thick end welds** of the titanium capsule. For soft I-125 photons that filtration is large, so **F(r, θ) is lowest near 0° and 180°**. This is the anisotropy the 1D formalism averages as φ_an(r).",
+        "memoryCues": [
+          "Ends are thicker, so ends are colder."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Same distance, same inverse square.",
+          "C": "Scatter is isotropic.",
+          "D": "Defined at 90°."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-43U1 (Rivard 2004)"
+          },
+          {
+            "source": "Khan's The Physics of Radiation Therapy 6e: TG-43 formalism"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "tg-43"
+      ],
+      "teaches": [
+        "b-tg-terms"
+      ]
+    },
+    {
+      "id": "q-tg-lambda",
+      "stem": "Two seed models of different construction have the same air kerma strength. Which TG-43 factor most directly explains why they give different dose rates at 1 cm on the transverse axis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "g(r)"
+        },
+        {
+          "key": "B",
+          "text": "F(r, θ)"
+        },
+        {
+          "key": "C",
+          "text": "Λ"
+        },
+        {
+          "key": "D",
+          "text": "G(r, θ)"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "g(r) equals 1 at 1 cm for every model, so it cannot make the reference dose rates differ.",
+          "B": "F is 1 at 90° for every model by definition.",
+          "D": "Geometry ratio is 1 at the reference point."
+        },
+        "whyRight": "At (1 cm, 90°) every factor but **S_K × Λ** is 1. The **dose-rate constant** carries the model's capsule, spectrum and the conversion from air kerma in air to dose in water, so it differs between models: about **0.965 cGy h⁻¹ U⁻¹ for the classic I-125 model 6711 and about 0.686 for the common Pd-103 model**.",
+        "memoryCues": [
+          "Λ is the source model's signature."
+        ],
+        "allOptions": {
+          "A": "1 at 1 cm.",
+          "B": "1 at 90°.",
+          "C": "Correct.",
+          "D": "1 at reference."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-43U1 (Rivard 2004)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "tg-43"
+      ],
+      "teaches": [
+        "b-tg-terms",
+        "b-tg-equation"
+      ]
+    },
+    {
+      "id": "q-tg-limit",
+      "stem": "In balloon breast brachytherapy with the balloon 7 mm from the skin, how does the TG-43 skin dose compare with the true skin dose?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TG-43 overestimates it, because scatter from beyond the skin is missing"
+        },
+        {
+          "key": "B",
+          "text": "TG-43 underestimates it, because of the air in the balloon"
+        },
+        {
+          "key": "C",
+          "text": "They are equal; TG-43 is exact for Ir-192"
+        },
+        {
+          "key": "D",
+          "text": "TG-43 underestimates it, because of breast fat"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Air in the balloon can matter, but the main surface effect is the missing scatter outside the patient, which TG-43 assumes is there.",
+          "C": "TG-43 is accurate in a large water phantom, not near a tissue-air boundary.",
+          "D": "Fat differs only slightly from water at Ir-192 energies; the boundary effect dominates."
+        },
+        "whyRight": "TG-43 assumes a **full scatter** water sphere around the source. At the skin there is air beyond, so scatter is missing and the **real dose is lower** than TG-43 predicts. **TG-186** model-based algorithms account for it.",
+        "memoryCues": [
+          "No tissue beyond, no backscatter."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the main effect.",
+          "C": "Only in full water.",
+          "D": "Minor effect."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-186 (Beaulieu 2012)"
+          },
+          {
+            "source": "AAPM TG-43U1 (Rivard 2004)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "physics",
+        "tg-43"
+      ],
+      "teaches": [
+        "b-tg-limits"
+      ]
+    },
+    {
+      "id": "q-tg-paris",
+      "stem": "In the Paris system, how is the reference dose defined?",
+      "options": [
+        {
+          "key": "A",
+          "text": "85% of the basal dose"
+        },
+        {
+          "key": "B",
+          "text": "The minimum dose at the target periphery"
+        },
+        {
+          "key": "C",
+          "text": "The dose 0.5 cm from the source plane"
+        },
+        {
+          "key": "D",
+          "text": "90% of the mean central dose"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A minimum peripheral dose is the Quimby idea for volume implants.",
+          "C": "0.5 cm from the plane is the Manchester planar implant's treatment distance.",
+          "D": "90% appears in ICRU 58 as the low-dose volume threshold, not the Paris reference."
+        },
+        "whyRight": "The **basal dose** is the mean of the minimum doses between sources in the central plane; the **reference dose is 85%** of it. ICRU 58's mean central dose is in effect the basal dose.",
+        "memoryCues": [
+          "Paris pays 85 per cent."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Quimby.",
+          "C": "Manchester.",
+          "D": "ICRU 58 low-dose volume."
+        },
+        "references": [
+          {
+            "source": "Khan's The Physics of Radiation Therapy 6e: implant systems"
+          },
+          {
+            "source": "ICRU Report 58 (1997)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "implant-systems"
+      ],
+      "teaches": [
+        "b-tg-paris"
+      ]
+    },
+    {
+      "id": "q-tg-pp",
+      "stem": "A Manchester planar implant treats an area of 60 cm². What share of the activity goes on the periphery?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Two-thirds"
+        },
+        {
+          "key": "B",
+          "text": "One-half"
+        },
+        {
+          "key": "C",
+          "text": "One-third"
+        },
+        {
+          "key": "D",
+          "text": "None: activity is spread evenly"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Two-thirds is for small areas, under 25 cm².",
+          "C": "One-third is for large areas, over 100 cm².",
+          "D": "Even spreading of equal sources is the Quimby system, which accepts a hotter centre."
+        },
+        "whyRight": "Paterson-Parker planar rules: **under 25 cm², two-thirds** peripheral; **25 to 100 cm², one-half**; **over 100 cm², one-third**. Putting more activity at the edge flattens the dose across the plane at 0.5 cm.",
+        "memoryCues": [
+          "Small: 2/3; medium: 1/2; large: 1/3 at the edge."
+        ],
+        "allOptions": {
+          "A": "Small areas.",
+          "B": "Correct.",
+          "C": "Large areas.",
+          "D": "Quimby."
+        },
+        "references": [
+          {
+            "source": "Khan's The Physics of Radiation Therapy 6e: implant systems"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "implant-systems"
+      ],
+      "teaches": [
+        "b-tg-pp"
+      ]
+    },
+    {
+      "id": "q-tg-ldr",
+      "stem": "A temporary implant delivers 1.5 Gy per hour at the prescription point. How does ICRU 38 classify it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low dose rate"
+        },
+        {
+          "key": "B",
+          "text": "Medium dose rate"
+        },
+        {
+          "key": "C",
+          "text": "High dose rate"
+        },
+        {
+          "key": "D",
+          "text": "Pulsed dose rate"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Medium dose rate starts above 2 Gy per hour.",
+          "C": "High dose rate is more than 12 Gy per hour.",
+          "D": "Pulsed dose rate describes how the dose is delivered (pulses from a stepping source), not a band of continuous dose rate."
+        },
+        "whyRight": "ICRU 38: **LDR 0.4 to 2 Gy per hour**, MDR 2 to 12, HDR over 12. 1.5 Gy per hour is **LDR**.",
+        "memoryCues": [
+          "2 and 12 are the borders."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Over 2.",
+          "C": "Over 12.",
+          "D": "Delivery pattern."
+        },
+        "references": [
+          {
+            "source": "ICRU Report 38 (1985)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "dose-rate"
+      ],
+      "teaches": [
+        "b-tg-rates"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tg-why",
+      "front": "Why did TG-43 replace activity-based dose calculation?",
+      "back": "Generic constants ignored each seed model's construction; TG-43 uses data measured or Monte Carlo calculated in water for each model, starting from S_K.",
+      "sourceBlockId": "b-tg-old",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-eq",
+      "front": "The 2D TG-43 equation?",
+      "back": "Ḋ(r, θ) = S_K × Λ × [G_L(r, θ) / G_L(r₀, θ₀)] × g_L(r) × F(r, θ).",
+      "sourceBlockId": "b-tg-equation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-ref",
+      "front": "TG-43 reference point?",
+      "back": "r₀ = 1 cm, θ₀ = 90° (transverse bisector), in water. There Ḋ = S_K × Λ.",
+      "sourceBlockId": "b-tg-equation",
+      "kind": "auto"
+    },
+    {
+      "id": "c-tg-lam",
+      "front": "What does Λ carry and its units?",
+      "back": "Dose rate in water at 1 cm, 90°, per unit S_K; source model specific; cGy h⁻¹ U⁻¹.",
+      "sourceBlockId": "b-tg-terms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-g",
+      "front": "Radial dose function g(r)?",
+      "back": "Attenuation and scatter in water along the transverse axis, 1 at 1 cm; near 1 for Ir-192, falls steeply for I-125 and Pd-103.",
+      "sourceBlockId": "b-tg-radial",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-anisof",
+      "front": "Anisotropy function F(r, θ)?",
+      "back": "Variation of dose with angle at fixed r, 1 at 90°, lowest along the long axis (self-absorption, end welds).",
+      "sourceBlockId": "b-tg-terms",
+      "kind": "auto"
+    },
+    {
+      "id": "c-tg-1d",
+      "front": "When is the 1D TG-43 formalism used?",
+      "back": "For seeds in permanent implants, orientation unknown: uses the anisotropy factor φ_an(r).",
+      "sourceBlockId": "b-tg-1d",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-calc",
+      "front": "Ir-192 HDR, 40,000 U, Λ 1.109: dose rate at 1 cm, 90°?",
+      "back": "S_K × Λ = 44,360 cGy per hour, about 7.4 Gy per minute.",
+      "sourceBlockId": "b-tg-lesson",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-u1",
+      "front": "Main changes of TG-43U1 (2004)?",
+      "back": "Consensus datasets per model, 5 keV cut-off for S_K, 1999 NIST standard, no apparent activity or anisotropy constant, line-source geometry.",
+      "sourceBlockId": "b-tg-u1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-limits",
+      "front": "What does TG-43 ignore?",
+      "back": "Heterogeneity, applicator materials and shields, interseed attenuation, missing scatter near surfaces (assumes a large water sphere).",
+      "sourceBlockId": "b-tg-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-186",
+      "front": "What is TG-186 about?",
+      "back": "Model-based dose calculation (collapsed cone, Boltzmann solvers, Monte Carlo); report TG-43 dose alongside during the transition.",
+      "sourceBlockId": "b-tg-186",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-rates",
+      "front": "ICRU 38 dose-rate classes?",
+      "back": "LDR 0.4 to 2, MDR 2 to 12, HDR over 12 Gy per hour.",
+      "sourceBlockId": "b-tg-rates",
+      "kind": "auto"
+    },
+    {
+      "id": "c-tg-pp",
+      "front": "Manchester planar peripheral activity by area?",
+      "back": "Under 25 cm²: 2/3; 25 to 100 cm²: 1/2; over 100 cm²: 1/3. Uniform dose within ±10% at 0.5 cm.",
+      "sourceBlockId": "b-tg-pp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-quimby",
+      "front": "Quimby system in one line?",
+      "back": "Equal sources spaced uniformly; dose non-uniform, highest in the centre.",
+      "sourceBlockId": "b-tg-quimby",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-paris",
+      "front": "Paris system rules?",
+      "back": "Straight, parallel, equidistant lines of equal linear activity centred on one plane; triangles or squares; reference dose 85% of basal dose; sources longer than target.",
+      "sourceBlockId": "b-tg-paris",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tg-icru58",
+      "front": "ICRU 58 interstitial reporting quantities?",
+      "back": "Mean central dose, minimum target dose, high-dose volume (150% MCD), low-dose volume (90% prescribed), uniformity.",
+      "sourceBlockId": "b-tg-icru58",
+      "kind": "manual"
+    }
+  ]
+}
