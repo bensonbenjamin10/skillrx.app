@@ -83,9 +83,11 @@ function gateOf(s: LimitState, slug: string, now: number, metered: Metered): 'op
 }
 
 /**
- * Whether a part holds its loading shapes for the limit (review H2): only for a page about to be drawn for the first
- * time while the limit is still unknown, so a chip is never drawn and then taken away. A page this screen already drew
- * (`drawn`), or the one it last showed in this run (`kept`, coming back to a part), is drawn at once and refreshed
- * behind (RCA build 4: a part opened again sat on its skeleton for the meter's read); taps on it wait for the read.
+ * Whether a part holds its loading shapes for the limit (review H2): whenever its page is ready while the limit is still
+ * unknown, so a panel or a chip is never put in above rows already drawn. A part opened again draws its kept page at once
+ * only when the shared last meter still holds (`heldMeter`, `meterHolds`), because then `seedState` knows the limit from
+ * the first frame. With a meter that has expired (a free or lastFive meter older than its time left) it holds the shapes
+ * until the meter answers or `LIMIT_HOLD_MS` passes, as before: drawn early, that page moved down by the limit panel's
+ * height when the answer was "limit" (RCA build 4 review, HIGH-1).
  */
-export const holdsForLimit = (ready: boolean, known: boolean, kept: boolean, drawn: boolean): boolean => ready && !known && !kept && !drawn;
+export const holdsForLimit = (ready: boolean, known: boolean): boolean => ready && !known;

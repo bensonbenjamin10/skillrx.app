@@ -60,4 +60,23 @@ describe("the doctor's states, read once for everyone asking at the same instant
     void readStates('other:own', s.read);
     expect(s.calls()).toBe(3);
   });
+
+  it('a refocus reads afresh rather than joining a read begun before it, and later asks join the fresh one (review LOW-3)', async () => {
+    const answers: Array<(s: LibraryStates | null) => void> = [];
+    const read = () => new Promise<LibraryStates | null>((ok) => answers.push(ok));
+    const old = readStates('doc:fresh', read);
+    const fresh = readStates('doc:fresh', read, true);
+    expect(answers).toHaveLength(2);
+    const joined = readStates('doc:fresh', read);
+    expect(answers).toHaveLength(2);
+    const newer: LibraryStates = { notes: [] };
+    answers[1]?.(newer);
+    await expect(fresh).resolves.toBe(newer);
+    await expect(joined).resolves.toBe(newer);
+    // The old read settling late is not kept, and the next ask reads again.
+    answers[0]?.(states);
+    await expect(old).resolves.toBe(states);
+    void readStates('doc:fresh', read);
+    expect(answers).toHaveLength(3);
+  });
 });

@@ -48,9 +48,11 @@ export interface ClientOptions {
   /** Told of each extra try, before its wait: the route, the try about to start, and why the last one failed. */
   onRetry?: (retry: { method: string; path: string; nextTry: number; reason: 'NETWORK' | 'TIMEOUT' | 'CUT_BODY' }) => void;
   /**
-   * Told once per call, when it ends, whether the server was heard: true when any try got an answer (any status), false
-   * when the whole call got none. Not told per try, so a read that a retry recovers never says offline (RCA build 4:
-   * the app's offline strip flashed on each failed try). A host that infers the network from its calls listens here.
+   * Told once per call, when it ends, whether the server was heard on its last try: true when that try got an answer (any
+   * status, or headers whose body was then lost), false when it got none. Not told per try, so a read that a retry
+   * recovers never says offline (RCA build 4: the app's offline strip flashed on each failed try). A host that infers
+   * the network from its calls listens here. A device with no connection hears this after the retry waits (about 2 s); a
+   * link that hangs, after the read's deadline (up to 30 s).
    */
   onNetwork?: (heard: boolean) => void;
   /** Sent on every call: the web app's `x-skillrx-client: web` (contracts' CLIENT_HEADER). */
@@ -163,10 +165,10 @@ export async function call<R extends AnyRoute>(
   const delays = opts.retryDelaysMs ?? RETRY_DELAYS_MS;
   const timeoutMs = opts.timeoutMs ?? 15_000;
   const deadline = Date.now() + (opts.readDeadlineMs ?? READ_DEADLINE_MS);
-  let heard = false;
   for (let tryNo = 0; ; tryNo++) {
     const got = await attempt(f, url, init, tryNo === 0 ? timeoutMs : Math.min(timeoutMs, deadline - Date.now()));
-    heard ||= got.kind === 'answer' || got.heard;
+    // The last try's outcome (review LOW-1): an early try heard, then nothing, is a line that was lost.
+    const heard = got.kind === 'answer' || got.heard;
     const cut = got.kind === 'answer' && got.res.ok && got.res.status !== 204 && !got.isJson;
     const wait = delays[Math.min(tryNo, delays.length - 1)] ?? 0;
     const room = deadline - Date.now() - wait >= MIN_TRY_MS;

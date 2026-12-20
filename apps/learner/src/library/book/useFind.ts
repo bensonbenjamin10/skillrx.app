@@ -74,10 +74,14 @@ export function useFind(subject: string | null, hash: string | null, query: stri
     // Contents that failed load again by themselves once the connection is back.
   }, [client, key, s, hash, attempt, waiting && online, ready]);
 
+  // A focus that came since the last read asks afresh, never joining a read begun before the doctor left (review LOW-3).
+  const readAt = useRef(focus);
   useEffect(() => {
     if (!ready) return;
     let live = true;
-    readStates(key, () => client.path.libraryStates({ subject: s }).then((r) => r.states))
+    const fresh = readAt.current !== focus;
+    readAt.current = focus;
+    readStates(key, () => client.path.libraryStates({ subject: s }).then((r) => r.states), fresh)
       .then((st) => live && setStates(st))
       .catch(() => undefined); // a note's state is a nicety in Find; its rows still list
     return () => {

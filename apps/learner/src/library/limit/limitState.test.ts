@@ -1,5 +1,6 @@
 import type { Meter } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
+import { heldMeter, keepDay, keepMeter, knownDay } from '../../meter/lastMeter';
 import { LIMIT_HOLD_MS, RESET_GRACE_MS, type LimitDay } from '../../meter/limitView';
 import { focusState, gateMove, holdsForLimit, roundState, seedState, shownLimit, type LimitState } from './limitState';
 
@@ -105,24 +106,44 @@ describe('a tap at the limit waits for the plans read ahead (R1-179 follow-up)',
   });
 });
 
-describe('a part coming back draws the page it kept at once (RCA build 4)', () => {
-  it('holds the shapes only for a first drawing while the limit is unknown', () => {
-    // First open, the part has answered but the meter has not: shapes (review H2).
-    expect(holdsForLimit(true, false, false, false)).toBe(true);
-    // The limit is known: drawn.
-    expect(holdsForLimit(true, true, false, false)).toBe(false);
+describe('a part opened again draws its kept page only when the limit is known (RCA build 4, review HIGH-1)', () => {
+  const who = 'doc-high1';
+  const opened = Date.parse('2026-12-16T19:00:00Z');
+  /** The frames a part shows from its first frame on: what it draws, and the limit above its rows. */
+  const frame = (s: LimitState) => (holdsForLimit(true, s.phase !== 'unknown') ? 'shapes' : `rows, limit ${shownLimit(s) ? 'on' : 'off'}`);
+
+  it('a kept part whose meter has expired holds its shapes, then draws once with the limit: nothing drawn and then moved', () => {
+    // The short meter: lastFive with 1 s left, read 5 s before the part is opened again.
+    keepMeter(who, { state: 'lastFive', allowanceSeconds: 900, remainingSeconds: 1, resetsAt: reset } as Meter, opened);
+    keepDay(who, day);
+    const first = seedState(heldMeter(who, opened + 5000), knownDay(who));
+    // The meter answers "limit".
+    const next = roundState(first, { meter: limit, day, capped: false }, opened + 5600);
+    expect(next).not.toBeNull();
+    expect([frame(first), frame(next as LimitState)]).toEqual(['shapes', 'rows, limit on']);
+  });
+
+  it('on a weak line the hold runs out and the rows draw with what is known; the reader holds the limit', () => {
+    const first = seedState(null, day);
+    const capped = roundState(first, { capped: true }, now + LIMIT_HOLD_MS) as LimitState;
+    expect([frame(first), frame(capped)]).toEqual(['shapes', 'rows, limit off']);
+  });
+
+  it('a kept part whose meter still holds draws at once, with its limit (or none) in the first frame', () => {
+    keepMeter(who, free, opened);
+    expect(frame(seedState(heldMeter(who, opened + 5000), knownDay(who)))).toBe('rows, limit off');
+    keepMeter(who, limit, opened);
+    expect(frame(seedState(heldMeter(who, opened + 5000), knownDay(who)))).toBe('rows, limit on');
+  });
+
+  it('holds only a ready page while the limit is unknown', () => {
+    expect(holdsForLimit(true, false)).toBe(true);
+    expect(holdsForLimit(true, true)).toBe(false);
     // Nothing loaded yet: the load's own shapes, not the limit's.
-    expect(holdsForLimit(false, false, false, false)).toBe(false);
+    expect(holdsForLimit(false, false)).toBe(false);
   });
-  it('never hides a page that was kept or already drawn, while the meter is read again behind it', () => {
-    // Opened again this run: the kept page, at once, with the meter that no longer holds still unknown.
-    expect(holdsForLimit(true, false, true, false)).toBe(false);
-    // Its reload lands before the meter: the page stays (drawn), never back to the shapes.
-    expect(holdsForLimit(true, false, false, true)).toBe(false);
-  });
-  it('a kept page drawn before the meter answers still waits for it on a tap', () => {
-    const unknown = seedState(null, null);
-    expect(unknown.phase).toBe('unknown');
-    expect(gateMove(unknown, 'aki', Date.now())).toBe('hold');
+
+  it('a tap before the meter answers waits for it', () => {
+    expect(gateMove(seedState(null, null), 'aki', now)).toBe('hold');
   });
 });

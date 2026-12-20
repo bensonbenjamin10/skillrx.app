@@ -7,11 +7,8 @@ import { useSession } from '../session/context';
 import { type LoadFailure, loadFailureOf } from './failure';
 import { landLoad, lastLoad } from './lastLoad';
 
-/**
- * `stale`: the last reload failed with this page on screen, so it is the one from before. `kept`: the page is the one
- * this screen last showed in this run of the app (`lastLoad`), drawn while its reload is on the way.
- */
-export type TabLoad<T> = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; data: T; stale?: boolean; kept?: boolean };
+/** `stale`: the last reload failed with this page on screen, so it is the one from before. */
+export type TabLoad<T> = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; data: T; stale?: boolean };
 
 /**
  * What a tab's page loads from the server (Today, Path, Library: extracted on the third copy). Loads again on retry,
@@ -28,7 +25,7 @@ export function useTabLoad<T>(key: string, read: (client: SkillRxClient) => Prom
   const who = doctor?.id;
   const [load, setLoad] = useState<TabLoad<T>>(() => {
     const last = lastLoad<T>(key, who);
-    return last ? { state: 'ready', data: last, kept: true } : { state: 'loading' };
+    return last ? { state: 'ready', data: last } : { state: 'loading' };
   });
   const [refreshing, setRefreshing] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -44,7 +41,7 @@ export function useTabLoad<T>(key: string, read: (client: SkillRxClient) => Prom
     if (shown.current !== key) {
       shown.current = key;
       const last = lastLoad<T>(key, who);
-      setLoad(last ? { state: 'ready', data: last, kept: true } : { state: 'loading' });
+      setLoad(last ? { state: 'ready', data: last } : { state: 'loading' });
     }
     reader
       .current(client)
