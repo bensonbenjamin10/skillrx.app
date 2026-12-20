@@ -1,7 +1,7 @@
-// UX pass helper (docs/canon/05_DESIGN_GATE.md item 7). Walks the learner web app from Welcome through sign-in,
-// onboarding, the taster, first win and Today, then the tabs (Today, Library, Path, a note and back), and prints, for each
+// UX pass helper (docs/canon/05_DESIGN_GATE.md item 7). Walks the learner web app from the opening (stage, exam, her
+// plan, save, the code; ADR-0034) to the taster, first win and Today, then the tabs (Today, Library, Path, a note and back), and prints, for each
 // step, every frame where the page showed nothing
-// (BLANK), only a loading skeleton (SKELETON), or Welcome when it wasn't asked for, plus page reloads. On the Library it
+// (BLANK), only a loading skeleton (SKELETON), or the opening (WELCOME) when it wasn't asked for, plus page reloads. On the Library it
 // also presses Page Down, once as the tab opens and once after a click on the page: the page must move (ADR-0017).
 //
 // Needs a built web app (expo export --platform web) served at WEB, and a local API with APP_ENV=local and the dev code
@@ -32,7 +32,7 @@ function probe() {
     // no flash. Once something has been drawn, an empty page is a BLANK: the doctor saw the screen go away.
     if (text.length >= 5) drawn = true;
     const starting = !white && !drawn;
-    const state = text.length < 5 ? (busy ? 'SKELETON' : white ? 'WHITE' : starting ? 'STARTING' : 'BLANK') : text.includes('Your daily prescription') ? 'WELCOME' : 'ok';
+    const state = text.length < 5 ? (busy ? 'SKELETON' : white ? 'WHITE' : starting ? 'STARTING' : 'BLANK') : text.includes('See your plan before you sign up') ? 'WELCOME' : 'ok';
     const key = state + location.pathname;
     if (key !== last) {
       window.__ev.push(`${Math.round(performance.now() - t0)}ms ${state} ${location.pathname}`);
@@ -78,14 +78,15 @@ function probe() {
     console.log(name.padEnd(12), ev.join('  |  ') || '(no change)');
   };
   await step('welcome', () => p.goto(WEB + '/'), true);
-  await step('get-started', () => p.getByText('Get started').click());
+  // The opening (ADR-0034): stage, exam and time, her plan, then name and number; the code saves it and opens the note.
+  await p.getByRole('radio', { name: /^PG aspirant/ }).click();
+  await step('stage', () => p.getByRole('button', { name: 'Continue' }).click());
+  await step('exam', () => p.getByRole('button', { name: 'See my plan' }).click());
+  await step('plan', () => p.getByRole('button', { name: 'Save my plan' }).first().click());
+  await p.getByLabel('What should Rx call you? Optional.').fill('Dr Asha');
   await p.getByLabel('Mobile number').fill(phone);
   await step('send-code', () => p.getByRole('button', { name: 'Send code on WhatsApp' }).click());
   await step('enter-code', () => p.getByLabel('6-digit code').fill('000000'));
-  await p.locator('input').first().fill('Dr Asha');
-  await p.getByRole('radio', { name: /^PG aspirant/ }).click();
-  await step('stage', () => p.getByRole('button', { name: 'Continue' }).click());
-  await step('goal', () => p.getByRole('button', { name: /Read my first topic/ }).click());
   await step('finish', () => p.getByRole('button', { name: 'Finish topic' }).click());
   await step('first-win', () => p.getByRole('button', { name: 'Not now' }).click());
   await step('reload-today', () => p.reload());
@@ -157,7 +158,7 @@ function probe() {
   await again.addInitScript(probe);
   const pp = await again.newPage();
   await pp.goto(WEB + '/');
-  await pp.getByText('I already have an account').click();
+  await pp.getByText('I have an account').click();
   await pp.getByLabel('Mobile number').fill(phone);
   await pp.getByRole('button', { name: 'Send code on WhatsApp' }).click();
   await pp.waitForTimeout(1500);

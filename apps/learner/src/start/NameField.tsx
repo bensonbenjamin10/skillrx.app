@@ -1,0 +1,52 @@
+import { DISPLAY_NAME_MAX } from '@skillrx/contracts';
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { useState } from 'react';
+import { Platform, StyleSheet, TextInput, type TextStyle } from 'react-native';
+
+/** The row's teal border shows focus, so the browser's own focus ring is off (RN-Web accepts 'none'). */
+const NO_WEB_OUTLINE = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as unknown as TextStyle) : null;
+
+interface Props {
+  value: string;
+  onChange: (v: string) => void;
+  onSubmit: () => void;
+}
+
+/** "What should Rx call you?" (board OP5): optional; left empty, Rx greets her without a name. */
+export function NameField({ value, onChange, onSubmit }: Props) {
+  const [focused, setFocused] = useState(false);
+  return (
+    <TextInput
+      accessibilityLabel="What should Rx call you? Optional."
+      placeholder="e.g. Dr Priya"
+      placeholderTextColor={color.muted}
+      value={value}
+      onChangeText={onChange}
+      maxLength={DISPLAY_NAME_MAX}
+      autoComplete="name"
+      textContentType="name"
+      autoCapitalize="words"
+      returnKeyType="next"
+      blurOnSubmit={false}
+      onSubmitEditing={onSubmit}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      style={[styles.input, focused && styles.focused, NO_WEB_OUTLINE]}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  input: {
+    minHeight: 56,
+    paddingHorizontal: space.lg,
+    backgroundColor: color.surface,
+    borderWidth: 1.5,
+    borderColor: color.control,
+    borderRadius: radius.md,
+    fontFamily: font.ui,
+    fontSize: type.lead.size,
+    color: color.ink,
+  },
+  focused: { borderColor: color.teal },
+});

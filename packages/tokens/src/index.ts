@@ -49,6 +49,10 @@ export const color = {
   onAccentSoft: '#E6F6F3', // the quiet part of a label on teal ("· 3 min", "in 3 days"): AA on teal at 12 px
   scrim: 'rgba(15,27,45,0.32)', // behind a card over the app
   meterTint: '#EEF0F3', // the reading meter's pill and the plan sheet's neutral surfaces (board "Last 5 free minutes")
+  // Her plan before sign-up when she would finish after her exam (board OP4b, ADR-0034): an amber box on the ink card.
+  lateTint: '#3D2A0B',
+  lateEdge: '#93370D',
+  lateText: '#FEDF89', // 11.9:1 on lateTint
 } as const;
 
 /**
@@ -228,6 +232,8 @@ export const touchTarget = 44;
  * screen). Section headings use `title` on every layout class; a big number uses `display`.
  */
 export const type = {
+  /** The one big number of her plan before sign-up ("512 days", board OP4). */
+  hero: { size: 44, line: 50 },
   display: { size: 30, line: 36 },
   /** Every full-screen step's page title (sign-in, onboarding, first win, reminder; round 2, A10). */
   pageTitle: { size: 28, line: 34 },
