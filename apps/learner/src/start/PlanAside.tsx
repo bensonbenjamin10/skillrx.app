@@ -64,10 +64,10 @@ export function PlanAside({ step, plan, stale, onUseMinutes }: Props) {
 }
 
 const styles = StyleSheet.create({
-  panel: { flex: 1, backgroundColor: color.ink, paddingVertical: 40, paddingHorizontal: 56 },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  panel: { flex: 1, backgroundColor: color.ink, paddingVertical: space.xxxl + space.sm, paddingHorizontal: space.xxxl + space.lg },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   name: { color: color.onAccent, fontFamily: font.headingBold, fontSize: type.lead.size },
-  body: { marginTop: space.xxxl, gap: space.md, maxWidth: 520 },
+  body: { marginTop: space.xxxl, gap: space.md },
   stale: { opacity: 0.6 },
   kicker: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.asideActive, paddingBottom: space.sm, borderBottomWidth: 1, borderBottomColor: color.sessionLine },
   finish: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.onAccent },

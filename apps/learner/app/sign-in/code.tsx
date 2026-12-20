@@ -15,7 +15,7 @@ import { useCountdown } from '../../src/sign-in/useCountdown';
 import { useTerms } from '../../src/sign-in/useTerms';
 import { hrefFor } from '../../src/onboarding/resume';
 import { primeOnboarding } from '../../src/onboarding/useOnboarding';
-import { isSavingStart, markSavingStart } from '../../src/start/draft';
+import { isSavingStart } from '../../src/start/draft';
 import { finishStart } from '../../src/start/finishStart';
 import { SavedPlanAside } from '../../src/start/SavedPlanAside';
 import { holdFor } from '../../src/me/deletion/hold';
@@ -92,10 +92,8 @@ export default function CodeEntry() {
       const back = takeAfterSignIn();
       // The ad measurement toast is left for the first screen after this one, so it is settled before leaving.
       // A doctor who came through the opening (ADR-0034): her answers are saved now, and her first note opens.
-      const fromStart = isSavingStart();
-      markSavingStart(false);
       const [step] = await Promise.all([
-        fromStart ? finishStart(client, session.doctor.id).then((to) => to ?? stepHref(primeOnboarding(client, session.doctor.id))) : stepHref(primeOnboarding(client, session.doctor.id)),
+        opening ? finishStart(client, session.doctor.id) : stepHref(primeOnboarding(client, session.doctor.id)),
         adToastAfterSignIn(client, session, ad.allowed),
       ]);
       // An open request to delete this account comes before anything else, even a page that sent the doctor here.

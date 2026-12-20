@@ -31,7 +31,7 @@ export function StageScreen() {
 
   const footer = (
     <View style={styles.footer}>
-      <Button label="Continue" disabled={!draft.segment} onPress={() => router.push('/start/exam')} />
+      <Button label="Continue" disabled={!draft.segment} onPress={() => router.navigate('/start/exam')} />
       <Text style={styles.small}>Free to start · no card needed</Text>
     </View>
   );
@@ -63,9 +63,9 @@ const styles = StyleSheet.create({
   lede: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   bar: { marginTop: space.xxl },
   question: { marginTop: space.xxl, marginBottom: space.md, fontFamily: font.uiSemibold, fontSize: type.headline.size, lineHeight: type.headline.line, color: color.ink },
-  cards: { gap: 10 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 0, rowGap: 10 },
-  half: { width: '48.5%' },
+  cards: { gap: space.md },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: space.md, columnGap: space.md },
+  half: { flexBasis: 0, flexGrow: 1, minWidth: '40%' },
   footer: { gap: space.sm },
   small: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, textAlign: 'center' },
 });

@@ -92,6 +92,6 @@ const styles = StyleSheet.create({
   minutes: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.asideText, ...numerals },
   then: { fontFamily: font.ui, fontSize: type.caption.size, color: color.asideMuted, paddingBottom: space.sm, borderBottomWidth: 1, borderBottomColor: color.sessionLine },
   row: { flexDirection: 'row', gap: space.lg, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: color.sessionLine },
-  day: { width: 64, fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.asideActive },
+  day: { width: space.xxxl * 2, fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.asideActive },
   next: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.onAccent },
 });

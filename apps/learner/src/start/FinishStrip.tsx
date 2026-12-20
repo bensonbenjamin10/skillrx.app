@@ -35,6 +35,6 @@ const styles = StyleSheet.create({
   line: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
   text: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.tealText },
   lateText: { color: color.amberText },
-  fits: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingLeft: 32 },
+  fits: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingLeft: space.xxxl },
   small: { flex: 1, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
 });

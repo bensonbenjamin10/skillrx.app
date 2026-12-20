@@ -10,9 +10,10 @@ import { PhoneField } from '../sign-in/PhoneField';
 import { TermsNote } from '../sign-in/TermsNote';
 import { useSendCode } from '../sign-in/useSendCode';
 import { useTerms } from '../sign-in/useTerms';
-import { markSavingStart, setStartDraft, useStartDraft } from './draft';
+import { isSavingStart, markSavingStart, setStartDraft, startDraft, useStartDraft } from './draft';
 import { NameField } from './NameField';
 import { PlanAside } from './PlanAside';
+import { PlanProblem } from './PlanProblem';
 import { StartFrame } from './StartFrame';
 import { usePublicPlan } from './usePublicPlan';
 
@@ -33,26 +34,34 @@ export function SaveScreen() {
   const [notice, setNotice] = useState(false);
   const phoneRef = useRef<ComponentRef<typeof TextInput> | null>(null);
   const p = plan.state === 'ready' ? plan.plan : plan.last;
-  // The answers she saw are the ones saved: the server's defaults for any she left (the plan's `chosen`).
+  // Sent only with the plan made from her answers in front of her, never an older one still on screen.
+  const current = plan.state === 'ready' && !plan.stale ? plan.plan : null;
+  // The answers she saw are the ones saved: the server's defaults (the plan's `chosen`) only for any she left.
   const { send: sendCode, check, busy, error, setError } = useSendCode(() => {
-    if (p) setStartDraft({ specialtyId: p.chosen.specialtyId, residencyYear: p.chosen.residencyYear, examId: p.chosen.examId });
+    const d = startDraft();
+    if (current)
+      setStartDraft({
+        specialtyId: d.specialtyId ?? current.chosen.specialtyId,
+        residencyYear: d.residencyYear ?? current.chosen.residencyYear,
+        examId: d.examId ?? current.chosen.examId,
+      });
     markSavingStart(true);
   });
-  if (status === 'signedIn') return <Redirect href="/" />;
+  if (status === 'signedIn') return <Redirect href={isSavingStart() ? '/start/plan' : '/'} />;
   if (!draft.segment) return <Redirect href="/" />;
   const back = () => (router.canGoBack() ? router.back() : router.replace('/start/plan'));
-  const send = (channel?: CodeChannel) => (p ? void sendCode(number, channel) : undefined);
+  const send = (channel?: CodeChannel) => (current ? void sendCode(number, channel) : undefined);
   const exam = p?.options.exams.find((e) => e.id === p.chosen.examId)?.name;
 
   const actions = (
     <View style={styles.actions}>
-      <Button label={busy === 'whatsapp' ? 'Sending…' : 'Send code on WhatsApp'} onPress={() => send()} busy={busy === 'whatsapp'} disabled={!p || busy === 'sms'} />
-      <Button label={busy === 'sms' ? 'Sending…' : 'Get it by SMS instead'} variant="link" onPress={() => send('sms')} busy={busy === 'sms'} disabled={!p || busy === 'whatsapp'} />
+      <Button label={busy === 'whatsapp' ? 'Sending…' : 'Send code on WhatsApp'} onPress={() => send()} busy={busy === 'whatsapp'} disabled={!current || busy === 'sms'} />
+      <Button label={busy === 'sms' ? 'Sending…' : 'Get it by SMS instead'} variant="link" onPress={() => send('sms')} busy={busy === 'sms'} disabled={!current || busy === 'whatsapp'} />
       <TermsNote termsUrl={terms.url} onNotice={() => setNotice(true)} />
     </View>
   );
   return (
-    <StartFrame step={null} onBack={back} aside={<PlanAside step={3} plan={p} stale={false} />} footer={rail ? undefined : actions}>
+    <StartFrame step={null} onBack={back} aside={<PlanAside step={3} plan={p} stale={!current} />} footer={rail ? undefined : actions}>
       <Text accessibilityRole="header" style={styles.title}>Save my plan</Text>
       <Text style={styles.lede}>We send a 6-digit code to your WhatsApp. No password.</Text>
       {!rail && p ? (
@@ -84,6 +93,7 @@ export function SaveScreen() {
         onSubmit={() => send()}
       />
       <View style={styles.hintBox}>{error ? <FieldError message={error} /> : <Text style={styles.hint}>Use the number you have WhatsApp on.</Text>}</View>
+      {plan.state === 'error' ? <PlanProblem message={plan.message} onRetry={plan.retry} /> : null}
       {rail ? actions : null}
       <AdNotice open={notice} onClose={() => setNotice(false)} />
     </StartFrame>
