@@ -47,6 +47,12 @@ export interface ClientOptions {
   readDeadlineMs?: number;
   /** Told of each extra try, before its wait: the route, the try about to start, and why the last one failed. */
   onRetry?: (retry: { method: string; path: string; nextTry: number; reason: 'NETWORK' | 'TIMEOUT' | 'CUT_BODY' }) => void;
+  /**
+   * Told once per call, when it ends, whether the server was heard: true when any try got an answer (any status), false
+   * when the whole call got none. Not told per try, so a read that a retry recovers never says offline (RCA build 4:
+   * the app's offline strip flashed on each failed try). A host that infers the network from its calls listens here.
+   */
+  onNetwork?: (heard: boolean) => void;
   /** Sent on every call: the web app's `x-skillrx-client: web` (contracts' CLIENT_HEADER). */
   headers?: Record<string, string>;
   /** `include` on the web, so the browser sends and keeps the httpOnly refresh cookie (path /v1/auth only). */
@@ -157,8 +163,10 @@ export async function call<R extends AnyRoute>(
   const delays = opts.retryDelaysMs ?? RETRY_DELAYS_MS;
   const timeoutMs = opts.timeoutMs ?? 15_000;
   const deadline = Date.now() + (opts.readDeadlineMs ?? READ_DEADLINE_MS);
+  let heard = false;
   for (let tryNo = 0; ; tryNo++) {
     const got = await attempt(f, url, init, tryNo === 0 ? timeoutMs : Math.min(timeoutMs, deadline - Date.now()));
+    heard ||= got.kind === 'answer' || got.heard;
     const cut = got.kind === 'answer' && got.res.ok && got.res.status !== 204 && !got.isJson;
     const wait = delays[Math.min(tryNo, delays.length - 1)] ?? 0;
     const room = deadline - Date.now() - wait >= MIN_TRY_MS;
@@ -168,6 +176,7 @@ export async function call<R extends AnyRoute>(
       await sleep(wait);
       continue;
     }
+    tell(() => opts.onNetwork?.(heard));
     if (got.kind === 'none') throw got.error;
     return settle(opts, r, got.res, got.json, got.isJson);
   }
@@ -187,7 +196,8 @@ const tell = (fn: () => void) => {
 };
 const sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 
-type Attempt = { kind: 'none'; error: ApiCallError } | { kind: 'answer'; res: Response; json: unknown; isJson: boolean };
+/** `heard`: no usable answer, but the server's headers did arrive (the body was lost on the way). */
+type Attempt = { kind: 'none'; error: ApiCallError; heard: boolean } | { kind: 'answer'; res: Response; json: unknown; isJson: boolean };
 
 /** One try: the request and its body under one timeout. A body cut off mid-read is an answer that is not JSON. */
 async function attempt(f: typeof fetch, url: string, init: RequestInit, timeoutMs: number): Promise<Attempt> {
@@ -196,7 +206,7 @@ async function attempt(f: typeof fetch, url: string, init: RequestInit, timeoutM
     res = await f(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
   } catch (e) {
     const timedOut = e instanceof Error && e.name === 'TimeoutError';
-    return { kind: 'none', error: new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', e instanceof Error ? e.message : 'network error', 0, null) };
+    return { kind: 'none', error: new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', e instanceof Error ? e.message : 'network error', 0, null), heard: false };
   }
   let isJson = true;
   let lost: unknown = null;
@@ -209,7 +219,7 @@ async function attempt(f: typeof fetch, url: string, init: RequestInit, timeoutM
   if (lost !== null) {
     const timedOut = lost instanceof Error && (lost.name === 'TimeoutError' || lost.name === 'AbortError');
     const why = lost instanceof Error ? lost.message : 'body lost';
-    return { kind: 'none', error: new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', why, res.status, res.headers.get(TRACE_HEADER)) };
+    return { kind: 'none', error: new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', why, res.status, res.headers.get(TRACE_HEADER)), heard: true };
   }
   return { kind: 'answer', res, json, isJson };
 }

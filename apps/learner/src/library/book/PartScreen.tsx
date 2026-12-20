@@ -8,6 +8,7 @@ import { usePageTitle } from '../../nav/usePageTitle';
 import { useOnline } from '../../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../../states/copy';
 import { LimitContext } from '../limit/LimitContext';
+import { holdsForLimit } from '../limit/limitState';
 import { useLimitChrome } from '../limit/useLimitChrome';
 import { useMeanwhileSubject } from '../useMeanwhileSubject';
 import { LibraryHead } from '../LibraryHead';
@@ -71,11 +72,17 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const [opener, setOpener] = useState<typeof tools>(tools);
   const [headH, setHeadH] = useState(0);
   // The daily limit (R1-179): the server's meter and Today's count, read together as the part comes into focus; a held
-  // note opens the limit sheet. Until the first answer, the part holds its loading shapes (review H2).
+  // note opens the limit sheet. Until the first answer, a part drawn for the first time holds its loading shapes (review
+  // H2); one kept from before, or already drawn, stays drawn while the meter is read again (RCA build 4).
   const { nav, sheets, banner, limit } = useLimitChrome(null, () => router.replace('/library'), reload);
   const go = (slug: string) => limit.gate(slug, () => openNote(slug));
-  const shownLoad = load.state === 'ready' && !limit.known ? ({ state: 'loading' } as const) : load;
+  const [drawn, setDrawn] = useState(false);
+  const limitHeld = holdsForLimit(load.state === 'ready', limit.known, load.state === 'ready' && !!load.kept, drawn);
+  const shownLoad = limitHeld ? ({ state: 'loading' } as const) : load;
   const part = shownLoad.state === 'ready' ? shownLoad.data : null;
+  useEffect(() => {
+    if (part) setDrawn(true);
+  }, [part]);
   const find = useFind(subject?.id ?? null, null, finding ? query : '', number, finding, !!part);
   usePageTitle(part ? partTitle(part) : 'Library');
   const { pick, hy } = show;

@@ -203,6 +203,39 @@ describe('retrying a read (RCA 16 Dec: weak Wi-Fi turned slowness into errors)',
     await expect(c.ops.health()).rejects.toMatchObject({ code: 'TIMEOUT', traceId: 't-5' });
     expect(reports).toHaveLength(0);
   });
+  it('tells the network once per call, not per try: a read a retry recovers never says unheard (RCA build 4)', async () => {
+    const heard: boolean[] = [];
+    const onNetwork = (h: boolean) => heard.push(h);
+    // Two dropped tries, then the answer: one word, heard.
+    await createClient({ ...fast, fetch: steps('drop', 'drop', 'ok').f, onNetwork }).ops.health();
+    expect(heard).toEqual([true]);
+    // Every try dropped: one word, unheard, as the call fails.
+    heard.length = 0;
+    await expect(createClient({ ...fast, fetch: steps('drop').f, onNetwork }).ops.health()).rejects.toMatchObject({ code: 'NETWORK' });
+    expect(heard).toEqual([false]);
+    // The server's own error is an answer: heard.
+    heard.length = 0;
+    await expect(createClient({ ...fast, fetch: steps('error503').f, onNetwork }).ops.health()).rejects.toMatchObject({ code: 'DEPENDENCY_UNAVAILABLE' });
+    expect(heard).toEqual([true]);
+    // A write is one try: dropped, unheard.
+    heard.length = 0;
+    const post = { method: 'POST', path: '/v1/x', response: z.object({ status: z.string() }) } as const;
+    await expect(call({ ...fast, fetch: steps('drop').f, onNetwork }, post)).rejects.toMatchObject({ code: 'NETWORK' });
+    expect(heard).toEqual([false]);
+  });
+  it('counts headers that arrived as heard, even when the body was then lost', async () => {
+    const lost = (async () => ({
+      ok: true,
+      status: 200,
+      headers: new Headers(),
+      json: async () => {
+        throw Object.assign(new Error('Aborted'), { name: 'AbortError' });
+      },
+    })) as unknown as typeof fetch;
+    const heard: boolean[] = [];
+    await expect(createClient({ baseUrl: 'http://x', fetch: lost, readRetries: 0, onNetwork: (h) => heard.push(h) }).ops.health()).rejects.toMatchObject({ code: 'TIMEOUT' });
+    expect(heard).toEqual([true]);
+  });
   it("never repeats a server's own answer, or a write", async () => {
     const e = steps('error503', 'ok');
     await expect(createClient({ ...fast, fetch: e.f }).ops.health()).rejects.toMatchObject({ code: 'DEPENDENCY_UNAVAILABLE' });

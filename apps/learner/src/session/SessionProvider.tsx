@@ -18,9 +18,12 @@ import { isWeb, sessionStore } from './store';
 const transport = isWeb ? { headers: { [CLIENT_HEADER]: WEB_CLIENT }, credentials: 'include' as const } : {};
 /**
  * Every call tells the network status what it found (native infers offline from the app's own calls), and one that
- * failed says why in the device log, release builds too (`NET_FAIL`, `NET_STATUS`).
+ * failed says why in the device log, release builds too (`NET_FAIL`, `NET_STATUS`). The app's client tells it once per
+ * call, after its retries (`onNetwork`), so a dropped try that the next one recovers never flashes the offline strip
+ * (RCA build 4); the session's own calls and the offline probe try once, so each fetch is the whole call there.
  */
-const observed = network.observe(loggedFetch((input, init) => fetch(input, init), logCode));
+const logged = loggedFetch((input, init) => fetch(input, init), logCode);
+const observed = network.observe(logged);
 /**
  * An answer that was not ours or did not match its contract, in the device log: declared route, status, trace id, and
  * the first three issues' field paths and messages (contract words, never the server's values).
@@ -52,7 +55,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setDoctor(null);
       setStatus('signedOut');
     });
-    const c = createClient({ baseUrl: API_URL, ...transport, fetch: observed, getToken: m.getToken, onBadResponse, onRetry });
+    const c = createClient({ baseUrl: API_URL, ...transport, fetch: logged, getToken: m.getToken, onBadResponse, onRetry, onNetwork: network.report });
     // While offline, the health check is how an inferred status notices the way back: one try each time, so a probe
     // never outlasts the next one's turn.
     const probe = createClient({ baseUrl: API_URL, ...transport, fetch: observed, onBadResponse, readRetries: 0 });

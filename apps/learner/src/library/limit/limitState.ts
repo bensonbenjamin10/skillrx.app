@@ -81,3 +81,11 @@ function gateOf(s: LimitState, slug: string, now: number, metered: Metered): 'op
   if (past >= 0 && past < RESET_GRACE_MS) return 'open';
   return heldAtLimit(slug, limit, metered) ? 'limit' : 'open';
 }
+
+/**
+ * Whether a part holds its loading shapes for the limit (review H2): only for a page about to be drawn for the first
+ * time while the limit is still unknown, so a chip is never drawn and then taken away. A page this screen already drew
+ * (`drawn`), or the one it last showed in this run (`kept`, coming back to a part), is drawn at once and refreshed
+ * behind (RCA build 4: a part opened again sat on its skeleton for the meter's read); taps on it wait for the read.
+ */
+export const holdsForLimit = (ready: boolean, known: boolean, kept: boolean, drawn: boolean): boolean => ready && !known && !kept && !drawn;

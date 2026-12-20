@@ -1,7 +1,7 @@
 import type { Meter } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { LIMIT_HOLD_MS, RESET_GRACE_MS, type LimitDay } from '../../meter/limitView';
-import { focusState, gateMove, roundState, seedState, shownLimit, type LimitState } from './limitState';
+import { focusState, gateMove, holdsForLimit, roundState, seedState, shownLimit, type LimitState } from './limitState';
 
 const now = Date.parse('2026-12-16T20:00:00Z');
 const reset = '2026-12-16T22:30:00Z';
@@ -102,5 +102,27 @@ describe('a tap at the limit waits for the plans read ahead (R1-179 follow-up)',
     expect(gateMove({ phase: 'ready', meter: limit, day } as LimitState, 'fuo', now, false, metered)).toBe('open');
     expect(gateMove({ phase: 'ready', meter: free, day: null } as LimitState, 'dka', now, false)).toBe('open');
     expect(gateMove({ phase: 'ready', meter: limit, day } as LimitState, 'dka', Date.parse(reset) + 1000, false)).toBe('open');
+  });
+});
+
+describe('a part coming back draws the page it kept at once (RCA build 4)', () => {
+  it('holds the shapes only for a first drawing while the limit is unknown', () => {
+    // First open, the part has answered but the meter has not: shapes (review H2).
+    expect(holdsForLimit(true, false, false, false)).toBe(true);
+    // The limit is known: drawn.
+    expect(holdsForLimit(true, true, false, false)).toBe(false);
+    // Nothing loaded yet: the load's own shapes, not the limit's.
+    expect(holdsForLimit(false, false, false, false)).toBe(false);
+  });
+  it('never hides a page that was kept or already drawn, while the meter is read again behind it', () => {
+    // Opened again this run: the kept page, at once, with the meter that no longer holds still unknown.
+    expect(holdsForLimit(true, false, true, false)).toBe(false);
+    // Its reload lands before the meter: the page stays (drawn), never back to the shapes.
+    expect(holdsForLimit(true, false, false, true)).toBe(false);
+  });
+  it('a kept page drawn before the meter answers still waits for it on a tap', () => {
+    const unknown = seedState(null, null);
+    expect(unknown.phase).toBe('unknown');
+    expect(gateMove(unknown, 'aki', Date.now())).toBe('hold');
   });
 });
