@@ -141,10 +141,15 @@ export function TodayScreen() {
             {resume}
           </View>
           {/* One grid at every width with two columns (round 2, A39): the week, then the path, beside the session. */}
-          <View style={[two ? styles.side : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
-            <WeekCard today={today} layoutClass={lc} />
+          {/* Upright on a tablet the two short cards sit side by side, as tall as each other (ADR-0033, board SH5). */}
+          <View style={[two ? styles.side : undefined, layout.todayPair ? styles.pair : lc === 'phone' ? styles.stackPhone : styles.stack]}>
+            <View style={layout.todayPair ? styles.half : undefined}>
+              <WeekCard today={today} layoutClass={lc} fill={layout.todayPair} />
+            </View>
             {/* The same short card at every size (board TodayPhoneShortPath): the week's notes are on the Path. */}
-            <PathCard today={today} onOpen={() => openTab('path', '/path')} />
+            <View style={layout.todayPair ? styles.half : undefined}>
+              <PathCard today={today} onOpen={() => openTab('path', '/path')} fill={layout.todayPair} />
+            </View>
           </View>
         </View>
         <TodayMeterLine meter={meter.meter} reload={meter.reload} />
@@ -162,4 +167,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.xxl, alignItems: 'flex-start' },
   main: { flex: 3 },
   side: { flex: 2 },
+  pair: { flexDirection: 'row', gap: space.xxl, alignItems: 'stretch' },
+  half: { flex: 1 },
 });

@@ -8,12 +8,12 @@ import { beganLine, dayName } from './labels';
  * This week (boards "Today", "Today, tablet", "Today, web"): a tick on each day the doctor read or answered something,
  * and a rest mark on a day they set off (TodayOff*, D-53).
  */
-export function WeekCard({ today, layoutClass }: { today: Today; layoutClass: LayoutClass }) {
+export function WeekCard({ today, layoutClass, fill = false }: { today: Today; layoutClass: LayoutClass; fill?: boolean }) {
   const size = layoutClass === 'phone' ? 26 : 30;
   const { streak } = today.week;
   const began = beganLine(today.week.days, today.date);
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, fill && styles.fill]}>
       <View style={styles.head}>
         <Text accessibilityRole="header" style={styles.title}>This week</Text>
         {/* The topic count is the path's (one place, A36); the week says only its streak. */}
@@ -37,12 +37,15 @@ export function WeekCard({ today, layoutClass }: { today: Today; layoutClass: La
           );
         })}
       </View>
-      {began ? <Text style={styles.began}>{began}</Text> : null}
+      {began ? <Text style={[styles.began, fill && styles.foot]}>{began}</Text> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  // Beside its pair on an upright tablet: as tall as the other card (ADR-0033).
+  fill: { flex: 1 },
+  foot: { marginTop: 'auto' },
   card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 20, padding: space.xl, gap: space.md },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },

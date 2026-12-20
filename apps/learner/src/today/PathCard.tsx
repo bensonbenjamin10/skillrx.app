@@ -12,7 +12,7 @@ import { finishLine, laterHead, pathCount } from './labels';
  * W2; on a phone too since TodayPhoneShortPath). Every number is the server's, and the path's (every published topic), so the count and the bar agree with the
  * Path tab's. With nothing published yet there is no path to show, and no card: the session card says so.
  */
-export function PathCard({ today, onOpen }: { today: Today; onOpen: () => void }) {
+export function PathCard({ today, onOpen, fill = false }: { today: Today; onOpen: () => void; fill?: boolean }) {
   const p = today.progress;
   if (!p.topicsTotal) return null;
   const line = finishLine(today.status, today.finishBy, today.onPace, today.exam.date);
@@ -20,7 +20,7 @@ export function PathCard({ today, onOpen }: { today: Today; onOpen: () => void }
   // session card already offers it.
   const later = today.status === 'ready' ? today.later ?? null : null;
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, fill && styles.fill]}>
       <View style={styles.head}>
         <Text accessibilityRole="header" aria-level={2} style={styles.title}>Your path</Text>
         <Text style={styles.meta}>{pathCount(p.topicsDone, p.topicsTotal)}</Text>
@@ -41,6 +41,8 @@ export function PathCard({ today, onOpen }: { today: Today; onOpen: () => void }
 }
 
 const styles = StyleSheet.create({
+  // Beside its pair on an upright tablet: as tall as the other card (ADR-0033).
+  fill: { flex: 1 },
   // The door is the card's last row and brings its own touch height, so the card's foot is shorter by what that adds.
   card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 20, padding: space.xl, paddingBottom: space.sm, gap: space.md },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space.sm },

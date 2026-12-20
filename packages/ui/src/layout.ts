@@ -108,10 +108,15 @@ export const APP_TWO_COLUMNS_FROM = 720;
  * The tab island's measures (board TodayIsland*), owned here: a tab's least width and height, the pill's padding and
  * the gap between tabs, and the strip's padding above the pill and above the safe area's bottom (`stripPad`; a browser
  * window has no safe area, so the web's strip has its own, `webStrip`: 82 tall with the pill, which is 61 with a tab's
- * glyph and label). In the apps the strip sits below the page, so nothing floating needs to clear it; on the web it is
+ * glyph and label; `divider` sets Search, the island's door, apart from the tabs: ADR-0032). In the apps the strip sits below the page, so nothing floating needs to clear it; on the web it is
  * held at the foot of the page's scroller, and `AppScreen` keeps what floats over the page above it.
  */
-export const ISLAND = { tabMinWidth: 72, tabMinHeight: 44, tabPadX: 10, pillPad: 6, gap: 2, stripPad: 8, webStrip: { top: 8, bottom: 13 } } as const;
+export const ISLAND = { tabMinWidth: 72, tabMinHeight: 44, tabPadX: 10, pillPad: 6, gap: 2, stripPad: 8, webStrip: { top: 8, bottom: 13 }, divider: { width: 1, height: 28, marginX: 6 } } as const;
+
+/** Today's week and path side by side on an upright tablet (ADR-0033): each card at least this wide, with the cards' gap between. */
+export const TODAY_PAIR_CARD_MIN = 310;
+/** The gap between Today's cards (`space.xxl`). */
+export const TODAY_CARD_GAP = 24;
 
 export interface AppLayout extends Layout {
   nav: AppNav;
@@ -120,6 +125,8 @@ export interface AppLayout extends Layout {
   /** The navigation stays at the window's foot while the page scrolls. False: it ends the page (a short browser window). */
   navPinned: boolean;
   columns: 1 | 2;
+  /** Today alone: its week and path side by side in a one-column upright window (ADR-0033). */
+  todayPair: boolean;
 }
 
 /**
@@ -146,6 +153,7 @@ export function appLayoutFor(width: number, height = 0, web = true): AppLayout {
     top: phoneShaped ? APP_TOP.phone : shell ? APP_WEB_SHELL.top : APP_TOP.tablet,
     navPinned: !(web && nav === 'island' && height > 0 && height < APP_WEB_SHELL.unpinBelow),
     columns: !phoneShaped && !upright && contentWidth >= APP_TWO_COLUMNS_FROM ? 2 : 1,
+    todayPair: upright && contentWidth >= TODAY_PAIR_CARD_MIN * 2 + TODAY_CARD_GAP,
   };
 }
 
