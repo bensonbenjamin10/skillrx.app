@@ -21,8 +21,9 @@ export type PartItem =
 type Placed = Extract<PartItem, { place: Place }>;
 type Body = Placed extends infer T ? (T extends Placed ? Omit<T, 'place'> : never) : never;
 
-/** "1 of 3 read", or under a filter what is left ("4 to read", "2 read"). */
+/** "1 of 3 read", or under a filter what is left ("4 to read", "2 read"); a section with no notes yet says so, never "0 of 0 read". */
 export function sectionLine(c: LibraryCounts, s: Show): string {
+  if (c.notes === 0) return 'No notes yet';
   if (!filtered(s)) return `${s.hy ? c.highYieldRead : c.read} of ${s.hy ? c.highYield : c.notes} read`;
   const n = countOf(c, s);
   return s.pick === 'read' ? `${n} read` : s.pick === 'toRead' ? `${n} to read` : `${n} high yield`;

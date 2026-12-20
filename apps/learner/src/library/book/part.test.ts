@@ -1,6 +1,6 @@
 import type { LibraryCounts, LibraryNoteRow, LibraryPart } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { partItems, runLine } from './part';
+import { partItems, runLine, sectionLine } from './part';
 import { emptySections, homeEyebrow, noteMeta, partLine, SHOW_ALL } from './show';
 
 const counts = (o: Partial<LibraryCounts> = {}): LibraryCounts => ({ notes: 3, read: 1, highYield: 2, highYieldRead: 0, chapters: 6, chaptersWithNotes: 3, ...o });
@@ -107,5 +107,12 @@ describe('the words', () => {
     expect(emptySections([14, 15, 16, 17, 18, 19, 20], { pick: 'read', hy: false })).toBe('Sections 14 to 20 · none read');
     expect(emptySections([3, 4, 5], { pick: 'read', hy: false })).toBe('Sections 3, 4 and 5 · none read');
     expect(emptySections([3, 5, 6, 7], { pick: 'read', hy: false })).toBe('Sections 3, 5, 6 and 7 · none read');
+  });
+});
+
+describe('a section’s count', () => {
+  it('reads as progress, and a section with no notes yet says so, never “0 of 0 read”', () => {
+    expect(sectionLine(counts(), SHOW_ALL)).toBe('1 of 3 read');
+    expect(sectionLine(counts({ notes: 0, read: 0, highYield: 0 }), SHOW_ALL)).toBe('No notes yet');
   });
 });

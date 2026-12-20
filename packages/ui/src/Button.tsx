@@ -90,10 +90,11 @@ export function Button({ label, onPress, variant = 'primary', size, disabled, bu
 const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center' },
   fill: { alignSelf: 'stretch' },
-  hug: { alignSelf: 'flex-start' },
+  // A chip or link is as wide as its words, never wider than its row: a long label ends in an ellipsis inside it.
+  hug: { alignSelf: 'flex-start', maxWidth: '100%' },
   center: { alignSelf: 'center' },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
-  label: { fontFamily: font.uiSemibold, textAlign: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, maxWidth: '100%' },
+  label: { fontFamily: font.uiSemibold, textAlign: 'center', flexShrink: 1 },
   hint: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, textAlign: 'center' },
   pressed: { opacity: 0.85 },
 });

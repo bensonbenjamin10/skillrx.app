@@ -45,6 +45,11 @@ describe('what she could type, on her own dates', () => {
   it('the board’s three on the board’s day', () => {
     expect(examplesOf(W, [{ title: 'Core' }, { title: 'Neurology' }])).toEqual(['Nights Tue 15 to Thu 17 Dec', 'A day off on Fri 18 Dec', 'Neurology first, my posting starts 21 Dec']);
   });
+  it('a long part title is passed over for a later subject short enough for a phone’s chip, or left out', () => {
+    const long = { title: 'Cardinal Manifestations and Presentation of Diseases' };
+    expect(examplesOf(W, [{ title: 'Core' }, long, { title: 'Neurology' }])[2]).toBe('Neurology first, my posting starts 21 Dec');
+    expect(examplesOf(W, [{ title: 'Core' }, long])).toHaveLength(2);
+  });
   it('next week is the week after today’s, whatever today is; an example whose days cannot be set is left out', () => {
     // A Monday: next week's Tuesday is eight days on.
     expect(examplesOf({ today: '2026-12-14', from: '2026-12-15', to: '2027-03-14' }, [{ title: 'Core' }])).toEqual(['Nights Tue 22 to Thu 24 Dec', 'A day off on Fri 25 Dec']);
