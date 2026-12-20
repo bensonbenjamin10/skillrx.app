@@ -240,7 +240,7 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect(t.session.reason).toMatch(/^High-yield for your [a-zA-Z ]+, so it comes first\.$/);
     const ie = '/v1/learning/topics/infective-endocarditis';
     expect((await call('POST', `${ie}/complete`, {})).json.error.code).toBe('TOPIC_NOT_READ');
-    await call('PUT', `${ie}/position`, { blockId: 'b-ie-rhd-india', at: new Date().toISOString(), sentAt: new Date().toISOString() });
+    await call('PUT', `${ie}/position`, { blockId: 'b-ie-summary', at: new Date().toISOString(), sentAt: new Date().toISOString() });
     const done = await call('POST', `${ie}/complete`, { readingSeconds: 17 * 60 });
     expect(done.json.firstFinish).toBe(false); // the second topic: no first win
     const after = await today();

@@ -1,0 +1,1964 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "immun-vaccines-schedules",
+    "title": "Immunization: vaccine types, contraindications, schedules and special groups",
+    "book": "harrisons-21e",
+    "chapter": 123,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "Vaccination",
+      "Vaccine contraindications",
+      "Adult immunization",
+      "Universal Immunization Programme",
+      "UIP schedule",
+      "Cold chain",
+      "AEFI",
+      "Vaccines in pregnancy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 981,
+      "to": 988
+    },
+    "guidelines": [
+      "CDC/ACIP: General Best Practice Guidelines for Immunization, updated 2024",
+      "ACIP: Adult immunization schedule, 2025",
+      "MoHFW: Immunization Handbook for Medical Officers, 2017, and UIP schedule",
+      "WHO: Causality assessment of an AEFI, user manual, 2nd edition, 2019",
+      "IDSA: Clinical practice guideline for vaccination of the immunocompromised host, 2013"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T10:00:00Z"
+  },
+  "warmup": [
+    "q-immun-egg",
+    "q-immun-wound"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-immun-types",
+      "level": 1,
+      "text": "How vaccines work: types and principles",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-immun-principle",
+      "content": [
+        {
+          "text": "A vaccine teaches the immune system to recognise a pathogen without the disease. Most vaccines protect through "
+        },
+        {
+          "text": "antibody",
+          "bold": true
+        },
+        {
+          "text": ", which neutralises toxins and viruses and opsonises bacteria; some also build T-cell immunity. What matters for lasting protection is "
+        },
+        {
+          "text": "memory",
+          "bold": true
+        },
+        {
+          "text": ", which needs T-cell help to B cells in germinal centres. Protection reaches beyond the vaccinated person when a vaccine cuts carriage or spread: "
+        },
+        {
+          "text": "herd immunity",
+          "bold": true
+        },
+        {
+          "text": ". The share of a population that must be immune to stop spread is about "
+        },
+        {
+          "text": "1 minus 1/R0",
+          "bold": true
+        },
+        {
+          "text": ", so for measles, with an R0 of 12 to 18, it is "
+        },
+        {
+          "text": "about 92 to 95 percent",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-immun-types",
+      "caption": "Kinds of vaccine",
+      "rowHeaders": true,
+      "columns": [
+        "Kind",
+        "Examples",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-immun-live",
+          "cells": [
+            "**Live attenuated**",
+            "MMR, varicella, BCG, oral polio, rotavirus, yellow fever, live zoster (no longer used where RZV exists), LAIV",
+            "One or two doses give long immunity. **Avoid in pregnancy and severe immune deficiency.** Can revert (vaccine-derived polio)"
+          ]
+        },
+        {
+          "id": "r-immun-inact",
+          "cells": [
+            "Inactivated whole organism",
+            "IPV, hepatitis A, rabies, inactivated JE, whole-cell pertussis",
+            "Needs several doses and boosters; safe in immune deficiency"
+          ]
+        },
+        {
+          "id": "r-immun-toxoid",
+          "cells": [
+            "Toxoid",
+            "Tetanus, diphtheria",
+            "Antibody to the toxin, not the organism; no herd effect for tetanus"
+          ]
+        },
+        {
+          "id": "r-immun-subunit",
+          "cells": [
+            "Subunit and recombinant protein",
+            "Hepatitis B, HPV (virus-like particles), acellular pertussis, recombinant zoster (RZV), MenB",
+            "Often need an adjuvant"
+          ]
+        },
+        {
+          "id": "r-immun-ps",
+          "cells": [
+            "**Plain polysaccharide**",
+            "PPSV23, polysaccharide MenACWY, Vi typhoid",
+            "**T-cell independent: no memory, poor under 2 years, no effect on carriage**"
+          ]
+        },
+        {
+          "id": "r-immun-conj",
+          "cells": [
+            "**Conjugate**",
+            "PCV, Hib, MenACWY conjugate, typhoid conjugate",
+            "Polysaccharide linked to a protein carrier brings T-cell help: memory, works in infants, **cuts carriage (herd effect)**"
+          ]
+        },
+        {
+          "id": "r-immun-mrna",
+          "cells": [
+            "mRNA and viral vector",
+            "COVID-19 (mRNA, ChAdOx1), RSV (mRNA), Ebola (rVSV)",
+            "Antigen made in the body's own cells; vectors that replicate count as live"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-immun-adjuvant",
+      "content": [
+        {
+          "text": "Adjuvants",
+          "bold": true
+        },
+        {
+          "text": " make a weak antigen work: aluminium salts in toxoids and hepatitis B vaccine, oil-in-water emulsions, and "
+        },
+        {
+          "text": "AS01",
+          "bold": true
+        },
+        {
+          "text": " (a liposome with MPL and QS-21) in recombinant zoster vaccine and one of the RSV vaccines, which gives older people responses close to those of the young. Reactogenicity (a sore arm, fever, malaise for a day) is the price."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-immun-spacing",
+      "content": [
+        {
+          "text": "Spacing rules are few. "
+        },
+        {
+          "text": "Inactivated vaccines can be given with any other vaccine, at any interval.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Two injected live vaccines are given on the same day or at least 4 weeks apart",
+          "bold": true
+        },
+        {
+          "text": ", because the first can blunt the second. Oral live vaccines (rotavirus, oral polio, oral typhoid) do not interfere. Antibody products interfere with injected live viral vaccines: after "
+        },
+        {
+          "text": "immunoglobulin or blood",
+          "bold": true
+        },
+        {
+          "text": ", MMR and varicella are delayed by 3 to 11 months, depending on the dose. An interrupted series is "
+        },
+        {
+          "text": "never restarted",
+          "bold": true
+        },
+        {
+          "text": ": carry on from where it stopped. Doses given 5 or more days early do not count."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-immun-q-ps",
+      "questionId": "q-immun-ps"
+    },
+    {
+      "type": "question",
+      "id": "b-immun-q-spacing",
+      "questionId": "q-immun-spacing"
+    },
+    {
+      "type": "heading",
+      "id": "h-immun-contra",
+      "level": 1,
+      "text": "Contraindications and precautions",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-immun-contra",
+      "content": [
+        {
+          "text": "True "
+        },
+        {
+          "text": "contraindications",
+          "bold": true
+        },
+        {
+          "text": " are few. "
+        },
+        {
+          "text": "A severe allergic reaction (anaphylaxis) to an earlier dose or to a vaccine component",
+          "bold": true
+        },
+        {
+          "text": " rules out that vaccine. "
+        },
+        {
+          "text": "Live vaccines are contraindicated in pregnancy and in severe immune deficiency.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Encephalopathy within 7 days of a pertussis-containing vaccine",
+          "bold": true
+        },
+        {
+          "text": ", with no other cause, rules out further pertussis vaccine (give DT or Td). "
+        },
+        {
+          "text": "Precautions",
+          "bold": true
+        },
+        {
+          "text": ", where the decision weighs risk and benefit: a moderate or severe acute illness (defer until better), Guillain-Barré syndrome within 6 weeks of an earlier influenza or tetanus vaccine, and a progressive neurological disorder before pertussis vaccine."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-immun-not",
+      "caption": "Not reasons to withhold a vaccine",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Why it is safe"
+      ],
+      "rows": [
+        {
+          "id": "r-immun-mild",
+          "cells": [
+            "Mild illness, low fever, diarrhoea, on antibiotics",
+            "Responses and safety are unchanged"
+          ]
+        },
+        {
+          "id": "r-immun-egg",
+          "cells": [
+            "**Egg allergy, even severe**",
+            "Influenza vaccines contain too little egg protein to matter; MMR is grown in chick fibroblasts, not eggs. Yellow fever is the one egg-grown vaccine that needs specialist advice"
+          ]
+        },
+        {
+          "id": "r-immun-local",
+          "cells": [
+            "A local reaction or fever after an earlier dose",
+            "Not a predictor of harm next time"
+          ]
+        },
+        {
+          "id": "r-immun-preg-home",
+          "cells": [
+            "A pregnant woman or immunocompromised person at home",
+            "MMR, varicella and rotavirus can be given to the household (hand hygiene after rotavirus nappies)"
+          ]
+        },
+        {
+          "id": "r-immun-breast",
+          "cells": [
+            "Breastfeeding, prematurity",
+            "Vaccinate by chronological age"
+          ]
+        },
+        {
+          "id": "r-immun-family",
+          "cells": [
+            "Family history of seizures or adverse events",
+            "No effect on the child's risk"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-immun-egg-trap",
+      "title": "Where people go wrong: no flu shot for the egg-allergic",
+      "content": [
+        {
+          "text": "Many still skip influenza vaccine in people with egg allergy. "
+        },
+        {
+          "text": "Egg allergy of any severity is no longer a contraindication to influenza vaccine",
+          "bold": true
+        },
+        {
+          "text": ", and no extra observation is needed beyond the usual. A severe allergic reaction to an earlier influenza vaccine is the contraindication, not the egg."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-immun-observe-pearl",
+      "content": [
+        {
+          "text": "Every vaccination site needs adrenaline and someone who can give it.",
+          "bold": true
+        },
+        {
+          "text": " Anaphylaxis after vaccines is rare, about 1 per million doses, and comes within minutes: observe everyone for "
+        },
+        {
+          "text": "30 minutes in India's programme",
+          "bold": true
+        },
+        {
+          "text": " (15 minutes in many other countries) and give IM adrenaline 0.5 mg (0.01 mg/kg in children) at the first sign."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-immun-q-egg",
+      "questionId": "q-immun-egg"
+    },
+    {
+      "type": "question",
+      "id": "b-immun-q-pertussis",
+      "questionId": "q-immun-pertussis"
+    },
+    {
+      "type": "heading",
+      "id": "h-immun-adult",
+      "level": 1,
+      "text": "Adult vaccination: the schedule and the wound",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-immun-adult-intro",
+      "content": [
+        {
+          "text": "Vaccination does not stop in childhood. Adults miss most of the protection open to them because no one asks. Every admission, antenatal visit, diabetes review and pre-chemotherapy visit is a chance to check. The core list rests on age, pregnancy, medical conditions, work and travel."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-immun-adult-table",
+      "caption": "Adult vaccines (based on ACIP 2025; Indian notes in the next block)",
+      "rowHeaders": true,
+      "columns": [
+        "Vaccine",
+        "Who",
+        "Schedule"
+      ],
+      "rows": [
+        {
+          "id": "r-immun-a-td",
+          "cells": [
+            "**Td or Tdap**",
+            "All adults",
+            "Primary series of 3 if never vaccinated; **booster every 10 years**; Tdap in **every pregnancy**"
+          ]
+        },
+        {
+          "id": "r-immun-a-flu",
+          "cells": [
+            "Influenza",
+            "**All adults yearly** (high priority: 65 and over, pregnancy, chronic heart, lung, kidney, liver disease, diabetes, health workers)",
+            "One dose each season"
+          ]
+        },
+        {
+          "id": "r-immun-a-pnc",
+          "cells": [
+            "Pneumococcal",
+            "**50 and over** (ACIP from 2024), and 19 to 49 with risk conditions",
+            "PCV20 or PCV21 once; details in the note on pneumococcal disease"
+          ]
+        },
+        {
+          "id": "r-immun-a-zos",
+          "cells": [
+            "**Recombinant zoster (RZV)**",
+            "**50 and over**, and **19 and over if immunocompromised**",
+            "2 doses IM, 2 to 6 months apart (1 to 2 months if immunocompromised); give even after shingles or the old live vaccine"
+          ]
+        },
+        {
+          "id": "r-immun-a-hbv",
+          "cells": [
+            "Hepatitis B",
+            "**19 to 59 years all**; 60 and over with risk factors",
+            "2, 3 or 4 doses by product; check anti-HBs in health workers"
+          ]
+        },
+        {
+          "id": "r-immun-a-hpv",
+          "cells": [
+            "HPV",
+            "Up to 26; 27 to 45 by shared decision",
+            "2 doses if started before 15, otherwise 3"
+          ]
+        },
+        {
+          "id": "r-immun-a-rsv",
+          "cells": [
+            "RSV",
+            "**75 and over**; 50 to 74 at increased risk (2025)",
+            "Single dose"
+          ]
+        },
+        {
+          "id": "r-immun-a-mmr",
+          "cells": [
+            "MMR, varicella",
+            "Adults without evidence of immunity",
+            "MMR 1 dose (2 for health workers, students, travellers); varicella 2 doses 4 to 8 weeks apart. Live: not in pregnancy"
+          ]
+        },
+        {
+          "id": "r-immun-a-men",
+          "cells": [
+            "Meningococcal",
+            "Asplenia, complement deficiency, complement inhibitors, HIV, travel, Hajj",
+            "Details in the note on meningococcal disease"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-immun-wound",
+      "caption": "Tetanus prevention in wound care",
+      "rowHeaders": true,
+      "columns": [
+        "Past tetanus doses",
+        "Clean minor wound",
+        "Any other wound (dirt, saliva, puncture, burn, crush)"
+      ],
+      "rows": [
+        {
+          "id": "r-immun-w-unknown",
+          "cells": [
+            "**Unknown or fewer than 3**",
+            "Td (start or complete the series)",
+            "**Td and tetanus immunoglobulin (TIG 250 IU IM, other site)**"
+          ]
+        },
+        {
+          "id": "r-immun-w-3",
+          "cells": [
+            "3 or more",
+            "Td if **10 years or more** since the last dose",
+            "Td if **5 years or more** since the last dose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-immun-q-zoster",
+      "questionId": "q-immun-zoster"
+    },
+    {
+      "type": "text",
+      "id": "b-immun-wound-note",
+      "content": [
+        {
+          "text": "Clean the wound well; debridement matters as much as the vaccine. In India, "
+        },
+        {
+          "text": "Td has replaced TT",
+          "bold": true
+        },
+        {
+          "text": " for wound care and in pregnancy (since 2018), so the adult also gets diphtheria protection. Tetanus immunoglobulin goes into a different limb from the Td."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-immun-q-wound",
+      "questionId": "q-immun-wound"
+    },
+    {
+      "type": "india",
+      "id": "b-immun-india-adult",
+      "content": [
+        {
+          "text": "India has no universal adult schedule in its programme. "
+        },
+        {
+          "text": "Td in pregnancy",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "Td at 10 and 16 years",
+          "bold": true
+        },
+        {
+          "text": " are given in the UIP; "
+        },
+        {
+          "text": "adult JE vaccine",
+          "bold": true
+        },
+        {
+          "text": " is given in districts with adult disease (parts of Assam, West Bengal, Uttar Pradesh); hepatitis B is offered to health workers. From 2024, India has offered "
+        },
+        {
+          "text": "adult BCG vaccination",
+          "bold": true
+        },
+        {
+          "text": " in 23 states and union territories, as part of TB Mukt Bharat, for consenting adults at high risk of TB: age 60 or over, diabetes, tobacco use, TB in the past 5 years, household contacts, or a body mass index below 18. The "
+        },
+        {
+          "text": "Association of Physicians of India",
+          "bold": true
+        },
+        {
+          "text": " publishes adult immunisation recommendations covering influenza, pneumococcal, zoster, hepatitis B and HPV vaccines for those who can pay; uptake among Indian adults remains low."
+        }
+      ],
+      "sources": [
+        "MoHFW: Universal Immunization Programme, Td guidelines 2018",
+        "MoHFW: Adult BCG vaccination, TB Mukt Bharat, 2024",
+        "Association of Physicians of India: adult immunization recommendations",
+        "MoHFW (PIB): Nationwide HPV vaccination for 14-year-old girls, 28 February 2026"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-immun-uip",
+      "level": 1,
+      "text": "India's programme: UIP, cold chain and AEFI",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-immun-uip",
+      "content": [
+        {
+          "text": "India's "
+        },
+        {
+          "text": "Universal Immunization Programme (UIP)",
+          "bold": true
+        },
+        {
+          "text": " is one of the largest in the world: about 2.6 crore newborns and 2.9 crore pregnant women each year. It protects against "
+        },
+        {
+          "text": "12 diseases",
+          "bold": true
+        },
+        {
+          "text": ": tuberculosis, diphtheria, pertussis, tetanus, polio, measles, rubella, hepatitis B, Hib, rotavirus, pneumococcal disease and, in endemic districts, Japanese encephalitis. Since February 2026 girls aged 14 also get a single dose of HPV vaccine. "
+        },
+        {
+          "text": "Mission Indradhanush",
+          "bold": true
+        },
+        {
+          "text": " (from 2014) and its intensified rounds reach children who missed doses, and "
+        },
+        {
+          "text": "U-WIN",
+          "bold": true
+        },
+        {
+          "text": " (2024) records every vaccination digitally, as eVIN does for vaccine stock."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-immun-uip-table",
+      "caption": "The UIP schedule (MoHFW)",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Vaccines"
+      ],
+      "rows": [
+        {
+          "id": "r-immun-u-birth",
+          "cells": [
+            "Birth",
+            "**BCG, OPV-0, hepatitis B birth dose** (within 24 hours)"
+          ]
+        },
+        {
+          "id": "r-immun-u-6",
+          "cells": [
+            "6 weeks",
+            "OPV-1, pentavalent-1 (DTwP-HepB-Hib), rotavirus-1, fIPV-1, PCV-1"
+          ]
+        },
+        {
+          "id": "r-immun-u-10",
+          "cells": [
+            "10 weeks",
+            "OPV-2, pentavalent-2, rotavirus-2"
+          ]
+        },
+        {
+          "id": "r-immun-u-14",
+          "cells": [
+            "14 weeks",
+            "OPV-3, pentavalent-3, rotavirus-3, fIPV-2, PCV-2"
+          ]
+        },
+        {
+          "id": "r-immun-u-9",
+          "cells": [
+            "9 to 12 months",
+            "**MR-1**, JE-1 (endemic districts), PCV booster, fIPV-3, vitamin A"
+          ]
+        },
+        {
+          "id": "r-immun-u-16",
+          "cells": [
+            "16 to 24 months",
+            "MR-2, JE-2, DPT booster-1, OPV booster"
+          ]
+        },
+        {
+          "id": "r-immun-u-5",
+          "cells": [
+            "5 to 6 years",
+            "DPT booster-2"
+          ]
+        },
+        {
+          "id": "r-immun-u-10y",
+          "cells": [
+            "10 and 16 years",
+            "Td"
+          ]
+        },
+        {
+          "id": "r-immun-u-hpv",
+          "cells": [
+            "14 years (girls)",
+            "HPV, single dose (from February 2026)"
+          ]
+        },
+        {
+          "id": "r-immun-u-preg",
+          "cells": [
+            "Pregnancy",
+            "Td-1 and Td-2 four weeks apart, or one booster if vaccinated in the last 3 years"
+          ]
+        }
+      ],
+      "segments": [
+        "mbbs",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-immun-coldchain",
+      "content": [
+        {
+          "text": "Most vaccines are kept at "
+        },
+        {
+          "text": "+2 to +8 °C",
+          "bold": true
+        },
+        {
+          "text": " from the manufacturer to the child, in walk-in coolers, "
+        },
+        {
+          "text": "ice-lined refrigerators (ILR)",
+          "bold": true
+        },
+        {
+          "text": " and vaccine carriers with conditioned ice packs. "
+        },
+        {
+          "text": "Heat damages OPV most",
+          "bold": true
+        },
+        {
+          "text": "; MR, BCG and rotavirus are also heat-sensitive. "
+        },
+        {
+          "text": "Freezing destroys adsorbed vaccines",
+          "bold": true
+        },
+        {
+          "text": ": hepatitis B, pentavalent, DPT, Td, PCV and IPV. Two checks at the session: the "
+        },
+        {
+          "text": "vaccine vial monitor (VVM)",
+          "bold": true
+        },
+        {
+          "text": ", a heat-sensitive square inside a circle on the label, and the "
+        },
+        {
+          "text": "shake test",
+          "bold": true
+        },
+        {
+          "text": " for suspected freezing."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-immun-vvm",
+      "caption": "Reading the vaccine vial monitor",
+      "rowHeaders": true,
+      "columns": [
+        "What you see",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-immun-vvm-1",
+          "cells": [
+            "Inner square **lighter** than the outer circle",
+            "Use, if before expiry"
+          ]
+        },
+        {
+          "id": "r-immun-vvm-2",
+          "cells": [
+            "Inner square **matches or is darker** than the circle",
+            "**Discard point reached: do not use**"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-immun-shake",
+      "content": [
+        {
+          "text": "In the "
+        },
+        {
+          "text": "shake test",
+          "bold": true
+        },
+        {
+          "text": ", a vial suspected of freezing is shaken with a vial deliberately frozen as a control and both are left to stand. "
+        },
+        {
+          "text": "A frozen vaccine forms flakes that settle faster",
+          "bold": true
+        },
+        {
+          "text": " with clear fluid above; a good vial stays cloudy longer. Under India's "
+        },
+        {
+          "text": "open vial policy",
+          "bold": true
+        },
+        {
+          "text": ", opened vials of OPV, pentavalent, DPT, Td, hepatitis B, PCV and IPV can be used at later sessions for up to 28 days if kept cold with an intact VVM; "
+        },
+        {
+          "text": "reconstituted BCG, MR and JE are discarded 4 hours after opening",
+          "bold": true
+        },
+        {
+          "text": " or at the end of the session, whichever is earlier."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-immun-q-vvm",
+      "questionId": "q-immun-vvm"
+    },
+    {
+      "type": "text",
+      "id": "b-immun-aefi",
+      "content": [
+        {
+          "text": "An "
+        },
+        {
+          "text": "adverse event following immunization (AEFI)",
+          "bold": true
+        },
+        {
+          "text": " is any untoward event after a vaccine, whether or not the vaccine caused it. "
+        },
+        {
+          "text": "Serious AEFI",
+          "bold": true
+        },
+        {
+          "text": " (death, admission, disability, a cluster, or anything causing community concern) is reported at once and investigated by the district AEFI committee. WHO's causality assessment sorts each event as "
+        },
+        {
+          "text": "vaccine product-related, vaccine quality defect-related, immunization error-related, immunization anxiety-related, or coincidental",
+          "bold": true
+        },
+        {
+          "text": ". Errors are the preventable ones: a reconstituted MR vial kept too long can grow staphylococci and cause "
+        },
+        {
+          "text": "toxic shock syndrome",
+          "bold": true
+        },
+        {
+          "text": "; insulin or a muscle relaxant mistaken for diluent has killed children."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-immun-india-aefi",
+      "content": [
+        {
+          "text": "India's AEFI surveillance runs through "
+        },
+        {
+          "text": "district, state and national AEFI committees",
+          "bold": true
+        },
+        {
+          "text": ". A serious AEFI is notified to the district immunisation officer "
+        },
+        {
+          "text": "immediately (within 24 hours)",
+          "bold": true
+        },
+        {
+          "text": " and a case investigation follows. Every session carries an "
+        },
+        {
+          "text": "AEFI kit with adrenaline",
+          "bold": true
+        },
+        {
+          "text": ", and every beneficiary waits "
+        },
+        {
+          "text": "30 minutes",
+          "bold": true
+        },
+        {
+          "text": " after the injection. The national committee publishes causality results, and the vaccine regulator (CDSCO) and the Pharmacovigilance Programme of India receive reports."
+        }
+      ],
+      "sources": [
+        "MoHFW: Surveillance and response to AEFI, operational guidelines",
+        "MoHFW: Immunization Handbook for Medical Officers, 2017",
+        "MoHFW: Open Vial Policy, UIP"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-immun-q-aefi",
+      "questionId": "q-immun-aefi"
+    },
+    {
+      "type": "question",
+      "id": "b-immun-q-shake",
+      "questionId": "q-immun-shake"
+    },
+    {
+      "type": "heading",
+      "id": "h-immun-special",
+      "level": 1,
+      "text": "Pregnancy and the immunocompromised",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-immun-preg",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "pregnancy",
+          "bold": true
+        },
+        {
+          "text": ", give vaccines that protect the mother and, through antibody crossing the placenta, the baby. "
+        },
+        {
+          "text": "Tdap in every pregnancy, ideally 27 to 36 weeks",
+          "bold": true
+        },
+        {
+          "text": ", protects the newborn from pertussis (India's programme gives Td). "
+        },
+        {
+          "text": "Inactivated influenza vaccine in any trimester.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "RSV vaccine at 32 to 36 weeks",
+          "bold": true
+        },
+        {
+          "text": " in the RSV season, or nirsevimab for the infant, prevents infant RSV admission. COVID-19 vaccine is safe. Hepatitis B, hepatitis A and meningococcal vaccines are given when indicated. "
+        },
+        {
+          "text": "Live vaccines (MMR, varicella, BCG, LAIV) wait until after delivery",
+          "bold": true
+        },
+        {
+          "text": "; yellow fever only if travel cannot be avoided. A live vaccine given by mistake in early pregnancy is "
+        },
+        {
+          "text": "not a reason to end the pregnancy",
+          "bold": true
+        },
+        {
+          "text": ": no birth defect has been shown. Breastfeeding is no barrier to any vaccine except yellow fever in some guidance."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-immun-ic",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "immune deficiency",
+          "bold": true
+        },
+        {
+          "text": ", live vaccines can cause disease (disseminated BCG, vaccine polio, measles pneumonitis) and inactivated vaccines may not work, but they are safe and still worth giving. Counted as "
+        },
+        {
+          "text": "highly immunosuppressed",
+          "bold": true
+        },
+        {
+          "text": ": chemotherapy, the first months after a transplant, primary immunodeficiency, "
+        },
+        {
+          "text": "prednisolone 20 mg a day or more for 14 days or longer",
+          "bold": true
+        },
+        {
+          "text": ", biologics such as anti-TNF agents, and "
+        },
+        {
+          "text": "rituximab",
+          "bold": true
+        },
+        {
+          "text": " (which blunts responses for 6 months or more). "
+        },
+        {
+          "text": "HIV with CD4 of 200 or more",
+          "bold": true
+        },
+        {
+          "text": " can receive MMR and varicella; below 200, no live vaccines."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-immun-q-preg",
+      "questionId": "q-immun-preg"
+    },
+    {
+      "type": "table",
+      "id": "b-immun-ic-timing",
+      "caption": "Timing around immunosuppression",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Rule"
+      ],
+      "rows": [
+        {
+          "id": "r-immun-t-before-live",
+          "cells": [
+            "Before starting",
+            "**Live vaccines at least 4 weeks before**; inactivated at least 2 weeks before"
+          ]
+        },
+        {
+          "id": "r-immun-t-steroid",
+          "cells": [
+            "After high-dose steroids",
+            "**Wait at least 1 month** after stopping before a live vaccine"
+          ]
+        },
+        {
+          "id": "r-immun-t-chemo",
+          "cells": [
+            "After chemotherapy",
+            "Live vaccines at least 3 months after; 6 months or more after anti-B-cell therapy"
+          ]
+        },
+        {
+          "id": "r-immun-t-hsct",
+          "cells": [
+            "After stem cell transplant",
+            "**Revaccinate from scratch**: inactivated from 3 to 6 months, live from 24 months if off immunosuppression"
+          ]
+        },
+        {
+          "id": "r-immun-t-spleen",
+          "cells": [
+            "Splenectomy",
+            "Pneumococcal, meningococcal ACWY and B, Hib at least 2 weeks before an elective operation (see the pneumococcal and meningococcal notes)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-immun-household-pearl",
+      "content": [
+        {
+          "text": "Protect the patient by vaccinating the household.",
+          "bold": true
+        },
+        {
+          "text": " Family members of an immunocompromised person should get influenza vaccine yearly and be up to date with MMR and varicella. Only "
+        },
+        {
+          "text": "oral polio vaccine",
+          "bold": true
+        },
+        {
+          "text": " is avoided in household contacts, because the vaccine virus spreads; use IPV."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-immun-q-steroid",
+      "questionId": "q-immun-steroid"
+    },
+    {
+      "type": "summary",
+      "id": "b-immun-summary",
+      "points": [
+        {
+          "id": "p-immun-1",
+          "text": [
+            {
+              "text": "Live vaccines: avoid in pregnancy and severe immune deficiency. Polysaccharide: no memory, poor under 2. Conjugate: memory and herd effect."
+            }
+          ]
+        },
+        {
+          "id": "p-immun-2",
+          "text": [
+            {
+              "text": "Herd immunity threshold about 1 minus 1/R0; measles 92 to 95 percent."
+            }
+          ]
+        },
+        {
+          "id": "p-immun-3",
+          "text": [
+            {
+              "text": "Injected live vaccines same day or 4 weeks apart; never restart a series; immunoglobulin delays MMR and varicella."
+            }
+          ]
+        },
+        {
+          "id": "p-immun-4",
+          "text": [
+            {
+              "text": "True contraindications: anaphylaxis to a dose or component; live vaccines in pregnancy and immune deficiency; encephalopathy within 7 days after pertussis vaccine."
+            }
+          ]
+        },
+        {
+          "id": "p-immun-5",
+          "text": [
+            {
+              "text": "Egg allergy is not a contraindication to influenza vaccine or MMR."
+            }
+          ]
+        },
+        {
+          "id": "p-immun-6",
+          "text": [
+            {
+              "text": "Adults: Td every 10 years; flu yearly; pneumococcal from 50; RZV 2 doses from 50 (19 if immunocompromised); hepatitis B 19 to 59; RSV from 75."
+            }
+          ]
+        },
+        {
+          "id": "p-immun-7",
+          "text": [
+            {
+              "text": "Wounds: unknown or under 3 doses plus a dirty wound gets Td and TIG; 3 doses: Td if over 10 years (clean) or 5 years (dirty)."
+            }
+          ]
+        },
+        {
+          "id": "p-immun-8",
+          "text": [
+            {
+              "text": "UIP: 12 diseases, plus HPV for girls aged 14 from 2026; Mission Indradhanush; U-WIN. Cold chain +2 to +8 °C; VVM square matches or darker: discard; shake test for frozen adsorbed vaccines."
+            }
+          ]
+        },
+        {
+          "id": "p-immun-9",
+          "text": [
+            {
+              "text": "Open vial: OPV, penta, DPT, Td, HepB, PCV, IPV 28 days; BCG, MR, JE 4 hours."
+            }
+          ]
+        },
+        {
+          "id": "p-immun-10",
+          "text": [
+            {
+              "text": "AEFI causality: product, quality defect, immunization error, anxiety, coincidental. Observe 30 minutes."
+            }
+          ]
+        },
+        {
+          "id": "p-immun-11",
+          "text": [
+            {
+              "text": "Pregnancy: Tdap or Td, influenza, RSV, COVID; no live vaccines. Immunosuppression: live 4 weeks before; 1 month after high-dose steroids; HIV CD4 200 or more can have MMR and varicella."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-immun-ps",
+      "stem": "Why does a plain polysaccharide vaccine protect poorly in a child under 2 years?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It stimulates B cells without T-cell help, and infant B cells respond poorly to it"
+        },
+        {
+          "key": "B",
+          "text": "Maternal antibody destroys the polysaccharide"
+        },
+        {
+          "key": "C",
+          "text": "Polysaccharides are digested before they reach lymph nodes"
+        },
+        {
+          "key": "D",
+          "text": "Infants lack complement"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Maternal antibody does blunt some live vaccines like measles, so it seems a natural answer, but it is not why polysaccharides fail.",
+          "C": "Polysaccharide vaccines are injected, not swallowed.",
+          "D": "Infant complement is adequate; the problem is the T-independent response."
+        },
+        "whyRight": "Polysaccharides are T-cell independent antigens: no germinal centre, no memory, and weak responses under 2 years. Conjugating them to a protein brings T-cell help.",
+        "memoryCues": [
+          "Polysaccharide: no T help, no memory, no babies."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Live vaccines.",
+          "C": "Injected.",
+          "D": "Not the reason."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Immunization Principles and Vaccine Use"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vaccine types",
+        "polysaccharide"
+      ],
+      "teaches": [
+        "b-immun-types"
+      ]
+    },
+    {
+      "id": "q-immun-spacing",
+      "stem": "A 20-year-old got MMR today. She now needs varicella vaccine. When can it be given?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Today, or at least 4 weeks later"
+        },
+        {
+          "key": "B",
+          "text": "Any time, there is no interval"
+        },
+        {
+          "key": "C",
+          "text": "After 3 months"
+        },
+        {
+          "key": "D",
+          "text": "After 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "No interval is needed between inactivated vaccines, or between a live and an inactivated one, but two injected live vaccines interact.",
+          "C": "Three months or more is the delay after immunoglobulin, not after another vaccine.",
+          "D": "No such interval applies."
+        },
+        "whyRight": "Two injected live vaccines are given on the same day or at least 4 weeks apart, because the first can blunt the response to the second.",
+        "memoryCues": [
+          "Two live jabs: same day or 28 days."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Only for inactivated.",
+          "C": "After immunoglobulin.",
+          "D": "No such rule."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Immunization Principles and Vaccine Use"
+          },
+          {
+            "source": "CDC: General Best Practice Guidelines for Immunization"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vaccine spacing"
+      ],
+      "teaches": [
+        "b-immun-spacing"
+      ]
+    },
+    {
+      "id": "q-immun-egg",
+      "stem": "A 30-year-old with a history of anaphylaxis to egg asks for influenza vaccine. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give the influenza vaccine with the usual observation"
+        },
+        {
+          "key": "B",
+          "text": "Refuse; egg anaphylaxis is a contraindication"
+        },
+        {
+          "key": "C",
+          "text": "Give it only in an ICU after skin testing"
+        },
+        {
+          "key": "D",
+          "text": "Give half the dose and the rest after 30 minutes"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This was the old rule, which is why it lingers, but the egg protein content is too low to matter.",
+          "C": "Skin testing with vaccine is not needed and does not predict reactions.",
+          "D": "Split dosing was once used; it is no longer advised."
+        },
+        "whyRight": "Egg allergy of any severity is not a contraindication to influenza vaccine; standard observation applies. Only a severe reaction to a previous influenza vaccine counts.",
+        "memoryCues": [
+          "Egg allergy: give the flu shot."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Outdated.",
+          "C": "Unneeded.",
+          "D": "Outdated."
+        },
+        "references": [
+          {
+            "source": "ACIP: Influenza vaccine recommendations, 2024-25"
+          },
+          {
+            "source": "CDC: Contraindications and precautions"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "contraindications",
+        "influenza"
+      ],
+      "teaches": [
+        "b-immun-not",
+        "b-immun-egg-trap"
+      ]
+    },
+    {
+      "id": "q-immun-pertussis",
+      "stem": "An infant developed encephalopathy 3 days after pentavalent vaccine, with no other cause found. What should she get next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DT (diphtheria-tetanus) and the other components without pertussis"
+        },
+        {
+          "key": "B",
+          "text": "The same pentavalent vaccine, with paracetamol"
+        },
+        {
+          "key": "C",
+          "text": "Acellular pertussis vaccine instead of whole-cell"
+        },
+        {
+          "key": "D",
+          "text": "No further vaccines of any kind"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Paracetamol helps fever after whole-cell pertussis, but it does not make a vaccine safe after encephalopathy.",
+          "C": "Acellular pertussis is less reactogenic, but encephalopathy within 7 days rules out any pertussis vaccine.",
+          "D": "Only pertussis vaccine is ruled out; she still needs protection against the other diseases."
+        },
+        "whyRight": "Encephalopathy within 7 days of a pertussis-containing vaccine, with no other cause, contraindicates further pertussis vaccine; continue with DT and the other antigens.",
+        "memoryCues": [
+          "Encephalopathy within a week: drop the P."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Unsafe.",
+          "C": "Still pertussis.",
+          "D": "Too much."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Immunization Principles and Vaccine Use"
+          },
+          {
+            "source": "CDC: Contraindications and precautions"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "contraindications",
+        "pertussis"
+      ],
+      "teaches": [
+        "b-immun-contra"
+      ]
+    },
+    {
+      "id": "q-immun-zoster",
+      "stem": "A 45-year-old on mycophenolate after a kidney transplant asks about shingles vaccine. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Recombinant zoster vaccine, 2 doses 1 to 2 months apart"
+        },
+        {
+          "key": "B",
+          "text": "Live zoster vaccine once"
+        },
+        {
+          "key": "C",
+          "text": "No vaccine until 60"
+        },
+        {
+          "key": "D",
+          "text": "No vaccine; he is immunocompromised"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The live vaccine was the old choice, but it is contraindicated in immunosuppression and has been withdrawn where RZV exists.",
+          "C": "Age 50 is the threshold for immunocompetent adults; immunocompromised adults start at 19.",
+          "D": "RZV is a recombinant protein vaccine, safe in immunosuppression."
+        },
+        "whyRight": "RZV (recombinant glycoprotein E with AS01) is given from age 19 to immunocompromised adults, 2 doses, the second 1 to 2 months after the first.",
+        "memoryCues": [
+          "RZV: no live virus, so transplant is fine."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Live, contraindicated.",
+          "C": "19 if immunocompromised.",
+          "D": "Safe."
+        },
+        "references": [
+          {
+            "source": "ACIP: Recombinant zoster vaccine in immunocompromised adults, 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adult vaccination",
+        "zoster"
+      ],
+      "teaches": [
+        "b-immun-adult-table"
+      ]
+    },
+    {
+      "id": "q-immun-wound",
+      "stem": "A farmer has a deep puncture wound from a rusty nail. He cannot remember any tetanus vaccination. What does he need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Td and tetanus immunoglobulin, at different sites, and completion of the series"
+        },
+        {
+          "key": "B",
+          "text": "Td only"
+        },
+        {
+          "key": "C",
+          "text": "Tetanus immunoglobulin only"
+        },
+        {
+          "key": "D",
+          "text": "Nothing if the wound is cleaned well"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Td alone suits a clean minor wound or a fully vaccinated person; with an unknown history and a dirty wound it is too slow.",
+          "C": "Immunoglobulin gives immediate cover but no lasting protection; he also needs the vaccine.",
+          "D": "Cleaning is essential, but it does not replace prophylaxis."
+        },
+        "whyRight": "Unknown or fewer than 3 doses and a tetanus-prone wound: Td plus TIG 250 IU at another site, then complete the primary series.",
+        "memoryCues": [
+          "Unknown doses plus dirty wound: both."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not enough.",
+          "C": "No memory.",
+          "D": "Unsafe."
+        },
+        "references": [
+          {
+            "source": "MoHFW: Td guidelines, 2018"
+          },
+          {
+            "source": "CDC: Tetanus wound management"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tetanus",
+        "wound"
+      ],
+      "teaches": [
+        "b-immun-wound"
+      ]
+    },
+    {
+      "id": "q-immun-vvm",
+      "stem": "At a session, the inner square of a pentavalent vial's monitor is the same colour as the outer circle. The vial is within expiry. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Discard the vial"
+        },
+        {
+          "key": "B",
+          "text": "Use it, because it is within expiry"
+        },
+        {
+          "key": "C",
+          "text": "Do a shake test and use it if it passes"
+        },
+        {
+          "key": "D",
+          "text": "Use it only for the first child"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Expiry seems to settle it, but the VVM shows heat exposure that expiry dates cannot.",
+          "C": "The shake test checks for freezing, not for heat damage.",
+          "D": "A damaged vaccine is not safe or effective for anyone."
+        },
+        "whyRight": "When the inner square matches or is darker than the outer circle, the vial has reached its discard point from cumulative heat; it is not used.",
+        "memoryCues": [
+          "Square as dark as the circle: bin it."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "VVM overrides.",
+          "C": "Wrong test.",
+          "D": "No."
+        },
+        "references": [
+          {
+            "source": "MoHFW: Immunization Handbook for Medical Officers, 2017"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cold chain",
+        "VVM"
+      ],
+      "teaches": [
+        "b-immun-vvm"
+      ]
+    },
+    {
+      "id": "q-immun-aefi",
+      "stem": "Two infants die within hours of MR vaccination from the same vial, which was reconstituted the previous day. Which AEFI category is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immunization error-related (toxic shock syndrome)"
+        },
+        {
+          "key": "B",
+          "text": "Vaccine product-related reaction"
+        },
+        {
+          "key": "C",
+          "text": "Coincidental event"
+        },
+        {
+          "key": "D",
+          "text": "Immunization anxiety-related"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A product reaction such as anaphylaxis is possible, but a shared vial used past 4 hours points to contamination.",
+          "C": "Two linked deaths from one vial are not coincidence.",
+          "D": "Anxiety reactions (fainting) occur in older children and adults, not infants, and are not fatal."
+        },
+        "whyRight": "Reconstituted measles-containing vaccine kept beyond 4 hours can grow S. aureus, causing toxic shock syndrome: an immunization error, which is preventable.",
+        "memoryCues": [
+          "Old reconstituted vial, dead infants: error, TSS."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Less likely.",
+          "C": "Linked.",
+          "D": "Wrong age and outcome."
+        },
+        "references": [
+          {
+            "source": "WHO: Causality assessment of AEFI, 2nd edition, 2019"
+          },
+          {
+            "source": "MoHFW: AEFI operational guidelines"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "AEFI"
+      ],
+      "teaches": [
+        "b-immun-aefi"
+      ]
+    },
+    {
+      "id": "q-immun-shake",
+      "stem": "Which vaccine is most likely to be damaged if the ice-lined refrigerator freezes overnight?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hepatitis B vaccine"
+        },
+        {
+          "key": "B",
+          "text": "Oral polio vaccine"
+        },
+        {
+          "key": "C",
+          "text": "BCG"
+        },
+        {
+          "key": "D",
+          "text": "Measles-rubella vaccine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "OPV is the most heat-sensitive vaccine, which makes it feel the most fragile, but freezing does it no harm.",
+          "C": "BCG is freeze-dried and tolerates freezing before reconstitution.",
+          "D": "MR is freeze-dried; heat and light harm it, not freezing."
+        },
+        "whyRight": "Adsorbed (aluminium-containing) vaccines are destroyed by freezing: hepatitis B, pentavalent, DPT, Td, PCV, IPV. The shake test detects it.",
+        "memoryCues": [
+          "Aluminium vaccines hate the freezer."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Heat-sensitive.",
+          "C": "Freeze-dried.",
+          "D": "Freeze-dried."
+        },
+        "references": [
+          {
+            "source": "MoHFW: Immunization Handbook for Medical Officers, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cold chain"
+      ],
+      "teaches": [
+        "b-immun-coldchain",
+        "b-immun-shake"
+      ]
+    },
+    {
+      "id": "q-immun-preg",
+      "stem": "A woman at 28 weeks of pregnancy, not immune to rubella, asks which vaccines to have now. Which is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tdap (or Td) and influenza now; MMR after delivery"
+        },
+        {
+          "key": "B",
+          "text": "MMR now, because rubella in pregnancy is dangerous"
+        },
+        {
+          "key": "C",
+          "text": "No vaccines until after delivery"
+        },
+        {
+          "key": "D",
+          "text": "Varicella and MMR together now"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Protecting against rubella feels urgent, but MMR is live and waits until after delivery.",
+          "C": "Waiting forgoes protection for both mother and baby that inactivated vaccines give safely.",
+          "D": "Both are live vaccines, contraindicated in pregnancy."
+        },
+        "whyRight": "Inactivated vaccines that protect mother and newborn (pertussis, influenza, and RSV at 32 to 36 weeks) are given in pregnancy; live vaccines such as MMR are given after delivery.",
+        "memoryCues": [
+          "Pregnant: dead vaccines yes, live vaccines later."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Live.",
+          "C": "Missed chance.",
+          "D": "Live."
+        },
+        "references": [
+          {
+            "source": "ACIP: Guidelines for vaccinating pregnant women"
+          },
+          {
+            "source": "MoHFW: UIP Td in pregnancy"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-immun-preg"
+      ]
+    },
+    {
+      "id": "q-immun-steroid",
+      "stem": "A 35-year-old finished 6 weeks of prednisolone 40 mg a day last week. He needs MMR before starting a job in a hospital. When can he have it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "At least 1 month after stopping the steroid"
+        },
+        {
+          "key": "B",
+          "text": "Now, because the steroid has stopped"
+        },
+        {
+          "key": "C",
+          "text": "Never, after high-dose steroids"
+        },
+        {
+          "key": "D",
+          "text": "After 1 year"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The drug has gone, but the immune system takes weeks to recover from high-dose steroids.",
+          "C": "The contraindication is temporary.",
+          "D": "One month is enough after steroids alone; longer waits apply to chemotherapy and anti-B-cell drugs."
+        },
+        "whyRight": "Prednisolone 20 mg a day or more for 14 days or longer is immunosuppressive; live vaccines wait at least 1 month after stopping.",
+        "memoryCues": [
+          "20 for 14: wait a month for live vaccines."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too early.",
+          "C": "Temporary.",
+          "D": "Too long."
+        },
+        "references": [
+          {
+            "source": "IDSA: Vaccination of the immunocompromised host, 2013"
+          },
+          {
+            "source": "CDC: Altered immunocompetence"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "immunocompromised",
+        "steroids"
+      ],
+      "teaches": [
+        "b-immun-ic"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-immun-herd",
+      "front": "Herd immunity threshold formula and measles value?",
+      "back": "1 minus 1/R0; about 92 to 95 percent for measles.",
+      "sourceBlockId": "b-immun-principle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-conj",
+      "front": "Conjugate vs polysaccharide vaccine?",
+      "back": "Conjugate: T-cell help, memory, works in infants, cuts carriage. Polysaccharide: none of these.",
+      "sourceBlockId": "b-immun-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-as01",
+      "front": "Adjuvant in recombinant zoster vaccine (and one RSV vaccine)?",
+      "back": "AS01 (liposome with MPL and QS-21).",
+      "sourceBlockId": "b-immun-adjuvant",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-live-gap",
+      "front": "Interval between two injected live vaccines?",
+      "back": "Same day or at least 4 weeks apart.",
+      "sourceBlockId": "b-immun-spacing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-restart",
+      "front": "Interrupted vaccine series?",
+      "back": "Never restart; continue where it stopped.",
+      "sourceBlockId": "b-immun-spacing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-contra",
+      "front": "Encephalopathy within 7 days of pertussis vaccine?",
+      "back": "Contraindicates further pertussis vaccine; give DT or Td.",
+      "sourceBlockId": "b-immun-contra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-egg",
+      "front": "Egg allergy and influenza vaccine?",
+      "back": "Not a contraindication, whatever the severity.",
+      "sourceBlockId": "b-immun-not",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-observe",
+      "front": "Observation after vaccination in India's programme?",
+      "back": "30 minutes, with an AEFI kit and adrenaline.",
+      "sourceBlockId": "b-immun-observe-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-rzv",
+      "front": "RZV schedule?",
+      "back": "2 doses IM, 2 to 6 months apart; from 50, or from 19 if immunocompromised.",
+      "sourceBlockId": "b-immun-adult-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-hbv",
+      "front": "ACIP universal hepatitis B vaccination ages?",
+      "back": "19 to 59 years; 60 and over with risk factors.",
+      "sourceBlockId": "b-immun-adult-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-tig",
+      "front": "Tetanus: unknown doses and a dirty wound?",
+      "back": "Td plus TIG 250 IU at another site.",
+      "sourceBlockId": "b-immun-wound",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-td",
+      "front": "Since when has India used Td instead of TT?",
+      "back": "2018, in pregnancy, wounds and at 10 and 16 years.",
+      "sourceBlockId": "b-immun-wound-note",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-12",
+      "front": "UIP's 12 diseases?",
+      "back": "TB, diphtheria, pertussis, tetanus, polio, measles, rubella, hepatitis B, Hib, rotavirus, pneumococcus, JE. From 2026, HPV for girls aged 14.",
+      "sourceBlockId": "b-immun-uip",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-vvm",
+      "front": "VVM inner square matches the circle?",
+      "back": "Discard point reached: do not use.",
+      "sourceBlockId": "b-immun-vvm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-openvial",
+      "front": "Reconstituted BCG, MR, JE: how long after opening?",
+      "back": "4 hours or end of session, whichever is earlier.",
+      "sourceBlockId": "b-immun-shake",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-aefi-cat",
+      "front": "WHO AEFI causality categories?",
+      "back": "Product-related, quality defect, immunization error, immunization anxiety, coincidental.",
+      "sourceBlockId": "b-immun-aefi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-preg",
+      "front": "Vaccines in every pregnancy?",
+      "back": "Tdap (Td in India) at 27 to 36 weeks; influenza; RSV at 32 to 36 weeks in season.",
+      "sourceBlockId": "b-immun-preg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-steroid",
+      "front": "Steroid dose counted as immunosuppressive?",
+      "back": "Prednisolone 20 mg a day or more for 14 days or longer; wait 1 month before live vaccines.",
+      "sourceBlockId": "b-immun-ic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-hiv",
+      "front": "Live vaccines in HIV?",
+      "back": "MMR and varicella if CD4 is 200 or more.",
+      "sourceBlockId": "b-immun-ic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-immun-opv",
+      "front": "Which vaccine is avoided in household contacts of the immunocompromised?",
+      "back": "Oral polio vaccine; use IPV.",
+      "sourceBlockId": "b-immun-household-pearl",
+      "kind": "manual"
+    }
+  ]
+}

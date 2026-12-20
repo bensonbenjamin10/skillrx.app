@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { audit, bookParts, books, bookSections, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
-import { and, asc, desc, eq, or } from 'drizzle-orm';
+import { and, asc, desc, eq, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { StoredChapter, StoredContents, StoredNote } from '../domain/contents-import';
 import { type Tx, writeAudit } from './audit.repository';
@@ -12,6 +12,8 @@ type Q = DbHandle['db'] | Tx;
 const sectionKey = (part: number, number: number): string => `${part}.${number}`;
 /** Chapters are inserted in batches, well under the driver's limit on a statement's values. */
 const BATCH = 200;
+/** A version's `topic.alsoCovers` as stored in its summary; none for a version with no summary, which predates it. */
+const numbers = (v: unknown): number[] => (Array.isArray(v) ? v.filter((n): n is number => typeof n === 'number') : []);
 
 @Injectable()
 export class DrizzleBookContents implements BookContentsStore {
@@ -43,6 +45,7 @@ export class DrizzleBookContents implements BookContentsStore {
         chapterTitle: topicVersions.sourceChapterTitle,
         pageFrom: topicVersions.sourcePageFrom,
         pageTo: topicVersions.sourcePageTo,
+        alsoCovers: sql<unknown>`${topicVersions.meta} -> 'alsoCovers'`,
       })
       .from(topicVersions)
       .innerJoin(topics, eq(topics.id, topicVersions.topicId))
@@ -55,7 +58,7 @@ export class DrizzleBookContents implements BookContentsStore {
         sections: sections.map((s) => ({ part: s.part, number: s.number, title: s.title })),
         chapters: rows satisfies StoredChapter[],
       },
-      notes: versions.map((v) => ({ slug: v.slug, chapter: v.chapter, kind: v.versionId === v.liveVersionId ? 'live' : 'draft', chapterTitle: v.chapterTitle, pageFrom: v.pageFrom, pageTo: v.pageTo })),
+      notes: versions.map((v) => ({ slug: v.slug, chapter: v.chapter, kind: v.versionId === v.liveVersionId ? 'live' : 'draft', chapterTitle: v.chapterTitle, pageFrom: v.pageFrom, pageTo: v.pageTo, alsoCovers: numbers(v.alsoCovers) })),
     };
   }
 

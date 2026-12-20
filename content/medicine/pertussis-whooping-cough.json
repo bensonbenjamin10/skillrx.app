@@ -1,0 +1,872 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pertussis-whooping-cough",
+    "title": "Pertussis: whooping cough, infant apnoea, macrolides and vaccines",
+    "book": "harrisons-21e",
+    "chapter": 160,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 13
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Whooping cough",
+      "Bordetella pertussis",
+      "100-day cough",
+      "Pertussis in infants",
+      "Tdap in pregnancy",
+      "DTwP vaccine",
+      "Pertussis PCR",
+      "Azithromycin for pertussis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1257,
+      "to": 1260
+    },
+    "guidelines": [
+      "CDC, Pertussis: Clinical Overview and Treatment, 2024",
+      "American Academy of Pediatrics, Red Book 2024",
+      "Immunization Handbook for Medical Officers, MoHFW India",
+      "IAP Guidebook on Immunization (ACVIP)",
+      "FOGSI recommendations on immunization in pregnancy"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-pert-infant",
+    "q-pert-test"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pert-recog",
+      "level": 1,
+      "text": "The cough that goes on for weeks",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pert-org",
+      "content": [
+        {
+          "text": "Bordetella pertussis",
+          "bold": true
+        },
+        {
+          "text": " is a small Gram-negative coccobacillus spread by droplets, and one of the most contagious infections we know: most unimmunised household contacts catch it. Its "
+        },
+        {
+          "text": "pertussis toxin",
+          "bold": true
+        },
+        {
+          "text": " stops white cells leaving the blood, which is why the count shows a "
+        },
+        {
+          "text": "lymphocytosis",
+          "bold": true
+        },
+        {
+          "text": ", and other toxins paralyse the cilia of the airway. Immunity after infection or vaccination fades within years, so adolescents and adults catch it again and pass it to infants."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pert-stages",
+      "caption": "The three stages of classic pertussis",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Length",
+        "What you see"
+      ],
+      "rows": [
+        {
+          "id": "r-catarrh",
+          "cells": [
+            "Catarrhal",
+            "1 to 2 weeks",
+            "Runny nose, mild cough, little fever. Looks like a cold. **Most infectious stage.**"
+          ]
+        },
+        {
+          "id": "r-parox",
+          "cells": [
+            "Paroxysmal",
+            "2 to 6 weeks",
+            "Bouts of rapid coughs on one breath, then a **whoop** on breathing in, **vomiting after the bout**, cyanosis; well between bouts"
+          ]
+        },
+        {
+          "id": "r-conval",
+          "cells": [
+            "Convalescent",
+            "Weeks to months",
+            "Bouts fade slowly; a later cold can bring them back. The '100-day cough'"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pert-infant",
+      "content": [
+        {
+          "text": "Young infants",
+          "bold": true
+        },
+        {
+          "text": " (under 3 months) often do not whoop. They present with "
+        },
+        {
+          "text": "apnoea, cyanosis or gasping",
+          "bold": true
+        },
+        {
+          "text": " after coughing, or with apnoea alone. They carry most of the deaths: pneumonia, seizures, encephalopathy and, with very high counts, "
+        },
+        {
+          "text": "pulmonary hypertension",
+          "bold": true
+        },
+        {
+          "text": ". A white count above about 30,000/µL in an infant with pertussis is a danger sign that calls for intensive care monitoring; very high counts (around 50,000/µL or more) with heart or breathing failure may need exchange transfusion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pert-adult",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "adolescents and adults",
+          "bold": true
+        },
+        {
+          "text": ", pertussis is a "
+        },
+        {
+          "text": "cough lasting more than 2 weeks",
+          "bold": true
+        },
+        {
+          "text": ", often with bouts, post-tussive vomiting or a choking feeling at night, and a normal examination between bouts. Fever is low or absent. Complications are from the force of coughing: rib fracture, subconjunctival bleeds, hernia, urinary incontinence and syncope."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pert-trap",
+      "title": "Where people go wrong: waiting for the whoop",
+      "content": [
+        {
+          "text": "A doctor waits for the whoop before thinking of pertussis. "
+        },
+        {
+          "text": "No whoop does not exclude it.",
+          "bold": true
+        },
+        {
+          "text": " Infants present with apnoea, and adults with a long paroxysmal cough. Any cough over 2 weeks with bouts, vomiting after coughing or a whoop deserves a test, and an infant with apnoea and a cough deserves one now."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pert-infant",
+      "questionId": "q-pert-infant"
+    },
+    {
+      "type": "heading",
+      "id": "h-pert-dx",
+      "level": 1,
+      "text": "Which test, and when",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-pert-tests",
+      "content": [
+        {
+          "text": "The test depends on how long the cough has lasted. "
+        },
+        {
+          "text": "Nasopharyngeal PCR",
+          "bold": true
+        },
+        {
+          "text": " (a flocked swab or aspirate from the back of the nose, not the throat) is the test of choice in the "
+        },
+        {
+          "text": "first 3 to 4 weeks",
+          "bold": true
+        },
+        {
+          "text": " of cough. "
+        },
+        {
+          "text": "Culture",
+          "bold": true
+        },
+        {
+          "text": " on Regan-Lowe or Bordet-Gengou medium is specific but slow and falls off after 2 weeks or after antibiotics; it is still wanted for outbreaks and resistance testing. After about 2 weeks, "
+        },
+        {
+          "text": "serology",
+          "bold": true
+        },
+        {
+          "text": " (IgG against pertussis toxin) helps, but not within a year of vaccination."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pert-throat",
+      "title": "Where people go wrong: the throat swab",
+      "content": [
+        {
+          "text": "A throat swab or sputum is sent for 'pertussis culture'. "
+        },
+        {
+          "text": "Bordetella lives on the ciliated cells of the nasopharynx",
+          "bold": true
+        },
+        {
+          "text": ", so the swab must go through the nose to the back. Testing late in the illness or after a macrolide gives a false negative."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pert-lympho",
+      "content": [
+        {
+          "text": "Leucocytosis with lymphocytosis",
+          "bold": true
+        },
+        {
+          "text": " in a child with a paroxysmal cough is pertussis until proven otherwise. The toxin traps lymphocytes in the blood; the higher the count in an infant, the worse the outlook."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pert-test",
+      "questionId": "q-pert-test"
+    },
+    {
+      "type": "heading",
+      "id": "h-pert-rx",
+      "level": 1,
+      "text": "Macrolides, contacts and vaccines",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pert-abx",
+      "content": [
+        {
+          "text": "A macrolide",
+          "bold": true
+        },
+        {
+          "text": " is the treatment: "
+        },
+        {
+          "text": "azithromycin",
+          "bold": true
+        },
+        {
+          "text": " for 5 days (10 mg/kg on day 1 then 5 mg/kg in children; 500 mg then 250 mg in adults), or clarithromycin for 7 days. Co-trimoxazole is the alternative for macrolide allergy, but not under 2 months. Treatment given in the catarrhal stage can shorten the illness; given later, it "
+        },
+        {
+          "text": "does not shorten the cough",
+          "bold": true
+        },
+        {
+          "text": " but stops spread within about 5 days. Treat anyone within 3 weeks of cough onset, and infants and pregnant women near term within 6 weeks."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pert-neonate",
+      "content": [
+        {
+          "text": "In babies under 1 month, use "
+        },
+        {
+          "text": "azithromycin",
+          "bold": true
+        },
+        {
+          "text": ": erythromycin in this age is linked with "
+        },
+        {
+          "text": "infantile hypertrophic pyloric stenosis",
+          "bold": true
+        },
+        {
+          "text": ". Azithromycin carries a smaller risk, so watch for projectile vomiting. Admit infants under 3 months or any infant with apnoea; they need monitoring, suction and oxygen, not cough syrups."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pert-contacts",
+      "content": [
+        {
+          "text": "Post-exposure prophylaxis",
+          "bold": true
+        },
+        {
+          "text": " uses the same macrolide course. Give it to all household contacts, and to close contacts who are or live with someone at high risk: infants under 1 year, women in the third trimester, and people with severe chronic lung disease or immunodeficiency. Patients stay away from school or work until 5 days of treatment are done."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pert-late",
+      "questionId": "q-pert-late"
+    },
+    {
+      "type": "table",
+      "id": "b-pert-vacc",
+      "caption": "Pertussis vaccines in India and elsewhere",
+      "rowHeaders": true,
+      "columns": [
+        "Who",
+        "India (Universal Immunization Programme)",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-prim",
+          "cells": [
+            "Infants",
+            "**Pentavalent vaccine (DTwP-HepB-Hib)** at 6, 10 and 14 weeks",
+            "Whole-cell (wP); acellular (aP) combinations are used in private practice"
+          ]
+        },
+        {
+          "id": "r-boost",
+          "cells": [
+            "Children",
+            "**DTwP boosters** at 16 to 24 months and 5 to 6 years",
+            "After 7 years, wP is not given; Td is used"
+          ]
+        },
+        {
+          "id": "r-adol",
+          "cells": [
+            "Adolescents",
+            "Td at 10 and 16 years (no pertussis component in UIP)",
+            "Tdap is used in many countries"
+          ]
+        },
+        {
+          "id": "r-preg",
+          "cells": [
+            "Pregnancy",
+            "UIP gives Td; **Tdap at 27 to 36 weeks** is advised by FOGSI and IAP and in many national programmes",
+            "Maternal antibody crosses the placenta and protects the baby before its own doses"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pert-india",
+      "content": [
+        {
+          "text": "India still reports thousands of pertussis cases a year and the true number is higher, since few labs offer PCR. India's programme uses "
+        },
+        {
+          "text": "whole-cell pertussis vaccine",
+          "bold": true
+        },
+        {
+          "text": ", which gives longer-lasting protection than acellular vaccine; the resurgence seen in countries that moved to acellular vaccines is one reason India has kept wP. Gaps are coverage of the third pentavalent dose and the boosters. The UIP does not yet give Tdap in pregnancy, so advise it to women who can get it in each pregnancy, ideally from 27 weeks."
+        }
+      ],
+      "sources": [
+        "Immunization Handbook for Medical Officers, Ministry of Health and Family Welfare, 2017 and UIP schedule updates",
+        "IAP Advisory Committee on Vaccines and Immunization Practices, IAP Guidebook on Immunization",
+        "FOGSI recommendations on immunization in pregnancy"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pert-preg-trap",
+      "title": "Where people go wrong: skipping the booster in pregnancy",
+      "content": [
+        {
+          "text": "A woman had all her childhood vaccines, so Tdap in pregnancy seems unnecessary. "
+        },
+        {
+          "text": "Vaccine immunity fades, and the dose is for the baby.",
+          "bold": true
+        },
+        {
+          "text": " Give it in "
+        },
+        {
+          "text": "every pregnancy",
+          "bold": true
+        },
+        {
+          "text": ", ideally early in the 27 to 36 week window, so antibody peaks before birth."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pert-neonate",
+      "questionId": "q-pert-neonate"
+    },
+    {
+      "type": "question",
+      "id": "b-q-pert-preg",
+      "questionId": "q-pert-preg"
+    },
+    {
+      "type": "summary",
+      "id": "b-pert-summary",
+      "points": [
+        {
+          "id": "p-stages",
+          "text": [
+            {
+              "text": "Catarrhal (most infectious), paroxysmal (whoop, post-tussive vomiting), convalescent."
+            }
+          ]
+        },
+        {
+          "id": "p-infant",
+          "text": [
+            {
+              "text": "Infants: apnoea and cyanosis, often no whoop; very high white count is a danger sign."
+            }
+          ]
+        },
+        {
+          "id": "p-adult",
+          "text": [
+            {
+              "text": "Adults: cough over 2 weeks with bouts; no fever."
+            }
+          ]
+        },
+        {
+          "id": "p-test",
+          "text": [
+            {
+              "text": "Nasopharyngeal PCR in the first 3 to 4 weeks; serology later."
+            }
+          ]
+        },
+        {
+          "id": "p-rx",
+          "text": [
+            {
+              "text": "Azithromycin 5 days; stops spread, rarely shortens the cough. Azithromycin under 1 month."
+            }
+          ]
+        },
+        {
+          "id": "p-vacc",
+          "text": [
+            {
+              "text": "India: DTwP in pentavalent at 6, 10, 14 weeks, boosters at 16 to 24 months and 5 to 6 years; Tdap in each pregnancy."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pert-infant",
+      "stem": "A 7-week-old girl is brought with two episodes of turning blue and stopping breathing after short coughing bouts. She has had a runny nose for 10 days. There is no fever and no whoop. White count is 38,000/µL with 75% lymphocytes. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bronchiolitis from RSV"
+        },
+        {
+          "key": "B",
+          "text": "Pertussis"
+        },
+        {
+          "key": "C",
+          "text": "Sepsis with a leukaemoid reaction"
+        },
+        {
+          "key": "D",
+          "text": "Gastro-oesophageal reflux"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "RSV is the commonest cause of cough in infants, but it brings wheeze and crackles, not a lymphocytosis of this size.",
+          "C": "A white count this high suggests sepsis, but here it is lymphocytes and the baby has no fever.",
+          "D": "Reflux can cause apnoea in infants, but it does not explain the cold-like start and the lymphocytosis."
+        },
+        "whyRight": "Young infants with pertussis often **do not whoop**; they present with **apnoea and cyanosis** after coughing. **Marked lymphocytosis** comes from pertussis toxin. A count this high is a danger sign for pulmonary hypertension.",
+        "memoryCues": [
+          "Baby, apnoea, lymphocytes: think pertussis.",
+          "No whoop under 3 months."
+        ],
+        "allOptions": {
+          "A": "Less likely: no wheeze, no lymphocytosis.",
+          "B": "Correct.",
+          "C": "No fever; lymphocytes, not neutrophils.",
+          "D": "Does not fit the blood count."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Pertussis and Other Bordetella Infections"
+          },
+          {
+            "source": "CDC, Pertussis: Clinical Overview, 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pertussis",
+        "infant"
+      ],
+      "teaches": [
+        "b-pert-infant",
+        "b-pert-org"
+      ]
+    },
+    {
+      "id": "q-pert-test",
+      "stem": "A 32-year-old has had paroxysms of cough for 10 days, with vomiting after bouts. She has no fever. Which test best confirms pertussis now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Throat swab culture"
+        },
+        {
+          "key": "B",
+          "text": "Nasopharyngeal swab PCR"
+        },
+        {
+          "key": "C",
+          "text": "IgG against pertussis toxin"
+        },
+        {
+          "key": "D",
+          "text": "Chest X-ray"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Culture sounds definitive, but the organism lives in the nasopharynx; a throat swab misses it.",
+          "C": "Serology is useful, but only from about 2 weeks into the cough.",
+          "D": "The chest film is usually normal and cannot confirm pertussis."
+        },
+        "whyRight": "In the first 3 to 4 weeks of cough, **nasopharyngeal PCR** is the most sensitive test. Serology takes over later.",
+        "memoryCues": [
+          "Early: PCR from the nose. Late: serology."
+        ],
+        "allOptions": {
+          "A": "Wrong site.",
+          "B": "Correct.",
+          "C": "Too early.",
+          "D": "Not diagnostic."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Pertussis and Other Bordetella Infections"
+          },
+          {
+            "source": "CDC, Pertussis: Clinical Overview, 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pertussis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-pert-tests",
+        "b-pert-throat"
+      ]
+    },
+    {
+      "id": "q-pert-neonate",
+      "stem": "A 3-week-old with PCR-confirmed pertussis is admitted. Which antibiotic is preferred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Erythromycin"
+        },
+        {
+          "key": "B",
+          "text": "Azithromycin"
+        },
+        {
+          "key": "C",
+          "text": "Co-trimoxazole"
+        },
+        {
+          "key": "D",
+          "text": "Amoxicillin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Erythromycin is the oldest macrolide for pertussis, but in babies under a month it is linked with pyloric stenosis.",
+          "C": "Co-trimoxazole is the macrolide-allergy alternative, but it is avoided under 2 months because of kernicterus.",
+          "D": "Amoxicillin covers many chest infections but is not reliable against Bordetella."
+        },
+        "whyRight": "**Azithromycin** is preferred under 1 month: it treats pertussis and carries a smaller risk of **infantile hypertrophic pyloric stenosis** than erythromycin. Watch the baby for projectile vomiting.",
+        "memoryCues": [
+          "Newborn pertussis: azithro, not erythro."
+        ],
+        "allOptions": {
+          "A": "Pyloric stenosis risk.",
+          "B": "Correct.",
+          "C": "Not under 2 months.",
+          "D": "Not effective."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Pertussis and Other Bordetella Infections"
+          },
+          {
+            "source": "American Academy of Pediatrics, Red Book 2024: Pertussis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pertussis",
+        "treatment"
+      ],
+      "teaches": [
+        "b-pert-neonate"
+      ]
+    },
+    {
+      "id": "q-pert-preg",
+      "stem": "A 26-year-old in her second pregnancy, at 30 weeks, asks about a whooping cough vaccine. She had Tdap in her first pregnancy two years ago. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No dose needed, she is protected from last time"
+        },
+        {
+          "key": "B",
+          "text": "Tdap now, in this pregnancy"
+        },
+        {
+          "key": "C",
+          "text": "Tdap after delivery only"
+        },
+        {
+          "key": "D",
+          "text": "Whole-cell DTP now"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "One dose feels like enough, but antibody falls quickly and the baby needs a fresh peak to cross the placenta.",
+          "C": "Vaccinating after birth (cocooning) helps a little, but it leaves the baby unprotected in the first weeks.",
+          "D": "Whole-cell vaccine is the infant's vaccine; it is not given after age 7 or in pregnancy."
+        },
+        "whyRight": "Give **Tdap in every pregnancy**, ideally early in the **27 to 36 week** window. Maternal antibody crosses the placenta and protects the baby until its own doses at 6 weeks.",
+        "memoryCues": [
+          "Every pregnancy, from 27 weeks.",
+          "The dose is for the baby."
+        ],
+        "allOptions": {
+          "A": "Antibody wanes.",
+          "B": "Correct.",
+          "C": "Too late for the newborn.",
+          "D": "Not for adults."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Pertussis and Other Bordetella Infections"
+          },
+          {
+            "source": "FOGSI recommendations on immunization in pregnancy"
+          },
+          {
+            "source": "CDC ACIP, Tdap in pregnancy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pertussis",
+        "vaccine",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-pert-preg-trap",
+        "b-pert-vacc"
+      ]
+    },
+    {
+      "id": "q-pert-late",
+      "stem": "A 40-year-old teacher has had a paroxysmal cough for 5 weeks. PCR is positive. She lives alone and has no contact with infants or pregnant women. What does a macrolide achieve now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It will shorten her cough markedly"
+        },
+        {
+          "key": "B",
+          "text": "Little; it is past the window for treatment"
+        },
+        {
+          "key": "C",
+          "text": "It prevents complications such as rib fracture"
+        },
+        {
+          "key": "D",
+          "text": "It will clear lymphocytosis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Antibiotics shorten pertussis only in the catarrhal stage; by the paroxysmal stage the toxin damage is done.",
+          "C": "Rib fractures come from the force of coughing, which antibiotics do not change late in the illness.",
+          "D": "Lymphocytosis falls on its own; antibiotics are not given for the count."
+        },
+        "whyRight": "Antibiotics are given within **3 weeks of cough onset** in most adults, to stop spread. At 5 weeks she is no longer infectious and treatment adds little. The exceptions are infants and women near term, treated up to 6 weeks.",
+        "memoryCues": [
+          "Late pertussis: the cough runs its course."
+        ],
+        "allOptions": {
+          "A": "Only early.",
+          "B": "Correct.",
+          "C": "No effect.",
+          "D": "Not a target."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Pertussis and Other Bordetella Infections"
+          },
+          {
+            "source": "CDC, Pertussis: Treatment, 2024"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "pertussis",
+        "treatment"
+      ],
+      "teaches": [
+        "b-pert-abx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pert-toxin",
+      "front": "Why does pertussis cause lymphocytosis?",
+      "back": "Pertussis toxin stops lymphocytes leaving the blood.",
+      "sourceBlockId": "b-pert-org",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pert-catarrh",
+      "front": "Most infectious stage of pertussis?",
+      "back": "The catarrhal stage, which looks like a cold.",
+      "sourceBlockId": "b-pert-stages",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pert-infant",
+      "front": "How do young infants with pertussis present?",
+      "back": "Apnoea, cyanosis or gasping after coughs, often without a whoop.",
+      "sourceBlockId": "b-pert-infant",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pert-adult",
+      "front": "Pertussis in an adult?",
+      "back": "A cough over 2 weeks with bouts or post-tussive vomiting, little fever.",
+      "sourceBlockId": "b-pert-adult",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pert-pcr",
+      "front": "Best test in the first 3 to 4 weeks of cough?",
+      "back": "Nasopharyngeal swab PCR.",
+      "sourceBlockId": "b-pert-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pert-late",
+      "front": "Test once the cough has gone past the PCR window (about 3 to 4 weeks)?",
+      "back": "IgG against pertussis toxin, useful from about 2 weeks of cough (not within a year of vaccination).",
+      "sourceBlockId": "b-pert-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pert-azithro",
+      "front": "First-line treatment of pertussis?",
+      "back": "Azithromycin for 5 days.",
+      "sourceBlockId": "b-pert-abx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pert-ihps",
+      "front": "Why azithromycin, not erythromycin, under 1 month?",
+      "back": "Erythromycin is linked with hypertrophic pyloric stenosis.",
+      "sourceBlockId": "b-pert-neonate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pert-uip",
+      "front": "Pertussis vaccine in India's UIP for infants?",
+      "back": "Whole-cell DTP in pentavalent at 6, 10 and 14 weeks; DTwP boosters at 16 to 24 months and 5 to 6 years.",
+      "sourceBlockId": "b-pert-vacc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pert-tdap",
+      "front": "When is Tdap given in pregnancy?",
+      "back": "Every pregnancy, ideally from 27 weeks (27 to 36).",
+      "sourceBlockId": "b-pert-preg-trap",
+      "kind": "manual"
+    }
+  ]
+}

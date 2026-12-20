@@ -1,0 +1,1226 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cpharm-pk-pgx-dosing",
+    "title": "Clinical pharmacology and pharmacogenomics: half-life, dosing, interactions and the genes that matter",
+    "book": "harrisons-21e",
+    "chapter": 67,
+    "alsoCovers": [68],
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Pharmacokinetics",
+      "Half-life and steady state",
+      "Loading dose",
+      "Renal dose adjustment",
+      "Drug interactions",
+      "CYP3A4 inhibitors and inducers",
+      "Therapeutic drug monitoring",
+      "Pharmacogenetics",
+      "HLA-B*15:02 carbamazepine",
+      "CYP2C19 clopidogrel",
+      "TPMT and NUDT15"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 465,
+      "to": 473
+    },
+    "guidelines": [
+      "CPIC guidelines (Clinical Pharmacogenetics Implementation Consortium), current versions",
+      "ASHP/IDSA/PIDS/SIDP consensus on vancomycin therapeutic monitoring, 2020",
+      "KDIGO 2024 CKD guideline: drug stewardship",
+      "NTEP guidelines for programmatic management of TB; NACO HIV guidelines 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-cp-load",
+    "q-cp-cbz"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cp-pk",
+      "level": 1,
+      "text": "Half-life, steady state and the loading dose",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cp-pk",
+      "content": [
+        {
+          "text": "Three numbers explain most dosing. "
+        },
+        {
+          "text": "Volume of distribution (Vd)",
+          "bold": true
+        },
+        {
+          "text": " is how widely a drug spreads beyond the plasma. "
+        },
+        {
+          "text": "Clearance (CL)",
+          "bold": true
+        },
+        {
+          "text": " is the volume of plasma cleared of drug per unit time, by the kidney, the liver or both. "
+        },
+        {
+          "text": "Half-life",
+          "bold": true
+        },
+        {
+          "text": " follows from the two: "
+        },
+        {
+          "text": "t½ = 0.693 × Vd / CL",
+          "bold": true
+        },
+        {
+          "text": ". A drug given at a steady rate reaches "
+        },
+        {
+          "text": "steady state after about 4 to 5 half-lives",
+          "bold": true
+        },
+        {
+          "text": ", and it takes the same time to wash out once stopped. A larger Vd or a lower clearance both lengthen the half-life."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-load",
+      "content": [
+        {
+          "text": "When waiting 4 to 5 half-lives is too slow, give a "
+        },
+        {
+          "text": "loading dose",
+          "bold": true
+        },
+        {
+          "text": ": target concentration × Vd (divided by bioavailability if oral). The "
+        },
+        {
+          "text": "maintenance dose",
+          "bold": true
+        },
+        {
+          "text": " is target concentration × clearance. So "
+        },
+        {
+          "text": "the loading dose depends on Vd, the maintenance dose on clearance",
+          "bold": true
+        },
+        {
+          "text": ". In kidney failure, a renally cleared drug such as vancomycin or an aminoglycoside gets the "
+        },
+        {
+          "text": "usual loading dose",
+          "bold": true
+        },
+        {
+          "text": " and a "
+        },
+        {
+          "text": "smaller or less frequent maintenance dose",
+          "bold": true
+        },
+        {
+          "text": ". Drugs with very long half-lives, such as amiodarone, need loading for the same reason."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-pearl-load",
+      "content": [
+        {
+          "text": "Loading is about volume; maintenance is about clearance.",
+          "bold": true
+        },
+        {
+          "text": " Cutting the loading dose because the kidneys are poor leaves the patient under-treated for days."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-kinetics",
+      "caption": "First-order and zero-order elimination",
+      "rowHeaders": true,
+      "columns": [
+        "Kinetics",
+        "What it means",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-first",
+          "cells": [
+            "**First-order** (most drugs)",
+            "A constant **fraction** is removed per unit time; doubling the dose doubles the level",
+            "Most antibiotics, beta-blockers"
+          ]
+        },
+        {
+          "id": "r-zero",
+          "cells": [
+            "**Zero-order** (saturable)",
+            "A constant **amount** is removed per unit time once enzymes saturate; a small dose rise can cause a large level rise",
+            "**Phenytoin**, ethanol, high-dose aspirin"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-load",
+      "questionId": "q-cp-load"
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-organ",
+      "level": 1,
+      "text": "Kidney, liver and age: adjusting the dose",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cp-renal",
+      "content": [
+        {
+          "text": "Kidney.",
+          "bold": true
+        },
+        {
+          "text": " Estimate function before prescribing a renally cleared drug. Many drug labels were written with "
+        },
+        {
+          "text": "Cockcroft-Gault creatinine clearance",
+          "bold": true
+        },
+        {
+          "text": "; eGFR is used for most others. Drugs to adjust or avoid include aminoglycosides, vancomycin, "
+        },
+        {
+          "text": "metformin",
+          "bold": true
+        },
+        {
+          "text": " (stop below an eGFR of 30), dabigatran, enoxaparin, gabapentin and pregabalin, lithium and digoxin. Watch "
+        },
+        {
+          "text": "active metabolites",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "morphine-6-glucuronide",
+          "bold": true
+        },
+        {
+          "text": " builds up in kidney failure and causes drowsiness, myoclonus and respiratory depression, and pethidine's metabolite causes seizures. A low serum creatinine in a frail older person can hide poor kidney function because muscle mass is low."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-hepatic",
+      "content": [
+        {
+          "text": "Liver.",
+          "bold": true
+        },
+        {
+          "text": " No single test predicts hepatic clearance; "
+        },
+        {
+          "text": "Child-Pugh class",
+          "bold": true
+        },
+        {
+          "text": " guides most labels. In cirrhosis, drugs normally removed on first pass through the liver (propranolol, morphine, many opioids) reach higher levels when taken orally, because of poor extraction and portosystemic shunting. Low albumin raises the "
+        },
+        {
+          "text": "free fraction",
+          "bold": true
+        },
+        {
+          "text": " of highly bound drugs. For more on age-related changes see 'Older patients: polypharmacy and deprescribing, incontinence and pressure injuries'."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cp-trap-pht",
+      "title": "Where people go wrong: a 'low' phenytoin level with low albumin",
+      "content": [
+        {
+          "text": "A patient with albumin of 2.0 g/dL has a total phenytoin level just below range and no seizures. The dose is raised, and a week later the patient is ataxic. "
+        },
+        {
+          "text": "Total phenytoin underestimates the active free drug when albumin is low.",
+          "bold": true
+        },
+        {
+          "text": " Correct the level for albumin or measure free phenytoin before changing the dose; zero-order kinetics then make any rise dangerous."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-renal",
+      "questionId": "q-cp-renal"
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-ddi",
+      "level": 1,
+      "text": "Interactions and drug-level monitoring",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cp-cyp",
+      "content": [
+        {
+          "text": "Most serious interactions run through "
+        },
+        {
+          "text": "CYP3A4",
+          "bold": true
+        },
+        {
+          "text": " and the efflux pump "
+        },
+        {
+          "text": "P-glycoprotein (P-gp)",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Inhibitors",
+          "bold": true
+        },
+        {
+          "text": " act within days and raise levels: clarithromycin, azoles (ketoconazole, itraconazole, voriconazole), ritonavir and cobicistat, diltiazem, verapamil, amiodarone, grapefruit juice. "
+        },
+        {
+          "text": "Inducers",
+          "bold": true
+        },
+        {
+          "text": " lower levels, building up over "
+        },
+        {
+          "text": "1 to 2 weeks",
+          "bold": true
+        },
+        {
+          "text": " and fading as slowly after stopping: "
+        },
+        {
+          "text": "rifampicin",
+          "bold": true
+        },
+        {
+          "text": " (the strongest), carbamazepine, phenytoin, phenobarbital, St John's wort. P-gp substrates include "
+        },
+        {
+          "text": "digoxin",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "dabigatran",
+          "bold": true
+        },
+        {
+          "text": ". Pharmacodynamic interactions add effects without changing levels: two QT-prolonging drugs, or two drugs that raise potassium."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-pairs",
+      "caption": "Interactions worth knowing by heart",
+      "rowHeaders": true,
+      "columns": [
+        "Combination",
+        "Result",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-statin",
+          "cells": [
+            "Simvastatin or atorvastatin + clarithromycin or an azole",
+            "Statin levels rise; **myopathy, rhabdomyolysis**",
+            "Pause the statin or use azithromycin"
+          ]
+        },
+        {
+          "id": "r-warf",
+          "cells": [
+            "Warfarin + metronidazole, fluconazole or co-trimoxazole",
+            "**INR rises**, bleeding",
+            "Choose another drug, or check INR within days"
+          ]
+        },
+        {
+          "id": "r-clop",
+          "cells": [
+            "Clopidogrel + omeprazole or esomeprazole",
+            "Less active clopidogrel (CYP2C19)",
+            "Use pantoprazole if a PPI is needed"
+          ]
+        },
+        {
+          "id": "r-aza",
+          "cells": [
+            "Azathioprine + allopurinol or febuxostat",
+            "6-mercaptopurine builds up; **marrow failure**",
+            "Cut azathioprine to about a quarter, or avoid"
+          ]
+        },
+        {
+          "id": "r-k",
+          "cells": [
+            "ACE inhibitor or ARB + spironolactone (± NSAID, trimethoprim)",
+            "**Hyperkalaemia**, AKI",
+            "Check potassium and creatinine; avoid the NSAID"
+          ]
+        },
+        {
+          "id": "r-qt",
+          "cells": [
+            "Macrolide or fluoroquinolone + ondansetron or haloperidol",
+            "**QT prolongation**, torsades",
+            "ECG, correct potassium and magnesium"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-tdm",
+      "content": [
+        {
+          "text": "Therapeutic drug monitoring (TDM)",
+          "bold": true
+        },
+        {
+          "text": " helps when the therapeutic range is narrow, the level predicts effect better than the dose does, and a reliable assay exists: "
+        },
+        {
+          "text": "digoxin, lithium, phenytoin, valproate, aminoglycosides, vancomycin, tacrolimus and ciclosporin",
+          "bold": true
+        },
+        {
+          "text": ". Timing matters. Most levels are "
+        },
+        {
+          "text": "troughs at steady state",
+          "bold": true
+        },
+        {
+          "text": ", just before the next dose. "
+        },
+        {
+          "text": "Digoxin",
+          "bold": true
+        },
+        {
+          "text": " is drawn at least "
+        },
+        {
+          "text": "6 hours after a dose",
+          "bold": true
+        },
+        {
+          "text": ", once distribution is complete; "
+        },
+        {
+          "text": "lithium",
+          "bold": true
+        },
+        {
+          "text": " about "
+        },
+        {
+          "text": "12 hours after",
+          "bold": true
+        },
+        {
+          "text": " the last dose. Vancomycin is now dosed to a target "
+        },
+        {
+          "text": "AUC of 400 to 600",
+          "bold": true
+        },
+        {
+          "text": " rather than to a trough alone."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cp-india-rif",
+      "content": [
+        {
+          "text": "In India the commonest dangerous inducer is "
+        },
+        {
+          "text": "rifampicin",
+          "bold": true
+        },
+        {
+          "text": ", because so many patients take TB treatment. It lowers levels of "
+        },
+        {
+          "text": "oral contraceptives",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "warfarin",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "DOACs",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "dolutegravir",
+          "bold": true
+        },
+        {
+          "text": " (give dolutegravir 50 mg twice daily during rifampicin and for 2 weeks after), boosted protease inhibitors (rifabutin replaces rifampicin), azoles, tacrolimus and "
+        },
+        {
+          "text": "hydrocortisone",
+          "bold": true
+        },
+        {
+          "text": " (raise the replacement dose). Ask about TB drugs whenever a stable drug level or INR suddenly falls. See 'Treating and preventing tuberculosis' and 'Antiretroviral therapy: starting, choosing and switching'."
+        }
+      ],
+      "sources": [
+        "NTEP, Guidelines for programmatic management of TB in India",
+        "NACO, National guidelines for HIV care and treatment, 2021"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-cyp",
+      "questionId": "q-cp-cyp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-tdm",
+      "questionId": "q-cp-tdm"
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-pgx",
+      "level": 1,
+      "text": "Pharmacogenomics: the genes worth knowing",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cp-pgx",
+      "content": [
+        {
+          "text": "Inherited variation changes how a drug is handled ("
+        },
+        {
+          "text": "pharmacokinetic",
+          "bold": true
+        },
+        {
+          "text": " genes such as CYP2C19, CYP2D6, TPMT, NUDT15, DPYD) or how the body reacts to it ("
+        },
+        {
+          "text": "immune",
+          "bold": true
+        },
+        {
+          "text": " genes such as HLA-B). People are grouped as "
+        },
+        {
+          "text": "poor, intermediate, normal or ultrarapid metabolisers",
+          "bold": true
+        },
+        {
+          "text": ". A genotype does not change, so one result serves for life. "
+        },
+        {
+          "text": "CPIC",
+          "bold": true
+        },
+        {
+          "text": " guidelines translate a result into a prescribing action."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-genes",
+      "caption": "Gene-drug pairs with a clear action",
+      "rowHeaders": true,
+      "columns": [
+        "Gene",
+        "Drug",
+        "Risk",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-1502",
+          "cells": [
+            "**HLA-B*15:02**",
+            "Carbamazepine (also oxcarbazepine, phenytoin)",
+            "**SJS/TEN**",
+            "Test before starting in people of Asian ancestry; avoid if positive"
+          ]
+        },
+        {
+          "id": "r-5801",
+          "cells": [
+            "**HLA-B*58:01**",
+            "Allopurinol",
+            "SJS/TEN, DRESS",
+            "Test where available, especially with CKD; avoid if positive"
+          ]
+        },
+        {
+          "id": "r-5701",
+          "cells": [
+            "**HLA-B*57:01**",
+            "Abacavir",
+            "Hypersensitivity syndrome",
+            "Test before use; never rechallenge"
+          ]
+        },
+        {
+          "id": "r-2c19",
+          "cells": [
+            "**CYP2C19** loss of function",
+            "Clopidogrel",
+            "Too little active drug; **stent thrombosis**",
+            "Prasugrel or ticagrelor after PCI"
+          ]
+        },
+        {
+          "id": "r-tpmt",
+          "cells": [
+            "**TPMT, NUDT15**",
+            "Azathioprine, 6-mercaptopurine",
+            "**Severe myelosuppression**",
+            "Lower dose, or avoid if poor metaboliser"
+          ]
+        },
+        {
+          "id": "r-dpyd",
+          "cells": [
+            "**DPYD**",
+            "5-fluorouracil, capecitabine",
+            "Severe or fatal mucositis, neutropenia",
+            "Test before; halve the dose or avoid"
+          ]
+        },
+        {
+          "id": "r-2d6",
+          "cells": [
+            "**CYP2D6** ultrarapid",
+            "Codeine, tramadol",
+            "**Opioid toxicity** (too much morphine)",
+            "Avoid codeine; use a non-CYP2D6 opioid"
+          ]
+        },
+        {
+          "id": "r-g6pd",
+          "cells": [
+            "**G6PD** deficiency",
+            "Primaquine, tafenoquine, dapsone, rasburicase",
+            "**Haemolysis**",
+            "Test before; adjust or avoid"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cp-india-pgx",
+      "content": [
+        {
+          "text": "Pharmacogenomics in India is a practical matter. "
+        },
+        {
+          "text": "HLA-B*15:02",
+          "bold": true
+        },
+        {
+          "text": " is found in several Indian populations, and carbamazepine and phenytoin are among the commonest causes of SJS/TEN in Indian series. "
+        },
+        {
+          "text": "NUDT15 variants are commoner than TPMT variants in Indians",
+          "bold": true
+        },
+        {
+          "text": ", so TPMT testing alone misses many at risk: many centres test NUDT15 or start thiopurines low and watch the count. "
+        },
+        {
+          "text": "CYP2C19 loss-of-function alleles are frequent in South Asians",
+          "bold": true
+        },
+        {
+          "text": ", a reason some cardiologists prefer ticagrelor after PCI. "
+        },
+        {
+          "text": "G6PD deficiency",
+          "bold": true
+        },
+        {
+          "text": " is common in many communities, and the national malaria programme asks for G6PD testing before the 14-day primaquine course where available. See 'Drug rashes: the common exanthem, SJS/TEN, DRESS and India's usual culprits' and 'Purine and pyrimidine disorders: Lesch-Nyhan, rare stones and DPD before 5-FU'."
+        }
+      ],
+      "sources": [
+        "NCVBDC, National guidelines for diagnosis and treatment of malaria in India",
+        "TPMT and NUDT15 in thiopurine-induced leucopenia in IBD: a prospective study from India, BMC Gastroenterol 2021",
+        "HLA-B*15:02 and carbamazepine SJS/TEN in an Indian population: pooled analysis and meta-analysis, 2014",
+        "CPIC guidelines: HLA and carbamazepine, CYP2C19 and clopidogrel, TPMT/NUDT15 and thiopurines"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-pearl-pgx",
+      "content": [
+        {
+          "text": "Test before the first dose, not after the reaction.",
+          "bold": true
+        },
+        {
+          "text": " A negative HLA-B*15:02 test does not make carbamazepine safe; it removes one large risk."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-cbz",
+      "questionId": "q-cp-cbz"
+    },
+    {
+      "type": "summary",
+      "id": "b-cp-summary",
+      "points": [
+        {
+          "id": "p-half",
+          "text": [
+            {
+              "text": "t½ = 0.693 × Vd / CL; steady state in 4 to 5 half-lives."
+            }
+          ]
+        },
+        {
+          "id": "p-load",
+          "text": [
+            {
+              "text": "Loading dose depends on Vd; maintenance on clearance. In kidney failure keep the load, cut the maintenance."
+            }
+          ]
+        },
+        {
+          "id": "p-pht",
+          "text": [
+            {
+              "text": "Phenytoin: zero-order, highly bound; correct for low albumin."
+            }
+          ]
+        },
+        {
+          "id": "p-cyp",
+          "text": [
+            {
+              "text": "CYP3A4 inhibitors raise levels in days; inducers (rifampicin) lower them over 1 to 2 weeks."
+            }
+          ]
+        },
+        {
+          "id": "p-tdm",
+          "text": [
+            {
+              "text": "Digoxin level 6 hours or more after a dose; most others as troughs."
+            }
+          ]
+        },
+        {
+          "id": "p-pgx",
+          "text": [
+            {
+              "text": "HLA-B*15:02 carbamazepine, HLA-B*57:01 abacavir, CYP2C19 clopidogrel, TPMT/NUDT15 thiopurines, DPYD 5-FU, G6PD primaquine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-nudt",
+      "questionId": "q-cp-nudt"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cp-load",
+      "stem": "A 60-year-old with an eGFR of 20 mL/min has MRSA bacteraemia and is to start vancomycin. How should the dosing differ from that in a patient with normal kidneys?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Usual weight-based loading dose, then smaller or less frequent maintenance doses guided by levels"
+        },
+        {
+          "key": "B",
+          "text": "Half the loading dose and half the maintenance dose"
+        },
+        {
+          "key": "C",
+          "text": "Usual loading and maintenance doses, adjusted only after the first level"
+        },
+        {
+          "key": "D",
+          "text": "Skip the loading dose and start a low maintenance dose"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Halving everything feels cautious, but the loading dose depends on volume of distribution, which kidney failure does not shrink.",
+          "C": "Waiting for a level before adjusting lets the drug accumulate to toxic levels.",
+          "D": "Skipping the load leaves the patient below target for days in a life-threatening infection."
+        },
+        "whyRight": "The **loading dose fills the volume of distribution**, which is unchanged, so it stays the same. The **maintenance dose replaces what is cleared**, and clearance is low, so it falls.",
+        "memoryCues": [
+          "Load by volume, maintain by clearance."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Under-loads.",
+          "C": "Accumulates.",
+          "D": "Under-treats."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Principles of Clinical Pharmacology"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pharmacokinetics",
+        "renal dosing"
+      ],
+      "teaches": [
+        "b-cp-load",
+        "b-cp-pearl-load"
+      ]
+    },
+    {
+      "id": "q-cp-renal",
+      "stem": "A 72-year-old on haemodialysis is given oral morphine for bone pain after a fracture. Two days later he is very drowsy, with twitching limbs and a respiratory rate of 9. What explains this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accumulation of morphine-6-glucuronide, an active metabolite cleared by the kidney"
+        },
+        {
+          "key": "B",
+          "text": "Serotonin syndrome"
+        },
+        {
+          "key": "C",
+          "text": "Zero-order kinetics of morphine"
+        },
+        {
+          "key": "D",
+          "text": "Hepatic encephalopathy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Twitching suggests serotonin syndrome, but there is no serotonergic drug, fever or clonus pattern here.",
+          "C": "Zero-order kinetics belong to phenytoin and ethanol, not morphine.",
+          "D": "Drowsiness and myoclonus occur in liver failure, but nothing suggests liver disease."
+        },
+        "whyRight": "**Morphine-6-glucuronide** is active and cleared by the kidney; in kidney failure it builds up and causes sedation, **myoclonus** and respiratory depression. Prefer fentanyl or careful low doses of other opioids.",
+        "memoryCues": [
+          "Kidney failure: morphine's metabolite stays."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong drug class.",
+          "C": "Wrong drug.",
+          "D": "No liver disease."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Principles of Clinical Pharmacology"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "renal dosing",
+        "opioids"
+      ],
+      "teaches": [
+        "b-cp-renal"
+      ]
+    },
+    {
+      "id": "q-cp-cyp",
+      "stem": "A 58-year-old on simvastatin 40 mg is given clarithromycin for pneumonia. Five days later he has severe muscle pain and dark urine. What happened?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clarithromycin inhibited CYP3A4 and raised simvastatin levels"
+        },
+        {
+          "key": "B",
+          "text": "Clarithromycin induced CYP3A4 and produced a toxic metabolite"
+        },
+        {
+          "key": "C",
+          "text": "Pneumonia caused viral myositis"
+        },
+        {
+          "key": "D",
+          "text": "Clarithromycin blocked P-glycoprotein in muscle"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Induction lowers drug levels and takes 1 to 2 weeks; clarithromycin is an inhibitor.",
+          "C": "Infection can cause myositis, but the timing with a new CYP3A4 inhibitor points to the interaction.",
+          "D": "Clarithromycin does inhibit P-gp, but the statin toxicity runs through CYP3A4 metabolism."
+        },
+        "whyRight": "Clarithromycin is a strong **CYP3A4 inhibitor**; simvastatin is a CYP3A4 substrate, so its level rises and causes **rhabdomyolysis**. Pause the statin or choose azithromycin.",
+        "memoryCues": [
+          "Statin + clarithro: muscle pain."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong direction.",
+          "C": "Less likely.",
+          "D": "Wrong mechanism."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Principles of Clinical Pharmacology"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "interactions",
+        "CYP3A4"
+      ],
+      "teaches": [
+        "b-cp-cyp",
+        "b-cp-pairs"
+      ]
+    },
+    {
+      "id": "q-cp-tdm",
+      "stem": "A patient on digoxin 0.25 mg each morning is seen at 11 am, 2 hours after his dose, with nausea. Blood is drawn now and the level is high. What is the best interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The sample was drawn too early; repeat at least 6 hours after a dose"
+        },
+        {
+          "key": "B",
+          "text": "He is definitely toxic; give digoxin antibody fragments"
+        },
+        {
+          "key": "C",
+          "text": "Digoxin levels are not useful and should not be measured"
+        },
+        {
+          "key": "D",
+          "text": "The level shows he is a CYP3A4 poor metaboliser"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Nausea fits toxicity, but a level drawn during distribution overstates the tissue level; treat on the clinical picture and a correctly timed level unless there are dangerous arrhythmias.",
+          "C": "Digoxin is a classic drug for TDM; the problem is the timing.",
+          "D": "Digoxin is cleared mainly by the kidney and moved by P-gp, not CYP3A4."
+        },
+        "whyRight": "Digoxin distributes slowly into tissue. A level drawn **within 6 hours of a dose** is falsely high. Repeat it at least 6 hours after the dose, and check potassium and kidney function.",
+        "memoryCues": [
+          "Digoxin: 6 hours after the dose."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Premature.",
+          "C": "Untrue.",
+          "D": "Wrong pathway."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Principles of Clinical Pharmacology"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "TDM",
+        "digoxin"
+      ],
+      "teaches": [
+        "b-cp-tdm"
+      ]
+    },
+    {
+      "id": "q-cp-cbz",
+      "stem": "A 30-year-old Indian woman with trigeminal neuralgia is to start carbamazepine. Which test before the first dose best prevents a life-threatening reaction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HLA-B*15:02"
+        },
+        {
+          "key": "B",
+          "text": "HLA-B*57:01"
+        },
+        {
+          "key": "C",
+          "text": "TPMT activity"
+        },
+        {
+          "key": "D",
+          "text": "CYP2C19 genotype"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "HLA-B*57:01 is the abacavir test.",
+          "C": "TPMT is tested before thiopurines.",
+          "D": "CYP2C19 matters for clopidogrel and some PPIs, not carbamazepine SJS."
+        },
+        "whyRight": "**HLA-B*15:02** carriers have a high risk of **SJS/TEN** with carbamazepine. CPIC and drug labels advise testing in people of Asian ancestry and avoiding the drug if positive.",
+        "memoryCues": [
+          "B*15:02, carbamazepine, SJS."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Abacavir.",
+          "C": "Thiopurines.",
+          "D": "Clopidogrel."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Pharmacogenomics"
+          },
+          {
+            "source": "CPIC guidelines (Clinical Pharmacogenetics Implementation Consortium), current versions"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pharmacogenomics",
+        "HLA"
+      ],
+      "teaches": [
+        "b-cp-genes"
+      ]
+    },
+    {
+      "id": "q-cp-nudt",
+      "stem": "A 24-year-old Indian man with Crohn's disease has a normal TPMT result and starts azathioprine at full dose. Six weeks later his neutrophil count is 0.3 × 10⁹/L. Which explanation is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A NUDT15 variant"
+        },
+        {
+          "key": "B",
+          "text": "Allopurinol deficiency"
+        },
+        {
+          "key": "C",
+          "text": "CYP2C19 poor metaboliser status"
+        },
+        {
+          "key": "D",
+          "text": "HLA-B*58:01"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Allopurinol is a drug that worsens thiopurine toxicity when added; it is not a deficiency.",
+          "C": "CYP2C19 does not handle azathioprine.",
+          "D": "HLA-B*58:01 predicts allopurinol skin reactions."
+        },
+        "whyRight": "**NUDT15** variants cause thiopurine myelosuppression despite a normal TPMT, and they are **commoner than TPMT variants in Indians**. Test both, or start low and watch the count.",
+        "memoryCues": [
+          "Normal TPMT, low count, Indian: NUDT15."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not a cause.",
+          "C": "Wrong enzyme.",
+          "D": "Wrong drug."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Pharmacogenomics"
+          },
+          {
+            "source": "CPIC guidelines (Clinical Pharmacogenetics Implementation Consortium), current versions"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pharmacogenomics",
+        "thiopurines",
+        "india"
+      ],
+      "teaches": [
+        "b-cp-genes",
+        "b-cp-india-pgx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cp-thalf",
+      "front": "Formula for half-life?",
+      "back": "t½ = 0.693 × Vd / CL.",
+      "sourceBlockId": "b-cp-pk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-ss",
+      "front": "Time to reach steady state?",
+      "back": "About 4 to 5 half-lives.",
+      "sourceBlockId": "b-cp-pk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-load",
+      "front": "Loading dose depends on? Maintenance dose depends on?",
+      "back": "Loading: volume of distribution. Maintenance: clearance.",
+      "sourceBlockId": "b-cp-load",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-zero",
+      "front": "Drug with zero-order (saturable) kinetics at therapeutic doses?",
+      "back": "Phenytoin (also ethanol, high-dose aspirin).",
+      "sourceBlockId": "b-cp-kinetics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-m6g",
+      "front": "Why is morphine risky in kidney failure?",
+      "back": "Its active metabolite morphine-6-glucuronide accumulates.",
+      "sourceBlockId": "b-cp-renal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-alb",
+      "front": "Total phenytoin level with low albumin?",
+      "back": "Underestimates the free (active) drug; correct or measure free level.",
+      "sourceBlockId": "b-cp-trap-pht",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-induce",
+      "front": "Strongest common CYP inducer, and its onset?",
+      "back": "Rifampicin; builds over 1 to 2 weeks.",
+      "sourceBlockId": "b-cp-cyp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-dtg",
+      "front": "Dolutegravir dose with rifampicin?",
+      "back": "50 mg twice daily, continued 2 weeks after rifampicin stops.",
+      "sourceBlockId": "b-cp-india-rif",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-digtime",
+      "front": "When to draw a digoxin level?",
+      "back": "At least 6 hours after a dose.",
+      "sourceBlockId": "b-cp-tdm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-1502",
+      "front": "HLA-B*15:02 predicts?",
+      "back": "Carbamazepine SJS/TEN.",
+      "sourceBlockId": "b-cp-genes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-2c19",
+      "front": "Clopidogrel in a CYP2C19 poor metaboliser after PCI?",
+      "back": "Use prasugrel or ticagrelor instead.",
+      "sourceBlockId": "b-cp-genes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-nudt",
+      "front": "Thiopurine gene commoner than TPMT variants in Indians?",
+      "back": "NUDT15.",
+      "sourceBlockId": "b-cp-india-pgx",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1958 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "lytes-hyponatraemia",
+    "title": "Hyponatraemia: cause, SIADH and safe correction",
+    "book": "harrisons-21e",
+    "chapter": 53,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Hyponatremia",
+      "Low sodium",
+      "SIADH",
+      "SIAD",
+      "Osmotic demyelination",
+      "Central pontine myelinolysis",
+      "Cerebral salt wasting",
+      "Hypertonic saline",
+      "Tolvaptan"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 338,
+      "to": 355
+    },
+    "guidelines": [
+      "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP), 2014",
+      "US expert panel on hyponatraemia, 2013",
+      "SALSA trial, JAMA Intern Med 2021",
+      "ICMR INDEX-TB guidelines, 2016"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T09:00:00Z"
+  },
+  "warmup": [
+    "q-hn-potomania",
+    "q-hn-limit"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hn-real",
+      "level": 1,
+      "text": "Is it real, and is it hypotonic?",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hn-def",
+      "content": [
+        {
+          "text": "Hyponatraemia is a sodium below 135 mmol/L, the commonest electrolyte disorder in hospital. The European guideline grades it "
+        },
+        {
+          "text": "mild (130 to 135), moderate (125 to 129) and profound (below 125)",
+          "bold": true
+        },
+        {
+          "text": ", and calls it "
+        },
+        {
+          "text": "acute if under 48 hours old, chronic if 48 hours or more",
+          "bold": true
+        },
+        {
+          "text": ". When the duration is not known, treat it as chronic unless there is clear reason to think otherwise."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hn-pseudo",
+      "content": [
+        {
+          "text": "Before anything else, confirm it is "
+        },
+        {
+          "text": "hypotonic",
+          "bold": true
+        },
+        {
+          "text": ". A high glucose (or mannitol) pulls water out of cells and dilutes the sodium: the measured sodium falls by roughly "
+        },
+        {
+          "text": "1.6 to 2.4 mmol/L for each 100 mg/dL of glucose above normal",
+          "bold": true
+        },
+        {
+          "text": ", and the tonicity is normal or high. Very high triglycerides or a paraprotein (myeloma) take up plasma volume, and an indirect ion-selective electrode (the main analyser) then reports a falsely low sodium: "
+        },
+        {
+          "text": "pseudohyponatraemia",
+          "bold": true
+        },
+        {
+          "text": ", with a normal measured osmolality. A blood-gas analyser uses a direct electrode and gives the true value."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hn-osm-pearl",
+      "content": [
+        {
+          "text": "The first test for any low sodium is the "
+        },
+        {
+          "text": "serum osmolality and glucose",
+          "bold": true
+        },
+        {
+          "text": ". Only hypotonic hyponatraemia (osmolality below 275 mOsm/kg) swells the brain and follows the rules below."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hn-brain",
+      "content": [
+        {
+          "text": "Water moves into brain cells in hypotonic states. Within 48 hours the cells shed potassium, chloride and organic osmolytes and shrink back to size. So "
+        },
+        {
+          "text": "acute hyponatraemia",
+          "bold": true
+        },
+        {
+          "text": " (marathon runners, MDMA, post-operative hypotonic fluids, bowel preparation, primary polydipsia) can kill by brain oedema and herniation, while "
+        },
+        {
+          "text": "chronic hyponatraemia",
+          "bold": true
+        },
+        {
+          "text": " brings subtler harm: unsteady gait, falls, fractures and attention deficits. The same adaptation makes the adapted brain vulnerable to a fast rise."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hn-q-glucose",
+      "questionId": "q-hn-glucose"
+    },
+    {
+      "type": "table",
+      "id": "b-hn-symptoms",
+      "caption": "Grading symptoms (European guideline 2014)",
+      "rowHeaders": true,
+      "columns": [
+        "Severity",
+        "Symptoms"
+      ],
+      "rows": [
+        {
+          "id": "r-moderate",
+          "cells": [
+            [
+              {
+                "text": "Moderately severe"
+              }
+            ],
+            [
+              {
+                "text": "Nausea without vomiting, confusion, headache"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-severe",
+          "cells": [
+            [
+              {
+                "text": "Severe"
+              }
+            ],
+            [
+              {
+                "text": "Vomiting, cardiorespiratory distress, abnormal and deep somnolence, seizures, coma (GCS 8 or less)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hn-symptom-trap",
+      "title": "Where people go wrong: blaming the sodium for everything",
+      "content": [
+        {
+          "text": "Seizures or coma with a sodium of 128 mmol/L are unlikely to come from the sodium alone. "
+        },
+        {
+          "text": "The lower the sodium and the faster the fall, the more likely the brain signs are hyponatraemic",
+          "bold": true
+        },
+        {
+          "text": "; otherwise look for another cause (hypoglycaemia, stroke, meningitis, alcohol withdrawal) while treating."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hn-q-severity",
+      "questionId": "q-hn-severity"
+    },
+    {
+      "type": "heading",
+      "id": "h-hn-cause",
+      "level": 1,
+      "text": "Finding the cause",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hn-approach",
+      "content": [
+        {
+          "text": "Clinical judgement of volume is often wrong in hyponatraemia, so the European guideline puts the urine first. Once hypotonicity is confirmed, ask two questions of a spot urine taken before treatment: "
+        },
+        {
+          "text": "is the urine osmolality 100 mOsm/kg or less",
+          "bold": true
+        },
+        {
+          "text": " (the kidney is excreting water freely), and if not, "
+        },
+        {
+          "text": "is the urine sodium 30 mmol/L or less",
+          "bold": true
+        },
+        {
+          "text": " (the kidney is holding sodium because the effective arterial volume is low). Volume status is used only after that."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hn-algorithm",
+      "title": "Hypotonic hyponatraemia: the urine-first approach",
+      "nodes": [
+        {
+          "id": "n-uosm",
+          "text": "Hypotonic (osmolality below 275, glucose normal). Urine osmolality?",
+          "branches": [
+            {
+              "label": "100 mOsm/kg or less",
+              "outcome": "Too much water for the solute: primary polydipsia, low solute intake (beer potomania, tea-and-toast diet)."
+            },
+            {
+              "label": "Above 100 mOsm/kg",
+              "to": "n-una"
+            }
+          ]
+        },
+        {
+          "id": "n-una",
+          "text": "Urine sodium (no recent diuretic)?",
+          "branches": [
+            {
+              "label": "30 mmol/L or less",
+              "to": "n-ecf-low"
+            },
+            {
+              "label": "Above 30 mmol/L",
+              "to": "n-ecf-high"
+            }
+          ]
+        },
+        {
+          "id": "n-ecf-low",
+          "text": "Low effective arterial volume. Is the extracellular fluid expanded (oedema, ascites)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Heart failure, cirrhosis, nephrotic syndrome."
+            },
+            {
+              "label": "No",
+              "outcome": "Extrarenal losses: diarrhoea, vomiting, third spacing, a diuretic stopped some time ago."
+            }
+          ]
+        },
+        {
+          "id": "n-ecf-high",
+          "text": "Is the extracellular fluid reduced?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Renal sodium loss: diuretics, primary adrenal insufficiency, salt-wasting kidney disease, cerebral salt wasting, vomiting with bicarbonaturia."
+            },
+            {
+              "label": "No",
+              "outcome": "SIADH, secondary adrenal insufficiency, severe hypothyroidism, diuretics, kidney failure."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hn-solute",
+      "content": [
+        {
+          "text": "The kidney can only excrete water carrying solute. With a minimum urine osmolality of about 50 mOsm/kg, "
+        },
+        {
+          "text": "a person eating 250 mOsm of solute a day can pass at most about 5 L",
+          "bold": true
+        },
+        {
+          "text": "; drink more and the sodium falls. Beer drinkers who barely eat and elderly people living on tea and biscuits reach that ceiling at much smaller intakes. Primary polydipsia needs very large volumes, often 10 L or more, unless AVP is also present."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hn-causes",
+      "caption": "Causes by volume and urine sodium",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Causes",
+        "Urine sodium"
+      ],
+      "rows": [
+        {
+          "id": "r-hypo-renal",
+          "cells": [
+            [
+              {
+                "text": "Hypovolaemic, renal loss"
+              }
+            ],
+            [
+              {
+                "text": "Thiazides, primary adrenal insufficiency, salt-wasting nephropathy, cerebral salt wasting"
+              }
+            ],
+            [
+              {
+                "text": "Above 30"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hypo-extra",
+          "cells": [
+            [
+              {
+                "text": "Hypovolaemic, extrarenal loss"
+              }
+            ],
+            [
+              {
+                "text": "Diarrhoea, vomiting, burns, pancreatitis"
+              }
+            ],
+            [
+              {
+                "text": "30 or less (urine chloride low after vomiting)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eu",
+          "cells": [
+            [
+              {
+                "text": "Euvolaemic"
+              }
+            ],
+            [
+              {
+                "text": "SIADH, secondary adrenal insufficiency, severe hypothyroidism, primary polydipsia, low solute intake, exercise-associated"
+              }
+            ],
+            [
+              {
+                "text": "Above 30 (low in polydipsia and low solute)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hyper",
+          "cells": [
+            [
+              {
+                "text": "Hypervolaemic"
+              }
+            ],
+            [
+              {
+                "text": "Heart failure, cirrhosis, nephrotic syndrome"
+              }
+            ],
+            [
+              {
+                "text": "30 or less unless on diuretics"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ckd",
+          "cells": [
+            [
+              {
+                "text": "Kidney failure"
+              }
+            ],
+            [
+              {
+                "text": "Advanced CKD or AKI with water intake beyond excretion"
+              }
+            ],
+            [
+              {
+                "text": "Variable"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hn-q-potomania",
+      "questionId": "q-hn-potomania"
+    },
+    {
+      "type": "trap",
+      "id": "b-hn-thiazide-trap",
+      "title": "Where people go wrong: the thiazide",
+      "content": [
+        {
+          "text": "Thiazides, not loop diuretics, cause most diuretic hyponatraemia: they block dilution in the distal tubule while leaving the medullary gradient intact. "
+        },
+        {
+          "text": "The typical patient is an older, thin woman within weeks of starting the drug",
+          "bold": true
+        },
+        {
+          "text": ", and she can be euvolaemic with a urine sodium above 30, so she looks exactly like SIADH. Stop the thiazide and do not rechallenge; it recurs."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hn-endocrine",
+      "content": [
+        {
+          "text": "Never call it SIADH before "
+        },
+        {
+          "text": "adrenal insufficiency",
+          "bold": true
+        },
+        {
+          "text": " is excluded. Cortisol normally restrains AVP; without it, AVP rises and the picture is euvolaemic and SIADH-like (secondary adrenal insufficiency, potassium normal). Primary adrenal insufficiency adds mineralocorticoid loss: hypovolaemia, a high urine sodium and "
+        },
+        {
+          "text": "hyperkalaemia",
+          "bold": true
+        },
+        {
+          "text": ". Check an 8 am cortisol (or a short Synacthen test). In India, "
+        },
+        {
+          "text": "Sheehan's syndrome",
+          "bold": true
+        },
+        {
+          "text": " after postpartum haemorrhage still presents years later with hyponatraemia. Hypothyroidism causes hyponatraemia only when it is severe (myxoedema)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hn-q-thiazide",
+      "questionId": "q-hn-thiazide"
+    },
+    {
+      "type": "question",
+      "id": "b-hn-q-cortisol",
+      "questionId": "q-hn-cortisol"
+    },
+    {
+      "type": "heading",
+      "id": "h-hn-siadh",
+      "level": 1,
+      "text": "SIADH",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-hn-siadh-criteria",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-osm",
+          "text": [
+            {
+              "text": "Essential:",
+              "bold": true
+            },
+            {
+              "text": " effective serum osmolality below 275 mOsm/kg."
+            }
+          ]
+        },
+        {
+          "id": "i-uosm",
+          "text": [
+            {
+              "text": "Essential:",
+              "bold": true
+            },
+            {
+              "text": " urine osmolality above 100 mOsm/kg while hypotonic."
+            }
+          ]
+        },
+        {
+          "id": "i-eu",
+          "text": [
+            {
+              "text": "Essential:",
+              "bold": true
+            },
+            {
+              "text": " clinically euvolaemic."
+            }
+          ]
+        },
+        {
+          "id": "i-una",
+          "text": [
+            {
+              "text": "Essential:",
+              "bold": true
+            },
+            {
+              "text": " urine sodium above 30 mmol/L on a normal salt and water intake."
+            }
+          ]
+        },
+        {
+          "id": "i-excl",
+          "text": [
+            {
+              "text": "Essential:",
+              "bold": true
+            },
+            {
+              "text": " no adrenal, thyroid, pituitary or kidney failure, and no recent diuretic."
+            }
+          ]
+        },
+        {
+          "id": "i-support",
+          "text": [
+            {
+              "text": "Supportive:",
+              "bold": true
+            },
+            {
+              "text": " serum uric acid below 4 mg/dL, low urea, fractional excretion of urate above 12%, no rise in sodium after 0.9% saline, improvement with fluid restriction."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hn-siadh-causes",
+      "caption": "Causes of SIADH",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-tumour",
+          "cells": [
+            [
+              {
+                "text": "Malignancy"
+              }
+            ],
+            [
+              {
+                "text": "Small-cell lung cancer above all; head and neck, GI and GU cancers, lymphoma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cns",
+          "cells": [
+            [
+              {
+                "text": "Brain"
+              }
+            ],
+            [
+              {
+                "text": "Meningitis (including TB), encephalitis, subarachnoid haemorrhage, stroke, trauma, tumours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lung",
+          "cells": [
+            [
+              {
+                "text": "Lung"
+              }
+            ],
+            [
+              {
+                "text": "Pneumonia, TB, positive-pressure ventilation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-drugs",
+          "cells": [
+            [
+              {
+                "text": "Drugs"
+              }
+            ],
+            [
+              {
+                "text": "SSRIs, carbamazepine and oxcarbazepine, cyclophosphamide, vincristine, opioids, MDMA, desmopressin and oxytocin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            [
+              {
+                "text": "Other"
+              }
+            ],
+            [
+              {
+                "text": "Post-operative pain and nausea, HIV, marathon running, hereditary V2 receptor gain of function"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hn-saline-pearl",
+      "content": [
+        {
+          "text": "Isotonic saline can "
+        },
+        {
+          "text": "lower",
+          "bold": true
+        },
+        {
+          "text": " the sodium in SIADH. The kidney keeps the water and excretes the salt in concentrated urine: 1 L of 0.9% saline (about 300 mOsm) leaves in 500 mL of urine at 600 mOsm/kg, so half a litre of free water stays behind."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hn-india-tbm",
+      "content": [
+        {
+          "text": "In Indian wards, "
+        },
+        {
+          "text": "tuberculous meningitis",
+          "bold": true
+        },
+        {
+          "text": " is a leading cause of severe hyponatraemia, and pulmonary TB and pneumonia add many more. Indian series find hyponatraemia in a large share of TBM patients, from SIADH or from "
+        },
+        {
+          "text": "cerebral salt wasting",
+          "bold": true
+        },
+        {
+          "text": ", and link it to worse outcomes. Measure sodium daily in TBM, judge volume carefully before restricting fluid, and do not let a falling sodium pass as 'just SIADH'."
+        }
+      ],
+      "sources": [
+        "Misra UK, Kalita J et al: hyponatraemia in tuberculous meningitis, J Neurol Sci 2016",
+        "ICMR: INDEX-TB guidelines for extrapulmonary TB, 2016"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hn-csw-trap",
+      "title": "Where people go wrong: fluid-restricting cerebral salt wasting",
+      "content": [
+        {
+          "text": "Subarachnoid haemorrhage and TB meningitis can cause "
+        },
+        {
+          "text": "cerebral salt wasting",
+          "bold": true
+        },
+        {
+          "text": ", renal sodium loss with true volume depletion, as well as SIADH. Both have a high urine sodium. The difference is volume: falling weight, postural drop, negative balance. "
+        },
+        {
+          "text": "Fluid restriction in a volume-depleted SAH patient risks vasospasm and infarction",
+          "bold": true
+        },
+        {
+          "text": "; treat CSW with isotonic or hypertonic saline (fludrocortisone is sometimes added)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hn-q-siadh",
+      "questionId": "q-hn-siadh"
+    },
+    {
+      "type": "question",
+      "id": "b-hn-q-csw",
+      "questionId": "q-hn-csw"
+    },
+    {
+      "type": "heading",
+      "id": "h-hn-treat",
+      "level": 1,
+      "text": "Treatment, correction limits and osmotic demyelination",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hn-severe",
+      "content": [
+        {
+          "text": "Severe symptoms, acute or chronic: give hypertonic saline now.",
+          "bold": true
+        },
+        {
+          "text": " The European guideline: 150 mL of 3% saline IV over 20 minutes, check sodium, and repeat up to twice more until the sodium has risen by 5 mmol/L. A 5 mmol/L rise is enough to shrink a swollen brain. Then stop the hypertonic saline, keep the line open with the smallest volume of 0.9% saline, and look for the cause. Moderately severe symptoms get one 150 mL bolus. In the SALSA trial, giving 3% saline as rapid boluses was as safe as a slow infusion and needed less re-lowering."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hn-limits",
+      "caption": "How fast may the sodium rise?",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Target",
+        "Limit"
+      ],
+      "rows": [
+        {
+          "id": "r-ese",
+          "cells": [
+            [
+              {
+                "text": "European guideline 2014"
+              }
+            ],
+            [
+              {
+                "text": "5 mmol/L in the first hours if symptomatic"
+              }
+            ],
+            [
+              {
+                "text": "10 mmol/L in the first 24 hours; 8 mmol/L in each 24 hours after, until 130"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-us-normal",
+          "cells": [
+            [
+              {
+                "text": "US expert panel 2013, ordinary risk"
+              }
+            ],
+            [
+              {
+                "text": "4 to 8 mmol/L a day"
+              }
+            ],
+            [
+              {
+                "text": "10 to 12 mmol/L in 24 hours; 18 in 48 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-us-high",
+          "cells": [
+            [
+              {
+                "text": "US expert panel 2013, high ODS risk"
+              }
+            ],
+            [
+              {
+                "text": "4 to 6 mmol/L a day"
+              }
+            ],
+            [
+              {
+                "text": "8 mmol/L in any 24 hours"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hn-auto-pearl",
+      "content": [
+        {
+          "text": "Most overcorrection is "
+        },
+        {
+          "text": "auto-correction",
+          "bold": true
+        },
+        {
+          "text": ". When the stimulus for AVP goes (volume restored, thiazide stopped, cortisol replaced, nausea settled, desmopressin stopped), the kidney suddenly passes litres of dilute urine. "
+        },
+        {
+          "text": "A urine output above about 100 mL an hour is the warning",
+          "bold": true
+        },
+        {
+          "text": ": recheck the sodium at once."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hn-chronic",
+      "content": [
+        {
+          "text": "Chronic hyponatraemia without severe symptoms: treat the cause and stop offending drugs. In "
+        },
+        {
+          "text": "SIADH",
+          "bold": true
+        },
+        {
+          "text": ", restrict fluid first (often under 1 L a day); it fails when the urine is concentrated, roughly when (urine Na + urine K) exceeds the serum sodium. Second line is "
+        },
+        {
+          "text": "oral urea (0.25 to 0.50 g/kg a day)",
+          "bold": true
+        },
+        {
+          "text": " or a low-dose loop diuretic with oral salt. The European guideline advises against lithium and demeclocycline, and against vaptans for moderate or profound hyponatraemia. Tolvaptan, where used, is started in hospital, can overcorrect, and is avoided in liver disease. "
+        },
+        {
+          "text": "Hypovolaemic",
+          "bold": true
+        },
+        {
+          "text": ": isotonic crystalloid. "
+        },
+        {
+          "text": "Hypervolaemic",
+          "bold": true
+        },
+        {
+          "text": ": fluid restriction and treatment of heart failure or cirrhosis."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hn-q-severe",
+      "questionId": "q-hn-severe"
+    },
+    {
+      "type": "text",
+      "id": "b-hn-ods",
+      "content": [
+        {
+          "text": "Osmotic demyelination",
+          "bold": true
+        },
+        {
+          "text": " follows a rise that is too fast for an adapted brain: oligodendrocytes in the central pons (and elsewhere) are injured as water leaves the cells. Its course is classically "
+        },
+        {
+          "text": "biphasic",
+          "bold": true
+        },
+        {
+          "text": ": the patient improves as the sodium rises, then "
+        },
+        {
+          "text": "2 to 6 days later",
+          "bold": true
+        },
+        {
+          "text": " develops dysarthria, dysphagia, behavioural change, spastic quadriparesis and, at worst, a locked-in state. The MRI may lag by up to 2 weeks. "
+        },
+        {
+          "text": "Risk is highest with a sodium of 105 or below, hypokalaemia, alcohol use disorder, malnutrition and advanced liver disease.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hn-ods-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "3160e14283ae829f6fff4cc1135b4f89e03c7db2442e21c6f754225685881b2a",
+        "width": 750,
+        "height": 834
+      },
+      "alt": "Axial T2-weighted MRI through the pons and the orbits. In the centre of the pons is a symmetric bright area shaped like a trident, with a darker rim of normal pons around it.",
+      "caption": "Osmotic demyelination: a symmetric, trident-shaped bright lesion in the central pons on T2-weighted MRI, with the outer rim spared. This patient had alcohol use disorder and malnutrition, the soil on which a rising sodium does harm.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Osmotic demyelination syndrome, trident-shaped central pontine lesion on T2-weighted MRI (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13477632/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Cureus 2026;18(7):e112757, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-hn-relower",
+      "content": [
+        {
+          "text": "If the limit is passed, "
+        },
+        {
+          "text": "re-lower",
+          "bold": true
+        },
+        {
+          "text": ". Stop the active treatment, give electrolyte-free water (5% dextrose about 10 mL/kg over an hour) under close watch of urine output and sodium, and consider "
+        },
+        {
+          "text": "desmopressin 2 µg IV",
+          "bold": true
+        },
+        {
+          "text": ", not more often than every 8 hours. Some units start desmopressin with the hypertonic saline from the outset (the 'clamp') when overcorrection is likely."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hn-q-limit",
+      "questionId": "q-hn-limit"
+    },
+    {
+      "type": "trap",
+      "id": "b-hn-vaptan-trap",
+      "title": "Where people go wrong: a vaptan in the emergency",
+      "content": [
+        {
+          "text": "Tolvaptan raises sodium by a free-water diuresis over hours, unpredictably. It "
+        },
+        {
+          "text": "has no place in severe symptoms",
+          "bold": true
+        },
+        {
+          "text": ", which need hypertonic saline in minutes, and it can drive the rise past the limit. It is also avoided in cirrhosis because of liver injury."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-hn-lesson",
+      "title": "A seizure, a sodium of 112, and the next 24 hours",
+      "minutes": 5,
+      "reason": "Hyponatraemia care is a sequence: treat the brain fast, then hold the rise inside a limit set by the patient's risk, then catch auto-correction. Making each call in order teaches the limits better than a table.",
+      "intro": "Treat one patient from the seizure to the next morning, making each call on sodium.",
+      "case": [
+        {
+          "text": "A 68-year-old woman started "
+        },
+        {
+          "text": "hydrochlorothiazide 3 weeks ago",
+          "bold": true
+        },
+        {
+          "text": ". She has vomited for 2 days, became confused and has just had a "
+        },
+        {
+          "text": "generalised seizure",
+          "bold": true
+        },
+        {
+          "text": ". Sodium "
+        },
+        {
+          "text": "112 mmol/L",
+          "bold": true
+        },
+        {
+          "text": ", potassium "
+        },
+        {
+          "text": "2.9 mmol/L",
+          "bold": true
+        },
+        {
+          "text": ", glucose normal."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "The seizure has stopped but she is drowsy. What is the first treatment for the sodium?",
+          "hint": "Severe symptoms need a fast, small rise.",
+          "why": [
+            {
+              "text": "Severe symptoms: "
+            },
+            {
+              "text": "150 mL of 3% saline over 20 minutes",
+              "bold": true
+            },
+            {
+              "text": ", recheck, repeat up to twice until the sodium is 5 mmol/L higher."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-3pc",
+              "text": "150 mL of 3% saline IV over 20 minutes, then recheck",
+              "right": true
+            },
+            {
+              "id": "op-ns",
+              "text": "1 L of 0.9% saline over an hour",
+              "why": "Too slow to treat brain oedema, and once her volume is restored it may drive an uncontrolled rise."
+            },
+            {
+              "id": "op-restrict",
+              "text": "Fluid restriction to 800 mL a day",
+              "why": "Restriction takes days; a seizing brain needs minutes."
+            },
+            {
+              "id": "op-tolvaptan",
+              "text": "Tolvaptan 15 mg by mouth",
+              "why": "Slow, unpredictable and not for severe symptoms."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-risk",
+          "prompt": "Two boluses later her sodium is 117. Before setting today's limit, sort her features: raise the risk of osmotic demyelination, or not by themselves?",
+          "hint": "Think of the brain's reserves: potassium, nutrition, liver, alcohol.",
+          "why": [
+            {
+              "text": "Hypokalaemia, malnutrition, alcohol use and liver disease raise ODS risk, as does a starting sodium of 105 or below. Her "
+            },
+            {
+              "text": "hypokalaemia",
+              "bold": true
+            },
+            {
+              "text": " puts her in the high-risk group: aim for 4 to 6 and never more than 8 mmol/L in 24 hours."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-risk",
+              "label": "Raises ODS risk"
+            },
+            {
+              "id": "bin-no",
+              "label": "Not by itself"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-k",
+              "text": "Potassium 2.9 mmol/L",
+              "bin": "bin-risk",
+              "why": "Hypokalaemia is a recognised risk factor; potassium replacement also raises the sodium."
+            },
+            {
+              "id": "it-alcohol",
+              "text": "Daily alcohol for 20 years",
+              "bin": "bin-risk",
+              "why": "Alcohol use disorder is a major risk factor."
+            },
+            {
+              "id": "it-thin",
+              "text": "BMI 16, poor intake for months",
+              "bin": "bin-risk",
+              "why": "Malnutrition depletes brain osmolytes and raises risk."
+            },
+            {
+              "id": "it-seizure",
+              "text": "The seizure itself",
+              "bin": "bin-no",
+              "why": "A seizure marks severe hyponatraemia, not a risk for demyelination."
+            },
+            {
+              "id": "it-age",
+              "text": "Age 68",
+              "bin": "bin-no",
+              "why": "Age alone is not a listed risk factor for ODS."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-hold",
+          "prompt": "Now, with sodium 117 and no more symptoms, what do you do?",
+          "hint": "The emergency is over; the danger now is too fast a rise.",
+          "why": [
+            {
+              "text": "Stop the hypertonic saline, keep the line open, stop the thiazide, replace potassium knowing it adds to the rise, and "
+            },
+            {
+              "text": "plan no more than 8 mmol/L in 24 hours",
+              "bold": true
+            },
+            {
+              "text": " from the starting 112."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-stop",
+              "text": "Stop 3% saline, stop the thiazide, replace potassium, and allow at most 8 mmol/L in 24 hours from 112",
+              "right": true
+            },
+            {
+              "id": "op-continue",
+              "text": "Continue 3% saline until the sodium reaches 130",
+              "why": "A rise of 18 mmol/L in a day would far exceed the limit."
+            },
+            {
+              "id": "op-ns-fast",
+              "text": "Run 0.9% saline at 200 mL an hour to correct her vomiting losses",
+              "why": "Restoring volume switches off AVP and invites a water diuresis and overcorrection."
+            },
+            {
+              "id": "op-k-none",
+              "text": "Withhold potassium to avoid raising the sodium",
+              "why": "Severe hypokalaemia must be treated; account for it, do not leave it."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-over",
+          "prompt": "Overnight she passes 300 mL of pale urine an hour. At 14 hours the sodium is 121, a rise of 9. What now?",
+          "adds": "Urine output 300 mL an hour; sodium 121 at 14 hours.",
+          "hint": "She has passed her limit and the diuresis is still running.",
+          "why": [
+            {
+              "text": "Auto-correction after the thiazide stopped and volume returned. "
+            },
+            {
+              "text": "Re-lower",
+              "bold": true
+            },
+            {
+              "text": ": 5% dextrose about 10 mL/kg over an hour and desmopressin 2 µg IV, then recheck in 1 to 2 hours."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-relower",
+              "text": "5% dextrose about 10 mL/kg over an hour and desmopressin 2 µg IV, recheck soon",
+              "right": true
+            },
+            {
+              "id": "op-watch",
+              "text": "Watch and recheck in the morning",
+              "why": "The diuresis will carry the sodium far past the limit by morning."
+            },
+            {
+              "id": "op-restrict2",
+              "text": "Restrict fluid",
+              "why": "Restriction raises the sodium further."
+            },
+            {
+              "id": "op-furosemide",
+              "text": "Give furosemide to stop the diuresis",
+              "why": "A loop diuretic adds a further free-water loss and makes it worse."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Severe symptoms need 150 mL of 3% saline over 20 minutes, repeated up to twice until the sodium rises by 5 mmol/L. Then stop it, stop the cause (here a thiazide) and set a limit by risk: hypokalaemia, alcohol, malnutrition, liver disease or a sodium of 105 or below make her high risk, so no more than 8 mmol/L in 24 hours. Replace potassium, knowing it raises the sodium too. Watch the urine: a dilute output above 100 mL an hour means auto-correction. If the limit is passed, re-lower with 5% dextrose about 10 mL/kg and desmopressin 2 µg IV."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-hn-summary",
+      "points": [
+        {
+          "id": "p-1",
+          "text": [
+            {
+              "text": "Confirm hypotonicity first: glucose and osmolality. Pseudohyponatraemia (lipids, paraprotein) has a normal osmolality; a blood-gas sodium is true."
+            }
+          ]
+        },
+        {
+          "id": "p-2",
+          "text": [
+            {
+              "text": "Acute under 48 hours, chronic 48 hours or more; unknown counts as chronic."
+            }
+          ]
+        },
+        {
+          "id": "p-3",
+          "text": [
+            {
+              "text": "Urine first: osmolality 100 or less means excess water or low solute; urine sodium 30 or less means low effective volume."
+            }
+          ]
+        },
+        {
+          "id": "p-4",
+          "text": [
+            {
+              "text": "Thiazide hyponatraemia: older thin women, weeks after starting; mimics SIADH."
+            }
+          ]
+        },
+        {
+          "id": "p-5",
+          "text": [
+            {
+              "text": "Exclude adrenal insufficiency and severe hypothyroidism before SIADH; think of Sheehan's syndrome."
+            }
+          ]
+        },
+        {
+          "id": "p-6",
+          "text": [
+            {
+              "text": "SIADH: hypotonic, urine osmolality above 100, urine Na above 30, euvolaemic; uric acid below 4. Saline can worsen it."
+            }
+          ]
+        },
+        {
+          "id": "p-7",
+          "text": [
+            {
+              "text": "Cerebral salt wasting is volume depleted: give salt, do not restrict."
+            }
+          ]
+        },
+        {
+          "id": "p-8",
+          "text": [
+            {
+              "text": "Severe symptoms: 150 mL 3% saline over 20 minutes, up to three times, aim for a 5 mmol/L rise."
+            }
+          ]
+        },
+        {
+          "id": "p-9",
+          "text": [
+            {
+              "text": "Limits: 10 in the first 24 hours then 8 a day (European); 8 in 24 hours if high ODS risk. Urine above 100 mL an hour warns of auto-correction."
+            }
+          ]
+        },
+        {
+          "id": "p-10",
+          "text": [
+            {
+              "text": "ODS: 2 to 6 days later, dysarthria, dysphagia, quadriparesis. Re-lower with 5% dextrose and desmopressin."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hn-glucose",
+      "stem": "A man with uncontrolled diabetes has sodium 126 mmol/L and glucose 700 mg/dL. Measured serum osmolality is 300 mOsm/kg. What is his hyponatraemia?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hypertonic: glucose has drawn water out of cells"
+        },
+        {
+          "key": "B",
+          "text": "Hypotonic: he needs hypertonic saline"
+        },
+        {
+          "key": "C",
+          "text": "Pseudohyponatraemia from lipaemia"
+        },
+        {
+          "key": "D",
+          "text": "SIADH from the hyperglycaemia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A sodium of 126 sounds like hypotonic hyponatraemia, but his osmolality is high, so his cells are shrunken, not swollen.",
+          "C": "Lipaemia can accompany uncontrolled diabetes, but pseudohyponatraemia has a normal osmolality and glucose would not explain it.",
+          "D": "SIADH needs hypotonicity; his osmolality is 300."
+        },
+        "whyRight": "Glucose 600 mg/dL above normal lowers the sodium by about 10 to 14 mmol/L. His corrected sodium is about 136 to 140, and the osmolality is high. Treat the hyperglycaemia; the sodium rises as glucose falls.",
+        "memoryCues": [
+          "High glucose: correct the sodium before you act on it.",
+          "Hypotonic means osmolality below 275."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong: hypertonic saline is dangerous here.",
+          "C": "Wrong: osmolality is high, not normal.",
+          "D": "Wrong: not hypotonic."
+        },
+        "references": [
+          {
+            "source": "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP), 2014"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 53"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hyperglycaemia",
+        "tonicity"
+      ],
+      "teaches": [
+        "b-hn-pseudo",
+        "b-hn-osm-pearl"
+      ]
+    },
+    {
+      "id": "q-hn-severity",
+      "stem": "A 24-year-old collapses after a marathon in which she drank water at every station. She is vomiting and very drowsy. Sodium 121 mmol/L. How severe are her symptoms by the European grading?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Severe: vomiting and abnormal somnolence"
+        },
+        {
+          "key": "B",
+          "text": "Moderately severe: confusion and nausea"
+        },
+        {
+          "key": "C",
+          "text": "Mild, because the sodium is above 120"
+        },
+        {
+          "key": "D",
+          "text": "Cannot be graded until the duration is known"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Drowsiness can sound like confusion, but vomiting and deep somnolence are listed as severe.",
+          "C": "Severity is judged by symptoms, not the number; a fast fall to 121 can kill.",
+          "D": "Duration matters for correction limits, not for grading symptoms; hers is acute anyway."
+        },
+        "whyRight": "Vomiting, deep somnolence, seizures, cardiorespiratory distress and coma are severe symptoms. She needs 150 mL of 3% saline now, and acute exercise-associated hyponatraemia carries a real risk of herniation.",
+        "memoryCues": [
+          "Vomiting or deep sleepiness: severe.",
+          "Grade by symptoms, limit by duration."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Under-grades her.",
+          "C": "Number is not the grade.",
+          "D": "Grade now; it is acute."
+        },
+        "references": [
+          {
+            "source": "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP), 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hyponatraemia",
+        "severity"
+      ],
+      "teaches": [
+        "b-hn-symptoms",
+        "b-hn-brain"
+      ]
+    },
+    {
+      "id": "q-hn-potomania",
+      "stem": "A 52-year-old man drinks about 4 L of beer a day and eats little. Sodium 114 mmol/L, serum osmolality 238, urine osmolality 70 mOsm/kg. What is the mechanism?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Too little solute to excrete the water he drinks"
+        },
+        {
+          "key": "B",
+          "text": "SIADH from alcohol"
+        },
+        {
+          "key": "C",
+          "text": "Cerebral salt wasting"
+        },
+        {
+          "key": "D",
+          "text": "Hypovolaemia from vomiting"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Alcohol and SIADH sound linked, but SIADH concentrates the urine above 100 mOsm/kg; his is maximally dilute.",
+          "C": "CSW needs a brain lesion and loses sodium in concentrated urine.",
+          "D": "Hypovolaemia stimulates AVP and concentrates the urine."
+        },
+        "whyRight": "Urine at 70 mOsm/kg shows AVP is off. He simply cannot excrete enough water because he eats almost no solute: beer potomania. He is at high risk of ODS (alcohol, malnutrition, probably low potassium) once he eats.",
+        "memoryCues": [
+          "Urine 100 or less: water excess or low solute.",
+          "Beer potomania: low solute, high ODS risk."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Urine too dilute.",
+          "C": "No brain lesion; urine dilute.",
+          "D": "Urine would be concentrated."
+        },
+        "references": [
+          {
+            "source": "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP), 2014"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 53"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "potomania",
+        "urine osmolality"
+      ],
+      "teaches": [
+        "b-hn-solute",
+        "b-hn-algorithm"
+      ]
+    },
+    {
+      "id": "q-hn-thiazide",
+      "stem": "A 74-year-old woman started indapamide for hypertension 3 weeks ago. She is unsteady. Sodium 122 mmol/L, clinically euvolaemic, urine sodium 55 mmol/L, urine osmolality 420. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The thiazide-like diuretic"
+        },
+        {
+          "key": "B",
+          "text": "SIADH from an occult tumour"
+        },
+        {
+          "key": "C",
+          "text": "Primary polydipsia"
+        },
+        {
+          "key": "D",
+          "text": "Hypervolaemic hyponatraemia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Her urine findings meet SIADH, but SIADH cannot be called while she is on a diuretic, and the timing fits the drug.",
+          "C": "Primary polydipsia makes the urine dilute; hers is 420.",
+          "D": "She has no oedema and a high urine sodium."
+        },
+        "whyRight": "Thiazide and thiazide-like diuretics cause hyponatraemia most in older, thin women within weeks of starting. They can look exactly like SIADH. Stop the drug and avoid rechallenge.",
+        "memoryCues": [
+          "Old, thin, female, new thiazide.",
+          "No SIADH label while on a diuretic."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Exclude the drug first.",
+          "C": "Urine concentrated.",
+          "D": "Not oedematous."
+        },
+        "references": [
+          {
+            "source": "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP), 2014"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 53"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "thiazide",
+        "hyponatraemia"
+      ],
+      "teaches": [
+        "b-hn-thiazide-trap"
+      ]
+    },
+    {
+      "id": "q-hn-cortisol",
+      "stem": "A 34-year-old woman from rural Bihar had a massive postpartum haemorrhage 6 years ago and could not breastfeed. She now has fatigue and sodium 118 mmol/L, euvolaemic, potassium 4.2, urine sodium 60, urine osmolality 450. Which test comes before calling this SIADH?",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 am serum cortisol"
+        },
+        {
+          "key": "B",
+          "text": "Chest CT for a small-cell tumour"
+        },
+        {
+          "key": "C",
+          "text": "Serum ADH level"
+        },
+        {
+          "key": "D",
+          "text": "Water deprivation test"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Euvolaemic hyponatraemia with concentrated urine sounds like tumour SIADH, but her history points to the pituitary.",
+          "C": "An ADH level adds nothing; it is high in both conditions.",
+          "D": "Water deprivation tests polyuria; it is dangerous in hyponatraemia."
+        },
+        "whyRight": "PPH followed by failure to lactate suggests Sheehan's syndrome. Secondary adrenal insufficiency releases AVP and mimics SIADH exactly, with a normal potassium. Hydrocortisone corrects it, and the sodium can then rise fast.",
+        "memoryCues": [
+          "No SIADH until cortisol is normal.",
+          "Sheehan's: PPH, no milk, low sodium years later."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Later, if cortisol is normal.",
+          "C": "Not useful.",
+          "D": "Wrong test, unsafe."
+        },
+        "references": [
+          {
+            "source": "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP), 2014"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 53"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adrenal insufficiency",
+        "Sheehan syndrome",
+        "india"
+      ],
+      "teaches": [
+        "b-hn-endocrine"
+      ]
+    },
+    {
+      "id": "q-hn-siadh",
+      "stem": "Which finding argues against SIADH in a hyponatraemic patient with pneumonia?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urine osmolality of 80 mOsm/kg"
+        },
+        {
+          "key": "B",
+          "text": "Serum uric acid of 3 mg/dL"
+        },
+        {
+          "key": "C",
+          "text": "Urine sodium of 45 mmol/L"
+        },
+        {
+          "key": "D",
+          "text": "Normal 8 am cortisol"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A low uric acid sounds abnormal, but it supports SIADH (volume expansion raises urate excretion).",
+          "C": "A high urine sodium is part of the criteria.",
+          "D": "A normal cortisol is needed to make the diagnosis."
+        },
+        "whyRight": "SIADH needs inappropriately concentrated urine, above 100 mOsm/kg. Urine at 80 means AVP is suppressed: think of excess water or low solute intake.",
+        "memoryCues": [
+          "SIADH: urine osmolality above 100, urine sodium above 30."
+        ],
+        "allOptions": {
+          "A": "Correct: AVP is off.",
+          "B": "Supports SIADH.",
+          "C": "Supports SIADH.",
+          "D": "Required for SIADH."
+        },
+        "references": [
+          {
+            "source": "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP), 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "SIADH"
+      ],
+      "teaches": [
+        "b-hn-siadh-criteria"
+      ]
+    },
+    {
+      "id": "q-hn-csw",
+      "stem": "Day 5 after subarachnoid haemorrhage, sodium has fallen to 127 mmol/L. Weight is down 2 kg, there is a postural drop, urine output exceeds intake, and urine sodium is 120 mmol/L. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Isotonic or hypertonic saline to replace salt and volume"
+        },
+        {
+          "key": "B",
+          "text": "Fluid restriction to 800 mL a day"
+        },
+        {
+          "key": "C",
+          "text": "Tolvaptan 15 mg"
+        },
+        {
+          "key": "D",
+          "text": "Furosemide with oral salt"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Restriction is the reflex for SIADH, but she is volume depleted, and restriction risks vasospasm after SAH.",
+          "C": "A vaptan worsens volume depletion.",
+          "D": "Loop plus salt is a treatment for SIADH, not for salt wasting with hypovolaemia."
+        },
+        "whyRight": "Negative balance, falling weight and a postural drop with a high urine sodium point to cerebral salt wasting. Replace salt and volume; fludrocortisone is sometimes added.",
+        "memoryCues": [
+          "Same urine as SIADH; the volume tells them apart.",
+          "Never dry out an SAH."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Dangerous here.",
+          "C": "Dangerous here.",
+          "D": "For SIADH."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 53"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cerebral salt wasting",
+        "SAH"
+      ],
+      "teaches": [
+        "b-hn-csw-trap"
+      ]
+    },
+    {
+      "id": "q-hn-severe",
+      "stem": "A 40-year-old is seizing with sodium 114 mmol/L after a day of bowel preparation. What is the first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "150 mL 3% saline IV over 20 minutes, recheck, repeat up to twice"
+        },
+        {
+          "key": "B",
+          "text": "1 L 0.9% saline over an hour"
+        },
+        {
+          "key": "C",
+          "text": "Fluid restriction and observation"
+        },
+        {
+          "key": "D",
+          "text": "Desmopressin 2 µg IV"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Saline feels like the standard drip, but it raises the sodium too slowly for a seizing brain.",
+          "C": "Restriction acts over days.",
+          "D": "Desmopressin is used to prevent overcorrection, not to raise the sodium."
+        },
+        "whyRight": "Severe symptoms need a quick 5 mmol/L rise: 150 mL of 3% saline over 20 minutes, repeated up to twice. This is the same whether the hyponatraemia is acute or chronic.",
+        "memoryCues": [
+          "Severe symptoms: 150 of 3% in 20, up to three times.",
+          "Five up, then stop."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too slow.",
+          "C": "Too slow.",
+          "D": "Wrong purpose."
+        },
+        "references": [
+          {
+            "source": "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP), 2014"
+          },
+          {
+            "source": "SALSA trial: Baek et al, JAMA Intern Med 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hypertonic saline"
+      ],
+      "teaches": [
+        "b-hn-severe"
+      ]
+    },
+    {
+      "id": "q-hn-limit",
+      "stem": "A 58-year-old with alcohol use disorder and cirrhosis has a sodium of 108 mmol/L and no severe symptoms. What is the maximum rise in the first 24 hours?",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 mmol/L"
+        },
+        {
+          "key": "B",
+          "text": "10 mmol/L"
+        },
+        {
+          "key": "C",
+          "text": "12 mmol/L"
+        },
+        {
+          "key": "D",
+          "text": "18 mmol/L"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "10 mmol/L is the European limit for the first day, but she is at high risk of osmotic demyelination.",
+          "C": "12 is the upper limit for ordinary risk in the US panel.",
+          "D": "18 mmol/L is the 48-hour limit for ordinary risk."
+        },
+        "whyRight": "Alcohol use disorder, liver disease, malnutrition, hypokalaemia and a sodium of 105 or below put her at high risk: aim for 4 to 6 and never more than 8 mmol/L in any 24 hours.",
+        "memoryCues": [
+          "High ODS risk: 4 to 6, never more than 8."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too fast for her.",
+          "C": "Too fast.",
+          "D": "Far too fast."
+        },
+        "references": [
+          {
+            "source": "Verbalis et al: US expert panel recommendations on hyponatraemia, Am J Med 2013"
+          },
+          {
+            "source": "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP), 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "osmotic demyelination",
+        "correction limits"
+      ],
+      "teaches": [
+        "b-hn-limits",
+        "b-hn-ods"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hn-grades",
+      "front": "European grades of hyponatraemia?",
+      "back": "Mild 130 to 135, moderate 125 to 129, profound below 125. Acute under 48 hours.",
+      "sourceBlockId": "b-hn-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-glucose",
+      "front": "How much does glucose lower the measured sodium?",
+      "back": "About 1.6 to 2.4 mmol/L for each 100 mg/dL of glucose above normal.",
+      "sourceBlockId": "b-hn-pseudo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-pseudo",
+      "front": "Pseudohyponatraemia: causes and the clue?",
+      "back": "Very high triglycerides or paraprotein with an indirect electrode; osmolality normal; blood-gas sodium true.",
+      "sourceBlockId": "b-hn-pseudo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-severe-sx",
+      "front": "Severe symptoms of hyponatraemia?",
+      "back": "Vomiting, cardiorespiratory distress, deep somnolence, seizures, coma.",
+      "sourceBlockId": "b-hn-symptoms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-urine-first",
+      "front": "The two urine cut-offs in the European approach?",
+      "back": "Urine osmolality 100 mOsm/kg or less (water excess or low solute); urine sodium 30 mmol/L or less (low effective volume).",
+      "sourceBlockId": "b-hn-approach",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-solute",
+      "front": "Why does beer potomania cause hyponatraemia?",
+      "back": "Too little solute: at a minimum urine osmolality of 50, 250 mOsm a day lets out only about 5 L of water.",
+      "sourceBlockId": "b-hn-solute",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-thiazide",
+      "front": "Typical patient with thiazide hyponatraemia?",
+      "back": "Older, thin woman within weeks of starting; looks like SIADH.",
+      "sourceBlockId": "b-hn-thiazide-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-adrenal",
+      "front": "Secondary vs primary adrenal insufficiency in hyponatraemia?",
+      "back": "Secondary: euvolaemic, SIADH-like, normal potassium. Primary: hypovolaemic, high urine sodium, hyperkalaemia.",
+      "sourceBlockId": "b-hn-endocrine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-siadh",
+      "front": "Essential criteria for SIADH?",
+      "back": "Effective osmolality below 275, urine osmolality above 100, euvolaemic, urine Na above 30, no diuretic, normal adrenal, thyroid and kidney function.",
+      "sourceBlockId": "b-hn-siadh-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-saline",
+      "front": "Why can 0.9% saline lower the sodium in SIADH?",
+      "back": "Salt is excreted in concentrated urine and the water stays: 1 L leaves in 500 mL at 600 mOsm/kg.",
+      "sourceBlockId": "b-hn-saline-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-csw",
+      "front": "SIADH vs cerebral salt wasting?",
+      "back": "Both: high urine sodium. CSW is volume depleted (weight down, postural drop): give salt. SIADH is euvolaemic: restrict.",
+      "sourceBlockId": "b-hn-csw-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-bolus",
+      "front": "Hypertonic saline for severe symptoms?",
+      "back": "150 mL 3% over 20 minutes, recheck, repeat up to twice until sodium is up 5 mmol/L.",
+      "sourceBlockId": "b-hn-severe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-limits",
+      "front": "Correction limits (European 2014)?",
+      "back": "No more than 10 mmol/L in the first 24 hours, then 8 mmol/L each further 24 hours.",
+      "sourceBlockId": "b-hn-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-auto",
+      "front": "Warning sign of auto-correction?",
+      "back": "Dilute urine above about 100 mL an hour once the AVP stimulus goes.",
+      "sourceBlockId": "b-hn-auto-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-ods-risk",
+      "front": "Risk factors for osmotic demyelination?",
+      "back": "Sodium 105 or below, hypokalaemia, alcohol use disorder, malnutrition, advanced liver disease.",
+      "sourceBlockId": "b-hn-ods",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hn-relower",
+      "front": "How to re-lower an overcorrected sodium?",
+      "back": "Stop treatment; 5% dextrose about 10 mL/kg over an hour; desmopressin 2 µg IV, not more often than every 8 hours.",
+      "sourceBlockId": "b-hn-relower",
+      "kind": "manual"
+    }
+  ]
+}

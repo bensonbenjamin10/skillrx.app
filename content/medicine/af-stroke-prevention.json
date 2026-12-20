@@ -1,0 +1,1719 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "af-stroke-prevention",
+    "title": "Atrial fibrillation: preventing the stroke",
+    "book": "harrisons-21e",
+    "chapter": 251,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 23
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "CHA2DS2-VA",
+      "CHA2DS2-VASc",
+      "HAS-BLED",
+      "DOAC",
+      "Anticoagulation in AF",
+      "Warfarin in AF",
+      "Left atrial appendage occlusion",
+      "INVICTUS"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1903,
+      "to": 1909
+    },
+    "guidelines": [
+      "ESC 2024 Guidelines for the management of atrial fibrillation",
+      "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T20:00:00Z"
+  },
+  "warmup": [
+    "q-afs-score",
+    "q-afs-ms"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-afs-who",
+      "level": 1,
+      "text": "Who needs an anticoagulant",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-afs-why",
+      "content": [
+        {
+          "text": "In AF, slow flow in the "
+        },
+        {
+          "text": "left atrial appendage",
+          "bold": true
+        },
+        {
+          "text": " lets thrombus form; when it embolises it blocks a large cerebral artery. AF strokes are "
+        },
+        {
+          "text": "bigger, more disabling and more often fatal",
+          "bold": true
+        },
+        {
+          "text": " than other ischaemic strokes. Oral anticoagulation, with warfarin or a direct oral anticoagulant (DOAC), cuts the risk of stroke by about "
+        },
+        {
+          "text": "two thirds",
+          "bold": true
+        },
+        {
+          "text": " and lowers mortality. "
+        },
+        {
+          "text": "Aspirin",
+          "bold": true
+        },
+        {
+          "text": " gives at most a small benefit with a bleeding risk close to a DOAC's, so "
+        },
+        {
+          "text": "no guideline now advises antiplatelet drugs for stroke prevention in AF",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-afs-cha",
+      "caption": "CHA2DS2-VA (ESC 2024): one point each, two for age 75 and over and for stroke",
+      "rowHeaders": true,
+      "columns": [
+        "Letter",
+        "Risk factor",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-c",
+          "cells": [
+            "C",
+            "Congestive heart failure, or LV dysfunction",
+            "1"
+          ]
+        },
+        {
+          "id": "r-h",
+          "cells": [
+            "H",
+            "Hypertension, or on treatment for it",
+            "1"
+          ]
+        },
+        {
+          "id": "r-a2",
+          "cells": [
+            "A2",
+            "Age 75 or over",
+            "2"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "D",
+            "Diabetes mellitus",
+            "1"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            "S2",
+            "Previous stroke, TIA or systemic thromboembolism",
+            "2"
+          ]
+        },
+        {
+          "id": "r-v",
+          "cells": [
+            "V",
+            "Vascular disease: previous MI, peripheral artery disease, aortic plaque",
+            "1"
+          ]
+        },
+        {
+          "id": "r-a",
+          "cells": [
+            "A",
+            "Age 65 to 74",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-afs-thresholds",
+      "content": [
+        {
+          "text": "ESC 2024 dropped the "
+        },
+        {
+          "text": "female sex",
+          "bold": true
+        },
+        {
+          "text": " point of the older CHA2DS2-VASc, because sex adds risk only when other factors are present, and a single score is simpler. On CHA2DS2-VA: "
+        },
+        {
+          "text": "2 or more, anticoagulation is recommended; 1, it should be considered; 0, it is not needed",
+          "bold": true
+        },
+        {
+          "text": ". ACC/AHA 2023 still uses CHA2DS2-VASc and thinks in annual stroke risk: "
+        },
+        {
+          "text": "recommended at 2 or more in men and 3 or more in women",
+          "bold": true
+        },
+        {
+          "text": " (yearly risk 2% or more), and reasonable at 1 in men and 2 in women. Both are the same decision written two ways. The score is reassessed at every visit, because patients age and gain risk factors."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-afs-pattern-pearl",
+      "content": [
+        {
+          "text": "The stroke score decides, nothing else.",
+          "bold": true
+        },
+        {
+          "text": " Paroxysmal or permanent, symptomatic or silent, in sinus rhythm after cardioversion or ablation: a patient with CHA2DS2-VA of 2 or more needs the anticoagulant. And a score of 0 or 1 is not a free pass: it is reviewed every year."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afs-score",
+      "questionId": "q-afs-score"
+    },
+    {
+      "type": "text",
+      "id": "b-afs-exceptions",
+      "content": [
+        {
+          "text": "Some patients need an anticoagulant "
+        },
+        {
+          "text": "whatever the score",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Moderate or severe mitral stenosis",
+          "bold": true
+        },
+        {
+          "text": " (in India almost always rheumatic) and a "
+        },
+        {
+          "text": "mechanical heart valve",
+          "bold": true
+        },
+        {
+          "text": " carry a high risk of thrombus, and both need a "
+        },
+        {
+          "text": "vitamin K antagonist",
+          "bold": true
+        },
+        {
+          "text": ". ESC 2024 also advises anticoagulation regardless of score in "
+        },
+        {
+          "text": "hypertrophic cardiomyopathy and cardiac amyloidosis",
+          "bold": true
+        },
+        {
+          "text": ", where stroke risk is high even in young patients."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-afs-aspirin-trap",
+      "title": "Where people go wrong: aspirin as the \"gentle\" option",
+      "content": [
+        {
+          "text": "Aspirin feels safer for an 80-year-old who looks frail. But it "
+        },
+        {
+          "text": "barely prevents AF strokes",
+          "bold": true
+        },
+        {
+          "text": ", and in the elderly it causes about as much major bleeding as apixaban, which works far better (AVERROES). An old, frail patient has the "
+        },
+        {
+          "text": "highest stroke risk",
+          "bold": true
+        },
+        {
+          "text": " and gains most from a proper anticoagulant. Frailty and falls are reasons to choose and dose the drug with care, not to swap it for aspirin."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-afs-device",
+      "content": [
+        {
+          "text": "Device-detected subclinical AF",
+          "bold": true
+        },
+        {
+          "text": " (short atrial high-rate episodes seen only on a pacemaker or implanted monitor) carries a lower stroke risk than clinical AF. In ARTESIA, apixaban reduced stroke but increased major bleeding; in NOAH-AFNET 6, edoxaban gave no clear benefit. ESC 2024 says a DOAC "
+        },
+        {
+          "text": "may be considered",
+          "bold": true
+        },
+        {
+          "text": " in such patients with high stroke risk and low bleeding risk. Once AF is seen on an ECG, it is clinical AF and the usual rules apply."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afs-aspirin",
+      "questionId": "q-afs-aspirin"
+    },
+    {
+      "type": "question",
+      "id": "b-q-afs-hcm",
+      "questionId": "q-afs-hcm"
+    },
+    {
+      "type": "heading",
+      "id": "h-afs-bleed",
+      "level": 1,
+      "text": "Weighing the bleeding risk",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-afs-hasbled",
+      "caption": "HAS-BLED: one point each (maximum 9)",
+      "rowHeaders": true,
+      "columns": [
+        "Letter",
+        "Risk factor"
+      ],
+      "rows": [
+        {
+          "id": "r-h",
+          "cells": [
+            "H",
+            "Hypertension, uncontrolled (systolic above 160 mmHg)"
+          ]
+        },
+        {
+          "id": "r-a",
+          "cells": [
+            "A",
+            "Abnormal kidney or liver function (one point each)"
+          ]
+        },
+        {
+          "id": "r-s",
+          "cells": [
+            "S",
+            "Stroke, previous"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "B",
+            "Bleeding history or predisposition (anaemia, low platelets)"
+          ]
+        },
+        {
+          "id": "r-l",
+          "cells": [
+            "L",
+            "Labile INR (time in range below 60%), if on warfarin"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "E",
+            "Elderly: over 65"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "D",
+            "Drugs (antiplatelets, NSAIDs) or alcohol excess (one point each)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-afs-bleed-use",
+      "content": [
+        {
+          "text": "A HAS-BLED score of "
+        },
+        {
+          "text": "3 or more",
+          "bold": true
+        },
+        {
+          "text": " marks high bleeding risk. Its use is to "
+        },
+        {
+          "text": "find and fix the modifiable factors",
+          "bold": true
+        },
+        {
+          "text": ": control the blood pressure, stop NSAIDs and any antiplatelet drug that is not needed, cut alcohol, correct anaemia, and move a patient with a labile INR to a DOAC. It also flags who needs closer follow-up. "
+        },
+        {
+          "text": "A high bleeding score is not a reason to withhold anticoagulation",
+          "bold": true
+        },
+        {
+          "text": ": ESC 2024 advises against using bleeding scores to decide whether to start or stop an anticoagulant, because most patients with high bleeding risk also have high stroke risk, and gain more than they lose."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-afs-falls-pearl",
+      "content": [
+        {
+          "text": "\"She falls, so no anticoagulant\" is the commonest reason old patients go unprotected. A classic decision analysis estimated that an elderly patient on warfarin would need to fall "
+        },
+        {
+          "text": "about 300 times a year",
+          "bold": true
+        },
+        {
+          "text": " before the risk of a subdural haematoma outweighed the stroke benefit. Prevent the falls; keep the anticoagulant."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afs-hasbled",
+      "questionId": "q-afs-hasbled"
+    },
+    {
+      "type": "table",
+      "id": "b-afs-reversal",
+      "caption": "Major bleeding on an anticoagulant: the specific reversal",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Reversal",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-warf",
+          "cells": [
+            "Warfarin or acenocoumarol",
+            "IV vitamin K plus 4-factor prothrombin complex concentrate (PCC)",
+            "Fresh frozen plasma if PCC is not available: slower and a large volume"
+          ]
+        },
+        {
+          "id": "r-dabi",
+          "cells": [
+            "Dabigatran",
+            "Idarucizumab 5 g IV",
+            "A monoclonal antibody fragment that binds dabigatran; dabigatran can also be dialysed"
+          ]
+        },
+        {
+          "id": "r-xa",
+          "cells": [
+            "Apixaban, rivaroxaban, edoxaban",
+            "Andexanet alfa (licensed for apixaban and rivaroxaban), or 4-factor PCC where it is not available",
+            "Andexanet carries a thrombosis risk; not dialysable"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-afs-bleed-general",
+      "content": [
+        {
+          "text": "For any bleed: stop the anticoagulant, note the time of the last dose, check kidney function, and give "
+        },
+        {
+          "text": "local measures, transfusion and source control",
+          "bold": true
+        },
+        {
+          "text": " first. A DOAC wears off in 12 to 24 hours if the kidneys work, so minor bleeds need only a pause. After the bleed is controlled, "
+        },
+        {
+          "text": "most patients should restart",
+          "bold": true
+        },
+        {
+          "text": " the anticoagulant, because the stroke risk has not gone away."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afs-reversal",
+      "questionId": "q-afs-reversal"
+    },
+    {
+      "type": "heading",
+      "id": "h-afs-drugs",
+      "level": 1,
+      "text": "DOAC or warfarin",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-afs-doac",
+      "content": [
+        {
+          "text": "Four large trials (RE-LY with dabigatran, ROCKET AF with rivaroxaban, ARISTOTLE with apixaban, ENGAGE AF with edoxaban) compared DOACs with warfarin. Together, DOACs prevented stroke "
+        },
+        {
+          "text": "at least as well",
+          "bold": true
+        },
+        {
+          "text": ", caused "
+        },
+        {
+          "text": "about half the intracranial haemorrhage",
+          "bold": true
+        },
+        {
+          "text": ", and lowered mortality a little. They need no INR monitoring and have few food interactions. So "
+        },
+        {
+          "text": "DOACs are preferred over vitamin K antagonists",
+          "bold": true
+        },
+        {
+          "text": " for AF in both ESC 2024 and ACC/AHA 2023, except in the patients below."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-afs-doac-table",
+      "caption": "DOAC doses in AF (standard dose, and when to reduce)",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Standard dose",
+        "Reduced dose, only if"
+      ],
+      "rows": [
+        {
+          "id": "r-apix",
+          "cells": [
+            "Apixaban (factor Xa)",
+            "5 mg twice daily",
+            "2.5 mg twice daily if **two of three**: age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more"
+          ]
+        },
+        {
+          "id": "r-riva",
+          "cells": [
+            "Rivaroxaban (factor Xa)",
+            "20 mg once daily **with the evening meal**",
+            "15 mg once daily if creatinine clearance 15 to 49 mL/min"
+          ]
+        },
+        {
+          "id": "r-edox",
+          "cells": [
+            "Edoxaban (factor Xa)",
+            "60 mg once daily",
+            "30 mg once daily if creatinine clearance 15 to 50 mL/min, weight 60 kg or less, or certain P-glycoprotein inhibitors"
+          ]
+        },
+        {
+          "id": "r-dabi",
+          "cells": [
+            "Dabigatran (thrombin)",
+            "150 mg twice daily",
+            "110 mg twice daily at age 80 or over, with verapamil, or high bleeding risk; **avoid if creatinine clearance is below 30**"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-afs-dose-pearl",
+      "content": [
+        {
+          "text": "Give the full dose unless the label's criteria are met.",
+          "bold": true
+        },
+        {
+          "text": " Off-label low doses, chosen because the patient \"looks old\" or is Asian, are common in India and in registries, and they raise stroke without clearly lowering bleeding. Measure creatinine clearance by "
+        },
+        {
+          "text": "Cockcroft-Gault",
+          "bold": true
+        },
+        {
+          "text": " at the start and at least once a year, more often when it is below 60 mL/min or in the elderly."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afs-apixaban",
+      "questionId": "q-afs-apixaban"
+    },
+    {
+      "type": "text",
+      "id": "b-afs-pci",
+      "content": [
+        {
+          "text": "AF with an acute coronary syndrome or PCI.",
+          "bold": true
+        },
+        {
+          "text": " Triple therapy (anticoagulant, aspirin, clopidogrel) bleeds heavily, so keep it short. ESC 2024: triple therapy "
+        },
+        {
+          "text": "up to 1 week",
+          "bold": true
+        },
+        {
+          "text": " (up to 30 days if ischaemic risk is high), then a "
+        },
+        {
+          "text": "DOAC with clopidogrel up to 12 months",
+          "bold": true
+        },
+        {
+          "text": ", then the "
+        },
+        {
+          "text": "DOAC alone",
+          "bold": true
+        },
+        {
+          "text": ". Use clopidogrel, not prasugrel or ticagrelor, with an anticoagulant. In stable coronary disease beyond a year, the anticoagulant alone is enough (AFIRE)."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-afs-vka-needed",
+      "content": [
+        {
+          "text": "Two groups must stay on a "
+        },
+        {
+          "text": "vitamin K antagonist (VKA)",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Mechanical heart valves",
+          "bold": true
+        },
+        {
+          "text": ": in RE-ALIGN, dabigatran caused more valve thrombosis and more bleeding than warfarin, and the trial stopped early. "
+        },
+        {
+          "text": "Moderate or severe mitral stenosis",
+          "bold": true
+        },
+        {
+          "text": ": in "
+        },
+        {
+          "text": "INVICTUS",
+          "bold": true
+        },
+        {
+          "text": ", patients with rheumatic heart disease and AF given rivaroxaban had "
+        },
+        {
+          "text": "more deaths and more strokes than those given a VKA",
+          "bold": true
+        },
+        {
+          "text": ", with no less bleeding. Other valve disease (mitral regurgitation, aortic stenosis or regurgitation, a bioprosthetic valve beyond the first three months, TAVI) is not a bar: "
+        },
+        {
+          "text": "DOACs are fine",
+          "bold": true
+        },
+        {
+          "text": " there."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-afs-laa-thrombus-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "523802a545f490fa48ce720173a4362c5db19f2e6ee9c65e88504009fb1ba5b3",
+        "width": 1600,
+        "height": 1290
+      },
+      "alt": "Transoesophageal echo image: a dark left atrium at upper left and, beside it, a grey echogenic mass filling the left atrial appendage, marked by a white arrow and labelled left atrial appendage thrombus. An ECG trace runs along the bottom.",
+      "caption": "Thrombus in the left atrial appendage on transoesophageal echo, in a young woman with rheumatic mitral stenosis and AF. This is where AF clots form, and why moderate or severe mitral stenosis with AF needs a vitamin K antagonist.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Transoesophageal echo: left atrial appendage thrombus in rheumatic mitral stenosis with atrial fibrillation (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13806313/",
+        "licence": "cc-by-4.0",
+        "credit": "Echo: Cureus 2026;18(10):e118613, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-afs-warfarin",
+      "content": [
+        {
+          "text": "Running a VKA well.",
+          "bold": true
+        },
+        {
+          "text": " Target "
+        },
+        {
+          "text": "INR 2.0 to 3.0",
+          "bold": true
+        },
+        {
+          "text": " for AF, including with mitral stenosis; a mechanical valve needs a target set by valve type, position and risk factors, usually 2.5 to 3.5. Aim for a "
+        },
+        {
+          "text": "time in therapeutic range of 70% or more",
+          "bold": true
+        },
+        {
+          "text": "; if it stays low and no VKA is required, switch to a DOAC. Many drugs move the INR: amiodarone, fluconazole, metronidazole, macrolides and cotrimoxazole raise it; rifampicin and carbamazepine lower it. Diet matters too: steady amounts of green leafy vegetables, not sudden changes."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-afs-ms-trap",
+      "title": "Where people go wrong: \"newer is better\" in rheumatic mitral stenosis",
+      "content": [
+        {
+          "text": "DOACs are easier, need no INR and are preferred in most AF, so switching a young woman with "
+        },
+        {
+          "text": "rheumatic mitral stenosis",
+          "bold": true
+        },
+        {
+          "text": " to a DOAC seems like progress. INVICTUS showed it is not: "
+        },
+        {
+          "text": "a VKA is the drug for moderate or severe mitral stenosis",
+          "bold": true
+        },
+        {
+          "text": ", as for any mechanical valve. Help her reach a good INR instead: regular checks, a point-of-care meter where possible, and one brand of tablet."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afs-ms",
+      "questionId": "q-afs-ms"
+    },
+    {
+      "type": "question",
+      "id": "b-q-afs-pci",
+      "questionId": "q-afs-pci"
+    },
+    {
+      "type": "heading",
+      "id": "h-afs-laao",
+      "level": 1,
+      "text": "Closing the appendage, and AF in India",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-afs-laao",
+      "content": [
+        {
+          "text": "Percutaneous left atrial appendage occlusion (LAAO)",
+          "bold": true
+        },
+        {
+          "text": " plugs the appendage with a device (Watchman, Amulet) through a transseptal catheter. Against warfarin it gave similar protection from stroke with less haemorrhagic stroke in long-term pooled data (PROTECT AF, PREVAIL); it was non-inferior to DOACs in a high-risk group (PRAGUE-17). Its place is the patient who "
+        },
+        {
+          "text": "cannot take long-term anticoagulation",
+          "bold": true
+        },
+        {
+          "text": ", for example after a major bleed with a cause that cannot be fixed: ESC 2024 says it "
+        },
+        {
+          "text": "may be considered",
+          "bold": true
+        },
+        {
+          "text": " there, and ACC/AHA 2023 calls it reasonable. Short-term antithrombotic therapy is still needed after implant, and device-related thrombus and leaks around the device occur."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-afs-surgical",
+      "content": [
+        {
+          "text": "Surgical occlusion",
+          "bold": true
+        },
+        {
+          "text": " is different. In a patient with AF having heart surgery for another reason, closing the appendage during the operation lowered stroke by about a third over a few years (LAAOS III), "
+        },
+        {
+          "text": "on top of the anticoagulant",
+          "bold": true
+        },
+        {
+          "text": ". ESC 2024 recommends it as an add-on. The anticoagulant continues afterwards; the occlusion is extra protection, not a replacement."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-afs-laao-trap",
+      "title": "Where people go wrong: treating occlusion as a substitute for a DOAC",
+      "content": [
+        {
+          "text": "A device sounds like a permanent fix, so it is offered to patients doing well on a DOAC who simply dislike tablets, or the anticoagulant is stopped after a surgical closure. Neither is right. "
+        },
+        {
+          "text": "Percutaneous LAAO is for patients who cannot take an anticoagulant",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "after surgical closure the anticoagulant continues",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afs-laao",
+      "questionId": "q-afs-laao"
+    },
+    {
+      "type": "india",
+      "id": "b-afs-india-rhd",
+      "content": [
+        {
+          "text": "Rheumatic heart disease shapes AF in India.",
+          "bold": true
+        },
+        {
+          "text": " Patients are younger, more often women, and many have mitral stenosis. The REMEDY registry, with Indian sites, found AF in about a fifth of patients with rheumatic heart disease, and too few of those who needed an anticoagulant were taking one, with few INRs in range among those who were. INVICTUS, which enrolled many patients from India, settled the drug: "
+        },
+        {
+          "text": "a VKA stays the anticoagulant for rheumatic AF with mitral stenosis",
+          "bold": true
+        },
+        {
+          "text": ". Before balloon mitral valvotomy, a "
+        },
+        {
+          "text": "TOE to exclude left atrial thrombus",
+          "bold": true
+        },
+        {
+          "text": " is routine."
+        }
+      ],
+      "sources": [
+        "REMEDY registry: Zuhlke L et al., Eur Heart J 2015",
+        "INVICTUS: Connolly SJ et al., N Engl J Med 2022"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-afs-india-practice",
+      "content": [
+        {
+          "text": "Making anticoagulation work in Indian practice.",
+          "bold": true
+        },
+        {
+          "text": " Both "
+        },
+        {
+          "text": "warfarin and acenocoumarol",
+          "bold": true
+        },
+        {
+          "text": " are widely used; acenocoumarol has a shorter half-life, so its INR moves faster. INR testing is hard for many rural patients, so time in range is often low; point-of-care INR meters and linking INR checks to the nearest centre help. Generic DOACs have made the cost lower for patients who do not need a VKA. Indian registries show anticoagulants are under-used in patients who need them and often given at reduced doses without a reason; aspirin is still widely, and wrongly, prescribed instead."
+        }
+      ],
+      "sources": [
+        "RE-LY AF Registry: Oldgren J et al., Circulation 2014",
+        "KERALA-AF registry: Gopalan BC et al., BMJ Open 2019;9:e025901",
+        "ESC 2024 Guidelines for the management of atrial fibrillation"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afs-surgical",
+      "questionId": "q-afs-surgical"
+    },
+    {
+      "type": "summary",
+      "id": "b-afs-summary",
+      "points": [
+        {
+          "id": "p-why",
+          "text": [
+            {
+              "text": "Anticoagulation cuts AF stroke by about two thirds; aspirin is not stroke prevention."
+            }
+          ]
+        },
+        {
+          "id": "p-score",
+          "text": [
+            {
+              "text": "CHA2DS2-VA (ESC 2024, no sex point): 2 or more recommended, 1 considered. ACC/AHA: CHA2DS2-VASc 2 or more in men, 3 or more in women."
+            }
+          ]
+        },
+        {
+          "id": "p-pattern",
+          "text": [
+            {
+              "text": "The score decides, not the pattern or the rhythm after cardioversion or ablation."
+            }
+          ]
+        },
+        {
+          "id": "p-always",
+          "text": [
+            {
+              "text": "Always anticoagulate in moderate or severe mitral stenosis, mechanical valves (both VKA), HCM and amyloidosis."
+            }
+          ]
+        },
+        {
+          "id": "p-hasbled",
+          "text": [
+            {
+              "text": "HAS-BLED finds fixable bleeding risks; it never decides to withhold."
+            }
+          ]
+        },
+        {
+          "id": "p-reversal",
+          "text": [
+            {
+              "text": "Reversal: dabigatran, idarucizumab; Xa inhibitors, andexanet or PCC; VKA, vitamin K plus PCC."
+            }
+          ]
+        },
+        {
+          "id": "p-doac",
+          "text": [
+            {
+              "text": "DOACs preferred: as effective, half the intracranial bleeding. Reduce the dose only by the label's criteria."
+            }
+          ]
+        },
+        {
+          "id": "p-vka",
+          "text": [
+            {
+              "text": "VKA for mechanical valves (RE-ALIGN) and rheumatic mitral stenosis (INVICTUS); INR 2 to 3, time in range 70% or more."
+            }
+          ]
+        },
+        {
+          "id": "p-pci",
+          "text": [
+            {
+              "text": "After PCI: triple therapy up to a week, DOAC plus clopidogrel to 12 months, then DOAC alone."
+            }
+          ]
+        },
+        {
+          "id": "p-laao",
+          "text": [
+            {
+              "text": "Percutaneous LAAO when anticoagulation is impossible; surgical occlusion adds to the anticoagulant."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-afs-score",
+      "stem": "A 70-year-old woman with treated hypertension has paroxysmal AF. She has no other illness. What is her CHA2DS2-VA score and the advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1: anticoagulation not needed"
+        },
+        {
+          "key": "B",
+          "text": "2: anticoagulation recommended"
+        },
+        {
+          "key": "C",
+          "text": "3: anticoagulation recommended"
+        },
+        {
+          "key": "D",
+          "text": "2: aspirin is enough"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Counting only one factor misses either her age (65 to 74 scores 1) or her hypertension.",
+          "C": "Three is the old CHA2DS2-VASc count with a point for female sex; ESC 2024 dropped that point.",
+          "D": "The score is right, but aspirin is not stroke prevention in AF."
+        },
+        "whyRight": "Hypertension 1 plus age 65 to 74 1 gives **CHA2DS2-VA of 2**: anticoagulation is **recommended**, preferably a DOAC. Paroxysmal AF carries the same need. Under ACC/AHA 2023, her CHA2DS2-VASc of 3 gives the same answer.",
+        "memoryCues": [
+          "CHA2DS2-VA: no point for sex.",
+          "Two or more: anticoagulate."
+        ],
+        "allOptions": {
+          "A": "Undercounted.",
+          "B": "Correct.",
+          "C": "Old score with sex.",
+          "D": "Aspirin is not enough."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "af",
+        "stroke-risk"
+      ],
+      "teaches": [
+        "b-afs-cha",
+        "b-afs-thresholds"
+      ]
+    },
+    {
+      "id": "q-afs-aspirin",
+      "stem": "An 82-year-old man with permanent AF, hypertension and diabetes is on aspirin 75 mg because his family worries about bleeding. Creatinine clearance is 55 mL/min. What should be done?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue aspirin: he is too old for an anticoagulant"
+        },
+        {
+          "key": "B",
+          "text": "Add clopidogrel to aspirin"
+        },
+        {
+          "key": "C",
+          "text": "Stop aspirin and start a DOAC"
+        },
+        {
+          "key": "D",
+          "text": "Stop all antithrombotic drugs"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Old age feels like a reason for caution, but it raises stroke risk most of all; his CHA2DS2-VA is 4.",
+          "B": "Dual antiplatelet therapy is less effective than an anticoagulant and bleeds about as much.",
+          "D": "With a score of 4, no treatment leaves him at high risk of a disabling stroke."
+        },
+        "whyRight": "His CHA2DS2-VA is **4** (age 75 or over 2, hypertension 1, diabetes 1). Aspirin does not adequately prevent AF strokes and still causes bleeding. **Stop aspirin and start a DOAC** at the correct dose for his age, weight and kidney function.",
+        "memoryCues": [
+          "Old age is a reason to anticoagulate, not to avoid it.",
+          "Aspirin is not stroke prevention in AF."
+        ],
+        "allOptions": {
+          "A": "Wrong: highest stroke risk.",
+          "B": "Inferior to anticoagulation.",
+          "C": "Correct.",
+          "D": "Leaves him unprotected."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          },
+          {
+            "source": "AVERROES: Connolly SJ et al., N Engl J Med 2011"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "af",
+        "anticoagulation"
+      ],
+      "teaches": [
+        "b-afs-aspirin-trap"
+      ]
+    },
+    {
+      "id": "q-afs-hcm",
+      "stem": "A 34-year-old man with hypertrophic cardiomyopathy develops paroxysmal AF. He has no other risk factor. What about anticoagulation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Not needed: CHA2DS2-VA is 0"
+        },
+        {
+          "key": "B",
+          "text": "Aspirin only"
+        },
+        {
+          "key": "C",
+          "text": "Anticoagulate regardless of the score"
+        },
+        {
+          "key": "D",
+          "text": "Only if AF becomes permanent"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "His score is 0, which usually means no anticoagulant. But the score was not built for HCM, where stroke risk is high even in the young.",
+          "B": "Aspirin does not prevent AF strokes.",
+          "D": "The pattern of AF does not change stroke risk."
+        },
+        "whyRight": "In **hypertrophic cardiomyopathy** (and cardiac amyloidosis), AF carries a high stroke risk whatever the score, so **anticoagulation is advised regardless of CHA2DS2-VA**. The same applies to moderate or severe mitral stenosis and mechanical valves, where it must be a VKA.",
+        "memoryCues": [
+          "HCM plus AF: anticoagulate, score or no score.",
+          "Score-free zones: HCM, amyloid, mitral stenosis, mechanical valve."
+        ],
+        "allOptions": {
+          "A": "Score does not apply.",
+          "B": "Inadequate.",
+          "C": "Correct.",
+          "D": "Pattern does not matter."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "af",
+        "hcm"
+      ],
+      "teaches": [
+        "b-afs-exceptions"
+      ]
+    },
+    {
+      "id": "q-afs-hasbled",
+      "stem": "A 76-year-old with AF has CHA2DS2-VA of 4 and HAS-BLED of 3 (age, NSAID use for knee pain, uncontrolled hypertension). What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Withhold anticoagulation because HAS-BLED is 3"
+        },
+        {
+          "key": "B",
+          "text": "Start a DOAC, stop the NSAID and control the blood pressure"
+        },
+        {
+          "key": "C",
+          "text": "Give aspirin instead"
+        },
+        {
+          "key": "D",
+          "text": "Start warfarin with a target INR of 1.5"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A score of 3 sounds like a stop sign, but bleeding scores are for fixing risks, not for withholding anticoagulation.",
+          "C": "Aspirin protects poorly against stroke and still bleeds.",
+          "D": "A low INR target loses protection without making bleeding safe; it is not a recommended strategy."
+        },
+        "whyRight": "HAS-BLED of 3 or more marks high bleeding risk, but his stroke risk is higher. **Fix the modifiable factors**: stop the NSAID, control the blood pressure, and **start a DOAC** with closer follow-up.",
+        "memoryCues": [
+          "HAS-BLED: fix it, don't forbid it.",
+          "Bleeding score finds the fixable."
+        ],
+        "allOptions": {
+          "A": "Wrong use of the score.",
+          "B": "Correct.",
+          "C": "Inadequate protection.",
+          "D": "Not a recommended target."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "af",
+        "bleeding-risk"
+      ],
+      "teaches": [
+        "b-afs-bleed-use"
+      ]
+    },
+    {
+      "id": "q-afs-reversal",
+      "stem": "A 78-year-old on dabigatran 110 mg twice daily presents with a large gastrointestinal bleed and hypotension. Which agent specifically reverses his anticoagulant?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vitamin K"
+        },
+        {
+          "key": "B",
+          "text": "Protamine sulfate"
+        },
+        {
+          "key": "C",
+          "text": "Idarucizumab"
+        },
+        {
+          "key": "D",
+          "text": "Andexanet alfa"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Vitamin K reverses warfarin, which works by blocking vitamin K recycling; it has no effect on dabigatran.",
+          "B": "Protamine reverses unfractionated heparin.",
+          "D": "Andexanet reverses the factor Xa inhibitors (apixaban, rivaroxaban, edoxaban), not a thrombin inhibitor."
+        },
+        "whyRight": "Dabigatran is a direct **thrombin** inhibitor; **idarucizumab**, an antibody fragment, binds it within minutes. Dabigatran is also partly removed by dialysis.",
+        "memoryCues": [
+          "Dabigatran: idarucizumab. Xa: andexanet.",
+          "Warfarin: vitamin K plus PCC."
+        ],
+        "allOptions": {
+          "A": "For warfarin.",
+          "B": "For heparin.",
+          "C": "Correct.",
+          "D": "For factor Xa inhibitors."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "af",
+        "reversal"
+      ],
+      "teaches": [
+        "b-afs-reversal"
+      ]
+    },
+    {
+      "id": "q-afs-apixaban",
+      "stem": "An 82-year-old woman weighing 54 kg with AF has a serum creatinine of 1.1 mg/dL. Which apixaban dose is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 mg twice daily"
+        },
+        {
+          "key": "B",
+          "text": "2.5 mg twice daily"
+        },
+        {
+          "key": "C",
+          "text": "2.5 mg once daily"
+        },
+        {
+          "key": "D",
+          "text": "Apixaban is contraindicated"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Her kidney function is near normal, so the full dose feels right. But the apixaban rule needs only two of three criteria, and kidney function is just one of them.",
+          "C": "Apixaban is always given twice daily; once daily is not a licensed AF dose.",
+          "D": "Her kidney function is well above the limits for apixaban."
+        },
+        "whyRight": "Apixaban is reduced to **2.5 mg twice daily when two of three** apply: **age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more**. She meets age and weight.",
+        "memoryCues": [
+          "Apixaban: two of 80, 60, 1.5.",
+          "Otherwise full dose: 5 mg twice daily."
+        ],
+        "allOptions": {
+          "A": "Two criteria met.",
+          "B": "Correct.",
+          "C": "Not a dose.",
+          "D": "Not contraindicated."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "af",
+        "doac"
+      ],
+      "teaches": [
+        "b-afs-doac-table"
+      ]
+    },
+    {
+      "id": "q-afs-ms",
+      "stem": "A 32-year-old woman with rheumatic heart disease, a mitral valve area of 1.1 cm2 and AF was started on rivaroxaban by her local doctor for convenience. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue rivaroxaban: DOACs are preferred in AF"
+        },
+        {
+          "key": "B",
+          "text": "Switch to dabigatran"
+        },
+        {
+          "key": "C",
+          "text": "Switch to a vitamin K antagonist, target INR 2 to 3"
+        },
+        {
+          "key": "D",
+          "text": "Switch to aspirin plus clopidogrel"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "DOACs are preferred in most AF, but severe mitral stenosis is the exception.",
+          "B": "Dabigatran is also a DOAC and has no evidence of safety in mitral stenosis; in mechanical valves it was harmful.",
+          "D": "Antiplatelet drugs do not prevent thrombus in a stenotic, fibrillating atrium."
+        },
+        "whyRight": "She has **severe rheumatic mitral stenosis with AF**. In **INVICTUS**, rivaroxaban led to more deaths and strokes than a VKA in rheumatic AF. Switch to **warfarin or acenocoumarol, INR 2 to 3**, and assess her for balloon mitral valvotomy.",
+        "memoryCues": [
+          "Mitral stenosis and metal valves: VKA only.",
+          "INVICTUS: rivaroxaban lost to VKA in rheumatic AF."
+        ],
+        "allOptions": {
+          "A": "Wrong in mitral stenosis.",
+          "B": "No better.",
+          "C": "Correct.",
+          "D": "Inadequate."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          },
+          {
+            "source": "INVICTUS: Connolly SJ et al., N Engl J Med 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "af",
+        "rhd",
+        "vka"
+      ],
+      "teaches": [
+        "b-afs-vka-needed"
+      ]
+    },
+    {
+      "id": "q-afs-pci",
+      "stem": "A 68-year-old on apixaban for AF has a drug-eluting stent placed for an NSTEMI. He has no high ischaemic risk features. What antithrombotic plan follows ESC 2024?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Apixaban, aspirin and ticagrelor for 12 months"
+        },
+        {
+          "key": "B",
+          "text": "Apixaban, aspirin and clopidogrel up to 1 week, then apixaban and clopidogrel to 12 months, then apixaban alone"
+        },
+        {
+          "key": "C",
+          "text": "Stop apixaban; aspirin and clopidogrel for 12 months"
+        },
+        {
+          "key": "D",
+          "text": "Aspirin and prasugrel, then restart apixaban at 12 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ticagrelor is a stronger P2Y12 drug and feels right after an infarct, but with an anticoagulant it bleeds too much; long triple therapy does too.",
+          "C": "Dual antiplatelet therapy without an anticoagulant leaves the AF stroke risk untreated.",
+          "D": "Prasugrel with an anticoagulant is not advised, and dropping the anticoagulant for a year exposes him to stroke."
+        },
+        "whyRight": "Keep **triple therapy short** (up to a week), then **DOAC plus clopidogrel** to 12 months, then the **DOAC alone**. Clopidogrel is the P2Y12 inhibitor used with anticoagulants.",
+        "memoryCues": [
+          "Triple for a week, double for a year, DOAC for life.",
+          "With an anticoagulant, the P2Y12 is clopidogrel."
+        ],
+        "allOptions": {
+          "A": "Too much bleeding.",
+          "B": "Correct.",
+          "C": "No stroke protection.",
+          "D": "Wrong drug and stroke risk."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "af",
+        "pci"
+      ],
+      "teaches": [
+        "b-afs-pci"
+      ]
+    },
+    {
+      "id": "q-afs-laao",
+      "stem": "Which patient with AF is the best candidate for percutaneous left atrial appendage occlusion?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 70-year-old doing well on apixaban who would rather not take tablets"
+        },
+        {
+          "key": "B",
+          "text": "A 78-year-old with CHA2DS2-VA of 5 and recurrent bleeding from diffuse intestinal angiodysplasia despite treatment"
+        },
+        {
+          "key": "C",
+          "text": "A 45-year-old with CHA2DS2-VA of 0"
+        },
+        {
+          "key": "D",
+          "text": "A 60-year-old with a mechanical mitral valve"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Avoiding lifelong tablets is attractive, but LAAO has not been shown better than a DOAC in such patients, and has procedural risks.",
+          "C": "With a score of 0 she needs no stroke prevention at all.",
+          "D": "A mechanical valve needs a VKA for the valve itself; closing the appendage does not protect the valve."
+        },
+        "whyRight": "LAAO is for patients with **high stroke risk who cannot take long-term anticoagulation**, as with recurrent bleeding from a cause that cannot be fixed.",
+        "memoryCues": [
+          "LAAO: can't anticoagulate, not won't.",
+          "Mechanical valve: the VKA is for the valve."
+        ],
+        "allOptions": {
+          "A": "Not a candidate.",
+          "B": "Correct.",
+          "C": "No indication.",
+          "D": "Needs a VKA."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "af",
+        "laao"
+      ],
+      "teaches": [
+        "b-afs-laao"
+      ]
+    },
+    {
+      "id": "q-afs-surgical",
+      "stem": "A 66-year-old with AF and CHA2DS2-VA of 3, on apixaban, has his left atrial appendage closed during coronary bypass surgery. What about his anticoagulant afterwards?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop it: the appendage is closed"
+        },
+        {
+          "key": "B",
+          "text": "Continue it, as decided by his stroke score"
+        },
+        {
+          "key": "C",
+          "text": "Switch to aspirin"
+        },
+        {
+          "key": "D",
+          "text": "Stop it for life after a clear TOE at 3 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Closing the appendage removes the usual site of clots, so stopping feels logical. But LAAOS III tested occlusion on top of anticoagulation, not instead of it.",
+          "C": "Aspirin is not stroke prevention in AF.",
+          "D": "A clear TOE does not remove the other sources of risk; LAAOS III kept the anticoagulant."
+        },
+        "whyRight": "In LAAOS III, surgical occlusion **added to** anticoagulation lowered stroke. The **anticoagulant continues** as his CHA2DS2-VA dictates.",
+        "memoryCues": [
+          "Surgical occlusion is a seat belt on top of the airbag.",
+          "LAAOS III: occlusion plus anticoagulant."
+        ],
+        "allOptions": {
+          "A": "Not what the trial tested.",
+          "B": "Correct.",
+          "C": "Inadequate.",
+          "D": "Not supported."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "LAAOS III: Whitlock RP et al., N Engl J Med 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "af",
+        "laao",
+        "surgery"
+      ],
+      "teaches": [
+        "b-afs-surgical"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-afs-why",
+      "front": "How much does anticoagulation cut AF stroke?",
+      "back": "About two thirds; aspirin much less, with similar bleeding.",
+      "sourceBlockId": "b-afs-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-cha",
+      "front": "CHA2DS2-VA letters?",
+      "back": "CHF 1, Hypertension 1, Age 75+ 2, Diabetes 1, Stroke/TIA 2, Vascular 1, Age 65-74 1. No sex point.",
+      "sourceBlockId": "b-afs-cha",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-thresh",
+      "front": "CHA2DS2-VA thresholds (ESC 2024)?",
+      "back": "2 or more: recommended. 1: considered. 0: not needed.",
+      "sourceBlockId": "b-afs-thresholds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-accthresh",
+      "front": "ACC/AHA 2023 anticoagulation threshold?",
+      "back": "CHA2DS2-VASc 2 or more in men, 3 or more in women (yearly risk 2% or more).",
+      "sourceBlockId": "b-afs-thresholds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-always",
+      "front": "AF that needs anticoagulation whatever the score?",
+      "back": "Moderate-severe mitral stenosis and mechanical valves (VKA), HCM, cardiac amyloidosis.",
+      "sourceBlockId": "b-afs-exceptions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-hasbled",
+      "front": "HAS-BLED letters?",
+      "back": "Hypertension, Abnormal renal/liver, Stroke, Bleeding, Labile INR, Elderly over 65, Drugs or alcohol.",
+      "sourceBlockId": "b-afs-hasbled",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-hasbled-use",
+      "front": "What is HAS-BLED of 3 or more for?",
+      "back": "Finding and fixing modifiable bleeding risks; never a reason to withhold.",
+      "sourceBlockId": "b-afs-bleed-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-falls",
+      "front": "Falls and anticoagulation?",
+      "back": "About 300 falls a year before subdural risk outweighs stroke benefit; prevent falls, keep the drug.",
+      "sourceBlockId": "b-afs-falls-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-afs-reversal",
+      "front": "Specific reversal: dabigatran vs Xa inhibitors?",
+      "back": "Dabigatran: idarucizumab. Apixaban, rivaroxaban, edoxaban: andexanet alfa or 4-factor PCC.",
+      "sourceBlockId": "b-afs-reversal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-doac",
+      "front": "DOAC vs warfarin in the big trials?",
+      "back": "At least as effective, about half the intracranial haemorrhage, slightly lower mortality.",
+      "sourceBlockId": "b-afs-doac",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-apix",
+      "front": "Apixaban dose reduction criteria?",
+      "back": "2.5 mg twice daily if two of: age 80+, weight 60 kg or less, creatinine 1.5 mg/dL or more.",
+      "sourceBlockId": "b-afs-doac-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-riva",
+      "front": "Rivaroxaban in AF: how to take it?",
+      "back": "20 mg once daily with the evening meal; 15 mg if creatinine clearance 15 to 49.",
+      "sourceBlockId": "b-afs-doac-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-vka",
+      "front": "Who must stay on a VKA?",
+      "back": "Mechanical valves (RE-ALIGN) and moderate-severe mitral stenosis (INVICTUS); INR 2 to 3 for AF with mitral stenosis.",
+      "sourceBlockId": "b-afs-vka-needed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-pci",
+      "front": "AF plus PCI (ESC 2024)?",
+      "back": "Triple up to 1 week, DOAC plus clopidogrel to 12 months, then DOAC alone.",
+      "sourceBlockId": "b-afs-pci",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-laao",
+      "front": "Who gets percutaneous LAAO?",
+      "back": "High stroke risk with a contraindication to long-term anticoagulation.",
+      "sourceBlockId": "b-afs-laao",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-laaos",
+      "front": "After surgical appendage closure, the anticoagulant?",
+      "back": "Continues (LAAOS III tested occlusion on top of anticoagulation).",
+      "sourceBlockId": "b-afs-surgical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afs-india",
+      "front": "Rheumatic AF in India: the anticoagulant?",
+      "back": "A VKA (warfarin or acenocoumarol), INR 2 to 3; TOE before balloon valvotomy.",
+      "sourceBlockId": "b-afs-india-rhd",
+      "kind": "manual"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import type { SegmentId, TopicDocument, TopicDocumentV1 } from '@skillrx/contrac
  * this same function and stores it (see the catalogue repository's `toc`).
  */
 export interface VersionSummary {
-  meta: { title: string; highYield: boolean; segments: Array<{ segment: SegmentId; minutes: number }>; aliases?: string[] } & Record<string, unknown>;
+  meta: { title: string; highYield: boolean; segments: Array<{ segment: SegmentId; minutes: number }>; aliases?: string[]; alsoCovers?: number[] } & Record<string, unknown>;
   outline: string[];
   checks: number;
 }

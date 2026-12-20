@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { grantsEnabled, loadEnv } from './env';
+import { ReviewVerificationAdapter } from '../adapters/review/review-verification.adapter';
+import { verificationFor } from '../adapters/verification.provider';
 
 const base = { DATABASE_URL: 'postgres://x/y', JWT_SECRET: 's'.repeat(32), APP_ENV: 'local' };
 const twilio = { TWILIO_ACCOUNT_SID: 'AC1', TWILIO_AUTH_TOKEN: 't', TWILIO_VERIFY_SERVICE_SID: 'VA1' };
@@ -25,6 +27,22 @@ describe('loadEnv', () => {
     expect(loadEnv({ ...base, ...twilio, APP_ENV: 'staging' }).APP_ENV).toBe('staging');
     // A stale DEV_VERIFICATION_CODE left in a deploy's settings is not a key any more: it switches nothing on.
     expect(() => loadEnv({ ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159' })).toThrow(/required in staging/);
+  });
+  it('store review sign-in: one number and one code, both or neither, never instead of Twilio', () => {
+    const review = { REVIEW_SIGN_IN_PHONE: '+919400000001', REVIEW_SIGN_IN_CODE: '271828' };
+    expect(() => loadEnv({ ...base, REVIEW_SIGN_IN_PHONE: '+919400000001' })).toThrow(/both or neither/);
+    expect(() => loadEnv({ ...base, REVIEW_SIGN_IN_CODE: '271828' })).toThrow(/both or neither/);
+    expect(() => loadEnv({ ...base, ...review, REVIEW_SIGN_IN_PHONE: '9400000001' })).toThrow(/REVIEW_SIGN_IN_PHONE/);
+    expect(() => loadEnv({ ...base, ...review, REVIEW_SIGN_IN_CODE: '12345' })).toThrow(/REVIEW_SIGN_IN_CODE/);
+    for (const easy of ['000000', '111111', '123456', '654321', '890123']) expect(() => loadEnv({ ...base, ...review, REVIEW_SIGN_IN_CODE: easy })).toThrow(/too easy/);
+    expect(() => loadEnv({ ...base, ...review, APP_ENV: 'staging' })).toThrow(/required in staging/);
+    const on = loadEnv({ ...base, ...twilio, ...review, APP_ENV: 'production' });
+    expect(verificationFor(on)).toBeInstanceOf(ReviewVerificationAdapter);
+    // A number sign-in would rewrite (a leading 0) or refuse (not a mobile) could never match: boot refuses it.
+    for (const n of ['+9109400000001', '+15555550100', '+447700900123'])
+      expect(() => verificationFor(loadEnv({ ...base, ...twilio, ...review, REVIEW_SIGN_IN_PHONE: n, APP_ENV: 'production' }))).toThrow(/REVIEW_SIGN_IN_PHONE/);
+    expect(verificationFor(loadEnv({ ...base, ...twilio, APP_ENV: 'production' })).constructor.name).toBe('TwilioVerifyAdapter');
+    expect(verificationFor(loadEnv({ ...base, REVIEW_SIGN_IN_PHONE: '', REVIEW_SIGN_IN_CODE: '' })).constructor.name).toBe('DevVerificationAdapter');
   });
   it('treats REPLACE_ME placeholders as not set, so they never switch Twilio on', () => {
     const env = loadEnv({

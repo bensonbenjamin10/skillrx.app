@@ -1,0 +1,3031 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "icu-critical-care-essentials",
+    "title": "The ICU patient: severity scores, the ventilator, sedation and daily care",
+    "book": "harrisons-21e",
+    "chapter": 300,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "SOFA score",
+      "APACHE II",
+      "Mechanical ventilation",
+      "Ventilator settings",
+      "Weaning from ventilator",
+      "PADIS guideline",
+      "ICU delirium",
+      "CAM-ICU",
+      "ABCDEF bundle",
+      "Stress ulcer prophylaxis",
+      "ICU-acquired weakness",
+      "ICU nutrition"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2217,
+      "to": 2224
+    },
+    "guidelines": [
+      "SCCM PADIS guideline 2018",
+      "SCCM PADIS focused update 2025",
+      "ATS/ACCP Liberation from Mechanical Ventilation 2017",
+      "ESPEN guideline on clinical nutrition in the ICU 2023",
+      "ASPEN/SCCM nutrition support in the critically ill 2016 and 2022",
+      "MoHFW India Guidelines for ICU admission and discharge 2024",
+      "ATS guideline on ICU-acquired weakness 2014"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T10:00:00Z"
+  },
+  "warmup": [
+    "q-icu-peak",
+    "q-icu-camicu"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-icu-scores",
+      "level": 1,
+      "text": "Sizing up the critically ill patient",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-icu-approach",
+      "content": [
+        {
+          "text": "A critically ill patient has one or more failing organs that need support to keep them alive. "
+        },
+        {
+          "text": "Resuscitate first and diagnose alongside",
+          "bold": true
+        },
+        {
+          "text": ": airway, breathing, circulation, then disability and exposure, treating each problem as you find it. On the wards, an early warning score such as "
+        },
+        {
+          "text": "NEWS2",
+          "bold": true
+        },
+        {
+          "text": " (respiratory rate, oxygen saturation and supplemental oxygen, temperature, blood pressure, pulse, consciousness) picks up deterioration hours before a cardiac arrest, and a rising score should bring a senior or the ICU outreach team to the bed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-sofa",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "SOFA score",
+          "bold": true
+        },
+        {
+          "text": " grades six organs from 0 to 4 each: lungs (PaO2/FiO2), clotting (platelets), liver (bilirubin), circulation (blood pressure and vasopressor dose), brain (GCS) and kidneys (creatinine or urine output). The total runs 0 to 24, and it is repeated every day to show whether organ failure is getting better or worse. A rise of 2 or more with infection defines sepsis; the full table sits in the sepsis recognition note. A revised version, "
+        },
+        {
+          "text": "SOFA-2",
+          "bold": true
+        },
+        {
+          "text": ", was published in 2025 to fit modern support such as high-flow oxygen, ECMO and current vasopressor practice."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-apache",
+      "content": [
+        {
+          "text": "APACHE II",
+          "bold": true
+        },
+        {
+          "text": " is built from the worst values in the "
+        },
+        {
+          "text": "first 24 hours",
+          "bold": true
+        },
+        {
+          "text": " of 12 physiological variables (temperature, MAP, heart rate, respiratory rate, oxygenation, arterial pH, sodium, potassium, creatinine, haematocrit, white cell count and GCS), plus points for age and for severe chronic disease. It runs 0 to 71, and a higher score predicts a higher hospital mortality. APACHE IV, SAPS 3 and MPM do the same job with newer data. These scores were calibrated on populations: they compare units through the "
+        },
+        {
+          "text": "standardised mortality ratio",
+          "bold": true
+        },
+        {
+          "text": " (observed deaths divided by predicted deaths) and balance groups in trials. "
+        },
+        {
+          "text": "They do not decide whether one patient should be treated.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-icu-scores-table",
+      "caption": "Severity scores and what each one is for",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "When it is measured",
+        "What it is for"
+      ],
+      "rows": [
+        {
+          "id": "r-news",
+          "cells": [
+            [
+              {
+                "text": "NEWS2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Every set of ward observations"
+              }
+            ],
+            [
+              {
+                "text": "Spotting deterioration early and calling for help"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sofa",
+          "cells": [
+            [
+              {
+                "text": "SOFA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Daily"
+              }
+            ],
+            [
+              {
+                "text": "Tracking organ failure over time; defining sepsis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-apache",
+          "cells": [
+            [
+              {
+                "text": "APACHE II",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Worst values in the first 24 hours of ICU stay"
+              }
+            ],
+            [
+              {
+                "text": "Predicting hospital mortality for a group; benchmarking units"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-saps",
+          "cells": [
+            [
+              {
+                "text": "SAPS 3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Within 1 hour of ICU admission"
+              }
+            ],
+            [
+              {
+                "text": "Mortality prediction, less affected by early treatment"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-icu-scores-pearl",
+      "content": [
+        {
+          "text": "A severity score predicts for a group, not for the patient in front of you.",
+          "bold": true
+        },
+        {
+          "text": " No score is accurate enough to refuse or withdraw ICU care on its own."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-icu-apache",
+      "questionId": "q-icu-apache"
+    },
+    {
+      "type": "india",
+      "id": "b-icu-india-admit",
+      "content": [
+        {
+          "text": "In January 2024 the Union Ministry of Health and Family Welfare released India's first national "
+        },
+        {
+          "text": "guidelines for ICU admission and discharge",
+          "bold": true
+        },
+        {
+          "text": ", drawn up by an expert panel. They list organ failure needing support, or a high risk of it, as reasons to admit; advise against admission when care is judged futile or limited by an advance directive; and say a patient or family who refuses ICU care after being told the facts should not be admitted against their wishes. Indian ICUs often run short of beds, so the same guidance asks units to triage by who will benefit most. The multicentre "
+        },
+        {
+          "text": "INDICAPS",
+          "bold": true
+        },
+        {
+          "text": " study described the case mix of Indian ICUs: over a third of adult patients had a suspected or proven infection on the study day."
+        }
+      ],
+      "sources": [
+        "MoHFW, Government of India: Guidelines for ICU admission and discharge criteria (dated 2023, released January 2024)",
+        "Divatia JV et al. INDICAPS: Indian Intensive Care Case Mix and Practice Patterns Study, Indian J Crit Care Med 2016"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-icu-sofa",
+      "questionId": "q-icu-sofa"
+    },
+    {
+      "type": "heading",
+      "id": "h-icu-vent",
+      "level": 1,
+      "text": "The ventilator: modes, first settings and weaning",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-icu-vent-why",
+      "content": [
+        {
+          "text": "Intubate and ventilate for four reasons: "
+        },
+        {
+          "text": "failure to oxygenate",
+          "bold": true
+        },
+        {
+          "text": " (type 1 respiratory failure), "
+        },
+        {
+          "text": "failure to ventilate",
+          "bold": true
+        },
+        {
+          "text": " (type 2, a rising PaCO2 with acidosis), "
+        },
+        {
+          "text": "failure to protect the airway",
+          "bold": true
+        },
+        {
+          "text": " (a low GCS, vomiting, bulbar weakness) and a work of breathing the patient cannot keep up, as in shock. Non-invasive ventilation comes first in two settings with strong evidence: a COPD exacerbation with "
+        },
+        {
+          "text": "pH below 7.35",
+          "bold": true
+        },
+        {
+          "text": " and rising PaCO2, and cardiogenic pulmonary oedema. High-flow nasal oxygen is an option for many with hypoxaemic failure, but it must not delay a needed intubation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-icu-modes",
+      "caption": "Common ventilator modes",
+      "rowHeaders": true,
+      "columns": [
+        "Mode",
+        "You set",
+        "What varies",
+        "Watch"
+      ],
+      "rows": [
+        {
+          "id": "r-vc",
+          "cells": [
+            [
+              {
+                "text": "Volume control (assist-control)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Tidal volume and rate"
+              }
+            ],
+            [
+              {
+                "text": "Airway pressure"
+              }
+            ],
+            [
+              {
+                "text": "Plateau pressure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pc",
+          "cells": [
+            [
+              {
+                "text": "Pressure control",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Inspiratory pressure, time and rate"
+              }
+            ],
+            [
+              {
+                "text": "Tidal volume, with lung stiffness"
+              }
+            ],
+            [
+              {
+                "text": "Tidal volume and minute ventilation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ps",
+          "cells": [
+            [
+              {
+                "text": "Pressure support",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Support pressure and PEEP; the patient starts every breath"
+              }
+            ],
+            [
+              {
+                "text": "Rate and tidal volume"
+              }
+            ],
+            [
+              {
+                "text": "Apnoea: there is no backup rate"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-simv",
+          "cells": [
+            [
+              {
+                "text": "SIMV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Set breaths plus spontaneous breaths"
+              }
+            ],
+            [
+              {
+                "text": "Mixed"
+              }
+            ],
+            [
+              {
+                "text": "Largely abandoned: it slows weaning"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-icu-settings",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-vt",
+          "text": [
+            {
+              "text": "Tidal volume:",
+              "bold": true
+            },
+            {
+              "text": " 6 to 8 mL/kg of predicted body weight for every patient, from height not actual weight; 6 mL/kg in ARDS."
+            }
+          ]
+        },
+        {
+          "id": "i-rate",
+          "text": [
+            {
+              "text": "Rate:",
+              "bold": true
+            },
+            {
+              "text": " 14 to 20 a minute, then adjust to the pH."
+            }
+          ]
+        },
+        {
+          "id": "i-peep",
+          "text": [
+            {
+              "text": "PEEP:",
+              "bold": true
+            },
+            {
+              "text": " start at 5 cmH2O."
+            }
+          ]
+        },
+        {
+          "id": "i-fio2",
+          "text": [
+            {
+              "text": "FiO2:",
+              "bold": true
+            },
+            {
+              "text": " start high, then lower it to an SpO2 of about 92 to 96%; 88 to 92% if the patient retains CO2."
+            }
+          ]
+        },
+        {
+          "id": "i-plat",
+          "text": [
+            {
+              "text": "Plateau pressure:",
+              "bold": true
+            },
+            {
+              "text": " 30 cmH2O or less."
+            }
+          ]
+        },
+        {
+          "id": "i-abg",
+          "text": [
+            {
+              "text": "Check:",
+              "bold": true
+            },
+            {
+              "text": " an arterial gas 20 to 30 minutes after any big change."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-pressures",
+      "content": [
+        {
+          "text": "An "
+        },
+        {
+          "text": "inspiratory hold",
+          "bold": true
+        },
+        {
+          "text": " separates two pressures. The "
+        },
+        {
+          "text": "peak",
+          "bold": true
+        },
+        {
+          "text": " pressure is what it takes to push gas through the tube and airways and stretch the lung. The "
+        },
+        {
+          "text": "plateau",
+          "bold": true
+        },
+        {
+          "text": ", measured with no flow, reflects the lung and chest wall alone. So a "
+        },
+        {
+          "text": "high peak with a normal plateau",
+          "bold": true
+        },
+        {
+          "text": " means resistance: a kinked or bitten tube, secretions, bronchospasm. "
+        },
+        {
+          "text": "Both high",
+          "bold": true
+        },
+        {
+          "text": " means a stiff lung or chest: pneumothorax, pulmonary oedema, ARDS, collapse, a tube in the right main bronchus, or a tense abdomen. Plateau minus PEEP is the "
+        },
+        {
+          "text": "driving pressure",
+          "bold": true
+        },
+        {
+          "text": ", the stretch each breath puts on the lung that is still open."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-icu-dopes",
+      "mnemonic": "DOPES",
+      "expansion": [
+        {
+          "text": "When a ventilated patient suddenly desaturates: "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "isplaced tube (oesophagus, right main bronchus, out), "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "bstructed tube (secretions, kinking, biting), "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "neumothorax, "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "quipment failure (disconnect, oxygen supply), "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "tacked breaths (auto-PEEP). Take the patient off the ventilator and hand-bag with 100% oxygen while you look: if bagging is easy the problem is likely the machine."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-ards-pointer",
+      "content": [
+        {
+          "text": "In ARDS the same rules tighten: 6 mL/kg, plateau 30 or less, driving pressure kept low, higher PEEP in moderate to severe disease, and prone position when PaO2/FiO2 stays below 150. These are taught in the ARDS lung-protective ventilation note."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-icu-peak",
+      "questionId": "q-icu-peak"
+    },
+    {
+      "type": "trap",
+      "id": "b-icu-autopeep",
+      "title": "Where people go wrong: bagging the asthmatic faster",
+      "content": [
+        {
+          "text": "In severe asthma or COPD the lungs cannot empty before the next breath, so air is trapped and "
+        },
+        {
+          "text": "auto-PEEP",
+          "bold": true
+        },
+        {
+          "text": " builds. Intrathoracic pressure rises, venous return falls and the patient becomes hypotensive, even to PEA. Bagging or setting a fast rate to fix the PaCO2 makes it worse. "
+        },
+        {
+          "text": "Disconnect the circuit for a few seconds to let the chest empty",
+          "bold": true
+        },
+        {
+          "text": ", then use a low rate, a short inspiratory time and a long expiratory time, treat the bronchospasm and accept a high PaCO2 (permissive hypercapnia) while the pH stays tolerable."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-weaning",
+      "content": [
+        {
+          "text": "Most ventilated patients can come off once the cause is improving. "
+        },
+        {
+          "text": "Screen every morning",
+          "bold": true
+        },
+        {
+          "text": ": oxygenation adequate on FiO2 0.4 to 0.5 and PEEP 8 or less, haemodynamically stable on no or low-dose vasopressor, rousable, and able to cough. If the screen is passed, give a "
+        },
+        {
+          "text": "spontaneous breathing trial (SBT)",
+          "bold": true
+        },
+        {
+          "text": " of 30 to 120 minutes on low pressure support (5 to 8 cmH2O) or a T-piece; the ATS/ACCP 2017 guideline prefers pressure support for the first trial. Stop the trial for a respiratory rate above 35, SpO2 below 90%, a large rise in heart rate or blood pressure, sweating or agitation. A patient who passes and can protect the airway is extubated. Those at high risk of failure (older, heart or lung disease, hypercapnia) go straight onto NIV or high-flow oxygen after extubation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-icu-autopeep",
+      "questionId": "q-icu-autopeep"
+    },
+    {
+      "type": "pearl",
+      "id": "b-icu-rsbi-pearl",
+      "content": [
+        {
+          "text": "Fast and shallow fails.",
+          "bold": true
+        },
+        {
+          "text": " The rapid shallow breathing index (rate divided by tidal volume in litres) above about "
+        },
+        {
+          "text": "105",
+          "bold": true
+        },
+        {
+          "text": " predicts a failed trial."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-vap",
+      "content": [
+        {
+          "text": "Ventilator-associated pneumonia is the commonest ICU infection in ventilated patients. Cut the risk with the "
+        },
+        {
+          "text": "head of the bed at 30 to 45 degrees",
+          "bold": true
+        },
+        {
+          "text": ", daily sedation breaks and breathing trials so the tube comes out sooner, subglottic secretion drainage, oral care with toothbrushing, and avoiding needless circuit changes. Routine chlorhexidine mouthwash has fallen out of favour after studies suggested harm."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-icu-sbt",
+      "questionId": "q-icu-sbt"
+    },
+    {
+      "type": "heading",
+      "id": "h-icu-sedation",
+      "level": 1,
+      "text": "Pain, sedation and delirium: PADIS and the ABCDEF bundle",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-icu-analgesia",
+      "content": [
+        {
+          "text": "Treat "
+        },
+        {
+          "text": "pain first",
+          "bold": true
+        },
+        {
+          "text": ". ICU patients hurt from tubes, lines, turning and suctioning, and pain often looks like agitation. Ask those who can answer with a 0 to 10 scale; in those who cannot, use a behavioural tool such as the "
+        },
+        {
+          "text": "Critical-Care Pain Observation Tool (CPOT)",
+          "bold": true
+        },
+        {
+          "text": " or the Behavioral Pain Scale. The SCCM "
+        },
+        {
+          "text": "PADIS 2018",
+          "bold": true
+        },
+        {
+          "text": " guideline (pain, agitation and sedation, delirium, immobility, sleep) favours "
+        },
+        {
+          "text": "analgesia-first sedation",
+          "bold": true
+        },
+        {
+          "text": ": an opioid such as fentanyl before any sedative, with paracetamol, low-dose ketamine or a neuropathic agent to spare opioids."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-sedation",
+      "content": [
+        {
+          "text": "Aim for "
+        },
+        {
+          "text": "light sedation",
+          "bold": true
+        },
+        {
+          "text": ": a patient who is calm and opens the eyes to voice (RASS 0 to -2). Deep sedation in the first 48 hours is linked with longer ventilation and higher mortality. Keep deep sedation for clear reasons: raised intracranial pressure, refractory status epilepticus, severe ARDS needing paralysis. PADIS 2018 suggests "
+        },
+        {
+          "text": "propofol or dexmedetomidine over benzodiazepines",
+          "bold": true
+        },
+        {
+          "text": ". Keep it light either by a nurse-led protocol or by stopping the infusion each day (a "
+        },
+        {
+          "text": "spontaneous awakening trial",
+          "bold": true
+        },
+        {
+          "text": ")."
+        },
+        {
+          "text": " The SCCM "
+        },
+        {
+          "text": "2025 focused update",
+          "bold": true
+        },
+        {
+          "text": " now suggests dexmedetomidine over propofol for light sedation in ventilated adults, at the cost of bradycardia; propofol stays the choice when deeper sedation is needed."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-icu-rass",
+      "caption": "The Richmond Agitation-Sedation Scale (RASS), short form",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "What you see"
+      ],
+      "rows": [
+        {
+          "id": "r-r4",
+          "cells": [
+            [
+              {
+                "text": "+4 Combative",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Violent, a danger to staff"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r2",
+          "cells": [
+            [
+              {
+                "text": "+2 Agitated",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Frequent purposeless movement, fights the ventilator"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r0",
+          "cells": [
+            [
+              {
+                "text": "0 Alert and calm",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The target for most patients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm1",
+          "cells": [
+            [
+              {
+                "text": "-1 Drowsy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Wakes to voice with eye contact for 10 seconds or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2",
+          "cells": [
+            [
+              {
+                "text": "-2 Light sedation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Wakes briefly to voice, eye contact under 10 seconds"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm3",
+          "cells": [
+            [
+              {
+                "text": "-3 Moderate sedation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Moves or opens eyes to voice, no eye contact"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm4",
+          "cells": [
+            [
+              {
+                "text": "-4 Deep sedation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No response to voice; moves to physical stimulation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm5",
+          "cells": [
+            [
+              {
+                "text": "-5 Unrousable",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No response to voice or touch"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-icu-drugs",
+      "caption": "ICU sedatives and analgesics: what to know",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Strength",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-propofol",
+          "cells": [
+            [
+              {
+                "text": "Propofol",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fast on and off; easy to lighten for a wake-up test"
+              }
+            ],
+            [
+              {
+                "text": "Hypotension; high triglycerides; propofol infusion syndrome (acidosis, rhabdomyolysis, heart failure) at high doses for long"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dex",
+          "cells": [
+            [
+              {
+                "text": "Dexmedetomidine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Alpha-2 agonist; rousable, cooperative sedation without breathing depression; less delirium than benzodiazepines"
+              }
+            ],
+            [
+              {
+                "text": "Bradycardia and hypotension; cannot give deep sedation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-midaz",
+          "cells": [
+            [
+              {
+                "text": "Midazolam",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cheap, cardiovascularly stable"
+              }
+            ],
+            [
+              {
+                "text": "Accumulates in liver and kidney failure; causes delirium and delayed waking"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fent",
+          "cells": [
+            [
+              {
+                "text": "Fentanyl",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Opioid of choice for analgesia-first sedation"
+              }
+            ],
+            [
+              {
+                "text": "Accumulates in long infusions; ileus; chest wall rigidity with rapid boluses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ket",
+          "cells": [
+            [
+              {
+                "text": "Ketamine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Analgesia and bronchodilation; keeps blood pressure up"
+              }
+            ],
+            [
+              {
+                "text": "Secretions, emergence phenomena"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-icu-sedative",
+      "questionId": "q-icu-sedative"
+    },
+    {
+      "type": "text",
+      "id": "b-icu-delirium",
+      "content": [
+        {
+          "text": "Delirium",
+          "bold": true
+        },
+        {
+          "text": " affects a large share of ventilated patients, often well over half, and predicts death, longer stay and lasting cognitive impairment. The "
+        },
+        {
+          "text": "hypoactive",
+          "bold": true
+        },
+        {
+          "text": " form (quiet, withdrawn, drowsy) is the commonest and the most often missed. Screen every shift with the "
+        },
+        {
+          "text": "CAM-ICU",
+          "bold": true
+        },
+        {
+          "text": " or the ICDSC, once the patient is rousable (RASS -3 or lighter). CAM-ICU is positive with feature 1, an "
+        },
+        {
+          "text": "acute change or fluctuating course",
+          "bold": true
+        },
+        {
+          "text": ", and feature 2, "
+        },
+        {
+          "text": "inattention",
+          "bold": true
+        },
+        {
+          "text": " (squeezes on the wrong letters when you spell a word), plus either feature 3, an "
+        },
+        {
+          "text": "altered level of consciousness",
+          "bold": true
+        },
+        {
+          "text": " (any RASS other than 0), or feature 4, "
+        },
+        {
+          "text": "disorganised thinking",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-delirium-manage",
+      "content": [
+        {
+          "text": "Look for the cause and fix it: hypoxia, sepsis, pain, urinary retention, constipation, withdrawal of alcohol or nicotine, and drugs, above all "
+        },
+        {
+          "text": "benzodiazepines and anticholinergics",
+          "bold": true
+        },
+        {
+          "text": ". Prevention is mostly not a drug: reorientation, glasses and hearing aids, a quiet dark night and a bright day, early mobilisation, and family at the bedside. PADIS 2018 advises "
+        },
+        {
+          "text": "against routine haloperidol, an atypical antipsychotic or a statin",
+          "bold": true
+        },
+        {
+          "text": " to prevent or treat delirium, and the MIND-USA trial found no benefit; the 2025 focused update makes no recommendation for or against antipsychotics, and suggests melatonin to improve sleep. A short course of an antipsychotic may still be used for distressing hallucinations or danger, and dexmedetomidine helps when agitated delirium is what keeps a patient on the ventilator. Physical restraints make delirium worse."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-icu-hypo-trap",
+      "title": "Where people go wrong: the quiet patient is settled",
+      "content": [
+        {
+          "text": "A drowsy, still patient who does not pull at lines looks comfortable, and the chart says \"calm\". Many of them have "
+        },
+        {
+          "text": "hypoactive delirium",
+          "bold": true
+        },
+        {
+          "text": ", which carries the same risk as the agitated kind. "
+        },
+        {
+          "text": "If you do not test attention with the CAM-ICU, you will miss most delirium.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-icu-camicu",
+      "questionId": "q-icu-camicu"
+    },
+    {
+      "type": "list",
+      "id": "b-icu-abcdef",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "A: Assess, prevent and manage pain",
+              "bold": true
+            },
+            {
+              "text": ", with CPOT or a 0 to 10 scale."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "B: Both spontaneous awakening and breathing trials",
+              "bold": true
+            },
+            {
+              "text": ", paired each morning."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "C: Choice of analgesia and sedation",
+              "bold": true
+            },
+            {
+              "text": ": analgesia first, light, no benzodiazepine where possible."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "D: Delirium: assess, prevent and manage",
+              "bold": true
+            },
+            {
+              "text": ", CAM-ICU every shift."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "E: Early mobility and exercise",
+              "bold": true
+            },
+            {
+              "text": ", from sitting up to walking on the ventilator."
+            }
+          ]
+        },
+        {
+          "id": "i-f",
+          "text": [
+            {
+              "text": "F: Family engagement and empowerment",
+              "bold": true
+            },
+            {
+              "text": ", at rounds and at the bedside."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-bundle-evidence",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ABCDEF bundle",
+          "bold": true
+        },
+        {
+          "text": " puts the PADIS advice into a daily routine. In a study of over 15,000 adults across 68 ICUs (Pun 2019), the more of the bundle a patient received, the lower their death rate, the fewer days of coma and delirium, and the less often they were restrained or readmitted to the ICU. The "
+        },
+        {
+          "text": "ABC trial",
+          "bold": true
+        },
+        {
+          "text": " (2008) had already shown that pairing a daily wake-up with a breathing trial shortened ventilation and improved survival at one year."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-icu-lesson",
+      "title": "Morning round: wake, breathe, move",
+      "minutes": 5,
+      "reason": "The ABCDEF bundle is a sequence of daily checks, each with its own safety screen. Making each call in order on one patient teaches the routine better than reading the letters.",
+      "intro": "Walk one ventilated patient through the morning checks.",
+      "case": [
+        {
+          "text": "A 58-year-old man is on day 3 of ventilation for pneumonia. He is on "
+        },
+        {
+          "text": "midazolam and fentanyl infusions",
+          "bold": true
+        },
+        {
+          "text": ", RASS -4, FiO2 0.4, PEEP 6, noradrenaline 0.04 microgram/kg/min and falling."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What is the first move of the morning?",
+          "hint": "He is deeper than he needs to be, and nothing calls for deep sedation.",
+          "why": [
+            {
+              "text": "Nothing here calls for deep sedation. "
+            },
+            {
+              "text": "Stop the midazolam",
+              "bold": true
+            },
+            {
+              "text": " for a spontaneous awakening trial, keep the analgesia going, and plan to switch to propofol or dexmedetomidine if he needs a sedative later."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-sat",
+              "text": "Stop the midazolam for a wake-up trial, keep the fentanyl running",
+              "right": true
+            },
+            {
+              "id": "op-sbt",
+              "text": "Start a breathing trial at RASS -4",
+              "why": "A deeply sedated patient cannot be judged on a breathing trial; wake him first."
+            },
+            {
+              "id": "op-nmb",
+              "text": "Add a neuromuscular blocker for better synchrony",
+              "why": "He is not fighting the ventilator and has no severe ARDS; paralysis adds weakness."
+            },
+            {
+              "id": "op-wait",
+              "text": "Wait until the noradrenaline is off",
+              "why": "Low-dose, falling vasopressor is not a reason to keep him deeply sedated."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-screen",
+          "prompt": "Before stopping a sedative, screen for safety. Sort each finding.",
+          "hint": "Ask whether waking him would be dangerous.",
+          "why": [
+            {
+              "text": "Hold the wake-up trial for active seizures, alcohol withdrawal, a running neuromuscular blocker, raised intracranial pressure or active myocardial ischaemia. Low-dose vasopressor and modest oxygen needs are not reasons."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-hold",
+              "label": "Hold the wake-up trial"
+            },
+            {
+              "id": "bin-go",
+              "label": "Safe to wake"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-seiz",
+              "text": "Seizures in the last hour",
+              "bin": "bin-hold",
+              "why": "Sedation is treating the seizures."
+            },
+            {
+              "id": "it-nmb",
+              "text": "Cisatracurium infusion running",
+              "bin": "bin-hold",
+              "why": "Waking a paralysed patient is awareness under paralysis."
+            },
+            {
+              "id": "it-icp",
+              "text": "ICP 28 mmHg on treatment",
+              "bin": "bin-hold",
+              "why": "Sedation is one of the ICP measures."
+            },
+            {
+              "id": "it-nor",
+              "text": "Noradrenaline 0.04 microgram/kg/min and falling",
+              "bin": "bin-go",
+              "why": "Low, falling dose: fine."
+            },
+            {
+              "id": "it-fio2",
+              "text": "FiO2 0.4 with PEEP 6",
+              "bin": "bin-go",
+              "why": "Modest support: fine."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-sbt",
+          "prompt": "Forty minutes later he opens his eyes to voice, squeezes your hand and is calm. What next?",
+          "adds": "RASS 0, no pain on CPOT, SpO2 95% on FiO2 0.4.",
+          "hint": "He has passed the wake-up; pair it with the next letter.",
+          "why": [
+            {
+              "text": "He passed the wake-up trial and the breathing screen, so give a "
+            },
+            {
+              "text": "spontaneous breathing trial",
+              "bold": true
+            },
+            {
+              "text": " now, on low pressure support for 30 to 120 minutes."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-trial",
+              "text": "Spontaneous breathing trial on pressure support 5 to 8 cmH2O",
+              "right": true
+            },
+            {
+              "id": "op-restart",
+              "text": "Restart midazolam at the old rate",
+              "why": "He is calm; restarting the benzodiazepine undoes the gain and invites delirium."
+            },
+            {
+              "id": "op-trach",
+              "text": "Book a tracheostomy",
+              "why": "Day 3 and improving: he may be extubated today."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-pass",
+          "prompt": "He breathes comfortably for an hour on pressure support. What else goes into today's plan?",
+          "why": [
+            {
+              "text": "A passed trial and a good cough mean extubation. The rest of the bundle carries on after the tube is out."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Extubate",
+              "bold": true
+            },
+            {
+              "text": ", then: CAM-ICU every shift, sit him out of bed today with the physiotherapist, bring his family in, and keep analgesia going without a benzodiazepine."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Each morning: assess pain and treat it first. Stop the sedative for a wake-up trial unless there are seizures, alcohol withdrawal, a running neuromuscular blocker, raised ICP or active ischaemia. If he wakes calmly, pair it with a spontaneous breathing trial on low pressure support; if he passes and can cough, extubate. Then screen for delirium each shift, mobilise early and involve the family."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-icu-daily",
+      "level": 1,
+      "text": "Daily care: feeding, prophylaxis and ICU-acquired weakness",
+      "minutes": 7
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-icu-fasthugs",
+      "mnemonic": "FAST HUGS BID",
+      "expansion": [
+        {
+          "text": "A daily checklist for every ICU patient: "
+        },
+        {
+          "text": "F",
+          "bold": true
+        },
+        {
+          "text": "eeding, "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "nalgesia, "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "edation, "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "hromboprophylaxis, "
+        },
+        {
+          "text": "H",
+          "bold": true
+        },
+        {
+          "text": "ead of bed up, "
+        },
+        {
+          "text": "U",
+          "bold": true
+        },
+        {
+          "text": "lcer (stress ulcer) prophylaxis if indicated, "
+        },
+        {
+          "text": "G",
+          "bold": true
+        },
+        {
+          "text": "lucose control, "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "pontaneous breathing trial; then "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": "owels, "
+        },
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": "ndwelling catheters (does each line still need to be in?), "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "e-escalation of antibiotics."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-nutrition",
+      "content": [
+        {
+          "text": "Start "
+        },
+        {
+          "text": "enteral feeding within 24 to 48 hours",
+          "bold": true
+        },
+        {
+          "text": " once the patient is resuscitated and stable; the gut is the preferred route, and gastric feeding is the first choice. Do not chase full calorie targets in the first days: ESPEN 2023 advises building up to about "
+        },
+        {
+          "text": "70% of energy needs in the first week",
+          "bold": true
+        },
+        {
+          "text": ", with protein raised step by step towards about 1.3 g/kg a day. The EFFORT Protein trial found no gain from high protein and possible harm in patients with acute kidney injury. When enteral feeding is impossible, ESPEN suggests starting parenteral nutrition within 3 to 7 days, sooner in the malnourished. Watch phosphate, potassium and magnesium in the first days: "
+        },
+        {
+          "text": "refeeding syndrome",
+          "bold": true
+        },
+        {
+          "text": " hits the undernourished, and thiamine goes in before the first feed."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-icu-feed-pearl",
+      "content": [
+        {
+          "text": "Feed the gut early, but gently.",
+          "bold": true
+        },
+        {
+          "text": " Early, modest enteral feeding beats both starving and overfeeding."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-icu-prophylaxis",
+      "caption": "Daily prophylaxis in the ICU",
+      "rowHeaders": true,
+      "columns": [
+        "What",
+        "Who",
+        "How",
+        "Evidence"
+      ],
+      "rows": [
+        {
+          "id": "r-vte",
+          "cells": [
+            [
+              {
+                "text": "Venous thromboembolism",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Almost every ICU patient"
+              }
+            ],
+            [
+              {
+                "text": "LMWH or unfractionated heparin; intermittent pneumatic compression only if bleeding risk bars heparin"
+              }
+            ],
+            [
+              {
+                "text": "Adding compression to heparin did not cut DVT (PREVENT 2019)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sup",
+          "cells": [
+            [
+              {
+                "text": "Stress ulcer bleeding",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ventilated patients and those with coagulopathy, shock or a past GI bleed"
+              }
+            ],
+            [
+              {
+                "text": "A proton pump inhibitor such as pantoprazole; stop when the risk ends"
+              }
+            ],
+            [
+              {
+                "text": "Pantoprazole cut clinically important bleeding in ventilated adults without a clear mortality or pneumonia cost (REVISE 2024)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            [
+              {
+                "text": "Hyperglycaemia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Every patient"
+              }
+            ],
+            [
+              {
+                "text": "Insulin when glucose is 180 mg/dL or more; target 140 to 180 mg/dL"
+              }
+            ],
+            [
+              {
+                "text": "Tight control (81 to 108) raised mortality in NICE-SUGAR 2009"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-icu-feed",
+      "questionId": "q-icu-feed"
+    },
+    {
+      "type": "trap",
+      "id": "b-icu-sup-trap",
+      "title": "Where people go wrong: a PPI for everyone, forever",
+      "content": [
+        {
+          "text": "Stress ulcer prophylaxis is started in the ICU and quietly carried on to the ward and home. A proton pump inhibitor without a risk factor brings "
+        },
+        {
+          "text": "C. difficile",
+          "bold": true
+        },
+        {
+          "text": " and pneumonia risk with no benefit. "
+        },
+        {
+          "text": "Give it to patients at risk, and stop it when the risk ends",
+          "bold": true
+        },
+        {
+          "text": ", at the latest when the patient leaves the ICU."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-icuaw",
+      "content": [
+        {
+          "text": "ICU-acquired weakness",
+          "bold": true
+        },
+        {
+          "text": " is a symmetrical, flaccid weakness of the limbs, worse in the legs and proximal muscles, with the face largely spared, that develops during critical illness with no other cause. At the bedside it is a "
+        },
+        {
+          "text": "Medical Research Council (MRC) sum score below 48 out of 60",
+          "bold": true
+        },
+        {
+          "text": " (six muscle groups on each side, graded 0 to 5), tested in an awake, cooperative patient. Risk factors are sepsis, multi-organ failure, long immobility, hyperglycaemia and possibly steroids and neuromuscular blockers. It delays weaning and leaves months of disability. Prevent it with "
+        },
+        {
+          "text": "early mobilisation, light sedation and glucose control",
+          "bold": true
+        },
+        {
+          "text": ". Telling polyneuropathy from myopathy, and both from Guillain-Barré syndrome, is taught in the note on nervous system disorders in critical care."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-icu-pics",
+      "content": [
+        {
+          "text": "Many survivors leave with "
+        },
+        {
+          "text": "post-intensive care syndrome",
+          "bold": true
+        },
+        {
+          "text": ": new weakness, poorer memory and concentration, and anxiety, depression or post-traumatic stress, sometimes in the family too. ICU diaries, early rehabilitation and a follow-up clinic help."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-icu-icuaw",
+      "questionId": "q-icu-icuaw"
+    },
+    {
+      "type": "summary",
+      "id": "b-icu-summary",
+      "points": [
+        {
+          "id": "p-scores",
+          "text": [
+            {
+              "text": "SOFA (daily, six organs, 0 to 24) tracks organ failure; APACHE II (worst first-24-hour values, 0 to 71) predicts mortality for groups. Scores never decide for one patient."
+            }
+          ]
+        },
+        {
+          "id": "p-vent",
+          "text": [
+            {
+              "text": "Start every ventilated patient at 6 to 8 mL/kg predicted body weight, PEEP 5, plateau 30 or less. High peak with normal plateau: the tube or airways; both high: the lung or chest."
+            }
+          ]
+        },
+        {
+          "id": "p-asthma",
+          "text": [
+            {
+              "text": "Hypotension after intubation in asthma: disconnect, then slow the rate and lengthen expiration."
+            }
+          ]
+        },
+        {
+          "id": "p-wean",
+          "text": [
+            {
+              "text": "Screen every morning; SBT 30 to 120 minutes on low pressure support; rapid shallow breathing index above 105 predicts failure."
+            }
+          ]
+        },
+        {
+          "id": "p-padis",
+          "text": [
+            {
+              "text": "PADIS 2018: analgesia first, light sedation (RASS 0 to -2), propofol or dexmedetomidine over benzodiazepines (2025: dexmedetomidine preferred for light sedation), CAM-ICU every shift, no routine antipsychotics."
+            }
+          ]
+        },
+        {
+          "id": "p-bundle",
+          "text": [
+            {
+              "text": "ABCDEF: pain, both trials, choice of drugs, delirium, early mobility, family."
+            }
+          ]
+        },
+        {
+          "id": "p-daily",
+          "text": [
+            {
+              "text": "Enteral feeding in 24 to 48 hours, building up; heparin thromboprophylaxis; PPI only when at risk; glucose 140 to 180 mg/dL."
+            }
+          ]
+        },
+        {
+          "id": "p-icuaw",
+          "text": [
+            {
+              "text": "ICU-acquired weakness: MRC sum below 48, face spared; prevent with early mobilisation and light sedation."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-icu-apache",
+      "stem": "An ICU audit finds that 30% of its patients died in hospital, while their APACHE II scores predicted 25%. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The standardised mortality ratio is 1.2: more deaths than the case mix predicts"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The unit admits sicker patients than average"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "APACHE II overestimated the risk of these patients"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Each patient with a score above 25 should not have been admitted"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Sicker patients raise the predicted mortality too, so case mix is already counted in the 25%. The excess is beyond what severity explains."
+            }
+          ],
+          "C": [
+            {
+              "text": "If APACHE II overestimated risk, observed deaths would be lower than predicted, not higher."
+            }
+          ],
+          "D": [
+            {
+              "text": "APACHE II is a population tool. It cannot select individual patients for refusal."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The standardised mortality ratio is observed over predicted deaths: 30 divided by 25 is "
+          },
+          {
+            "text": "1.2",
+            "bold": true
+          },
+          {
+            "text": ". A ratio above 1 means more deaths than the case mix explains, which prompts a review of processes of care. It says nothing about any single patient."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "SMR = observed / predicted. Above 1: worse than expected."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: 30/25 = 1.2."
+            }
+          ],
+          "B": [
+            {
+              "text": "Case mix is already in the prediction."
+            }
+          ],
+          "C": [
+            {
+              "text": "That would give an SMR below 1."
+            }
+          ],
+          "D": [
+            {
+              "text": "Scores are not for individual triage."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Critical Illness"
+          },
+          {
+            "source": "Knaus WA et al. APACHE II, Crit Care Med 1985"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "severity-scores"
+      ],
+      "teaches": [
+        "b-icu-apache"
+      ]
+    },
+    {
+      "id": "q-icu-sofa",
+      "stem": "A patient with pneumonia is on day 4 in the ICU. The team wants one score, repeated daily, to show whether her organ failure is improving. Which fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "APACHE II"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "SOFA"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "SAPS 3"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "qSOFA"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "APACHE II is the best known ICU score, but it uses the worst values of the first 24 hours only and predicts mortality; it is not built to be repeated."
+            }
+          ],
+          "C": [
+            {
+              "text": "SAPS 3 is taken within an hour of admission, for mortality prediction."
+            }
+          ],
+          "D": [
+            {
+              "text": "qSOFA is a bedside prompt outside the ICU; it does not grade organ failure."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "SOFA grades six organs 0 to 4 and is designed to be "
+          },
+          {
+            "text": "repeated daily",
+            "bold": true
+          },
+          {
+            "text": ", so its trend tracks organ failure. APACHE II and SAPS 3 are fixed admission snapshots used to predict mortality for groups."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "SOFA = Sequential: it is meant to be repeated."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Admission snapshot."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: daily organ failure trend."
+            }
+          ],
+          "C": [
+            {
+              "text": "Admission snapshot."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ward screening prompt."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Critical Illness"
+          },
+          {
+            "source": "Vincent JL et al. The SOFA score, Intensive Care Med 1996"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "severity-scores"
+      ],
+      "teaches": [
+        "b-icu-sofa",
+        "b-icu-scores-table"
+      ]
+    },
+    {
+      "id": "q-icu-peak",
+      "stem": "A ventilated man on volume control suddenly has a peak pressure of 45 cmH2O. An inspiratory hold shows a plateau of 18 cmH2O, unchanged from an hour ago. What is the likeliest cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Tension pneumothorax"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A mucus plug or kinked tube"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Worsening pulmonary oedema"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Endobronchial (right main bronchus) intubation"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A pneumothorax is the frightening cause of high pressures, so it comes to mind first. But it stiffens the lung and chest, raising the plateau too."
+            }
+          ],
+          "C": [
+            {
+              "text": "Oedema makes the lung stiff: plateau rises with peak."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ventilating one lung with the whole tidal volume overstretches it: the plateau rises."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Peak rose while plateau stayed the same, so the extra pressure is spent on "
+          },
+          {
+            "text": "resistance",
+            "bold": true
+          },
+          {
+            "text": " in the tube or airways, not on lung stiffness. Suction, check for kinking or biting, and treat bronchospasm."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "High peak, normal plateau: the pipe. Both high: the lung."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Raises plateau."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: airway resistance."
+            }
+          ],
+          "C": [
+            {
+              "text": "Raises plateau."
+            }
+          ],
+          "D": [
+            {
+              "text": "Raises plateau."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Critical Illness"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ventilation"
+      ],
+      "teaches": [
+        "b-icu-pressures"
+      ]
+    },
+    {
+      "id": "q-icu-autopeep",
+      "stem": "A 24-year-old with life-threatening asthma is intubated. Five minutes later on a rate of 24 his BP falls from 120/70 to 70/40 mmHg and the peak pressure is climbing. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Increase the rate to bring down the PaCO2"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Briefly disconnect him from the ventilator"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Give a 1 L fluid bolus and start noradrenaline"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Insert bilateral chest drains"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A high PaCO2 tempts a faster rate, but a faster rate leaves even less time to breathe out and traps more air."
+            }
+          ],
+          "C": [
+            {
+              "text": "Fluid and vasopressor may be needed after, but they do not remove the trapped air that is causing the hypotension."
+            }
+          ],
+          "D": [
+            {
+              "text": "Pneumothorax is possible in asthma, but breath stacking is far more common just after intubation; disconnection tests and treats it in seconds."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Hypotension soon after intubating a patient with asthma is "
+          },
+          {
+            "text": "dynamic hyperinflation",
+            "bold": true
+          },
+          {
+            "text": " until proved otherwise. Disconnect to let the chest empty; if the BP returns, restart with a low rate and a long expiratory time and accept a high PaCO2."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Asthma on the ventilator: slow it down, let it out."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Worsens air trapping."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: lets the trapped air out."
+            }
+          ],
+          "C": [
+            {
+              "text": "Supportive, not the fix."
+            }
+          ],
+          "D": [
+            {
+              "text": "Only if a pneumothorax is found."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Critical Illness"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ventilation",
+        "asthma"
+      ],
+      "teaches": [
+        "b-icu-autopeep"
+      ]
+    },
+    {
+      "id": "q-icu-sbt",
+      "stem": "A woman on day 5 of ventilation for pneumonia is on FiO2 0.35, PEEP 6, off vasopressors and awake. On a 30-minute pressure support trial her rate rises to 38 with a tidal volume of 250 mL and SpO2 falls to 87%. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Extubate to high-flow nasal oxygen"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Stop the trial, return to full support and look for the cause"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Continue the trial to 120 minutes"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Perform a tracheostomy today"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Post-extubation high-flow helps patients who passed the trial and are at risk; it does not rescue a failed trial."
+            }
+          ],
+          "C": [
+            {
+              "text": "Longer trials do not convert a failed one; pushing on only exhausts the muscles."
+            }
+          ],
+          "D": [
+            {
+              "text": "Tracheostomy is considered for prolonged weaning, not after one failed trial on day 5."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "She has "
+          },
+          {
+            "text": "failed the SBT",
+            "bold": true
+          },
+          {
+            "text": ": rate above 35, a rapid shallow breathing index of about 150, SpO2 below 90%. Return to restful ventilation, find the reason (fluid, secretions, weakness, heart failure, sedation) and screen again the next morning."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Failed trial: rest, find why, try again tomorrow."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Only after a passed trial."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Do not prolong a failed trial."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too early."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Critical Illness"
+          },
+          {
+            "source": "ATS/ACCP Clinical Practice Guideline: Liberation from Mechanical Ventilation, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "weaning"
+      ],
+      "teaches": [
+        "b-icu-weaning",
+        "b-icu-rsbi-pearl"
+      ]
+    },
+    {
+      "id": "q-icu-sedative",
+      "stem": "A 70-year-old ventilated for pneumonia needs sedation for at least 2 to 3 more days. Her liver and kidneys are failing. Which plan follows PADIS 2018?",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Midazolam infusion to RASS -4"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Fentanyl for analgesia, then propofol to RASS 0 to -2"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Lorazepam boluses as needed"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Deep sedation with midazolam and a daily neuromuscular blocker"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Midazolam is cheap and keeps the BP steady, which is why it is still widely used. But it accumulates in organ failure, prolongs ventilation and drives delirium, and RASS -4 is too deep without a reason."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lorazepam is still a benzodiazepine, with the same delirium and accumulation problems, and its solvent propylene glycol can build up."
+            }
+          ],
+          "D": [
+            {
+              "text": "Paralysis has narrow uses such as severe ARDS; it needs deep sedation and adds weakness."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "PADIS 2018: "
+          },
+          {
+            "text": "analgesia first",
+            "bold": true
+          },
+          {
+            "text": ", then "
+          },
+          {
+            "text": "light sedation",
+            "bold": true
+          },
+          {
+            "text": " (RASS 0 to -2) with "
+          },
+          {
+            "text": "propofol or dexmedetomidine rather than a benzodiazepine",
+            "bold": true
+          },
+          {
+            "text": ". Propofol wears off fast, which matters when the liver and kidneys cannot clear drugs."
+          },
+          {
+            "text": " The 2025 focused update would favour dexmedetomidine for light sedation; either beats a benzodiazepine."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Analgesia first, light sedation, no benzos if you can help it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too deep, wrong drug."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Benzodiazepine."
+            }
+          ],
+          "D": [
+            {
+              "text": "No indication."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "SCCM PADIS guideline, Devlin JW et al., Crit Care Med 2018"
+          },
+          {
+            "source": "SCCM focused update to the PADIS guidelines, Crit Care Med 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sedation"
+      ],
+      "teaches": [
+        "b-icu-sedation"
+      ]
+    },
+    {
+      "id": "q-icu-camicu",
+      "stem": "A 66-year-old on day 3 after a laparotomy for perforation lies quietly with eyes open. The nurse says he was talking sensibly yesterday. RASS is -1. When you spell a word he squeezes on 5 wrong letters out of 10. How do you classify him?",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "No delirium: he is calm and not agitated"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Hypoactive delirium: CAM-ICU positive"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Too sedated to assess"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Dementia, not delirium"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "No agitation feels like no delirium. But delirium is a disorder of attention, and the commonest form is the quiet one."
+            }
+          ],
+          "C": [
+            {
+              "text": "The CAM-ICU can be done at RASS -3 or lighter; at -1 he can be assessed."
+            }
+          ],
+          "D": [
+            {
+              "text": "He was talking sensibly yesterday, so this is an acute change, which is the first feature of delirium, not dementia."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Acute change (feature 1), inattention with more than 2 errors (feature 2) and an altered level of consciousness at RASS -1 (feature 3): "
+          },
+          {
+            "text": "CAM-ICU positive",
+            "bold": true
+          },
+          {
+            "text": ". With no agitation, this is "
+          },
+          {
+            "text": "hypoactive delirium",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Delirium = acute + inattentive + (drowsy or muddled)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Misses hypoactive delirium."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "RASS -1 is assessable."
+            }
+          ],
+          "D": [
+            {
+              "text": "The change is acute."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "SCCM PADIS guideline, Devlin JW et al., Crit Care Med 2018"
+          },
+          {
+            "source": "Ely EW et al. CAM-ICU validation, JAMA 2001"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "delirium"
+      ],
+      "teaches": [
+        "b-icu-delirium"
+      ]
+    },
+    {
+      "id": "q-icu-feed",
+      "stem": "A 45-year-old with severe pancreatitis is on day 2 in the ICU, off vasopressors after resuscitation, with a working gut. What is the best feeding plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Nil by mouth until the pain settles"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Parenteral nutrition at full calorie target from today"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Start enteral feeding now and build up over the first week"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Wait 7 days, then start enteral feeding"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Resting the gut was the old teaching in pancreatitis. Now early enteral feeding is preferred: it protects the gut barrier and cuts infections."
+            }
+          ],
+          "B": [
+            {
+              "text": "Parenteral nutrition is for a gut that cannot be used, and full targets in the first days add harm, not benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "A week without food in a stable patient with a working gut wastes muscle and the gut barrier."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "He is resuscitated and stable with a working gut: "
+          },
+          {
+            "text": "start enteral feeding within 24 to 48 hours",
+            "bold": true
+          },
+          {
+            "text": " and build up gradually, aiming for about 70% of needs in the first week."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Gut works, patient stable: feed it, gently."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Outdated."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong route, too much too soon."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too late."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESPEN guideline on clinical nutrition in the ICU, Singer P et al., Clin Nutr 2023"
+          },
+          {
+            "source": "ASPEN/SCCM guidelines for nutrition support in the critically ill adult, 2016 and 2022 update"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "nutrition"
+      ],
+      "teaches": [
+        "b-icu-nutrition"
+      ]
+    },
+    {
+      "id": "q-icu-icuaw",
+      "stem": "A 52-year-old is on day 14 of ventilation for septic shock, now resolved. He is awake and obeys commands but cannot lift his arms or legs against gravity; his face moves normally. MRC sum score is 32/60. Which measure would most likely have lessened this?",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Daily neuromuscular blocker to improve synchrony"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Deeper sedation to reduce oxygen demand"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Early mobilisation with light sedation and glucose control"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Routine high-dose protein from day 1"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Better synchrony sounds protective, but neuromuscular blockers add to immobility and are themselves a suspected risk."
+            }
+          ],
+          "B": [
+            {
+              "text": "Lower oxygen demand sounds helpful, but deep sedation means immobility, the main driver of this weakness."
+            }
+          ],
+          "D": [
+            {
+              "text": "Muscle wasting suggests protein will help, but EFFORT Protein showed no benefit from high protein, and possible harm in kidney injury."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "ICU-acquired weakness",
+            "bold": true
+          },
+          {
+            "text": " (MRC sum below 48, face spared, after sepsis). What lessens it: "
+          },
+          {
+            "text": "early mobilisation, light sedation and avoiding hyperglycaemia",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Weakness in the ICU: move early, sedate light, keep glucose sensible."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Adds to risk."
+            }
+          ],
+          "B": [
+            {
+              "text": "Adds to risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "No proven benefit."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Critical Illness"
+          },
+          {
+            "source": "ATS clinical practice guideline: ICU-acquired weakness, 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "icu-weakness"
+      ],
+      "teaches": [
+        "b-icu-icuaw"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-icu-news2",
+      "front": "What does NEWS2 do?",
+      "back": "Scores ward observations to pick up deterioration early and trigger a review by a senior or outreach team.",
+      "sourceBlockId": "b-icu-approach",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-apache",
+      "front": "What goes into APACHE II?",
+      "back": "Worst values in the first 24 hours of 12 physiological variables, plus age and chronic health points; range 0 to 71.",
+      "sourceBlockId": "b-icu-apache",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-smr",
+      "front": "Standardised mortality ratio?",
+      "back": "Observed deaths divided by deaths predicted by a severity score; above 1 means more deaths than case mix explains.",
+      "sourceBlockId": "b-icu-apache",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-score-use",
+      "front": "Can a severity score decide one patient's ICU care?",
+      "back": "No. Scores predict for groups; they are for benchmarking and trials, not individual triage.",
+      "sourceBlockId": "b-icu-scores-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-icu-vt",
+      "front": "Initial tidal volume for any ventilated patient?",
+      "back": "6 to 8 mL/kg of predicted body weight (from height); 6 mL/kg in ARDS. Plateau 30 cmH2O or less.",
+      "sourceBlockId": "b-icu-settings",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-peak-plateau",
+      "front": "High peak, normal plateau vs both high?",
+      "back": "High peak, normal plateau: resistance (tube, secretions, bronchospasm). Both high: stiff lung or chest (pneumothorax, oedema, ARDS, right main bronchus, tense abdomen).",
+      "sourceBlockId": "b-icu-pressures",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-autopeep",
+      "front": "Hypotension just after intubating an asthmatic: first move?",
+      "back": "Disconnect briefly to release trapped air, then low rate, long expiration, permissive hypercapnia.",
+      "sourceBlockId": "b-icu-autopeep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-rsbi",
+      "front": "Rapid shallow breathing index cut-off?",
+      "back": "Rate divided by tidal volume in litres; above about 105 predicts a failed breathing trial.",
+      "sourceBlockId": "b-icu-rsbi-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-icu-sbt",
+      "front": "How is a spontaneous breathing trial done?",
+      "back": "30 to 120 minutes on pressure support 5 to 8 cmH2O or T-piece, after a passed morning screen.",
+      "sourceBlockId": "b-icu-weaning",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-rass",
+      "front": "RASS target for most ICU patients?",
+      "back": "0 to -2: calm, opening eyes to voice.",
+      "sourceBlockId": "b-icu-sedation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-padis-drug",
+      "front": "PADIS 2018 preferred sedatives?",
+      "back": "Propofol or dexmedetomidine over benzodiazepines, after analgesia first (PADIS 2018); the 2025 update suggests dexmedetomidine over propofol for light sedation.",
+      "sourceBlockId": "b-icu-sedation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-cam",
+      "front": "CAM-ICU positive?",
+      "back": "Acute change or fluctuation AND inattention, plus altered consciousness (RASS not 0) OR disorganised thinking.",
+      "sourceBlockId": "b-icu-delirium",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-haloperidol",
+      "front": "Routine haloperidol for ICU delirium?",
+      "back": "No. PADIS 2018 advised against routine antipsychotics or statins; the 2025 update makes no recommendation either way. Find and fix the cause.",
+      "sourceBlockId": "b-icu-delirium-manage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-abcdef",
+      "front": "ABCDEF bundle?",
+      "back": "Assess pain; Both awakening and breathing trials; Choice of sedation; Delirium; Early mobility; Family.",
+      "sourceBlockId": "b-icu-abcdef",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-feed",
+      "front": "When to start enteral feeding in the ICU?",
+      "back": "Within 24 to 48 hours once resuscitated and stable; build up to about 70% of needs in week 1.",
+      "sourceBlockId": "b-icu-nutrition",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-glucose",
+      "front": "ICU glucose target?",
+      "back": "140 to 180 mg/dL; insulin at 180 or more. Tight control raised mortality (NICE-SUGAR).",
+      "sourceBlockId": "b-icu-prophylaxis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-sup",
+      "front": "Who needs stress ulcer prophylaxis?",
+      "back": "Patients at risk (ventilation, coagulopathy, shock, past GI bleed); stop when the risk ends.",
+      "sourceBlockId": "b-icu-sup-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-icu-icuaw",
+      "front": "ICU-acquired weakness: bedside definition?",
+      "back": "MRC sum score below 48/60 in an awake patient, symmetrical, face spared, no other cause.",
+      "sourceBlockId": "b-icu-icuaw",
+      "kind": "manual"
+    }
+  ]
+}

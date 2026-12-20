@@ -1,0 +1,1023 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "decide-bayes-diagnostic-error",
+    "title": "Clinical decisions and diagnostic error: pre-test probability, likelihood ratios, thresholds and cognitive biases",
+    "book": "harrisons-21e",
+    "chapter": 4,
+    "alsoCovers": [9],
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Likelihood ratio",
+      "Bayes theorem",
+      "Pre-test probability",
+      "Sensitivity and specificity",
+      "Positive predictive value",
+      "SnNout SpPin",
+      "Test and treatment thresholds",
+      "Diagnostic error",
+      "Cognitive bias",
+      "Anchoring bias",
+      "Premature closure"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 21,
+      "to": 29
+    },
+    "guidelines": [
+      "Harrison's 21e chapters 4 and 9",
+      "National Academies of Sciences, Engineering, and Medicine: Improving Diagnosis in Health Care, 2015"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T20:00:00Z"
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dc-prob",
+      "level": 1,
+      "text": "Start with the probability before the test",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-dc-pretest",
+      "content": [
+        {
+          "text": "Every test result is read against a "
+        },
+        {
+          "text": "pre-test probability",
+          "bold": true
+        },
+        {
+          "text": ": how likely the disease was before you tested. It comes from how common the disease is in your setting and from what the history and examination add. The same chest pain carries a different probability of a heart attack in a 25-year-old in a college clinic and a 65-year-old diabetic in the emergency room. Clinical scores (Wells for PE, HEART for chest pain) are pre-test probabilities written down."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dc-2x2",
+      "caption": "What a test's numbers mean",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Sensitivity",
+                "bold": true
+              }
+            ],
+            "Of those with the disease, the proportion who test positive"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Specificity",
+                "bold": true
+              }
+            ],
+            "Of those without the disease, the proportion who test negative"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Positive predictive value",
+            [
+              {
+                "text": "Of those who test positive, the proportion who have the disease; "
+              },
+              {
+                "text": "falls as the disease gets rarer",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Negative predictive value",
+            "Of those who test negative, the proportion who are free of it; rises as the disease gets rarer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dc-snout",
+      "content": [
+        {
+          "text": "SnNout: a highly Sensitive test, when Negative, rules the disease out. SpPin: a highly Specific test, when Positive, rules it in.",
+          "bold": true
+        },
+        {
+          "text": " A sensitive test rarely misses disease, so a negative result is reassuring; a specific test rarely flags the healthy, so a positive result is convincing."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dc-prev",
+      "content": [
+        {
+          "text": "Predictive values depend on prevalence. Screen 1,000 people for a disease present in 1% with a test that is 90% sensitive and 90% specific: 9 of the 10 sick test positive, but so do 99 of the 990 well. "
+        },
+        {
+          "text": "Only 9 of 108 positives (about 8%) have the disease.",
+          "bold": true
+        },
+        {
+          "text": " The test did not change; the population did."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dc-snout",
+      "questionId": "q-dc-snout"
+    },
+    {
+      "type": "question",
+      "id": "b-q-dc-ppv",
+      "questionId": "q-dc-ppv"
+    },
+    {
+      "type": "heading",
+      "id": "h-dc-lr",
+      "level": 1,
+      "text": "Likelihood ratios: how far a result moves you",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dc-lr",
+      "content": [
+        {
+          "text": "A likelihood ratio says how much more likely a result is in someone with the disease than in someone without it. "
+        },
+        {
+          "text": "LR+ = sensitivity ÷ (1 − specificity); LR− = (1 − sensitivity) ÷ specificity.",
+          "bold": true
+        },
+        {
+          "text": " An LR above 10 or below 0.1 is a large shift; 2 to 5 or 0.2 to 0.5 is small; 1 means the result tells you nothing. Unlike predictive values, likelihood ratios do not change with prevalence, so they travel between settings."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dc-bayes",
+      "content": [
+        {
+          "text": "Bayes' theorem in its bedside form: "
+        },
+        {
+          "text": "post-test odds = pre-test odds × likelihood ratio.",
+          "bold": true
+        },
+        {
+          "text": " Turn probability into odds (p ÷ (1 − p)), multiply, then turn back (odds ÷ (1 + odds)). A Fagan nomogram does the same with a ruler."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dc-shift",
+      "caption": "A shortcut: roughly how much a likelihood ratio changes probability (for pre-test probabilities between about 10% and 90%)",
+      "rowHeaders": true,
+      "columns": [
+        "Likelihood ratio",
+        "Change in probability"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "10",
+            "About +45 percentage points"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "5",
+            "About +30"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "2",
+            "About +15"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "1",
+            "No change"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "0.5",
+            "About −15"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "0.2",
+            "About −30"
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            "0.1",
+            "About −45"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-dc-lesson",
+      "title": "One D-dimer, two patients",
+      "minutes": 5,
+      "reason": "Likelihood ratios only make sense once you have moved a real pre-test probability with them; doing the arithmetic on one test in two patients shows why the same result means different things.",
+      "intro": "Take one D-dimer result through Bayes in a low-probability and a high-probability patient.",
+      "case": "A 35-year-old woman has pleuritic chest pain. Your D-dimer assay has, for the arithmetic, a sensitivity of 95% and a specificity of 50%. You judge her pre-test probability of pulmonary embolism at 10%.",
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-dc-lrneg",
+          "prompt": "What is the negative likelihood ratio of this D-dimer?",
+          "hint": "LR− = (1 − sensitivity) ÷ specificity.",
+          "why": "(1 − 0.95) ÷ 0.50 = 0.05 ÷ 0.50 = 0.1. An LR− of 0.1 is a large shift downwards.",
+          "options": [
+            {
+              "id": "op-dc-01",
+              "text": "0.1",
+              "right": true
+            },
+            {
+              "id": "op-dc-19",
+              "text": "1.9",
+              "why": "That is the positive likelihood ratio, 0.95 ÷ 0.50."
+            },
+            {
+              "id": "op-dc-05",
+              "text": "0.5",
+              "why": "That is the specificity alone, not a ratio."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-dc-postneg",
+          "prompt": "Her D-dimer is negative. What is her post-test probability?",
+          "adds": "Pre-test odds = 0.10 ÷ 0.90 = 0.11. Post-test odds = pre-test odds × LR.",
+          "hint": "0.11 × 0.1, then turn odds back into probability.",
+          "why": "0.11 × 0.1 = 0.011; probability = 0.011 ÷ 1.011, about 1%. Below the threshold for imaging: PE is ruled out for her.",
+          "options": [
+            {
+              "id": "op-dc-1pc",
+              "text": "About 1%: no imaging",
+              "right": true
+            },
+            {
+              "id": "op-dc-5pc",
+              "text": "About 5%: still image",
+              "why": "Multiplying odds by 0.1 takes 11% odds to about 1%, not 5%."
+            },
+            {
+              "id": "op-dc-0pc",
+              "text": "0%: a negative test excludes PE",
+              "why": "No test makes the probability zero; it makes it low enough to stop."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-dc-pos",
+          "prompt": "Suppose instead her D-dimer had been positive. Now what?",
+          "hint": "LR+ is 1.9: a small shift.",
+          "why": "0.11 × 1.9 = 0.21 odds, about 17% probability. The test barely moved her; she now needs imaging. A positive D-dimer never diagnoses PE.",
+          "options": [
+            {
+              "id": "op-dc-ctpa",
+              "text": "About 17%: go on to CT pulmonary angiography",
+              "right": true
+            },
+            {
+              "id": "op-dc-treat",
+              "text": "About 70%: start anticoagulation as PE",
+              "why": "An LR+ of 1.9 cannot take 10% anywhere near 70%."
+            },
+            {
+              "id": "op-dc-stop",
+              "text": "About 10%: the test told us nothing, discharge",
+              "why": "It moved her a little, to above the imaging threshold; she cannot simply go home."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-dc-high",
+          "prompt": "Same negative D-dimer, but now a post-operative man with a swollen leg and a pre-test probability of 60%.",
+          "adds": "Pre-test odds = 0.60 ÷ 0.40 = 1.5.",
+          "why": "1.5 × 0.1 = 0.15 odds, about 13%. Far too high to stop.",
+          "answer": "His post-test probability is still about 13%, so the negative D-dimer does not rule out PE: he goes straight to CT pulmonary angiography. The same test result rules out PE in a low-probability patient and fails to in a high-probability one. That is why clinical scores like Wells come before the D-dimer."
+        }
+      ],
+      "fallback": "With sensitivity 95% and specificity 50%, the negative likelihood ratio is 0.05 ÷ 0.5 = 0.1 and the positive is 0.95 ÷ 0.5 = 1.9. At a pre-test probability of 10% (odds 0.11), a negative result gives odds 0.011, about 1%: PE ruled out. A positive result gives odds 0.21, about 17%: image. At a pre-test probability of 60% (odds 1.5), a negative result still leaves odds 0.15, about 13%: image anyway. The test is the same; the pre-test probability decides what it means."
+    },
+    {
+      "type": "question",
+      "id": "b-q-dc-lr",
+      "questionId": "q-dc-lr"
+    },
+    {
+      "type": "heading",
+      "id": "h-dc-thresh",
+      "level": 1,
+      "text": "Thresholds: when to test, when to treat",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-dc-thresh",
+      "content": [
+        {
+          "text": "Two thresholds frame every decision. Below the "
+        },
+        {
+          "text": "test threshold",
+          "bold": true
+        },
+        {
+          "text": " the disease is so unlikely that testing does more harm than good: neither test nor treat. Above the "
+        },
+        {
+          "text": "treatment threshold",
+          "bold": true
+        },
+        {
+          "text": " it is so likely, or the treatment so safe, that you treat without testing. "
+        },
+        {
+          "text": "Between them, test, and only with a test able to move the probability across one of the thresholds.",
+          "bold": true
+        },
+        {
+          "text": " The thresholds move with the stakes: a cheap safe treatment and a deadly disease lower the treatment threshold (antibiotics for suspected meningitis before the lumbar puncture)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dc-change",
+      "content": [
+        {
+          "text": "Order a test only if some result would change what you do.",
+          "bold": true
+        },
+        {
+          "text": " If you will treat whatever it shows, or will not treat whatever it shows, the test adds cost and false positives but no benefit."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dc-trap-neg",
+      "title": "Where people go wrong: believing a negative test in a high-probability patient",
+      "content": [
+        {
+          "text": "A young man with three weeks of cough, fever, night sweats and an upper-lobe cavity has a negative sputum smear. "
+        },
+        {
+          "text": "The smear is not sensitive enough to bring a high pre-test probability below the treatment threshold.",
+          "bold": true
+        },
+        {
+          "text": " Send a molecular test (and culture), and treat if it is TB by every other measure. See \"Diagnosing tuberculosis, active and latent\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dc-thresh",
+      "questionId": "q-dc-thresh"
+    },
+    {
+      "type": "heading",
+      "id": "h-dc-error",
+      "level": 1,
+      "text": "Diagnostic error: how good doctors go wrong",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dc-error",
+      "content": [
+        {
+          "text": "A diagnostic error is a diagnosis that is wrong, missed or delayed. In the US, about "
+        },
+        {
+          "text": "1 in 20 adults in outpatient care",
+          "bold": true
+        },
+        {
+          "text": " is affected each year, and most serious harm comes from three groups: "
+        },
+        {
+          "text": "vascular events (stroke, MI, aortic dissection, PE), infections (sepsis, meningitis) and cancers",
+          "bold": true
+        },
+        {
+          "text": ". Causes are rarely ignorance alone: they mix thinking errors with system failures such as unread results, rushed handovers and no follow-up."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dc-dual",
+      "content": [
+        {
+          "text": "We think in two modes. "
+        },
+        {
+          "text": "System 1",
+          "bold": true
+        },
+        {
+          "text": " is fast pattern recognition: efficient and usually right in experts. "
+        },
+        {
+          "text": "System 2",
+          "bold": true
+        },
+        {
+          "text": " is slow, deliberate reasoning. Most errors happen when a fast first impression goes unchecked, especially when tired, busy or interrupted."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dc-bias",
+      "caption": "Common cognitive biases, and the habit that counters each",
+      "rowHeaders": true,
+      "columns": [
+        "Bias",
+        "What it looks like"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Anchoring",
+            "Holding on to the first impression despite new facts"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Premature closure",
+            "Stopping the search once one diagnosis fits; the commonest bias"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Availability",
+            "Judging likelihood by what comes to mind: the case you saw last week"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Confirmation bias",
+            "Seeking facts that support the diagnosis and explaining away those that do not"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Diagnosis momentum",
+                "bold": true
+              }
+            ],
+            "A label (\"drunk\", \"anxiety\", \"gastritis\") passed on at each handover until no one questions it"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Base-rate neglect",
+            "Ignoring how common the disease is, so a rare diagnosis is overcalled"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dc-timeout",
+      "content": [
+        {
+          "text": "Take a "
+        },
+        {
+          "text": "diagnostic time-out",
+          "bold": true
+        },
+        {
+          "text": " when a case does not settle: What else could this be? What does not fit? What must I not miss? Then "
+        },
+        {
+          "text": "safety-net",
+          "bold": true
+        },
+        {
+          "text": ": tell the patient what would mean they must return, and close the loop on every result you ordered."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dc-india",
+      "content": [
+        {
+          "text": "In India, heavy outpatient loads and short consultations leave little room for System 2. Standardised-patient studies, in which trained actors present the same case to many providers, found short consultations, few correct diagnoses and much unnecessary treatment in both rural and urban India, and "
+        },
+        {
+          "text": "frequent missed tuberculosis in Mumbai and Patna",
+          "bold": true
+        },
+        {
+          "text": ". A common Indian anchoring trap is the "
+        },
+        {
+          "text": "single Widal test read as typhoid",
+          "bold": true
+        },
+        {
+          "text": " in any fever, which hides dengue, scrub typhus, malaria and TB; see \"Fever and rash: reading the rash, and the Indian causes not to miss\"."
+        }
+      ],
+      "sources": [
+        "Das J, Holla A, Das V et al. Standardized patient study of care quality in India. Health Aff 2012;31(12):2774-84",
+        "Kwan A, Daniels B, Saria V et al. TB care quality in two Indian cities. PLoS Med 2018;15(9):e1002653"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dc-momentum",
+      "questionId": "q-dc-momentum"
+    },
+    {
+      "type": "summary",
+      "id": "b-dc-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Read every result against a pre-test probability; scores like Wells write it down."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "SnNout, SpPin. PPV falls as disease gets rarer."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "LR+ = sens ÷ (1 − spec); LR− = (1 − sens) ÷ spec. Over 10 or under 0.1 is a big shift."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Post-test odds = pre-test odds × LR."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Test only between the test and treatment thresholds, and only if the result could change what you do."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Most harmful misses: vascular events, infections, cancers."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Premature closure, anchoring and diagnosis momentum: counter them with a diagnostic time-out and safety-netting."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dc-snout",
+      "stem": "Which result is most useful for ruling a disease OUT?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A positive result on a highly specific test"
+        },
+        {
+          "key": "B",
+          "text": "A negative result on a highly sensitive test"
+        },
+        {
+          "key": "C",
+          "text": "A negative result on a highly specific test"
+        },
+        {
+          "key": "D",
+          "text": "A positive result on a highly sensitive test"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A positive specific test rules disease in (SpPin), not out.",
+          "C": "A specific test can miss many cases, so a negative result still leaves disease possible.",
+          "D": "Sensitive tests are often positive in the healthy too, so a positive result proves little."
+        },
+        "whyRight": "A highly sensitive test misses very few cases, so when it is negative the disease is unlikely: SnNout. D-dimer for pulmonary embolism in a low-probability patient is the classic use.",
+        "memoryCues": [
+          "SnNout, SpPin."
+        ],
+        "allOptions": {
+          "A": "Rules in.",
+          "B": "Correct.",
+          "C": "Can miss disease.",
+          "D": "Many false positives."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Decision-Making in Clinical Medicine"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sensitivity",
+        "snnout"
+      ],
+      "teaches": [
+        "b-dc-snout"
+      ]
+    },
+    {
+      "id": "q-dc-ppv",
+      "stem": "A test with 90% sensitivity and 90% specificity is used to screen a population in which the disease affects 1%. About what proportion of positives truly have the disease?",
+      "options": [
+        {
+          "key": "A",
+          "text": "90%"
+        },
+        {
+          "key": "B",
+          "text": "50%"
+        },
+        {
+          "key": "C",
+          "text": "About 8%"
+        },
+        {
+          "key": "D",
+          "text": "1%"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "90% is the sensitivity, not the chance that a positive is a true positive.",
+          "B": "50% would need a much higher prevalence, about 10%.",
+          "D": "1% is the prevalence; a positive result does raise the probability."
+        },
+        "whyRight": "Per 1,000 people: 10 have the disease and 9 test positive; 990 do not, and 10% of them (99) test positive. True positives 9 of 108, about 8%. At low prevalence even a good test produces mostly false positives.",
+        "memoryCues": [
+          "Rare disease: most positives are false."
+        ],
+        "allOptions": {
+          "A": "Sensitivity.",
+          "B": "Needs 10% prevalence.",
+          "C": "Correct.",
+          "D": "Prevalence."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Decision-Making in Clinical Medicine"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ppv",
+        "prevalence"
+      ],
+      "teaches": [
+        "b-dc-prev"
+      ]
+    },
+    {
+      "id": "q-dc-lr",
+      "stem": "A test has a sensitivity of 80% and a specificity of 90%. What is its positive likelihood ratio?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.22"
+        },
+        {
+          "key": "B",
+          "text": "0.89"
+        },
+        {
+          "key": "C",
+          "text": "8"
+        },
+        {
+          "key": "D",
+          "text": "9"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "0.22 is the negative likelihood ratio, (1 − 0.8) ÷ 0.9.",
+          "B": "0.89 is sensitivity ÷ specificity; the denominator must be 1 − specificity, the false-positive rate.",
+          "D": "9 would be 0.9 ÷ 0.1, which puts specificity on top instead of sensitivity."
+        },
+        "whyRight": "LR+ = sensitivity ÷ (1 − specificity) = 0.8 ÷ 0.1 = 8. A positive result makes the disease 8 times more likely in odds terms: a moderate to large shift.",
+        "memoryCues": [
+          "LR+ = sens ÷ (1 − spec)."
+        ],
+        "allOptions": {
+          "A": "LR−.",
+          "B": "Arithmetic slip.",
+          "C": "Correct.",
+          "D": "Inverted."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Decision-Making in Clinical Medicine"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "likelihood-ratio"
+      ],
+      "teaches": [
+        "b-dc-lr"
+      ]
+    },
+    {
+      "id": "q-dc-thresh",
+      "stem": "A 24-year-old woman, not pregnant, has two days of dysuria and frequency, no fever, no flank pain and no discharge. Her probability of cystitis is high and treatment is cheap and safe. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat with a short antibiotic course without further tests"
+        },
+        {
+          "key": "B",
+          "text": "Send urine culture and wait for the result"
+        },
+        {
+          "key": "C",
+          "text": "Order an ultrasound of the kidneys"
+        },
+        {
+          "key": "D",
+          "text": "Do nothing: test threshold not reached"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A culture is reasonable in recurrence or failure, but here no result would change the decision to treat.",
+          "C": "Imaging has no role in simple cystitis in a young woman.",
+          "D": "Her probability is high, not low; she is above the treatment threshold."
+        },
+        "whyRight": "Her pre-test probability is already above the treatment threshold, and the treatment is safe and cheap. No test result would change management, so treat. Testing is for the zone between the two thresholds.",
+        "memoryCues": [
+          "Above the treatment threshold: treat, do not test."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Would not change management.",
+          "C": "No role.",
+          "D": "Wrong side of the threshold."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Decision-Making in Clinical Medicine"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "thresholds"
+      ],
+      "teaches": [
+        "b-dc-thresh",
+        "b-dc-change"
+      ]
+    },
+    {
+      "id": "q-dc-momentum",
+      "stem": "A man is brought in at night smelling of alcohol. Triage notes \"drunk, sleeping it off\". The night resident, the morning consultant and the ward team each copy \"alcohol intoxication\". At noon he is still drowsy and a CT shows a subdural haematoma. Which bias best describes the delay?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Availability bias"
+        },
+        {
+          "key": "B",
+          "text": "Diagnosis momentum"
+        },
+        {
+          "key": "C",
+          "text": "Base-rate neglect"
+        },
+        {
+          "key": "D",
+          "text": "Framing effect"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Availability is judging by recent memorable cases; nothing suggests that here.",
+          "C": "Base-rate neglect is ignoring prevalence; intoxication is genuinely common.",
+          "D": "The triage wording framed the case, but the defining feature is the label gathering force at each handover."
+        },
+        "whyRight": "A label applied early was passed from person to person until it became fact and no one re-examined him: diagnosis momentum. Drowsiness that does not lift as alcohol clears is a red flag for a head injury, hypoglycaemia or another cause.",
+        "memoryCues": [
+          "Labels gather speed at handovers: re-examine."
+        ],
+        "allOptions": {
+          "A": "Not here.",
+          "B": "Correct.",
+          "C": "Not here.",
+          "D": "Contributes, but not the best fit."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Diagnosis: Reducing Errors and Improving Quality"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diagnostic-error",
+        "cognitive-bias"
+      ],
+      "teaches": [
+        "b-dc-bias"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dc-pretest",
+      "front": "Where does pre-test probability come from?",
+      "back": "Prevalence in your setting plus what the history and examination add.",
+      "sourceBlockId": "b-dc-pretest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-snout",
+      "front": "SnNout and SpPin?",
+      "back": "Sensitive test Negative rules out; Specific test Positive rules in.",
+      "sourceBlockId": "b-dc-snout",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-ppv",
+      "front": "What happens to PPV as a disease gets rarer?",
+      "back": "It falls: most positives become false positives.",
+      "sourceBlockId": "b-dc-prev",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-lrform",
+      "front": "Formulae for LR+ and LR−?",
+      "back": "LR+ = sens ÷ (1 − spec); LR− = (1 − sens) ÷ spec.",
+      "sourceBlockId": "b-dc-lr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-lrbig",
+      "front": "Which likelihood ratios give a large shift?",
+      "back": "Above 10 or below 0.1.",
+      "sourceBlockId": "b-dc-lr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-bayes",
+      "front": "Bayes at the bedside?",
+      "back": "Post-test odds = pre-test odds × likelihood ratio.",
+      "sourceBlockId": "b-dc-bayes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-shift",
+      "front": "Rough probability change for LR 2, 5, 10?",
+      "back": "About +15, +30 and +45 percentage points.",
+      "sourceBlockId": "b-dc-shift",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-thresh",
+      "front": "When should you test?",
+      "back": "Only between the test and treatment thresholds, if the result could change management.",
+      "sourceBlockId": "b-dc-thresh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-big3",
+      "front": "Three groups behind most harmful diagnostic errors?",
+      "back": "Vascular events, infections, cancers.",
+      "sourceBlockId": "b-dc-error",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-closure",
+      "front": "Commonest cognitive bias in diagnosis?",
+      "back": "Premature closure: stopping once one diagnosis fits.",
+      "sourceBlockId": "b-dc-bias",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-timeout",
+      "front": "Three questions of a diagnostic time-out?",
+      "back": "What else could it be? What doesn't fit? What must I not miss?",
+      "sourceBlockId": "b-dc-timeout",
+      "kind": "manual"
+    }
+  ],
+  "warmup": [
+    "q-dc-snout",
+    "q-dc-lr"
+  ]
+}

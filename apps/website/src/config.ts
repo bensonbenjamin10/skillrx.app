@@ -99,6 +99,7 @@ export const sitePaths = {
   home: '/',
   plan: '/#plan',
   tryRx: '/#try-rx',
+  way: '/#skillrx-way',
   plans: '/plans',
   app: '/get-the-app',
   contact: '/contact',

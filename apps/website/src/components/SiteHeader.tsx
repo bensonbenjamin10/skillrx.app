@@ -9,12 +9,14 @@ export type SitePage = 'home' | 'plans' | 'app' | 'contact' | 'other';
 const NAV = [
   { label: 'Plan my reading', href: sitePaths.plan, page: null },
   { label: 'Try Rx', href: sitePaths.tryRx, page: null },
+  { label: 'The SkillRx way', href: sitePaths.way, page: null },
   { label: 'Plans', href: sitePaths.plans, page: 'plans' },
 ] as const;
 
 const MENU = [
   { label: 'Plan my reading', href: sitePaths.plan, page: null },
   { label: 'Try Rx', href: sitePaths.tryRx, page: null },
+  { label: 'The SkillRx way', href: sitePaths.way, page: null },
   { label: 'Plans', href: sitePaths.plans, page: 'plans' },
   { label: 'Get the app', href: sitePaths.app, page: 'app' },
   { label: 'Contact and support', href: sitePaths.contact, page: 'contact' },

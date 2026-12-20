@@ -1,0 +1,1762 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "mening-bacterial",
+    "title": "Acute bacterial meningitis: recognise, tap and treat",
+    "book": "harrisons-21e",
+    "chapter": 138,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 21
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Bacterial meningitis",
+      "Pyogenic meningitis",
+      "Pneumococcal meningitis",
+      "Meningococcal meningitis",
+      "Listeria meningitis",
+      "Kernig sign",
+      "Dexamethasone in meningitis",
+      "Meningococcal prophylaxis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1100,
+      "to": 1109
+    },
+    "guidelines": [
+      "ESCMID guideline: diagnosis and treatment of acute bacterial meningitis, 2016",
+      "NICE guideline NG240: Meningitis (bacterial) and meningococcal disease, 2024",
+      "IDSA Practice Guidelines for the Management of Bacterial Meningitis, 2004",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019",
+      "UKHSA Guidance for public health management of meningococcal disease in the UK, 2024"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-menb-listeria",
+    "q-menb-dexa"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-menb-clinical",
+      "level": 1,
+      "text": "Who gets it, which bug, and how it looks",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-menb-intro",
+      "content": [
+        {
+          "text": "Acute bacterial meningitis is pus in the subarachnoid space. Bacteria reach the meninges through the blood, or directly from a sinus, a middle ear, a skull fracture or a neurosurgical wound. The inflammation, not the bacteria alone, does the damage: it swells the brain, inflames the arteries and veins that cross the subarachnoid space, and blocks CSF flow. Untreated it is almost always fatal; even with treatment, about one adult in five with pneumococcal meningitis dies and many survivors are left deaf or impaired. "
+        },
+        {
+          "text": "Every hour to the first antibiotic dose counts.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-menb-bugs",
+      "caption": "The likely organism by age and setting",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Usual organisms"
+      ],
+      "rows": [
+        {
+          "id": "r-neonate",
+          "cells": [
+            "Neonate (under 1 month)",
+            "Group B streptococcus, Escherichia coli and other gram-negative rods, Listeria monocytogenes"
+          ]
+        },
+        {
+          "id": "r-child",
+          "cells": [
+            "Child and adult up to 50",
+            "Streptococcus pneumoniae, Neisseria meningitidis; Haemophilus influenzae type b where children are unvaccinated"
+          ]
+        },
+        {
+          "id": "r-older",
+          "cells": [
+            "Over 50, alcohol use, diabetes, cancer, pregnancy, steroids or other immunosuppression",
+            "S. pneumoniae, N. meningitidis, and Listeria monocytogenes"
+          ]
+        },
+        {
+          "id": "r-neuro",
+          "cells": [
+            "After neurosurgery, a CSF shunt or drain, or penetrating head injury",
+            "Staphylococcus aureus, coagulase-negative staphylococci, Cutibacterium acnes, and gram-negative rods including Pseudomonas and Acinetobacter"
+          ]
+        },
+        {
+          "id": "r-leak",
+          "cells": [
+            "Basal skull fracture with a CSF leak, or recurrent meningitis",
+            "S. pneumoniae"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-menb-clinical",
+      "content": [
+        {
+          "text": "The classic triad is "
+        },
+        {
+          "text": "fever, neck stiffness and an altered mental state",
+          "bold": true
+        },
+        {
+          "text": ", but fewer than half of adults have all three. Almost all (about 95% in a large Dutch cohort) have at least two of four: headache, fever, neck stiffness and altered mental state. Photophobia, vomiting and seizures are common. Older adults and the immunocompromised may have only confusion and a low fever. Infants show poor feeding, irritability, a bulging fontanelle and lethargy rather than a stiff neck."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-menb-two-of-four",
+      "content": [
+        {
+          "text": "No triad does not mean no meningitis. "
+        },
+        {
+          "text": "Two of headache, fever, neck stiffness and altered mental state is enough to keep going",
+          "bold": true
+        },
+        {
+          "text": ": blood cultures, an antibiotic and a lumbar puncture."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-menb-signs",
+      "content": [
+        {
+          "text": "Kernig sign (pain or resistance on extending the knee with the hip flexed at 90 degrees) and Brudzinski sign (the hips and knees flex when the neck is bent) are specific but "
+        },
+        {
+          "text": "insensitive",
+          "bold": true
+        },
+        {
+          "text": ": in prospective studies they were positive in a small minority of adults with proven meningitis. Jolt accentuation of headache is useful only when it is absent in a patient who is alert, and even that has not held up in all studies."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-menb-signs-trap",
+      "title": "Where people go wrong: a negative Kernig sign",
+      "content": [
+        {
+          "text": "A negative Kernig or Brudzinski sign feels reassuring because textbooks name them first. "
+        },
+        {
+          "text": "A negative meningeal sign never rules out meningitis.",
+          "bold": true
+        },
+        {
+          "text": " If the story fits, the lumbar puncture decides, not the bedside sign."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-menb-q-triad",
+      "questionId": "q-menb-triad"
+    },
+    {
+      "type": "text",
+      "id": "b-menb-rash",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "non-blanching petechial or purpuric rash",
+          "bold": true
+        },
+        {
+          "text": " in a febrile patient is meningococcal disease until proven otherwise. It may start as a blanching maculopapular rash and turn petechial within hours, so look again, including the conjunctivae, palms and soles; on dark skin it is easier to see in these places. Purpura fulminans (spreading purpura with shock and DIC) and adrenal haemorrhage (Waterhouse-Friderichsen syndrome) mark the septicaemic form, which can kill within hours, sometimes with little meningitis at all."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-menb-rash-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "6d603b7ca7a72f8cddef10ecd7f5b4220aa032ee29440282d435b637818d3ef8",
+        "width": 709,
+        "height": 474
+      },
+      "alt": "Two photographs of a child's leg and arm in a hospital bed, with many scattered dark red to purple non-blanching spots and blotches of different sizes, some merging into larger patches.",
+      "caption": [
+        {
+          "text": "A petechial and purpuric rash of invasive meningococcal disease on a leg (A) and an arm (B). "
+        },
+        {
+          "text": "Spots this colour that do not fade under pressure need antibiotics now",
+          "bold": true
+        },
+        {
+          "text": ", not a second look in an hour."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Non-blanching petechiae and purpura on the leg and arm in suspected invasive meningococcal disease (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354754/",
+        "licence": "cc-by-4.0",
+        "credit": "Photographs: Clin Case Rep 2026;14(7):e73144, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "india",
+      "id": "b-menb-india-bugs",
+      "content": [
+        {
+          "text": "In India "
+        },
+        {
+          "text": "S. pneumoniae is the leading cause of bacterial meningitis beyond the newborn period",
+          "bold": true
+        },
+        {
+          "text": "; H. influenzae type b was the second in children until the pentavalent vaccine (with Hib) entered the Universal Immunisation Programme from 2011, and PCV was added from 2017 and taken nationwide in 2021. Meningococcal disease is sporadic, with outbreaks reported in northern India. Neonatal sepsis and meningitis are dominated by gram-negative rods (Klebsiella, Acinetobacter, E. coli), often multidrug-resistant; ICMR notes that group B streptococcus and Listeria are not common neonatal causes in India."
+        }
+      ],
+      "sources": [
+        "IBIS Group, India: hospital surveillance of pneumococcal and Hib meningitis in children",
+        "MoHFW Universal Immunisation Programme: pentavalent (2011) and PCV (2017; nationwide 2021)",
+        "Delhi Neonatal Infection Study (DeNIS) collaboration, Lancet Glob Health 2016",
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019 (chapter 8)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-menb-q-listeria",
+      "questionId": "q-menb-listeria"
+    },
+    {
+      "type": "heading",
+      "id": "h-menb-lp",
+      "level": 1,
+      "text": "CT first or tap first, and reading the CSF",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-menb-ct",
+      "content": [
+        {
+          "text": "Most patients can have a lumbar puncture without a CT. Image first only if a mass lesion or brain shift is possible. "
+        },
+        {
+          "text": "ESCMID 2016",
+          "bold": true
+        },
+        {
+          "text": " lists: focal neurological deficits (other than cranial nerve palsies), new-onset seizures, a severely reduced level of consciousness (GCS below 10), and severe immunocompromise. The older "
+        },
+        {
+          "text": "IDSA 2004",
+          "bold": true
+        },
+        {
+          "text": " list is wider: also papilloedema, a history of CNS disease, a seizure within the past week, and any abnormal level of consciousness. Do not tap a patient in shock, with a spreading purpuric rash, a bleeding disorder or a platelet count that is too low, or with skin infection at the site."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-menb-no-delay",
+      "content": [
+        {
+          "text": "If a CT is needed, "
+        },
+        {
+          "text": "take blood cultures, give dexamethasone and the antibiotic first, then scan",
+          "bold": true
+        },
+        {
+          "text": ". Antibiotics given an hour or two before the tap barely change the cell count, protein or glucose, and PCR still finds the organism."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-menb-algorithm",
+      "title": "Suspected bacterial meningitis: the first hour",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "Suspected bacterial meningitis. Take blood cultures now. Is there a reason not to tap at once (focal deficit, new seizures, GCS below 10, severe immunocompromise, shock, coagulopathy)?",
+          "branches": [
+            {
+              "label": "No",
+              "to": "n-lp"
+            },
+            {
+              "label": "Yes",
+              "to": "n-ct"
+            }
+          ]
+        },
+        {
+          "id": "n-lp",
+          "text": "Lumbar puncture now, within the hour, then dexamethasone and the empirical antibiotic straight after. Is the tap delayed for any reason?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Send CSF for cell count, glucose with a paired blood glucose, protein, Gram stain, culture, and PCR; adjust treatment on the results."
+            },
+            {
+              "label": "Yes",
+              "outcome": "Do not wait: give dexamethasone and the antibiotic now, and tap when you can."
+            }
+          ]
+        },
+        {
+          "id": "n-ct",
+          "text": "Give dexamethasone and the empirical antibiotic now, then CT head. Is a mass or brain shift seen?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Lumbar puncture if safe; send CSF including PCR, since cultures may already be sterile."
+            },
+            {
+              "label": "Yes",
+              "outcome": "No tap. Continue treatment; diagnose on blood cultures, PCR of blood, and a skin scraping if there is a rash; treat the lesion."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-menb-csf",
+      "caption": "The CSF in acute bacterial meningitis",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Typical finding"
+      ],
+      "rows": [
+        {
+          "id": "r-op",
+          "cells": [
+            "Opening pressure",
+            "Raised, often above 300 mm of CSF"
+          ]
+        },
+        {
+          "id": "r-wbc",
+          "cells": [
+            "White cells",
+            "Usually 1,000 to 5,000 per µL (range 100 to over 10,000), mostly neutrophils"
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            "Glucose",
+            "Low: under 2.2 mmol/L (40 mg/dL), and CSF to blood ratio 0.4 or less"
+          ]
+        },
+        {
+          "id": "r-prot",
+          "cells": [
+            "Protein",
+            "Raised, usually above 1 g/L"
+          ]
+        },
+        {
+          "id": "r-gram",
+          "cells": [
+            "Gram stain",
+            "Shows the organism in about 60 to 90% before antibiotics"
+          ]
+        },
+        {
+          "id": "r-cult",
+          "cells": [
+            "Culture",
+            "Positive in about 70 to 85% before antibiotics; much less after"
+          ]
+        },
+        {
+          "id": "r-pcr",
+          "cells": [
+            "PCR",
+            "Finds pneumococcus, meningococcus, Hib and Listeria even after antibiotics"
+          ]
+        },
+        {
+          "id": "r-lact",
+          "cells": [
+            "CSF lactate",
+            "Raised (above about 3.5 to 4 mmol/L); helps tell bacterial from viral before antibiotics"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-menb-q-ct",
+      "questionId": "q-menb-ct"
+    },
+    {
+      "type": "trap",
+      "id": "b-menb-partial-trap",
+      "title": "Where people go wrong: the partially treated tap",
+      "content": [
+        {
+          "text": "An oral antibiotic before admission feels like it should make the CSF look viral. It usually does not: "
+        },
+        {
+          "text": "the cell count, protein and low glucose persist for days, while the Gram stain and culture turn negative first.",
+          "bold": true
+        },
+        {
+          "text": " A neutrophilic CSF with a negative Gram stain after antibiotics is still bacterial meningitis until PCR and the course say otherwise; treat the full course."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-menb-gram",
+      "caption": "What the Gram stain tells you before culture",
+      "rowHeaders": true,
+      "columns": [
+        "Gram stain",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-gpdc",
+          "cells": [
+            "Gram-positive diplococci, lancet-shaped",
+            "Streptococcus pneumoniae"
+          ]
+        },
+        {
+          "id": "r-gndc",
+          "cells": [
+            "Gram-negative diplococci, kidney-bean pairs",
+            "Neisseria meningitidis"
+          ]
+        },
+        {
+          "id": "r-gpr",
+          "cells": [
+            "Gram-positive rods",
+            "Listeria monocytogenes: add or keep amoxicillin"
+          ]
+        },
+        {
+          "id": "r-gncb",
+          "cells": [
+            "Small gram-negative coccobacilli",
+            "Haemophilus influenzae"
+          ]
+        },
+        {
+          "id": "r-gpc",
+          "cells": [
+            "Gram-positive cocci in clusters",
+            "Staphylococcus aureus or coagulase-negative staphylococci, after neurosurgery"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-menb-gram-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "0a787c12269bc3c7be88ae5ff8a98e33077ff8a5d2164a89da5ce2a9fe7ad859",
+        "width": 1400,
+        "height": 1307
+      },
+      "alt": "Four panels: two Gram stains with many small pink paired cocci on a pale background (A and B), and two culture plates, red blood agar and brown chocolate agar, with small grey moist colonies along the streak lines (C and D).",
+      "caption": [
+        {
+          "text": "Neisseria meningitidis: "
+        },
+        {
+          "text": "pink (gram-negative) cocci in pairs",
+          "bold": true
+        },
+        {
+          "text": " on Gram stain of a blood culture (A) and of a colony (B), and grey colonies on blood agar (C) and chocolate agar (D). In CSF the same pairs sit inside and beside neutrophils."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Neisseria meningitidis on Gram stain and culture (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687642/",
+        "licence": "cc-by-4.0",
+        "credit": "Stain and culture: Front Med (Lausanne) 2026;13:1818444, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-menb-q-gram",
+      "questionId": "q-menb-gram"
+    },
+    {
+      "type": "heading",
+      "id": "h-menb-treat",
+      "level": 1,
+      "text": "Empirical antibiotics and dexamethasone",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-menb-door",
+      "content": [
+        {
+          "text": "Give the first antibiotic dose "
+        },
+        {
+          "text": "within one hour of arrival",
+          "bold": true
+        },
+        {
+          "text": ", and sooner if there is shock or a purpuric rash. NICE 2024 adds that a patient with suspected meningococcal disease outside hospital should get parenteral benzylpenicillin or ceftriaxone before transfer, if it will not delay the journey. The choice of drug follows age, risk factors and local resistance, because there is no Gram stain yet."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-menb-empiric",
+      "caption": "Empirical treatment for adults, by group (ESCMID 2016; IDSA 2004)",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Empirical regimen"
+      ],
+      "rows": [
+        {
+          "id": "r-e-adult",
+          "cells": [
+            "Community-acquired, 16 to 50, not immunocompromised",
+            "Ceftriaxone 2 g IV 12-hourly (or cefotaxime 2 g 4 to 6-hourly). Add vancomycin (or rifampicin) where pneumococcal resistance to cephalosporins is reported; IDSA adds vancomycin for all"
+          ]
+        },
+        {
+          "id": "r-e-older",
+          "cells": [
+            "Over 50, or immunocompromised, alcohol use, diabetes, cancer, pregnancy",
+            "Ceftriaxone plus **amoxicillin or ampicillin 2 g IV 4-hourly** for Listeria, with vancomycin as above"
+          ]
+        },
+        {
+          "id": "r-e-allergy",
+          "cells": [
+            "Severe beta-lactam allergy",
+            "Chloramphenicol, or a fluoroquinolone such as moxifloxacin, plus vancomycin; co-trimoxazole for Listeria cover"
+          ]
+        },
+        {
+          "id": "r-e-neuro",
+          "cells": [
+            "After neurosurgery, shunt or penetrating injury",
+            "Vancomycin plus an anti-pseudomonal beta-lactam: cefepime, ceftazidime or meropenem 2 g IV 8-hourly"
+          ]
+        },
+        {
+          "id": "r-e-neonate",
+          "cells": [
+            "Neonate",
+            "Ampicillin plus cefotaxime, or ampicillin plus gentamicin (ceftriaxone is usually avoided in neonates)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-menb-dexa",
+      "content": [
+        {
+          "text": "Dexamethasone 10 mg IV 6-hourly for 4 days",
+          "bold": true
+        },
+        {
+          "text": ", the first dose just before or with the first antibiotic dose, is recommended for adults with suspected community-acquired bacterial meningitis in high-income settings (ESCMID 2016, NICE 2024, IDSA). In the European trial it cut unfavourable outcome and death, with the benefit concentrated in pneumococcal meningitis. It works by damping the inflammatory burst that follows bacterial lysis, so it is most useful before or with that burst. NICE 2024 continues it only for pneumococcus or Hib and stops it for every other organism, Listeria included (a 2023 Dutch cohort suggested benefit in Listeria, so practice varies). Children over 3 months get 0.15 mg/kg 6-hourly, mainly against hearing loss in Hib meningitis."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-menb-dexa-trap",
+      "title": "Where people go wrong: the late steroid",
+      "content": [
+        {
+          "text": "Dexamethasone sounds like a drug for raised pressure that can be added whenever the patient looks swollen. Its trials gave it "
+        },
+        {
+          "text": "with or before the first antibiotic",
+          "bold": true
+        },
+        {
+          "text": "; hours later the inflammatory cascade is already running and the benefit is doubtful. In trials from sub-Saharan Africa, where patients came late and many had HIV, it did not help. Give it at the door. If it was missed, NICE 2024 still gives it up to 12 hours after the first antibiotic; beyond that, ask an infection specialist."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-menb-q-regimen",
+      "questionId": "q-menb-regimen"
+    },
+    {
+      "type": "india",
+      "id": "b-menb-india-icmr",
+      "content": [
+        {
+          "text": "The ICMR 2019 guideline for common syndromes advises "
+        },
+        {
+          "text": "ceftriaxone plus vancomycin",
+          "bold": true
+        },
+        {
+          "text": " for community-acquired bacterial meningitis from 1 month to 50 years, "
+        },
+        {
+          "text": "adding ampicillin",
+          "bold": true
+        },
+        {
+          "text": " over 50 or with impaired cell-mediated immunity (Listeria), and "
+        },
+        {
+          "text": "high-dose meropenem with vancomycin",
+          "bold": true
+        },
+        {
+          "text": " for healthcare-associated meningitis after neurosurgery, where multidrug-resistant Acinetobacter, Pseudomonas and Klebsiella are common in Indian ICUs. In neonates it prefers meropenem first line. Vancomycin is in the adult regimen because pneumococcal resistance is rising: in Vellore CSF isolates from 2008 to 2016, about 15% were cephalosporin-resistant. Stop vancomycin once the isolate proves cephalosporin-susceptible."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019 (chapter 8, tables 8.3 and 8.4)",
+        "ICMR Antimicrobial Resistance Research and Surveillance Network (AMRSN) annual reports",
+        "National Action Plan on Antimicrobial Resistance (NAP-AMR), India, 2017"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-menb-duration",
+      "caption": "How long to treat once the organism is known",
+      "rowHeaders": true,
+      "columns": [
+        "Organism",
+        "Directed treatment",
+        "Duration"
+      ],
+      "rows": [
+        {
+          "id": "r-d-pneumo",
+          "cells": [
+            "S. pneumoniae",
+            "Penicillin or amoxicillin if MIC allows; otherwise ceftriaxone (plus vancomycin if ceftriaxone-resistant)",
+            "10 to 14 days"
+          ]
+        },
+        {
+          "id": "r-d-mening",
+          "cells": [
+            "N. meningitidis",
+            "Benzylpenicillin or ceftriaxone",
+            "5 to 7 days"
+          ]
+        },
+        {
+          "id": "r-d-hib",
+          "cells": [
+            "H. influenzae",
+            "Ceftriaxone",
+            "7 to 10 days"
+          ]
+        },
+        {
+          "id": "r-d-list",
+          "cells": [
+            "Listeria",
+            "Amoxicillin or ampicillin, often with gentamicin for the first week",
+            "At least 21 days"
+          ]
+        },
+        {
+          "id": "r-d-gbs",
+          "cells": [
+            "Group B streptococcus",
+            "Benzylpenicillin or ampicillin",
+            "14 to 21 days"
+          ]
+        },
+        {
+          "id": "r-d-gn",
+          "cells": [
+            "Gram-negative rods",
+            "By susceptibility (ceftriaxone, cefepime, meropenem)",
+            "At least 21 days"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-menb-lesson",
+      "title": "Confused with fever in the emergency room",
+      "minutes": 5,
+      "reason": "The first hour of bacterial meningitis is a run of ordered calls: cultures, whether to scan, which drugs, and what the Gram stain changes. Making each call teaches the order better than reading it.",
+      "intro": "Walk one patient through the first hour, making each call yourself.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "64-year-old woman with diabetes",
+          "bold": true
+        },
+        {
+          "text": " is brought in with a day of fever and headache. She is drowsy, "
+        },
+        {
+          "text": "GCS 9",
+          "bold": true
+        },
+        {
+          "text": ", with neck stiffness. No rash, no focal signs. BP 118/70 mmHg."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What do you do in the next 15 minutes?",
+          "hint": "Her GCS is below 10.",
+          "why": [
+            {
+              "text": "A GCS below 10 is an ESCMID reason to scan before the tap. "
+            },
+            {
+              "text": "The scan must not delay treatment",
+              "bold": true
+            },
+            {
+              "text": ": cultures, then dexamethasone and antibiotics, then CT."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ct-first",
+              "text": "CT head now; treat once the CT shows it is safe to tap",
+              "why": "Waiting for the CT and then the tap delays the antibiotic by hours."
+            },
+            {
+              "id": "op-treat-first",
+              "text": "Blood cultures, dexamethasone and antibiotics now, then CT",
+              "right": true
+            },
+            {
+              "id": "op-lp-now",
+              "text": "Lumbar puncture at once, then antibiotics",
+              "why": "With a GCS of 9 the guidelines advise a scan first."
+            },
+            {
+              "id": "op-wait",
+              "text": "Await full blood count and CRP before deciding",
+              "why": "Blood tests do not rule meningitis in or out; delay costs brain."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-regimen",
+          "prompt": "Which empirical regimen?",
+          "hint": "Age and diabetes widen the list of organisms.",
+          "why": [
+            {
+              "text": "Over 50 with diabetes: Listeria is possible, and cephalosporins do not cover it. "
+            },
+            {
+              "text": "Ceftriaxone plus amoxicillin",
+              "bold": true
+            },
+            {
+              "text": ", with vancomycin where cephalosporin-resistant pneumococci are reported."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-cef",
+              "text": "Ceftriaxone 2 g 12-hourly alone",
+              "why": "Misses Listeria, which cephalosporins never treat."
+            },
+            {
+              "id": "op-cef-amox",
+              "text": "Ceftriaxone 2 g 12-hourly plus amoxicillin 2 g 4-hourly, with vancomycin if local resistance warrants",
+              "right": true
+            },
+            {
+              "id": "op-mero",
+              "text": "Meropenem plus colistin",
+              "why": "A post-neurosurgical or ICU regimen; not needed for community-acquired disease and spends the reserve drugs."
+            },
+            {
+              "id": "op-acy",
+              "text": "Aciclovir alone",
+              "why": "Viral encephalitis is a differential, but a bacterial cause must be covered first."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-gram",
+          "prompt": "CT is normal. The CSF shows 1,800 white cells per µL, 85% neutrophils, glucose 1.1 mmol/L, and the Gram stain shows gram-positive rods. What changes?",
+          "adds": "CSF: 1,800 cells per µL, mostly neutrophils; glucose 1.1 mmol/L; gram-positive rods.",
+          "why": [
+            {
+              "text": "Gram-positive rods in CSF are Listeria until proven otherwise."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Listeria meningitis: keep amoxicillin (often with gentamicin for the first week), stop ceftriaxone once culture confirms, and stop dexamethasone.",
+              "bold": true
+            },
+            {
+              "text": " Treat for at least 21 days."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-after",
+          "prompt": "She improves. Put the follow-up in order.",
+          "hint": "Ask what the infection leaves behind, and what you still owe her.",
+          "why": [
+            {
+              "text": "Finish the course, check hearing before discharge, and look for the reason Listeria found her: diabetes control, steroids or a hidden malignancy."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-course",
+              "text": "Complete at least 21 days of amoxicillin"
+            },
+            {
+              "id": "o-hearing",
+              "text": "Formal hearing test before discharge"
+            },
+            {
+              "id": "o-cause",
+              "text": "Review her immune risk: diabetes control and any cancer"
+            },
+            {
+              "id": "o-follow",
+              "text": "Clinic review for cognitive and hearing sequelae"
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A drowsy patient with fever and neck stiffness needs blood cultures, dexamethasone and antibiotics at once. A GCS below 10 means a CT before the tap, but never before the first dose. Over 50 or with diabetes, add amoxicillin for Listeria to ceftriaxone. Gram-positive rods in the CSF mean Listeria: continue amoxicillin, stop dexamethasone, and treat for at least 21 days. Test hearing before discharge."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-menb-q-dexa",
+      "questionId": "q-menb-dexa"
+    },
+    {
+      "type": "heading",
+      "id": "h-menb-after",
+      "level": 1,
+      "text": "Complications, contacts and prevention",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-menb-complications",
+      "content": [
+        {
+          "text": "Neurological complications: "
+        },
+        {
+          "text": "raised intracranial pressure",
+          "bold": true
+        },
+        {
+          "text": " with brain swelling, seizures, hydrocephalus, cerebral infarcts from arteritis, venous sinus thrombosis, subdural effusion or empyema (mainly in infants), and cranial nerve palsies. Systemic: septic shock, DIC, and hyponatraemia. "
+        },
+        {
+          "text": "Sensorineural hearing loss",
+          "bold": true
+        },
+        {
+          "text": " is the commonest lasting harm, after pneumococcal meningitis especially; cochlear ossification can follow within weeks, so a deaf survivor needs early referral for an implant. Nurse with the head up at 30 degrees, treat fever and seizures, keep sodium normal, and avoid hypotonic fluids. Do not restrict fluids unless there is raised pressure or SIADH."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-menb-hearing",
+      "content": [
+        {
+          "text": "Every survivor gets a formal hearing test before discharge",
+          "bold": true
+        },
+        {
+          "text": ", or within four weeks of being well enough. Ossification of the cochlea can close the window for an implant."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-menb-contacts",
+      "content": [
+        {
+          "text": "Meningococcal disease spreads by respiratory droplets. Nurse the patient with droplet precautions for the first 24 hours of effective treatment. Give "
+        },
+        {
+          "text": "chemoprophylaxis to close contacts",
+          "bold": true
+        },
+        {
+          "text": " (people living in the same household, or with kissing contact, in the 7 days before the illness), as soon as possible and ideally within 24 hours: "
+        },
+        {
+          "text": "ciprofloxacin 500 mg once",
+          "bold": true
+        },
+        {
+          "text": " for adults (safe in pregnancy and children per UK guidance), or rifampicin 600 mg 12-hourly for 2 days, or ceftriaxone 250 mg IM once. Health workers need it only if their mouth or nose was exposed to the patient's secretions, for example intubation without a mask. Contacts of Hib meningitis get rifampicin when the household has an unvaccinated or vulnerable child. Pneumococcal meningitis needs no prophylaxis for contacts."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-menb-index-trap",
+      "title": "Where people go wrong: the index patient",
+      "content": [
+        {
+          "text": "Treating the patient feels like the end of the job. If the patient was treated with penicillin alone, it does not clear meningococci from the throat: "
+        },
+        {
+          "text": "give a single eradication dose (ciprofloxacin) before discharge",
+          "bold": true
+        },
+        {
+          "text": " unless ceftriaxone was used. And notify the case to public health at once, on suspicion."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-menb-q-contacts",
+      "questionId": "q-menb-contacts"
+    },
+    {
+      "type": "india",
+      "id": "b-menb-india-vaccine",
+      "content": [
+        {
+          "text": "Prevention in India rides on the UIP: "
+        },
+        {
+          "text": "Hib in the pentavalent vaccine and PCV",
+          "bold": true
+        },
+        {
+          "text": " for all infants. Meningococcal vaccine is not in the UIP; quadrivalent ACWY conjugate vaccine is "
+        },
+        {
+          "text": "required by Saudi Arabia for Hajj and Umrah pilgrims",
+          "bold": true
+        },
+        {
+          "text": ", given at state Hajj vaccination centres, and advised for people without a spleen, with complement deficiency or on eculizumab. Meningitis and AES are notifiable through IDSP."
+        }
+      ],
+      "sources": [
+        "Ministry of Health and Family Welfare: Universal Immunisation Programme",
+        "Integrated Disease Surveillance Programme (IDSP), NCDC",
+        "Ministry of Health, Kingdom of Saudi Arabia: health requirements for Hajj and Umrah pilgrims"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-menb-q-hearing",
+      "questionId": "q-menb-hearing"
+    },
+    {
+      "type": "summary",
+      "id": "b-menb-summary",
+      "points": [
+        {
+          "id": "p-bugs",
+          "text": [
+            {
+              "text": "Pneumococcus and meningococcus at any adult age; add Listeria over 50, in pregnancy, alcohol use, diabetes or immunosuppression; staphylococci and gram-negatives after neurosurgery."
+            }
+          ]
+        },
+        {
+          "id": "p-signs",
+          "text": [
+            {
+              "text": "Fewer than half have the triad, but about 95% have two of headache, fever, neck stiffness and altered mental state. Kernig and Brudzinski are insensitive."
+            }
+          ]
+        },
+        {
+          "id": "p-ct",
+          "text": [
+            {
+              "text": "CT first only for focal deficit, new seizures, GCS below 10 or severe immunocompromise; cultures and antibiotics go before the scan."
+            }
+          ]
+        },
+        {
+          "id": "p-csf",
+          "text": [
+            {
+              "text": "Bacterial CSF: neutrophils in thousands, glucose ratio 0.4 or less, protein above 1 g/L; Gram stain and culture fade after antibiotics, cells and PCR do not."
+            }
+          ]
+        },
+        {
+          "id": "p-empiric",
+          "text": [
+            {
+              "text": "Ceftriaxone 2 g 12-hourly within the hour; add amoxicillin for Listeria risk and vancomycin where resistance is reported; vancomycin with meropenem after neurosurgery."
+            }
+          ]
+        },
+        {
+          "id": "p-dexa",
+          "text": [
+            {
+              "text": "Dexamethasone 10 mg 6-hourly for 4 days, with or before the first antibiotic (NICE: up to 12 hours after); benefit mainly in pneumococcal disease; NICE stops it for organisms other than pneumococcus or Hib."
+            }
+          ]
+        },
+        {
+          "id": "p-duration",
+          "text": [
+            {
+              "text": "Meningococcus 5 to 7 days, Hib 7 to 10, pneumococcus 10 to 14, Listeria and gram-negatives at least 21."
+            }
+          ]
+        },
+        {
+          "id": "p-contacts",
+          "text": [
+            {
+              "text": "Meningococcal contacts: ciprofloxacin 500 mg once within 24 hours; index patient needs eradication unless given ceftriaxone. Hearing test for every survivor."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-menb-triad",
+      "stem": "A 30-year-old man has had headache and fever for 18 hours. He is alert and oriented. His neck is stiff on flexion but Kernig and Brudzinski signs are negative. What is the right conclusion?",
+      "options": [
+        {
+          "key": "A",
+          "text": "He has two of the four key features; blood cultures, antibiotics and a lumbar puncture are needed"
+        },
+        {
+          "key": "B",
+          "text": "Without altered consciousness the triad is incomplete, so meningitis is unlikely"
+        },
+        {
+          "key": "C",
+          "text": "Negative Kernig and Brudzinski signs exclude meningitis"
+        },
+        {
+          "key": "D",
+          "text": "Observe for 6 hours and repeat the meningeal signs"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The triad is taught as the picture of meningitis, so an incomplete triad feels reassuring. Fewer than half of adults have all three.",
+          "C": "These are the named signs of meningitis, so a negative result feels decisive. They are specific but very insensitive.",
+          "D": "Watchful waiting feels safe when the patient is alert. Bacterial meningitis can deteriorate within hours, and delay costs outcome."
+        },
+        "whyRight": "About 95% of adults with bacterial meningitis have at least two of headache, fever, neck stiffness and altered mental state. He has three. The work-up and treatment start now.",
+        "memoryCues": [
+          "Two of four: tap and treat.",
+          "Kernig and Brudzinski: specific, not sensitive."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "The full triad is present in under half.",
+          "C": "Insensitive signs cannot exclude.",
+          "D": "Delay worsens outcome."
+        },
+        "references": [
+          {
+            "source": "ESCMID guideline: diagnosis and treatment of acute bacterial meningitis, 2016"
+          },
+          {
+            "source": "van de Beek D et al. N Engl J Med 2004;351:1849-59"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "meningitis",
+        "clinical"
+      ],
+      "teaches": [
+        "b-menb-clinical",
+        "b-menb-signs"
+      ]
+    },
+    {
+      "id": "q-menb-listeria",
+      "stem": "A 70-year-old man on prednisolone for polymyalgia rheumatica presents with fever, confusion and neck stiffness. Which organism must the empirical regimen cover that a third-generation cephalosporin alone would miss?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Listeria monocytogenes"
+        },
+        {
+          "key": "B",
+          "text": "Neisseria meningitidis"
+        },
+        {
+          "key": "C",
+          "text": "Haemophilus influenzae type b"
+        },
+        {
+          "key": "D",
+          "text": "Streptococcus pneumoniae"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Meningococcus is the classic cause of meningitis, but ceftriaxone treats it well.",
+          "C": "Hib is a textbook cause, but mainly in unvaccinated children, and ceftriaxone covers it.",
+          "D": "Pneumococcus is the commonest cause in his age group, but ceftriaxone covers it unless resistance is local, when vancomycin is added."
+        },
+        "whyRight": "Age over 50 and steroids are risk factors for Listeria, which is intrinsically resistant to cephalosporins. Amoxicillin or ampicillin must be added.",
+        "memoryCues": [
+          "Cephalosporins never cover Listeria.",
+          "Over 50 or immunosuppressed: add amoxicillin."
+        ],
+        "allOptions": {
+          "A": "Correct: needs amoxicillin.",
+          "B": "Covered by ceftriaxone.",
+          "C": "Covered by ceftriaxone.",
+          "D": "Covered by ceftriaxone in most places."
+        },
+        "references": [
+          {
+            "source": "ESCMID guideline: diagnosis and treatment of acute bacterial meningitis, 2016"
+          },
+          {
+            "source": "IDSA Practice Guidelines for the Management of Bacterial Meningitis, 2004"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "meningitis",
+        "clinical"
+      ],
+      "teaches": [
+        "b-menb-bugs"
+      ]
+    },
+    {
+      "id": "q-menb-ct",
+      "stem": "A 25-year-old woman has fever, headache and neck stiffness. She is alert, GCS 15, with a left sixth nerve palsy and no other focal signs. She is not immunocompromised and has had no seizures. What next, following ESCMID 2016?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Blood cultures and lumbar puncture without a CT, then dexamethasone and antibiotics"
+        },
+        {
+          "key": "B",
+          "text": "CT head before any lumbar puncture, because of the cranial nerve palsy"
+        },
+        {
+          "key": "C",
+          "text": "MRI brain with contrast, then decide on the tap"
+        },
+        {
+          "key": "D",
+          "text": "Antibiotics only; no lumbar puncture"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A cranial nerve sign looks like a focal deficit. ESCMID excludes cranial nerve palsies from the focal signs that call for a scan, because they are common in meningitis itself.",
+          "C": "MRI shows more, but it takes longer and delays the tap and the antibiotic.",
+          "D": "Skipping the tap feels safe, but you lose the organism, its susceptibility and the diagnosis."
+        },
+        "whyRight": "ESCMID calls for imaging only for focal deficits other than cranial nerve palsies, new seizures, GCS below 10 or severe immunocompromise. None applies, so tap now and treat straight after.",
+        "memoryCues": [
+          "Cranial nerve palsy alone is not a reason to scan (ESCMID).",
+          "Scan only if it could change whether you tap."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not required by ESCMID; IDSA would scan only for other listed reasons.",
+          "C": "Delays treatment.",
+          "D": "Loses the diagnosis."
+        },
+        "references": [
+          {
+            "source": "ESCMID guideline: diagnosis and treatment of acute bacterial meningitis, 2016"
+          },
+          {
+            "source": "IDSA Practice Guidelines for the Management of Bacterial Meningitis, 2004"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningitis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-menb-ct"
+      ]
+    },
+    {
+      "id": "q-menb-gram",
+      "stem": "A 19-year-old student has fever, a stiff neck and a few petechiae on his legs. He took two doses of oral amoxicillin before coming in. CSF: 2,400 white cells per µL, 90% neutrophils, glucose 1.5 mmol/L (blood 6 mmol/L), protein 2.1 g/L, Gram stain negative. What is the best interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Partially treated bacterial meningitis, most likely meningococcal; send PCR and treat the full course"
+        },
+        {
+          "key": "B",
+          "text": "Viral meningitis, since the Gram stain is negative"
+        },
+        {
+          "key": "C",
+          "text": "Tuberculous meningitis, since the glucose is low"
+        },
+        {
+          "key": "D",
+          "text": "A traumatic tap"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A negative Gram stain feels like no bacteria. But oral antibiotics clear the stain and culture first, while cells, protein and low glucose stay.",
+          "C": "Low glucose is a feature of TB meningitis, but TB gives a lymphocytic CSF in the hundreds after a subacute illness, not thousands of neutrophils in a day.",
+          "D": "A traumatic tap adds red cells and a few white cells, not 2,400 neutrophils with a glucose ratio of 0.25."
+        },
+        "whyRight": "Thousands of neutrophils, a glucose ratio below 0.4 and high protein are bacterial. The petechiae point to meningococcus. PCR finds the organism after antibiotics.",
+        "memoryCues": [
+          "Antibiotics clear the stain, not the cells.",
+          "Petechiae plus neutrophilic CSF: meningococcus."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Viral CSF has lymphocytes, normal glucose.",
+          "C": "TB: lymphocytes, subacute.",
+          "D": "Does not lower glucose."
+        },
+        "references": [
+          {
+            "source": "ESCMID guideline: diagnosis and treatment of acute bacterial meningitis, 2016"
+          },
+          {
+            "source": "NICE guideline NG240: Meningitis (bacterial) and meningococcal disease, 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningitis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-menb-csf",
+        "b-menb-partial-trap"
+      ]
+    },
+    {
+      "id": "q-menb-regimen",
+      "stem": "A 35-year-old man develops fever and neck stiffness 6 days after a craniotomy for a meningioma. CSF shows 900 neutrophils per µL and low glucose. Which empirical regimen fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vancomycin plus meropenem"
+        },
+        {
+          "key": "B",
+          "text": "Ceftriaxone plus amoxicillin"
+        },
+        {
+          "key": "C",
+          "text": "Ceftriaxone alone"
+        },
+        {
+          "key": "D",
+          "text": "Benzylpenicillin plus gentamicin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This is the regimen for older or immunocompromised community patients; it misses staphylococci and resistant gram-negatives.",
+          "C": "The adult community regimen feels like the default, but post-operative meningitis is caused by staphylococci and hospital gram-negatives.",
+          "D": "An old regimen for neonates and Listeria; it covers neither MRSA nor Pseudomonas."
+        },
+        "whyRight": "Post-neurosurgical meningitis is due to staphylococci, including MRSA and coagulase-negative species, and gram-negative rods such as Pseudomonas and Acinetobacter. Vancomycin plus an anti-pseudomonal beta-lactam (meropenem, cefepime or ceftazidime) covers them.",
+        "memoryCues": [
+          "After neurosurgery: vancomycin plus an anti-pseudomonal beta-lactam.",
+          "Community over 50: ceftriaxone plus amoxicillin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Community regimen.",
+          "C": "Misses staphylococci and Pseudomonas.",
+          "D": "Wrong spectrum."
+        },
+        "references": [
+          {
+            "source": "IDSA Practice Guidelines for the Management of Bacterial Meningitis, 2004"
+          },
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningitis",
+        "treatment"
+      ],
+      "teaches": [
+        "b-menb-empiric"
+      ]
+    },
+    {
+      "id": "q-menb-dexa",
+      "stem": "A 45-year-old woman with suspected pneumococcal meningitis is ready for her first dose of ceftriaxone. How should dexamethasone be given?",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 mg IV 6-hourly for 4 days, the first dose with or just before the antibiotic"
+        },
+        {
+          "key": "B",
+          "text": "Only if the CT shows cerebral oedema"
+        },
+        {
+          "key": "C",
+          "text": "After 48 hours, once cultures confirm pneumococcus"
+        },
+        {
+          "key": "D",
+          "text": "Never; steroids worsen bacterial infection"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroids are linked in the mind with brain swelling, so a scan finding feels like the trigger. The aim is to blunt the inflammatory burst, not to treat visible oedema.",
+          "C": "Waiting for proof feels careful, but by 48 hours the benefit is lost.",
+          "D": "Steroids are usually avoided in infection, but here trials showed less death and disability."
+        },
+        "whyRight": "ESCMID, NICE and IDSA advise dexamethasone 10 mg 6-hourly for 4 days, starting with or just before the first antibiotic dose, in suspected community-acquired bacterial meningitis. The benefit was greatest in pneumococcal disease.",
+        "memoryCues": [
+          "Steroid with the first dose, or the benefit is lost.",
+          "10 mg 6-hourly, 4 days."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the indication.",
+          "C": "Too late.",
+          "D": "Proven benefit."
+        },
+        "references": [
+          {
+            "source": "ESCMID guideline: diagnosis and treatment of acute bacterial meningitis, 2016"
+          },
+          {
+            "source": "NICE guideline NG240: Meningitis (bacterial) and meningococcal disease, 2024"
+          },
+          {
+            "source": "de Gans J, van de Beek D. N Engl J Med 2002;347:1549-56"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "meningitis",
+        "treatment"
+      ],
+      "teaches": [
+        "b-menb-dexa"
+      ]
+    },
+    {
+      "id": "q-menb-dexa-stop",
+      "stem": "A 68-year-old man started on ceftriaxone, amoxicillin and dexamethasone for suspected bacterial meningitis. Next day the CSF culture grows Listeria monocytogenes. What change is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop ceftriaxone and dexamethasone; continue amoxicillin, often with gentamicin, for at least 21 days"
+        },
+        {
+          "key": "B",
+          "text": "Continue all three drugs for 10 days"
+        },
+        {
+          "key": "C",
+          "text": "Switch to meropenem alone for 14 days"
+        },
+        {
+          "key": "D",
+          "text": "Stop amoxicillin; ceftriaxone alone will finish the course"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Keeping everything feels safe once the patient is improving. Ceftriaxone does nothing for Listeria, NICE 2024 stops dexamethasone for Listeria, and 10 days is too short.",
+          "C": "Meropenem has some Listeria activity, but it is not first choice and 14 days is too short.",
+          "D": "Ceftriaxone feels like the main drug of the regimen, but Listeria is resistant to all cephalosporins."
+        },
+        "whyRight": "Listeria is treated with amoxicillin or ampicillin, often with gentamicin early, for at least 21 days. NICE 2024 stops dexamethasone for any organism other than pneumococcus or Hib, and the cephalosporin adds nothing.",
+        "memoryCues": [
+          "Listeria: amoxicillin, 21 days, stop the steroid.",
+          "Cephalosporins never treat Listeria."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong drugs, too short.",
+          "C": "Not first-line.",
+          "D": "Listeria is cephalosporin-resistant."
+        },
+        "references": [
+          {
+            "source": "ESCMID guideline: diagnosis and treatment of acute bacterial meningitis, 2016"
+          },
+          {
+            "source": "NICE guideline NG240: Meningitis (bacterial) and meningococcal disease, 2024"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "meningitis",
+        "treatment"
+      ],
+      "teaches": [
+        "b-menb-duration",
+        "b-menb-dexa"
+      ]
+    },
+    {
+      "id": "q-menb-contacts",
+      "stem": "A 20-year-old hostel student is admitted with meningococcal meningitis. Who should receive chemoprophylaxis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Her roommate and her boyfriend; the doctor who examined her without a mask needs none"
+        },
+        {
+          "key": "B",
+          "text": "Everyone in her hostel and her college class"
+        },
+        {
+          "key": "C",
+          "text": "All ward staff who looked after her"
+        },
+        {
+          "key": "D",
+          "text": "No one, if she is treated with ceftriaxone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Wide prophylaxis feels protective in a hostel, but risk is concentrated in household-type and kissing contacts; wider use needs public health advice in an outbreak.",
+          "C": "Staff feel exposed, but only those whose mouth or nose met her secretions (for example intubating without a mask) need it.",
+          "D": "Ceftriaxone clears her own carriage; it does nothing for her contacts."
+        },
+        "whyRight": "Close contacts in the 7 days before illness, those sharing a household or dormitory room and kissing contacts, get a single dose of ciprofloxacin as soon as possible. Routine clinical care is not an indication.",
+        "memoryCues": [
+          "Household and kissing contacts: ciprofloxacin once.",
+          "Staff: only after secretions in the face."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too wide outside an outbreak.",
+          "C": "Only exposed staff.",
+          "D": "Contacts still need it."
+        },
+        "references": [
+          {
+            "source": "NICE guideline NG240: Meningitis (bacterial) and meningococcal disease, 2024"
+          },
+          {
+            "source": "UKHSA Guidance for public health management of meningococcal disease in the UK, 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningitis",
+        "prevention"
+      ],
+      "teaches": [
+        "b-menb-contacts"
+      ]
+    },
+    {
+      "id": "q-menb-hearing",
+      "stem": "A 9-year-old boy is recovering well from pneumococcal meningitis. Which follow-up step matters most before discharge?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A formal hearing assessment"
+        },
+        {
+          "key": "B",
+          "text": "A repeat lumbar puncture to confirm cure"
+        },
+        {
+          "key": "C",
+          "text": "An EEG to exclude subclinical seizures"
+        },
+        {
+          "key": "D",
+          "text": "Rifampicin for his family"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A repeat tap feels like proof of cure, but it is not needed when the patient recovers clinically.",
+          "C": "Seizures occur in meningitis, but an EEG is for clinical seizures or unexplained drowsiness, not routine discharge.",
+          "D": "Prophylaxis is right for meningococcal and Hib contacts, not pneumococcal."
+        },
+        "whyRight": "Sensorineural hearing loss is the commonest sequela, most after pneumococcal meningitis. Cochlear ossification can follow quickly, so every survivor needs a formal hearing test early, with urgent referral if impaired.",
+        "memoryCues": [
+          "Every survivor: hearing test before discharge.",
+          "Pneumococcus deafens most."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not needed.",
+          "C": "Not routine.",
+          "D": "No prophylaxis for pneumococcus."
+        },
+        "references": [
+          {
+            "source": "NICE guideline NG240: Meningitis (bacterial) and meningococcal disease, 2024"
+          },
+          {
+            "source": "ESCMID guideline: diagnosis and treatment of acute bacterial meningitis, 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "meningitis",
+        "prevention"
+      ],
+      "teaches": [
+        "b-menb-hearing",
+        "b-menb-complications"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-menb-older",
+      "front": "Bacterial meningitis over 50 or immunocompromised: extra organism to cover?",
+      "back": "Listeria monocytogenes: add amoxicillin or ampicillin, as cephalosporins never cover it.",
+      "sourceBlockId": "b-menb-bugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-neuro-bugs",
+      "front": "Meningitis after neurosurgery or a shunt: usual organisms?",
+      "back": "Staphylococci (S. aureus, coagulase-negative) and gram-negative rods including Pseudomonas and Acinetobacter.",
+      "sourceBlockId": "b-menb-bugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-two-of-four",
+      "front": "How many adults with bacterial meningitis have the classic triad, and what rule is better?",
+      "back": "Under half have fever, neck stiffness and altered mental state; about 95% have two of four (adding headache).",
+      "sourceBlockId": "b-menb-two-of-four",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-kernig",
+      "front": "Kernig and Brudzinski signs: sensitivity?",
+      "back": "Low; specific but insensitive. A negative sign never excludes meningitis.",
+      "sourceBlockId": "b-menb-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-rash",
+      "front": "Fever with a non-blanching rash?",
+      "back": "Meningococcal disease until proven otherwise: antibiotics at once.",
+      "sourceBlockId": "b-menb-rash",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-ct",
+      "front": "ESCMID reasons to CT before LP in suspected meningitis?",
+      "back": "Focal deficit (not cranial nerve palsy), new seizures, GCS below 10, severe immunocompromise.",
+      "sourceBlockId": "b-menb-ct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-order",
+      "front": "Order when a CT is needed before the tap?",
+      "back": "Blood cultures, dexamethasone and antibiotics, then CT, then LP if safe.",
+      "sourceBlockId": "b-menb-no-delay",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-csf",
+      "front": "CSF in bacterial meningitis?",
+      "back": "Neutrophils 1,000 to 5,000 per µL, glucose ratio 0.4 or less, protein above 1 g/L, opening pressure raised.",
+      "sourceBlockId": "b-menb-csf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-gram",
+      "front": "Gram-positive rods in CSF?",
+      "back": "Listeria monocytogenes.",
+      "sourceBlockId": "b-menb-gram",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-partial",
+      "front": "Antibiotics before the tap: what changes first?",
+      "back": "Gram stain and culture turn negative; cells, protein and low glucose persist; PCR still positive.",
+      "sourceBlockId": "b-menb-partial-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-ceftriaxone",
+      "front": "Ceftriaxone dose in adult meningitis?",
+      "back": "2 g IV 12-hourly.",
+      "sourceBlockId": "b-menb-empiric",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-postop",
+      "front": "Empirical regimen for post-neurosurgical meningitis?",
+      "back": "Vancomycin plus cefepime, ceftazidime or meropenem.",
+      "sourceBlockId": "b-menb-empiric",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-dexa",
+      "front": "Dexamethasone in adult bacterial meningitis: dose and timing?",
+      "back": "10 mg IV 6-hourly for 4 days, first dose with or just before the first antibiotic.",
+      "sourceBlockId": "b-menb-dexa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-duration",
+      "front": "Treatment length by organism?",
+      "back": "Meningococcus 5 to 7 days; Hib 7 to 10; pneumococcus 10 to 14; Listeria and gram-negative rods at least 21.",
+      "sourceBlockId": "b-menb-duration",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-india",
+      "front": "ICMR empirical choice for community-acquired bacterial meningitis?",
+      "back": "Ceftriaxone plus vancomycin (1 month to 50 years); add ampicillin over 50 or with impaired immunity; meropenem plus vancomycin after neurosurgery.",
+      "sourceBlockId": "b-menb-india-icmr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-hearing",
+      "front": "Commonest lasting harm after pneumococcal meningitis, and what to do?",
+      "back": "Sensorineural hearing loss: formal hearing test before discharge; early implant referral, before the cochlea ossifies.",
+      "sourceBlockId": "b-menb-hearing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-prophylaxis",
+      "front": "Meningococcal contact prophylaxis in adults?",
+      "back": "Ciprofloxacin 500 mg once (or rifampicin 600 mg 12-hourly for 2 days, or ceftriaxone 250 mg IM once), within 24 hours.",
+      "sourceBlockId": "b-menb-contacts",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-index",
+      "front": "Index meningococcal patient treated with penicillin: what before discharge?",
+      "back": "An eradication dose (ciprofloxacin), since penicillin does not clear throat carriage.",
+      "sourceBlockId": "b-menb-index-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-menb-hajj",
+      "front": "Which Indian travellers must have meningococcal ACWY vaccine?",
+      "back": "Hajj and Umrah pilgrims (Saudi requirement).",
+      "sourceBlockId": "b-menb-india-vaccine",
+      "kind": "manual"
+    }
+  ]
+}

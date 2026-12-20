@@ -1,3 +1,4 @@
+import type { NudgeKind } from '../domain/nudge';
 import type { Settlement } from '../domain/outcome';
 
 /** A doctor's reminder for a reading day, to claim. */
@@ -24,9 +25,10 @@ export interface ReminderLog {
   claim(items: readonly ClaimItem[], now: Date, staleBefore: Date): Promise<Map<string, string>>;
   /**
    * Moves claimed rows to `sending` just before the first vendor call, only while they are still this tick's claim
-   * (`status = 'claimed'` and `claimed_at = claimedAt`, the claim's fence). Returns the ids moved: only those are sent.
+   * (`status = 'claimed'` and `claimed_at = claimedAt`, the claim's fence), writing which nudge each is (R1-213).
+   * Returns the ids moved: only those are sent.
    */
-  markSending(ids: readonly string[], claimedAt: Date): Promise<Set<string>>;
+  markSending(items: ReadonlyArray<{ id: string; kind: NudgeKind }>, claimedAt: Date): Promise<Set<string>>;
   /** Writes a claimed or sending row's outcome. */
   settle(id: string, s: Settlement, now: Date): Promise<void>;
   /**

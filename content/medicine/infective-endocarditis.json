@@ -36,11 +36,11 @@
   },
   "drafting": {
     "model": "claude-opus-5-5",
-    "draftedAt": "2026-12-10T12:00:00Z"
+    "draftedAt": "2026-12-13T19:00:00Z"
   },
   "warmup": [
-    "q-ie-typical",
-    "q-ie-prophylaxis"
+    "q-ie-gallolyticus",
+    "q-ie-right-sided"
   ],
   "concepts": [
     {
@@ -59,7 +59,7 @@
       "type": "heading",
       "id": "h-ie-who",
       "level": 1,
-      "text": "Who gets it, and with what",
+      "text": "What endocarditis is, and who gets it",
       "minutes": 3
     },
     {
@@ -67,7 +67,7 @@
       "id": "b-ie-intro",
       "content": [
         {
-          "text": "Infective endocarditis is infection of the endocardium, usually a valve, with a "
+          "text": "Infective endocarditis (IE) is infection of the endocardium, usually a valve, with a "
         },
         {
           "text": "vegetation",
@@ -77,6 +77,122 @@
           "text": ": a mass of platelets, fibrin, microorganisms and inflammatory cells. It needs two things: a damaged or foreign surface where a sterile platelet-fibrin clot can form, and bacteraemia that seeds it. Turbulent jets (regurgitant valves, VSDs), prosthetic valves and device leads provide the surface; teeth, skin, lines, the bowel and injection drug use provide the bacteria."
         }
       ]
+    },
+    {
+      "type": "table",
+      "id": "b-ie-types",
+      "caption": "Ways to classify IE: each one predicts the organism and the course",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "What defines it",
+        "Why it matters"
+      ],
+      "rows": [
+        {
+          "id": "r-acute",
+          "cells": [
+            "Acute vs subacute",
+            "Acute: toxic, valve destroyed in days, metastatic abscesses. Subacute: weeks to months of fever, weight loss and fatigue",
+            "Acute is classically S. aureus; subacute is classically viridans streptococci, enterococci or HACEK. Organism names are more useful than either label"
+          ]
+        },
+        {
+          "id": "r-nve",
+          "cells": [
+            "Native valve (NVE)",
+            "No prosthetic material in the heart",
+            "Community organisms: streptococci, S. aureus, enterococci"
+          ]
+        },
+        {
+          "id": "r-pve",
+          "cells": [
+            "Prosthetic valve (PVE), early vs late",
+            "Harrison times it from surgery: early within 2 months, late after 12 months, a mixed picture in between. ESC 2023 uses one cut-off: early within 1 year, late after",
+            "Early PVE is mostly acquired around surgery (staphylococci); late PVE behaves like community NVE"
+          ]
+        },
+        {
+          "id": "r-idu",
+          "cells": [
+            "Injection drug use",
+            "Often right-sided (tricuspid), but left-sided valves are involved too",
+            "S. aureus; septic pulmonary emboli; recurrence is common"
+          ]
+        },
+        {
+          "id": "r-hca",
+          "cells": [
+            "Health care-associated",
+            "Nosocomial (onset after 48 hours in hospital) or non-nosocomial (onset soon after outpatient care: haemodialysis, home IV therapy, a recent admission)",
+            "S. aureus, coagulase-negative staphylococci, enterococci; older, sicker patients"
+          ]
+        },
+        {
+          "id": "r-device",
+          "cells": [
+            "Cardiac device-related",
+            "Infection of pacemaker or defibrillator leads, with or without the valves",
+            "Staphylococci; antibiotics alone do not cure it, because the whole system must come out"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ie-epi",
+      "content": [
+        {
+          "text": "The patient has changed. In high-income countries IE is now a disease of older people with degenerative valves, prosthetic valves, devices, haemodialysis and diabetes, and "
+        },
+        {
+          "text": "S. aureus has replaced viridans streptococci as the commonest cause overall",
+          "bold": true
+        },
+        {
+          "text": ". Rheumatic heart disease, once the main substrate everywhere, still leads where rheumatic fever persists. Men are affected more often than women."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ie-india",
+      "content": [
+        {
+          "text": "In India the substrate is different: "
+        },
+        {
+          "text": "rheumatic heart disease remains a leading predisposition",
+          "bold": true
+        },
+        {
+          "text": ", patients are younger, and viridans streptococci remain prominent, while the older patient with a degenerative valve, a device and health care-associated S. aureus is growing in tertiary centres. "
+        },
+        {
+          "text": "Culture-negative IE is common",
+          "bold": true
+        },
+        {
+          "text": ", mostly because antibiotics were taken before cultures (often from a pharmacy or a local clinic). Ask about it at the first visit."
+        }
+      ],
+      "sources": [
+        "Garg N et al. Infective endocarditis in 192 Indian patients, 1992-2001. Int J Cardiol 2005",
+        "ESC 2023 Guidelines for the management of endocarditis"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ie-q-setting",
+      "questionId": "q-ie-setting"
+    },
+    {
+      "type": "heading",
+      "id": "h-ie-organisms",
+      "level": 1,
+      "text": "The organism follows the setting",
+      "minutes": 4
     },
     {
       "type": "table",
@@ -93,14 +209,14 @@
           "id": "r1",
           "cells": [
             "Native valve, community",
-            "Viridans streptococci, Staphylococcus aureus, enterococci, Streptococcus gallolyticus, HACEK",
-            "Viridans streptococci: subacute, from the mouth"
+            "Viridans streptococci, S. aureus, enterococci, Streptococcus gallolyticus, HACEK",
+            "Viridans streptococci: subacute, from the mouth, often after dental work in a patient with RHD"
           ]
         },
         {
           "id": "r2",
           "cells": [
-            "Healthcare-associated (lines, haemodialysis, devices)",
+            "Health care-associated (lines, haemodialysis, devices)",
             "S. aureus, coagulase-negative staphylococci, enterococci",
             "Often acute; S. aureus now leads in high-income countries"
           ]
@@ -108,25 +224,25 @@
         {
           "id": "r3",
           "cells": [
-            "Injection drug use",
-            "S. aureus (often tricuspid valve)",
+            "Injection drug use; septic abortion",
+            "S. aureus (often tricuspid valve); also Pseudomonas and Candida in drug users",
             "Septic pulmonary emboli: multiple cavitating nodules"
           ]
         },
         {
           "id": "r4",
           "cells": [
-            "Prosthetic valve, early (first 2 months)",
+            "Prosthetic valve, early",
             "Coagulase-negative staphylococci, S. aureus, gram-negative bacilli, Candida",
-            "Contamination at surgery"
+            "Contamination around surgery; coagulase-negative staphylococci live in biofilm on the sewing ring"
           ]
         },
         {
           "id": "r5",
           "cells": [
-            "Prosthetic valve, late (after 12 months)",
-            "Similar to native-valve community IE",
-            "Between 2 and 12 months: a mix of both"
+            "Prosthetic valve, late",
+            "Similar to native-valve community IE, plus coagulase-negative staphylococci and Cutibacterium acnes",
+            "Cutibacterium is a slow-growing skin diphtheroid: tell the laboratory, so cultures are held longer"
           ]
         },
         {
@@ -135,6 +251,22 @@
             "Culture-negative",
             "Prior antibiotics (most common); Coxiella, Bartonella, Brucella, Tropheryma whipplei, fungi",
             "Serology and PCR, including on the excised valve"
+          ]
+        },
+        {
+          "id": "r-enterococci",
+          "cells": [
+            "Older men; bowel or urinary tract",
+            "Enterococcus faecalis (most), E. faecium",
+            "Often after urinary instrumentation; E. faecalis IE, like S. gallolyticus, may point to a colonic lesion"
+          ]
+        },
+        {
+          "id": "r-fungi",
+          "cells": [
+            "Fungi",
+            "Candida (prosthetic valves, long lines, drug use, parenteral nutrition); Aspergillus",
+            "Bulky vegetations and large emboli; Aspergillus rarely grows in blood culture"
           ]
         }
       ]
@@ -151,9 +283,224 @@
           "bold": true
         },
         {
-          "text": ". It is strongly associated with colonic adenoma and cancer."
+          "text": ". It is strongly associated with colonic adenoma (a benign polyp that can become malignant) and colorectal cancer."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-ie-fastidious",
+      "content": [
+        {
+          "text": "Some causes hide from routine cultures. "
+        },
+        {
+          "text": "HACEK",
+          "bold": true
+        },
+        {
+          "text": " organisms are fastidious gram-negative mouth bacteria that cause subacute IE with large vegetations and emboli; modern automated cultures usually grow them within days. "
+        },
+        {
+          "text": "Coagulase-negative staphylococci",
+          "bold": true
+        },
+        {
+          "text": " (S. epidermidis) seldom infect native valves but stick to prosthetic material inside a biofilm, which is why early PVE and device infections need surgery or removal. In culture-negative IE, think of the exposure: "
+        },
+        {
+          "text": "Coxiella burnetii",
+          "bold": true
+        },
+        {
+          "text": " (Q fever: farm animals, unpasteurised milk; chronic infection settles on damaged or prosthetic valves), "
+        },
+        {
+          "text": "Bartonella",
+          "bold": true
+        },
+        {
+          "text": " (B. quintana in homeless people with body lice; B. henselae from cats), "
+        },
+        {
+          "text": "Brucella",
+          "bold": true
+        },
+        {
+          "text": " (raw milk; a real cause in India), and "
+        },
+        {
+          "text": "Tropheryma whipplei",
+          "bold": true
+        },
+        {
+          "text": " (Whipple disease, often without the gut picture)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ie-q-gallolyticus",
+      "questionId": "q-ie-gallolyticus"
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-ie-hacek-mnemonic",
+      "mnemonic": "HACEK",
+      "expansion": "Haemophilus (parainfluenzae), Aggregatibacter, Cardiobacterium hominis, Eikenella corrodens, Kingella kingae: fastidious gram-negative mouth flora."
+    },
+    {
+      "type": "question",
+      "id": "b-ie-q-coxiella",
+      "questionId": "q-ie-coxiella"
+    },
+    {
+      "type": "heading",
+      "id": "h-ie-pathogenesis",
+      "level": 1,
+      "text": "How a vegetation forms",
+      "minutes": 3
+    },
+    {
+      "type": "list",
+      "id": "b-ie-pathogenesis",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-injury",
+          "text": [
+            {
+              "text": "Endothelial injury.",
+              "bold": true
+            },
+            {
+              "text": " A regurgitant jet, a stenotic orifice, a catheter tip or injected particles damage the endothelium on the low-pressure side of the lesion (the atrial side of the mitral valve, the ventricular side of the aortic valve)."
+            }
+          ]
+        },
+        {
+          "id": "i-nbte",
+          "text": [
+            {
+              "text": "Sterile clot (NBTE).",
+              "bold": true
+            },
+            {
+              "text": " Platelets and fibrin settle on the injured surface: non-bacterial thrombotic endocarditis, the nest."
+            }
+          ]
+        },
+        {
+          "id": "i-bacteraemia",
+          "text": [
+            {
+              "text": "Transient bacteraemia.",
+              "bold": true
+            },
+            {
+              "text": " Tooth brushing and chewing release mouth streptococci into the blood daily; lines, skin and bowel do the same for other organisms."
+            }
+          ]
+        },
+        {
+          "id": "i-adhesion",
+          "text": [
+            {
+              "text": "Adhesion.",
+              "bold": true
+            },
+            {
+              "text": " Organisms that cause IE carry adhesins. Viridans streptococci bind the fibrin-platelet clot (dextran, FimA). S. aureus binds fibrinogen and fibronectin (clumping factor, fibronectin-binding proteins) and can invade intact endothelium, so it can infect a "
+            },
+            {
+              "text": "normal valve",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-growth",
+          "text": [
+            {
+              "text": "Growth under cover.",
+              "bold": true
+            },
+            {
+              "text": " More platelets and fibrin bury the organisms. Deep in the vegetation they reach very high density and divide slowly, out of reach of neutrophils. Biofilm on prosthetic material adds another shield."
+            }
+          ]
+        },
+        {
+          "id": "i-damage",
+          "text": [
+            {
+              "text": "Damage.",
+              "bold": true
+            },
+            {
+              "text": " Local destruction (perforation, abscess, fistula), emboli of fragments, continuous bacteraemia with metastatic infection, and circulating immune complexes (glomerulonephritis, Roth spots, a positive rheumatoid factor)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ie-mechanism-pearl",
+      "content": [
+        {
+          "text": "Dense, slow-growing organisms shielded in fibrin explain the treatment: "
+        },
+        {
+          "text": "bactericidal drugs, at high dose, intravenously, for weeks",
+          "bold": true
+        },
+        {
+          "text": ", and surgery or device removal when biofilm or destruction defeats the drugs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ie-q-normal-valve",
+      "questionId": "q-ie-normal-valve"
+    },
+    {
+      "type": "text",
+      "id": "b-ie-noninfective",
+      "content": [
+        {
+          "text": "Not every vegetation is infected. "
+        },
+        {
+          "text": "Marantic (non-bacterial thrombotic) endocarditis",
+          "bold": true
+        },
+        {
+          "text": " occurs in advanced cancer (classically mucin-secreting adenocarcinoma) and hypercoagulable states, and "
+        },
+        {
+          "text": "Libman-Sacks endocarditis",
+          "bold": true
+        },
+        {
+          "text": " in lupus and antiphospholipid syndrome: sterile, but they embolise. Loeffler (eosinophilic) endocarditis is a restrictive cardiomyopathy of the hypereosinophilic syndrome, taught with the cardiomyopathies, not here."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ie-clinical",
+      "level": 1,
+      "text": "The clinical picture",
+      "minutes": 4
     },
     {
       "type": "text",
@@ -179,6 +526,75 @@
       ]
     },
     {
+      "type": "table",
+      "id": "b-ie-stigmata",
+      "caption": "Peripheral signs: what they are and what causes them",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "What you see",
+        "Mechanism"
+      ],
+      "rows": [
+        {
+          "id": "r-osler",
+          "cells": [
+            "Osler nodes",
+            "Tender, raised, purple nodules in the pulps of fingers and toes",
+            "Immunological (vasculitis); some show emboli"
+          ]
+        },
+        {
+          "id": "r-janeway",
+          "cells": [
+            "Janeway lesions",
+            "Painless, flat, red macules on the palms and soles",
+            "Septic microemboli"
+          ]
+        },
+        {
+          "id": "r-splinter",
+          "cells": [
+            "Splinter haemorrhages",
+            "Linear dark red streaks under the nail",
+            "Vascular; non-specific (manual work, trauma)"
+          ]
+        },
+        {
+          "id": "r-roth",
+          "cells": [
+            "Roth spots",
+            "Retinal haemorrhages with a pale centre",
+            "Immunological; also in leukaemia and severe anaemia"
+          ]
+        },
+        {
+          "id": "r-conj",
+          "cells": [
+            "Conjunctival petechiae",
+            "Small haemorrhages on the palpebral conjunctiva",
+            "Vascular"
+          ]
+        },
+        {
+          "id": "r-clubbing",
+          "cells": [
+            "Clubbing, splenomegaly",
+            "Long-standing subacute disease",
+            "Chronic infection and immune activation"
+          ]
+        },
+        {
+          "id": "r-gn",
+          "cells": [
+            "Glomerulonephritis",
+            "Haematuria, red cell casts, low complement",
+            "Immune complex deposition"
+          ]
+        }
+      ]
+    },
+    {
       "type": "mnemonic",
       "id": "b-ie-osler-mnemonic",
       "mnemonic": "Osler = Ouch",
@@ -186,692 +602,110 @@
     },
     {
       "type": "image",
-      "id": "b-ie-janeway-image",
+      "id": "b-ie-osler-janeway-image",
       "kind": "photo",
       "asset": {
-        "sha256": "3f3072d9a6fea73321794402b8444f845fe4d250292e506843fe981da6099303",
-        "width": 3264,
-        "height": 2448
+        "sha256": "e7f336d659292de595465ae478b5034c1a1185f3c071fcd8cafc3a0696c685c6",
+        "width": 1600,
+        "height": 1161
       },
-      "alt": "Palm of an adult's hand: several small, flat, faint red macules scattered over the centre and the heel of the palm.",
-      "caption": "Janeway lesions: painless red macules on the palm, from septic emboli. Osler nodes, not shown, are tender nodules in the finger pulps.",
+      "alt": "Palm of a patient with endocarditis: faint flat red macules on the thenar and hypothenar eminences, labelled Janeway lesions, and a small raised nodule on the index finger, labelled Osler node.",
+      "caption": "Both signs on one hand: painless, flat Janeway lesions on the palm (embolic) and a tender Osler node on the finger (immunological).",
       "source": {
         "origin": "open-licence",
-        "title": "Janeway lesion",
-        "author": "Warfieldian",
-        "from": "https://commons.wikimedia.org/wiki/File:Janeway_lesion.JPG",
-        "licence": "cc-by-sa-4.0",
-        "credit": "Photo: Warfieldian, CC BY-SA 4.0, Wikimedia Commons",
-        "retrievedAt": "2026-12-12"
+        "title": "Janeway lesions and an Osler node, right hand (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13539402/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2026;18(8):e113921, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-ie-roth-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "d0c414ec0d3befe2d3a5a5941fe76059cbb3b06785687aba4e41a2c74ff5bab6",
+        "width": 750,
+        "height": 618
+      },
+      "alt": "Colour fundus photograph of the right eye with many retinal haemorrhages; arrows point to haemorrhages with pale white centres.",
+      "caption": "Roth spots: retinal haemorrhages with pale centres (arrows), an immunological sign. They also occur in leukaemia and severe anaemia, so they support, not prove, IE.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Roth spots, fundus photograph (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13183318/",
+        "licence": "cc-by-4.0",
+        "credit": "Fundus: Cureus 2026;18(4):e107301, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
       }
     },
     {
       "type": "question",
-      "id": "b-ie-q-gallolyticus",
-      "questionId": "q-ie-gallolyticus"
-    },
-    {
-      "type": "heading",
-      "id": "h-ie-duke",
-      "level": 1,
-      "text": "Diagnosis: Duke-ISCID 2023",
-      "minutes": 4
+      "id": "b-ie-q-osler",
+      "questionId": "q-ie-osler"
     },
     {
       "type": "text",
-      "id": "b-ie-cultures",
+      "id": "b-ie-right-sided",
       "content": [
         {
-          "text": "Before any antibiotic: "
-        },
-        {
-          "text": "three sets of blood cultures from separate venepunctures",
+          "text": "Right-sided IE",
           "bold": true
         },
         {
-          "text": " (aerobic and anaerobic bottles, adequately filled). Bacteraemia in IE is continuous, so the sets need not be timed to fever spikes. In a septic patient, take all three within about an hour, then treat."
+          "text": " (usually the tricuspid valve) is the IE of injection drug use, central lines, pacemaker leads and, classically, septic abortion. The organism is mostly S. aureus. Emboli go to the lungs, not the brain: fever, cough, pleuritic chest pain and haemoptysis, with "
+        },
+        {
+          "text": "multiple septic pulmonary emboli",
+          "bold": true
+        },
+        {
+          "text": " (peripheral nodules that cavitate). A murmur is often absent early, peripheral stigmata are absent, and the patient may be labelled as pneumonia. Prognosis is better than left-sided IE."
         }
       ]
     },
     {
-      "type": "table",
-      "id": "b-ie-major",
-      "caption": "Duke-ISCID 2023: major criteria",
-      "rowHeaders": true,
-      "columns": [
-        "Major criterion",
-        "What counts"
-      ],
-      "rows": [
-        {
-          "id": "r1",
-          "cells": [
-            "Microbiology: blood cultures",
-            "A typical organism in 2 or more separate sets: S. aureus, S. lugdunensis, Enterococcus faecalis, any streptococcus except S. pneumoniae and S. pyogenes, Granulicatella, Abiotrophia, Gemella, HACEK. An organism that only occasionally causes IE: 3 or more separate sets."
-          ]
-        },
-        {
-          "id": "r2",
-          "cells": [
-            "Microbiology: other tests",
-            "Coxiella burnetii phase I IgG above 1:800 or isolated from blood; Bartonella IgG at least 1:800; PCR or other nucleic acid test positive for Coxiella, Bartonella or T. whipplei from blood."
-          ]
-        },
-        {
-          "id": "r3",
-          "cells": [
-            "Imaging",
-            "Echo or cardiac CT: vegetation, leaflet perforation or aneurysm, abscess, pseudoaneurysm, intracardiac fistula; significant new regurgitation compared with previous imaging; new partial dehiscence of a prosthetic valve. FDG-PET/CT: abnormal uptake at a native or prosthetic valve, aortic graft (with valve involvement) or device leads, if the prosthesis was implanted more than 3 months earlier."
-          ]
-        },
-        {
-          "id": "r4",
-          "cells": [
-            "Surgical",
-            "Endocarditis seen at heart surgery, without major imaging or later histological or microbiological confirmation."
-          ]
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-ie-minor",
-      "caption": "Duke-ISCID 2023: minor criteria",
-      "rowHeaders": true,
-      "columns": [
-        "Minor criterion",
-        "What counts"
-      ],
-      "rows": [
-        {
-          "id": "r1",
-          "cells": [
-            "Predisposition",
-            "Previous IE, prosthetic valve, previous valve repair, congenital heart disease, more than mild regurgitation or stenosis of any cause, an intracardiac device, hypertrophic obstructive cardiomyopathy, injection drug use"
-          ]
-        },
-        {
-          "id": "r2",
-          "cells": [
-            "Fever",
-            "Above 38.0 °C"
-          ]
-        },
-        {
-          "id": "r3",
-          "cells": [
-            "Vascular",
-            "Arterial emboli, septic pulmonary infarcts, cerebral or splenic abscess, mycotic aneurysm, intracranial haemorrhage, conjunctival haemorrhages, Janeway lesions, purulent purpura"
-          ]
-        },
-        {
-          "id": "r4",
-          "cells": [
-            "Immunological",
-            "Rheumatoid factor, Osler nodes, Roth spots, immune complex glomerulonephritis"
-          ]
-        },
-        {
-          "id": "r5",
-          "cells": [
-            "Microbiology short of major",
-            "Positive cultures not meeting the major rule; culture or nucleic acid test from another sterile site; a single skin organism by PCR on a valve or lead without other support"
-          ]
-        },
-        {
-          "id": "r6",
-          "cells": [
-            "Imaging short of major",
-            "Abnormal FDG-PET/CT uptake within 3 months of implanting a prosthetic valve, graft or lead"
-          ]
-        },
-        {
-          "id": "r7",
-          "cells": [
-            "Examination",
-            "New regurgitant murmur, only when echocardiography is not available"
-          ]
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "id": "b-ie-classification",
-      "style": "bullet",
-      "items": [
-        {
-          "id": "i1",
-          "text": [
-            {
-              "text": "Definite (clinical): ",
-              "bold": true
-            },
-            {
-              "text": "2 major; or 1 major + 3 minor; or 5 minor. Or definite pathologically: organisms or active endocarditis in a vegetation, valve, cardiac tissue, embolus or device."
-            }
-          ]
-        },
-        {
-          "id": "i2",
-          "text": [
-            {
-              "text": "Possible: ",
-              "bold": true
-            },
-            {
-              "text": "1 major + 1 minor; or 3 minor."
-            }
-          ]
-        },
-        {
-          "id": "i3",
-          "text": [
-            {
-              "text": "Rejected: ",
-              "bold": true
-            },
-            {
-              "text": "a firm alternative diagnosis; or no recurrence after less than 4 days of antibiotics; or no evidence at surgery or autopsy after less than 4 days of antibiotics; or not even possible IE."
-            }
-          ]
-        }
-      ]
+      "type": "image",
+      "id": "b-ie-septic-emboli-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "271f2090bdc73b0e1225eea2d261d69f8b80ba328d66df6469729bc161d62b47",
+        "width": 1600,
+        "height": 978
+      },
+      "alt": "Axial CT pulmonary angiogram slice: a peripheral lung nodule with a central air cavity, marked with an arrow.",
+      "caption": "A septic pulmonary embolus on CT: a peripheral nodule that has cavitated. In right-sided IE there are usually several, in both lungs.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CTPA: cavitating septic pulmonary nodule (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13760579/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2026;18(10):e117909, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
     },
     {
       "type": "trap",
-      "id": "b-ie-duke-trap",
-      "title": "Where people go wrong: what changed in 2023",
-      "content": "Old habits miscount the 2023 criteria. Enterococcus faecalis is now typical wherever it was acquired (the 2000 criteria accepted only community-acquired enterococci without a primary focus); S. aureus has counted regardless of setting since 2000. S. lugdunensis, Gemella, Granulicatella and Abiotrophia were added as typical. The fever threshold is 38.0 °C. PET-CT and cardiac CT count as major imaging, and findings at surgery count as a major criterion. S. pneumoniae and S. pyogenes are not 'typical', even though they are streptococci."
-    },
-    {
-      "type": "question",
-      "id": "b-ie-q-typical",
-      "questionId": "q-ie-typical"
-    },
-    {
-      "type": "text",
-      "id": "b-ie-echo",
+      "id": "b-ie-ar-trap",
+      "title": "Where people go wrong: the signs of aortic regurgitation",
       "content": [
         {
-          "text": "Start with "
+          "text": "Aortic valve IE causes aortic regurgitation, so the eye looks for the signs of a wide pulse pressure: de Musset's sign (the head nods with each beat), a collapsing pulse, Quincke's capillary pulsation. These signs belong to "
         },
         {
-          "text": "transthoracic echo (TTE)",
+          "text": "chronic",
           "bold": true
         },
         {
-          "text": ", but transoesophageal echo (TEE) is far more sensitive for small vegetations, prosthetic valves and abscesses. Current European guidance recommends TEE in most patients with suspected IE even when TTE is positive, because it finds complications that change surgery; an isolated right-sided native-valve infection with good TTE images is the usual exception. If TEE is negative and suspicion stays high, repeat it after 5 to 7 days. For prosthetic valves and devices, FDG-PET/CT and cardiac CT add what echo misses."
-        }
-      ]
-    },
-    {
-      "type": "algorithm",
-      "id": "b-ie-algorithm",
-      "title": "Suspected IE: imaging after three blood cultures",
-      "nodes": [
-        {
-          "id": "n-tte",
-          "text": "Three blood culture sets taken. TTE result?",
-          "branches": [
-            {
-              "label": "Positive (vegetation, abscess, new regurgitation)",
-              "to": "n-tee-anyway"
-            },
-            {
-              "label": "Negative or poor images",
-              "to": "n-suspicion"
-            }
-          ]
-        },
-        {
-          "id": "n-tee-anyway",
-          "text": "Isolated right-sided native-valve IE with good TTE images?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "TEE may be skipped. Classify with Duke-ISCID 2023 and treat."
-            },
-            {
-              "label": "No",
-              "outcome": "TEE as well, for abscess, perforation and fistula (cardiac CT if TEE is equivocal). Classify and treat."
-            }
-          ]
-        },
-        {
-          "id": "n-suspicion",
-          "text": "Clinical suspicion still high (S. aureus bacteraemia, prosthetic valve or device, embolic events)?",
-          "branches": [
-            {
-              "label": "Yes",
-              "to": "n-tee"
-            },
-            {
-              "label": "No",
-              "outcome": "IE is unlikely: look for another source of the fever or bacteraemia."
-            }
-          ]
-        },
-        {
-          "id": "n-tee",
-          "text": "TEE result?",
-          "branches": [
-            {
-              "label": "Positive",
-              "outcome": "Classify with Duke-ISCID 2023 and treat."
-            },
-            {
-              "label": "Negative",
-              "to": "n-prosthesis"
-            }
-          ]
-        },
-        {
-          "id": "n-prosthesis",
-          "text": "Prosthetic valve or intracardiac device?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "FDG-PET/CT or cardiac CT; repeat TEE in 5 to 7 days if still suspected."
-            },
-            {
-              "label": "No",
-              "outcome": "Repeat TTE/TEE in 5 to 7 days if suspicion persists."
-            }
-          ]
+          "text": " severe regurgitation, when the left ventricle has dilated. When IE tears a leaflet suddenly, the ventricle has no time to dilate, pressure rises fast and the pulse pressure stays narrow: the patient is in pulmonary oedema with a short, soft diastolic murmur and few peripheral signs. Their absence does not mean the leak is small. Echo decides."
         }
       ]
     },
     {
       "type": "question",
-      "id": "b-ie-q-classify",
-      "questionId": "q-ie-classify"
-    },
-    {
-      "type": "active-lesson",
-      "id": "b-ie-duke-lesson",
-      "title": "Duke criteria, step by step",
-      "minutes": 6,
-      "reason": "Applying the criteria to one patient teaches the counting rule better than reading the tables.",
-      "intro": "Sort one real case into major and minor criteria, then call it definite, possible or rejected.",
-      "case": "62-year-old with a prosthetic mitral valve, fever for 6 days.",
-      "steps": [
-        {
-          "kind": "sort",
-          "id": "st-sort",
-          "prompt": "Sort each finding: major or minor criterion?",
-          "adds": [
-            {
-              "text": "Blood cultures: "
-            },
-            {
-              "text": "S. aureus",
-              "italic": true
-            },
-            {
-              "text": " in 2 of 2 sets. Janeway lesions on the soles."
-            }
-          ],
-          "hint": "Major criteria are about the organism and the valve itself.",
-          "why": "A typical organism in two separate cultures is major; a predisposition, fever and vascular signs are minor.",
-          "bins": [
-            {
-              "id": "bin-major",
-              "label": "Major"
-            },
-            {
-              "id": "bin-minor",
-              "label": "Minor"
-            }
-          ],
-          "items": [
-            {
-              "id": "it-saureus",
-              "text": "S. aureus in 2 of 2 sets",
-              "bin": "bin-major",
-              "why": "A typical organism in two separate sets is a major criterion."
-            },
-            {
-              "id": "it-valve",
-              "text": "Prosthetic valve",
-              "bin": "bin-minor",
-              "why": "A prosthetic valve is a predisposition: minor."
-            },
-            {
-              "id": "it-fever",
-              "text": "Fever 38.6 °C",
-              "bin": "bin-minor",
-              "why": "Fever of 38 °C or more is minor."
-            },
-            {
-              "id": "it-janeway",
-              "text": "Janeway lesions on the soles",
-              "bin": "bin-minor",
-              "why": "Janeway lesions are a vascular sign: minor."
-            }
-          ]
-        },
-        {
-          "kind": "pick",
-          "id": "st-echo",
-          "prompt": "Transthoracic echo is unclear. What next?",
-          "adds": "Transthoracic echo is unclear.",
-          "hint": "Think about what transthoracic echo misses on a prosthetic valve.",
-          "why": "With a prosthetic valve and S. aureus, go straight to TEE: it sees vegetations and abscesses that transthoracic echo misses.",
-          "options": [
-            {
-              "id": "op-repeat",
-              "text": "Repeat transthoracic echo in a week",
-              "why": "Transthoracic echo often misses vegetations on a prosthetic valve, and a week loses time you don’t have."
-            },
-            {
-              "id": "op-tee",
-              "text": "Transoesophageal echo now",
-              "right": true
-            },
-            {
-              "id": "op-mri",
-              "text": "Cardiac MRI",
-              "why": "MRI is not the next test for a suspected prosthetic valve vegetation; TEE is."
-            }
-          ]
-        },
-        {
-          "kind": "reveal",
-          "id": "st-count",
-          "prompt": "Count them: how many major and how many minor criteria now?",
-          "adds": "TEE: a 9 mm vegetation on the prosthetic mitral valve.",
-          "why": "Each finding counts once, in its own column.",
-          "answer": "2 major: a typical organism in 2 of 2 sets; a vegetation on TEE. 3 minor: a prosthetic valve, fever 38.6 °C, Janeway lesions."
-        },
-        {
-          "kind": "pick",
-          "id": "st-call",
-          "prompt": "Definite, possible or rejected?",
-          "why": "Two major criteria make it definite on their own.",
-          "options": [
-            {
-              "id": "op-definite",
-              "text": "Definite",
-              "right": true
-            },
-            {
-              "id": "op-possible",
-              "text": "Possible",
-              "why": "Possible is 1 major and 1 minor, or 3 minor; this patient has more."
-            },
-            {
-              "id": "op-rejected",
-              "text": "Rejected",
-              "why": "Nothing here offers another diagnosis or a quick resolution."
-            }
-          ]
-        },
-        {
-          "kind": "order",
-          "id": "st-first",
-          "prompt": "Suspected prosthetic valve endocarditis: put the first steps in order.",
-          "hint": "Cultures come before the first antibiotic dose.",
-          "why": "Cultures first, so the organism is known; then antibiotics without delay; then TEE and the team.",
-          "items": [
-            {
-              "id": "o-cultures",
-              "text": "Take 3 sets of blood cultures"
-            },
-            {
-              "id": "o-abx",
-              "text": "Start empirical IV antibiotics"
-            },
-            {
-              "id": "o-tee",
-              "text": "Transoesophageal echo"
-            },
-            {
-              "id": "o-team",
-              "text": "Refer to the endocarditis team"
-            }
-          ]
-        }
-      ],
-      "fallback": "Sort each finding, then add them up. Major: a typical organism in two separate blood cultures (S. aureus here), or a vegetation, abscess or new valve leak on imaging. Minor: a predisposition such as a prosthetic valve, fever of 38 °C or more, vascular or immunological signs. Definite: 2 major, 1 major and 3 minor, or 5 minor. Possible: 1 major and 1 minor, or 3 minor."
-    },
-    {
-      "type": "heading",
-      "id": "h-ie-treat",
-      "level": 1,
-      "text": "Treatment",
-      "minutes": 4
-    },
-    {
-      "type": "text",
-      "id": "b-ie-principles",
-      "content": [
-        {
-          "text": "IE needs "
-        },
-        {
-          "text": "prolonged, bactericidal, intravenous",
-          "bold": true
-        },
-        {
-          "text": " therapy, because organisms in a vegetation are dense, slow-growing and shielded. Count the duration from the first day of negative blood cultures, not from admission. Native valves: usually 4 to 6 weeks; prosthetic valves: at least 6 weeks. Repeat blood cultures every 24 to 48 hours until clear."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-ie-regimens",
-      "caption": "Organism-directed therapy (adult doses, normal renal function; adjust to local guidance and levels)",
-      "rowHeaders": true,
-      "columns": [
-        "Organism",
-        "Regimen",
-        "Duration"
-      ],
-      "rows": [
-        {
-          "id": "r1",
-          "cells": [
-            "Penicillin-susceptible viridans streptococci or S. gallolyticus, native valve",
-            "Benzylpenicillin 12 to 18 million units/day IV in divided doses, or ceftriaxone 2 g IV once daily",
-            "4 weeks (2-week regimens with gentamicin only in selected uncomplicated cases)"
-          ]
-        },
-        {
-          "id": "r2",
-          "cells": [
-            "MSSA, native valve",
-            "Cefazolin 2 g IV 8-hourly, or an antistaphylococcal penicillin (e.g., cloxacillin 2 g IV 4-hourly)",
-            "6 weeks (ESC: 4 to 6 weeks; 6 if complicated)"
-          ]
-        },
-        {
-          "id": "r3",
-          "cells": [
-            "MRSA, native valve",
-            "Vancomycin (dosed to AUC or trough levels) or daptomycin 10 mg/kg IV once daily (ESC 2023, with a second agent; AHA: at least 8 mg/kg)",
-            "6 weeks"
-          ]
-        },
-        {
-          "id": "r4",
-          "cells": [
-            "Enterococcus faecalis",
-            "Ampicillin 2 g IV 4-hourly plus ceftriaxone 2 g IV 12-hourly (or ampicillin plus gentamicin)",
-            "6 weeks"
-          ]
-        },
-        {
-          "id": "r5",
-          "cells": [
-            "Staphylococcal prosthetic valve IE",
-            "Antistaphylococcal agent (or vancomycin for MRSA) plus rifampicin, plus gentamicin for the first 2 weeks",
-            "At least 6 weeks"
-          ]
-        }
-      ]
-    },
-    {
-      "type": "trap",
-      "id": "b-ie-mssa-trap",
-      "title": "Where people go wrong: vancomycin for MSSA",
-      "content": "Vancomycin feels like the 'strong' staph drug, but for methicillin-susceptible S. aureus it kills more slowly than a beta-lactam and outcomes are worse. Switch to cefazolin or an antistaphylococcal penicillin as soon as susceptibility is known. And do not add gentamicin to native-valve S. aureus IE: it adds kidney injury without benefit."
-    },
-    {
-      "type": "text",
-      "id": "b-ie-oral",
-      "segments": [
-        "resident",
-        "pg"
-      ],
-      "content": "Partial oral treatment is now an option for selected stable patients with left-sided IE caused by streptococci, E. faecalis, S. aureus or coagulase-negative staphylococci. After at least 10 days of IV therapy (and 7 days after valve surgery), with clear cultures, no abscess on TEE and a good response, switching to a two-drug oral regimen was non-inferior to completing IV therapy in the POET trial, and ESC 2023 supports it (class IIa). Not when TEE shows an abscess or a valve lesion needing surgery, nor with uncontrolled infection or doubtful absorption or adherence."
-    },
-    {
-      "type": "question",
-      "id": "b-ie-q-mssa",
-      "questionId": "q-ie-mssa"
-    },
-    {
-      "type": "list",
-      "id": "b-ie-surgery",
-      "style": "number",
-      "items": [
-        {
-          "id": "i1",
-          "text": [
-            {
-              "text": "Heart failure: ",
-              "bold": true
-            },
-            {
-              "text": "severe acute regurgitation, obstruction or a fistula causing heart failure or shock. The commonest and most urgent indication."
-            }
-          ]
-        },
-        {
-          "id": "i2",
-          "text": [
-            {
-              "text": "Uncontrolled infection: ",
-              "bold": true
-            },
-            {
-              "text": "abscess, pseudoaneurysm, fistula or enlarging vegetation; persistent bacteraemia despite appropriate therapy; fungi or highly resistant organisms; prosthetic valve IE caused by S. aureus or non-HACEK gram-negative bacteria."
-            }
-          ]
-        },
-        {
-          "id": "i3",
-          "text": [
-            {
-              "text": "Prevention of embolism: ",
-              "bold": true
-            },
-            {
-              "text": "a vegetation of 10 mm or more with an embolic event despite therapy, or with severe valve dysfunction; a vegetation of 10 mm or more without emboli may be considered for surgery in selected patients at low surgical risk."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-ie-surgery-pearl",
-      "content": [
-        {
-          "text": "Three reasons to operate: "
-        },
-        {
-          "text": "the heart is failing, the infection is not controlled, or emboli are coming",
-          "bold": true
-        },
-        {
-          "text": ". Heart failure is the strongest predictor of death, and it does not wait for the antibiotic course to finish."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-ie-q-surgery",
-      "questionId": "q-ie-surgery"
-    },
-    {
-      "type": "heading",
-      "id": "h-ie-india",
-      "level": 1,
-      "text": "India vs the textbook, and prophylaxis",
-      "minutes": 3
-    },
-    {
-      "type": "india",
-      "id": "b-ie-india",
-      "content": [
-        {
-          "text": "In India the substrate is different: "
-        },
-        {
-          "text": "rheumatic heart disease remains a leading predisposition",
-          "bold": true
-        },
-        {
-          "text": ", patients are younger, and viridans streptococci remain prominent, while the textbook's picture of older patients with degenerative valves, devices and healthcare-associated S. aureus is growing in tertiary centres. "
-        },
-        {
-          "text": "Culture-negative IE is common",
-          "bold": true
-        },
-        {
-          "text": ", mostly because antibiotics were taken before cultures (often from a pharmacy or a local clinic); ask about it, and send serology for Brucella, Coxiella and Bartonella when cultures stay sterile. Do not mistake secondary prophylaxis of rheumatic fever (benzathine penicillin, 3-weekly in Indian practice) for endocarditis prophylaxis: it does not protect against IE. A patient on penicillin prophylaxis who does need dental cover (a prosthetic valve after RHD, say) should get a drug from another class, such as azithromycin, because their mouth streptococci are likely penicillin-resistant."
-        }
-      ],
-      "sources": [
-        "ESC 2023 Guidelines for the management of endocarditis",
-        "AHA 2021 statement on prevention of viridans group streptococcal IE"
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-ie-prophylaxis",
-      "content": [
-        {
-          "text": "This note follows the AHA (2021): antibiotic prophylaxis is given only to the "
-        },
-        {
-          "text": "highest-risk patients",
-          "bold": true
-        },
-        {
-          "text": " before dental procedures that manipulate the gums or the root apex, or perforate the oral mucosa: a prosthetic valve (including transcatheter valves) or prosthetic material used in valve repair; previous IE; unrepaired cyanotic congenital heart disease, or repaired congenital disease with residual defects or within 6 months of prosthetic repair; cardiac transplant with valvulopathy (AHA); plus, under ESC 2023 only, a ventricular assist device (ESC 2023). The regimen: amoxicillin 2 g orally 30 to 60 minutes before. With penicillin allergy, azithromycin or clarithromycin 500 mg, or doxycycline 100 mg; AHA no longer advises clindamycin. Daily oral hygiene matters more than any single dose."
-        }
-      ]
-    },
-    {
-      "type": "trap",
-      "id": "b-ie-rhd-trap",
-      "title": "Where people go wrong: RHD and the dentist",
-      "content": "Rheumatic mitral regurgitation is a predisposition for IE (a minor Duke criterion), so it feels as if it must need dental prophylaxis. Under AHA guidance, native rheumatic valve disease alone is not in the highest-risk group, and ESC 2023 puts it in an intermediate-risk group where routine prophylaxis is not recommended and the decision is individual. Guideline prophylaxis is for prosthetic valves and repair material, previous IE and specified congenital disease. Indian practice has often been broader (see the India note below), but the exam answer follows AHA. Regular dental care is the protection that is proven for everyone."
-    },
-    {
-      "type": "question",
-      "id": "b-ie-q-prophylaxis",
-      "questionId": "q-ie-prophylaxis"
-    },
-    {
-      "type": "india",
-      "id": "b-ie-rhd-india",
-      "content": [
-        {
-          "text": "The other view, for India: ",
-          "bold": true
-        },
-        {
-          "text": "Indian practice has often been broader than AHA. Indian paediatric cardiologists writing after the 2007 AHA change argued that, where oral hygiene is poor, it may be prudent to keep following the earlier, wider prophylaxis guidelines until oral hygiene improves, and many clinicians still give dental cover to patients with native rheumatic valve disease. The Indian Academy of Pediatrics consensus on rheumatic fever and RHD (2008) stresses dental hygiene and long-term secondary prophylaxis (lifelong after severe disease or a valve intervention, though the consensus allows stopping at about 40), and notes that benzathine penicillin is not endocarditis prophylaxis, so procedures need a separate antibiotic. For exams, answer with AHA: native RHD alone does not get routine dental prophylaxis."
-        }
-      ],
-      "sources": [
-        "IAP consensus on paediatric ARF and RHD, Indian Pediatrics 2008",
-        "Bobhate P, Pinto RJ. Ann Pediatr Cardiol 2008",
-        "AHA 2021 statement on prevention of viridans group streptococcal IE"
-      ]
+      "id": "b-ie-q-right-sided",
+      "questionId": "q-ie-right-sided"
     },
     {
       "type": "summary",
@@ -879,27 +713,27 @@
       "points": [
         {
           "id": "p1",
-          "text": "Three blood culture sets from separate venepunctures before any antibiotic."
+          "text": "IE needs a surface (damaged valve, prosthesis, lead) and bacteraemia; the vegetation is platelets, fibrin and dense, slow-growing organisms."
         },
         {
           "id": "p2",
-          "text": "Duke-ISCID 2023: definite = 2 major, 1 major + 3 minor, or 5 minor; possible = 1 major + 1 minor, or 3 minor."
+          "text": "Classify by valve and setting: native, prosthetic (early or late), injection drug use, health care-associated, device. The setting predicts the organism."
         },
         {
           "id": "p3",
-          "text": "Typical organisms include S. aureus and E. faecalis wherever acquired; not S. pneumoniae or S. pyogenes. Fever threshold 38.0 °C."
+          "text": "S. aureus is now the commonest cause overall and can infect a normal valve; viridans streptococci cause subacute IE from the mouth."
         },
         {
           "id": "p4",
-          "text": "TTE first; TEE in most patients, and PET-CT or cardiac CT for prosthetic valves and devices."
+          "text": "Coagulase-negative staphylococci and biofilm: early prosthetic valve IE. Cutibacterium: late PVE; hold cultures longer."
         },
         {
           "id": "p5",
-          "text": "MSSA: cefazolin or an antistaphylococcal penicillin for 6 weeks; no vancomycin, no gentamicin on native valves."
+          "text": "Culture-negative: prior antibiotics first; then Coxiella, Bartonella, Brucella, Tropheryma, fungi, and HACEK if cultures were cut short."
         },
         {
           "id": "p6",
-          "text": "Operate for heart failure, uncontrolled infection or embolic risk."
+          "text": "Osler nodes are painful and immunological; Janeway lesions are painless and embolic; Roth spots and glomerulonephritis are immunological."
         },
         {
           "id": "p7",
@@ -907,12 +741,73 @@
         },
         {
           "id": "p8",
-          "text": "India: RHD, young patients, many culture-negative cases from prior antibiotics. Prophylaxis (AHA) only for the highest-risk groups: amoxicillin 2 g orally before dental work; Indian practice in RHD has often been broader."
+          "text": "India: RHD, younger patients, many culture-negative cases from prior antibiotics."
+        },
+        {
+          "id": "p-right",
+          "text": "Right-sided IE in drug users: S. aureus, septic pulmonary emboli, often no murmur."
         }
       ]
     }
   ],
   "questions": [
+    {
+      "id": "q-ie-setting",
+      "stem": "A 67-year-old on haemodialysis through a tunnelled catheter develops fever 3 weeks after a hospital stay. Blood cultures grow S. aureus and TTE shows a mitral vegetation. How is this IE best classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Community-acquired native valve IE"
+        },
+        {
+          "key": "B",
+          "text": "Health care-associated native valve IE"
+        },
+        {
+          "key": "C",
+          "text": "Early prosthetic valve IE"
+        },
+        {
+          "key": "D",
+          "text": "Injection drug use-associated IE"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The fever began at home, so it feels community-acquired. But haemodialysis and a recent admission make it health care-associated (non-nosocomial), whatever the place of onset.",
+          "C": "Early PVE needs a prosthetic valve; this is a native mitral valve.",
+          "D": "S. aureus is the drug-user organism, and a catheter is a route into the vein, but there is no injection drug use here."
+        },
+        "whyRight": "Health care-associated IE includes non-nosocomial cases that begin outside hospital in patients with recent health care contact: haemodialysis, home IV therapy or a recent admission. Its organisms are S. aureus, coagulase-negative staphylococci and enterococci.",
+        "memoryCues": [
+          "Dialysis line + S. aureus = health care-associated, even at home.",
+          "The setting predicts the organism."
+        ],
+        "allOptions": {
+          "A": "Ignores the dialysis catheter and recent admission.",
+          "B": "Correct: non-nosocomial health care-associated IE.",
+          "C": "No prosthesis.",
+          "D": "No drug use."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Infective Endocarditis"
+          },
+          {
+            "source": "AHA 2015 scientific statement on infective endocarditis in adults (Baddour et al.)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "endocarditis",
+        "classification"
+      ],
+      "teaches": [
+        "b-ie-types"
+      ]
+    },
     {
       "id": "q-ie-gallolyticus",
       "stem": "A 64-year-old with native mitral valve endocarditis grows Streptococcus gallolyticus in 3 of 3 blood culture sets. Besides treating the endocarditis, which test is essential?",
@@ -968,16 +863,74 @@
       ]
     },
     {
-      "id": "q-ie-typical",
-      "stem": "Under Duke-ISCID 2023, which organism isolated from 2 separate blood culture sets meets the major microbiological criterion as a 'typical' IE organism?",
+      "id": "q-ie-coxiella",
+      "stem": "A 45-year-old dairy farmer with rheumatic mitral regurgitation has had low-grade fever and weight loss for 3 months. He has taken no antibiotics. Six blood culture sets are sterile at 5 days and TEE shows a small mitral vegetation. Which organism is the most likely cause?",
       "options": [
         {
           "key": "A",
-          "text": "Streptococcus pneumoniae"
+          "text": "Viridans streptococci"
         },
         {
           "key": "B",
-          "text": "Enterococcus faecalis, whether acquired in the community or in hospital"
+          "text": "Coxiella burnetii"
+        },
+        {
+          "key": "C",
+          "text": "Staphylococcus aureus"
+        },
+        {
+          "key": "D",
+          "text": "Coagulase-negative staphylococci"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Viridans streptococci are the classic cause of subacute IE on a rheumatic valve. But they grow readily in culture, and this man took no antibiotics.",
+          "C": "S. aureus is the commonest cause of IE overall, but it grows within a day or two and causes an acute illness, not 3 months of low-grade fever.",
+          "D": "Coagulase-negative staphylococci grow in routine culture and cause prosthetic, not native rheumatic, valve IE."
+        },
+        "whyRight": "Culture-negative IE without prior antibiotics points to organisms that do not grow in routine blood cultures. Farm animals and raw milk are the exposure for Coxiella burnetii (Q fever); chronic Q fever settles on damaged valves. Send Coxiella phase I serology and PCR (also Brucella in India).",
+        "memoryCues": [
+          "Farmer + damaged valve + sterile cultures = think Q fever.",
+          "Culture-negative: antibiotics first, then the exposure history."
+        ],
+        "allOptions": {
+          "A": "Grows in culture; would not stay sterile without prior antibiotics.",
+          "B": "Correct: farm exposure, chronic course, sterile cultures.",
+          "C": "Grows quickly; acute course.",
+          "D": "Prosthetic material organism; grows in culture."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Infective Endocarditis"
+          },
+          {
+            "source": "Fowler VG et al. The 2023 Duke-ISCID Criteria for Infective Endocarditis. Clin Infect Dis 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "endocarditis",
+        "microbiology",
+        "culture-negative"
+      ],
+      "teaches": [
+        "b-ie-fastidious"
+      ]
+    },
+    {
+      "id": "q-ie-normal-valve",
+      "stem": "Which organism is best able to cause endocarditis on a previously normal valve?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Viridans streptococci"
+        },
+        {
+          "key": "B",
+          "text": "Staphylococcus aureus"
         },
         {
           "key": "C",
@@ -985,300 +938,179 @@
         },
         {
           "key": "D",
-          "text": "Streptococcus pyogenes"
+          "text": "Enterococcus faecalis"
         }
       ],
       "correct": "B",
       "explanation": {
         "whyYourPickFeltRight": {
-          "A": "It is a streptococcus, and 'all streptococci' are typical, but S. pneumoniae is explicitly excluded.",
-          "C": "Coagulase-negative staphylococci are the classic early prosthetic valve organism, so they feel typical. They are common contaminants and need 3 sets; only S. lugdunensis is listed as typical.",
-          "D": "Another streptococcus, and it does cause invasive disease, but S. pyogenes is explicitly excluded with S. pneumoniae."
+          "A": "They are the textbook IE organism, but they adhere to a pre-existing platelet-fibrin clot on a damaged valve; they rarely infect a normal one.",
+          "C": "It is the commonest prosthetic valve organism, but its strength is biofilm on foreign material, not invasion of normal endothelium.",
+          "D": "Enterococci cause IE in older men after urinary or bowel procedures, usually on an abnormal valve."
         },
-        "whyRight": "The 2023 update made E. faecalis typical regardless of where it was acquired (the old criteria required community acquisition without a primary focus). Two separate positive sets meet the major criterion.",
+        "whyRight": "S. aureus binds fibrinogen and fibronectin and can invade intact endothelium, so it does not need a damaged valve. This is why S. aureus IE is acute, often occurs on normal valves, and is the drug-user organism.",
         "memoryCues": [
-          "2023 dropped the 'community-acquired' qualifier for E. faecalis; S. aureus already counted wherever it came from.",
-          "All streptococci are typical except the two famous ones: pneumo and pyogenes."
+          "Aureus is aggressive: it needs no nest.",
+          "Strep needs a damaged valve; S. epidermidis needs plastic."
         ],
         "allOptions": {
-          "A": "Excluded from typical organisms.",
-          "B": "Correct: typical regardless of setting.",
-          "C": "Not typical; needs 3 sets. S. lugdunensis is the exception.",
-          "D": "Excluded from typical organisms."
+          "A": "Needs a damaged valve (NBTE).",
+          "B": "Correct: invades intact endothelium.",
+          "C": "Needs prosthetic material and biofilm.",
+          "D": "Usually on an abnormal valve."
         },
         "references": [
           {
-            "source": "Fowler VG et al. The 2023 Duke-ISCID Criteria for Infective Endocarditis. Clin Infect Dis 2023"
+            "source": "Harrison's 21e, Infective Endocarditis"
           }
         ]
       },
       "difficulty": "medium",
       "tags": [
         "endocarditis",
-        "duke"
+        "pathogenesis"
       ],
       "teaches": [
-        "b-ie-major"
+        "b-ie-pathogenesis"
       ]
     },
     {
-      "id": "q-ie-classify",
-      "stem": "A 28-year-old with known rheumatic mitral regurgitation (moderate) has fever of 38.6 °C and painless macules on the soles. Blood cultures are sterile after a week of oral cefixime. TTE shows a 9 mm mobile mitral vegetation. Duke-ISCID 2023 classification?",
+      "id": "q-ie-osler",
+      "stem": "A patient with subacute IE has tender purple nodules on two finger pulps and painless flat red macules on the soles. Which is true?",
       "options": [
         {
           "key": "A",
-          "text": "Rejected"
+          "text": "The nodules are Janeway lesions and the macules Osler nodes"
         },
         {
           "key": "B",
-          "text": "Possible"
+          "text": "The nodules are Osler nodes (immunological) and the macules Janeway lesions (embolic)"
         },
         {
           "key": "C",
-          "text": "Definite"
+          "text": "Both are embolic and confirm a positive blood culture"
         },
         {
           "key": "D",
-          "text": "Cannot classify without positive cultures"
+          "text": "Both are specific for IE and make the diagnosis definite"
         }
       ],
-      "correct": "C",
+      "correct": "B",
       "explanation": {
         "whyYourPickFeltRight": {
-          "A": "Sterile cultures make IE feel excluded. But 'rejected' needs a firm alternative diagnosis, or no recurrence after less than 4 days of antibiotics; negative cultures after prior antibiotics are the commonest cause of culture-negative IE.",
-          "B": "With no microbiology, 'possible' feels like the cautious answer. Count again: you have 1 major and 3 minor.",
-          "D": "Microbiology is only one of the majors. Imaging alone is a major criterion."
+          "A": "The two names are easy to swap. Remember: Osler = Ouch, so the tender ones are Osler nodes.",
+          "C": "Janeway lesions are embolic, but Osler nodes are mainly immunological, and neither says anything about the culture.",
+          "D": "They are minor Duke criteria (vascular and immunological), not proof. Definite IE needs a combination of criteria."
         },
-        "whyRight": "Major: vegetation on echo (imaging). Minor: predisposition (more than mild rheumatic regurgitation), fever above 38.0 °C, vascular phenomenon (Janeway lesions). 1 major + 3 minor = definite IE. Then send serology and PCR for culture-negative organisms.",
+        "whyRight": "Osler nodes are tender nodules in the finger and toe pulps, mainly immunological. Janeway lesions are painless macules on palms and soles from septic microemboli. Each counts as a minor criterion.",
         "memoryCues": [
-          "Definite: 2 major, 1 + 3, or 0 + 5.",
-          "Janeway is vascular (embolic); Osler is immunological."
+          "Osler = Ouch (pulps, painful, immune).",
+          "Janeway = painless, palms and soles, embolic."
         ],
         "allOptions": {
-          "A": "Needs an alternative diagnosis or rapid resolution; neither applies.",
-          "B": "Possible is 1 major + 1 minor or 3 minor; this patient has more.",
-          "C": "Correct: 1 major + 3 minor.",
-          "D": "Imaging alone can supply the major criterion."
-        },
-        "references": [
-          {
-            "source": "Fowler VG et al. The 2023 Duke-ISCID Criteria for Infective Endocarditis. Clin Infect Dis 2023"
-          }
-        ]
-      },
-      "stillConfused": [
-        {
-          "kind": "opener",
-          "title": "Count, don't feel",
-          "body": "Duke classification is arithmetic. Sterile cultures feel decisive, but they are only one criterion missing."
-        },
-        {
-          "kind": "concept",
-          "title": "The majors",
-          "body": "Microbiology (typical organism in 2 sets, or Coxiella/Bartonella tests), imaging (vegetation, abscess, new regurgitation, PET uptake), and findings at surgery."
-        },
-        {
-          "kind": "concept",
-          "title": "The minors",
-          "body": "Predisposition, fever above 38.0 °C, vascular signs, immunological signs, microbiology or imaging short of major, a new murmur if no echo."
-        },
-        {
-          "kind": "compare",
-          "title": "Definite vs possible",
-          "body": "Definite: 2 major, 1 major + 3 minor, or 5 minor. Possible: 1 major + 1 minor, or 3 minor."
-        },
-        {
-          "kind": "recap",
-          "title": "Recap",
-          "body": "Vegetation (major) + RHD + fever + Janeway (3 minor) = definite, even with sterile cultures."
-        }
-      ],
-      "difficulty": "medium",
-      "tags": [
-        "endocarditis",
-        "duke",
-        "india"
-      ],
-      "teaches": [
-        "b-ie-classification",
-        "b-ie-minor"
-      ]
-    },
-    {
-      "id": "q-ie-mssa",
-      "stem": "A 50-year-old with native aortic valve IE grows methicillin-susceptible S. aureus in all blood cultures. No penicillin allergy. Best definitive regimen?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Cefazolin 2 g IV 8-hourly (or an antistaphylococcal penicillin) for 6 weeks"
-        },
-        {
-          "key": "B",
-          "text": "Vancomycin for 6 weeks"
-        },
-        {
-          "key": "C",
-          "text": "Cloxacillin plus gentamicin for 6 weeks"
-        },
-        {
-          "key": "D",
-          "text": "Ceftriaxone 2 g once daily for 4 weeks"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Vancomycin feels like the safe, strong choice for S. aureus. For MSSA it kills more slowly than beta-lactams and outcomes are worse; keep it for MRSA or true beta-lactam allergy.",
-          "C": "Synergy with gentamicin sounds stronger, and it was once standard. For native-valve S. aureus it adds kidney injury without benefit.",
-          "D": "Ceftriaxone is right for streptococcal IE and its once-daily dosing is convenient, but it is not a reliable agent for S. aureus IE, and 4 weeks is too short."
-        },
-        "whyRight": "MSSA native-valve IE is treated with a beta-lactam: cefazolin or an antistaphylococcal penicillin, for 6 weeks counted from the first negative culture.",
-        "memoryCues": [
-          "MSSA: beta-lactam beats vancomycin.",
-          "No gentamicin for native-valve staph."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Inferior for MSSA.",
-          "C": "Gentamicin adds nephrotoxicity without benefit on native valves.",
-          "D": "Wrong agent for S. aureus and too short."
+          "A": "Names swapped.",
+          "B": "Correct.",
+          "C": "Osler nodes are mainly immunological.",
+          "D": "Minor criteria only."
         },
         "references": [
           {
             "source": "Harrison's 21e, Infective Endocarditis"
           },
           {
-            "source": "ESC 2023 Guidelines for the management of endocarditis"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "endocarditis",
-        "treatment"
-      ],
-      "teaches": [
-        "b-ie-regimens",
-        "b-ie-mssa-trap"
-      ]
-    },
-    {
-      "id": "q-ie-surgery",
-      "stem": "Which patient with left-sided IE on appropriate antibiotics most needs urgent surgery?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Mitral IE with a ruptured chordae, acute severe regurgitation and pulmonary oedema"
-        },
-        {
-          "key": "B",
-          "text": "Fever still present on day 3 of therapy, with repeat cultures now negative"
-        },
-        {
-          "key": "C",
-          "text": "A 7 mm mobile aortic vegetation, no emboli, no valve dysfunction"
-        },
-        {
-          "key": "D",
-          "text": "Streptococcal IE responding well, with a small residual vegetation at week 4"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Persistent fever feels like failure. In the first days it is common and expected; persistent bacteraemia despite appropriate therapy, or an abscess, would be the indication, and the cultures here have cleared.",
-          "C": "A mobile vegetation feels dangerous, and size does matter, but the embolic threshold that tips toward surgery is about 10 mm, combined with emboli or valve dysfunction.",
-          "D": "A residual vegetation looks like unfinished business, but vegetations often persist after cure; a good clinical response is what counts."
-        },
-        "whyRight": "Heart failure from acute valve destruction is the commonest and most urgent indication for surgery in IE, and the strongest predictor of death. Surgery should not wait for the antibiotic course.",
-        "memoryCues": [
-          "Operate for the three F's: Failure (heart), Failure to control infection, Flying emboli."
-        ],
-        "allOptions": {
-          "A": "Correct: heart failure from acute regurgitation.",
-          "B": "Early fever with cleared cultures is not an indication alone.",
-          "C": "Below the 10 mm threshold and no other indication.",
-          "D": "Responding infection; residual vegetation alone is not an indication."
-        },
-        "references": [
-          {
-            "source": "ESC 2023 Guidelines for the management of endocarditis"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "endocarditis",
-        "surgery"
-      ],
-      "teaches": [
-        "b-ie-surgery"
-      ]
-    },
-    {
-      "id": "q-ie-prophylaxis",
-      "stem": "Under AHA and ESC guidance, which patient should receive antibiotic prophylaxis before a dental extraction?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Rheumatic heart disease with moderate mitral regurgitation, no previous IE"
-        },
-        {
-          "key": "B",
-          "text": "A mechanical mitral valve"
-        },
-        {
-          "key": "C",
-          "text": "Mitral valve prolapse with mild regurgitation"
-        },
-        {
-          "key": "D",
-          "text": "A bicuspid aortic valve"
-        }
-      ],
-      "correct": "B",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "RHD is the commonest substrate for IE in India, so prophylaxis feels obligatory, and many clinicians still give it. Native rheumatic disease alone is not in the AHA highest-risk group; ESC 2023 calls it intermediate risk, with no routine prophylaxis.",
-          "C": "Prolapse with regurgitation was once a classic prophylaxis indication; that changed in 2007 (AHA).",
-          "D": "Bicuspid valves do get IE, but they are not in the highest-risk group (ESC 2023: intermediate risk, no routine prophylaxis)."
-        },
-        "whyRight": "Prophylaxis is for those in whom IE is most likely or most deadly: prosthetic valves or repair material, previous IE, and specified congenital heart disease. A mechanical mitral valve qualifies: amoxicillin 2 g orally 30 to 60 minutes before.",
-        "memoryCues": [
-          "Prophylaxis for Prosthesis, Past IE, and Particular congenital disease."
-        ],
-        "allOptions": {
-          "A": "Not highest risk under AHA; intermediate under ESC 2023, with no routine prophylaxis. Dental hygiene and rheumatic secondary prophylaxis still matter.",
-          "B": "Correct: prosthetic valve.",
-          "C": "No longer an indication.",
-          "D": "Not highest risk."
-        },
-        "references": [
-          {
-            "source": "AHA 2021 scientific statement on prevention of viridans group streptococcal IE"
-          },
-          {
-            "source": "ESC 2023 Guidelines for the management of endocarditis"
+            "source": "Fowler VG et al. The 2023 Duke-ISCID Criteria for Infective Endocarditis. Clin Infect Dis 2023"
           }
         ]
       },
       "difficulty": "easy",
       "tags": [
         "endocarditis",
-        "prophylaxis",
-        "india"
+        "clinical"
       ],
       "teaches": [
-        "b-ie-prophylaxis"
+        "b-ie-stigmata"
+      ]
+    },
+    {
+      "id": "q-ie-right-sided",
+      "stem": "A 26-year-old who injects heroin has fever, cough and pleuritic chest pain for a week. There is no murmur. Chest CT shows multiple peripheral nodules, several cavitating. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pulmonary tuberculosis"
+        },
+        {
+          "key": "B",
+          "text": "Tricuspid valve endocarditis with septic pulmonary emboli, usually S. aureus"
+        },
+        {
+          "key": "C",
+          "text": "Aortic valve endocarditis with viridans streptococci"
+        },
+        {
+          "key": "D",
+          "text": "Community-acquired pneumococcal pneumonia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cavities and cough in a young Indian patient make TB the reflex. But multiple peripheral nodules appearing within a week, in a drug user with fever, are septic emboli until proved otherwise.",
+          "C": "IE is right, but left-sided emboli go to the brain, spleen and kidneys, not the lungs, and the drug-user organism is S. aureus.",
+          "D": "Pneumonia gives consolidation, not many peripheral nodules that cavitate."
+        },
+        "whyRight": "Right-sided IE in injection drug users is mostly S. aureus on the tricuspid valve. Fragments embolise to the lungs as multiple peripheral nodules that cavitate. A murmur is often absent early. Take blood cultures and do echo.",
+        "memoryCues": [
+          "Right heart throws to the lungs; left heart throws to the brain.",
+          "Drug user + cavitating nodules = tricuspid S. aureus IE."
+        ],
+        "allOptions": {
+          "A": "Too fast and too many peripheral nodules; cultures and echo first.",
+          "B": "Correct.",
+          "C": "Left-sided emboli do not reach the lungs.",
+          "D": "Wrong radiological pattern."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Infective Endocarditis"
+          },
+          {
+            "source": "AHA 2015 scientific statement on infective endocarditis in adults (Baddour et al.)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "endocarditis",
+        "right-sided"
+      ],
+      "teaches": [
+        "b-ie-right-sided"
       ]
     }
   ],
   "cards": [
     {
-      "id": "c-ie-cultures",
-      "front": "Suspected IE: cultures before antibiotics?",
-      "back": "Three sets from separate venepunctures; no need to time them to fever spikes.",
-      "sourceBlockId": "b-ie-cultures",
+      "id": "c-ie-acute-subacute",
+      "front": "Acute vs subacute IE: classic organisms?",
+      "back": "Acute: S. aureus. Subacute: viridans streptococci, enterococci, HACEK.",
+      "sourceBlockId": "b-ie-types",
+      "kind": "manual",
+      "sourcePart": "r-acute"
+    },
+    {
+      "id": "c-ie-pve-timing",
+      "front": "Early vs late prosthetic valve IE: cut-offs and organisms?",
+      "back": "Harrison: early within 2 months, late after 12. ESC 2023: early within 1 year. Early: staphylococci from surgery; late: like community NVE.",
+      "sourceBlockId": "b-ie-types",
+      "kind": "manual",
+      "sourcePart": "r-pve"
+    },
+    {
+      "id": "c-ie-commonest",
+      "front": "Commonest cause of IE overall today?",
+      "back": "S. aureus (in high-income countries); in India RHD with viridans streptococci remains prominent.",
+      "sourceBlockId": "b-ie-epi",
       "kind": "manual"
     },
     {
@@ -1289,6 +1121,43 @@
       "kind": "auto"
     },
     {
+      "id": "c-ie-hacek",
+      "front": "HACEK organisms?",
+      "back": "Haemophilus, Aggregatibacter, Cardiobacterium, Eikenella, Kingella: fastidious gram-negative mouth flora; large vegetations.",
+      "sourceBlockId": "b-ie-hacek-mnemonic",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ie-culture-negative",
+      "front": "Culture-negative IE: causes?",
+      "back": "Prior antibiotics (most common); Coxiella (farm), Bartonella (lice, cats), Brucella, T. whipplei, fungi.",
+      "sourceBlockId": "b-ie-fastidious",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ie-cutibacterium",
+      "front": "Late prosthetic valve IE with a skin diphtheroid?",
+      "back": "Cutibacterium acnes: slow-growing; ask the lab to hold cultures longer.",
+      "sourceBlockId": "b-ie-organisms",
+      "kind": "manual",
+      "sourcePart": "r5"
+    },
+    {
+      "id": "c-ie-normal-valve",
+      "front": "Which organism can infect a normal valve, and why?",
+      "back": "S. aureus: adhesins bind fibrinogen and fibronectin and it invades intact endothelium.",
+      "sourceBlockId": "b-ie-pathogenesis",
+      "kind": "manual",
+      "sourcePart": "i-adhesion"
+    },
+    {
+      "id": "c-ie-why-long",
+      "front": "Why does IE need weeks of bactericidal IV therapy?",
+      "back": "Organisms in the vegetation are dense, slow-growing and shielded from neutrophils by fibrin (and biofilm on prostheses).",
+      "sourceBlockId": "b-ie-mechanism-pearl",
+      "kind": "auto"
+    },
+    {
       "id": "c-ie-osler",
       "front": "Osler nodes vs Janeway lesions?",
       "back": "Osler = Ouch: painful, finger pulps, immunological. Janeway: painless, palms and soles, embolic.",
@@ -1296,52 +1165,25 @@
       "kind": "auto"
     },
     {
-      "id": "c-ie-definite",
-      "front": "Duke-ISCID 2023: definite IE (clinical)?",
-      "back": "2 major; or 1 major + 3 minor; or 5 minor.",
-      "sourceBlockId": "b-ie-classification",
+      "id": "c-ie-roth",
+      "front": "Roth spots: what and why?",
+      "back": "Retinal haemorrhages with pale centres; immunological; also in leukaemia and severe anaemia.",
+      "sourceBlockId": "b-ie-stigmata",
+      "kind": "manual",
+      "sourcePart": "r-roth"
+    },
+    {
+      "id": "c-ie-right-sided",
+      "front": "Tricuspid IE in a drug user: organism and chest picture?",
+      "back": "S. aureus; multiple peripheral cavitating septic pulmonary emboli; murmur often absent.",
+      "sourceBlockId": "b-ie-right-sided",
       "kind": "manual"
     },
     {
-      "id": "c-ie-typical",
-      "front": "Duke 2023: which streptococci are NOT typical organisms?",
-      "back": "S. pneumoniae and S. pyogenes.",
-      "sourceBlockId": "b-ie-duke-trap",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ie-fever",
-      "front": "Duke-ISCID 2023 fever threshold?",
-      "back": "Above 38.0 °C.",
-      "sourceBlockId": "b-ie-minor",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ie-mssa",
-      "front": "MSSA native-valve IE: drug and duration?",
-      "back": "Cefazolin or an antistaphylococcal penicillin, 6 weeks. Not vancomycin; no gentamicin.",
-      "sourceBlockId": "b-ie-mssa-trap",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ie-efaecalis",
-      "front": "E. faecalis IE: preferred combination?",
-      "back": "Ampicillin plus ceftriaxone (or ampicillin plus gentamicin), 6 weeks.",
-      "sourceBlockId": "b-ie-regimens",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ie-surgery",
-      "front": "Three indications for surgery in IE?",
-      "back": "Heart failure, uncontrolled infection, prevention of embolism.",
-      "sourceBlockId": "b-ie-surgery-pearl",
-      "kind": "auto"
-    },
-    {
-      "id": "c-ie-prophylaxis",
-      "front": "Dental prophylaxis for IE: who, and what?",
-      "back": "Prosthetic valve or repair material, previous IE, specified congenital heart disease. Amoxicillin 2 g orally 30 to 60 min before.",
-      "sourceBlockId": "b-ie-prophylaxis",
+      "id": "c-ie-acute-ar",
+      "front": "Acute aortic regurgitation from IE: are de Musset's and a collapsing pulse expected?",
+      "back": "No. Those are signs of chronic severe AR; acute AR has a narrow pulse pressure and pulmonary oedema.",
+      "sourceBlockId": "b-ie-ar-trap",
       "kind": "manual"
     }
   ]

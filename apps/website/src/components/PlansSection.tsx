@@ -17,7 +17,7 @@ export function PlansSection({ plans, start }: { plans: PublicPlansResponse | nu
   const other = year && month ? month : null;
   const reading = plans && plans.freeMinutesPerDay > 0 ? `${plans.freeMinutesPerDay} minutes of reading a day` : 'Free reading every day';
   return (
-    <section id="plans" aria-labelledby="plans-title" className={ui.section}>
+    <section id="plans" aria-labelledby="plans-title" className={`${ui.section} ${styles.section}`}>
       <div className={`${ui.wrap} ${styles.split}`}>
         <div className={styles.head}>
           <p className={ui.kicker}>Plans</p>

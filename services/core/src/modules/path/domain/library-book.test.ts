@@ -5,9 +5,9 @@ import type { ShelfEntry } from './library';
 import { type BookInput, contentsFrom, emptyHome, homeFrom, partFrom, statesFrom } from './library-book';
 import { plan } from './planner';
 
-const topic = (slug: string, title: string, o: { highYield?: boolean; order?: number; aliases?: string[] } = {}) => ({
+const topic = (slug: string, title: string, o: { highYield?: boolean; order?: number; aliases?: string[]; alsoCovers?: number[] } = {}) => ({
   slug, title, order: o.order ?? 1, highYield: o.highYield ?? true, segments: [{ segment: 'resident' as const, minutes: 12 }], version: 1,
-  sections: ['One', 'Two'], checks: 6, reviewedBy: 'Dr Rao, MD', reviewedAt: '2026-12-12T08:00:00.000Z', liveSince: '2026-11-20T08:00:00.000Z', aliases: o.aliases ?? [],
+  sections: ['One', 'Two'], checks: 6, reviewedBy: 'Dr Rao, MD', reviewedAt: '2026-12-12T08:00:00.000Z', liveSince: '2026-11-20T08:00:00.000Z', aliases: o.aliases ?? [], alsoCovers: o.alsoCovers ?? [],
 });
 type Topic = ReturnType<typeof topic>;
 const chapter = (number: number, title: string, partNumber: number | null, sectionNumber: number | null, ...topics: Topic[]): BookMap['chapters'][number] => ({
@@ -41,7 +41,7 @@ const book = (edit: (b: BookMap) => void = () => undefined): BookMap => {
 const subject = { id: 'general-medicine', name: 'General Medicine', textbook: "Harrison's 21e" };
 const entry = (slug: string, e: Partial<ShelfEntry>): ShelfEntry => ({ slug, finishedAt: null, readFraction: null, placedAt: null, checksAnswered: 0, checksRight: 0, ...e });
 type Finish = { slug: string; date: string; readingSeconds: number | null };
-const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; book?: BookMap; today?: string; first?: string[]; off?: string[] } = {}): BookInput => {
+const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; book?: BookMap; today?: string; first?: string[]; off?: string[]; metered?: (slug: string) => boolean } = {}): BookInput => {
   const b = o.book ?? book();
   return {
     subject,
@@ -55,6 +55,7 @@ const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; bo
       ...(o.off ? { set: new Map(o.off.map((date) => [date, 0] as const)) } : {}),
     }),
     shelf: o.shelf ?? [],
+    metered: o.metered ?? (() => true),
   };
 };
 const HASH = 'a'.repeat(64);
@@ -271,5 +272,64 @@ describe('the Library at full-book scale: the contents Find reads, and the docto
     ]);
     const rows = [1, 2, 3].flatMap((n) => partFrom(i, n)!.chapters.flatMap((c) => c.notes));
     expect(rows.map((n) => ({ slug: n.slug, state: n.state, minutes: n.minutes, minutesLeft: n.minutesLeft, checksAnswered: n.checksAnswered, checksRight: n.checksRight }))).toEqual(s.notes);
+  });
+});
+
+describe('a chapter another chapter’s note covers (topic.alsoCovers)', () => {
+  // AKI (ch 4) also covers ch 5; ch 4 itself and ch 1, which has its own note, are not listed as covered.
+  const covering = book((b) => (b.chapters[3]!.topics = [topic('aki', 'Acute kidney injury', { alsoCovers: [5, 1] })]));
+
+  it('a part names the covering note on the chapter, and no nearest note; the counts take it as a chapter with notes', () => {
+    const two = partFrom(input({ book: covering }), 2)!;
+    expect(LibraryPart.parse(two)).toEqual(two);
+    expect(two.chapters[1]).toMatchObject({ number: 5, notes: [], coveredBy: { slug: 'aki', title: 'Acute kidney injury', chapter: 4, part: 2, minutes: 12 }, nearest: null });
+    expect(two.chapters[0]!.coveredBy).toBeNull();
+    expect(two.counts).toMatchObject({ notes: 1, chapters: 2, chaptersWithNotes: 2 });
+    // A chapter with its own note is never covered.
+    expect(partFrom(input({ book: covering }), 1)!.chapters[0]).toMatchObject({ coveredBy: null, notes: [{ slug: 'approach' }] });
+    expect(homeFrom(input({ book: covering }), HASH).counts).toMatchObject({ notes: 4, chapters: 7, chaptersWithNotes: 4 });
+  });
+
+  it('when two live notes name one chapter, the first in book order covers it', () => {
+    const both = book((b) => {
+      b.chapters[1]!.topics[0]!.alsoCovers = [3];
+      b.chapters[3]!.topics = [topic('aki', 'Acute kidney injury', { alsoCovers: [3] })];
+    });
+    expect(partFrom(input({ book: both }), 1)!.chapters[2]!.coveredBy?.slug).toBe('cap');
+  });
+
+  it('the contents Find reads say which note covers it, and its printed name finds that note', () => {
+    const c = { hash: HASH, ...contentsFrom(covering) };
+    expect(LibraryContents.parse(c)).toEqual(c);
+    expect(c.chapters.map((x) => [x.number, x.coveredBy, x.nearest])).toEqual([[1, null, null], [2, null, null], [3, null, 'hap'], [4, null, null], [5, 'aki', null], [6, null, 'aki'], [7, null, 'aki']]);
+    expect(findInLibrary(c, 'chronic kidney').rows).toEqual([{ kind: 'note', slug: 'aki', chapter: 5, part: 2, also: null, inChapter: true }]);
+    // Found by its own name too, it is listed once, by its best match.
+    expect(findInLibrary(c, 'kidney').rows).toEqual([{ kind: 'note', slug: 'aki', chapter: 4, part: 2, also: null, inChapter: false }]);
+    expect(findInLibrary(c, '5').rows).toEqual([{ kind: 'note', slug: 'aki', chapter: 5, part: 2, also: null, inChapter: true }]);
+    // A chapter's covering note must be one of the notes.
+    expect(LibraryContents.safeParse({ ...c, chapters: c.chapters.map((x) => (x.number === 5 ? { ...x, coveredBy: 'nope' } : x)) }).success).toBe(false);
+  });
+});
+
+describe('whether a row is metered: billing’s answer on every row, asked once (R1-186)', () => {
+  it('a free doctor: every row metered but the taster, on Home’s rows and a part’s alike', () => {
+    let asked = 0;
+    const metered = (slug: string) => (asked++, slug !== 'cap');
+    const h = homeFrom(input({ metered, shelf: [entry('hap', { readFraction: 0.5, placedAt: at })] }), HASH);
+    // Once per note of the book (four), whatever the screen: billing's one read, mapped over the rows.
+    expect(asked).toBe(4);
+    expect(h.continue).toMatchObject({ slug: 'hap', metered: true });
+    // cap is today's (not `new`), so "Where you stand" holds aki alone.
+    expect(h.stand.first.map((r) => [r.slug, r.metered])).toEqual([['aki', true]]);
+    // The taster carried on with is not metered.
+    expect(homeFrom(input({ metered, shelf: [entry('cap', { readFraction: 0.5, placedAt: at })] }), HASH).continue).toMatchObject({ slug: 'cap', metered: false });
+    const p = partFrom(input({ metered }), 1)!;
+    expect(p.chapters.flatMap((c) => c.notes.map((n) => [n.slug, n.metered]))).toEqual([['approach', true], ['cap', false], ['hap', true]]);
+  });
+
+  it('a doctor with a plan: nothing is metered', () => {
+    const p = partFrom(input({ metered: () => false }), 1)!;
+    expect(p.chapters.flatMap((c) => c.notes.map((n) => n.metered))).toEqual([false, false, false]);
+    expect(homeFrom(input({ metered: () => false }), HASH).stand.first.every((r) => !r.metered)).toBe(true);
   });
 });

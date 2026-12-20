@@ -1,0 +1,2479 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "vent-mechanical-ventilation",
+    "title": "Mechanical ventilation: modes, settings, NIV and weaning",
+    "book": "harrisons-21e",
+    "chapter": 302,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Ventilator settings",
+      "Non-invasive ventilation",
+      "NIV",
+      "BiPAP",
+      "Spontaneous breathing trial",
+      "Weaning from the ventilator",
+      "Auto-PEEP",
+      "Ventilator-associated pneumonia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2230,
+      "to": 2234
+    },
+    "guidelines": [
+      "ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure, 2017",
+      "ATS/ACCP clinical practice guideline: liberation from mechanical ventilation in critically ill adults, 2017",
+      "ERS clinical practice guidelines: high-flow nasal cannula in acute respiratory failure, 2022",
+      "ATS/ESICM/SCCM guideline: mechanical ventilation in adult ARDS, 2017",
+      "SCCM PADIS guideline: pain, agitation, delirium, immobility and sleep in adult ICU patients, 2018",
+      "SHEA/IDSA/APIC strategies to prevent VAP in acute-care hospitals, 2022 update",
+      "ISCCM guidelines for the use of NIV in acute respiratory failure in adult ICUs, IJCCM 2020"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-vent-niv",
+    "q-vent-sbt"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-vent-when",
+      "level": 1,
+      "text": "When to ventilate, and when NIV comes first",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-vent-indications",
+      "content": [
+        {
+          "text": "A ventilator does two jobs: it "
+        },
+        {
+          "text": "delivers oxygen and clears carbon dioxide, and it rests tired breathing muscles",
+          "bold": true
+        },
+        {
+          "text": " while the cause is treated. It cures nothing by itself. The usual reasons to start are hypoxaemic failure that oxygen or high-flow cannot correct, hypercapnic failure with acidosis, a patient who cannot protect the airway (deep coma, a lost gag, vomiting with a falling GCS), shock with a heavy work of breathing, and anaesthesia for a procedure. Signs that the muscles are failing come before the gas does: a rate above about 35, accessory muscles, a paradoxical abdomen that sinks on inspiration, sweating, and drowsiness as the CO2 climbs."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vent-trajectory-pearl",
+      "content": [
+        {
+          "text": "Intubate for the trajectory, not for one number.",
+          "bold": true
+        },
+        {
+          "text": " A patient who is tiring, confused or unable to clear secretions needs a tube even if the last gas looked acceptable."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vent-niv",
+      "content": [
+        {
+          "text": "Non-invasive ventilation (NIV)",
+          "bold": true
+        },
+        {
+          "text": " gives positive pressure through a tight mask instead of a tube. "
+        },
+        {
+          "text": "CPAP",
+          "bold": true
+        },
+        {
+          "text": " holds one pressure through the breath. "
+        },
+        {
+          "text": "Bilevel",
+          "bold": true
+        },
+        {
+          "text": " sets a higher inspiratory pressure (IPAP) and a lower expiratory one (EPAP); the gap between them is the pressure support. EPAP keeps alveoli and the upper airway open and improves oxygen; the pressure support unloads the muscles and blows off CO2. A usual start is IPAP 10 to 12 and EPAP 4 to 5 cmH2O, with IPAP raised in steps of 2 towards about 20 as tolerated."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vent-niv-table",
+      "caption": "Where NIV helps: the ERS/ATS 2017 recommendations",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "ERS/ATS 2017",
+        "What it means at the bedside"
+      ],
+      "rows": [
+        {
+          "id": "r-copd",
+          "cells": [
+            [
+              {
+                "text": "COPD exacerbation with hypercapnic acidosis (pH 7.35 or less)"
+              }
+            ],
+            [
+              {
+                "text": "Strong for",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "First-line; it cuts intubation and death. Try it before intubation if there is no contraindication"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpe",
+          "cells": [
+            [
+              {
+                "text": "Cardiogenic pulmonary oedema"
+              }
+            ],
+            [
+              {
+                "text": "Strong for",
+                "bold": true
+              },
+              {
+                "text": " (bilevel or CPAP)"
+              }
+            ],
+            [
+              {
+                "text": "Used early, with nitrates and diuretics"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-immuno",
+          "cells": [
+            [
+              {
+                "text": "Acute respiratory failure in the immunocompromised"
+              }
+            ],
+            [
+              {
+                "text": "Conditional for"
+              }
+            ],
+            [
+              {
+                "text": "Early NIV, in a monitored bed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-postop",
+          "cells": [
+            [
+              {
+                "text": "Respiratory failure after surgery"
+              }
+            ],
+            [
+              {
+                "text": "Conditional for"
+              }
+            ],
+            [
+              {
+                "text": "Mainly after abdominal and thoracic surgery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pall",
+          "cells": [
+            [
+              {
+                "text": "Breathlessness in terminal illness"
+              }
+            ],
+            [
+              {
+                "text": "Conditional for"
+              }
+            ],
+            [
+              {
+                "text": "For comfort, with a ceiling of care agreed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-trauma",
+          "cells": [
+            [
+              {
+                "text": "Chest trauma"
+              }
+            ],
+            [
+              {
+                "text": "Conditional for"
+              }
+            ],
+            [
+              {
+                "text": "Rib fractures with hypoxaemia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-wean",
+          "cells": [
+            [
+              {
+                "text": "Weaning hypercapnic patients from the ventilator"
+              }
+            ],
+            [
+              {
+                "text": "Conditional for"
+              }
+            ],
+            [
+              {
+                "text": "Extubate early to NIV in selected patients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prevent",
+          "cells": [
+            [
+              {
+                "text": "Preventing failure after extubation in high-risk patients"
+              }
+            ],
+            [
+              {
+                "text": "Conditional for"
+              }
+            ],
+            [
+              {
+                "text": "Planned NIV straight after extubation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-established",
+          "cells": [
+            [
+              {
+                "text": "Failure that has already happened after extubation"
+              }
+            ],
+            [
+              {
+                "text": "Conditional against",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Reintubate; NIV here delays the tube and adds deaths"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            [
+              {
+                "text": "De novo hypoxaemic failure (pneumonia, ARDS) and acute asthma"
+              }
+            ],
+            [
+              {
+                "text": "No recommendation"
+              }
+            ],
+            [
+              {
+                "text": "Evidence too uncertain; high-flow is often preferred for hypoxaemia"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vent-niv-trap",
+      "title": "Where people go wrong: NIV that has failed but is kept going",
+      "content": [
+        {
+          "text": "NIV fails quietly. "
+        },
+        {
+          "text": "Recheck the gas at 1 to 2 hours",
+          "bold": true
+        },
+        {
+          "text": ": if pH and CO2 are no better, or the patient is tiring, intubate then. Do not start NIV at all in cardiac or respiratory arrest, a patient who cannot protect the airway, copious secretions or vomiting, upper GI bleeding, facial trauma or recent facial surgery, an undrained pneumothorax, or shock. In de novo hypoxaemic failure, a large exhaled tidal volume on NIV (above about 9 to 10 mL/kg predicted weight) warns that it will fail. A late intubation after hours of failing NIV carries a higher mortality than an early one."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vent-q-niv",
+      "questionId": "q-vent-niv"
+    },
+    {
+      "type": "text",
+      "id": "b-vent-hfno",
+      "content": [
+        {
+          "text": "High-flow nasal oxygen (HFNO)",
+          "bold": true
+        },
+        {
+          "text": " delivers heated, humidified gas at 30 to 60 L/min with an FiO2 up to 1.0. The flow washes CO2 out of the upper airway dead space, matches the patient's own inspiratory flow and adds a small PEEP. In de novo hypoxaemic failure the ERS 2022 guideline suggests HFNO over standard oxygen and over NIV; the FLORALI trial found fewer deaths at 90 days with HFNO than with either. In hypercapnic COPD, NIV stays first and HFNO is a fallback for those who cannot tolerate the mask. The ARDS notes cover HFNO, the ROX index and awake prone position in detail."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-vent-india-niv",
+      "content": [
+        {
+          "text": "The ISCCM NIV guideline for Indian ICUs agrees: "
+        },
+        {
+          "text": "NIV first for hypercapnic COPD exacerbations and cardiogenic pulmonary oedema, only where the patient is watched closely and intubation is at hand.",
+          "bold": true
+        },
+        {
+          "text": " In Indian practice many patients are ventilated not for lung disease but for "
+        },
+        {
+          "text": "neuromuscular or airway failure",
+          "bold": true
+        },
+        {
+          "text": ": organophosphate poisoning and neurotoxic krait or cobra bites are common examples. NIV has no place when bulbar weakness or secretions threaten the airway; these patients need a tube early."
+        }
+      ],
+      "sources": [
+        "ISCCM guidelines for the use of NIV in acute respiratory failure in adult ICUs, IJCCM 2020",
+        "MoHFW Standard Treatment Guidelines: management of snakebite, 2017"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vent-q-hfno",
+      "questionId": "q-vent-hfno"
+    },
+    {
+      "type": "heading",
+      "id": "h-vent-modes",
+      "level": 1,
+      "text": "Modes and the first settings",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-vent-breath",
+      "content": [
+        {
+          "text": "Every machine breath has three parts: "
+        },
+        {
+          "text": "what starts it",
+          "bold": true
+        },
+        {
+          "text": " (the patient's effort, sensed as a fall in pressure or flow, or a timer), "
+        },
+        {
+          "text": "what limits it",
+          "bold": true
+        },
+        {
+          "text": " (a set volume or a set pressure) and "
+        },
+        {
+          "text": "what ends it",
+          "bold": true
+        },
+        {
+          "text": " (a set volume, a set time, or inspiratory flow falling to a fraction of its peak). A mode is a fixed combination of these. Knowing which variable you set and which one the patient's lungs decide is what makes a mode safe."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vent-modes-table",
+      "caption": "The common modes",
+      "rowHeaders": true,
+      "columns": [
+        "Mode",
+        "You set",
+        "The lungs decide",
+        "Use and risk"
+      ],
+      "rows": [
+        {
+          "id": "r-vcac",
+          "cells": [
+            [
+              {
+                "text": "Volume assist-control (VC-AC)"
+              }
+            ],
+            [
+              {
+                "text": "Tidal volume, rate, flow, FiO2, PEEP"
+              }
+            ],
+            [
+              {
+                "text": "Airway pressure"
+              }
+            ],
+            [
+              {
+                "text": "The default start. Every breath, triggered or timed, gets the full volume. A plateau can be measured. Fast triggering can stack breaths"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcac",
+          "cells": [
+            [
+              {
+                "text": "Pressure assist-control (PC-AC)"
+              }
+            ],
+            [
+              {
+                "text": "Inspiratory pressure, inspiratory time, rate"
+              }
+            ],
+            [
+              {
+                "text": "Tidal volume",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Peak pressure is capped, but the volume falls silently if the lungs stiffen; watch the exhaled volume"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-simv",
+          "cells": [
+            [
+              {
+                "text": "SIMV"
+              }
+            ],
+            [
+              {
+                "text": "A number of mandatory breaths; spontaneous breaths in between"
+              }
+            ],
+            [
+              {
+                "text": "Size of the spontaneous breaths"
+              }
+            ],
+            [
+              {
+                "text": "The slowest way to wean in trials; no longer used for weaning"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-psv",
+          "cells": [
+            [
+              {
+                "text": "Pressure support (PSV)"
+              }
+            ],
+            [
+              {
+                "text": "Support pressure, PEEP, FiO2"
+              }
+            ],
+            [
+              {
+                "text": "Rate, tidal volume, inspiratory time"
+              }
+            ],
+            [
+              {
+                "text": "Every breath is the patient's own; it ends when flow falls. "
+              },
+              {
+                "text": "No backup rate",
+                "bold": true
+              },
+              {
+                "text": ": needs an intact drive. Used for weaning and the SBT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpap",
+          "cells": [
+            [
+              {
+                "text": "CPAP"
+              }
+            ],
+            [
+              {
+                "text": "PEEP only"
+              }
+            ],
+            [
+              {
+                "text": "Everything else"
+              }
+            ],
+            [
+              {
+                "text": "A breathing patient on a constant pressure; one way to run an SBT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rescue",
+          "cells": [
+            [
+              {
+                "text": "APRV, high-frequency oscillation"
+              }
+            ],
+            [
+              {
+                "text": "Long high pressure with brief releases; tiny fast breaths"
+              }
+            ],
+            [
+              {
+                "text": "Variable"
+              }
+            ],
+            [
+              {
+                "text": "Rescue modes. Oscillation raised mortality in ARDS (OSCILLATE) and is not advised"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vent-settings",
+      "content": [
+        {
+          "text": "A safe first set of orders",
+          "bold": true
+        },
+        {
+          "text": " for most adults: volume assist-control; "
+        },
+        {
+          "text": "tidal volume 6 to 8 mL/kg of predicted body weight",
+          "bold": true
+        },
+        {
+          "text": " (6 in ARDS); rate 14 to 18, but 20 to 30 in severe metabolic acidosis, to match the minute ventilation the patient was making before intubation; PEEP 5 cmH2O, more in ARDS; inspiratory flow about 60 L/min, giving an I:E ratio of about 1:2; FiO2 1.0 at first, brought down quickly to an "
+        },
+        {
+          "text": "SpO2 of about 92 to 96%",
+          "bold": true
+        },
+        {
+          "text": " (88 to 92% in hypercapnic COPD). Check a gas 20 to 30 minutes after the settings are made, and the plateau pressure at once."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vent-pbw-pearl",
+      "content": [
+        {
+          "text": "Tidal volume comes from height, not weight.",
+          "bold": true
+        },
+        {
+          "text": " Predicted body weight: men 50 + 0.91 x (height in cm minus 152.4); women 45.5 + the same. A 170 cm man is about 66 kg predicted whatever he weighs, so 6 mL/kg is about 400 mL."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vent-pressures",
+      "content": [
+        {
+          "text": "Two pressures tell you where a problem lies. "
+        },
+        {
+          "text": "Peak pressure",
+          "bold": true
+        },
+        {
+          "text": " is what it takes to push gas through the tube and airways and to stretch the lungs. "
+        },
+        {
+          "text": "Plateau pressure",
+          "bold": true
+        },
+        {
+          "text": ", read during a 0.5-second inspiratory hold when flow has stopped, is the stretch alone: the pressure in the alveoli. The gap between them is airway resistance. Keep the "
+        },
+        {
+          "text": "plateau at 30 cmH2O or less",
+          "bold": true
+        },
+        {
+          "text": ", and the "
+        },
+        {
+          "text": "driving pressure",
+          "bold": true
+        },
+        {
+          "text": " (plateau minus PEEP) at about 15 or less."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vent-q-pbw",
+      "questionId": "q-vent-pbw"
+    },
+    {
+      "type": "table",
+      "id": "b-vent-pressure-table",
+      "caption": "Reading a high-pressure alarm",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Usual causes",
+        "First action"
+      ],
+      "rows": [
+        {
+          "id": "r-res",
+          "cells": [
+            [
+              {
+                "text": "Peak high, plateau normal (a wide gap)"
+              }
+            ],
+            [
+              {
+                "text": "Airway resistance",
+                "bold": true
+              },
+              {
+                "text": ": tube bitten or kinked, secretions or a mucus plug, bronchospasm"
+              }
+            ],
+            [
+              {
+                "text": "Suction, a bite block, bronchodilator"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-comp",
+          "cells": [
+            [
+              {
+                "text": "Peak and plateau both high"
+              }
+            ],
+            [
+              {
+                "text": "Stiff lungs or chest",
+                "bold": true
+              },
+              {
+                "text": ": pneumothorax, tube in the right main bronchus, lobar collapse, pulmonary oedema, worsening ARDS, a tense abdomen, auto-PEEP"
+              }
+            ],
+            [
+              {
+                "text": "Examine the chest, check tube depth, ultrasound or X-ray"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Low pressure and low exhaled volume"
+              }
+            ],
+            [
+              {
+                "text": "A leak",
+                "bold": true
+              },
+              {
+                "text": ": circuit disconnection, cuff leak, tube pulled back above the cords"
+              }
+            ],
+            [
+              {
+                "text": "Check the circuit and cuff; confirm the tube with capnography"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vent-autopeep-trap",
+      "title": "Where people go wrong: the asthmatic who crashes after intubation",
+      "content": [
+        {
+          "text": "In asthma and COPD the lungs empty slowly. If the next breath comes before the last has left, gas is trapped: "
+        },
+        {
+          "text": "auto-PEEP",
+          "bold": true
+        },
+        {
+          "text": ", or dynamic hyperinflation. Pressure in the chest rises, venous return falls, and blood pressure collapses, sometimes into PEA. The clue is an expiratory flow curve that does not return to zero before the next breath. The fix is time to breathe out: "
+        },
+        {
+          "text": "a low rate (10 to 12), a modest tidal volume, a faster inspiratory flow",
+          "bold": true
+        },
+        {
+          "text": " so expiration is longer, bronchodilators, and acceptance of a high CO2. In a crash, "
+        },
+        {
+          "text": "disconnect the tube from the ventilator for 20 to 30 seconds",
+          "bold": true
+        },
+        {
+          "text": " and let the chest empty; pressing on the chest helps."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vent-q-peak",
+      "questionId": "q-vent-peak"
+    },
+    {
+      "type": "question",
+      "id": "b-vent-q-autopeep",
+      "questionId": "q-vent-autopeep"
+    },
+    {
+      "type": "heading",
+      "id": "h-vent-protect",
+      "level": 1,
+      "text": "Lung protection and the patient who suddenly worsens",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-vent-vili",
+      "content": [
+        {
+          "text": "The ventilator can injure the lung it supports. "
+        },
+        {
+          "text": "Volutrauma",
+          "bold": true
+        },
+        {
+          "text": " is over-stretch from large breaths. "
+        },
+        {
+          "text": "Barotrauma",
+          "bold": true
+        },
+        {
+          "text": " is air escaping: pneumothorax, pneumomediastinum, surgical emphysema. "
+        },
+        {
+          "text": "Atelectrauma",
+          "bold": true
+        },
+        {
+          "text": " is the shear of small airways snapping open and shut with each breath, which PEEP prevents. "
+        },
+        {
+          "text": "Biotrauma",
+          "bold": true
+        },
+        {
+          "text": " is the inflammation these set off, which spills into the blood and harms distant organs. Lung-protective ventilation answers all four: small breaths, a plateau of 30 or less, a driving pressure of about 15 or less, enough PEEP, and no more oxygen than needed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vent-protect-all",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "ARDS",
+          "bold": true
+        },
+        {
+          "text": ", 6 mL/kg of predicted weight cut deaths in the ARMA trial; PEEP tables, prone position and ECMO are in the ARDS management note. "
+        },
+        {
+          "text": "Without ARDS",
+          "bold": true
+        },
+        {
+          "text": ", the PReVENT trial found no difference in ventilator-free days between 4 to 6 and 8 to 10 mL/kg, so most units use 6 to 8 mL/kg and avoid more than 8. The plateau limit applies to everyone. Long exposure to high oxygen adds lung injury, so FiO2 is turned down as soon as the saturation allows."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-vent-dopes",
+      "mnemonic": "DOPES",
+      "expansion": [
+        {
+          "text": "The ventilated patient who suddenly desaturates: "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "isplaced tube (out, or down a main bronchus); "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "bstructed tube (secretions, kink, biting); "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "neumothorax; "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "quipment failure (ventilator, circuit, oxygen supply); "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "tacked breaths (auto-PEEP). First, take the patient off the ventilator and bag with 100% oxygen."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-vent-dopes-alg",
+      "title": "Sudden desaturation on the ventilator",
+      "nodes": [
+        {
+          "id": "n-bag",
+          "text": "Disconnect and hand-ventilate with 100% oxygen. Does the waveform capnography trace persist?",
+          "branches": [
+            {
+              "label": "No trace",
+              "outcome": "Tube displaced (oesophagus or out of the larynx): look with a laryngoscope and reintubate."
+            },
+            {
+              "label": "Trace present",
+              "to": "n-recover"
+            }
+          ]
+        },
+        {
+          "id": "n-recover",
+          "text": "Is the patient easy to bag and does SpO2 recover?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "The problem is the ventilator or circuit: check settings, circuit and gas supply, or change the machine."
+            },
+            {
+              "label": "No, hard to bag",
+              "to": "n-suction"
+            }
+          ]
+        },
+        {
+          "id": "n-suction",
+          "text": "Does a suction catheter pass freely down the tube?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Obstructed tube: suction, relieve a kink or bite; if it stays blocked, change the tube."
+            },
+            {
+              "label": "Yes",
+              "to": "n-chest"
+            }
+          ]
+        },
+        {
+          "id": "n-chest",
+          "text": "Is air entry unequal, with hypotension, a deviated trachea or no lung sliding on ultrasound?",
+          "branches": [
+            {
+              "label": "Yes, with shock",
+              "outcome": "Tension pneumothorax: decompress at once, then a chest drain."
+            },
+            {
+              "label": "Unequal, no shock",
+              "outcome": "Tube in a main bronchus or lobar collapse: check tube depth, pull back if deep, X-ray, consider bronchoscopy."
+            },
+            {
+              "label": "Equal",
+              "to": "n-stack"
+            }
+          ]
+        },
+        {
+          "id": "n-stack",
+          "text": "Hyperinflated chest with obstructive disease and low blood pressure?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Stacked breaths: let the chest empty, then a lower rate and longer expiration."
+            },
+            {
+              "label": "No",
+              "outcome": "Look for a new cause: pulmonary embolism, pulmonary oedema, worsening ARDS, aspiration; gas, X-ray, echo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vent-sedation",
+      "content": [
+        {
+          "text": "Comfort comes from "
+        },
+        {
+          "text": "analgesia first, then light sedation",
+          "bold": true
+        },
+        {
+          "text": ". A fentanyl infusion treats the pain of the tube; propofol or dexmedetomidine is preferred over benzodiazepines, which prolong ventilation and cause delirium (SCCM PADIS 2018). Aim for a calm patient who opens the eyes to voice, a RASS of 0 to minus 2. Deep sedation is kept for specific reasons such as severe ARDS with dyssynchrony, raised intracranial pressure or status epilepticus."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vent-q-tension",
+      "questionId": "q-vent-tension"
+    },
+    {
+      "type": "heading",
+      "id": "h-vent-wean",
+      "level": 1,
+      "text": "Weaning, the SBT and extubation",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vent-readiness",
+      "content": [
+        {
+          "text": "Weaning starts on the day of intubation, because every day on the ventilator brings its own harms. "
+        },
+        {
+          "text": "Screen every morning",
+          "bold": true
+        },
+        {
+          "text": " for readiness: the cause is improving; oxygen is adequate on "
+        },
+        {
+          "text": "FiO2 0.4 to 0.5 or less and PEEP 5 to 8 or less",
+          "bold": true
+        },
+        {
+          "text": "; the circulation is stable on no or low-dose vasopressor; the patient is awake enough to obey and can cough. A patient who passes the screen goes on to a "
+        },
+        {
+          "text": "spontaneous breathing trial (SBT)",
+          "bold": true
+        },
+        {
+          "text": ". Pair it with a daily sedation hold: in the ABC trial, a sedation hold followed by an SBT gave more ventilator-free days and fewer deaths at one year than SBTs alone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vent-sbt",
+      "content": [
+        {
+          "text": "An SBT is 30 to 120 minutes of breathing with little help: "
+        },
+        {
+          "text": "low pressure support of 5 to 8 cmH2O",
+          "bold": true
+        },
+        {
+          "text": " with PEEP of 5 or less, or a T-piece or CPAP. The patient fails if the rate rises above about 35, SpO2 falls below 90%, the heart rate climbs above 140 or changes by more than 20%, the systolic pressure goes above 180 or below 90, or there is distress, sweating, agitation or falling consciousness. The "
+        },
+        {
+          "text": "rapid shallow breathing index",
+          "bold": true
+        },
+        {
+          "text": " (rate divided by tidal volume in litres) above 105 predicts failure, but it is a screen and not needed before every trial."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vent-atsaccp",
+      "caption": "ATS/ACCP 2017: liberation from the ventilator",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Recommendation",
+        "Strength"
+      ],
+      "rows": [
+        {
+          "id": "r-sbt",
+          "cells": [
+            [
+              {
+                "text": "Which first SBT, in those ventilated more than 24 hours?"
+              }
+            ],
+            [
+              {
+                "text": "With inspiratory pressure augmentation (5 to 8 cmH2O)",
+                "bold": true
+              },
+              {
+                "text": " rather than T-piece or CPAP: more pass and more are extubated"
+              }
+            ],
+            [
+              {
+                "text": "Conditional"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sed",
+          "cells": [
+            [
+              {
+                "text": "Sedation"
+              }
+            ],
+            [
+              {
+                "text": "Protocols that minimise sedation"
+              }
+            ],
+            [
+              {
+                "text": "Conditional"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-niv",
+          "cells": [
+            [
+              {
+                "text": "After extubation in high-risk patients ventilated more than 24 hours"
+              }
+            ],
+            [
+              {
+                "text": "Extubate straight to preventive NIV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Strong",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rehab",
+          "cells": [
+            [
+              {
+                "text": "Rehabilitation"
+              }
+            ],
+            [
+              {
+                "text": "Protocolised early mobilisation"
+              }
+            ],
+            [
+              {
+                "text": "Conditional"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-protocol",
+          "cells": [
+            [
+              {
+                "text": "Liberation protocols"
+              }
+            ],
+            [
+              {
+                "text": "Use a ventilator liberation protocol"
+              }
+            ],
+            [
+              {
+                "text": "Conditional"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cuff",
+          "cells": [
+            [
+              {
+                "text": "Stridor risk (long or traumatic intubation, large tube, women)"
+              }
+            ],
+            [
+              {
+                "text": "Cuff leak test",
+                "bold": true
+              },
+              {
+                "text": "; if the leak is small or absent, "
+              },
+              {
+                "text": "systemic steroids at least 4 hours before extubation",
+                "bold": true
+              },
+              {
+                "text": ", without repeating the test"
+              }
+            ],
+            [
+              {
+                "text": "Conditional"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vent-rescue-trap",
+      "title": "Where people go wrong: NIV to rescue a failed extubation",
+      "content": [
+        {
+          "text": "Planned NIV straight after extubation helps high-risk patients. "
+        },
+        {
+          "text": "NIV started after the patient has already begun to fail does not",
+          "bold": true
+        },
+        {
+          "text": ": in a large trial it delayed reintubation and more patients died. ERS/ATS 2017 advises against it. When breathing fails after extubation, "
+        },
+        {
+          "text": "reintubate",
+          "bold": true
+        },
+        {
+          "text": ". For low-risk patients, high-flow oxygen after extubation lowers the reintubation rate compared with standard oxygen; in high-risk patients it was not worse than NIV."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vent-q-sbt",
+      "questionId": "q-vent-sbt"
+    },
+    {
+      "type": "text",
+      "id": "b-vent-difficult",
+      "content": [
+        {
+          "text": "More than half of patients come off after the first SBT ("
+        },
+        {
+          "text": "simple weaning",
+          "bold": true
+        },
+        {
+          "text": "); others need up to three trials or a week ("
+        },
+        {
+          "text": "difficult",
+          "bold": true
+        },
+        {
+          "text": "), and some longer ("
+        },
+        {
+          "text": "prolonged",
+          "bold": true
+        },
+        {
+          "text": "). When trials keep failing, look for a fixable cause: "
+        },
+        {
+          "text": "heart failure provoked by the trial",
+          "bold": true
+        },
+        {
+          "text": " (weaning-induced pulmonary oedema; a rise in BNP or a new wall-motion problem points to it), fluid overload, weakness, delirium, excess sedation, secretions, low phosphate, magnesium or potassium, and unrecognised auto-PEEP. "
+        },
+        {
+          "text": "Tracheostomy",
+          "bold": true
+        },
+        {
+          "text": " eases comfort and lets sedation be stopped; the TracMan trial found no survival benefit from early (day 4) over later (day 10 or more) tracheostomy."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-vent-lesson",
+      "title": "From the mask to extubation: one COPD patient",
+      "minutes": 6,
+      "reason": "Ventilating a COPD patient is a chain of judgements in order: mask or tube, settings that let him breathe out, when he is ready, which trial and what after the tube. Making each call teaches the sequence better than reading the rules.",
+      "intro": "Look after one man from the emergency room to extubation, deciding at each step.",
+      "case": [
+        {
+          "text": "A 64-year-old man with severe COPD, "
+        },
+        {
+          "text": "172 cm tall",
+          "bold": true
+        },
+        {
+          "text": ", arrives drowsy after 5 days of breathlessness. On controlled oxygen his gas is "
+        },
+        {
+          "text": "pH 7.22, PaCO2 88 mmHg",
+          "bold": true
+        },
+        {
+          "text": ". He has been on NIV for 90 minutes and is more drowsy; the gas is now pH 7.19."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-tube",
+          "prompt": "NIV has run for 90 minutes and he is worse. What now?",
+          "hint": "What is the rule for a failing NIV trial?",
+          "why": [
+            {
+              "text": "NIV that has not improved pH and CO2 at 1 to 2 hours, with falling consciousness, has failed. "
+            },
+            {
+              "text": "Intubate now",
+              "bold": true
+            },
+            {
+              "text": ": a late tube carries more deaths than an early one."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-intubate",
+              "text": "Intubate and ventilate",
+              "right": true
+            },
+            {
+              "id": "op-ipap",
+              "text": "Raise IPAP and give another 4 hours",
+              "why": "Falling consciousness on NIV is failure; more hours only delay the tube."
+            },
+            {
+              "id": "op-hfno",
+              "text": "Switch to high-flow oxygen",
+              "why": "High-flow does not ventilate a hypercapnic patient as NIV does; it is no rescue here."
+            },
+            {
+              "id": "op-dox",
+              "text": "Give doxapram and continue NIV",
+              "why": "Respiratory stimulants have no place over ventilation for failing NIV."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-settings",
+          "prompt": "He is intubated. Which settings best suit his lungs?",
+          "adds": [
+            {
+              "text": "Intubated. Predicted body weight about 68 kg."
+            }
+          ],
+          "hint": "His lungs empty slowly. What gives him time to breathe out?",
+          "why": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "low rate, a modest tidal volume and a fast inspiratory flow",
+              "bold": true
+            },
+            {
+              "text": " leave a long expiration and avoid auto-PEEP. The aim is to bring the pH back towards his usual, not to normalise a CO2 he has lived with for years."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-slow",
+              "text": "Rate 10 to 12, tidal volume about 450 mL, flow 80 L/min, accept a high CO2",
+              "right": true
+            },
+            {
+              "id": "op-fast",
+              "text": "Rate 28 to bring his PaCO2 to 40 mmHg quickly",
+              "why": "Fast rates trap gas, and a sudden fall to a normal CO2 causes a severe alkalosis in a man who retains bicarbonate."
+            },
+            {
+              "id": "op-big",
+              "text": "Tidal volume 10 mL/kg to clear CO2 with fewer breaths",
+              "why": "Large breaths over-stretch and still trap gas."
+            },
+            {
+              "id": "op-peep",
+              "text": "PEEP 15 to splint his airways",
+              "why": "High PEEP on a hyperinflated chest drops the blood pressure; set PEEP low and measure auto-PEEP."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-ready",
+          "prompt": "Day 3. Sort his morning findings: ready for an SBT, or not yet?",
+          "hint": "Think oxygen, circulation, consciousness, cause.",
+          "why": [
+            {
+              "text": "He passes the screen only when every item is in order; the low-dose noradrenaline and the deep sedation must be stopped first."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-ok",
+              "label": "Meets the screen"
+            },
+            {
+              "id": "bin-no",
+              "label": "Not yet"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-fio2",
+              "text": "FiO2 0.35, PEEP 5",
+              "bin": "bin-ok",
+              "why": "Within the usual FiO2 0.4 to 0.5 and PEEP 5 to 8 limits."
+            },
+            {
+              "id": "it-cause",
+              "text": "Wheeze settling, secretions less",
+              "bin": "bin-ok",
+              "why": "The cause is improving."
+            },
+            {
+              "id": "it-cough",
+              "text": "Strong cough on suction",
+              "bin": "bin-ok",
+              "why": "He can clear secretions after extubation."
+            },
+            {
+              "id": "it-nora",
+              "text": "Noradrenaline 0.3 microgram/kg/min",
+              "bin": "bin-no",
+              "why": "A moderate vasopressor dose means the circulation is not yet stable."
+            },
+            {
+              "id": "it-rass",
+              "text": "RASS minus 4 on a midazolam infusion",
+              "bin": "bin-no",
+              "why": "Stop the sedation first; he must be awake to pass."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-sbt",
+          "prompt": "Day 4 he meets the screen. Which trial do you run?",
+          "hint": "What did ATS/ACCP 2017 suggest for the first trial?",
+          "why": [
+            {
+              "text": "Pressure support 5 to 8 cmH2O with low PEEP for 30 to 120 minutes.",
+              "bold": true
+            },
+            {
+              "text": " More patients pass it than a T-piece, and as many stay extubated."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ps",
+              "text": "Pressure support 6 cmH2O, PEEP 5, for 60 minutes",
+              "right": true
+            },
+            {
+              "id": "op-tpiece",
+              "text": "T-piece for 4 hours",
+              "why": "Longer trials do not predict success better and tire the patient."
+            },
+            {
+              "id": "op-simv",
+              "text": "SIMV, cutting the rate daily",
+              "why": "The slowest way to wean."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-extubate",
+          "prompt": "He passes the SBT. He has COPD, was hypercapnic and has been ventilated for 4 days. How do you extubate him?",
+          "adds": [
+            {
+              "text": "SBT passed: rate 24, SpO2 93%, calm."
+            }
+          ],
+          "why": [
+            {
+              "text": "He is at high risk of failing after extubation: COPD with hypercapnia and more than 24 hours on the ventilator."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Extubate straight onto preventive bilevel NIV",
+              "bold": true
+            },
+            {
+              "text": " (ATS/ACCP 2017, strong). If he fails despite it, reintubate rather than persist."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "If NIV has not improved the pH and CO2 at 1 to 2 hours and consciousness falls, intubate. Ventilate COPD with a low rate (10 to 12), a modest tidal volume, a fast inspiratory flow and low PEEP, and accept a high CO2 so the chest can empty. Screen daily: improving cause, FiO2 0.4 to 0.5 or less, PEEP 5 to 8 or less, stable circulation without more than low-dose vasopressor, awake with a cough. Run the first SBT on pressure support 5 to 8 cmH2O for 30 to 120 minutes. Extubate a high-risk patient such as this one straight onto preventive NIV, and reintubate if he still fails."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vent-q-postex",
+      "questionId": "q-vent-postex"
+    },
+    {
+      "type": "question",
+      "id": "b-vent-q-cuff",
+      "questionId": "q-vent-cuff"
+    },
+    {
+      "type": "heading",
+      "id": "h-vent-complications",
+      "level": 1,
+      "text": "Complications: the circulation, VAP and the long stay",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-vent-haemo",
+      "content": [
+        {
+          "text": "Positive pressure raises the pressure in the chest. That "
+        },
+        {
+          "text": "cuts venous return to the right heart",
+          "bold": true
+        },
+        {
+          "text": ", so blood pressure often falls right after intubation, most of all in a patient who is dry or in shock; induction drugs and the loss of the patient's own stress response add to it. Have fluid and a vasopressor drawn up before the tube goes in. The same rise in pressure "
+        },
+        {
+          "text": "helps a failing left ventricle",
+          "bold": true
+        },
+        {
+          "text": " by lowering its afterload, which is why CPAP and NIV work so well in cardiogenic pulmonary oedema."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vent-vap",
+      "content": [
+        {
+          "text": "Ventilator-associated pneumonia (VAP)",
+          "bold": true
+        },
+        {
+          "text": " is pneumonia that starts more than 48 hours after intubation: new shadowing on the film with fever, a rising white count, purulent secretions or worse oxygenation. Send a lower respiratory sample (tracheal aspirate or lavage) for culture before antibiotics, and choose empirical cover by the unit's antibiogram and the patient's risk of resistant organisms, such as prior antibiotics in the last 90 days or 5 days or more in hospital."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-vent-vap-prevent",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-head",
+          "text": [
+            {
+              "text": "Head of the bed raised 30 to 45 degrees.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-daily",
+          "text": [
+            {
+              "text": "A daily sedation hold and SBT, so the tube comes out sooner; avoid unplanned extubation and reintubation."
+            }
+          ]
+        },
+        {
+          "id": "i-subglottic",
+          "text": [
+            {
+              "text": "Tubes with subglottic suction for those expected to need more than 48 to 72 hours; keep cuff pressure at 20 to 30 cmH2O."
+            }
+          ]
+        },
+        {
+          "id": "i-mouth",
+          "text": [
+            {
+              "text": "Mouth care with tooth brushing; routine chlorhexidine mouthwash is no longer advised by SHEA 2022, because of a possible rise in deaths."
+            }
+          ]
+        },
+        {
+          "id": "i-circuit",
+          "text": [
+            {
+              "text": "Change the ventilator circuit only when it is soiled or broken, not on a schedule."
+            }
+          ]
+        },
+        {
+          "id": "i-mobile",
+          "text": [
+            {
+              "text": "Early mobilisation, and NIV instead of a tube where it is appropriate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-vent-india-vap",
+      "content": [
+        {
+          "text": "In Indian ICUs, VAP is most often caused by "
+        },
+        {
+          "text": "Acinetobacter baumannii, Klebsiella pneumoniae and Pseudomonas aeruginosa",
+          "bold": true
+        },
+        {
+          "text": ", with high rates of carbapenem resistance in ICMR's antimicrobial resistance surveillance. Empirical cover must follow the local antibiogram, and cultures sent before the first dose let it be narrowed. ICMR's treatment guidelines ask for de-escalation once culture results are back and short courses (usually 7 days) for most VAP."
+        }
+      ],
+      "sources": [
+        "ICMR Antimicrobial Resistance Research and Surveillance Network, annual report 2023",
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vent-q-vap",
+      "questionId": "q-vent-vap"
+    },
+    {
+      "type": "text",
+      "id": "b-vent-longstay",
+      "content": [
+        {
+          "text": "A long stay brings its own harms. "
+        },
+        {
+          "text": "ICU-acquired weakness",
+          "bold": true
+        },
+        {
+          "text": " of nerve and muscle slows weaning and recovery; steroids, neuromuscular blockers, sepsis and high glucose add to it. The diaphragm itself wastes within days of fully controlled breaths, a reason to let the patient trigger the ventilator early. Delirium, pressure injuries, venous thrombosis, stress ulcer bleeding in those at risk, sinusitis and, later, "
+        },
+        {
+          "text": "tracheal stenosis",
+          "bold": true
+        },
+        {
+          "text": " at the cuff or stoma all follow. Many survivors live with weakness, memory problems, anxiety or depression for months: the post-intensive care syndrome."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-vent-summary",
+      "points": [
+        {
+          "id": "p-indic",
+          "text": [
+            {
+              "text": "Ventilate for hypoxaemia oxygen cannot fix, hypercapnic acidosis, a lost airway or exhaustion; decide on the trajectory."
+            }
+          ]
+        },
+        {
+          "id": "p-niv",
+          "text": [
+            {
+              "text": "NIV is strongly recommended in hypercapnic COPD (pH 7.35 or less) and cardiogenic pulmonary oedema; recheck at 1 to 2 hours. High-flow is preferred in de novo hypoxaemia."
+            }
+          ]
+        },
+        {
+          "id": "p-settings",
+          "text": [
+            {
+              "text": "Start volume assist-control at 6 to 8 mL/kg of predicted body weight (from height), PEEP 5, FiO2 down to SpO2 92 to 96%."
+            }
+          ]
+        },
+        {
+          "id": "p-pressure",
+          "text": [
+            {
+              "text": "Plateau 30 or less, driving pressure about 15 or less. High peak with normal plateau is the tube or airways; both high is the lung or chest."
+            }
+          ]
+        },
+        {
+          "id": "p-autopeep",
+          "text": [
+            {
+              "text": "Obstructive disease: low rate, long expiration, accept CO2; disconnect to treat a crash from trapped gas."
+            }
+          ]
+        },
+        {
+          "id": "p-dopes",
+          "text": [
+            {
+              "text": "Sudden desaturation: bag on 100% oxygen and run DOPES."
+            }
+          ]
+        },
+        {
+          "id": "p-wean",
+          "text": [
+            {
+              "text": "Screen daily; first SBT on pressure support 5 to 8 for 30 to 120 minutes; preventive NIV after extubation for high-risk patients; steroids for an absent cuff leak."
+            }
+          ]
+        },
+        {
+          "id": "p-vap",
+          "text": [
+            {
+              "text": "Prevent VAP with the head up, less sedation, subglottic suction, mouth care and early extubation."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-vent-niv",
+      "stem": "A 66-year-old man with COPD has a 3-day exacerbation. He is alert. On controlled oxygen at SpO2 90%, his gas shows pH 7.28, PaCO2 68 mmHg, PaO2 62 mmHg. He has no vomiting and his blood pressure is 130/80. What is the best next step in ventilatory support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intubate and ventilate now"
+        },
+        {
+          "key": "B",
+          "text": "Bilevel NIV, with a repeat gas in 1 to 2 hours"
+        },
+        {
+          "key": "C",
+          "text": "High-flow oxygen by a non-rebreather mask at 15 L/min"
+        },
+        {
+          "key": "D",
+          "text": "Observe on oxygen and repeat the gas in 6 hours"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A pH of 7.28 sounds frightening, but he is alert and protecting his airway: that is exactly the patient NIV was proven in.",
+          "C": "More oxygen feels like the answer to any failing lung, but uncontrolled oxygen worsens CO2 retention in COPD.",
+          "D": "He looks stable, but acidosis with a high CO2 is ventilatory failure that will not settle on oxygen alone."
+        },
+        "whyRight": "Hypercapnic acidosis (pH 7.35 or less) in a COPD exacerbation is the strongest indication for NIV (ERS/ATS 2017, strong). It reduces intubation and death. The gas is repeated at 1 to 2 hours; no improvement means intubation.",
+        "memoryCues": [
+          "COPD, pH 7.35 or less, CO2 up: bilevel NIV.",
+          "Check the gas at 1 to 2 hours."
+        ],
+        "allOptions": {
+          "A": "Reserved for NIV failure or contraindications.",
+          "B": "Correct.",
+          "C": "Worsens hypercapnia.",
+          "D": "Delays needed support."
+        },
+        "references": [
+          {
+            "source": "ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure, 2017"
+          },
+          {
+            "source": "GOLD 2025 report"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ventilation",
+        "niv"
+      ],
+      "teaches": [
+        "b-vent-niv-table"
+      ]
+    },
+    {
+      "id": "q-vent-hfno",
+      "stem": "A 50-year-old woman with pneumonia in both lower lobes has SpO2 88% on a 60% venturi mask, rate 32, PaCO2 32 mmHg. She is alert and has no COPD or heart failure. Which first step has the best evidence before intubation is considered?",
+      "options": [
+        {
+          "key": "A",
+          "text": "High-flow nasal oxygen at 50 to 60 L/min"
+        },
+        {
+          "key": "B",
+          "text": "Bilevel NIV with IPAP 20 cmH2O"
+        },
+        {
+          "key": "C",
+          "text": "A non-rebreather mask and review in the morning"
+        },
+        {
+          "key": "D",
+          "text": "CPAP 10 cmH2O by full face mask as first choice"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "NIV works well in COPD and heart failure, so it feels right here too; in de novo hypoxaemic failure it has no firm benefit and large tidal volumes can harm.",
+          "C": "A non-rebreather raises the FiO2, but it does nothing for her work of breathing and she needs close watching, not a review in the morning.",
+          "D": "CPAP is proven in cardiogenic oedema; pneumonia is a different disease with no such evidence."
+        },
+        "whyRight": "In de novo hypoxaemic failure (pneumonia, early ARDS), HFNO is suggested over conventional oxygen and over NIV (ERS 2022, conditional); FLORALI showed fewer deaths at 90 days. She is watched closely so that a failing trial leads to an early tube.",
+        "memoryCues": [
+          "Hypoxaemic, no COPD: high flow first.",
+          "Hypercapnic COPD: NIV first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No recommendation for this group (ERS/ATS 2017).",
+          "C": "Inadequate support and monitoring.",
+          "D": "Evidence is for cardiogenic oedema."
+        },
+        "references": [
+          {
+            "source": "ERS clinical practice guidelines: high-flow nasal cannula in acute respiratory failure, 2022"
+          },
+          {
+            "source": "Frat et al. FLORALI, NEJM 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ventilation",
+        "hfno"
+      ],
+      "teaches": [
+        "b-vent-hfno"
+      ]
+    },
+    {
+      "id": "q-vent-pbw",
+      "stem": "A 160 cm tall woman weighing 95 kg is intubated for pneumonia without ARDS. What initial tidal volume is closest to lung-protective practice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 350 mL"
+        },
+        {
+          "key": "B",
+          "text": "About 570 mL"
+        },
+        {
+          "key": "C",
+          "text": "About 760 mL"
+        },
+        {
+          "key": "D",
+          "text": "About 250 mL"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "6 mL/kg of her actual weight looks like the right formula, but fat does not enlarge the lungs; her predicted weight is about 52 kg.",
+          "C": "8 mL/kg of actual weight would be safe only if she were tall; it over-stretches small lungs.",
+          "D": "Very small volumes sound even safer, but 4 to 5 mL/kg is a step taken only when the plateau stays high, not a start."
+        },
+        "whyRight": "Her predicted body weight is 45.5 + 0.91 x (160 minus 152.4), about 52 kg. At 6 to 7 mL/kg that is 310 to 360 mL, so about 350 mL is right. Height sets lung size; weight does not.",
+        "memoryCues": [
+          "Height for the lungs, weight for the drugs.",
+          "Women 45.5, men 50, plus 0.91 per cm above 152.4."
+        ],
+        "allOptions": {
+          "A": "Correct: about 6.5 mL/kg PBW.",
+          "B": "6 mL/kg actual weight.",
+          "C": "8 mL/kg actual weight.",
+          "D": "Below the usual starting range."
+        },
+        "references": [
+          {
+            "source": "ARDS Network (ARMA), NEJM 2000"
+          },
+          {
+            "source": "ATS/ESICM/SCCM guideline: mechanical ventilation in adult ARDS, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ventilation",
+        "settings"
+      ],
+      "teaches": [
+        "b-vent-pbw-pearl"
+      ]
+    },
+    {
+      "id": "q-vent-peak",
+      "stem": "A ventilated man on volume control suddenly alarms. Peak pressure has risen from 28 to 48 cmH2O; plateau pressure is 20 cmH2O, as before. SpO2 has fallen from 96 to 91%. Breath sounds are equal. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tension pneumothorax"
+        },
+        {
+          "key": "B",
+          "text": "A mucus plug or a bitten tube"
+        },
+        {
+          "key": "C",
+          "text": "Worsening ARDS"
+        },
+        {
+          "key": "D",
+          "text": "Tube slipped into the right main bronchus"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Sudden alarms and desaturation make a pneumothorax spring to mind, but it stiffens the chest and raises the plateau too.",
+          "C": "ARDS is the usual reason for high pressures in the ICU, but stiff lungs raise the plateau, which here is unchanged.",
+          "D": "A tube in the right main bronchus ventilates one lung and raises the plateau, and the breath sounds would be unequal."
+        },
+        "whyRight": "A high peak with an unchanged plateau means the extra pressure is spent in the tube and airways, not the alveoli: resistance. Secretions, a mucus plug, a bitten or kinked tube or bronchospasm are the causes. Pass a suction catheter and check the tube.",
+        "memoryCues": [
+          "Peak alone up: the pipe. Peak and plateau up: the lungs.",
+          "Plateau is alveolar pressure."
+        ],
+        "allOptions": {
+          "A": "Raises plateau; unequal breath sounds.",
+          "B": "Correct.",
+          "C": "Raises plateau.",
+          "D": "Raises plateau; unequal breath sounds."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 302"
+          },
+          {
+            "source": "ATS/ESICM/SCCM guideline: mechanical ventilation in adult ARDS, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ventilation",
+        "troubleshooting"
+      ],
+      "teaches": [
+        "b-vent-pressures",
+        "b-vent-pressure-table"
+      ]
+    },
+    {
+      "id": "q-vent-autopeep",
+      "stem": "A 24-year-old woman with life-threatening asthma is intubated and set at rate 24, tidal volume 450 mL. Ten minutes later her blood pressure is 70/40 mmHg. The expiratory flow curve does not reach zero before each breath, and her chest looks hyperinflated. What is the immediate step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Disconnect her from the ventilator briefly to let her breathe out, then set a lower rate"
+        },
+        {
+          "key": "B",
+          "text": "Increase the rate to 30 to clear her CO2"
+        },
+        {
+          "key": "C",
+          "text": "Raise external PEEP to 15 cmH2O"
+        },
+        {
+          "key": "D",
+          "text": "Give a 2 L fluid bolus and start adrenaline at a high dose"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A high CO2 feels like the thing to fix, but a faster rate shortens expiration and traps more gas.",
+          "C": "PEEP helps oxygen in ARDS, but adding pressure to a chest already full of trapped gas lowers venous return further.",
+          "D": "Hypotension after intubation is often hypovolaemia, and fluid may help, but it does not remove the cause: the trapped gas."
+        },
+        "whyRight": "This is dynamic hyperinflation with circulatory collapse. Disconnecting the circuit lets the trapped gas out, and the blood pressure usually recovers in seconds. Then a low rate, faster inspiratory flow and permissive hypercapnia prevent it coming back.",
+        "memoryCues": [
+          "Asthma crash on the ventilator: disconnect and let her exhale.",
+          "Obstruction needs time to breathe out."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Worsens air trapping.",
+          "C": "Worsens hyperinflation.",
+          "D": "Supportive only; the cause stays."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 302"
+          },
+          {
+            "source": "GINA 2024 report"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ventilation",
+        "asthma"
+      ],
+      "teaches": [
+        "b-vent-autopeep-trap"
+      ]
+    },
+    {
+      "id": "q-vent-tension",
+      "stem": "A ventilated man with pneumonia suddenly desaturates to 80%. Peak and plateau pressures have both risen sharply. His BP is 70/40 mmHg, breath sounds are absent on the left, and his trachea is shifted to the right. He is hard to bag. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Needle or finger decompression of the left chest"
+        },
+        {
+          "key": "B",
+          "text": "Pull the tube back 2 cm"
+        },
+        {
+          "key": "C",
+          "text": "Urgent chest X-ray before any procedure"
+        },
+        {
+          "key": "D",
+          "text": "Bronchoscopy for a mucus plug"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Unequal breath sounds often mean a tube in the right main bronchus, but then the right side is the one that is heard, and the trachea does not shift away.",
+          "C": "An X-ray feels like good practice before a procedure, but tension pneumothorax is a clinical diagnosis and the film costs minutes he does not have.",
+          "D": "A mucus plug can silence one side, but it pulls the trachea towards the collapsed lung, not away, and rarely causes shock this fast."
+        },
+        "whyRight": "Absent breath sounds on one side, a trachea pushed away and shock in a ventilated patient mean tension pneumothorax. Positive pressure fills it fast. Decompress at once, then place a chest drain.",
+        "memoryCues": [
+          "Ventilated, shocked, silent side, trachea away: decompress now.",
+          "Positive pressure turns a small pneumothorax into a tension one."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For a deep tube; wrong side.",
+          "C": "Delays treatment.",
+          "D": "Collapse pulls the trachea towards it."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 302"
+          },
+          {
+            "source": "Resuscitation Council UK ALS guidelines 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ventilation",
+        "troubleshooting"
+      ],
+      "teaches": [
+        "b-vent-dopes-alg"
+      ]
+    },
+    {
+      "id": "q-vent-sbt",
+      "stem": "A man ventilated for 4 days with pneumonia is awake, on FiO2 0.35 and PEEP 5, off vasopressors. You plan his first spontaneous breathing trial. Which approach does the ATS/ACCP 2017 guideline suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pressure support of 5 to 8 cmH2O for 30 to 120 minutes"
+        },
+        {
+          "key": "B",
+          "text": "A T-piece for 2 hours as a stricter test"
+        },
+        {
+          "key": "C",
+          "text": "SIMV with the rate reduced by 2 breaths a day"
+        },
+        {
+          "key": "D",
+          "text": "Wait until his rapid shallow breathing index has been under 105 for 3 days"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A T-piece seems the more honest test of breathing alone, but fewer patients pass it and extubation success is not higher.",
+          "C": "Gradual reduction of support sounds gentle, but SIMV weaning was the slowest method in the trials.",
+          "D": "The index predicts outcome, but waiting days for a number adds ventilator days without benefit; the daily screen and trial decide."
+        },
+        "whyRight": "For the first SBT in patients ventilated more than 24 hours, ATS/ACCP 2017 suggests inspiratory pressure augmentation (5 to 8 cmH2O) over T-piece or CPAP: more pass and are extubated, with a trend to fewer ICU deaths.",
+        "memoryCues": [
+          "Daily screen, daily trial.",
+          "First SBT: a little pressure support, 30 to 120 minutes."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Acceptable but not preferred.",
+          "C": "Slowest weaning method.",
+          "D": "Unneeded delay."
+        },
+        "references": [
+          {
+            "source": "ATS/ACCP clinical practice guideline: liberation from mechanical ventilation in critically ill adults, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ventilation",
+        "weaning"
+      ],
+      "teaches": [
+        "b-vent-sbt",
+        "b-vent-atsaccp"
+      ]
+    },
+    {
+      "id": "q-vent-postex",
+      "stem": "A 70-year-old woman with heart failure passed her SBT after 5 days of ventilation and was extubated to standard oxygen. Six hours later she is breathing at 34 a minute with SpO2 87% and is using her neck muscles. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reintubate"
+        },
+        {
+          "key": "B",
+          "text": "Start bilevel NIV and review in 2 hours"
+        },
+        {
+          "key": "C",
+          "text": "High-flow nasal oxygen and nebulised adrenaline"
+        },
+        {
+          "key": "D",
+          "text": "Increase her oxygen and give a dose of furosemide, then reassess in the morning"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "NIV is right after extubation for high-risk patients, so starting it now feels logical; once failure has set in, it only delays reintubation and more die.",
+          "C": "Nebulised adrenaline treats stridor, which she does not have, and high-flow does not rescue established failure.",
+          "D": "Fluid may be part of the cause, but a patient in established failure cannot wait until morning."
+        },
+        "whyRight": "This is established post-extubation respiratory failure. ERS/ATS 2017 advises against NIV here: reintubation should not be delayed. Preventive NIV would have been the right plan at the moment of extubation, given her heart failure.",
+        "memoryCues": [
+          "Preventive NIV yes; rescue NIV no.",
+          "Failing after extubation: reintubate."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Conditional against.",
+          "C": "Wrong problem; no rescue.",
+          "D": "Dangerous delay."
+        },
+        "references": [
+          {
+            "source": "ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure, 2017"
+          },
+          {
+            "source": "ATS/ACCP clinical practice guideline: liberation from mechanical ventilation in critically ill adults, 2017"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ventilation",
+        "extubation"
+      ],
+      "teaches": [
+        "b-vent-rescue-trap"
+      ]
+    },
+    {
+      "id": "q-vent-cuff",
+      "stem": "A woman intubated for 8 days after a traumatic intubation passes her SBT. Her cuff leak test shows almost no leak. What does the ATS/ACCP 2017 guideline suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Systemic steroids at least 4 hours before extubation, then extubate without repeating the test"
+        },
+        {
+          "key": "B",
+          "text": "Proceed to tracheostomy"
+        },
+        {
+          "key": "C",
+          "text": "Extubate now with nebulised adrenaline at the bedside"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the cuff leak test daily until a leak appears"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A failed leak test sounds like an airway that will not tolerate extubation, but most patients extubate successfully after steroids.",
+          "C": "Nebulised adrenaline treats stridor once it appears; it does not replace prevention in a patient at high risk.",
+          "D": "Waiting for a leak seems cautious, but the guideline says not to repeat the test before extubation once steroids are given."
+        },
+        "whyRight": "In patients at high risk of post-extubation stridor, a small or absent cuff leak calls for systemic steroids at least 4 hours before extubation; the test need not be repeated (ATS/ACCP 2017, conditional).",
+        "memoryCues": [
+          "No leak: steroids 4 hours before, then extubate."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not needed for this reason.",
+          "C": "Treatment, not prevention.",
+          "D": "Unneeded delay."
+        },
+        "references": [
+          {
+            "source": "ATS/ACCP clinical practice guideline: liberation from mechanical ventilation in critically ill adults, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ventilation",
+        "extubation"
+      ],
+      "teaches": [
+        "b-vent-atsaccp"
+      ]
+    },
+    {
+      "id": "q-vent-vap",
+      "stem": "An ICU audit finds a high VAP rate. Which change is supported as part of a prevention bundle?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise the head of the bed to 30 to 45 degrees"
+        },
+        {
+          "key": "B",
+          "text": "Change the ventilator circuits every 48 hours"
+        },
+        {
+          "key": "C",
+          "text": "Add chlorhexidine mouthwash four times a day for every patient"
+        },
+        {
+          "key": "D",
+          "text": "Keep patients deeply sedated so they do not cough against the tube"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Frequent circuit changes sound cleaner, but they do not reduce VAP; circuits are changed only when soiled or broken.",
+          "C": "Chlorhexidine was standard for years, so it feels safe; routine use is no longer advised because of a possible rise in deaths.",
+          "D": "Fewer coughs feel like less trauma, but deep sedation prolongs ventilation and raises VAP."
+        },
+        "whyRight": "Raising the head of the bed reduces aspiration of stomach and mouth contents. With daily sedation holds and SBTs, subglottic suction and mouth care, it is part of the VAP prevention bundle.",
+        "memoryCues": [
+          "Head up, sedation down, tube out sooner."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not effective.",
+          "C": "No longer advised routinely.",
+          "D": "Harmful."
+        },
+        "references": [
+          {
+            "source": "SHEA/IDSA/APIC strategies to prevent VAP in acute-care hospitals, 2022 update"
+          },
+          {
+            "source": "IDSA/ATS HAP/VAP guideline, 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ventilation",
+        "vap"
+      ],
+      "teaches": [
+        "b-vent-vap-prevent"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-vent-niv-copd",
+      "front": "Strongest indication for NIV in ERS/ATS 2017?",
+      "back": "COPD exacerbation with hypercapnic acidosis (pH 7.35 or less), and cardiogenic pulmonary oedema; both strong.",
+      "sourceBlockId": "b-vent-niv-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-niv-against",
+      "front": "NIV for failure that has already begun after extubation?",
+      "back": "Conditional against: it delays reintubation and more die. Reintubate.",
+      "sourceBlockId": "b-vent-niv-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-niv-recheck",
+      "front": "When do you judge an NIV trial?",
+      "back": "Repeat the gas at 1 to 2 hours; no improvement or tiring means intubation.",
+      "sourceBlockId": "b-vent-niv-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-hfno",
+      "front": "First support for de novo hypoxaemic failure?",
+      "back": "High-flow nasal oxygen 30 to 60 L/min (ERS 2022, over standard oxygen and NIV).",
+      "sourceBlockId": "b-vent-hfno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-pbw",
+      "front": "Predicted body weight formula?",
+      "back": "Men 50, women 45.5, plus 0.91 x (height cm minus 152.4).",
+      "sourceBlockId": "b-vent-pbw-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-initial",
+      "front": "First ventilator settings for most adults?",
+      "back": "VC-AC, 6 to 8 mL/kg PBW, rate 14 to 18, PEEP 5, FiO2 1.0 down to SpO2 92 to 96%.",
+      "sourceBlockId": "b-vent-settings",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-peak",
+      "front": "High peak, normal plateau?",
+      "back": "Airway resistance: secretions, mucus plug, bitten or kinked tube, bronchospasm.",
+      "sourceBlockId": "b-vent-pressure-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-plateau",
+      "front": "High peak and high plateau?",
+      "back": "Low compliance: pneumothorax, main bronchus intubation, collapse, oedema, ARDS, auto-PEEP.",
+      "sourceBlockId": "b-vent-pressure-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-autopeep",
+      "front": "Fix for auto-PEEP?",
+      "back": "Low rate, modest tidal volume, faster inspiratory flow, bronchodilators, permissive hypercapnia; disconnect in a crash.",
+      "sourceBlockId": "b-vent-autopeep-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-limits",
+      "front": "Plateau and driving pressure targets?",
+      "back": "Plateau 30 cmH2O or less; driving pressure about 15 or less.",
+      "sourceBlockId": "b-vent-vili",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-sedation",
+      "front": "Sedation on the ventilator?",
+      "back": "Analgesia first (fentanyl), then light sedation with propofol or dexmedetomidine to RASS 0 to minus 2; avoid benzodiazepines.",
+      "sourceBlockId": "b-vent-sedation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-dopes",
+      "front": "DOPES?",
+      "back": "Displacement, Obstruction, Pneumothorax, Equipment, Stacked breaths.",
+      "sourceBlockId": "b-vent-dopes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-screen",
+      "front": "Daily readiness screen for an SBT?",
+      "back": "Cause improving, FiO2 0.4 to 0.5 or less, PEEP 5 to 8 or less, stable circulation, awake with a cough.",
+      "sourceBlockId": "b-vent-readiness",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-sbt",
+      "front": "First SBT, ATS/ACCP 2017?",
+      "back": "Pressure support 5 to 8 cmH2O for 30 to 120 minutes, rather than T-piece or CPAP.",
+      "sourceBlockId": "b-vent-sbt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-prevniv",
+      "front": "Which patients go straight to NIV after extubation?",
+      "back": "High-risk patients ventilated more than 24 hours (e.g. COPD, hypercapnia, heart failure, age over 65): strong recommendation.",
+      "sourceBlockId": "b-vent-atsaccp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-cuff",
+      "front": "Small or absent cuff leak in a high-risk patient?",
+      "back": "Systemic steroids at least 4 hours before extubation; no need to repeat the test.",
+      "sourceBlockId": "b-vent-atsaccp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-trach",
+      "front": "Early tracheostomy (TracMan)?",
+      "back": "No survival benefit for day 4 over day 10 or later.",
+      "sourceBlockId": "b-vent-difficult",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-vap",
+      "front": "VAP prevention bundle?",
+      "back": "Head up 30 to 45 degrees, daily sedation hold and SBT, subglottic suction, cuff 20 to 30 cmH2O, tooth brushing, circuit changes only when soiled.",
+      "sourceBlockId": "b-vent-vap-prevent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vent-haemo",
+      "front": "Why does BP fall after intubation?",
+      "back": "Positive intrathoracic pressure cuts venous return; worse in hypovolaemia and with induction drugs.",
+      "sourceBlockId": "b-vent-haemo",
+      "kind": "manual"
+    }
+  ]
+}

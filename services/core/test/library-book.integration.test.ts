@@ -206,7 +206,10 @@ describe('a resident opens the Library of a whole book: Home, a part, Find’s c
     const ch = Object.fromEntries(p.chapters.map((c) => [c.number, c]));
     expect(ch[126]).toMatchObject({ title: 'Pneumonia', section: 2, pages: { from: 1009, to: 1019 }, nearest: null });
     expect(ch[126]!.notes).toHaveLength(1);
-    expect(ch[126]!.notes[0]).toMatchObject({ slug: CAP, title: 'Community-acquired pneumonia', state: 'new', minutes: 12, minutesLeft: null, checks: 1, highYield: true, aliases: ['CAP'], part: 5, section: 2, planWeek: 1, reviewedBy: 'Book Admin' });
+    expect(ch[126]!.notes[0]).toMatchObject({ slug: CAP, title: 'Community-acquired pneumonia', state: 'new', minutes: 12, minutesLeft: null, checks: 1, highYield: true, aliases: ['CAP'], part: 5, section: 2, planWeek: 1, reviewedBy: 'Book Admin', metered: true });
+    // She reads free and none of this run's notes is the taster: every row is metered (R1-186; the taster and a plan:
+    // library-metered.integration).
+    expect(p.chapters.flatMap((c) => c.notes).every((n) => n.metered)).toBe(true);
     // Ch 127 has no note and sits between two that do: the one before wins. Others take the nearest in their own part.
     expect(ch[127]).toMatchObject({ title: 'Lung Abscess', notes: [], nearest: { slug: CAP, title: 'Community-acquired pneumonia', chapter: 126, part: 5, minutes: 12 } });
     expect(ch[129]!.nearest).toMatchObject({ slug: IE, chapter: 128 });

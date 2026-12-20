@@ -1,0 +1,942 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "htx-transplant-lvad",
+    "title": "Heart transplant and LVAD: selection, the denervated heart, rejection and pump problems",
+    "book": "harrisons-21e",
+    "chapter": 260,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Heart transplantation",
+      "Cardiac allograft vasculopathy",
+      "Heart transplant rejection",
+      "Endomyocardial biopsy",
+      "Denervated heart",
+      "INTERMACS profiles",
+      "LVAD complications",
+      "Pump thrombosis",
+      "Temporary mechanical circulatory support",
+      "I NEED HELP"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1973,
+      "to": 1977
+    },
+    "guidelines": [
+      "ISHLT guidelines for the care of heart transplant recipients, 2023",
+      "ISHLT guidelines for mechanical circulatory support, 2023",
+      "ISHLT guidelines for the evaluation and care of cardiac transplant candidates, 2024",
+      "ESC 2021 guidelines for heart failure, with the 2023 focused update"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-htx-refer",
+    "q-htx-denerv"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-htx-who",
+      "level": 1,
+      "text": "Who needs a new heart or a pump, and when to refer",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-htx-refer",
+      "content": [
+        {
+          "text": "The basics of advanced heart failure, the LVAD and transplant are in \"Chronic heart failure: four pillars, devices and advanced care\". This note goes further. The commonest error is "
+        },
+        {
+          "text": "referring too late",
+          "bold": true
+        },
+        {
+          "text": ": once the kidneys and liver fail on inotropes, a patient is too sick for either operation. Refer to an advanced heart failure centre when a patient on full therapy keeps coming back, cannot tolerate the drugs that help, or shows end-organ damage."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-htx-ineed",
+      "mnemonic": "I NEED HELP",
+      "expansion": [
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": "notropes needed. "
+        },
+        {
+          "text": "N",
+          "bold": true
+        },
+        {
+          "text": "YHA III to IV, or a persistently high natriuretic peptide. "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "nd-organ dysfunction (kidney, liver). "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "F 35% or less. "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "efibrillator shocks. "
+        },
+        {
+          "text": "H",
+          "bold": true
+        },
+        {
+          "text": "ospital admissions, more than one in a year. "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "dema despite rising diuretics. "
+        },
+        {
+          "text": "L",
+          "bold": true
+        },
+        {
+          "text": "ow BP and high heart rate. "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "rognostic drugs stopped because they are not tolerated. Any one of these is a reason to refer."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-htx-workup",
+      "caption": "The transplant work-up: the tests that decide",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "What it shows",
+        "Why it matters"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Cardiopulmonary exercise test",
+            "Peak oxygen uptake",
+            "**12 mL/kg/min or less on a beta-blocker** (14 if not on one) marks a prognosis poor enough to list"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Right heart catheter",
+            "Pulmonary vascular resistance (PVR)",
+            "A high PVR that does not fall with vasodilators makes the donor right ventricle fail; an LVAD can lower it over months"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "INTERMACS profile",
+            "1 crash and burn, 2 sliding on inotropes, 3 stable on inotropes, 4 symptoms at rest, 5 to 7 exertion-limited",
+            "LVAD outcomes are best in profiles 2 to 4; profile 1 needs temporary support first"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Screen for contraindications",
+            "Infection, recent cancer, fixed kidney or liver failure, frailty, substance use, adherence, social support",
+            "Each can close the door, and many can be fixed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-htx-q-refer",
+      "questionId": "q-htx-refer"
+    },
+    {
+      "type": "question",
+      "id": "b-htx-q-pvr",
+      "questionId": "q-htx-pvr"
+    },
+    {
+      "type": "heading",
+      "id": "h-htx-after",
+      "level": 1,
+      "text": "After transplant: a heart without nerves, and rejection",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-htx-denerv",
+      "content": [
+        {
+          "text": "The donor heart arrives "
+        },
+        {
+          "text": "denervated",
+          "bold": true
+        },
+        {
+          "text": ". The resting rate runs at "
+        },
+        {
+          "text": "90 to 110",
+          "bold": true
+        },
+        {
+          "text": ", the intrinsic rate of a sinus node without vagal tone. On exercise the rate rises slowly, driven by circulating catecholamines, and falls slowly afterwards. Ischaemia is usually "
+        },
+        {
+          "text": "painless",
+          "bold": true
+        },
+        {
+          "text": ", so coronary disease in the graft shows as breathlessness, arrhythmia or sudden death. Some nerve regrowth may occur over years, but it is incomplete."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-htx-drug-trap",
+      "title": "Where people go wrong: drugs that act through the vagus",
+      "content": [
+        {
+          "text": "Atropine and digoxin do little to the transplanted sinus or AV node",
+          "bold": true
+        },
+        {
+          "text": ", because they work through vagal tone. Treat a slow rate with isoprenaline or pacing. "
+        },
+        {
+          "text": "Adenosine has an exaggerated effect",
+          "bold": true
+        },
+        {
+          "text": ", with long pauses, in a denervated heart: avoid it, or start with a much smaller dose and pacing ready."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-htx-reject",
+      "content": [
+        {
+          "text": "Most recipients take "
+        },
+        {
+          "text": "tacrolimus, mycophenolate and a tapering steroid",
+          "bold": true
+        },
+        {
+          "text": ", often after induction with an antibody. "
+        },
+        {
+          "text": "Acute cellular rejection",
+          "bold": true
+        },
+        {
+          "text": " is commonest in the first 6 to 12 months and is graded on "
+        },
+        {
+          "text": "endomyocardial biopsy",
+          "bold": true
+        },
+        {
+          "text": " (ISHLT 0R to 3R); grade 2R or higher is treated with pulse methylprednisolone. "
+        },
+        {
+          "text": "Antibody-mediated rejection",
+          "bold": true
+        },
+        {
+          "text": " comes with donor-specific antibodies and is treated with plasma exchange, IVIG and sometimes rituximab. Rejection is often silent; it can present as new atrial flutter or AF, a falling EF or heart failure. Surveillance biopsies are frequent in the first year; "
+        },
+        {
+          "text": "gene expression profiling and donor-derived cell-free DNA",
+          "bold": true
+        },
+        {
+          "text": " in blood now replace many of them in stable patients. Infections follow the transplant calendar in \"Infections after transplant: the timeline, CMV, BK and prophylaxis\"; heart recipients add Toxoplasma from a seropositive donor, covered by cotrimoxazole."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-htx-q-denerv",
+      "questionId": "q-htx-denerv"
+    },
+    {
+      "type": "heading",
+      "id": "h-htx-late",
+      "level": 1,
+      "text": "The late threats: allograft vasculopathy, cancer and the kidney",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-htx-cav",
+      "content": [
+        {
+          "text": "Cardiac allograft vasculopathy (CAV)",
+          "bold": true
+        },
+        {
+          "text": " is an immune-driven, "
+        },
+        {
+          "text": "diffuse, concentric intimal thickening",
+          "bold": true
+        },
+        {
+          "text": " of the graft's arteries, from the epicardial vessels down to the small branches. About a third of recipients have it by 5 years and about half by 10. Because the heart is denervated it is silent until it causes heart failure, arrhythmia or sudden death. It is looked for with "
+        },
+        {
+          "text": "regular coronary angiography",
+          "bold": true
+        },
+        {
+          "text": ", with intravascular ultrasound or non-invasive stress imaging in some centres. Prevention: "
+        },
+        {
+          "text": "a statin for every recipient",
+          "bold": true
+        },
+        {
+          "text": ", whatever the cholesterol, and control of BP, diabetes and CMV. Once present, switching to an "
+        },
+        {
+          "text": "mTOR inhibitor (everolimus or sirolimus)",
+          "bold": true
+        },
+        {
+          "text": " slows it; stents help only focal lesions, and severe CAV needs retransplantation."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-htx-late-pearl",
+      "content": [
+        {
+          "text": "After the first year, the killers are CAV, cancer and kidney failure, not rejection.",
+          "bold": true
+        },
+        {
+          "text": " Skin cancer is the commonest cancer; post-transplant lymphoproliferative disorder follows EBV, highest in an EBV-negative recipient of a positive donor; and calcineurin inhibitors slowly damage the kidneys. Median survival after heart transplant is now about 12 years."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-htx-q-cav",
+      "questionId": "q-htx-cav"
+    },
+    {
+      "type": "heading",
+      "id": "h-htx-pump",
+      "level": 1,
+      "text": "Pumps: temporary support and the LVAD patient in emergency",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-htx-mcs",
+      "content": [
+        {
+          "text": "Temporary support",
+          "bold": true
+        },
+        {
+          "text": " buys time in cardiogenic shock (bridge to decision): an intra-aortic balloon pump, a percutaneous microaxial pump (Impella) or "
+        },
+        {
+          "text": "VA-ECMO",
+          "bold": true
+        },
+        {
+          "text": ". A "
+        },
+        {
+          "text": "durable LVAD",
+          "bold": true
+        },
+        {
+          "text": " (today essentially the HeartMate 3) is implanted for the long term. Its controller shows four numbers: "
+        },
+        {
+          "text": "speed",
+          "bold": true
+        },
+        {
+          "text": " (set by the team), "
+        },
+        {
+          "text": "power",
+          "bold": true
+        },
+        {
+          "text": ", an estimated "
+        },
+        {
+          "text": "flow",
+          "bold": true
+        },
+        {
+          "text": " calculated from power and speed, and the "
+        },
+        {
+          "text": "pulsatility index",
+          "bold": true
+        },
+        {
+          "text": ", which falls when the LV fills poorly. The pulse may be absent, so BP is a Doppler mean pressure, kept in the range of about 75 to 90 mmHg (ISHLT 2023), because a higher pressure raises the risk of stroke. Patients take warfarin, INR 2 to 3; in ARIES-HM3 aspirin added nothing but bleeding."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-htx-lvad-problems",
+      "caption": "The LVAD patient who comes in unwell",
+      "rowHeaders": true,
+      "columns": [
+        "Picture",
+        "Likely cause",
+        "First steps"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Low flow, low pulsatility, suction alarms, ventricular ectopics",
+            "Too little preload: bleeding, dehydration, **right ventricular failure**, tamponade",
+            "Echo; fluids; look for bleeding; support the RV"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "**High power**, dark urine, LDH more than 2.5 times normal",
+            "**Pump thrombosis** with haemolysis",
+            "Admit to the LVAD centre; heparin; pump exchange if it persists"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Melaena, falling Hb",
+            "GI bleeding from angiodysplasia and acquired von Willebrand disease on warfarin",
+            "Hold antithrombotics briefly, endoscopy, transfuse; octreotide for recurrent bleeds"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Fever, pain or pus at the cable exit",
+            "Driveline infection (Staph aureus, Pseudomonas)",
+            "Cultures, imaging for deep spread, long antibiotics"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Sudden weakness or confusion",
+            "Ischaemic or haemorrhagic stroke",
+            "CT now; check INR and BP; call the LVAD team"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-htx-india",
+      "content": [
+        {
+          "text": "India's heart transplant numbers are small but rising.",
+          "bold": true
+        },
+        {
+          "text": " The first successful Indian heart transplant was done at AIIMS, New Delhi, in 1994. NOTTO data put the national total at about 200 to 250 heart transplants a year, against tens of thousands of patients with advanced heart failure, because the "
+        },
+        {
+          "text": "deceased donation rate is under one donor per million population",
+          "bold": true
+        },
+        {
+          "text": ". Most are done in the south and west: Tamil Nadu (TRANSTAN) leads, followed by Karnataka, Maharashtra and Telangana, with green corridors and air transfers to move hearts within the 4-hour ischaemic window, and some government medical colleges now transplant. Allocation runs through NOTTO's national, regional and state networks under the THOTA rules. Durable LVADs are implanted in only a few centres because of their cost, so "
+        },
+        {
+          "text": "early referral, while transplant is still possible, matters more in India than anywhere",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sources": [
+        "National Organ and Tissue Transplant Organisation (NOTTO), annual reports",
+        "Transplantation of Human Organs and Tissues Act, 1994 (amended 2011), and Rules, 2014",
+        "Transplant Authority of Tamil Nadu (TRANSTAN)",
+        "NOTTO state-wise transplant data, 2020 to 2024"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-htx-q-lvad",
+      "questionId": "q-htx-lvad"
+    },
+    {
+      "type": "summary",
+      "id": "b-htx-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Refer early: I NEED HELP. Peak VO2 12 or less on a beta-blocker supports listing."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Fixed high PVR blocks transplant; an LVAD can lower it (bridge to candidacy)."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Denervated heart: resting rate 90 to 110, painless ischaemia, atropine useless, adenosine dangerous."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Rejection peaks in the first year; biopsy grade 2R or higher gets pulse steroids; new atrial flutter can be rejection."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "CAV: diffuse, silent; statin for all, mTOR inhibitor once present, retransplant if severe."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "LVAD: low flow means preload or RV; high power plus haemolysis means pump thrombosis; GI bleeds from angiodysplasia."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "India: under one deceased donor per million; refer while transplant is still possible."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-htx-refer",
+      "stem": "A 48-year-old man with dilated cardiomyopathy, EF 20%, on full therapy, has had three admissions in 10 months. His BP is 88/60, pulse 104, and he had to stop sacubitril-valsartan because of hypotension. Creatinine has risen from 1.0 to 1.6 mg/dL. What is the right step now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Refer now to an advanced heart failure centre for transplant or LVAD assessment"
+        },
+        {
+          "key": "B",
+          "text": "Restart sacubitril-valsartan at full dose"
+        },
+        {
+          "key": "C",
+          "text": "Wait until he needs inotropes, then refer"
+        },
+        {
+          "key": "D",
+          "text": "Add digoxin and review in 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The drug is prognostic, but he could not tolerate it; forcing it back worsens hypotension and kidneys.",
+          "C": "Waiting feels prudent, but by the inotrope stage kidney and liver damage can make him ineligible.",
+          "D": "Digoxin may cut admissions but does not change his trajectory, and 6 months is too long."
+        },
+        "whyRight": "He meets several I NEED HELP triggers: repeated admissions, low BP with a high heart rate, intolerance of a prognostic drug and rising creatinine. Refer now, while transplant and LVAD are both still possible.",
+        "memoryCues": [
+          "Any one of I NEED HELP: refer."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not tolerated.",
+          "C": "Too late.",
+          "D": "Too little, too slow."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiac Transplantation and Prolonged Assisted Circulation"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "advanced heart failure",
+        "referral"
+      ],
+      "teaches": [
+        "b-htx-refer",
+        "b-htx-ineed"
+      ]
+    },
+    {
+      "id": "q-htx-pvr",
+      "stem": "A 52-year-old woman with advanced heart failure is assessed for transplant. Right heart catheter shows a pulmonary vascular resistance of 5.5 Wood units that does not fall with nitroprusside or inhaled nitric oxide. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "List for heart transplant now"
+        },
+        {
+          "key": "B",
+          "text": "Implant an LVAD and re-measure PVR after some months"
+        },
+        {
+          "key": "C",
+          "text": "Combined heart-kidney transplant"
+        },
+        {
+          "key": "D",
+          "text": "Start sildenafil and list if she feels better"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is sick enough to list, but a donor right ventricle facing a fixed high PVR fails early after transplant.",
+          "C": "Combined transplant is for fixed kidney failure, not pulmonary vascular resistance.",
+          "D": "Symptom response is not the test; the PVR has to fall on repeat catheter."
+        },
+        "whyRight": "Fixed high PVR from long-standing left heart failure is a contraindication to transplant. Unloading the LV with an LVAD often lowers PVR over months, making her a candidate: a bridge to candidacy.",
+        "memoryCues": [
+          "Fixed PVR: unload with an LVAD, then re-cath."
+        ],
+        "allOptions": {
+          "A": "Donor RV fails.",
+          "B": "Correct.",
+          "C": "Wrong organ.",
+          "D": "Wrong end point."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiac Transplantation and Prolonged Assisted Circulation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "transplant",
+        "pulmonary vascular resistance"
+      ],
+      "teaches": [
+        "b-htx-workup"
+      ]
+    },
+    {
+      "id": "q-htx-denerv",
+      "stem": "A 30-year-old woman 3 months after heart transplant has a resting pulse of 102 in sinus rhythm, no fever and normal BP. She is otherwise well. On a later visit she develops narrow-complex tachycardia at 170. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The resting rate of 102 needs a beta-blocker"
+        },
+        {
+          "key": "B",
+          "text": "Adenosine at the usual 6 mg dose is the safe first drug"
+        },
+        {
+          "key": "C",
+          "text": "A resting rate of 90 to 110 is expected; adenosine should be avoided or given at a much lower dose"
+        },
+        {
+          "key": "D",
+          "text": "Atropine will reliably correct any later bradycardia"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A rate over 100 usually means a cause, but in a denervated heart it is the normal intrinsic rate.",
+          "B": "Adenosine is first line for narrow-complex tachycardia in most patients, but the transplanted heart is hypersensitive and can stop for long pauses.",
+          "D": "Atropine works through the vagus, which no longer reaches the donor heart."
+        },
+        "whyRight": "Without vagal tone the donor sinus node fires at its intrinsic rate of 90 to 110. The same denervation makes adenosine's effect exaggerated and atropine's weak.",
+        "memoryCues": [
+          "No nerves: fast at rest, adenosine too strong, atropine too weak."
+        ],
+        "allOptions": {
+          "A": "Normal for the graft.",
+          "B": "Hypersensitive.",
+          "C": "Correct.",
+          "D": "No vagus to block."
+        },
+        "references": [
+          {
+            "source": "ISHLT guidelines for the care of heart transplant recipients, 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "denervated heart",
+        "adenosine"
+      ],
+      "teaches": [
+        "b-htx-denerv",
+        "b-htx-drug-trap"
+      ]
+    },
+    {
+      "id": "q-htx-cav",
+      "stem": "A 55-year-old man 6 years after heart transplant has new breathlessness on exertion with no chest pain. EF has fallen from 60% to 40%. Biopsy shows no rejection. Angiography shows diffuse narrowing of distal branches. What is the most appropriate change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Multivessel PCI"
+        },
+        {
+          "key": "B",
+          "text": "Switch from mycophenolate to an mTOR inhibitor such as everolimus, alongside a statin"
+        },
+        {
+          "key": "C",
+          "text": "Pulse methylprednisolone"
+        },
+        {
+          "key": "D",
+          "text": "Stop all immunosuppression to reduce vascular toxicity"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Stents work for focal disease; diffuse distal CAV leaves nothing to stent.",
+          "C": "Pulse steroids treat cellular rejection, which the biopsy excluded.",
+          "D": "Stopping immunosuppression would bring on rejection and lose the graft."
+        },
+        "whyRight": "Painless breathlessness, a falling EF and diffuse distal narrowing years after transplant is cardiac allograft vasculopathy. An mTOR inhibitor slows its progression; a statin is for every recipient; severe disease needs retransplantation.",
+        "memoryCues": [
+          "CAV: diffuse, distal, painless; mTOR plus statin."
+        ],
+        "allOptions": {
+          "A": "Diffuse disease.",
+          "B": "Correct.",
+          "C": "No rejection.",
+          "D": "Loses the graft."
+        },
+        "references": [
+          {
+            "source": "ISHLT guidelines for the care of heart transplant recipients, 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "allograft vasculopathy"
+      ],
+      "teaches": [
+        "b-htx-cav"
+      ]
+    },
+    {
+      "id": "q-htx-lvad",
+      "stem": "A 60-year-old man with a HeartMate 3 LVAD comes in with dark urine and tiredness. The controller shows power well above his usual, with a high estimated flow. LDH is 4 times the upper limit of normal. INR 1.6. What is the most likely problem?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hypovolaemia with suction events"
+        },
+        {
+          "key": "B",
+          "text": "Pump thrombosis with haemolysis"
+        },
+        {
+          "key": "C",
+          "text": "Right ventricular failure"
+        },
+        {
+          "key": "D",
+          "text": "Driveline infection"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Suction is a common LVAD alarm, but it gives low flow and low pulsatility, not high power.",
+          "C": "RV failure starves the LVAD, so flow falls; it does not raise power or cause haemolysis.",
+          "D": "Driveline infection gives fever and exit-site pus, not haemolysis or a power rise."
+        },
+        "whyRight": "A clot in the pump makes the motor work harder, so power rises and the estimated flow, calculated from power, rises falsely. Red cells are destroyed: dark urine and LDH over 2.5 times normal. A low INR adds to the picture.",
+        "memoryCues": [
+          "Power up, LDH up, urine dark: pump clot."
+        ],
+        "allOptions": {
+          "A": "Low flow picture.",
+          "B": "Correct.",
+          "C": "Low flow picture.",
+          "D": "Exit-site picture."
+        },
+        "references": [
+          {
+            "source": "ISHLT guidelines for mechanical circulatory support, 2023"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "LVAD",
+        "pump thrombosis"
+      ],
+      "teaches": [
+        "b-htx-lvad-problems"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-htx-ineed",
+      "front": "Advanced HF referral triggers mnemonic?",
+      "back": "I NEED HELP: Inotropes, NYHA III-IV or high peptides, End-organ dysfunction, EF 35% or less, Defibrillator shocks, Hospital admissions, Edema despite diuretics, Low BP with high HR, Prognostic drugs not tolerated.",
+      "sourceBlockId": "b-htx-ineed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htx-vo2",
+      "front": "Peak VO2 that supports transplant listing?",
+      "back": "12 mL/kg/min or less on a beta-blocker (14 if not on one).",
+      "sourceBlockId": "b-htx-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htx-pvr",
+      "front": "Fixed high PVR in a transplant candidate: plan?",
+      "back": "LVAD to unload the LV, then re-measure PVR (bridge to candidacy).",
+      "sourceBlockId": "b-htx-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htx-rate",
+      "front": "Resting rate of a transplanted heart, and why?",
+      "back": "90 to 110; denervated sinus node without vagal tone.",
+      "sourceBlockId": "b-htx-denerv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htx-drugs",
+      "front": "Atropine and adenosine in a transplanted heart?",
+      "back": "Atropine barely works; adenosine has an exaggerated effect, avoid or give a much smaller dose.",
+      "sourceBlockId": "b-htx-drug-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htx-acr",
+      "front": "Biopsy grade of cellular rejection that gets pulse steroids?",
+      "back": "ISHLT 2R or higher.",
+      "sourceBlockId": "b-htx-reject",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htx-cav",
+      "front": "Cardiac allograft vasculopathy: pattern and drugs?",
+      "back": "Diffuse concentric intimal thickening, silent; statin for all, mTOR inhibitor once present.",
+      "sourceBlockId": "b-htx-cav",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htx-late",
+      "front": "Main causes of death after the first year of heart transplant?",
+      "back": "CAV, cancer (skin commonest, PTLD) and kidney failure.",
+      "sourceBlockId": "b-htx-late-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htx-thromb",
+      "front": "LVAD: high power, dark urine, LDH more than 2.5 times normal?",
+      "back": "Pump thrombosis with haemolysis.",
+      "sourceBlockId": "b-htx-lvad-problems",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htx-lowflow",
+      "front": "LVAD: low flow and suction alarms?",
+      "back": "Low preload: bleeding, dehydration, RV failure or tamponade. Echo.",
+      "sourceBlockId": "b-htx-lvad-problems",
+      "kind": "manual"
+    },
+    {
+      "id": "c-htx-india",
+      "front": "Deceased organ donation rate in India?",
+      "back": "Under one donor per million population; refer early.",
+      "sourceBlockId": "b-htx-india",
+      "kind": "manual"
+    }
+  ]
+}

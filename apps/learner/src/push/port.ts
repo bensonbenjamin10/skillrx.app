@@ -17,13 +17,19 @@ export interface PushAccess {
   readonly supported: boolean;
   /** Asks the doctor, if the platform still may; otherwise reports what they decided before. Never throws. */
   ask(): Promise<PushAnswer>;
+  /**
+   * What the doctor decided about notifications, without asking: `undetermined` until asked, `unavailable` where
+   * the platform has none (the web). Never throws.
+   */
+  permission(): Promise<'granted' | 'denied' | 'undetermined' | 'unavailable'>;
   /** The push address for this install if the doctor already allowed notifications; never asks. Never throws. */
   current(): Promise<PushAnswer['device']>;
   /**
-   * Calls `open` with the app route a tapped notification carries (`data.url`, e.g. "/today"), including the tap that
-   * launched the app. Each notification is handed over once. Returns the unsubscribe.
+   * Calls `open` with the app route a tapped notification carries (`data.url`, e.g. "/today") and its message id
+   * (`data.m`, or null), including the tap that launched the app. Each notification is handed over once. Returns the
+   * unsubscribe.
    */
-  onOpen(open: (url: string) => void): () => void;
+  onOpen(open: (url: string, message: string | null) => void): () => void;
   /** Opens the system settings for this app, where the platform has them; null on the web. */
   readonly openSettings: (() => void) | null;
 }

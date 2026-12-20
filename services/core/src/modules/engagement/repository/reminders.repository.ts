@@ -3,6 +3,7 @@ import type { DbHandle } from '@skillrx/db';
 import { reminders } from '@skillrx/db/schema/engagement';
 import { and, eq, inArray, lt, ne, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
+import type { NudgeKind } from '../domain/nudge';
 import type { Settlement } from '../domain/outcome';
 import { type ClaimItem, pairKey, type ReminderLog } from './reminders';
 import { LOCKS } from '../../../platform/locks';
@@ -68,14 +69,23 @@ export class DrizzleReminderLog implements ReminderLog {
     return new Map(rows.map((r) => [pairKey(r.doctorId, r.readingDay), r.id]));
   }
 
-  async markSending(ids: readonly string[], claimedAt: Date): Promise<Set<string>> {
-    if (!ids.length) return new Set();
-    const rows = await this.handle.db
-      .update(reminders)
-      .set({ status: 'sending' })
-      .where(and(inArray(reminders.id, [...ids]), eq(reminders.status, 'claimed'), eq(reminders.claimedAt, claimedAt)))
-      .returning({ id: reminders.id });
-    return new Set(rows.map((r) => r.id));
+  async markSending(items: ReadonlyArray<{ id: string; kind: NudgeKind }>, claimedAt: Date): Promise<Set<string>> {
+    const out = new Set<string>();
+    if (!items.length) return out;
+    // One statement per kind (at most three), in one transaction: a failure leaves every row `claimed`, for a later
+    // tick to claim again, never some rows `sending` with nothing sent (PR 232 review L1).
+    await this.handle.db.transaction(async (tx) => {
+      for (const kind of new Set(items.map((i) => i.kind))) {
+        const ids = items.filter((i) => i.kind === kind).map((i) => i.id);
+        const rows = await tx
+          .update(reminders)
+          .set({ status: 'sending', kind })
+          .where(and(inArray(reminders.id, ids), eq(reminders.status, 'claimed'), eq(reminders.claimedAt, claimedAt)))
+          .returning({ id: reminders.id });
+        for (const r of rows) out.add(r.id);
+      }
+    });
+    return out;
   }
 
   async settle(id: string, s: Settlement, now: Date): Promise<void> {

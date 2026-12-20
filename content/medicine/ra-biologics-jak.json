@@ -1,0 +1,1776 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ra-biologics-jak",
+    "title": "Rheumatoid arthritis: biologics, JAK inhibitors and starting them safely",
+    "book": "harrisons-21e",
+    "chapter": 358,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "pg",
+        "minutes": 25
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Biologics in RA",
+      "bDMARD",
+      "JAK inhibitors",
+      "Tofacitinib",
+      "ORAL Surveillance",
+      "TNF inhibitors",
+      "TB screening before biologics",
+      "Biosimilars",
+      "Rituximab in RA",
+      "Tocilizumab"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2751,
+      "to": 2765
+    },
+    "guidelines": [
+      "EULAR recommendations for the management of rheumatoid arthritis: 2022 update (Ann Rheum Dis 2023)",
+      "2021 American College of Rheumatology guideline for the treatment of rheumatoid arthritis (Fraenkel et al.)",
+      "NTEP Guidelines for Programmatic Management of Tuberculosis Preventive Treatment in India, 2021",
+      "2022 ACR guideline for vaccinations in patients with rheumatic and musculoskeletal diseases",
+      "2020 ACR guideline for the management of reproductive health in rheumatic and musculoskeletal diseases",
+      "2022 ACR/AAHKS guideline for perioperative management of antirheumatic medication in hip or knee arthroplasty",
+      "CDSCO and Department of Biotechnology: Guidelines on Similar Biologics, India, 2016"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-rab-latent",
+    "q-rab-oral"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rab-drugs",
+      "level": 1,
+      "text": "The targeted drugs: five ways to block RA",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rab-intro",
+      "content": [
+        {
+          "text": "When methotrexate and other csDMARDs fail, RA is treated with "
+        },
+        {
+          "text": "biologic DMARDs",
+          "bold": true
+        },
+        {
+          "text": " (injected or infused proteins aimed at one molecule or cell) or "
+        },
+        {
+          "text": "targeted synthetic DMARDs",
+          "bold": true
+        },
+        {
+          "text": " (the oral JAK inhibitors). In trials they work about equally well on average; the choice turns on the patient's other illnesses, infection risk, cost, route and pregnancy plans."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rab-classes",
+      "caption": "Biologic and targeted synthetic DMARDs for RA",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "Drugs",
+        "How given",
+        "Particular risks"
+      ],
+      "rows": [
+        {
+          "id": "r-tnf",
+          "cells": [
+            "TNF inhibitors",
+            "Infliximab, etanercept, adalimumab, golimumab, certolizumab pegol",
+            "Injection or infusion",
+            "TB reactivation (most with the antibodies), serious infection, worsening heart failure, demyelination, drug-induced lupus"
+          ]
+        },
+        {
+          "id": "r-il6",
+          "cells": [
+            "IL-6 receptor blockers",
+            "Tocilizumab, sarilumab",
+            "Infusion or injection",
+            "Masked CRP and fever, raised lipids, neutropenia, liver enzymes, lower bowel perforation"
+          ]
+        },
+        {
+          "id": "r-abat",
+          "cells": [
+            "T-cell costimulation blocker",
+            "Abatacept (CTLA4-Ig, blocks CD80/86 to CD28)",
+            "Infusion or weekly injection",
+            "Infections; generally a lower serious infection rate"
+          ]
+        },
+        {
+          "id": "r-rtx",
+          "cells": [
+            "B-cell depletion",
+            "Rituximab (anti-CD20)",
+            "Two infusions, repeated about every 6 months",
+            "Hepatitis B reactivation, low immunoglobulins, poor vaccine responses, infusion reactions; works mainly in seropositive RA"
+          ]
+        },
+        {
+          "id": "r-jak",
+          "cells": [
+            "JAK inhibitors (tsDMARD)",
+            "Tofacitinib, baricitinib, upadacitinib, filgotinib",
+            "Tablets",
+            "Herpes zoster, venous thrombosis, cardiovascular events and cancer in at-risk patients, raised lipids"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rab-combo",
+      "content": [
+        {
+          "text": "Every biologic works better and lasts longer "
+        },
+        {
+          "text": "combined with methotrexate",
+          "bold": true
+        },
+        {
+          "text": ", which also lowers antibodies against infliximab and adalimumab. If methotrexate cannot be used at all, EULAR notes that "
+        },
+        {
+          "text": "IL-6 blockers and JAK inhibitors",
+          "bold": true
+        },
+        {
+          "text": " do best as monotherapy. After one TNF inhibitor fails, a second TNF inhibitor or a drug with another mechanism are both reasonable; after two TNF inhibitors, switch mechanism."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rab-q-abatacept",
+      "questionId": "q-rab-abatacept"
+    },
+    {
+      "type": "trap",
+      "id": "b-rab-il6-trap",
+      "title": "Where people go wrong: a normal CRP on tocilizumab",
+      "content": [
+        {
+          "text": "IL-6 drives the liver's CRP response and fever. On tocilizumab or sarilumab, "
+        },
+        {
+          "text": "CRP stays low and fever may be absent even with a serious infection",
+          "bold": true
+        },
+        {
+          "text": ", and DAS28-CRP flatters disease activity. A patient on an IL-6 blocker who feels unwell needs examination, cultures and imaging, not reassurance from a normal CRP."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rab-rtx-pearl",
+      "content": [
+        {
+          "text": "Rituximab",
+          "bold": true
+        },
+        {
+          "text": " is the natural choice after a "
+        },
+        {
+          "text": "lymphoma",
+          "bold": true
+        },
+        {
+          "text": ", and carries a lower TB reactivation risk than the TNF antibodies, which matters in India. It works best in "
+        },
+        {
+          "text": "seropositive",
+          "bold": true
+        },
+        {
+          "text": " RA. TNF inhibitors should be avoided in "
+        },
+        {
+          "text": "NYHA III or IV heart failure",
+          "bold": true
+        },
+        {
+          "text": " and in "
+        },
+        {
+          "text": "multiple sclerosis",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rab-q-il6",
+      "questionId": "q-rab-il6"
+    },
+    {
+      "type": "heading",
+      "id": "h-rab-screen",
+      "level": 1,
+      "text": "Before the first dose: TB, hepatitis B and vaccines",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-rab-tb",
+      "content": [
+        {
+          "text": "TNF is essential for keeping tuberculous granulomas intact. Blocking it "
+        },
+        {
+          "text": "reactivates latent TB",
+          "bold": true
+        },
+        {
+          "text": ", usually within the "
+        },
+        {
+          "text": "first 3 to 6 months",
+          "bold": true
+        },
+        {
+          "text": ", and the disease is often "
+        },
+        {
+          "text": "extrapulmonary or disseminated",
+          "bold": true
+        },
+        {
+          "text": " with atypical films. The risk is highest with the monoclonal antibodies (infliximab, adalimumab), lower with etanercept, and lower again with abatacept, IL-6 blockers and rituximab; JAK inhibitors also raise it. Everyone starting a biologic or JAK inhibitor is screened for latent TB, whatever the drug."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rab-miliary-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "533f24642d7a3aa74c5ca7442a6b7b85c4301d529f8e4af70991a679ffe8c66e",
+        "width": 1600,
+        "height": 1412
+      },
+      "alt": "Frontal chest X-ray with innumerable tiny nodules spread evenly through both lungs; orange arrows point to the nodules in the upper and lower zones on each side.",
+      "caption": "Miliary TB in a young man on infliximab (for ulcerative colitis) whose IGRA before treatment had been negative: countless millet-sized nodules through both lungs. A negative screen lowers the risk; it does not remove it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray: miliary pulmonary tuberculosis during infliximab therapy (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13741322/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2026;18(10):e117581, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-rab-tb-steps",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ask",
+          "text": [
+            {
+              "text": "Ask and examine",
+              "bold": true
+            },
+            {
+              "text": " for symptoms of active TB, past TB treatment and contact with a case."
+            }
+          ]
+        },
+        {
+          "id": "i-test",
+          "text": [
+            {
+              "text": "IGRA or tuberculin skin test",
+              "bold": true
+            },
+            {
+              "text": ", plus a "
+            },
+            {
+              "text": "chest X-ray",
+              "bold": true
+            },
+            {
+              "text": ". Steroids and methotrexate can make both tests falsely negative; a negative test does not cancel a strong history or an old TB scar on the film."
+            }
+          ]
+        },
+        {
+          "id": "i-active",
+          "text": [
+            {
+              "text": "Active TB found:",
+              "bold": true
+            },
+            {
+              "text": " treat it fully before any biologic; involve the TB service and notify on Ni-kshay."
+            }
+          ]
+        },
+        {
+          "id": "i-latent",
+          "text": [
+            {
+              "text": "Latent TB infection:",
+              "bold": true
+            },
+            {
+              "text": " give TB preventive treatment (6H, 3HP or another NTEP regimen) and start the biologic after "
+            },
+            {
+              "text": "at least a month",
+              "bold": true
+            },
+            {
+              "text": ", once it is tolerated."
+            }
+          ]
+        },
+        {
+          "id": "i-watch",
+          "text": [
+            {
+              "text": "On treatment:",
+              "bold": true
+            },
+            {
+              "text": " stay alert for TB for as long as the drug is given; repeat testing after a new exposure."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rab-india-tb",
+      "content": [
+        {
+          "text": "India carries about a quarter of the world's TB, and a large share of Indian adults have latent infection, so "
+        },
+        {
+          "text": "TB is the main infectious threat of biologic therapy here",
+          "bold": true
+        },
+        {
+          "text": ". NTEP's 2021 TB preventive treatment guidelines name "
+        },
+        {
+          "text": "people starting anti-TNF treatment",
+          "bold": true
+        },
+        {
+          "text": " among those to test for TB infection and treat. Indian biologic registries have reported TB on anti-TNF drugs even after screening, often extrapulmonary. Screening, preventive treatment and vigilance are all needed; see the tuberculosis notes for the tests (latent TB) and regimens."
+        }
+      ],
+      "sources": [
+        "NTEP Guidelines for Programmatic Management of Tuberculosis Preventive Treatment in India, 2021",
+        "WHO consolidated guidelines on tuberculosis, Module 1: prevention, tuberculosis preventive treatment, 2024 update"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rab-q-latent",
+      "questionId": "q-rab-latent"
+    },
+    {
+      "type": "text",
+      "id": "b-rab-hbv",
+      "content": [
+        {
+          "text": "Hepatitis B",
+          "bold": true
+        },
+        {
+          "text": " is screened with "
+        },
+        {
+          "text": "HBsAg and anti-HBc",
+          "bold": true
+        },
+        {
+          "text": " (and anti-HBs). If HBsAg is positive, start "
+        },
+        {
+          "text": "entecavir or tenofovir",
+          "bold": true
+        },
+        {
+          "text": " before the biologic and continue it during and after. If only anti-HBc is positive (resolved infection), rituximab still needs "
+        },
+        {
+          "text": "antiviral prophylaxis",
+          "bold": true
+        },
+        {
+          "text": ", because B-cell depletion carries the highest reactivation risk; with other drugs, monitoring HBV DNA and ALT every few months is an alternative. Test for "
+        },
+        {
+          "text": "hepatitis C and HIV",
+          "bold": true
+        },
+        {
+          "text": " as well."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rab-vaccines",
+      "content": [
+        {
+          "text": "Vaccinate before the biologic where possible.",
+          "bold": true
+        },
+        {
+          "text": " Inactivated influenza yearly, pneumococcal vaccine, "
+        },
+        {
+          "text": "recombinant zoster vaccine",
+          "bold": true
+        },
+        {
+          "text": " (non-live; ACR 2022 advises it for adults on immunosuppressive drugs), and COVID-19 and hepatitis B as needed. "
+        },
+        {
+          "text": "Live vaccines",
+          "bold": true
+        },
+        {
+          "text": " (live zoster, MMR, yellow fever, oral typhoid, BCG) are avoided on biologics and JAK inhibitors; if needed, give them at least 4 weeks before starting. Rituximab blunts vaccine responses for months, so vaccinate before the course or just before the next one."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rab-q-hbv",
+      "questionId": "q-rab-hbv"
+    },
+    {
+      "type": "heading",
+      "id": "h-rab-jak",
+      "level": 1,
+      "text": "JAK inhibitors and the ORAL Surveillance signal",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rab-jak",
+      "content": [
+        {
+          "text": "JAK inhibitors block signalling from many cytokine receptors at once. "
+        },
+        {
+          "text": "Tofacitinib",
+          "bold": true
+        },
+        {
+          "text": " (JAK1 and 3), "
+        },
+        {
+          "text": "baricitinib",
+          "bold": true
+        },
+        {
+          "text": " (JAK1 and 2), "
+        },
+        {
+          "text": "upadacitinib",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "filgotinib",
+          "bold": true
+        },
+        {
+          "text": " (JAK1-selective) are taken by mouth, work quickly and work well alone. Baricitinib and upadacitinib beat adalimumab on some outcomes in head-to-head trials. Generic tofacitinib in India costs far less than most biologics, which makes it tempting."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rab-oral",
+      "content": [
+        {
+          "text": "ORAL Surveillance",
+          "bold": true
+        },
+        {
+          "text": " was a safety trial the FDA required: about 4,400 patients with RA, "
+        },
+        {
+          "text": "aged 50 or more with at least one cardiovascular risk factor",
+          "bold": true
+        },
+        {
+          "text": ", were randomised to tofacitinib (5 or 10 mg twice daily) or a TNF inhibitor. Tofacitinib "
+        },
+        {
+          "text": "failed to show non-inferiority",
+          "bold": true
+        },
+        {
+          "text": " for major adverse cardiovascular events (hazard ratio about 1.3) and for "
+        },
+        {
+          "text": "cancers",
+          "bold": true
+        },
+        {
+          "text": " (about 1.5, mostly lung cancer and lymphoma). Venous thrombosis, serious infection and death were also higher, especially at 10 mg. The excess sat mainly in patients "
+        },
+        {
+          "text": "65 or older, current or past smokers",
+          "bold": true
+        },
+        {
+          "text": ", and those with atherosclerotic disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rab-jak-rules",
+      "caption": "What the regulators and guidelines did after ORAL Surveillance",
+      "rowHeaders": true,
+      "columns": [
+        "Body",
+        "Position"
+      ],
+      "rows": [
+        {
+          "id": "r-fda",
+          "cells": [
+            "US FDA (2021)",
+            "Boxed warning for MACE, cancer, thrombosis and death across all JAK inhibitors; use after an inadequate response to one or more TNF inhibitors"
+          ]
+        },
+        {
+          "id": "r-ema",
+          "cells": [
+            "EMA (2022 to 2023)",
+            "In patients 65 or older, current or past long-time smokers, or with cardiovascular or cancer risk factors, use only if there is no suitable alternative; caution with thrombosis risk; lowest dose"
+          ]
+        },
+        {
+          "id": "r-eular",
+          "cells": [
+            "EULAR (2022)",
+            "A JAK inhibitor may be considered after methotrexate failure, but its risk factors must be taken into account; a biologic is the default where they are present"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rab-zoster-pearl",
+      "content": [
+        {
+          "text": "The JAK inhibitor side effect seen in every trial is "
+        },
+        {
+          "text": "herpes zoster",
+          "bold": true
+        },
+        {
+          "text": ", about twice the rate of biologics and highest in "
+        },
+        {
+          "text": "Asian patients",
+          "bold": true
+        },
+        {
+          "text": " and with steroids. Give the "
+        },
+        {
+          "text": "recombinant zoster vaccine",
+          "bold": true
+        },
+        {
+          "text": " before starting where possible."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rab-q-oral",
+      "questionId": "q-rab-oral"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-rab-lesson",
+      "title": "Starting a biologic safely in India",
+      "minutes": 7,
+      "reason": "Starting a biologic is a chain of safety calls in a fixed order: which drug for this patient, what to screen, what a positive TB test means, which vaccines, and what a fever means later. Making each call teaches the order better than a checklist.",
+      "intro": "Take one patient from methotrexate failure to her first months on a biologic.",
+      "case": [
+        {
+          "text": "A 66-year-old retired bank officer from Pune has seropositive RA. After 6 months of methotrexate 25 mg subcutaneously, with hydroxychloroquine and sulfasalazine added, her CDAI is 28 with new erosions. She "
+        },
+        {
+          "text": "smoked for 30 years",
+          "bold": true
+        },
+        {
+          "text": " until 2020 and has "
+        },
+        {
+          "text": "type 2 diabetes",
+          "bold": true
+        },
+        {
+          "text": ". She asks for \"the tablet, not an injection\"."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-class",
+          "prompt": "Which next drug fits her best?",
+          "hint": "Count her risk factors against the ORAL Surveillance findings.",
+          "why": [
+            {
+              "text": "She is over 65, a long-time former smoker and diabetic: exactly the group in which ORAL Surveillance found more heart attacks, strokes and cancers with tofacitinib than with a TNF inhibitor. EMA and EULAR advise a "
+            },
+            {
+              "text": "JAK inhibitor only if there is no suitable alternative",
+              "bold": true
+            },
+            {
+              "text": ". A "
+            },
+            {
+              "text": "TNF inhibitor (a biosimilar adalimumab or etanercept) added to methotrexate",
+              "bold": true
+            },
+            {
+              "text": " is the safer choice."
+            }
+          ],
+          "options": [
+            {
+              "id": "o-class-tnf",
+              "text": "A TNF inhibitor biosimilar added to methotrexate",
+              "right": true
+            },
+            {
+              "id": "o-class-jak",
+              "text": "Tofacitinib, because she prefers a tablet and it is cheap",
+              "right": false,
+              "why": "Her age, smoking history and diabetes are the risk factors that make a JAK inhibitor a last choice, not a first."
+            },
+            {
+              "id": "o-class-steroid",
+              "text": "Prednisolone 10 mg daily long term",
+              "right": false,
+              "why": "Long-term steroids are advised against; they would add to her diabetes and bone loss."
+            },
+            {
+              "id": "o-class-wait",
+              "text": "Wait another 6 months on triple therapy",
+              "right": false,
+              "why": "She has failed two csDMARDs and has erosions: these are poor prognostic factors, and waiting lets damage build."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-screen",
+          "prompt": "Before the first dose, sort each item: needed now, or not needed for this decision.",
+          "hint": "Think of the infections a biologic can wake up.",
+          "why": [
+            {
+              "text": "A biologic can reactivate "
+            },
+            {
+              "text": "latent TB",
+              "bold": true
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "hepatitis B",
+              "bold": true
+            },
+            {
+              "text": ", so both are screened in everyone; HIV and hepatitis C are tested too. HLA-B27 and a bone marrow have no part here."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-now",
+              "label": "Needed before the first dose"
+            },
+            {
+              "id": "bin-no",
+              "label": "Not needed for this decision"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-igra",
+              "text": "IGRA (or tuberculin skin test)",
+              "bin": "bin-now",
+              "why": "Finds latent TB infection."
+            },
+            {
+              "id": "it-cxr",
+              "text": "Chest X-ray",
+              "bin": "bin-now",
+              "why": "Looks for active or old TB before any biologic."
+            },
+            {
+              "id": "it-hbv",
+              "text": "HBsAg and anti-HBc",
+              "bin": "bin-now",
+              "why": "Hepatitis B can reactivate and cause liver failure."
+            },
+            {
+              "id": "it-b27",
+              "text": "HLA-B27",
+              "bin": "bin-no",
+              "why": "Belongs to spondyloarthritis; it changes nothing here."
+            },
+            {
+              "id": "it-marrow",
+              "text": "Bone marrow biopsy",
+              "bin": "bin-no",
+              "why": "Not part of screening; her blood count is enough."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-igra",
+          "prompt": "Her IGRA is positive. She has no cough, fever or weight loss, and the chest X-ray is clear. What now?",
+          "why": [
+            {
+              "text": "This is "
+            },
+            {
+              "text": "latent TB infection",
+              "bold": true
+            },
+            {
+              "text": ". Give TB preventive treatment (for example 3HP or 6H as in NTEP), and start the TNF inhibitor after "
+            },
+            {
+              "text": "at least a month",
+              "bold": true
+            },
+            {
+              "text": " of it, once she is tolerating it. Active TB must have been excluded first; the tuberculosis notes cover the tests and regimens."
+            }
+          ],
+          "options": [
+            {
+              "id": "o-igra-tpt",
+              "text": "TB preventive treatment, then start the biologic after at least a month",
+              "right": true
+            },
+            {
+              "id": "o-igra-ignore",
+              "text": "Start the biologic now; most Indian adults are IGRA positive",
+              "right": false,
+              "why": "Common does not mean harmless: anti-TNF drugs reactivate latent TB, often as disseminated disease."
+            },
+            {
+              "id": "o-igra-att",
+              "text": "Full four-drug TB treatment for 6 months first",
+              "right": false,
+              "why": "Without symptoms or X-ray signs this is infection, not disease; preventive treatment is enough."
+            },
+            {
+              "id": "o-igra-never",
+              "text": "Biologics are now ruled out for life",
+              "right": false,
+              "why": "Latent TB is treated, and the biologic can then be given with monitoring."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-vaccine",
+          "prompt": "Which vaccines should she have, ideally before the biologic starts?",
+          "answer": [
+            {
+              "text": "Inactivated influenza",
+              "bold": true
+            },
+            {
+              "text": " every year, "
+            },
+            {
+              "text": "pneumococcal",
+              "bold": true
+            },
+            {
+              "text": " vaccine, and "
+            },
+            {
+              "text": "recombinant (non-live) zoster",
+              "bold": true
+            },
+            {
+              "text": " vaccine. COVID-19 vaccination up to date. "
+            },
+            {
+              "text": "No live vaccines",
+              "bold": true
+            },
+            {
+              "text": " once she is on the biologic; any live vaccine she needs is given at least 4 weeks before it starts."
+            }
+          ],
+          "why": [
+            {
+              "text": "Biologics blunt the response to vaccines and raise the risk of infections they prevent; live vaccines can cause the disease itself in an immunosuppressed patient."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-fever",
+          "prompt": "Four months into adalimumab she has fever for 3 weeks, weight loss and a large neck node. What is the first concern?",
+          "why": [
+            {
+              "text": "TB on anti-TNF therapy usually appears in the "
+            },
+            {
+              "text": "first months",
+              "bold": true
+            },
+            {
+              "text": " and is often "
+            },
+            {
+              "text": "extrapulmonary or disseminated",
+              "bold": true
+            },
+            {
+              "text": ". Stop the TNF inhibitor, sample the node for NAAT, culture and histology, and treat TB as the tests direct."
+            }
+          ],
+          "options": [
+            {
+              "id": "o-fever-tb",
+              "text": "Tuberculosis, often extrapulmonary, despite preventive treatment",
+              "right": true
+            },
+            {
+              "id": "o-fever-flare",
+              "text": "An RA flare; increase the adalimumab",
+              "right": false,
+              "why": "A flare does not cause weeks of fever, weight loss and a large node; more immunosuppression could be fatal."
+            },
+            {
+              "id": "o-fever-lymphoma",
+              "text": "Lymphoma, so give rituximab now",
+              "right": false,
+              "why": "Lymphoma is possible but must be proved by biopsy; TB is commoner and treatable, and the same biopsy tests both."
+            },
+            {
+              "id": "o-fever-viral",
+              "text": "A viral fever; give paracetamol and review in a month",
+              "right": false,
+              "why": "Three weeks of fever with a node in a patient on anti-TNF needs tests now."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A 66-year-old former smoker with diabetes who has failed triple csDMARDs needs a biologic; a TNF inhibitor biosimilar with methotrexate is safer than a JAK inhibitor, which ORAL Surveillance and EMA reserve for when no alternative suits patients over 65, smokers and those with cardiovascular risk. Before the first dose: IGRA or skin test, chest X-ray, HBsAg and anti-HBc, plus HIV and hepatitis C. A positive IGRA with a clear film and no symptoms is latent TB: give preventive treatment and start the biologic after at least a month. Vaccinate with inactivated influenza, pneumococcal and recombinant zoster vaccines; no live vaccines on the biologic. Fever, weight loss and a node months into anti-TNF therapy is TB until proved otherwise."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rab-q-zoster",
+      "questionId": "q-rab-zoster"
+    },
+    {
+      "type": "heading",
+      "id": "h-rab-special",
+      "level": 1,
+      "text": "Biosimilars, pregnancy and surgery",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rab-biosimilar",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "biosimilar",
+          "bold": true
+        },
+        {
+          "text": " is a copy of a biologic shown to have no clinically meaningful difference in structure, effect or safety from the original. Biosimilars of infliximab, etanercept, adalimumab, rituximab and tocilizumab are available. Trials such as "
+        },
+        {
+          "text": "NOR-SWITCH",
+          "bold": true
+        },
+        {
+          "text": " showed that a "
+        },
+        {
+          "text": "switch from the originator to a biosimilar",
+          "bold": true
+        },
+        {
+          "text": " keeps disease controlled. EULAR counts biosimilars as biologic DMARDs, and where they cost less they are the sensible first biologic."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rab-india-bio",
+      "content": [
+        {
+          "text": "India approved "
+        },
+        {
+          "text": "one of the world's first adalimumab biosimilars in 2014",
+          "bold": true
+        },
+        {
+          "text": ", and Indian companies now make biosimilars of several RA biologics, at a fraction of the originators' price. Similar biologics are approved under the "
+        },
+        {
+          "text": "CDSCO and Department of Biotechnology guidelines",
+          "bold": true
+        },
+        {
+          "text": ". Cost decides treatment for most Indian patients: a biosimilar TNF inhibitor or rituximab course, or generic tofacitinib for patients without its risk factors, has brought targeted therapy within reach of many more of them."
+        }
+      ],
+      "sources": [
+        "CDSCO and Department of Biotechnology: Guidelines on Similar Biologics, India, 2016",
+        "Jani RH et al., biosimilar adalimumab ZRC-3197 vs adalimumab in RA, Int J Rheum Dis 2016"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rab-surgery",
+      "content": [
+        {
+          "text": "Around joint replacement",
+          "bold": true
+        },
+        {
+          "text": " (ACR/AAHKS 2022): continue methotrexate, leflunomide, hydroxychloroquine and sulfasalazine. "
+        },
+        {
+          "text": "Withhold biologics",
+          "bold": true
+        },
+        {
+          "text": " and schedule surgery at the end of the dosing interval (for adalimumab every 2 weeks, operate in week 3). "
+        },
+        {
+          "text": "Stop JAK inhibitors 3 days before",
+          "bold": true
+        },
+        {
+          "text": " surgery. Restart about 2 weeks after, once the wound is healing and there is no infection. Do not stop chronic steroids; give the usual daily dose rather than stress doses."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rab-pregnancy",
+      "caption": "RA drugs in pregnancy and breastfeeding",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Pregnancy",
+        "Breastfeeding"
+      ],
+      "rows": [
+        {
+          "id": "r-p-hcq",
+          "cells": [
+            "Hydroxychloroquine, sulfasalazine, azathioprine",
+            "Continue (sulfasalazine with folic acid)",
+            "Compatible"
+          ]
+        },
+        {
+          "id": "r-p-mtx",
+          "cells": [
+            "Methotrexate",
+            "Stop 1 to 3 months before conception",
+            "Avoid"
+          ]
+        },
+        {
+          "id": "r-p-lef",
+          "cells": [
+            "Leflunomide",
+            "Stop; cholestyramine washout",
+            "Avoid"
+          ]
+        },
+        {
+          "id": "r-p-tnf",
+          "cells": [
+            "TNF inhibitors",
+            "Can continue; certolizumab crosses the placenta least and can be used throughout",
+            "Compatible"
+          ]
+        },
+        {
+          "id": "r-p-other",
+          "cells": [
+            "Rituximab, tocilizumab, abatacept",
+            "Stop at conception (limited data)",
+            "Probably compatible; little data"
+          ]
+        },
+        {
+          "id": "r-p-jak",
+          "cells": [
+            "JAK inhibitors",
+            "Avoid",
+            "Avoid"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rab-bcg-pearl",
+      "content": [
+        {
+          "text": "A baby exposed in the womb to a biologic in the "
+        },
+        {
+          "text": "third trimester",
+          "bold": true
+        },
+        {
+          "text": " (certolizumab apart) should "
+        },
+        {
+          "text": "not get live vaccines for the first 6 months",
+          "bold": true
+        },
+        {
+          "text": ". In India that means "
+        },
+        {
+          "text": "delaying BCG at birth",
+          "bold": true
+        },
+        {
+          "text": "; tell the paediatrician before delivery."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rab-q-surgery",
+      "questionId": "q-rab-surgery"
+    },
+    {
+      "type": "question",
+      "id": "b-rab-q-pregnancy",
+      "questionId": "q-rab-pregnancy"
+    },
+    {
+      "type": "summary",
+      "id": "b-rab-summary",
+      "points": [
+        {
+          "id": "p-classes",
+          "text": [
+            {
+              "text": "Five targets: TNF, IL-6 receptor, T-cell costimulation (abatacept), CD20 (rituximab) and JAK; combine with methotrexate."
+            }
+          ]
+        },
+        {
+          "id": "p-choice",
+          "text": [
+            {
+              "text": "Rituximab after lymphoma; no TNF inhibitor in NYHA III or IV failure or MS; IL-6 blockers and JAK inhibitors for monotherapy."
+            }
+          ]
+        },
+        {
+          "id": "p-il6",
+          "text": [
+            {
+              "text": "On an IL-6 blocker, a normal CRP does not exclude infection."
+            }
+          ]
+        },
+        {
+          "id": "p-tb",
+          "text": [
+            {
+              "text": "Screen everyone for latent TB (IGRA or TST plus chest X-ray); preventive treatment for at least a month before the biologic; TB on anti-TNF is often extrapulmonary."
+            }
+          ]
+        },
+        {
+          "id": "p-hbv",
+          "text": [
+            {
+              "text": "HBsAg and anti-HBc before starting; antiviral prophylaxis for HBsAg positive, and for anti-HBc positive on rituximab."
+            }
+          ]
+        },
+        {
+          "id": "p-vax",
+          "text": [
+            {
+              "text": "Influenza, pneumococcal and recombinant zoster before; no live vaccines on therapy."
+            }
+          ]
+        },
+        {
+          "id": "p-jak",
+          "text": [
+            {
+              "text": "ORAL Surveillance: more MACE and cancer with tofacitinib than TNF inhibitors in at-risk patients; JAK only if no alternative in those 65 or older, smokers, or with CV or cancer risk."
+            }
+          ]
+        },
+        {
+          "id": "p-bio",
+          "text": [
+            {
+              "text": "Biosimilars work as well and cost less; a single switch is safe."
+            }
+          ]
+        },
+        {
+          "id": "p-preg",
+          "text": [
+            {
+              "text": "Pregnancy: keep HCQ, sulfasalazine, TNF inhibitors (certolizumab best); stop methotrexate, leflunomide, JAK inhibitors; no BCG for 6 months after third-trimester biologic exposure."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rab-abatacept",
+      "stem": "Which RA drug works by blocking the CD80/86 to CD28 costimulatory signal needed to activate T cells?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Abatacept"
+        },
+        {
+          "key": "B",
+          "text": "Rituximab"
+        },
+        {
+          "key": "C",
+          "text": "Tocilizumab"
+        },
+        {
+          "key": "D",
+          "text": "Etanercept"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Rituximab is the other lymphocyte-directed biologic, which makes it easy to swap; it depletes B cells through CD20.",
+          "C": "Tocilizumab also works upstream of inflammation, but on the IL-6 receptor, not on T-cell activation.",
+          "D": "Etanercept is a fusion protein like abatacept, which invites confusion; it is a soluble TNF receptor."
+        },
+        "whyRight": "Abatacept is CTLA4 fused to an immunoglobulin Fc. It binds CD80 and CD86 on antigen-presenting cells and stops them giving T cells the second (costimulatory) signal through CD28.",
+        "memoryCues": [
+          "Abatacept: CTLA4 Ig, blocks the second signal."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Anti-CD20.",
+          "C": "IL-6 receptor.",
+          "D": "TNF receptor fusion."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Rheumatoid Arthritis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "rheumatoid arthritis",
+        "biologics"
+      ],
+      "teaches": [
+        "b-rab-classes"
+      ]
+    },
+    {
+      "id": "q-rab-il6",
+      "stem": "A woman on tocilizumab for RA has felt unwell for 4 days with abdominal pain. Temperature is 37.2 °C and CRP is 2 mg/L. What is the right interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The normal CRP and lack of fever do not exclude a serious infection or bowel perforation"
+        },
+        {
+          "key": "B",
+          "text": "Infection is excluded by the normal CRP"
+        },
+        {
+          "key": "C",
+          "text": "This is an RA flare; increase the dose"
+        },
+        {
+          "key": "D",
+          "text": "Tocilizumab cannot cause gut problems"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A normal CRP is usually reassuring, which is why it misleads here: IL-6 blockade switches off the CRP response.",
+          "C": "Feeling unwell in RA often means a flare, but abdominal pain is not a flare symptom, and the low CRP says nothing about activity on this drug.",
+          "D": "Most RA drugs are not linked to the bowel, but IL-6 blockers carry a small risk of lower gut perforation, mainly with diverticulitis or steroids."
+        },
+        "whyRight": "IL-6 drives CRP and fever, so on tocilizumab both can stay normal despite serious infection. Lower bowel perforation is a recognised risk. She needs careful examination and imaging.",
+        "memoryCues": [
+          "Tocilizumab hides the CRP; examine the patient."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "CRP is suppressed by the drug.",
+          "C": "Not a flare picture.",
+          "D": "Perforation is a known risk."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Rheumatoid Arthritis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rheumatoid arthritis",
+        "tocilizumab"
+      ],
+      "teaches": [
+        "b-rab-il6-trap"
+      ]
+    },
+    {
+      "id": "q-rab-latent",
+      "stem": "A 40-year-old man in Lucknow is to start adalimumab for RA. He has no symptoms of TB, his chest X-ray is normal and his IGRA is positive. What is the correct plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TB preventive treatment, and start adalimumab after at least a month of it"
+        },
+        {
+          "key": "B",
+          "text": "Start adalimumab now and repeat the IGRA in a year"
+        },
+        {
+          "key": "C",
+          "text": "A full six-month four-drug TB regimen before adalimumab"
+        },
+        {
+          "key": "D",
+          "text": "Choose etanercept instead, which needs no TB screening"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "IGRA positivity is so common in India that it can seem meaningless, but TNF blockade turns latent infection into active, often disseminated, TB.",
+          "C": "A full regimen is how active TB is treated, and some feel safer giving it; without symptoms or X-ray signs this is latent infection, treated with a preventive regimen.",
+          "D": "Etanercept carries a lower TB risk than the antibodies, which makes it tempting, but every TNF inhibitor still needs screening and treatment of latent TB."
+        },
+        "whyRight": "Positive IGRA with no symptoms and a normal film is latent TB infection. NTEP lists patients starting anti-TNF treatment for TB preventive treatment (6H, 3HP or another regimen); the biologic starts after at least a month of it.",
+        "memoryCues": [
+          "Positive IGRA, clear film: prevent first, then biologic."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Risk of reactivation.",
+          "C": "Over-treatment.",
+          "D": "Every TNF inhibitor needs screening."
+        },
+        "references": [
+          {
+            "source": "NTEP Guidelines for Programmatic Management of Tuberculosis Preventive Treatment in India, 2021"
+          },
+          {
+            "source": "2021 American College of Rheumatology guideline for the treatment of rheumatoid arthritis (Fraenkel et al.)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rheumatoid arthritis",
+        "tuberculosis",
+        "biologics"
+      ],
+      "teaches": [
+        "b-rab-tb-steps"
+      ]
+    },
+    {
+      "id": "q-rab-hbv",
+      "stem": "Before rituximab for RA, a patient's tests show HBsAg negative, anti-HBc positive and anti-HBs positive. What should be done?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give entecavir or tenofovir prophylaxis with rituximab"
+        },
+        {
+          "key": "B",
+          "text": "Nothing; anti-HBs means immunity"
+        },
+        {
+          "key": "C",
+          "text": "Rituximab is contraindicated for life"
+        },
+        {
+          "key": "D",
+          "text": "Give hepatitis B vaccine and proceed without monitoring"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Anti-HBs usually means protection, which reassures; but anti-HBc shows past infection, and the virus persists in the liver to reactivate after B-cell depletion.",
+          "C": "Reactivation risk is real, but prophylaxis makes rituximab usable; it is not banned.",
+          "D": "Vaccination is right for those never infected; this patient has already been infected, and the vaccine does not prevent reactivation."
+        },
+        "whyRight": "Resolved hepatitis B (HBsAg negative, anti-HBc positive) can reactivate after rituximab, the highest-risk RA drug for this. Antiviral prophylaxis with entecavir or tenofovir is advised during and for many months after the course.",
+        "memoryCues": [
+          "Rituximab plus anti-HBc: give the antiviral."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Past infection persists.",
+          "C": "Usable with prophylaxis.",
+          "D": "Vaccine does not prevent reactivation."
+        },
+        "references": [
+          {
+            "source": "2021 American College of Rheumatology guideline for the treatment of rheumatoid arthritis (Fraenkel et al.)"
+          },
+          {
+            "source": "Harrison's 21e, Rheumatoid Arthritis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rheumatoid arthritis",
+        "hepatitis B",
+        "rituximab"
+      ],
+      "teaches": [
+        "b-rab-hbv"
+      ]
+    },
+    {
+      "id": "q-rab-oral",
+      "stem": "Which group of RA patients did ORAL Surveillance and the regulators who acted on it mark as at higher risk of cardiovascular events and cancer with tofacitinib compared with TNF inhibitors?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Patients aged 65 or more, and current or past smokers"
+        },
+        {
+          "key": "B",
+          "text": "Patients under 40 with seronegative disease"
+        },
+        {
+          "key": "C",
+          "text": "Patients with a history of latent TB"
+        },
+        {
+          "key": "D",
+          "text": "Patients taking hydroxychloroquine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Young patients are often seen as a group needing caution with new drugs, but the trial enrolled only patients 50 or older, and the risk was concentrated in older ones.",
+          "C": "TB is the classic worry with biologics, so it springs to mind for any immunosuppressant; ORAL Surveillance was about heart events and cancer.",
+          "D": "Hydroxychloroquine is often co-prescribed and has its own cardiac effect (QT), but it was not the risk group."
+        },
+        "whyRight": "ORAL Surveillance enrolled patients 50 or older with a cardiovascular risk factor. Tofacitinib failed non-inferiority against TNF inhibitors for MACE and cancer, with the excess mainly in those 65 or older and in current or past smokers. EMA now advises JAK inhibitors in such patients only when there is no suitable alternative.",
+        "memoryCues": [
+          "Old, smoked, heart risk: think twice before a JAK."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the risk group.",
+          "C": "Not the trial's question.",
+          "D": "Not a risk marker."
+        },
+        "references": [
+          {
+            "source": "Ytterberg SR et al., ORAL Surveillance: cardiovascular and cancer risk with tofacitinib in RA, N Engl J Med 2022"
+          },
+          {
+            "source": "European Medicines Agency, PRAC review of JAK inhibitors for chronic inflammatory disorders, 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rheumatoid arthritis",
+        "JAK inhibitors"
+      ],
+      "teaches": [
+        "b-rab-oral",
+        "b-rab-jak-rules"
+      ]
+    },
+    {
+      "id": "q-rab-zoster",
+      "stem": "Which infection is most consistently increased with JAK inhibitors in RA, particularly in Asian patients?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Herpes zoster"
+        },
+        {
+          "key": "B",
+          "text": "Pneumocystis pneumonia"
+        },
+        {
+          "key": "C",
+          "text": "Cryptococcal meningitis"
+        },
+        {
+          "key": "D",
+          "text": "Clostridioides difficile colitis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pneumocystis is a classic opportunistic infection with heavy immunosuppression, which makes it a natural guess, but it is uncommon on JAK inhibitors without high-dose steroids.",
+          "C": "Cryptococcus is an opportunist in severe immune deficiency; it is rare with JAK inhibitors.",
+          "D": "C. difficile follows antibiotics, not JAK inhibition."
+        },
+        "whyRight": "JAK inhibitors impair interferon signalling that controls varicella-zoster virus, roughly doubling zoster rates compared with biologics; rates are highest in Japanese and Korean patients and with steroids. Recombinant zoster vaccine before starting is advised.",
+        "memoryCues": [
+          "JAK: think zoster, vaccinate first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Uncommon.",
+          "C": "Rare.",
+          "D": "Antibiotic-related."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Rheumatoid Arthritis"
+          },
+          {
+            "source": "2022 ACR guideline for vaccinations in patients with rheumatic and musculoskeletal diseases"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "rheumatoid arthritis",
+        "JAK inhibitors"
+      ],
+      "teaches": [
+        "b-rab-zoster-pearl"
+      ]
+    },
+    {
+      "id": "q-rab-pregnancy",
+      "stem": "A woman with RA controlled on methotrexate and adalimumab plans pregnancy within the year. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop methotrexate 1 to 3 months before trying to conceive; adalimumab can continue, or switch to certolizumab"
+        },
+        {
+          "key": "B",
+          "text": "Stop both drugs and use no treatment through pregnancy"
+        },
+        {
+          "key": "C",
+          "text": "Continue methotrexate and stop adalimumab"
+        },
+        {
+          "key": "D",
+          "text": "Switch to leflunomide, which is safer in pregnancy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Avoiding all drugs feels safest for the baby, but active RA in pregnancy harms both mother and baby, and TNF inhibitors are compatible.",
+          "C": "Methotrexate is the older, familiar drug, which can make it seem the safer one; it is teratogenic and causes miscarriage.",
+          "D": "Leflunomide is a csDMARD like sulfasalazine, which is safe, but leflunomide is teratogenic and stays in the body for years."
+        },
+        "whyRight": "Methotrexate must stop 1 to 3 months before conception. TNF inhibitors can continue into pregnancy; certolizumab, which lacks an Fc portion, crosses the placenta least and can be used throughout. Hydroxychloroquine and sulfasalazine are also compatible.",
+        "memoryCues": [
+          "Plan pregnancy: methotrexate out, TNF inhibitor stays."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Untreated RA is a risk too.",
+          "C": "Methotrexate is teratogenic.",
+          "D": "Leflunomide is teratogenic."
+        },
+        "references": [
+          {
+            "source": "2020 ACR guideline for the management of reproductive health in rheumatic and musculoskeletal diseases"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rheumatoid arthritis",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-rab-pregnancy"
+      ]
+    },
+    {
+      "id": "q-rab-surgery",
+      "stem": "A patient on methotrexate and upadacitinib is listed for a total hip replacement. Per ACR/AAHKS 2022, what should happen to the drugs?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue methotrexate; stop upadacitinib 3 days before surgery"
+        },
+        {
+          "key": "B",
+          "text": "Stop both drugs 4 weeks before surgery"
+        },
+        {
+          "key": "C",
+          "text": "Continue both drugs without a break"
+        },
+        {
+          "key": "D",
+          "text": "Stop methotrexate and continue upadacitinib"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A long break before surgery feels safest for infection, but stopping methotrexate raises the risk of a flare without lowering infection.",
+          "C": "Keeping everything going avoids flares, but JAK inhibitors are held briefly because of infection and thrombosis risk.",
+          "D": "Methotrexate may seem the riskier drug for wound healing, but the evidence supports continuing it."
+        },
+        "whyRight": "ACR/AAHKS 2022: continue csDMARDs such as methotrexate through arthroplasty; withhold JAK inhibitors for 3 days before surgery; restart after about 2 weeks if the wound is healing without infection.",
+        "memoryCues": [
+          "Surgery: keep methotrexate, hold JAK 3 days, time biologics to the end of the cycle."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Unnecessary stop.",
+          "C": "JAK should be held.",
+          "D": "Wrong way round."
+        },
+        "references": [
+          {
+            "source": "2022 ACR/AAHKS guideline for perioperative management of antirheumatic medication in hip or knee arthroplasty"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rheumatoid arthritis",
+        "perioperative"
+      ],
+      "teaches": [
+        "b-rab-surgery"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rab-classes",
+      "front": "Five targets of b/tsDMARDs in RA?",
+      "back": "TNF, IL-6 receptor, CD80/86 to CD28 costimulation (abatacept), CD20 (rituximab), JAK.",
+      "sourceBlockId": "b-rab-classes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-mtx",
+      "front": "Why combine a biologic with methotrexate?",
+      "back": "Better efficacy and drug survival; fewer anti-drug antibodies.",
+      "sourceBlockId": "b-rab-combo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-rtx",
+      "front": "When is rituximab preferred in RA?",
+      "back": "After lymphoma; seropositive disease; lower TB risk.",
+      "sourceBlockId": "b-rab-rtx-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-tnf-avoid",
+      "front": "Where to avoid TNF inhibitors?",
+      "back": "NYHA III or IV heart failure; multiple sclerosis or demyelination.",
+      "sourceBlockId": "b-rab-rtx-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-il6",
+      "front": "Pitfall of IL-6 blockade in infection?",
+      "back": "CRP and fever suppressed; infection or bowel perforation can hide.",
+      "sourceBlockId": "b-rab-il6-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-tb-anti-tnf",
+      "front": "Features of TB on anti-TNF therapy?",
+      "back": "Early (first 3 to 6 months), often extrapulmonary or disseminated; highest with infliximab and adalimumab.",
+      "sourceBlockId": "b-rab-tb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-tb-screen",
+      "front": "TB screening before a biologic?",
+      "back": "Symptoms and history, IGRA or TST, chest X-ray.",
+      "sourceBlockId": "b-rab-tb-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-ltbi",
+      "front": "Latent TB before a biologic: when to start the biologic?",
+      "back": "After at least a month of TB preventive treatment.",
+      "sourceBlockId": "b-rab-tb-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-hbv",
+      "front": "Hepatitis B before rituximab?",
+      "back": "HBsAg or anti-HBc positive: entecavir or tenofovir prophylaxis.",
+      "sourceBlockId": "b-rab-hbv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-vax",
+      "front": "Vaccines before a biologic?",
+      "back": "Inactivated influenza, pneumococcal, recombinant zoster; live vaccines at least 4 weeks before, none on therapy.",
+      "sourceBlockId": "b-rab-vaccines",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-oral",
+      "front": "ORAL Surveillance result?",
+      "back": "Tofacitinib vs TNF inhibitor in RA aged 50 or more with a CV risk factor: non-inferiority not shown for MACE (HR about 1.3) or cancer (about 1.5).",
+      "sourceBlockId": "b-rab-oral",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-ema",
+      "front": "EMA 2022 JAK inhibitor restriction?",
+      "back": "65 or older, long-time smokers, CV or cancer risk: only if no suitable alternative.",
+      "sourceBlockId": "b-rab-jak-rules",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-zoster",
+      "front": "Commonest infection signal with JAK inhibitors?",
+      "back": "Herpes zoster, highest in Asian patients; give recombinant zoster vaccine.",
+      "sourceBlockId": "b-rab-zoster-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-biosimilar",
+      "front": "Is switching from originator to biosimilar safe?",
+      "back": "Yes: NOR-SWITCH showed a single switch keeps control.",
+      "sourceBlockId": "b-rab-biosimilar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-certolizumab",
+      "front": "Which TNF inhibitor crosses the placenta least?",
+      "back": "Certolizumab pegol (no Fc portion).",
+      "sourceBlockId": "b-rab-pregnancy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-bcg",
+      "front": "Third-trimester biologic exposure and the newborn?",
+      "back": "No live vaccines, including BCG, for 6 months (certolizumab apart).",
+      "sourceBlockId": "b-rab-bcg-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rab-surgery",
+      "front": "Arthroplasty on RA drugs (ACR/AAHKS 2022)?",
+      "back": "Continue csDMARDs; time biologics to the end of the cycle; hold JAK 3 days before.",
+      "sourceBlockId": "b-rab-surgery",
+      "kind": "manual"
+    }
+  ]
+}

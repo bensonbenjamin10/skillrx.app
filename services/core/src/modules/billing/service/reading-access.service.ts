@@ -63,6 +63,15 @@ export class ReadingAccessService implements ReadingGate, ReadingAllowance {
     return s.kind === 'unlimited' || remaining(s.usage) > 0;
   }
 
+  /**
+   * `record`'s first question without a step (READING_ALLOWANCE `metering`): one read of the doctor's plan, then the
+   * taster rule per note. The Library marks its rows with it (R1-186).
+   */
+  async metering(doctorId: string, now = new Date()): Promise<(topicSlug: string) => boolean> {
+    if (await this.meter.entitled(doctorId, now)) return () => false;
+    return (topicSlug) => !this.meter.isExempt(topicSlug);
+  }
+
   /** What the doctor may read in a day (READING_ALLOWANCE: path's "Your weeks" asks before a day is set longer). */
   async allowance(doctorId: string, now = new Date()): Promise<Allowance> {
     return { entitled: await this.meter.entitled(doctorId, now), freeMinutesPerDay: this.meter.freeMinutesPerDay };

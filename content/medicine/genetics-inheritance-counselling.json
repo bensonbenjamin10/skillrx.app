@@ -1,0 +1,952 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "genetics-inheritance-counselling",
+    "title": "Human genetics at the bedside: inheritance, variant reports, counselling and the law in India",
+    "book": "harrisons-21e",
+    "chapter": 466,
+    "alsoCovers": [467],
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 15
+      },
+      {
+        "segment": "pg",
+        "minutes": 13
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Mendelian inheritance",
+      "Pedigree analysis",
+      "Penetrance and expressivity",
+      "ACMG variant classification",
+      "VUS result",
+      "Genetic counselling",
+      "Genetic testing consent",
+      "PCPNDT Act",
+      "Consanguinity and genetic risk",
+      "Triplet repeat disorders",
+      "Genomic imprinting",
+      "Chromosomal microarray"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3639,
+      "to": 3661
+    },
+    "guidelines": [
+      "Richards S et al. ACMG/AMP standards and guidelines for the interpretation of sequence variants. Genet Med 2015",
+      "ACMG SF v3.3 list for reporting of secondary findings, Genet Med 2025",
+      "PCPNDT Act 1994, amended 2003",
+      "Medical Termination of Pregnancy (Amendment) Act 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-gen-xlinked",
+    "q-gen-fragx"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gen-patterns",
+      "level": 1,
+      "text": "A family, a pedigree and the five patterns",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gen-case",
+      "content": [
+        {
+          "text": "A 26-year-old woman, 10 weeks pregnant, sits in your OPD. Her brother has "
+        },
+        {
+          "text": "severe haemophilia A",
+          "bold": true
+        },
+        {
+          "text": ", and so did her mother's brother. Her parents are first cousins. She asks two things: will her baby be affected, and can the scan tell her if it is a boy? Answering her well takes four skills: "
+        },
+        {
+          "text": "draw a three-generation pedigree",
+          "bold": true
+        },
+        {
+          "text": ", name the pattern, choose the right test, and counsel within Indian law."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gen-pattern-table",
+      "caption": "The inheritance patterns and their pedigree clues",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Pedigree clue",
+        "Risk to a child",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "**Autosomal dominant**",
+            "Every generation; men and women alike; **male-to-male transmission** occurs",
+            "50% from an affected parent",
+            "ADPKD, Huntington disease, Marfan, NF1, familial hypercholesterolaemia"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "**Autosomal recessive**",
+            "Affected siblings, well parents; **consanguinity** raises it",
+            "25% when both parents are carriers",
+            "Beta-thalassaemia, sickle cell disease, Wilson disease, cystic fibrosis, SMA"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "**X-linked recessive**",
+            "Affected men linked through well women; **no male-to-male transmission**",
+            "Carrier mother: half her sons affected, half her daughters carriers",
+            "Haemophilia A and B, DMD, G6PD deficiency"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "X-linked dominant",
+            "Affected father passes it to all daughters, no sons",
+            "Affected father: every daughter",
+            "Hypophosphataemic rickets, Rett syndrome"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "**Mitochondrial**",
+            "Passed **only through mothers**; severity varies widely",
+            "Unpredictable (heteroplasmy)",
+            "MELAS, MERRF, LHON"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gen-nonmendel",
+      "content": [
+        {
+          "text": "Some families break the rules. "
+        },
+        {
+          "text": "Triplet repeat",
+          "bold": true
+        },
+        {
+          "text": " disorders grow worse and start earlier down the generations ("
+        },
+        {
+          "text": "anticipation",
+          "bold": true
+        },
+        {
+          "text": "): Huntington disease (CAG), myotonic dystrophy (CTG) and fragile X (CGG). "
+        },
+        {
+          "text": "Imprinting",
+          "bold": true
+        },
+        {
+          "text": " means the parent of origin matters: loss of the paternal 15q11-q13 gives Prader-Willi, loss of the maternal copy gives Angelman. A "
+        },
+        {
+          "text": "de novo",
+          "bold": true
+        },
+        {
+          "text": " variant explains a dominant disease with well parents, as in most achondroplasia, and "
+        },
+        {
+          "text": "germline mosaicism",
+          "bold": true
+        },
+        {
+          "text": " explains why well parents can still have a second affected child."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gen-male-pearl",
+      "content": [
+        {
+          "text": "Male-to-male transmission rules out X-linked inheritance.",
+          "bold": true
+        },
+        {
+          "text": " A father gives his son his Y, never his X. So a disease passing from father to son is autosomal (or, rarely, Y-linked), and a father with haemophilia has unaffected sons and carrier daughters."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gen-q-xlinked",
+      "questionId": "q-gen-xlinked"
+    },
+    {
+      "type": "heading",
+      "id": "h-gen-penetrance",
+      "level": 1,
+      "text": "Penetrance and expressivity: why families mislead",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-gen-penetrance",
+      "content": [
+        {
+          "text": "Penetrance",
+          "bold": true
+        },
+        {
+          "text": " is the share of people with a variant who show any disease at all. "
+        },
+        {
+          "text": "Expressivity",
+          "bold": true
+        },
+        {
+          "text": " is how severe it is in those who do. NF1 is fully penetrant but wildly variable: one relative has a few cafe-au-lait spots, another a plexiform neurofibroma. BRCA1, HFE C282Y homozygosity and many cardiomyopathy genes are "
+        },
+        {
+          "text": "incompletely penetrant",
+          "bold": true
+        },
+        {
+          "text": ", so a carrier can live a long life untouched. Penetrance can also be "
+        },
+        {
+          "text": "age-dependent",
+          "bold": true
+        },
+        {
+          "text": ": a well 30-year-old whose father has Huntington disease is not yet in the clear."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gen-skip-trap",
+      "title": "Where people go wrong: 'it skipped a generation, so it is recessive'",
+      "content": [
+        {
+          "text": "A dominant disease can seem to skip a generation through "
+        },
+        {
+          "text": "reduced penetrance",
+          "bold": true
+        },
+        {
+          "text": ", mild expressivity, early death from another cause or non-paternity. Before calling it recessive, examine the 'skipped' parent (an echo, an eye exam, skin) and ask what the relatives died of."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-gen-tests",
+      "level": 1,
+      "text": "Choosing the test and reading the report",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-gen-test-table",
+      "caption": "Which genetic test answers which question",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Finds",
+        "Use it for"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Karyotype",
+            "Whole-chromosome changes, balanced translocations",
+            "Down syndrome confirmation, recurrent miscarriage (both partners), Turner and Klinefelter"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "**Chromosomal microarray**",
+            "Copy number gains and losses too small for a karyotype; misses balanced changes",
+            "**First test** in developmental delay, autism or multiple anomalies"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Targeted test or MLPA",
+            "One known variant, or exon deletions",
+            "**Cascade testing** of relatives; DMD deletions; SMN1 deletion"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Gene panel, exome, genome",
+            "Sequence variants in many genes at once",
+            "A clear phenotype with many candidate genes; an undiagnosed child"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "**Repeat PCR or Southern blot**",
+            "Size of a triplet repeat",
+            "Fragile X, Huntington, myotonic dystrophy, Friedreich ataxia: **short-read exomes miss these**"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gen-acmg",
+      "content": [
+        {
+          "text": "Laboratories class each variant on the five-tier "
+        },
+        {
+          "text": "ACMG/AMP scale",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "pathogenic",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "likely pathogenic",
+          "bold": true
+        },
+        {
+          "text": " (at least 90% certain), "
+        },
+        {
+          "text": "variant of uncertain significance (VUS)",
+          "bold": true
+        },
+        {
+          "text": ", likely benign and benign. Act clinically only on the first two. A VUS is a statement of ignorance, not a weak positive; most are later downgraded to benign as evidence builds. Exomes and genomes can also turn up "
+        },
+        {
+          "text": "secondary findings",
+          "bold": true
+        },
+        {
+          "text": " in an ACMG list of actionable genes (BRCA1/2, Lynch genes, cardiomyopathy and arrhythmia genes, familial hypercholesterolaemia). Agree at consent whether the patient wants these."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gen-vus-trap",
+      "title": "Where people go wrong: testing relatives for a VUS",
+      "content": [
+        {
+          "text": "Testing a sister for her brother's VUS answers nothing, and a 'positive' result can lead to needless surgery or a terminated pregnancy. "
+        },
+        {
+          "text": "Do not use a VUS for cascade or prenatal testing.",
+          "bold": true
+        },
+        {
+          "text": " Ask the laboratory to reclassify it over time, and manage the family on their history."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gen-q-fragx",
+      "questionId": "q-gen-fragx"
+    },
+    {
+      "type": "question",
+      "id": "b-gen-q-vus",
+      "questionId": "q-gen-vus"
+    },
+    {
+      "type": "heading",
+      "id": "h-gen-counsel",
+      "level": 1,
+      "text": "Counselling, consent and the law in India",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gen-counsel",
+      "content": [
+        {
+          "text": "Genetic counselling is "
+        },
+        {
+          "text": "non-directive",
+          "bold": true
+        },
+        {
+          "text": ": you give facts and options, the family decides. Before a test, cover what it can and cannot show, the chance of a VUS, what it means for relatives, and costs. After it, explain the result in person and plan "
+        },
+        {
+          "text": "cascade testing",
+          "bold": true
+        },
+        {
+          "text": ". Two firm rules: "
+        },
+        {
+          "text": "do not test a healthy child for an adult-onset disease",
+          "bold": true
+        },
+        {
+          "text": " that has no childhood prevention (Huntington, BRCA); wait until they can choose. And a predictive Huntington test needs counselling before and after, because a positive result carries a real risk of depression and suicide."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gen-india",
+      "content": [
+        {
+          "text": "Indian law shapes prenatal genetics. The "
+        },
+        {
+          "text": "PCPNDT Act (1994, amended 2003)",
+          "bold": true
+        },
+        {
+          "text": " allows prenatal diagnosis only in registered centres and only for listed reasons (chromosomal disorders, haemoglobinopathies, sex-linked disease, metabolic disease, congenital anomalies), and "
+        },
+        {
+          "text": "forbids telling anyone the sex of the fetus",
+          "bold": true
+        },
+        {
+          "text": " for any reason. For an X-linked disease such as haemophilia, test the fetus for the family's own variant, not its sex. The "
+        },
+        {
+          "text": "MTP (Amendment) Act 2021",
+          "bold": true
+        },
+        {
+          "text": " allows termination up to 24 weeks for listed categories, and later for substantial fetal anomalies on a Medical Board's opinion. "
+        },
+        {
+          "text": "Consanguineous marriage",
+          "bold": true
+        },
+        {
+          "text": " is common in parts of South India and in some communities, which raises recessive disease. For counselling and prenatal testing, the Department of Biotechnology's "
+        },
+        {
+          "text": "UMMID",
+          "bold": true
+        },
+        {
+          "text": " programme funds NIDAN Kendras, and the "
+        },
+        {
+          "text": "National Policy for Rare Diseases 2021",
+          "bold": true
+        },
+        {
+          "text": " Centres of Excellence offer diagnosis."
+        }
+      ],
+      "sources": [
+        "Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act 1994, amended 2003",
+        "Medical Termination of Pregnancy (Amendment) Act 2021",
+        "Department of Biotechnology, UMMID initiative (2019)",
+        "National Policy for Rare Diseases 2021, Ministry of Health and Family Welfare"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gen-consang",
+      "content": [
+        {
+          "text": "For first-cousin parents, the extra risk of a serious recessive disorder or birth defect is modest: roughly "
+        },
+        {
+          "text": "2 to 3 percentage points (1.7 to 2.8 in the NSGC review) above",
+          "bold": true
+        },
+        {
+          "text": " the background of about 3%. Offer carrier screening for the disorders common in the community (in much of India, "
+        },
+        {
+          "text": "beta-thalassaemia and sickle cell trait",
+          "bold": true
+        },
+        {
+          "text": " by HPLC), not a blanket refusal to marry or conceive. Read more in Thalassaemias, HbE and methaemoglobinaemia, and Haemoglobin and sickle cell disease. Inherited cancer risk is covered in Cancer genetics for the clinician: hallmarks, oncogenes, tumour suppressors and inherited cancer."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gen-q-pcpndt",
+      "questionId": "q-gen-pcpndt"
+    },
+    {
+      "type": "question",
+      "id": "b-gen-q-consang",
+      "questionId": "q-gen-consang"
+    },
+    {
+      "type": "summary",
+      "id": "b-gen-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Draw three generations; male-to-male transmission excludes X-linked."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "AD 50%, AR 25% (carrier couple), X-linked recessive: carrier mother, half her sons affected."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Anticipation: triplet repeats; imprinting: Prader-Willi (paternal loss), Angelman (maternal loss)."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Microarray first for developmental delay; repeat PCR for fragile X and Huntington, not exome."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "ACMG five tiers; act only on pathogenic and likely pathogenic; never cascade-test a VUS."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "PCPNDT: never disclose fetal sex; test X-linked disease by the family variant."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "First cousins: about 2 to 3 percentage points of extra risk; offer HPLC carrier screening."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gen-xlinked",
+      "stem": "A man with severe haemophilia A marries a woman with no family history of bleeding. What is the risk for their children?",
+      "options": [
+        {
+          "key": "A",
+          "text": "All daughters are carriers; all sons are unaffected"
+        },
+        {
+          "key": "B",
+          "text": "Half the sons are affected; half the daughters are carriers"
+        },
+        {
+          "key": "C",
+          "text": "All sons are affected; daughters are unaffected"
+        },
+        {
+          "key": "D",
+          "text": "Each child has a 25% risk of haemophilia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "That is the pattern for a carrier mother, not an affected father.",
+          "C": "Sons get their father's Y, not his X, so they cannot inherit his F8 variant.",
+          "D": "25% is the autosomal recessive figure for two carrier parents."
+        },
+        "whyRight": "The father passes his only X, carrying the F8 variant, to every daughter, so all are obligate carriers. His sons get his Y and are unaffected.",
+        "memoryCues": [
+          "Father to son: Y only.",
+          "Affected father: obligate carrier daughters."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Carrier mother pattern.",
+          "C": "Sons get the Y.",
+          "D": "Recessive autosomal figure."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ch. 466"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "inheritance",
+        "X-linked"
+      ],
+      "teaches": [
+        "b-gen-pattern-table",
+        "b-gen-nonmendel"
+      ]
+    },
+    {
+      "id": "q-gen-fragx",
+      "stem": "A 6-year-old boy has learning disability, large ears and a long face. A clinical exome was reported as normal. What is the next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PCR and Southern blot for the FMR1 CGG repeat"
+        },
+        {
+          "key": "B",
+          "text": "Karyotype"
+        },
+        {
+          "key": "C",
+          "text": "Whole genome sequencing"
+        },
+        {
+          "key": "D",
+          "text": "Reassure: the exome excludes a genetic cause"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A karyotype once showed a fragile site, but it is insensitive and does not size the repeat.",
+          "C": "Short-read sequencing still sizes large repeat expansions poorly; a repeat-specific test is the answer.",
+          "D": "A normal exome does not exclude repeat expansions, copy number changes or imprinting disorders."
+        },
+        "whyRight": "Fragile X is caused by a CGG expansion over 200 repeats in FMR1. Short-read exome sequencing cannot size it; repeat-primed PCR with Southern blot can.",
+        "memoryCues": [
+          "Repeats need a repeat test.",
+          "Exome misses repeats, CNVs and imprinting."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Insensitive.",
+          "C": "Poor for large repeats.",
+          "D": "False reassurance."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ch. 466"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "testing",
+        "repeat disorders"
+      ],
+      "teaches": [
+        "b-gen-test-table",
+        "b-gen-nonmendel"
+      ]
+    },
+    {
+      "id": "q-gen-vus",
+      "stem": "A 35-year-old woman with breast cancer has a BRCA2 variant of uncertain significance. Her healthy sister asks to be tested for it. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Do not test the sister for the VUS; base her screening on the family history"
+        },
+        {
+          "key": "B",
+          "text": "Test the sister and offer risk-reducing mastectomy if positive"
+        },
+        {
+          "key": "C",
+          "text": "Test the sister and reassure her if negative"
+        },
+        {
+          "key": "D",
+          "text": "Treat the VUS as pathogenic until proved otherwise"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Surgery on a VUS risks harm from a variant most likely benign.",
+          "C": "A negative result for a variant of unknown effect gives no real reassurance about her risk.",
+          "D": "ACMG guidance says a VUS must not drive clinical decisions."
+        },
+        "whyRight": "A VUS cannot predict risk, so testing relatives for it answers nothing. Manage the sister on her family history and ask the laboratory to reclassify the variant over time.",
+        "memoryCues": [
+          "VUS: no cascade, no prenatal test.",
+          "Most VUS are later called benign."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Harmful.",
+          "C": "False reassurance.",
+          "D": "Against ACMG guidance."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ch. 466"
+          },
+          {
+            "source": "Richards S et al. ACMG/AMP standards for the interpretation of sequence variants. Genet Med 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ACMG",
+        "VUS"
+      ],
+      "teaches": [
+        "b-gen-acmg",
+        "b-gen-vus-trap"
+      ]
+    },
+    {
+      "id": "q-gen-pcpndt",
+      "stem": "The pregnant woman in the case is shown by testing to carry her family's F8 variant. She asks for the fetus's sex to be found, so she can end the pregnancy if it is a boy. What is the correct course in India?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Offer chorionic villus sampling at a registered centre to test the fetus for the F8 variant, without disclosing its sex"
+        },
+        {
+          "key": "B",
+          "text": "Tell her the fetal sex on ultrasound, as haemophilia is a listed indication"
+        },
+        {
+          "key": "C",
+          "text": "Refuse all prenatal testing, as the PCPNDT Act bans it"
+        },
+        {
+          "key": "D",
+          "text": "Advise termination of any pregnancy, as she is a carrier"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The Act lists sex-linked disease as a reason for prenatal diagnosis, but disclosing fetal sex is forbidden in every case.",
+          "C": "Prenatal diagnosis for genetic disease is lawful in a registered centre; only sex selection is banned.",
+          "D": "Half her sons and none of her daughters would be affected; a blanket termination is neither indicated nor non-directive."
+        },
+        "whyRight": "Test the fetus for the known family variant by CVS at 11 to 13 weeks in a PCPNDT-registered centre. This answers the real question, whether the fetus has haemophilia, without disclosing sex.",
+        "memoryCues": [
+          "Test the variant, not the sex.",
+          "Registered centre, listed indication, sex never told."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Illegal disclosure.",
+          "C": "Testing is lawful.",
+          "D": "Directive and wrong."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ch. 466"
+          },
+          {
+            "source": "PCPNDT Act 1994, amended 2003"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "PCPNDT",
+        "prenatal diagnosis",
+        "India"
+      ],
+      "teaches": [
+        "b-gen-india"
+      ]
+    },
+    {
+      "id": "q-gen-consang",
+      "stem": "A couple who are first cousins, both well and with no family history, ask about the risk to their first child. What is the best answer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The risk of a serious disorder is slightly higher than average, about 2 to 3 percentage points more; carrier screening for common local disorders is offered"
+        },
+        {
+          "key": "B",
+          "text": "About 25% of their children will have a recessive disease"
+        },
+        {
+          "key": "C",
+          "text": "The risk is about ten times the general population's, so they should not have children"
+        },
+        {
+          "key": "D",
+          "text": "There is no extra risk without a family history"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "25% applies only when both partners are known carriers of the same recessive disorder.",
+          "C": "This overstates the risk and is directive.",
+          "D": "Shared ancestry raises the chance that both carry the same recessive variant even with a clean history."
+        },
+        "whyRight": "First cousins share about one eighth of their genes. Their extra risk of a serious recessive disorder or birth defect is roughly 2 to 3 percentage points over a background of about 3%. Offer screening, such as HPLC for haemoglobinopathy carriers.",
+        "memoryCues": [
+          "First cousins share 1/8.",
+          "Background 3%; cousins about 5 to 6%."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Known carrier couple only.",
+          "C": "Overstated.",
+          "D": "Understated."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ch. 466"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "consanguinity",
+        "counselling"
+      ],
+      "teaches": [
+        "b-gen-consang"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gen-patterns",
+      "front": "No male-to-male transmission, affected men linked through well women: which pattern?",
+      "back": "X-linked recessive (haemophilia, DMD, G6PD deficiency).",
+      "sourceBlockId": "b-gen-pattern-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gen-recur",
+      "front": "Risk to a child: AD parent; two AR carriers; carrier mother of X-linked recessive?",
+      "back": "50%; 25%; half her sons affected, half her daughters carriers.",
+      "sourceBlockId": "b-gen-pattern-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gen-anticip",
+      "front": "Anticipation: which mechanism and three examples?",
+      "back": "Expanding triplet repeats: Huntington (CAG), myotonic dystrophy (CTG), fragile X (CGG).",
+      "sourceBlockId": "b-gen-nonmendel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gen-imprint",
+      "front": "Loss of the paternal vs maternal 15q11-q13?",
+      "back": "Paternal loss: Prader-Willi. Maternal loss: Angelman.",
+      "sourceBlockId": "b-gen-nonmendel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gen-pen",
+      "front": "Penetrance vs expressivity?",
+      "back": "Penetrance: whether any disease appears in a carrier. Expressivity: how severe it is.",
+      "sourceBlockId": "b-gen-penetrance",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gen-cma",
+      "front": "First-line genetic test for developmental delay or multiple anomalies?",
+      "back": "Chromosomal microarray.",
+      "sourceBlockId": "b-gen-test-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gen-acmg",
+      "front": "The five ACMG/AMP variant classes?",
+      "back": "Pathogenic, likely pathogenic, VUS, likely benign, benign.",
+      "sourceBlockId": "b-gen-acmg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gen-vus",
+      "front": "Can a VUS be used for cascade or prenatal testing?",
+      "back": "No. Act only on pathogenic or likely pathogenic variants.",
+      "sourceBlockId": "b-gen-vus-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gen-minor",
+      "front": "Predictive test for Huntington disease in a healthy 12-year-old?",
+      "back": "No: defer adult-onset tests with no childhood prevention until the person can choose.",
+      "sourceBlockId": "b-gen-counsel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gen-pcpndt",
+      "front": "PCPNDT Act: what may never be disclosed?",
+      "back": "The sex of the fetus, for any reason.",
+      "sourceBlockId": "b-gen-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gen-cousin",
+      "front": "Extra risk for a child of first cousins?",
+      "back": "About 2 to 3 percentage points above the 3% background.",
+      "sourceBlockId": "b-gen-consang",
+      "kind": "manual"
+    }
+  ]
+}

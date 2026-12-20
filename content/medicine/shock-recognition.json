@@ -1,0 +1,1905 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "shock-recognition",
+    "title": "Shock: recognise it, classify it, find the cause",
+    "book": "harrisons-21e",
+    "chapter": 303,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Circulatory shock",
+      "Types of shock",
+      "Haemodynamic profiles",
+      "Lactate",
+      "RUSH exam",
+      "Neurogenic shock",
+      "Obstructive shock"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2235,
+      "to": 2240
+    },
+    "guidelines": [
+      "ESICM Task Force consensus on circulatory shock and haemodynamic monitoring, 2014",
+      "Surviving Sepsis Campaign: international guidelines for sepsis and septic shock, 2021",
+      "Perera P et al. The RUSH exam: Rapid Ultrasound in SHock, Emerg Med Clin North Am 2010",
+      "ATLS Advanced Trauma Life Support, 10th edition, American College of Surgeons, 2018",
+      "ESICM guidelines on circulatory shock and hemodynamic monitoring, 2025",
+      "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-shk-profile",
+    "q-shk-ivc"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-shk-what",
+      "level": 1,
+      "text": "What shock is, and why blood pressure misleads",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-shk-definition",
+      "content": [
+        {
+          "text": "Shock is acute circulatory failure in which the cells cannot get or use enough oxygen.",
+          "bold": true
+        },
+        {
+          "text": " The ESICM consensus defines it as a life-threatening, generalised form of acute circulatory failure with inadequate oxygen use by the cells. The core problem is a mismatch: oxygen delivery falls below what the tissues need, or the cells cannot use what arrives. Hypotension (systolic below 90 mmHg, mean arterial pressure below 65 mmHg, or a fall of 40 mmHg from baseline) is usual, but "
+        },
+        {
+          "text": "it is not required for the diagnosis",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-do2",
+      "content": [
+        {
+          "text": "Oxygen delivery (DO2) is cardiac output times arterial oxygen content. Content is almost all haemoglobin-bound oxygen: 1.34 x Hb x SaO2, plus a tiny dissolved part (0.003 x PaO2). So "
+        },
+        {
+          "text": "delivery falls when cardiac output, haemoglobin or saturation falls",
+          "bold": true
+        },
+        {
+          "text": ". At first the tissues extract more oxygen from each litre of blood, and venous saturation drops. Below a critical delivery, extraction cannot rise further, consumption becomes supply-dependent, cells switch to anaerobic metabolism and lactate rises."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-compensation",
+      "content": [
+        {
+          "text": "The body defends pressure first. Baroreceptors drive sympathetic tone: tachycardia, venoconstriction that shifts blood from the veins to the heart, and arteriolar constriction that diverts flow from skin, gut and kidney to the heart and brain. Renin-angiotensin-aldosterone and vasopressin hold on to salt and water. This is "
+        },
+        {
+          "text": "compensated shock",
+          "bold": true
+        },
+        {
+          "text": ": pressure is near normal, but the skin is cold, urine falls and lactate rises. If the cause is not reversed, cells lose ATP, ion pumps fail, cells swell, inflammation and microcirculatory failure follow, and the patient moves to "
+        },
+        {
+          "text": "multiorgan dysfunction",
+          "bold": true
+        },
+        {
+          "text": ", which may not reverse even when pressure is restored."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-shk-bp-pearl",
+      "content": [
+        {
+          "text": "Hypotension is a late sign of shock, not its definition.",
+          "bold": true
+        },
+        {
+          "text": " A young patient can lose a third of the blood volume and keep a normal systolic pressure by tachycardia and vasoconstriction. Look for the hypoperfused organ, not the number."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-shk-bp-trap",
+      "title": "Where people go wrong: a normal pressure reassures",
+      "content": [
+        {
+          "text": "A patient with a blood pressure of 110/80 mmHg feels safe. But a narrow pulse pressure, a heart rate of 120, cold mottled knees and scanty urine are shock in progress. "
+        },
+        {
+          "text": "Older patients on beta-blockers may never become tachycardic",
+          "bold": true
+        },
+        {
+          "text": ", and a hypertensive patient may be hypoperfused at a pressure that is normal for others. The "
+        },
+        {
+          "text": "shock index",
+          "bold": true
+        },
+        {
+          "text": " (heart rate divided by systolic pressure) above about 1 flags hidden shock earlier than either number alone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shk-def",
+      "questionId": "q-shk-def"
+    },
+    {
+      "type": "question",
+      "id": "b-q-shk-do2",
+      "questionId": "q-shk-do2"
+    },
+    {
+      "type": "heading",
+      "id": "h-shk-types",
+      "level": 1,
+      "text": "Four mechanisms, four haemodynamic profiles",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-shk-four",
+      "content": [
+        {
+          "text": "Every shock has one or more of four mechanisms. "
+        },
+        {
+          "text": "Hypovolaemic",
+          "bold": true
+        },
+        {
+          "text": ": too little volume in the circuit (bleeding, diarrhoea, vomiting, burns, capillary leak). "
+        },
+        {
+          "text": "Cardiogenic",
+          "bold": true
+        },
+        {
+          "text": ": the pump fails (myocardial infarction, myocarditis, arrhythmia, acute valve failure). "
+        },
+        {
+          "text": "Obstructive",
+          "bold": true
+        },
+        {
+          "text": ": the pump is fine but something blocks filling or outflow (tamponade, tension pneumothorax, massive pulmonary embolism). "
+        },
+        {
+          "text": "Distributive",
+          "bold": true
+        },
+        {
+          "text": ": the vessels dilate and leak (sepsis, anaphylaxis, spinal cord injury, adrenal crisis). In a large ICU trial of shock, "
+        },
+        {
+          "text": "septic shock was by far the commonest, about six in ten",
+          "bold": true
+        },
+        {
+          "text": ", then cardiogenic and hypovolaemic; obstructive was rare. Many patients have more than one: septic shock is also hypovolaemic before fluids and often has a depressed heart."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-shk-profile-table",
+      "caption": "Haemodynamic profiles of the four types of shock (typical, before treatment)",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Filling pressure (CVP, wedge)",
+        "Cardiac output",
+        "Systemic vascular resistance",
+        "Venous saturation (ScvO2)",
+        "Skin"
+      ],
+      "rows": [
+        {
+          "id": "r-hypo",
+          "cells": [
+            [
+              {
+                "text": "Hypovolaemic",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Cold, clammy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cardio",
+          "cells": [
+            [
+              {
+                "text": "Cardiogenic",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "High (wedge raised)"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Cold, clammy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-obstr",
+          "cells": [
+            [
+              {
+                "text": "Obstructive",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CVP high; wedge normal or low (high and equal to CVP in tamponade)"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Cold, clammy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-distr",
+          "cells": [
+            [
+              {
+                "text": "Distributive",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low or normal"
+              }
+            ],
+            [
+              {
+                "text": "Normal or high once filled"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Normal or high"
+              }
+            ],
+            [
+              {
+                "text": "Warm",
+                "bold": true
+              },
+              {
+                "text": ", flushed, bounding pulse"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-shk-warm-pearl",
+      "content": [
+        {
+          "text": "Distributive shock is the only warm shock.",
+          "bold": true
+        },
+        {
+          "text": " The other three are low-output states: cold peripheries, narrow pulse pressure, low venous saturation. A warm, bounding patient with a wide pulse pressure and low diastolic pressure is vasodilated until proved otherwise."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-shk-causes",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-hypo",
+          "text": [
+            {
+              "text": "Hypovolaemic:",
+              "bold": true
+            },
+            {
+              "text": " haemorrhage (trauma, GI bleed, postpartum haemorrhage, ruptured ectopic, aortic aneurysm); fluid loss (diarrhoea, vomiting, burns, diabetic ketoacidosis, pancreatitis, dengue capillary leak)."
+            }
+          ]
+        },
+        {
+          "id": "i-cardio",
+          "text": [
+            {
+              "text": "Cardiogenic:",
+              "bold": true
+            },
+            {
+              "text": " acute MI and its mechanical complications, myocarditis, end-stage cardiomyopathy, tachy- or bradyarrhythmia, acute valve failure. Managed in the acute heart failure and STEMI complications notes."
+            }
+          ]
+        },
+        {
+          "id": "i-obstr",
+          "text": [
+            {
+              "text": "Obstructive:",
+              "bold": true
+            },
+            {
+              "text": " cardiac tamponade, tension pneumothorax, massive pulmonary embolism, severe pulmonary hypertension, dynamic LV outflow obstruction, abdominal compartment syndrome."
+            }
+          ]
+        },
+        {
+          "id": "i-distr",
+          "text": [
+            {
+              "text": "Distributive:",
+              "bold": true
+            },
+            {
+              "text": " sepsis (its own chapter), anaphylaxis, "
+            },
+            {
+              "text": "neurogenic shock",
+              "bold": true
+            },
+            {
+              "text": " (cord injury above about T6), adrenal crisis, vasodilator or calcium channel blocker poisoning, liver failure, vasoplegia after cardiac surgery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-neurogenic",
+      "content": [
+        {
+          "text": "Neurogenic shock",
+          "bold": true
+        },
+        {
+          "text": " follows a high spinal cord injury that cuts sympathetic outflow. Vessels dilate and, with a cervical or high thoracic lesion, the unopposed vagus slows the heart. So the picture is "
+        },
+        {
+          "text": "hypotension with bradycardia and warm, dry skin",
+          "bold": true
+        },
+        {
+          "text": " below the lesion. It is a diagnosis of exclusion in trauma. Treat with fluids, a vasopressor with some beta effect (noradrenaline), and atropine or pacing for symptomatic bradycardia."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-shk-neuro-trap",
+      "title": "Where people go wrong: blaming the spine",
+      "content": [
+        {
+          "text": "A trauma patient with a cord injury is hypotensive, and neurogenic shock is the easy label. "
+        },
+        {
+          "text": "Bleeding is the commonest cause of shock after trauma, with or without a cord injury.",
+          "bold": true
+        },
+        {
+          "text": " A high cord lesion also removes the tachycardia and the abdominal pain that would point to haemorrhage. Search for blood in the chest, abdomen, pelvis, long bones and on the floor before accepting a neurogenic cause."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shk-profile",
+      "questionId": "q-shk-profile"
+    },
+    {
+      "type": "question",
+      "id": "b-q-shk-neuro",
+      "questionId": "q-shk-neuro"
+    },
+    {
+      "type": "india",
+      "id": "b-shk-india-causes",
+      "content": [
+        {
+          "text": "Some causes of shock are far commoner in India than in the textbook's case mix. "
+        },
+        {
+          "text": "Dengue shock",
+          "bold": true
+        },
+        {
+          "text": " is capillary leak, not vasodilatation: the pulse pressure narrows to 20 mmHg or less and the haematocrit rises as the platelets fall, around defervescence. "
+        },
+        {
+          "text": "Russell's viper bite",
+          "bold": true
+        },
+        {
+          "text": " can cause shock from leak, bleeding and direct vasodilatation. "
+        },
+        {
+          "text": "Red scorpion stings",
+          "bold": true
+        },
+        {
+          "text": " (western Maharashtra and other dry regions) cause a catecholamine storm with pulmonary oedema and cardiogenic shock; "
+        },
+        {
+          "text": "prazosin",
+          "bold": true
+        },
+        {
+          "text": " is the key drug, with antivenom as an addition. Cholera and other watery diarrhoea and postpartum haemorrhage remain major causes of hypovolaemic shock."
+        }
+      ],
+      "sources": [
+        "NVBDCP National Guidelines for Clinical Management of Dengue Fever, 2014",
+        "MoHFW Standard Treatment Guidelines: Management of Snake Bite, 2017",
+        "Bawaskar HS, Bawaskar PH. Scorpion antivenom plus prazosin vs prazosin alone, BMJ 2011"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-shk-bedside",
+      "level": 1,
+      "text": "At the bedside: perfusion signs, lactate and venous gases",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-shk-windows",
+      "content": [
+        {
+          "text": "The ESICM consensus names "
+        },
+        {
+          "text": "three windows on tissue perfusion",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Skin",
+          "bold": true
+        },
+        {
+          "text": ": cold, clammy, mottled (mottling starts over the knees), capillary refill longer than 3 seconds on the fingertip. "
+        },
+        {
+          "text": "Kidney",
+          "bold": true
+        },
+        {
+          "text": ": urine output below 0.5 mL/kg/hour; catheterise to measure it. "
+        },
+        {
+          "text": "Brain",
+          "bold": true
+        },
+        {
+          "text": ": confusion, agitation, drowsiness. Any of these, with a low or falling pressure, is shock."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-exam",
+      "content": [
+        {
+          "text": "Then look for the cause. "
+        },
+        {
+          "text": "Neck veins",
+          "bold": true
+        },
+        {
+          "text": ": flat in hypovolaemia and distributive shock, raised in cardiogenic and obstructive shock. "
+        },
+        {
+          "text": "Chest",
+          "bold": true
+        },
+        {
+          "text": ": crackles and an S3 (pump failure); absent breath sounds with a shifted trachea (tension pneumothorax); quiet heart sounds with "
+        },
+        {
+          "text": "pulsus paradoxus",
+          "bold": true
+        },
+        {
+          "text": " above 10 mmHg (tamponade). "
+        },
+        {
+          "text": "Skin",
+          "bold": true
+        },
+        {
+          "text": ": urticaria, angioedema (anaphylaxis); fever, purpura, a source of infection (sepsis); pigmentation (adrenal crisis). "
+        },
+        {
+          "text": "Blood",
+          "bold": true
+        },
+        {
+          "text": ": on the floor, in the stool, in the abdomen, pelvis or thigh. A 12-lead ECG and a bedside glucose come in the first minutes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-lactate",
+      "content": [
+        {
+          "text": "Lactate above 2 mmol/L supports shock",
+          "bold": true
+        },
+        {
+          "text": ", and above 4 mmol/L carries a high mortality. It is not a pure marker of oxygen debt. Lactate also rises from adrenergic stimulation of glycolysis (sepsis, adrenaline infusions, beta-2 agonists), from poor clearance in liver failure, and from drugs (metformin, linezolid) and seizures: these are "
+        },
+        {
+          "text": "type B",
+          "bold": true
+        },
+        {
+          "text": " causes, without tissue hypoxia. Clearance is slow, so the trend over hours matters more than one value. The Surviving Sepsis Campaign (2026) suggests serial lactate measurements, usually every 2 to 4 hours, to guide resuscitation, but not giving more fluid just to bring lactate all the way to normal."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-shk-crt-pearl",
+      "content": [
+        {
+          "text": "Capillary refill time is a free, minute-to-minute test of perfusion.",
+          "bold": true
+        },
+        {
+          "text": " Press the fingertip pulp for 10 seconds; normal refill is within 3 seconds. In ANDROMEDA-SHOCK, resuscitation guided by capillary refill was at least as good as resuscitation guided by lactate, with less treatment, and Surviving Sepsis 2026 suggests capillary refill as an adjunct target. It responds in minutes; lactate takes hours."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shk-windows",
+      "questionId": "q-shk-windows"
+    },
+    {
+      "type": "trap",
+      "id": "b-shk-lactate-trap",
+      "title": "Where people go wrong: chasing the lactate with fluid",
+      "content": [
+        {
+          "text": "A rising lactate in a patient on adrenaline, with liver failure, or on metformin is not always oxygen debt, and "
+        },
+        {
+          "text": "more fluid will not clear a lactate that is not from hypoperfusion",
+          "bold": true
+        },
+        {
+          "text": ". Before another bolus, ask whether the patient is still hypoperfused (capillary refill, urine, mental state) and fluid-responsive. A normal lactate does not exclude shock either: a third of septic patients with hypotension needing vasopressors have a normal lactate."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-venous",
+      "content": [
+        {
+          "text": "With a central line, two venous numbers help. "
+        },
+        {
+          "text": "ScvO2 below 70%",
+          "bold": true
+        },
+        {
+          "text": " means extraction is high: delivery is too low for demand (low output, anaemia, hypoxaemia). A normal or high ScvO2 does not exclude shock, because in sepsis the cells may fail to take up oxygen. The "
+        },
+        {
+          "text": "venous-to-arterial CO2 gap",
+          "bold": true
+        },
+        {
+          "text": " (central venous minus arterial PCO2) "
+        },
+        {
+          "text": "above 6 mmHg",
+          "bold": true
+        },
+        {
+          "text": " suggests that flow is too low to wash out CO2, and points to raising cardiac output."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shk-lactate",
+      "questionId": "q-shk-lactate"
+    },
+    {
+      "type": "heading",
+      "id": "h-shk-rush",
+      "level": 1,
+      "text": "Point-of-care ultrasound: the RUSH exam",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-shk-rush-intro",
+      "content": [
+        {
+          "text": "Bedside ultrasound sorts undifferentiated shock in minutes and is recommended by ESICM as the first imaging. The "
+        },
+        {
+          "text": "RUSH exam",
+          "bold": true
+        },
+        {
+          "text": " looks at three parts in order: the "
+        },
+        {
+          "text": "pump",
+          "bold": true
+        },
+        {
+          "text": " (heart), the "
+        },
+        {
+          "text": "tank",
+          "bold": true
+        },
+        {
+          "text": " (volume and leaks) and the "
+        },
+        {
+          "text": "pipes",
+          "bold": true
+        },
+        {
+          "text": " (large arteries and veins). Each type of shock has its own pattern."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-pump",
+      "content": [
+        {
+          "text": "Pump.",
+          "bold": true
+        },
+        {
+          "text": " First, a pericardial effusion: with "
+        },
+        {
+          "text": "tamponade",
+          "bold": true
+        },
+        {
+          "text": ", the right atrium collapses in systole and the right ventricle in diastole, and the IVC is plethoric. Second, left ventricular contraction: a "
+        },
+        {
+          "text": "hyperdynamic",
+          "bold": true
+        },
+        {
+          "text": " ventricle whose walls almost touch at end-systole suggests hypovolaemia or sepsis; a "
+        },
+        {
+          "text": "poorly contracting, dilated",
+          "bold": true
+        },
+        {
+          "text": " one suggests cardiogenic shock. Third, the right ventricle: "
+        },
+        {
+          "text": "an RV larger than the LV",
+          "bold": true
+        },
+        {
+          "text": ", a septum flattened into a D shape, and free-wall hypokinesis with a moving apex (McConnell sign) suggest acute pressure load, most often massive pulmonary embolism."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-shk-effusion-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "da41734ea5edcdba6ad19c1d01f7a5080d76b6267f87aa46d4af8bd8639317e2",
+        "width": 1600,
+        "height": 1503
+      },
+      "alt": "Subxiphoid ultrasound view: a wide black band of fluid surrounds the brighter heart. Red arrows point to the fluid; an orange arrow points to the heart.",
+      "caption": "A large pericardial effusion on the subxiphoid view: black (anechoic) fluid all round the heart. Size alone does not make tamponade; look next for right atrial and right ventricular collapse and a plethoric IVC.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Subxiphoid point-of-care ultrasound: large pericardial effusion surrounding the heart (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13625755/",
+        "licence": "cc-by-4.0",
+        "credit": "Ultrasound: Cureus 2026;18(9):e117215, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-shk-tank",
+      "content": [
+        {
+          "text": "Tank.",
+          "bold": true
+        },
+        {
+          "text": " The inferior vena cava 2 cm below the right atrium: in a spontaneously breathing patient, an "
+        },
+        {
+          "text": "IVC under about 2 cm that collapses more than half on sniffing suggests a low right atrial pressure",
+          "bold": true
+        },
+        {
+          "text": "; a plethoric IVC over 2 cm with little collapse suggests a high one. Then the FAST views for free fluid in the abdomen and pleura, and the lungs: diffuse "
+        },
+        {
+          "text": "B-lines",
+          "bold": true
+        },
+        {
+          "text": " mean interstitial oedema, and "
+        },
+        {
+          "text": "absent lung sliding with no B-lines",
+          "bold": true
+        },
+        {
+          "text": " raises pneumothorax (a lung point confirms it)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-pipes",
+      "content": [
+        {
+          "text": "Pipes.",
+          "bold": true
+        },
+        {
+          "text": " The abdominal aorta from the diaphragm to the bifurcation: a diameter "
+        },
+        {
+          "text": "above 3 cm",
+          "bold": true
+        },
+        {
+          "text": " is an aneurysm, and in a shocked patient it is ruptured until proved otherwise. Then two-point compression of the femoral and popliteal veins: a vein that will not compress holds a clot, which makes pulmonary embolism the likely cause of an obstructive picture."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shk-tamponade",
+      "questionId": "q-shk-tamponade"
+    },
+    {
+      "type": "table",
+      "id": "b-shk-rush-table",
+      "caption": "RUSH patterns in each type of shock",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Pump",
+        "Tank",
+        "Pipes"
+      ],
+      "rows": [
+        {
+          "id": "r-rhypo",
+          "cells": [
+            [
+              {
+                "text": "Hypovolaemic",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Small, hyperdynamic LV"
+              }
+            ],
+            [
+              {
+                "text": "Small collapsing IVC; free fluid if bleeding"
+              }
+            ],
+            [
+              {
+                "text": "Ruptured aortic aneurysm or dissection may be the source"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rcardio",
+          "cells": [
+            [
+              {
+                "text": "Cardiogenic",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dilated, poorly contracting LV"
+              }
+            ],
+            [
+              {
+                "text": "Plethoric IVC; B-lines, pleural effusions"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-robstr",
+          "cells": [
+            [
+              {
+                "text": "Obstructive",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Effusion with chamber collapse; or a large RV with a D-shaped septum"
+              }
+            ],
+            [
+              {
+                "text": "Plethoric IVC; no lung sliding in tension pneumothorax"
+              }
+            ],
+            [
+              {
+                "text": "DVT on compression (embolism)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rdistr",
+          "cells": [
+            [
+              {
+                "text": "Distributive",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hyperdynamic LV early; may be depressed in late sepsis"
+              }
+            ],
+            [
+              {
+                "text": "Normal or small IVC; fluid from the source (pleural, peritoneal)"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-shk-ivc-pearl",
+      "content": [
+        {
+          "text": "The IVC estimates right atrial pressure; it does not tell you whether fluid will raise cardiac output.",
+          "bold": true
+        },
+        {
+          "text": " In a spontaneously breathing patient its collapse depends as much on the breath as on the volume. Use it at the extremes (tiny and collapsing, or fat and fixed) and test fluid responsiveness by other means."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shk-ivc",
+      "questionId": "q-shk-ivc"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-shk-lesson",
+      "title": "Undifferentiated shock: classify it, then scan it",
+      "minutes": 5,
+      "reason": "Sorting a shocked patient is a sequence of bedside calls: read the signs, choose the scan, read the scan, act on the cause. Making each call in order teaches the pattern better than a table.",
+      "intro": "Sort the signs into the four shocks, then walk one patient from the trolley to the treatment.",
+      "case": [
+        {
+          "text": "A 62-year-old woman, "
+        },
+        {
+          "text": "10 days after a hip replacement",
+          "bold": true
+        },
+        {
+          "text": ", collapses on the ward. BP "
+        },
+        {
+          "text": "78/50 mmHg",
+          "bold": true
+        },
+        {
+          "text": ", pulse 124/min, breathing 30/min, SpO2 86% on air. Cold hands, raised neck veins, clear chest."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "First, a warm-up: put each bedside picture with the shock it fits.",
+          "hint": "Start with the neck veins and the skin temperature.",
+          "why": [
+            {
+              "text": "Flat neck veins: empty tank or wide vessels. Raised neck veins: a failing or blocked pump. "
+            },
+            {
+              "text": "Warm skin is distributive.",
+              "bold": true
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-hypo",
+              "label": "Hypovolaemic"
+            },
+            {
+              "id": "bin-cardio",
+              "label": "Cardiogenic"
+            },
+            {
+              "id": "bin-obstr",
+              "label": "Obstructive"
+            },
+            {
+              "id": "bin-distr",
+              "label": "Distributive"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-diarrhoea",
+              "text": "Flat neck veins, dry tongue, cold hands after three days of diarrhoea",
+              "bin": "bin-hypo",
+              "why": "Fluid loss with low filling and vasoconstriction: hypovolaemic."
+            },
+            {
+              "id": "it-crackles",
+              "text": "Raised neck veins, crackles to mid-zones, an S3, cold hands",
+              "bin": "bin-cardio",
+              "why": "A failing left ventricle backs up into the lungs: cardiogenic."
+            },
+            {
+              "id": "it-pulsus",
+              "text": "Raised neck veins, clear lungs, quiet heart sounds, pulsus paradoxus",
+              "bin": "bin-obstr",
+              "why": "Beck's triad with pulsus paradoxus: tamponade."
+            },
+            {
+              "id": "it-trachea",
+              "text": "Raised neck veins, trachea pushed to one side, no breath sounds on the other",
+              "bin": "bin-obstr",
+              "why": "Tension pneumothorax: decompress now."
+            },
+            {
+              "id": "it-warm",
+              "text": "Warm hands, bounding pulse, wide pulse pressure, fever",
+              "bin": "bin-distr",
+              "why": "High output, low resistance: septic, distributive."
+            },
+            {
+              "id": "it-cord",
+              "text": "Warm feet and a pulse of 50 after a neck injury, no bleeding found",
+              "bin": "bin-distr",
+              "why": "Lost sympathetic tone: neurogenic shock."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-scan",
+          "prompt": "Back to our patient: raised neck veins and a clear chest. Which first test sorts her shock fastest?",
+          "hint": "You want an answer at the bedside, in minutes, without moving her.",
+          "why": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "RUSH scan",
+              "bold": true
+            },
+            {
+              "text": " at the bedside shows the pump, the tank and the pipes in minutes, without moving an unstable patient."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-rush",
+              "text": "Bedside ultrasound: heart, IVC, lungs, leg veins",
+              "right": true
+            },
+            {
+              "id": "op-ctpa",
+              "text": "CT pulmonary angiogram now",
+              "why": "Too risky to move her while she is this unstable; scan at the bedside first."
+            },
+            {
+              "id": "op-ddimer",
+              "text": "D-dimer",
+              "why": "After surgery it will be raised anyway, and it cannot tell you the type of shock."
+            },
+            {
+              "id": "op-fluid",
+              "text": "2 litres of fluid, then reassess",
+              "why": "Raised neck veins and a clear chest argue against an empty tank; large volumes can worsen a failing RV."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-read",
+          "prompt": "What do these RUSH findings mean?",
+          "adds": [
+            {
+              "text": "RUSH: "
+            },
+            {
+              "text": "RV larger than LV with a D-shaped septum",
+              "bold": true
+            },
+            {
+              "text": ", small hyperdynamic LV, no effusion, IVC 2.5 cm and fixed, lung sliding present, "
+            },
+            {
+              "text": "left femoral vein will not compress",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "why": [
+            {
+              "text": "A pressure-loaded RV, a full IVC, normal lung sliding and a leg clot add up to one cause."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Obstructive shock from massive (high-risk) pulmonary embolism.",
+              "bold": true
+            },
+            {
+              "text": " No tamponade, no pneumothorax, and the LV is underfilled because the RV cannot push blood through the lungs."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-treat",
+          "prompt": "What do you do now?",
+          "hint": "Shock with a proven big clot: the treatment is to remove the obstruction.",
+          "why": [
+            {
+              "text": "High-risk PE with shock needs "
+            },
+            {
+              "text": "reperfusion now",
+              "bold": true
+            },
+            {
+              "text": ": systemic thrombolysis unless contraindicated, with noradrenaline for pressure and cautious fluid. Recent major surgery is a relative contraindication; if bleeding risk is judged too high, surgical or catheter embolectomy."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-lysis",
+              "text": "Systemic thrombolysis with heparin, noradrenaline to hold the pressure, small fluid boluses only",
+              "right": true
+            },
+            {
+              "id": "op-heparin",
+              "text": "Heparin alone, and watch",
+              "why": "Heparin stops the clot growing but does not relieve the obstruction that is causing shock."
+            },
+            {
+              "id": "op-dobu",
+              "text": "Dobutamine alone",
+              "why": "Dobutamine may help a failing RV, but on its own it can drop the pressure and does not remove the clot."
+            },
+            {
+              "id": "op-bigfluid",
+              "text": "Another 2 litres of crystalloid",
+              "why": "Overfilling a pressure-loaded RV pushes the septum further into the LV and lowers output."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Sort shock by the neck veins and the skin. Flat veins with cold skin is hypovolaemic; flat veins with warm skin is distributive; raised veins with crackles is cardiogenic; raised veins with clear lungs is obstructive (tamponade, tension pneumothorax, massive pulmonary embolism). A bedside RUSH scan settles it: a large RV with a D-shaped septum, a fixed IVC and a non-compressible leg vein mean massive pulmonary embolism, which needs thrombolysis (or embolectomy), noradrenaline and only small fluid boluses."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-shk-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "Shock is acute circulatory failure with inadequate oxygen use by the cells; hypotension is usual but not required."
+            }
+          ]
+        },
+        {
+          "id": "p-do2",
+          "text": [
+            {
+              "text": "DO2 = cardiac output x (1.34 x Hb x SaO2): extraction rises first, lactate comes later."
+            }
+          ]
+        },
+        {
+          "id": "p-types",
+          "text": [
+            {
+              "text": "Four mechanisms: hypovolaemic, cardiogenic, obstructive, distributive; septic shock is the commonest; many are mixed."
+            }
+          ]
+        },
+        {
+          "id": "p-warm",
+          "text": [
+            {
+              "text": "Only distributive shock is warm with a high output and low resistance."
+            }
+          ]
+        },
+        {
+          "id": "p-neuro",
+          "text": [
+            {
+              "text": "Neurogenic shock: low BP, slow pulse, warm skin; exclude bleeding first."
+            }
+          ]
+        },
+        {
+          "id": "p-windows",
+          "text": [
+            {
+              "text": "Three perfusion windows: skin (capillary refill over 3 s, mottling), kidney (under 0.5 mL/kg/h), brain."
+            }
+          ]
+        },
+        {
+          "id": "p-lactate",
+          "text": [
+            {
+              "text": "Lactate above 2 mmol/L supports shock; adrenaline, liver failure and metformin raise it without hypoxia."
+            }
+          ]
+        },
+        {
+          "id": "p-scv",
+          "text": [
+            {
+              "text": "ScvO2 below 70% or a CO2 gap above 6 mmHg: flow is too low."
+            }
+          ]
+        },
+        {
+          "id": "p-rush",
+          "text": [
+            {
+              "text": "RUSH: pump, tank, pipes. Fat fixed IVC means high right pressure; RV larger than LV means PE; collapse of RV in diastole means tamponade."
+            }
+          ]
+        },
+        {
+          "id": "p-aorta",
+          "text": [
+            {
+              "text": "Aorta above 3 cm in a shocked patient: ruptured aneurysm until proved otherwise."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-shk-def",
+      "stem": "A 24-year-old man is brought in after a motorcycle crash. Pulse 128/min, BP 108/88 mmHg, cold clammy skin, capillary refill 5 seconds, anxious. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "He is in shock now, although his systolic pressure is above 90 mmHg"
+        },
+        {
+          "key": "B",
+          "text": "He is not in shock because the systolic pressure is above 90 mmHg"
+        },
+        {
+          "key": "C",
+          "text": "Shock can be diagnosed only once the lactate is above 4 mmol/L"
+        },
+        {
+          "key": "D",
+          "text": "His tachycardia is from pain and anxiety and needs analgesia only"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A systolic of 90 mmHg is the number most often taught, but shock is defined by poor tissue perfusion, and young patients hold their pressure until late.",
+          "C": "Lactate helps, but it is not required; the bedside signs here already show hypoperfusion.",
+          "D": "Pain does raise the heart rate, but it does not make the skin cold and slow the capillary refill."
+        },
+        "whyRight": "He has a narrow pulse pressure, tachycardia, cold skin and slow capillary refill: compensated haemorrhagic shock. Shock is a failure of tissue perfusion; hypotension comes late, especially in the young.",
+        "memoryCues": [
+          "Shock is a cell problem, not a blood pressure number.",
+          "Narrow pulse pressure plus cold skin: compensated shock."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Hypotension is not required for the diagnosis.",
+          "C": "Lactate supports the diagnosis but is not required.",
+          "D": "Misses the signs of hypoperfusion."
+        },
+        "references": [
+          {
+            "source": "ESICM Task Force consensus on circulatory shock and haemodynamic monitoring, 2014"
+          },
+          {
+            "source": "ATLS Advanced Trauma Life Support, 10th edition, American College of Surgeons, 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "shock",
+        "definition"
+      ],
+      "teaches": [
+        "b-shk-definition",
+        "b-shk-bp-pearl"
+      ]
+    },
+    {
+      "id": "q-shk-do2",
+      "stem": "In a patient with stable cardiac output and saturation, haemoglobin falls from 12 to 6 g/dL. What happens to oxygen delivery, and what does the body do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Delivery halves; the tissues extract more oxygen and venous saturation falls"
+        },
+        {
+          "key": "B",
+          "text": "Delivery is unchanged because dissolved oxygen makes up the difference"
+        },
+        {
+          "key": "C",
+          "text": "Delivery halves; lactate rises at once because extraction cannot change"
+        },
+        {
+          "key": "D",
+          "text": "Delivery falls by a quarter; the heart rate is unaffected"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dissolved oxygen feels important because PaO2 is the number on the gas, but it is only 0.003 mL per mmHg per 100 mL: trivial.",
+          "C": "Lactate does rise eventually, but only once extraction is maxed out; extraction rises first.",
+          "D": "Content is almost directly proportional to haemoglobin, so halving it roughly halves delivery."
+        },
+        "whyRight": "Arterial oxygen content is almost all haemoglobin-bound, so halving Hb roughly halves delivery. The first defence is a rise in extraction, which lowers mixed or central venous saturation; anaerobic metabolism follows only below the critical delivery.",
+        "memoryCues": [
+          "DO2 = CO x (1.34 x Hb x SaO2).",
+          "Extraction rises first; lactate comes after."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Dissolved oxygen is negligible.",
+          "C": "Extraction rises before lactate.",
+          "D": "Roughly halves, and the heart rate rises."
+        },
+        "references": [
+          {
+            "source": "ESICM Task Force consensus on circulatory shock and haemodynamic monitoring, 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shock",
+        "physiology"
+      ],
+      "teaches": [
+        "b-shk-do2"
+      ]
+    },
+    {
+      "id": "q-shk-profile",
+      "stem": "A 66-year-old man is hypotensive. A pulmonary artery catheter shows: right atrial pressure 4 mmHg, wedge 5 mmHg, cardiac index 4.6 L/min/m2, low systemic vascular resistance, ScvO2 82%. Which shock is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Distributive"
+        },
+        {
+          "key": "B",
+          "text": "Hypovolaemic"
+        },
+        {
+          "key": "C",
+          "text": "Cardiogenic"
+        },
+        {
+          "key": "D",
+          "text": "Obstructive, from tamponade"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Low filling pressures feel like hypovolaemia, but hypovolaemia gives a low cardiac output and a high resistance.",
+          "C": "Cardiogenic shock has a low output and a high wedge: the opposite of these numbers.",
+          "D": "Tamponade gives high, equal right atrial and wedge pressures with a low output."
+        },
+        "whyRight": "High output, low resistance and high venous saturation are the signature of vasodilatation: distributive shock, most often sepsis once fluids have been given. Filling pressures are low because the dilated vessels hold the volume.",
+        "memoryCues": [
+          "Only distributive shock has a high output and low resistance.",
+          "High ScvO2 in shock: think vasodilated or cells not using oxygen."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Low output, high resistance.",
+          "C": "Low output, high wedge.",
+          "D": "High equalised pressures, low output."
+        },
+        "references": [
+          {
+            "source": "ESICM Task Force consensus on circulatory shock and haemodynamic monitoring, 2014"
+          },
+          {
+            "source": "Vincent JL, De Backer D. Circulatory shock, N Engl J Med 2013"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shock",
+        "haemodynamics"
+      ],
+      "teaches": [
+        "b-shk-profile-table",
+        "b-shk-warm-pearl"
+      ]
+    },
+    {
+      "id": "q-shk-neuro",
+      "stem": "A 30-year-old man falls from a tree. He cannot move his legs. BP 78/40 mmHg, pulse 56/min, warm feet. FAST shows free fluid in the hepatorenal pouch. What is the shock?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Haemorrhagic until proved otherwise; neurogenic may coexist"
+        },
+        {
+          "key": "B",
+          "text": "Purely neurogenic: the bradycardia proves it"
+        },
+        {
+          "key": "C",
+          "text": "Cardiogenic from blunt myocardial injury"
+        },
+        {
+          "key": "D",
+          "text": "Spinal shock, which needs steroids"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Bradycardia with warm skin fits neurogenic shock, but a cord lesion also blunts the tachycardia of bleeding, and free fluid on FAST is blood until proved otherwise.",
+          "C": "Blunt cardiac injury is possible, but it does not explain free intraperitoneal fluid.",
+          "D": "Spinal shock is the loss of cord reflexes below the lesion, not a circulatory state; high-dose steroids are not recommended."
+        },
+        "whyRight": "He has two causes of hypotension. The free fluid demands a search for bleeding and control of it; neurogenic shock is accepted only once haemorrhage is excluded or controlled.",
+        "memoryCues": [
+          "In trauma, shock is bleeding until proved otherwise.",
+          "Neurogenic: low BP, slow pulse, warm skin; a diagnosis of exclusion."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Ignores the free fluid.",
+          "C": "Does not explain the FAST.",
+          "D": "Spinal shock is a neurological term; no steroids."
+        },
+        "references": [
+          {
+            "source": "ATLS Advanced Trauma Life Support, 10th edition, American College of Surgeons, 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shock",
+        "trauma"
+      ],
+      "teaches": [
+        "b-shk-neurogenic",
+        "b-shk-neuro-trap"
+      ]
+    },
+    {
+      "id": "q-shk-windows",
+      "stem": "A 58-year-old woman with pneumonia has BP 96/60 mmHg after 2 L of fluid. Which finding best shows that her tissues are still hypoperfused?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mottling over both knees with a capillary refill of 5 seconds"
+        },
+        {
+          "key": "B",
+          "text": "Heart rate 104/min"
+        },
+        {
+          "key": "C",
+          "text": "Temperature 39.2 °C"
+        },
+        {
+          "key": "D",
+          "text": "White cell count 18,000/µL"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Tachycardia is a sign of shock, but fever, pain and anxiety also cause it; it is not a direct window on perfusion.",
+          "C": "Fever fits sepsis, but says nothing about perfusion.",
+          "D": "Leucocytosis supports infection, not hypoperfusion."
+        },
+        "whyRight": "Skin mottling and a slow capillary refill are direct signs of poor skin perfusion, one of the three windows (skin, kidney, brain). Mottling extent predicts death in septic shock.",
+        "memoryCues": [
+          "Three windows: skin, kidney, brain.",
+          "Capillary refill over 3 seconds is abnormal."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Non-specific.",
+          "C": "Infection, not perfusion.",
+          "D": "Infection, not perfusion."
+        },
+        "references": [
+          {
+            "source": "ESICM Task Force consensus on circulatory shock and haemodynamic monitoring, 2014"
+          },
+          {
+            "source": "Hernandez G et al. ANDROMEDA-SHOCK, JAMA 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "shock",
+        "examination"
+      ],
+      "teaches": [
+        "b-shk-windows"
+      ]
+    },
+    {
+      "id": "q-shk-lactate",
+      "stem": "A 50-year-old man in septic shock is on adrenaline 0.3 µg/kg/min. His MAP is 72 mmHg, capillary refill 2 seconds, urine 1 mL/kg/hour, and he is alert. Lactate has risen from 3.2 to 4.6 mmol/L. Best interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adrenaline-driven (type B) lactate is likely; perfusion looks restored, so avoid more fluid and consider switching to noradrenaline"
+        },
+        {
+          "key": "B",
+          "text": "Ongoing hypoperfusion; give 30 mL/kg of crystalloid"
+        },
+        {
+          "key": "C",
+          "text": "Mesenteric ischaemia is certain; laparotomy now"
+        },
+        {
+          "key": "D",
+          "text": "Lab error; ignore it"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A rising lactate feels like a call for more fluid, but every perfusion window here is open, and adrenaline itself raises lactate through beta-2 driven glycolysis.",
+          "C": "Gut ischaemia is a cause to consider if the abdomen is suspicious, but nothing here points to it.",
+          "D": "A lactate that fits a known cause is not an error; it needs interpreting, not ignoring."
+        },
+        "whyRight": "Adrenaline stimulates aerobic glycolysis and raises lactate without tissue hypoxia. With good capillary refill, urine and mentation, the patient is not hypoperfused; more fluid risks overload. Noradrenaline is the first-line vasopressor and does not do this.",
+        "memoryCues": [
+          "Lactate is not only oxygen debt.",
+          "Adrenaline, liver failure, metformin: type B lactate."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Fluid for a non-hypoxic lactate harms.",
+          "C": "No evidence for gut ischaemia.",
+          "D": "It has an explanation."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+          },
+          {
+            "source": "ESICM Task Force consensus on circulatory shock and haemodynamic monitoring, 2014"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "shock",
+        "lactate"
+      ],
+      "teaches": [
+        "b-shk-lactate",
+        "b-shk-lactate-trap"
+      ]
+    },
+    {
+      "id": "q-shk-tamponade",
+      "stem": "A 45-year-old woman with known breast cancer has BP 80/60 mmHg, pulse 130/min and raised neck veins. Which ultrasound finding confirms that her effusion is causing the shock?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Right ventricular collapse in diastole with a plethoric IVC"
+        },
+        {
+          "key": "B",
+          "text": "An effusion more than 2 cm deep"
+        },
+        {
+          "key": "C",
+          "text": "A swinging heart"
+        },
+        {
+          "key": "D",
+          "text": "A hyperdynamic left ventricle"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A big effusion feels dangerous, but tamponade depends on how fast fluid gathers, not its size; a small, rapid effusion can tamponade and a large slow one may not.",
+          "C": "A swinging heart is a classic sign of a large effusion and goes with electrical alternans, but chamber collapse is what shows the pressure effect.",
+          "D": "A hyperdynamic LV fits hypovolaemia or sepsis, not tamponade proper."
+        },
+        "whyRight": "Tamponade is a haemodynamic diagnosis: pericardial pressure exceeds right-heart pressure, so the thin-walled RA collapses in systole and the RV in diastole, and the IVC is distended. She needs pericardiocentesis.",
+        "memoryCues": [
+          "Tamponade: chambers collapse, IVC fat.",
+          "Speed of accumulation, not size, makes tamponade."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Size alone does not make tamponade.",
+          "C": "Shows a large effusion, not tamponade.",
+          "D": "Points elsewhere."
+        },
+        "references": [
+          {
+            "source": "Perera P et al. The RUSH exam: Rapid Ultrasound in SHock, Emerg Med Clin North Am 2010"
+          },
+          {
+            "source": "ESC Guidelines for the diagnosis and management of pericardial diseases, 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shock",
+        "ultrasound"
+      ],
+      "teaches": [
+        "b-shk-pump"
+      ]
+    },
+    {
+      "id": "q-shk-ivc",
+      "stem": "In a breathless, hypotensive patient, a bedside scan shows an IVC of 2.4 cm with less than 20% collapse on sniffing. Which cause of shock does this make least likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Haemorrhage with no other cause"
+        },
+        {
+          "key": "B",
+          "text": "Tamponade"
+        },
+        {
+          "key": "C",
+          "text": "Massive pulmonary embolism"
+        },
+        {
+          "key": "D",
+          "text": "Tension pneumothorax"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Tamponade feels like it should empty the heart, but it raises right-sided pressure, so the IVC is full.",
+          "C": "Massive PE overloads the RV and backs up into a fat IVC.",
+          "D": "Tension pneumothorax raises intrathoracic pressure and impedes venous return, so the IVC distends."
+        },
+        "whyRight": "A plethoric, non-collapsing IVC means a high right atrial pressure: obstructive or cardiogenic shock. Pure haemorrhage gives a small, collapsing IVC.",
+        "memoryCues": [
+          "Fat IVC: something is blocking or failing.",
+          "Flat IVC: the tank is empty or the vessels are wide."
+        ],
+        "allOptions": {
+          "A": "Correct: bleeding alone empties the IVC.",
+          "B": "Gives a plethoric IVC.",
+          "C": "Gives a plethoric IVC.",
+          "D": "Gives a plethoric IVC."
+        },
+        "references": [
+          {
+            "source": "Perera P et al. The RUSH exam: Rapid Ultrasound in SHock, Emerg Med Clin North Am 2010"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "shock",
+        "ultrasound"
+      ],
+      "teaches": [
+        "b-shk-tank",
+        "b-shk-rush-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-shk-def",
+      "front": "Definition of shock (ESICM)?",
+      "back": "Life-threatening, generalised acute circulatory failure with inadequate oxygen use by the cells. Hypotension is not required.",
+      "sourceBlockId": "b-shk-definition",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-do2",
+      "front": "Formula for oxygen delivery?",
+      "back": "DO2 = cardiac output x CaO2; CaO2 = (1.34 x Hb x SaO2) + (0.003 x PaO2).",
+      "sourceBlockId": "b-shk-do2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-index",
+      "front": "Shock index and its warning value?",
+      "back": "Heart rate / systolic BP; above about 1 flags hidden shock.",
+      "sourceBlockId": "b-shk-bp-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-four",
+      "front": "The four mechanisms of shock?",
+      "back": "Hypovolaemic, cardiogenic, obstructive, distributive.",
+      "sourceBlockId": "b-shk-four",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-distr-profile",
+      "front": "Haemodynamic profile of distributive shock?",
+      "back": "Low or normal filling pressure, high or normal cardiac output, low SVR, high ScvO2, warm skin.",
+      "sourceBlockId": "b-shk-profile-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-cardio-profile",
+      "front": "Haemodynamic profile of cardiogenic shock?",
+      "back": "High wedge, low cardiac output, high SVR, low ScvO2, cold skin.",
+      "sourceBlockId": "b-shk-profile-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-neuro",
+      "front": "Neurogenic shock triad?",
+      "back": "Hypotension, bradycardia, warm dry skin below a high cord lesion; exclude bleeding first.",
+      "sourceBlockId": "b-shk-neurogenic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-windows",
+      "front": "Three windows on tissue perfusion?",
+      "back": "Skin (capillary refill over 3 s, mottling), kidney (urine under 0.5 mL/kg/h), brain (altered mentation).",
+      "sourceBlockId": "b-shk-windows",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-typeb",
+      "front": "Causes of lactate rise without hypoperfusion (type B)?",
+      "back": "Adrenaline and beta-2 agonists, liver failure, metformin, linezolid, seizures, malignancy.",
+      "sourceBlockId": "b-shk-lactate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-scvo2",
+      "front": "ScvO2 and CO2 gap thresholds?",
+      "back": "ScvO2 below 70%, or venous-arterial PCO2 gap above 6 mmHg: oxygen delivery or flow too low.",
+      "sourceBlockId": "b-shk-venous",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-rush",
+      "front": "The three parts of the RUSH exam?",
+      "back": "Pump (heart), tank (IVC, FAST, lungs), pipes (aorta, leg veins).",
+      "sourceBlockId": "b-shk-rush-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-tamponade-echo",
+      "front": "Echo signs of tamponade?",
+      "back": "Effusion with RA collapse in systole, RV collapse in diastole, plethoric IVC.",
+      "sourceBlockId": "b-shk-pump",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-pe-echo",
+      "front": "Echo signs of massive PE?",
+      "back": "RV larger than LV, D-shaped septum, McConnell sign, plethoric IVC.",
+      "sourceBlockId": "b-shk-pump",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-ivc",
+      "front": "IVC in a breathing patient: low and high right atrial pressure?",
+      "back": "Under about 2 cm and collapsing more than half: low. Over 2 cm with little collapse: high.",
+      "sourceBlockId": "b-shk-tank",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-aaa",
+      "front": "Aortic diameter that means aneurysm?",
+      "back": "Above 3 cm; in shock, ruptured until proved otherwise.",
+      "sourceBlockId": "b-shk-pipes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shk-scorpion",
+      "front": "Key drug for red scorpion sting with shock and pulmonary oedema?",
+      "back": "Prazosin (antivenom is an addition).",
+      "sourceBlockId": "b-shk-india-causes",
+      "kind": "manual"
+    }
+  ]
+}

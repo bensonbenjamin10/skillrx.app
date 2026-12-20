@@ -21,6 +21,8 @@ export interface TocTopic {
   liveSince: Date | null;
   /** Other names a doctor may type for it (`topic.aliases`); empty when the note has none. */
   aliases: string[];
+  /** Other chapters of the book it covers (`topic.alsoCovers`); empty when it covers only its own. */
+  alsoCovers: number[];
 }
 
 /** A chapter in a book's table of contents, with the numbers of the part and section it sits in (null: in none). */
@@ -61,6 +63,11 @@ export interface Catalogue {
   books(): Promise<Array<BookRecord & { liveTopics: number }>>;
   /** A book's chapters, each with its live topics in order; null when there is no such book. */
   toc(bookSlug: string): Promise<{ book: BookRecord; chapters: TocChapter[] } | null>;
+  /**
+   * Which chapters the book has, and every note whose live version or draft covers other chapters (`topic.alsoCovers`),
+   * each version listed on its own. Null when there is no such book.
+   */
+  coverage(bookSlug: string): Promise<{ chapters: number[]; covers: Array<{ slug: string; alsoCovers: number[] }> } | null>;
   /** The book's numbered parts and their sections; empty for a book whose contents were never imported. */
   parts(bookId: string): Promise<BookParts>;
   /**

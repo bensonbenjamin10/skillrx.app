@@ -1,0 +1,1464 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hiv-diagnosis-monitoring",
+    "title": "Testing for HIV and monitoring a patient",
+    "book": "harrisons-21e",
+    "chapter": 202,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 15
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ],
+    "aliases": [
+      "HIV test",
+      "HIV testing strategy",
+      "Window period",
+      "Viral load monitoring",
+      "Early infant diagnosis",
+      "Cryptococcal antigen screening"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1527,
+      "to": 1595
+    },
+    "guidelines": [
+      "WHO consolidated guidelines on HIV testing services, 2019",
+      "WHO consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring, 2021",
+      "WHO Guidelines for managing advanced HIV disease and rapid initiation of ART, 2017",
+      "WHO Guidelines for diagnosing, preventing and managing cryptococcal disease, 2022",
+      "NACO National Guidelines for HIV Care and Treatment 2021",
+      "NACO National HIV Counselling and Testing Guidelines 2024",
+      "HIV and AIDS (Prevention and Control) Act, 2017"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-hivd-strategy",
+    "q-hivd-vl"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hivd-tests",
+      "level": 1,
+      "text": "The tests and their window periods",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hivd-markers",
+      "content": [
+        {
+          "text": "After infection the markers appear in a fixed order: "
+        },
+        {
+          "text": "HIV RNA first",
+          "bold": true
+        },
+        {
+          "text": " (about 10 days), then "
+        },
+        {
+          "text": "p24 antigen",
+          "bold": true
+        },
+        {
+          "text": " (about 2 to 3 weeks), then "
+        },
+        {
+          "text": "antibody",
+          "bold": true
+        },
+        {
+          "text": " (IgM, then IgG, from about 3 weeks). The time between infection and a positive test is the "
+        },
+        {
+          "text": "window period",
+          "bold": true
+        },
+        {
+          "text": ", and it depends on which marker the test reads."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hivd-gen",
+      "caption": "HIV tests and what each one sees",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Detects",
+        "Turns positive after exposure",
+        "Use"
+      ],
+      "rows": [
+        {
+          "id": "r-rdt",
+          "cells": [
+            [
+              {
+                "text": "Rapid diagnostic test (lateral flow)"
+              }
+            ],
+            [
+              {
+                "text": "Antibody (some also p24)"
+              }
+            ],
+            [
+              {
+                "text": "About 3 to 4 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Screening and the three-test strategy in ICTCs; results in 20 minutes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-third",
+          "cells": [
+            [
+              {
+                "text": "Third-generation immunoassay (ELISA, CLIA)"
+              }
+            ],
+            [
+              {
+                "text": "IgM and IgG antibody"
+              }
+            ],
+            [
+              {
+                "text": "About 3 to 4 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Screening and confirmation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fourth",
+          "cells": [
+            [
+              {
+                "text": "Fourth-generation",
+                "bold": true
+              },
+              {
+                "text": " antigen-antibody immunoassay"
+              }
+            ],
+            [
+              {
+                "text": "p24 antigen plus antibody"
+              }
+            ],
+            [
+              {
+                "text": "About 2 to 3 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Shortens the window; preferred where acute HIV is possible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nat",
+          "cells": [
+            [
+              {
+                "text": "Nucleic acid test (HIV RNA or DNA PCR)"
+              }
+            ],
+            [
+              {
+                "text": "Viral RNA or proviral DNA"
+              }
+            ],
+            [
+              {
+                "text": "About 10 to 12 days"
+              }
+            ],
+            [
+              {
+                "text": "Infants under 18 months",
+                "bold": true
+              },
+              {
+                "text": ", acute HIV, blood bank screening"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-self",
+          "cells": [
+            [
+              {
+                "text": "HIV self-test (oral fluid or blood)"
+              }
+            ],
+            [
+              {
+                "text": "Antibody"
+              }
+            ],
+            [
+              {
+                "text": "About 3 months to be sure"
+              }
+            ],
+            [
+              {
+                "text": "A reactive self-test is confirmed at a testing centre"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hivd-window-pearl",
+      "content": [
+        {
+          "text": "A negative test inside the window period proves nothing.",
+          "bold": true
+        },
+        {
+          "text": " After a recent exposure, test now, then again at the end of the window: with a fourth-generation test, a negative at 6 weeks makes infection very unlikely."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hivd-wb-trap",
+      "title": "Where people go wrong: waiting for the Western blot",
+      "content": [
+        {
+          "text": "The Western blot and line immunoassays are "
+        },
+        {
+          "text": "no longer used to confirm HIV",
+          "bold": true
+        },
+        {
+          "text": ": they turn positive later than modern immunoassays, give indeterminate bands in early infection and delay the diagnosis. WHO advises against them. A diagnosis rests on a sequence of reactive rapid tests or immunoassays, and an indeterminate pattern is resolved by repeating the tests after 14 days or with a NAT."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hivd-q-window",
+      "questionId": "q-hivd-window"
+    },
+    {
+      "type": "text",
+      "id": "b-hivd-falsepos",
+      "content": [
+        {
+          "text": "Rapid tests are very sensitive, so a single reactive test has many false positives where prevalence is low: in India, where under 1 in 400 adults has HIV, most single reactive screens in the general population are false. That is why "
+        },
+        {
+          "text": "one reactive test is never a diagnosis",
+          "bold": true
+        },
+        {
+          "text": ", and why WHO asks that a positive diagnosis be "
+        },
+        {
+          "text": "retested before ART starts",
+          "bold": true
+        },
+        {
+          "text": ", ideally by a different operator on a new sample."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hivd-strategy",
+      "level": 1,
+      "text": "Who to test and how India confirms a result",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hivd-who-test",
+      "content": [
+        {
+          "text": "Test anyone who asks, and offer a test to everyone with: "
+        },
+        {
+          "text": "TB",
+          "bold": true
+        },
+        {
+          "text": ", any "
+        },
+        {
+          "text": "sexually transmitted infection",
+          "bold": true
+        },
+        {
+          "text": " or hepatitis B or C, "
+        },
+        {
+          "text": "pregnancy",
+          "bold": true
+        },
+        {
+          "text": " (every pregnant woman, in every trimester she is first seen), a WHO stage condition (zoster, thrush, chronic diarrhoea, weight loss), a key-population risk, a partner with HIV, and before PrEP or PEP. Children of a mother with HIV, and any child with severe malnutrition or recurrent infections, are tested too."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hivd-three",
+      "content": [
+        {
+          "text": "India uses the "
+        },
+        {
+          "text": "three-test strategy",
+          "bold": true
+        },
+        {
+          "text": " (NACO Strategy III, as WHO recommends for every country): a person is reported "
+        },
+        {
+          "text": "HIV positive only when three different tests, each using a different antigen or principle, are all reactive in sequence",
+          "bold": true
+        },
+        {
+          "text": ". The first test is the most sensitive, the next two are more specific. If the first is non-reactive, the report is negative. If the results disagree, the report is "
+        },
+        {
+          "text": "inconclusive",
+          "bold": true
+        },
+        {
+          "text": " and the person is retested after 14 days. A single test (Strategy I) is used only to screen donated blood, never to tell a person they have HIV."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hivd-alg",
+      "title": "The three-test strategy for a person aged 18 months or more",
+      "nodes": [
+        {
+          "id": "n-a1",
+          "text": "First test (A1, the most sensitive). Reactive?",
+          "branches": [
+            {
+              "label": "Non-reactive",
+              "outcome": "Report HIV negative. If the exposure was recent, retest after the window period."
+            },
+            {
+              "label": "Reactive",
+              "to": "n-a2"
+            }
+          ]
+        },
+        {
+          "id": "n-a2",
+          "text": "Second test (A2, a different antigen or principle). Reactive?",
+          "branches": [
+            {
+              "label": "Reactive",
+              "to": "n-a3"
+            },
+            {
+              "label": "Non-reactive",
+              "outcome": "Not positive. Report as the national algorithm directs (WHO reports this pattern negative); retest after the window period if the exposure was recent."
+            }
+          ]
+        },
+        {
+          "id": "n-a3",
+          "text": "Third test (A3). Reactive?",
+          "branches": [
+            {
+              "label": "Reactive",
+              "outcome": "Report HIV positive. Post-test counselling, link to the ART centre the same day, retest before ART."
+            },
+            {
+              "label": "Non-reactive",
+              "outcome": "Inconclusive. Retest after 14 days."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hivd-india",
+      "content": [
+        {
+          "text": "Testing in India happens at "
+        },
+        {
+          "text": "Integrated Counselling and Testing Centres (ICTCs)",
+          "bold": true
+        },
+        {
+          "text": " in public hospitals and health centres, through community-based screening and in private laboratories. The "
+        },
+        {
+          "text": "HIV and AIDS (Prevention and Control) Act, 2017",
+          "bold": true
+        },
+        {
+          "text": " requires "
+        },
+        {
+          "text": "informed consent",
+          "bold": true
+        },
+        {
+          "text": " for a test (except in narrow cases such as screening donated blood or a court order) and keeps the result confidential: it may be disclosed to a partner only by the treating doctor, after counselling, when there is significant risk and the patient refuses. Pre-test information and post-test counselling, with "
+        },
+        {
+          "text": "same-day linkage to an ART centre",
+          "bold": true
+        },
+        {
+          "text": ", go with every positive result. A hospital cannot refuse treatment, or make surgery conditional on a test result."
+        }
+      ],
+      "sources": [
+        "HIV and AIDS (Prevention and Control) Act, 2017",
+        "NACO National HIV Counselling and Testing Guidelines 2024"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hivd-q-strategy",
+      "questionId": "q-hivd-strategy"
+    },
+    {
+      "type": "text",
+      "id": "b-hivd-infant",
+      "content": [
+        {
+          "text": "Children under 18 months",
+          "bold": true
+        },
+        {
+          "text": " carry their mother's IgG antibody, so an antibody test only shows exposure. Diagnose with a "
+        },
+        {
+          "text": "nucleic acid test",
+          "bold": true
+        },
+        {
+          "text": ": NACO's early infant diagnosis runs "
+        },
+        {
+          "text": "HIV DNA PCR on dried blood spots from 6 weeks of age",
+          "bold": true
+        },
+        {
+          "text": ", with further tests through infancy and 6 weeks after breastfeeding stops, and an antibody test at 18 months to close the case. WHO adds testing at birth where it is available. A positive NAT is confirmed on a second sample, and ART starts at once without waiting for the confirmatory result."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hivd-consent-trap",
+      "title": "Where people go wrong: testing before surgery without consent",
+      "content": [
+        {
+          "text": "Sending a 'routine HIV' with pre-operative bloods without telling the patient is common and unlawful. Universal precautions, not the result, protect the surgeon. Offer the test with consent; a positive result must never delay or deny surgery, and a needlestick is managed with PEP from the source's tested status or presumed risk."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hivd-q-infant",
+      "questionId": "q-hivd-infant"
+    },
+    {
+      "type": "heading",
+      "id": "h-hivd-baseline",
+      "level": 1,
+      "text": "Baseline workup and monitoring on ART",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-hivd-baseline",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-cd4",
+          "text": [
+            {
+              "text": "CD4 count",
+              "bold": true
+            },
+            {
+              "text": ": decides advanced disease, prophylaxis and the screens below."
+            }
+          ]
+        },
+        {
+          "id": "i-tb",
+          "text": [
+            {
+              "text": "TB screen at every visit",
+              "bold": true
+            },
+            {
+              "text": ": the four-symptom screen (cough, fever, weight loss, night sweats), chest X-ray where possible, LF-LAM and NAAT in advanced disease."
+            }
+          ]
+        },
+        {
+          "id": "i-crag",
+          "text": [
+            {
+              "text": "Serum cryptococcal antigen",
+              "bold": true
+            },
+            {
+              "text": " if the CD4 count is below 100 (WHO strong recommendation; consider it below 200)."
+            }
+          ]
+        },
+        {
+          "id": "i-hep",
+          "text": [
+            {
+              "text": "HBsAg",
+              "bold": true
+            },
+            {
+              "text": " (it changes the regimen: tenofovir plus lamivudine must stay) and anti-HCV."
+            }
+          ]
+        },
+        {
+          "id": "i-other",
+          "text": [
+            {
+              "text": "Syphilis serology, haemoglobin, creatinine (tenofovir), ALT, glucose and lipids, pregnancy test, and cervical cancer screening in women."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hivd-vl",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "viral load is the test of treatment",
+          "bold": true
+        },
+        {
+          "text": ". NACO and WHO check it "
+        },
+        {
+          "text": "at 6 months and 12 months after starting ART, then every 12 months",
+          "bold": true
+        },
+        {
+          "text": ". WHO groups results into three bands: "
+        },
+        {
+          "text": "not detectable",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "suppressed",
+          "bold": true
+        },
+        {
+          "text": " (detectable but "
+        },
+        {
+          "text": "1,000 copies/mL or less",
+          "bold": true
+        },
+        {
+          "text": "); and "
+        },
+        {
+          "text": "unsuppressed",
+          "bold": true
+        },
+        {
+          "text": " (above 1,000). A load above 1,000 is followed by "
+        },
+        {
+          "text": "enhanced adherence counselling",
+          "bold": true
+        },
+        {
+          "text": " for 3 months and a repeat load; "
+        },
+        {
+          "text": "two loads above 1,000 three months apart, with adherence support between, is virological failure",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hivd-vl-pearl",
+      "content": [
+        {
+          "text": "Viral load, not CD4, tells you if ART is working.",
+          "bold": true
+        },
+        {
+          "text": " The CD4 count can lag for months and some patients never recover a high count despite full suppression. Where viral load is available, WHO stops routine CD4 monitoring in stable patients."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hivd-blip-trap",
+      "title": "Where people go wrong: switching for one high load",
+      "content": [
+        {
+          "text": "A single load of a few hundred copies, or a 'blip' between undetectable results, is not failure. Most raised loads on ART are "
+        },
+        {
+          "text": "missed doses",
+          "bold": true
+        },
+        {
+          "text": ", and most fall after adherence support. Switch to a new regimen only after confirmed failure with good adherence, ideally with a resistance test; switching early wastes the few options a patient has."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hivd-q-vl",
+      "questionId": "q-hivd-vl"
+    },
+    {
+      "type": "text",
+      "id": "b-hivd-cervix",
+      "content": [
+        {
+          "text": "Women with HIV get cervical cancer younger and faster. WHO advises "
+        },
+        {
+          "text": "HPV DNA screening from age 25, every 3 to 5 years",
+          "bold": true
+        },
+        {
+          "text": ", with treatment of a positive screen; visual inspection with acetic acid is used where HPV testing is not available. Invasive cervical cancer is a WHO stage 4 condition."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hivd-ahd",
+      "level": 1,
+      "text": "Advanced HIV disease: the package",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hivd-package",
+      "content": [
+        {
+          "text": "Everyone with advanced HIV disease gets the "
+        },
+        {
+          "text": "WHO package",
+          "bold": true
+        },
+        {
+          "text": ", because the deaths in the first months of ART come from TB, cryptococcal meningitis and bacterial infection, not from HIV itself."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hivd-package-table",
+      "caption": "The WHO advanced HIV disease package",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "What is done"
+      ],
+      "rows": [
+        {
+          "id": "r-screen",
+          "cells": [
+            [
+              {
+                "text": "Screen"
+              }
+            ],
+            [
+              {
+                "text": "TB",
+                "bold": true
+              },
+              {
+                "text": ": symptoms, "
+              },
+              {
+                "text": "urine LF-LAM",
+                "bold": true
+              },
+              {
+                "text": ", NAAT. "
+              },
+              {
+                "text": "Cryptococcus",
+                "bold": true
+              },
+              {
+                "text": ": serum or plasma "
+              },
+              {
+                "text": "CrAg",
+                "bold": true
+              },
+              {
+                "text": " if CD4 below 100 (consider below 200), with lumbar puncture if positive."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prevent",
+          "cells": [
+            [
+              {
+                "text": "Prevent"
+              }
+            ],
+            [
+              {
+                "text": "Co-trimoxazole",
+                "bold": true
+              },
+              {
+                "text": " prophylaxis; "
+              },
+              {
+                "text": "TB preventive treatment",
+                "bold": true
+              },
+              {
+                "text": " once active TB is excluded; "
+              },
+              {
+                "text": "fluconazole",
+                "bold": true
+              },
+              {
+                "text": " pre-emptive treatment for a positive CrAg without meningitis."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-art",
+          "cells": [
+            [
+              {
+                "text": "Start ART fast"
+              }
+            ],
+            [
+              {
+                "text": "Rapid ART, within 7 days and the same day where possible, "
+              },
+              {
+                "text": "except",
+                "bold": true
+              },
+              {
+                "text": " in cryptococcal meningitis (wait 4 to 6 weeks) and TB meningitis."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-adhere",
+          "cells": [
+            [
+              {
+                "text": "Support"
+              }
+            ],
+            [
+              {
+                "text": "Adherence counselling, and tracing anyone who misses a visit"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-children",
+          "cells": [
+            [
+              {
+                "text": "Children"
+              }
+            ],
+            [
+              {
+                "text": "Plus nutrition support and the vaccines due"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hivd-crag",
+      "content": [
+        {
+          "text": "Cryptococcal antigen appears in the blood weeks to months before meningitis.",
+          "bold": true
+        },
+        {
+          "text": " A serum CrAg screen in patients with CD4 below 100 (or below 200) finds those at risk while they are still well. A positive CrAg needs a lumbar puncture: if the CSF shows meningitis, treat it as meningitis. If there is no meningitis, give "
+        },
+        {
+          "text": "fluconazole 800 mg a day for 2 weeks, then 400 mg a day for 8 weeks, then 200 mg a day",
+          "bold": true
+        },
+        {
+          "text": " as maintenance, and start ART 2 weeks after fluconazole begins."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hivd-q-package",
+      "questionId": "q-hivd-package"
+    },
+    {
+      "type": "pearl",
+      "id": "b-hivd-crag-pearl",
+      "content": [
+        {
+          "text": "Screen CrAg before ART, not after.",
+          "bold": true
+        },
+        {
+          "text": " Starting ART in someone with silent cryptococcal antigenaemia can unmask meningitis within weeks; pre-emptive fluconazole prevents it."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hivd-ahd-trap",
+      "title": "Where people go wrong: delaying ART for every infection",
+      "content": [
+        {
+          "text": "Only two infections delay ART: "
+        },
+        {
+          "text": "cryptococcal meningitis",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "TB meningitis",
+          "bold": true
+        },
+        {
+          "text": ", because early ART there raised deaths. In pulmonary TB, PCP and most others, ART starts within 2 weeks of treatment for the infection, and delay costs lives."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hivd-q-crag",
+      "questionId": "q-hivd-crag"
+    },
+    {
+      "type": "summary",
+      "id": "b-hivd-summary",
+      "points": [
+        {
+          "id": "p-order",
+          "text": [
+            {
+              "text": "RNA about 10 days, p24 2 to 3 weeks, antibody 3 to 4 weeks. Fourth-generation tests see p24 too."
+            }
+          ]
+        },
+        {
+          "id": "p-window",
+          "text": [
+            {
+              "text": "Inside the window a negative means nothing: retest; with a fourth-generation test, 6 weeks is very reassuring."
+            }
+          ]
+        },
+        {
+          "id": "p-three",
+          "text": [
+            {
+              "text": "India confirms with three different reactive tests in sequence (Strategy III); discordant results are inconclusive and retested at 14 days."
+            }
+          ]
+        },
+        {
+          "id": "p-wb",
+          "text": [
+            {
+              "text": "No Western blot. One reactive test is never a diagnosis; retest before ART."
+            }
+          ]
+        },
+        {
+          "id": "p-law",
+          "text": [
+            {
+              "text": "HIV Act 2017: consent, confidentiality, no refusal of care; test at ICTCs, link to ART the same day."
+            }
+          ]
+        },
+        {
+          "id": "p-infant",
+          "text": [
+            {
+              "text": "Under 18 months: DNA PCR on dried blood spots from 6 weeks, more tests through infancy and after weaning; antibody at 18 months."
+            }
+          ]
+        },
+        {
+          "id": "p-vl",
+          "text": [
+            {
+              "text": "Viral load at 6 and 12 months, then yearly. Over 1,000 twice, 3 months apart with adherence support between: failure."
+            }
+          ]
+        },
+        {
+          "id": "p-ahd",
+          "text": [
+            {
+              "text": "Advanced disease package: LF-LAM, NAAT, CrAg if CD4 below 100 (or 200), co-trimoxazole, TPT, fluconazole for CrAg positive, rapid ART."
+            }
+          ]
+        },
+        {
+          "id": "p-crag",
+          "text": [
+            {
+              "text": "CrAg positive: LP. No meningitis: fluconazole 800 for 2 weeks, 400 for 8 weeks, then 200; ART at 2 weeks."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hivd-window",
+      "stem": "A nurse has a needlestick from a patient with HIV today. Her fourth-generation HIV test today is negative. What does the result mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She is not infected and needs no further testing"
+        },
+        {
+          "key": "B",
+          "text": "It shows she was HIV-negative before this exposure; infection from today cannot show yet"
+        },
+        {
+          "key": "C",
+          "text": "She should have a Western blot to confirm"
+        },
+        {
+          "key": "D",
+          "text": "It rules out infection only if her CD4 count is normal"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A negative result feels final, but no test can detect infection acquired hours ago.",
+          "C": "The Western blot sounds like a confirmation, but it is obsolete and turns positive even later.",
+          "D": "CD4 counts say nothing about a new exposure."
+        },
+        "whyRight": "A baseline test shows her status before the exposure. Any infection from today would turn a fourth-generation test positive only after 2 to 3 weeks, so she is retested at the end of the window, while on PEP.",
+        "memoryCues": [
+          "Baseline test: status before, not after."
+        ],
+        "allOptions": {
+          "A": "Window period ignored.",
+          "B": "Correct.",
+          "C": "Obsolete.",
+          "D": "Irrelevant."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on HIV testing services, 2019"
+          },
+          {
+            "source": "NACO National Guidelines for HIV Care and Treatment 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hiv",
+        "testing"
+      ],
+      "teaches": [
+        "b-hivd-markers",
+        "b-hivd-window-pearl"
+      ]
+    },
+    {
+      "id": "q-hivd-strategy",
+      "stem": "At an ICTC a 34-year-old man's first rapid test is reactive, the second (a different kit) is reactive, and the third is non-reactive. What is reported?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HIV positive, because two of three tests are reactive"
+        },
+        {
+          "key": "B",
+          "text": "HIV negative, because the last test is non-reactive"
+        },
+        {
+          "key": "C",
+          "text": "Inconclusive; retest after 14 days"
+        },
+        {
+          "key": "D",
+          "text": "HIV positive, pending a CD4 count"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A majority vote feels fair, but the strategy needs all three reactive.",
+          "B": "The last result is not a tie-breaker; one non-reactive test cannot cancel two reactive ones.",
+          "D": "A CD4 count does not diagnose HIV."
+        },
+        "whyRight": "Under the three-test strategy, a positive report needs all three tests reactive. Discordant results are inconclusive and the person is retested after 14 days, when an early infection will have matured.",
+        "memoryCues": [
+          "Three for three, or it is not positive."
+        ],
+        "allOptions": {
+          "A": "Wrong rule.",
+          "B": "Wrong rule.",
+          "C": "Correct.",
+          "D": "Not diagnostic."
+        },
+        "references": [
+          {
+            "source": "NACO National HIV Counselling and Testing Guidelines 2024"
+          },
+          {
+            "source": "WHO consolidated guidelines on HIV testing services, 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hiv",
+        "testing",
+        "india"
+      ],
+      "teaches": [
+        "b-hivd-three",
+        "b-hivd-alg"
+      ]
+    },
+    {
+      "id": "q-hivd-infant",
+      "stem": "A baby born to a mother with HIV is 6 weeks old and well. What test diagnoses HIV in the baby?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HIV antibody rapid test"
+        },
+        {
+          "key": "B",
+          "text": "HIV DNA PCR on a dried blood spot"
+        },
+        {
+          "key": "C",
+          "text": "CD4 count"
+        },
+        {
+          "key": "D",
+          "text": "p24 antigen at 18 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The antibody test is the standard test in adults, but at 6 weeks it detects the mother's antibody.",
+          "C": "A CD4 count is not a diagnostic test, and infant values are much higher than adult ones.",
+          "D": "Waiting for 18 months misses the window when early ART saves lives."
+        },
+        "whyRight": "Maternal IgG crosses the placenta and lasts up to 18 months, so infants are diagnosed with a nucleic acid test. NACO uses DNA PCR on dried blood spots from 6 weeks.",
+        "memoryCues": [
+          "Under 18 months: test the virus, not the antibody."
+        ],
+        "allOptions": {
+          "A": "Shows maternal antibody.",
+          "B": "Correct.",
+          "C": "Not diagnostic.",
+          "D": "Too late."
+        },
+        "references": [
+          {
+            "source": "NACO National Guidelines for HIV Care and Treatment 2021"
+          },
+          {
+            "source": "WHO consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring, 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hiv",
+        "infant",
+        "testing"
+      ],
+      "teaches": [
+        "b-hivd-infant"
+      ]
+    },
+    {
+      "id": "q-hivd-vl",
+      "stem": "A woman on TLD for 2 years has a viral load of 4,200 copies/mL, her first raised result. She admits missing doses after a family death. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Switch to a protease inhibitor regimen now"
+        },
+        {
+          "key": "B",
+          "text": "Enhanced adherence counselling and repeat the viral load after 3 months"
+        },
+        {
+          "key": "C",
+          "text": "Add a fourth drug"
+        },
+        {
+          "key": "D",
+          "text": "Stop ART until she is ready"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Switching feels decisive, but one raised load is not failure and dolutegravir resistance is uncommon.",
+          "C": "Adding a drug to a failing regimen breeds resistance to it.",
+          "D": "Stopping ART brings rebound and CD4 loss."
+        },
+        "whyRight": "One load above 1,000 is followed by enhanced adherence counselling and a repeat load at 3 months. Failure is two loads above 1,000 with adherence support in between.",
+        "memoryCues": [
+          "One high load: counsel and repeat.",
+          "Two high loads with support between: failure."
+        ],
+        "allOptions": {
+          "A": "Premature.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Harmful."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring, 2021"
+          },
+          {
+            "source": "NACO National Guidelines for HIV Care and Treatment 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hiv",
+        "viral load",
+        "art"
+      ],
+      "teaches": [
+        "b-hivd-vl"
+      ]
+    },
+    {
+      "id": "q-hivd-package",
+      "stem": "A newly diagnosed man has a CD4 count of 90 cells/µL and no symptoms. Which screening test is part of the WHO advanced HIV disease package for him?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum cryptococcal antigen"
+        },
+        {
+          "key": "B",
+          "text": "Toxoplasma IgM"
+        },
+        {
+          "key": "C",
+          "text": "Routine brain MRI"
+        },
+        {
+          "key": "D",
+          "text": "CMV PCR in blood"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Toxoplasma is a risk below 100, but it is prevented with co-trimoxazole, not screened by IgM.",
+          "C": "Imaging the brain feels thorough but has no role without symptoms.",
+          "D": "CMV disease is a risk below 50, but screening blood CMV PCR is not part of the package."
+        },
+        "whyRight": "Below CD4 200, a serum CrAg finds silent cryptococcal antigenaemia so pre-emptive fluconazole can prevent meningitis. Urine LF-LAM and NAAT screen for TB.",
+        "memoryCues": [
+          "CrAg below 200; LF-LAM for TB."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not part of the package.",
+          "C": "Not indicated.",
+          "D": "Not part of the package."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for managing advanced HIV disease and rapid initiation of ART, 2017"
+          },
+          {
+            "source": "WHO Guidelines for diagnosing, preventing and managing cryptococcal disease, 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hiv",
+        "advanced hiv disease"
+      ],
+      "teaches": [
+        "b-hivd-package-table"
+      ]
+    },
+    {
+      "id": "q-hivd-crag",
+      "stem": "A man with CD4 of 70 has a positive serum CrAg. He has no headache and a normal examination; CSF from a lumbar puncture is normal with a negative CSF CrAg. What is the plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start ART today and recheck CrAg in a month"
+        },
+        {
+          "key": "B",
+          "text": "Fluconazole 800 mg a day for 2 weeks, then 400 mg a day for 8 weeks, then 200 mg a day; start ART after 2 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Amphotericin B and flucytosine for 2 weeks"
+        },
+        {
+          "key": "D",
+          "text": "No treatment: he has no meningitis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Rapid ART is the rule, but starting it with untreated antigenaemia can unmask meningitis.",
+          "C": "Induction with amphotericin is for meningitis, which the LP has excluded.",
+          "D": "Antigenaemia without meningitis still progresses to meningitis without treatment."
+        },
+        "whyRight": "A positive serum CrAg without meningitis is treated pre-emptively with fluconazole, and ART follows 2 weeks later.",
+        "memoryCues": [
+          "CrAg positive, CSF clear: fluconazole 800, 400, 200."
+        ],
+        "allOptions": {
+          "A": "Risks unmasking.",
+          "B": "Correct.",
+          "C": "Over-treatment.",
+          "D": "Leaves him at risk."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for diagnosing, preventing and managing cryptococcal disease, 2022"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hiv",
+        "cryptococcus"
+      ],
+      "teaches": [
+        "b-hivd-crag",
+        "b-hivd-crag-pearl"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hivd-order",
+      "front": "Order HIV markers appear?",
+      "back": "RNA (about 10 days), p24 antigen (2 to 3 weeks), antibody (3 to 4 weeks).",
+      "sourceBlockId": "b-hivd-markers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-fourth",
+      "front": "What does a fourth-generation test add?",
+      "back": "p24 antigen as well as antibody: a shorter window, about 2 to 3 weeks.",
+      "sourceBlockId": "b-hivd-gen",
+      "kind": "manual",
+      "sourcePart": "r-fourth"
+    },
+    {
+      "id": "c-hivd-window",
+      "front": "A negative test inside the window period means?",
+      "back": "Nothing about the recent exposure: retest at the end of the window.",
+      "sourceBlockId": "b-hivd-window-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-wb",
+      "front": "Is the Western blot used to confirm HIV?",
+      "back": "No: it is late and indeterminate in early infection; WHO advises against it.",
+      "sourceBlockId": "b-hivd-wb-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-three",
+      "front": "NACO Strategy III?",
+      "back": "Positive only when three different tests are reactive in sequence; discordant: inconclusive, retest at 14 days.",
+      "sourceBlockId": "b-hivd-three",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-strategy1",
+      "front": "Where is a single HIV test (Strategy I) used?",
+      "back": "Only to screen donated blood; never to diagnose a person.",
+      "sourceBlockId": "b-hivd-three",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-act",
+      "front": "HIV Act 2017: two duties for a doctor?",
+      "back": "Informed consent for testing and confidentiality of the result; no refusal or conditioning of care.",
+      "sourceBlockId": "b-hivd-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-infant",
+      "front": "Diagnosing HIV under 18 months?",
+      "back": "Nucleic acid test (DNA PCR on dried blood spot) from 6 weeks; antibody shows maternal IgG.",
+      "sourceBlockId": "b-hivd-infant",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-vlsched",
+      "front": "Viral load schedule on ART?",
+      "back": "6 months, 12 months, then every 12 months.",
+      "sourceBlockId": "b-hivd-vl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-failure",
+      "front": "Virological failure?",
+      "back": "Two viral loads above 1,000 copies/mL 3 months apart, with enhanced adherence counselling between.",
+      "sourceBlockId": "b-hivd-vl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-cd4mon",
+      "front": "CD4 or viral load to judge ART?",
+      "back": "Viral load; CD4 lags and may never fully recover.",
+      "sourceBlockId": "b-hivd-vl-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-cervix",
+      "front": "Cervical screening in women with HIV (WHO)?",
+      "back": "HPV DNA from age 25, every 3 to 5 years.",
+      "sourceBlockId": "b-hivd-cervix",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-package",
+      "front": "Screens in the WHO advanced HIV disease package?",
+      "back": "TB: symptoms, urine LF-LAM, NAAT. Cryptococcus: serum CrAg if CD4 below 100 (consider below 200).",
+      "sourceBlockId": "b-hivd-package-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-delay",
+      "front": "Which two infections delay ART?",
+      "back": "Cryptococcal meningitis (4 to 6 weeks) and TB meningitis.",
+      "sourceBlockId": "b-hivd-ahd-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hivd-crag",
+      "front": "CrAg positive, no meningitis?",
+      "back": "Fluconazole 800 mg a day for 2 weeks, 400 for 8 weeks, then 200; ART after 2 weeks.",
+      "sourceBlockId": "b-hivd-crag",
+      "kind": "manual"
+    }
+  ]
+}

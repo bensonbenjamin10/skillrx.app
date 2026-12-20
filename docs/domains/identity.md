@@ -78,6 +78,9 @@ E.164 phone (for WhatsApp) and the first word of their display name (null before
 Billing asks `DirectoryService.exists(id)` before it makes an order, captures a payment or opens a plan: false for an
 id that is no doctor, which is what a deleted account's id is (`billing.md`, "An account that is gone").
 
+`DirectoryService.idByPhone(e164)` gives the doctor id for an exact E.164 number, or null: engagement uses it for a
+WhatsApp STOP or START reply (R1-212).
+
 Billing's admin plan grants (R1-185) find the account behind a number an admin typed through
 `DirectoryService.findByTypedPhone(typed)`: `{ doctorId, displayName, phoneLast4 }`, VALIDATION_FAILED for a number
 that is not a mobile one, NOT_FOUND when no account has it (none is created). The typed number is read by
@@ -270,8 +273,8 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 | path | `profiles`, `plan_settings`, `goal_changes`, `plan_says` | nothing |
 | learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels, highlights and the calls that kept them, handwriting (strokes, the changes that made and erased them, note counters) | nothing |
 | billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. Pseudonymous: the doctor's id and the gateway's and the stores' own ids (which those companies can tie to the payer), no name, phone or email (`billing.md`) |
-| engagement | `reminders` | nothing |
-| messaging | `push_devices` | nothing |
+| engagement | `reminders`, `nudge_settings` | nothing |
+| messaging | `push_devices`, `deliveries` | nothing |
 | ops | the admin connector's sign-ins, grants (their used refresh tokens go with them) and confirmations; also any admin's preview of a change to this doctor (`set_doctor_credentials`, `delete_doctor_account`, `keep_doctor_account`: it holds their name and id) | `mcp_tool_calls`: what an admin did through the connector (the arguments only as a keyed hash) |
 | content | no eraser | who edited, signed off and added media, and the audit trail: an admin's acts on the notes. A signer's public name as learners saw it (`reviewer_display`) stays on every note they signed: the privacy text must say so |
 
@@ -410,6 +413,19 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   tests). `APP_ENV` is required with no default; staging and production refuse to boot without all three Twilio keys,
   and `NODE_ENV=production` cannot run as `local`. There is no configurable test code any more: real WhatsApp sign-in
   was confirmed on staging on 11 Dec 2026, so `DEV_VERIFICATION_CODE` was removed from the code and the Railway staging variable deleted.
+- **Store review sign-in** (App Review and Google Play review cannot receive a WhatsApp code). `REVIEW_SIGN_IN_PHONE`
+  (E.164) and `REVIEW_SIGN_IN_CODE` (6 digits, not a repeated or running sequence), both or neither, set only in the
+  server's env: that ONE number signs in with that ONE code and nothing is sent to it. It is never a code for any other
+  number (`adapters/review`, wrapping the real sender). Everything in front of the vendor still applies: a code must be
+  asked for first, and wrong tries lock the number as for a doctor. Each use logs `REVIEW_SIGN_IN_START`,
+  `REVIEW_SIGN_IN_APPROVED` or `REVIEW_SIGN_IN_WRONG` (never the code); boot logs `REVIEW_SIGN_IN_ON`. Unset: off. The
+  number should be one the owner holds and uses for nothing else, since it can never get a real code while set. Boot
+  refuses a number that sign-in would rewrite or refuse (`normalisePhone` must return it unchanged: a mobile, canonical
+  E.164). Because the code does not change per send, wrong guesses add up (about 75 a day at the send and try caps), so
+  `REVIEW_SIGN_IN_WRONG` logs at error level, the code is rotated after each store review, and both keys are unset
+  between reviews. Anyone who learns the number can lock it with wrong tries, as for any doctor; the fix during a
+  review is a new `REVIEW_SIGN_IN_PHONE`. The reviewer's account is an ordinary doctor account (onboarding, reminders
+  go to the number if turned on). `start` still logs `CODE_SENT` beside `REVIEW_SIGN_IN_START` for that number.
 
 ## Clients
 

@@ -1,0 +1,3625 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "vte-diagnosis",
+    "title": "DVT and PE: who gets them and how to diagnose them",
+    "book": "harrisons-21e",
+    "chapter": 279,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Venous thromboembolism",
+      "VTE diagnosis",
+      "DVT",
+      "Pulmonary embolism",
+      "Wells score",
+      "D-dimer",
+      "PERC rule",
+      "YEARS algorithm",
+      "CTPA",
+      "sPESI",
+      "Virchow triad"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2091,
+      "to": 2100
+    },
+    "guidelines": [
+      "ESC 2019 Guidelines on acute pulmonary embolism",
+      "2026 AHA/ACC guideline for acute pulmonary embolism",
+      "ASH 2018 guidelines on the diagnosis of VTE",
+      "CHEST 2021 antithrombotic therapy for VTE (2nd update)",
+      "NICE NG158 (2020, updated 2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T20:00:00Z"
+  },
+  "warmup": [
+    "q-vted-age-ddimer",
+    "q-vted-esc-class"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-vted-virchow",
+      "level": 1,
+      "text": "Why veins clot, and who is at risk",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-vted-one-disease",
+      "content": [
+        {
+          "text": "Deep-vein thrombosis (DVT) and pulmonary embolism (PE) are "
+        },
+        {
+          "text": "one disease, venous thromboembolism (VTE)",
+          "bold": true
+        },
+        {
+          "text": ", seen at two sites. Most emboli that reach the lung break off from the "
+        },
+        {
+          "text": "proximal leg veins",
+          "bold": true
+        },
+        {
+          "text": " (popliteal, femoral, iliac) or the pelvic veins. Calf-vein clots embolise less often, but about a quarter of them grow upward if left alone. Many patients with a proximal DVT have a silent PE on a scan, and many with PE have a leg clot that never caused symptoms."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vted-virchow",
+      "content": [
+        {
+          "text": "Rudolf Virchow named the three things that let blood clot in a vein, and they still organise the history. "
+        },
+        {
+          "text": "Stasis",
+          "bold": true
+        },
+        {
+          "text": ": bed rest, a plaster cast, a long journey, heart failure, paralysis. "
+        },
+        {
+          "text": "Vessel wall injury",
+          "bold": true
+        },
+        {
+          "text": ": surgery or trauma to the leg or pelvis, a central venous catheter, previous DVT that scarred the valves. "
+        },
+        {
+          "text": "Hypercoagulability",
+          "bold": true
+        },
+        {
+          "text": ": cancer, pregnancy and the puerperium, oestrogen pills and hormone therapy, inflammation and infection, inherited or acquired thrombophilia. Many patients have more than one; a hip fracture supplies all three at once."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vted-risk-table",
+      "caption": "How strongly each factor raises the risk of VTE (after the ESC 2019 grouping)",
+      "rowHeaders": true,
+      "columns": [
+        "Strength",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-strong",
+          "cells": [
+            [
+              {
+                "text": "Strong",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Lower-limb fracture; hip or knee replacement; major trauma; spinal cord injury; hospital stay for heart failure or atrial fibrillation in the last 3 months; myocardial infarction in the last 3 months; previous VTE"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-moderate",
+          "cells": [
+            [
+              {
+                "text": "Moderate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Active cancer (highest with metastases and during chemotherapy); central venous lines; oestrogen pills, hormone therapy or IVF; the postpartum period; pneumonia, urinary infection or HIV; inflammatory bowel disease and autoimmune disease; stroke with paralysis; heart or respiratory failure; superficial vein thrombosis; thrombophilia; knee arthroscopy; blood transfusion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-weak",
+          "cells": [
+            [
+              {
+                "text": "Weak",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bed rest over 3 days; long sitting travel; older age; obesity; pregnancy; varicose veins; diabetes; hypertension; laparoscopic surgery"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vted-provoked-pearl",
+      "content": [
+        {
+          "text": "Label every VTE as "
+        },
+        {
+          "text": "provoked or unprovoked",
+          "bold": true
+        },
+        {
+          "text": " on the day you diagnose it. A clot after a major transient factor such as surgery has a low risk of coming back once treatment stops; an unprovoked clot or one with a persisting factor such as cancer does not. That one label later decides "
+        },
+        {
+          "text": "how long to anticoagulate",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vted-thrombophilia",
+      "content": [
+        {
+          "text": "Inherited thrombophilias include "
+        },
+        {
+          "text": "factor V Leiden",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "prothrombin G20210A",
+          "bold": true
+        },
+        {
+          "text": " variant, and deficiency of "
+        },
+        {
+          "text": "antithrombin, protein C or protein S",
+          "bold": true
+        },
+        {
+          "text": ". The key acquired one is the "
+        },
+        {
+          "text": "antiphospholipid syndrome (APS)",
+          "bold": true
+        },
+        {
+          "text": ". Testing rarely changes treatment, so it is not routine after a first provoked clot. It is worth doing for APS when the result would change the drug, because a DOAC is a poor choice in high-risk APS. Do not test protein C, S or antithrombin during the acute clot or on anticoagulants: levels fall falsely, and warfarin lowers protein C and S."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-vted-india-burden",
+      "content": [
+        {
+          "text": "VTE was long thought to be uncommon in Indians, and that belief still costs lives through missed prophylaxis. In the Indian arm of the multinational "
+        },
+        {
+          "text": "ENDORSE",
+          "bold": true
+        },
+        {
+          "text": " study (10 hospitals), about 6 in 10 surgical and 4 in 10 medical inpatients were at risk of VTE, yet "
+        },
+        {
+          "text": "fewer than 1 in 5 at-risk patients received recommended prophylaxis",
+          "bold": true
+        },
+        {
+          "text": ". The thrombophilia pattern also differs: the 2024 NAMS task force notes that factor V Leiden and the prothrombin variant, common causes in Europeans, play a limited role in Indians, while "
+        },
+        {
+          "text": "hyperhomocysteinaemia",
+          "bold": true
+        },
+        {
+          "text": ", often from vitamin B12 and folate deficiency, recurs in Indian series."
+        }
+      ],
+      "sources": [
+        "Pinjala R. ENDORSE, results from the Indian subset data. Indian J Med Res 2012",
+        "NAMS task force report on venous thromboembolism. Ann Natl Acad Med Sci (India) 2024"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vted-provoked",
+      "questionId": "q-vted-provoked"
+    },
+    {
+      "type": "heading",
+      "id": "h-vted-dvt",
+      "level": 1,
+      "text": "Diagnosing DVT: probability, D-dimer, ultrasound",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vted-dvt-clinical",
+      "content": [
+        {
+          "text": "The leg tells you little on its own. Pain, swelling, warmth and redness of one calf or thigh are common but non-specific; cellulitis, a ruptured Baker cyst, muscle tear and lymphoedema mimic them. A difference of "
+        },
+        {
+          "text": "more than 3 cm in calf circumference",
+          "bold": true
+        },
+        {
+          "text": " (measured 10 cm below the tibial tuberosity) is a useful sign. Homans sign is unreliable and should not be used. Left-sided DVT is more common, partly because the right common iliac artery crosses and compresses the left common iliac vein ("
+        },
+        {
+          "text": "May-Thurner",
+          "bold": true
+        },
+        {
+          "text": "). The extreme form is "
+        },
+        {
+          "text": "phlegmasia cerulea dolens",
+          "bold": true
+        },
+        {
+          "text": ": a massively swollen, blue, painful leg with threatened arterial supply, a limb emergency."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vted-wells-dvt",
+      "caption": "Wells score for DVT: each item scores 1 point unless shown",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-cancer",
+          "cells": [
+            [
+              {
+                "text": "Active cancer (treated in the last 6 months or palliative)"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-paralysis",
+          "cells": [
+            [
+              {
+                "text": "Paralysis, paresis or recent plaster cast of a leg"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bedridden",
+          "cells": [
+            [
+              {
+                "text": "Bedridden 3 days or more, or major surgery in the last 12 weeks"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tender",
+          "cells": [
+            [
+              {
+                "text": "Tenderness along the deep veins"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-wholeleg",
+          "cells": [
+            [
+              {
+                "text": "Whole leg swollen"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-calf",
+          "cells": [
+            [
+              {
+                "text": "Calf swelling more than 3 cm larger than the other side"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pitting",
+          "cells": [
+            [
+              {
+                "text": "Pitting oedema in the symptomatic leg only"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-collateral",
+          "cells": [
+            [
+              {
+                "text": "Collateral superficial (non-varicose) veins"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-previous",
+          "cells": [
+            [
+              {
+                "text": "Previous documented DVT"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-alternative",
+          "cells": [
+            [
+              {
+                "text": "Another diagnosis at least as likely as DVT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "minus 2",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-reading",
+          "cells": [
+            [
+              {
+                "text": "Reading the total"
+              }
+            ],
+            [
+              {
+                "text": "2 or more: DVT likely. 1 or less: DVT unlikely",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vted-ddimer",
+      "content": [
+        {
+          "text": "D-dimer",
+          "bold": true
+        },
+        {
+          "text": " is a breakdown product of cross-linked fibrin. A sensitive assay is almost always raised in acute VTE, so a "
+        },
+        {
+          "text": "normal value rules VTE out when clinical probability is low or unlikely",
+          "bold": true
+        },
+        {
+          "text": ". It is not specific: it rises with age, pregnancy, cancer, infection, surgery, trauma and inflammation, so a raised value proves nothing. Two rules follow. Never send it when probability is high (a negative result would not stop you scanning). And above 50 years use an "
+        },
+        {
+          "text": "age-adjusted cut-off: age multiplied by 10 µg/L (FEU)",
+          "bold": true
+        },
+        {
+          "text": ", so a 75-year-old is negative below 750 µg/L. This keeps safety and lets more older patients avoid imaging."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vted-cus",
+      "content": [
+        {
+          "text": "Compression ultrasound (CUS)",
+          "bold": true
+        },
+        {
+          "text": " is the test for DVT. A normal vein collapses completely under gentle probe pressure; a vein that "
+        },
+        {
+          "text": "does not compress",
+          "bold": true
+        },
+        {
+          "text": " holds thrombus. A "
+        },
+        {
+          "text": "2-point",
+          "bold": true
+        },
+        {
+          "text": " scan checks the common femoral and popliteal veins only; it misses calf clots, so a negative 2-point scan in a patient with a positive D-dimer or a likely score is "
+        },
+        {
+          "text": "repeated after about a week",
+          "bold": true
+        },
+        {
+          "text": ". A "
+        },
+        {
+          "text": "whole-leg",
+          "bold": true
+        },
+        {
+          "text": " scan includes the calf veins and needs no repeat, but finds isolated calf clots of uncertain importance. Contrast venography is now rarely needed; CT or MR venography helps for iliac and pelvic clots."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vted-wells-ddimer",
+      "questionId": "q-vted-wells-ddimer"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-vted-dvt-algo",
+      "title": "Suspected leg DVT",
+      "nodes": [
+        {
+          "id": "n-wells",
+          "text": "Wells score for DVT?",
+          "branches": [
+            {
+              "label": "Unlikely (1 or less)",
+              "to": "n-dd"
+            },
+            {
+              "label": "Likely (2 or more)",
+              "to": "n-us"
+            }
+          ]
+        },
+        {
+          "id": "n-dd",
+          "text": "D-dimer (age-adjusted over 50)",
+          "branches": [
+            {
+              "label": "Negative",
+              "outcome": "DVT excluded; look for another cause."
+            },
+            {
+              "label": "Positive",
+              "to": "n-us"
+            }
+          ]
+        },
+        {
+          "id": "n-us",
+          "text": "Compression ultrasound",
+          "branches": [
+            {
+              "label": "Non-compressible proximal vein",
+              "outcome": "Proximal DVT: anticoagulate."
+            },
+            {
+              "label": "Normal 2-point scan",
+              "to": "n-repeat"
+            }
+          ]
+        },
+        {
+          "id": "n-repeat",
+          "text": "D-dimer positive or DVT still likely?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Repeat ultrasound in about 1 week, or do a whole-leg scan now."
+            },
+            {
+              "label": "No (D-dimer negative)",
+              "outcome": "DVT excluded."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vted-dvt-trap",
+      "title": "Where people go wrong: the D-dimer in the wrong patient",
+      "content": [
+        {
+          "text": "Two errors are common. One is sending a D-dimer to a 30-week pregnant woman, an inpatient after surgery or an elderly patient with pneumonia, then scanning because it is high. In these groups a positive result is expected and adds nothing. The other is the reverse: a "
+        },
+        {
+          "text": "likely",
+          "bold": true
+        },
+        {
+          "text": " Wells score with a negative D-dimer, sent home. "
+        },
+        {
+          "text": "When probability is high, go straight to imaging.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vted-age-ddimer",
+      "questionId": "q-vted-age-ddimer"
+    },
+    {
+      "type": "text",
+      "id": "b-vted-other-sites",
+      "content": [
+        {
+          "text": "Two other clots are common in practice. "
+        },
+        {
+          "text": "Upper-limb DVT",
+          "bold": true
+        },
+        {
+          "text": " is usually tied to a central line, a pacemaker wire or cancer; effort thrombosis in a young athlete ("
+        },
+        {
+          "text": "Paget-Schroetter",
+          "bold": true
+        },
+        {
+          "text": ") follows thoracic outlet compression. It is found by ultrasound and treated like leg DVT. "
+        },
+        {
+          "text": "Superficial vein thrombosis",
+          "bold": true
+        },
+        {
+          "text": " is not trivial: a clot at least 5 cm long, or within 3 cm of the saphenofemoral junction, carries a real risk of extending into the deep system. The first is treated with "
+        },
+        {
+          "text": "fondaparinux 2.5 mg daily for 45 days",
+          "bold": true
+        },
+        {
+          "text": "; the second is treated as a DVT."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vted-cus-repeat",
+      "questionId": "q-vted-cus-repeat"
+    },
+    {
+      "type": "heading",
+      "id": "h-vted-pe",
+      "level": 1,
+      "text": "Suspecting and confirming PE",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-vted-pe-physio",
+      "content": [
+        {
+          "text": "A large embolus suddenly raises "
+        },
+        {
+          "text": "pulmonary vascular resistance",
+          "bold": true
+        },
+        {
+          "text": ". The thin-walled right ventricle (RV) cannot generate much more pressure, so it "
+        },
+        {
+          "text": "dilates",
+          "bold": true
+        },
+        {
+          "text": ". Its wall tension rises and its oxygen supply falls, so it becomes ischaemic, and troponin leaks. The dilated RV pushes the septum into the left ventricle, which then fills poorly; cardiac output and blood pressure fall, which starves the RV further. This "
+        },
+        {
+          "text": "RV spiral",
+          "bold": true
+        },
+        {
+          "text": " is what kills in PE. Hypoxaemia comes from ventilation-perfusion mismatch, low mixed venous oxygen and, sometimes, right-to-left shunting through a patent foramen ovale. Small peripheral emboli cause "
+        },
+        {
+          "text": "pulmonary infarction",
+          "bold": true
+        },
+        {
+          "text": ", with pleuritic pain and haemoptysis, but little strain."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vted-pe-clinical",
+      "content": [
+        {
+          "text": "Breathlessness",
+          "bold": true
+        },
+        {
+          "text": " of sudden onset is the commonest symptom; "
+        },
+        {
+          "text": "tachypnoea",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "tachycardia",
+          "bold": true
+        },
+        {
+          "text": " the commonest signs. Pleuritic chest pain, haemoptysis, syncope and unexplained hypotension complete the picture. The routine tests mostly rule other things in: the "
+        },
+        {
+          "text": "ECG",
+          "bold": true
+        },
+        {
+          "text": " usually shows only sinus tachycardia; signs of RV strain (T inversion in V1 to V4, new right bundle branch block, S1Q3T3) mean a larger clot but are insensitive. The "
+        },
+        {
+          "text": "chest X-ray",
+          "bold": true
+        },
+        {
+          "text": " is often normal; a wedge-shaped peripheral opacity (Hampton hump) or regional oligaemia (Westermark sign) are rare. Blood gases show hypoxaemia with "
+        },
+        {
+          "text": "hypocapnia",
+          "bold": true
+        },
+        {
+          "text": ", but a normal PaO2 does not exclude PE."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-vted-ecg-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "adfcb01133ccbc7a2af9c67fd0f2f56a7ecb5ca4e3fd669bef50a23117eca07a",
+        "width": 1600,
+        "height": 887
+      },
+      "alt": "Twelve-lead ECG with rhythm strips, showing a fast regular narrow-complex rhythm. Red arrows and labels mark an S wave in lead I, a Q wave in lead III and an inverted T wave in lead III.",
+      "caption": "Sinus tachycardia with the S1Q3T3 pattern (S wave in I, Q wave and inverted T in III) in a young man with a saddle embolus. A pointer to RV strain, but most patients with PE do not show it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "ECG showing sinus tachycardia with an S1Q3T3 pattern in pulmonary embolism (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13830035/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2026;18(11):e119016, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-vted-wells-pe",
+      "caption": "Clinical probability of PE: the Wells score",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-dvt-signs",
+          "cells": [
+            [
+              {
+                "text": "Clinical signs of DVT"
+              }
+            ],
+            [
+              {
+                "text": "3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pe-likely",
+          "cells": [
+            [
+              {
+                "text": "PE the most likely diagnosis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hr",
+          "cells": [
+            [
+              {
+                "text": "Heart rate above 100"
+              }
+            ],
+            [
+              {
+                "text": "1.5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-immob",
+          "cells": [
+            [
+              {
+                "text": "Immobilised 3 days or more, or surgery in the last 4 weeks"
+              }
+            ],
+            [
+              {
+                "text": "1.5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prior",
+          "cells": [
+            [
+              {
+                "text": "Previous DVT or PE"
+              }
+            ],
+            [
+              {
+                "text": "1.5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-haemoptysis",
+          "cells": [
+            [
+              {
+                "text": "Haemoptysis"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            [
+              {
+                "text": "Active cancer"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-two-level",
+          "cells": [
+            [
+              {
+                "text": "Reading the total (two levels)"
+              }
+            ],
+            [
+              {
+                "text": "4 or less: PE unlikely. More than 4: PE likely",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vted-geneva",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "revised Geneva score",
+          "bold": true
+        },
+        {
+          "text": " does the same job with objective items only (age over 65, previous VTE, recent surgery or fracture, active cancer, one-sided leg pain, haemoptysis, heart rate, and pain on deep palpation with one-sided oedema), so it does not depend on the doctor's judgement that PE is the most likely diagnosis. Either score, or experienced gestalt, is acceptable; what matters is that "
+        },
+        {
+          "text": "probability is estimated before any test is ordered",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vted-ecg",
+      "questionId": "q-vted-ecg"
+    },
+    {
+      "type": "text",
+      "id": "b-vted-perc",
+      "content": [
+        {
+          "text": "When your gestalt says PE is "
+        },
+        {
+          "text": "unlikely (below about 15%)",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "PERC rule",
+          "bold": true
+        },
+        {
+          "text": " can stop testing altogether. All eight must be true: age under 50; heart rate under 100; oxygen saturation 95% or more; no haemoptysis; no oestrogen use; no previous DVT or PE; no one-sided leg swelling; no surgery or trauma needing hospital care in the past 4 weeks. "
+        },
+        {
+          "text": "PERC-negative: no D-dimer needed.",
+          "bold": true
+        },
+        {
+          "text": " One failed item sends the patient to D-dimer, not to CT. PERC is not for patients who already look moderately likely."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vted-years",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "YEARS",
+          "bold": true
+        },
+        {
+          "text": " algorithm cuts CT use by raising the D-dimer threshold when no high-risk feature is present. Ask three questions: clinical signs of DVT? haemoptysis? PE the most likely diagnosis? With "
+        },
+        {
+          "text": "none",
+          "bold": true
+        },
+        {
+          "text": ", PE is excluded if the D-dimer is "
+        },
+        {
+          "text": "below 1000 ng/mL",
+          "bold": true
+        },
+        {
+          "text": "; with "
+        },
+        {
+          "text": "one or more",
+          "bold": true
+        },
+        {
+          "text": ", the usual "
+        },
+        {
+          "text": "500 ng/mL",
+          "bold": true
+        },
+        {
+          "text": " applies. Everyone above the threshold has CT. A version adapted for pregnancy (with leg ultrasound first when there are leg symptoms) has been tested and is used in some centres."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vted-imaging",
+      "content": [
+        {
+          "text": "CT pulmonary angiography (CTPA)",
+          "bold": true
+        },
+        {
+          "text": " is the standard test: a filling defect in a contrast-filled pulmonary artery confirms PE, and the same scan measures the RV and finds other causes. Its costs are contrast (kidneys, allergy) and radiation. A "
+        },
+        {
+          "text": "ventilation-perfusion (V/Q) scan",
+          "bold": true
+        },
+        {
+          "text": " suits patients with renal failure, contrast allergy, pregnancy or a young woman's breast tissue: a "
+        },
+        {
+          "text": "normal perfusion scan excludes PE",
+          "bold": true
+        },
+        {
+          "text": ", and a high-probability scan confirms it, but many results are non-diagnostic. "
+        },
+        {
+          "text": "Echocardiography",
+          "bold": true
+        },
+        {
+          "text": " cannot exclude PE in a stable patient. Its role is the patient "
+        },
+        {
+          "text": "in shock who cannot go to CT",
+          "bold": true
+        },
+        {
+          "text": ": no RV dilatation makes PE an unlikely cause of the shock; a dilated, hypokinetic RV justifies treating for high-risk PE."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-vted-ctpa-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "1d0f67d372f43c99e4b0648b9d516b71727857cbc6e84cef7aa5cbbb04bb980c",
+        "width": 1064,
+        "height": 1483
+      },
+      "alt": "CT pulmonary angiogram in three panels. Panel A, a coronal image, shows dark filling defects in the bright contrast of the main pulmonary artery bifurcation and both main pulmonary arteries, marked by yellow arrows. Panels B and C, axial images, show a dark filling defect in the right pulmonary artery marked by a yellow arrow.",
+      "caption": "CTPA with a saddle embolus: thrombus (dark) straddles the bifurcation of the main pulmonary artery and extends into both main arteries (A, coronal), with central filling defects on axial images (B, C).",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT pulmonary angiography showing a saddle embolus with bilateral central filling defects (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13809852/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Clin Case Rep 2026;14(11):e73845, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-vted-pregnancy-dx",
+      "content": [
+        {
+          "text": "Pregnancy",
+          "bold": true
+        },
+        {
+          "text": " needs the same answer with less radiation. A D-dimer below the threshold still counts (with pregnancy-adapted rules), though it is often raised. If there are leg symptoms, do "
+        },
+        {
+          "text": "compression ultrasound first",
+          "bold": true
+        },
+        {
+          "text": ": a DVT treats both problems and avoids chest imaging. Otherwise a chest X-ray, then a "
+        },
+        {
+          "text": "perfusion scan",
+          "bold": true
+        },
+        {
+          "text": " if the X-ray is normal, or CTPA. Both give the fetus a dose far below the level linked to harm; CTPA gives the mother's breasts much more radiation, one reason to prefer a perfusion scan when the X-ray is normal. "
+        },
+        {
+          "text": "Never withhold imaging because of pregnancy",
+          "bold": true
+        },
+        {
+          "text": ": a missed PE is the greater danger."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-vted-pe-algo",
+      "title": "Suspected PE",
+      "nodes": [
+        {
+          "id": "n-unstable",
+          "text": "Shock or sustained hypotension?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-ctnow"
+            },
+            {
+              "label": "No",
+              "to": "n-prob"
+            }
+          ]
+        },
+        {
+          "id": "n-ctnow",
+          "text": "CTPA available at once and patient fit to go?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "CTPA; if PE, treat as high-risk PE."
+            },
+            {
+              "label": "No",
+              "to": "n-echo"
+            }
+          ]
+        },
+        {
+          "id": "n-echo",
+          "text": "Bedside echo: RV dilated and hypokinetic?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as high-risk PE; confirm with CTPA when stable."
+            },
+            {
+              "label": "No",
+              "outcome": "PE unlikely to be the cause; look for another cause of shock."
+            }
+          ]
+        },
+        {
+          "id": "n-prob",
+          "text": "Clinical probability (Wells, Geneva, YEARS or gestalt)?",
+          "branches": [
+            {
+              "label": "Low, and PERC all negative",
+              "outcome": "No test needed; PE excluded."
+            },
+            {
+              "label": "Low or intermediate (PE unlikely)",
+              "to": "n-dd"
+            },
+            {
+              "label": "High (PE likely)",
+              "outcome": "Start anticoagulation unless bleeding risk forbids; CTPA."
+            }
+          ]
+        },
+        {
+          "id": "n-dd",
+          "text": "D-dimer (age-adjusted, or YEARS threshold)",
+          "branches": [
+            {
+              "label": "Negative",
+              "outcome": "PE excluded."
+            },
+            {
+              "label": "Positive",
+              "outcome": "CTPA; V/Q scan if CT contrast is unsafe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vted-perc",
+      "questionId": "q-vted-perc"
+    },
+    {
+      "type": "question",
+      "id": "b-q-vted-shock-echo",
+      "questionId": "q-vted-shock-echo"
+    },
+    {
+      "type": "heading",
+      "id": "h-vted-risk",
+      "level": 1,
+      "text": "How sick is this PE: risk stratification",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vted-risk-why",
+      "content": [
+        {
+          "text": "Once PE is confirmed, the next question is "
+        },
+        {
+          "text": "how likely the patient is to die in the next 30 days",
+          "bold": true
+        },
+        {
+          "text": ", because that decides who needs reperfusion, who needs monitoring and who can go home. Three things predict it: "
+        },
+        {
+          "text": "haemodynamic instability",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "clinical severity",
+          "bold": true
+        },
+        {
+          "text": " (a score such as sPESI) and "
+        },
+        {
+          "text": "RV involvement",
+          "bold": true
+        },
+        {
+          "text": " (on imaging and by biomarkers)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vted-instability",
+      "content": [
+        {
+          "text": "Haemodynamic instability",
+          "bold": true
+        },
+        {
+          "text": " defines high-risk PE. It means any one of: "
+        },
+        {
+          "text": "cardiac arrest",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "obstructive shock",
+          "bold": true
+        },
+        {
+          "text": " (systolic pressure below 90 mmHg, or vasopressors needed to keep it at 90, with signs of poor organ perfusion); or "
+        },
+        {
+          "text": "persistent hypotension",
+          "bold": true
+        },
+        {
+          "text": " (systolic below 90, or a fall of 40 mmHg or more, for over 15 minutes, not explained by arrhythmia, hypovolaemia or sepsis)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vted-spesi",
+      "caption": "Simplified PESI (sPESI): one point for each",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            [
+              {
+                "text": "Age over 80"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cancer2",
+          "cells": [
+            [
+              {
+                "text": "Cancer"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cardiopulm",
+          "cells": [
+            [
+              {
+                "text": "Chronic heart failure or chronic lung disease"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hr110",
+          "cells": [
+            [
+              {
+                "text": "Heart rate 110 or more"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sbp",
+          "cells": [
+            [
+              {
+                "text": "Systolic pressure below 100 mmHg"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sat",
+          "cells": [
+            [
+              {
+                "text": "Arterial oxygen saturation below 90%"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-read",
+          "cells": [
+            [
+              {
+                "text": "Reading"
+              }
+            ],
+            [
+              {
+                "text": "0: low 30-day mortality (about 1%). 1 or more: higher risk",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vted-rv",
+      "content": [
+        {
+          "text": "RV dysfunction",
+          "bold": true
+        },
+        {
+          "text": " is read on imaging and in the blood. On "
+        },
+        {
+          "text": "CTPA",
+          "bold": true
+        },
+        {
+          "text": ", an RV-to-LV diameter ratio of "
+        },
+        {
+          "text": "1.0 or more",
+          "bold": true
+        },
+        {
+          "text": " is the key sign. On "
+        },
+        {
+          "text": "echo",
+          "bold": true
+        },
+        {
+          "text": ": a dilated RV, a flattened septum, reduced TAPSE (below about 16 mm), and the "
+        },
+        {
+          "text": "McConnell sign",
+          "bold": true
+        },
+        {
+          "text": " (a hypokinetic RV free wall with a moving apex). "
+        },
+        {
+          "text": "Troponin",
+          "bold": true
+        },
+        {
+          "text": " marks RV injury; "
+        },
+        {
+          "text": "BNP or NT-proBNP",
+          "bold": true
+        },
+        {
+          "text": " marks RV stretch. Each predicts a worse course in a normotensive patient."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-vted-rv-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "ef2769c2670071d4b1453b11140b42a0086fe6b063cffb56befb64d917a5929b",
+        "width": 992,
+        "height": 953
+      },
+      "alt": "Axial CT slice through the heart. The right ventricle is large and bright with contrast; a yellow dotted line across it reads 56.0 mm. The left ventricle is small; a yellow dotted line across it reads 16.0 mm.",
+      "caption": "CTPA in acute PE: a markedly dilated right ventricle (56 mm) beside a small left ventricle (16 mm). An RV/LV ratio of 1.0 or more marks RV overload.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Axial CT pulmonary angiography showing right ventricular dilatation with RV/LV ratio above 1.0 in acute PE (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13809852/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Clin Case Rep 2026;14(11):e73845, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-vted-esc-classes",
+      "caption": "ESC 2019 early mortality risk classes in acute PE",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "Unstable",
+        "sPESI 1+ (or PESI III to V)",
+        "RV dysfunction on imaging",
+        "Raised troponin"
+      ],
+      "rows": [
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Not needed"
+              }
+            ],
+            [
+              {
+                "text": "Usually present"
+              }
+            ],
+            [
+              {
+                "text": "Not needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-int-high",
+          "cells": [
+            [
+              {
+                "text": "Intermediate-high",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ],
+            [
+              {
+                "text": "Yes"
+              }
+            ],
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-int-low",
+          "cells": [
+            [
+              {
+                "text": "Intermediate-low",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ],
+            [
+              {
+                "text": "Yes"
+              }
+            ],
+            [
+              {
+                "text": "One or neither"
+              }
+            ],
+            [
+              {
+                "text": "One or neither"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Low",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ],
+            [
+              {
+                "text": "No (sPESI 0)"
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vted-spesi",
+      "questionId": "q-vted-spesi"
+    },
+    {
+      "type": "pearl",
+      "id": "b-vted-esc-pearl",
+      "content": [
+        {
+          "text": "Intermediate-high = normotensive + RV dysfunction on imaging + raised troponin.",
+          "bold": true
+        },
+        {
+          "text": " These patients are not given routine thrombolysis, but they are watched closely because some go into shock in the first days. A patient with sPESI 0 who nonetheless has RV dilatation or a raised troponin is classed "
+        },
+        {
+          "text": "intermediate-low",
+          "bold": true
+        },
+        {
+          "text": ", not low."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vted-aha",
+      "content": [
+        {
+          "text": "The first "
+        },
+        {
+          "text": "AHA/ACC acute PE guideline (2026)",
+          "bold": true
+        },
+        {
+          "text": " replaces 'massive' and 'submassive' with clinical categories "
+        },
+        {
+          "text": "A to E",
+          "bold": true
+        },
+        {
+          "text": ": A, incidental PE without symptoms; B, symptomatic with a low severity score (such as sPESI 0); C, an elevated score, subdivided by RV findings and biomarkers; D, incipient cardiopulmonary failure (transient hypotension or normotensive shock); E, cardiopulmonary failure (shock or cardiac arrest). An R modifier flags respiratory compromise. The ESC classes remain the language of most exams and of this note; the logic, that shock and RV injury drive treatment, is the same."
+        }
+      ],
+      "segments": [
+        "resident"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vted-risk-trap",
+      "title": "Where people go wrong: 'massive' and 'submassive'",
+      "content": [
+        {
+          "text": "The old words cause two errors. A "
+        },
+        {
+          "text": "normotensive",
+          "bold": true
+        },
+        {
+          "text": " patient with a big clot burden on CT is not high-risk; clot size on the scan does not define the class, haemodynamics and the RV do. And a patient whose blood pressure is falling slowly, with rising lactate and cold peripheries, is in shock "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the systolic reaches 90: "
+        },
+        {
+          "text": "look for hypoperfusion, not only the number",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vted-esc-class",
+      "questionId": "q-vted-esc-class"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-vted-lesson",
+      "title": "Breathless in the ward: from suspicion to risk class",
+      "minutes": 6,
+      "reason": "PE diagnosis is a chain of decisions in a fixed order: probability, the right test for that probability, then risk class. Making each call on one patient teaches the order better than reading the rules.",
+      "intro": "Work one inpatient from a vague suspicion to a confirmed PE with a risk class.",
+      "case": [
+        {
+          "text": "A 72-year-old woman, 5 days into a stay for pneumonia, becomes "
+        },
+        {
+          "text": "suddenly breathless",
+          "bold": true
+        },
+        {
+          "text": ". HR 108, BP 128/76, SpO2 91% on air. Her right calf is swollen."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-prob",
+          "prompt": "How likely is PE by the two-level Wells score?",
+          "hint": "Add the leg, the heart rate and the immobility; is PE the most likely diagnosis?",
+          "why": [
+            {
+              "text": "Signs of DVT (3), heart rate over 100 (1.5), immobilised for days (1.5): already "
+            },
+            {
+              "text": "6",
+              "bold": true
+            },
+            {
+              "text": ", above 4. "
+            },
+            {
+              "text": "PE likely.",
+              "bold": true
+            }
+          ],
+          "options": [
+            {
+              "id": "op-unlikely",
+              "text": "PE unlikely (4 or less)",
+              "why": "The swollen calf alone scores 3; with tachycardia and bed rest she passes 4."
+            },
+            {
+              "id": "op-likely",
+              "text": "PE likely (more than 4)",
+              "right": true
+            },
+            {
+              "id": "op-perc",
+              "text": "Apply PERC and stop",
+              "why": "PERC is only for low probability, and she fails several items (age, heart rate, saturation, leg)."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-test",
+          "prompt": "PE is likely. What now?",
+          "hint": "A negative D-dimer would not stop you.",
+          "why": [
+            {
+              "text": "At high probability, "
+            },
+            {
+              "text": "start anticoagulation",
+              "bold": true
+            },
+            {
+              "text": " (no contraindication) and go "
+            },
+            {
+              "text": "straight to CTPA",
+              "bold": true
+            },
+            {
+              "text": ". A D-dimer adds nothing and would be raised by pneumonia anyway."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-dd",
+              "text": "D-dimer first",
+              "why": "A negative D-dimer cannot exclude PE at high probability, and in pneumonia it will be positive."
+            },
+            {
+              "id": "op-ct",
+              "text": "Start anticoagulation and request CTPA",
+              "right": true
+            },
+            {
+              "id": "op-echo",
+              "text": "Echo to diagnose PE",
+              "why": "Echo cannot exclude PE in a stable patient; it is the test for the unstable one who cannot reach CT."
+            },
+            {
+              "id": "op-wait",
+              "text": "Treat the pneumonia and observe",
+              "why": "A likely PE left untreated can kill; empirical anticoagulation is standard while imaging is arranged."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-findings",
+          "prompt": "CTPA confirms bilateral segmental PE. Sort her findings: does each push her risk up or not?",
+          "adds": [
+            {
+              "text": "CTPA: bilateral segmental emboli; RV/LV ratio 1.2. Troponin raised. BP 126/74."
+            }
+          ],
+          "why": [
+            {
+              "text": "sPESI counts saturation below 90%, heart rate 110 or more, systolic below 100, age over 80, cancer, chronic heart or lung disease. Her RV ratio and troponin are the RV markers."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-up",
+              "label": "Raises her risk"
+            },
+            {
+              "id": "bin-no",
+              "label": "Does not"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-rv",
+              "text": "RV/LV ratio 1.2 on CT",
+              "bin": "bin-up",
+              "why": "A ratio of 1.0 or more is RV dysfunction."
+            },
+            {
+              "id": "it-trop",
+              "text": "Raised troponin",
+              "bin": "bin-up",
+              "why": "Troponin marks RV injury."
+            },
+            {
+              "id": "it-bp",
+              "text": "Systolic pressure 126 mmHg",
+              "bin": "bin-no",
+              "why": "She is normotensive: not high-risk, and no sPESI point."
+            },
+            {
+              "id": "it-age",
+              "text": "Age 72",
+              "bin": "bin-no",
+              "why": "sPESI scores age over 80 only."
+            },
+            {
+              "id": "it-segmental",
+              "text": "Clots are segmental, not central",
+              "bin": "bin-no",
+              "why": "Clot location on CT does not set the class; the RV and haemodynamics do."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-class",
+          "prompt": "Her sPESI is 1 (an earlier saturation of 89%). Which ESC class?",
+          "hint": "Normotensive, with both RV imaging and troponin positive.",
+          "why": [
+            {
+              "text": "Normotensive, sPESI 1 or more, RV dysfunction on CT "
+            },
+            {
+              "text": "and",
+              "bold": true
+            },
+            {
+              "text": " raised troponin: "
+            },
+            {
+              "text": "intermediate-high",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-high",
+              "text": "High risk",
+              "why": "High risk needs haemodynamic instability; she is normotensive."
+            },
+            {
+              "id": "op-ih",
+              "text": "Intermediate-high",
+              "right": true
+            },
+            {
+              "id": "op-il",
+              "text": "Intermediate-low",
+              "why": "Intermediate-low has one or neither of RV dysfunction and troponin; she has both."
+            },
+            {
+              "id": "op-low",
+              "text": "Low",
+              "why": "Low needs sPESI 0 and no RV marker."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-plan",
+          "prompt": "What does intermediate-high mean for her care today?",
+          "why": [
+            {
+              "text": "The class changes the setting and the watchfulness, not the drug: no routine lysis."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Anticoagulate (often unfractionated heparin for the first days) and monitor",
+              "bold": true
+            },
+            {
+              "text": " in a high-dependency bed. "
+            },
+            {
+              "text": "No routine thrombolysis.",
+              "bold": true
+            },
+            {
+              "text": " If she decompensates, rescue reperfusion. The treatment note covers each step."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Estimate probability first. Her swollen calf (3), heart rate over 100 (1.5) and days in bed (1.5) give a Wells score of 6: PE likely. At high probability skip the D-dimer, start anticoagulation and get a CTPA. Once PE is confirmed, set the risk class: she is normotensive, so not high-risk; sPESI is 1 or more; the CT shows RV/LV 1.2 and troponin is raised, so both RV markers are positive: intermediate-high. That means anticoagulation and close monitoring, no routine thrombolysis, and rescue reperfusion if she deteriorates."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vted-intermediate-low",
+      "questionId": "q-vted-intermediate-low"
+    },
+    {
+      "type": "summary",
+      "id": "b-vted-summary",
+      "points": [
+        {
+          "id": "p-one",
+          "text": [
+            {
+              "text": "DVT and PE are one disease; most emboli come from proximal leg and pelvic veins."
+            }
+          ]
+        },
+        {
+          "id": "p-virchow",
+          "text": [
+            {
+              "text": "Virchow: stasis, wall injury, hypercoagulability. Label every clot provoked or unprovoked."
+            }
+          ]
+        },
+        {
+          "id": "p-wells-dvt",
+          "text": [
+            {
+              "text": "Wells DVT: 2 or more likely. Unlikely: D-dimer first. Likely: ultrasound first."
+            }
+          ]
+        },
+        {
+          "id": "p-ddimer",
+          "text": [
+            {
+              "text": "D-dimer rules out, never in. Over 50: cut-off = age x 10 µg/L."
+            }
+          ]
+        },
+        {
+          "id": "p-cus",
+          "text": [
+            {
+              "text": "A non-compressible vein is a DVT. Negative 2-point scan with positive D-dimer: repeat in a week."
+            }
+          ]
+        },
+        {
+          "id": "p-perc",
+          "text": [
+            {
+              "text": "Low gestalt + all 8 PERC items: no testing. YEARS: no items, D-dimer cut-off 1000."
+            }
+          ]
+        },
+        {
+          "id": "p-ctpa",
+          "text": [
+            {
+              "text": "CTPA confirms; normal perfusion scan excludes; echo is for the patient in shock."
+            }
+          ]
+        },
+        {
+          "id": "p-pregnancy",
+          "text": [
+            {
+              "text": "Pregnancy: leg ultrasound first if leg symptoms; never withhold imaging."
+            }
+          ]
+        },
+        {
+          "id": "p-risk",
+          "text": [
+            {
+              "text": "High risk = unstable. Intermediate-high = sPESI 1+, RV dysfunction and raised troponin."
+            }
+          ]
+        },
+        {
+          "id": "p-rv",
+          "text": [
+            {
+              "text": "CT RV/LV 1.0 or more, McConnell sign and troponin mark RV strain."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-vted-provoked",
+      "stem": [
+        {
+          "text": "A 34-year-old woman develops a proximal DVT 2 weeks after an open appendicectomy. She has no other illness and takes no hormones. How is this clot best classified?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Unprovoked VTE"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Provoked by a major transient risk factor"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Provoked by a persistent risk factor"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Thrombophilia-related VTE until tested"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "She is young and otherwise well, so it can feel 'out of the blue'. But surgery with general anaesthesia in the past few weeks is a strong transient trigger."
+            }
+          ],
+          "C": [
+            {
+              "text": "A persistent factor is one that stays, such as active cancer or inflammatory bowel disease. Surgery is over and done."
+            }
+          ],
+          "D": [
+            {
+              "text": "Young age tempts a thrombophilia label, but testing after a clearly provoked clot rarely changes anything, and a label is not given before a test."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Major surgery in the preceding weeks is a "
+          },
+          {
+            "text": "major transient risk factor",
+            "bold": true
+          },
+          {
+            "text": ". Her recurrence risk after 3 months of treatment is low, so this label points to stopping at 3 months."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Surgery, fracture, plaster: transient. Cancer, IBD: persistent."
+            }
+          ],
+          [
+            {
+              "text": "The label decides the duration."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No identifiable trigger."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: surgery in the past weeks."
+            }
+          ],
+          "C": [
+            {
+              "text": "A factor that persists, like cancer."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a category used to plan treatment."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Deep-Venous Thrombosis and Pulmonary Thromboembolism"
+          },
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vte",
+        "risk-factors"
+      ],
+      "teaches": [
+        "b-vted-provoked-pearl",
+        "b-vted-risk-table"
+      ]
+    },
+    {
+      "id": "q-vted-wells-ddimer",
+      "stem": [
+        {
+          "text": "A 45-year-old man has a painful, swollen left calf after a football injury 2 days ago. He has no other risk factors. The only DVT feature is calf swelling more than 3 cm larger than the right; a muscle tear seems at least as likely as DVT. What is the best next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Compression ultrasound of the left leg"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "D-dimer"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Start enoxaparin and arrange ultrasound"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "CT venography"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Ultrasound is the definitive test, so it feels safest. But his Wells score is 1 minus 2, well into 'unlikely', where a negative D-dimer alone excludes DVT and spares the scan."
+            }
+          ],
+          "C": [
+            {
+              "text": "Empirical anticoagulation is right when probability is high and imaging is delayed. At low probability it only adds bleeding risk."
+            }
+          ],
+          "D": [
+            {
+              "text": "CT venography is for iliac or pelvic clots when ultrasound cannot see them; it is not a first test for a calf."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "His Wells score is "
+          },
+          {
+            "text": "minus 1",
+            "bold": true
+          },
+          {
+            "text": " (calf swelling 1, alternative diagnosis minus 2): "
+          },
+          {
+            "text": "DVT unlikely",
+            "bold": true
+          },
+          {
+            "text": ". A normal D-dimer ends the work-up; only a positive one leads to ultrasound."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Unlikely: D-dimer first. Likely: image first."
+            }
+          ],
+          [
+            {
+              "text": "Wells has a minus 2: think of the muscle tear."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "For a likely score or a positive D-dimer."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: low probability, so rule out with D-dimer."
+            }
+          ],
+          "C": [
+            {
+              "text": "Only when probability is high and imaging delayed."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a first-line test."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Deep-Venous Thrombosis and Pulmonary Thromboembolism"
+          },
+          {
+            "source": "ASH 2018 guidelines on the diagnosis of VTE"
+          },
+          {
+            "source": "NICE NG158 (2020, updated 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dvt",
+        "wells",
+        "d-dimer"
+      ],
+      "teaches": [
+        "b-vted-wells-dvt",
+        "b-vted-ddimer"
+      ]
+    },
+    {
+      "id": "q-vted-age-ddimer",
+      "stem": [
+        {
+          "text": "A 78-year-old woman with a 'DVT unlikely' Wells score has a D-dimer of 640 µg/L FEU. The laboratory's standard cut-off is 500 µg/L. What does this result mean?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Positive: arrange compression ultrasound"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Negative: DVT is excluded"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Indeterminate: repeat the D-dimer in 24 hours"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Uninterpretable at her age: go straight to ultrasound"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "640 is above the printed cut-off of 500, so the report flags it high. But above 50 the cut-off is age times 10: 780 µg/L for her."
+            }
+          ],
+          "C": [
+            {
+              "text": "Repeating a D-dimer does not help; one value read against the right cut-off is enough."
+            }
+          ],
+          "D": [
+            {
+              "text": "D-dimer is less specific in old age, which is exactly why the cut-off rises with age rather than the test being dropped."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With the "
+          },
+          {
+            "text": "age-adjusted cut-off",
+            "bold": true
+          },
+          {
+            "text": " (78 x 10 = "
+          },
+          {
+            "text": "780 µg/L",
+            "bold": true
+          },
+          {
+            "text": "), 640 is negative. With an unlikely score, DVT is excluded without imaging."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Over 50: age x 10."
+            }
+          ],
+          [
+            {
+              "text": "The cut-off grows old with the patient."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong cut-off used."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: below her age-adjusted cut-off."
+            }
+          ],
+          "C": [
+            {
+              "text": "No role for repeating."
+            }
+          ],
+          "D": [
+            {
+              "text": "Age-adjusting keeps the test useful."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Deep-Venous Thrombosis and Pulmonary Thromboembolism"
+          },
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "ASH 2018 guidelines on the diagnosis of VTE"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "d-dimer",
+        "age-adjusted"
+      ],
+      "teaches": [
+        "b-vted-ddimer"
+      ]
+    },
+    {
+      "id": "q-vted-cus-repeat",
+      "stem": [
+        {
+          "text": "A 52-year-old man with a Wells score of 3 for DVT has a positive D-dimer. A 2-point compression ultrasound of the femoral and popliteal veins is normal. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "DVT excluded; discharge"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Repeat the ultrasound in about a week, or do a whole-leg scan"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Contrast venography today"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Start anticoagulation for 3 months anyway"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A normal scan feels final. But a 2-point scan does not look at the calf, and a calf clot can grow into the popliteal vein within days."
+            }
+          ],
+          "C": [
+            {
+              "text": "Venography is accurate but invasive and rarely needed; a repeat or whole-leg ultrasound answers the question."
+            }
+          ],
+          "D": [
+            {
+              "text": "Treating without a diagnosis commits him to months of bleeding risk for a clot he may not have."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A normal "
+          },
+          {
+            "text": "2-point",
+            "bold": true
+          },
+          {
+            "text": " scan with a likely score or positive D-dimer leaves a calf clot possible. "
+          },
+          {
+            "text": "Repeat the scan at about 1 week",
+            "bold": true
+          },
+          {
+            "text": " (to catch extension) or scan the whole leg now."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "2-point negative + D-dimer positive = scan again in a week."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Unsafe with a likely score."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Rarely needed now."
+            }
+          ],
+          "D": [
+            {
+              "text": "No treatment without a diagnosis."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Deep-Venous Thrombosis and Pulmonary Thromboembolism"
+          },
+          {
+            "source": "ASH 2018 guidelines on the diagnosis of VTE"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dvt",
+        "ultrasound"
+      ],
+      "teaches": [
+        "b-vted-cus",
+        "b-vted-dvt-algo"
+      ]
+    },
+    {
+      "id": "q-vted-ecg",
+      "stem": [
+        {
+          "text": "A 30-year-old woman on the oral contraceptive pill has sudden breathlessness. Her ECG shows only sinus tachycardia at 112 per minute. What does this ECG tell you about PE?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "PE is unlikely because there is no S1Q3T3 pattern"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Sinus tachycardia is the commonest ECG finding in PE; it neither confirms nor excludes it"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A normal axis excludes a large PE"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The ECG confirms PE when combined with the pill history"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "S1Q3T3 is the textbook PE ECG, so its absence seems reassuring. It is present in only a minority and appears in other causes of RV strain."
+            }
+          ],
+          "C": [
+            {
+              "text": "Axis shifts are late and unreliable; a normal axis says nothing about clot size."
+            }
+          ],
+          "D": [
+            {
+              "text": "The pill raises probability, but no ECG pattern confirms PE; imaging does."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The ECG in PE is most often "
+          },
+          {
+            "text": "sinus tachycardia alone",
+            "bold": true
+          },
+          {
+            "text": ". Its main job is to find another diagnosis (an infarct, pericarditis). Strain patterns mark a bigger clot but are insensitive. Her probability decides the next test."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "S1Q3T3: famous, not frequent."
+            }
+          ],
+          [
+            {
+              "text": "The ECG rules other things in, not PE out."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "S1Q3T3 is insensitive."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Axis does not exclude PE."
+            }
+          ],
+          "D": [
+            {
+              "text": "Only imaging confirms PE."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Deep-Venous Thrombosis and Pulmonary Thromboembolism"
+          },
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pe",
+        "ecg"
+      ],
+      "teaches": [
+        "b-vted-pe-clinical"
+      ]
+    },
+    {
+      "id": "q-vted-perc",
+      "stem": [
+        {
+          "text": "A 28-year-old man has pleuritic chest pain after a cough for 3 days. Your gestalt probability of PE is low. Heart rate 92, SpO2 97%, no haemoptysis, no leg swelling, no recent surgery, no previous VTE, no hormone use. What should you do about PE?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Send a D-dimer"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Nothing further: PE is excluded by the PERC rule"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "CTPA to be safe"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Wells score, then D-dimer whatever the score"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "D-dimer is the usual first test at low probability. But when gestalt is low and all eight PERC items are met, even the D-dimer adds more false positives than it finds PE."
+            }
+          ],
+          "C": [
+            {
+              "text": "CT is for a likely score or a positive D-dimer. In a PERC-negative patient it mostly finds incidental nodules and radiation."
+            }
+          ],
+          "D": [
+            {
+              "text": "A score is reasonable, but sending a D-dimer whatever it shows ignores that PERC has already answered the question."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Low gestalt plus "
+          },
+          {
+            "text": "all eight PERC criteria met",
+            "bold": true
+          },
+          {
+            "text": ": PE risk is below the risk of testing. No D-dimer, no CT."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "PERC: only at low probability, all eight, then stop."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not needed when PERC-negative."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Overtesting."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unnecessary."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "Kline JA et al. PERC rule, J Thromb Haemost 2004"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pe",
+        "perc"
+      ],
+      "teaches": [
+        "b-vted-perc"
+      ]
+    },
+    {
+      "id": "q-vted-shock-echo",
+      "stem": [
+        {
+          "text": "A 66-year-old man collapses on day 4 after a hip operation. BP 76/48 mmHg on norepinephrine; he is too unstable to move to CT. Bedside echo shows a dilated, hypokinetic right ventricle with a small, underfilled left ventricle. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Wait until he is stable enough for CTPA before any PE treatment"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Treat as high-risk PE now"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Large fluid boluses to fill the left ventricle"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Send a D-dimer to decide"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Confirmation by CT is the rule in stable patients. In shock, waiting can be fatal; echo evidence of RV overload is enough to act."
+            }
+          ],
+          "C": [
+            {
+              "text": "The small LV tempts fluids, but it is underfilled because the RV is failing and pushing the septum across. More volume dilates the RV further."
+            }
+          ],
+          "D": [
+            {
+              "text": "D-dimer cannot confirm anything and will be raised after surgery anyway."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In shock with a "
+          },
+          {
+            "text": "dilated, failing RV",
+            "bold": true
+          },
+          {
+            "text": " on bedside echo and no other cause, the ESC pathway is to "
+          },
+          {
+            "text": "treat as high-risk PE",
+            "bold": true
+          },
+          {
+            "text": " (reperfusion) without waiting for CT."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Shock + RV overload on echo = act as high-risk PE."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Unsafe in shock."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Harms the failing RV."
+            }
+          ],
+          "D": [
+            {
+              "text": "No value here."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "Harrison's 21e, Deep-Venous Thrombosis and Pulmonary Thromboembolism"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "pe",
+        "shock",
+        "echo"
+      ],
+      "teaches": [
+        "b-vted-imaging",
+        "b-vted-pe-algo"
+      ]
+    },
+    {
+      "id": "q-vted-spesi",
+      "stem": [
+        {
+          "text": "A 58-year-old man with confirmed PE has HR 96, BP 134/80, SpO2 94%, no cancer and no chronic heart or lung disease. What is his sPESI?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "0"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "1"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "2"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Cannot be calculated without troponin"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "A heart rate of 96 feels fast, but sPESI scores only 110 or more."
+            }
+          ],
+          "C": [
+            {
+              "text": "Saturation of 94% seems low, but sPESI scores below 90%."
+            }
+          ],
+          "D": [
+            {
+              "text": "Troponin is part of the ESC class, not of sPESI, which is purely clinical."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "None of the six items is present: "
+          },
+          {
+            "text": "sPESI 0",
+            "bold": true
+          },
+          {
+            "text": ". He may be low risk, provided imaging and biomarkers (if done) show no RV involvement."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "sPESI: 80, cancer, heart-lung, 110, 100, 90."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "No item reaches its threshold."
+            }
+          ],
+          "C": [
+            {
+              "text": "No item reaches its threshold."
+            }
+          ],
+          "D": [
+            {
+              "text": "sPESI is clinical only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "Jiménez D et al. sPESI, Arch Intern Med 2010"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pe",
+        "spesi"
+      ],
+      "teaches": [
+        "b-vted-spesi"
+      ]
+    },
+    {
+      "id": "q-vted-esc-class",
+      "stem": [
+        {
+          "text": "A 61-year-old woman with PE has BP 118/72, sPESI 1, an RV/LV ratio of 1.3 on CTPA and a raised high-sensitivity troponin. What is her ESC 2019 risk class?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "High risk"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Intermediate-high risk"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Intermediate-low risk"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Low risk"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A big RV and raised troponin sound dangerous. But high risk is defined by haemodynamic instability, and she is normotensive."
+            }
+          ],
+          "C": [
+            {
+              "text": "Intermediate-low has one or neither of the two RV markers; she has both."
+            }
+          ],
+          "D": [
+            {
+              "text": "Low risk needs sPESI 0 and no RV marker."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Normotensive, sPESI 1 or more, RV dysfunction on imaging "
+          },
+          {
+            "text": "and",
+            "bold": true
+          },
+          {
+            "text": " raised troponin: "
+          },
+          {
+            "text": "intermediate-high",
+            "bold": true
+          },
+          {
+            "text": ". Anticoagulate and monitor; no routine lysis."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Both RV markers + normal BP = intermediate-high."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Needs instability."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Only one marker or none."
+            }
+          ],
+          "D": [
+            {
+              "text": "sPESI 0 and no markers."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "Harrison's 21e, Deep-Venous Thrombosis and Pulmonary Thromboembolism"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pe",
+        "risk-class"
+      ],
+      "teaches": [
+        "b-vted-esc-classes",
+        "b-vted-esc-pearl"
+      ]
+    },
+    {
+      "id": "q-vted-intermediate-low",
+      "stem": [
+        {
+          "text": "A 45-year-old man with PE has sPESI 0, normal blood pressure and a normal troponin, but CTPA shows an RV/LV ratio of 1.1. How should he be classed?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Low risk: suitable for early discharge"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Intermediate-low risk"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Intermediate-high risk"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "High risk"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "sPESI 0 normally means low risk, so discharge seems natural. But an RV sign on imaging moves him up a class despite the score."
+            }
+          ],
+          "C": [
+            {
+              "text": "Intermediate-high needs both RV dysfunction on imaging and a raised troponin; his troponin is normal."
+            }
+          ],
+          "D": [
+            {
+              "text": "He is haemodynamically stable."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "sPESI 0 with "
+          },
+          {
+            "text": "RV dysfunction on imaging",
+            "bold": true
+          },
+          {
+            "text": " (or a raised troponin) is classed "
+          },
+          {
+            "text": "intermediate-low",
+            "bold": true
+          },
+          {
+            "text": " by ESC 2019. He should not be sent home early on the score alone."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "sPESI 0 is low only if the RV is clean."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "An RV sign overrides sPESI 0."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Needs troponin as well."
+            }
+          ],
+          "D": [
+            {
+              "text": "Needs instability."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "pe",
+        "risk-class"
+      ],
+      "teaches": [
+        "b-vted-esc-pearl",
+        "b-vted-rv"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-vted-one",
+      "front": [
+        {
+          "text": "Where do most pulmonary emboli come from?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Proximal leg veins (popliteal, femoral, iliac) and pelvic veins."
+        }
+      ],
+      "sourceBlockId": "b-vted-one-disease",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-virchow",
+      "front": [
+        {
+          "text": "Virchow's triad?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Stasis, vessel wall injury, hypercoagulability."
+        }
+      ],
+      "sourceBlockId": "b-vted-virchow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-strong",
+      "front": [
+        {
+          "text": "Name four strong risk factors for VTE."
+        }
+      ],
+      "back": [
+        {
+          "text": "Lower-limb fracture, hip or knee replacement, major trauma, spinal cord injury (also recent MI or HF admission, previous VTE)."
+        }
+      ],
+      "sourceBlockId": "b-vted-risk-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-provoked",
+      "front": [
+        {
+          "text": "Why label a VTE provoked or unprovoked?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It decides how long to anticoagulate."
+        }
+      ],
+      "sourceBlockId": "b-vted-provoked-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-vted-thrombophilia-timing",
+      "front": [
+        {
+          "text": "When should protein C, S and antithrombin not be tested?"
+        }
+      ],
+      "back": [
+        {
+          "text": "During the acute clot and on anticoagulants (levels fall falsely; warfarin lowers C and S)."
+        }
+      ],
+      "sourceBlockId": "b-vted-thrombophilia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-wells-dvt",
+      "front": [
+        {
+          "text": "Wells DVT: what score means 'likely'?"
+        }
+      ],
+      "back": [
+        {
+          "text": "2 or more. An alternative diagnosis at least as likely scores minus 2."
+        }
+      ],
+      "sourceBlockId": "b-vted-wells-dvt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-age-dd",
+      "front": [
+        {
+          "text": "Age-adjusted D-dimer cut-off?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Above 50 years: age x 10 µg/L (FEU)."
+        }
+      ],
+      "sourceBlockId": "b-vted-ddimer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-dd-high",
+      "front": [
+        {
+          "text": "Should you send a D-dimer when VTE is likely?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. Go straight to imaging; a negative result would not exclude VTE."
+        }
+      ],
+      "sourceBlockId": "b-vted-dvt-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-cus",
+      "front": [
+        {
+          "text": "Ultrasound sign of DVT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The vein does not collapse under probe compression."
+        }
+      ],
+      "sourceBlockId": "b-vted-cus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-svt",
+      "front": [
+        {
+          "text": "Superficial vein thrombosis at least 5 cm long: treatment?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Fondaparinux 2.5 mg daily for 45 days (within 3 cm of the saphenofemoral junction: treat as DVT)."
+        }
+      ],
+      "sourceBlockId": "b-vted-other-sites",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-rv-spiral",
+      "front": [
+        {
+          "text": "What kills in acute PE?"
+        }
+      ],
+      "back": [
+        {
+          "text": "RV failure: afterload rises, RV dilates and becomes ischaemic, septum shifts, LV underfills, output falls."
+        }
+      ],
+      "sourceBlockId": "b-vted-pe-physio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-ecg",
+      "front": [
+        {
+          "text": "Commonest ECG finding in PE?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Sinus tachycardia. S1Q3T3 is insensitive."
+        }
+      ],
+      "sourceBlockId": "b-vted-pe-clinical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-perc",
+      "front": [
+        {
+          "text": "The 8 PERC items?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Age under 50, HR under 100, SpO2 95% or more, no haemoptysis, no oestrogen, no prior VTE, no one-sided leg swelling, no recent surgery or trauma."
+        }
+      ],
+      "sourceBlockId": "b-vted-perc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-years",
+      "front": [
+        {
+          "text": "YEARS: the three items and thresholds?"
+        }
+      ],
+      "back": [
+        {
+          "text": "DVT signs, haemoptysis, PE most likely. None: D-dimer below 1000 excludes; one or more: below 500."
+        }
+      ],
+      "sourceBlockId": "b-vted-years",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-vq",
+      "front": [
+        {
+          "text": "When prefer a V/Q scan to CTPA?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Renal failure, contrast allergy, pregnancy, young women. A normal perfusion scan excludes PE."
+        }
+      ],
+      "sourceBlockId": "b-vted-imaging",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-instability",
+      "front": [
+        {
+          "text": "Define haemodynamic instability in PE."
+        }
+      ],
+      "back": [
+        {
+          "text": "Cardiac arrest, obstructive shock, or systolic below 90 (or a 40 mmHg fall) for over 15 minutes."
+        }
+      ],
+      "sourceBlockId": "b-vted-instability",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-spesi",
+      "front": [
+        {
+          "text": "sPESI items?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Age over 80, cancer, chronic heart or lung disease, HR 110 or more, SBP below 100, SpO2 below 90%."
+        }
+      ],
+      "sourceBlockId": "b-vted-spesi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-rvlv",
+      "front": [
+        {
+          "text": "CT sign of RV dysfunction in PE?"
+        }
+      ],
+      "back": [
+        {
+          "text": "RV/LV diameter ratio 1.0 or more."
+        }
+      ],
+      "sourceBlockId": "b-vted-rv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vted-int-high",
+      "front": [
+        {
+          "text": "Intermediate-high PE (ESC 2019)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Normotensive, sPESI 1+, RV dysfunction on imaging and raised troponin. No routine lysis; monitor."
+        }
+      ],
+      "sourceBlockId": "b-vted-esc-pearl",
+      "kind": "auto"
+    }
+  ]
+}

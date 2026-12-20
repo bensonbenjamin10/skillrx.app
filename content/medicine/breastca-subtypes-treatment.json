@@ -1,0 +1,1820 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "breastca-subtypes-treatment",
+    "title": "Breast cancer: subtypes and treatment",
+    "book": "harrisons-21e",
+    "chapter": 79,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Triple-negative breast cancer",
+      "HER2-positive breast cancer",
+      "Trastuzumab",
+      "Tamoxifen",
+      "CDK4/6 inhibitors",
+      "Breast-conserving surgery",
+      "Metastatic breast cancer"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 611,
+      "to": 625
+    },
+    "guidelines": [
+      "NCCN Guidelines: Breast cancer (2025)",
+      "ESMO Clinical Practice Guideline: early breast cancer (2024)",
+      "ESMO metastatic breast cancer living guideline (2024)",
+      "ASCO/CAP guideline: HER2 testing in breast cancer (2023 update)",
+      "ICMR consensus document for management of breast cancer (2016)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-bct-her2",
+    "q-bct-tnbc"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-bct-path",
+      "level": 1,
+      "text": "Reading the pathology report",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-bct-types",
+      "content": [
+        {
+          "text": "Most invasive breast cancers are "
+        },
+        {
+          "text": "invasive ductal carcinoma, no special type",
+          "bold": true
+        },
+        {
+          "text": " (about 75%). "
+        },
+        {
+          "text": "Invasive lobular carcinoma",
+          "bold": true
+        },
+        {
+          "text": " (about 10%) has lost E-cadherin, so its cells grow in single files; it is often bilateral or multifocal, hides on mammography, and spreads to odd places such as the peritoneum, gut and ovaries. "
+        },
+        {
+          "text": "DCIS",
+          "bold": true
+        },
+        {
+          "text": " is cancer confined to the ducts: it cannot metastasise, is found mostly as microcalcifications on screening, and is treated by excision with or without radiotherapy. "
+        },
+        {
+          "text": "LCIS",
+          "bold": true
+        },
+        {
+          "text": " is a marker of raised risk in both breasts, not a cancer to excise widely. "
+        },
+        {
+          "text": "Paget disease of the nipple",
+          "bold": true
+        },
+        {
+          "text": " is an eczema-like nipple that hides an underlying cancer in most cases; a nipple rash that does not settle is biopsied."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bct-lobular-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "cef2d796e3d5121395636c34f0f0d707e962bc1916c02266a00d241680523aff",
+        "width": 965,
+        "height": 994
+      },
+      "alt": "Three panels. Top two: mammograms of both breasts side by side in two views; the right breast is smaller and denser than the left, with no discrete mass. Bottom: axial breast MRI after contrast, showing a shrunken right breast with wide, irregular enhancement through much of it, and a normal left breast.",
+      "caption": "Invasive lobular carcinoma: a right breast that is smaller and denser than the left on mammography, with no clear mass, while MRI shows how much of the breast the cancer fills. Single-file lobular cells make a 'shrinking breast' rather than a lump.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Invasive lobular carcinoma on mammography and MRI: the shrinking breast (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13630900/",
+        "licence": "cc-by-4.0",
+        "credit": "Imaging: Ann Surg Oncol 2026;33(11):9933-43, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-bct-markers",
+      "content": [
+        {
+          "text": "Three markers on the core biopsy decide treatment. "
+        },
+        {
+          "text": "ER and PR",
+          "bold": true
+        },
+        {
+          "text": " are positive when 1% or more of nuclei stain; 1 to 10% is called ER-low and behaves more like ER-negative disease. "
+        },
+        {
+          "text": "HER2",
+          "bold": true
+        },
+        {
+          "text": " is positive at IHC 3+, or IHC 2+ with gene amplification on in situ hybridisation. "
+        },
+        {
+          "text": "Ki-67",
+          "bold": true
+        },
+        {
+          "text": " and grade show how fast it grows. Together they sort tumours into four practical groups."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bct-subtypes",
+      "caption": "The four working subtypes",
+      "rowHeaders": true,
+      "columns": [
+        "Subtype",
+        "Markers",
+        "Behaviour",
+        "Backbone of treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-luma",
+          "cells": [
+            [
+              {
+                "text": "Luminal A"
+              }
+            ],
+            [
+              {
+                "text": "ER-positive, HER2-negative, low grade, low Ki-67"
+              }
+            ],
+            [
+              {
+                "text": "Slow; late relapses, even after 10 years"
+              }
+            ],
+            [
+              {
+                "text": "Endocrine therapy; chemotherapy rarely helps"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lumb",
+          "cells": [
+            [
+              {
+                "text": "Luminal B"
+              }
+            ],
+            [
+              {
+                "text": "ER-positive, high grade or high Ki-67 (HER2 either)"
+              }
+            ],
+            [
+              {
+                "text": "Faster; more early relapse"
+              }
+            ],
+            [
+              {
+                "text": "Endocrine therapy, often with chemotherapy; CDK4/6 inhibitor if high-risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-her2",
+          "cells": [
+            [
+              {
+                "text": "HER2-positive"
+              }
+            ],
+            [
+              {
+                "text": "IHC 3+ or ISH-amplified"
+              }
+            ],
+            [
+              {
+                "text": "Aggressive without treatment; brain metastases"
+              }
+            ],
+            [
+              {
+                "text": "Anti-HER2 antibodies with chemotherapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnbc",
+          "cells": [
+            [
+              {
+                "text": "Triple-negative"
+              }
+            ],
+            [
+              {
+                "text": "ER, PR and HER2 negative"
+              }
+            ],
+            [
+              {
+                "text": "Young, high grade, early visceral and brain relapse; BRCA1"
+              }
+            ],
+            [
+              {
+                "text": "Chemotherapy, with pembrolizumab in stage II to III"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-bct-india",
+      "content": [
+        {
+          "text": "Indian series report "
+        },
+        {
+          "text": "triple-negative disease in about a quarter to a third",
+          "bold": true
+        },
+        {
+          "text": " of breast cancers, more than the 10 to 15% seen in Western cohorts, in step with the younger age at diagnosis. Receptor testing quality varies between laboratories; ask for the ER percentage and the HER2 score, and repeat HER2 on the surgical specimen if the core result is equivocal or the lab is unaccredited."
+        }
+      ],
+      "sources": [
+        "Sandhu GS et al. J Glob Oncol 2016;2:412-21 (TNBC in India, meta-analysis)",
+        "ICMR consensus document for management of breast cancer (2016)"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bct-her2low-trap",
+      "title": "Where people go wrong: HER2-low",
+      "content": [
+        {
+          "text": "IHC 1+, or 2+ without amplification, is still "
+        },
+        {
+          "text": "HER2-negative",
+          "bold": true
+        },
+        {
+          "text": " for trastuzumab and pertuzumab, which do not work there. It matters only in metastatic disease, where the antibody-drug conjugate "
+        },
+        {
+          "text": "trastuzumab deruxtecan",
+          "bold": true
+        },
+        {
+          "text": " helps HER2-low tumours too."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bct-er-pearl",
+      "content": [
+        {
+          "text": "ER-positive means "
+        },
+        {
+          "text": "1% or more",
+          "bold": true
+        },
+        {
+          "text": " of nuclei stain. Any ER-positive cancer is offered endocrine therapy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bct-her2",
+      "questionId": "q-bct-her2"
+    },
+    {
+      "type": "heading",
+      "id": "h-bct-local",
+      "level": 1,
+      "text": "Early breast cancer: the breast and the axilla",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-bct-bcs",
+      "content": [
+        {
+          "text": "For a tumour that can be removed with a good cosmetic result, "
+        },
+        {
+          "text": "breast-conserving surgery plus whole-breast radiotherapy gives the same survival as mastectomy",
+          "bold": true
+        },
+        {
+          "text": " (NSABP B-06, Milan trials, 20 years of follow-up). The margin goal is "
+        },
+        {
+          "text": "no tumour at the inked edge",
+          "bold": true
+        },
+        {
+          "text": " for invasive cancer. Radiotherapy is part of conservation, not an extra: without it, local recurrence roughly triples. Large tumours can be shrunk with chemotherapy first to allow conservation."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bct-bcs-contra",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-multi",
+          "text": [
+            {
+              "text": "Multicentric disease in separate quadrants, or diffuse malignant-looking calcification"
+            }
+          ]
+        },
+        {
+          "id": "i-margins",
+          "text": [
+            {
+              "text": "Margins still involved after re-excision"
+            }
+          ]
+        },
+        {
+          "id": "i-priorrt",
+          "text": [
+            {
+              "text": "Previous radiotherapy to the breast or chest wall"
+            }
+          ]
+        },
+        {
+          "id": "i-preg",
+          "text": [
+            {
+              "text": "Pregnancy, if radiotherapy would have to be given during it"
+            }
+          ]
+        },
+        {
+          "id": "i-ibc",
+          "text": [
+            {
+              "text": "Inflammatory breast cancer: modified radical mastectomy after chemotherapy"
+            }
+          ]
+        },
+        {
+          "id": "i-size",
+          "text": [
+            {
+              "text": "A tumour large for the breast, where conservation would deform it; or the patient's own choice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bct-axilla",
+      "content": [
+        {
+          "text": "Stage the clinically negative axilla by "
+        },
+        {
+          "text": "sentinel lymph node biopsy",
+          "bold": true
+        },
+        {
+          "text": ", not a full dissection. If one or two sentinel nodes hold cancer after breast-conserving surgery with whole-breast radiotherapy, "
+        },
+        {
+          "text": "axillary dissection adds nothing",
+          "bold": true
+        },
+        {
+          "text": " (ACOSOG Z0011) and only adds lymphoedema. Axillary dissection is kept for proven bulky nodal disease, or nodes still positive after neoadjuvant chemotherapy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bct-rt",
+      "content": [
+        {
+          "text": "Whole-breast radiotherapy is now short: "
+        },
+        {
+          "text": "40 Gy in 15 fractions over 3 weeks",
+          "bold": true
+        },
+        {
+          "text": ", or "
+        },
+        {
+          "text": "26 Gy in 5 fractions over 1 week",
+          "bold": true
+        },
+        {
+          "text": " (UK FAST-Forward), with the same control as the old 5-week courses. A boost goes to the tumour bed in younger women. After mastectomy, radiotherapy to the chest wall and nodes is given for 4 or more positive nodes, a T3 to T4 tumour, and often for 1 to 3 nodes."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bct-bcs-pearl",
+      "content": [
+        {
+          "text": "Lumpectomy plus radiotherapy equals mastectomy",
+          "bold": true
+        },
+        {
+          "text": " for survival. The choice is about the breast, the patient and access to radiotherapy, not about cure."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bct-mrm-trap",
+      "title": "Where people go wrong: mastectomy as the safer operation",
+      "content": [
+        {
+          "text": "Women and doctors often feel that removing the whole breast is safer. It is not: survival is the same, and mastectomy does not spare most women chemotherapy or endocrine therapy, which the biology decides. Where radiotherapy is hours away, "
+        },
+        {
+          "text": "5-fraction radiotherapy",
+          "bold": true
+        },
+        {
+          "text": " can make conservation practical."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bct-axilla",
+      "questionId": "q-bct-axilla"
+    },
+    {
+      "type": "question",
+      "id": "b-q-bct-bcs",
+      "questionId": "q-bct-bcs"
+    },
+    {
+      "type": "heading",
+      "id": "h-bct-systemic",
+      "level": 1,
+      "text": "Systemic treatment by subtype",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-bct-endo",
+      "content": [
+        {
+          "text": "Endocrine therapy",
+          "bold": true
+        },
+        {
+          "text": " is for every ER-positive cancer, for 5 to 10 years. "
+        },
+        {
+          "text": "Premenopausal",
+          "bold": true
+        },
+        {
+          "text": ": tamoxifen; add ovarian suppression, or use ovarian suppression with an aromatase inhibitor, when risk is high or she is young (SOFT and TEXT). "
+        },
+        {
+          "text": "Postmenopausal",
+          "bold": true
+        },
+        {
+          "text": ": an aromatase inhibitor (letrozole, anastrozole, exemestane), often after or instead of tamoxifen. Tamoxifen brings hot flushes, "
+        },
+        {
+          "text": "venous thrombosis and endometrial cancer",
+          "bold": true
+        },
+        {
+          "text": "; aromatase inhibitors bring "
+        },
+        {
+          "text": "bone loss and joint pain",
+          "bold": true
+        },
+        {
+          "text": ", so check bone density. Tamoxifen protects bone after menopause, but thins it before."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bct-chemo",
+      "content": [
+        {
+          "text": "Chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " in ER-positive, HER2-negative disease is decided by risk: tumour size, nodes, grade, and a "
+        },
+        {
+          "text": "genomic score",
+          "bold": true
+        },
+        {
+          "text": " such as Oncotype DX where it is affordable. In TAILORx, women over 50 with node-negative disease and a recurrence score of 25 or less gained nothing from chemotherapy. For high-risk ER-positive, HER2-negative disease, adding the "
+        },
+        {
+          "text": "CDK4/6 inhibitor",
+          "bold": true
+        },
+        {
+          "text": " abemaciclib for 2 years (monarchE: node-positive, high-risk) or ribociclib for 3 years (NATALEE: stage II to III, including some node-negative stage II) to endocrine therapy cuts recurrence."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bct-her2",
+      "content": [
+        {
+          "text": "HER2-positive",
+          "bold": true
+        },
+        {
+          "text": " cancers get "
+        },
+        {
+          "text": "trastuzumab for a year",
+          "bold": true
+        },
+        {
+          "text": ", with chemotherapy (a taxane, with or without an anthracycline). For tumours over 2 cm or with positive nodes, give chemotherapy with trastuzumab and pertuzumab "
+        },
+        {
+          "text": "before surgery",
+          "bold": true
+        },
+        {
+          "text": ": a complete pathological response predicts cure, and residual cancer earns a switch to "
+        },
+        {
+          "text": "trastuzumab emtansine (T-DM1)",
+          "bold": true
+        },
+        {
+          "text": " for 14 cycles (KATHERINE). Small node-negative tumours can have paclitaxel and trastuzumab after surgery. Trastuzumab weakens the heart in a few percent, reversibly: check the "
+        },
+        {
+          "text": "ejection fraction before and every 3 months",
+          "bold": true
+        },
+        {
+          "text": ", and do not give it together with an anthracycline."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bct-tnbc",
+      "content": [
+        {
+          "text": "Triple-negative",
+          "bold": true
+        },
+        {
+          "text": " cancers of stage II to III get chemotherapy before surgery with "
+        },
+        {
+          "text": "pembrolizumab",
+          "bold": true
+        },
+        {
+          "text": " (KEYNOTE-522), continued after surgery for a year in total. Residual disease after this earns "
+        },
+        {
+          "text": "capecitabine",
+          "bold": true
+        },
+        {
+          "text": " (CREATE-X), or "
+        },
+        {
+          "text": "olaparib for a year if she carries a germline BRCA variant",
+          "bold": true
+        },
+        {
+          "text": " (OlympiA). Small T1a node-negative triple-negative tumours may need no chemotherapy."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-bct-india-bios",
+      "content": [
+        {
+          "text": "India approved its "
+        },
+        {
+          "text": "first trastuzumab biosimilar in 2013",
+          "bold": true
+        },
+        {
+          "text": ", and several are now made here at a fraction of the original price. Trastuzumab is on the "
+        },
+        {
+          "text": "National List of Essential Medicines",
+          "bold": true
+        },
+        {
+          "text": ", and PM-JAY packages cover HER2-directed treatment. Before biosimilars most Indian women with HER2-positive cancer never received it; cost, not biology, was the barrier. Short courses (9 weeks, as in the FinHer trial) are still used where a full year cannot be afforded, though a year remains the standard."
+        }
+      ],
+      "sources": [
+        "CDSCO approvals of trastuzumab biosimilars (2013 onwards)",
+        "National List of Essential Medicines 2022",
+        "Ayushman Bharat PM-JAY health benefit packages"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bct-by-subtype",
+      "caption": "Early breast cancer: the backbone by subtype",
+      "rowHeaders": true,
+      "columns": [
+        "Subtype",
+        "Before or after surgery",
+        "Key drugs"
+      ],
+      "rows": [
+        {
+          "id": "r-s-hr",
+          "cells": [
+            [
+              {
+                "text": "ER-positive, HER2-negative"
+              }
+            ],
+            [
+              {
+                "text": "Usually surgery first"
+              }
+            ],
+            [
+              {
+                "text": "Endocrine therapy 5 to 10 years; chemotherapy by risk or genomic score; CDK4/6 inhibitor if high-risk (node-positive; ribociclib also some node-negative stage II)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-her2",
+          "cells": [
+            [
+              {
+                "text": "HER2-positive"
+              }
+            ],
+            [
+              {
+                "text": "Neoadjuvant if over 2 cm or node-positive"
+              }
+            ],
+            [
+              {
+                "text": "Chemotherapy with trastuzumab plus or minus pertuzumab; T-DM1 for residual disease; endocrine therapy too if ER-positive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-tn",
+          "cells": [
+            [
+              {
+                "text": "Triple-negative"
+              }
+            ],
+            [
+              {
+                "text": "Neoadjuvant if stage II to III"
+              }
+            ],
+            [
+              {
+                "text": "Chemotherapy with pembrolizumab; capecitabine or olaparib (gBRCA) for residual disease"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bct-resid-pearl",
+      "content": [
+        {
+          "text": "After neoadjuvant treatment, "
+        },
+        {
+          "text": "residual cancer decides the next drug",
+          "bold": true
+        },
+        {
+          "text": ": T-DM1 for HER2-positive, capecitabine or olaparib for triple-negative."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bct-tam-trap",
+      "title": "Where people go wrong: tamoxifen and aromatase inhibitors",
+      "content": [
+        {
+          "text": "An aromatase inhibitor alone does not work in a "
+        },
+        {
+          "text": "premenopausal",
+          "bold": true
+        },
+        {
+          "text": " woman: her ovaries keep making oestrogen. Use tamoxifen, or add ovarian suppression. And chemotherapy can stop periods only for a while, so amenorrhoea after chemotherapy is not menopause."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-bct-lesson",
+      "title": "From the biopsy report to the treatment plan",
+      "minutes": 6,
+      "reason": "Treatment in breast cancer is chosen in order: subtype, then what goes before surgery, then what follows depending on the response. Making those calls on one patient teaches the sequence better than reading the four tables.",
+      "intro": "Take one woman from her core biopsy report to her plan after surgery.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "44-year-old",
+          "bold": true
+        },
+        {
+          "text": " schoolteacher in Pune has a "
+        },
+        {
+          "text": "3.5 cm",
+          "bold": true
+        },
+        {
+          "text": " lump in the left breast and a hard, mobile axillary node. A core biopsy confirms invasive ductal carcinoma, grade 3."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Before her report comes back, sort these report lines into the subtype each one points to.",
+          "hint": "Look at the ER percentage first, then the HER2 score and ISH.",
+          "why": [
+            {
+              "text": "ER at 1% or more makes a tumour hormone-positive; HER2 needs IHC 3+ or amplification; triple-negative needs all three negative."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-hr",
+              "label": "ER-positive, HER2-negative"
+            },
+            {
+              "id": "bin-her2",
+              "label": "HER2-positive"
+            },
+            {
+              "id": "bin-tn",
+              "label": "Triple-negative"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-er90",
+              "text": "ER 90%, PR 60%, HER2 IHC 1+",
+              "bin": "bin-hr",
+              "why": "Strongly hormone-positive; HER2 1+ is HER2-negative (HER2-low)."
+            },
+            {
+              "id": "it-ihc3",
+              "text": "ER 0%, PR 0%, HER2 IHC 3+",
+              "bin": "bin-her2",
+              "why": "IHC 3+ is HER2-positive without ISH."
+            },
+            {
+              "id": "it-ish",
+              "text": "ER 70%, HER2 IHC 2+, ISH amplified",
+              "bin": "bin-her2",
+              "why": "An amplified 2+ is HER2-positive; it is also ER-positive and gets endocrine therapy too."
+            },
+            {
+              "id": "it-tn",
+              "text": "ER 0%, PR 0%, HER2 IHC 2+, ISH not amplified",
+              "bin": "bin-tn",
+              "why": "Unamplified 2+ is HER2-negative; with no ER or PR it is triple-negative."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-neo",
+          "prompt": "Her report: ER 0%, PR 0%, HER2 IHC 3+. The node biopsy is positive. What comes first?",
+          "adds": [
+            {
+              "text": "Report: "
+            },
+            {
+              "text": "ER 0%, PR 0%, HER2 IHC 3+",
+              "bold": true
+            },
+            {
+              "text": ". Node biopsy: carcinoma."
+            }
+          ],
+          "hint": "Size over 2 cm and a positive node: think about what the response will tell you.",
+          "why": [
+            {
+              "text": "A HER2-positive cancer over 2 cm or node-positive starts with "
+            },
+            {
+              "text": "chemotherapy plus trastuzumab and pertuzumab",
+              "bold": true
+            },
+            {
+              "text": ". It shrinks the tumour, may allow conservation, and the response decides what follows."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-neo",
+              "text": "Chemotherapy with trastuzumab and pertuzumab, then surgery",
+              "right": true
+            },
+            {
+              "id": "op-mrm",
+              "text": "Modified radical mastectomy now, then decide",
+              "why": "Operating first loses the response, which decides the treatment after surgery."
+            },
+            {
+              "id": "op-tam",
+              "text": "Tamoxifen for 5 years",
+              "why": "Her tumour is ER-negative; endocrine therapy does nothing."
+            },
+            {
+              "id": "op-tdxd",
+              "text": "Trastuzumab deruxtecan alone",
+              "why": "It is a later-line drug for metastatic disease, not the start of curative treatment."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-heart",
+          "prompt": "Before the first trastuzumab dose, which test must she have?",
+          "hint": "Think of the organ trastuzumab can weaken.",
+          "why": [
+            {
+              "text": "Trastuzumab can lower the ejection fraction, usually reversibly. "
+            },
+            {
+              "text": "Echocardiogram or MUGA before starting and every 3 months",
+              "bold": true
+            },
+            {
+              "text": ", holding the drug if the ejection fraction falls."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-echo",
+              "text": "Echocardiogram for the ejection fraction",
+              "right": true
+            },
+            {
+              "id": "op-pft",
+              "text": "Pulmonary function tests",
+              "why": "Lung toxicity is not trastuzumab's main risk."
+            },
+            {
+              "id": "op-audio",
+              "text": "Audiometry",
+              "why": "That is for cisplatin, not for trastuzumab."
+            },
+            {
+              "id": "op-ca153",
+              "text": "CA 15-3 as a baseline",
+              "why": "Tumour markers do not guide curative treatment."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-resid",
+          "prompt": "After 6 cycles she has surgery. The specimen shows 8 mm of residual invasive cancer. What next?",
+          "adds": [
+            {
+              "text": "Pathology: "
+            },
+            {
+              "text": "8 mm residual invasive carcinoma",
+              "bold": true
+            },
+            {
+              "text": ", nodes now negative."
+            }
+          ],
+          "hint": "Residual disease after neoadjuvant anti-HER2 therapy has its own answer.",
+          "why": [
+            {
+              "text": "Residual invasive disease after neoadjuvant chemotherapy with anti-HER2 therapy is switched to "
+            },
+            {
+              "text": "T-DM1 for 14 cycles",
+              "bold": true
+            },
+            {
+              "text": " (KATHERINE), which cut invasive recurrence by about half compared with trastuzumab."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-tdm1",
+              "text": "Switch to trastuzumab emtansine (T-DM1)",
+              "right": true
+            },
+            {
+              "id": "op-same",
+              "text": "Continue trastuzumab to complete a year",
+              "why": "That is the plan after a complete response; residual disease does better on T-DM1."
+            },
+            {
+              "id": "op-cape",
+              "text": "Capecitabine",
+              "why": "Capecitabine is for residual triple-negative disease."
+            },
+            {
+              "id": "op-stop",
+              "text": "Stop: the cancer has been removed",
+              "why": "Residual disease means a high risk of relapse; stopping wastes the chance to cut it."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-cost",
+          "prompt": "In an Indian public hospital, what makes this plan affordable?",
+          "why": [
+            {
+              "text": "Biosimilars have brought the cost of trastuzumab down sharply in India."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Trastuzumab biosimilars",
+              "bold": true
+            },
+            {
+              "text": ", approved in India since 2013 and now made by several Indian firms at a fraction of the original price, and covered under PM-JAY packages. Shorter regimens and subcutaneous forms also save chair time."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A 44-year-old with a 3.5 cm node-positive HER2-positive, ER-negative cancer first gets chemotherapy with trastuzumab and pertuzumab, after an echocardiogram, with the ejection fraction checked every 3 months. If invasive cancer remains at surgery she switches to T-DM1 for 14 cycles; if not, trastuzumab completes a year. Biosimilar trastuzumab makes this affordable in India."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bct-ai",
+      "questionId": "q-bct-ai"
+    },
+    {
+      "type": "question",
+      "id": "b-q-bct-tnbc",
+      "questionId": "q-bct-tnbc"
+    },
+    {
+      "type": "heading",
+      "id": "h-bct-met",
+      "level": 1,
+      "text": "Metastatic disease and special situations",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-bct-met",
+      "content": [
+        {
+          "text": "Metastatic breast cancer is treatable for years but rarely curable. "
+        },
+        {
+          "text": "Biopsy a first metastasis",
+          "bold": true
+        },
+        {
+          "text": " when it is safe: receptors can change. "
+        },
+        {
+          "text": "ER-positive, HER2-negative",
+          "bold": true
+        },
+        {
+          "text": ": an aromatase inhibitor or fulvestrant with a "
+        },
+        {
+          "text": "CDK4/6 inhibitor",
+          "bold": true
+        },
+        {
+          "text": " (palbociclib, ribociclib, abemaciclib) is first line, even with visceral spread, unless organs are failing; ribociclib lengthened survival in trials. Later lines follow mutations: PIK3CA or AKT pathway drugs, ESR1-targeted elacestrant, and antibody-drug conjugates. "
+        },
+        {
+          "text": "HER2-positive",
+          "bold": true
+        },
+        {
+          "text": ": taxane with trastuzumab and pertuzumab first, then "
+        },
+        {
+          "text": "trastuzumab deruxtecan",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Triple-negative",
+          "bold": true
+        },
+        {
+          "text": ": chemotherapy, with pembrolizumab if PD-L1 positive, PARP inhibitors for BRCA carriers, and sacituzumab govitecan later. Bone metastases get "
+        },
+        {
+          "text": "zoledronic acid or denosumab",
+          "bold": true
+        },
+        {
+          "text": " to prevent fractures."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-bct-india-badwe",
+      "content": [
+        {
+          "text": "About 1 in 10 Indian women present with metastases. A Tata Memorial trial (Badwe et al., Lancet Oncol 2015) randomised women with "
+        },
+        {
+          "text": "de novo metastatic breast cancer",
+          "bold": true
+        },
+        {
+          "text": " who responded to chemotherapy to surgery and radiotherapy of the primary or not: "
+        },
+        {
+          "text": "removing the primary did not lengthen survival",
+          "bold": true
+        },
+        {
+          "text": ". Treat the whole body, and operate on the breast only to control a fungating or bleeding tumour."
+        }
+      ],
+      "sources": [
+        "Badwe R et al. Lancet Oncol 2015;16:1380-8"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bct-special",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-preg",
+          "text": [
+            {
+              "text": "Pregnancy",
+              "bold": true
+            },
+            {
+              "text": ": surgery is safe in any trimester; anthracycline chemotherapy from the second trimester. Avoid trastuzumab (oligohydramnios), tamoxifen and radiotherapy until after delivery."
+            }
+          ]
+        },
+        {
+          "id": "i-male",
+          "text": [
+            {
+              "text": "Men",
+              "bold": true
+            },
+            {
+              "text": ": about 1% of cases, a lump under the areola; think BRCA2 and Klinefelter syndrome. Nearly all are ER-positive: tamoxifen, not an aromatase inhibitor alone."
+            }
+          ]
+        },
+        {
+          "id": "i-elderly",
+          "text": [
+            {
+              "text": "Older women",
+              "bold": true
+            },
+            {
+              "text": ": treat by fitness, not age; endocrine therapy alone may suit an ER-positive cancer in a frail woman."
+            }
+          ]
+        },
+        {
+          "id": "i-follow",
+          "text": [
+            {
+              "text": "Follow-up",
+              "bold": true
+            },
+            {
+              "text": ": history, examination and yearly mammography. No routine tumour markers, bone scans or CT: finding metastases early in a well woman does not lengthen survival."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bct-markers-trap",
+      "title": "Where people go wrong: scans and markers after treatment",
+      "content": [
+        {
+          "text": "Routine CA 15-3, CEA, bone scans and CT in a well woman after treatment cause anxiety and cost, and do not lengthen life (shown in randomised trials). "
+        },
+        {
+          "text": "Investigate symptoms, not the calendar.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bct-cdk-pearl",
+      "content": [
+        {
+          "text": "First line for ER-positive, HER2-negative metastatic disease: "
+        },
+        {
+          "text": "endocrine therapy plus a CDK4/6 inhibitor",
+          "bold": true
+        },
+        {
+          "text": ", not chemotherapy, unless organs are failing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bct-met",
+      "questionId": "q-bct-met"
+    },
+    {
+      "type": "question",
+      "id": "b-q-bct-preg",
+      "questionId": "q-bct-preg"
+    },
+    {
+      "type": "summary",
+      "id": "b-bct-summary",
+      "points": [
+        {
+          "id": "p-path",
+          "text": [
+            {
+              "text": "Invasive ductal (no special type) most; lobular loses E-cadherin and hides on mammograms. DCIS cannot metastasise; LCIS is a risk marker."
+            }
+          ]
+        },
+        {
+          "id": "p-markers",
+          "text": [
+            {
+              "text": "ER-positive at 1% or more; HER2-positive at IHC 3+ or 2+ with amplification. Four groups: luminal A, luminal B, HER2-positive, triple-negative."
+            }
+          ]
+        },
+        {
+          "id": "p-local",
+          "text": [
+            {
+              "text": "Lumpectomy plus radiotherapy equals mastectomy; sentinel node biopsy for a clinically negative axilla; no dissection for 1 to 2 positive sentinel nodes (Z0011); 15 or 5 fractions of radiotherapy."
+            }
+          ]
+        },
+        {
+          "id": "p-endo",
+          "text": [
+            {
+              "text": "Endocrine therapy 5 to 10 years: tamoxifen premenopausal, aromatase inhibitor postmenopausal or with ovarian suppression; CDK4/6 inhibitor if high-risk."
+            }
+          ]
+        },
+        {
+          "id": "p-her2",
+          "text": [
+            {
+              "text": "HER2-positive: trastuzumab for a year, pertuzumab if node-positive, neoadjuvant if over 2 cm; T-DM1 for residual disease; echo every 3 months."
+            }
+          ]
+        },
+        {
+          "id": "p-tnbc",
+          "text": [
+            {
+              "text": "Triple-negative stage II to III: chemotherapy plus pembrolizumab first; capecitabine or olaparib for residual disease."
+            }
+          ]
+        },
+        {
+          "id": "p-met",
+          "text": [
+            {
+              "text": "Metastatic ER-positive: endocrine plus CDK4/6 inhibitor first. Removing the primary in de novo metastatic disease does not lengthen survival (Tata Memorial)."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: more triple-negative disease, and trastuzumab biosimilars since 2013 have put HER2 therapy in reach."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-bct-her2",
+      "stem": "A core biopsy reads: invasive ductal carcinoma, grade 3, ER 0%, PR 0%, HER2 IHC 2+, ISH not amplified. How is this tumour classified for treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Triple-negative"
+        },
+        {
+          "key": "B",
+          "text": "HER2-positive"
+        },
+        {
+          "key": "C",
+          "text": "Luminal B"
+        },
+        {
+          "key": "D",
+          "text": "HER2-equivocal: treat as HER2-positive to be safe"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A '2+' feels positive, but 2+ is equivocal and only counts as positive if ISH shows amplification.",
+          "C": "Luminal means ER-positive; this tumour has no ER.",
+          "D": "Giving trastuzumab to be safe exposes her to cardiotoxicity with no benefit in an unamplified tumour."
+        },
+        "whyRight": "HER2 is positive only at IHC 3+ or IHC 2+ with amplification. With ER and PR also negative, this is triple-negative (HER2-low) disease, treated as triple-negative in the early setting.",
+        "memoryCues": [
+          "2+ needs ISH; ISH-negative 2+ is HER2-negative (HER2-low)."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Needs amplification.",
+          "C": "Needs ER.",
+          "D": "No benefit, real harm."
+        },
+        "references": [
+          {
+            "source": "ASCO/CAP guideline: HER2 testing in breast cancer (2023 update)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast-cancer",
+        "pathology"
+      ],
+      "teaches": [
+        "b-bct-markers",
+        "b-bct-subtypes"
+      ]
+    },
+    {
+      "id": "q-bct-axilla",
+      "stem": "A 50-year-old woman has a 2 cm cancer removed by wide local excision with clear margins. Two of three sentinel nodes contain macrometastases. She will have whole-breast radiotherapy and systemic therapy. What should be done about the axilla?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No further axillary surgery"
+        },
+        {
+          "key": "B",
+          "text": "Completion axillary lymph node dissection"
+        },
+        {
+          "key": "C",
+          "text": "Completion mastectomy and axillary dissection"
+        },
+        {
+          "key": "D",
+          "text": "PET-CT, then decide"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Positive nodes feel like they demand clearance, but in this exact setting dissection did not improve survival or control.",
+          "C": "More surgery feels safer, but her breast margins are clear and the breast is not the problem.",
+          "D": "Imaging seems to buy information, but it will not change the axillary decision here."
+        },
+        "whyRight": "In ACOSOG Z0011, women with T1 to T2 cancers, breast conservation, whole-breast radiotherapy and one or two positive sentinel nodes did as well without axillary dissection, with less lymphoedema.",
+        "memoryCues": [
+          "Z0011: 1 to 2 nodes, conserved and irradiated breast: no dissection."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Adds lymphoedema, not survival.",
+          "C": "No indication.",
+          "D": "Does not change the plan."
+        },
+        "references": [
+          {
+            "source": "Giuliano AE et al. JAMA 2017 (ACOSOG Z0011)"
+          },
+          {
+            "source": "NCCN Guidelines: Breast cancer (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "breast-cancer",
+        "surgery"
+      ],
+      "teaches": [
+        "b-bct-axilla"
+      ]
+    },
+    {
+      "id": "q-bct-bcs",
+      "stem": "A 46-year-old woman with a 2.5 cm cancer in a medium-sized breast asks whether mastectomy will give her a better chance of cure than breast-conserving surgery. What is the answer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No: conservation with radiotherapy gives the same survival"
+        },
+        {
+          "key": "B",
+          "text": "Yes: mastectomy lowers the risk of death by about a third"
+        },
+        {
+          "key": "C",
+          "text": "Yes, if she is under 50"
+        },
+        {
+          "key": "D",
+          "text": "No, and she will not need radiotherapy after conservation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Removing more tissue intuitively feels like more cure, but the long-term trials found no survival difference.",
+          "C": "Younger women do have more local recurrence, which a radiotherapy boost addresses; survival is still equal.",
+          "D": "Conservation does give equal survival, but only with radiotherapy."
+        },
+        "whyRight": "Breast-conserving surgery with clear margins plus whole-breast radiotherapy gives the same overall survival as mastectomy, shown over 20 years in NSABP B-06 and the Milan trial.",
+        "memoryCues": [
+          "Lumpectomy + radiotherapy = mastectomy."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No survival difference.",
+          "C": "Age does not change survival equivalence.",
+          "D": "Radiotherapy is part of conservation."
+        },
+        "references": [
+          {
+            "source": "Fisher B et al. NEJM 2002 (NSABP B-06)"
+          },
+          {
+            "source": "Veronesi U et al. NEJM 2002 (Milan)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "breast-cancer",
+        "surgery"
+      ],
+      "teaches": [
+        "b-bct-bcs"
+      ]
+    },
+    {
+      "id": "q-bct-ai",
+      "stem": "A 38-year-old woman has an ER-positive, HER2-negative, node-negative cancer and has finished chemotherapy. Her periods have stopped for 3 months. A junior suggests letrozole alone. What is the problem?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Her ovaries may recover; an aromatase inhibitor alone does not suppress ovarian oestrogen"
+        },
+        {
+          "key": "B",
+          "text": "Letrozole is not used in ER-positive cancer"
+        },
+        {
+          "key": "C",
+          "text": "Letrozole causes endometrial cancer"
+        },
+        {
+          "key": "D",
+          "text": "There is no problem"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It feels wrong because she is young, but letrozole is an ER-positive drug; it simply needs a postmenopausal state.",
+          "C": "Endometrial cancer is tamoxifen's risk, not letrozole's; the two are easily swapped.",
+          "D": "Amenorrhoea looks like menopause, but after chemotherapy it is often temporary."
+        },
+        "whyRight": "Aromatase inhibitors block peripheral aromatase but not the ovary, which can restart after chemotherapy-induced amenorrhoea. A premenopausal woman takes tamoxifen, or an aromatase inhibitor only with ovarian suppression.",
+        "memoryCues": [
+          "Premenopausal: tamoxifen, or AI plus ovarian suppression; never AI alone."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "It is an ER-positive drug.",
+          "C": "That is tamoxifen.",
+          "D": "There is a real risk."
+        },
+        "references": [
+          {
+            "source": "ESMO Clinical Practice Guideline: early breast cancer (2024)"
+          },
+          {
+            "source": "Francis PA et al. NEJM 2018 (SOFT and TEXT)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast-cancer",
+        "endocrine"
+      ],
+      "teaches": [
+        "b-bct-endo",
+        "b-bct-tam-trap"
+      ]
+    },
+    {
+      "id": "q-bct-tnbc",
+      "stem": "A 36-year-old woman has a 4 cm triple-negative cancer with one involved axillary node. What is the standard first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neoadjuvant chemotherapy with pembrolizumab"
+        },
+        {
+          "key": "B",
+          "text": "Mastectomy, then tamoxifen"
+        },
+        {
+          "key": "C",
+          "text": "Trastuzumab with paclitaxel"
+        },
+        {
+          "key": "D",
+          "text": "Surgery, then observation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Surgery first is common practice, but tamoxifen does nothing without ER.",
+          "C": "Trastuzumab is a breast cancer drug, but only for HER2-positive tumours.",
+          "D": "Without systemic treatment most node-positive triple-negative cancers relapse."
+        },
+        "whyRight": "Stage II to III triple-negative cancer starts with chemotherapy plus pembrolizumab (KEYNOTE-522), which raised complete responses and survival. Residual disease then gets capecitabine, or olaparib if she carries a BRCA variant, and she should be tested.",
+        "memoryCues": [
+          "Triple-negative stage II to III: chemo plus pembrolizumab first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No ER target.",
+          "C": "No HER2 target.",
+          "D": "Undertreats."
+        },
+        "references": [
+          {
+            "source": "Schmid P et al. NEJM 2020 and 2024 (KEYNOTE-522)"
+          },
+          {
+            "source": "NCCN Guidelines: Breast cancer (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast-cancer",
+        "tnbc"
+      ],
+      "teaches": [
+        "b-bct-tnbc"
+      ]
+    },
+    {
+      "id": "q-bct-met",
+      "stem": "A 58-year-old woman has new liver and bone metastases 6 years after an ER-positive, HER2-negative cancer. Liver tests are normal and she is well. A liver biopsy confirms ER-positive, HER2-negative disease. What is the best first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An aromatase inhibitor with a CDK4/6 inhibitor"
+        },
+        {
+          "key": "B",
+          "text": "Combination chemotherapy because of liver metastases"
+        },
+        {
+          "key": "C",
+          "text": "Trastuzumab and pertuzumab"
+        },
+        {
+          "key": "D",
+          "text": "Hepatic resection of the liver metastases"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Liver metastases sound dangerous enough to need chemotherapy, but without organ failure endocrine therapy with a CDK4/6 inhibitor works as well and is gentler.",
+          "C": "Anti-HER2 drugs are for HER2-positive disease; she is HER2-negative.",
+          "D": "Cutting out metastases sounds curative, but with bone disease too this is systemic disease."
+        },
+        "whyRight": "ER-positive, HER2-negative metastatic breast cancer without visceral crisis starts with endocrine therapy and a CDK4/6 inhibitor, which lengthens progression-free and, for ribociclib, overall survival.",
+        "memoryCues": [
+          "No visceral crisis: endocrine plus CDK4/6 first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Only for visceral crisis.",
+          "C": "Wrong target.",
+          "D": "Systemic disease."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Breast cancer (2025)"
+          },
+          {
+            "source": "ESMO metastatic breast cancer living guideline (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast-cancer",
+        "metastatic"
+      ],
+      "teaches": [
+        "b-bct-met"
+      ]
+    },
+    {
+      "id": "q-bct-preg",
+      "stem": "A woman 22 weeks pregnant has a 3 cm node-positive HER2-positive breast cancer. Which drug must wait until after delivery?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trastuzumab"
+        },
+        {
+          "key": "B",
+          "text": "Doxorubicin and cyclophosphamide"
+        },
+        {
+          "key": "C",
+          "text": "Surgery under general anaesthesia"
+        },
+        {
+          "key": "D",
+          "text": "Ondansetron for nausea"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Chemotherapy in pregnancy feels dangerous, but anthracyclines are given from the second trimester with good outcomes.",
+          "C": "Surgery feels risky, but it is safe in any trimester.",
+          "D": "Anti-emetics are widely used in pregnancy."
+        },
+        "whyRight": "Trastuzumab blocks HER2 in the fetal kidney and causes oligohydramnios; it is given after delivery. Surgery is safe throughout, and anthracycline chemotherapy is safe in the second and third trimesters.",
+        "memoryCues": [
+          "Pregnancy: no trastuzumab, tamoxifen or radiotherapy."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Safe from the second trimester.",
+          "C": "Safe in any trimester.",
+          "D": "Safe."
+        },
+        "references": [
+          {
+            "source": "ESMO Clinical Practice Guideline: early breast cancer (2024)"
+          },
+          {
+            "source": "Loibl S et al. Ann Oncol 2023 (breast cancer in pregnancy, ESMO guideline)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast-cancer",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-bct-special"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-bct-lobular",
+      "front": "Invasive lobular carcinoma: the molecular hallmark and its consequences?",
+      "back": "Loss of E-cadherin (CDH1): single-file cells, multifocal and bilateral, hides on mammography, spreads to peritoneum, gut and ovary.",
+      "sourceBlockId": "b-bct-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-paget",
+      "front": "Paget disease of the nipple?",
+      "back": "Eczema-like nipple change hiding an underlying cancer in most cases. Biopsy a nipple rash that does not settle.",
+      "sourceBlockId": "b-bct-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-er",
+      "front": "ER-positive cut-off?",
+      "back": "1% or more of nuclei; 1 to 10% is ER-low.",
+      "sourceBlockId": "b-bct-markers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-her2",
+      "front": "HER2-positive definition?",
+      "back": "IHC 3+, or IHC 2+ with amplification on ISH.",
+      "sourceBlockId": "b-bct-markers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-her2low",
+      "front": "What is HER2-low and why does it matter?",
+      "back": "IHC 1+ or 2+ without amplification. Not treated with trastuzumab; in metastatic disease trastuzumab deruxtecan works.",
+      "sourceBlockId": "b-bct-her2low-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-bcs",
+      "front": "Breast-conserving surgery versus mastectomy?",
+      "back": "Equal survival if conservation includes whole-breast radiotherapy (NSABP B-06, Milan).",
+      "sourceBlockId": "b-bct-bcs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-z0011",
+      "front": "ACOSOG Z0011?",
+      "back": "T1 to T2, breast conservation with whole-breast radiotherapy, 1 to 2 positive sentinel nodes: no axillary dissection.",
+      "sourceBlockId": "b-bct-axilla",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-rt",
+      "front": "Modern whole-breast radiotherapy schedules?",
+      "back": "40 Gy in 15 fractions over 3 weeks, or 26 Gy in 5 fractions over 1 week (FAST-Forward).",
+      "sourceBlockId": "b-bct-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-tam",
+      "front": "Tamoxifen toxicity versus aromatase inhibitors?",
+      "back": "Tamoxifen: VTE, endometrial cancer, hot flushes. Aromatase inhibitors: bone loss, arthralgia.",
+      "sourceBlockId": "b-bct-endo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-cdk",
+      "front": "Adjuvant CDK4/6 inhibitors in early breast cancer?",
+      "back": "High-risk ER-positive, HER2-negative: abemaciclib 2 years (monarchE) or ribociclib 3 years (NATALEE), with endocrine therapy.",
+      "sourceBlockId": "b-bct-chemo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-k522",
+      "front": "Stage II to III triple-negative: first treatment?",
+      "back": "Neoadjuvant chemotherapy with pembrolizumab (KEYNOTE-522).",
+      "sourceBlockId": "b-bct-tnbc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-olympia",
+      "front": "Residual triple-negative disease after neoadjuvant chemotherapy?",
+      "back": "Capecitabine (CREATE-X), or olaparib for a year if germline BRCA (OlympiA).",
+      "sourceBlockId": "b-bct-resid-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-biosim",
+      "front": "When did India approve its first trastuzumab biosimilar?",
+      "back": "2013; biosimilars and PM-JAY cover have made HER2 therapy affordable.",
+      "sourceBlockId": "b-bct-india-bios",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-met",
+      "front": "First line for ER-positive, HER2-negative metastatic disease?",
+      "back": "Aromatase inhibitor or fulvestrant with a CDK4/6 inhibitor, unless visceral crisis.",
+      "sourceBlockId": "b-bct-cdk-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-badwe",
+      "front": "Tata Memorial trial on de novo metastatic breast cancer?",
+      "back": "Surgery and radiotherapy to the primary after response did not lengthen survival (Badwe, Lancet Oncol 2015).",
+      "sourceBlockId": "b-bct-india-badwe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-preg",
+      "front": "Which breast cancer treatments wait until after delivery?",
+      "back": "Trastuzumab, tamoxifen and radiotherapy. Surgery is safe in any trimester; anthracyclines from the second.",
+      "sourceBlockId": "b-bct-special",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bct-follow",
+      "front": "Follow-up after early breast cancer?",
+      "back": "History, examination, yearly mammography. No routine markers or scans.",
+      "sourceBlockId": "b-bct-markers-trap",
+      "kind": "manual"
+    }
+  ]
+}

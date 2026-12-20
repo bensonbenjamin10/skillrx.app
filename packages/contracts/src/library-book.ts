@@ -29,7 +29,7 @@ const SectionNumber = z.number().int().min(1).max(999);
 
 /**
  * How much of a book, a part or a section there is and how much of it the doctor has read. `chapters` counts every
- * chapter, `chaptersWithNotes` those that have a live note. "To read" is `notes - read`; with High yield switched
+ * chapter, `chaptersWithNotes` those that have a live note or are covered by one (`coveredBy`). "To read" is `notes - read`; with High yield switched
  * on, `highYield - highYieldRead`.
  */
 export const LibraryCounts = z.object({
@@ -53,6 +53,21 @@ export const LibraryNoteRow = LibraryNote.extend({
   part: PartNumber,
   /** The book's section the note's chapter sits in; null in a part that has no sections. */
   section: SectionNumber.nullable(),
+  /**
+   * Billing's answer (R1-186, for the daily-limit screens, D-89): true when reading this note counts against this
+   * doctor's free daily minutes right now, so once they are used up it opens only as far as the doctor had already
+   * read and goes no further (402 `METER_LIMIT` past that, billing.md). False when it never does: the taster (free and
+   * never metered), or every note for a doctor with an open plan or a grant. It says nothing about how much is left
+   * today; that is the meter's (`GET /v1/meter`).
+   *
+   * Defaults to true when a reply leaves it out (a server older than R1-186): the app then never promises free
+   * reading the server may refuse. That costs nothing a doctor can see, because the limit screens follow the meter's
+   * state too, and a doctor with a plan never reaches `limit`; the worst case is the taster drawn behind the limit for
+   * a free doctor who has none left, which a tap still opens. So the app shows the limit mark only when the meter's
+   * state is `lastFive` or `limit`, never from `metered` alone (an older server's rows all read true, a plan holder's
+   * too).
+   */
+  metered: z.boolean().default(true),
 });
 export type LibraryNoteRow = z.infer<typeof LibraryNoteRow>;
 
@@ -112,6 +127,13 @@ export const NearestNote = z.object({
 });
 
 /**
+ * The note that covers a chapter with no note of its own (`topic.alsoCovers`): the chapter shows as covered and opens
+ * this note. Where it sits is the note's own chapter and part.
+ */
+export const CoveringNote = NearestNote;
+export type CoveringNote = z.infer<typeof CoveringNote>;
+
+/**
  * One part: its sections (none in a part the book does not divide), then every chapter in book order with its notes.
  * Not paged: the largest part of Harrison's has 117 chapters; the list is windowed on the device.
  */
@@ -143,7 +165,12 @@ export const LibraryPart = z.object({
       section: SectionNumber.nullable(),
       /** The chapter's live notes in order; empty for a chapter with no note yet. */
       notes: z.array(LibraryNoteRow),
-      /** Set only when `notes` is empty; null when the book has no live note at all. */
+      /**
+       * Set only when `notes` is empty: the live note that covers this chapter (it lists it in `topic.alsoCovers`).
+       * Null otherwise, and from a server older than this field.
+       */
+      coveredBy: CoveringNote.nullable().default(null),
+      /** Set only when `notes` is empty and no note covers it; null when the book has no live note at all. */
       nearest: NearestNote.nullable(),
     }),
   ),
@@ -159,7 +186,7 @@ export type LibraryPart = z.infer<typeof LibraryPart>;
  * alias, a nearest note) changes it, and nothing else does.
  *
  * Checked as a whole: chapter numbers rise, a slug is used once, every note's chapter is among the chapters, the
- * notes are in book order, and only the last chapter may have no last page. Hold it as it came (never change it in
+ * notes are in book order, only the last chapter may have no last page, and a chapter's `coveredBy` is one of the notes. Hold it as it came (never change it in
  * place): `findInLibrary` indexes each contents object once.
  */
 const LibraryContentsShape = z.object({
@@ -181,7 +208,9 @@ const LibraryContentsShape = z.object({
       part: PartNumber,
       section: SectionNumber.nullable(),
       pages: ChapterPages,
-      /** For a chapter with no live note: the slug of the nearest note (`nearestNotes`, ./library-find). Else null. */
+      /** For a chapter with no live note of its own: the live note that covers it (`topic.alsoCovers`). Else null. */
+      coveredBy: Slug.nullable().default(null),
+      /** For a chapter with no live note and none covering it: the slug of the nearest note (`nearestNotes`, ./library-find). Else null. */
       nearest: Slug.nullable(),
     }),
   ),
@@ -211,6 +240,9 @@ export const LibraryContents = LibraryContentsShape.superRefine((c, ctx) => {
     slugs.add(n.slug);
     if (!place.has(n.chapter)) say(['notes', i, 'chapter'], `chapter ${n.chapter} is not among the chapters`);
     else if (i > 0 && place.get(n.chapter)! < (place.get(c.notes[i - 1]!.chapter) ?? -1)) say(['notes', i], 'notes are in book order');
+  });
+  c.chapters.forEach((ch, i) => {
+    if (ch.coveredBy !== null && !slugs.has(ch.coveredBy)) say(['chapters', i, 'coveredBy'], `"${ch.coveredBy}" is not among the notes`);
   });
 });
 export type LibraryContents = z.infer<typeof LibraryContents>;

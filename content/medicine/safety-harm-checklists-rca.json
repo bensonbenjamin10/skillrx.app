@@ -1,0 +1,981 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "safety-harm-checklists-rca",
+    "title": "Patient safety and quality: adverse events, the WHO checklist, handoffs and root-cause analysis",
+    "book": "harrisons-21e",
+    "chapter": 8,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Patient safety",
+      "Adverse events",
+      "Medical error",
+      "WHO Surgical Safety Checklist",
+      "Root-cause analysis",
+      "Handoff",
+      "I-PASS",
+      "NABH accreditation",
+      "Quality improvement"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 50,
+      "to": 53
+    },
+    "guidelines": [
+      "WHO Guidelines for Safe Surgery 2009 and the WHO Surgical Safety Checklist",
+      "WHO Global Patient Safety Action Plan 2021-2030",
+      "National Patient Safety Implementation Framework 2018-2025, MoHFW",
+      "NABH Accreditation Standards for Hospitals, Quality Council of India"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T20:00:00Z"
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-saf-harm",
+      "level": 1,
+      "text": "Harm from care: how common, and what kind",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-saf-case",
+      "content": [
+        {
+          "text": "Start with a bedside question. "
+        },
+        {
+          "text": "A 70-year-old man admitted for pneumonia is given his home dose of glimepiride and a full insulin correction scale while he is barely eating. On day 3 he is found drowsy with a glucose of 38 mg/dL. Whose fault is it?",
+          "bold": true
+        },
+        {
+          "text": " Most patient-safety work starts by changing that question. The useful questions are: what happened, why did the system let it happen, and what will stop it happening to the next patient."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-saf-terms",
+      "caption": "Words that patient safety uses precisely",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "Meaning",
+        "Example"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Adverse event",
+                "bold": true
+              }
+            ],
+            "Harm caused by medical care rather than by the disease",
+            "Hypoglycaemia from insulin; a pneumothorax from a central line"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Preventable adverse event",
+            "An adverse event caused by an error or a failed system",
+            "Penicillin given despite a recorded allergy"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Error",
+            "A plan that was wrong, or a right plan carried out wrongly; may or may not cause harm",
+            "Wrong dose written; right dose given to the wrong patient"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Near miss",
+                "bold": true
+              }
+            ],
+            "An error caught before it reached the patient",
+            "A pharmacist stops a tenfold dose"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Sentinel (never) event",
+            "Serious harm that should never happen",
+            "Wrong-site surgery, a retained swab, an ABO-incompatible transfusion"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-saf-burden",
+      "content": [
+        {
+          "text": "Harm from care is common. The US Institute of Medicine report "
+        },
+        {
+          "text": "To Err Is Human (1999)",
+          "bold": true
+        },
+        {
+          "text": " estimated that medical errors killed 44,000 to 98,000 Americans in hospital each year, and launched the modern safety movement. WHO now estimates that "
+        },
+        {
+          "text": "about 1 in 10 patients is harmed in health care, and about half of that harm is preventable",
+          "bold": true
+        },
+        {
+          "text": ". The commonest kinds are "
+        },
+        {
+          "text": "adverse drug events",
+          "bold": true
+        },
+        {
+          "text": ", healthcare-associated infections, surgical and procedural complications, venous thromboembolism, falls, pressure injuries and "
+        },
+        {
+          "text": "diagnostic errors",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-saf-swiss",
+      "content": [
+        {
+          "text": "Serious harm almost never has one cause.",
+          "bold": true
+        },
+        {
+          "text": " In James Reason's 'Swiss cheese' model, each defence (prescriber, pharmacist, nurse, alarm, protocol) has holes; harm passes when the holes line up. Latent conditions such as understaffing, look-alike drug packs or a confusing order screen set up the active error at the sharp end. Fix the layers, not only the person."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-saf-trap-blame",
+      "title": "Where people go wrong: name, shame and retrain",
+      "content": [
+        {
+          "text": "Blaming the last person to touch the patient feels like accountability, but it makes staff hide errors, so the same hole stays open. A "
+        },
+        {
+          "text": "just culture",
+          "bold": true
+        },
+        {
+          "text": " separates honest error (console and fix the system), at-risk behaviour such as taking shortcuts (coach), and reckless disregard (discipline). Most errors are the first kind."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-saf-q-terms",
+      "questionId": "q-saf-terms"
+    },
+    {
+      "type": "heading",
+      "id": "h-saf-tools",
+      "level": 1,
+      "text": "Tools that prevent harm: checklists, bundles, safer drugs and handoffs",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-saf-checklist",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "WHO Surgical Safety Checklist",
+          "bold": true
+        },
+        {
+          "text": " (2008) has three pauses: "
+        },
+        {
+          "text": "Sign in",
+          "bold": true
+        },
+        {
+          "text": " before induction of anaesthesia (identity, site marked, consent, anaesthesia and pulse oximeter check, allergies, airway and blood-loss risk); "
+        },
+        {
+          "text": "Time out",
+          "bold": true
+        },
+        {
+          "text": " before skin incision (team introduces itself, confirms patient, site and procedure, antibiotic prophylaxis within the last 60 minutes, essential imaging displayed, anticipated critical events); and "
+        },
+        {
+          "text": "Sign out",
+          "bold": true
+        },
+        {
+          "text": " before the patient leaves theatre (procedure recorded, instrument, swab and needle counts correct, specimens labelled, concerns for recovery). In an eight-city study that included a hospital in New Delhi, deaths fell from 1.5% to 0.8% and complications from 11% to 7% after it was introduced (Haynes, NEJM 2009)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-saf-bundles",
+      "content": [
+        {
+          "text": "Checklists work best as part of a change in how a team talks. The same idea, a short "
+        },
+        {
+          "text": "bundle",
+          "bold": true
+        },
+        {
+          "text": " done every time, cut central line bloodstream infections across Michigan ICUs (Pronovost, NEJM 2006): hand hygiene, full barrier precautions, chlorhexidine skin prep, avoiding the femoral site, and removing lines that are no longer needed. Safer medication use rests on "
+        },
+        {
+          "text": "medication reconciliation",
+          "bold": true
+        },
+        {
+          "text": " at every transition, electronic prescribing with dose checks, barcode checks at the bedside, and extra care with "
+        },
+        {
+          "text": "high-alert drugs",
+          "bold": true
+        },
+        {
+          "text": ": insulin, anticoagulants, opioids, concentrated potassium chloride and chemotherapy, and with look-alike, sound-alike names."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-saf-handoff",
+      "content": [
+        {
+          "text": "Handoffs",
+          "bold": true
+        },
+        {
+          "text": " (shift change, transfer, discharge) are where information falls out. A structured handoff is safer than a free chat in the corridor. "
+        },
+        {
+          "text": "I-PASS",
+          "bold": true
+        },
+        {
+          "text": " (Illness severity, Patient summary, Action list, Situation awareness and contingency planning, Synthesis by the receiver) cut preventable adverse events by about 30% in a multicentre study of paediatric residents (Starmer, NEJM 2014). "
+        },
+        {
+          "text": "SBAR",
+          "bold": true
+        },
+        {
+          "text": " (Situation, Background, Assessment, Recommendation) structures an urgent call to a senior. The step most often skipped is the last one: the receiver says the plan back."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-saf-q-checklist",
+      "questionId": "q-saf-checklist"
+    },
+    {
+      "type": "pearl",
+      "id": "b-saf-handoff-pearl",
+      "content": [
+        {
+          "text": "A handoff is not done until the receiver has summarised it back and named what they will do if the patient worsens.",
+          "bold": true
+        },
+        {
+          "text": " 'If the BP drops below 90, start a bolus and call me' is a plan; 'keep an eye on him' is not."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-saf-q-handoff",
+      "questionId": "q-saf-handoff"
+    },
+    {
+      "type": "heading",
+      "id": "h-saf-rca",
+      "level": 1,
+      "text": "When harm happens: report, analyse, disclose",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-saf-rca",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "root-cause analysis (RCA)",
+          "bold": true
+        },
+        {
+          "text": " asks what happened, why it happened, and what will stop it recurring. A small team that did not cause the event maps the timeline, then asks 'why' repeatedly (the five whys, or a fishbone diagram of people, tasks, equipment, environment and organisation) until it reaches causes that the organisation controls. Its output is an action plan with owners and dates, not a verdict on a person."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-saf-actions",
+      "caption": "Not all fixes are equal: the action hierarchy",
+      "rowHeaders": true,
+      "columns": [
+        "Strength",
+        "Examples",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Strong",
+                "bold": true
+              }
+            ],
+            "Forcing functions (oral syringes that cannot fit an IV port), removing concentrated KCl from wards, standardised equipment, simplified processes",
+            "Make the error hard or impossible"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Intermediate",
+            "Checklists, read-back, redundancy, software alerts, more staff",
+            "Catch the error, but depend on people using them"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Weak",
+            "Retraining, a new policy, a warning sign, 'be more careful'",
+            "Depend on memory and vigilance, which failed in the first place"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-saf-disclose",
+      "content": [
+        {
+          "text": "When a patient is harmed, "
+        },
+        {
+          "text": "tell them",
+          "bold": true
+        },
+        {
+          "text": ": promptly, honestly and in plain words, with what happened, what is being done for them, an apology, and what will change. Disclosure is ethical, it is what patients want, and programmes that pair it with early resolution (such as the US CANDOR approach) have not increased litigation. Staff involved are often 'second victims' who need support, not isolation. Report the event, including near misses: a reporting system learns only from what it is told."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-saf-q-rca",
+      "questionId": "q-saf-rca"
+    },
+    {
+      "type": "heading",
+      "id": "h-saf-quality",
+      "level": 1,
+      "text": "Measuring quality, and quality in India",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-saf-measure",
+      "content": [
+        {
+          "text": "Quality is measured as "
+        },
+        {
+          "text": "structure",
+          "bold": true
+        },
+        {
+          "text": " (staff, equipment), "
+        },
+        {
+          "text": "process",
+          "bold": true
+        },
+        {
+          "text": " (was the right thing done: aspirin in STEMI, antibiotics in sepsis on time) and "
+        },
+        {
+          "text": "outcome",
+          "bold": true
+        },
+        {
+          "text": " (mortality, infections, readmissions), the Donabedian triad. The Institute of Medicine's six aims ask that care be "
+        },
+        {
+          "text": "safe, timely, effective, efficient, equitable and patient-centred",
+          "bold": true
+        },
+        {
+          "text": ". Improvement teams test small changes in rapid "
+        },
+        {
+          "text": "Plan-Do-Study-Act (PDSA)",
+          "bold": true
+        },
+        {
+          "text": " cycles and track them on run charts. Paying for performance and publishing hospital results have had mixed effects, and can push hospitals to avoid sick patients."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-saf-india",
+      "content": [
+        {
+          "text": "India's main hospital standard is "
+        },
+        {
+          "text": "NABH",
+          "bold": true
+        },
+        {
+          "text": " (National Accreditation Board for Hospitals and Healthcare Providers), a board of the Quality Council of India set up in 2005, whose standards cover patient rights, medication safety, infection control and continuous quality improvement; there is an entry-level step for smaller hospitals. Public facilities are assessed against the MoHFW's "
+        },
+        {
+          "text": "National Quality Assurance Standards (NQAS)",
+          "bold": true
+        },
+        {
+          "text": ", with the "
+        },
+        {
+          "text": "Kayakalp",
+          "bold": true
+        },
+        {
+          "text": " awards for cleanliness and infection control and "
+        },
+        {
+          "text": "LaQshya",
+          "bold": true
+        },
+        {
+          "text": " for labour rooms and maternity theatres. The MoHFW's "
+        },
+        {
+          "text": "National Patient Safety Implementation Framework (2018 to 2025)",
+          "bold": true
+        },
+        {
+          "text": " set goals for reporting, medication and surgical safety and infection control. Under "
+        },
+        {
+          "text": "Ayushman Bharat PM-JAY",
+          "bold": true
+        },
+        {
+          "text": ", accredited hospitals are paid higher package rates, which ties quality to money. Most Indian hospitals are still not accredited, so many of the tools above depend on the individual unit choosing to use them."
+        }
+      ],
+      "sources": [
+        "NABH Accreditation Standards for Hospitals, current edition, Quality Council of India",
+        "National Quality Assurance Standards for Public Health Facilities, MoHFW",
+        "National Patient Safety Implementation Framework 2018-2025, MoHFW",
+        "Ayushman Bharat PM-JAY, National Health Authority: incentives for accredited hospitals"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-saf-wardpearl",
+      "content": [
+        {
+          "text": "On your own ward, three habits prevent most harm:",
+          "bold": true
+        },
+        {
+          "text": " reconcile every patient's drugs on admission and discharge, use a structured handoff with read-back, and run the WHO checklist pauses for every bedside procedure too (ICD, central line, paracentesis), not only in theatre."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-saf-q-india",
+      "questionId": "q-saf-india"
+    },
+    {
+      "type": "summary",
+      "id": "b-saf-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Adverse event: harm from care, not disease. Near miss: error caught before it reached the patient."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "About 1 in 10 patients is harmed in health care; about half of it is preventable. Drug events lead."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Swiss cheese: harm passes when holes in several layers line up; fix systems, keep a just culture."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "WHO checklist: Sign in before anaesthesia, Time out before incision, Sign out before leaving theatre."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Structured handoff (I-PASS, SBAR) with the receiver reading back the plan."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "RCA finds system causes; strong actions are forcing functions and standardisation, weak ones are retraining and warnings."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Disclose harm promptly with an apology; support the staff involved."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "India: NABH for hospitals, NQAS, Kayakalp and LaQshya for public facilities."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-saf-terms",
+      "stem": "A nurse is about to give 10 units of insulin and notices at the bedside that the order was meant for the patient in the next bed. She does not give it. How is this best classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Preventable adverse event"
+        },
+        {
+          "key": "B",
+          "text": "Near miss"
+        },
+        {
+          "key": "C",
+          "text": "Sentinel event"
+        },
+        {
+          "key": "D",
+          "text": "No event, as no harm occurred"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An error did occur, but an adverse event needs harm to the patient, and none reached him.",
+          "C": "Giving insulin to the wrong patient could have been serious, but a sentinel event is harm that actually happened.",
+          "D": "No harm occurred, but the system still failed; a near miss is worth reporting because it shows the hole before someone falls through it."
+        },
+        "whyRight": "An error that is caught before it reaches the patient is a near miss. It should be reported: near misses show where the defences are thin at no cost to a patient.",
+        "memoryCues": [
+          "Caught before it reached the patient: near miss."
+        ],
+        "allOptions": {
+          "A": "Needs harm.",
+          "B": "Correct.",
+          "C": "Needs serious harm.",
+          "D": "A failure still worth reporting."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, The Safety and Quality of Health Care"
+          },
+          {
+            "source": "WHO Global Patient Safety Action Plan 2021-2030"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "patient-safety",
+        "definitions"
+      ],
+      "teaches": [
+        "b-saf-terms"
+      ]
+    },
+    {
+      "id": "q-saf-checklist",
+      "stem": "In the WHO Surgical Safety Checklist, confirming that prophylactic antibiotics were given within the last 60 minutes belongs to which pause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sign in, before induction of anaesthesia"
+        },
+        {
+          "key": "B",
+          "text": "Time out, before skin incision"
+        },
+        {
+          "key": "C",
+          "text": "Sign out, before the patient leaves theatre"
+        },
+        {
+          "key": "D",
+          "text": "At the pre-operative ward round the day before"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Sign in checks consent, site marking, allergies and the airway, which can feel like the place for drugs; the antibiotic check waits for the time out.",
+          "C": "Sign out is about counts, specimens and the handover to recovery, too late for prophylaxis to work.",
+          "D": "Planning starts the day before, but the checklist's three pauses are all on the day, in theatre."
+        },
+        "whyRight": "The time out, just before incision, is when the whole team confirms patient, site and procedure and that antibiotic prophylaxis has been given within the last 60 minutes.",
+        "memoryCues": [
+          "Time out = before the knife: who, where, what, and antibiotics in the last hour."
+        ],
+        "allOptions": {
+          "A": "Identity, site, consent, airway, allergy.",
+          "B": "Correct.",
+          "C": "Counts and specimens.",
+          "D": "Not a checklist pause."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, The Safety and Quality of Health Care"
+          },
+          {
+            "source": "WHO Guidelines for Safe Surgery 2009"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "surgical-checklist"
+      ],
+      "teaches": [
+        "b-saf-checklist"
+      ]
+    },
+    {
+      "id": "q-saf-handoff",
+      "stem": "At 9 pm a resident hands over a patient with a GI bleed to the night doctor. Which element most improves the safety of this handoff?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Giving the full history from admission"
+        },
+        {
+          "key": "B",
+          "text": "Handing over by text message so there is a record"
+        },
+        {
+          "key": "C",
+          "text": "The receiver summarising back the plan and what to do if the patient worsens"
+        },
+        {
+          "key": "D",
+          "text": "Handing over only patients who are unstable"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More detail feels safer, but long unstructured stories bury the action items.",
+          "B": "A written record helps, but a one-way message gives no chance to ask questions or check understanding.",
+          "D": "Unstable patients matter most, but 'stable' patients who deteriorate overnight are exactly those whom an unspoken plan fails."
+        },
+        "whyRight": "Structured handoffs such as I-PASS end with synthesis by the receiver: they restate the summary, the to-do list and the contingency plan. This catches misunderstandings before the sender leaves.",
+        "memoryCues": [
+          "The handoff ends when the receiver says the plan back."
+        ],
+        "allOptions": {
+          "A": "Buries action items.",
+          "B": "One-way.",
+          "C": "Correct.",
+          "D": "Misses those who deteriorate."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, The Safety and Quality of Health Care"
+          },
+          {
+            "source": "Starmer AJ et al. Changes in medical errors after implementation of a handoff program (I-PASS), NEJM 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "handoff",
+        "i-pass"
+      ],
+      "teaches": [
+        "b-saf-handoff"
+      ]
+    },
+    {
+      "id": "q-saf-rca",
+      "stem": "A root-cause analysis follows a death after concentrated potassium chloride was given as an IV push in mistake for saline. Which action is strongest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Retrain all nurses on potassium safety"
+        },
+        {
+          "key": "B",
+          "text": "Issue a hospital policy that KCl must be double-checked"
+        },
+        {
+          "key": "C",
+          "text": "Remove concentrated KCl from ward stock and supply only premixed bags"
+        },
+        {
+          "key": "D",
+          "text": "Put a warning sticker on the KCl shelf"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Training feels like the natural answer to a knowledge gap, but it fades and depends on memory under pressure.",
+          "B": "A double-check helps, but it still relies on two busy people doing it every time.",
+          "D": "Warnings are cheap and visible, but people stop seeing them within weeks."
+        },
+        "whyRight": "Removing the hazard is a forcing function: if concentrated KCl is not on the ward, it cannot be given by mistake there. Strong actions change the system so the error cannot happen; weak ones ask people to try harder.",
+        "memoryCues": [
+          "Make the wrong thing impossible, not just discouraged."
+        ],
+        "allOptions": {
+          "A": "Weak.",
+          "B": "Intermediate.",
+          "C": "Correct: strong.",
+          "D": "Weak."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, The Safety and Quality of Health Care"
+          },
+          {
+            "source": "Institute for Healthcare Improvement: RCA2, Improving root cause analyses and actions to prevent harm, 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "root-cause-analysis"
+      ],
+      "teaches": [
+        "b-saf-actions"
+      ]
+    },
+    {
+      "id": "q-saf-india",
+      "stem": "Which is the national accreditation standard for hospitals in India, run as a board of the Quality Council of India?",
+      "options": [
+        {
+          "key": "A",
+          "text": "NQAS"
+        },
+        {
+          "key": "B",
+          "text": "NABH"
+        },
+        {
+          "key": "C",
+          "text": "NABL"
+        },
+        {
+          "key": "D",
+          "text": "Kayakalp"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "NQAS is a real national quality standard, but it is the MoHFW's standard for public health facilities.",
+          "C": "NABL is a sister board of the Quality Council of India too, but it accredits laboratories.",
+          "D": "Kayakalp is an award scheme for cleanliness and infection control in public facilities, not an accreditation."
+        },
+        "whyRight": "NABH (National Accreditation Board for Hospitals and Healthcare Providers) accredits hospitals in India against standards on patient rights, safety, infection control and quality improvement.",
+        "memoryCues": [
+          "NABH = hospitals; NABL = labs; NQAS = public facilities."
+        ],
+        "allOptions": {
+          "A": "Public facilities.",
+          "B": "Correct.",
+          "C": "Laboratories.",
+          "D": "Award for cleanliness."
+        },
+        "references": [
+          {
+            "source": "NABH Accreditation Standards for Hospitals, Quality Council of India"
+          },
+          {
+            "source": "National Quality Assurance Standards, MoHFW"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "nabh",
+        "india"
+      ],
+      "teaches": [
+        "b-saf-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-saf-ae",
+      "front": "Adverse event versus near miss?",
+      "back": "Adverse event: harm caused by care, not disease. Near miss: error caught before it reached the patient.",
+      "sourceBlockId": "b-saf-terms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-saf-burden",
+      "front": "WHO estimate of harm from health care?",
+      "back": "About 1 in 10 patients harmed; about half preventable. Adverse drug events are the commonest.",
+      "sourceBlockId": "b-saf-burden",
+      "kind": "manual"
+    },
+    {
+      "id": "c-saf-swiss",
+      "front": "Swiss cheese model?",
+      "back": "Each defence has holes; harm happens when holes in several layers line up. Fix the layers, not only the person.",
+      "sourceBlockId": "b-saf-swiss",
+      "kind": "manual"
+    },
+    {
+      "id": "c-saf-just",
+      "front": "Just culture: three kinds of behaviour?",
+      "back": "Honest error: console and fix the system. At-risk shortcut: coach. Reckless disregard: discipline.",
+      "sourceBlockId": "b-saf-trap-blame",
+      "kind": "manual"
+    },
+    {
+      "id": "c-saf-who",
+      "front": "WHO checklist pauses?",
+      "back": "Sign in (before anaesthesia), Time out (before incision), Sign out (before leaving theatre).",
+      "sourceBlockId": "b-saf-checklist",
+      "kind": "manual"
+    },
+    {
+      "id": "c-saf-ipass",
+      "front": "I-PASS stands for?",
+      "back": "Illness severity, Patient summary, Action list, Situation awareness and contingencies, Synthesis by receiver.",
+      "sourceBlockId": "b-saf-handoff",
+      "kind": "manual"
+    },
+    {
+      "id": "c-saf-highalert",
+      "front": "High-alert drugs on the ward?",
+      "back": "Insulin, anticoagulants, opioids, concentrated KCl, chemotherapy.",
+      "sourceBlockId": "b-saf-bundles",
+      "kind": "manual"
+    },
+    {
+      "id": "c-saf-strong",
+      "front": "Strongest kind of RCA action?",
+      "back": "Forcing functions and standardisation that make the error impossible; retraining and warnings are weak.",
+      "sourceBlockId": "b-saf-actions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-saf-disclose",
+      "front": "After harm, what does the patient get?",
+      "back": "Prompt, honest disclosure: what happened, what is being done, an apology and what will change.",
+      "sourceBlockId": "b-saf-disclose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-saf-nabh",
+      "front": "NABH, NQAS, Kayakalp, LaQshya?",
+      "back": "NABH accredits hospitals; NQAS for public facilities; Kayakalp: cleanliness award; LaQshya: labour rooms.",
+      "sourceBlockId": "b-saf-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-saf-iom",
+      "front": "IOM six aims of quality?",
+      "back": "Safe, timely, effective, efficient, equitable, patient-centred.",
+      "sourceBlockId": "b-saf-measure",
+      "kind": "manual"
+    }
+  ],
+  "warmup": [
+    "q-saf-terms",
+    "q-saf-checklist"
+  ]
+}

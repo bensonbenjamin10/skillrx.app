@@ -24,3 +24,6 @@ export function settle(pushOutcome: string | null, whatsappOutcome: string | nul
 
 /** Nothing to do today: no reminder. */
 export const NOTHING_TO_DO: Settlement = { status: 'skipped', code: 'NOTHING_TO_DO', pushOutcome: null, whatsappOutcome: null };
+
+/** More than 7 days away (domain/away.ts): the daily reminder has stopped until she opens the app. */
+export const AWAY: Settlement = { status: 'skipped', code: 'AWAY', pushOutcome: null, whatsappOutcome: null };

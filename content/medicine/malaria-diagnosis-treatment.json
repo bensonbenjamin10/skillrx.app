@@ -1,0 +1,2342 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "malaria-diagnosis-treatment",
+    "title": "Diagnosing and treating uncomplicated malaria, and preventing it",
+    "book": "harrisons-21e",
+    "chapter": 224,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Antimalarial drugs",
+      "ACT",
+      "Artemisinin combination therapy",
+      "Primaquine radical cure",
+      "Malaria RDT",
+      "Malaria chemoprophylaxis",
+      "Malaria vaccine"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1719,
+      "to": 1734
+    },
+    "guidelines": [
+      "WHO Guidelines for malaria (2024-2025)",
+      "NCVBDC National Drug Policy on Malaria",
+      "NCVBDC Diagnosis and Treatment of Malaria in India",
+      "National Framework for Malaria Elimination 2016-2030",
+      "WHO Malaria vaccine position paper (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T19:00:00Z"
+  },
+  "warmup": [
+    "q-mdt-hrp2-persist",
+    "q-mdt-ne-act"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mdt-diagnosis",
+      "level": 1,
+      "text": "Confirming malaria: smear, rapid test and molecular tests",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-test-every",
+      "content": [
+        {
+          "text": "Fever alone does not make malaria, and malaria does not always look like malaria. Headache, myalgia, vomiting or loose stools can be the whole story, and the classic tertian pattern is often missing early on. So the rule is simple: "
+        },
+        {
+          "text": "every fever in someone who lives in or has travelled to an endemic area is tested for malaria, the same day, before any antimalarial is given",
+          "bold": true
+        },
+        {
+          "text": ". WHO calls this test, treat, track. Treating on clinical suspicion alone over-treats other fevers, hides dengue, typhoid and scrub typhus, and spends the drugs that resistance depends on. A negative test does not end the search if the fever goes on: repeat it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-smear",
+      "content": [
+        {
+          "text": "Microscopy of a "
+        },
+        {
+          "text": "Giemsa-stained blood film",
+          "bold": true
+        },
+        {
+          "text": " is still the reference test. Two films are made from the same finger prick. The "
+        },
+        {
+          "text": "thick film",
+          "bold": true
+        },
+        {
+          "text": " lyses the red cells and piles many layers of blood into one field, so it finds parasites: it is many times more sensitive than the thin film and answers 'is there malaria?'. The "
+        },
+        {
+          "text": "thin film",
+          "bold": true
+        },
+        {
+          "text": " is fixed with methanol, keeps red cells intact in a single layer, and answers 'which species, and how many?': it shows the size and shape of the infected cell, stippling and the stages present. Parasite density is counted on the thick film against white cells (parasites per 200 or 500 leucocytes, converted using 8,000 leucocytes per microlitre when the real count is not known), or on the thin film as the percentage of red cells infected. A good microscopist detects about 50 to 100 parasites per microlitre."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mdt-smear-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "48ddc9f33d021ed7342d4f212183078dd04d942b9f9336fc97c003250e3ddb41",
+        "width": 750,
+        "height": 233
+      },
+      "alt": "Two panels. Left, a thin film: a single layer of intact red cells, one circled holding a ring-form parasite. Right, a thick film: no red cell outlines, a cracked pinkish background with dark blue white-cell nuclei and two circled small parasites.",
+      "caption": "Thin film (left) and thick film (right) of Plasmodium falciparum. On the thin film the cells stay intact, so the parasite is seen inside its red cell and the species can be named; on the thick film the red cells are lysed and many layers of blood are searched at once, so parasites are found sooner.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Thin and thick blood films of Plasmodium falciparum (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11664190/",
+        "licence": "cc-by-4.0",
+        "credit": "Films: Cureus 2024;16(11):e74279, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-mdt-species-film",
+      "caption": "Telling the species apart on the thin film",
+      "rowHeaders": true,
+      "columns": [
+        "Species",
+        "Infected red cell",
+        "What gives it away"
+      ],
+      "rows": [
+        {
+          "id": "r-pf",
+          "cells": [
+            [
+              {
+                "text": "P. falciparum"
+              }
+            ],
+            [
+              {
+                "text": "Normal size"
+              }
+            ],
+            [
+              {
+                "text": "Many fine rings, often two chromatin dots and several rings in one cell (high parasitaemia); "
+              },
+              {
+                "text": "banana-shaped gametocytes",
+                "bold": true
+              },
+              {
+                "text": "; trophozoites and schizonts are rare in peripheral blood because they sequester (seeing them means heavy infection); Maurer's clefts"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pv",
+          "cells": [
+            [
+              {
+                "text": "P. vivax"
+              }
+            ],
+            [
+              {
+                "text": "Enlarged and pale"
+              }
+            ],
+            [
+              {
+                "text": "Amoeboid trophozoites, "
+              },
+              {
+                "text": "Schüffner's dots",
+                "bold": true
+              },
+              {
+                "text": "; all stages seen; schizonts with 12 to 24 merozoites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-po",
+          "cells": [
+            [
+              {
+                "text": "P. ovale"
+              }
+            ],
+            [
+              {
+                "text": "Enlarged, oval, sometimes fimbriated"
+              }
+            ],
+            [
+              {
+                "text": "Schüffner's (James') dots; compact trophozoites; about 8 merozoites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pm",
+          "cells": [
+            [
+              {
+                "text": "P. malariae"
+              }
+            ],
+            [
+              {
+                "text": "Normal or small"
+              }
+            ],
+            [
+              {
+                "text": "Band-form trophozoites; rosette schizonts of about 8 merozoites; low parasitaemia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pk",
+          "cells": [
+            [
+              {
+                "text": "P. knowlesi"
+              }
+            ],
+            [
+              {
+                "text": "Normal size"
+              }
+            ],
+            [
+              {
+                "text": "Early forms look like falciparum, later band forms like malariae; "
+              },
+              {
+                "text": "misread as P. malariae",
+                "bold": true
+              },
+              {
+                "text": ", but it multiplies every 24 hours and can become severe fast"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mdt-species-film-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "4f82ff5d494a30a3c9c615d46961afd25301c3e8ff47ca80f2a2eb4ab364a0e0",
+        "width": 1600,
+        "height": 1717
+      },
+      "alt": "Leishman-stained thin film from a mixed infection. A blue arrow points to a large round, densely stippled purple parasite filling an enlarged red cell; a red arrow points to a small curved crescent-shaped gametocyte.",
+      "caption": "Mixed infection on one film: a round P. vivax gametocyte filling an enlarged red cell (blue arrow) and a crescent P. falciparum gametocyte (red arrow). Shape and red cell size separate the two species.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Peripheral smear with gametocytes of P. vivax and P. falciparum (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500889/",
+        "licence": "cc-by-4.0",
+        "credit": "Smear: Cureus 2026;18(7):e113330, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-mdt-q-films",
+      "questionId": "q-mdt-films"
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-rdt",
+      "content": [
+        {
+          "text": "Rapid diagnostic tests (RDTs)",
+          "bold": true
+        },
+        {
+          "text": " detect parasite antigen in a drop of blood on a lateral-flow strip in 15 to 20 minutes, with no microscope. They are how most malaria is diagnosed in villages. "
+        },
+        {
+          "text": "HRP2",
+          "bold": true
+        },
+        {
+          "text": " (histidine-rich protein 2) is made only by P. falciparum; it is the most sensitive target, but it "
+        },
+        {
+          "text": "stays in the blood for 2 to 5 weeks after cure",
+          "bold": true
+        },
+        {
+          "text": ", so a positive HRP2 line after treatment does not mean failure, and an RDT is never used as a test of cure. "
+        },
+        {
+          "text": "pLDH",
+          "bold": true
+        },
+        {
+          "text": " (parasite lactate dehydrogenase) is made by live parasites and clears within days; it comes as a Pf-specific, a Pv-specific or a pan-species line. Aldolase is another pan-species target. RDTs miss low-density infections (below about 100 to 200 parasites per microlitre), do not count parasites, and perform poorly for P. knowlesi, ovale and malariae. A very heavy falciparum infection can rarely give a falsely weak line (the prozone effect)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mdt-hrp2-trap",
+      "title": "Where people go wrong: the HRP2 test that is 'negative'",
+      "content": [
+        {
+          "text": "Some falciparum parasites have lost the genes for HRP2 and its cousin HRP3 ("
+        },
+        {
+          "text": "pfhrp2/pfhrp3 deletions",
+          "bold": true
+        },
+        {
+          "text": "). They cause real falciparum malaria, yet an HRP2-only test stays negative. Deletions are common in the Horn of Africa and parts of South America and have been reported from India. WHO advises switching to an RDT with a non-HRP2 falciparum target (Pf-pLDH) where deletions cause more than 5 percent of false-negative results. At the bedside: "
+        },
+        {
+          "text": "a sick patient with a negative RDT gets a smear",
+          "bold": true
+        },
+        {
+          "text": ", and a mismatch between smear and RDT is reported, not ignored."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-molecular",
+      "content": [
+        {
+          "text": "PCR and LAMP",
+          "bold": true
+        },
+        {
+          "text": " detect a few parasites per microlitre and are the best tests for species and mixed infections, for low-density infections in surveys and elimination settings, and for research on drug resistance markers (kelch13). They are too slow and costly for routine fever. Fluorescent microscopy (QBC, acridine orange) is quick but does not reliably tell species apart. Serology tells you about past exposure, not current infection, and has no place in treating a febrile patient."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mdt-q-hrp2",
+      "questionId": "q-mdt-hrp2-persist"
+    },
+    {
+      "type": "india",
+      "id": "b-mdt-india-rdt",
+      "content": [
+        {
+          "text": "In India's programme an "
+        },
+        {
+          "text": "ASHA",
+          "bold": true
+        },
+        {
+          "text": " or health worker tests fever in the village with a "
+        },
+        {
+          "text": "bivalent RDT",
+          "bold": true
+        },
+        {
+          "text": " (HRP2 for falciparum and pLDH for vivax), starts treatment the same day on a positive result; when the RDT is negative but malaria is still suspected, a blood film goes to the laboratory. Every confirmed case is reported to the programme. Microscopy remains the standard at PHCs and above. Testing every fever and treating only confirmed malaria is the base of India's elimination plan (National Framework for Malaria Elimination 2016 to 2030)."
+        }
+      ],
+      "sources": [
+        "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India",
+        "National Framework for Malaria Elimination in India 2016-2030"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mdt-falciparum",
+      "level": 1,
+      "text": "Treating uncomplicated falciparum malaria",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-uncomplicated",
+      "content": [
+        {
+          "text": "Uncomplicated malaria means a positive test with "
+        },
+        {
+          "text": "none of the features of severe malaria",
+          "bold": true
+        },
+        {
+          "text": ": the patient can swallow and keep tablets down, is fully conscious, is not in shock, is not breathless or bleeding, and has no jaundice, low urine output or very high parasitaemia. If any severe feature is present, oral treatment is not enough: give injectable artesunate and treat as severe malaria (topic 2). Vomiting everything is itself a reason to give parenteral treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-act",
+      "content": [
+        {
+          "text": "Falciparum malaria is treated with an "
+        },
+        {
+          "text": "artemisinin-based combination therapy (ACT)",
+          "bold": true
+        },
+        {
+          "text": " for 3 days. The artemisinin (artesunate, artemether, dihydroartemisinin) kills parasites fastest of any drug, reducing the parasite load about ten thousand-fold every 48-hour cycle, but it lasts only hours in the blood. The "
+        },
+        {
+          "text": "partner drug",
+          "bold": true
+        },
+        {
+          "text": " has a long half-life and kills the parasites left behind. Each protects the other from resistance. That is why "
+        },
+        {
+          "text": "artemisinin is never given alone",
+          "bold": true
+        },
+        {
+          "text": " for uncomplicated malaria, and why the full 3 days are needed even when the fever settles on day 1."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mdt-act-table",
+      "caption": "The ACTs WHO recommends for uncomplicated falciparum malaria",
+      "rowHeaders": true,
+      "columns": [
+        "ACT",
+        "How it is given",
+        "Points to know"
+      ],
+      "rows": [
+        {
+          "id": "r-al",
+          "cells": [
+            [
+              {
+                "text": "Artemether-lumefantrine (AL)"
+              }
+            ],
+            [
+              {
+                "text": "Twice daily for 3 days (6 doses)"
+              }
+            ],
+            [
+              {
+                "text": "Take with fat-containing food or milk: lumefantrine absorption depends on it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-assp",
+          "cells": [
+            [
+              {
+                "text": "Artesunate + sulfadoxine-pyrimethamine (AS+SP)"
+              }
+            ],
+            [
+              {
+                "text": "Artesunate daily for 3 days; SP once on day 1"
+              }
+            ],
+            [
+              {
+                "text": "Fails where SP resistance (dhfr/dhps mutations) is high"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-asaq",
+          "cells": [
+            [
+              {
+                "text": "Artesunate-amodiaquine"
+              }
+            ],
+            [
+              {
+                "text": "Daily for 3 days"
+              }
+            ],
+            [
+              {
+                "text": "Mostly Africa; neutropenia and liver injury with amodiaquine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-asmq",
+          "cells": [
+            [
+              {
+                "text": "Artesunate-mefloquine"
+              }
+            ],
+            [
+              {
+                "text": "Daily for 3 days"
+              }
+            ],
+            [
+              {
+                "text": "Vomiting, dizziness; avoid with neuropsychiatric history"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dhappq",
+          "cells": [
+            [
+              {
+                "text": "Dihydroartemisinin-piperaquine"
+              }
+            ],
+            [
+              {
+                "text": "Daily for 3 days"
+              }
+            ],
+            [
+              {
+                "text": "Long tail of protection; piperaquine can prolong QT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aspy",
+          "cells": [
+            [
+              {
+                "text": "Artesunate-pyronaridine"
+              }
+            ],
+            [
+              {
+                "text": "Daily for 3 days"
+              }
+            ],
+            [
+              {
+                "text": "Watch liver enzymes"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mdt-india-act",
+      "content": [
+        {
+          "text": "India's drug policy uses two ACTs, chosen by region. Across most of the country, uncomplicated falciparum malaria gets "
+        },
+        {
+          "text": "artesunate for 3 days plus sulfadoxine-pyrimethamine on day 1 (AS+SP)",
+          "bold": true
+        },
+        {
+          "text": ". In the "
+        },
+        {
+          "text": "north-eastern states",
+          "bold": true
+        },
+        {
+          "text": ", where falciparum has become resistant to SP, the first-line ACT is "
+        },
+        {
+          "text": "artemether-lumefantrine (AL)",
+          "bold": true
+        },
+        {
+          "text": ". Both come as colour-coded, age-wise blister packs. Both are followed by a "
+        },
+        {
+          "text": "single dose of primaquine on day 2",
+          "bold": true
+        },
+        {
+          "text": " to kill gametocytes, except in pregnancy, breastfeeding and infants under 1 year. Mixed falciparum and vivax infection is treated with the ACT plus 14 days of primaquine."
+        }
+      ],
+      "sources": [
+        "NCVBDC National Drug Policy on Malaria",
+        "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mdt-pq-single",
+      "content": [
+        {
+          "text": "The single dose of primaquine after an ACT is not for the patient. "
+        },
+        {
+          "text": "It kills mature falciparum gametocytes, which ACTs do not clear",
+          "bold": true
+        },
+        {
+          "text": ", so a mosquito that bites the patient in the next days does not pick up the infection. WHO's single low dose (0.25 mg/kg) is safe enough to give without a G6PD test. It is a tool for elimination, not for cure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mdt-q-ne",
+      "questionId": "q-mdt-ne-act"
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-other-species",
+      "content": [
+        {
+          "text": "P. malariae",
+          "bold": true
+        },
+        {
+          "text": " has no hypnozoites and is treated with chloroquine or an ACT; it can persist at low density for decades and cause nephrotic syndrome in children. "
+        },
+        {
+          "text": "P. knowlesi",
+          "bold": true
+        },
+        {
+          "text": " multiplies every 24 hours and can become severe quickly, so it is treated with an ACT, or as severe malaria if any severe feature appears. Atovaquone-proguanil and quinine with doxycycline or clindamycin are second-line options, used when an ACT is not available or has failed."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mdt-fever-trap",
+      "title": "Where people go wrong: stopping when the fever goes",
+      "content": [
+        {
+          "text": "Fever usually settles within 24 to 48 hours of starting an ACT. Patients stop the tablets, and doctors sometimes write 'cured' on day 2. The parasites left behind are the ones that recrudesce, and partial courses are how partner-drug resistance is selected. "
+        },
+        {
+          "text": "Count the doses: AL is 6 doses over 3 days; AS+SP is 3 days of artesunate",
+          "bold": true
+        },
+        {
+          "text": ". Explain this to the patient before the first dose."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mdt-q-pqgam",
+      "questionId": "q-mdt-pq-gametocyte"
+    },
+    {
+      "type": "heading",
+      "id": "h-mdt-vivax",
+      "level": 1,
+      "text": "Vivax and ovale: treating the blood and the liver",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-vivax-blood",
+      "content": [
+        {
+          "text": "Treating vivax has two jobs. The first is to clear the "
+        },
+        {
+          "text": "blood stage",
+          "bold": true
+        },
+        {
+          "text": ", which causes the fever. "
+        },
+        {
+          "text": "Chloroquine",
+          "bold": true
+        },
+        {
+          "text": " still does this in most of India: 25 mg base per kg over 3 days (10, 10 and 5 mg/kg; 600, 600 and 300 mg base for an adult). Where vivax is resistant to chloroquine (parts of Indonesia, Papua New Guinea and Oceania), or when a mixed infection cannot be excluded, an ACT is used instead. P. ovale is treated the same way."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-radical",
+      "content": [
+        {
+          "text": "The second job is the "
+        },
+        {
+          "text": "radical cure",
+          "bold": true
+        },
+        {
+          "text": ": killing the "
+        },
+        {
+          "text": "hypnozoites",
+          "bold": true
+        },
+        {
+          "text": " that sleep in the liver and wake weeks to months later to cause relapse. Chloroquine and ACTs do not touch them. Only the 8-aminoquinolines do: "
+        },
+        {
+          "text": "primaquine",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "tafenoquine",
+          "bold": true
+        },
+        {
+          "text": ". Without a radical cure, many vivax patients relapse, and each relapse is a new illness for the patient and a new source of infection for mosquitoes. India's standard is "
+        },
+        {
+          "text": "primaquine 0.25 mg/kg daily for 14 days",
+          "bold": true
+        },
+        {
+          "text": " (15 mg a day for an adult). WHO also allows 0.5 mg/kg daily for 7 or 14 days, which works better against the frequently relapsing tropical strains, when G6PD activity is known to be normal."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-g6pd",
+      "content": [
+        {
+          "text": "Primaquine and tafenoquine cause "
+        },
+        {
+          "text": "dose-related haemolysis in G6PD deficiency",
+          "bold": true
+        },
+        {
+          "text": ", which is common in India (it varies by community and region, and is higher in some tribal populations). Test for G6PD before radical cure wherever a test is available. A man is either deficient or not; a woman can be heterozygous with intermediate activity that a qualitative test may call normal. In "
+        },
+        {
+          "text": "G6PD deficiency",
+          "bold": true
+        },
+        {
+          "text": ", primaquine is given as "
+        },
+        {
+          "text": "0.75 mg/kg once a week for 8 weeks",
+          "bold": true
+        },
+        {
+          "text": " under supervision. Tell every patient on primaquine to "
+        },
+        {
+          "text": "stop and come back if the urine turns dark",
+          "bold": true
+        },
+        {
+          "text": " or they become pale or breathless. Primaquine is not given in pregnancy or to young infants (India: under 1 year; WHO: under 6 months)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-tafenoquine",
+      "content": [
+        {
+          "text": "Tafenoquine",
+          "bold": true
+        },
+        {
+          "text": " is a single-dose radical cure (300 mg for an adult, given with chloroquine on day 1 or 2). Its long half-life means it cannot be stopped once taken, so it needs a "
+        },
+        {
+          "text": "quantitative G6PD test showing at least 70 percent of normal activity",
+          "bold": true
+        },
+        {
+          "text": "; a qualitative test is not enough because it misses heterozygous women with intermediate activity. It is approved in a few countries, including the US and Australia, but it is "
+        },
+        {
+          "text": "not part of India's national treatment policy",
+          "bold": true
+        },
+        {
+          "text": ". It is also used, weekly, for prophylaxis in travellers."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mdt-q-g6pd",
+      "questionId": "q-mdt-g6pd"
+    },
+    {
+      "type": "trap",
+      "id": "b-mdt-relapse-trap",
+      "title": "Where people go wrong: relapse, recrudescence or a new infection",
+      "content": [
+        {
+          "text": "Vivax that returns 2 to 3 months after chloroquine is not chloroquine failure: it is usually a "
+        },
+        {
+          "text": "relapse from hypnozoites",
+          "bold": true
+        },
+        {
+          "text": ", because primaquine was not given or not finished. "
+        },
+        {
+          "text": "Recrudescence",
+          "bold": true
+        },
+        {
+          "text": " is the blood stage that was never cleared, and appears within about 4 weeks of treatment. A new infection needs a new mosquito bite. In practice, ask whether the 14 days of primaquine were taken before you blame the drug."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mdt-species-rx",
+      "caption": "Treatment by species at a glance (non-pregnant adult, uncomplicated)",
+      "rowHeaders": true,
+      "columns": [
+        "Species",
+        "Blood stage",
+        "Liver stage (radical cure)"
+      ],
+      "rows": [
+        {
+          "id": "r-rx-pf",
+          "cells": [
+            [
+              {
+                "text": "P. falciparum"
+              }
+            ],
+            [
+              {
+                "text": "ACT for 3 days (India: AS+SP; AL in the north-east)"
+              }
+            ],
+            [
+              {
+                "text": "None needed; single-dose primaquine on day 2 only to block transmission"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rx-pv",
+          "cells": [
+            [
+              {
+                "text": "P. vivax"
+              }
+            ],
+            [
+              {
+                "text": "Chloroquine for 3 days (ACT where chloroquine-resistant)"
+              }
+            ],
+            [
+              {
+                "text": "Primaquine 14 days (weekly for 8 weeks if G6PD deficient), or tafenoquine where available"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rx-po",
+          "cells": [
+            [
+              {
+                "text": "P. ovale"
+              }
+            ],
+            [
+              {
+                "text": "As vivax"
+              }
+            ],
+            [
+              {
+                "text": "As vivax"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rx-pm",
+          "cells": [
+            [
+              {
+                "text": "P. malariae"
+              }
+            ],
+            [
+              {
+                "text": "Chloroquine or ACT"
+              }
+            ],
+            [
+              {
+                "text": "None: no hypnozoites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rx-pk",
+          "cells": [
+            [
+              {
+                "text": "P. knowlesi"
+              }
+            ],
+            [
+              {
+                "text": "ACT; severe-malaria treatment if any severe feature"
+              }
+            ],
+            [
+              {
+                "text": "None: no hypnozoites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rx-mixed",
+          "cells": [
+            [
+              {
+                "text": "Mixed Pf and Pv"
+              }
+            ],
+            [
+              {
+                "text": "ACT"
+              }
+            ],
+            [
+              {
+                "text": "Primaquine 14 days"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mdt-q-relapse",
+      "questionId": "q-mdt-relapse"
+    },
+    {
+      "type": "heading",
+      "id": "h-mdt-special",
+      "level": 1,
+      "text": "Pregnancy, children and treatment that fails",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-pregnancy",
+      "content": [
+        {
+          "text": "Malaria in pregnancy is more severe for the mother (more hypoglycaemia, severe anaemia, pulmonary oedema) and harms the baby (low birthweight, preterm birth, miscarriage, stillbirth), because falciparum sequesters in the placenta. Treat every confirmed case promptly. "
+        },
+        {
+          "text": "In the second and third trimesters, ACTs are safe and are the treatment of choice.",
+          "bold": true
+        },
+        {
+          "text": " In the first trimester, WHO since 2022 recommends artemether-lumefantrine; India's national drug policy still lists "
+        },
+        {
+          "text": "oral quinine for 7 days",
+          "bold": true
+        },
+        {
+          "text": " for first-trimester falciparum and does not give ACTs in the first trimester. Vivax in pregnancy is treated with chloroquine."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mdt-preg-avoid",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-preg-pq",
+          "text": [
+            {
+              "text": "Primaquine and tafenoquine:",
+              "bold": true
+            },
+            {
+              "text": " never in pregnancy (the fetus may be G6PD deficient). For vivax, give weekly chloroquine prophylaxis until delivery and the end of breastfeeding, then the radical cure."
+            }
+          ]
+        },
+        {
+          "id": "i-preg-doxy",
+          "text": [
+            {
+              "text": "Doxycycline and tetracyclines:",
+              "bold": true
+            },
+            {
+              "text": " avoid in pregnancy and under 8 years (teeth and bone)."
+            }
+          ]
+        },
+        {
+          "id": "i-preg-sp",
+          "text": [
+            {
+              "text": "Sulfadoxine-pyrimethamine:",
+              "bold": true
+            },
+            {
+              "text": " used in pregnancy as part of AS+SP and, in Africa, as intermittent preventive treatment; give folic acid at the usual low dose, not high-dose folate, which blunts SP."
+            }
+          ]
+        },
+        {
+          "id": "i-preg-hypo",
+          "text": [
+            {
+              "text": "Quinine:",
+              "bold": true
+            },
+            {
+              "text": " causes hyperinsulinaemic hypoglycaemia, especially in pregnancy: check the blood glucose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-children",
+      "content": [
+        {
+          "text": "Children get the same drugs by "
+        },
+        {
+          "text": "weight or age band",
+          "bold": true
+        },
+        {
+          "text": " from the national blister packs; dispersible paediatric ACTs make dosing easier. A child who vomits a dose within 30 minutes gets it again; one who vomits repeatedly or cannot drink is treated as severe. Infants under 5 kg and very young infants are dosed with care and observed. "
+        },
+        {
+          "text": "In young children, malaria anaemia and hypoglycaemia develop quickly",
+          "bold": true
+        },
+        {
+          "text": ", so check haemoglobin and glucose even when the child looks well."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mdt-q-preg",
+      "questionId": "q-mdt-pregnancy"
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-failure",
+      "content": [
+        {
+          "text": "A patient is "
+        },
+        {
+          "text": "followed up on day 3 and again around day 7 and day 28",
+          "bold": true
+        },
+        {
+          "text": " where possible. Fever that persists beyond day 3, a rising parasite count, or any severe feature means treatment is failing or the illness is something else. "
+        },
+        {
+          "text": "Parasites still visible on day 3 after an ACT",
+          "bold": true
+        },
+        {
+          "text": " are the clinical marker of "
+        },
+        {
+          "text": "artemisinin partial resistance",
+          "bold": true
+        },
+        {
+          "text": ", linked to mutations in the parasite's "
+        },
+        {
+          "text": "kelch13",
+          "bold": true
+        },
+        {
+          "text": " gene. It began in the Greater Mekong region and has now emerged independently in East Africa (Rwanda, Uganda, Eritrea, Ethiopia). Falciparum that returns within 28 days is treated with a "
+        },
+        {
+          "text": "different ACT",
+          "bold": true
+        },
+        {
+          "text": " from the first; after 28 days, it is treated as a new infection with the first-line ACT."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mdt-day3-pearl",
+      "content": [
+        {
+          "text": "Day 3 is the day to look.",
+          "bold": true
+        },
+        {
+          "text": " With an effective ACT, fewer than 10 percent of patients still have parasites on day 3. A positive day-3 smear, after confirming the doses were taken, is what a surveillance programme reports as a possible artemisinin partial resistance signal."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mdt-q-fail",
+      "questionId": "q-mdt-day3"
+    },
+    {
+      "type": "heading",
+      "id": "h-mdt-prevention",
+      "level": 1,
+      "text": "Preventing malaria: travellers, mosquitoes and vaccines",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-travel",
+      "content": [
+        {
+          "text": "A traveller from a non-endemic area going to a malarious one is advised by the "
+        },
+        {
+          "text": "ABCD of prevention",
+          "bold": true
+        },
+        {
+          "text": ": Awareness of risk, Bite prevention, Chemoprophylaxis where the risk justifies it, and prompt Diagnosis of any fever up to a year after return. No prophylaxis is 100 percent protective, so "
+        },
+        {
+          "text": "fever after travel is malaria until proven otherwise",
+          "bold": true
+        },
+        {
+          "text": ". The choice of drug depends on resistance at the destination, the length of the trip, the traveller's other illnesses and medicines, and cost."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mdt-prophylaxis",
+      "caption": "Chemoprophylaxis for travellers",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Start",
+        "Continue after leaving",
+        "Avoid or take care"
+      ],
+      "rows": [
+        {
+          "id": "r-proph-ap",
+          "cells": [
+            [
+              {
+                "text": "Atovaquone-proguanil, daily"
+              }
+            ],
+            [
+              {
+                "text": "1 to 2 days before"
+              }
+            ],
+            [
+              {
+                "text": "7 days (it also kills liver stages)"
+              }
+            ],
+            [
+              {
+                "text": "Severe kidney disease; pregnancy (limited data); costly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-proph-doxy",
+          "cells": [
+            [
+              {
+                "text": "Doxycycline 100 mg, daily"
+              }
+            ],
+            [
+              {
+                "text": "1 to 2 days before"
+              }
+            ],
+            [
+              {
+                "text": "4 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Pregnancy and children under 8; photosensitivity, oesophagitis (take upright with water), vaginal candidiasis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-proph-mq",
+          "cells": [
+            [
+              {
+                "text": "Mefloquine 250 mg, weekly"
+              }
+            ],
+            [
+              {
+                "text": "2 to 3 weeks before"
+              }
+            ],
+            [
+              {
+                "text": "4 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Depression, psychosis, anxiety disorder, seizures, cardiac conduction defects"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-proph-cq",
+          "cells": [
+            [
+              {
+                "text": "Chloroquine, weekly"
+              }
+            ],
+            [
+              {
+                "text": "1 week before"
+              }
+            ],
+            [
+              {
+                "text": "4 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Only where falciparum is still chloroquine-sensitive, which is almost nowhere now"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-proph-pq",
+          "cells": [
+            [
+              {
+                "text": "Primaquine 30 mg base, daily (G6PD normal only)"
+              }
+            ],
+            [
+              {
+                "text": "1 day before"
+              }
+            ],
+            [
+              {
+                "text": "7 days"
+              }
+            ],
+            [
+              {
+                "text": "G6PD deficiency, pregnancy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-proph-tq",
+          "cells": [
+            [
+              {
+                "text": "Tafenoquine, weekly (G6PD normal only)"
+              }
+            ],
+            [
+              {
+                "text": "Loading for 3 days before"
+              }
+            ],
+            [
+              {
+                "text": "One dose in the week after"
+              }
+            ],
+            [
+              {
+                "text": "G6PD deficiency or unknown, pregnancy, breastfeeding, psychiatric history"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mdt-india-proph",
+      "content": [
+        {
+          "text": "India's guideline recommends chemoprophylaxis only for selected groups: travellers, soldiers and labourers from non-endemic areas going into "
+        },
+        {
+          "text": "high-transmission pockets",
+          "bold": true
+        },
+        {
+          "text": " (forest, tribal and border areas). "
+        },
+        {
+          "text": "Doxycycline 100 mg daily",
+          "bold": true
+        },
+        {
+          "text": " is used for short stays of up to 6 weeks, starting 2 days before and continuing for 4 weeks after leaving; "
+        },
+        {
+          "text": "mefloquine 250 mg weekly",
+          "bold": true
+        },
+        {
+          "text": " for longer stays. People who live in endemic areas are not given prophylaxis; they are protected by nets, early testing and treatment."
+        }
+      ],
+      "sources": [
+        "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mdt-q-proph",
+      "questionId": "q-mdt-prophylaxis"
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-vector",
+      "content": [
+        {
+          "text": "Vector control is what has driven malaria down in India and elsewhere. "
+        },
+        {
+          "text": "Long-lasting insecticidal nets (LLINs)",
+          "bold": true
+        },
+        {
+          "text": " protect the sleeper and kill mosquitoes that land on them; "
+        },
+        {
+          "text": "indoor residual spraying (IRS)",
+          "bold": true
+        },
+        {
+          "text": " coats walls where females rest after feeding. "
+        },
+        {
+          "text": "Larval source management",
+          "bold": true
+        },
+        {
+          "text": " removes or treats breeding water, including larvivorous fish such as Gambusia and guppies. India's main rural vector is "
+        },
+        {
+          "text": "Anopheles culicifacies",
+          "bold": true
+        },
+        {
+          "text": "; the urban vector "
+        },
+        {
+          "text": "An. stephensi",
+          "bold": true
+        },
+        {
+          "text": " breeds in clean water in overhead tanks, wells and construction sites, which is why building-site inspection and container management matter in cities. In the north-east and forests, An. minimus, An. baimaii (dirus group) and An. fluviatilis matter. Resistance to insecticides, and mosquitoes that bite outdoors or early in the evening, limit nets and sprays. Repellents (DEET), long sleeves and screens protect the individual."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-vaccines",
+      "content": [
+        {
+          "text": "Two falciparum vaccines are recommended by WHO for children in areas of moderate to high transmission, mainly in Africa: "
+        },
+        {
+          "text": "RTS,S/AS01",
+          "bold": true
+        },
+        {
+          "text": " (recommended in 2021) and "
+        },
+        {
+          "text": "R21/Matrix-M",
+          "bold": true
+        },
+        {
+          "text": " (recommended in 2023). Both carry part of the "
+        },
+        {
+          "text": "circumsporozoite protein (CSP)",
+          "bold": true
+        },
+        {
+          "text": ", the main protein coating the sporozoite, so they act at the "
+        },
+        {
+          "text": "pre-erythrocytic stage",
+          "bold": true
+        },
+        {
+          "text": ", stopping sporozoites before or as they enter the liver. They are given as "
+        },
+        {
+          "text": "4 doses from about 5 months of age",
+          "bold": true
+        },
+        {
+          "text": ", and in seasonal areas timed before the rainy season. They reduce clinical malaria in young children by about half to three quarters in the first year, with protection waning over time, so they are added to nets and treatment, not used instead of them. Neither protects against vivax, and neither is used in India's programme."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mdt-vaccine-pearl",
+      "content": [
+        {
+          "text": "RTS,S and R21 both target the circumsporozoite protein (CSP)",
+          "bold": true
+        },
+        {
+          "text": " and act before the liver stage. R21 carries a higher proportion of CSP antigen on its particle and is cheaper to make at scale. Neither is a travel vaccine."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mdt-chemoprevention",
+      "content": [
+        {
+          "text": "Chemoprevention protects the most vulnerable in high-transmission Africa: "
+        },
+        {
+          "text": "intermittent preventive treatment in pregnancy (IPTp) with SP",
+          "bold": true
+        },
+        {
+          "text": " at antenatal visits, "
+        },
+        {
+          "text": "seasonal malaria chemoprevention",
+          "bold": true
+        },
+        {
+          "text": " (SP plus amodiaquine monthly in the rainy season for young children in the Sahel), and perennial chemoprevention in infants. These are not part of India's programme, where transmission is lower and focal."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mdt-q-vax",
+      "questionId": "q-mdt-vaccine"
+    },
+    {
+      "type": "summary",
+      "id": "b-mdt-summary",
+      "points": [
+        {
+          "id": "p-test",
+          "text": [
+            {
+              "text": "Test every fever in an endemic area before treating: thick film to find, thin film to name the species and count."
+            }
+          ]
+        },
+        {
+          "id": "p-rdt",
+          "text": [
+            {
+              "text": "HRP2 is falciparum-only and stays positive 2 to 5 weeks after cure; pLDH clears in days. pfhrp2/3 deletions give false negatives."
+            }
+          ]
+        },
+        {
+          "id": "p-act",
+          "text": [
+            {
+              "text": "Uncomplicated falciparum: 3-day ACT, never artemisinin alone. India: AS+SP; AL in the north-east; primaquine single dose on day 2."
+            }
+          ]
+        },
+        {
+          "id": "p-vivax",
+          "text": [
+            {
+              "text": "Vivax and ovale: chloroquine for 3 days, then primaquine 0.25 mg/kg for 14 days to kill hypnozoites."
+            }
+          ]
+        },
+        {
+          "id": "p-g6pd",
+          "text": [
+            {
+              "text": "G6PD deficiency: primaquine 0.75 mg/kg weekly for 8 weeks. Tafenoquine needs a quantitative G6PD test at 70 percent or more."
+            }
+          ]
+        },
+        {
+          "id": "p-preg",
+          "text": [
+            {
+              "text": "Pregnancy: ACTs in the 2nd and 3rd trimesters; no primaquine, tafenoquine or doxycycline."
+            }
+          ]
+        },
+        {
+          "id": "p-day3",
+          "text": [
+            {
+              "text": "Parasites on day 3 after an ACT suggest artemisinin partial resistance (kelch13); recurrence within 28 days gets a different ACT."
+            }
+          ]
+        },
+        {
+          "id": "p-proph",
+          "text": [
+            {
+              "text": "Prophylaxis: atovaquone-proguanil (7 days after), doxycycline (4 weeks after), mefloquine weekly (avoid in psychiatric illness or seizures)."
+            }
+          ]
+        },
+        {
+          "id": "p-vax",
+          "text": [
+            {
+              "text": "RTS,S and R21 target CSP, 4 doses from 5 months, for African children; nets, spraying and larval control remain the base."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mdt-films",
+      "stem": "A laboratory receives a thick and a thin Giemsa-stained film from a febrile patient. Which statement about the two films is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The thick film is better for detecting parasites; the thin film is better for identifying the species"
+        },
+        {
+          "key": "B",
+          "text": "The thin film is better for detecting parasites; the thick film is better for identifying the species"
+        },
+        {
+          "key": "C",
+          "text": "The thick film is fixed with methanol before staining"
+        },
+        {
+          "key": "D",
+          "text": "Both films are equally sensitive; the thick film is only used for counting"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The thin film shows parasites clearly, which makes it feel like the better screen. But it spreads one layer of cells, so it examines far less blood per field.",
+          "C": "Fixing is the step that separates the films. It is the thin film that is fixed, so the red cells stay intact for species work; the thick film is left unfixed so the cells lyse.",
+          "D": "Parasites are counted on the thick film, which makes it sound like a counting tool only. It is many times more sensitive than the thin film."
+        },
+        "whyRight": "The thick film concentrates many layers of lysed blood in each field, so it finds parasites. The thin film keeps red cells whole in a monolayer, so the infected cell's size, stippling and the parasite stages can be seen and the species named.",
+        "memoryCues": [
+          "Thick finds, thin names.",
+          "Thin is fixed; thick is not."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Reversed.",
+          "C": "Methanol fixes the thin film only.",
+          "D": "The thick film is the more sensitive."
+        },
+        "references": [
+          {
+            "source": "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+          },
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024-2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "diagnosis",
+        "microscopy"
+      ],
+      "teaches": [
+        "b-mdt-smear"
+      ]
+    },
+    {
+      "id": "q-mdt-hrp2-persist",
+      "stem": "A man was treated with a full course of an ACT for falciparum malaria 12 days ago. He feels well and is afebrile. A bivalent RDT done at a health camp shows a positive falciparum (HRP2) line. What is the best interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treatment failure; give a second-line ACT"
+        },
+        {
+          "key": "B",
+          "text": "Persisting HRP2 antigen after cure; no treatment is needed if a smear is negative"
+        },
+        {
+          "key": "C",
+          "text": "A new falciparum infection; repeat the first-line ACT"
+        },
+        {
+          "key": "D",
+          "text": "Artemisinin resistance; report to the programme"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A positive test after treatment looks like failure. But HRP2 antigen is cleared slowly and stays detectable for weeks after the parasites are dead.",
+          "C": "Reinfection is possible in an endemic area, but a well man 12 days after treatment with a positive HRP2 line most likely has leftover antigen. A smear decides.",
+          "D": "Artemisinin partial resistance is judged by parasites on the smear on day 3, not by an RDT line on day 12."
+        },
+        "whyRight": "HRP2 persists for 2 to 5 weeks after successful treatment, so an HRP2 RDT cannot be used as a test of cure. A smear (or a pLDH-based test, which clears in days) tells you whether live parasites are present.",
+        "memoryCues": [
+          "HRP2 hangs around; pLDH leaves quickly.",
+          "Never use an HRP2 RDT as a test of cure."
+        ],
+        "allOptions": {
+          "A": "Not without parasites on a smear.",
+          "B": "Correct.",
+          "C": "Confirm on a smear first.",
+          "D": "Resistance is a day-3 smear finding."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024-2025)"
+          },
+          {
+            "source": "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "diagnosis",
+        "rdt"
+      ],
+      "teaches": [
+        "b-mdt-rdt"
+      ]
+    },
+    {
+      "id": "q-mdt-ne-act",
+      "stem": "A 30-year-old man in Assam has fever and a positive smear for P. falciparum. He is fully conscious, eating, and has no features of severe malaria. Under India's national drug policy, what is his treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Artesunate for 3 days plus sulfadoxine-pyrimethamine on day 1, and primaquine single dose on day 2"
+        },
+        {
+          "key": "B",
+          "text": "Artemether-lumefantrine for 3 days, and primaquine single dose on day 2"
+        },
+        {
+          "key": "C",
+          "text": "Chloroquine for 3 days and primaquine for 14 days"
+        },
+        {
+          "key": "D",
+          "text": "Injectable artesunate, then a full ACT"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "AS+SP is India's first-line ACT for most of the country, so it is the reflex answer. In the north-eastern states falciparum is resistant to SP, and AL is used instead.",
+          "C": "This is the vivax regimen. Falciparum is resistant to chloroquine and needs no 14-day primaquine.",
+          "D": "Injectable artesunate is for severe malaria. He has none of its features and can take tablets."
+        },
+        "whyRight": "India chooses its ACT by region: AS+SP for most states and artemether-lumefantrine in the north-east, where SP resistance has made AS+SP unreliable. Both are followed by a single gametocytocidal dose of primaquine on day 2.",
+        "memoryCues": [
+          "North-east: AL. Rest of India: AS+SP.",
+          "Every falciparum ACT in India ends with one primaquine dose on day 2."
+        ],
+        "allOptions": {
+          "A": "Right for most states, not the north-east.",
+          "B": "Correct.",
+          "C": "Vivax treatment.",
+          "D": "For severe malaria only."
+        },
+        "references": [
+          {
+            "source": "NCVBDC National Drug Policy on Malaria"
+          },
+          {
+            "source": "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "treatment",
+        "india"
+      ],
+      "teaches": [
+        "b-mdt-india-act"
+      ]
+    },
+    {
+      "id": "q-mdt-pq-gametocyte",
+      "stem": "Why is a single dose of primaquine given after an ACT for falciparum malaria?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To kill hypnozoites in the liver and prevent relapse"
+        },
+        {
+          "key": "B",
+          "text": "To kill mature gametocytes and reduce onward transmission"
+        },
+        {
+          "key": "C",
+          "text": "To protect artemisinin from resistance in the blood stage"
+        },
+        {
+          "key": "D",
+          "text": "To prevent recrudescence of asexual parasites"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Primaquine is known as the hypnozoite drug, and that is its job in vivax. Falciparum has no hypnozoites.",
+          "C": "The partner drug of the ACT protects artemisinin; a single primaquine dose has little effect on asexual parasites.",
+          "D": "Recrudescence comes from asexual blood-stage parasites, which the ACT is there to clear."
+        },
+        "whyRight": "ACTs do not kill mature falciparum gametocytes. One dose of primaquine does, so a mosquito biting the patient afterwards is not infected. WHO's single low dose (0.25 mg/kg) can be given without a G6PD test.",
+        "memoryCues": [
+          "Falciparum primaquine: one dose, for the mosquito's sake.",
+          "Vivax primaquine: 14 days, for the patient's liver."
+        ],
+        "allOptions": {
+          "A": "That is the vivax indication.",
+          "B": "Correct.",
+          "C": "That is the partner drug's role.",
+          "D": "The ACT prevents recrudescence."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024-2025)"
+          },
+          {
+            "source": "NCVBDC National Drug Policy on Malaria"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "treatment",
+        "primaquine"
+      ],
+      "teaches": [
+        "b-mdt-pq-single"
+      ]
+    },
+    {
+      "id": "q-mdt-g6pd",
+      "stem": "A 24-year-old man has P. vivax malaria. He is treated with chloroquine. A quantitative test shows severe G6PD deficiency. What is the best plan for radical cure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Primaquine 0.25 mg/kg daily for 14 days"
+        },
+        {
+          "key": "B",
+          "text": "Tafenoquine 300 mg as a single dose"
+        },
+        {
+          "key": "C",
+          "text": "Primaquine 0.75 mg/kg once a week for 8 weeks, under supervision"
+        },
+        {
+          "key": "D",
+          "text": "No radical cure; G6PD deficiency is an absolute contraindication to any primaquine"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the standard regimen, and it is what most patients get. Daily dosing in G6PD deficiency risks significant haemolysis.",
+          "B": "A single dose sounds safer, but tafenoquine cannot be stopped once taken and needs G6PD activity of at least 70 percent.",
+          "D": "Withholding radical cure leaves him to relapse. A weekly regimen is tolerated by most G6PD-deficient patients when watched."
+        },
+        "whyRight": "In G6PD deficiency, primaquine is given as 0.75 mg/kg once a week for 8 weeks. The weekly dose lets older red cells haemolyse and be replaced between doses. Supervise, and stop if the urine darkens.",
+        "memoryCues": [
+          "G6PD deficient: 0.75 weekly for 8 (weeks).",
+          "Tafenoquine needs 70 percent G6PD activity."
+        ],
+        "allOptions": {
+          "A": "Standard regimen, unsafe here.",
+          "B": "Contraindicated in G6PD deficiency.",
+          "C": "Correct.",
+          "D": "Weekly primaquine is the answer."
+        },
+        "references": [
+          {
+            "source": "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+          },
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024-2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "vivax",
+        "g6pd"
+      ],
+      "teaches": [
+        "b-mdt-g6pd"
+      ]
+    },
+    {
+      "id": "q-mdt-relapse",
+      "stem": "A woman was treated for vivax malaria with 3 days of chloroquine 10 weeks ago. She did not take the primaquine she was given. She now has fever, and the smear shows P. vivax. She has not left her non-endemic city since. What is the most likely explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Recrudescence because of chloroquine resistance"
+        },
+        {
+          "key": "B",
+          "text": "Relapse from hypnozoites in the liver"
+        },
+        {
+          "key": "C",
+          "text": "A new infection from a local mosquito"
+        },
+        {
+          "key": "D",
+          "text": "A mixed infection that was missed"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Returning parasites suggest the drug failed. But recrudescence shows up within about 4 weeks, and chloroquine-resistant vivax is uncommon in India.",
+          "C": "A new infection needs exposure; she has stayed in a non-endemic city.",
+          "D": "A missed falciparum infection would have declared itself long before 10 weeks, and the smear shows vivax."
+        },
+        "whyRight": "Hypnozoites survive chloroquine and wake weeks to months later. Without a completed radical cure, relapse is the commonest reason for vivax to return after 4 weeks.",
+        "memoryCues": [
+          "Returns after a month, no new exposure, no primaquine: relapse.",
+          "Recrudescence is early; relapse is late."
+        ],
+        "allOptions": {
+          "A": "Wrong timing and uncommon.",
+          "B": "Correct.",
+          "C": "No exposure.",
+          "D": "Not supported."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024-2025)"
+          },
+          {
+            "source": "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "vivax",
+        "relapse"
+      ],
+      "teaches": [
+        "b-mdt-radical",
+        "b-mdt-relapse-trap"
+      ]
+    },
+    {
+      "id": "q-mdt-pregnancy",
+      "stem": "A woman at 26 weeks of pregnancy has P. vivax malaria with no severe features. She is treated with chloroquine. What should be done about radical cure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Primaquine 0.25 mg/kg for 14 days now"
+        },
+        {
+          "key": "B",
+          "text": "Tafenoquine single dose after a quantitative G6PD test"
+        },
+        {
+          "key": "C",
+          "text": "Weekly chloroquine until delivery and the end of breastfeeding, then primaquine if G6PD is normal"
+        },
+        {
+          "key": "D",
+          "text": "No radical cure is needed after vivax in pregnancy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Radical cure is the standard after vivax, so giving it now feels complete. Primaquine is contraindicated in pregnancy because the fetus may be G6PD deficient.",
+          "B": "A normal maternal G6PD test says nothing about the fetus; tafenoquine is also contraindicated in pregnancy.",
+          "D": "She still carries hypnozoites and will relapse during pregnancy unless protected."
+        },
+        "whyRight": "Primaquine and tafenoquine are not given in pregnancy. Chloroquine weekly suppresses relapses until the radical cure can be given safely after delivery and breastfeeding.",
+        "memoryCues": [
+          "Pregnancy: no 8-aminoquinolines.",
+          "Suppress now, cure later."
+        ],
+        "allOptions": {
+          "A": "Contraindicated.",
+          "B": "Contraindicated.",
+          "C": "Correct.",
+          "D": "She will relapse."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024-2025)"
+          },
+          {
+            "source": "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "pregnancy",
+        "vivax"
+      ],
+      "teaches": [
+        "b-mdt-preg-avoid"
+      ]
+    },
+    {
+      "id": "q-mdt-day3",
+      "stem": "A man from a border district is treated with a supervised 3-day ACT for falciparum malaria. On day 3 he is improving, but his smear still shows ring forms. All doses were taken. What does this finding most suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal: parasites usually take 7 days to clear"
+        },
+        {
+          "key": "B",
+          "text": "Possible artemisinin partial resistance"
+        },
+        {
+          "key": "C",
+          "text": "pfhrp2 gene deletion"
+        },
+        {
+          "key": "D",
+          "text": "A relapse from hypnozoites"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fever can linger, so slow clearance sounds normal. But an effective ACT leaves fewer than 10 percent of patients with parasites on day 3.",
+          "C": "HRP2 deletion affects the RDT, not the smear or the drug response.",
+          "D": "Falciparum has no hypnozoites, and this is persisting infection, not a return."
+        },
+        "whyRight": "Delayed clearance, parasites still present on day 3 after an ACT, is the clinical marker of artemisinin partial resistance, linked to kelch13 mutations. It is reported and investigated.",
+        "memoryCues": [
+          "Day 3 positive after an ACT: think kelch13.",
+          "Recurrence within 28 days: use a different ACT."
+        ],
+        "allOptions": {
+          "A": "Most clear by day 3.",
+          "B": "Correct.",
+          "C": "An RDT problem.",
+          "D": "No hypnozoites in falciparum."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024-2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "resistance"
+      ],
+      "teaches": [
+        "b-mdt-failure"
+      ]
+    },
+    {
+      "id": "q-mdt-prophylaxis",
+      "stem": "A 35-year-old man with epilepsy on levetiracetam is going for 3 weeks to a falciparum-endemic area of sub-Saharan Africa. Which chemoprophylaxis should be avoided?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atovaquone-proguanil"
+        },
+        {
+          "key": "B",
+          "text": "Doxycycline"
+        },
+        {
+          "key": "C",
+          "text": "Mefloquine"
+        },
+        {
+          "key": "D",
+          "text": "Bite prevention with DEET and treated nets"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Atovaquone-proguanil is an option for him: it has no seizure risk, though it costs more.",
+          "B": "Doxycycline is a reasonable choice. Its interactions are with enzyme-inducing antiepileptics, which shorten its half-life; levetiracetam is not one.",
+          "D": "Bite prevention is advised for everyone, whatever the drug."
+        },
+        "whyRight": "Mefloquine lowers the seizure threshold and causes neuropsychiatric effects; it is contraindicated in epilepsy, psychiatric illness and cardiac conduction disorders.",
+        "memoryCues": [
+          "Mefloquine: no seizures, no psychosis, no depression.",
+          "Doxycycline: 4 weeks after; atovaquone-proguanil: 7 days after."
+        ],
+        "allOptions": {
+          "A": "Suitable.",
+          "B": "Suitable.",
+          "C": "Correct: avoid.",
+          "D": "Always advised."
+        },
+        "references": [
+          {
+            "source": "CDC Yellow Book, malaria chapter"
+          },
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024-2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "prevention",
+        "travel"
+      ],
+      "teaches": [
+        "b-mdt-prophylaxis"
+      ]
+    },
+    {
+      "id": "q-mdt-vaccine",
+      "stem": "The RTS,S/AS01 and R21/Matrix-M malaria vaccines act mainly by targeting which parasite antigen and stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Circumsporozoite protein, at the pre-erythrocytic stage"
+        },
+        {
+          "key": "B",
+          "text": "Merozoite surface protein, at the blood stage"
+        },
+        {
+          "key": "C",
+          "text": "Pfs25, at the mosquito stage to block transmission"
+        },
+        {
+          "key": "D",
+          "text": "Duffy-binding protein of P. vivax, at red cell invasion"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Blood-stage antigens have been tried as vaccines, and the blood stage causes disease, so this sounds logical. Both licensed vaccines target the sporozoite instead.",
+          "C": "Transmission-blocking vaccines exist in research, but they protect the community, not the child vaccinated.",
+          "D": "Vivax uses the Duffy antigen to enter red cells, but neither vaccine protects against vivax."
+        },
+        "whyRight": "Both vaccines carry part of the circumsporozoite protein, which coats the sporozoite. Antibodies stop sporozoites before or as they enter the liver.",
+        "memoryCues": [
+          "RTS,S and R21: both CSP, both pre-erythrocytic.",
+          "4 doses from 5 months; African children."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not these vaccines.",
+          "C": "Experimental transmission-blocking target.",
+          "D": "Vivax; not covered."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024-2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "vaccine"
+      ],
+      "teaches": [
+        "b-mdt-vaccines"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mdt-films",
+      "front": "Thick film vs thin film?",
+      "back": "Thick: detects parasites (many times more sensitive). Thin: names the species and gives percent parasitaemia.",
+      "sourceBlockId": "b-mdt-smear",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-pf-film",
+      "front": "Falciparum on the thin film?",
+      "back": "Normal-sized cells, multiple fine rings with double chromatin dots, banana gametocytes; schizonts rarely seen (sequestered).",
+      "sourceBlockId": "b-mdt-species-film",
+      "sourcePart": "r-pf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-pk-film",
+      "front": "Which species is misread as P. malariae on the smear?",
+      "back": "P. knowlesi: 24-hour cycle, can become severe; treat with an ACT.",
+      "sourceBlockId": "b-mdt-species-film",
+      "sourcePart": "r-pk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-hrp2",
+      "front": "HRP2 vs pLDH on an RDT?",
+      "back": "HRP2: falciparum only, stays positive 2-5 weeks after cure. pLDH: from live parasites, clears in days.",
+      "sourceBlockId": "b-mdt-rdt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-del",
+      "front": "Why can falciparum give a negative HRP2 RDT?",
+      "back": "pfhrp2/pfhrp3 gene deletions. WHO: switch to a non-HRP2 test where they cause over 5 percent false negatives.",
+      "sourceBlockId": "b-mdt-hrp2-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-act",
+      "front": "Why is artemisinin combined with a partner drug?",
+      "back": "Artemisinin kills fast but lasts hours; the long-acting partner clears the rest. Each protects the other from resistance.",
+      "sourceBlockId": "b-mdt-act",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-al-fat",
+      "front": "How must artemether-lumefantrine be taken?",
+      "back": "Twice daily for 3 days (6 doses), with fat-containing food or milk for lumefantrine absorption.",
+      "sourceBlockId": "b-mdt-act-table",
+      "sourcePart": "r-al",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-india-act",
+      "front": "India: first-line ACT for uncomplicated falciparum?",
+      "back": "AS+SP (artesunate 3 days, SP on day 1) for most states; artemether-lumefantrine in the north-east. Primaquine single dose on day 2.",
+      "sourceBlockId": "b-mdt-india-act",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-pq-single",
+      "front": "Purpose of single-dose primaquine in falciparum?",
+      "back": "Kills mature gametocytes to block transmission. WHO low dose 0.25 mg/kg, no G6PD test needed.",
+      "sourceBlockId": "b-mdt-pq-single",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-cq",
+      "front": "Chloroquine dose for vivax?",
+      "back": "25 mg base/kg over 3 days: 10, 10, 5 mg/kg (adult 600, 600, 300 mg).",
+      "sourceBlockId": "b-mdt-vivax-blood",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-pq14",
+      "front": "India's vivax radical cure?",
+      "back": "Primaquine 0.25 mg/kg daily for 14 days (adult 15 mg).",
+      "sourceBlockId": "b-mdt-radical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-g6pd",
+      "front": "Primaquine in G6PD deficiency?",
+      "back": "0.75 mg/kg once a week for 8 weeks, supervised; stop if urine darkens.",
+      "sourceBlockId": "b-mdt-g6pd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-tq",
+      "front": "Tafenoquine for radical cure: what is needed first?",
+      "back": "Quantitative G6PD test with 70 percent or more of normal activity. Single 300 mg dose. Not in India's policy.",
+      "sourceBlockId": "b-mdt-tafenoquine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-relapse",
+      "front": "Relapse vs recrudescence?",
+      "back": "Relapse: hypnozoites (vivax, ovale), weeks to months later. Recrudescence: surviving blood stage, within about 4 weeks.",
+      "sourceBlockId": "b-mdt-relapse-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-preg",
+      "front": "ACTs in pregnancy?",
+      "back": "Safe in the 2nd and 3rd trimesters. 1st trimester: WHO prefers AL; India lists quinine for 7 days.",
+      "sourceBlockId": "b-mdt-pregnancy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-preg-pq",
+      "front": "Vivax in pregnancy: radical cure?",
+      "back": "No primaquine or tafenoquine. Weekly chloroquine until delivery and breastfeeding end, then radical cure.",
+      "sourceBlockId": "b-mdt-preg-avoid",
+      "sourcePart": "i-preg-pq",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-day3",
+      "front": "Parasites on day 3 after an ACT suggest?",
+      "back": "Artemisinin partial resistance (kelch13 mutations).",
+      "sourceBlockId": "b-mdt-day3-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-28",
+      "front": "Falciparum returning within 28 days of an ACT: treat with?",
+      "back": "A different ACT from the one used first.",
+      "sourceBlockId": "b-mdt-failure",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-mq",
+      "front": "Mefloquine prophylaxis: contraindications?",
+      "back": "Epilepsy, depression or psychosis, anxiety disorder, cardiac conduction defects.",
+      "sourceBlockId": "b-mdt-prophylaxis",
+      "sourcePart": "r-proph-mq",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-doxy",
+      "front": "Doxycycline prophylaxis: start and stop?",
+      "back": "100 mg daily, 1-2 days before, continue 4 weeks after leaving. Not in pregnancy or under 8.",
+      "sourceBlockId": "b-mdt-prophylaxis",
+      "sourcePart": "r-proph-doxy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-stephensi",
+      "front": "India's urban malaria vector and where it breeds?",
+      "back": "Anopheles stephensi: clean water in overhead tanks, wells, construction sites.",
+      "sourceBlockId": "b-mdt-vector",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mdt-vax",
+      "front": "RTS,S and R21: target and schedule?",
+      "back": "Circumsporozoite protein (pre-erythrocytic); 4 doses from about 5 months, for children in African moderate-high transmission areas.",
+      "sourceBlockId": "b-mdt-vaccines",
+      "kind": "manual"
+    }
+  ]
+}

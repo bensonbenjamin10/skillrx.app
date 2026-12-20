@@ -1,0 +1,895 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hpylori-infection-india",
+    "title": "H. pylori infection: who to test, and cure in India with bismuth and vonoprazan",
+    "book": "harrisons-21e",
+    "chapter": 163,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "H. pylori test and treat",
+      "Vonoprazan regimens",
+      "Vonoprazan-amoxicillin dual therapy",
+      "Maastricht VI",
+      "Clarithromycin resistance in India",
+      "H. pylori rescue therapy",
+      "Urea breath test"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1279,
+      "to": 1283
+    },
+    "guidelines": [
+      "Maastricht VI/Florence consensus report, Gut 2022",
+      "ACG Clinical Guideline: Treatment of Helicobacter pylori Infection, 2024",
+      "Indian Society of Gastroenterology: Bhubaneswar consensus on H. pylori, Indian J Gastroenterol 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-hpi-dysp",
+    "q-hpi-test"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hpi-who",
+      "level": 1,
+      "text": "An infection most Indians carry",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hpi-case",
+      "content": [
+        {
+          "text": "A 34-year-old clerk has had upper abdominal burning after meals for 3 months. No weight loss, no vomiting, no anaemia, no family history of gastric cancer. He has taken two 7-day 'H. pylori kits' from a chemist. "
+        },
+        {
+          "text": "This note follows him",
+          "bold": true
+        },
+        {
+          "text": ": who to test, which test, and which regimen will actually cure him."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hpi-indic",
+      "caption": "Who to test (and treat if positive)",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-pud",
+          "cells": [
+            "Active or past peptic ulcer, including after a bleed",
+            "Cure prevents recurrence and rebleeding"
+          ]
+        },
+        {
+          "id": "r-dysp",
+          "cells": [
+            "**Uninvestigated dyspepsia, young and without alarm features**",
+            "**Test and treat**, non-invasively, instead of endoscopy first"
+          ]
+        },
+        {
+          "id": "r-malt",
+          "cells": [
+            "Gastric MALT lymphoma",
+            "Eradication alone cures most early, low-grade cases"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            "Family history of gastric cancer; after early gastric cancer resection; atrophy or intestinal metaplasia",
+            "Lowers cancer risk"
+          ]
+        },
+        {
+          "id": "r-nsaid",
+          "cells": [
+            "Before long-term aspirin or NSAIDs, especially with an ulcer history",
+            "Lowers ulcer and bleeding risk"
+          ]
+        },
+        {
+          "id": "r-extra",
+          "cells": [
+            "Unexplained iron-deficiency anaemia, adult immune thrombocytopenia, vitamin B12 deficiency",
+            "Eradication helps a share of patients"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpi-alarm",
+      "title": "Where people go wrong: test and treat with alarm features",
+      "content": [
+        {
+          "text": "Test and treat is for the young dyspeptic without warning signs. "
+        },
+        {
+          "text": "Weight loss, dysphagia, persistent vomiting, anaemia, bleeding, a mass, or older age (Indian studies suggest over about 45 to 60, lower where gastric cancer is common, such as the northeast) need endoscopy first.",
+          "bold": true
+        },
+        {
+          "text": " A breath test cannot see a cancer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpi-bug",
+      "content": [
+        {
+          "text": "Helicobacter pylori",
+          "bold": true
+        },
+        {
+          "text": " is a spiral, urease-making Gram-negative rod that lives under the gastric mucus. It is "
+        },
+        {
+          "text": "caught in childhood",
+          "bold": true
+        },
+        {
+          "text": ", mostly within families, by the oral-oral or faecal-oral route, and stays for life unless treated. Every carrier has "
+        },
+        {
+          "text": "chronic active gastritis",
+          "bold": true
+        },
+        {
+          "text": "; most never have symptoms, but it causes most "
+        },
+        {
+          "text": "duodenal and gastric ulcers",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "non-cardia gastric adenocarcinoma",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "gastric MALT lymphoma",
+          "bold": true
+        },
+        {
+          "text": ". WHO's cancer agency lists it as a group 1 carcinogen. The detail of the organism and its gastritis is in the note 'H. pylori: testing, eradication and gastritis'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpi-dysp",
+      "questionId": "q-hpi-dysp"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpi-test",
+      "level": 1,
+      "text": "The test that fits the question",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-hpi-tests",
+      "content": [
+        {
+          "text": "For the young dyspeptic, use a "
+        },
+        {
+          "text": "non-invasive test",
+          "bold": true
+        },
+        {
+          "text": ": the "
+        },
+        {
+          "text": "13C urea breath test",
+          "bold": true
+        },
+        {
+          "text": " or a "
+        },
+        {
+          "text": "monoclonal stool antigen test",
+          "bold": true
+        },
+        {
+          "text": ", both about 95% accurate. If endoscopy is done, take biopsies for a "
+        },
+        {
+          "text": "rapid urease test",
+          "bold": true
+        },
+        {
+          "text": " and histology, and for culture or molecular resistance testing where available. "
+        },
+        {
+          "text": "Stop PPIs 2 weeks before, and antibiotics and bismuth 4 weeks before",
+          "bold": true
+        },
+        {
+          "text": ", or the test can be falsely negative. "
+        },
+        {
+          "text": "Serology",
+          "bold": true
+        },
+        {
+          "text": " shows past or present infection; it cannot prove cure and is used mainly when the others are unreliable, as after a bleed or on a PPI that cannot be stopped."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hpi-ppi",
+      "content": [
+        {
+          "text": "PPI off for 2 weeks before the breath or stool test.",
+          "bold": true
+        },
+        {
+          "text": " PPIs suppress the organism without killing it, so a test taken on a PPI may be falsely negative. An H2 blocker or antacid can cover symptoms in the meantime."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpi-case2",
+      "content": [
+        {
+          "text": "Back to our clerk: he is 34 with no alarm features, so a breath test is right. He stops his PPI for 2 weeks and the "
+        },
+        {
+          "text": "urea breath test is positive",
+          "bold": true
+        },
+        {
+          "text": ". His two short kits have failed; the next regimen must be chosen with India's resistance pattern in mind."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpi-test",
+      "questionId": "q-hpi-test"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpi-rx",
+      "level": 1,
+      "text": "Cure in India: resistance, bismuth and vonoprazan",
+      "minutes": 6
+    },
+    {
+      "type": "india",
+      "id": "b-hpi-india",
+      "content": [
+        {
+          "text": "Clarithromycin resistance in India is about 17 to 45%",
+          "bold": true
+        },
+        {
+          "text": " and metronidazole resistance 70 to 80% (ISG 2021), well above the 15% line where Maastricht VI says clarithromycin triple therapy should not be used without proof of susceptibility. Seven-day PPI-amoxicillin-clarithromycin kits are still widely sold and are the usual reason for failure. The ISG consensus advises "
+        },
+        {
+          "text": "14 days",
+          "bold": true
+        },
+        {
+          "text": " for every regimen and "
+        },
+        {
+          "text": "bismuth quadruple",
+          "bold": true
+        },
+        {
+          "text": " therapy where clarithromycin resistance is high. "
+        },
+        {
+          "text": "Vonoprazan",
+          "bold": true
+        },
+        {
+          "text": " is now marketed in India, which makes vonoprazan-based regimens a practical option."
+        }
+      ],
+      "sources": [
+        "Indian Society of Gastroenterology: Bhubaneswar consensus on H. pylori, Indian J Gastroenterol 2021",
+        "Shetty V et al, H. pylori resistance in Karnataka, Gut Pathog 2019;11:21"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hpi-regimens",
+      "caption": "First-line choices when susceptibility is unknown (14 days each)",
+      "rowHeaders": true,
+      "columns": [
+        "Regimen",
+        "Drugs",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-bq",
+          "cells": [
+            "**Bismuth quadruple**",
+            "PPI twice daily, bismuth, tetracycline, metronidazole",
+            "First line in high clarithromycin resistance (Maastricht VI, ISG); also in penicillin allergy"
+          ]
+        },
+        {
+          "id": "r-va",
+          "cells": [
+            "**Vonoprazan-amoxicillin dual**",
+            "Vonoprazan 20 mg twice daily, amoxicillin 1 g three times daily",
+            "ACG 2024 first-line option (as is rifabutin triple); avoids clarithromycin entirely"
+          ]
+        },
+        {
+          "id": "r-vac",
+          "cells": [
+            "Vonoprazan triple",
+            "Vonoprazan, amoxicillin, clarithromycin",
+            "Beats PPI triple, but clarithromycin resistance still lowers cure; ACG 2024 keeps it for strains shown susceptible"
+          ]
+        },
+        {
+          "id": "r-conc",
+          "cells": [
+            "Concomitant",
+            "PPI, amoxicillin, clarithromycin, metronidazole",
+            "Where bismuth is unavailable and dual resistance is low"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hpi-von",
+      "content": [
+        {
+          "text": "Vonoprazan is a potassium-competitive acid blocker.",
+          "bold": true
+        },
+        {
+          "text": " It blocks the proton pump faster and more steadily than a PPI, does not need activation by acid, and is not affected by CYP2C19 genotype. Steady high gastric pH keeps "
+        },
+        {
+          "text": "amoxicillin",
+          "bold": true
+        },
+        {
+          "text": " working, which is why vonoprazan-amoxicillin dual therapy can cure without a second antibiotic."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpi-rescue",
+      "content": [
+        {
+          "text": "After a failure, "
+        },
+        {
+          "text": "do not reuse clarithromycin or levofloxacin",
+          "bold": true
+        },
+        {
+          "text": "; resistance follows one exposure. Choose a regimen not tried before: bismuth quadruple after a clarithromycin regimen; then a levofloxacin-based regimen (ideally with shown susceptibility, since Indian isolates show high levofloxacin resistance) or rifabutin-based therapy. "
+        },
+        {
+          "text": "Susceptibility testing",
+          "bold": true
+        },
+        {
+          "text": ", by culture or molecular tests on biopsy or stool, is advised after two failures (Maastricht VI). Our clerk gets "
+        },
+        {
+          "text": "14 days of bismuth quadruple",
+          "bold": true
+        },
+        {
+          "text": " therapy and is warned his stools will turn black."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpi-toc-trap",
+      "title": "Where people go wrong: skipping the test of cure",
+      "content": [
+        {
+          "text": "Symptoms settle, so cure is assumed. "
+        },
+        {
+          "text": "Every treated patient needs a test of cure",
+          "bold": true
+        },
+        {
+          "text": ": a breath or stool test "
+        },
+        {
+          "text": "at least 4 weeks after treatment",
+          "bold": true
+        },
+        {
+          "text": ", PPI stopped 2 weeks before. Symptoms do not track infection, and serology stays positive for months after cure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpi-india",
+      "questionId": "q-hpi-india"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpi-von",
+      "questionId": "q-hpi-von"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpi-rescue",
+      "questionId": "q-hpi-rescue"
+    },
+    {
+      "type": "summary",
+      "id": "b-hpi-summary",
+      "points": [
+        {
+          "id": "p-carry",
+          "text": [
+            {
+              "text": "Caught in childhood; causes gastritis, ulcers, gastric cancer and MALT lymphoma."
+            }
+          ]
+        },
+        {
+          "id": "p-tt",
+          "text": [
+            {
+              "text": "Young dyspeptic without alarm features: test and treat. Alarm features or older age: endoscopy."
+            }
+          ]
+        },
+        {
+          "id": "p-test",
+          "text": [
+            {
+              "text": "Breath or stool test; PPI off 2 weeks, antibiotics and bismuth off 4 weeks. Serology cannot prove cure."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: clarithromycin resistance about 17 to 45%; 7-day clarithromycin kits fail."
+            }
+          ]
+        },
+        {
+          "id": "p-rx",
+          "text": [
+            {
+              "text": "First line 14 days: bismuth quadruple, or vonoprazan-amoxicillin dual."
+            }
+          ]
+        },
+        {
+          "id": "p-toc",
+          "text": [
+            {
+              "text": "Never reuse clarithromycin or levofloxacin; always test for cure at 4 weeks or more."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hpi-dysp",
+      "stem": "A 58-year-old man from Mizoram has dyspepsia for 2 months and has lost 4 kg. Haemoglobin is 10.2 g/dL. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urea breath test and treat if positive"
+        },
+        {
+          "key": "B",
+          "text": "Empirical PPI for 8 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Upper GI endoscopy with biopsies"
+        },
+        {
+          "key": "D",
+          "text": "Stool antigen test"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Test and treat is the right strategy for young dyspeptics, but weight loss, anaemia and his age are alarm features.",
+          "B": "A PPI trial suits uncomplicated dyspepsia, but it can heal and hide a cancer.",
+          "D": "A stool test is as good as a breath test for H. pylori, but it does not look for a cancer."
+        },
+        "whyRight": "**Alarm features** (weight loss, anaemia) and **older age in a high gastric cancer region** mean **endoscopy first**, with biopsies for cancer and for H. pylori.",
+        "memoryCues": [
+          "Alarm features: scope first, test later."
+        ],
+        "allOptions": {
+          "A": "Misses cancer.",
+          "B": "Masks cancer.",
+          "C": "Correct.",
+          "D": "Misses cancer."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Helicobacter pylori Infections"
+          },
+          {
+            "source": "Maastricht VI/Florence consensus report, Gut 2022"
+          },
+          {
+            "source": "Indian Society of Gastroenterology: Bhubaneswar consensus on H. pylori, Indian J Gastroenterol 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "h-pylori",
+        "dyspepsia"
+      ],
+      "teaches": [
+        "b-hpi-alarm",
+        "b-hpi-indic"
+      ]
+    },
+    {
+      "id": "q-hpi-test",
+      "stem": "A 30-year-old on pantoprazole 40 mg daily for dyspepsia needs an H. pylori breath test. What should she do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing; take the test on the PPI"
+        },
+        {
+          "key": "B",
+          "text": "Stop pantoprazole for 2 weeks before the test"
+        },
+        {
+          "key": "C",
+          "text": "Double the PPI dose for a week"
+        },
+        {
+          "key": "D",
+          "text": "Stop pantoprazole for 24 hours"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Staying on the PPI is convenient, but it suppresses the organism and gives false negatives.",
+          "C": "More acid suppression makes a false negative more likely.",
+          "D": "A day is too short for the organism to recover."
+        },
+        "whyRight": "PPIs suppress H. pylori and its urease. **Stop them 2 weeks before a breath or stool test**; antibiotics and bismuth 4 weeks before. An H2 blocker or antacid may be used meanwhile.",
+        "memoryCues": [
+          "PPI 2 weeks, antibiotics 4 weeks."
+        ],
+        "allOptions": {
+          "A": "False negatives.",
+          "B": "Correct.",
+          "C": "Worse.",
+          "D": "Too short."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Helicobacter pylori Infections"
+          },
+          {
+            "source": "Maastricht VI/Florence consensus report, Gut 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "h-pylori",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-hpi-tests",
+        "b-hpi-ppi"
+      ]
+    },
+    {
+      "id": "q-hpi-india",
+      "stem": "A 40-year-old in Chennai with a duodenal ulcer has H. pylori. Susceptibility is unknown. Which first-line regimen fits Maastricht VI and the ISG consensus?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PPI, amoxicillin and clarithromycin for 7 days"
+        },
+        {
+          "key": "B",
+          "text": "Bismuth quadruple therapy for 14 days"
+        },
+        {
+          "key": "C",
+          "text": "Levofloxacin triple therapy for 10 days"
+        },
+        {
+          "key": "D",
+          "text": "PPI and amoxicillin once daily for 14 days"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the common pharmacy kit, but clarithromycin resistance in India is above 15% and 7 days is too short.",
+          "C": "Levofloxacin is kept for later lines, and Indian isolates show high resistance.",
+          "D": "Dual therapy works with steady, high acid suppression and amoxicillin three times a day, not a once-daily PPI."
+        },
+        "whyRight": "Where clarithromycin resistance is high or unknown, **14-day bismuth quadruple therapy** is first line (Maastricht VI, ISG 2021).",
+        "memoryCues": [
+          "India: no clarithromycin without susceptibility; 14 days."
+        ],
+        "allOptions": {
+          "A": "Fails often.",
+          "B": "Correct.",
+          "C": "Not first line.",
+          "D": "Underdosed."
+        },
+        "references": [
+          {
+            "source": "Maastricht VI/Florence consensus report, Gut 2022"
+          },
+          {
+            "source": "Indian Society of Gastroenterology: Bhubaneswar consensus on H. pylori, Indian J Gastroenterol 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "h-pylori",
+        "treatment",
+        "india"
+      ],
+      "teaches": [
+        "b-hpi-india",
+        "b-hpi-regimens"
+      ]
+    },
+    {
+      "id": "q-hpi-von",
+      "stem": "Why does vonoprazan allow an amoxicillin-only dual regimen to work?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It has its own antibacterial action against H. pylori"
+        },
+        {
+          "key": "B",
+          "text": "It keeps gastric pH high and steady, so amoxicillin stays active and the organism keeps dividing"
+        },
+        {
+          "key": "C",
+          "text": "It inhibits amoxicillin's metabolism by CYP2C19"
+        },
+        {
+          "key": "D",
+          "text": "It blocks urease"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Some acid blockers have weak effects in vitro, but that is not why the regimen works.",
+          "C": "Vonoprazan is notable for not depending on CYP2C19, but amoxicillin is not cleared that way.",
+          "D": "Urease is the organism's acid shield, but vonoprazan does not target it."
+        },
+        "whyRight": "Vonoprazan is a **potassium-competitive acid blocker** that keeps the stomach at a high pH. **Amoxicillin is acid-labile** and kills dividing bacteria, which divide better at near-neutral pH. Together, a second antibiotic is not needed.",
+        "memoryCues": [
+          "Steady high pH: amoxicillin works."
+        ],
+        "allOptions": {
+          "A": "No.",
+          "B": "Correct.",
+          "C": "No.",
+          "D": "No."
+        },
+        "references": [
+          {
+            "source": "ACG Clinical Guideline: Treatment of Helicobacter pylori Infection, 2024"
+          },
+          {
+            "source": "Maastricht VI/Florence consensus report, Gut 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "h-pylori",
+        "vonoprazan"
+      ],
+      "teaches": [
+        "b-hpi-von"
+      ]
+    },
+    {
+      "id": "q-hpi-rescue",
+      "stem": "A patient failed 14 days of PPI, amoxicillin and clarithromycin. Breath test is still positive. Which choice is best now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat the same regimen for 14 days"
+        },
+        {
+          "key": "B",
+          "text": "Vonoprazan, amoxicillin and clarithromycin"
+        },
+        {
+          "key": "C",
+          "text": "Bismuth quadruple therapy for 14 days"
+        },
+        {
+          "key": "D",
+          "text": "Serology to confirm before treating"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Repeating a failed regimen feels like giving it a fair chance, but resistance to clarithromycin has now likely emerged.",
+          "B": "Vonoprazan strengthens the regimen, but reusing clarithromycin after a failure is the problem.",
+          "D": "Serology stays positive after cure and cannot judge failure; the breath test already answers this."
+        },
+        "whyRight": "**Never reuse clarithromycin (or levofloxacin) after a failure.** Use a regimen not tried before: **bismuth quadruple** for 14 days. After a second failure, test susceptibility.",
+        "memoryCues": [
+          "Failed clarithro: switch to bismuth quadruple."
+        ],
+        "allOptions": {
+          "A": "Will fail again.",
+          "B": "Reuses clarithromycin.",
+          "C": "Correct.",
+          "D": "Uninformative."
+        },
+        "references": [
+          {
+            "source": "Maastricht VI/Florence consensus report, Gut 2022"
+          },
+          {
+            "source": "ACG Clinical Guideline: Treatment of Helicobacter pylori Infection, 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "h-pylori",
+        "rescue"
+      ],
+      "teaches": [
+        "b-hpi-rescue"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hpi-carry",
+      "front": "How and when is H. pylori usually caught?",
+      "back": "In childhood, within families, oral-oral or faecal-oral.",
+      "sourceBlockId": "b-hpi-bug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpi-cancer",
+      "front": "Which cancers does H. pylori cause?",
+      "back": "Non-cardia gastric adenocarcinoma and gastric MALT lymphoma.",
+      "sourceBlockId": "b-hpi-bug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpi-tt",
+      "front": "Who gets test and treat?",
+      "back": "Young dyspeptic patients without alarm features.",
+      "sourceBlockId": "b-hpi-indic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpi-extra",
+      "front": "Three non-gastric reasons to test for H. pylori?",
+      "back": "Unexplained iron deficiency, adult ITP, vitamin B12 deficiency.",
+      "sourceBlockId": "b-hpi-indic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpi-ppi",
+      "front": "Stop PPI how long before a breath or stool test?",
+      "back": "2 weeks (antibiotics and bismuth 4 weeks).",
+      "sourceBlockId": "b-hpi-ppi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpi-sero",
+      "front": "Can serology prove cure?",
+      "back": "No: antibodies last months to years.",
+      "sourceBlockId": "b-hpi-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpi-clari",
+      "front": "Clarithromycin resistance in India (ISG 2021)?",
+      "back": "About 17 to 45%, above the 15% cut-off.",
+      "sourceBlockId": "b-hpi-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpi-first",
+      "front": "First-line H. pylori therapy in India when susceptibility is unknown?",
+      "back": "14-day bismuth quadruple (or vonoprazan-amoxicillin dual).",
+      "sourceBlockId": "b-hpi-regimens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpi-vono",
+      "front": "What is vonoprazan?",
+      "back": "A potassium-competitive acid blocker: faster, steadier acid control than a PPI, not CYP2C19 dependent.",
+      "sourceBlockId": "b-hpi-von",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpi-reuse",
+      "front": "Which antibiotics are never reused after an H. pylori failure?",
+      "back": "Clarithromycin and levofloxacin.",
+      "sourceBlockId": "b-hpi-rescue",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpi-toc",
+      "front": "When to test for cure?",
+      "back": "At least 4 weeks after treatment, PPI off 2 weeks; breath or stool test.",
+      "sourceBlockId": "b-hpi-toc-trap",
+      "kind": "manual"
+    }
+  ]
+}

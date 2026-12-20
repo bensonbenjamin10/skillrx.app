@@ -817,6 +817,9 @@ asks first, then saves). The profile's `timezone` is the doctor's device zone: s
 (`Asia/Calcutta` → `Asia/Kolkata`; an unknown zone is `VALIDATION_FAILED`). Today cuts the doctor's days in it (India
 until one is sent). `GET /v1/path/profile` returns it as `timezone`.
 
+Engagement's Me → Notifications (R1-212) reads and sets the reminder through `ReminderSettingsService` (`get`, `set` as
+`PUT /v1/path/reminder`, and `setWhatsapp` for a WhatsApp STOP or START: only when a reminder is set).
+
 `DoctorZoneService.zoneOf(doctorId)` (exported) gives other contexts that zone, India when none was sent: billing's
 meter cuts reading days in it. It and `TasterService` live in `PathCoreModule` (in `path.module.ts`, with the profile
 store), which has no dependency on another context, so billing can import it without importing the planner (which
@@ -825,7 +828,11 @@ reads learning, which asks billing's meter before it records progress).
 The reminder time is stored here and **sent by engagement** (R1-13, `docs/domains/engagement.md`): its scheduler asks
 `ReminderAudienceService` (exported) for finished doctors with a time and a channel on, by zone and wall-clock time
 (index `profiles_reminder_idx (timezone, reminder_time)`, migration 0020), and reads Today through `TodayService`
-(exported). The push token is messaging's (`docs/domains/messaging.md`).
+(exported): `forNudge` gives Today with yesterday's win from the same laid plan (R1-213, `domain/wins.ts` `winOf`: a part
+of the book whose every live note she finished, the last of them yesterday, before a 7-day or 30-day streak reached
+yesterday by Today's streak rule; type `NudgeWin`, exported). The push token is messaging's (`docs/domains/messaging.md`).
+`DaysOffService` (exported, R1-211) gives engagement the days a doctor set off (Your weeks, `offDates` of the kept
+settings), past and ahead, so a planned day off never counts as a day away.
 
 ## The Library (R1-36, `domain/library.ts`, pure)
 
@@ -906,8 +913,33 @@ published yet answers `book: null` on Home (with `elsewhere`), and its other thr
 - **Counts** (`LibraryCounts`, on the book, each part and each section): `notes`, `read`, `highYield`,
   `highYieldRead`, `chapters`, `chaptersWithNotes`. "To read" is `notes - read`; with High yield on,
   `highYield - highYieldRead`. The filter chips need nothing more from the server.
+- **A covered chapter** (R1-215): a chapter with no live note of its own that a live note lists in `topic.alsoCovers`
+  (content rule 12). A part's chapter carries `coveredBy` (the note's slug, title, chapter, part and minutes) and no
+  `nearest`; Find's contents carry `coveredBy` (a slug) and no `nearest`, and `findInLibrary` lists the covering note
+  for the chapter (`chapter` the covered one, `inChapter: true`, so the row reads "In Ch 2 · Promoting Good Health"),
+  each note once by its best match. `chaptersWithNotes` counts covered chapters. Should two live notes still name one
+  chapter, the first in book order covers it. The app draws it as its own row in the part ("Covered in: <note>",
+  opening that note), never joined into a run of chapters with no note; like a run it hides under a filter. Path and
+  Today are unchanged: plans are laid over notes, never over empty chapters.
 - **A note row** (`LibraryNoteRow`) is the Library's note plus `highYield`, `aliases`, and the book's `part` and
   `section` numbers (the inherited `sections` are the note's own headings).
+- **Metered** (`LibraryNoteRow.metered`, R1-186, for the daily-limit screens, D-89): billing's answer, per row, to
+  "does the daily limit stop this note for this doctor now?". True: reading it counts against her free minutes, and
+  once they are used up it opens only as far as she had read (402 `METER_LIMIT` past that, `billing.md`). False: the
+  taster, and every note for a doctor with an open plan or a grant. `LibraryBookService` asks billing once per answer
+  through the `READING_ALLOWANCE` port's `metering` (beside the shelf), and `lay` maps every row over it, so Home's
+  `continue` and `stand.first` and a part's rows agree. The app never works the taster out for itself. Absent in an
+  older server's reply, the contract reads it as true (never promise free reading the server may refuse).
+  - **Only Home and a part carry it**, as the app asked for its daily-limit screens (D-89, app R1-179). Find's
+    `contents`, `/v1/library` (`LibraryNote`), Today's rows and the states rows have no `metered`; the states route
+    does not ask billing.
+  - **The app shows the limit mark only when the meter's state (`GET /v1/meter`) is `lastFive` or `limit`**, and
+    then on rows with `metered: true`; never from `metered` alone (on an older server every row reads true, and a
+    plan holder would see every note marked).
+  - **The value is a snapshot**: the app refetches Library Home and part after any plan or meter change (checkout
+    success, a grant or its end, the meter turning `unlimited` or back), so the marks follow the plan.
+  - **If billing cannot answer**, the rows all say true and `LIBRARY_METERING_UNAVAILABLE` is logged; the Library
+    still answers (the same choice as `WEEKS_ALLOWANCE_UNAVAILABLE`).
 - **Pages** (`ChapterPages`): `to` equals `from` for a chapter one page long (Harrison's has eight) and is null only
   for the book's last chapter, whose last page is not known and which then holds every page from its first.
 - **The part switcher** needs no second request: a part's answer lists every part with its `notes` and `read`.
@@ -1130,4 +1162,4 @@ and when they finish.
   checks, then "When should Rx remind you?" (9 pm to start). Choosing app notifications asks for permission first;
   the reminder is then saved with `push` as the answer allows; a refusal shows the notifications-off state. The web
   offers no push and no browser prompt: it says reminders come by WhatsApp.
-- `/reminder` (Me → Reminder) changes the time and channels with the same picker, or turns the reminder off.
+- `/notifications` (Me → Notifications, engagement.md) changes the time and channels with the same picker, or turns the reminder off; `/reminder` redirects there.

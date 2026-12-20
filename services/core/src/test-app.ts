@@ -23,6 +23,7 @@ export async function buildTestApp(
     ADMIN_MCP_ENABLED: false,
     ADMIN_MCP_WRITES_ENABLED: false,
     RECALL_IN_TODAY: true, // the real default (env.ts): Today leads with recall
+    NUDGE_AI_LINES: 'shadow', // the real default: lines are written and logged, the fixed words go out
     DEV_CHECKOUT: false,
     GEMINI_MODEL: 'gemini-3.8-flash',
     GEMINI_EMBED_MODEL: 'gemini-embedding-001',

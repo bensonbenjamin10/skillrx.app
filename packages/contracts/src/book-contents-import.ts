@@ -121,6 +121,13 @@ export const StoredBookContents = z.object({
       sections: z.array(z.object({ number: z.number().int(), title: z.string(), chapters: Count })),
     }),
   ),
-  chapters: z.array(ContentsChapterState.extend({ number: z.number().int(), notes: z.object({ live: Count, drafts: Count }) })),
+  chapters: z.array(
+    ContentsChapterState.extend({
+      number: z.number().int(),
+      notes: z.object({ live: Count, drafts: Count }),
+      /** The notes whose live version or draft also covers this chapter (`topic.alsoCovers`), each version once. */
+      coveredBy: z.array(z.object({ slug: Slug, kind: z.enum(['live', 'draft']) })).default([]),
+    }),
+  ),
 });
 export type StoredBookContents = z.infer<typeof StoredBookContents>;

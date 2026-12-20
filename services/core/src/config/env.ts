@@ -35,6 +35,13 @@ const Env = z.object({
   TWILIO_ACCOUNT_SID: z.string().optional(),
   TWILIO_AUTH_TOKEN: z.string().optional(),
   TWILIO_VERIFY_SERVICE_SID: z.string().optional(),
+  /**
+   * The store reviewers' sign-in (App Review, Google Play): ONE number (E.164, a mobile the owner holds and uses for
+   * nothing else) that signs in with ONE fixed 6-digit code, no WhatsApp sent. Both set or neither; unset, it is off.
+   * Never a code for any other number. Every use is logged as REVIEW_SIGN_IN_* (adapters/review).
+   */
+  REVIEW_SIGN_IN_PHONE: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^\+[1-9]\d{7,14}$/, 'REVIEW_SIGN_IN_PHONE is a number in E.164, like +919400000001').optional()),
+  REVIEW_SIGN_IN_CODE: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^\d{6}$/, 'REVIEW_SIGN_IN_CODE is 6 digits').optional()),
   /** Gemini (content drafting, Ask about this). Read only by the AI adapter. Unset: AI calls answer AI_NOT_CONFIGURED. */
   GEMINI_API_KEY: z.string().optional(),
   /** The Gemini model (https://ai.google.dev/gemini-api/docs/models). Change it here when Google retires one. */
@@ -121,6 +128,12 @@ const Env = z.object({
    * time has come and sends it by push and WhatsApp. Off by default, so staging sends only when turned on.
    */
   REMINDERS_ENABLED: flag,
+  /**
+   * Rx's line in the reminder and comeback push (R1-214, ADR-0030). `shadow` (the default): the model writes checked
+   * templates each day and they are logged (`NUDGE_LINE_TEMPLATE`), but the fixed words go out, until Benson has read
+   * some. `on`: the lines go out, the server filling every fact. `off` (or no AI key): nothing is asked.
+   */
+  NUDGE_AI_LINES: z.enum(['off', 'shadow', 'on']).default('shadow'),
   /**
    * The search index's upkeep (content, ADR-0014): on, this process checks each minute for live notes not yet indexed
    * and passages waiting for their vectors. On by default; tests turn it off and call the indexer's tick themselves.
@@ -229,6 +242,8 @@ function problems(env: Env): string[] {
   if (stream.some(Boolean) && !stream.every(Boolean)) out.push('CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_STREAM_API_TOKEN, CLOUDFLARE_STREAM_CUSTOMER_CODE, CLOUDFLARE_STREAM_SIGNING_KEY_ID, CLOUDFLARE_STREAM_SIGNING_KEY_PEM (set all five or none)');
   if (storage.some(Boolean) && !storage.every(Boolean)) out.push('STORAGE_S3_ENDPOINT, STORAGE_S3_BUCKET, STORAGE_S3_ACCESS_KEY_ID, STORAGE_S3_SECRET_ACCESS_KEY (set all four or none)');
   if (twilio.some(Boolean) && !twilio.every(Boolean)) out.push('TWILIO_* (set all three or none)');
+  if (!!env.REVIEW_SIGN_IN_PHONE !== !!env.REVIEW_SIGN_IN_CODE) out.push('REVIEW_SIGN_IN_PHONE, REVIEW_SIGN_IN_CODE (set both or neither)');
+  if (env.REVIEW_SIGN_IN_CODE && guessable(env.REVIEW_SIGN_IN_CODE)) out.push('REVIEW_SIGN_IN_CODE (too easy to guess: no repeated or running digits, not 000000 or 123456)');
   if (env.APP_ENV !== 'local' && !twilio.every(Boolean)) out.push(`TWILIO_* (required in ${env.APP_ENV}: real WhatsApp codes only)`);
   if (env.NODE_ENV === 'production' && env.APP_ENV === 'local') out.push('APP_ENV (local is not allowed with NODE_ENV=production)');
   if (env.CORS_ORIGINS.split(',').some((o) => o.trim() === '*')) out.push('CORS_ORIGINS (list exact origins; * cannot carry the sign-in cookie)');
@@ -245,6 +260,13 @@ function problems(env: Env): string[] {
     out.push('LEARNER_WEB_URL (required when REMINDERS_ENABLED is on outside local: the reminder links to <LEARNER_WEB_URL>/today)');
   if (env.WAITLIST_ENABLED && (!env.WAITLIST_KEY || env.WEBSITE_API_KEY.length === 0)) out.push('WAITLIST_KEY, WEBSITE_API_KEY (required when WAITLIST_ENABLED is on)');
   return out;
+}
+
+/** A review code anyone would try first: one digit six times, or six digits running up or down. */
+function guessable(code: string): boolean {
+  const d = [...code].map(Number);
+  const step = (k: number) => d.every((x, i) => i === 0 || x === (d[i - 1]! + k + 10) % 10);
+  return step(0) || step(1) || step(-1);
 }
 
 /** Reads and validates the environment once, at boot. A missing key stops the process with its name. */

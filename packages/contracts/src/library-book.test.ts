@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalLibraryContents, LibraryHome, LibraryPart, LibraryPartParams, LibraryStates, libraryBookRoutes, type LibraryNoteRow } from './library-book';
+import { canonicalLibraryContents, LibraryHome, LibraryNoteRow, LibraryPart, LibraryPartParams, LibraryStates, libraryBookRoutes } from './library-book';
 import { contents21e, contentsOf, NOTES, type RawContents } from './fixtures/library-21e';
 import { fillPath } from './route';
 import { routes } from './index';
@@ -27,6 +27,7 @@ const row = (over: Partial<LibraryNoteRow> = {}): LibraryNoteRow => ({
   aliases: ['AKI'],
   part: 9,
   section: null,
+  metered: true,
   ...over,
 });
 
@@ -96,6 +97,17 @@ describe('the four answers of the full-book Library', () => {
   it('the doctor’s states carry the score a read note shows in Find', () => {
     LibraryStates.parse({ notes: [{ slug: 'acute-kidney-injury', state: 'read', minutes: 11, minutesLeft: null, checksAnswered: 5, checksRight: 4 }] });
     expect(LibraryStates.safeParse({ notes: [{ slug: 'x', state: 'read', minutes: 11, minutesLeft: null }] }).success).toBe(false);
+  });
+});
+
+describe('whether a row is metered (R1-186)', () => {
+  it('carries billing’s answer either way, and reads a reply without it as metered', () => {
+    expect(LibraryNoteRow.parse(row({ metered: false })).metered).toBe(false);
+    expect(LibraryNoteRow.parse(row()).metered).toBe(true);
+    // An older server sends no `metered`: the row still parses, as metered (the app never promises free reading).
+    const { metered: _metered, ...older } = row({ metered: false });
+    expect(LibraryNoteRow.parse(older).metered).toBe(true);
+    expect(LibraryNoteRow.safeParse({ ...row(), metered: 'no' }).success).toBe(false);
   });
 });
 
