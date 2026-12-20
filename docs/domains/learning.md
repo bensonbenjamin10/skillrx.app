@@ -1950,3 +1950,10 @@ Today, which takes it once (`takeFlash`); closed onto a note (recall opened from
 queued rating refused because its card was set aside meanwhile (409 during an outage) leaves `given` (`unrecorded`), so
 the screen agrees with the server. Cards are named on the done screen by a pearl's, mnemonic's or trap's subject ("Colonoscopy took a second try"), a
 quick check or a written card by its topic; never "Your … question".
+
+## Warm-up's Sure and Guessing before a pick (premium pass SH2, R1-253)
+
+In the warm-up, Sure and Guessing show from the start and always look ready, never greyed out. A tap before an option
+is picked sends nothing: "Pick an answer first" shows under them and is announced on every tap (iOS too), and the
+buttons carry the hint "Pick an answer above first" until a pick (`confidenceTap`). After a pick a tap sends the answer
+with its confidence, as before. Questions in the note and in Rx's checks show the pair only after a pick, unchanged.

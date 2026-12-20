@@ -1,4 +1,4 @@
-import { color, radius, space } from '@skillrx/tokens';
+import { color, level, radius, space } from '@skillrx/tokens';
 import { ISLAND } from '@skillrx/ui';
 import type { AppNav as NavKind } from '@skillrx/ui';
 import { Link, router } from 'expo-router';
@@ -144,10 +144,7 @@ const styles = StyleSheet.create({
     borderColor: color.control,
     borderWidth: 1,
     borderRadius: radius.pill,
-    shadowColor: color.ink,
-    shadowOpacity: 0.1,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 4,
+    // Level 2: it floats above the page (premium pass SH2).
+    ...level.float,
   },
 });

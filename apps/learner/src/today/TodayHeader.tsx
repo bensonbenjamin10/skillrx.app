@@ -1,5 +1,5 @@
 import type { Today } from '@skillrx/contracts';
-import { color, font, space, type } from '@skillrx/tokens';
+import { color, font, numerals, space, type } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { countdown, examPhrase, greeting } from './labels';
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   count: { paddingHorizontal: space.xs, paddingTop: 10, paddingBottom: space.lg, gap: 2 },
   inline: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: space.sm },
   big: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.display.line, color: color.ink },
-  bigNumber: { fontFamily: font.uiSemibold, fontSize: type.display.size, letterSpacing: -0.6, fontVariant: ['tabular-nums'] },
+  bigNumber: { fontFamily: font.uiSemibold, fontSize: type.display.size, letterSpacing: -0.6, ...numerals },
   pace: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
   paceQuiet: { color: color.muted },
   to: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },

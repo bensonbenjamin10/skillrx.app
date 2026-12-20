@@ -1,5 +1,5 @@
 import type { Today } from '@skillrx/contracts';
-import { color, font, space, type } from '@skillrx/tokens';
+import { color, font, level, numerals, radius, space, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { finishLine, laterHead, pathCount } from './labels';
@@ -44,10 +44,10 @@ const styles = StyleSheet.create({
   // Beside its pair on an upright tablet: as tall as the other card (ADR-0033).
   fill: { flex: 1 },
   // The door is the card's last row and brings its own touch height, so the card's foot is shorter by what that adds.
-  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 20, padding: space.xl, paddingBottom: space.sm, gap: space.md },
+  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, ...level.card, padding: space.xl, paddingBottom: space.sm, gap: space.md },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space.sm },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
-  meta: { flexShrink: 1, textAlign: 'right', fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
+  meta: { flexShrink: 1, textAlign: 'right', fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary, ...numerals },
   track: { height: 6, borderRadius: 3, backgroundColor: color.skeleton, overflow: 'hidden' },
   bar: { height: 6, borderRadius: 3, backgroundColor: color.teal },
   line: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
