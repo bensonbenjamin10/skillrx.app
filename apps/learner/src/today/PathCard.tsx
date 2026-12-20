@@ -15,7 +15,7 @@ import { finishLine, laterHead, pathCount } from './labels';
 export function PathCard({ today, onOpen }: { today: Today; onOpen: () => void }) {
   const p = today.progress;
   if (!p.topicsTotal) return null;
-  const line = finishLine(today.status, today.finishBy, today.onPace);
+  const line = finishLine(today.status, today.finishBy, today.onPace, today.exam.date);
   // The next topic after today's, with its day, only while there is a session today: on a day done or off, the
   // session card already offers it.
   const later = today.status === 'ready' ? today.later ?? null : null;

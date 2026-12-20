@@ -30,11 +30,12 @@ describe('Today labels', () => {
   });
 
   it('one finish date, the next topic’s day and the day the path began (premium pass, R1-253)', () => {
-    expect(finishLine('ready', '2027-05-18', true)).toBe('On track to finish Tue\u00A018\u00A0May\u00A02027');
-    expect(finishLine('ready', '2027-05-18', null)).toBe('On track to finish Tue\u00A018\u00A0May\u00A02027');
-    expect(finishLine('doneToday', '2027-05-18', false)).toBe('At this pace you finish Tue\u00A018\u00A0May\u00A02027');
-    expect(finishLine('pathDone', null, true)).toBe('Path complete');
-    expect(finishLine('ready', null, true)).toBeNull();
+    expect(finishLine('ready', '2027-05-18', true, '2028-05-15')).toBe('On track to finish Tue\u00A018\u00A0May\u00A02027');
+    expect(finishLine('ready', '2027-05-18', null, '2028-05-15')).toBe('On track to finish Tue\u00A018\u00A0May\u00A02027');
+    expect(finishLine('doneToday', '2027-05-18', false, '2028-05-15')).toBe('At this pace you finish Tue\u00A018\u00A0May\u00A02027');
+    expect(finishLine('pathDone', null, true, '2028-05-15')).toBe('Path complete');
+    expect(finishLine('ready', null, true, '2028-05-15')).toBeNull();
+    expect(finishLine('ready', '2028-06-02', true, '2028-05-15')).toBe('You finish Fri\u00A02\u00A0Jun\u00A02028, after your exam');
     expect(laterHead('2026-12-21', '2026-12-20')).toBe('Next, tomorrow');
     expect(laterHead('2026-12-22', '2026-12-20')).toBe('Next, on Tuesday');
     expect(laterHead('2027-01-04', '2026-12-20')).toBe('Next, on Mon 4 Jan');
@@ -42,6 +43,7 @@ describe('Today labels', () => {
     const week = ['14', '15', '16', '17', '18', '19', '20'].map((d, i) => day(`2026-12-${d}`, i < 4));
     expect(beganLine(week, '2026-12-20')).toBe('Your path began on Friday.');
     expect(beganLine(week, '2026-12-18')).toBe('Your path begins today.');
+    expect(beganLine(week.map((d, i) => ({ ...d, active: i === 1 })), '2026-12-20')).toBe('Your new path began on Friday.');
     expect(beganLine(week.map((d) => ({ ...d, before: false })), '2026-12-20')).toBeNull();
     expect(beganLine(week.map(({ date, active }) => ({ date, active })), '2026-12-20')).toBeNull();
   });

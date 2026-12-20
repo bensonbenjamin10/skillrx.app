@@ -48,10 +48,13 @@ export const finishDate = (iso: string): string => `${dayName(iso)} ${formatDayM
  * "At this pace you finish …"), or that the path is finished. The first mock is not named until mocks exist (premium
  * pass, approved 20 Dec 2026). The date never breaks inside.
  */
-export function finishLine(status: Today['status'], finishBy: string | null | undefined, onPace: boolean | null): string | null {
+export function finishLine(status: Today['status'], finishBy: string | null | undefined, onPace: boolean | null, examDate: string): string | null {
   if (status === 'pathDone') return 'Path complete';
   if (!finishBy) return null;
-  return `${onPace === false ? 'At this pace you finish' : 'On track to finish'} ${finishDate(finishBy).replace(/ /g, NBSP)}`;
+  const date = finishDate(finishBy).replace(/ /g, NBSP);
+  // Past the exam, it is never "on track" (the Path's pace line says "after your exam" too).
+  if (finishBy > examDate) return `You finish ${date}, after your exam`;
+  return `${onPace === false ? 'At this pace you finish' : 'On track to finish'} ${date}`;
 }
 
 /** "Next, on Monday": the day of the first topic laid after today; "Next, tomorrow" when it is tomorrow. */
@@ -69,8 +72,9 @@ export function beganLine(days: Today['week']['days'], today: string): string | 
   const first = days.find((d) => !d.before);
   if (!first || first === days[0]) return null;
   if (first.date === today) return 'Your path begins today.';
+  // Read on before it began: a goal switched mid-week laid a new path.
   const full = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(`${first.date}T00:00:00Z`).getUTCDay()]!;
-  return `Your path began on ${full}.`;
+  return `Your ${days.some((d) => d.before && d.active) ? 'new path' : 'path'} began on ${full}.`;
 }
 
 /** "2 of 5 read": the path's topics, every published one. */

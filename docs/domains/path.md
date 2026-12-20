@@ -1087,10 +1087,11 @@ and when they finish.
   `/onboarding/goal` or `/today` by `step`. Every answer is saved when given; saves run one after another.
 - "Start my taster topic" on the goal step reads `GET /v1/today` and opens the session's topic (the taster).
 - Today's path card (premium pass R1-252/253, ADR-0032/0033 boards): the path's one finish date, the same as the
-  Path's (`Today.finishBy`, "On track to finish Tue 18 May 2027", "At this pace you finish …" when behind; the first
+  Path's (`Today.finishBy`, "On track to finish Tue 18 May 2027", "At this pace you finish …" when behind, "You finish …, after your exam" past the exam; the first
   mock is no longer named), and while there is a session the first topic laid after today with its day
   (`Today.later`, "Next, tomorrow" / "Next, on Monday"). The week marks the days before the path began
-  (`week.days[].before`): no ring, a short dash, and "Your path began on Friday." (or "begins today") under it. The
+  (`week.days[].before`): no ring, a short dash, and "Your path began on Friday." under it ("begins today" on its first day, "Your new path began …" when she read
+  before a goal switch laid it). The
   countdown's number is in Inter with digits of one width, its word in the display face; the streak reads "N days in a row".
 - `/today` is home: header with the countdown, the session card, the week and the path (the short "Your path" card with its door to the Path tab, at every size: board TodayPhoneShortPath; its line breaks only at the dot, never inside "first mock Wed 30 Sep") (phone stacked with a bottom
   bar; tablet and web the floating tab island below the page, two columns only when wider than tall; ADR-0013). On the
