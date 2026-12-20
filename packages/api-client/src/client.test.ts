@@ -140,13 +140,15 @@ describe('retrying a read (RCA 16 Dec: weak Wi-Fi turned slowness into errors)',
   const ok = { status: 'ok', database: 'up', version: '1' };
   const fast = { baseUrl: 'http://x', retryDelaysMs: [0, 0] };
   /** Answers with each step in turn: a thrown error, a cut body, or a JSON body. */
-  const steps = (...seq: Array<'drop' | 'cut' | 'timeout' | 'ok' | 'error503'>) => {
+  const steps = (...seq: Array<'drop' | 'cut' | 'lost' | 'timeout' | 'ok' | 'error503'>) => {
     let n = 0;
     const f = (async (_u: string, init: RequestInit) => {
       const step = seq[Math.min(n++, seq.length - 1)];
       if (step === 'drop') throw new TypeError('Network request failed');
       if (step === 'timeout') return new Promise((_r, rej) => init.signal?.addEventListener('abort', () => rej(init.signal?.reason)));
       if (step === 'cut') return new Response('{"status":"o', { status: 200 });
+      // The headers arrive, then the body is lost on the way.
+      if (step === 'lost') return { ok: true, status: 200, headers: new Headers(), json: async () => Promise.reject(new TypeError('Network request failed')) };
       if (step === 'error503') return new Response(JSON.stringify({ error: { code: 'DEPENDENCY_UNAVAILABLE', message: 'db', traceId: 't' } }), { status: 503 });
       return new Response(JSON.stringify(ok), { status: 200 });
     }) as unknown as typeof fetch;
@@ -202,6 +204,54 @@ describe('retrying a read (RCA 16 Dec: weak Wi-Fi turned slowness into errors)',
     const c = createClient({ baseUrl: 'http://x', fetch: lost, readRetries: 0, onBadResponse: (r) => reports.push(r) });
     await expect(c.ops.health()).rejects.toMatchObject({ code: 'TIMEOUT', traceId: 't-5' });
     expect(reports).toHaveLength(0);
+  });
+  it('tells the network once per call, not per try: a read a retry recovers never says unheard (RCA build 4)', async () => {
+    const heard: boolean[] = [];
+    const onNetwork = (h: boolean) => heard.push(h);
+    // Two dropped tries, then the answer: one word, heard.
+    await createClient({ ...fast, fetch: steps('drop', 'drop', 'ok').f, onNetwork }).ops.health();
+    expect(heard).toEqual([true]);
+    // Every try dropped: one word, unheard, as the call fails.
+    heard.length = 0;
+    await expect(createClient({ ...fast, fetch: steps('drop').f, onNetwork }).ops.health()).rejects.toMatchObject({ code: 'NETWORK' });
+    expect(heard).toEqual([false]);
+    // The server's own error is an answer: heard.
+    heard.length = 0;
+    await expect(createClient({ ...fast, fetch: steps('error503').f, onNetwork }).ops.health()).rejects.toMatchObject({ code: 'DEPENDENCY_UNAVAILABLE' });
+    expect(heard).toEqual([true]);
+    // A write is one try: dropped, unheard.
+    heard.length = 0;
+    const post = { method: 'POST', path: '/v1/x', response: z.object({ status: z.string() }) } as const;
+    await expect(call({ ...fast, fetch: steps('drop').f, onNetwork }, post)).rejects.toMatchObject({ code: 'NETWORK' });
+    expect(heard).toEqual([false]);
+  });
+  it('counts headers that arrived as heard, even when the body was then lost', async () => {
+    const lost = (async () => ({
+      ok: true,
+      status: 200,
+      headers: new Headers(),
+      json: async () => {
+        throw Object.assign(new Error('Aborted'), { name: 'AbortError' });
+      },
+    })) as unknown as typeof fetch;
+    const heard: boolean[] = [];
+    await expect(createClient({ baseUrl: 'http://x', fetch: lost, readRetries: 0, onNetwork: (h) => heard.push(h) }).ops.health()).rejects.toMatchObject({ code: 'TIMEOUT' });
+    expect(heard).toEqual([true]);
+  });
+  it("tells the last try's outcome, not whether any try was heard (RCA build 4 review, LOW-1)", async () => {
+    const heard: boolean[] = [];
+    const onNetwork = (h: boolean) => heard.push(h);
+    // The headers came, the body was lost, then the line dropped for good: the device has just gone offline.
+    await expect(createClient({ ...fast, fetch: steps('lost', 'drop', 'drop').f, onNetwork }).ops.health()).rejects.toMatchObject({ code: 'NETWORK' });
+    expect(heard).toEqual([false]);
+    // Dropped, then headers with a lost body on the last try: heard.
+    heard.length = 0;
+    await expect(createClient({ ...fast, fetch: steps('drop', 'drop', 'lost').f, onNetwork }).ops.health()).rejects.toMatchObject({ code: 'NETWORK' });
+    expect(heard).toEqual([true]);
+    // A read a retry recovers still ends heard.
+    heard.length = 0;
+    await createClient({ ...fast, fetch: steps('lost', 'ok').f, onNetwork }).ops.health();
+    expect(heard).toEqual([true]);
   });
   it("never repeats a server's own answer, or a write", async () => {
     const e = steps('error503', 'ok');

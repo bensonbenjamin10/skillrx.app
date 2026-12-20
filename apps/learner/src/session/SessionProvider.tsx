@@ -3,6 +3,7 @@ import { CLIENT_HEADER, WEB_CLIENT, type DoctorSummary, type Session } from '@sk
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { API_URL } from '../api';
 import { store } from '../checkout/store/store';
+import { networkWiring } from '../network/core';
 import { loggedFetch } from '../network/netLog';
 import { network } from '../network/status';
 import { push } from '../push/device';
@@ -18,9 +19,11 @@ import { isWeb, sessionStore } from './store';
 const transport = isWeb ? { headers: { [CLIENT_HEADER]: WEB_CLIENT }, credentials: 'include' as const } : {};
 /**
  * Every call tells the network status what it found (native infers offline from the app's own calls), and one that
- * failed says why in the device log, release builds too (`NET_FAIL`, `NET_STATUS`).
+ * failed says why in the device log, release builds too (`NET_FAIL`, `NET_STATUS`). The app's client tells it once per
+ * call, after its retries (`onNetwork`), so a dropped try that the next one recovers never flashes the offline strip
+ * (RCA build 4); the session's own calls and the offline probe try once, so each fetch is the whole call there.
  */
-const observed = network.observe(loggedFetch((input, init) => fetch(input, init), logCode));
+const wiring = networkWiring(network, loggedFetch((input, init) => fetch(input, init), logCode));
 /**
  * An answer that was not ours or did not match its contract, in the device log: declared route, status, trace id, and
  * the first three issues' field paths and messages (contract words, never the server's values).
@@ -47,15 +50,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [attempt, setAttempt] = useState(0);
 
   const { manager, client } = useMemo(() => {
-    const m = new SessionManager({ baseUrl: API_URL, ...transport, fetch: observed, webCookie: isWeb, onBadResponse }, sessionStore, () => {
+    const m = new SessionManager({ baseUrl: API_URL, ...transport, ...wiring.once, webCookie: isWeb, onBadResponse }, sessionStore, () => {
       forgetSignedOutDoctor({ kind: 'ended' });
       setDoctor(null);
       setStatus('signedOut');
     });
-    const c = createClient({ baseUrl: API_URL, ...transport, fetch: observed, getToken: m.getToken, onBadResponse, onRetry });
+    const c = createClient({ baseUrl: API_URL, ...transport, ...wiring.app, getToken: m.getToken, onBadResponse, onRetry });
     // While offline, the health check is how an inferred status notices the way back: one try each time, so a probe
     // never outlasts the next one's turn.
-    const probe = createClient({ baseUrl: API_URL, ...transport, fetch: observed, onBadResponse, readRetries: 0 });
+    const probe = createClient({ baseUrl: API_URL, ...transport, ...wiring.once, onBadResponse, readRetries: 0 });
     network.setProbe(() => probe.ops.health());
     return { manager: m, client: c };
   }, []);
