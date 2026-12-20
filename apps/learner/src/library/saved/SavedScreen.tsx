@@ -55,7 +55,11 @@ export function SavedScreen() {
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   // A note opened from Saved goes through the Library's daily-limit gate (R1-179 follow-up), read again on subscribing.
   const reloadLimit = useRef<() => void>(() => undefined);
-  const { nav, sheets, banner, openLimit } = useAppChrome("library", null, () => router.replace("/library"), () => reloadLimit.current());
+  // A plan bought here: the meter, and Home's rows' `metered` (R1-186), are read again.
+  const { nav, sheets, banner, openLimit } = useAppChrome("library", null, () => router.replace("/library"), () => {
+    reloadLimit.current();
+    home.reload();
+  });
   const { gate, reload } = useLibraryLimit(openLimit);
   reloadLimit.current = reload;
   usePageTitle("Saved");

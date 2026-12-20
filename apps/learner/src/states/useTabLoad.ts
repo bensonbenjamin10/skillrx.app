@@ -70,7 +70,10 @@ export function useTabLoad<T>(key: string, read: (client: SkillRxClient) => Prom
     setRefreshing(true);
     setAttempt((n) => n + 1);
   }, []);
+  // Quietly, with the page kept on screen and no pull spinner (after a plan is bought: the Library's rows say again
+  // which notes are metered, R1-186).
+  const reload = useCallback(() => setAttempt((n) => n + 1), []);
   // Back online: a failed load tries again, and a page on screen is refreshed quietly.
   useWhenBackOnline(() => (load.state === 'ready' ? setAttempt((n) => n + 1) : retry()), load.state !== 'loading');
-  return { load, retry, refresh, refreshing, stale: load.state === 'ready' && !!load.stale };
+  return { load, retry, refresh, reload, refreshing, stale: load.state === 'ready' && !!load.stale };
 }

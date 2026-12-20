@@ -7,7 +7,9 @@ const now = Date.parse('2026-12-16T20:00:00Z');
 const reset = '2026-12-16T22:30:00Z';
 const limit = { state: 'limit', allowanceSeconds: 900, remainingSeconds: 0, resetsAt: reset } as Meter;
 const free = { state: 'free', allowanceSeconds: 900, remainingSeconds: 600, resetsAt: reset } as Meter;
-const day: LimitDay = { due: 8, taster: 'fuo' };
+const day: LimitDay = { due: 8 };
+/** Billing's word from the Library's rows (R1-186): the taster `fuo` is not metered; anything else is. */
+const metered = (slug: string) => slug !== 'fuo';
 const ready = (meter: Meter | null, d: LimitDay = day): LimitState => ({ phase: 'ready', meter, day: d });
 
 describe('the notes list’s first frame (review H2)', () => {
@@ -39,8 +41,8 @@ describe('one round of reads: the meter and Today together (review H2)', () => {
   it('a meter with free reading left draws without waiting for Today', () => {
     expect(roundState(unknown, { meter: free, capped: false }, now)).toEqual({ phase: 'ready', meter: free, day: null });
   });
-  it('a failed Today at the limit counts no cards and no known taster', () => {
-    expect(roundState(unknown, { meter: limit, day: 'failed', capped: false }, now)).toEqual(ready(limit, { due: 0, taster: null }));
+  it('a failed Today at the limit counts no cards', () => {
+    expect(roundState(unknown, { meter: limit, day: 'failed', capped: false }, now)).toEqual(ready(limit, { due: 0 }));
   });
   it('a meter that could not be read first changes nothing: the list as it is', () => {
     expect(roundState(unknown, { meter: 'failed', day, capped: false }, now)).toEqual({ phase: 'ready', meter: null, day });
@@ -52,11 +54,11 @@ describe('one round of reads: the meter and Today together (review H2)', () => {
   it(`after ${LIMIT_HOLD_MS} ms the list draws what it knows and frees the taps`, () => {
     expect(roundState(unknown, { capped: true }, now)).toEqual({ phase: 'ready', meter: null, day: null });
     expect(roundState({ ...ready(limit), phase: 'holding' }, { capped: true }, now)).toEqual(ready(limit));
-    expect(roundState(unknown, { meter: limit, capped: true }, now)).toEqual(ready(limit, { due: 0, taster: null }));
+    expect(roundState(unknown, { meter: limit, capped: true }, now)).toEqual(ready(limit, { due: 0 }));
     expect(roundState(ready(limit), { capped: true }, now)).toBeNull();
   });
   it('the count is read fresh each focus (M4): Recall goes once the cards are done', () => {
-    expect(roundState(ready(limit), { meter: limit, day: { due: 0, taster: 'fuo' }, capped: false }, now)).toEqual(ready(limit, { due: 0, taster: 'fuo' }));
+    expect(roundState(ready(limit), { meter: limit, day: { due: 0 }, capped: false }, now)).toEqual(ready(limit, { due: 0 }));
   });
 });
 
@@ -65,9 +67,18 @@ describe('a tap on a note (rule 3, the gate)', () => {
     expect(gateMove(seedState(null, null), 'mitral', now)).toBe('hold');
     expect(gateMove({ ...ready(limit), phase: 'holding' }, 'mitral', now)).toBe('hold');
   });
-  it('at the limit opens the limit sheet for a held note, and the taster opens', () => {
-    expect(gateMove(ready(limit), 'mitral', now)).toBe('limit');
-    expect(gateMove(ready(limit), 'fuo', now)).toBe('open');
+  it('at the limit opens the limit sheet for a metered note, and a note billing does not meter opens (R1-186)', () => {
+    expect(gateMove(ready(limit), 'mitral', now, true, metered)).toBe('limit');
+    expect(gateMove(ready(limit), 'fuo', now, true, metered)).toBe('open');
+  });
+  it('at the limit a note no Library row has named is held: the app never promises free reading', () => {
+    expect(gateMove(ready(limit), 'not-loaded', now, true, metered)).toBe('limit');
+    expect(gateMove(ready(limit), 'fuo', now)).toBe('limit');
+  });
+  it('a plan holder: no note is metered and the meter is not at the limit, so nothing is held', () => {
+    const plan = { ...limit, state: 'unlimited' } as Meter;
+    expect(gateMove(ready(plan), 'mitral', now, true, () => false)).toBe('open');
+    expect(gateMove(ready(plan), 'not-loaded', now, true, metered)).toBe('open');
   });
   it('opens the note with free reading left, a plan, or a meter not known', () => {
     expect(gateMove(ready(free), 'mitral', now)).toBe('open');
@@ -87,8 +98,8 @@ describe('a tap at the limit waits for the plans read ahead (R1-179 follow-up)',
     expect(gateMove(s, 'dka', now, false)).toBe('hold');
     expect(gateMove(s, 'dka', now, true)).toBe('limit');
   });
-  it('never holds a note that opens: the taster, free reading, or just past the reset', () => {
-    expect(gateMove({ phase: 'ready', meter: limit, day } as LimitState, 'fuo', now, false)).toBe('open');
+  it('never holds a note that opens: one not metered, free reading, or just past the reset', () => {
+    expect(gateMove({ phase: 'ready', meter: limit, day } as LimitState, 'fuo', now, false, metered)).toBe('open');
     expect(gateMove({ phase: 'ready', meter: free, day: null } as LimitState, 'dka', now, false)).toBe('open');
     expect(gateMove({ phase: 'ready', meter: limit, day } as LimitState, 'dka', Date.parse(reset) + 1000, false)).toBe('open');
   });

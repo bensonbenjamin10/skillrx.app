@@ -81,21 +81,29 @@ export function limitLead(due: number | null, canBuy: boolean): { recall: boolea
 }
 
 /**
- * What the Library needs from Today at the limit: the cards due (Recall is free) and the taster, which is never metered
- * and always opens (spine step 8). The Library's rows do not say which note is the taster, so it is known only while
- * Today offers it (the session's topic or the next one).
+ * What the Library needs from Today at the limit: the cards due (Recall is free, rules 5 and 11). Which notes are held is
+ * not Today's to say: each Library row carries billing's `metered` (R1-186), kept by `meteredNotes`.
  */
 export interface LimitDay {
   due: number;
-  taster: string | null;
 }
-export function limitDayOf(t: Pick<Today, 'recall' | 'session' | 'next'> | null): LimitDay {
-  const topic = [t?.session?.topic, t?.next].find((x) => x?.taster) ?? null;
-  return { due: t?.recall?.cards ?? 0, taster: topic?.slug ?? null };
+export function limitDayOf(t: Pick<Today, 'recall'> | null): LimitDay {
+  return { due: t?.recall?.cards ?? 0 };
 }
 
-/** Whether a note in the Library is held at the limit: every note but the taster. */
-export const heldAtLimit = (slug: string, l: LibraryLimit | null, taster: string | null): boolean => l !== null && slug !== taster;
+/**
+ * Whether reading a note counts against the free minutes, as billing last said on a Library row (`LibraryNoteRow.metered`,
+ * R1-186); true for a note no row has said (the app never promises free reading the server may refuse).
+ */
+export type Metered = (slug: string) => boolean;
+export const everyMetered: Metered = () => true;
+
+/**
+ * Whether a note in the Library is held at the limit: only while the server's meter says limit (`l`), and only a note
+ * whose reading is metered. Never from `metered` alone: a plan holder's rows may read true from an older server, and a
+ * doctor with free time left is never held.
+ */
+export const heldAtLimit = (slug: string, l: LibraryLimit | null, metered: Metered): boolean => l !== null && metered(slug);
 
 /** "Free reading is back at 4 am" (rule 11 and the sheet's line, D-89). */
 export function backLine(resetsAt: string | null): string {

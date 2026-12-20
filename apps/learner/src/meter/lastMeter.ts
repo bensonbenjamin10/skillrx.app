@@ -28,7 +28,7 @@ export function keepDay(who: string | null | undefined, day: LimitDay): void {
   keepLoad(DAY, who, day);
 }
 
-/** Today's cards due and taster as last read, by the limit screens or by Today itself; null when neither has read it. */
+/** Today's cards due as last read, by the limit screens or by Today itself; null when neither has read it. */
 export function knownDay(who: string | null | undefined): LimitDay | null {
   const day = lastLoad<LimitDay>(DAY, who);
   if (day) return day;

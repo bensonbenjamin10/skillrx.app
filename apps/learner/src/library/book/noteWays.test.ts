@@ -8,7 +8,9 @@ import { homeWay, rowWay, type Way } from './noteWays';
 const now = Date.parse('2026-12-16T20:00:00Z');
 const limit = { state: 'limit', allowanceSeconds: 900, remainingSeconds: 0, resetsAt: '2026-12-16T22:30:00Z' } as Meter;
 const free = { state: 'free', allowanceSeconds: 900, remainingSeconds: 600, resetsAt: '2026-12-16T22:30:00Z' } as Meter;
-const day: LimitDay = { due: 8, taster: 'fuo' };
+const day: LimitDay = { due: 8 };
+/** Billing's word from the Library's rows (R1-186): the taster `fuo` is not metered. */
+const metered = (slug: string) => slug !== 'fuo';
 const atLimit: LimitState = { phase: 'ready', meter: limit, day };
 
 const marks: never[] = [];
@@ -18,7 +20,7 @@ const sectionRow: FindRow = { kind: 'section', key: 's', part: 3, number: 2, tit
 const partRow: FindRow = { kind: 'part', key: 'p', number: 3 };
 
 /** What a tap does at last: the gate's answer for the reader, else where it leads (the part holds its own Open). */
-const tap = (s: LimitState, way: Way): string => (way.to === 'note' ? gateMove(s, way.slug, now) : way.to);
+const tap = (s: LimitState, way: Way): string => (way.to === 'note' ? gateMove(s, way.slug, now, true, metered) : way.to);
 
 describe('Find’s rows: a note reaches the reader only through the gate (R1-179 follow-up)', () => {
   it('one column, Library-wide or in a part: a note is the reader, through the gate', () => {
@@ -36,9 +38,11 @@ describe('Find’s rows: a note reaches the reader only through the gate (R1-179
     expect(rowWay(partRow, false, 3, false)).toEqual({ to: 'top' });
     expect(rowWay(partRow, false, null, false)).toEqual({ to: 'part', number: 3 });
   });
-  it('at the limit a found note opens the limit sheet; the taster opens; before the meter answers the tap waits', () => {
+  it('at the limit a found note opens the limit sheet; one not metered opens; before the meter answers the tap waits', () => {
     expect(tap(atLimit, rowWay(noteRow('dka'), false, null, false))).toBe('limit');
     expect(tap(atLimit, rowWay(noteRow('fuo'), false, null, false))).toBe('open');
+    // A Find hit no Library row has named: metered, so held (R1-186; the reader still stops server-side).
+    expect(gateMove(atLimit, 'dka', now, true, (slug) => new Map([['fuo', false]]).get(slug) ?? true)).toBe('limit');
     expect(tap(seedState(null, null), rowWay(noteRow('dka'), false, null, false))).toBe('hold');
     expect(tap({ phase: 'ready', meter: free, day: null }, rowWay(noteRow('dka'), false, null, false))).toBe('open');
   });

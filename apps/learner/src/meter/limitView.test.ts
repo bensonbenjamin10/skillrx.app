@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BACK_SLOT, TIME_SLOT, backAtLabel, backLine, barSlot, buySoonLine, chipLabel, heldAtLimit, libraryLimitOf, limitDayOf, limitLead, nextReadIn, previewLine, recallLabel, reopenLine, resetClock, sheetLook, stopButtons, stopLine, untilReset, usedLine } from './limitView';
+import { BACK_SLOT, TIME_SLOT, backAtLabel, backLine, barSlot, buySoonLine, chipLabel, everyMetered, heldAtLimit, libraryLimitOf, limitDayOf, limitLead, nextReadIn, previewLine, recallLabel, reopenLine, resetClock, sheetLook, stopButtons, stopLine, untilReset, usedLine } from './limitView';
 
 const four = new Date(2026, 11, 17, 4, 0).toISOString();
 const half = new Date(2026, 11, 17, 6, 30).toISOString();
@@ -28,20 +28,27 @@ describe('the daily limit in the Library (R1-179, D-89)', () => {
     expect(chipLabel({ minutes: 15, resetsAt: null })).toBe('Later');
     expect(chipLabel(null)).toBeNull();
   });
-  it('holds every note but the taster (rule 3)', () => {
+  it('holds a metered note at the limit, never one billing does not meter (rule 3, R1-186)', () => {
     const l = { minutes: 15, resetsAt: four };
-    expect(heldAtLimit('mitral-stenosis', l, 'fever-of-unknown-origin')).toBe(true);
-    expect(heldAtLimit('fever-of-unknown-origin', l, 'fever-of-unknown-origin')).toBe(false);
-    expect(heldAtLimit('mitral-stenosis', null, null)).toBe(false);
+    // Billing's word from the Library's rows: the taster is not metered; a slug no row named is metered.
+    const metered = (slug: string) => ({ 'fever-of-unknown-origin': false, 'mitral-stenosis': true })[slug] ?? true;
+    expect(heldAtLimit('mitral-stenosis', l, metered)).toBe(true);
+    expect(heldAtLimit('fever-of-unknown-origin', l, metered)).toBe(false);
+    expect(heldAtLimit('never-listed', l, metered)).toBe(true);
+    expect(heldAtLimit('never-listed', l, everyMetered)).toBe(true);
+  });
+  it('holds nothing off the limit, whatever `metered` says (a plan holder never reaches it)', () => {
+    expect(heldAtLimit('mitral-stenosis', null, everyMetered)).toBe(false);
+    // A plan holder: the meter reads unlimited, so there is no limit to hold at.
+    expect(libraryLimitOf({ state: 'unlimited', allowanceSeconds: 900, resetsAt: four })).toBeNull();
   });
   it('words the preview’s line (rule 4)', () => {
     expect(previewLine({ minutes: 15, resetsAt: four })).toBe('Opens at 4 am. Today’s 15 free minutes are used.');
   });
-  it('reads Today’s due cards and the taster', () => {
-    const topic = (slug: string, taster: boolean) => ({ slug, taster }) as never;
-    expect(limitDayOf({ recall: { cards: 8, minutes: 4, answered: 0 }, session: { topic: topic('a', false) } as never, next: topic('fuo', true) })).toEqual({ due: 8, taster: 'fuo' });
-    expect(limitDayOf({ recall: null, session: { topic: topic('fuo', true) } as never, next: null })).toEqual({ due: 0, taster: 'fuo' });
-    expect(limitDayOf(null)).toEqual({ due: 0, taster: null });
+  it('reads Today’s due cards, and nothing about the taster (billing says that on the rows, R1-186)', () => {
+    expect(limitDayOf({ recall: { cards: 8, minutes: 4, answered: 0 } })).toEqual({ due: 8 });
+    expect(limitDayOf({ recall: null })).toEqual({ due: 0 });
+    expect(limitDayOf(null)).toEqual({ due: 0 });
   });
 });
 
@@ -81,14 +88,15 @@ describe('the note at the limit (rules 9 and 11)', () => {
 
 describe('a doctor at the limit, from the notes list to the note (narrative)', () => {
   it('sees the panel and chips, taps a note, gets the sheet led by Recall, and the note says when it is back', () => {
-    // The server's meter says the limit; Today says 8 cards are due and which note is the taster.
+    // The server's meter says the limit; Today says 8 cards are due; the Library's rows say the taster is not metered.
     const limit = libraryLimitOf({ state: 'limit', allowanceSeconds: 900, resetsAt: four });
-    const day = limitDayOf({ recall: { cards: 8, minutes: 4, answered: 0 }, session: null, next: { slug: 'fuo', taster: true } as never });
+    const day = limitDayOf({ recall: { cards: 8, minutes: 4, answered: 0 } });
+    const metered = (slug: string) => slug !== 'fuo';
     expect(limit && usedLine(limit.minutes)).toBe('Today’s 15 free minutes are used');
     expect(chipLabel(limit)).toBe('4 am');
     // A tap on a metered note shows the sheet (never the note); the taster opens.
-    expect(heldAtLimit('mitral-stenosis', limit, day.taster)).toBe(true);
-    expect(heldAtLimit('fuo', limit, day.taster)).toBe(false);
+    expect(heldAtLimit('mitral-stenosis', limit, metered)).toBe(true);
+    expect(heldAtLimit('fuo', limit, metered)).toBe(false);
     // The sheet: Recall leads; the plan button is outlined where the store sells, a line where it does not.
     expect(limitLead(day.due, true)).toEqual({ recall: true, buy: 'outlined' });
     expect(limitLead(day.due, false).buy).toBe('line');

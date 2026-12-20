@@ -41,7 +41,7 @@ const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: 
  */
 export function LibraryScreen() {
   const [subject, setSubject] = useMeanwhileSubject();
-  const { load, retry, refresh, refreshing, stale } = useLibraryHome(subject?.id ?? null);
+  const { load, retry, refresh, reload, refreshing, stale } = useLibraryHome(subject?.id ?? null);
   const online = useOnline();
   const layout = useAppLayout();
   const params = useLocalSearchParams<{ show?: string; hy?: string; q?: string }>();
@@ -67,7 +67,11 @@ export function LibraryScreen() {
   const { nav, sheets, banner, openLimit } = useAppChrome('library', name, () => {
     setSubject(null);
     retry();
-  }, () => reloadLimit.current());
+  }, () => {
+    // A plan bought here: the meter, and the rows' `metered` (R1-186), are read again.
+    reloadLimit.current();
+    reload();
+  });
   const limit = useLibraryLimit(openLimit);
   reloadLimit.current = limit.reload;
   const go = (slug: string) => limit.gate(slug, () => open(slug));

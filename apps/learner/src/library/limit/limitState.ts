@@ -1,5 +1,5 @@
 import type { Meter } from '@skillrx/contracts';
-import { heldAtLimit, libraryLimitOf, limitDayOf, RESET_GRACE_MS, type LibraryLimit, type LimitDay } from '../../meter/limitView';
+import { everyMetered, heldAtLimit, libraryLimitOf, limitDayOf, RESET_GRACE_MS, type LibraryLimit, type LimitDay, type Metered } from '../../meter/limitView';
 
 /**
  * The notes list's view of the daily limit (R1-179, review H2), pure so every step is tested. `unknown`: nothing known
@@ -51,7 +51,7 @@ export function roundState(prev: LimitState, r: Round, now: number): LimitState 
     return { phase: 'ready', meter: prev.phase === 'holding' ? prev.meter : null, day: prev.day };
   }
   const meter = r.meter === 'failed' ? kept(prev.meter, now) : r.meter;
-  // At the limit the rows wait for Today too (the taster, the cards due), unless the hold has run out.
+  // At the limit the rows wait for Today too (the cards due, so Recall is never put in later), unless the hold has run out.
   if (meter?.state === 'limit' && r.day === undefined && !r.capped) return null;
   const day = r.day === undefined || r.day === 'failed' ? (prev.day ?? (meter?.state === 'limit' ? limitDayOf(null) : null)) : r.day;
   return { phase: 'ready', meter, day };
@@ -65,18 +65,19 @@ export const shownLimit = (s: LimitState): LibraryLimit | null => (s.phase === '
  * held note, else `open`. Just past the reset (`RESET_GRACE_MS`) the note opens and the reader asks the server; later,
  * a limit the server still says (this device's clock ahead, review L1) holds again. `plansReady`: the plans read ahead
  * at the limit are back; until then a tap that would open the limit sheet is held too, so the sheet opens whole (a tap
- * on Library Home's Continue card can come before the limit is known, R1-179 follow-up).
+ * on Library Home's Continue card can come before the limit is known, R1-179 follow-up). `metered`: billing's word on
+ * the note (R1-186, `meteredNotes`); a note it does not meter (the taster, every note with a plan or a grant) opens.
  */
-export function gateMove(s: LimitState, slug: string, now: number, plansReady = true): 'open' | 'limit' | 'hold' {
-  const move = gateOf(s, slug, now);
+export function gateMove(s: LimitState, slug: string, now: number, plansReady = true, metered: Metered = everyMetered): 'open' | 'limit' | 'hold' {
+  const move = gateOf(s, slug, now, metered);
   return move === 'limit' && !plansReady ? 'hold' : move;
 }
 
-function gateOf(s: LimitState, slug: string, now: number): 'open' | 'limit' | 'hold' {
+function gateOf(s: LimitState, slug: string, now: number, metered: Metered): 'open' | 'limit' | 'hold' {
   if (s.phase !== 'ready') return 'hold';
   const limit = libraryLimitOf(s.meter);
   if (!limit) return 'open';
   const past = limit.resetsAt ? now - Date.parse(limit.resetsAt) : -1;
   if (past >= 0 && past < RESET_GRACE_MS) return 'open';
-  return heldAtLimit(slug, limit, s.day?.taster ?? null) ? 'limit' : 'open';
+  return heldAtLimit(slug, limit, metered) ? 'limit' : 'open';
 }

@@ -54,7 +54,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const two = layout.columns === 2;
   const placeKey = `${subject?.id ?? 'own'}:${number}`;
   const jumper = usePartJump(filtered(show), placeKey);
-  const { load, retry, refresh, refreshing, stale } = useLibraryPart(subject?.id ?? null, number ?? -1);
+  const { load, retry, refresh, reload, refreshing, stale } = useLibraryPart(subject?.id ?? null, number ?? -1);
   const online = useOnline();
   const [opened, setOpened] = useState<ReadonlySet<number>>(new Set());
   const [chapterOpen, setChapterOpen] = useState<number | null>(null);
@@ -74,7 +74,11 @@ export function PartScreen({ wide }: { wide: boolean }) {
   // The daily limit (R1-179): the server's meter and Today's count, read together as the part comes into focus; a held
   // note opens the limit sheet. Until the first answer, the part holds its loading shapes (review H2).
   const reloadLimit = useRef<() => void>(() => undefined);
-  const { nav, sheets, banner, openLimit } = useAppChrome('library', null, () => router.replace('/library'), () => reloadLimit.current());
+  // A plan bought here: the meter, and the rows' `metered` (R1-186), are read again.
+  const { nav, sheets, banner, openLimit } = useAppChrome('library', null, () => router.replace('/library'), () => {
+    reloadLimit.current();
+    reload();
+  });
   const limit = useLibraryLimit(openLimit);
   reloadLimit.current = limit.reload;
   const go = (slug: string) => limit.gate(slug, () => openNote(slug));

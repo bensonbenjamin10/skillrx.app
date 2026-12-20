@@ -364,17 +364,22 @@ opens recall, which never asks the meter. **The app at the limit** (all from `GE
 used. Notes open again at 4 am. Your place is saved." with "Recall N cards · free" and "See plans"), each note row's
 chevron becomes a grey clock chip with the reset time on the device's clock, and a tap on a note opens the limit sheet
 over the list without loading the note (two columns: the preview's Open becomes "Opens at 4 am. Today’s 15 free minutes
-are used." with Recall filled and See plans outlined). The taster always opens (the Library's rows do not say which
-note it is: the app knows it while Today offers it). In the note, the top bar's time slot reads "Back at 4 am" with a
+are used." with Recall filled and See plans outlined). Only a note billing meters is held: each Library row of Home
+and of a part carries `metered` (R1-186), so the taster, and every note for a doctor with a plan or a grant, always
+opens. In the note, the top bar's time slot reads "Back at 4 am" with a
 clock, and the stop reads "You finished this section. Free reading is back at 4 am." with Recall and See plans. The list
 reads the meter and Today's count together each time it comes into focus and changes once both have answered (its
 first frame starts from the last meter any screen read while it still holds, kept in memory per doctor; until then it
 shows its loading shapes and a tap waits), so no chip is drawn and then taken away; the callers hand the sheet the count
-they already have, so its first frame is final (review H1, H2). The web says "Buying a plan here opens soon.". **Known
-client guesses (review of R1-179, recorded):** the app decides which notes the Library holds at the limit: every note
-but a taster it knows from Today (M2; waiting on a server field on `LibraryNoteRow`, `taster` or a per-row `meterFree`,
-requested from the server thread). The server opens more than that: the taster always, and in every note the part the
-doctor already reached (`TopicMeter`), while the Library holds a note already read or part-read too, as the boards draw
+they already have, so its first frame is final (review H1, H2). The web says "Buying a plan here opens soon.". **Which
+notes the Library holds (review M2, closed by R1-186):** a note is held only while the meter says `limit` and its row
+says `metered` (never from `metered` alone). The app keeps each row's flag as Home or a part loads, per doctor for the
+run (`src/library/limit/meteredNotes.ts`, forgotten at sign-out and on a goal switch); the ways in whose data carry no
+flag (Find's hits, Saved) use the flag of a row already loaded for that slug, and a slug no row has named is held: the
+app never promises free reading, and the reader still stops server-side. A plan bought from a Library screen reads the
+meter and the rows again; every focus reloads them too (so a grant shows on the next visit). The app no longer guesses
+the taster from `/v1/today`; Today is read at the limit only for the cards due. **Known client gap (recorded):** the
+server opens more than the Library shows: in every note the part the doctor already reached (`TopicMeter`), while the Library holds a note already read or part-read too, as the boards draw
 it (deviation 2, D-89; Benson to confirm). Every way into a note from the Library tab goes through the same gate: a part's
 rows, preview and Find, and also Library Home's Continue card, Find (rows, hits, the chapter card, the two-column
 preview's Open), the stand pane's notes and the empty view's "today's note", and Saved's "Open in note" (R1-179

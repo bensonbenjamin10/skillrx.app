@@ -5,9 +5,9 @@ import { LIMIT_HOLD_MS, limitDayOf, type LimitDay } from './limitView';
 
 /**
  * The reader at the limit: what Today says that the limit sheet and the stop need (R1-179): the cards due (Recall is
- * free) and the taster (never metered). Read once each time `active` turns on (the limit starts), so both are given the
+ * free). Read once each time `active` turns on (the limit starts), so both are given the
  * count before they draw (review H1); null while it is out. A failed read, or one still out after `LIMIT_HOLD_MS`,
- * counts as no cards and no known taster, so the screens never wait long on it.
+ * counts as no cards, so the screens never wait long on it.
  */
 export function useLimitDay(active: boolean): LimitDay | null {
   const { client, doctor } = useSession();

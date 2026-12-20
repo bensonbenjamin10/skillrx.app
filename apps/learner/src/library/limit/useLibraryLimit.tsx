@@ -5,6 +5,7 @@ import { heldAtLimit, LIMIT_HOLD_MS, limitDayOf, nextReadIn } from '../../meter/
 import { heldMeter, keepDay, keepMeter, knownDay } from '../../meter/lastMeter';
 import { useWarmPlans } from '../../meter/usePlans';
 import { useSession } from '../../session/context';
+import { meteredOf } from './meteredNotes';
 import { LimitBanner } from './LimitBanner';
 import type { Gate, RowsLimit } from './LimitContext';
 import { focusState, gateMove, roundState, seedState, shownLimit, type LimitState, type Round } from './limitState';
@@ -16,9 +17,10 @@ import { PreviewLimit } from './PreviewLimit';
  * time the part comes into focus (so the count is fresh after Recall, review M4), and the list changes once both have
  * answered (`limitState`, review H2). The first frame starts from the last meter any screen read while it still holds
  * (`lastMeter`). At the limit: the panel at the top (rule 1), each row's clock chip (rule 2), a tap on a note opens the
- * limit sheet at once, over the list, and never the note (`gate`, rule 3), and the preview's foot (rule 4). The taster
- * is never metered and always opens. While the meter is unknown (`unknown`), the list holds its skeleton and a tap
- * waits for the answer; a meter that could not be read changes nothing: the note opens and the reader holds the limit.
+ * limit sheet at once, over the list, and never the note (`gate`, rule 3), and the preview's foot (rule 4). Only a note
+ * billing meters is held (R1-186, `meteredNotes`): the taster, and every note for a doctor with a plan or a grant,
+ * opens; a note no Library row has named yet is held. While the meter is unknown (`unknown`), the list holds its
+ * skeleton and a tap waits for the answer; a meter that could not be read changes nothing: the note opens and the reader holds the limit.
  */
 export function useLibraryLimit(openLimit: (m: Meter, due: number) => void) {
   const { client, doctor } = useSession();
@@ -71,7 +73,7 @@ export function useLibraryLimit(openLimit: (m: Meter, due: number) => void) {
   // One value per limit, so the rows draw again only when it changes, not on each meter read.
   const limit = useMemo(() => (on ? { minutes, resetsAt: resetAt } : null), [on, minutes, resetAt]);
   const due = state.day?.due ?? 0;
-  const taster = state.day?.taster ?? null;
+  const metered = useMemo(() => meteredOf(who), [who]);
   const plansReady = useWarmPlans(limit !== null);
   const warm = useRef(plansReady);
   warm.current = plansReady;
@@ -94,12 +96,12 @@ export function useLibraryLimit(openLimit: (m: Meter, due: number) => void) {
   /** Opens a note, or the limit sheet when the note is held at the limit; before the list is known, the tap waits. */
   const gate: Gate = useCallback(
     (slug, open) => {
-      const move = gateMove(now.current, slug, Date.now(), warm.current);
+      const move = gateMove(now.current, slug, Date.now(), warm.current, metered);
       if (move === 'hold') pending.current = { slug, open };
       else if (move === 'limit') openAt(now.current.meter);
       else open();
     },
-    [openAt],
+    [openAt, metered],
   );
   // A held tap runs once the list is known (and, at the limit, the plans are back).
   useEffect(() => {
@@ -110,10 +112,10 @@ export function useLibraryLimit(openLimit: (m: Meter, due: number) => void) {
   }, [state.phase, gate, plansReady]);
   const plans = useCallback(() => openAt(now.current.meter), [openAt]);
   const preview = useCallback(
-    (slug: string): ReactNode => (limit && heldAtLimit(slug, limit, taster) ? <PreviewLimit limit={limit} due={due} onPlans={plans} /> : null),
-    [limit, taster, due, plans],
+    (slug: string): ReactNode => (limit && heldAtLimit(slug, limit, metered) ? <PreviewLimit limit={limit} due={due} onPlans={plans} /> : null),
+    [limit, metered, due, plans],
   );
-  const rows: RowsLimit = useMemo(() => ({ limit, taster, gate, preview }), [limit, taster, gate, preview]);
+  const rows: RowsLimit = useMemo(() => ({ limit, metered, gate, preview }), [limit, metered, gate, preview]);
   const banner = (compact: boolean): ReactNode => (limit ? <LimitBanner limit={limit} due={due} onPlans={plans} compact={compact} /> : null);
   return { rows, gate, banner, preview, known: state.phase !== 'unknown', reload: read };
 }
