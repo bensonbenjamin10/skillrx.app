@@ -17,9 +17,9 @@ each stretched across the column with most of it empty. The audit read it as a p
 ## Decision
 
 1. **Upright, Today's session card spans the column; under it the week and the path sit side by side**, two equal
-   columns with the island's gap between them, both as tall as the taller one.
+   columns with Today's own gap between its cards (`space.xxl`), both as tall as the taller one.
 2. **It is decided in the layout seam**, not on the screen: the seam says whether Today's pair is side by side (an
-   upright, non-phone window whose content width fits two cards of at least 340), and Today reads it. No screen
+   upright, non-phone window whose content width fits two cards of at least 310 and the gap), and Today reads it. No screen
    measures the window.
 3. **Everything else upright stays one column**, as ADR-0013 §3 says.
 

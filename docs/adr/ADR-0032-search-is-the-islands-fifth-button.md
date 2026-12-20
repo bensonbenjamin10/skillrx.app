@@ -5,7 +5,8 @@
 - **Date:** 2026-12-20
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Supersedes:** ADR-0017's consequence that puts Search's door "in the header's far right on every tab, '/' to
-  focus" (never built), and ADR-0013 §4's list of what the island holds. The rest of both stands.
+  focus" (never built), ADR-0013 §1's island "as wide as its tabs" (it now also holds a divider and Search), and extends ADR-0017 §4's
+  shortcut list with "s". The rest of both stands, ADR-0013 §4 (where the island shows) included.
 - **Related:** ADR-0013, ADR-0017, LEDGER R1-250..279, canvas https://claude.ai/artifact/1xAFxjuxKb6k8ZprA6r7Fp
   (private until Benson sets its sharing)
 
@@ -17,7 +18,7 @@ place a doctor's eye and thumb already go for the four destinations.
 
 ## Decision
 
-1. **Where the island shows (ADR-0017 §1, ADR-0013 §4), it ends with Search.** A thin divider, then a fifth button
+1. **Wherever the island shows (ADR-0013 §4, ADR-0017 §1), it ends with Search.** A thin divider, then a fifth button
    with a magnifier and the word "Search", the same size and states as a tab. Its label is "Search".
 2. **It is a door, not a tab.** It opens Search as its own page, which has no island (as today), so it never shows a
    current state. Back returns to the tab it was opened from.
@@ -28,8 +29,8 @@ place a doctor's eye and thumb already go for the four destinations.
 
 ## Consequences
 
-- `AppNav` draws the fifth button in `island` mode only; its measures come from `ISLAND` in the layout seam, whose
-  width grows by one button and the divider.
+- `AppNav` draws the fifth button in `island` mode only; its measures come from `ISLAND` in the layout seam, which
+  gains the divider's measures (the pill still sizes to its content).
 - `useTabShortcuts` learns "s"; its tests cover it.
 
 ## Alternatives considered
