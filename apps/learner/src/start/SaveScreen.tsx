@@ -10,12 +10,13 @@ import { PhoneField } from '../sign-in/PhoneField';
 import { TermsNote } from '../sign-in/TermsNote';
 import { useSendCode } from '../sign-in/useSendCode';
 import { useTerms } from '../sign-in/useTerms';
-import { isSavingStart, markSavingStart, setStartDraft, startDraft, useStartDraft } from './draft';
+import { markSavingStart, setStartDraft, startDraft, useStartDraft } from './draft';
 import { NameField } from './NameField';
 import { PlanAside } from './PlanAside';
 import { PlanProblem } from './PlanProblem';
 import { StartFrame } from './StartFrame';
 import { usePublicPlan } from './usePublicPlan';
+import { NOT_SAVED, useSaveAgain } from './useSaveAgain';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 const finishWords = (iso: string) => `${DAYS[weekday(iso)]} ${formatDayMonth(iso, true)}`;
@@ -37,7 +38,7 @@ export function SaveScreen() {
   // Sent only with the plan made from her answers in front of her, never an older one still on screen.
   const current = plan.state === 'ready' && !plan.stale ? plan.plan : null;
   // The answers she saw are the ones saved: the server's defaults (the plan's `chosen`) only for any she left.
-  const { send: sendCode, check, busy, error, setError } = useSendCode(() => {
+  const fill = () => {
     const d = startDraft();
     if (current)
       setStartDraft({
@@ -45,15 +46,30 @@ export function SaveScreen() {
         residencyYear: d.residencyYear ?? current.chosen.residencyYear,
         examId: d.examId ?? current.chosen.examId,
       });
+  };
+  const { send: sendCode, check, busy, error, setError } = useSendCode(() => {
+    fill();
     markSavingStart(true);
   });
-  if (status === 'signedIn') return <Redirect href={isSavingStart() ? '/start/plan' : '/'} />;
+  const again = useSaveAgain();
   if (!draft.segment) return <Redirect href="/" />;
+  // Signed in already (OP17): her number is known, so the save asks only her name and saves at once.
+  const signedIn = status === 'signedIn';
   const back = () => (router.canGoBack() ? router.back() : router.replace('/start/plan'));
   const send = (channel?: CodeChannel) => (current ? void sendCode(number, channel) : undefined);
   const exam = p?.options.exams.find((e) => e.id === p.chosen.examId)?.name;
 
-  const actions = (
+  const saveNow = () => {
+    if (!current) return;
+    fill();
+    void again.save();
+  };
+  const actions = signedIn ? (
+    <View style={styles.actions}>
+      {again.failed ? <FieldError message={NOT_SAVED} /> : null}
+      <Button label={again.busy ? 'Saving…' : 'Save my plan'} onPress={saveNow} busy={again.busy} disabled={!current} />
+    </View>
+  ) : (
     <View style={styles.actions}>
       <Button label={busy === 'whatsapp' ? 'Sending…' : 'Send code on WhatsApp'} onPress={() => send()} busy={busy === 'whatsapp'} disabled={!current || busy === 'sms'} />
       <Button label={busy === 'sms' ? 'Sending…' : 'Get it by SMS instead'} variant="link" onPress={() => send('sms')} busy={busy === 'sms'} disabled={!current || busy === 'whatsapp'} />
@@ -63,7 +79,7 @@ export function SaveScreen() {
   return (
     <StartFrame step={null} onBack={back} aside={<PlanAside step={3} plan={p} stale={!current} />} footer={rail ? undefined : actions}>
       <Text accessibilityRole="header" style={styles.title}>Save my plan</Text>
-      <Text style={styles.lede}>We send a 6-digit code to your WhatsApp. No password.</Text>
+      <Text style={styles.lede}>{signedIn ? 'It is saved to your number, and tonight’s note opens.' : 'We send a 6-digit code to your WhatsApp. No password.'}</Text>
       {!rail && p ? (
         <View style={styles.summary}>
           <RxMark size={24} />
@@ -79,20 +95,24 @@ export function SaveScreen() {
         </View>
       ) : null}
       <Text style={styles.label}>What should Rx call you?</Text>
-      <NameField value={draft.name} onChange={(name) => setStartDraft({ name })} onSubmit={() => phoneRef.current?.focus()} />
-      <Text style={styles.label}>WhatsApp number</Text>
-      <PhoneField
-        inputRef={phoneRef}
-        autoFocus={false}
-        value={number}
-        onChange={(v) => {
-          setNumber(v);
-          setError(null);
-        }}
-        onLeave={() => check(number)}
-        onSubmit={() => send()}
-      />
-      <View style={styles.hintBox}>{error ? <FieldError message={error} /> : <Text style={styles.hint}>Use the number you have WhatsApp on.</Text>}</View>
+      <NameField value={draft.name} onChange={(name) => setStartDraft({ name })} onSubmit={() => (signedIn ? saveNow() : phoneRef.current?.focus())} />
+      {signedIn ? null : (
+        <>
+          <Text style={styles.label}>WhatsApp number</Text>
+          <PhoneField
+            inputRef={phoneRef}
+            autoFocus={false}
+            value={number}
+            onChange={(v) => {
+              setNumber(v);
+              setError(null);
+            }}
+            onLeave={() => check(number)}
+            onSubmit={() => send()}
+          />
+          <View style={styles.hintBox}>{error ? <FieldError message={error} /> : <Text style={styles.hint}>Use the number you have WhatsApp on.</Text>}</View>
+        </>
+      )}
       {plan.state === 'error' ? <PlanProblem message={plan.message} onRetry={plan.retry} /> : null}
       {rail ? actions : null}
       <AdNotice open={notice} onClose={() => setNotice(false)} />

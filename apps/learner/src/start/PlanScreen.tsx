@@ -25,9 +25,10 @@ export function PlanScreen() {
   const rail = useLayout('form', true).asideWidth > 0;
   const { status } = useSession();
   const again = useSaveAgain();
-  // Signed in, this screen is only for answers still owed (the save after the code failed); otherwise she is home.
-  const owed = status === 'signedIn';
-  if (!draft.segment || (owed && !isSavingStart())) return <Redirect href="/" />;
+  // Signed in with her answers still owed (the save after the code failed): Save saves them here, and says why.
+  // Signed in with nothing saved yet (a new number met at "I have an account"), the save step asks only her name.
+  const owed = status === 'signedIn' && isSavingStart();
+  if (!draft.segment) return <Redirect href="/" />;
   const back = () => (router.canGoBack() ? router.back() : router.replace('/start/exam'));
   const p = plan.state === 'ready' ? plan.plan : null;
   const stale = plan.state === 'ready' && plan.stale;

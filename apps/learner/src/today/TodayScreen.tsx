@@ -14,6 +14,8 @@ import { SessionCard } from './SessionCard';
 import { TodayHeader } from './TodayHeader';
 import { TodayStates } from './TodayStates';
 import { useAppChrome } from './useAppChrome';
+import { clearStartDraft, isSavingStart, useStartDraft } from '../start/draft';
+import { WelcomeBack } from '../start/WelcomeBack';
 import { useToday } from './useToday';
 import { todayView } from './view';
 import { usePageTitle } from '../nav/usePageTitle';
@@ -69,7 +71,14 @@ export function TodayScreen() {
   // A saved switch reloads the plan: from its loading shapes when there was none, quietly (with the meter) over one.
   usePageTitle('Today');
   // A plan bought or restored from Me's plans: the Subscribed banner, and the meter read again (the meter line goes).
-  const { nav, sheets, banner, openSwitch } = useAppChrome('today', name, ready ? refreshAll : retry, refreshAll);
+  // A number that already had a plan, met at "Save my plan" (OP17): her new answers wait for her choice.
+  const draft = useStartDraft();
+  const welcomeBack = !!draft.segment && !isSavingStart();
+  const switched = useCallback(() => {
+    clearStartDraft(); // a saved switch answers "Welcome back" too
+    (ready ? refreshAll : retry)();
+  }, [ready, refreshAll, retry]);
+  const { nav, sheets, banner, openSwitch, openSwitchWith } = useAppChrome('today', name, switched, refreshAll);
   const overlay = (
     <>
       <Toast text={flash} onDone={hideFlash} />
@@ -84,7 +93,7 @@ export function TodayScreen() {
     if (needsGoal) openSwitch();
   }, [needsGoal, openSwitch]);
 
-  if (view.kind === 'onboarding') return <Redirect href="/onboarding/goal" />;
+  if (view.kind === 'onboarding') return <Redirect href="/start" />;
   if (view.kind !== 'ready' || load.state !== 'ready' || !load.data.today)
     return (
       <AppScreen nav={nav} overlay={overlay}>
@@ -134,7 +143,13 @@ export function TodayScreen() {
           {view.offline ? <StatusStrip text={OFFLINE_TODAY.line} action={{ label: OFFLINE_TODAY.action, onPress: refreshAll }} /> : null}
           <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={openSwitch} />
         </View>
-        <View style={two ? styles.row : styles.stack}>
+        {welcomeBack ? <WelcomeBack draft={draft} onUseNew={openSwitchWith} /> : null}
+        {/* Today waits behind her choice, dimmed and out of reach until she makes it (board OP17). */}
+        <View
+          style={[two ? styles.row : styles.stack, welcomeBack && styles.waiting]}
+          pointerEvents={welcomeBack ? 'none' : 'auto'}
+          aria-hidden={welcomeBack || undefined}
+        >
           {/* "Resume listening" stands under the day's session (board ListenStates2). */}
           <View style={[two ? styles.main : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
             {main}
@@ -171,4 +186,5 @@ const styles = StyleSheet.create({
   side: { flex: 2 },
   pair: { flexDirection: 'row', gap: space.xxl, alignItems: 'stretch' },
   half: { flex: 1 },
+  waiting: { opacity: 0.4 },
 });

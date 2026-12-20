@@ -21,7 +21,7 @@ type Load = { state: 'loading' } | { state: 'error'; message: string } | { state
  * sheet opens; the change being made (a patch on the saved goal, nothing saved); the server's preview of it, asked
  * again after every change (only the newest answer is shown); and the confirm, one save of the whole change.
  */
-export function useSwitch(open: boolean) {
+export function useSwitch(open: boolean, initial?: SwitchBody) {
   const { client } = useSession();
   const [load, setLoad] = useState<Load>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
@@ -32,25 +32,6 @@ export function useSwitch(open: boolean) {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const asked = useRef(0);
-
-  useEffect(() => {
-    if (!open) return;
-    let live = true;
-    setPatch({});
-    setPreview({ state: 'none' });
-    setLastGood(null);
-    setSaveError(null);
-    Promise.all([client.curriculum.onboardingOptions(), client.path.getProfile(), client.path.goalHistory()])
-      .then(([options, { profile }, { changes }]) => {
-        if (!live) return;
-        if (!profile) setLoad({ state: 'error', message: 'Finish setting up your path first.' });
-        else setLoad({ state: 'ready', data: { options, saved: profile, earlier: changes[0] ?? null } });
-      })
-      .catch((e: unknown) => live && setLoad({ state: 'error', message: onboardingError(e) }));
-    return () => {
-      live = false;
-    };
-  }, [client, open, attempt]);
 
   const ask = useCallback(
     (next: SwitchBody, options: OnboardingOptions) => {
@@ -68,6 +49,32 @@ export function useSwitch(open: boolean) {
     },
     [client],
   );
+
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    setPatch({});
+    setPreview({ state: 'none' });
+    setLastGood(null);
+    setSaveError(null);
+    Promise.all([client.curriculum.onboardingOptions(), client.path.getProfile(), client.path.goalHistory()])
+      .then(([options, { profile }, { changes }]) => {
+        if (!live) return;
+        if (!profile) setLoad({ state: 'error', message: 'Finish setting up your path first.' });
+        else {
+          setLoad({ state: 'ready', data: { options, saved: profile, earlier: changes[0] ?? null } });
+          // Opened with a change already made (her answers from the opening, ADR-0034 §4): previewed at once.
+          if (initial) {
+            setPatch(initial);
+            ask(initial, options);
+          }
+        }
+      })
+      .catch((e: unknown) => live && setLoad({ state: 'error', message: onboardingError(e) }));
+    return () => {
+      live = false;
+    };
+  }, [client, open, attempt]); // `initial` is read as the sheet opens, as the saved goal is
 
   const change = useCallback(
     (next: SwitchBody) => {

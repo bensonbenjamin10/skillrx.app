@@ -1,3 +1,4 @@
+import type { SwitchBody } from '@skillrx/contracts';
 import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Button, Sheet } from '@skillrx/ui';
 import { useEffect, useRef, type ReactNode } from 'react';
@@ -14,6 +15,8 @@ interface Props {
   onClose: () => void;
   /** The switch was saved: Today re-plans. */
   onSwitched: () => void;
+  /** A change already made as it opens: her answers from the opening (ADR-0034 §4, "Use my new answers"). */
+  initial?: SwitchBody;
 }
 
 /**
@@ -21,8 +24,8 @@ interface Props {
  * web (the one `Sheet`). Every pick is previewed by the server and nothing is saved until "Re-plan my path"; Cancel,
  * the scrim or ✕ leave the goal, Today and the history as they were. Reading, cards and answers are never touched.
  */
-export function SwitchSheet({ open, onClose, onSwitched }: Props) {
-  const s = useSwitch(open);
+export function SwitchSheet({ open, onClose, onSwitched, initial }: Props) {
+  const s = useSwitch(open, initial);
   const data = s.load.state === 'ready' ? s.load.data : null;
   const changed = s.preview.state === 'ready' && s.preview.data.changed;
   const minutesOnly = s.preview.state === 'ready' && !s.preview.data.restarts;
