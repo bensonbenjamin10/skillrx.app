@@ -1,7 +1,8 @@
 import type { Today } from '@skillrx/contracts';
 import { color, font, level, numerals, radius, space, type } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
-import { StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, Text, View } from 'react-native';
+import { JoinPulse } from './JoinPulse';
 import { beganLine, dayName } from './labels';
 
 /**
@@ -30,9 +31,14 @@ export function WeekCard({ today, layoutClass, fill = false }: { today: Today; l
           return (
             <View key={d.date} style={styles.day} accessibilityLabel={`${dayName(d.date)}: ${d.active ? 'studied' : before ? 'before your path began' : rest ? 'day off' : isToday ? 'today' : 'not yet'}`}>
               <Text style={styles.letter}>{dayName(d.date)}</Text>
-              <View style={[{ width: size, height: size, borderRadius: size / 2 }, styles.dot, d.active ? styles.on : before ? null : isToday ? styles.now : rest ? styles.off : styles.open]}>
-                {d.active ? <Text style={styles.tick}>✓</Text> : before ? <View style={styles.beforeDash} /> : rest ? <View style={[styles.dash, isToday && styles.dashToday]} /> : null}
-              </View>
+              {/* Today's dot pulses once as the day joins the week (SH3); every other dot is simply what it is. */}
+              <JoinPulse active={isToday && d.active}>
+                {(tick) => (
+                  <View style={[{ width: size, height: size, borderRadius: size / 2 }, styles.dot, d.active ? styles.on : before ? null : isToday ? styles.now : rest ? styles.off : styles.open]}>
+                    {d.active ? <Animated.Text style={[styles.tick, { opacity: tick }]}>✓</Animated.Text> : before ? <View style={styles.beforeDash} /> : rest ? <View style={[styles.dash, isToday && styles.dashToday]} /> : null}
+                  </View>
+                )}
+              </JoinPulse>
             </View>
           );
         })}
