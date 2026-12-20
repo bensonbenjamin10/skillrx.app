@@ -14,6 +14,21 @@ const input = (p = plan(base), extra = {}) => ({
 });
 
 describe('Today', () => {
+  it('carries the Path’s finish date, the first topic laid after today with its day, and the days before the path began (R1-252)', () => {
+    // Two 12-minute topics fill day one's 30 minutes; the third is laid on day two.
+    const t = todayFrom(input(plan(base)));
+    expect(t.finishBy).toBe('2026-12-11');
+    expect(t.later).toMatchObject({ topic: { slug: 'cap' }, on: '2026-12-11' });
+    // 10 Dec 2026 is a Thursday: Monday to Wednesday come before the path began.
+    expect(t.week.days.map((d) => d.before)).toEqual([true, true, true, false, false, false, false]);
+    expect(weekOf('2026-12-10', new Set()).days.every((d) => d.before === false)).toBe(true);
+  });
+
+  it('nothing laid after today: no later topic', () => {
+    const one = plan({ ...base, topics: [topics[0]!] });
+    expect(todayFrom(input(one)).later).toBeNull();
+  });
+
   it('a day the doctor set off is sent as a day off, with the topic the plan picks up with (D-53)', () => {
     const off = plan({ ...base, set: new Map([['2026-12-10', 0]]) });
     expect(off.status).toBe('dayOff');
