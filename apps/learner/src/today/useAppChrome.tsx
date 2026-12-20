@@ -6,6 +6,7 @@ import { AppNav, type AppTab } from './AppNav';
 import { MeMenu } from './MeMenu';
 import { forgetLoads } from '../states/lastLoad';
 import { SwitchSheet } from '../switch/SwitchSheet';
+import { clearStartDraft } from '../start/draft';
 import { SubscribedBanner } from '../checkout/SubscribedBanner';
 import { useSubscribe } from '../checkout/useSubscribe';
 import { PlansSheet } from '../meter/PlansSheet';
@@ -89,6 +90,7 @@ export function useAppChrome(
         onClose={() => setSwitching(false)}
         onSwitched={() => {
           forgetLoads();
+          clearStartDraft(); // a saved switch, from any tab, answers "Welcome back" too
           onSwitched();
         }}
       />

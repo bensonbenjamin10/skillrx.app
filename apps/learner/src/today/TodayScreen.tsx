@@ -14,7 +14,8 @@ import { SessionCard } from './SessionCard';
 import { TodayHeader } from './TodayHeader';
 import { TodayStates } from './TodayStates';
 import { useAppChrome } from './useAppChrome';
-import { clearStartDraft, isSavingStart, useStartDraft } from '../start/draft';
+import { useStartDraft } from '../start/draft';
+import { Waiting } from '../start/Waiting';
 import { WelcomeBack } from '../start/WelcomeBack';
 import { useToday } from './useToday';
 import { todayView } from './view';
@@ -73,12 +74,8 @@ export function TodayScreen() {
   // A plan bought or restored from Me's plans: the Subscribed banner, and the meter read again (the meter line goes).
   // A number that already had a plan, met at "Save my plan" (OP17): her new answers wait for her choice.
   const draft = useStartDraft();
-  const welcomeBack = !!draft.segment && !isSavingStart();
-  const switched = useCallback(() => {
-    clearStartDraft(); // a saved switch answers "Welcome back" too
-    (ready ? refreshAll : retry)();
-  }, [ready, refreshAll, retry]);
-  const { nav, sheets, banner, openSwitch, openSwitchWith } = useAppChrome('today', name, switched, refreshAll);
+  const welcomeBack = draft.awaitingChoice && !!draft.segment;
+  const { nav, sheets, banner, openSwitch, openSwitchWith } = useAppChrome('today', name, ready ? refreshAll : retry, refreshAll);
   const overlay = (
     <>
       <Toast text={flash} onDone={hideFlash} />
@@ -145,11 +142,7 @@ export function TodayScreen() {
         </View>
         {welcomeBack ? <WelcomeBack draft={draft} onUseNew={openSwitchWith} /> : null}
         {/* Today waits behind her choice, dimmed and out of reach until she makes it (board OP17). */}
-        <View
-          style={[two ? styles.row : styles.stack, welcomeBack && styles.waiting]}
-          pointerEvents={welcomeBack ? 'none' : 'auto'}
-          aria-hidden={welcomeBack || undefined}
-        >
+        <Waiting on={welcomeBack} style={two ? styles.row : styles.stack}>
           {/* "Resume listening" stands under the day's session (board ListenStates2). */}
           <View style={[two ? styles.main : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
             {main}
@@ -168,7 +161,7 @@ export function TodayScreen() {
               </View>
             ) : null}
           </View>
-        </View>
+        </Waiting>
         <TodayMeterLine meter={meter.meter} reload={meter.reload} />
       </View>
       {sheets}
@@ -186,5 +179,4 @@ const styles = StyleSheet.create({
   side: { flex: 2 },
   pair: { flexDirection: 'row', gap: space.xxl, alignItems: 'stretch' },
   half: { flex: 1 },
-  waiting: { opacity: 0.4 },
 });

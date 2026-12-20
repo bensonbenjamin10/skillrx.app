@@ -18,7 +18,7 @@ export function LeaveStart({ onStay }: { onStay: () => void }) {
   };
   return (
     <View style={styles.box} accessibilityRole="alert">
-      <Text style={styles.text}>Sign out and use another number? Nothing is saved yet.</Text>
+      <Text style={styles.text}>Sign out and use another number? Your plan isn’t saved yet.</Text>
       <View style={styles.row}>
         <Button size="md" variant="secondary" label="Stay" disabled={signingOut} onPress={onStay} style={styles.half} />
         <Button size="md" label={signingOut ? 'Signing out…' : 'Sign out'} busy={signingOut} disabled={signingOut} onPress={leave} style={styles.half} />

@@ -3,19 +3,8 @@ import { color, font, level, radius, space, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { clearStartDraft, type StartDraft } from './draft';
+import { switchOf } from './switchOf';
 import { usePublicPlan } from './usePublicPlan';
-
-/** Her answers from the opening as a change to her saved goal: only what she said, the rest stays as saved. */
-export function switchOf(d: StartDraft): SwitchBody {
-  return {
-    ...(d.segment ? { segment: d.segment } : {}),
-    ...(d.residencyYear !== null ? { residencyYear: d.residencyYear } : {}),
-    ...(d.specialtyId !== null ? { specialtyId: d.specialtyId } : {}),
-    ...(d.examId ? { examId: d.examId } : {}),
-    ...(d.date ? { targetDate: d.date } : {}),
-    dailyMinutes: d.minutes,
-  };
-}
 
 interface Props {
   draft: StartDraft;
