@@ -1,56 +1,35 @@
-import { indianMobileToE164, type CodeChannel } from '@skillrx/contracts';
+import type { CodeChannel } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
 import { Button, FieldError } from '@skillrx/ui';
-import { Redirect, router } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { Redirect } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { AdNotice } from '../../src/me/ad/AdNotice';
 import { useSession } from '../../src/session/context';
-import { isCode, signInError } from '../../src/sign-in/errors';
 import { setPendingSignIn } from '../../src/sign-in/pending';
 import { PhoneField } from '../../src/sign-in/PhoneField';
 import { SignInFrame } from '../../src/sign-in/SignInFrame';
 import { TermsNote } from '../../src/sign-in/TermsNote';
+import { useSendCode } from '../../src/sign-in/useSendCode';
+import { markSavingStart } from '../../src/start/draft';
 import { useTerms } from '../../src/sign-in/useTerms';
 
 /** Spine step 2a: the WhatsApp number (boards "Your WhatsApp number", "Sign in (tablet)", "Sign in (web)"). */
 export default function PhoneEntry() {
-  const { client, status } = useSession();
-  const inflight = useRef(false); // a double tap or Enter plus a tap must not spend two of the three sends
+  const { status } = useSession();
   const { terms } = useTerms();
   const [number, setNumber] = useState('');
-  const [busy, setBusy] = useState<CodeChannel | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const { send: sendCode, busy, error, setError } = useSendCode();
   const [notice, setNotice] = useState(false);
-  useEffect(() => setPendingSignIn(null), []); // a fresh start: an old, unfinished code screen can't be reopened
+  // A fresh start: an old, unfinished code screen can't be reopened, and this sign-in is not the opening's save.
+  useEffect(() => {
+    setPendingSignIn(null);
+    markSavingStart(false);
+  }, []);
 
   if (status === 'signedIn') return <Redirect href="/" />;
 
-  const send = async (channel?: CodeChannel) => {
-    if (inflight.current) return;
-    const phone = indianMobileToE164(number);
-    if (!phone) {
-      setError('Enter your 10-digit mobile number, like 98765\u00a043210.');
-      return;
-    }
-    inflight.current = true;
-    setError(null);
-    setBusy(channel ?? 'whatsapp');
-    try {
-      const r = await client.identity.startSignIn({ phone, channel });
-      setPendingSignIn({ phone, channel: r.channel, resendAfterSeconds: r.resendAfterSeconds, alternatives: r.alternatives, delayed: false });
-      router.push('/sign-in/code');
-    } catch (e) {
-      // The send timed out at the provider; the code may still arrive, so the code screen waits for it.
-      if (isCode(e, 'CODE_DELAYED')) {
-        setPendingSignIn({ phone, channel: channel ?? 'whatsapp', resendAfterSeconds: 0, alternatives: channel === 'sms' ? [] : ['sms'], delayed: true });
-        router.push('/sign-in/code');
-      } else setError(signInError(e));
-    } finally {
-      inflight.current = false;
-      setBusy(null);
-    }
-  };
+  const send = (channel?: CodeChannel) => sendCode(number, channel);
 
   return (
     <SignInFrame>
