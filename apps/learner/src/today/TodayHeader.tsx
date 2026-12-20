@@ -34,7 +34,7 @@ export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Pro
       <TabHead end={chip}>
         <Text style={[styles.hello, styles.helloWide]}>{hello}</Text>
         <View style={styles.inline}>
-          <Text accessibilityRole="header" style={styles.bigTablet}>{countdown(today.exam.daysLeft)}</Text>
+          <Countdown days={today.exam.daysLeft} />
           <Text style={styles.toTablet}>{`to ${examPhrase(today.exam)}${pace ? ' ·' : ''}`}</Text>
           {pace ? <Text style={[styles.paceTablet, !today.onPace && styles.paceQuiet]}>{pace}</Text> : null}
         </View>
@@ -49,12 +49,28 @@ export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Pro
       </View>
       <View style={styles.count}>
         <View style={styles.inline}>
-          <Text accessibilityRole="header" style={styles.big}>{countdown(today.exam.daysLeft)}</Text>
+          <Countdown days={today.exam.daysLeft} />
           {pace ? <Text style={[styles.pace, !today.onPace && styles.paceQuiet]}>{pace}</Text> : null}
         </View>
         <Text style={styles.to}>{`to ${examPhrase(today.exam)}`}</Text>
       </View>
     </View>
+  );
+}
+
+/**
+ * "512 days": the number in Inter with digits of one width, the word in the display face (premium pass SH1), so the
+ * count never changes width as it falls and never reads as a logo. Exam day is words alone.
+ */
+function Countdown({ days }: { days: number }) {
+  const words = countdown(days);
+  const n = /^(\d+) (.+)$/.exec(words);
+  if (!n) return <Text accessibilityRole="header" style={styles.big}>{words}</Text>;
+  return (
+    <Text accessibilityRole="header" style={styles.big}>
+      <Text style={styles.bigNumber}>{n[1]}</Text>
+      {` ${n[2]}`}
+    </Text>
   );
 }
 
@@ -64,13 +80,13 @@ const styles = StyleSheet.create({
   hello: { fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
   count: { paddingHorizontal: space.xs, paddingTop: 10, paddingBottom: space.lg, gap: 2 },
   inline: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: space.sm },
-  big: { fontFamily: font.headingBold, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.5, color: color.ink },
+  big: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.display.line, color: color.ink },
+  bigNumber: { fontFamily: font.uiSemibold, fontSize: type.display.size, letterSpacing: -0.6, fontVariant: ['tabular-nums'] },
   pace: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
   paceQuiet: { color: color.muted },
   to: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   // The wide head's two lines have set heights, so the head is as tall in the apps as on the web (`TabHead`).
   helloWide: { lineHeight: type.label.line },
-  bigTablet: { fontFamily: font.headingBold, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.5, color: color.ink },
   toTablet: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   paceTablet: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
 });
