@@ -7,9 +7,8 @@ import { Platform, StyleSheet, TextInput, View } from 'react-native';
 import { usePageTitle } from '../../nav/usePageTitle';
 import { useOnline } from '../../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../../states/copy';
-import { useAppChrome } from '../../today/useAppChrome';
 import { LimitContext } from '../limit/LimitContext';
-import { useLibraryLimit } from '../limit/useLibraryLimit';
+import { useLimitChrome } from '../limit/useLimitChrome';
 import { useMeanwhileSubject } from '../useMeanwhileSubject';
 import { LibraryHead } from '../LibraryHead';
 import { NotePreview } from '../NotePreview';
@@ -73,14 +72,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const [headH, setHeadH] = useState(0);
   // The daily limit (R1-179): the server's meter and Today's count, read together as the part comes into focus; a held
   // note opens the limit sheet. Until the first answer, the part holds its loading shapes (review H2).
-  const reloadLimit = useRef<() => void>(() => undefined);
-  // A plan bought here: the meter, and the rows' `metered` (R1-186), are read again.
-  const { nav, sheets, banner, openLimit } = useAppChrome('library', null, () => router.replace('/library'), () => {
-    reloadLimit.current();
-    reload();
-  });
-  const limit = useLibraryLimit(openLimit);
-  reloadLimit.current = limit.reload;
+  const { nav, sheets, banner, limit } = useLimitChrome(null, () => router.replace('/library'), reload);
   const go = (slug: string) => limit.gate(slug, () => openNote(slug));
   const shownLoad = load.state === 'ready' && !limit.known ? ({ state: 'loading' } as const) : load;
   const part = shownLoad.state === 'ready' ? shownLoad.data : null;

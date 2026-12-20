@@ -16,6 +16,23 @@ export function keepLoad<T>(key: string, who: string | null | undefined, value: 
 }
 
 /**
+ * A load's answer arrives: kept, with what the page keeps from it (`onData`), only while the load is still wanted
+ * (`live`). A load still out at sign-out or after a goal switch's retry writes nothing (review LOW-1). True when kept.
+ */
+export function landLoad<T>(
+  live: boolean,
+  key: string,
+  who: string | null | undefined,
+  data: T,
+  onData?: (data: T, who: string | null | undefined) => void,
+): boolean {
+  if (!live) return false;
+  keepLoad(key, who, data);
+  onData?.(data, who);
+  return true;
+}
+
+/**
  * Forgets everything kept: at sign-out, and when a goal switch is saved (the subject, the plan and the book may all
  * have changed, so no tab may paint the old ones first).
  */

@@ -6,7 +6,6 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { usePageTitle } from '../nav/usePageTitle';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../states/copy';
-import { useAppChrome } from '../today/useAppChrome';
 import { filterEmpty } from './book/empty';
 import { FindArea, submitFind } from './book/FindArea';
 import { FindField } from './book/FindField';
@@ -27,7 +26,7 @@ import { LibraryStates } from './LibraryStates';
 import { useMeanwhileSubject } from './useMeanwhileSubject';
 import { useTabBack } from './useTabBack';
 import { LimitContext } from './limit/LimitContext';
-import { useLibraryLimit } from './limit/useLibraryLimit';
+import { useLimitChrome } from './limit/useLimitChrome';
 import { homeWay } from './book/noteWays';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
@@ -63,17 +62,10 @@ export function LibraryScreen() {
   // The daily limit (R1-179 follow-up): Home lists parts, so it draws no panel, but every way into a note from it
   // (Continue reading, Find's rows, hits and chapter card, the pane's notes) goes through a part's gate: at the limit
   // the limit sheet opens at once and the note never loads; until the meter and Today have answered, a tap waits.
-  const reloadLimit = useRef<() => void>(() => undefined);
-  const { nav, sheets, banner, openLimit } = useAppChrome('library', name, () => {
+  const { nav, sheets, banner, limit } = useLimitChrome(name, () => {
     setSubject(null);
     retry();
-  }, () => {
-    // A plan bought here: the meter, and the rows' `metered` (R1-186), are read again.
-    reloadLimit.current();
-    reload();
-  });
-  const limit = useLibraryLimit(openLimit);
-  reloadLimit.current = limit.reload;
+  }, reload);
   const go = (slug: string) => limit.gate(slug, () => open(slug));
   useTabBack();
   // Android's Back closes Find before it leaves the Library (rule 8); added after the tab's own, so it runs first.

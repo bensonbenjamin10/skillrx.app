@@ -5,7 +5,7 @@ import { network } from '../network/status';
 import { useWhenBackOnline } from '../network/useOnline';
 import { useSession } from '../session/context';
 import { type LoadFailure, loadFailureOf } from './failure';
-import { keepLoad, lastLoad } from './lastLoad';
+import { landLoad, lastLoad } from './lastLoad';
 
 /** `stale`: the last reload failed with this page on screen, so it is the one from before. */
 export type TabLoad<T> = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; data: T; stale?: boolean };
@@ -17,8 +17,10 @@ export type TabLoad<T> = { state: 'loading' } | { state: 'failed'; failure: Load
  * app, it starts from what it last showed under `key` (`lastLoad`), not the loading shapes. A reload that fails with a
  * page on screen keeps the page and marks it `stale` (offline has its own strip, so only a failure with a network
  * marks it); with none on screen, the failure is the page. A new `key` (the Library's other subject) is its own page.
+ * `onData` keeps what else the page needs from an answer (the Library's `metered`), before it draws, and only from a
+ * load that is still wanted (`landLoad`).
  */
-export function useTabLoad<T>(key: string, read: (client: SkillRxClient) => Promise<T>) {
+export function useTabLoad<T>(key: string, read: (client: SkillRxClient) => Promise<T>, onData?: (data: T, who: string | null | undefined) => void) {
   const { client, doctor } = useSession();
   const who = doctor?.id;
   const [load, setLoad] = useState<TabLoad<T>>(() => {
@@ -30,6 +32,8 @@ export function useTabLoad<T>(key: string, read: (client: SkillRxClient) => Prom
   // The reader is a new function each render; the load runs when the page, the doctor or the attempt changes.
   const reader = useRef(read);
   reader.current = read;
+  const landed = useRef(onData);
+  landed.current = onData;
   const shown = useRef(key);
 
   useEffect(() => {
@@ -42,9 +46,7 @@ export function useTabLoad<T>(key: string, read: (client: SkillRxClient) => Prom
     reader
       .current(client)
       .then((data) => {
-        if (!live) return;
-        keepLoad(key, who, data);
-        setLoad({ state: 'ready', data });
+        if (landLoad(live, key, who, data, landed.current)) setLoad({ state: 'ready', data });
       })
       .catch((e: unknown) => live && setLoad((l) => (l.state === 'ready' ? { ...l, stale: network.online() } : { state: 'failed', failure: loadFailureOf(e, network.online()) })))
       .finally(() => live && setRefreshing(false));

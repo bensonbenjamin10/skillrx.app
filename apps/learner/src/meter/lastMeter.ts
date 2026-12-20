@@ -1,4 +1,5 @@
 import type { Meter } from '@skillrx/contracts';
+import { forgetMetered } from '../library/limit/meteredNotes';
 import { keepLoad, lastLoad } from '../states/lastLoad';
 import type { TodayData } from '../today/useToday';
 import { limitDayOf, type LimitDay } from './limitView';
@@ -14,7 +15,13 @@ import { meterHolds } from './model';
 const METER = 'meter:last';
 const DAY = 'meter:day';
 
+/**
+ * Keeps the meter. A meter that leaves `unlimited` (a plan or a grant ended) forgets which notes its rows said were free
+ * (`forgetMetered`, review MED-2): for a free doctor every note but the taster is metered.
+ */
 export function keepMeter(who: string | null | undefined, meter: Meter, now = Date.now()): void {
+  const before = lastLoad<{ meter: Meter; at: number }>(METER, who)?.meter.state;
+  if (before === 'unlimited' && meter.state !== 'unlimited') forgetMetered(who);
   keepLoad(METER, who, { meter, at: now });
 }
 

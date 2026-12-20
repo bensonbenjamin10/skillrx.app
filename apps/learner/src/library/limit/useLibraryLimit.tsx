@@ -5,7 +5,7 @@ import { heldAtLimit, LIMIT_HOLD_MS, limitDayOf, nextReadIn } from '../../meter/
 import { heldMeter, keepDay, keepMeter, knownDay } from '../../meter/lastMeter';
 import { useWarmPlans } from '../../meter/usePlans';
 import { useSession } from '../../session/context';
-import { meteredOf } from './meteredNotes';
+import { keepTaster, meteredOf } from './meteredNotes';
 import { LimitBanner } from './LimitBanner';
 import type { Gate, RowsLimit } from './LimitContext';
 import { focusState, gateMove, roundState, seedState, shownLimit, type LimitState, type Round } from './limitState';
@@ -19,8 +19,9 @@ import { PreviewLimit } from './PreviewLimit';
  * (`lastMeter`). At the limit: the panel at the top (rule 1), each row's clock chip (rule 2), a tap on a note opens the
  * limit sheet at once, over the list, and never the note (`gate`, rule 3), and the preview's foot (rule 4). Only a note
  * billing meters is held (R1-186, `meteredNotes`): the taster, and every note for a doctor with a plan or a grant,
- * opens; a note no Library row has named yet is held. While the meter is unknown (`unknown`), the list holds its
- * skeleton and a tap waits for the answer; a meter that could not be read changes nothing: the note opens and the reader holds the limit.
+ * opens; a note no Library row has named yet is held, but for the taster, which Today's answer names. While the meter
+ * is unknown (`unknown`), the list holds its skeleton and a tap waits for the answer; a meter that could not be read
+ * changes nothing: the note opens and the reader holds the limit.
  */
 export function useLibraryLimit(openLimit: (m: Meter, due: number) => void) {
   const { client, doctor } = useSession();
@@ -44,6 +45,8 @@ export function useLibraryLimit(openLimit: (m: Meter, due: number) => void) {
       (x) => {
         r.day = limitDayOf(x.today);
         keepDay(who, r.day);
+        // Today flags the taster (server data): it opens at the limit from every way in (review MED-1).
+        if (seq.current === mine) keepTaster(who, x.today);
       },
       () => {
         r.day = 'failed';

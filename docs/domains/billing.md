@@ -376,9 +376,12 @@ notes the Library holds (review M2, closed by R1-186):** a note is held only whi
 says `metered` (never from `metered` alone). The app keeps each row's flag as Home or a part loads, per doctor for the
 run (`src/library/limit/meteredNotes.ts`, forgotten at sign-out and on a goal switch); the ways in whose data carry no
 flag (Find's hits, Saved) use the flag of a row already loaded for that slug, and a slug no row has named is held: the
-app never promises free reading, and the reader still stops server-side. A plan bought from a Library screen reads the
-meter and the rows again; every focus reloads them too (so a grant shows on the next visit). The app no longer guesses
-the taster from `/v1/today`; Today is read at the limit only for the cards due. **Known client gap (recorded):** the
+app never promises free reading, and the reader still stops server-side. The taster is the exception: `/v1/today`
+flags it (`TodayTopic.taster`), the limit screens read Today, and its slug is kept as not metered, so it opens at the
+limit from every way in, loaded or not (R1-179 review MED-1). A meter that leaves `unlimited` (a plan or a grant ended)
+forgets every flag kept under it but the taster's, so a part not loaded again is held (MED-2). Flags are kept only from
+a load still wanted, never from one that lands after sign-out (LOW-1). A plan bought from a Library screen reads the
+meter and the rows again; every focus reloads them too (so a grant shows on the next visit). **Known client gap (recorded):** the
 server opens more than the Library shows: in every note the part the doctor already reached (`TopicMeter`), while the Library holds a note already read or part-read too, as the boards draw
 it (deviation 2, D-89; Benson to confirm). Every way into a note from the Library tab goes through the same gate: a part's
 rows, preview and Find, and also Library Home's Continue card, Find (rows, hits, the chapter card, the two-column

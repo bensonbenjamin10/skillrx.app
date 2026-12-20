@@ -10,7 +10,6 @@ import { SaveSheet } from "../../saved/SaveSheet";
 import { SAVE_COPY } from "../../saved/model";
 import { useSaveSheet } from "../../saved/useSaveSheet";
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from "../../states/copy";
-import { useAppChrome } from "../../today/useAppChrome";
 import { FindField } from "../book/FindField";
 import { useBackCloses } from "../book/useBackCloses";
 import { useLibraryHome } from "../book/useBook";
@@ -19,7 +18,7 @@ import { LibraryHead } from "../LibraryHead";
 import { LibrarySwitch } from "../LibrarySwitch";
 import { useMeanwhileSubject } from "../useMeanwhileSubject";
 import { useTabBack } from "../useTabBack";
-import { useLibraryLimit } from "../limit/useLibraryLimit";
+import { useLimitChrome } from "../limit/useLimitChrome";
 import { filterFrom, labelOf, shownItems, type SavedKindPick } from "./model";
 import { SavedList } from "./SavedList";
 import { SavedOpen } from "./SavedOpen";
@@ -54,14 +53,8 @@ export function SavedScreen() {
   const [opened, setOpened] = useState<string | null>(null);
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   // A note opened from Saved goes through the Library's daily-limit gate (R1-179 follow-up), read again on subscribing.
-  const reloadLimit = useRef<() => void>(() => undefined);
   // A plan bought here: the meter, and Home's rows' `metered` (R1-186), are read again.
-  const { nav, sheets, banner, openLimit } = useAppChrome("library", null, () => router.replace("/library"), () => {
-    reloadLimit.current();
-    home.reload();
-  });
-  const { gate, reload } = useLibraryLimit(openLimit);
-  reloadLimit.current = reload;
+  const { nav, sheets, banner, limit: { gate } } = useLimitChrome(null, () => router.replace("/library"), home.reload);
   usePageTitle("Saved");
   useTabBack();
   const cancel = useCallback(() => {
