@@ -18,8 +18,6 @@ export const BONES = {
   note: [{ h: 26, w: '70%' }, { h: 14 }, { h: 14 }, { h: 14, w: '60%' }, { h: 80, r: radius.md }, { h: 14 }, { h: 14, w: '80%' }],
   /** A form step: heading, a line, two choice cards, a short line. */
   form: [{ h: 22, w: '70%', r: radius.sm }, { h: 14 }, { h: 64, r: radius.md }, { h: 64, r: radius.md }, { h: 14, w: '60%' }],
-  /** Today: the greeting, the countdown, the session card and the week. */
-  today: [{ h: 14, w: '50%' }, { h: 36, w: '40%', r: radius.sm }, { h: 260, r: radius.xxl }, { h: 90, r: radius.card }],
   /** The Library under its title: the Continue card (its real height, so the list below never moves) and the list of notes (board "States", Library loading). */
   library: [{ h: 97, r: radius.xxl }, { h: 320, r: radius.xxl }],
   /** Daily recall: where you are, one card, the buttons under it (board "Recall"). */

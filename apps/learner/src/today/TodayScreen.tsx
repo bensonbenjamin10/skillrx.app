@@ -88,7 +88,7 @@ export function TodayScreen() {
   if (view.kind !== 'ready' || load.state !== 'ready' || !load.data.today)
     return (
       <AppScreen nav={nav} overlay={overlay}>
-        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? openSwitch : undefined} wide={layout.layoutClass !== 'phone'} />
+        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? openSwitch : undefined} layout={layout} />
         {sheets}
       </AppScreen>
     );
