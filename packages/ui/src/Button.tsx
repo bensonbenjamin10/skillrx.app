@@ -81,7 +81,7 @@ export function Button({ label, onPress, variant = 'primary', size, disabled, bu
       testID={testID}
       disabled={disabled || busy}
       onPress={onPress}
-      style={({ pressed }) => [styles.base, box, fill, fillsWidth(variant) ? styles.fill : variant === 'link' ? styles.center : styles.hug, pressed && styles.pressed, style]}
+      style={({ pressed }) => [styles.base, box, fill, fillsWidth(variant) ? styles.fill : variant === 'link' ? styles.center : styles.hug, pressed && (variant === 'link' ? styles.pressed : styles.pressedFilled), style]}
     >
       <View style={styles.row}>
         {busy ? <ActivityIndicator size="small" color={fg} /> : icon}
@@ -107,4 +107,6 @@ const styles = StyleSheet.create({
   wrapLabel: { textAlign: 'left', paddingVertical: 6 },
   hint: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, textAlign: 'center' },
   pressed: { opacity: 0.85 },
+  // A button with a body: a shade darker and a touch smaller under the finger (premium pass SH2). No movement to reduce.
+  pressedFilled: { opacity: 0.88, transform: [{ scale: 0.98 }] },
 });

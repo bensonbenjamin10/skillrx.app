@@ -1,5 +1,5 @@
 import type { Today } from '@skillrx/contracts';
-import { color, font, space, type } from '@skillrx/tokens';
+import { color, font, level, numerals, radius, space, type } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { beganLine, dayName } from './labels';
@@ -46,10 +46,10 @@ const styles = StyleSheet.create({
   // Beside its pair on an upright tablet: as tall as the other card (ADR-0033).
   fill: { flex: 1 },
   foot: { marginTop: 'auto' },
-  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 20, padding: space.xl, gap: space.md },
+  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, ...level.card, padding: space.xl, gap: space.md },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
-  meta: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
+  meta: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted, ...numerals },
   days: { flexDirection: 'row' },
   day: { flex: 1, alignItems: 'center', gap: 6 },
   letter: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },

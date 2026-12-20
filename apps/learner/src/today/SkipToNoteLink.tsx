@@ -1,4 +1,4 @@
-import { color, radius } from '@skillrx/tokens';
+import { color, radius, touchTarget } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, StyleSheet, View, type ViewProps, type ViewStyle } from 'react-native';
@@ -46,6 +46,7 @@ export function SkipToNoteLink({ onPress, disabled, label = 'Skip to the note', 
 
 const styles = StyleSheet.create({
   // The box hugs the link, centred under Start, so the ring is the link's own size.
-  box: { alignSelf: 'center', borderRadius: radius.sm },
+  // At least 44 points tall (premium pass SH4), the link centred in it.
+  box: { alignSelf: 'center', borderRadius: radius.sm, minHeight: touchTarget, justifyContent: 'center' },
   ring: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: color.asideActive } as ViewStyle,
 });
