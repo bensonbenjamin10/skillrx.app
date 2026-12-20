@@ -2,7 +2,7 @@ import type { SegmentId } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { previewFor } from './preview';
 import { applyUpdate, type CatalogueView } from './profile';
-import { choiceOf, dayLabel, DEFAULT_CHOICE, examPhrase, liveLine, spanOf, toExamLine, wordsOf, type PlanWords } from './public-preview';
+import { choiceOf, dayLabel, DEFAULT_CHOICE, examPhrase, examWhen, liveLine, spanOf, toExamLine, wordsOf, type PlanWords } from './public-preview';
 
 const SEGS = {
   mbbs: { title: 'MBBS student', hasSpecialty: false, hasResidencyYear: false, examIds: ['mbbs-prof', 'neet-pg'] },
@@ -171,5 +171,19 @@ describe('the words, one rule each', () => {
     expect(liveLine('Medicine', 1, true)).toBe('1 Medicine note is live now. Your plan uses the full course.');
     expect(liveLine('Surgery', 312, false)).toBe('312 Surgery notes are live now.');
     expect(liveLine('Surgery', 0, true)).toBe('Surgery notes are being written. Your plan uses the full course.');
+  });
+});
+
+describe('the opening (ADR-0034)', () => {
+  it('an exam\'s month in words', () => {
+    expect(examWhen({ kind: 'months', months: [5] }, null)).toBe('usually held in May');
+    expect(examWhen({ kind: 'months', months: [6, 12] }, null)).toBe('usually held in June or December');
+    expect(examWhen({ kind: 'months', months: [1, 6, 11] }, null)).toBe('usually held in January, June or November');
+    expect(examWhen({ kind: 'rolling', leadMonths: 10 }, null)).toBe('booked any time');
+    expect(examWhen({ kind: 'months', months: [8] }, '2027-08-12')).toBe('announced for Aug 2027');
+  });
+
+  it('a date she changed is said as hers, never as the usual month', () => {
+    expect(toExamLine({ ...exit, changed: true }, '2027-03-15')).toBe('to your exit exam, Mar 2027 (you changed it)');
   });
 });

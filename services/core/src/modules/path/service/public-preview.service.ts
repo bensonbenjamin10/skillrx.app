@@ -5,7 +5,8 @@ import { CatalogueService } from '../../curriculum';
 import { plan, type MapTopic } from '../domain/planner';
 import { previewFor } from '../domain/preview';
 import { applyUpdate } from '../domain/profile';
-import { choiceOf, wordsOf } from '../domain/public-preview';
+import { finishOf } from '../domain/public-finish';
+import { choiceOf, examWhen, wordsOf } from '../domain/public-preview';
 import { passOf, PlanSources } from './plan-sources.service';
 import { ProfileService } from './profile.service';
 import { TasterService } from './taster.service';
@@ -40,11 +41,15 @@ export class PublicPreviewService {
     @Inject(TasterService) private readonly taster: TasterService,
   ) {}
 
-  async preview(params: PublicPreviewParams, now = new Date()): Promise<PublicPathPreview> {
+  /**
+   * `date`: the exam date she set (the app's opening, ADR-0034). Such a plan is made each time and never held: the
+   * held plans stay bounded by the catalogue's choices.
+   */
+  async preview(params: PublicPreviewParams, now = new Date(), date?: string): Promise<PublicPathPreview> {
     // Two days, as in the app. The goal (and so the exam's usual date) is made on India's calendar day, as a save of
     // the goal is. The plan is laid on the reading day, as Today's is: "tonight" at 1 am is still yesterday's evening.
     const today = readingDate(now, INDIA_TIME_ZONE);
-    const choice = choiceOf(params, this.profile.view);
+    const choice = choiceOf(params, this.profile.view, date);
     if (!choice.ok) throw new AppError('VALIDATION_FAILED', choice.message);
     const goal = applyUpdate(null, choice.body, this.profile.view, indiaToday(now), now);
     if (!goal.ok) throw new AppError('VALIDATION_FAILED', goal.message);
@@ -53,14 +58,24 @@ export class PublicPreviewService {
 
     const held = this.live(specialtyId, now.getTime());
     const key = [today, segment, specialtyId, residencyYear, examId, targetDate, dailyMinutes].join('/');
-    const made = held.plans.get(key);
+    const made = date ? undefined : held.plans.get(key);
     if (made) return made;
 
     const topics = await held.topics;
     const pass = passOf(topics, segment, this.catalogue.plannedPassMinutes(specialtyId));
     const preview = previewFor(today, targetDate, dailyMinutes, pass.minutes, pass.provisional);
-    const laid = plan({ topics, tasterSlug: this.taster.slug(), segment, dailyMinutes, start: today, today, finished: [] });
+    const layAt = (minutes: number) => plan({ topics, tasterSlug: this.taster.slug(), segment, dailyMinutes: minutes, start: today, today, finished: [] });
+    const laid = layAt(dailyMinutes);
     const exam = this.catalogue.exam(examId)!;
+    const unread = laid.queue.filter((t) => !t.done);
+    const finish = finishOf({
+      today,
+      exam: { name: exam.name, date: targetDate },
+      dailyMinutes,
+      notes: unread.length,
+      finishDayAt: (m) => (m === dailyMinutes ? laid.finishDay : layAt(m).finishDay),
+      offered: this.catalogue.options().dailyMinutes,
+    });
     const answer: PublicPathPreview = {
       options: this.options(),
       chosen: { segment, specialtyId, residencyYear, examId, dailyMinutes, targetDate },
@@ -69,15 +84,16 @@ export class PublicPreviewService {
         stage: this.catalogue.segment(segment)!,
         subject: this.catalogue.subject(specialtyId),
         residencyYear,
-        exam: { name: exam.name, kind: exam.calendar.kind, announced: exam.announcedDate === targetDate },
+        exam: { name: exam.name, kind: exam.calendar.kind, announced: exam.announcedDate === targetDate, changed: !!date },
         targetDate,
         dailyMinutes,
         preview,
-        queue: laid.queue.filter((t) => !t.done),
+        queue: unread,
       }),
+      finish,
       preview,
     };
-    held.plans.set(key, answer);
+    if (!date) held.plans.set(key, answer);
     return answer;
   }
 
@@ -85,9 +101,9 @@ export class PublicPreviewService {
   private options(): PublicPreviewOptions {
     const o = this.catalogue.options();
     return {
-      segments: o.segments.map(({ id, title, hasSpecialty, hasResidencyYear, examIds }) => ({ id, title, hasSpecialty, hasResidencyYear, examIds })),
-      specialties: o.specialties.map(({ id, name }) => ({ id, name, short: this.catalogue.subject(id) })),
-      exams: o.exams.map(({ id, name }) => ({ id, name })),
+      segments: o.segments.map(({ id, title, subtitle, hasSpecialty, hasResidencyYear, examIds }) => ({ id, title, subtitle, hasSpecialty, hasResidencyYear, examIds })),
+      specialties: o.specialties.map(({ id, name, degree }) => ({ id, name, short: this.catalogue.subject(id), degree })),
+      exams: o.exams.map(({ id, name, calendar, announcedDate }) => ({ id, name, calendar, announcedDate, when: examWhen(calendar, announcedDate) })),
       dailyMinutes: o.dailyMinutes,
     };
   }
