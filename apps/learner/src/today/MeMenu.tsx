@@ -1,5 +1,5 @@
 import { color, font, space, type } from '@skillrx/tokens';
-import { Button, Sheet, useAppLayout } from '@skillrx/ui';
+import { Button, hasFinePointer, Sheet } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useRef } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
@@ -22,7 +22,6 @@ import { ShortcutsRow } from './ShortcutsRow';
 export function MeMenu({ open, name, onClose, onChangeGoal, onPlans }: { open: boolean; name: string | null; onClose: () => void; onChangeGoal: () => void; onPlans: () => void }) {
   const { signOut } = useSession();
   const plan = useYourPlan(open);
-  const appLayout = useAppLayout();
   // iOS drops a modal presented while another is still dismissing: open the switch once Me has gone (onDismiss, iOS
   // only). Android and web present it straight after closing.
   const afterDismiss = useRef<(() => void) | null>(null);
@@ -79,8 +78,9 @@ export function MeMenu({ open, name, onClose, onChangeGoal, onPlans }: { open: b
             }}
           />
           <View style={styles.rule} />
-          {/* The tabs' shortcuts are the web's, beside the island; a phone-width window has no keyboard to switch. */}
-          {Platform.OS === 'web' && appLayout.nav === 'island' ? (
+          {/* The tabs' shortcuts are the web's, at every width, wherever a mouse or trackpad says a keyboard may be;
+              a touch-only phone browser has none to switch. */}
+          {Platform.OS === 'web' && hasFinePointer(true) ? (
             <>
               <ShortcutsRow />
               <View style={styles.rule} />

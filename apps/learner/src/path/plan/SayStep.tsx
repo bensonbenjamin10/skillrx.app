@@ -71,7 +71,7 @@ export function SayStep({ say, examples, onExample, onChoice, onOtherDays, onGoa
           <Text style={styles.head}>For example</Text>
           <View style={styles.chips}>
             {examples.map((e) => (
-              <Button key={e} variant="chip" label={e} onPress={() => onExample(e)} />
+              <Button key={e} variant="chip" wrap label={e} onPress={() => onExample(e)} />
             ))}
           </View>
         </View>
