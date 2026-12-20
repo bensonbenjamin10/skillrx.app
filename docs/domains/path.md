@@ -779,6 +779,21 @@ nothing about any doctor: only what the catalogue and the published notes show a
     Tonight and Up next). `upNext`: at most three, each with its date and "Tonight" (it still fits today), the
     weekday for the six days after, or "21 Dec" from a week on. A note longer than a day takes several, so the days
     need not follow one another.
+  - `finish` (ADR-0034, `domain/public-finish.ts`): the day the last live note ends at the daily time, the day the
+    Path of a doctor who signs up now ends on (a test checks the two), said always with its year: "At 30 min a day you
+    finish all 173 notes by Sun 16 May 2027, about 17 months before your exit exam." (`span`'s words, as the Path's
+    line; "the day before" and "the day of" close in). After the exam: "… on Fri 11 Jun 2027, about 2 months after your
+    exit exam.", `after: true`, and `fits` names the least daily time on offer that finishes before it ("finishes
+    before it"), or null when none does. Null while nothing is published. The app shows it before sign-up; the website
+    keeps its `facts` (its own card, its own owner) and may take it later.
+  - For the app's opening (ADR-0034) the options also carry each stage's `subtitle`, each specialty's `degree` and each
+    exam's `calendar`, `announcedDate` and `when` ("usually held in May", "booked any time", "announced for Aug
+    2027"); still no textbook. `?date=YYYY-MM-DD` on a choice is the exam date she set: onboarding's rules refuse the
+    same dates in the same words, `toExam` reads "to your exit exam, Mar 2027 (you changed it)", and such a plan is
+    made each time and never held, so the held plans stay bounded by the catalogue's choices; the topics laid at each
+    daily time are held by day and stage, so a set date lays nothing new. A date equal to the usual one is no date of
+    hers. `fits` is a time that finishes strictly before the exam. Around 4 am a cached answer from just before can name
+    a finish a day earlier than the Path she gets after sign-up, for the five minutes of `max-age`: accepted.
   - `live`: "5 Medicine notes are live now. Your plan uses the full course." while the plan is the planned course
     (`provisional`); without the second sentence once the live notes are the course; "1 Medicine note is live now.";
     with none, "Medicine notes are being written. Your plan uses the full course."

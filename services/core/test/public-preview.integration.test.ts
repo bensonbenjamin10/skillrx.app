@@ -120,6 +120,7 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
       tonight: null,
       upNext: [],
       live: { count: 0, line: 'Obstetrics & Gynaecology notes are being written. Your plan uses the full course.' },
+      finish: null,
       preview: { provisional: true },
     });
     expect(r.json.facts.map((f: Json) => f.label)).toEqual(['Once through Obstetrics & Gynaecology', 'First mock']);
@@ -129,16 +130,34 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
   it('offers what onboarding offers, and never names a book', async () => {
     const { options } = (await call('GET', OB)).json;
     expect(options.segments.map((s: Json) => s.id)).toEqual(['mbbs', 'pg', 'resident', 'practice']);
-    expect(options.segments[2]).toEqual({ id: 'resident', title: 'Resident', hasSpecialty: true, hasResidencyYear: true, examIds: ['exit-exam', 'neet-ss'] });
+    expect(options.segments[2]).toEqual({ id: 'resident', title: 'Resident', subtitle: 'Learn your specialty, exit exam, NEET SS', hasSpecialty: true, hasResidencyYear: true, examIds: ['exit-exam', 'neet-ss'] });
     expect(options.specialties).toEqual([
-      { id: 'general-medicine', name: 'General Medicine', short: 'Medicine' },
-      { id: 'general-surgery', name: 'General Surgery', short: 'Surgery' },
-      { id: 'obgyn', name: 'Obstetrics & Gynaecology', short: 'Obstetrics & Gynaecology' },
-      { id: 'radiation-oncology', name: 'Radiation Oncology', short: 'Radiation Oncology' },
+      { id: 'general-medicine', name: 'General Medicine', short: 'Medicine', degree: 'MD' },
+      { id: 'general-surgery', name: 'General Surgery', short: 'Surgery', degree: 'MS' },
+      { id: 'obgyn', name: 'Obstetrics & Gynaecology', short: 'Obstetrics & Gynaecology', degree: 'MS' },
+      { id: 'radiation-oncology', name: 'Radiation Oncology', short: 'Radiation Oncology', degree: 'MD' },
     ]);
-    expect(options.exams).toContainEqual({ id: 'neet-pg', name: 'NEET PG' });
+    expect(options.exams).toContainEqual(expect.objectContaining({ id: 'neet-pg', name: 'NEET PG', announcedDate: null }));
+    expect(options.exams.find((e: Json) => e.id === 'exit-exam')).toMatchObject({ calendar: { kind: 'months', months: [5] }, when: 'usually held in May' });
+    expect(options.exams.find((e: Json) => e.id === 'neet-ss')).toMatchObject({ when: 'usually held in December' });
     expect(options.dailyMinutes).toEqual([15, 30, 45, 60]);
     expect(JSON.stringify((await call('GET', OB)).json)).not.toMatch(/textbook|Williams|Harrison|Bailey|Perez/);
+  });
+
+  it('a date she set stands in for the usual one; a date onboarding refuses is refused; such a plan is never held', async () => {
+    const r = await call('GET', `${OB}?date=2027-03-15`);
+    expect(r.status, JSON.stringify(r.json)).toBe(200);
+    expect(r.json.chosen.targetDate).toBe('2027-03-15');
+    expect(r.json.toExam).toBe('to your exit exam, Mar 2027 (you changed it)');
+    const usual = (await call('GET', OB)).json;
+    expect(usual.chosen.targetDate).not.toBe('2027-03-15');
+    // The usual date sent back as hers is still the usual plan, in the usual words.
+    const same = (await call('GET', `${OB}?date=${usual.chosen.targetDate}`)).json;
+    expect(same.toExam).toBe(usual.toExam);
+    for (const bad of ['2020-01-15', '2040-01-15']) expect((await call('GET', `${OB}?date=${bad}`)).status).toBe(400);
+    const malformed = await call('GET', `${OB}?date=March`);
+    expect(malformed.status).toBe(400);
+    expect(malformed.json.error?.code).toBe('VALIDATION_FAILED');
   });
 
   it('every exam every stage offers reads as a doctor would say it', async () => {
@@ -206,6 +225,10 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
     expect(p.preview).toEqual(saved.preview);
     expect(p.tonight?.title).toBe(today.session.topic.title);
     expect([p.tonight!.title, ...p.upNext.map((t) => t.title)]).toEqual((plan.weeks as Json[]).flatMap((w) => w.notes as Json[]).map((n) => n.title).slice(0, 4));
+    // One finish date everywhere (ADR-0034): the plan she saw before sign-up ends on the day her Path ends.
+    expect(p.finish?.by).toBe(plan.finishBy);
+    expect(p.finish?.line).toMatch(new RegExp(`^At 15 min a day you finish (all \\d+ notes|your one note) by [A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2} \\d{4}, `));
+    expect(p.finish?.after).toBe(false);
   });
 
   it('the taster leads every plan it is in, wherever its chapter stands in the book', async () => {
