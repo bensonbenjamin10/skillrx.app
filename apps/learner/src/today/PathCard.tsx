@@ -1,6 +1,6 @@
 import type { Today } from '@skillrx/contracts';
 import { color, font, level, numerals, radius, space, type } from '@skillrx/tokens';
-import { Button } from '@skillrx/ui';
+import { Button, ProgressFill } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { finishLine, laterHead, pathCount } from './labels';
 
@@ -26,7 +26,7 @@ export function PathCard({ today, onOpen, fill = false }: { today: Today; onOpen
         <Text style={styles.meta}>{pathCount(p.topicsDone, p.topicsTotal)}</Text>
       </View>
       <View style={styles.track} role="progressbar" aria-label="Topics read" aria-valuemin={0} aria-valuemax={100} aria-valuenow={p.percent}>
-        <View style={[styles.bar, { width: `${p.percent}%` }]} />
+        <ProgressFill percent={p.percent} style={styles.bar} />
       </View>
       {line ? <Text style={styles.line}>{line}</Text> : null}
       {later ? (

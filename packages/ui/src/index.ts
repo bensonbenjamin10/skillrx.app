@@ -15,6 +15,8 @@ export { RowChevron } from './RowChevron';
 export { AppScreen, type AppScreenProps } from './AppScreen';
 export { usePageFocus } from './pageFocus';
 export { Skeleton, type SkeletonProps } from './Skeleton';
+export { ProgressFill } from './ProgressFill';
+export { fillDuration, joinsWeek, MOTION } from './motion';
 export { Toast, TOAST_MS, type ToastProps } from './Toast';
 export { StatePanel, type StateAction, type StatePanelProps } from './StatePanel';
 export { APP_PALETTE, BONES, announceProps, paletteWith, type Announce, type Bone, type StatePalette } from './states';

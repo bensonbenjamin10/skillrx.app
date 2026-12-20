@@ -1,6 +1,6 @@
 import type { PathPlan } from '@skillrx/contracts';
 import { color, font, numerals, radius, space, type } from '@skillrx/tokens';
-import { Button, RxMark } from '@skillrx/ui';
+import { Button, ProgressFill, RxMark } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { countOf, paceChip } from './view';
 
@@ -27,7 +27,7 @@ export function PathSummary({ plan, phone, onChange, onClearWeeks, clearing = fa
           {`  ${words}`}
         </Text>
         <View style={styles.track} role="progressbar" aria-label="Topics read" aria-valuemin={0} aria-valuemax={100} aria-valuenow={plan.percent}>
-          <View style={[styles.fill, { width: `${plan.percent}%` }]} />
+          <ProgressFill percent={plan.percent} style={styles.fill} />
         </View>
         {phone ? null : chip}
       </View>
