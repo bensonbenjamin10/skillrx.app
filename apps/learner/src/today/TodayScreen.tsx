@@ -147,9 +147,11 @@ export function TodayScreen() {
               <WeekCard today={today} layoutClass={lc} fill={layout.todayPair} />
             </View>
             {/* The same short card at every size (board TodayPhoneShortPath): the week's notes are on the Path. */}
-            <View style={layout.todayPair ? styles.half : undefined}>
-              <PathCard today={today} onOpen={() => openTab('path', '/path')} fill={layout.todayPair} />
-            </View>
+            {today.progress.topicsTotal ? (
+              <View style={layout.todayPair ? styles.half : undefined}>
+                <PathCard today={today} onOpen={() => openTab('path', '/path')} fill={layout.todayPair} />
+              </View>
+            ) : null}
           </View>
         </View>
         <TodayMeterLine meter={meter.meter} reload={meter.reload} />
