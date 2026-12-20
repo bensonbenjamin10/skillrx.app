@@ -7,6 +7,8 @@ import { StateMark } from '../StateMark';
 import { inkCountLabel } from '../inkCounts';
 import { useInkCount } from '../useInkCounts';
 import { InkCountMark } from './InkCountMark';
+import { ResetChip } from '../limit/ResetChip';
+import { useRowLimit } from '../limit/LimitContext';
 import { noteLabel, noteMetaRuns } from './show';
 
 const web = Platform.OS === 'web';
@@ -18,21 +20,26 @@ export const NOTE_ROW = 80;
  * A note in a part (boards LibPart*, rule 1): its mark, its title on two lines at most, then ONE meta line ("Ch 128 ·
  * 11 min · 4 checks", the state's word first when it has one) with a quiet High yield tag beside it, hidden in the
  * High yield view itself (rule 7). One fixed height; a larger text size grows it. With the pen, a note she wrote in
- * shows a pen and how many parts carry her ink before the chevron (board PenAcrossApp, R1-173).
+ * shows a pen and how many parts carry her ink before the chevron (board PenAcrossApp, R1-173). At the daily limit the
+ * chevron becomes a grey clock chip with the reset time (board Main, R1-179).
  */
 export function NoteLine({ note, hideHighYield, onPress, selected }: { note: LibraryNoteRow; hideHighYield: boolean; onPress: () => void; selected?: boolean }) {
   const tag = note.highYield && !hideHighYield;
   const phone = useAppLayout().layoutClass === 'phone';
-  const meta = noteMetaRuns(note, tag && phone);
   // Beside the pane (two columns) a row chooses what the pane shows; the chosen row pressed again opens the note.
   const picks = selected !== undefined;
   const ink = useInkCount(note.slug);
   const label = ink ? `${noteLabel(note, tag)} ${inkCountLabel(ink)}.` : noteLabel(note, tag);
-  const hint = !picks ? 'Opens the note' : selected ? 'Chosen. Press again to open the note' : 'Shows this note beside the list';
+  // At the daily limit (R1-179, rule 2): a clock chip with the reset time in place of the chevron; a tap shows the limit.
+  const until = useRowLimit(note.slug);
+  // On a phone the chip takes the room of the checks count (design pass L1); a screen reader still hears it all.
+  const meta = noteMetaRuns(note, tag && phone, !!until && phone);
+  const hint = until && (!picks || selected) ? `Opens at ${until}. Shows today’s free minutes` : !picks ? 'Opens the note' : selected ? 'Chosen. Press again to open the note' : 'Shows this note beside the list';
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={web && picks ? `${label} ${hint}.` : label}
+      // The reset time is in the label whenever the chip shows: the chip is hidden, and the web reads no hint (L6).
+      accessibilityLabel={web && picks ? `${label}${until && !hint.startsWith('Opens') ? ` Opens at ${until}.` : ''} ${hint}.` : until && web ? `${label} Opens at ${until}.` : label}
       accessibilityHint={hint}
       accessibilityState={web ? undefined : { selected: !!selected }}
       {...(web && picks ? { 'aria-controls': PREVIEW_ID } : null)}
@@ -59,7 +66,7 @@ export function NoteLine({ note, hideHighYield, onPress, selected }: { note: Lib
         </View>
       </View>
       {ink ? <InkCountMark n={ink} /> : null}
-      <RowChevron />
+      {until ? <ResetChip label={until} /> : <RowChevron />}
     </Pressable>
   );
 }

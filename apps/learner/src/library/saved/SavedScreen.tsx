@@ -10,7 +10,6 @@ import { SaveSheet } from "../../saved/SaveSheet";
 import { SAVE_COPY } from "../../saved/model";
 import { useSaveSheet } from "../../saved/useSaveSheet";
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from "../../states/copy";
-import { useAppChrome } from "../../today/useAppChrome";
 import { FindField } from "../book/FindField";
 import { useBackCloses } from "../book/useBackCloses";
 import { useLibraryHome } from "../book/useBook";
@@ -19,6 +18,7 @@ import { LibraryHead } from "../LibraryHead";
 import { LibrarySwitch } from "../LibrarySwitch";
 import { useMeanwhileSubject } from "../useMeanwhileSubject";
 import { useTabBack } from "../useTabBack";
+import { useLimitChrome } from "../limit/useLimitChrome";
 import { filterFrom, labelOf, shownItems, type SavedKindPick } from "./model";
 import { SavedList } from "./SavedList";
 import { SavedOpen } from "./SavedOpen";
@@ -52,9 +52,9 @@ export function SavedScreen() {
   const [finding, setFinding] = useState(false);
   const [opened, setOpened] = useState<string | null>(null);
   const field = useRef<ComponentRef<typeof TextInput>>(null);
-  const { nav, sheets, banner } = useAppChrome("library", null, () =>
-    router.replace("/library"),
-  );
+  // A note opened from Saved goes through the Library's daily-limit gate (R1-179 follow-up), read again on subscribing.
+  // A plan bought here: the meter, and Home's rows' `metered` (R1-186), are read again.
+  const { nav, sheets, banner, limit: { gate } } = useLimitChrome(null, () => router.replace("/library"), home.reload);
   usePageTitle("Saved");
   useTabBack();
   const cancel = useCallback(() => {
@@ -135,7 +135,7 @@ export function SavedScreen() {
       onOpen={() => {
         // The sheet (a modal) goes before the reader comes (review H3).
         setOpened(null);
-        setTimeout(() => openNote(i), !two && Platform.OS === "ios" ? 400 : 0);
+        setTimeout(() => gate(i.topic.slug, () => openNote(i)), !two && Platform.OS === "ios" ? 400 : 0);
       }}
       onRemove={() => removal.remove(i)}
       onChange={change}
@@ -242,10 +242,9 @@ export function SavedScreen() {
             onToday={
               today
                 ? () =>
-                    router.push({
-                      pathname: "/topic/[slug]",
-                      params: { slug: today.slug },
-                    })
+                    gate(today.slug, () =>
+                      router.push({ pathname: "/topic/[slug]", params: { slug: today.slug } }),
+                    )
                 : null
             }
           />

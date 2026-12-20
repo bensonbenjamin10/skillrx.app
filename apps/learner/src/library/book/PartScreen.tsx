@@ -7,7 +7,8 @@ import { Platform, StyleSheet, TextInput, View } from 'react-native';
 import { usePageTitle } from '../../nav/usePageTitle';
 import { useOnline } from '../../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../../states/copy';
-import { useAppChrome } from '../../today/useAppChrome';
+import { LimitContext } from '../limit/LimitContext';
+import { useLimitChrome } from '../limit/useLimitChrome';
 import { useMeanwhileSubject } from '../useMeanwhileSubject';
 import { LibraryHead } from '../LibraryHead';
 import { NotePreview } from '../NotePreview';
@@ -52,7 +53,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const two = layout.columns === 2;
   const placeKey = `${subject?.id ?? 'own'}:${number}`;
   const jumper = usePartJump(filtered(show), placeKey);
-  const { load, retry, refresh, refreshing, stale } = useLibraryPart(subject?.id ?? null, number ?? -1);
+  const { load, retry, refresh, reload, refreshing, stale } = useLibraryPart(subject?.id ?? null, number ?? -1);
   const online = useOnline();
   const [opened, setOpened] = useState<ReadonlySet<number>>(new Set());
   const [chapterOpen, setChapterOpen] = useState<number | null>(null);
@@ -62,15 +63,19 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const [query, setQuery] = useState('');
   // Two columns: a note found previews beside Find's results, whichever part it is in (design pass M3).
   const [peek, setPeek] = useState<{ slug: string; part: number } | null>(null);
-  const onPeek = (slug: string, p: number) => (peek?.slug === slug ? openNote(slug) : setPeek({ slug, part: p }));
+  const onPeek = (slug: string, p: number) => (peek?.slug === slug ? go(slug) : setPeek({ slug, part: p }));
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   const tools = useRef<ComponentRef<typeof View>>(null);
   const compactTools = useRef<ComponentRef<typeof View>>(null);
   // The Sections button that opened the drawer: focus goes back to it.
   const [opener, setOpener] = useState<typeof tools>(tools);
   const [headH, setHeadH] = useState(0);
-  const { nav, sheets, banner } = useAppChrome('library', null, () => router.replace('/library'));
-  const part = load.state === 'ready' ? load.data : null;
+  // The daily limit (R1-179): the server's meter and Today's count, read together as the part comes into focus; a held
+  // note opens the limit sheet. Until the first answer, the part holds its loading shapes (review H2).
+  const { nav, sheets, banner, limit } = useLimitChrome(null, () => router.replace('/library'), reload);
+  const go = (slug: string) => limit.gate(slug, () => openNote(slug));
+  const shownLoad = load.state === 'ready' && !limit.known ? ({ state: 'loading' } as const) : load;
+  const part = shownLoad.state === 'ready' ? shownLoad.data : null;
   const find = useFind(subject?.id ?? null, null, finding ? query : '', number, finding, !!part);
   usePageTitle(part ? partTitle(part) : 'Library');
   const { pick, hy } = show;
@@ -144,7 +149,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
     setTimeout(() => void jumper.jump(n), 50);
   };
   // Two columns: a row chooses the note the pane shows, replacing the history entry (rule 8); pressed again, it opens.
-  const onNote = (n: LibraryNoteRow) => (!two || chosen === n.slug ? openNote(n.slug) : router.setParams({ note: n.slug }));
+  const onNote = (n: LibraryNoteRow) => (!two || chosen === n.slug ? go(n.slug) : router.setParams({ note: n.slug }));
   const unchoose = () => router.setParams({ note: undefined });
   const note = two && part && chosen ? (part.chapters.flatMap((c) => c.notes).find((n) => n.slug === chosen) ?? null) : null;
   const toggleRun = (from: number) =>
@@ -172,7 +177,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
         },
       }
     : undefined;
-  const pane = searching && peek ? <FoundNote subject={subject?.id ?? null} part={peek.part} slug={peek.slug} onClose={() => setPeek(null)} /> : part ? note ? <NotePreview note={note} onOpen={() => openNote(note.slug)} onClose={unchoose} /> : <PartOverview part={part} onToday={openNote} onSection={toSection} /> : load.state === 'loading' ? <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} /> : <View />;
+  const pane = searching && peek ? <FoundNote subject={subject?.id ?? null} part={peek.part} slug={peek.slug} onClose={() => setPeek(null)} /> : part ? note ? <NotePreview note={note} onOpen={() => go(note.slug)} onClose={unchoose} limit={limit.preview(note.slug)} /> : <PartOverview part={part} onToday={go} onSection={toSection} /> : shownLoad.state === 'loading' ? <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} /> : <View />;
   // The list's column: the whole column on one, the left pane on two, whose top in the apps is under the page's head.
   const column = two ? (layout.contentWidth - space.xxl) / 2 : layout.contentWidth;
   const columnTop = two && !web ? layout.top + headH + space.xl : 0;
@@ -180,7 +185,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
   // The apps hold the head of the section under the top over the list (the web's heads stick by themselves).
   const held = !web && part && !searching && jumper.stuck !== null ? <HeldSection items={items} number={jumper.stuck} two={two} top={columnTop + (compact ? jumper.under : 0)} /> : null;
   return (
-    <>
+    <LimitContext.Provider value={limit.rows}>
       <AppScreen
         nav={nav}
         header={
@@ -225,7 +230,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
                 onChange={(q) => {
                   setQuery(q);
                   setPeek(null);
-                }} active onFocus={() => undefined} onCancel={closeFind} onSubmit={() => submitFind(find, query, setChapterOpen, two, inPart, onPeek)} placeholder={`Find in ${partTitle(part)}`} />
+                }} active onFocus={() => undefined} onCancel={closeFind} onSubmit={() => submitFind(find, query, setChapterOpen, two, inPart, onPeek, limit.gate)} placeholder={`Find in ${partTitle(part)}`} />
               {searching ? (
                 <>
                   <FindArea query={query} book={part.book.shortLabel} parts={[]} find={find} chapter={chapterOpen} onChapter={setChapterOpen} here={inPart} wide={two} peeked={two ? (peek?.slug ?? null) : null} onPeek={onPeek} />
@@ -237,7 +242,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
           {searching ? null : (
             <PartBody
               number={number}
-              load={load}
+              load={shownLoad}
               retry={retry}
               show={show}
               setShow={setShow}
@@ -246,7 +251,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
               opened={opened}
               onRun={toggleRun}
               onNote={onNote}
-              onToday={openNote}
+              onToday={go}
               chapter={searching ? null : chapterOpen}
               onChapter={setChapterOpen}
               onPart={toPart}
@@ -255,13 +260,14 @@ export function PartScreen({ wide }: { wide: boolean }) {
               stick={jumper.under}
               two={two}
               selected={chosen}
+              banner={limit.banner(two || layout.layoutClass === 'phone')}
             />
           )}
         </View>
       </AppScreen>
       {part ? <SectionsDrawer part={part} open={drawer} onClose={() => setDrawer(false)} here={here} onSection={toSection} onPart={toPart} anchor={opener} /> : null}
       {sheets}
-    </>
+    </LimitContext.Provider>
   );
 }
 

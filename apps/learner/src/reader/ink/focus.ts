@@ -13,6 +13,9 @@ export function moveFocusTo(node: unknown): void {
   if (tag) AccessibilityInfo.setAccessibilityFocus(tag);
 }
 
+/** Whether a press on `node` came from the keyboard (the web: it has the keyboard's ring); never on iOS and Android. */
+export const pressedByKeys = (node: unknown): boolean => web && !!(node as { matches?: (s: string) => boolean } | null)?.matches?.(':focus-visible');
+
 /** Says a short line to a screen reader on iOS and Android (on the web the view focus moves to is read instead). */
 export function announce(words: string): void {
   if (!web) AccessibilityInfo.announceForAccessibility(words);

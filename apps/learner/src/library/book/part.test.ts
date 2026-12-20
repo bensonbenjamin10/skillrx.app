@@ -95,6 +95,10 @@ describe('the words', () => {
     expect(noteMeta(note('a', 122))).toBe('Ch 122 · 10 min · 4 checks');
     expect(noteMeta(note('a', 130, { state: 'continue', minutesLeft: 6 }))).toBe('Ch 130 · Continue · 6 min left');
     expect(noteMeta(note('a', 128, { state: 'today', minutes: 12 }))).toBe('Ch 128 · Today · 12 min');
+    // A phone row with the limit's clock chip drops the checks and the score, so the line stays whole (R1-179 L1).
+    expect(noteMeta(note('a', 122), true, true)).toBe('Ch 122 · 10 min');
+    expect(noteMeta(note('a', 119, { state: 'read', checksAnswered: 5, checksRight: 4 }), true, true)).toBe('Ch 119 · Read');
+    expect(noteMeta(note('a', 130, { state: 'continue', minutesLeft: 6 }), true, true)).toBe('Ch 130 · Continue · 6 min');
     // Beside the High yield tag on a phone, "left" is dropped rather than cut (design pass F2).
     expect(noteMeta(note('a', 138, { state: 'continue', minutesLeft: 7 }), true)).toBe('Ch 138 · Continue · 7 min');
   });

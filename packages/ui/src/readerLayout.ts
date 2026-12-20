@@ -1,4 +1,4 @@
-import { GUTTER, layoutClassFor, MAX_WIDTH, TABLET_MIN_SIDE, type Layout } from './layout';
+import { BREAKPOINTS, GUTTER, layoutClassFor, MAX_WIDTH, TABLET_MIN_SIDE, type Layout } from './layout';
 
 /**
  * The note reader's frame (boards "Reader, tablet", "Reader, web" and ReaderLayout): a section list on the left and a
@@ -102,13 +102,34 @@ export const READER_PILL = { rest: 30, overSlot: 12, noteEnd: 94 } as const;
 export const readerPillBottom = (docked: boolean, inset: number): number => (docked ? READER_PILL.overSlot : Math.max(READER_PILL.rest - inset, READER_PILL.overSlot));
 
 /**
- * Where the note scrolls to when the docked top (the pen's bar) comes, goes or changes height, so the words on screen
- * stay where they were: by the change in its height, never above the top. `was`: its height before, null before its
- * first layout (nothing has moved yet); `scrolled`: the note's offset now. Null: leave the note where it is.
+ * What a moving length of the reader's frame (`useReaderMoved`) does when its value or the frame changes: `move` (a panel
+ * opened or closed, or the list was shown or put away, and the length changed, with no cut), `arrive` (a movement to
+ * this value is still running: it goes on), or `set` (anything else: it stands at its value at once). Pure.
  */
-export function topShift(was: number | null, height: number, scrolled: number): number | null {
-  if (was === null || height === was) return null;
-  return Math.max(0, scrolled + height - was);
+export function readerMoveStep(was: { to: number; panel: string }, now: { to: number; panel: string }, cut: boolean, running: boolean): 'move' | 'arrive' | 'set' {
+  if (!cut && was.panel !== now.panel && was.to !== now.to) return 'move';
+  if (running && was.to === now.to && !cut) return 'arrive';
+  return 'set';
+}
+
+/** Whether a moving length is drawn as the plain number now (at rest), not as the animated value (R1-176). Pure. */
+export const readerMoveRests = (step: 'move' | 'arrive' | 'set', moving: boolean): boolean => step === 'set' && !moving;
+
+/**
+ * How the note's view meets the docked top (the pen's bar) as it comes, changes height or goes (R1-176 review H1).
+ * `room`: how much of the view's top may go under it as it comes, so the words below stay where they are (R1-167 L7):
+ * opened by a pen on the note, the room above her pen; opened by a button, 0 (the note is pushed down, nothing goes
+ * under). `shifted`: how far the note has been scrolled for it so far. As it goes, that scroll is undone, so the note
+ * ends where it was. `y`: where the note scrolls to (null: it stays); never above the top. Pure.
+ */
+export function topShift(was: number | null, height: number, scrolled: number, room: number, shifted: number): { y: number | null; shifted: number } {
+  if (was === null || height === was) return { y: null, shifted };
+  const d = height - was;
+  const by = d > 0 ? Math.min(d, Math.max(0, room - shifted)) : -Math.min(-d, shifted);
+  if (!by) return { y: null, shifted };
+  const y = Math.max(0, scrolled + by);
+  // Never more than the top's height: with it gone, nothing is left shifted (she may have scrolled up meanwhile).
+  return { y, shifted: Math.min(height, Math.max(0, shifted + (y - scrolled))) };
 }
 
 /**
@@ -168,4 +189,31 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
   const contents = !web && height > 0 && height < TABLET_MIN_SIDE ? 'none' : room ? 'toggle' : 'drawer';
   const wideWidth = Math.max(contentWidth, Math.min(tableMax, available));
   return { layoutClass, gutter, markLane: 0, sectionsWidth, listBeside: asides && !listHidden, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contents, contentsDrawer: contents === 'drawer', ...readerBar(width, columnLeft, contentWidth, contents !== 'none'), rx, rxWidth: 0, marginLeft: columnLeft - sectionsWidth, marginRight: width - (open ? panelWidth : 0) - columnLeft - contentWidth };
+}
+
+/**
+ * Whether a reader column `columnWidth` wide was drawn in the phone's layout class, from the column alone (R1-178 M1:
+ * My marks lays an ink frame's words out again, and a frame records the column's width, not the window's). A phone's
+ * column is its window less the gutters and the mark lane, so a column is a phone's only where the window it implies
+ * is under the tablet breakpoint: up to 545 wide. A window 600 to 609 wide (a narrow split, a small phone on its side)
+ * gives a column of 536 to 545 in the tablet's class, which this reads as a phone's: the frame's `device: 'tablet'`
+ * (the reader had Contents, so it was never the phone's class) settles those it can.
+ */
+export function readerColumnIsPhone(columnWidth: number): boolean {
+  const probe = BREAKPOINTS.tablet - 1;
+  return layoutClassFor(columnWidth + probe - readerLayoutFor(probe).contentWidth) === 'phone';
+}
+
+/**
+ * The width a side slot's held view (the section list, a panel) is laid out at, as a number (R1-176 follow-up, Benson's
+ * Tab S9: `READER_SLOT_WIDTH` logged the 280-wide list's held view at 1691, the window). At rest, and while the slot
+ * opens or closes, it is the width it was given open (`held`), so nothing in it is laid out again on the way. While one
+ * panel takes another's place and the slot still moves from a wider one, it is the widest the slot is in that move, so
+ * it fills the slot. Never a share of the slot: the held view's old `minWidth: '100%'` was resolved against the window
+ * on Android, and the list stood against the slot's inner edge with its left part cut off. Pure.
+ */
+export function sideHeldWidth(held: number, move: { from: number; to: number }, moving: boolean): number {
+  if (!moving) return held;
+  // Opening or closing (one end is 0): the held width. A swap: the wider of the two widths, as the slot is at its start.
+  return move.from > 0 && move.to > 0 ? Math.max(held, move.from, move.to) : held;
 }
