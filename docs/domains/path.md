@@ -1,6 +1,6 @@
 # path
 
-Owns the doctor's goal, the daily reminder time, the plan, Today, and switching stage or goal with its history (R1-10). Spine steps 4–7, 9, 10 and 14.
+Owns the doctor's goal, the daily reminder time, the plan, Today, and switching stage or goal with its history (R1-10). Spine steps 2–5, 9, 10 and 14.
 
 ## Tables
 
@@ -746,7 +746,7 @@ Computed by the server (`domain/preview.ts`) whenever there is a date and a dail
 The planned pass keeps the approved Goal board's example (a first-year resident on 10 Dec 2026, exit exam May 2028:
 15 min → 1 round, 30 → 2, 45 → 3; first mock 3 Jan).
 
-## The public preview (R1-60, `domain/public-preview.ts`, pure; scaffolding for spine step 1)
+## The public preview (R1-60, `domain/public-preview.ts`, pure; spine steps 1 and 5: the website's plan card and, since ADR-0034, the plan a new doctor sees in the app before sign-up)
 
 The plan card of the public website (ADR-0020): a visitor chooses a stage, a specialty, a year or an exam and the
 minutes of a night, and sees the plan a doctor who signs up now would get. No sign-in, no secret, nothing saved, and

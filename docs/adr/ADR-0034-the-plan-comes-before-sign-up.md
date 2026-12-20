@@ -5,7 +5,8 @@
   review that passed round 4)
 - **Date:** 2026-12-20
 - **Deciders:** Benson (product owner); claude (architecture)
-- **Supersedes:** the order of spine steps 1 to 7 in `docs/canon/03_SPINE.md` (sign-up, then name, then segment and goal)
+- **Amends:** canon 03 steps 1 to 7 (the order was sign-up, then name, then segment and goal). The Drive *SPEC Spine*
+  still shows the old order and is updated to match (follow-up on R1-257).
 - **Related:** ADR-0020 (the public plan preview), canon 03 and 07, LEDGER R1-257..262, canvas
   https://claude.ai/artifact/MhCNxGBJHz6fZ911ddKBmh (private until Benson sets its sharing)
 
@@ -22,11 +23,15 @@ without sign-in, from the same planner (`GET /v1/public/path-preview/...`), so t
    is she asked to save it.
 2. **The plan she sees is the public preview.** No account and nothing stored on the server before the code is
    right. Her answers stay on the device.
-3. **Saving asks for her name and WhatsApp number together**, then the code. When the code is right the app saves her
-   answers (`PUT /v1/path/profile`) and her name (`PATCH /v1/me`) in one go and opens tonight's note. The name moves
-   from its own step to the save step; it may be left empty and set later in Me.
-4. **A number that already has a plan keeps it.** Today opens with "Welcome back. This is your saved plan." and a
-   choice: keep it, or use the new answers through Change my goal (spine step 14), so her history stays.
+3. **Saving asks for her name and WhatsApp number together**, then the code. When the code is right the server says
+   whether the number already has a finished plan (the path profile's `step` is `done`). If it has none, the app saves
+   her answers (`PUT /v1/path/profile`), then her name (`PATCH /v1/me`), and opens tonight's note. These are two
+   requests: if the name fails, it is left empty and can be set in Me; if the answers fail, she is asked again with
+   them still filled in. The name moves from its own step to the save step; it may be left empty.
+4. **A number that already has a plan keeps it.** The app never sends the profile for it (that PUT would be a goal
+   switch). Today opens with "Welcome back. This is your saved plan." and a choice: keep it, or use the new answers,
+   which the device holds until then and sends through Change my goal (`POST /v1/path/switch/preview`, then the
+   switch; spine step 14), so her history stays.
 5. **"I have an account" stays one tap away** on the first screen: number, code, Today.
 6. **The server writes every sentence**, as for the website: the finish sentence (always with its year) and, when she
    would finish after her exam, the sentence and the daily time that fits.
@@ -36,8 +41,10 @@ without sign-in, from the same planner (`GET /v1/public/path-preview/...`), so t
 - Canon 03's steps 1 to 7 are reordered (this PR). Steps 8 onward stand.
 - The public preview gains the finish sentence and the time that fits (R1-258). The app reads the public route, so
   the server, not the app, decides what the plan says (rule 7).
+- The save step carries the terms line with the ad measurement notice (ADR-0023), as the sign-in screen does today;
+  verify still sends `termsVersion` and `adMeasurement`, and nothing about consent happens before the code.
 - The legal line under the send button stays the approved paragraph (D-68, D-70) until the lawyer agrees to the
-  one-line version (OP19).
+  one-line version (OP19), which must still name ad measurement.
 - The pickers for specialty, year and exam date need their own boards before code.
 
 ## Alternatives considered
