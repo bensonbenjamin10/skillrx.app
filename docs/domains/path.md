@@ -1090,7 +1090,9 @@ and when they finish.
   opens Search (which has no island) and "g" then "s" does the same on the web, at every width (a narrow browser window
   has no Search button but keeps the key, as it keeps the tabs'). The phone's bar keeps four tabs. Held
   upright on a tablet, Today's week and path sit side by side, as tall as each other (ADR-0033, `todayPair` in the
-  layout seam).
+  layout seam). While Today loads, the shapes of the whole page stand in the page's own grid at the cards' usual
+  heights (premium pass SH9, `TodayLoading`): the session in ink, the week and the path as white cards, so nothing
+  jumps when it fills (a day off or a book with nothing published still moves, as the loader cannot know).
 - Today's path card (premium pass R1-252/253, ADR-0032/0033 boards): the path's one finish date, the same as the
   Path's (`Today.finishBy`, "On track to finish Tue 18 May 2027", "At this pace you finish …" when behind, "You finish …, after your exam" past the exam; the first
   mock is no longer named), and while there is a session the first topic laid after today with its day
