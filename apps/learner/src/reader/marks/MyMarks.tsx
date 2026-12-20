@@ -1,6 +1,6 @@
 import { font, radius, type } from '@skillrx/tokens';
 import { Button, CloseButton, Skeleton, type Bone } from '@skillrx/ui';
-import { useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NoteToast, type NoteToastLine } from '../NoteToast';
 import type { HighlightsStatus } from '../rx/useHighlights';
@@ -8,6 +8,7 @@ import { readerButtons, useReaderTheme } from '../theme';
 import { emptyLine, filterRows, type MarkFilter } from './filter';
 import { MarkFilterChips } from './MarkFilterChips';
 import { countLine, nudge, type MarkRow } from './markRows';
+import { nearRows } from './near';
 import { MarkRowView } from './MarkRowView';
 import { ShowMyInk } from './ShowMyInk';
 import { useInkMarksHere } from './useInkMarks';
@@ -104,8 +105,33 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
     }, 120);
     return () => clearTimeout(id);
   }, [filter]);
+  // The rows near the view: an ink row paints its ink only then (R1-178). Worked out once a frame, after the rows'
+  // layouts and scrolls of that frame, so opening My marks redraws the list once, not once per row (review M4).
+  const [near, setNear] = useState<ReadonlySet<string>>(() => new Set());
+  const frameId = useRef<number | null>(null);
+  const look = () => {
+    if (frameId.current !== null) return;
+    frameId.current = requestAnimationFrame(() => {
+      frameId.current = null;
+      setNear((had) => nearRows(spans.current, view.current, had) ?? had);
+    });
+  };
+  useEffect(
+    () => () => {
+      if (frameId.current !== null) cancelAnimationFrame(frameId.current);
+    },
+    [],
+  );
+  // One function for every row, so a memoized row draws again only when its own props change (review M4).
+  const opened = useRef(onOpen);
+  opened.current = onOpen;
+  const removed = useRef(onRemove);
+  removed.current = onRemove;
+  const openRow = useCallback((r: MarkRow) => opened.current(r), []);
+  const removeRow = useCallback((r: MarkRow, byKeys: boolean) => removed.current(r, byKeys), []);
   const laidOut = (rowId: string, y: number, h: number) => {
     spans.current.set(rowId, { y, h });
+    look();
     if (pending.current !== rowId || filter !== 'all') return;
     pending.current = null;
     scrollToRow(rowId);
@@ -136,8 +162,14 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
         // While a toast stands over the list's foot, the last row can be scrolled clear of it.
         contentContainerStyle={[styles.list, { paddingHorizontal: pad }, toast ? styles.listUnderToast : null]}
         scrollEventThrottle={64}
-        onScroll={(e) => void (view.current.y = e.nativeEvent.contentOffset.y)}
-        onLayout={(e) => void (view.current.h = e.nativeEvent.layout.height)}
+        onScroll={(e) => {
+          view.current.y = e.nativeEvent.contentOffset.y;
+          look();
+        }}
+        onLayout={(e) => {
+          view.current.h = e.nativeEvent.layout.height;
+          look();
+        }}
       >
         {ink && WEB && status === 'ready' ? <Text style={[styles.web, { backgroundColor: t.meter, color: t.secondary }]}>{WEB_INK_LINE}</Text> : null}
         {status === 'loading' ? (
@@ -154,7 +186,7 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
             {filter !== 'all' && shown.length === 0 ? <Text style={[styles.none, { color: t.muted }]}>{emptyLine(filter)}</Text> : null}
             {shown.map((r) => (
               <View key={r.id} onLayout={(e) => laidOut(r.id, e.nativeEvent.layout.y, e.nativeEvent.layout.height)}>
-                <MarkRowView row={r} lit={lit?.id === r.id ? lit : null} onOpen={() => onOpen(r)} onRemove={(byKeys) => onRemove(r, byKeys)} />
+                <MarkRowView row={r} near={near.has(r.id)} lit={lit?.id === r.id ? lit : null} onOpen={openRow} onRemove={removeRow} />
               </View>
             ))}
           </>

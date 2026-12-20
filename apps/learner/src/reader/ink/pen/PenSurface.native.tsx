@@ -106,7 +106,7 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
     const draw = (from: Touch) => {
       const { pen: p, t: theme } = now.current;
       if (!p.mode.open) {
-        p.act({ kind: 'penTouched' });
+        p.act({ kind: 'penTouched', at: from.at.y });
         announce('Pen tools open');
       }
       const tool = p.mode.tool;

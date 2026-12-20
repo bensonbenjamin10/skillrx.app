@@ -31,3 +31,25 @@
 
 - Added the four verified store product identifiers manually to SkillRx project 29d26c68 and attached them to premium (entl73ce6947cf). The current default offering (ofrngbc80a1fefa) shows $rc_monthly with Apple prod43120ce576 and Play prod35c27eda9b, and $rc_annual with Apple prod410bde3918 and Play prod14ab098fe6. Verified both packages and all four product mappings after saving.
 - Storefront availability is India for both plans, using the staging reference prices. Apple review, the Play service-account connection, and purchase and Restore verification on a staging device remain open. The RevenueCat catalog configuration used the existing browser access.
+
+## 19 Dec 2026, 10:29 IST — SkillRx Play service account and Android tablet QA
+
+Created Google Cloud project SkillRx Play Billing (skillrx-play-billing) and enabled the Google Play Android Developer API and Google Play Developer Reporting API. The service account skillrx-revenuecat-play@skillrx-play-billing.iam.gserviceaccount.com has access to app.skillrx only, with app-level permissions to view app information and financial data and manage orders and subscriptions. Play Console shows the account as Active. Account-wide permissions were left empty.
+
+Saved the JSON key in SkillRx’s RevenueCat Play app (project 29d26c68, app app4d5834f3e7) and removed the temporary local download. RevenueCat still reports that Google rejects subscription purchase validation for insufficient permissions. RevenueCat documents that permission changes can take up to 36 hours and that this error can require account-wide Play permissions. The grant remains scoped to SkillRx.
+
+Verified the Galaxy Tab S9 has the configured Play license tester account and enabled its existing list for the SkillRx internal track. The tablet still runs the Play-installed SkillRx 1.0.0 (version code 1). Its embedded bundle lacks the RevenueCat Android SDK key. A local staging build of 1.0.1 (version code 2) with the existing Android SDK key and core.skillrx.app reached native compilation. Benson approved replacing the installed app with a sideloaded build, then asked to free disk space. Stopped the build and removed the temporary build files and newly created Gradle cache before uninstalling anything.
+
+The device update, sandbox purchase, Restore and resulting staging plan grant are pending. Continue with a locally signed APK and the existing Play license tester when the build can be resumed. Confirm the Google Play test payment method before checkout. Recheck RevenueCat once the app-scoped grant has had time to propagate. If Google still requires broader access, Benson needs to decide whether that access is acceptable.
+
+## 19 Dec 2026, 13:41 IST — SkillRx Android sandbox QA
+
+RevenueCat now shows Valid credentials for SkillRx project 29d26c68 and Play app app4d5834f3e7. Google Play subscription validation passed on retry with the existing permission grant for app.skillrx.
+
+Built SkillRx 1.0.1 (version code 2, ARM64) from b1c7e15 in an isolated Railway staging sandbox. Verified the APK’s signature, package, staging API origin, Android SDK configuration and download checksum. Replaced the original Play build on the Galaxy Tab S9 with the test APK and launched it.
+
+Both staging accounts tested on the tablet show an active Yearly plan. SkillRx only offers purchase and Restore to Free accounts. The tablet is signed in to the second account.
+
+The second sign-in used SkillRx’s store-review account. Staging logs show the WhatsApp and SMS requests took the configured review path, which uses an existing fixed code. Benson completed sign-in on the tablet.
+
+Sandbox purchase, Restore and the staging plan grant are pending access to Free staging accounts. Use the existing Google Play license tester and verify the Play test payment method before confirming Monthly. The purchase needs one Free account and the active-receipt Restore needs a second. The configured Restore behavior transfers the test plan to the second account.

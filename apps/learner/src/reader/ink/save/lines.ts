@@ -44,6 +44,18 @@ export function joinWaiting(a: WaitingInk, b: WaitingInk): WaitingInk {
   return { lines: [...a.lines, ...b.lines.filter((l) => !ids.has(l.id))], erased: new Set([...a.erased, ...b.erased]), keeps: new Set([...a.keeps, ...b.keeps]), hidden: new Set([...a.hidden, ...b.hidden]) };
 }
 
+/**
+ * An erase undone on the device (R1-177 review M1, a margin note's Delete then Undo offline): its strokes are no longer
+ * erased in what is held, so they are drawn again at once (the queue has dropped the erase, and `held` would otherwise
+ * keep them hidden until a list came in, which cannot happen offline).
+ */
+export function forgetErased(w: WaitingInk, ids: readonly string[]): WaitingInk {
+  if (!ids.some((id) => w.erased.has(id))) return w;
+  const erased = new Set(w.erased);
+  for (const id of ids) erased.delete(id);
+  return { ...w, erased };
+}
+
 /** What `held` shows that `now` no longer waits for: taken (or refused) since, so the list must be read again to show it. */
 export const leftQueue = (held: WaitingInk, now: WaitingInk): boolean => {
   const ids = new Set(now.lines.map((l) => l.id));

@@ -1145,7 +1145,19 @@ and when they finish.
   (`src/nav/useTabLink.ts`), so no tab is mounted twice, and a second Back then leaves that page as it would have
   before the visit (Today → Library → Today → Back leaves Today; a tab navigator would be the full fix). Each tab names the page in the browser ("Library · SkillRx", `usePageTitle`). A tab opened again in
   the same run of the app paints what it last showed and refreshes quietly (`src/states/lastLoad.ts`: in memory, per
-  doctor, never stored; forgotten at sign-out and when a goal switch is saved).
+  doctor, never stored; forgotten at sign-out and when a goal switch is saved). A Library part opened again paints its
+  kept page at once too when the shared last meter still holds (`meter/lastMeter.ts`, `meterHolds`), because the daily
+  limit is then known in the first frame, panel and chips included. When that meter has expired (a free or lastFive
+  meter older than its time left) or was never read, the part holds its loading shapes until the meter answers, or for
+  at most `LIMIT_HOLD_MS` (4 s), as for a first open (`holdsForLimit`): drawn early, its rows would move down by the
+  limit panel's height when the answer is "limit" (RCA build 4 review, HIGH-1). The doctor's states for Find are read
+  once per open, shared by every ask while a read is out; a screen coming back into focus starts a fresh read rather
+  than joining one begun before the doctor left (`library/book/statesRead.ts`; RCA build 4). In the apps the offline
+  strip follows a whole call, after its retries (api-client `onNetwork`, the last try's outcome), never one failed try.
+  So it comes later than it did per try: about 2 s on a device with no connection (the 0.5 s and 1.5 s retry waits,
+  each try failing at once), and up to the read's 30 s deadline on a link where fetch hangs (captive Wi-Fi: the first
+  try waits up to 15 s, the retry fills the rest). A try that fails fast with NETWORK is not reported early: those are
+  exactly the drops on a weak line that the next try recovers, the offline flash this change removed.
 - The switch (board "Switch"): Today's stage chip ("Resident ▾") and Me → "Change my goal" open a sheet on phones and a
   centred card on tablet and web (the one `Sheet` primitive). "Where do you stand now?" (the four stages, a year for
   residents), "Your goals" (the main goal; Change opens onboarding's goal rows, exam and date choices and daily-time

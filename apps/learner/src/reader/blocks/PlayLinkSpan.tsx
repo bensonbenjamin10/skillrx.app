@@ -1,7 +1,7 @@
-import { font, type } from '@skillrx/tokens';
 import { Platform, Text } from 'react-native';
 import { useReaderTheme } from '../theme';
 import { useVideoLinks } from './media/video/VideoLinks';
+import { PLAY_CHIP_FACE, PLAY_CHIP_WEB, playChipText } from './runText';
 import { sameLink } from './media/video/videoPart';
 import type { PlayLink } from './media/video/videoTime';
 
@@ -21,17 +21,12 @@ export function PlayLinkSpan({ text, link, style }: { text: string; link: PlayLi
   const look = on ? { color: t.onAccent, backgroundColor: t.teal } : { color: t.tealText, backgroundColor: t.tealTint };
   return (
     <Text accessibilityRole="link" accessibilityLabel={on ?? text} accessibilityHint="Plays this part of the video" onPress={() => links.play(link)} suppressHighlighting style={[...style, web ? reach : null]} {...(web ? STORED(text) : null)}>
-      <Text style={[{ fontFamily: font.uiSemibold, fontSize: type.label.size, ...look }, web ? chip : null]}>
-        {on ? (web ? '❚❚ ' : ' ❚❚ ') : web ? '► ' : ' ► '}
-        {(on ?? text).replace(/ /g, ' ')}
-        {web ? '' : ' '}
-      </Text>
+      <Text style={[{ ...PLAY_CHIP_FACE, ...look }, web ? PLAY_CHIP_WEB : null]}>{playChipText(text, web, on)}</Text>
     </Text>
   );
 }
 
 /** The chip draws other characters than the note stores: a selection for Ask Rx reads the stored text here (`domSelection.ts`). */
 const STORED = (text: string) => ({ dataSet: { rxtext: text } }) as object;
-// Web only (inline padding does not move the lines): the chip's own padding, and a clear 44-point tap area around it.
-const chip = { borderRadius: 8, paddingHorizontal: 9, paddingVertical: 3, whiteSpace: 'nowrap' } as object;
+// Web only: a clear 44-point tap area around the chip (`PLAY_CHIP_WEB` is its own padding).
 const reach = { paddingTop: 10, paddingBottom: 10, cursor: 'pointer' } as object;

@@ -9,6 +9,12 @@ export interface NetworkStatus {
   subscribe(listener: () => void): () => void;
   /** Wraps the app's fetch so every call tells the status what it found (used where status is inferred). */
   observe(f: typeof fetch): typeof fetch;
+  /**
+   * A whole call's outcome, told once when it ends (the api-client's `onNetwork`): heard or not. Used in place of
+   * `observe` for the app's client, whose reads are retried, so one failed try of a read a retry recovers never shows
+   * the device as offline (RCA build 4).
+   */
+  report(heard: boolean): void;
   /** A cheap call to try while offline, so an inferred status notices the way back (the API's health check). */
   setProbe(probe: () => Promise<unknown>): void;
 }

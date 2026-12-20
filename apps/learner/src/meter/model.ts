@@ -122,13 +122,3 @@ export function skipOffer(settled: boolean, m: Pick<Meter, 'state'> | null, tast
   if (!settled) return 'waiting';
   return m !== null && (taster || m.state !== 'limit') ? 'offered' : 'none';
 }
-
-/**
- * The line where a note stops at the limit. A note with nothing open says when it opens again from the meter's reset
- * ("…with free reading today at 4 am" between midnight and the reset, "tomorrow at 4 am" after it), never assuming
- * tomorrow.
- */
-export function limitEndLine(nothingOpen: boolean, resetsAt: string | null, now: Date): string {
-  if (!nothingOpen) return `You finished this section. ${freeResetLabel(resetsAt, now)}.`;
-  return `${freeResetLabel(resetsAt, now)}. This note opens then.`;
-}

@@ -31,8 +31,30 @@ export interface ClientOptions {
   /** Returns the current access token, if signed in. */
   getToken?: () => string | null | Promise<string | null>;
   fetch?: typeof fetch;
-  /** Per-call timeout. Default 15 s. */
+  /** Per-try timeout, covering the body as well as the headers. Default 15 s. */
   timeoutMs?: number;
+  /**
+   * Extra tries for a read (GET) that got no answer, timed out, or whose 2xx body was cut off. Default 2, after waits
+   * of `retryDelaysMs`. Writes are never retried here: a repeat could do the thing twice.
+   */
+  readRetries?: number;
+  /** Waits before each extra try. Default 0.5 s, then 1.5 s. */
+  retryDelaysMs?: readonly number[];
+  /**
+   * The most a read waits in all, tries and waits together. Default 30 s: a later try gets only what is left (and is
+   * not started with under 2 s left), so a read never waits much past 30 s, against 15 s with one try.
+   */
+  readDeadlineMs?: number;
+  /** Told of each extra try, before its wait: the route, the try about to start, and why the last one failed. */
+  onRetry?: (retry: { method: string; path: string; nextTry: number; reason: 'NETWORK' | 'TIMEOUT' | 'CUT_BODY' }) => void;
+  /**
+   * Told once per call, when it ends, whether the server was heard on its last try: true when that try got an answer (any
+   * status, or headers whose body was then lost), false when it got none. Not told per try, so a read that a retry
+   * recovers never says offline (RCA build 4: the app's offline strip flashed on each failed try). A host that infers
+   * the network from its calls listens here. A device with no connection hears this after the retry waits (about 2 s); a
+   * link that hangs, after the read's deadline (up to 30 s).
+   */
+  onNetwork?: (heard: boolean) => void;
   /** Sent on every call: the web app's `x-skillrx-client: web` (contracts' CLIENT_HEADER). */
   headers?: Record<string, string>;
   /** `include` on the web, so the browser sends and keeps the httpOnly refresh cookie (path /v1/auth only). */
@@ -127,30 +149,86 @@ export async function call<R extends AnyRoute>(
 ): Promise<ResOf<R>> {
   const f = opts.fetch ?? fetch;
   const token = (await opts.getToken?.()) ?? null;
+  const url = opts.baseUrl.replace(/\/$/, '') + fillPath(r.path, params as Record<string, string | number> | undefined) + fillQuery(query as Record<string, string | number | undefined> | undefined);
+  const init: RequestInit = {
+    method: r.method,
+    headers: {
+      accept: 'application/json',
+      ...opts.headers,
+      ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    ...(opts.credentials ? { credentials: opts.credentials } : {}),
+  };
+  const extra = r.method === 'GET' ? (opts.readRetries ?? 2) : 0;
+  const delays = opts.retryDelaysMs ?? RETRY_DELAYS_MS;
+  const timeoutMs = opts.timeoutMs ?? 15_000;
+  const deadline = Date.now() + (opts.readDeadlineMs ?? READ_DEADLINE_MS);
+  for (let tryNo = 0; ; tryNo++) {
+    const got = await attempt(f, url, init, tryNo === 0 ? timeoutMs : Math.min(timeoutMs, deadline - Date.now()));
+    // The last try's outcome (review LOW-1): an early try heard, then nothing, is a line that was lost.
+    const heard = got.kind === 'answer' || got.heard;
+    const cut = got.kind === 'answer' && got.res.ok && got.res.status !== 204 && !got.isJson;
+    const wait = delays[Math.min(tryNo, delays.length - 1)] ?? 0;
+    const room = deadline - Date.now() - wait >= MIN_TRY_MS;
+    if (tryNo < extra && room && (got.kind === 'none' || cut)) {
+      const reason = got.kind === 'none' ? (got.error.code as 'NETWORK' | 'TIMEOUT') : 'CUT_BODY';
+      tell(() => opts.onRetry?.({ method: r.method, path: r.path, nextTry: tryNo + 2, reason }));
+      await sleep(wait);
+      continue;
+    }
+    tell(() => opts.onNetwork?.(heard));
+    if (got.kind === 'none') throw got.error;
+    return settle(opts, r, got.res, got.json, got.isJson);
+  }
+}
+
+const RETRY_DELAYS_MS: readonly number[] = [500, 1500];
+const READ_DEADLINE_MS = 30_000;
+/** A try with less than this left is not started: it could only time out. */
+const MIN_TRY_MS = 2_000;
+/** A host's hook that throws changes nothing about the call. */
+const tell = (fn: () => void) => {
+  try {
+    fn();
+  } catch {
+    // ignored
+  }
+};
+const sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
+
+/** `heard`: no usable answer, but the server's headers did arrive (the body was lost on the way). */
+type Attempt = { kind: 'none'; error: ApiCallError; heard: boolean } | { kind: 'answer'; res: Response; json: unknown; isJson: boolean };
+
+/** One try: the request and its body under one timeout. A body cut off mid-read is an answer that is not JSON. */
+async function attempt(f: typeof fetch, url: string, init: RequestInit, timeoutMs: number): Promise<Attempt> {
   let res: Response;
   try {
-    res = await f(opts.baseUrl.replace(/\/$/, '') + fillPath(r.path, params as Record<string, string | number> | undefined) + fillQuery(query as Record<string, string | number | undefined> | undefined), {
-      method: r.method,
-      headers: {
-        accept: 'application/json',
-        ...opts.headers,
-        ...(body === undefined ? {} : { 'content-type': 'application/json' }),
-        ...(token ? { authorization: `Bearer ${token}` } : {}),
-      },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      ...(opts.credentials ? { credentials: opts.credentials } : {}),
-      signal: AbortSignal.timeout(opts.timeoutMs ?? 15_000),
-    });
+    res = await f(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
   } catch (e) {
     const timedOut = e instanceof Error && e.name === 'TimeoutError';
-    throw new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', e instanceof Error ? e.message : 'network error', 0, null);
+    return { kind: 'none', error: new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', e instanceof Error ? e.message : 'network error', 0, null), heard: false };
   }
-  const traceId = res.headers.get(TRACE_HEADER);
   let isJson = true;
-  const json: unknown = await res.json().catch(() => {
+  let lost: unknown = null;
+  const json: unknown = await res.json().catch((e: unknown) => {
     isJson = false;
+    // Not JSON at all is a SyntaxError; anything else is the body itself lost on the way (the timeout, a dropped line).
+    if (!(e instanceof SyntaxError)) lost = e;
     return null;
   });
+  if (lost !== null) {
+    const timedOut = lost instanceof Error && (lost.name === 'TimeoutError' || lost.name === 'AbortError');
+    const why = lost instanceof Error ? lost.message : 'body lost';
+    return { kind: 'none', error: new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', why, res.status, res.headers.get(TRACE_HEADER)), heard: true };
+  }
+  return { kind: 'answer', res, json, isJson };
+}
+
+/** Turns an answer into the route's typed result, or its typed error. */
+function settle<R extends AnyRoute>(opts: ClientOptions, r: R, res: Response, json: unknown, isJson: boolean): ResOf<R> {
+  const traceId = res.headers.get(TRACE_HEADER);
   if (!res.ok) {
     const err = ApiError.safeParse(json);
     if (err.success) {

@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   through: { top: 0, bottom: 0 },
   fromMark: { top: PAD.v + type.label.line / 2, bottom: 0 },
   toMark: { top: 0, height: PAD.v + type.label.line / 2 },
-  words: { flex: 1, gap: 2 },
+  words: { flexGrow: 1, flexShrink: 1, minWidth: 0, gap: 2 },
   title: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   // Laid from the right end backwards and wrapped: the count is the first on the line, the state before it only if it fits.
   under: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'flex-end', height: type.small.line, overflow: 'hidden' },

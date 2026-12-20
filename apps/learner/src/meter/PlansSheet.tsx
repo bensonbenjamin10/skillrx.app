@@ -1,7 +1,7 @@
 import type { Meter, Plan } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, Sheet, StatePanel, useSheetLayout } from '@skillrx/ui';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { restoreLink } from '../checkout/restore';
 import { PlansNotice } from '../checkout/PlansNotice';
@@ -10,17 +10,22 @@ import { useHeldPlan } from '../checkout/useHeldPlan';
 import { useStorePrices } from '../checkout/useStorePrices';
 import { OFFLINE_COPY } from '../states/copy';
 import type { Subscribe } from '../checkout/useSubscribe';
-import { freeResetLabel } from './model';
+import { backLine, buySoonLine, sheetLook, untilReset } from './limitView';
+import { LimitRecall } from './LimitRecall';
 import { PlanOption } from './PlanOption';
 import { PlansAction } from './PlansAction';
 import { usePlans } from './usePlans';
-import { DueCardsButton } from '../recall/DueCardsButton';
 
 interface Props {
   open: boolean;
   /** `limit`: free time ran out in the reader (board "Limit"); `browse`: opened from Today's "Plans". */
   reason: 'limit' | 'browse';
   meter: Meter | null;
+  /**
+   * At the limit, today's cards due, from the caller that already read them (the Library's list, the reader), so the
+   * sheet's first frame is its last (review H1). Null: not known, and the sheet's middle is one skeleton until it is.
+   */
+  due?: number | null;
   onClose: () => void;
   /** At the limit, "Back to Today": leave the reader. "Not now" only ever closes the sheet. */
   onLeave?: () => void;
@@ -33,15 +38,16 @@ interface Props {
  * over the note on phones, a centred card on wider screens (the one `Sheet`). Plan names and the badge come from the
  * server. In the apps the prices are the store's own (RevenueCat's offering, R1-160 rule 1): the plans draw at once and
  * only the prices wait, at most 4 s, then "Couldn't reach the App Store" with Try again (rule 2). The web keeps the
- * server's prices and pays by web checkout (R1-09). With no store product or keys the main button says "Checkout opens
- * soon" at the server's prices (rule 8). Restore purchases sits beside the leave link in the apps (rules 4 to 7). A
- * payment or restore in progress, failed or found shows its state here (board "States"). At the limit, cards due today
- * are one tap away ("Do your N due cards now · free", R1-07): recall is never metered. In the apps a plan the store does
- * not sell is left out (review M4), and a doctor whose open plan is a web plan or a grant is shown that plan's line in
- * place of the store's buy button (review H1: a store purchase would start a second plan over it). Restore purchases is
- * not offered to a doctor with an open plan of any kind (design pass F2).
+ * server's prices and pays by web checkout (R1-09). With no store product or keys the plans show at the server's prices
+ * with a line and no button (rule 8; "Checkout opens soon" is never a button, D-89). Restore purchases sits beside the
+ * leave link in the apps (rules 4 to 7). A payment or restore in progress, failed or found shows its state here (board
+ * "States"). At the limit (R1-179, D-89) cards due today lead ("Recall N cards now · free", filled) and the plan button
+ * is outlined; with none due the plan button leads; the benefits checklist is left out there, as the boards draw it.
+ * In the apps a plan the store does not sell is left out (review M4), and a doctor whose open plan is a web plan or a
+ * grant is shown that plan's line in place of the store's buy button (review H1: a store purchase would start a second
+ * plan over it). Restore purchases is not offered to a doctor with an open plan of any kind (design pass F2).
  */
-export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }: Props) {
+export function PlansSheet({ open, reason, meter, due = null, onClose, onLeave, subscribe }: Props) {
   const d = useSheetLayout();
   const { load, retry } = usePlans(open);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -53,7 +59,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
   const title = reason === 'limit' ? (minutes ? `That’s today’s ${minutes} free minutes` : "That’s today’s free time") : 'Plans';
   const body =
     reason === 'limit'
-      ? `Your place is saved. ${freeResetLabel(meter?.resetsAt ?? null, new Date())}.`
+      ? `Your place is saved. ${backLine(meter?.resetsAt ?? null)}.`
       : `${minutes === 0 ? '' : `Free reading is ${minutes ?? 15} minutes a day. `}A plan opens everything, on every device.`;
 
   // The store sells here: a native build with its keys, and a server that hears of store purchases.
@@ -75,33 +81,47 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
   const canBuy = subscribe.supported && (subscribe.via === 'store' ? !!storePrices && (held.kind === 'none' || held.kind === 'store') : !!data?.checkoutAvailable);
   const { phase } = subscribe;
   const busy = phase.kind === 'busy';
+  // At the limit, which button leads (rules 5 to 7, D-89): Recall when cards are due, else the plan button where the
+  // store sells; where it does not sell yet, a line and no button ("Checkout opens soon" is never a button).
+  const limit = reason === 'limit';
+  const look = sheetLook({ limit, due, canBuy, waiting, unreachable, held: !!heldLine });
   const label = waiting
     ? words.gettingPrices
-    : !canBuy
-      ? 'Checkout opens soon'
-      : busy
-        ? subscribe.via === 'store' ? 'Opening the store…' : 'Opening checkout…'
-        : `Continue with ${plan?.name ?? 'a plan'}`;
+    : busy
+      ? subscribe.via === 'store' ? 'Opening the store…' : 'Opening checkout…'
+      : `Continue with ${plan?.name ?? 'a plan'}`;
   const renewal = storePrices && plan && planFigures ? renewalLine(plan.name, plan.period, planFigures.price, os) : null;
-  const foot = unreachable || heldLine ? null : waiting ? waitingFoot(Platform.OS, wide) : footLines({ canBuy, via: subscribe.via, os: Platform.OS, renewal });
+  const foot = look.foot === 'waiting' ? waitingFoot(Platform.OS, wide) : look.foot === 'buySoon' ? { lines: [buySoonLine(Platform.OS === 'web')], links: false } : look.foot === 'lines' ? footLines({ canBuy, via: subscribe.via, os: Platform.OS, renewal }) : null;
   // No Restore purchases over an open plan of any kind (design pass F2); "Not now" stays.
   const restore = subscribe.canRestore && !!data?.storeAvailable && !planOpen(held) ? restoreLink(phase, os) : null;
+  // The reset passing while the limit sheet is open: free reading is back, so the sheet goes (review L7).
+  const close = useRef(onClose);
+  close.current = onClose;
+  const resetsAt = limit && open ? (meter?.resetsAt ?? null) : null;
+  useEffect(() => {
+    if (!resetsAt) return;
+    const t = setTimeout(() => close.current(), untilReset(resetsAt, Date.now()));
+    return () => clearTimeout(t);
+  }, [resetsAt]);
 
   return (
     <Sheet open={open} onClose={onClose} closeLabel="Close the plans" accessibilityLabel={title}>
       {/* The ✕ at every size (the Sheet's, round 2 A43), and the text actions at the foot. */}
       <ScrollView contentContainerStyle={styles.content} bounces={false}>
-        <Text accessibilityRole="header" style={styles.title}>{title}</Text>
-        <Text style={[styles.body, wide && styles.bodyWide]}>{body}</Text>
-        {unreachable ? (
+        <Text accessibilityRole="header" style={[styles.title, limit && styles.titleLimit]}>{title}</Text>
+        <Text style={[styles.body, wide && styles.bodyWide, limit && styles.centred]}>{body}</Text>
+        {look.recall === 'show' && due ? <LimitRecall due={due} onLeave={onClose} /> : null}
+        {look.recall === 'wait' ? (
+          <Plans load={{ state: 'loading' }} plans={[]} figures={{}} chosen={null} wide={wide} onChoose={setChosen} onRetry={retry} />
+        ) : unreachable ? (
           <PlansNotice announce="alert" title={words.unreachable.title} body={words.unreachable.body} action={{ label: 'Try again', onPress: prices.retry }} />
         ) : (
           <Plans load={load} plans={offered} figures={figures} chosen={choice} wide={wide} onChoose={setChosen} onRetry={retry} />
         )}
-        {data ? (
+        {data && look.recall !== 'wait' ? (
           <>
             {/* What a plan opens, as a checklist (never a run-on line): two columns on tablet and web, one on phones. */}
-            {unreachable ? null : (
+            {unreachable || limit ? null : (
               <View style={styles.grid} accessibilityRole="list">
                 {data.benefits.map((b) => (
                   <View key={b} style={[styles.cell, wide && styles.half]}>
@@ -117,13 +137,13 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
               label={label}
               canPress={canBuy && !!plan && !!planFigures && !waiting}
               onBuy={() => plan && subscribe.start(plan)}
-              showButton={!unreachable}
-              held={heldLine}
+              showButton={look.button !== null}
+              outlined={look.button === 'outlined'}
+              held={look.held ? heldLine : null}
               foot={foot}
             />
           </>
         ) : null}
-        {reason === 'limit' ? <DueCardsButton open={open} onLeave={onClose} /> : null}
         <View style={styles.links}>
           {reason === 'limit' && onLeave ? <Button variant="link" label="Back to Today" onPress={onLeave} /> : <Button variant="link" label="Not now" onPress={onClose} />}
           {restore ? <Button variant="link" label={restore.label} disabled={restore.disabled} onPress={subscribe.restore} /> : null}
@@ -162,6 +182,9 @@ const styles = StyleSheet.create({
   content: { gap: 12 },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
   body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  centred: { textAlign: 'center' },
+  // At the limit the title is centred (board SheetStates); the ✕'s room stays on both sides.
+  titleLimit: { textAlign: 'center', paddingLeft: 40 },
   bodyWide: { fontSize: type.body.size, lineHeight: type.body.line },
   plans: { gap: 12, paddingTop: 4 },
   plansWide: { flexDirection: 'row', gap: 14, paddingTop: 10 },

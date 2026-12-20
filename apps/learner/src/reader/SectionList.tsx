@@ -118,7 +118,8 @@ const styles = StyleSheet.create({
   meta: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line },
   foot: { borderTopWidth: 1, paddingTop: 4 },
   door: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: PAD },
-  doorText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
+  // Its own width first, then the room left (no zero basis on a Text, R1-176): the count and chevron stay at the end.
+  doorText: { flexGrow: 1, flexShrink: 1, minWidth: 0, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   count: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, fontVariant: ['tabular-nums'] },
   turned: { transform: [{ rotate: '90deg' }] },
   sources: { gap: 4, paddingHorizontal: PAD, paddingTop: 2, paddingBottom: 8 },
