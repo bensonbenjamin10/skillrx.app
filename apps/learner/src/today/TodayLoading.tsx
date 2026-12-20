@@ -6,7 +6,10 @@ import { StyleSheet, View, type DimensionValue } from 'react-native';
  * Today while its plan loads (premium pass SH9): the shapes of the real page, in the page's own grid and at the cards'
  * real heights, so nothing jumps when it fills. The session keeps its ink; the week and the path are white cards at
  * level 1. Heights are the usual day's (a session with its topics, a week, a path with its next topic), measured on
- * the built app at 390, 834, 1194 and 1440 wide.
+ * the built app at 390, 834, 1194 and 1440 wide; the radii and gaps copy SessionCard, WeekCard, PathCard and
+ * TodayScreen, so a change to those cards' padding must be measured again here. Not measured: an upright window too
+ * narrow for the pair (the week uses its side-column height). A day off (no session) or nothing published (no path
+ * card) still moves when it fills: the loader cannot know either in advance.
  */
 export const TODAY_LOADING = {
   session: { phone: 341, wide: 379 },
