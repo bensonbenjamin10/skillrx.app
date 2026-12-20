@@ -68,7 +68,7 @@ export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend, s
 const styles = StyleSheet.create({
   box: { paddingTop: 48, gap: 14 },
   boxWide: { paddingTop: space.xxxl },
-  head: { gap: space.sm, paddingHorizontal: space.xs, marginBottom: 10 },
+  head: { gap: space.sm, marginBottom: 10 },
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   line: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   row: { flexDirection: 'row', gap: 10 },
@@ -77,5 +77,5 @@ const styles = StyleSheet.create({
   label: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   rx: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, padding: 14 },
   rxText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
-  where: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, paddingHorizontal: space.xs },
+  where: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });

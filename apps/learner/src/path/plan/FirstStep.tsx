@@ -21,7 +21,7 @@ export function FirstStep({ options, picked, onPick }: Props) {
   const found = findFirst(options, query);
   const topic = picked?.kind === 'topic' ? options.topics.find((t) => t.slug === picked.slug) : null;
   const chip = (label: string, value: WeeksFirst | null, key: string) => (
-    <Button key={key} variant="chip" accessibilityRole="radio" label={label} selected={sameFirst(picked, value)} onPress={() => onPick(value)} />
+    <Button key={key} variant="chip" wrap accessibilityRole="radio" label={label} selected={sameFirst(picked, value)} onPress={() => onPick(value)} />
   );
   return (
     <View style={styles.root}>

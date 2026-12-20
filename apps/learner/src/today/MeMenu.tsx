@@ -1,5 +1,5 @@
 import { color, font, space, type } from '@skillrx/tokens';
-import { Button, Sheet } from '@skillrx/ui';
+import { Button, hasFinePointer, Sheet } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useRef } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
@@ -78,8 +78,9 @@ export function MeMenu({ open, name, onClose, onChangeGoal, onPlans }: { open: b
             }}
           />
           <View style={styles.rule} />
-          {/* The tabs' shortcuts are the web's, at every width; the apps have none to switch. */}
-          {Platform.OS === 'web' ? (
+          {/* The tabs' shortcuts are the web's, at every width, wherever a mouse or trackpad says a keyboard may be;
+              a touch-only phone browser has none to switch. */}
+          {Platform.OS === 'web' && hasFinePointer(true) ? (
             <>
               <ShortcutsRow />
               <View style={styles.rule} />
