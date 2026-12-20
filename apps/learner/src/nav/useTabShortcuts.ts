@@ -1,4 +1,4 @@
-import { usePageFocus } from '@skillrx/ui';
+import { hasFinePointer, usePageFocus } from '@skillrx/ui';
 import { useNavigation } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
@@ -82,7 +82,8 @@ export function useTabShortcuts(onMe?: () => void): void {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
     let armed = 0;
     const onKey = (e: KeyboardEvent) => {
-      if (!shortcutsOn() || !navigation.isFocused() || !shortcutKey(e) || document.querySelector('[aria-modal="true"]')) {
+      // Only where Me offers their switch (a mouse or trackpad): a touch-only browser has no way to turn them off.
+      if (!shortcutsOn() || !hasFinePointer(true) || !navigation.isFocused() || !shortcutKey(e) || document.querySelector('[aria-modal="true"]')) {
         armed = 0;
         return;
       }

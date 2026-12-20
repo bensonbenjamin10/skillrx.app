@@ -1,4 +1,4 @@
-import { color, font, space, touchTarget, type } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import type { ComponentRef, ReactNode, Ref } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
 import { APP_BUTTON_COLORS, BUTTON_SIZE, CHIP_PADDING, defaultSize, disabledLook, fillsWidth, labelColor, type ButtonColors, type ButtonSize, type ButtonVariant } from './buttons';
@@ -93,7 +93,7 @@ export function Button({ label, onPress, variant = 'primary', size, disabled, bu
 }
 
 /** A two-line chip's corners: a pill's half-height radius would make it a lozenge. */
-const CHIP_WRAP_RADIUS = 18;
+const CHIP_WRAP_RADIUS = radius.xl;
 
 const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center' },
