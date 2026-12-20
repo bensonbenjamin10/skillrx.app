@@ -151,6 +151,9 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
     expect(r.json.toExam).toBe('to your exit exam, Mar 2027 (you changed it)');
     const usual = (await call('GET', OB)).json;
     expect(usual.chosen.targetDate).not.toBe('2027-03-15');
+    // The usual date sent back as hers is still the usual plan, in the usual words.
+    const same = (await call('GET', `${OB}?date=${usual.chosen.targetDate}`)).json;
+    expect(same.toExam).toBe(usual.toExam);
     for (const bad of ['2020-01-15', '2040-01-15']) expect((await call('GET', `${OB}?date=${bad}`)).status).toBe(400);
     const malformed = await call('GET', `${OB}?date=March`);
     expect(malformed.status).toBe(400);

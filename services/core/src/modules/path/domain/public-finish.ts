@@ -5,7 +5,7 @@ import { examPhrase } from './public-preview';
 /**
  * The finish of the plan a doctor sees before she signs up (ADR-0034; docs/domains/path.md, "The public preview"):
  * the day her last live note ends at her daily time, said always with its year, and, when that falls after her exam,
- * the least daily time on offer that finishes before it. Pure; the days come from the planner.
+ * the least daily time on offer that finishes before it (strictly before: "finishes before it"). Pure; the days come from the planner.
  */
 export interface FinishInput {
   today: string;
@@ -41,7 +41,7 @@ export function finishOf(i: FinishInput): PublicFinish | null {
   const more = i.offered.find((m) => {
     if (m <= i.dailyMinutes) return false;
     const d = i.finishDayAt(m);
-    return d !== null && addDays(i.today, d) <= i.exam.date;
+    return d !== null && addDays(i.today, d) < i.exam.date;
   });
   return { by, line, after: true, fits: more ? { minutes: more, line: 'finishes before it' } : null };
 }
