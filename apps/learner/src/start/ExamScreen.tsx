@@ -9,8 +9,7 @@ import { DateStepper } from '../onboarding/DateStepper';
 import { MinuteChips } from '../onboarding/MinuteChips';
 import { YearPicker } from '../onboarding/YearPicker';
 import { AnswerRows, type AnswerRow } from './AnswerRows';
-import { useSession } from '../session/context';
-import { isSavingStart, setStartDraft, useStartDraft } from './draft';
+import { setStartDraft, useStartDraft } from './draft';
 import { FinishStrip } from './FinishStrip';
 import { PlanAside } from './PlanAside';
 import { PlanProblem } from './PlanProblem';
@@ -28,9 +27,7 @@ export function ExamScreen() {
   const draft = useStartDraft();
   const plan = usePublicPlan(draft);
   const [open, setOpen] = useState<Open>(null);
-  const { status } = useSession();
-  // Signed in, her answers can only be changed while they are still owed (the save after the code failed).
-  if (!draft.segment || (status === 'signedIn' && !isSavingStart())) return <Redirect href="/" />;
+  if (!draft.segment) return <Redirect href="/" />;
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const p = plan.state === 'ready' ? plan.plan : plan.last;
   const stale = plan.state !== 'ready' || plan.stale;

@@ -3,7 +3,7 @@ import type { Href } from 'expo-router';
 import type { SessionValue } from '../session/context';
 import { deviceTimeZone } from '../first-win/reminder';
 import { primeOnboarding } from '../onboarding/useOnboarding';
-import { markSavingStart, startDraft, type StartDraft } from './draft';
+import { markSavingStart, setStartDraft, startDraft, type StartDraft } from './draft';
 
 /** Her plan could not be saved: her answers stay on the device, and her plan screen asks her to try again. */
 export const SAVE_AGAIN: Href = '/start/plan';
@@ -45,6 +45,7 @@ export async function finishStart(client: SessionValue['client'], doctorId: stri
   const done = !!read.profile?.completedAt;
   if (done && !holds(read.profile!, d)) {
     markSavingStart(false);
+    setStartDraft({ awaitingChoice: true });
     await primeOnboarding(client, doctorId).catch(() => null);
     return { to: '/today', saved: false };
   }
@@ -66,8 +67,9 @@ export async function finishStart(client: SessionValue['client'], doctorId: stri
   }
   markSavingStart(false);
   const name = d.name.trim();
-  // The name is a greeting, not the plan: a refusal here never stops her first note.
-  if (name) await client.identity.updateMe({ displayName: name }).catch(() => undefined);
+  // The name is a greeting, not the plan: a refusal here never stops her first note. Sent only with the plan it came
+  // with: a profile that already held these answers keeps the name it has.
+  if (name && !done) await client.identity.updateMe({ displayName: name }).catch(() => undefined);
   // The onboarding cache is loaded with her saved answers for the screens that read it.
   await primeOnboarding(client, doctorId).catch(() => null);
   const taster = await client.path

@@ -15,11 +15,16 @@ export interface StartDraft {
   date: string | null;
   minutes: DailyMinutes;
   name: string;
+  /**
+   * Her number already had a different saved plan (ADR-0034 §4): these answers wait on Today for her choice, Keep my
+   * plan or Use my new answers. Set only by finishStart; never for answers she did not send.
+   */
+  awaitingChoice: boolean;
 }
 
 /** Onboarding suggests 30 minutes to a doctor who is setting up (the board's example). */
 export const START_MINUTES: DailyMinutes = 30;
-const EMPTY: StartDraft = { segment: null, specialtyId: null, residencyYear: null, examId: null, date: null, minutes: START_MINUTES, name: '' };
+const EMPTY: StartDraft = { segment: null, specialtyId: null, residencyYear: null, examId: null, date: null, minutes: START_MINUTES, name: '', awaitingChoice: false };
 
 let draft: StartDraft = EMPTY;
 /** True from "Save my plan" until the answers are sent or dropped: the code screen finishes the start. */

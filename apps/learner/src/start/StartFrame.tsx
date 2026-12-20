@@ -1,9 +1,12 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { Button, RxMark, Screen, useLayout } from '@skillrx/ui';
-import { router } from 'expo-router';
-import type { ReactNode } from 'react';
+import { Redirect, router } from 'expo-router';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { FrameTop } from '../onboarding/FrameTop';
+import { useOnboarding } from '../onboarding/useOnboarding';
+import { useSession } from '../session/context';
+import { LeaveStart } from './LeaveStart';
 import { StepBar } from './StepBar';
 
 interface Props {
@@ -25,7 +28,17 @@ interface Props {
 export function StartFrame({ step, onBack, aside, footer, children }: Props) {
   const { layoutClass, asideWidth } = useLayout('form', true);
   const rail = asideWidth > 0;
-  const account = <Button variant="link" size="md" label="I have an account" onPress={() => router.push('/sign-in')} />;
+  // Signed in already (a new number met at "I have an account", OP17): the way out is signing out, asked first.
+  const signedIn = useSession().status === 'signedIn';
+  const [leaving, setLeaving] = useState(false);
+  // A doctor whose plan is saved never sees the opening (Back, a link, a reload): her plan is on Today.
+  const { load } = useOnboarding();
+  const planned = signedIn && load.state === 'ready' && !!load.data.profile?.completedAt;
+  const account = signedIn ? (
+    <Button variant="link" size="md" label="Sign out" onPress={() => setLeaving(true)} />
+  ) : (
+    <Button variant="link" size="md" label="I have an account" onPress={() => router.push('/sign-in')} />
+  );
   const top = onBack ? (
     <FrameTop onBack={onBack}>{step && layoutClass === 'phone' ? <StepBar step={step} /> : null}</FrameTop>
   ) : (
@@ -39,9 +52,12 @@ export function StartFrame({ step, onBack, aside, footer, children }: Props) {
       {account}
     </View>
   );
+  const leave = leaving && !onBack ? <LeaveStart onStay={() => setLeaving(false)} /> : null;
+  if (planned) return <Redirect href="/today" />;
   return (
     <Screen kind="form" card aside={aside} footer={footer}>
       {top}
+      {leave}
       {onBack && step && layoutClass !== 'phone' ? <View style={styles.bar}><StepBar step={step} /></View> : null}
       {children}
     </Screen>

@@ -1,4 +1,4 @@
-import type { Entitlement, Meter } from '@skillrx/contracts';
+import type { Entitlement, Meter, SwitchBody } from '@skillrx/contracts';
 import type { AppNav as NavKind } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
@@ -6,6 +6,7 @@ import { AppNav, type AppTab } from './AppNav';
 import { MeMenu } from './MeMenu';
 import { forgetLoads } from '../states/lastLoad';
 import { SwitchSheet } from '../switch/SwitchSheet';
+import { clearStartDraft } from '../start/draft';
 import { SubscribedBanner } from '../checkout/SubscribedBanner';
 import { useSubscribe } from '../checkout/useSubscribe';
 import { PlansSheet } from '../meter/PlansSheet';
@@ -23,12 +24,28 @@ export function useAppChrome(
   name: string | null,
   onSwitched: () => void,
   onSubscribed?: () => void,
-): { nav: (kind: NavKind) => ReactNode; sheets: ReactNode; banner: ReactNode; openSwitch: () => void; openLimit: (meter: Meter, due: number) => void } {
+): {
+  nav: (kind: NavKind) => ReactNode;
+  sheets: ReactNode;
+  banner: ReactNode;
+  openSwitch: () => void;
+  /** Change my goal opened with a change already made (her answers from the opening, ADR-0034 §4). */
+  openSwitchWith: (change: SwitchBody) => void;
+  openLimit: (meter: Meter, due: number) => void;
+} {
   const [me, setMe] = useState(false);
   const [switching, setSwitching] = useState(false);
   const [plans, setPlans] = useState(false);
   const [subscribed, setSubscribed] = useState<Entitlement | null>(null);
-  const openSwitch = useCallback(() => setSwitching(true), []);
+  const [switchWith, setSwitchWith] = useState<SwitchBody | undefined>(undefined);
+  const openSwitch = useCallback(() => {
+    setSwitchWith(undefined);
+    setSwitching(true);
+  }, []);
+  const openSwitchWith = useCallback((change: SwitchBody) => {
+    setSwitchWith(change);
+    setSwitching(true);
+  }, []);
   // At the daily limit the same sheet opens as the limit sheet (R1-179, D-89), with the server's meter and the cards due
   // the page already read (so its first frame is final, review H1); else as the plans.
   const [limit, setLimit] = useState<{ meter: Meter; due: number } | null>(null);
@@ -69,13 +86,15 @@ export function useAppChrome(
       />
       <SwitchSheet
         open={switching}
+        initial={switchWith}
         onClose={() => setSwitching(false)}
         onSwitched={() => {
           forgetLoads();
+          clearStartDraft(); // a saved switch, from any tab, answers "Welcome back" too
           onSwitched();
         }}
       />
     </>
   );
-  return { nav, sheets, banner, openSwitch, openLimit };
+  return { nav, sheets, banner, openSwitch, openSwitchWith, openLimit };
 }
