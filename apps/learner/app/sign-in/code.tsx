@@ -15,7 +15,7 @@ import { useCountdown } from '../../src/sign-in/useCountdown';
 import { useTerms } from '../../src/sign-in/useTerms';
 import { hrefFor } from '../../src/onboarding/resume';
 import { primeOnboarding } from '../../src/onboarding/useOnboarding';
-import { isSavingStart } from '../../src/start/draft';
+import { clearStartDraft, isSavingStart } from '../../src/start/draft';
 import { finishStart } from '../../src/start/finishStart';
 import { SavedPlanAside } from '../../src/start/SavedPlanAside';
 import { holdFor } from '../../src/me/deletion/hold';
@@ -92,12 +92,14 @@ export default function CodeEntry() {
       const back = takeAfterSignIn();
       // The ad measurement toast is left for the first screen after this one, so it is settled before leaving.
       // A doctor who came through the opening (ADR-0034): her answers are saved now, and her first note opens.
-      const [step] = await Promise.all([
-        opening ? finishStart(client, session.doctor.id) : stepHref(primeOnboarding(client, session.doctor.id)),
+      const [{ to: step, saved }] = await Promise.all([
+        opening ? finishStart(client, session.doctor.id) : stepHref(primeOnboarding(client, session.doctor.id)).then((to) => ({ to, saved: false })),
         adToastAfterSignIn(client, session, ad.allowed),
       ]);
       // An open request to delete this account comes before anything else, even a page that sent the doctor here.
       leaveSignIn(holdFor(session.doctor.id) ? '/keep-account' : back ? (back as Href) : step);
+      // Her answers are saved: dropped only now that the screens showing them are gone.
+      if (saved) clearStartDraft();
     } catch (e) {
       leaving.current = false;
       const lock = lockoutSeconds(e);
