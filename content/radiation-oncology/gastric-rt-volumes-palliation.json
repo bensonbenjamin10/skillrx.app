@@ -1,0 +1,2182 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "gastric-rt-volumes-palliation",
+  "title": "Gastric cancer radiotherapy: volumes, constraints, palliation and toxicity",
+  "book": "perez-brady-8e",
+  "chapter": 64,
+  "order": 3,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 32
+   },
+   {
+    "segment": "practice",
+    "minutes": 16
+   }
+  ],
+  "aliases": [
+   "Gastric cancer CTV",
+   "Postoperative gastric radiotherapy planning",
+   "Palliative radiotherapy for gastric bleeding",
+   "Haemostatic radiotherapy stomach",
+   "Gastric bed radiotherapy"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 4145,
+   "to": 4246
+  },
+  "guidelines": [
+   "NCCN Guidelines: Gastric Cancer (current version), Principles of Radiation Therapy",
+   "EORTC-ROG expert opinion on gastric and junction radiotherapy volumes (Matzinger, Radiother Oncol 2009)",
+   "QUANTEC (Int J Radiat Oncol Biol Phys 2010)",
+   "MASCC/ESMO antiemetic guideline 2016 (radiotherapy-induced nausea)",
+   "CTCAE v5.0"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-21T12:00:00Z"
+ },
+ "warmup": [
+  "q-gas-kidney",
+  "q-gas-bleed"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-gas-indications",
+   "level": 1,
+   "text": "When the stomach still needs radiation",
+   "minutes": 4
+  },
+  {
+   "type": "list",
+   "id": "b-gas-indications",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-gas-indications-1",
+     "text": [
+      {
+       "text": "After resection",
+       "bold": true
+      },
+      {
+       "text": ": R1 or R2 margins, and patients who reached surgery "
+      },
+      {
+       "text": "without preoperative therapy",
+       "bold": true
+      },
+      {
+       "text": " and had "
+      },
+      {
+       "text": "less than a D2 dissection",
+       "bold": true
+      },
+      {
+       "text": " with pT3 to T4 or node-positive disease (INT-0116 territory)."
+      }
+     ]
+    },
+    {
+     "id": "i-gas-indications-2",
+     "text": [
+      {
+       "text": "Localised but unresectable, or medically inoperable",
+       "bold": true
+      },
+      {
+       "text": " disease: chemoradiation with a fluoropyrimidine, with curative or palliative intent."
+      }
+     ]
+    },
+    {
+     "id": "i-gas-indications-3",
+     "text": [
+      {
+       "text": "Palliation",
+       "bold": true
+      },
+      {
+       "text": " of bleeding, pain or obstruction from the primary or nodes."
+      }
+     ]
+    },
+    {
+     "id": "i-gas-indications-4",
+     "text": [
+      {
+       "text": "Junction tumours",
+       "bold": true
+      },
+      {
+       "text": " before surgery follow the oesophageal pathway (CROSS); see 'Resectable oesophageal cancer: CROSS, ESOPEC and CheckMate 577'."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-gas-unresect",
+   "content": [
+    {
+     "text": "The case for chemoradiation in unresectable disease is old but real. In a double-blind Mayo trial ("
+    },
+    {
+     "text": "Moertel, Lancet 1969",
+     "bold": true
+    },
+    {
+     "text": "; 48 patients) adding "
+    },
+    {
+     "text": "5-FU to 35 to 40 Gy",
+     "bold": true
+    },
+    {
+     "text": " raised mean survival from about "
+    },
+    {
+     "text": "6 to 13 months",
+     "bold": true
+    },
+    {
+     "text": ", the first proof that 5-FU sensitises gastrointestinal cancers. The "
+    },
+    {
+     "text": "GITSG",
+     "bold": true
+    },
+    {
+     "text": " trial of split-course 50 Gy with 5-FU and semustine against chemotherapy alone had more early deaths in the combined arm, but "
+    },
+    {
+     "text": "long-term survival was 18% vs 7%",
+     "bold": true
+    },
+    {
+     "text": ", and all of the long-term survivors had had their primary resected with residual disease. Chemoradiation can therefore sterilise "
+    },
+    {
+     "text": "microscopic residual",
+     "bold": true
+    },
+    {
+     "text": " disease, which is the logic behind treating R1 resections."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-gas-indic",
+   "questionId": "q-gas-indic"
+  },
+  {
+   "type": "heading",
+   "id": "h-gas-volumes",
+   "level": 1,
+   "text": "Simulation, target volumes and technique",
+   "minutes": 11
+  },
+  {
+   "type": "list",
+   "id": "b-gas-sim",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-gas-sim-1",
+     "text": [
+      {
+       "text": "Fast for about 2 to 3 hours",
+       "bold": true
+      },
+      {
+       "text": " before simulation and every treatment, so the stomach is reproducibly small."
+      }
+     ]
+    },
+    {
+     "id": "i-gas-sim-2",
+     "text": [
+      {
+       "text": "Supine, arms above the head",
+       "bold": true
+      },
+      {
+       "text": ", in an immobilisation device; CT slices of "
+      },
+      {
+       "text": "3 to 5 mm",
+       "bold": true
+      },
+      {
+       "text": " through the whole region."
+      }
+     ]
+    },
+    {
+     "id": "i-gas-sim-3",
+     "text": [
+      {
+       "text": "Oral contrast",
+       "bold": true
+      },
+      {
+       "text": " to outline the stomach or remnant, and "
+      },
+      {
+       "text": "IV contrast",
+       "bold": true
+      },
+      {
+       "text": " to see the coeliac, hepatic and splenic vessels that carry the nodal CTV."
+      }
+     ]
+    },
+    {
+     "id": "i-gas-sim-4",
+     "text": [
+      {
+       "text": "4D-CT",
+       "bold": true
+      },
+      {
+       "text": " to measure respiratory motion; breath-hold or gating where available. Motion is often more than 1 cm cranio-caudally."
+      }
+     ]
+    },
+    {
+     "id": "i-gas-sim-5",
+     "text": [
+      {
+       "text": "For postoperative cases, fuse the "
+      },
+      {
+       "text": "preoperative CT, PET and endoscopy reports",
+       "bold": true
+      },
+      {
+       "text": ", and ask the surgeon for "
+      },
+      {
+       "text": "clips",
+       "bold": true
+      },
+      {
+       "text": " on the tumour bed. Re-plan if the patient loses more than about 10% of body weight."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-gas-gtv-ctv",
+   "content": [
+    {
+     "text": "Before surgery or for unresectable disease",
+     "bold": true
+    },
+    {
+     "text": ", the GTV is the primary and involved nodes from endoscopy, EUS, CT and PET together. Size alone does not define nodal involvement, so the "
+    },
+    {
+     "text": "CTV is drawn from known patterns of spread",
+     "bold": true
+    },
+    {
+     "text": ", not just what is visible. The EORTC-ROG expert opinion (Matzinger, Radiother Oncol 2009) divides the stomach into "
+    },
+    {
+     "text": "thirds",
+     "bold": true
+    },
+    {
+     "text": " and includes the part of the stomach at risk (proximal tumours: stomach sparing antrum and pylorus; middle: cardia to pylorus; distal: sparing cardia and fundus), with a generous mucosal margin from the GTV, about "
+    },
+    {
+     "text": "3 cm of duodenum",
+     "bold": true
+    },
+    {
+     "text": " if the pylorus is invaded, and the "
+    },
+    {
+     "text": "nodal stations for that third",
+     "bold": true
+    },
+    {
+     "text": ", drawn as the "
+    },
+    {
+     "text": "vessel plus about 5 mm",
+     "bold": true
+    },
+    {
+     "text": ". Add an ITV from 4D-CT (or about "
+    },
+    {
+     "text": "1.5 cm",
+     "bold": true
+    },
+    {
+     "text": " if motion is not measured) and a PTV of about "
+    },
+    {
+     "text": "5 mm",
+     "bold": true
+    },
+    {
+     "text": " with daily image guidance."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-gas-postop-ctv",
+   "content": [
+    {
+     "text": "After surgery",
+     "bold": true
+    },
+    {
+     "text": " the CTV has four parts: the "
+    },
+    {
+     "text": "tumour bed",
+     "bold": true
+    },
+    {
+     "text": " (rebuilt from preoperative imaging and clips), the "
+    },
+    {
+     "text": "anastomoses and stumps",
+     "bold": true
+    },
+    {
+     "text": ", the "
+    },
+    {
+     "text": "remnant stomach",
+     "bold": true
+    },
+    {
+     "text": " when one is left, and the "
+    },
+    {
+     "text": "regional nodes",
+     "bold": true
+    },
+    {
+     "text": ". A contouring atlas (Wo, Pract Radiat Oncol 2013) lists the stations by tumour site, and the table below follows it. Include the remnant when at least "
+    },
+    {
+     "text": "two-thirds of one kidney can still be spared",
+     "bold": true
+    },
+    {
+     "text": "; leave it out when pathology shows wide margins (more than 5 cm) and including it would add much toxicity. For "
+    },
+    {
+     "text": "node-negative",
+     "bold": true
+    },
+    {
+     "text": " tumours with "
+    },
+    {
+     "text": "at least 16 nodes examined",
+     "bold": true
+    },
+    {
+     "text": " and wide margins, nodal irradiation may be optional, though many still cover the coeliac and para-aortic nodes. Para-aortic coverage usually runs to about "
+    },
+    {
+     "text": "mid-L3",
+     "bold": true
+    },
+    {
+     "text": " in node-positive disease."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-gas-ctv-table",
+   "caption": "Postoperative CTV by tumour site (after Wo 2013 and the EORTC-ROG opinion)",
+   "rowHeaders": true,
+   "columns": [
+    "Primary site and operation",
+    "Mucosa and bed",
+    "Nodal stations"
+   ],
+   "rows": [
+    {
+     "id": "r-gas-ctv-table-1",
+     "cells": [
+      [
+       {
+        "text": "Proximal third or cardia; oesophagogastrectomy"
+       }
+      ],
+      [
+       {
+        "text": "3 to 4 cm of oesophagus and stomach at the anastomosis; bed including the medial two-thirds of the left hemidiaphragm"
+       }
+      ],
+      [
+       {
+        "text": "1 to 4, 7, 9 to 11 (consider 12 and 13); junction involvement adds 19, 20, 110 and 111"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-gas-ctv-table-2",
+     "cells": [
+      [
+       {
+        "text": "Middle third; total gastrectomy with Roux-en-Y"
+       }
+      ],
+      [
+       {
+        "text": "3 to 4 cm of oesophagus and jejunum at the anastomosis; bed"
+       }
+      ],
+      [
+       {
+        "text": "3 to 11 (consider 12 and 13; 1 and 2 if the proximal third is involved)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-gas-ctv-table-3",
+     "cells": [
+      [
+       {
+        "text": "Distal third; distal gastrectomy"
+       }
+      ],
+      [
+       {
+        "text": "3 to 4 cm of remnant stomach and jejunum; 3 to 4 cm of duodenal stump; bed"
+       }
+      ],
+      [
+       {
+        "text": "3 to 9 and 11 to 13 (splenic hilum, 10, optional)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-gas-kidney-side",
+   "content": [
+    {
+     "text": "Which kidney goes in depends on where the tumour was.",
+     "bold": true
+    },
+    {
+     "text": " Proximal tumours put "
+    },
+    {
+     "text": "half or more of the left kidney",
+     "bold": true
+    },
+    {
+     "text": " in the field, so the right kidney must be spared; distal tumours with a narrow duodenal margin take in the "
+    },
+    {
+     "text": "right kidney",
+     "bold": true
+    },
+    {
+     "text": ", so the left must be spared. Know the split renal function before you choose."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-gas-technique",
+   "content": [
+    {
+     "text": "Older plans used "
+    },
+    {
+     "text": "AP-PA fields",
+     "bold": true
+    },
+    {
+     "text": " (about 15 x 15 cm) or a four-field box with laterals limited to about 20 Gy by liver and kidney. Today "
+    },
+    {
+     "text": "IMRT or VMAT",
+     "bold": true
+    },
+    {
+     "text": " is preferred: dosimetric studies show lower kidney, liver, heart and cord dose, and in a 202-patient single-centre series "
+    },
+    {
+     "text": "grade 3 to 4 acute toxicity fell from 70% with 3D-CRT to 49% with IMRT",
+     "bold": true
+    },
+    {
+     "text": ", with fewer feeding tubes, admissions and breaks. The price of conformality is the risk of a "
+    },
+    {
+     "text": "geographic miss",
+     "bold": true
+    },
+    {
+     "text": ", so contours need peer review, and treatment needs "
+    },
+    {
+     "text": "daily IGRT (CBCT)",
+     "bold": true
+    },
+    {
+     "text": ", matched to clips and soft tissue with attention to gastric filling. Use "
+    },
+    {
+     "text": "high-energy photons",
+     "bold": true
+    },
+    {
+     "text": " for 3D plans. TOPGEAR's quality assurance found that more than a quarter of first plans needed correcting."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-gas-ctv-trap",
+   "title": "Where people go wrong: drawing the remnant and forgetting the nodes",
+   "content": [
+    {
+     "text": "Residents often contour the remnant and anastomosis carefully and then trim the nodal CTV to save kidney. Relapse maps after D2 surgery (and the ARTIST failure analysis) show that "
+    },
+    {
+     "text": "para-aortic, hepatoduodenal and peripancreatic nodes",
+     "bold": true
+    },
+    {
+     "text": " are the commonest sites of nodal failure. Spare kidney through IMRT and beam angles, not by cutting the "
+    },
+    {
+     "text": "coeliac, para-aortic and porta hepatis",
+     "bold": true
+    },
+    {
+     "text": " volumes in node-positive disease."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-gas-ctv-distal",
+   "questionId": "q-gas-ctv-distal"
+  },
+  {
+   "type": "question",
+   "id": "b-q-gas-motion",
+   "questionId": "q-gas-motion"
+  },
+  {
+   "type": "heading",
+   "id": "h-gas-dose",
+   "level": 1,
+   "text": "Dose and organs at risk",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-gas-dose",
+   "content": [
+    {
+     "text": "NCCN: 45 to 50.4 Gy in 1.8 Gy fractions",
+     "bold": true
+    },
+    {
+     "text": " with concurrent fluoropyrimidine (capecitabine or infusional 5-FU), preoperatively or postoperatively. A "
+    },
+    {
+     "text": "boost to 50.4 to 54 Gy",
+     "bold": true
+    },
+    {
+     "text": " may be added to an R1 margin or residual disease if bowel allows. Higher doses ("
+    },
+    {
+     "text": "55 to 60 Gy",
+     "bold": true
+    },
+    {
+     "text": ") to small residual volumes have been reported with good local control (Mayo, an Italian hyperfractionated series to 55 Gy), but only with IMRT, a small bowel and stomach volume, and consent about a higher risk of grade 3 to 4 bleeding and ulceration."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-gas-oar",
+   "caption": "Organ-at-risk limits for gastric radiotherapy at 45 to 50.4 Gy",
+   "rowHeaders": true,
+   "columns": [
+    "Organ",
+    "Limit",
+    "Source"
+   ],
+   "rows": [
+    {
+     "id": "r-gas-oar-1",
+     "cells": [
+      [
+       {
+        "text": "Kidneys"
+       }
+      ],
+      [
+       {
+        "text": "At least 70% of one functioning kidney under 20 Gy; no more than 50% of combined functional renal volume above 20 Gy"
+       }
+      ],
+      [
+       {
+        "text": "8e text, from the EORTC-ROG opinion"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-gas-oar-2",
+     "cells": [
+      [
+       {
+        "text": "Kidneys (both)"
+       }
+      ],
+      [
+       {
+        "text": "Mean under 15 to 18 Gy; V20 under 32%"
+       }
+      ],
+      [
+       {
+        "text": "QUANTEC"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-gas-oar-3",
+     "cells": [
+      [
+       {
+        "text": "Liver"
+       }
+      ],
+      [
+       {
+        "text": "At least 70% of the liver under 30 Gy (V30 under 30%); mean under about 30 Gy"
+       }
+      ],
+      [
+       {
+        "text": "8e text; QUANTEC"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-gas-oar-4",
+     "cells": [
+      [
+       {
+        "text": "Spinal cord"
+       }
+      ],
+      [
+       {
+        "text": "Maximum 45 Gy in 1.8 Gy fractions (lower with novel radiosensitising drugs)"
+       }
+      ],
+      [
+       {
+        "text": "8e text; QUANTEC (50 Gy for under 1% myelopathy)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-gas-oar-5",
+     "cells": [
+      [
+       {
+        "text": "Heart"
+       }
+      ],
+      [
+       {
+        "text": "V40 under 30%, V25 under 50%; keep the left ventricle low"
+       }
+      ],
+      [
+       {
+        "text": "8e text"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-gas-oar-6",
+     "cells": [
+      [
+       {
+        "text": "Small bowel and duodenum outside the target"
+       }
+      ],
+      [
+       {
+        "text": "Keep hot spots out; avoid more than about 50 Gy to bowel loops"
+       }
+      ],
+      [
+       {
+        "text": "Common practice"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-gas-renal",
+   "content": [
+    {
+     "text": "Kidney is the dose-limiting organ for most plans. Late renal decline after gastric radiation appears "
+    },
+    {
+     "text": "18 months or more",
+     "bold": true
+    },
+    {
+     "text": " after treatment, can present as "
+    },
+    {
+     "text": "hypertension",
+     "bold": true
+    },
+    {
+     "text": ", and follows dose-volume measures. When a large part of one kidney cannot be spared, get a "
+    },
+    {
+     "text": "DMSA or DTPA split-function renogram",
+     "bold": true
+    },
+    {
+     "text": " first, and check creatinine clearance; a patient with one poorly working kidney cannot afford to lose the other. Platinum and other nephrotoxic drugs add to the risk."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-gas-kidney",
+   "questionId": "q-gas-kidney"
+  },
+  {
+   "type": "heading",
+   "id": "h-gas-pall-tox",
+   "level": 1,
+   "text": "Palliation, toxicity and follow-up",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-gas-pall",
+   "content": [
+    {
+     "text": "Palliative radiation",
+     "bold": true
+    },
+    {
+     "text": " helps "
+    },
+    {
+     "text": "bleeding, pain and obstruction",
+     "bold": true
+    },
+    {
+     "text": " from an unresectable primary in about "
+    },
+    {
+     "text": "two-thirds to three-quarters",
+     "bold": true
+    },
+    {
+     "text": " of patients. A systematic review (Tey, Oncotarget 2017) pooled response rates of "
+    },
+    {
+     "text": "74% for bleeding, 67% for pain and 68% for obstruction",
+     "bold": true
+    },
+    {
+     "text": ", and found "
+    },
+    {
+     "text": "no better bleeding control with a BED of 39 Gy or more",
+     "bold": true
+    },
+    {
+     "text": " than with lower doses. A Japanese prospective trial of patients who needed transfusion found bleeding controlled in "
+    },
+    {
+     "text": "56% at 2 weeks, 78% at 4 weeks and 90% at 8 weeks",
+     "bold": true
+    },
+    {
+     "text": ", again with no dose-response; a Singapore prospective study using "
+    },
+    {
+     "text": "36 Gy in 12 fractions",
+     "bold": true
+    },
+    {
+     "text": " reported symptom response in most patients, but median survival was under 3 months. An Italian multicentre series (RANTIGA, Strahlenther Onkol 2026; 100 patients, most given "
+    },
+    {
+     "text": "30 Gy in 10 fractions",
+     "bold": true
+    },
+    {
+     "text": ") found haemoglobin stable without further transfusion at 4 weeks in "
+    },
+    {
+     "text": "95%",
+     "bold": true
+    },
+    {
+     "text": ", though bleeding "
+    },
+    {
+     "text": "returned in about 38%",
+     "bold": true
+    },
+    {
+     "text": " after a median of about 5 months. Common schedules are "
+    },
+    {
+     "text": "8 Gy single fraction, 20 Gy in 5, and 30 Gy in 10",
+     "bold": true
+    },
+    {
+     "text": ": choose by expected survival and travel, not by hope of a bigger effect."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-gas-bleed-plan",
+   "content": [
+    {
+     "text": "For "
+    },
+    {
+     "text": "haemostatic",
+     "bold": true
+    },
+    {
+     "text": " radiation, treat the "
+    },
+    {
+     "text": "visible tumour with a margin",
+     "bold": true
+    },
+    {
+     "text": " (no elective nodes) using a simple 3D or AP-PA plan, with the patient fasted. Bleeding usually slows within days to 2 weeks, so bridge with "
+    },
+    {
+     "text": "transfusion, PPI and tranexamic acid",
+     "bold": true
+    },
+    {
+     "text": "; acute brisk bleeding needs "
+    },
+    {
+     "text": "endoscopic haemostasis or transarterial embolisation",
+     "bold": true
+    },
+    {
+     "text": " first. Re-bleeding can be re-treated. For "
+    },
+    {
+     "text": "outlet obstruction",
+     "bold": true
+    },
+    {
+     "text": ", an endoscopic stent acts fastest; "
+    },
+    {
+     "text": "gastrojejunostomy",
+     "bold": true
+    },
+    {
+     "text": " suits patients expected to live longer; radiation helps when neither is possible or to keep a stent clear."
+    }
+   ]
+  },
+  {
+   "type": "algorithm",
+   "id": "b-gas-bleed-alg",
+   "title": "Bleeding from unresectable gastric cancer",
+   "nodes": [
+    {
+     "id": "n-stable",
+     "text": "Is the patient haemodynamically stable?",
+     "branches": [
+      {
+       "label": "No, brisk bleeding",
+       "outcome": "Resuscitate; urgent endoscopic haemostasis or transarterial embolisation; consider radiation once stable."
+      },
+      {
+       "label": "Yes, slow or chronic bleeding",
+       "to": "n-prog"
+      }
+     ]
+    },
+    {
+     "id": "n-prog",
+     "text": "Expected survival and fitness?",
+     "branches": [
+      {
+       "label": "Weeks, poor performance status",
+       "outcome": "8 Gy single fraction (or 20 Gy/5) to the tumour with margin, with transfusion, PPI and tranexamic acid."
+      },
+      {
+       "label": "Months, still fit for chemotherapy",
+       "outcome": "30 Gy/10 or 20 Gy/5, then systemic therapy; re-treat if bleeding returns."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-gas-india-pall",
+   "content": [
+    {
+     "text": "In Indian practice most patients with gastric cancer are first seen with "
+    },
+    {
+     "text": "advanced, often bleeding or obstructing disease",
+     "bold": true
+    },
+    {
+     "text": ", and many travel far to treatment. "
+    },
+    {
+     "text": "Short haemostatic schedules (a single 8 Gy fraction or 20 Gy in 5)",
+     "bold": true
+    },
+    {
+     "text": " delivered on a cobalt unit or linear accelerator give most of the benefit with least travel and cost, which suits the evidence that higher BED does not control bleeding better. Resource-stratified Indian guidance favours these schedules alongside "
+    },
+    {
+     "text": "endoscopic haemostasis, oral iron and transfusion",
+     "bold": true
+    },
+    {
+     "text": ", and early referral to palliative care."
+    }
+   ],
+   "sources": [
+    "National Cancer Grid (India) guidelines for gastric cancer",
+    "Tata Memorial Centre evidence-based management guidelines: gastrointestinal cancers"
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-gas-acute",
+   "content": [
+    {
+     "text": "Acute effects",
+     "bold": true
+    },
+    {
+     "text": " of 45 to 50.4 Gy to the upper abdomen are "
+    },
+    {
+     "text": "nausea, anorexia, fatigue, dyspepsia and weight loss",
+     "bold": true
+    },
+    {
+     "text": ", with diarrhoea, oesophagitis in junction fields, and cytopenias from concurrent chemotherapy. MASCC/ESMO rate upper-abdominal radiation as "
+    },
+    {
+     "text": "moderately emetogenic",
+     "bold": true
+    },
+    {
+     "text": ": give a "
+    },
+    {
+     "text": "5-HT3 antagonist prophylactically",
+     "bold": true
+    },
+    {
+     "text": " before each fraction, with short-course dexamethasone if needed. Add a PPI, see the patient weekly with weight and blood counts, plan "
+    },
+    {
+     "text": "dietitian review and enteral feeding",
+     "bold": true
+    },
+    {
+     "text": " (a feeding jejunostomy placed at surgery is ideal) and IV fluids early. Grade nausea by "
+    },
+    {
+     "text": "CTCAE v5",
+     "bold": true
+    },
+    {
+     "text": ": grade 3 means oral intake too low to cope, needing tube feeding, parenteral nutrition or admission. A US cancer database study linked "
+    },
+    {
+     "text": "total treatment interruptions of more than about a week",
+     "bold": true
+    },
+    {
+     "text": " with worse survival, so supportive care is not optional."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-gas-late",
+   "content": [
+    {
+     "text": "Late effects.",
+     "bold": true
+    },
+    {
+     "text": " Historic Walter Reed data (old orthovoltage and large fractions) suggested "
+    },
+    {
+     "text": "ulceration in about a fifth of patients at 45 to 59 Gy",
+     "bold": true
+    },
+    {
+     "text": ". With modern 1.8 to 2 Gy fractions, serious gastric late effects are "
+    },
+    {
+     "text": "uncommon below about 50 Gy",
+     "bold": true
+    },
+    {
+     "text": ", reported in up to about 9% at 50 to 55 Gy and "
+    },
+    {
+     "text": "5 to 15% at 60 Gy",
+     "bold": true
+    },
+    {
+     "text": ". Moderate doses also cut acid secretion, which is why radiation once treated peptic ulcers. Watch for "
+    },
+    {
+     "text": "renal decline and hypertension",
+     "bold": true
+    },
+    {
+     "text": " years later, cardiac effects when the heart V30 is high (pericardial effusion) and, after gastrectomy, "
+    },
+    {
+     "text": "B12, iron, calcium and vitamin D deficiency",
+     "bold": true
+    },
+    {
+     "text": " and dumping. A prophylactic PPI is reasonable when a large stomach or duodenal volume gets more than 45 Gy, though its preventive value is unproven."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-gas-followup",
+   "content": [
+    {
+     "text": "Follow-up",
+     "bold": true
+    },
+    {
+     "text": " (NCCN): history and examination every 3 to 6 months for 1 to 2 years, then every 6 to 12 months to 5 years; CT as clinically indicated (often 6 to 12 monthly for 2 to 3 years after curative treatment); endoscopy for those with a remaining stomach after partial resection; and lifelong "
+    },
+    {
+     "text": "B12",
+     "bold": true
+    },
+    {
+     "text": " after total gastrectomy, with iron and nutritional checks. Treat H. pylori if found in the remnant."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-gas-bleed",
+   "questionId": "q-gas-bleed"
+  },
+  {
+   "type": "question",
+   "id": "b-q-gas-nausea",
+   "questionId": "q-gas-nausea"
+  },
+  {
+   "type": "summary",
+   "id": "b-gas-sum3",
+   "points": [
+    {
+     "id": "p1",
+     "text": [
+      {
+       "text": "Indications: R1/R2; less than D2 without preoperative therapy and pT3-4 or N+; unresectable or inoperable; palliation."
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "text": [
+      {
+       "text": "Simulate fasted, arms up, oral and IV contrast, 4D-CT; ITV about 1.5 cm without motion data, PTV about 5 mm."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "text": [
+      {
+       "text": "Postoperative CTV: bed, anastomoses and stumps, remnant (if one kidney's two-thirds can be spared), nodes by site; vessels plus 5 mm."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "text": [
+      {
+       "text": "Dose 45 to 50.4 Gy in 1.8 Gy with a fluoropyrimidine; IMRT or VMAT with daily IGRT."
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "text": [
+      {
+       "text": "Kidney: 70% of one functioning kidney under 20 Gy; check split function. Liver 70% under 30 Gy; cord 45 Gy."
+      }
+     ]
+    },
+    {
+     "id": "p6",
+     "text": [
+      {
+       "text": "Palliation: bleeding responds in about three-quarters; no dose-response; 8 Gy x1, 20 Gy/5 or 30 Gy/10."
+      }
+     ]
+    },
+    {
+     "id": "p7",
+     "text": [
+      {
+       "text": "Toxicity: 5-HT3 prophylaxis, PPI, weekly weight, feeding support; keep breaks under a week; lifelong B12 after total gastrectomy."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-gas-indic",
+   "stem": [
+    {
+     "text": "Which patient has the strongest indication for postoperative chemoradiation today?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "pT3 N1 after perioperative FLOT and an R0 D2 gastrectomy"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "pT3 N2 after upfront gastrectomy with a D1 dissection and no preoperative therapy"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "pT1b N0 after R0 distal gastrectomy"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "pT2 N0 after perioperative FLOT with a pathological complete response in the nodes"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Node-positive disease tempts the addition of radiation, but after FLOT and R0 D2 surgery CRITICS and TOPGEAR showed no gain; complete the chemotherapy."
+      }
+     ],
+     "C": [
+      {
+       "text": "Early node-negative disease after R0 resection needs no adjuvant radiation."
+      }
+     ],
+     "D": [
+      {
+       "text": "Good response and R0 surgery: complete the postoperative chemotherapy only."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Less than D2, no preoperative treatment, and node-positive",
+      "bold": true
+     },
+     {
+      "text": " is exactly the INT-0116 population: postoperative chemoradiation (45 to 50.4 Gy with a fluoropyrimidine) is recommended by NCCN, as it is for R1 resections."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Poor surgery, no prior chemo, nodes positive: INT-0116."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "No gain."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "No indication."
+      }
+     ],
+     "D": [
+      {
+       "text": "No indication."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Gastric Cancer"
+     },
+     {
+      "source": "Macdonald JS et al. N Engl J Med 2001;345:725"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "indications"
+   ],
+   "teaches": [
+    "b-gas-indications"
+   ]
+  },
+  {
+   "id": "q-gas-ctv-distal",
+   "stem": [
+    {
+     "text": "After a distal gastrectomy for a pT3 N2 antral cancer with a narrow duodenal margin, which structure must the postoperative CTV include?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "The gastric fundus and left paracardial nodes only"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The duodenal stump with about 3 to 4 cm margin, and stations 5, 6, 8, 12 and 13"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The lower mediastinum to the carina"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Only the anastomosis, because nodes were dissected"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Proximal stations are low risk for antral tumours."
+      }
+     ],
+     "C": [
+      {
+       "text": "Mediastinal coverage is for junction tumours."
+      }
+     ],
+     "D": [
+      {
+       "text": "Nodes are at high risk in N2 disease even after dissection; INT-0116 fields always covered them."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Antral tumours drain to the "
+     },
+     {
+      "text": "supra- and infrapyloric, common hepatic, hepatoduodenal and pancreatic head",
+      "bold": true
+     },
+     {
+      "text": " nodes, and a narrow duodenal margin puts the "
+     },
+     {
+      "text": "duodenal stump",
+      "bold": true
+     },
+     {
+      "text": " at risk. Cover the remnant and jejunal anastomosis too, and spare the left kidney."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Antrum: think pylorus, porta, pancreas head and stump."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Wrong side."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Junction only."
+      }
+     ],
+     "D": [
+      {
+       "text": "Nodes at risk."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Wo JY et al. Pract Radiat Oncol 2013"
+     },
+     {
+      "source": "Smalley SR et al. Int J Radiat Oncol Biol Phys 2002;52:283"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "contouring"
+   ],
+   "teaches": [
+    "b-gas-ctv-table"
+   ]
+  },
+  {
+   "id": "q-gas-motion",
+   "stem": [
+    {
+     "text": "No 4D-CT is available for a preoperative gastric plan. What margin from CTV to ITV does the EORTC-ROG opinion suggest?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "5 mm in all directions"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "About 1.5 cm in all directions"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "3 cm cranio-caudally, none radially"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "No margin; the PTV covers motion"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "5 mm is the suggested ITV-to-PTV margin for set-up, not for organ motion."
+      }
+     ],
+     "C": [
+      {
+       "text": "Motion is mostly cranio-caudal, but the stomach also moves and changes shape in other directions."
+      }
+     ],
+     "D": [
+      {
+       "text": "Set-up margins do not absorb respiratory motion of 1 cm or more."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Without measured motion, add about "
+     },
+     {
+      "text": "1.5 cm to make the ITV",
+      "bold": true
+     },
+     {
+      "text": ", then about "
+     },
+     {
+      "text": "5 mm for the PTV",
+      "bold": true
+     },
+     {
+      "text": ". With 4D-CT, breath-hold or gating, these can be individualised and reduced."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "No 4D-CT: 15 then 5."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Set-up margin."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Too narrow a view."
+      }
+     ],
+     "D": [
+      {
+       "text": "Unsafe."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Matzinger O et al. Radiother Oncol 2009;92:164"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "planning"
+   ],
+   "teaches": [
+    "b-gas-gtv-ctv"
+   ]
+  },
+  {
+   "id": "q-gas-kidney",
+   "stem": [
+    {
+     "text": "Planning a postoperative field for a proximal gastric cancer, half the left kidney lies in the PTV. What is the best next step?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Accept it if the mean dose to both kidneys is below 25 Gy"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Spare the right kidney strongly (at least 70% under 20 Gy) and check split renal function"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Remove the coeliac nodes from the CTV"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Switch to AP-PA fields to lower kidney dose"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "A combined mean of 25 Gy exceeds the QUANTEC bilateral limit of about 15 to 18 Gy."
+      }
+     ],
+     "C": [
+      {
+       "text": "Trimming the coeliac nodes risks a nodal miss in the commonest failure area."
+      }
+     ],
+     "D": [
+      {
+       "text": "AP-PA fields usually increase, not decrease, kidney dose compared with IMRT."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "For proximal tumours the left kidney is sacrificed in part, so "
+     },
+     {
+      "text": "the right kidney must carry function",
+      "bold": true
+     },
+     {
+      "text": ": keep "
+     },
+     {
+      "text": "at least 70% of it under 20 Gy",
+      "bold": true
+     },
+     {
+      "text": ", and confirm with a "
+     },
+     {
+      "text": "split-function renogram",
+      "bold": true
+     },
+     {
+      "text": " that it works well enough to rely on."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Proximal tumour: protect the right kidney and prove it works."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Too high."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Unsafe."
+      }
+     ],
+     "D": [
+      {
+       "text": "Worse dose."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "QUANTEC: Dawson LA et al. Int J Radiat Oncol Biol Phys 2010;76:S108"
+     },
+     {
+      "source": "Matzinger O et al. Radiother Oncol 2009;92:164"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "planning"
+   ],
+   "teaches": [
+    "b-gas-kidney-side",
+    "b-gas-oar"
+   ]
+  },
+  {
+   "id": "q-gas-bleed",
+   "stem": [
+    {
+     "text": "A 74-year-old with unresectable gastric cancer, performance status 3 and a slow ooze needing two units of blood a week, is referred for radiation. Which plan best fits the evidence?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "50.4 Gy in 28 fractions with capecitabine to the stomach and nodes"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "8 Gy in a single fraction (or 20 Gy in 5) to the tumour with a margin"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "No radiation: it works only after 8 weeks"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "30 Gy in 10 fractions is mandatory because lower BED does not control bleeding"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Radical chemoradiation seems thorough but is too long and toxic for a patient with weeks to live."
+      }
+     ],
+     "C": [
+      {
+       "text": "Response grows over time, but more than half respond by 2 weeks."
+      }
+     ],
+     "D": [
+      {
+       "text": "Pooled data show no better bleeding control with BED of 39 Gy or more."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Bleeding responds in about "
+     },
+     {
+      "text": "three-quarters of patients",
+      "bold": true
+     },
+     {
+      "text": ", with "
+     },
+     {
+      "text": "no clear dose-response",
+      "bold": true
+     },
+     {
+      "text": ". In a frail patient, a "
+     },
+     {
+      "text": "single 8 Gy or 20 Gy in 5",
+      "bold": true
+     },
+     {
+      "text": " to the tumour, with transfusion, PPI and tranexamic acid as a bridge, gives the benefit with the least burden."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Bleeding stomach, short life: short course."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Too much."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Responds earlier."
+      }
+     ],
+     "D": [
+      {
+       "text": "No dose-response."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Tey J et al. Oncotarget 2017;8:25797"
+     },
+     {
+      "source": "NCCN Guidelines: Gastric Cancer"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "palliation"
+   ],
+   "teaches": [
+    "b-gas-pall"
+   ]
+  },
+  {
+   "id": "q-gas-nausea",
+   "stem": [
+    {
+     "text": "What is the recommended antiemetic prophylaxis for a patient starting 45 Gy to the upper abdomen?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "None until nausea appears"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "A 5-HT3 receptor antagonist before each fraction, with or without short-course dexamethasone"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "An NK1 antagonist plus olanzapine before every fraction"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Metoclopramide only, as rescue"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Waiting for symptoms is the habit for low-risk sites, but upper-abdominal radiation is moderate risk."
+      }
+     ],
+     "C": [
+      {
+       "text": "Triple therapy is for highly emetogenic chemotherapy, not upper-abdominal radiation."
+      }
+     ],
+     "D": [
+      {
+       "text": "Rescue alone under-treats a moderate-risk field."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "MASCC/ESMO class upper-abdominal radiation as "
+     },
+     {
+      "text": "moderate emetic risk",
+      "bold": true
+     },
+     {
+      "text": ": give "
+     },
+     {
+      "text": "5-HT3 antagonist prophylaxis",
+      "bold": true
+     },
+     {
+      "text": ", with optional short dexamethasone. Preventing nausea prevents weight loss and breaks."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Upper abdomen: moderate risk, 5-HT3 up front."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Under-treats."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Over-treats."
+      }
+     ],
+     "D": [
+      {
+       "text": "Rescue only."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Ruhlmann CH et al. Support Care Cancer 2017;25:309 (MASCC/ESMO radiotherapy antiemetics)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "toxicity"
+   ],
+   "teaches": [
+    "b-gas-acute"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-gas-moertel",
+   "front": [
+    {
+     "text": "Moertel 1969 trial result?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Adding 5-FU to 35 to 40 Gy for unresectable gastric cancer raised mean survival from about 6 to 13 months."
+    }
+   ],
+   "sourceBlockId": "b-gas-unresect",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-gitsg",
+   "front": [
+    {
+     "text": "GITSG unresectable gastric trial long-term survival?"
+    }
+   ],
+   "back": [
+    {
+     "text": "18% with chemoradiation vs 7% with chemotherapy alone."
+    }
+   ],
+   "sourceBlockId": "b-gas-unresect",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-itv",
+   "front": [
+    {
+     "text": "EORTC-ROG ITV and PTV margins without 4D-CT?"
+    }
+   ],
+   "back": [
+    {
+     "text": "CTV to ITV about 1.5 cm; ITV to PTV about 5 mm."
+    }
+   ],
+   "sourceBlockId": "b-gas-gtv-ctv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-nodal-ctv",
+   "front": [
+    {
+     "text": "How is the nodal CTV drawn around gastric nodal stations?"
+    }
+   ],
+   "back": [
+    {
+     "text": "The vessel plus about 5 mm."
+    }
+   ],
+   "sourceBlockId": "b-gas-gtv-ctv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-distal-nodes",
+   "front": [
+    {
+     "text": "Postoperative nodal stations for a distal third tumour?"
+    }
+   ],
+   "back": [
+    {
+     "text": "3 to 9 and 11 to 13; splenic hilum optional."
+    }
+   ],
+   "sourceBlockId": "b-gas-ctv-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-prox-nodes",
+   "front": [
+    {
+     "text": "Postoperative nodal stations for a proximal third tumour?"
+    }
+   ],
+   "back": [
+    {
+     "text": "1 to 4, 7, 9 to 11 (consider 12 to 13); add 19, 20, 110, 111 if the junction is involved."
+    }
+   ],
+   "sourceBlockId": "b-gas-ctv-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-imrt",
+   "front": [
+    {
+     "text": "IMRT vs 3D-CRT acute grade 3-4 toxicity in a 202-patient gastric series?"
+    }
+   ],
+   "back": [
+    {
+     "text": "49% vs 70%."
+    }
+   ],
+   "sourceBlockId": "b-gas-technique",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-dose",
+   "front": [
+    {
+     "text": "Standard dose for gastric chemoradiation?"
+    }
+   ],
+   "back": [
+    {
+     "text": "45 to 50.4 Gy in 1.8 Gy fractions with a fluoropyrimidine (NCCN)."
+    }
+   ],
+   "sourceBlockId": "b-gas-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-kidney-limit",
+   "front": [
+    {
+     "text": "Kidney constraint for gastric radiotherapy?"
+    }
+   ],
+   "back": [
+    {
+     "text": "At least 70% of one functioning kidney under 20 Gy; QUANTEC bilateral mean under 15 to 18 Gy."
+    }
+   ],
+   "sourceBlockId": "b-gas-oar",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-liver-limit",
+   "front": [
+    {
+     "text": "Liver constraint for gastric radiotherapy?"
+    }
+   ],
+   "back": [
+    {
+     "text": "At least 70% of liver under 30 Gy."
+    }
+   ],
+   "sourceBlockId": "b-gas-oar",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-renogram",
+   "front": [
+    {
+     "text": "When should you get a split renal function scan before gastric RT?"
+    }
+   ],
+   "back": [
+    {
+     "text": "When a large part of one kidney cannot be spared, or renal function is in doubt."
+    }
+   ],
+   "sourceBlockId": "b-gas-renal",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-pall-rates",
+   "front": [
+    {
+     "text": "Pooled palliative RT response rates in gastric cancer?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Bleeding 74%, pain 67%, obstruction 68% (Tey 2017)."
+    }
+   ],
+   "sourceBlockId": "b-gas-pall",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-bed39",
+   "front": [
+    {
+     "text": "Does higher BED improve bleeding control in gastric cancer?"
+    }
+   ],
+   "back": [
+    {
+     "text": "No: BED 39 Gy or more was no better than lower doses."
+    }
+   ],
+   "sourceBlockId": "b-gas-pall",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-emesis",
+   "front": [
+    {
+     "text": "Emetic risk class of upper-abdominal radiation?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Moderate: 5-HT3 antagonist prophylaxis, with or without dexamethasone (MASCC/ESMO)."
+    }
+   ],
+   "sourceBlockId": "b-gas-acute",
+   "kind": "manual"
+  },
+  {
+   "id": "c-gas-late-dose",
+   "front": [
+    {
+     "text": "Dose below which serious gastric late effects are uncommon with conventional fractions?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 50 Gy."
+    }
+   ],
+   "sourceBlockId": "b-gas-late",
+   "kind": "manual"
+  }
+ ]
+}

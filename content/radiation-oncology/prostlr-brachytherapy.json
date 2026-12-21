@@ -1,0 +1,2017 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "prostlr-brachytherapy",
+  "title": "Prostate brachytherapy monotherapy: LDR seeds, TG-137 dosimetry, HDR and toxicity",
+  "book": "perez-brady-8e",
+  "chapter": 72,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 36
+   },
+   {
+    "segment": "practice",
+    "minutes": 20
+   }
+  ],
+  "aliases": [
+   "Prostate seed implant",
+   "LDR prostate brachytherapy",
+   "Iodine-125 prostate implant",
+   "Postimplant dosimetry D90",
+   "HDR prostate monotherapy",
+   "RTOG 9805"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 4618,
+   "to": 4737
+  },
+  "guidelines": [
+   "NCCN Guidelines: Prostate Cancer (current version)",
+   "ABS consensus guideline for LDR prostate brachytherapy (Davis, Brachytherapy 2012)",
+   "AAPM TG-137 (Nath, Med Phys 2009)",
+   "ABS consensus guideline for HDR prostate brachytherapy (Yamada, Brachytherapy 2012)",
+   "GEC-ESTRO/EAU recommendations on permanent seed implantation (Ash, Radiother Oncol 2000; Salembier 2007)",
+   "AERB safety code for brachytherapy sources (India)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-21T12:00:00Z"
+ },
+ "warmup": [
+  "q-plrb-dose",
+  "q-plrb-bounce"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-plrb-select",
+   "level": 1,
+   "text": "Who is a good implant candidate",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-intro",
+   "content": [
+    {
+     "text": "Brachytherapy places the source inside the gland, so the dose falls off steeply at the capsule and the rectum and bladder receive far less than with any external beam. As "
+    },
+    {
+     "text": "monotherapy",
+     "bold": true
+    },
+    {
+     "text": " (no external beam, no ADT) it is a standard option for "
+    },
+    {
+     "text": "low-risk",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "favourable intermediate-risk",
+     "bold": true
+    },
+    {
+     "text": " disease (NCCN, ABS). It can be given as permanent low-dose-rate (LDR) seeds or as temporary high-dose-rate (HDR) iridium-192 catheters. Brachytherapy as a "
+    },
+    {
+     "text": "boost",
+     "bold": true
+    },
+    {
+     "text": " after pelvic external beam for unfavourable and high-risk disease (ASCENDE-RT, Hoskin) is taught in \"Intermediate- and high-risk prostate cancer: risk groups, PSMA staging and definitive radiation\". The physics of the sources and the TG-43 dose calculation are in \"Brachytherapy sources, source strength and calibration\" and \"The TG-43 dose formalism, dose-rate classes and implant systems\"."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-plrb-ci",
+   "caption": "Contraindications to prostate brachytherapy (after ABS 2012)",
+   "rowHeaders": true,
+   "columns": [
+    "Kind",
+    "Examples",
+    "Why"
+   ],
+   "rows": [
+    {
+     "id": "r-plrb-ci-1",
+     "cells": [
+      [
+       {
+        "text": "Absolute",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Life expectancy too short to benefit; unfit for anaesthesia; distant metastasis; no rectum for the ultrasound probe (prior abdominoperineal resection); a TURP defect too large to hold seeds; ataxia telangiectasia"
+       }
+      ],
+      [
+       {
+        "text": "Either no benefit, no safe procedure, or extreme radiosensitivity"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-ci-2",
+     "cells": [
+      [
+       {
+        "text": "Relative",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Severe urinary symptoms (high IPSS, often taken as over about 20); a large or recent TURP defect; a large median lobe; gland over about 60 cm³; prior pelvic radiation; inflammatory bowel disease"
+       }
+      ],
+      [
+       {
+        "text": "Each raises the risk of retention, incontinence, stricture or rectal injury, or makes even coverage hard"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-size",
+   "content": [
+    {
+     "text": "Gland size matters for two reasons. A large gland needs more seeds and more needles, and swells more after the implant, so retention is commoner. And the needles enter through the perineum under the "
+    },
+    {
+     "text": "pubic arch",
+     "bold": true
+    },
+    {
+     "text": ": in a man with a big gland and a narrow arch, the anterolateral parts of the gland sit behind bone and cannot be reached. A CT or transrectal ultrasound at the planning stage shows "
+    },
+    {
+     "text": "pubic arch interference",
+     "bold": true
+    },
+    {
+     "text": ". If the gland is too big, "
+    },
+    {
+     "text": "3 months of cytoreduction",
+     "bold": true
+    },
+    {
+     "text": " shrinks it by about a quarter to a third; the chapter's authors prefer "
+    },
+    {
+     "text": "bicalutamide or dutasteride",
+     "bold": true
+    },
+    {
+     "text": " to an LHRH agonist because sexual function is better preserved. Many centres also measure the "
+    },
+    {
+     "text": "post-void residual and urinary flow",
+     "bold": true
+    },
+    {
+     "text": " and turn down men with severe obstruction, or treat them with external beam instead."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-plrb-alt",
+   "content": [
+    {
+     "text": "An unsuitable implant costs the patient nothing in cure.",
+     "bold": true
+    },
+    {
+     "text": " For low-risk disease, moderate hypofractionation and SBRT give the same control; brachytherapy is chosen for convenience and side-effect profile, so do not force it on a poor candidate."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-plrb-select",
+   "questionId": "q-plrb-select"
+  },
+  {
+   "type": "heading",
+   "id": "h-plrb-ldr",
+   "level": 1,
+   "text": "LDR technique: isotopes, planning and the implant",
+   "minutes": 8
+  },
+  {
+   "type": "table",
+   "id": "b-plrb-isotopes",
+   "caption": "The three LDR isotopes for prostate implants (monotherapy doses from ABS and TG-137)",
+   "rowHeaders": true,
+   "columns": [
+    "Isotope",
+    "Half-life",
+    "Mean photon energy",
+    "Monotherapy dose",
+    "Boost dose (after EBRT)"
+   ],
+   "rows": [
+    {
+     "id": "r-plrb-isotopes-1",
+     "cells": [
+      [
+       {
+        "text": "Iodine-125",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 59.4 days"
+       }
+      ],
+      [
+       {
+        "text": "About 28 keV"
+       }
+      ],
+      [
+       {
+        "text": "145 Gy",
+        "bold": true
+       },
+       {
+        "text": " (144-145)"
+       }
+      ],
+      [
+       {
+        "text": "108-110 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-isotopes-2",
+     "cells": [
+      [
+       {
+        "text": "Palladium-103",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 17 days"
+       }
+      ],
+      [
+       {
+        "text": "About 21 keV"
+       }
+      ],
+      [
+       {
+        "text": "125 Gy",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "90-100 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-isotopes-3",
+     "cells": [
+      [
+       {
+        "text": "Caesium-131",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 9.7 days"
+       }
+      ],
+      [
+       {
+        "text": "About 30 keV"
+       }
+      ],
+      [
+       {
+        "text": "115 Gy",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 85 Gy"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-isotope-choice",
+   "content": [
+    {
+     "text": "The prescribed dose is the "
+    },
+    {
+     "text": "total dose delivered as the seeds decay completely",
+     "bold": true
+    },
+    {
+     "text": ", prescribed to the isodose that covers the planning volume. The shorter the half-life, the higher the initial dose rate and the sooner the dose is given: palladium and caesium give a sharper, earlier peak of urinary irritation that settles sooner, while iodine symptoms last longer but are milder. In a randomised comparison of I-125 (144 Gy) with Pd-103 (125 Gy) for low-risk disease, 3-year biochemical control was the same (about 89% vs 91%), and in a randomised comparison of I-125 (144 Gy) with Cs-131 (115 Gy) 9-year biochemical relapse-free survival (about 87% vs 84%) and quality of life were also similar. The isotope matters less than the "
+    },
+    {
+     "text": "quality of the implant",
+     "bold": true
+    },
+    {
+     "text": ": in the I-125 vs Pd-103 trial, men whose D90 fell below 100% had about 82% control, against 97% when it reached 100%."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-plan",
+   "content": [
+    {
+     "text": "Two planning methods are used. In "
+    },
+    {
+     "text": "preplanning",
+     "bold": true
+    },
+    {
+     "text": ", a transrectal ultrasound volume study days or weeks before the implant gives the contours, and seed positions are planned on it; in theatre the needles copy the plan. Its weakness is that the gland's shape and position on the day (probe pressure, leg position, needle-induced swelling) differ from the study, so seeds end up away from their planned positions. "
+    },
+    {
+     "text": "Intraoperative (real-time) planning",
+     "bold": true
+    },
+    {
+     "text": " contours the gland on the ultrasound in theatre after the peripheral needles are in, optimises the seed pattern on the computer in minutes, and updates it as seeds go in; most centres now use it. The "
+    },
+    {
+     "text": "planning target",
+     "bold": true
+    },
+    {
+     "text": " is the prostate with a margin of about "
+    },
+    {
+     "text": "3-5 mm",
+     "bold": true
+    },
+    {
+     "text": " laterally, anteriorly and at base and apex, but "
+    },
+    {
+     "text": "none posteriorly",
+     "bold": true
+    },
+    {
+     "text": " against the rectum. Seeds are loaded with a "
+    },
+    {
+     "text": "modified peripheral pattern",
+     "bold": true
+    },
+    {
+     "text": ": most activity near the capsule and few seeds near the urethra, so the urethra stays under about 130-150% of the prescription while the periphery, where most cancers arise, gets full dose."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-procedure",
+   "content": [
+    {
+     "text": "The implant is a day procedure under spinal or general anaesthesia, in the lithotomy position. A transrectal ultrasound probe on a stepper images the gland in 5 mm steps from base to apex; needles pass through a "
+    },
+    {
+     "text": "perineal template",
+     "bold": true
+    },
+    {
+     "text": " whose grid matches the planning software. Seeds are deposited either "
+    },
+    {
+     "text": "loose",
+     "bold": true
+    },
+    {
+     "text": " (with an applicator) or "
+    },
+    {
+     "text": "stranded",
+     "bold": true
+    },
+    {
+     "text": " in absorbable suture; strands reduce "
+    },
+    {
+     "text": "migration",
+     "bold": true
+    },
+    {
+     "text": ", which with loose seeds is mostly to the lungs, involves only a few per cent of seeds and has not been shown to cause harm. Cystoscopy at the end retrieves any seed in the bladder. Many centres confirm coverage before waking the patient with a cone-beam or C-arm image, then do the formal "
+    },
+    {
+     "text": "postimplant CT",
+     "bold": true
+    },
+    {
+     "text": " later. The patient leaves with an alpha-blocker, simple safety advice (condom for the first few ejaculations in case a seed passes; avoid prolonged close contact such as a child on the lap or a pregnant partner for the first two months with I-125), and a wallet card stating the isotope."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-plrb-dose",
+   "questionId": "q-plrb-dose"
+  },
+  {
+   "type": "heading",
+   "id": "h-plrb-dosim",
+   "level": 1,
+   "text": "Dosimetry: TG-137 metrics and postimplant quality",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-metrics-why",
+   "content": [
+    {
+     "text": "An implant cannot be checked by its plan alone, because seeds move a little as needles withdraw and the gland swells. "
+    },
+    {
+     "text": "Postimplant dosimetry",
+     "bold": true
+    },
+    {
+     "text": " on CT (ideally fused with MRI, since CT overestimates the gland) is the quality-assurance step for every implant, recommended by ABS and AAPM "
+    },
+    {
+     "text": "TG-137",
+     "bold": true
+    },
+    {
+     "text": ". TG-137 asks every centre to report the same metrics in the same way, so that implants can be compared and outcomes linked to dose. Dose is expressed in grays and as a "
+    },
+    {
+     "text": "percentage of the prescription",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-plrb-metrics",
+   "caption": "Dose-volume metrics for an I-125 monotherapy implant: what each means and a commonly used goal (ABS 2012, TG-137)",
+   "rowHeaders": true,
+   "columns": [
+    "Metric",
+    "What it measures",
+    "Planning goal"
+   ],
+   "rows": [
+    {
+     "id": "r-plrb-metrics-1",
+     "cells": [
+      [
+       {
+        "text": "Prostate V100",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Percentage of the prostate (or planning volume) receiving at least the prescription"
+       }
+      ],
+      [
+       {
+        "text": "95% or more",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-metrics-2",
+     "cells": [
+      [
+       {
+        "text": "Prostate D90",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Minimum dose to the hottest 90% of the prostate"
+       }
+      ],
+      [
+       {
+        "text": "More than 100%",
+        "bold": true
+       },
+       {
+        "text": " of prescription (over 145 Gy)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-metrics-3",
+     "cells": [
+      [
+       {
+        "text": "Prostate V150",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Percentage receiving 150% or more: a measure of how hot the implant is"
+       }
+      ],
+      [
+       {
+        "text": "About 50-60% or less",
+        "bold": true
+       },
+       {
+        "text": " (the chapter gives isotope-specific limits, e.g. 65% or less for I-125)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-metrics-4",
+     "cells": [
+      [
+       {
+        "text": "Urethra D10 and D30",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Minimum dose to the hottest 10% and 30% of the urethra"
+       }
+      ],
+      [
+       {
+        "text": "D10 under 150%, D30 under 130%",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-metrics-5",
+     "cells": [
+      [
+       {
+        "text": "Rectum V100",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Absolute volume of rectal wall receiving the prescription"
+       }
+      ],
+      [
+       {
+        "text": "Under 1 cm³",
+        "bold": true
+       },
+       {
+        "text": " (under 0.5 cm³ for Cs-131 in the chapter)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-metrics-6",
+     "cells": [
+      [
+       {
+        "text": "Rectum D2cc and D0.1cc",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dose to the hottest 2 cm³ and 0.1 cm³"
+       }
+      ],
+      [
+       {
+        "text": "Reported (TG-137); D2cc below the prescription"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-timing",
+   "content": [
+    {
+     "text": "When",
+     "bold": true
+    },
+    {
+     "text": " the postimplant scan is done changes the numbers. The gland swells after the implant and the swelling resolves over a few weeks (oedema half-life roughly 10 days on average, with wide variation). A scan on "
+    },
+    {
+     "text": "day 0-1",
+     "bold": true
+    },
+    {
+     "text": " shows a swollen gland, so the seeds appear spread out and D90 is "
+    },
+    {
+     "text": "underestimated",
+     "bold": true
+    },
+    {
+     "text": "; it gives fast feedback while the patient is still on the table or the next day. A scan at about "
+    },
+    {
+     "text": "day 30",
+     "bold": true
+    },
+    {
+     "text": " for I-125 shows the gland near its final size and gives the most representative dose; TG-137 suggests matching the time to the isotope (later for iodine, earlier for palladium and caesium). What matters most is that a programme uses "
+    },
+    {
+     "text": "one time point consistently",
+     "bold": true
+    },
+    {
+     "text": " and knows how its numbers behave."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-d90",
+   "content": [
+    {
+     "text": "D90 is the metric most strongly linked to cure. In Stock's Mount Sinai series (IJROBP 1998), I-125 implants with a "
+    },
+    {
+     "text": "D90 of 140 Gy or more",
+     "bold": true
+    },
+    {
+     "text": " had about 92% 4-year freedom from biochemical failure against about 68% below it, and several later series confirmed a dose-response near 90-100% of prescription. A "
+    },
+    {
+     "text": "low D90",
+     "bold": true
+    },
+    {
+     "text": " usually means a cold region, most often at the "
+    },
+    {
+     "text": "base",
+     "bold": true
+    },
+    {
+     "text": " or "
+    },
+    {
+     "text": "anteriorly",
+     "bold": true
+    },
+    {
+     "text": ", sometimes from seed loss or migration. The chapter cites a D90 of "
+    },
+    {
+     "text": "80% or more and V100 of 85% or more",
+     "bold": true
+    },
+    {
+     "text": " as the floor of an acceptable postimplant result. Below it, review the CT slice by slice: a clearly under-dosed region can be "
+    },
+    {
+     "text": "re-implanted with extra seeds",
+     "bold": true
+    },
+    {
+     "text": " or supplemented with external beam, while a borderline result in a low-risk man is usually followed closely."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-plrb-plan-image",
+   "kind": "scan",
+   "asset": {
+    "sha256": "dd9a899b5842bf0365dd52379019a7662d411dcea8eeff0b8d3b066141a095d2",
+    "width": 709,
+    "height": 967
+   },
+   "alt": "Panel A: sagittal, transverse and coronal ultrasound planning views. Green dashes mark seeds near the edge of the gland; a red prostate outline is wrapped by blue and orange isodose lines, and an inner pink-white line bows in around the central urethra. The rectum is outlined below. Panel B: dose table. Prostate 42.87 cm³, V100 100%, V150 71.57%, D90 191.57 Gy (133%). Urethra D30 132.64%, D10 141.35%. Rectum V100 0.18 cm³.",
+   "caption": "An iodine-125 implant planned in theatre on ultrasound (prescription 144 Gy). Seeds sit peripherally, so the urethra stays near 130-140% while the periphery gets full dose, and the rectal V100 is tiny. Note the deliberately hot plan: V150 is 72%, above the usual 50-65% goal, because this centre aims to cover the gland with 160 Gy for intermediate-risk disease.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Intraoperative ultrasound plan for an iodine-125 prostate implant with isodoses and dose-volume metrics (Figure 4)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8200501/",
+    "licence": "cc-by-4.0",
+    "credit": "Plan: J Appl Clin Med Phys 2021;22(6):172-182, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-21"
+   }
+  },
+  {
+   "type": "question",
+   "id": "b-q-plrb-timing",
+   "questionId": "q-plrb-timing"
+  },
+  {
+   "type": "active-lesson",
+   "id": "b-plrb-lesson",
+   "title": "Checking a seed implant on day 30",
+   "minutes": 7,
+   "reason": "Postimplant review is a sequence of judgements (which numbers to read first, what a low value means, what to do about it) that a resident learns best by working through one real-looking implant.",
+   "intro": "Read one man's day-30 dosimetry, find the problem and decide what to do.",
+   "case": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "63-year-old",
+     "bold": true
+    },
+    {
+     "text": " with low-risk disease (cT1c, grade group 1, PSA 5.4, gland 36 cm³) had an "
+    },
+    {
+     "text": "iodine-125 monotherapy implant, prescription 145 Gy",
+     "bold": true
+    },
+    {
+     "text": ", planned in theatre. His day-30 CT fused with MRI shows: prostate "
+    },
+    {
+     "text": "V100 86%, D90 118 Gy, V150 41%",
+     "bold": true
+    },
+    {
+     "text": "; urethra "
+    },
+    {
+     "text": "D10 138%, D30 121%",
+     "bold": true
+    },
+    {
+     "text": "; rectum "
+    },
+    {
+     "text": "V100 0.4 cm³",
+     "bold": true
+    },
+    {
+     "text": ". The cold region is at the "
+    },
+    {
+     "text": "base",
+     "bold": true
+    },
+    {
+     "text": ", where two seeds are missing from the CT and a seed is seen in the left lung on the chest scout."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "pick",
+     "id": "st-plrb-d90",
+     "prompt": "What is his D90 as a percentage of the prescription, and how does it compare with the goal?",
+     "hint": "Divide by 145.",
+     "why": [
+      {
+       "text": "118 ÷ 145 = "
+      },
+      {
+       "text": "about 81%",
+       "bold": true
+      },
+      {
+       "text": ". The planning goal is over 100%, and 80% is the floor many programmes accept; he is just above it, with V100 86%. This is a "
+      },
+      {
+       "text": "cold implant",
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-plrb-d90-a",
+       "text": "About 81%: well below the 100% goal and at the lower edge of acceptable",
+       "right": true
+      },
+      {
+       "id": "op-plrb-d90-b",
+       "text": "About 118%: above goal",
+       "why": "118 is in grays, not per cent; the prescription is 145 Gy."
+      },
+      {
+       "id": "op-plrb-d90-c",
+       "text": "About 95%: close enough to goal",
+       "why": "Check the arithmetic: 0.95 × 145 is 138 Gy, not 118."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-plrb-oar",
+     "prompt": "Are his urethral and rectal doses within the usual limits?",
+     "hint": "Urethra D10, D30; rectum V100.",
+     "why": [
+      {
+       "text": "Urethra "
+      },
+      {
+       "text": "D10 138% (under 150%)",
+       "bold": true
+      },
+      {
+       "text": " and "
+      },
+      {
+       "text": "D30 121% (under 130%)",
+       "bold": true
+      },
+      {
+       "text": "; rectum "
+      },
+      {
+       "text": "V100 0.4 cm³ (under 1 cm³)",
+       "bold": true
+      },
+      {
+       "text": ". The organs are safe; the problem is only target coverage."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-plrb-oar-a",
+       "text": "Yes, both are within limits",
+       "right": true
+      },
+      {
+       "id": "op-plrb-oar-b",
+       "text": "No, the urethral D10 is too high",
+       "why": "The limit is 150%; 138% is under it."
+      },
+      {
+       "id": "op-plrb-oar-c",
+       "text": "No, any rectal V100 above zero is unacceptable",
+       "why": "The limit is under 1 cm³; a small V100 is expected because the rectum touches the gland."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-plrb-cause",
+     "prompt": "Why is the base cold, and what do the missing seeds tell you?",
+     "answer": [
+      {
+       "text": "The base is the classic cold spot: it is hard to see on ultrasound near the bladder neck, and seeds placed there can be lost into the bladder or veins. Two seeds missing, with one in the lung, means "
+      },
+      {
+       "text": "migration of loose seeds",
+       "bold": true
+      },
+      {
+       "text": " from the base. Stranded seeds and careful base imaging reduce this. A lung seed is harmless and needs no action beyond noting it."
+      }
+     ],
+     "why": [
+      {
+       "text": "Cold base plus missing seeds points to migration, not a planning error."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-plrb-act",
+     "prompt": "What is the best next step for this low-risk man?",
+     "hint": "How cold, and how big is the region?",
+     "why": [
+      {
+       "text": "With a D90 near 80% and a defined cold region at the base, the options are "
+      },
+      {
+       "text": "supplementary seeds to the base",
+       "bold": true
+      },
+      {
+       "text": " or "
+      },
+      {
+       "text": "external beam to top up",
+       "bold": true
+      },
+      {
+       "text": ", or close PSA follow-up accepting a lower expected control. Discuss them; many brachytherapists re-implant a clearly cold region in a fit man. ADT does not fix a geometric miss."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-plrb-act-a",
+       "text": "Discuss a supplementary implant to the cold base (or external beam top-up) versus close follow-up",
+       "right": true
+      },
+      {
+       "id": "op-plrb-act-b",
+       "text": "Start 6 months of ADT to compensate for the dose",
+       "why": "ADT has no role in low-risk disease and does not cover a cold region."
+      },
+      {
+       "id": "op-plrb-act-c",
+       "text": "Nothing; D90 does not predict control",
+       "why": "D90 is the metric most strongly linked to biochemical control."
+      }
+     ]
+    }
+   ],
+   "fallback": [
+    {
+     "text": "Day-30 review of an I-125 implant (145 Gy): D90 118 Gy is "
+    },
+    {
+     "text": "about 81%",
+     "bold": true
+    },
+    {
+     "text": " of prescription (goal over 100%), V100 86% (goal 95% or more): a "
+    },
+    {
+     "text": "cold implant",
+     "bold": true
+    },
+    {
+     "text": " with a cold base from "
+    },
+    {
+     "text": "seed migration",
+     "bold": true
+    },
+    {
+     "text": " (one seed in the lung, harmless). Urethra D10 138% and D30 121% and rectal V100 0.4 cm³ are within limits. Options are "
+    },
+    {
+     "text": "supplementary seeds or external beam top-up",
+     "bold": true
+    },
+    {
+     "text": " versus close follow-up; ADT has no role."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-plrb-urethra",
+   "questionId": "q-plrb-urethra"
+  },
+  {
+   "type": "heading",
+   "id": "h-plrb-hdr",
+   "level": 1,
+   "text": "HDR monotherapy and long-term results",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-hdr",
+   "content": [
+    {
+     "text": "HDR monotherapy uses an iridium-192 stepping source driven through 12-20 temporary catheters placed through a perineal template under ultrasound. The plan is optimised by dwell times, so coverage and urethral sparing are adjusted after the catheters are in, there are no permanent seeds and no radiation-protection advice afterwards, and the swelling problem of LDR dosimetry does not arise. The common schedules are "
+    },
+    {
+     "text": "27 Gy in 2 fractions of 13.5 Gy",
+     "bold": true
+    },
+    {
+     "text": " (usually two separate implants a week or two apart) and "
+    },
+    {
+     "text": "38 Gy in 4 fractions of 9.5 Gy",
+     "bold": true
+    },
+    {
+     "text": " given twice daily on one implant. "
+    },
+    {
+     "text": "Single-fraction HDR monotherapy should not be used",
+     "bold": true
+    },
+    {
+     "text": ": in Morton's randomised phase II trial, "
+    },
+    {
+     "text": "19 Gy in 1",
+     "bold": true
+    },
+    {
+     "text": " gave 5-year biochemical disease-free survival of about 73.5% with a local failure of about 29%, against about "
+    },
+    {
+     "text": "95% and 3% with 13.5 Gy x 2",
+     "bold": true
+    },
+    {
+     "text": ". Typical limits (ABS HDR guideline and institutional protocols): planning target V100 95% or more and D90 over 100%; urethra V125 under 1 cm³ and maximum under about 150%; bladder and rectum V75 under 1 cm³."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-plrb-results",
+   "caption": "Long-term results of brachytherapy monotherapy in low-risk disease",
+   "rowHeaders": true,
+   "columns": [
+    "Study",
+    "Design",
+    "Result"
+   ],
+   "rows": [
+    {
+     "id": "r-plrb-results-1",
+     "cells": [
+      [
+       {
+        "text": "RTOG 9805 (Lawton, IJROBP 2011)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Phase II, 101 low-risk men, I-125 145 Gy, no ADT"
+       }
+      ],
+      [
+       {
+        "text": "8-year biochemical failure about 8%, metastasis about 1%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-results-2",
+     "cells": [
+      [
+       {
+        "text": "Multi-institution LDR series (Zelefsky, IJROBP 2007)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "2,693 men, I-125 or Pd-103, T1-T2"
+       }
+      ],
+      [
+       {
+        "text": "8-year PSA relapse-free survival about 82% in low risk by the ASTRO definition"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-results-3",
+     "cells": [
+      [
+       {
+        "text": "Seattle and other single-centre series",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "LDR, follow-up 12-15 years"
+       }
+      ],
+      [
+       {
+        "text": "PSA control about 86-89% at 12-15 years in low risk"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-results-4",
+     "cells": [
+      [
+       {
+        "text": "Crook (seven centres, 14,220 men)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "LDR with or without EBRT or ADT"
+       }
+      ],
+      [
+       {
+        "text": "PSA 0.2 ng/mL or less at 4 years: about 99% disease-free beyond 10 years; proposed as a definition of cure"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plrb-results-5",
+     "cells": [
+      [
+       {
+        "text": "HDR monotherapy systematic review",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "7 studies, about 2,100 men, mostly 2-4 fractions"
+       }
+      ],
+      [
+       {
+        "text": "5-year biochemical control about 95%; late grade 3 GU about 2%, GI about 0.3%"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-plrb-hdr",
+   "questionId": "q-plrb-hdr"
+  },
+  {
+   "type": "heading",
+   "id": "h-plrb-tox",
+   "level": 1,
+   "text": "Toxicity, PSA bounce and follow-up",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-gu",
+   "content": [
+    {
+     "text": "Urinary",
+     "bold": true
+    },
+    {
+     "text": " effects dominate after LDR. Frequency, urgency, a weak stream and dysuria "
+    },
+    {
+     "text": "peak in the first 1-3 months",
+     "bold": true
+    },
+    {
+     "text": " and settle toward baseline by about "
+    },
+    {
+     "text": "12 months for I-125",
+     "bold": true
+    },
+    {
+     "text": " and about "
+    },
+    {
+     "text": "6 months for Pd-103",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Acute retention",
+     "bold": true
+    },
+    {
+     "text": " needing a catheter occurs in a minority (series range widely, roughly 2-10% in selected men), more often with a large gland or high baseline IPSS. An "
+    },
+    {
+     "text": "alpha-blocker",
+     "bold": true
+    },
+    {
+     "text": " is the best-supported treatment: in randomised trials tamsulosin and silodosin improved urinary scores in the first months. NSAIDs, anticholinergics for urgency and avoiding caffeine and alcohol help. Most retention resolves with a catheter or intermittent self-catheterisation; avoid an early "
+    },
+    {
+     "text": "TURP",
+     "bold": true
+    },
+    {
+     "text": ", which after seeds carries a high risk of incontinence and urethral necrosis, and if one becomes necessary make it minimal and late. Late "
+    },
+    {
+     "text": "urethral stricture",
+     "bold": true
+    },
+    {
+     "text": " occurs in a few per cent, typically in the bulbomembranous urethra near the apex. HDR gives less prolonged irritation and retention than LDR in non-randomised comparisons."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-gi-sex",
+   "content": [
+    {
+     "text": "Rectal",
+     "bold": true
+    },
+    {
+     "text": " effects are usually minor: some urgency and occasional bleeding from telangiectasia in the first two years. Grade 3 ulceration and "
+    },
+    {
+     "text": "rectourethral fistula",
+     "bold": true
+    },
+    {
+     "text": " are rare (well under 1%), and the commonest preventable cause is a "
+    },
+    {
+     "text": "biopsy of the anterior rectal wall",
+     "bold": true
+    },
+    {
+     "text": " taken for bleeding, so tell the gastroenterologist about the implant and ask for no biopsy unless cancer is genuinely suspected. Treat bleeding with sucralfate or steroid enemas, then argon plasma coagulation or hyperbaric oxygen. "
+    },
+    {
+     "text": "Erectile dysfunction",
+     "bold": true
+    },
+    {
+     "text": " affects about "
+    },
+    {
+     "text": "20-50%",
+     "bold": true
+    },
+    {
+     "text": " in series using validated questionnaires and develops over years; age, baseline function, diabetes, vascular disease and ADT predict it, and PDE5 inhibitors help most men. Non-randomised comparisons suggest potency is preserved somewhat better after HDR than LDR monotherapy (about 80% vs 70% at 5 years in one series). Ejaculate volume falls in most men."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plrb-bounce",
+   "content": [
+    {
+     "text": "After LDR, a "
+    },
+    {
+     "text": "PSA bounce",
+     "bold": true
+    },
+    {
+     "text": " (a rise of 0.2 ng/mL or more above the nadir that falls again without treatment) occurs in "
+    },
+    {
+     "text": "a third to nearly half of men",
+     "bold": true
+    },
+    {
+     "text": ", most often "
+    },
+    {
+     "text": "12-24 months",
+     "bold": true
+    },
+    {
+     "text": " after the implant and more often in "
+    },
+    {
+     "text": "younger",
+     "bold": true
+    },
+    {
+     "text": " men. It does not predict failure (in some series it predicts the opposite), but it is the commonest reason for an unnecessary biopsy, PSMA scan or salvage. Biochemical failure is defined by "
+    },
+    {
+     "text": "Phoenix: nadir plus 2 ng/mL",
+     "bold": true
+    },
+    {
+     "text": ", dated when it is met. A true relapse usually rises later (median about 2.5 years) and keeps rising. Prostate biopsies after radiation can remain positive for "
+    },
+    {
+     "text": "up to 2-3 years",
+     "bold": true
+    },
+    {
+     "text": " while irradiated cells die slowly, so a biopsy before about 2 years is hard to interpret. Follow-up is PSA every 6-12 months for 5 years, then yearly, with urinary, bowel and sexual function scores at each visit."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-plrb-trap",
+   "title": "Where people go wrong: treating a bounce as a relapse",
+   "content": [
+    {
+     "text": "A 55-year-old whose PSA rises from 0.4 to 1.1 ng/mL 18 months after seeds has "
+    },
+    {
+     "text": "not",
+     "bold": true
+    },
+    {
+     "text": " met Phoenix (nadir + 2 = 2.4) and is in the classic bounce window. Repeat the PSA in 3 months. "
+    },
+    {
+     "text": "Do not",
+     "bold": true
+    },
+    {
+     "text": " start ADT, order PSMA PET or biopsy at this stage; most such rises fall again."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-plrb-bounce",
+   "questionId": "q-plrb-bounce"
+  },
+  {
+   "type": "question",
+   "id": "b-q-plrb-rectum",
+   "questionId": "q-plrb-rectum"
+  },
+  {
+   "type": "india",
+   "id": "b-plrb-india",
+   "content": [
+    {
+     "text": "HDR brachytherapy is widely available in India",
+     "bold": true
+    },
+    {
+     "text": " (iridium-192 and cobalt-60 afterloaders are in most large departments, mainly for cervix), so HDR monotherapy or boost is the realistic prostate implant in many centres. "
+    },
+    {
+     "text": "LDR seed programmes are few",
+     "bold": true
+    },
+    {
+     "text": ": seeds are largely imported, the procedure needs a dedicated team and stepper, and each source must be accounted for under "
+    },
+    {
+     "text": "AERB",
+     "bold": true
+    },
+    {
+     "text": " licensing, with a register of implanted sources and patient release advice. Because most Indian men present with intermediate- or high-risk disease, prostate brachytherapy here is more often a "
+    },
+    {
+     "text": "boost",
+     "bold": true
+    },
+    {
+     "text": " than monotherapy. For a low-risk man, an implant offers the shortest treatment, which suits patients travelling long distances, provided the centre audits its postimplant dosimetry."
+    }
+   ],
+   "sources": [
+    "AERB safety code for brachytherapy sources, equipment and installations",
+    "TMC evidence-based management guidelines: prostate cancer",
+    "ICMR consensus document for the management of prostate cancer"
+   ]
+  },
+  {
+   "type": "summary",
+   "id": "b-plrb-summary",
+   "points": [
+    {
+     "id": "p-plrb-summary-1",
+     "text": [
+      {
+       "text": "Monotherapy for low and favourable intermediate risk; caution with IPSS >20, gland >60 cm³, TURP defect, pubic arch interference."
+      }
+     ]
+    },
+    {
+     "id": "p-plrb-summary-2",
+     "text": [
+      {
+       "text": "Doses: I-125 145 Gy, Pd-103 125 Gy, Cs-131 115 Gy; boost doses about 110, 90-100, 85 Gy."
+      }
+     ]
+    },
+    {
+     "id": "p-plrb-summary-3",
+     "text": [
+      {
+       "text": "Goals: V100 ≥95%, D90 >100%, V150 ≤50-60%; urethra D10 <150%, D30 <130%; rectum V100 <1 cm³."
+      }
+     ]
+    },
+    {
+     "id": "p-plrb-summary-4",
+     "text": [
+      {
+       "text": "Day-0 CT underestimates D90 (swelling); report at one consistent time; D90 ≥140 Gy linked to better control."
+      }
+     ]
+    },
+    {
+     "id": "p-plrb-summary-5",
+     "text": [
+      {
+       "text": "HDR monotherapy 13.5 Gy x 2 or 9.5 Gy x 4; never 19 Gy x 1 (Morton)."
+      }
+     ]
+    },
+    {
+     "id": "p-plrb-summary-6",
+     "text": [
+      {
+       "text": "RTOG 9805: 8% biochemical failure at 8 years; PSA ≤0.2 at 4 years predicts cure."
+      }
+     ]
+    },
+    {
+     "id": "p-plrb-summary-7",
+     "text": [
+      {
+       "text": "Bounce in a third or more at 12-24 months; Phoenix = nadir + 2; never biopsy the anterior rectal wall casually."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-plrb-select",
+   "stem": "A 67-year-old with low-risk disease wants seed brachytherapy. His gland is 72 cm³ on MRI, his IPSS is 23 with a post-void residual of 150 mL, and he had a TURP 3 months ago. What is the best advice?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Proceed with an I-125 implant now; gland size does not matter with intraoperative planning"
+    },
+    {
+     "key": "B",
+     "text": "Proceed after 3 months of LHRH agonist to shrink the gland"
+    },
+    {
+     "key": "C",
+     "text": "Steer him away from brachytherapy: severe obstruction, a large gland and a recent TURP together make retention, incontinence and poor coverage likely"
+    },
+    {
+     "key": "D",
+     "text": "Offer HDR monotherapy, which has no gland-size or urinary limits"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Intraoperative planning copes with shape changes, which suggests size is no longer a problem, but it cannot overcome pubic arch interference, swelling or a TURP defect.",
+     "B": "Cytoreduction can fix gland size alone, but it does nothing for his obstruction or his recent TURP.",
+     "D": "HDR causes less retention than LDR, but severe obstruction and a fresh TURP defect are relative contraindications to any implant."
+    },
+    "whyRight": "He has three **relative contraindications at once**: IPSS over 20 with a large residual, gland over 60 cm³, and a **recent TURP**. Each raises the risk of retention, incontinence and stricture. External beam (moderate hypofractionation or SBRT) or surveillance is the better choice.",
+    "memoryCues": [
+     "Brachytherapy caution: IPSS >20, gland >60 cm³, TURP defect."
+    ],
+    "allOptions": {
+     "A": "Size and TURP still matter.",
+     "B": "Does not fix obstruction.",
+     "C": "Correct.",
+     "D": "Same relative contraindications."
+    },
+    "references": [
+     {
+      "source": "ABS consensus guideline for LDR prostate brachytherapy (Davis, Brachytherapy 2012)"
+     },
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "selection"
+   ],
+   "teaches": [
+    "b-plrb-ci",
+    "b-plrb-size"
+   ]
+  },
+  {
+   "id": "q-plrb-dose",
+   "stem": "A 64-year-old with low-risk disease is to have permanent seed monotherapy. Which isotope-dose pair is correct for monotherapy?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Iodine-125, 110 Gy"
+    },
+    {
+     "key": "B",
+     "text": "Palladium-103, 145 Gy"
+    },
+    {
+     "key": "C",
+     "text": "Iodine-125, 145 Gy"
+    },
+    {
+     "key": "D",
+     "text": "Caesium-131, 145 Gy"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "110 Gy is the familiar iodine number, but it is the **boost** dose after pelvic external beam, not monotherapy.",
+     "B": "145 Gy is the iodine monotherapy dose; palladium monotherapy is 125 Gy because its higher dose rate gives more effect per gray.",
+     "D": "145 Gy is the iodine dose; caesium monotherapy is about 115 Gy."
+    },
+    "whyRight": "Monotherapy doses (ABS, TG-137): **I-125 145 Gy, Pd-103 125 Gy, Cs-131 115 Gy**. As a boost after 45-50 Gy external beam they fall to about 110, 90-100 and 85 Gy.",
+    "memoryCues": [
+     "145 / 125 / 115: iodine, palladium, caesium."
+    ],
+    "allOptions": {
+     "A": "Boost dose.",
+     "B": "That is the iodine dose.",
+     "C": "Correct.",
+     "D": "That is the iodine dose."
+    },
+    "references": [
+     {
+      "source": "ABS consensus guideline for LDR prostate brachytherapy (Davis, Brachytherapy 2012)"
+     },
+     {
+      "source": "AAPM TG-137 (Nath, Med Phys 2009)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "dose"
+   ],
+   "teaches": [
+    "b-plrb-isotopes"
+   ]
+  },
+  {
+   "id": "q-plrb-timing",
+   "stem": "A programme switches its postimplant CT for I-125 implants from day 30 to the morning after the implant. Its average D90 falls from 112% to 96%, with no change in technique. What is the most likely explanation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Seeds are migrating more"
+    },
+    {
+     "key": "B",
+     "text": "Post-implant swelling: on day 1 the gland is larger and the seeds further apart, so D90 is underestimated"
+    },
+    {
+     "key": "C",
+     "text": "The CT scanner is miscalibrated"
+    },
+    {
+     "key": "D",
+     "text": "The physicists changed the TG-43 parameters"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Migration does lower D90, but it would not appear simply because the scan date moved.",
+     "C": "A calibration error is possible in theory, but a fall that tracks the change in scan day points to biology, not the scanner.",
+     "D": "TG-43 parameters change the computed dose, but nothing in the technique or planning changed."
+    },
+    "whyRight": "The gland **swells after the implant** and shrinks over weeks. A **day-0 or day-1** scan shows the seeds spread through a larger volume, so **D90 is lower** than at day 30. TG-137 asks programmes to use one consistent time point and to know how their numbers behave.",
+    "memoryCues": [
+     "Early scan = swollen gland = lower D90."
+    ],
+    "allOptions": {
+     "A": "Not explained by timing.",
+     "B": "Correct.",
+     "C": "Unlikely.",
+     "D": "Nothing changed."
+    },
+    "references": [
+     {
+      "source": "AAPM TG-137 (Nath, Med Phys 2009)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dosimetry"
+   ],
+   "teaches": [
+    "b-plrb-timing"
+   ]
+  },
+  {
+   "id": "q-plrb-urethra",
+   "stem": "In an I-125 monotherapy plan, which change most directly lowers the risk of urethral stricture and prolonged urinary symptoms?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Raising the prescription to 160 Gy"
+    },
+    {
+     "key": "B",
+     "text": "Peripheral seed loading that keeps urethral D10 under 150% and D30 under 130%"
+    },
+    {
+     "key": "C",
+     "text": "Adding a 5 mm posterior margin"
+    },
+    {
+     "key": "D",
+     "text": "Switching to loose seeds"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "A hotter implant can feel safer for cure, but it raises the urethral dose and urinary toxicity.",
+     "C": "A posterior margin is sometimes added for coverage, but it raises the rectal dose and does nothing for the urethra.",
+     "D": "Loose seeds can be placed more flexibly, but they migrate more and do not lower the urethral dose."
+    },
+    "whyRight": "Urethral morbidity tracks urethral dose. A **modified peripheral loading** pattern keeps seeds away from the urethra so that **D10 stays under 150% and D30 under 130%** (ABS, TG-137 reporting), while the periphery gets full dose.",
+    "memoryCues": [
+     "Urethra: D10 <150%, D30 <130%."
+    ],
+    "allOptions": {
+     "A": "Raises urethral dose.",
+     "B": "Correct.",
+     "C": "No posterior margin.",
+     "D": "More migration."
+    },
+    "references": [
+     {
+      "source": "ABS consensus guideline for LDR prostate brachytherapy (Davis, Brachytherapy 2012)"
+     },
+     {
+      "source": "AAPM TG-137 (Nath, Med Phys 2009)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dosimetry"
+   ],
+   "teaches": [
+    "b-plrb-plan",
+    "b-plrb-metrics"
+   ]
+  },
+  {
+   "id": "q-plrb-hdr",
+   "stem": "A centre short of theatre time proposes HDR monotherapy as a single 19 Gy fraction for low-risk men. What does the evidence say?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Single 19 Gy is equivalent to two fractions and saves an implant"
+    },
+    {
+     "key": "B",
+     "text": "Single 19 Gy gave clearly worse biochemical and local control than 13.5 Gy x 2 in a randomised trial and should not be used"
+    },
+    {
+     "key": "C",
+     "text": "Single fractions are fine if the urethral dose is kept under 120%"
+    },
+    {
+     "key": "D",
+     "text": "Single 19 Gy is standard but needs ADT"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Single-fraction HDR works as a boost after external beam, which makes it tempting as monotherapy, but as monotherapy it failed.",
+     "C": "Urethral sparing reduces toxicity, but the problem with 19 Gy was cancer control, not toxicity.",
+     "D": "ADT does not rescue an inadequate dose and has no role in low-risk disease."
+    },
+    "whyRight": "In Morton's randomised trial, **19 Gy x 1** gave about **73.5% 5-year biochemical control and 29% local failure**, against about **95% and 3% with 13.5 Gy x 2**. Use **27 Gy in 2** or **38 Gy in 4** (9.5 Gy twice daily).",
+    "memoryCues": [
+     "HDR monotherapy: two fractions, never one."
+    ],
+    "allOptions": {
+     "A": "Inferior control.",
+     "B": "Correct.",
+     "C": "Control is the problem.",
+     "D": "No ADT."
+    },
+    "references": [
+     {
+      "source": "ABS consensus guideline for HDR prostate brachytherapy (Yamada, Brachytherapy 2012)"
+     },
+     {
+      "source": "Morton G et al. randomised phase II trial of single vs two-fraction HDR monotherapy (Sunnybrook)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "HDR"
+   ],
+   "teaches": [
+    "b-plrb-hdr"
+   ]
+  },
+  {
+   "id": "q-plrb-bounce",
+   "stem": "A 58-year-old had an I-125 implant for low-risk disease. His PSA fell to a nadir of 0.3 ng/mL at 12 months, then rose to 1.2 ng/mL at 20 months. He is well. What is the best next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Start ADT for biochemical failure"
+    },
+    {
+     "key": "B",
+     "text": "PSMA PET and transperineal biopsy now"
+    },
+    {
+     "key": "C",
+     "text": "Repeat PSA in about 3 months; this is probably a bounce and Phoenix failure has not been met"
+    },
+    {
+     "key": "D",
+     "text": "Salvage HDR brachytherapy"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Any rise after a nadir feels like failure, but Phoenix needs nadir + 2 (2.3 ng/mL here), and ADT has no role for a bounce.",
+     "B": "Imaging and biopsy seem prudent, but at 20 months a biopsy may still show dying cells and the rise is probably transient.",
+     "D": "Salvage needs proven local failure; nothing here meets that."
+    },
+    "whyRight": "A rise of 0.9 ng/mL at **20 months** after seeds in a **young** man is the typical **PSA bounce**. **Phoenix failure = nadir + 2 ng/mL** (2.3 here) has not been met. Repeat the PSA; most bounces fall without treatment.",
+    "memoryCues": [
+     "Bounce: 12-24 months, young men, < nadir + 2."
+    ],
+    "allOptions": {
+     "A": "Not failure.",
+     "B": "Premature.",
+     "C": "Correct.",
+     "D": "No proven failure."
+    },
+    "references": [
+     {
+      "source": "RTOG-ASTRO Phoenix consensus (Roach, IJROBP 2006)"
+     },
+     {
+      "source": "ABS consensus guideline for LDR prostate brachytherapy (Davis, Brachytherapy 2012)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "follow-up"
+   ],
+   "teaches": [
+    "b-plrb-bounce"
+   ]
+  },
+  {
+   "id": "q-plrb-rectum",
+   "stem": "Eighteen months after seed brachytherapy, a 66-year-old has intermittent bright red rectal bleeding. Colonoscopy is booked. What instruction matters most?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Biopsy any abnormal anterior rectal mucosa to exclude cancer"
+    },
+    {
+     "key": "B",
+     "text": "Avoid biopsy of the anterior rectal wall over the prostate unless cancer is genuinely suspected, because it can cause a fistula"
+    },
+    {
+     "key": "C",
+     "text": "Stop the colonoscopy; bleeding after seeds never needs endoscopy"
+    },
+    {
+     "key": "D",
+     "text": "Start long-term ADT"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Biopsying abnormal mucosa is the usual endoscopic reflex, but irradiated anterior rectal wall heals poorly and can break down into a rectourethral fistula.",
+     "C": "Radiation is the likely cause, but colonoscopy is still reasonable to exclude other causes in a man of 66.",
+     "D": "ADT does nothing for radiation proctitis."
+    },
+    "whyRight": "Late bleeding after seeds is usually **telangiectasia** of the anterior rectal wall. **Biopsy of that wall** is the commonest avoidable cause of **rectal ulcer and rectourethral fistula**. Endoscopy without biopsy, then sucralfate or steroid enemas, argon plasma coagulation or hyperbaric oxygen.",
+    "memoryCues": [
+     "After prostate RT: look, don't biopsy the anterior rectal wall."
+    ],
+    "allOptions": {
+     "A": "Risks fistula.",
+     "B": "Correct.",
+     "C": "Endoscopy is still reasonable.",
+     "D": "No role."
+    },
+    "references": [
+     {
+      "source": "ABS consensus guideline for LDR prostate brachytherapy (Davis, Brachytherapy 2012)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "toxicity"
+   ],
+   "teaches": [
+    "b-plrb-gi-sex"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-plrb-indic",
+   "front": "Brachytherapy monotherapy (no EBRT, no ADT) is standard for which risk groups?",
+   "back": "Low risk and favourable intermediate risk (NCCN, ABS).",
+   "sourceBlockId": "b-plrb-intro",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-ci",
+   "front": "Three relative contraindications to a prostate implant?",
+   "back": "High IPSS (over about 20), gland over about 60 cm³, large or recent TURP defect (also median lobe, prior pelvic RT, IBD).",
+   "sourceBlockId": "b-plrb-ci",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-arch",
+   "front": "Why does a large gland limit a perineal implant besides seed numbers?",
+   "back": "Pubic arch interference: the anterolateral gland lies behind the arch and cannot be reached by needles.",
+   "sourceBlockId": "b-plrb-size",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-cyto",
+   "front": "Cytoreduction before an implant: how long, how much shrinkage, which drugs spare sexual function?",
+   "back": "About 3 months; about a quarter to a third smaller; bicalutamide or dutasteride rather than an LHRH agonist.",
+   "sourceBlockId": "b-plrb-size",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-i125",
+   "front": "I-125 prostate seeds: half-life, energy, monotherapy dose?",
+   "back": "About 59.4 days, about 28 keV, 145 Gy.",
+   "sourceBlockId": "b-plrb-isotopes",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-pd",
+   "front": "Pd-103 and Cs-131 monotherapy doses?",
+   "back": "Pd-103 125 Gy; Cs-131 115 Gy.",
+   "sourceBlockId": "b-plrb-isotopes",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-margin",
+   "front": "LDR planning target margin around the prostate?",
+   "back": "About 3-5 mm laterally, anteriorly, at base and apex; none posteriorly against the rectum.",
+   "sourceBlockId": "b-plrb-plan",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-strand",
+   "front": "Why use stranded rather than loose seeds?",
+   "back": "Strands reduce seed migration (mostly to the lungs).",
+   "sourceBlockId": "b-plrb-procedure",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-v100d90",
+   "front": "LDR prostate planning goals for V100 and D90?",
+   "back": "V100 95% or more; D90 more than 100% of prescription.",
+   "sourceBlockId": "b-plrb-metrics",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-oar",
+   "front": "LDR goals for urethra and rectum?",
+   "back": "Urethra D10 <150%, D30 <130%; rectum V100 <1 cm³.",
+   "sourceBlockId": "b-plrb-metrics",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-day0",
+   "front": "Day 0 vs day 30 postimplant CT: which underestimates D90, and why?",
+   "back": "Day 0: the swollen gland spreads the seeds apart, so dose looks lower.",
+   "sourceBlockId": "b-plrb-timing",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-stock",
+   "front": "Stock 1998: D90 threshold for I-125 and its effect?",
+   "back": "D90 140 Gy or more: about 92% vs 68% 4-year freedom from biochemical failure.",
+   "sourceBlockId": "b-plrb-d90",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-cold",
+   "front": "Commonest cold region in a seed implant, and the fix for a clearly cold implant?",
+   "back": "The base (and anterior gland); supplementary seeds or external beam top-up.",
+   "sourceBlockId": "b-plrb-d90",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-hdr",
+   "front": "HDR prostate monotherapy schedules in use?",
+   "back": "27 Gy in 2 (13.5 Gy x 2, usually two implants) or 38 Gy in 4 (9.5 Gy twice daily).",
+   "sourceBlockId": "b-plrb-hdr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-19",
+   "front": "Single-fraction 19 Gy HDR monotherapy: Morton trial result?",
+   "back": "About 73.5% vs 95% 5-year biochemical control and 29% vs 3% local failure, compared with 13.5 Gy x 2; do not use.",
+   "sourceBlockId": "b-plrb-hdr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-9805",
+   "front": "RTOG 9805 result?",
+   "back": "Low-risk men, I-125 145 Gy, no ADT: 8-year biochemical failure about 8%.",
+   "sourceBlockId": "b-plrb-results",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-cure",
+   "front": "Crook's proposed definition of cure after LDR brachytherapy?",
+   "back": "PSA 0.2 ng/mL or less at 4 years (about 99% stay disease-free beyond 10 years).",
+   "sourceBlockId": "b-plrb-results",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-gu",
+   "front": "After an I-125 implant, when do urinary symptoms peak and settle?",
+   "back": "Peak at 1-3 months; settle by about 12 months (about 6 months for Pd-103).",
+   "sourceBlockId": "b-plrb-gu",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-turp",
+   "front": "Why avoid an early TURP after seed brachytherapy?",
+   "back": "High risk of incontinence and urethral necrosis; if unavoidable, make it minimal and late.",
+   "sourceBlockId": "b-plrb-gu",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-bounce",
+   "front": "PSA bounce after LDR: how often, when, in whom?",
+   "back": "A third to nearly half; 12-24 months; younger men. Not a failure.",
+   "sourceBlockId": "b-plrb-bounce",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plrb-bx",
+   "front": "Why avoid prostate biopsy before about 2 years after radiation?",
+   "back": "Irradiated cancer cells die slowly; biopsies can stay positive for up to 2-3 years without meaning failure.",
+   "sourceBlockId": "b-plrb-bounce",
+   "kind": "manual"
+  }
+ ]
+}

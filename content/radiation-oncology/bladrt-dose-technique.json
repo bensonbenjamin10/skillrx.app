@@ -1,0 +1,1852 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "bladrt-dose-technique",
+    "title": "Bladder chemoradiation: sensitisers, BCON, 55 Gy versus 64 Gy, target volumes and adaptive radiation",
+    "book": "perez-brady-8e",
+    "chapter": 71,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "BC2001 trial",
+      "BCON carbogen nicotinamide",
+      "55 Gy in 20 fractions bladder",
+      "Plan of the day bladder",
+      "Bladder radiotherapy planning"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 4562,
+      "to": 4617
+    },
+    "guidelines": [
+      "NCCN Guidelines: Bladder Cancer (current version)",
+      "EAU Guidelines: Muscle-invasive and Metastatic Bladder Cancer (current version)",
+      "QUANTEC (Int J Radiat Oncol Biol Phys 2010)",
+      "GEC-ESTRO/ACROP recommendations for bladder brachytherapy",
+      "Tata Memorial Centre evidence-based management guidelines: genitourinary cancers"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-br-meta",
+    "q-br-bc2001"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-br-sens",
+      "level": 1,
+      "text": "Radiosensitisation: BC2001, BCON and the RTOG/NRG series",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-br-why",
+      "content": [
+        {
+          "text": "Radiation alone controls the bladder in only about half of patients. Two strategies make it work better, and each has a UK phase III trial behind it: "
+        },
+        {
+          "text": "add chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " (BC2001) or "
+        },
+        {
+          "text": "overcome tumour hypoxia",
+          "bold": true
+        },
+        {
+          "text": " (BCON). North American trials tested many chemotherapy partners in phase II. The practical point for a resident: "
+        },
+        {
+          "text": "every fit patient having radical bladder radiation should get a sensitiser",
+          "bold": true
+        },
+        {
+          "text": ", and there is more than one good choice."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-br-bc2001",
+      "content": [
+        {
+          "text": "BC2001 (James et al., NEJM 2012)",
+          "bold": true
+        },
+        {
+          "text": " randomised 360 patients with T2-T4a N0 disease to radiation alone or radiation with "
+        },
+        {
+          "text": "5-FU (500 mg/m² per day as an infusion in fractions 1-5 and 16-20) and mitomycin C (12 mg/m² on day 1)",
+          "bold": true
+        },
+        {
+          "text": ". Radiation was 55 Gy in 20 or 64 Gy in 32 by centre choice. "
+        },
+        {
+          "text": "Locoregional disease-free survival at 2 years rose from 54% to 67% (HR 0.68)",
+          "bold": true
+        },
+        {
+          "text": ". Overall survival trended better (HR 0.82, not significant). Grade 3-4 acute toxicity was 36% vs 27.5%, a difference that did not reach the trial's significance bar, and late toxicity was "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " increased. Patients were older (median about 72) and a third had neoadjuvant chemotherapy; the benefit held with or without it. The regimen needs no cisplatin-level renal function."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-br-bcon",
+      "content": [
+        {
+          "text": "BCON (Hoskin et al., JCO 2010)",
+          "bold": true
+        },
+        {
+          "text": " randomised 333 patients to radiation alone or radiation with "
+        },
+        {
+          "text": "carbogen and nicotinamide (CON)",
+          "bold": true
+        },
+        {
+          "text": ". Carbogen (98% oxygen, 2% carbon dioxide) is breathed through a mask just before and during each fraction; it relieves "
+        },
+        {
+          "text": "chronic (diffusion-limited) hypoxia",
+          "bold": true
+        },
+        {
+          "text": ". Nicotinamide (about 60 mg/kg by mouth before treatment) relieves "
+        },
+        {
+          "text": "acute (perfusion-limited) hypoxia",
+          "bold": true
+        },
+        {
+          "text": " by steadying tumour blood flow. "
+        },
+        {
+          "text": "Overall survival at 3 years improved from 46% to 59%",
+          "bold": true
+        },
+        {
+          "text": "; local relapse-free survival trended better (43% to 54%, p = 0.06). Benefit concentrated in tumours with "
+        },
+        {
+          "text": "necrosis",
+          "bold": true
+        },
+        {
+          "text": ", a "
+        },
+        {
+          "text": "high-hypoxia 24-gene signature",
+          "bold": true
+        },
+        {
+          "text": " or a "
+        },
+        {
+          "text": "basal",
+          "bold": true
+        },
+        {
+          "text": " expression subtype. Nausea from nicotinamide is the main side effect. CON is a standard option in UK practice and in NCCN, though few centres outside the UK offer it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-br-sens-table",
+      "caption": "Concurrent sensitisers for radical bladder radiation",
+      "rowHeaders": true,
+      "columns": [
+        "Option",
+        "Typical use",
+        "Evidence and notes"
+      ],
+      "rows": [
+        {
+          "id": "r-s-cis",
+          "cells": [
+            [
+              {
+                "text": "Cisplatin",
+                "bold": true
+              },
+              {
+                "text": " (weekly, or in RTOG combinations)"
+              }
+            ],
+            [
+              {
+                "text": "Fit patients with adequate renal function"
+              }
+            ],
+            [
+              {
+                "text": "RTOG/NRG phase II series; NCIC randomised trial cut pelvic relapse; avoid if creatinine clearance is low"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-5fu",
+          "cells": [
+            [
+              {
+                "text": "5-FU with mitomycin C",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Any fitness level; cisplatin-ineligible"
+              }
+            ],
+            [
+              {
+                "text": "BC2001 phase III: better locoregional control; late toxicity not increased"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-gem",
+          "cells": [
+            [
+              {
+                "text": "Low-dose gemcitabine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cisplatin-ineligible; daily radiation"
+              }
+            ],
+            [
+              {
+                "text": "Phase II (Manchester, weekly with 52.5 Gy in 20; RTOG 0712, twice weekly)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-con",
+          "cells": [
+            [
+              {
+                "text": "Carbogen with nicotinamide",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Patients unfit for chemotherapy"
+              }
+            ],
+            [
+              {
+                "text": "BCON phase III: better overall survival"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-carbo",
+          "cells": [
+            [
+              {
+                "text": "Carboplatin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Not preferred"
+              }
+            ],
+            [
+              {
+                "text": "Lower complete response than cisplatin in the Erlangen series"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-br-rtog",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "RTOG/NRG trials",
+          "bold": true
+        },
+        {
+          "text": " built the selective model: maximal TURBT, induction chemoradiation to about 40 Gy, a "
+        },
+        {
+          "text": "response cystoscopy",
+          "bold": true
+        },
+        {
+          "text": ", then consolidation to about 64 Gy for complete responders or "
+        },
+        {
+          "text": "early cystectomy",
+          "bold": true
+        },
+        {
+          "text": " for the rest. Many used "
+        },
+        {
+          "text": "twice-daily",
+          "bold": true
+        },
+        {
+          "text": " fractions. Their lessons: "
+        },
+        {
+          "text": "RTOG 89-03",
+          "bold": true
+        },
+        {
+          "text": " found neoadjuvant MCV chemotherapy added deaths from neutropenic sepsis and no survival gain; "
+        },
+        {
+          "text": "RTOG 0233",
+          "bold": true
+        },
+        {
+          "text": " found paclitaxel-cisplatin and 5-FU-cisplatin similar; "
+        },
+        {
+          "text": "RTOG 0524",
+          "bold": true
+        },
+        {
+          "text": " tested trastuzumab for HER2-positive tumours; "
+        },
+        {
+          "text": "NRG/RTOG 0712",
+          "bold": true
+        },
+        {
+          "text": " found once-daily radiation with low-dose gemcitabine at least as good as twice-daily radiation with 5-FU-cisplatin (3-year bladder-intact, distant-metastasis-free survival about 72% vs 67%). Pooled, these trials give the long-term outcomes in the companion note on evidence and patient selection."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-br-q-bc2001",
+      "questionId": "q-br-bc2001"
+    },
+    {
+      "type": "table",
+      "id": "b-br-rtog-table",
+      "caption": "Selected RTOG/NRG bladder-preservation trials",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Radiation",
+        "Question and answer"
+      ],
+      "rows": [
+        {
+          "id": "r-r-8903",
+          "cells": [
+            [
+              {
+                "text": "RTOG 89-03",
+                "bold": true
+              },
+              {
+                "text": " (phase III)"
+              }
+            ],
+            [
+              {
+                "text": "39.6 Gy then 25.2 Gy boost, daily"
+              }
+            ],
+            [
+              {
+                "text": "Neoadjuvant MCV before chemoradiation: no gain, more toxic deaths; 5-y OS about 48-49% both arms"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r-9506",
+          "cells": [
+            [
+              {
+                "text": "RTOG 95-06, 97-06",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Twice daily, induction then consolidation"
+              }
+            ],
+            [
+              {
+                "text": "Twice-daily with cisplatin-based chemotherapy is feasible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r-0233",
+          "cells": [
+            [
+              {
+                "text": "RTOG 0233",
+                "bold": true
+              },
+              {
+                "text": " (phase II)"
+              }
+            ],
+            [
+              {
+                "text": "Twice daily to about 64 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Paclitaxel-cisplatin vs 5-FU-cisplatin: similar (5-y OS about 71-75%)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r-0524",
+          "cells": [
+            [
+              {
+                "text": "RTOG 0524",
+                "bold": true
+              },
+              {
+                "text": " (phase I/II)"
+              }
+            ],
+            [
+              {
+                "text": "Daily to 64.8 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Trastuzumab with paclitaxel for HER2 2+/3+; offset the HER2 poor prognosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r-0712",
+          "cells": [
+            [
+              {
+                "text": "NRG/RTOG 0712",
+                "bold": true
+              },
+              {
+                "text": " (phase II)"
+              }
+            ],
+            [
+              {
+                "text": "Twice daily vs once daily"
+              }
+            ],
+            [
+              {
+                "text": "Once-daily with gemcitabine at least as good as twice-daily with 5-FU-cisplatin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r-0926",
+          "cells": [
+            [
+              {
+                "text": "NRG/RTOG 0926",
+                "bold": true
+              },
+              {
+                "text": " (phase II)"
+              }
+            ],
+            [
+              {
+                "text": "61.2 Gy daily"
+              }
+            ],
+            [
+              {
+                "text": "Recurrent high-grade T1: 88% cystectomy-free at 3 years"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-br-nac",
+      "content": [
+        {
+          "text": "Neoadjuvant chemotherapy before TMT is optional, not standard.",
+          "bold": true
+        },
+        {
+          "text": " RTOG 89-03 was negative, though it used only two MCV cycles with poor supportive care. The international "
+        },
+        {
+          "text": "BA06 30894",
+          "bold": true
+        },
+        {
+          "text": " trial (976 patients, local treatment by cystectomy or radiation) found three cycles of neoadjuvant CMV cut the risk of death by 16%, with 10-year survival 36% vs 30%, but its radiation arm had no concurrent chemotherapy. An NCDB analysis of about 2,500 chemoradiation patients found no survival gain from adding neoadjuvant chemotherapy. In BC2001, the benefit of concurrent chemotherapy was the same with or without prior chemotherapy. "
+        },
+        {
+          "text": "Use it for bulky or high-risk disease when the patient is fit; do not let it delay or replace concurrent chemoradiation, and never let it rule out bladder preservation.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-br-q-bcon",
+      "questionId": "q-br-bcon"
+    },
+    {
+      "type": "heading",
+      "id": "h-br-dose",
+      "level": 1,
+      "text": "Dose, fractionation and the 55 Gy versus 64 Gy question",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-br-dose",
+      "content": [
+        {
+          "text": "Two families of schedule are standard. North American practice uses "
+        },
+        {
+          "text": "60 to 66 Gy at 1.8 to 2 Gy per fraction",
+          "bold": true
+        },
+        {
+          "text": ", often 64 Gy in 32 or 64.8 Gy in 36, sometimes after a nodal or whole-bladder phase. UK practice uses "
+        },
+        {
+          "text": "64 Gy in 32",
+          "bold": true
+        },
+        {
+          "text": " or the moderately hypofractionated "
+        },
+        {
+          "text": "55 Gy in 20 fractions over 4 weeks",
+          "bold": true
+        },
+        {
+          "text": ". NCCN accepts both. An NCDB analysis (Korpics) found that "
+        },
+        {
+          "text": "doses under 60 Gy",
+          "bold": true
+        },
+        {
+          "text": " were linked to worse survival and that going "
+        },
+        {
+          "text": "above 66 Gy",
+          "bold": true
+        },
+        {
+          "text": " gave nothing more, so a radical course should reach at least the low 60s in conventional fractions."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-br-meta",
+      "content": [
+        {
+          "text": "The hypofractionation meta-analysis (Choudhury et al., Lancet Oncol 2021)",
+          "bold": true
+        },
+        {
+          "text": " pooled individual patient data from BC2001 and BCON: 782 patients with known schedules and a median follow-up of 10 years. "
+        },
+        {
+          "text": "55 Gy in 20 fractions",
+          "bold": true
+        },
+        {
+          "text": " was "
+        },
+        {
+          "text": "non-inferior for late toxicity",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "superior for invasive locoregional control",
+          "bold": true
+        },
+        {
+          "text": " (adjusted HR 0.71) compared with 64 Gy in 32. The allocation was by centre, not randomised, so this is the best available evidence rather than a direct trial. The practical upshot: "
+        },
+        {
+          "text": "55 Gy in 20 is now a preferred radical schedule",
+          "bold": true
+        },
+        {
+          "text": ", with 1.6 fewer weeks of treatment."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-br-hypo-pearl",
+      "content": [
+        {
+          "text": "Why shorter can be better in bladder cancer.",
+          "bold": true
+        },
+        {
+          "text": " Bladder cancer repopulates fast once treatment starts, so every extra week costs tumour control. 55 Gy in 20 finishes in 4 weeks instead of about 6.5, and its EQD2 for tumour (alpha/beta 10) is about 58 Gy, while its late-effect EQD2 (alpha/beta 3) of about 63 Gy is no higher than 64 Gy in 32. Shorter overall time, similar late dose: a better ratio."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-br-sched",
+      "caption": "Bladder radiation schedules and where each fits",
+      "rowHeaders": true,
+      "columns": [
+        "Schedule",
+        "Intent",
+        "Source"
+      ],
+      "rows": [
+        {
+          "id": "r-sc-64",
+          "cells": [
+            [
+              {
+                "text": "64 Gy in 32 fractions",
+                "bold": true
+              },
+              {
+                "text": " (6.5 weeks)"
+              }
+            ],
+            [
+              {
+                "text": "Radical, with sensitiser"
+              }
+            ],
+            [
+              {
+                "text": "BC2001, BCON, RAIDER"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-55",
+          "cells": [
+            [
+              {
+                "text": "55 Gy in 20 fractions",
+                "bold": true
+              },
+              {
+                "text": " (4 weeks)"
+              }
+            ],
+            [
+              {
+                "text": "Radical, with sensitiser; preferred where tolerated"
+              }
+            ],
+            [
+              {
+                "text": "BC2001, BCON; Choudhury meta-analysis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-us",
+          "cells": [
+            [
+              {
+                "text": "About 40 Gy induction, cystoscopy, then to 64-65 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Radical, selective (split course)"
+              }
+            ],
+            [
+              {
+                "text": "RTOG/NRG series"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-612",
+          "cells": [
+            [
+              {
+                "text": "61.2 Gy in 34 fractions",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Radical, high-grade T1"
+              }
+            ],
+            [
+              {
+                "text": "NRG/RTOG 0926"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-36",
+          "cells": [
+            [
+              {
+                "text": "36 Gy in 6 weekly fractions",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Unfit for a radical course"
+              }
+            ],
+            [
+              {
+                "text": "HYBRID trial"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-21",
+          "cells": [
+            [
+              {
+                "text": "21 Gy in 3 fractions",
+                "bold": true
+              },
+              {
+                "text": " on alternate days"
+              }
+            ],
+            [
+              {
+                "text": "Palliation"
+              }
+            ],
+            [
+              {
+                "text": "MRC BA09"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-br-split",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "split course",
+          "bold": true
+        },
+        {
+          "text": " came from US practice, where TMT had to reassure surgeons: a planned break after about 40 Gy allowed a check cystoscopy and early cystectomy for non-responders. Its costs are a "
+        },
+        {
+          "text": "treatment gap",
+          "bold": true
+        },
+        {
+          "text": " (repopulation), and a risk of sending a slow responder to surgery too early. Most centres now give a "
+        },
+        {
+          "text": "single continuous course",
+          "bold": true
+        },
+        {
+          "text": " without an interim cystoscopy, as SWOG/NRG S1806 allowed; response is assessed by cystoscopy and biopsy about 2 to 3 months after radiation. "
+        },
+        {
+          "text": "Twice-daily",
+          "bold": true
+        },
+        {
+          "text": " fractionation added logistics without clear gain over once-daily treatment (RTOG 0712)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-br-q-meta",
+      "questionId": "q-br-meta"
+    },
+    {
+      "type": "question",
+      "id": "b-br-q-eqd2",
+      "questionId": "q-br-eqd2"
+    },
+    {
+      "type": "heading",
+      "id": "h-br-volumes",
+      "level": 1,
+      "text": "Simulation and target volumes",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-br-sim",
+      "content": [
+        {
+          "text": "Plan and treat "
+        },
+        {
+          "text": "supine with knee and ankle support",
+          "bold": true
+        },
+        {
+          "text": ", arms on the chest. Ask the patient to "
+        },
+        {
+          "text": "void just before the planning scan and each treatment",
+          "bold": true
+        },
+        {
+          "text": " (about 10 to 15 minutes before) so the bladder is small and reproducible; empty the rectum (microenemas help some patients). Scan with 3 to 5 mm slices from below the ischial tuberosities to well above the dome (about 3 cm above it or the bottom of L5, whichever is higher), higher still if pelvic nodes are treated. A catheter at planning and treatment is an option for a large post-void residual, at the cost of more irritation. A "
+        },
+        {
+          "text": "fuller bladder",
+          "bold": true
+        },
+        {
+          "text": " may be used for a tumour-boost phase, because it pushes the uninvolved wall away from the high-dose region."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-br-fill-trap",
+      "title": "Where people go wrong: planning on a full bladder for whole-bladder treatment",
+      "content": [
+        {
+          "text": "A full bladder on the planning scan rarely matches the bladder on every treatment day. If it is smaller at treatment, the PTV covers bowel for nothing; if it fills more, the "
+        },
+        {
+          "text": "dome escapes the field (geographic miss)",
+          "bold": true
+        },
+        {
+          "text": ". For whole-bladder radiation, plan and treat "
+        },
+        {
+          "text": "empty",
+          "bold": true
+        },
+        {
+          "text": ", verify daily with cone-beam CT, and use a full bladder only for a focal boost or an adaptive library built for it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-br-targets",
+      "content": [
+        {
+          "text": "GTV",
+          "bold": true
+        },
+        {
+          "text": ": the tumour (or the tumour bed after a complete TURBT) from cystoscopy diagrams, pre-TURBT MRI or CT, and the resection report; MRI fusion helps. "
+        },
+        {
+          "text": "Whole-bladder CTV",
+          "bold": true
+        },
+        {
+          "text": ": the entire bladder including the outer wall, plus any extravesical spread, and in men the prostatic urethra (or the proximal urethra in women) when the tumour is near the bladder neck or the urethra is at risk. "
+        },
+        {
+          "text": "PTV",
+          "bold": true
+        },
+        {
+          "text": ": the bladder moves and changes shape, most at the "
+        },
+        {
+          "text": "dome, upward and forward",
+          "bold": true
+        },
+        {
+          "text": ", so margins are "
+        },
+        {
+          "text": "anisotropic",
+          "bold": true
+        },
+        {
+          "text": " and larger cranially and anteriorly. Typical margins are 1.0 to 1.5 cm with 3D planning and 0.5 to 1.0 cm with IMRT and daily image guidance. A "
+        },
+        {
+          "text": "partial-bladder or tumour boost",
+          "bold": true
+        },
+        {
+          "text": " needs the tumour located precisely; "
+        },
+        {
+          "text": "fiducial markers",
+          "bold": true
+        },
+        {
+          "text": " placed at TURBT, or lipiodol injection, are under study (NCT04442724)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-br-nodes",
+      "content": [
+        {
+          "text": "Whether to treat "
+        },
+        {
+          "text": "pelvic nodes",
+          "bold": true
+        },
+        {
+          "text": " is unsettled. For: occult nodal disease is common at cystectomy, and a 599-patient Canadian multicentre study (presented, IPTW-adjusted) linked whole-pelvis radiation to better cancer-specific and overall survival. Against: "
+        },
+        {
+          "text": "nodal relapse in BC2001 was only about 5 to 7%",
+          "bold": true
+        },
+        {
+          "text": " with bladder-only fields; an NCDB study of about 2,100 patients found no survival difference; and the one randomised single-centre trial (no difference) carries an editorial expression of concern. If nodes are treated, the small-pelvis field covers the "
+        },
+        {
+          "text": "obturator, external and internal iliac nodes",
+          "bold": true
+        },
+        {
+          "text": ", typically to 40 to 45 Gy, with the top near the S1-S2 or S2-S3 junction and the bottom at the base of the obturator foramen. In cystectomy patients, the randomised "
+        },
+        {
+          "text": "SWOG S1011",
+          "bold": true
+        },
+        {
+          "text": " found an extended dissection no better than a standard one, which weakens the case for wide elective nodal fields."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-br-rhdv",
+      "content": [
+        {
+          "text": "BC2001 also randomised 219 patients between "
+        },
+        {
+          "text": "whole-bladder radiation",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "reduced high-dose volume",
+          "bold": true
+        },
+        {
+          "text": " radiation, which gave full dose to the tumour and about 80% of it to the rest of the bladder. Late toxicity was low in both arms (2-year grade 3-4 about 13%) and was "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " reduced by the smaller high-dose volume, while non-inferiority of locoregional control could not be formally shown. Partial-bladder dose reduction is therefore not standard outside adaptive protocols."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-br-q-nodes",
+      "questionId": "q-br-nodes"
+    },
+    {
+      "type": "table",
+      "id": "b-br-oar",
+      "caption": "Organ-at-risk limits used in bladder planning (conventional fractionation; adjust for 55 Gy in 20 by local protocol)",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Limit",
+        "Source"
+      ],
+      "rows": [
+        {
+          "id": "r-o-rect",
+          "cells": [
+            [
+              {
+                "text": "Rectum",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "V50 under 50%, V60 under 35%, V65 under 25%, V70 under 20%"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC (Michalski 2010)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-bowel",
+          "cells": [
+            [
+              {
+                "text": "Small bowel",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bowel bag V45 under 195 cm³, or individual loops V15 under 120 cm³"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC (Kavanagh 2010)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-fem",
+          "cells": [
+            [
+              {
+                "text": "Femoral heads",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Keep the maximum below about 50 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Common practice; no QUANTEC limit"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-br-adaptive",
+      "level": 1,
+      "text": "Image guidance and adaptive plan-of-the-day",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-br-motion",
+      "content": [
+        {
+          "text": "The bladder is one of the most mobile targets in the body. Filling changes from day to day and within a fraction, and the rectum and bowel push on it. MR-guided studies (Fischer-Valuck) found the target moved beyond a standard PTV margin in about a quarter of fractions. Hence "
+        },
+        {
+          "text": "daily cone-beam CT",
+          "bold": true
+        },
+        {
+          "text": " (or MR guidance) is standard for radical bladder radiation, and a "
+        },
+        {
+          "text": "fixed population margin either misses the dome or irradiates bowel needlessly",
+          "bold": true
+        },
+        {
+          "text": ". Adaptive radiation solves this by fitting the plan to each day's bladder."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-br-pod",
+      "content": [
+        {
+          "text": "Plan-of-the-day",
+          "bold": true
+        },
+        {
+          "text": " is the most widely used adaptive method. A "
+        },
+        {
+          "text": "library of two or three plans",
+          "bold": true
+        },
+        {
+          "text": " (small, medium, large) is built, from planning scans at different filling or from the first few cone-beam CTs. At each fraction the therapist views the cone-beam CT and picks the "
+        },
+        {
+          "text": "smallest plan that fully covers the bladder",
+          "bold": true
+        },
+        {
+          "text": ", with a conventional back-up plan if none fits. Training and credentialing matter: in the Australian multicentre feasibility study (Foroudi, TROG), 16% of patients needed the back-up plan, and a uniform 7 mm margin was too small without filling control. "
+        },
+        {
+          "text": "Online adaptive",
+          "bold": true
+        },
+        {
+          "text": " systems (cone-beam or MR-linac) now re-plan on the day's anatomy in minutes."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-br-ptv-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "2a4baaae625737f1bafbf472d791b9d42dd871f12b0c5c428294baa664985d7a",
+        "width": 750,
+        "height": 447
+      },
+      "alt": "Sagittal planning CT of the pelvis photographed from a planning screen. The empty bladder is outlined in red inside a filled cyan clinical target volume, with a wider dark blue planning target volume around it. A large pink outline of the bowel bag sits above the bladder with yellow colon loops inside it, and a green rectum outline lies behind.",
+      "caption": "Planning an empty bladder with two PTV sizes for a plan library: the dome of the bladder lies right under the bowel bag, which is why the margin there decides bowel dose. On each day's cone-beam CT the smaller plan is chosen if the bladder fits inside it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Sagittal planning CT with bladder CTV, small and large PTVs and bowel bag (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12413917/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Cureus 2025;17(8):e89460, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-br-raider",
+      "content": [
+        {
+          "text": "RAIDER (Huddart et al., 2023)",
+          "bold": true
+        },
+        {
+          "text": " randomised 345 patients to standard whole-bladder radiation, "
+        },
+        {
+          "text": "adaptive tumour-focused",
+          "bold": true
+        },
+        {
+          "text": " radiation at standard dose, or "
+        },
+        {
+          "text": "adaptive dose-escalated tumour boost",
+          "bold": true
+        },
+        {
+          "text": " (70 Gy in 32, or 60 Gy in 20). Severe late toxicity after the escalated boost was rare (1 of 58 with 20 fractions, 0 of 57 with 32), so "
+        },
+        {
+          "text": "adaptive dose escalation is safe",
+          "bold": true
+        },
+        {
+          "text": "; whether it improves control needs a phase III trial. "
+        },
+        {
+          "text": "HYBRID (Hafeez et al., 2022)",
+          "bold": true
+        },
+        {
+          "text": " gave 36 Gy in 6 weekly fractions to 65 patients unfit for radical treatment, randomised to plan-of-the-day or standard planning: toxicity was low (about 6% vs 13%) and "
+        },
+        {
+          "text": "local control at 3 months was about 81%",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-br-q-pod",
+      "questionId": "q-br-pod"
+    },
+    {
+      "type": "india",
+      "id": "b-br-india",
+      "content": [
+        {
+          "text": "India has its own adaptive bladder data. "
+        },
+        {
+          "text": "Tata Memorial Centre (Murthy et al.)",
+          "bold": true
+        },
+        {
+          "text": " reported a prospective study of plan-of-the-day image-guided adaptive radiation with a dose-escalated tumour boost, showing it is deliverable with acceptable toxicity on standard linear accelerators with cone-beam CT. Where only 3D planning and portal imaging exist, keep generous anisotropic margins and treat empty; where IGRT is available, a small plan library is achievable without MR-linac technology. The "
+        },
+        {
+          "text": "55 Gy in 20",
+          "bold": true
+        },
+        {
+          "text": " schedule suits high-volume Indian departments."
+        }
+      ],
+      "sources": [
+        "Murthy V et al. Int J Radiat Oncol Biol Phys 2016 (Tata Memorial Centre adaptive bladder radiation)",
+        "Tata Memorial Centre evidence-based management guidelines: genitourinary cancers",
+        "Choudhury A et al. Lancet Oncol 2021"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-br-other",
+      "content": [
+        {
+          "text": "Protons",
+          "bold": true
+        },
+        {
+          "text": ": small series (Japanese single-centre and Proton-Net registry) report good control and low late toxicity, but there is no comparative evidence; not standard. "
+        },
+        {
+          "text": "Electrons",
+          "bold": true
+        },
+        {
+          "text": " have a role only as intraoperative radiation, within trials. "
+        },
+        {
+          "text": "Brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " was developed mostly in the Netherlands for a "
+        },
+        {
+          "text": "solitary T1-T2 tumour under about 5 cm",
+          "bold": true
+        },
+        {
+          "text": ": short external beam (for example 3 × 3.5 Gy or 40 Gy in 20) then an interstitial implant, sometimes with partial cystectomy and now with robotic catheter placement. It preserves bladder function well, but few centres keep the skill; GEC-ESTRO/ACROP recommendations describe the technique."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-br-summary",
+      "points": [
+        {
+          "id": "p-br-1",
+          "text": [
+            {
+              "text": "Give every fit radical patient a sensitiser: cisplatin, 5-FU with mitomycin (BC2001), gemcitabine, or carbogen with nicotinamide (BCON)."
+            }
+          ]
+        },
+        {
+          "id": "p-br-2",
+          "text": [
+            {
+              "text": "BC2001: locoregional DFS 54% to 67% at 2 years, late toxicity not worse."
+            }
+          ]
+        },
+        {
+          "id": "p-br-3",
+          "text": [
+            {
+              "text": "BCON: 3-year OS 46% to 59%; benefit in hypoxic, necrotic, basal tumours."
+            }
+          ]
+        },
+        {
+          "id": "p-br-4",
+          "text": [
+            {
+              "text": "55 Gy in 20 beats 64 Gy in 32 for invasive locoregional control (HR 0.71) with similar late toxicity."
+            }
+          ]
+        },
+        {
+          "id": "p-br-5",
+          "text": [
+            {
+              "text": "Conventional dose at least 60 Gy; nothing gained above 66 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-br-6",
+          "text": [
+            {
+              "text": "Continuous course is now usual; interim cystoscopy not required."
+            }
+          ]
+        },
+        {
+          "id": "p-br-7",
+          "text": [
+            {
+              "text": "Plan and treat empty; PTV larger at the dome; daily CBCT; plan-of-the-day library adapts to filling."
+            }
+          ]
+        },
+        {
+          "id": "p-br-8",
+          "text": [
+            {
+              "text": "Pelvic nodes optional; BC2001 nodal relapse only 5 to 7% with bladder-only fields."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-br-bc2001",
+      "stem": "A 78-year-old with cT2 N0 bladder cancer and creatinine clearance 40 mL/min is to have radical radiation. Which concurrent regimen has phase III evidence of better locoregional control without more late toxicity?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Weekly cisplatin 40 mg/m²"
+        },
+        {
+          "key": "B",
+          "text": "5-FU in weeks 1 and 4 with mitomycin C on day 1"
+        },
+        {
+          "key": "C",
+          "text": "Weekly carboplatin"
+        },
+        {
+          "key": "D",
+          "text": "Cetuximab"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cisplatin is the default sensitiser in most pelvic cancers, but his renal function makes it unsafe here.",
+          "C": "Carboplatin seems a kidney-friendly swap, but it gave lower complete response in the Erlangen series and is not preferred.",
+          "D": "Cetuximab sensitises head and neck cancer, which makes it tempting, but it has no bladder phase III evidence."
+        },
+        "whyRight": "**BC2001** randomised 360 patients to radiation with or without **5-FU (fractions 1-5 and 16-20) and mitomycin C (day 1)**. Two-year locoregional disease-free survival improved from **54% to 67%**, and late toxicity did not rise. The regimen suits older patients and those with impaired renal function.",
+        "memoryCues": [
+          "BC2001: 5-FU plus mitomycin, kidneys need not be perfect.",
+          "54 to 67%, late effects unchanged."
+        ],
+        "allOptions": {
+          "A": "Unsafe with CrCl 40.",
+          "B": "Correct.",
+          "C": "Not preferred.",
+          "D": "No evidence."
+        },
+        "references": [
+          {
+            "source": "James ND et al. (BC2001) N Engl J Med 2012"
+          },
+          {
+            "source": "NCCN Guidelines: Bladder Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "chemotherapy",
+        "trials"
+      ],
+      "teaches": [
+        "b-br-bc2001",
+        "b-br-sens-table"
+      ]
+    },
+    {
+      "id": "q-br-bcon",
+      "stem": "How does nicotinamide work in the BCON regimen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It relieves chronic, diffusion-limited hypoxia by raising blood oxygen content"
+        },
+        {
+          "key": "B",
+          "text": "It relieves acute, perfusion-limited hypoxia by reducing transient closure of tumour vessels"
+        },
+        {
+          "key": "C",
+          "text": "It inhibits DNA repair as a PARP inhibitor"
+        },
+        {
+          "key": "D",
+          "text": "It is a hypoxic cell sensitiser like nimorazole"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That describes carbogen, its partner in the regimen, which is why the two are easily swapped.",
+          "C": "Nicotinamide is a weak PARP inhibitor in the lab, which sounds plausible, but its intended role in BCON is vascular.",
+          "D": "Nimorazole is the classic hypoxic sensitiser (DAHANCA 5), but it is a nitroimidazole, not a vitamin derivative."
+        },
+        "whyRight": "**Carbogen** (98% oxygen, 2% CO2) tackles **chronic (diffusion-limited) hypoxia**; **nicotinamide**, a vasoactive vitamin B3 amide, tackles **acute (perfusion-limited) hypoxia** by preventing transient vessel shutdown. Together in **BCON** they raised 3-year overall survival from **46% to 59%**.",
+        "memoryCues": [
+          "Carbogen: chronic. Nicotinamide: acute.",
+          "BCON: OS 46 to 59% at 3 years."
+        ],
+        "allOptions": {
+          "A": "That is carbogen.",
+          "B": "Correct.",
+          "C": "Not its role here.",
+          "D": "That is nimorazole."
+        },
+        "references": [
+          {
+            "source": "Hoskin PJ et al. (BCON) J Clin Oncol 2010"
+          },
+          {
+            "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th edition"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "trials"
+      ],
+      "teaches": [
+        "b-br-bcon"
+      ]
+    },
+    {
+      "id": "q-br-meta",
+      "stem": "An individual patient data meta-analysis of BC2001 and BCON compared 55 Gy in 20 fractions with 64 Gy in 32. What did it find?",
+      "options": [
+        {
+          "key": "A",
+          "text": "55 Gy in 20 had more late toxicity but better control"
+        },
+        {
+          "key": "B",
+          "text": "55 Gy in 20 had similar late toxicity and better invasive locoregional control"
+        },
+        {
+          "key": "C",
+          "text": "The schedules were equal in every outcome"
+        },
+        {
+          "key": "D",
+          "text": "64 Gy in 32 had better overall survival"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Larger fractions usually raise late effects, which makes this feel right, but late toxicity was non-inferior.",
+          "C": "Equivalence is the usual result for hypofractionation trials, but here control was actually better with 55 Gy.",
+          "D": "Higher total dose sounds stronger, but overall time and fraction size matter, and no survival gain was shown for 64 Gy."
+        },
+        "whyRight": "**Choudhury et al. (Lancet Oncol 2021)**: 782 patients, median follow-up 10 years. **55 Gy in 20** was **non-inferior for late toxicity** and **superior for invasive locoregional control (HR 0.71)**. The shorter overall time limits repopulation.",
+        "memoryCues": [
+          "55/20: same late effects, better control, 4 weeks.",
+          "HR 0.71 for invasive locoregional recurrence."
+        ],
+        "allOptions": {
+          "A": "Late toxicity was not worse.",
+          "B": "Correct.",
+          "C": "Control favoured 55/20.",
+          "D": "Not shown."
+        },
+        "references": [
+          {
+            "source": "Choudhury A et al. Lancet Oncol 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fractionation"
+      ],
+      "teaches": [
+        "b-br-meta"
+      ]
+    },
+    {
+      "id": "q-br-eqd2",
+      "stem": "Using the linear-quadratic model with alpha/beta 10 Gy for bladder tumour, what is the EQD2 of 55 Gy in 20 fractions?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 55 Gy"
+        },
+        {
+          "key": "B",
+          "text": "About 58 Gy"
+        },
+        {
+          "key": "C",
+          "text": "About 63 Gy"
+        },
+        {
+          "key": "D",
+          "text": "About 68 Gy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Leaving the dose unchanged ignores the extra effect of 2.75 Gy fractions.",
+          "C": "About 63 Gy is the EQD2 with alpha/beta 3, the late-effect value, which is easy to mix up.",
+          "D": "This overestimates; it would need a much larger fraction size or alpha/beta."
+        },
+        "whyRight": "EQD2 = D × (d + α/β) / (2 + α/β) = 55 × (2.75 + 10) / 12 = **about 58.4 Gy** for tumour. For late effects (α/β 3): 55 × 5.75 / 5 = **about 63 Gy**, close to 64 Gy in 32. It delivers this in 4 weeks instead of 6.5, so less tumour repopulation.",
+        "memoryCues": [
+          "EQD2 = D(d + α/β)/(2 + α/β).",
+          "55/20: about 58 Gy tumour, 63 Gy late."
+        ],
+        "allOptions": {
+          "A": "Ignores fraction size.",
+          "B": "Correct.",
+          "C": "That is the late-effect EQD2.",
+          "D": "Too high."
+        },
+        "references": [
+          {
+            "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th edition"
+          },
+          {
+            "source": "Choudhury A et al. Lancet Oncol 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "calculation"
+      ],
+      "teaches": [
+        "b-br-hypo-pearl"
+      ]
+    },
+    {
+      "id": "q-br-nodes",
+      "stem": "During planning for TMT of a cT2 N0 tumour, a colleague asks whether pelvic nodes must be included. Which statement is most accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nodal irradiation is mandatory because randomised data show a survival benefit"
+        },
+        {
+          "key": "B",
+          "text": "Nodal irradiation is optional; nodal relapse in BC2001 with bladder-only fields was only about 5 to 7%"
+        },
+        {
+          "key": "C",
+          "text": "Nodes should never be treated because it doubles late bowel toxicity"
+        },
+        {
+          "key": "D",
+          "text": "Nodes are treated only if the tumour is on the trigone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Occult nodes are common at cystectomy, so treating them feels necessary, but there is no completed robust randomised trial showing benefit.",
+          "C": "Bowel dose does rise, but this overstates the evidence, and some data suggest a benefit.",
+          "D": "Tumour site guides the CTV for the urethra, not nodal fields."
+        },
+        "whyRight": "Practice varies. **BC2001**, which used bladder-only fields, saw **nodal relapse of only about 5 to 7%**. NCDB data show no survival difference, while a Canadian multicentre study suggested benefit. Pelvic nodes are **optional**: consider them for higher-risk tumours in fit patients, typically to 40 to 45 Gy.",
+        "memoryCues": [
+          "Nodes: optional, not mandatory.",
+          "BC2001 bladder-only: about 5 to 7% nodal relapse."
+        ],
+        "allOptions": {
+          "A": "No such randomised proof.",
+          "B": "Correct.",
+          "C": "Overstated.",
+          "D": "Not a rule."
+        },
+        "references": [
+          {
+            "source": "James ND et al. (BC2001) N Engl J Med 2012"
+          },
+          {
+            "source": "NCCN Guidelines: Bladder Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "target volumes"
+      ],
+      "teaches": [
+        "b-br-nodes"
+      ]
+    },
+    {
+      "id": "q-br-pod",
+      "stem": "In plan-of-the-day adaptive bladder radiation, which plan should the therapist choose each day?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The largest plan, to be safe"
+        },
+        {
+          "key": "B",
+          "text": "The smallest library plan whose PTV fully covers the day's bladder"
+        },
+        {
+          "key": "C",
+          "text": "The plan built from the original planning CT, whatever the cone-beam CT shows"
+        },
+        {
+          "key": "D",
+          "text": "The plan with the lowest rectal dose"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Picking the largest feels safe, but it throws away the point of adapting: sparing bowel on days the bladder is small.",
+          "C": "Sticking to the reference plan is how non-adaptive treatment works, and is what causes misses at the dome.",
+          "D": "Rectal sparing matters, but target coverage comes first."
+        },
+        "whyRight": "Plan-of-the-day uses a **library of plans of different sizes**. On each day's cone-beam CT the therapist picks the **smallest plan that fully covers the bladder**, falling back to a conventional plan if none does. This keeps coverage while sparing bowel.",
+        "memoryCues": [
+          "Smallest plan that covers.",
+          "No plan fits: use the back-up."
+        ],
+        "allOptions": {
+          "A": "Wastes the adaptive gain.",
+          "B": "Correct.",
+          "C": "Not adaptive.",
+          "D": "Coverage first."
+        },
+        "references": [
+          {
+            "source": "Foroudi F et al. Int J Radiat Oncol Biol Phys 2014"
+          },
+          {
+            "source": "Hafeez S et al. (HYBRID) Eur Urol Oncol 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "technique",
+        "IGRT"
+      ],
+      "teaches": [
+        "b-br-pod"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-br-bc2001-reg",
+      "front": "BC2001 chemotherapy regimen?",
+      "back": "5-FU 500 mg/m²/day in fractions 1-5 and 16-20, plus mitomycin C 12 mg/m² on day 1.",
+      "sourceBlockId": "b-br-bc2001",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-bc2001-res",
+      "front": "BC2001 result?",
+      "back": "2-year locoregional DFS 54% to 67% (HR 0.68); OS trend only; late toxicity not increased.",
+      "sourceBlockId": "b-br-bc2001",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-bcon",
+      "front": "BCON regimen and result?",
+      "back": "Carbogen during each fraction plus oral nicotinamide; 3-year OS 46% to 59%.",
+      "sourceBlockId": "b-br-bcon",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-carbogen",
+      "front": "Carbogen vs nicotinamide: which hypoxia each targets?",
+      "back": "Carbogen: chronic (diffusion-limited). Nicotinamide: acute (perfusion-limited).",
+      "sourceBlockId": "b-br-bcon",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-0712",
+      "front": "NRG/RTOG 0712 answer?",
+      "back": "Once-daily radiation with low-dose gemcitabine is at least as good as twice-daily with 5-FU-cisplatin.",
+      "sourceBlockId": "b-br-rtog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-meta",
+      "front": "55 Gy/20 vs 64 Gy/32 meta-analysis result?",
+      "back": "Invasive locoregional control better with 55/20 (HR 0.71); late toxicity non-inferior.",
+      "sourceBlockId": "b-br-meta",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-mindose",
+      "front": "Conventional dose floor and ceiling for radical bladder RT?",
+      "back": "At least 60 Gy; no gain above 66 Gy (NCDB, Korpics).",
+      "sourceBlockId": "b-br-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-eqd2",
+      "front": "EQD2 of 55 Gy in 20 (α/β 10 and 3)?",
+      "back": "About 58 Gy for tumour; about 63 Gy for late effects.",
+      "sourceBlockId": "b-br-hypo-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-split",
+      "front": "Why has the split course fallen out of use?",
+      "back": "The planned gap allows repopulation and may send slow responders to cystectomy early.",
+      "sourceBlockId": "b-br-split",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-empty",
+      "front": "Bladder filling for whole-bladder radiation?",
+      "back": "Empty: void just before planning and each fraction.",
+      "sourceBlockId": "b-br-sim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-ptv",
+      "front": "Where should the bladder PTV margin be largest?",
+      "back": "Cranially and anteriorly, at the mobile dome.",
+      "sourceBlockId": "b-br-targets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-nodal",
+      "front": "Nodal relapse with bladder-only fields in BC2001?",
+      "back": "About 5 to 7%.",
+      "sourceBlockId": "b-br-nodes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-rhdv",
+      "front": "BC2001 reduced high-dose volume arm: result?",
+      "back": "No reduction in late toxicity; non-inferior control not formally shown.",
+      "sourceBlockId": "b-br-rhdv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-pod",
+      "front": "Plan-of-the-day selection rule?",
+      "back": "Pick the smallest library plan that fully covers that day's bladder.",
+      "sourceBlockId": "b-br-pod",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-raider",
+      "front": "RAIDER dose-escalated boost schedules?",
+      "back": "70 Gy in 32 or 60 Gy in 20 to the tumour, adaptive; severe late toxicity rare.",
+      "sourceBlockId": "b-br-raider",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-hybrid",
+      "front": "HYBRID schedule and result?",
+      "back": "36 Gy in 6 weekly fractions for unfit patients; local control about 81% at 3 months.",
+      "sourceBlockId": "b-br-raider",
+      "kind": "manual"
+    },
+    {
+      "id": "c-br-brachy",
+      "front": "Who is a candidate for bladder brachytherapy?",
+      "back": "Solitary T1-T2 tumour under about 5 cm, after short external beam.",
+      "sourceBlockId": "b-br-other",
+      "kind": "manual"
+    }
+  ]
+}

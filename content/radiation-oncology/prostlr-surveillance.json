@@ -1,0 +1,2028 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "prostlr-surveillance",
+  "title": "Low-risk prostate cancer: anatomy, workup, risk groups and active surveillance",
+  "book": "perez-brady-8e",
+  "chapter": 72,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 34
+   },
+   {
+    "segment": "practice",
+    "minutes": 18
+   }
+  ],
+  "aliases": [
+   "Active surveillance prostate cancer",
+   "ProtecT trial",
+   "Very low-risk prostate cancer",
+   "PSA density",
+   "Watchful waiting versus active surveillance",
+   "SPCG-4 and PIVOT trials"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 4618,
+   "to": 4737
+  },
+  "guidelines": [
+   "NCCN Guidelines: Prostate Cancer (current version)",
+   "EAU-EANM-ESTRO-ESUR-ISUP-SIOG Guidelines on Prostate Cancer (2024)",
+   "ASCO endorsement of the Cancer Care Ontario active surveillance guideline (Chen, JCO 2016)",
+   "AJCC Cancer Staging Manual 8th edition (prostate)",
+   "ICMR consensus document for the management of prostate cancer",
+   "TMC evidence-based management guidelines"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-21T12:00:00Z"
+ },
+ "warmup": [
+  "q-plra-vlr",
+  "q-plra-protect"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-plra-anat",
+   "level": 1,
+   "text": "The gland, how it grows, and who counts as low risk",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-plra-intro",
+   "content": [
+    {
+     "text": "Most prostate cancers found by PSA testing today are small, slow and confined to the gland. For these men the question is rarely "
+    },
+    {
+     "text": "how",
+     "bold": true
+    },
+    {
+     "text": " to cure the cancer; it is "
+    },
+    {
+     "text": "whether treating it now will help them live longer or better",
+     "bold": true
+    },
+    {
+     "text": " than watching it. The radiation oncologist's job in low-risk disease is to know the natural history well enough to say that honestly, and, when treatment is chosen, to deliver it with the least harm. This note covers the anatomy and risk grouping you need, the workup, the randomised evidence for surveillance, and how to run a surveillance programme. Brachytherapy and external beam are taught in the two companion notes of this chapter."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-plra-zones",
+   "caption": "The zones of the prostate and why each matters to a radiation oncologist",
+   "rowHeaders": true,
+   "columns": [
+    "Zone",
+    "Share of a young gland",
+    "What happens there",
+    "Planning relevance"
+   ],
+   "rows": [
+    {
+     "id": "r-plra-zones-1",
+     "cells": [
+      [
+       {
+        "text": "Peripheral zone",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 70%"
+       }
+      ],
+      [
+       {
+        "text": "Most cancers (roughly 70-80%); the part felt on rectal examination"
+       }
+      ],
+      [
+       {
+        "text": "Sits against the rectum, so the commonest tumour site is next to the dose-limiting organ"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-zones-2",
+     "cells": [
+      [
+       {
+        "text": "Transition zone",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 5-10%, grows with age"
+       }
+      ],
+      [
+       {
+        "text": "Benign hyperplasia; a minority of cancers"
+       }
+      ],
+      [
+       {
+        "text": "A large median lobe bulges into the bladder and complicates implants and contouring"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-zones-3",
+     "cells": [
+      [
+       {
+        "text": "Central zone",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 25%"
+       }
+      ],
+      [
+       {
+        "text": "Surrounds the ejaculatory ducts; few cancers"
+       }
+      ],
+      [
+       {
+        "text": "Near the seminal vesicle junction at the base"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-zones-4",
+     "cells": [
+      [
+       {
+        "text": "Anterior fibromuscular stroma",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 5%"
+       }
+      ],
+      [
+       {
+        "text": "Non-glandular muscle and fibrous tissue"
+       }
+      ],
+      [
+       {
+        "text": "Anterior border of the CTV; no glands to spare"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plra-landmarks",
+   "content": [
+    {
+     "text": "Three anatomical facts drive target drawing. "
+    },
+    {
+     "text": "Denonvilliers fascia",
+     "bold": true
+    },
+    {
+     "text": " separates the gland from the rectum and resists posterior spread; it is also the plane into which a rectal spacer is injected. The "
+    },
+    {
+     "text": "apex",
+     "bold": true
+    },
+    {
+     "text": " sits on the genitourinary diaphragm and has no true capsule, so on CT it merges with the pelvic floor and is the commonest place to draw the gland too long or too short; MRI settles it. The "
+    },
+    {
+     "text": "neurovascular bundles",
+     "bold": true
+    },
+    {
+     "text": " run posterolaterally, carrying the cavernous nerves, and the internal pudendal arteries supply both the gland and the penis, which is one reason erectile function falls after any treatment. The urethra bends forward by about 30-40 degrees at the verumontanum, which matters when sparing it in brachytherapy and SBRT."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plra-natural",
+   "content": [
+    {
+     "text": "Prostate cancer is usually "
+    },
+    {
+     "text": "multifocal",
+     "bold": true
+    },
+    {
+     "text": ": most glands removed at surgery hold an index tumour and several small satellites, and a single clone usually seeds any nodal metastasis. Cancers of the "
+    },
+    {
+     "text": "transition zone",
+     "bold": true
+    },
+    {
+     "text": " can make a high PSA (10 ng/mL or more) yet stay confined, and behave better than peripheral-zone cancers of the same volume. Peripheral-zone cancers spread along and then through the capsule, into the seminal vesicles and the periprostatic tissue. In low-risk disease the chance of pelvic node involvement is "
+    },
+    {
+     "text": "well under 10%",
+     "bold": true
+    },
+    {
+     "text": " (most estimates are a few per cent), which is why "
+    },
+    {
+     "text": "no low-risk man needs elective nodal radiation or ADT",
+     "bold": true
+    },
+    {
+     "text": ". The Roach estimates of extracapsular, vesicle and nodal risk are tabulated in \"Intermediate- and high-risk prostate cancer: risk groups, PSMA staging and definitive radiation\"."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-plra-nccn",
+   "caption": "NCCN groups at the low end of the risk scale (all need no evidence of nodal or distant disease)",
+   "rowHeaders": true,
+   "columns": [
+    "Group",
+    "Definition",
+    "Usual first recommendation"
+   ],
+   "rows": [
+    {
+     "id": "r-plra-nccn-1",
+     "cells": [
+      [
+       {
+        "text": "Very low risk",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "cT1c, "
+       },
+       {
+        "text": "and",
+        "bold": true
+       },
+       {
+        "text": " grade group 1, "
+       },
+       {
+        "text": "and",
+        "bold": true
+       },
+       {
+        "text": " PSA under 10 ng/mL, "
+       },
+       {
+        "text": "and",
+        "bold": true
+       },
+       {
+        "text": " fewer than 3 positive cores with no core more than half involved, "
+       },
+       {
+        "text": "and",
+        "bold": true
+       },
+       {
+        "text": " PSA density under 0.15 ng/mL/g"
+       }
+      ],
+      [
+       {
+        "text": "Active surveillance (observation if life expectancy is under about 10 years)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-nccn-2",
+     "cells": [
+      [
+       {
+        "text": "Low risk",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "cT1-cT2a, grade group 1, PSA under 10 ng/mL, not very low risk"
+       }
+      ],
+      [
+       {
+        "text": "Active surveillance preferred; RT or prostatectomy acceptable if life expectancy is 10 years or more"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-nccn-3",
+     "cells": [
+      [
+       {
+        "text": "Favourable intermediate",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "One intermediate factor (cT2b-c, grade group 2-3, or PSA 10-20), grade group 1-2, under 50% cores positive"
+       }
+      ],
+      [
+       {
+        "text": "RT or surgery usually; surveillance in selected men; covered in the prost- notes"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plra-gg",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "ISUP grade group",
+     "bold": true
+    },
+    {
+     "text": " replaced the Gleason sum in 2016 (adopted by WHO and AJCC 8th edition): grade group 1 is Gleason 6 (3+3), group 2 is 3+4, group 3 is 4+3, group 4 is 8 and group 5 is 9-10. It made one point clearer to patients: the lowest grade seen on a biopsy is now called "
+    },
+    {
+     "text": "1 of 5",
+     "bold": true
+    },
+    {
+     "text": ", not 6 of 10. Biopsy grade is an estimate. Needle cores sample a small fraction of the gland, and when the whole gland is examined after surgery "
+    },
+    {
+     "text": "a substantial minority of grade group 1 biopsies are upgraded",
+     "bold": true
+    },
+    {
+     "text": ", mostly to 3+4. That sampling error is the main risk of surveillance and the reason surveillance programmes re-image and re-biopsy."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-plra-vlr",
+   "questionId": "q-plra-vlr"
+  },
+  {
+   "type": "text",
+   "id": "b-plra-genomic",
+   "content": [
+    {
+     "text": "Tissue tests can refine a low-risk label. "
+    },
+    {
+     "text": "Decipher",
+     "bold": true
+    },
+    {
+     "text": " (a 22-gene genomic classifier on a whole-transcriptome array), "
+    },
+    {
+     "text": "Oncotype DX Genomic Prostate Score",
+     "bold": true
+    },
+    {
+     "text": " (17 genes: 12 cancer-related and 5 reference, score 0-100) and "
+    },
+    {
+     "text": "Prolaris",
+     "bold": true
+    },
+    {
+     "text": " (31 cell-cycle progression genes) each predict adverse pathology, metastasis or cancer death beyond PSA, grade and stage. NCCN allows them for men with low or favourable intermediate risk and a life expectancy of 10 years or more when the result would change the choice between surveillance and treatment. None has been shown in a trial to improve outcome when used to select surveillance, and MRI now does much of the same job, so a normal-risk patient with a reassuring MRI rarely needs one."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-plra-workup",
+   "level": 1,
+   "text": "Workup: what to order and what to skip",
+   "minutes": 6
+  },
+  {
+   "type": "list",
+   "id": "b-plra-workup",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-plra-workup-1",
+     "text": [
+      {
+       "text": "History",
+       "bold": true
+      },
+      {
+       "text": ": urinary symptom score (IPSS), erectile function score (SHIM or IIEF-5), bowel habit and inflammatory bowel disease, prior TURP, anticoagulants, comorbidity and an honest "
+      },
+      {
+       "text": "life-expectancy",
+       "bold": true
+      },
+      {
+       "text": " estimate. Ask about "
+      },
+      {
+       "text": "family history",
+       "bold": true
+      },
+      {
+       "text": " of prostate, breast, ovarian and pancreatic cancer."
+      }
+     ]
+    },
+    {
+     "id": "i-plra-workup-2",
+     "text": [
+      {
+       "text": "Examination",
+       "bold": true
+      },
+      {
+       "text": ": digital rectal examination to assign the clinical T stage (the T category is set clinically; MRI findings may modify it)."
+      }
+     ]
+    },
+    {
+     "id": "i-plra-workup-3",
+     "text": [
+      {
+       "text": "PSA and PSA density",
+       "bold": true
+      },
+      {
+       "text": " (PSA divided by gland volume from MRI or ultrasound). Density under 0.15 ng/mL/g favours indolent disease."
+      }
+     ]
+    },
+    {
+     "id": "i-plra-workup-4",
+     "text": [
+      {
+       "text": "Multiparametric MRI",
+       "bold": true
+      },
+      {
+       "text": " before or after biopsy, reported with PI-RADS. It finds the index lesion, gives gland volume for brachytherapy and SBRT planning, and shows extracapsular extension that would move the man out of the low-risk group."
+      }
+     ]
+    },
+    {
+     "id": "i-plra-workup-5",
+     "text": [
+      {
+       "text": "Biopsy",
+       "bold": true
+      },
+      {
+       "text": ": systematic cores plus MRI-targeted cores. The transperineal route has a lower infection risk and is now preferred by EAU."
+      }
+     ]
+    },
+    {
+     "id": "i-plra-workup-6",
+     "text": [
+      {
+       "text": "Germline testing",
+       "bold": true
+      },
+      {
+       "text": " when family history or ancestry suggests it, or in any man with high-risk features; a "
+      },
+      {
+       "text": "BRCA2",
+       "bold": true
+      },
+      {
+       "text": " carrier is more likely to harbour or develop aggressive disease."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plra-skip",
+   "content": [
+    {
+     "text": "What not to order matters as much. A "
+    },
+    {
+     "text": "bone scan",
+     "bold": true
+    },
+    {
+     "text": " in low-risk disease finds metastasis in well under 1% of men and mostly finds arthritis; NCCN does not recommend bone imaging or abdominopelvic CT for very low or low risk. CT detects nodes only by size and is almost never positive here. "
+    },
+    {
+     "text": "PSMA PET is not indicated",
+     "bold": true
+    },
+    {
+     "text": " in low-risk disease: the pre-test probability of spread is too low for a positive result to be trusted, and false-positive ganglia or rib lesions start needless investigations. One old habit has a narrow use: a baseline bone scan before treatment in an older man with known arthritis can prevent a later degenerative change being mistaken for a metastasis, but this is a judgement, not a rule."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plra-psa-biology",
+   "content": [
+    {
+     "text": "Several things raise PSA without cancer progression: "
+    },
+    {
+     "text": "benign hyperplasia",
+     "bold": true
+    },
+    {
+     "text": " (larger glands make more PSA), "
+    },
+    {
+     "text": "prostatitis",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "biopsy",
+     "bold": true
+    },
+    {
+     "text": " (PSA can triple and take days to settle), "
+    },
+    {
+     "text": "TURP",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "ejaculation",
+     "bold": true
+    },
+    {
+     "text": " within the previous day or two, and "
+    },
+    {
+     "text": "urinary retention or catheterisation",
+     "bold": true
+    },
+    {
+     "text": ". A rectal examination makes little difference. "
+    },
+    {
+     "text": "5-alpha-reductase inhibitors",
+     "bold": true
+    },
+    {
+     "text": " (finasteride, dutasteride) roughly halve PSA after 6-12 months, so double the measured value to compare it with earlier ones. Obesity lowers PSA slightly by dilution. When a surveillance PSA jumps, look for these causes and repeat the test before changing course."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-plra-staging",
+   "questionId": "q-plra-staging"
+  },
+  {
+   "type": "heading",
+   "id": "h-plra-trials",
+   "level": 1,
+   "text": "Treat or watch: SPCG-4, PIVOT and ProtecT",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-plra-ww-as",
+   "content": [
+    {
+     "text": "Two different strategies are often confused. "
+    },
+    {
+     "text": "Watchful waiting",
+     "bold": true
+    },
+    {
+     "text": " is palliative: a man whose life expectancy is short is not monitored for cure, and hormones are started only when the cancer causes symptoms. "
+    },
+    {
+     "text": "Active surveillance",
+     "bold": true
+    },
+    {
+     "text": " is curative in intent: a man fit for radical treatment is monitored closely with PSA, MRI and repeat biopsy, and is treated radically when the cancer shows signs of being more than low grade or small. The trials below tested different versions, and reading them correctly depends on knowing which."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-plra-trials",
+   "caption": "The three randomised trials of treatment against no immediate treatment",
+   "rowHeaders": true,
+   "columns": [
+    "Trial",
+    "Who and what",
+    "Main result",
+    "What it teaches"
+   ],
+   "rows": [
+    {
+     "id": "r-plra-trials-1",
+     "cells": [
+      [
+       {
+        "text": "SPCG-4 (Scandinavia, Bill-Axelson; NEJM 2005, 2014; 29-year update NEJM Evidence 2018)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "695 men, mostly "
+       },
+       {
+        "text": "pre-PSA era, palpable",
+        "bold": true
+       },
+       {
+        "text": " tumours; radical prostatectomy vs "
+       },
+       {
+        "text": "watchful waiting",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Prostatectomy cut prostate cancer deaths and metastasis, with an absolute gain that grew to about 11-12 percentage points by 23 years; benefit clear in men under 65"
+       }
+      ],
+      [
+       {
+        "text": "In clinically detected cancers, surgery saves lives over decades. It does not describe PSA-detected low-risk disease or modern surveillance"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-trials-2",
+     "cells": [
+      [
+       {
+        "text": "PIVOT (US, Wilt; NEJM 2012, 2017)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "731 men, about half PSA-detected; prostatectomy vs observation"
+       }
+      ],
+      [
+       {
+        "text": "No significant reduction in all-cause or prostate cancer mortality at about 12 and nearly 20 years; more incontinence and erectile dysfunction after surgery"
+       }
+      ],
+      [
+       {
+        "text": "In PSA-detected disease the survival gain from surgery is small or absent; a possible gain was limited to intermediate-risk men"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-trials-3",
+     "cells": [
+      [
+       {
+        "text": "ProtecT (UK, Hamdy; NEJM 2016 and 15-year NEJM 2023)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "1,643 PSA-detected men aged 50-69; "
+       },
+       {
+        "text": "active monitoring",
+        "bold": true
+       },
+       {
+        "text": " vs prostatectomy vs "
+       },
+       {
+        "text": "radiation (74 Gy in 37 with 3-6 months of ADT)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Prostate cancer deaths about 3% in every arm at 15 years; metastasis and clinical progression about twice as common with monitoring; all-cause deaths about 22% in each arm"
+       }
+      ],
+      [
+       {
+        "text": "Low-risk prostate cancer rarely kills within 15 years whichever choice is made; treating it buys fewer metastases at the price of side effects"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plra-protect",
+   "content": [
+    {
+     "text": "ProtecT is the trial a patient's choice now rests on, so know its numbers. At a median of "
+    },
+    {
+     "text": "15 years",
+     "bold": true
+    },
+    {
+     "text": ", prostate cancer deaths were "
+    },
+    {
+     "text": "3.1% with active monitoring, 2.2% after surgery and 2.9% after radiation",
+     "bold": true
+    },
+    {
+     "text": ", not significantly different. "
+    },
+    {
+     "text": "Metastasis",
+     "bold": true
+    },
+    {
+     "text": " occurred in about "
+    },
+    {
+     "text": "9.4% vs 4.7% vs 5.0%",
+     "bold": true
+    },
+    {
+     "text": ", and long-term ADT was started in about 13% vs 7% vs 8%. By the end, about "
+    },
+    {
+     "text": "a quarter of the monitored men were alive without ever having radical treatment",
+     "bold": true
+    },
+    {
+     "text": ", while most of the rest had crossed over. Three cautions apply. Monitoring in ProtecT was by "
+    },
+    {
+     "text": "PSA alone",
+     "bold": true
+    },
+    {
+     "text": ", without the MRI and repeat biopsy of modern surveillance, so it probably overstates the progression risk of today's programmes. When the biopsies were re-graded with current methods, "
+    },
+    {
+     "text": "about a third of the men had intermediate- or higher-risk disease",
+     "bold": true
+    },
+    {
+     "text": ", so the trial does not describe only grade group 1 cancer. And the men were young and fit (median age 62), so absolute death rates are lower than in an older clinic population."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plra-protect-qol",
+   "content": [
+    {
+     "text": "The patient-reported outcomes of ProtecT are the most useful counselling data we have. "
+    },
+    {
+     "text": "Surgery",
+     "bold": true
+    },
+    {
+     "text": " had the greatest and most lasting harm to "
+    },
+    {
+     "text": "continence and sexual function",
+     "bold": true
+    },
+    {
+     "text": ": at 6 years roughly one man in five used pads. "
+    },
+    {
+     "text": "Radiation",
+     "bold": true
+    },
+    {
+     "text": " caused the most "
+    },
+    {
+     "text": "bowel",
+     "bold": true
+    },
+    {
+     "text": " change, with a dip at 6 months, partial recovery, and a small late rise in bloody stools; its effect on sexual function was greatest at 6 months (with ADT) and then partly recovered; urinary voiding and nocturia worsened at 6 months and settled by a year. "
+    },
+    {
+     "text": "Monitoring",
+     "bold": true
+    },
+    {
+     "text": " showed a slow decline in urinary and sexual function as men aged and as some were treated. Radiation in ProtecT was 3D conformal without daily image guidance, so modern IMRT, IGRT and hypofractionation should do better on bowel effects."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-plra-protect",
+   "questionId": "q-plra-protect"
+  },
+  {
+   "type": "question",
+   "id": "b-q-plra-spcg",
+   "questionId": "q-plra-spcg"
+  },
+  {
+   "type": "heading",
+   "id": "h-plra-as",
+   "level": 1,
+   "text": "Running active surveillance",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-plra-as-who",
+   "content": [
+    {
+     "text": "Who",
+     "bold": true
+    },
+    {
+     "text": ": NCCN prefers surveillance for very low and low risk in men with a life expectancy of 10 years or more, and allows it for selected favourable intermediate-risk men (low-volume grade group 2, low PSA density). The ASCO endorsement of the Cancer Care Ontario guideline says the same: surveillance for most men with grade group 1, and consider it for low-volume 3+4 disease. Men with a life expectancy under about 10 years and low-risk disease are better served by "
+    },
+    {
+     "text": "observation",
+     "bold": true
+    },
+    {
+     "text": " (watchful waiting), because they are unlikely to live long enough to benefit from cure. Surveillance is a recommendation to discuss, not to impose: some men cannot live with an untreated cancer, and anxiety is a legitimate reason to choose treatment."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-plra-as-schedule",
+   "caption": "A typical surveillance schedule (NCCN upper limits of frequency; programmes vary)",
+   "rowHeaders": true,
+   "columns": [
+    "Test",
+    "How often",
+    "Comment"
+   ],
+   "rows": [
+    {
+     "id": "r-plra-as-schedule-1",
+     "cells": [
+      [
+       {
+        "text": "PSA",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Every 6 months (not more often unless indicated)"
+       }
+      ],
+      [
+       {
+        "text": "Kinetics guide the timing of other tests; a rise alone is not a trigger to treat"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-as-schedule-2",
+     "cells": [
+      [
+       {
+        "text": "Rectal examination",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Every 12 months"
+       }
+      ],
+      [
+       {
+        "text": "A new palpable nodule needs MRI and biopsy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-as-schedule-3",
+     "cells": [
+      [
+       {
+        "text": "Multiparametric MRI",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Not more often than every 12 months"
+       }
+      ],
+      [
+       {
+        "text": "Confirms the index lesion; a new or growing lesion prompts targeted biopsy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-as-schedule-4",
+     "cells": [
+      [
+       {
+        "text": "Confirmatory biopsy",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Within about the first 1-2 years, MRI-targeted plus systematic"
+       }
+      ],
+      [
+       {
+        "text": "Catches the cancers undergraded at diagnosis; EAU asks for it if the first biopsy had no MRI targeting"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-as-schedule-5",
+     "cells": [
+      [
+       {
+        "text": "Repeat biopsy",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Not more often than every 12 months; often every 2-3 years or when MRI or PSA changes"
+       }
+      ],
+      [
+       {
+        "text": "Risk-adapted programmes (for example the UK NICE tiers) space biopsies further for the lowest-risk men"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plra-as-triggers",
+   "content": [
+    {
+     "text": "When to stop watching and treat.",
+     "bold": true
+    },
+    {
+     "text": " The accepted trigger is "
+    },
+    {
+     "text": "reclassification on biopsy",
+     "bold": true
+    },
+    {
+     "text": ": grade group 2 or higher (in many programmes, any pattern 4 in a younger man, or grade group 3 in all), a marked increase in tumour volume (more cores or longer core involvement), or new extracapsular extension on MRI or examination. A "
+    },
+    {
+     "text": "PSA rise alone",
+     "bold": true
+    },
+    {
+     "text": " or a short PSA doubling time is a reason to image and re-biopsy, not to treat, because PSA in an untreated gland moves with benign growth and inflammation. A man's own change of mind is also a valid trigger. About "
+    },
+    {
+     "text": "half of men on surveillance are treated within 10 years",
+     "bold": true
+    },
+    {
+     "text": ", most for grade reclassification, and their outcomes after deferred treatment appear similar to those of men treated at once."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-plra-as-pearl",
+   "content": [
+    {
+     "text": "Surveillance fails when follow-up fails.",
+     "bold": true
+    },
+    {
+     "text": " A man who misses his MRI and repeat biopsy for three years is on watchful waiting, not active surveillance. Before recommending it, check that he can and will return."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plra-as-groups",
+   "content": [
+    {
+     "text": "Some men need more caution. "
+    },
+    {
+     "text": "BRCA2 carriers",
+     "bold": true
+    },
+    {
+     "text": " have more aggressive disease and higher reclassification rates on surveillance; NCCN says surveillance can be discussed but data are limited, and many experts advise treatment or a stricter schedule. "
+    },
+    {
+     "text": "Black men",
+     "bold": true
+    },
+    {
+     "text": " in US series have higher rates of upgrading and, in some registry data, of prostate cancer death after deferred treatment; this reflects both biology and access to care, and a SEER analysis of over 7,500 Black men with low-risk disease is the chapter's caution against a blanket surveillance recommendation for them. A "
+    },
+    {
+     "text": "high PSA density",
+     "bold": true
+    },
+    {
+     "text": " (over 0.15-0.2), a "
+    },
+    {
+     "text": "visible MRI lesion",
+     "bold": true
+    },
+    {
+     "text": " (PI-RADS 4-5) and "
+    },
+    {
+     "text": "many positive cores",
+     "bold": true
+    },
+    {
+     "text": " all predict early reclassification."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-plra-trigger",
+   "questionId": "q-plra-trigger"
+  },
+  {
+   "type": "question",
+   "id": "b-q-plra-obs",
+   "questionId": "q-plra-obs"
+  },
+  {
+   "type": "question",
+   "id": "b-q-plra-brca",
+   "questionId": "q-plra-brca"
+  },
+  {
+   "type": "heading",
+   "id": "h-plra-choice",
+   "level": 1,
+   "text": "Choosing a treatment when a low-risk man wants one",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-plra-choice",
+   "content": [
+    {
+     "text": "If a low-risk man chooses treatment, prostatectomy, external beam and brachytherapy give "
+    },
+    {
+     "text": "similar cancer control",
+     "bold": true
+    },
+    {
+     "text": " in comparable men; no randomised trial shows one cures more. The choice rests on "
+    },
+    {
+     "text": "side effects, logistics and the man's priorities",
+     "bold": true
+    },
+    {
+     "text": ". Surgery gives a pathological stage and a PSA that should fall to undetectable, but costs the most continence and erections. External beam costs the most bowel function, and with SBRT takes five sessions. LDR brachytherapy is one day surgery, with the most urinary irritation for months and the best long-term sexual and bowel profile in many series. Registry comparisons that favour one modality are distorted by "
+    },
+    {
+     "text": "selection",
+     "bold": true
+    },
+    {
+     "text": ": surgical patients are younger and fitter, and radiation series include men with unrecognised nodal disease that surgical series exclude. Low-risk men never need ADT with radiation."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-plra-options",
+   "caption": "Treatments for low-risk disease and where each is taught",
+   "rowHeaders": true,
+   "columns": [
+    "Option",
+    "Schedule or method",
+    "Note"
+   ],
+   "rows": [
+    {
+     "id": "r-plra-options-1",
+     "cells": [
+      [
+       {
+        "text": "Active surveillance",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "PSA, MRI, repeat biopsy"
+       }
+      ],
+      [
+       {
+        "text": "Preferred for most; this note"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-options-2",
+     "cells": [
+      [
+       {
+        "text": "LDR brachytherapy",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "I-125 145 Gy; Pd-103 125 Gy; Cs-131 115 Gy"
+       }
+      ],
+      [
+       {
+        "text": "\"Prostate brachytherapy monotherapy: LDR seeds, TG-137 dosimetry, HDR and toxicity\""
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-options-3",
+     "cells": [
+      [
+       {
+        "text": "HDR brachytherapy",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "27 Gy in 2 implants (13.5 Gy each)"
+       }
+      ],
+      [
+       {
+        "text": "Same note"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-options-4",
+     "cells": [
+      [
+       {
+        "text": "SBRT",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "36.25 Gy in 5 (PACE-B); 40 Gy in 5 in some protocols"
+       }
+      ],
+      [
+       {
+        "text": "\"External beam for low-risk prostate cancer: moderate hypofractionation, SBRT, technique, toxicity and spacers\""
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-options-5",
+     "cells": [
+      [
+       {
+        "text": "Moderate hypofractionation",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "60 Gy in 20 or 70 Gy in 28"
+       }
+      ],
+      [
+       {
+        "text": "Same note"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-plra-options-6",
+     "cells": [
+      [
+       {
+        "text": "Radical prostatectomy",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Robotic, laparoscopic or open"
+       }
+      ],
+      [
+       {
+        "text": "Reasonable for life expectancy of 10 years or more"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-plra-focal",
+   "content": [
+    {
+     "text": "Focal ablation",
+     "bold": true
+    },
+    {
+     "text": " (high-intensity focused ultrasound, cryotherapy, and newer MRI-guided ultrasound or laser) treats the visible lesion and spares the rest of the gland. Pooled series of men followed for 5 years or more report biochemical relapse-free survival of roughly "
+    },
+    {
+     "text": "two-thirds at 5 years and under 60% at 10",
+     "bold": true
+    },
+    {
+     "text": ", with stricture, retention and occasional rectourethral fistula, and erectile function preserved in under half. There is "
+    },
+    {
+     "text": "no randomised comparison",
+     "bold": true
+    },
+    {
+     "text": " with surveillance or radical treatment, and the multifocal nature of prostate cancer is its weak point. NCCN and EAU keep it within trials or prospective registries; for a low-risk man the realistic alternative to radical treatment is surveillance, which is free of side effects. "
+    },
+    {
+     "text": "Proton therapy",
+     "bold": true
+    },
+    {
+     "text": " gives similar cancer control to photons in prospective series, but no randomised trial has yet shown fewer side effects (PARTIQoL has completed accrual and is awaited); it is an acceptable option, not a preferred one."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-plra-india",
+   "content": [
+    {
+     "text": "Prostate cancer is less common in India than in the West, but it is among the leading cancers in men in the "
+    },
+    {
+     "text": "metropolitan population-based registries",
+     "bold": true
+    },
+    {
+     "text": " of the National Cancer Registry Programme, and its incidence is rising. There is "
+    },
+    {
+     "text": "no organised PSA screening",
+     "bold": true
+    },
+    {
+     "text": ", so most Indian men present with symptoms or with high-risk and metastatic disease, and genuinely low-risk cancer is mostly seen in urban men tested privately. Surveillance is feasible only where repeat "
+    },
+    {
+     "text": "MRI and biopsy are affordable and reachable",
+     "bold": true
+    },
+    {
+     "text": "; for a man who cannot return reliably, a single course of treatment (SBRT in 5 fractions or HDR brachytherapy, both available in many Indian centres) may be the safer recommendation, after discussing the alternative honestly. The ICMR consensus and the Tata Memorial Centre guidelines both list surveillance for very low and low risk."
+    }
+   ],
+   "sources": [
+    "ICMR-NCDIR National Cancer Registry Programme reports",
+    "ICMR consensus document for the management of prostate cancer",
+    "TMC evidence-based management guidelines: prostate cancer"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-plra-focal",
+   "questionId": "q-plra-focal"
+  },
+  {
+   "type": "summary",
+   "id": "b-plra-summary",
+   "points": [
+    {
+     "id": "p-plra-summary-1",
+     "text": [
+      {
+       "text": "Peripheral zone holds most cancers and lies against the rectum; the apex is the hardest CT boundary."
+      }
+     ]
+    },
+    {
+     "id": "p-plra-summary-2",
+     "text": [
+      {
+       "text": "Very low risk: cT1c, GG1, PSA <10, <3 cores none >50%, density <0.15; low risk: cT1-T2a, GG1, PSA <10."
+      }
+     ]
+    },
+    {
+     "id": "p-plra-summary-3",
+     "text": [
+      {
+       "text": "Low risk needs MRI, not bone scan, CT or PSMA PET; nodal risk is a few per cent, so no nodal RT and no ADT."
+      }
+     ]
+    },
+    {
+     "id": "p-plra-summary-4",
+     "text": [
+      {
+       "text": "ProtecT 15 years: cancer deaths ~3% in each arm; metastasis ~9% with monitoring vs ~5% with treatment."
+      }
+     ]
+    },
+    {
+     "id": "p-plra-summary-5",
+     "text": [
+      {
+       "text": "SPCG-4 (palpable, watchful waiting) does not describe PSA-detected cancer under modern surveillance."
+      }
+     ]
+    },
+    {
+     "id": "p-plra-summary-6",
+     "text": [
+      {
+       "text": "Surveillance: PSA 6-monthly, MRI and biopsy no more than yearly; treat on reclassification, not on PSA alone."
+      }
+     ]
+    },
+    {
+     "id": "p-plra-summary-7",
+     "text": [
+      {
+       "text": "Short life expectancy: observation. BRCA2 carriers: watch closer or treat."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-plra-vlr",
+   "stem": "A 61-year-old has a PSA of 5.2 ng/mL and a prostate of 48 cm³ on MRI. Examination is normal (cT1c). Systematic biopsy shows Gleason 3+3 in 2 of 12 cores, each under 20% involved. How is he grouped by NCCN?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Very low risk"
+    },
+    {
+     "key": "B",
+     "text": "Low risk, not very low"
+    },
+    {
+     "key": "C",
+     "text": "Favourable intermediate risk"
+    },
+    {
+     "key": "D",
+     "text": "Cannot be grouped without a PSMA PET"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Low risk is the default for grade group 1 with PSA under 10, but every very-low-risk condition is met here, including PSA density.",
+     "C": "Two positive cores can feel like more disease, but intermediate risk needs grade group 2-3, cT2b-c or a PSA of 10-20.",
+     "D": "PSMA PET is the modern staging test, but NCCN does not use it for grouping or recommend it in low-risk disease."
+    },
+    "whyRight": "PSA density is **5.2 ÷ 48 = 0.11 ng/mL/g**, under 0.15. With cT1c, grade group 1, PSA under 10 and fewer than 3 positive cores none more than half involved, he is **very low risk**. Active surveillance is the preferred recommendation.",
+    "memoryCues": [
+     "Very low = T1c, GG1, PSA <10, <3 cores, ≤50% each, density <0.15.",
+     "Density = PSA ÷ gland volume."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "All very-low conditions are met.",
+     "C": "No intermediate factor.",
+     "D": "PSMA PET is not used in low risk."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "risk groups"
+   ],
+   "teaches": [
+    "b-plra-nccn"
+   ]
+  },
+  {
+   "id": "q-plra-staging",
+   "stem": "A 64-year-old has cT2a, Gleason 3+3 in 3 of 12 cores, PSA 6.8 ng/mL. MRI shows a 9 mm PI-RADS 4 lesion with no extracapsular extension. He asks for 'every scan available' before deciding. Which further staging test is indicated?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Technetium bone scan"
+    },
+    {
+     "key": "B",
+     "text": "PSMA PET-CT"
+    },
+    {
+     "key": "C",
+     "text": "CT abdomen and pelvis"
+    },
+    {
+     "key": "D",
+     "text": "None; staging is complete"
+    }
+   ],
+   "correct": "D",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Bone scans were routine in the past, but in low-risk disease the yield is well under 1% and false positives from arthritis are common.",
+     "B": "PSMA PET is more accurate than conventional imaging, but that accuracy was shown in high-risk men; in low risk it adds false positives, not information.",
+     "C": "CT is often requested for completeness, but it finds nodes only by size and is almost never positive at this risk."
+    },
+    "whyRight": "He is **low risk** (cT2a, grade group 1, PSA under 10, not very low because of cT2a and 3 cores). MRI has already done the useful staging. NCCN recommends **no bone scan, CT or PSMA PET** for very low or low risk.",
+    "memoryCues": [
+     "Low risk: MRI yes; bone scan, CT and PSMA PET no."
+    ],
+    "allOptions": {
+     "A": "Yield under 1%.",
+     "B": "Not indicated in low risk.",
+     "C": "Not indicated.",
+     "D": "Correct."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "staging"
+   ],
+   "teaches": [
+    "b-plra-skip"
+   ]
+  },
+  {
+   "id": "q-plra-protect",
+   "stem": "A 63-year-old with very low-risk disease asks what ProtecT showed for men like him. Which statement is accurate at 15 years?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Surgery halved prostate cancer deaths compared with monitoring"
+    },
+    {
+     "key": "B",
+     "text": "Prostate cancer deaths were about 3% in each arm, but metastasis was about twice as common with monitoring"
+    },
+    {
+     "key": "C",
+     "text": "Radiation caused more urinary incontinence than surgery"
+    },
+    {
+     "key": "D",
+     "text": "Most monitored men never needed radical treatment"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Metastasis roughly halved with treatment, which is easy to remember as a halving of deaths, but deaths did not differ significantly (3.1%, 2.2%, 2.9%).",
+     "C": "Radiation's main patient-reported cost was bowel function; incontinence was worst after surgery.",
+     "D": "Many men stay on surveillance for years, but by 15 years only about a quarter of the monitored arm were alive and never treated."
+    },
+    "whyRight": "ProtecT at 15 years: prostate cancer mortality **about 3% in all three arms** (no significant difference); **metastasis about 9% with monitoring vs about 5%** with surgery or radiation. The trade is fewer metastases against treatment side effects, with no proven survival gain.",
+    "memoryCues": [
+     "ProtecT: deaths equal (~3%), metastases double on monitoring."
+    ],
+    "allOptions": {
+     "A": "Deaths did not differ.",
+     "B": "Correct.",
+     "C": "Surgery worst for continence.",
+     "D": "About a quarter untreated."
+    },
+    "references": [
+     {
+      "source": "Hamdy FC et al. NEJM 2023;388:1547-1558 (ProtecT 15-year)"
+     },
+     {
+      "source": "Donovan JL et al. NEJM 2016;375:1425-1437"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "trials"
+   ],
+   "teaches": [
+    "b-plra-trials",
+    "b-plra-protect"
+   ]
+  },
+  {
+   "id": "q-plra-spcg",
+   "stem": "A urologist cites SPCG-4 to argue that a 58-year-old with PSA-detected Gleason 3+3 disease should have surgery now. What is the main weakness of that argument?",
+   "options": [
+    {
+     "key": "A",
+     "text": "SPCG-4 found no difference in prostate cancer deaths"
+    },
+    {
+     "key": "B",
+     "text": "SPCG-4 enrolled mostly palpable, pre-PSA-era cancers and compared surgery with watchful waiting, not active surveillance"
+    },
+    {
+     "key": "C",
+     "text": "SPCG-4 showed benefit only in men over 65"
+    },
+    {
+     "key": "D",
+     "text": "SPCG-4 used radiation, not surgery"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "PIVOT and ProtecT found no mortality difference, which is easy to transfer to SPCG-4; SPCG-4 did show fewer cancer deaths with surgery.",
+     "C": "Age did modify the result, but the benefit was in men under 65, not over.",
+     "D": "Radiation was an arm in ProtecT, not SPCG-4."
+    },
+    "whyRight": "SPCG-4's benefit came in **clinically detected, mostly palpable** cancers managed by **watchful waiting** (no curative intervention at progression). A PSA-detected grade group 1 cancer under modern **active surveillance** is a different disease and strategy; ProtecT and PIVOT are the relevant trials.",
+    "memoryCues": [
+     "SPCG-4 = palpable cancers + watchful waiting.",
+     "ProtecT = PSA-detected + active monitoring."
+    ],
+    "allOptions": {
+     "A": "It did show a difference.",
+     "B": "Correct.",
+     "C": "Benefit under 65.",
+     "D": "Surgery vs WW."
+    },
+    "references": [
+     {
+      "source": "Bill-Axelson A et al. NEJM 2014;370:932-942"
+     },
+     {
+      "source": "Wilt TJ et al. NEJM 2017;377:132-142"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "trials"
+   ],
+   "teaches": [
+    "b-plra-ww-as",
+    "b-plra-trials"
+   ]
+  },
+  {
+   "id": "q-plra-trigger",
+   "stem": "A 66-year-old on active surveillance for grade group 1 cancer (2 of 12 cores, PI-RADS 3) has PSA 5.1, 5.8 and now 7.4 ng/mL over 18 months. He feels well and has no urinary infection. What is the next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Start radiation, because his PSA doubling time is short"
+    },
+    {
+     "key": "B",
+     "text": "Start ADT and continue surveillance"
+    },
+    {
+     "key": "C",
+     "text": "Repeat MRI and an MRI-targeted plus systematic biopsy, and treat only if the cancer is reclassified"
+    },
+    {
+     "key": "D",
+     "text": "Stop surveillance and offer watchful waiting"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "A rising PSA looks like progression, but PSA kinetics alone are not a validated trigger to treat during surveillance.",
+     "B": "ADT lowers PSA, which feels like control, but it has no role in surveillance and causes metabolic and sexual harm.",
+     "D": "Watchful waiting is for limited life expectancy; at 66 and well he remains a curative candidate."
+    },
+    "whyRight": "A PSA rise during surveillance is a **prompt to re-stage**: repeat MRI and biopsy. **Reclassification on biopsy** (grade group 2 or more, larger volume) or new extracapsular extension is the trigger for radical treatment. PSA alone is not.",
+    "memoryCues": [
+     "PSA rise → image and biopsy; reclassification → treat."
+    ],
+    "allOptions": {
+     "A": "PSA alone is not a trigger.",
+     "B": "No ADT on surveillance.",
+     "C": "Correct.",
+     "D": "He remains fit for cure."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     },
+     {
+      "source": "EAU-EANM-ESTRO-ESUR-ISUP-SIOG Guidelines on Prostate Cancer (2024)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "surveillance"
+   ],
+   "teaches": [
+    "b-plra-as-schedule",
+    "b-plra-as-triggers"
+   ]
+  },
+  {
+   "id": "q-plra-obs",
+   "stem": "An 82-year-old with heart failure (NYHA III) and diabetes has cT1c, grade group 1 disease, PSA 6 ng/mL. What is the best management?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Active surveillance with MRI and biopsy every 1-2 years"
+    },
+    {
+     "key": "B",
+     "text": "Moderately hypofractionated radiation, 60 Gy in 20"
+    },
+    {
+     "key": "C",
+     "text": "Observation (watchful waiting): PSA and symptoms followed, hormones only if symptomatic progression"
+    },
+    {
+     "key": "D",
+     "text": "Immediate ADT"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Surveillance is the default for low risk, but its biopsies and MRIs only make sense in a man who could benefit from later cure.",
+     "B": "Radiation is effective and gentle, but a man with an expected survival well under 10 years is unlikely to gain from curing a grade group 1 cancer.",
+     "D": "ADT controls PSA, but early hormones in asymptomatic disease add fatigue, bone loss and cardiac risk without a survival gain."
+    },
+    "whyRight": "With a life expectancy well under 10 years and low-risk disease, the right choice is **observation**: no repeat biopsies, no curative treatment, and **ADT only for symptomatic progression**. That is watchful waiting, which differs from active surveillance in intent.",
+    "memoryCues": [
+     "Short life expectancy + low risk = observation, not surveillance."
+    ],
+    "allOptions": {
+     "A": "Biopsies cannot help him.",
+     "B": "Unlikely to benefit.",
+     "C": "Correct.",
+     "D": "No early ADT."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "surveillance"
+   ],
+   "teaches": [
+    "b-plra-as-who",
+    "b-plra-ww-as"
+   ]
+  },
+  {
+   "id": "q-plra-brca",
+   "stem": "A 52-year-old with very low-risk disease is found to carry a pathogenic germline BRCA2 variant. What is the most appropriate advice?",
+   "options": [
+    {
+     "key": "A",
+     "text": "BRCA2 status does not affect surveillance; follow the usual schedule"
+    },
+    {
+     "key": "B",
+     "text": "He should have PSMA PET before any decision"
+    },
+    {
+     "key": "C",
+     "text": "Surveillance can be discussed, but his risk of reclassification and aggressive disease is higher, so treatment or a strict schedule is reasonable"
+    },
+    {
+     "key": "D",
+     "text": "He needs long-term ADT with radiation"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "His clinical group is very low risk, which suggests the usual schedule, but BRCA2 changes the natural history.",
+     "B": "Germline status raises concern about spread, but PSMA PET is not indicated in very low-risk disease.",
+     "D": "BRCA2 carriers with high-risk disease may need ADT, but his cancer is grade group 1 and confined."
+    },
+    "whyRight": "BRCA2 carriers have higher rates of upgrading and of aggressive behaviour. NCCN notes **limited data** for surveillance in carriers; offer **definitive treatment or surveillance with closer MRI and biopsy**, after a frank discussion. ADT is not indicated for low-risk disease.",
+    "memoryCues": [
+     "BRCA2 on surveillance: possible, but watch closer or treat."
+    ],
+    "allOptions": {
+     "A": "BRCA2 matters.",
+     "B": "Not indicated.",
+     "C": "Correct.",
+     "D": "No ADT in low risk."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "surveillance",
+    "genetics"
+   ],
+   "teaches": [
+    "b-plra-as-groups"
+   ]
+  },
+  {
+   "id": "q-plra-focal",
+   "stem": "A 59-year-old with low-risk disease and one MRI-visible lesion asks for HIFU 'to avoid side effects'. Which is the most accurate counselling point?",
+   "options": [
+    {
+     "key": "A",
+     "text": "HIFU is a guideline-preferred standard with outcomes equal to radiation"
+    },
+    {
+     "key": "B",
+     "text": "Focal ablation lacks randomised evidence, leaves untreated foci in a multifocal disease and has a meaningful relapse rate; surveillance is the side-effect-free alternative"
+    },
+    {
+     "key": "C",
+     "text": "HIFU is contraindicated in any man under 65"
+    },
+    {
+     "key": "D",
+     "text": "HIFU has no urinary or sexual side effects"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Focal therapy is often marketed as standard, but guidelines restrict it to trials or registries.",
+     "C": "Age is not a contraindication; the limitation is evidence and multifocality.",
+     "D": "Gland-sparing sounds harmless, but stricture, retention and erectile loss occur."
+    },
+    "whyRight": "Pooled focal-ablation series show **roughly two-thirds biochemical control at 5 years**, real urinary and sexual morbidity, and **no randomised data**. For low-risk disease, **active surveillance** already avoids treatment harm; focal therapy belongs in trials or registries.",
+    "memoryCues": [
+     "Focal therapy = no RCT + multifocal disease."
+    ],
+    "allOptions": {
+     "A": "Not a standard.",
+     "B": "Correct.",
+     "C": "Age is not the issue.",
+     "D": "It has side effects."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     },
+     {
+      "source": "EAU-EANM-ESTRO-ESUR-ISUP-SIOG Guidelines on Prostate Cancer (2024)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "focal therapy"
+   ],
+   "teaches": [
+    "b-plra-focal"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-plra-pz",
+   "front": "Which prostate zone holds most cancers, and why does it matter for radiation?",
+   "back": "Peripheral zone (about 70-80% of cancers); it lies against the rectum, the dose-limiting organ.",
+   "sourceBlockId": "b-plra-zones",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-apex",
+   "front": "Why is the prostatic apex hard to contour on CT?",
+   "back": "No true capsule; it merges with the genitourinary diaphragm. MRI defines it.",
+   "sourceBlockId": "b-plra-landmarks",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-vlr",
+   "front": "NCCN very low risk: five conditions?",
+   "back": "cT1c; grade group 1; PSA <10; fewer than 3 positive cores, none over 50%; PSA density <0.15 ng/mL/g.",
+   "sourceBlockId": "b-plra-nccn",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-nodes",
+   "front": "Nodal risk in low-risk prostate cancer, and the consequence?",
+   "back": "Well under 10% (a few per cent): no elective nodal RT and no ADT.",
+   "sourceBlockId": "b-plra-natural",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-tz",
+   "front": "A transition-zone cancer with PSA 12: how does it behave?",
+   "back": "Often organ-confined despite the high PSA; better prognosis than a peripheral-zone cancer of the same volume.",
+   "sourceBlockId": "b-plra-natural",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-psad",
+   "front": "PSA density: how is it calculated, and what value favours indolent disease?",
+   "back": "PSA ÷ gland volume (cm³); under 0.15 ng/mL/g.",
+   "sourceBlockId": "b-plra-workup",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-noscan",
+   "front": "Which staging scans does NCCN advise against in low-risk prostate cancer?",
+   "back": "Bone scan, abdominopelvic CT and PSMA PET; MRI is the useful test.",
+   "sourceBlockId": "b-plra-skip",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-5ari",
+   "front": "A man on dutasteride has PSA 3.0. What value do you compare with his pre-treatment PSAs?",
+   "back": "About 6.0: 5-alpha-reductase inhibitors halve PSA after 6-12 months.",
+   "sourceBlockId": "b-plra-psa-biology",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-ww",
+   "front": "Watchful waiting vs active surveillance: the difference in intent?",
+   "back": "Watchful waiting is palliative (treat symptoms); active surveillance is curative (monitor, then treat radically at progression).",
+   "sourceBlockId": "b-plra-ww-as",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-protect",
+   "front": "ProtecT 15-year prostate cancer deaths: monitoring, surgery, radiation?",
+   "back": "3.1%, 2.2%, 2.9%; not significantly different.",
+   "sourceBlockId": "b-plra-protect",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-protect-met",
+   "front": "ProtecT 15-year metastasis rates?",
+   "back": "About 9.4% monitoring vs 4.7% surgery vs 5.0% radiation.",
+   "sourceBlockId": "b-plra-protect",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-protect-rt",
+   "front": "What radiation did ProtecT give?",
+   "back": "74 Gy in 37 fractions, 3D conformal, with 3-6 months of ADT.",
+   "sourceBlockId": "b-plra-trials",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-protect-qol",
+   "front": "ProtecT patient-reported outcomes: worst domain after surgery and after radiation?",
+   "back": "Surgery: continence and sexual function. Radiation: bowel function.",
+   "sourceBlockId": "b-plra-protect-qol",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-as-who",
+   "front": "Who should be offered observation (watchful waiting) rather than active surveillance?",
+   "back": "Men with low-risk disease and life expectancy under about 10 years.",
+   "sourceBlockId": "b-plra-as-who",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-as-psa",
+   "front": "NCCN surveillance: PSA and MRI frequency limits?",
+   "back": "PSA not more often than every 6 months; MRI and repeat biopsy not more often than every 12 months.",
+   "sourceBlockId": "b-plra-as-schedule",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-trigger",
+   "front": "What triggers radical treatment during surveillance?",
+   "back": "Reclassification on biopsy (grade group 2+ or more volume), or new extracapsular extension; or the patient's wish. Not PSA rise alone.",
+   "sourceBlockId": "b-plra-as-triggers",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-as-half",
+   "front": "About what share of men on surveillance are treated by 10 years?",
+   "back": "About half, mostly for grade reclassification.",
+   "sourceBlockId": "b-plra-as-triggers",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-choice",
+   "front": "Low-risk prostate cancer treated with radiation: is ADT needed?",
+   "back": "No. ADT has no role in low-risk disease.",
+   "sourceBlockId": "b-plra-choice",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-bias",
+   "front": "Why do registry series appear to favour surgery over radiation?",
+   "back": "Selection: surgical patients are younger and fitter, and surgical series exclude node-positive men found at lymphadenectomy.",
+   "sourceBlockId": "b-plra-choice",
+   "kind": "manual"
+  },
+  {
+   "id": "c-plra-focal",
+   "front": "Focal ablation in low-risk prostate cancer: guideline position?",
+   "back": "Within trials or prospective registries; no randomised evidence; about two-thirds biochemical control at 5 years.",
+   "sourceBlockId": "b-plra-focal",
+   "kind": "manual"
+  }
+ ]
+}
