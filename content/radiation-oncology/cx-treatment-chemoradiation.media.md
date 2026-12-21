@@ -5,6 +5,7 @@ One line per level-1 section. 0 pictures placed (none found inside the chapter's
 - `h-cx-early`: none. Trial results and choices; nothing to see.
 - `h-cx-adjuvant`: none. The Sedlis table and the Peters mnemonic carry it.
 - `h-cx-crt`: none. The trials table and the algorithm carry it.
+- `h-cx-crt-delivery`: none. Drug delivery and special situations; text only.
 - `h-cx-ebrt`: none placed. Wanted later: a CC BY contouring atlas figure (axial CT with primary CTV, ITV and nodal CTV for intact-cervix IMRT, per Lim 2011 or EMBRACE II). Search "cervical contouring clinical target volume IMRT atlas" timed out on Europe PMC.
 
 ## Drafting notes (builder, 19 Dec 2026)
@@ -28,6 +29,14 @@ One line per level-1 section. 0 pictures placed (none found inside the chapter's
 12. Lim 2011 CTV details: upper half of vagina or 3 cm below disease; nodal vessel margin about 7 mm.
 13. PARCER: late grade 2 or worse bowel toxicity about 21% vs 42% at 3 years.
 14. Four-field box landmarks (classic teaching, not a current guideline).
+15. Coverage review against licensed Perez 8e ch. 76 (21 Dec 2026). Contradiction resolved: box posterior border now covers the whole sacral hollow (chapter and MRI/lymphangiogram studies show S2-S3 under-covers); table row r-b-post and c-cx-box updated. Inguinal nodes added to the CTV when the lower third of the vagina is involved.
+16. Added b-cx-hyst-types (Piver-Rutledge beside Querleu-Morrow A to D); no card, to keep the section within the card tuning. Check vaginal lengths per class.
+17. b-cx-ia and c-cx-trach: fertility-sparing criteria (2 cm or less, node-negative, no upper endocervical spread, not small cell or gastric-type). Check against NCCN.
+18. Added b-cx-simple-hyst, q-cx-simplehyst, c-cx-simplehyst: incidental invasive cancer after simple hysterectomy (NCCN pathways).
+19. Added b-cx-cis-delivery, q-cx-cisplatin, c-cx-cis-cycles, c-cx-carbo: 5 to 6 cycles (about 200 mg/m², Nugent retrospective), carboplatin AUC 2 if cisplatin unsafe (NCCN), drain hydronephrosis, GOG 165 PVI 5-FU worse.
+20. Added b-cx-adj-hyst and c-cx-adj-hyst: GOG 71 (Keys 2003) and Morice 2012 (GYNECO 02): no routine hysterectomy after RT/CRT.
+21. Added b-cx-ebrt-oar and c-cx-bowelbag: QUANTEC bowel V15 under 120 cm³ (loops), V45 under 195 cm³ (bag), kidneys mean under 15 to 18 Gy, cord 50 Gy max (0.2%); duodenal V55 about 15 cm³ from an MD Anderson series (author and year left out; verify).
+22. Added b-cx-special: pregnancy (NACT from about 14 weeks per ESGO consensus, caesarean delivery), cervical stump (short tandem if about 2 cm canal, else interstitial), older women. Two summary points added. Sections split for tuning: new `h-cx-crt-delivery`.
 
 ## Review (independent reviewer, 19 Dec 2026)
 

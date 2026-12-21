@@ -5,6 +5,7 @@ One line per level-1 section. 1 picture placed. This topic holds the chapter's o
 - `h-cx-bt-why`: none placed. Wanted later: an own schematic of a tandem and ovoids on AP and lateral films with point A, point B and the ICRU 38 bladder and rectal points.
 - `h-cx-bt-applicators`: one picture. `b-cx-template-image`, after `b-cx-insertion`: four-panel workflow of template-guided interstitial brachytherapy for residual parametrial disease (MRI, planned needle paths, needles in place, post-implant isodose and DVH).
 - `h-cx-igabt`: none placed. Wanted later: MRI with applicator and CTV-HR, CTV-IR contours (GEC-ESTRO style); no CC BY figure found in the cap.
+- `h-cx-igabt-evidence`: none placed. A STIC or EMBRACE dose-response curve redrawn as our own chart is a later candidate.
 - `h-cx-eqd2`: the active lesson is the media here; the EQD2 table carries the arithmetic.
 
 ## Pictures to import
@@ -28,6 +29,11 @@ One line per level-1 section. 1 picture placed. This topic holds the chapter's o
 6. Indian schedule list (7 Gy × 3 or 4, 8 Gy × 3, 9 Gy × 2) and the ICMR consensus wording ("80 to 90 Gy EQD2 total").
 7. Viswanathan 2007 CT vs MRI: CT contours wider.
 8. "Uterine perforation not rare after chemoradiation" left without a number.
+9. Coverage review against licensed Perez 8e ch. 76 (21 Dec 2026). b-cx-manchester and c-cx-abs-pointa: ABS 2012 point A definition from the ovoid line or ring lateral dwells (cylinder from flange).
+10. Added b-cx-bt-timing and c-cx-same-day: start late in EBRT, avoid same-day EBRT/HDR (at least 6 h apart), RTOG 0116/0128 applicator geometry linked to local failure, perforation about 3% (MD Anderson series).
+11. Added b-cx-3d-evidence, q-cx-stic, c-cx-stic: STIC (Charra-Brunaud 2012) 3D vs 2D; pooled 24-series analysis LC 92% vs 86%; Dimopoulos 2009 CTV-HR D90 about 87 Gy in poor responders.
+12. b-cx-embrace-results and c-cx-embrace-tox: EMBRACE I 5-year G3+ organ morbidity (Vittrup, IJROBP 2023: about 18% any organ; GI 8.5%, GU 6.8%, vaginal 5.7%, fistula 3.2%; treatment deaths 1.2%). Underweighted before.
+13. b-cx-eqd2 and c-cx-ldr-hdr: LDR to HDR factor 0.55 to 0.6 (four or five fractions), ABS point A totals 80 to 85 / 85 to 90 Gy EQD2. Row 5.5 Gy × 5 (35.5 Gy, about 80 Gy total) added to b-cx-hdr-table.
 
 ## Review (independent reviewer, 19 Dec 2026)
 

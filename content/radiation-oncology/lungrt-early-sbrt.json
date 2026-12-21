@@ -1,0 +1,2057 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "lungrt-early-sbrt",
+    "title": "Lung cancer: workup, staging and SBRT for early-stage NSCLC",
+    "book": "perez-brady-8e",
+    "chapter": 57,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Lung SBRT",
+      "SABR lung",
+      "Stage I NSCLC radiotherapy",
+      "Central lung tumour SBRT",
+      "RTOG 0236",
+      "Lung cancer staging AJCC"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3577,
+      "to": 3623
+    },
+    "guidelines": [
+      "NCCN Guidelines: Non-Small Cell Lung Cancer (current version)",
+      "AJCC Cancer Staging Manual 8th edition; IASLC 9th edition TNM (2024)",
+      "ASTRO guideline: SBRT for early-stage NSCLC (Videtic, PRO 2017)",
+      "ESTRO-ACROP consensus on SBRT for early-stage NSCLC (Guckenberger, Radiother Oncol 2017)",
+      "HyTEC lung SBRT tumour control report (IJROBP 2021)",
+      "AAPM TG-101 (SBRT)",
+      "ICMR consensus document for management of lung cancer"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-lsb-ebus",
+    "q-lsb-central"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-lsb-workup",
+      "level": 1,
+      "text": "Workup and staging before radiation",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-epi",
+      "content": [
+        {
+          "text": "Lung cancer is the leading cause of cancer death worldwide. "
+        },
+        {
+          "text": "Smoking causes 80 to 90%",
+          "bold": true
+        },
+        {
+          "text": " of cases; radon, asbestos, arsenic and indoor smoke from biomass fuel add to it. Most patients present late: in large registries only about "
+        },
+        {
+          "text": "one in five has localised disease",
+          "bold": true
+        },
+        {
+          "text": " and over half already have distant metastases. Small cell lung cancer (SCLC) presents at an even later stage than non-small cell lung cancer (NSCLC)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-screen",
+      "content": [
+        {
+          "text": "Screening with "
+        },
+        {
+          "text": "low-dose CT",
+          "bold": true
+        },
+        {
+          "text": " is the only proven way to find it early. "
+        },
+        {
+          "text": "NLST (NEJM 2011)",
+          "bold": true
+        },
+        {
+          "text": " cut lung cancer deaths by "
+        },
+        {
+          "text": "20%",
+          "bold": true
+        },
+        {
+          "text": " compared with chest X-ray, and "
+        },
+        {
+          "text": "NELSON (NEJM 2020)",
+          "bold": true
+        },
+        {
+          "text": " by about "
+        },
+        {
+          "text": "24%",
+          "bold": true
+        },
+        {
+          "text": " compared with no screening. The "
+        },
+        {
+          "text": "USPSTF (2021)",
+          "bold": true
+        },
+        {
+          "text": " screens adults aged "
+        },
+        {
+          "text": "50 to 80",
+          "bold": true
+        },
+        {
+          "text": " with "
+        },
+        {
+          "text": "20 pack-years",
+          "bold": true
+        },
+        {
+          "text": " who smoke now or quit within 15 years. Screening finds the small peripheral nodules that become SBRT referrals."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-workup",
+      "content": [
+        {
+          "text": "Every patient needs a "
+        },
+        {
+          "text": "contrast CT of the chest and upper abdomen",
+          "bold": true
+        },
+        {
+          "text": " (to include liver and adrenals), a "
+        },
+        {
+          "text": "whole-body PET-CT",
+          "bold": true
+        },
+        {
+          "text": ", and a "
+        },
+        {
+          "text": "brain MRI",
+          "bold": true
+        },
+        {
+          "text": " for stage II and above (NCCN; many centres image the brain from stage IB). A PET-CT more than a few weeks old before radiation planning risks "
+        },
+        {
+          "text": "stage migration",
+          "bold": true
+        },
+        {
+          "text": "; repeat it if treatment is delayed. Tissue comes by CT-guided biopsy (pneumothorax in about a quarter, a chest drain in about 5%), bronchoscopy, navigational bronchoscopy or EBUS. "
+        },
+        {
+          "text": "Molecular testing",
+          "bold": true
+        },
+        {
+          "text": " (EGFR, ALK, ROS1, BRAF, KRAS, MET, RET, NTRK, HER2) and "
+        },
+        {
+          "text": "PD-L1",
+          "bold": true
+        },
+        {
+          "text": " are now needed from stage IB upwards, because adjuvant osimertinib, alectinib and immunotherapy depend on them."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-mediastinum",
+      "content": [
+        {
+          "text": "PET is better than CT for the mediastinum (sensitivity about 80% vs 60%), but it misses nodes under 1 cm and lights up inflamed ones. So "
+        },
+        {
+          "text": "invasive mediastinal staging",
+          "bold": true
+        },
+        {
+          "text": " decides N status before curative treatment. "
+        },
+        {
+          "text": "EBUS-TBNA",
+          "bold": true
+        },
+        {
+          "text": " reaches stations "
+        },
+        {
+          "text": "2, 4, 7 and 10",
+          "bold": true
+        },
+        {
+          "text": " (paratracheal, subcarinal, hilar); "
+        },
+        {
+          "text": "EUS-FNA",
+          "bold": true
+        },
+        {
+          "text": " adds the posterior and lower stations "
+        },
+        {
+          "text": "7, 8 and 9",
+          "bold": true
+        },
+        {
+          "text": "; cervical mediastinoscopy samples 2, 4 and 7; stations "
+        },
+        {
+          "text": "5 and 6",
+          "bold": true
+        },
+        {
+          "text": " (aortopulmonary window, para-aortic) need an anterior mediastinotomy or VATS. Invasive staging can be skipped in a "
+        },
+        {
+          "text": "small peripheral PET-negative N0",
+          "bold": true
+        },
+        {
+          "text": " tumour; central tumours, tumours over 3 cm and PET-positive hila need it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lsb-tnm",
+      "caption": "AJCC 8th edition T categories (unchanged in the IASLC 9th edition, which splits N2 and M1c)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Size",
+        "Or any of these features"
+      ],
+      "rows": [
+        {
+          "id": "r-t1",
+          "cells": [
+            [
+              {
+                "text": "T1 (a, b, c)"
+              }
+            ],
+            [
+              {
+                "text": "3 cm or less (1, 2, 3 cm steps)"
+              }
+            ],
+            [
+              {
+                "text": "Surrounded by lung, not in the main bronchus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            [
+              {
+                "text": "T2 (a, b)"
+              }
+            ],
+            [
+              {
+                "text": "More than 3, up to 5 cm (4 cm step)"
+              }
+            ],
+            [
+              {
+                "text": "Main bronchus without the carina; visceral pleura; atelectasis to the hilum"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            [
+              {
+                "text": "T3"
+              }
+            ],
+            [
+              {
+                "text": "More than 5, up to 7 cm"
+              }
+            ],
+            [
+              {
+                "text": "Chest wall (including superior sulcus), phrenic nerve, parietal pericardium; separate nodule in the same lobe"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            [
+              {
+                "text": "T4"
+              }
+            ],
+            [
+              {
+                "text": "More than 7 cm"
+              }
+            ],
+            [
+              {
+                "text": "Mediastinum, heart, great vessels, trachea, carina, oesophagus, vertebra, diaphragm, recurrent laryngeal nerve; nodule in another ipsilateral lobe"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-n-m",
+      "content": [
+        {
+          "text": "Nodes: "
+        },
+        {
+          "text": "N1",
+          "bold": true
+        },
+        {
+          "text": " is ipsilateral hilar or intrapulmonary, "
+        },
+        {
+          "text": "N2",
+          "bold": true
+        },
+        {
+          "text": " ipsilateral mediastinal or subcarinal, "
+        },
+        {
+          "text": "N3",
+          "bold": true
+        },
+        {
+          "text": " contralateral mediastinal or hilar, or any scalene or supraclavicular node. The "
+        },
+        {
+          "text": "IASLC 9th edition (2024)",
+          "bold": true
+        },
+        {
+          "text": " splits N2 into "
+        },
+        {
+          "text": "N2a (one station) and N2b (several stations)",
+          "bold": true
+        },
+        {
+          "text": " and M1c into "
+        },
+        {
+          "text": "M1c1 (several metastases in one organ system) and M1c2 (several organ systems)",
+          "bold": true
+        },
+        {
+          "text": ". Stage I is T1 to T2a N0; "
+        },
+        {
+          "text": "T2b N0 is IIA",
+          "bold": true
+        },
+        {
+          "text": " and T3 N0 is IIB; any N2 is at least IIIA; any N3 is at least IIIB; M1a and M1b are IVA and M1c is IVB."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-lsb-stage-pearl",
+      "content": [
+        {
+          "text": "SBRT is for N0.",
+          "bold": true
+        },
+        {
+          "text": " The single most important staging question before SBRT is whether the mediastinum is truly clear. A missed N2 node turns a curable stage III patient into one treated only to the primary."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsb-ebus",
+      "questionId": "q-lsb-ebus"
+    },
+    {
+      "type": "heading",
+      "id": "h-lsb-evidence",
+      "level": 1,
+      "text": "Surgery or SBRT: the evidence",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-surgery",
+      "content": [
+        {
+          "text": "For a fit patient with stage I NSCLC, "
+        },
+        {
+          "text": "lobectomy with mediastinal node dissection",
+          "bold": true
+        },
+        {
+          "text": " remains the standard. Two 2022 to 2023 trials made smaller operations acceptable for "
+        },
+        {
+          "text": "peripheral tumours of 2 cm or less",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "JCOG0802",
+          "bold": true
+        },
+        {
+          "text": " (segmentectomy, with better 5-year survival than lobectomy despite more local recurrence) and "
+        },
+        {
+          "text": "CALGB 140503",
+          "bold": true
+        },
+        {
+          "text": " (sublobar resection non-inferior for disease-free survival). Fitness is judged by predicted postoperative "
+        },
+        {
+          "text": "FEV1 and DLCO",
+          "bold": true
+        },
+        {
+          "text": " (each over about 60% is reassuring; lower values need exercise testing)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-why-sbrt",
+      "content": [
+        {
+          "text": "Conventional radiation (60 to 70 Gy in 2 Gy fractions) gave poor local control in stage I disease, because a lung tumour needs a far higher biological dose than normal tissue tolerates at 2 Gy per fraction. "
+        },
+        {
+          "text": "SBRT",
+          "bold": true
+        },
+        {
+          "text": " (also called "
+        },
+        {
+          "text": "SABR",
+          "bold": true
+        },
+        {
+          "text": ") gives a "
+        },
+        {
+          "text": "very high dose in five fractions or fewer",
+          "bold": true
+        },
+        {
+          "text": " to a small target with many beams or arcs, steep fall-off and image guidance. It needs a "
+        },
+        {
+          "text": "BED10 of at least 100 Gy",
+          "bold": true
+        },
+        {
+          "text": "; local control is then about "
+        },
+        {
+          "text": "90% or more at 3 years",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-early-trials",
+      "content": [
+        {
+          "text": "The Indiana phase II study (Timmerman, JCO 2006) gave 60 to 66 Gy in three fractions and showed high control, but "
+        },
+        {
+          "text": "11 times more severe toxicity in central tumours",
+          "bold": true
+        },
+        {
+          "text": " within 2 cm of the proximal bronchial tree: the "
+        },
+        {
+          "text": "no-fly zone",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "RTOG 0236 (Timmerman, JAMA 2010)",
+          "bold": true
+        },
+        {
+          "text": " then treated 55 inoperable patients with "
+        },
+        {
+          "text": "peripheral",
+          "bold": true
+        },
+        {
+          "text": " T1 to T2 tumours to "
+        },
+        {
+          "text": "54 Gy in 3 fractions",
+          "bold": true
+        },
+        {
+          "text": " (60 Gy before heterogeneity correction): 3-year primary tumour control was about "
+        },
+        {
+          "text": "98%",
+          "bold": true
+        },
+        {
+          "text": " and 3-year survival 56%. "
+        },
+        {
+          "text": "JCOG 0403",
+          "bold": true
+        },
+        {
+          "text": " (48 Gy in 4) gave similar results."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-randomised",
+      "content": [
+        {
+          "text": "Two randomised trials compared SBRT with conventional radiation in inoperable stage I disease. "
+        },
+        {
+          "text": "SPACE (Nyman, Radiother Oncol 2016)",
+          "bold": true
+        },
+        {
+          "text": " found similar control and survival but better quality of life with SBRT (45 Gy in 3). "
+        },
+        {
+          "text": "CHISEL (TROG 09.02, Ball, Lancet Oncol 2019)",
+          "bold": true
+        },
+        {
+          "text": ", with PET staging and 4D image guidance, found "
+        },
+        {
+          "text": "better local control with SBRT",
+          "bold": true
+        },
+        {
+          "text": " (54 Gy in 3 or 48 Gy in 4) than with 66 Gy in 33 or 50 Gy in 20, and longer survival. SBRT is now the "
+        },
+        {
+          "text": "standard for medically inoperable stage I NSCLC",
+          "bold": true
+        },
+        {
+          "text": " (NCCN, ASTRO 2017, ESTRO-ACROP)."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-lsb-plan-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "6c3469ebed7ce63f62477fbb4eb567f5a31c914cd1bffc7ba10638a203fe5dd9",
+        "width": 1600,
+        "height": 1578
+      },
+      "alt": "Axial planning CT of the chest with a small left lower lobe lung tumour posteriorly. Colour isodose bands surround the tumour and fall off quickly into the lung and chest wall. Below the image, a table lists organ-at-risk goals for brachial plexus, bronchi, oesophagus, heart, spinal canal and chest wall, each with a green tick and the planned dose.",
+      "caption": "A single-fraction SBRT plan for a peripheral left lower lobe NSCLC (30 Gy in 1). Note the steep dose fall-off around the target and the goals for each organ at risk, all met. Peripheral tumours away from the bronchial tree are the ones suited to one or three fractions.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Single-fraction SBRT plan for peripheral NSCLC with organ-at-risk goals (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13533717/",
+        "licence": "cc-by-4.0",
+        "credit": "Plan: Front Oncol 2026;16:1933254, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-operable",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "operable",
+          "bold": true
+        },
+        {
+          "text": " patients SBRT remains an option, not the standard. Trials comparing it with surgery ("
+        },
+        {
+          "text": "STARS and ROSEL",
+          "bold": true
+        },
+        {
+          "text": ", ACOSOG Z4099) closed early for poor accrual. A pooled analysis of their 58 patients (Chang, Lancet Oncol 2015) found survival at least as good with SBRT, and the "
+        },
+        {
+          "text": "revised STARS",
+          "bold": true
+        },
+        {
+          "text": " cohort (80 operable patients, tumours 3 cm or less) reported "
+        },
+        {
+          "text": "5-year survival of 87%",
+          "bold": true
+        },
+        {
+          "text": ". RTOG 0618 in operable patients also gave high control. The randomised "
+        },
+        {
+          "text": "VALOR",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "STABLE-MATES",
+          "bold": true
+        },
+        {
+          "text": " trials are meant to answer the question. Today SBRT is offered to the operable patient who is "
+        },
+        {
+          "text": "high risk for surgery or declines it",
+          "bold": true
+        },
+        {
+          "text": ", after a multidisciplinary discussion."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsb-inoperable",
+      "questionId": "q-lsb-inoperable"
+    },
+    {
+      "type": "trap",
+      "id": "b-lsb-biopsy-trap",
+      "title": "Where people go wrong: insisting on a biopsy at any cost",
+      "content": [
+        {
+          "text": "A biopsy is preferred, but in a patient whose lungs cannot tolerate a biopsy, a "
+        },
+        {
+          "text": "growing, PET-avid nodule",
+          "bold": true
+        },
+        {
+          "text": " with a high calculated probability of cancer can be treated with SBRT "
+        },
+        {
+          "text": "after multidisciplinary review",
+          "bold": true
+        },
+        {
+          "text": " (NCCN, ESTRO-ACROP). In India this rule needs care: "
+        },
+        {
+          "text": "TB granulomas are PET-avid too",
+          "bold": true
+        },
+        {
+          "text": ", so tissue (or at least a negative TB work-up) matters more here than in low-TB countries."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-lsb-india-tb",
+      "content": [
+        {
+          "text": "In India, lung cancer is often "
+        },
+        {
+          "text": "treated as tuberculosis first",
+          "bold": true
+        },
+        {
+          "text": ". Cough, haemoptysis, weight loss and an upper-zone shadow look like TB, sputum may not be tested properly, and empirical anti-TB treatment is started. Indian series report that a "
+        },
+        {
+          "text": "substantial share of patients (often a quarter or more) received anti-TB treatment before the cancer was found",
+          "bold": true
+        },
+        {
+          "text": ", adding "
+        },
+        {
+          "text": "months of delay",
+          "bold": true
+        },
+        {
+          "text": ", so most present at stage III or IV and very few are SBRT candidates. Habits that help: under the "
+        },
+        {
+          "text": "National TB Elimination Programme",
+          "bold": true
+        },
+        {
+          "text": ", a presumptive TB patient gets a "
+        },
+        {
+          "text": "rapid molecular test (CBNAAT or TrueNat)",
+          "bold": true
+        },
+        {
+          "text": "; a negative test, or "
+        },
+        {
+          "text": "no response after a month or two of treatment, should trigger a CT and bronchoscopy",
+          "bold": true
+        },
+        {
+          "text": ", not a longer course. Lung cancer in India also affects more "
+        },
+        {
+          "text": "never-smokers and women",
+          "bold": true
+        },
+        {
+          "text": " (biomass smoke), and "
+        },
+        {
+          "text": "EGFR mutations",
+          "bold": true
+        },
+        {
+          "text": " are common in adenocarcinoma, so molecular testing is essential."
+        }
+      ],
+      "sources": [
+        "Noronha V et al. Lung cancer in the Indian subcontinent. South Asian J Cancer 2016",
+        "ICMR consensus document for management of lung cancer (2017)",
+        "NTEP Technical Guidelines for TB, MoHFW India",
+        "Indian Council of Medical Research: National Cancer Registry Programme"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsb-chisel",
+      "questionId": "q-lsb-chisel"
+    },
+    {
+      "type": "heading",
+      "id": "h-lsb-dose",
+      "level": 1,
+      "text": "Choosing the SBRT dose by location",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-location",
+      "content": [
+        {
+          "text": "Location decides the schedule. A "
+        },
+        {
+          "text": "peripheral",
+          "bold": true
+        },
+        {
+          "text": " tumour is more than 2 cm from the proximal bronchial tree in all directions. A "
+        },
+        {
+          "text": "central",
+          "bold": true
+        },
+        {
+          "text": " tumour lies "
+        },
+        {
+          "text": "within 2 cm of the proximal bronchial tree",
+          "bold": true
+        },
+        {
+          "text": " (trachea, carina, main, lobar bronchi up to their first branching) or abuts the mediastinal pleura or pericardium (RTOG 0813 definition). An "
+        },
+        {
+          "text": "ultracentral",
+          "bold": true
+        },
+        {
+          "text": " tumour has its GTV or PTV "
+        },
+        {
+          "text": "touching or overlapping the proximal bronchial tree, trachea or oesophagus",
+          "bold": true
+        },
+        {
+          "text": "; definitions vary between studies."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lsb-dose-table",
+      "caption": "Commonly used SBRT schedules (NCCN NSCLC, principles of radiation therapy)",
+      "rowHeaders": true,
+      "columns": [
+        "Schedule",
+        "Typical use"
+      ],
+      "rows": [
+        {
+          "id": "r-d1",
+          "cells": [
+            [
+              {
+                "text": "25 to 34 Gy in 1 fraction"
+              }
+            ],
+            [
+              {
+                "text": "Small peripheral tumours (under about 2 cm), at least 1 cm from the chest wall (RTOG 0915)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d3",
+          "cells": [
+            [
+              {
+                "text": "45 to 60 Gy in 3 fractions"
+              }
+            ],
+            [
+              {
+                "text": "Peripheral tumours at least 1 cm from the chest wall (RTOG 0236)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d4",
+          "cells": [
+            [
+              {
+                "text": "48 to 50 Gy in 4 fractions"
+              }
+            ],
+            [
+              {
+                "text": "Peripheral tumours, including those near the chest wall; small central tumours (JCOG 0403)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d5",
+          "cells": [
+            [
+              {
+                "text": "50 to 55 Gy in 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "Central tumours, or peripheral tumours against the chest wall (RTOG 0813)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d8",
+          "cells": [
+            [
+              {
+                "text": "60 to 70 Gy in 8 fractions"
+              }
+            ],
+            [
+              {
+                "text": "Central and selected ultracentral tumours, with strict constraints"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-0915-0813",
+      "content": [
+        {
+          "text": "RTOG 0915",
+          "bold": true
+        },
+        {
+          "text": " found "
+        },
+        {
+          "text": "34 Gy in one fraction",
+          "bold": true
+        },
+        {
+          "text": " as effective and safe as 48 Gy in four for peripheral tumours: one visit, useful where travel is hard. "
+        },
+        {
+          "text": "RTOG 0813",
+          "bold": true
+        },
+        {
+          "text": " escalated five-fraction SBRT for "
+        },
+        {
+          "text": "central",
+          "bold": true
+        },
+        {
+          "text": " tumours from 50 to 60 Gy; the maximum tolerated dose was "
+        },
+        {
+          "text": "12 Gy x 5 (60 Gy)",
+          "bold": true
+        },
+        {
+          "text": " with about 7% dose-limiting toxicity and good control. The pooled "
+        },
+        {
+          "text": "HyTEC",
+          "bold": true
+        },
+        {
+          "text": " analysis models the dose needed for high control at about "
+        },
+        {
+          "text": "43 Gy in 3, 47 Gy in 4 and 50 Gy in 5",
+          "bold": true
+        },
+        {
+          "text": " to the PTV edge, with hot spots of 125 to 150% inside the target helping control."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-ultracentral",
+      "content": [
+        {
+          "text": "Ultracentral",
+          "bold": true
+        },
+        {
+          "text": " tumours are dangerous. In the Nordic "
+        },
+        {
+          "text": "HILUS",
+          "bold": true
+        },
+        {
+          "text": " study (56 Gy in 8 fractions within 1 cm of the bronchial tree), about "
+        },
+        {
+          "text": "one in seven patients died of treatment, most from fatal haemoptysis",
+          "bold": true
+        },
+        {
+          "text": ", especially when the tumour abutted or compressed the main or intermediate bronchus. The Canadian "
+        },
+        {
+          "text": "SUNSET",
+          "bold": true
+        },
+        {
+          "text": " study gave "
+        },
+        {
+          "text": "60 Gy in 8 fractions",
+          "bold": true
+        },
+        {
+          "text": " to carefully selected ultracentral tumours (no endobronchial disease) with a hot-spot limit of 120% and saw grade 3 to 5 toxicity under about 7%. Lessons: "
+        },
+        {
+          "text": "avoid tumours compressing the main bronchi",
+          "bold": true
+        },
+        {
+          "text": ", keep hot spots out of the airway, accept "
+        },
+        {
+          "text": "under-coverage of the PTV",
+          "bold": true
+        },
+        {
+          "text": " next to the airway, and consider "
+        },
+        {
+          "text": "hypofractionated",
+          "bold": true
+        },
+        {
+          "text": " (for example 60 Gy in 15) rather than SBRT doses."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-lsb-loc-mn",
+      "mnemonic": "1-3-5-8 by distance",
+      "expansion": [
+        {
+          "text": "Further from the airway, "
+        },
+        {
+          "text": "fewer fractions",
+          "bold": true
+        },
+        {
+          "text": ": peripheral small "
+        },
+        {
+          "text": "1",
+          "bold": true
+        },
+        {
+          "text": ", peripheral "
+        },
+        {
+          "text": "3",
+          "bold": true
+        },
+        {
+          "text": ", near chest wall or central "
+        },
+        {
+          "text": "5",
+          "bold": true
+        },
+        {
+          "text": ", central or ultracentral "
+        },
+        {
+          "text": "8",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsb-central",
+      "questionId": "q-lsb-central"
+    },
+    {
+      "type": "pearl",
+      "id": "b-lsb-ultra-pearl",
+      "content": [
+        {
+          "text": "Respect the airway.",
+          "bold": true
+        },
+        {
+          "text": " In an ultracentral tumour, a hot spot inside the main bronchus can kill months later by haemorrhage. Cover the PTV less well rather than overdose the bronchus."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-lsb-technique",
+      "level": 1,
+      "text": "Technique, constraints and toxicity",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-sim",
+      "content": [
+        {
+          "text": "Simulate supine with "
+        },
+        {
+          "text": "arms above the head",
+          "bold": true
+        },
+        {
+          "text": " in a vacuum bag or similar immobilisation, scanning the whole lungs. A "
+        },
+        {
+          "text": "4D CT",
+          "bold": true
+        },
+        {
+          "text": " shows tumour motion over the breathing cycle; motion management (abdominal compression, breath-hold or gating) is considered when the tumour moves "
+        },
+        {
+          "text": "more than about 5 mm",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "GTV",
+          "bold": true
+        },
+        {
+          "text": " is drawn on lung windows (about W 1600, L -600) and the mediastinum on soft-tissue windows. For SBRT, "
+        },
+        {
+          "text": "no CTV expansion",
+          "bold": true
+        },
+        {
+          "text": " is usually added; the "
+        },
+        {
+          "text": "ITV",
+          "bold": true
+        },
+        {
+          "text": " is the GTV across all breathing phases (often from the maximum intensity projection, checked on each phase), and the "
+        },
+        {
+          "text": "PTV",
+          "bold": true
+        },
+        {
+          "text": " is the ITV plus about "
+        },
+        {
+          "text": "5 mm",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-plan",
+      "content": [
+        {
+          "text": "Plan on the average-intensity CT with a "
+        },
+        {
+          "text": "type B algorithm",
+          "bold": true
+        },
+        {
+          "text": " (collapsed cone, convolution-superposition) or Monte Carlo: "
+        },
+        {
+          "text": "pencil-beam algorithms overestimate dose in lung",
+          "bold": true
+        },
+        {
+          "text": " and are not acceptable. Use many non-coplanar beams or VMAT arcs; prescribe to the isodose that covers the PTV (often 60 to 90%), allowing a "
+        },
+        {
+          "text": "hot centre",
+          "bold": true
+        },
+        {
+          "text": "; check conformity (ratio of the prescription isodose volume to the PTV ideally under 1.2) and the dose at 2 cm from the PTV (RTOG 0915 and 0813 criteria). Treat with "
+        },
+        {
+          "text": "daily cone-beam CT matched on the tumour",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lsb-oar",
+      "caption": "Maximum point doses for lung SBRT: commonly used limits (NCCN table, derived from RTOG 0618, 0813, 0915)",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "3 fractions",
+        "5 fractions"
+      ],
+      "rows": [
+        {
+          "id": "r-o-cord",
+          "cells": [
+            [
+              {
+                "text": "Spinal cord"
+              }
+            ],
+            [
+              {
+                "text": "18 Gy (6 Gy per fraction)"
+              }
+            ],
+            [
+              {
+                "text": "30 Gy (6 Gy per fraction)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-oes",
+          "cells": [
+            [
+              {
+                "text": "Oesophagus"
+              }
+            ],
+            [
+              {
+                "text": "27 Gy"
+              }
+            ],
+            [
+              {
+                "text": "105% of prescription"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-plex",
+          "cells": [
+            [
+              {
+                "text": "Brachial plexus"
+              }
+            ],
+            [
+              {
+                "text": "24 Gy"
+              }
+            ],
+            [
+              {
+                "text": "32 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-heart",
+          "cells": [
+            [
+              {
+                "text": "Heart and pericardium"
+              }
+            ],
+            [
+              {
+                "text": "30 Gy"
+              }
+            ],
+            [
+              {
+                "text": "105% of prescription"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-airway",
+          "cells": [
+            [
+              {
+                "text": "Trachea and proximal bronchi"
+              }
+            ],
+            [
+              {
+                "text": "30 Gy"
+              }
+            ],
+            [
+              {
+                "text": "105% of prescription"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-lung-sbrt",
+      "content": [
+        {
+          "text": "For the lungs as a whole, SBRT trials kept the volume of lung receiving 20 Gy low: "
+        },
+        {
+          "text": "lung V20 under 10 to 15%",
+          "bold": true
+        },
+        {
+          "text": " (RTOG 0236 and 0915 used V20 under 10%), with symptomatic pneumonitis in only a few per cent. Chest wall and ribs set the limit in peripheral tumours: chest wall pain and "
+        },
+        {
+          "text": "rib fractures",
+          "bold": true
+        },
+        {
+          "text": " rise when a large chest wall volume gets 30 Gy or more in three fractions, so a tumour touching the chest wall is better treated in four or five fractions."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-tox",
+      "content": [
+        {
+          "text": "Toxicity is graded with "
+        },
+        {
+          "text": "CTCAE v5",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Radiation pneumonitis",
+          "bold": true
+        },
+        {
+          "text": " appears 1 to 6 months after treatment as cough, breathlessness and low-grade fever; grade 2 needs medical treatment, grade 3 limits self-care or needs oxygen. Treat grade 2 or more with "
+        },
+        {
+          "text": "prednisolone around 1 mg/kg, tapered over 6 to 12 weeks",
+          "bold": true
+        },
+        {
+          "text": ", after excluding infection. Other effects: "
+        },
+        {
+          "text": "chest wall pain and rib fracture",
+          "bold": true
+        },
+        {
+          "text": ", brachial plexopathy in apical tumours, and in central tumours "
+        },
+        {
+          "text": "bronchial stenosis, fistula and haemorrhage",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-lsb-fibrosis-trap",
+      "title": "Where people go wrong: calling fibrosis a recurrence",
+      "content": [
+        {
+          "text": "After SBRT the lung around the tumour often shows "
+        },
+        {
+          "text": "consolidation and then fibrosis",
+          "bold": true
+        },
+        {
+          "text": " that can look bigger than the tumour on CT for a year or more. A recurrence is suggested by "
+        },
+        {
+          "text": "enlargement after 12 months, bulging margins, loss of air bronchograms, growth in the craniocaudal direction",
+          "bold": true
+        },
+        {
+          "text": " and a high SUV on PET. Biopsy before calling it recurrence. Follow-up: CT every 3 to 6 months for 3 years, then yearly (NCCN)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsb-algorithm",
+      "questionId": "q-lsb-algorithm"
+    },
+    {
+      "type": "text",
+      "id": "b-lsb-io",
+      "content": [
+        {
+          "text": "Can immunotherapy improve on SBRT? In the phase II "
+        },
+        {
+          "text": "I-SABR",
+          "bold": true
+        },
+        {
+          "text": " trial (Chang, Lancet 2023), adding "
+        },
+        {
+          "text": "nivolumab",
+          "bold": true
+        },
+        {
+          "text": " to SBRT improved 4-year event-free survival (about 77% vs 53%). Phase III trials testing this (for example KEYNOTE-867, PACIFIC-4, SWOG S1914) have not shown that it should become standard; "
+        },
+        {
+          "text": "SBRT alone remains the standard",
+          "bold": true
+        },
+        {
+          "text": " outside trials. After surgery, the newer adjuvant drugs (osimertinib for EGFR, alectinib for ALK, atezolizumab or pembrolizumab) apply from stage IB or II, not to SBRT patients."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsb-pneumonitis",
+      "questionId": "q-lsb-pneumonitis"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-lsb-alg",
+      "title": "Early-stage (N0) NSCLC: choosing treatment",
+      "nodes": [
+        {
+          "id": "n-n0",
+          "text": "Is the mediastinum proven clear (PET plus EBUS when central, over 3 cm or hilar uptake)?",
+          "branches": [
+            {
+              "label": "No, N2 or N3",
+              "outcome": "Treat as stage III (see the stage III note)."
+            },
+            {
+              "label": "Yes, N0",
+              "to": "n-fit"
+            }
+          ]
+        },
+        {
+          "id": "n-fit",
+          "text": "Fit for surgery (lung function, comorbidity) and willing?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Lobectomy, or segmentectomy for peripheral tumours of 2 cm or less; adjuvant therapy by stage and biomarkers."
+            },
+            {
+              "label": "No or declines",
+              "to": "n-loc"
+            }
+          ]
+        },
+        {
+          "id": "n-loc",
+          "text": "Where is the tumour?",
+          "branches": [
+            {
+              "label": "Peripheral",
+              "outcome": "SBRT: 34 Gy in 1, 54 Gy in 3 or 48 Gy in 4 (4 or 5 fractions if against the chest wall)."
+            },
+            {
+              "label": "Central",
+              "outcome": "SBRT 50 to 60 Gy in 5 fractions (RTOG 0813), or 60 Gy in 8."
+            },
+            {
+              "label": "Ultracentral",
+              "outcome": "60 Gy in 8 with strict airway limits (SUNSET) or hypofractionation such as 60 Gy in 15; avoid if the tumour compresses a main bronchus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-lsb-summary",
+      "points": [
+        {
+          "id": "p-stage",
+          "text": [
+            {
+              "text": "SBRT is for N0: EBUS before SBRT when central, over 3 cm or PET-positive hilum."
+            }
+          ]
+        },
+        {
+          "id": "p-std",
+          "text": [
+            {
+              "text": "Inoperable stage I: SBRT, BED10 of 100 Gy or more; control about 90% (RTOG 0236, CHISEL)."
+            }
+          ]
+        },
+        {
+          "id": "p-op",
+          "text": [
+            {
+              "text": "Operable: lobectomy or segmentectomy; SBRT only if high risk or declines (STARS, VALOR pending)."
+            }
+          ]
+        },
+        {
+          "id": "p-loc",
+          "text": [
+            {
+              "text": "Peripheral 1 to 4 fractions; central 5 fractions (RTOG 0813); ultracentral 8 fractions with care (HILUS, SUNSET)."
+            }
+          ]
+        },
+        {
+          "id": "p-tech",
+          "text": [
+            {
+              "text": "4D CT, ITV, PTV about 5 mm, type B dose calculation, daily CBCT."
+            }
+          ]
+        },
+        {
+          "id": "p-tox",
+          "text": [
+            {
+              "text": "Pneumonitis grade 2: steroids, slow taper; fibrosis is not recurrence."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: suspect cancer when anti-TB treatment fails or the molecular TB test is negative."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-lsb-ebus",
+      "stem": "A 68-year-old with COPD has a 3.5 cm central right lower lobe tumour. PET-CT shows no mediastinal uptake; nodes are under 1 cm. He is not fit for lobectomy and SBRT is planned. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Proceed to SBRT, since PET is negative"
+        },
+        {
+          "key": "B",
+          "text": "EBUS-TBNA of the mediastinal and hilar nodes"
+        },
+        {
+          "key": "C",
+          "text": "Repeat PET-CT in 3 months"
+        },
+        {
+          "key": "D",
+          "text": "Brain CT only"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "PET negativity is reassuring in a small peripheral tumour, but a central tumour over 3 cm carries a real risk of occult N2 disease that PET misses.",
+          "C": "Waiting sounds cautious, but it lets the tumour grow and gains no staging information that tissue would give today.",
+          "D": "Brain imaging matters, but it does not answer the question that decides SBRT: is the mediastinum clear?"
+        },
+        "whyRight": "A **central** tumour or one **over 3 cm** has a high enough rate of **PET-occult nodal disease** that NCCN advises **invasive mediastinal staging** (EBUS-TBNA first) before SBRT. Finding N2 changes treatment from SBRT to chemoradiation.",
+        "memoryCues": [
+          "Central or over 3 cm: sample the mediastinum even when PET is clean."
+        ],
+        "allOptions": {
+          "A": "Misses occult N2.",
+          "B": "Correct.",
+          "C": "Delay, no new information.",
+          "D": "Does not stage the mediastinum."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Non-Small Cell Lung Cancer (current version)"
+          },
+          {
+            "source": "Yasufuku K et al. Chest 2006"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging",
+        "workup"
+      ],
+      "teaches": [
+        "b-lsb-mediastinum"
+      ]
+    },
+    {
+      "id": "q-lsb-inoperable",
+      "stem": "A 76-year-old with severe COPD (FEV1 38% predicted, DLCO 35%) has a biopsy-proven 2.2 cm peripheral adenocarcinoma, N0 on PET and EBUS. What is the treatment of choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lobectomy after pulmonary rehabilitation"
+        },
+        {
+          "key": "B",
+          "text": "SBRT, for example 54 Gy in 3 fractions or 48 Gy in 4"
+        },
+        {
+          "key": "C",
+          "text": "Conventional radiation 66 Gy in 33 fractions"
+        },
+        {
+          "key": "D",
+          "text": "Observation until symptoms appear"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lobectomy is the standard for fit patients, but FEV1 and DLCO this low predict a high risk of death or respiratory failure after resection.",
+          "C": "Conventional radiation is familiar and gentle per fraction, but CHISEL showed it controls stage I tumours worse than SBRT.",
+          "D": "An old, breathless patient may seem unlikely to die of a small cancer, but untreated stage I NSCLC kills most patients within a few years, and SBRT is well tolerated."
+        },
+        "whyRight": "For **medically inoperable stage I NSCLC**, **SBRT** is the standard (NCCN, ASTRO). A peripheral 2.2 cm tumour suits **54 Gy in 3** or **48 Gy in 4**, giving local control around 90% or more. CHISEL showed better control than conventional fractionation.",
+        "memoryCues": [
+          "Inoperable stage I: SBRT, BED10 of 100 Gy or more."
+        ],
+        "allOptions": {
+          "A": "Too risky with this lung function.",
+          "B": "Correct.",
+          "C": "Worse control (CHISEL).",
+          "D": "Untreated stage I is usually fatal."
+        },
+        "references": [
+          {
+            "source": "Timmerman R et al. (RTOG 0236) JAMA 2010"
+          },
+          {
+            "source": "Ball D et al. (CHISEL) Lancet Oncol 2019"
+          },
+          {
+            "source": "Videtic GMM et al. ASTRO SBRT guideline, Pract Radiat Oncol 2017"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "treatment",
+        "sbrt"
+      ],
+      "teaches": [
+        "b-lsb-why-sbrt",
+        "b-lsb-randomised"
+      ]
+    },
+    {
+      "id": "q-lsb-chisel",
+      "stem": "Which trial showed that SBRT gives better local control than conventionally fractionated radiation in inoperable stage I NSCLC?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RTOG 0236"
+        },
+        {
+          "key": "B",
+          "text": "CHISEL (TROG 09.02)"
+        },
+        {
+          "key": "C",
+          "text": "RTOG 0915"
+        },
+        {
+          "key": "D",
+          "text": "JCOG0802"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "RTOG 0236 is the landmark SBRT trial, but it was a single-arm phase II study with no conventional comparison.",
+          "C": "RTOG 0915 was randomised, but it compared two SBRT schedules (34 Gy in 1 vs 48 Gy in 4), not SBRT against conventional radiation.",
+          "D": "JCOG0802 is a landmark randomised trial in stage I, but it compared two operations: segmentectomy and lobectomy."
+        },
+        "whyRight": "**CHISEL** randomised inoperable, PET-staged stage I patients to **SBRT or conventional radiation** and found better **local control** (its primary end point) with SBRT. SPACE, the other randomised trial, found similar control but better quality of life.",
+        "memoryCues": [
+          "CHISEL: SABR beats conventional radiation in the chest."
+        ],
+        "allOptions": {
+          "A": "Single arm.",
+          "B": "Correct.",
+          "C": "SBRT vs SBRT.",
+          "D": "Surgery vs surgery."
+        },
+        "references": [
+          {
+            "source": "Ball D et al. (CHISEL) Lancet Oncol 2019"
+          },
+          {
+            "source": "Nyman J et al. (SPACE) Radiother Oncol 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "evidence"
+      ],
+      "teaches": [
+        "b-lsb-randomised"
+      ]
+    },
+    {
+      "id": "q-lsb-central",
+      "stem": "A 2.5 cm N0 squamous cancer sits 1.2 cm from the right main bronchus in an inoperable patient. Which SBRT schedule is most appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "34 Gy in 1 fraction"
+        },
+        {
+          "key": "B",
+          "text": "54 Gy in 3 fractions"
+        },
+        {
+          "key": "C",
+          "text": "50 to 60 Gy in 5 fractions"
+        },
+        {
+          "key": "D",
+          "text": "70 Gy in 35 fractions"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Single fraction is convenient and proven, but only for small peripheral tumours; the airway would take the whole dose at once.",
+          "B": "54 Gy in 3 is the RTOG 0236 peripheral schedule. In central tumours the Indiana study showed far more severe toxicity at three-fraction doses.",
+          "D": "Conventional fractionation is safe near the airway, but it is no longer standard for N0 disease when five-fraction SBRT can be delivered safely."
+        },
+        "whyRight": "Within 2 cm of the proximal bronchial tree the tumour is **central**. **RTOG 0813** set **five fractions**, up to **12 Gy x 5**, as safe and effective. Three-fraction peripheral doses caused excess fatal toxicity in central tumours.",
+        "memoryCues": [
+          "Central: five fractions (RTOG 0813).",
+          "No-fly zone: 2 cm around the proximal bronchial tree."
+        ],
+        "allOptions": {
+          "A": "Peripheral only.",
+          "B": "Peripheral schedule.",
+          "C": "Correct.",
+          "D": "Not needed for N0 central tumours."
+        },
+        "references": [
+          {
+            "source": "Bezjak A et al. (RTOG 0813) J Clin Oncol 2019"
+          },
+          {
+            "source": "Timmerman R et al. J Clin Oncol 2006"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dose",
+        "sbrt"
+      ],
+      "teaches": [
+        "b-lsb-location",
+        "b-lsb-dose-table",
+        "b-lsb-0915-0813"
+      ]
+    },
+    {
+      "id": "q-lsb-algorithm",
+      "stem": "A physicist reviewing your lung SBRT plan points out that it was calculated with a pencil-beam algorithm. Why does this matter?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pencil-beam algorithms underestimate dose to the spinal cord"
+        },
+        {
+          "key": "B",
+          "text": "Pencil-beam algorithms overestimate dose in and around low-density lung, so the tumour may be underdosed"
+        },
+        {
+          "key": "C",
+          "text": "Pencil-beam algorithms cannot model VMAT"
+        },
+        {
+          "key": "D",
+          "text": "It does not matter for doses over 10 Gy per fraction"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cord dose matters, but the main error is in the low-density lung around the tumour, not in the cord.",
+          "C": "Any algorithm can compute a VMAT plan; the problem is the physics of electron transport in lung.",
+          "D": "Large fractions make an error more dangerous, not less: an underdose of a few per cent in 3 fractions loses local control."
+        },
+        "whyRight": "In **low-density lung**, lateral electron transport is not modelled by pencil-beam algorithms, which **overestimate the dose at the tumour edge**. The plan looks covered but the tumour gets less. Use **convolution-superposition or Monte Carlo** (AAPM TG-101; RTOG trials required heterogeneity correction). This is why RTOG 0236 changed 60 Gy to 54 Gy in 3 after correction.",
+        "memoryCues": [
+          "Lung SBRT: type B or Monte Carlo, never pencil beam."
+        ],
+        "allOptions": {
+          "A": "Not the main error.",
+          "B": "Correct.",
+          "C": "Not the issue.",
+          "D": "Error matters more."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-101: Stereotactic body radiation therapy (Benedict, Med Phys 2010)"
+          },
+          {
+            "source": "Timmerman R et al. (RTOG 0236) JAMA 2010"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "physics",
+        "technique"
+      ],
+      "teaches": [
+        "b-lsb-plan"
+      ]
+    },
+    {
+      "id": "q-lsb-pneumonitis",
+      "stem": "Three months after SBRT, a patient has a dry cough and breathlessness on climbing stairs. CT shows consolidation conforming to the high-dose region; there is no fever or infection. Oxygen saturation is normal at rest. What grade is this and how is it treated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grade 1, observe"
+        },
+        {
+          "key": "B",
+          "text": "Grade 2, oral corticosteroids with a slow taper"
+        },
+        {
+          "key": "C",
+          "text": "Grade 4, intubate"
+        },
+        {
+          "key": "D",
+          "text": "Recurrence, re-irradiate"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The CT change alone would be grade 1, but symptoms that need treatment make it grade 2.",
+          "C": "Grade 4 means life-threatening respiratory compromise; this patient is not hypoxic at rest.",
+          "D": "Consolidation in the high-dose region at 3 months is typical of radiation change, not recurrence; recurrence is diagnosed later and with stricter criteria."
+        },
+        "whyRight": "**CTCAE v5**: symptomatic pneumonitis needing medical treatment is **grade 2**. Treat with **prednisolone about 1 mg/kg, tapered over 6 to 12 weeks** (a rapid taper causes rebound), after ruling out infection.",
+        "memoryCues": [
+          "Symptoms plus treatment = grade 2. Steroids, slow taper."
+        ],
+        "allOptions": {
+          "A": "Under-grades.",
+          "B": "Correct.",
+          "C": "Over-grades.",
+          "D": "Typical radiation change."
+        },
+        "references": [
+          {
+            "source": "CTCAE v5.0 (NCI 2017)"
+          },
+          {
+            "source": "NCCN Guidelines: Non-Small Cell Lung Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "toxicity"
+      ],
+      "teaches": [
+        "b-lsb-tox"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-lsb-screen",
+      "front": "NLST and NELSON lung cancer mortality reduction?",
+      "back": "NLST 20% (LDCT vs X-ray); NELSON about 24% (CT vs none).",
+      "sourceBlockId": "b-lsb-screen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-ebus",
+      "front": "Stations reached by EBUS-TBNA?",
+      "back": "2, 4 (paratracheal), 7 (subcarinal), 10 (hilar). EUS adds 8 and 9; 5 and 6 need mediastinotomy or VATS.",
+      "sourceBlockId": "b-lsb-mediastinum",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-t2b",
+      "front": "Stage of T2b N0 (4 to 5 cm) NSCLC?",
+      "back": "IIA (AJCC 8th and 9th).",
+      "sourceBlockId": "b-lsb-n-m",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-n2ab",
+      "front": "What did the IASLC 9th edition change?",
+      "back": "N2 split into N2a (one station) and N2b (several); M1c into M1c1 and M1c2.",
+      "sourceBlockId": "b-lsb-n-m",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-bed",
+      "front": "BED10 needed for SBRT local control?",
+      "back": "100 Gy or more.",
+      "sourceBlockId": "b-lsb-why-sbrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-0236",
+      "front": "RTOG 0236 dose and result?",
+      "back": "54 Gy in 3 (60 Gy uncorrected) for peripheral tumours; 3-year primary control about 98%.",
+      "sourceBlockId": "b-lsb-early-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-nofly",
+      "front": "What is the no-fly zone?",
+      "back": "2 cm around the proximal bronchial tree (Timmerman 2006): central tumours had far more severe toxicity at 3-fraction doses.",
+      "sourceBlockId": "b-lsb-early-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-chisel",
+      "front": "CHISEL result?",
+      "back": "SBRT gave better local control than conventional RT in inoperable stage I NSCLC.",
+      "sourceBlockId": "b-lsb-randomised",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-0915",
+      "front": "RTOG 0915?",
+      "back": "34 Gy in 1 fraction as good as 48 Gy in 4 for peripheral tumours.",
+      "sourceBlockId": "b-lsb-0915-0813",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-0813",
+      "front": "RTOG 0813 maximum tolerated dose for central tumours?",
+      "back": "12 Gy x 5 (60 Gy in 5).",
+      "sourceBlockId": "b-lsb-0915-0813",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-hilus",
+      "front": "HILUS lesson?",
+      "back": "56 Gy in 8 within 1 cm of the main bronchi: high fatal haemoptysis; avoid hot spots in main bronchi.",
+      "sourceBlockId": "b-lsb-ultracentral",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-ptv",
+      "front": "SBRT target margins?",
+      "back": "No CTV; ITV from 4D CT; PTV = ITV + about 5 mm.",
+      "sourceBlockId": "b-lsb-sim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-cord",
+      "front": "Spinal cord maximum for 3- and 5-fraction lung SBRT?",
+      "back": "18 Gy in 3; 30 Gy in 5 (6 Gy per fraction).",
+      "sourceBlockId": "b-lsb-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-chestwall",
+      "front": "Tumour against the chest wall: how many fractions?",
+      "back": "Four or five, to lower the risk of rib fracture and chest wall pain.",
+      "sourceBlockId": "b-lsb-lung-sbrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-steroid",
+      "front": "Treatment of grade 2 radiation pneumonitis?",
+      "back": "Prednisolone about 1 mg/kg, tapered over 6 to 12 weeks, after excluding infection.",
+      "sourceBlockId": "b-lsb-tox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-recur",
+      "front": "CT signs of recurrence after SBRT?",
+      "back": "Growth after 12 months, bulging margins, loss of air bronchograms, craniocaudal growth, high SUV.",
+      "sourceBlockId": "b-lsb-fibrosis-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsb-india",
+      "front": "When should a presumed TB patient be investigated for lung cancer?",
+      "back": "Negative molecular TB test or no response to treatment: CT and bronchoscopy, not a longer course.",
+      "sourceBlockId": "b-lsb-india-tb",
+      "kind": "manual"
+    }
+  ]
+}

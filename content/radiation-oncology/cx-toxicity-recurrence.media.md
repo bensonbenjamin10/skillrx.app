@@ -2,9 +2,12 @@
 
 One line per level-1 section. 1 picture placed.
 
-- `h-cx-tox`: one picture. `b-cx-proctitis-image`, after `b-cx-proctitis-rx`: endoscopy of chronic radiation proctitis with vascular ectasia.
+- `h-cx-tox`: none since the 21 Dec section split (the proctitis picture moved with its text to `h-cx-proctitis`).
+- (moved) `b-cx-proctitis-image`, after `b-cx-proctitis-rx`: endoscopy of chronic radiation proctitis with vascular ectasia.
+- `h-cx-proctitis`: the proctitis endoscopy picture (`b-cx-proctitis-image`) now sits here after the section split. A sacral insufficiency fracture MRI is a later candidate.
 - `h-cx-followup`: none. Schedules and advice; nothing to see. A post-treatment PET-CT complete response image would be a later candidate.
 - `h-cx-recurrence`: none placed. A sidewall recurrence on MRI or a bone scan H pattern (sacral insufficiency fracture) are later candidates.
+- `h-cx-metastatic`: none. Trial results and schedules; nothing to see.
 - `h-cx-india`: none. Programme facts; a picture would decorate.
 
 ## Pictures to import
@@ -29,6 +32,14 @@ One line per level-1 section. 1 picture placed.
 7. "Radical hysterectomy for central recurrence 2 cm or less" (NCCN option).
 8. IARC India one-dose study (Basu, Lancet Oncol 2021); national HPV programme for girls 9 to 14 (2024 announcement) left general.
 9. NP-NCD screen-and-treat with thermal ablation.
+10. Coverage review against licensed Perez 8e ch. 76 (21 Dec 2026). b-cx-acute and c-cx-esa: transfuse to keep Hb about 10 g/dL; no ESAs (thrombosis, no survival gain).
+11. Added b-cx-late-dose and c-cx-rect-d2cc: EMBRACE I dose-effect (rectal D2cm³ under 65 Gy, fistula about 12% above 75 Gy; vaginal stenosis about 21% G2+ at 2 years, 20% to 34% from 65 to 85 Gy recto-vaginal point), ureteral stricture about 2% at 5 years, insufficiency fractures pooled about 14%, late diarrhoea drivers.
+12. Added b-cx-mimics, q-cx-plexopathy, c-cx-plexopathy: radiation vs tumour plexopathy; second cancers.
+13. b-cx-response: post-RT cytology unreliable for recurrence; SCC-Ag and HPV ctDNA as markers.
+14. b-cx-pa and c-cx-duodenum: PA doses 45 Gy plus 55 to 65 Gy to gross nodes; duodenal V55 about 15 cm³; RTOG 0116 late G3-4 about 40% without IMRT.
+15. b-cx-rec-central: salvage after surgery cures about half (65 to 70 Gy to gross disease); exenteration 5-year OS about 38%, mortality about 6% (Chiantera 2014).
+16. b-cx-systemic, q-cx-beatcc, c-cx-beatcc, c-cx-biomarkers: BEATcc (Oaknin, Lancet 2024: OS 32.1 vs 22.8 months), PD-L1/MMR/HER2 testing (NCCN), trastuzumab deruxtecan (DESTINY-PanTumor02). Chapter predates INTERLACE and KEYNOTE-A18 OS publication: notes keep the newer trial results.
+17. Added b-cx-oligo: IVB/oligometastatic local therapy (retrospective evidence only). Proctitis block: hyperbaric oxygen evidence now called mixed.
 
 ## Review (independent reviewer, 19 Dec 2026)
 

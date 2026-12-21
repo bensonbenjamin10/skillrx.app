@@ -1,0 +1,2884 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cns-classification-principles",
+    "title": "Brain tumours: WHO CNS5 classification, workup, target volumes and dose constraints",
+    "book": "perez-brady-8e",
+    "chapter": 40,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 40
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "WHO CNS5",
+      "WHO 2021 brain tumour classification",
+      "IDH and 1p/19q",
+      "Glioblastoma target volume",
+      "EORTC vs RTOG glioma margins",
+      "Brain dose constraints",
+      "Pseudoprogression"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2517,
+      "to": 2660
+    },
+    "guidelines": [
+      "WHO Classification of Tumours of the CNS, 5th edition (2021)",
+      "NCCN Guidelines: Central Nervous System Cancers (current version)",
+      "ESTRO-EANO glioblastoma target delineation (2023)",
+      "QUANTEC (2010)",
+      "EPTN neuro-oncology dose constraints (2018)",
+      "RANO 2.0 (2023)",
+      "ASCO-SNO antiseizure guideline (2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-cp-molgbm",
+    "q-cp-volumes"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cp-who",
+      "level": 1,
+      "text": "WHO CNS5: a diagnosis made of histology and molecules",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-cp-cns5",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "2021 WHO classification of CNS tumours (CNS5)",
+          "bold": true
+        },
+        {
+          "text": " no longer names a tumour from the microscope alone. It builds a "
+        },
+        {
+          "text": "layered, integrated diagnosis",
+          "bold": true
+        },
+        {
+          "text": ": the histological type, the molecular result, and a grade, read together. Three changes matter most to a radiation oncologist. Grades are now written in "
+        },
+        {
+          "text": "Arabic numerals (CNS WHO grade 1 to 4)",
+          "bold": true
+        },
+        {
+          "text": " and are assigned "
+        },
+        {
+          "text": "within a tumour type",
+          "bold": true
+        },
+        {
+          "text": ", not across types. "
+        },
+        {
+          "text": "Adult-type and paediatric-type diffuse gliomas are separate families",
+          "bold": true
+        },
+        {
+          "text": ", because the same look under the microscope means different diseases at different ages. And a tumour that could not be tested is labelled "
+        },
+        {
+          "text": "NOS",
+          "bold": true
+        },
+        {
+          "text": " (not otherwise specified), while one that was tested but fits no category is "
+        },
+        {
+          "text": "NEC",
+          "bold": true
+        },
+        {
+          "text": " (not elsewhere classified)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-adult-gliomas",
+      "caption": "Adult-type diffuse gliomas in CNS5: the three types and how they are defined",
+      "rowHeaders": false,
+      "columns": [
+        "Type",
+        "Defining molecular findings",
+        "CNS WHO grade"
+      ],
+      "rows": [
+        {
+          "id": "r-cpg1",
+          "cells": [
+            [
+              {
+                "text": "Astrocytoma, IDH-mutant",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "IDH1 or IDH2 mutation without 1p/19q codeletion; ATRX loss and TP53 mutation are typical"
+              }
+            ],
+            [
+              {
+                "text": "2, 3 or 4. "
+              },
+              {
+                "text": "Homozygous CDKN2A/B deletion makes it grade 4",
+                "bold": true
+              },
+              {
+                "text": " whatever the histology"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpg2",
+          "cells": [
+            [
+              {
+                "text": "Oligodendroglioma, IDH-mutant and 1p/19q-codeleted",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Both an IDH mutation and whole-arm 1p/19q codeletion; TERT promoter mutation is usual; ATRX retained"
+              }
+            ],
+            [
+              {
+                "text": "2 or 3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpg3",
+          "cells": [
+            [
+              {
+                "text": "Glioblastoma, IDH-wildtype",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "IDH and H3 wild type, with necrosis or microvascular proliferation, "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " any one of: TERT promoter mutation, EGFR amplification, gain of chromosome 7 with loss of 10 (+7/-10)"
+              }
+            ],
+            [
+              {
+                "text": "4"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-molgbm-pearl",
+      "content": [
+        {
+          "text": "There is no IDH-mutant glioblastoma any more.",
+          "bold": true
+        },
+        {
+          "text": " The old 'secondary GBM' is now astrocytoma, IDH-mutant, grade 4. And an adult diffuse astrocytoma that looks low grade but is "
+        },
+        {
+          "text": "IDH-wildtype with a TERT promoter mutation, EGFR amplification or +7/-10",
+          "bold": true
+        },
+        {
+          "text": " is a "
+        },
+        {
+          "text": "molecular glioblastoma",
+          "bold": true
+        },
+        {
+          "text": ": treat it as grade 4, with 60 Gy and temozolomide."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-markers",
+      "caption": "The markers a radiation oncologist must read on the report",
+      "rowHeaders": false,
+      "columns": [
+        "Marker",
+        "What it means",
+        "What it changes"
+      ],
+      "rows": [
+        {
+          "id": "r-cpm1",
+          "cells": [
+            [
+              {
+                "text": "IDH1/2 mutation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Defines the IDH-mutant gliomas; the single strongest favourable prognostic factor in diffuse glioma"
+              }
+            ],
+            [
+              {
+                "text": "Separates GBM from IDH-mutant astrocytoma; makes vorasidenib an option in grade 2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpm2",
+          "cells": [
+            [
+              {
+                "text": "1p/19q codeletion",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Required for oligodendroglioma; always with IDH mutation"
+              }
+            ],
+            [
+              {
+                "text": "Marks chemosensitive disease that gains most from PCV with RT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpm3",
+          "cells": [
+            [
+              {
+                "text": "MGMT promoter methylation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Silences a DNA repair enzyme; "
+              },
+              {
+                "text": "predictive",
+                "bold": true
+              },
+              {
+                "text": " of benefit from temozolomide in GBM, not a diagnostic marker"
+              }
+            ],
+            [
+              {
+                "text": "Guides temozolomide alone versus RT alone in the elderly; strongest survival predictor after age"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpm4",
+          "cells": [
+            [
+              {
+                "text": "CDKN2A/B homozygous deletion",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Loss of a cell-cycle brake"
+              }
+            ],
+            [
+              {
+                "text": "Upgrades IDH-mutant astrocytoma to grade 4; a grade 3 criterion in meningioma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpm5",
+          "cells": [
+            [
+              {
+                "text": "H3 K27 alteration",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Defines diffuse midline glioma, H3 K27-altered (thalamus, pons, spinal cord)"
+              }
+            ],
+            [
+              {
+                "text": "Grade 4 whatever the histology; focal 54 Gy in 30 fractions is the usual dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpm6",
+          "cells": [
+            [
+              {
+                "text": "BRAF (KIAA1549-BRAF fusion, V600E)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "MAPK pathway driver in pilocytic astrocytoma and glioneuronal tumours"
+              }
+            ],
+            [
+              {
+                "text": "Targeted therapy (dabrafenib with trametinib for V600E) may delay RT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpm7",
+          "cells": [
+            [
+              {
+                "text": "DNA methylation profiling",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Classifies a tumour by its epigenetic fingerprint"
+              }
+            ],
+            [
+              {
+                "text": "Resolves tumours whose histology and markers disagree"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cp-q-molgbm",
+      "questionId": "q-cp-molgbm"
+    },
+    {
+      "type": "trap",
+      "id": "b-cp-ihc-trap",
+      "title": "Where people go wrong: a negative IDH stain is not always wild type",
+      "content": [
+        {
+          "text": "The routine stain detects only the commonest mutation, "
+        },
+        {
+          "text": "IDH1 R132H",
+          "bold": true
+        },
+        {
+          "text": ". A negative stain in a patient "
+        },
+        {
+          "text": "under about 55",
+          "bold": true
+        },
+        {
+          "text": ", or in any tumour with an IDH-mutant pattern (young age, frontal lobe, ATRX loss), needs "
+        },
+        {
+          "text": "IDH1/2 sequencing",
+          "bold": true
+        },
+        {
+          "text": " before the tumour is called IDH-wildtype. In an older patient with classic glioblastoma, a negative stain is usually accepted."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-other",
+      "content": [
+        {
+          "text": "The same logic reaches beyond gliomas. "
+        },
+        {
+          "text": "Ependymomas",
+          "bold": true
+        },
+        {
+          "text": " are classified by "
+        },
+        {
+          "text": "site and molecular group",
+          "bold": true
+        },
+        {
+          "text": ": supratentorial ZFTA-fusion (formerly RELA) and YAP1-fusion tumours, posterior fossa groups "
+        },
+        {
+          "text": "PFA",
+          "bold": true
+        },
+        {
+          "text": " (infants, worse) and "
+        },
+        {
+          "text": "PFB",
+          "bold": true
+        },
+        {
+          "text": " (older children and adults, better), and spinal tumours, including a MYCN-amplified type. "
+        },
+        {
+          "text": "Myxopapillary ependymoma is now grade 2",
+          "bold": true
+        },
+        {
+          "text": ", not grade 1. "
+        },
+        {
+          "text": "Meningioma",
+          "bold": true
+        },
+        {
+          "text": " stays one type with many subtypes, but "
+        },
+        {
+          "text": "TERT promoter mutation or homozygous CDKN2A/B deletion makes it grade 3",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Medulloblastoma",
+          "bold": true
+        },
+        {
+          "text": " is grouped as WNT, SHH (TP53 wild type or mutant) and non-WNT/non-SHH."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cp-q-mgmt",
+      "questionId": "q-cp-mgmt"
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-workup",
+      "level": 1,
+      "text": "Workup, surgery and supportive care",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cp-imaging",
+      "content": [
+        {
+          "text": "Gadolinium MRI",
+          "bold": true
+        },
+        {
+          "text": " is the study of choice: thin-slice 3D T1 before and after contrast, T2, "
+        },
+        {
+          "text": "FLAIR",
+          "bold": true
+        },
+        {
+          "text": ", diffusion and, when the question is tumour versus treatment effect, perfusion and spectroscopy. Enhancement shows where the blood-brain barrier is broken; "
+        },
+        {
+          "text": "T2/FLAIR shows oedema and infiltrating tumour",
+          "bold": true
+        },
+        {
+          "text": ", and infiltrating cells reach at least as far as the T2 change. CT is kept for patients who cannot have MRI, and to see calcium or blood. FDG-PET is limited by the high uptake of normal grey matter; "
+        },
+        {
+          "text": "amino-acid PET",
+          "bold": true
+        },
+        {
+          "text": " (FET, F-DOPA, methionine) is better for targeting biopsy, showing tumour beyond the enhancement and separating recurrence from necrosis. "
+        },
+        {
+          "text": "SSTR PET (68Ga-DOTATATE)",
+          "bold": true
+        },
+        {
+          "text": " outlines meningioma, especially at the skull base."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-tissue",
+      "content": [
+        {
+          "text": "Tissue is the rule.",
+          "bold": true
+        },
+        {
+          "text": " The surgeon gives a diagnosis and as safe a resection as the anatomy allows; for most gliomas, more resection means longer survival. Biopsy may be skipped only in a few settings: a typical diffuse pontine glioma, an optic nerve sheath meningioma on imaging, a secreting germ cell tumour with raised markers, or a patient with HIV whose CSF is positive for EBV DNA with typical lymphoma imaging. A "
+        },
+        {
+          "text": "postoperative MRI within 48 to 72 hours",
+          "bold": true
+        },
+        {
+          "text": " records the residual tumour before healing tissue starts to enhance. For tumours that seed the CSF, "
+        },
+        {
+          "text": "spine MRI and CSF cytology",
+          "bold": true
+        },
+        {
+          "text": " are done before surgery or "
+        },
+        {
+          "text": "more than 2 weeks after it",
+          "bold": true
+        },
+        {
+          "text": ", since blood and debris mimic metastases."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-support",
+      "content": [
+        {
+          "text": "Dexamethasone",
+          "bold": true
+        },
+        {
+          "text": " controls oedema. Low doses (about 4 to 8 mg a day) work as well as high ones; give the "
+        },
+        {
+          "text": "lowest dose that controls symptoms",
+          "bold": true
+        },
+        {
+          "text": ", taper as soon as possible, and taper slowly at the end so oedema does not rebound and the adrenal axis recovers. Patients who have had a seizure need an antiseizure drug, and the choice is a "
+        },
+        {
+          "text": "non-enzyme-inducing",
+          "bold": true
+        },
+        {
+          "text": " one such as "
+        },
+        {
+          "text": "levetiracetam",
+          "bold": true
+        },
+        {
+          "text": ": phenytoin, carbamazepine and phenobarbital speed the breakdown of many anticancer drugs and of dexamethasone. Patients who have "
+        },
+        {
+          "text": "never had a seizure do not need prophylaxis",
+          "bold": true
+        },
+        {
+          "text": " (ASCO-SNO 2021); at most it is given briefly around surgery."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cp-steroid-trap",
+      "title": "Where people go wrong: steroids before the biopsy",
+      "content": [
+        {
+          "text": "When imaging suggests "
+        },
+        {
+          "text": "primary CNS lymphoma",
+          "bold": true
+        },
+        {
+          "text": " (a homogeneously enhancing, periventricular or callosal mass), "
+        },
+        {
+          "text": "hold dexamethasone until tissue is taken",
+          "bold": true
+        },
+        {
+          "text": " unless the patient is herniating. Steroids kill lymphoma cells fast: the mass can shrink and the biopsy can come back non-diagnostic."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cp-q-aed",
+      "questionId": "q-cp-aed"
+    },
+    {
+      "type": "india",
+      "id": "b-cp-india-ddx",
+      "content": [
+        {
+          "text": "In Indian practice the commonest ring-enhancing lesions in a young adult are "
+        },
+        {
+          "text": "tuberculoma and neurocysticercosis",
+          "bold": true
+        },
+        {
+          "text": ", not glioma or metastasis. Clues help: a small cyst with a "
+        },
+        {
+          "text": "scolex",
+          "bold": true
+        },
+        {
+          "text": " points to neurocysticercosis; a "
+        },
+        {
+          "text": "T2-dark rim",
+          "bold": true
+        },
+        {
+          "text": " and a "
+        },
+        {
+          "text": "lipid peak on spectroscopy",
+          "bold": true
+        },
+        {
+          "text": " favour tuberculoma; a thick, irregular enhancing wall with necrosis and high perfusion favours high-grade glioma. When the picture is unclear, "
+        },
+        {
+          "text": "get tissue before radiation",
+          "bold": true
+        },
+        {
+          "text": ", because radiation for an infection is harm without benefit. Molecular testing is uneven across the country: IDH1 R132H and ATRX staining are widely available, while 1p/19q, MGMT and methylation profiling are done in fewer centres, so plan the referral for testing at the time of surgery."
+        }
+      ],
+      "sources": [
+        "IDSA-ASTMH neurocysticercosis guideline (White, Clin Infect Dis 2018)",
+        "Tata Memorial Centre evidence-based management guidelines: neuro-oncology"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-volumes",
+      "level": 1,
+      "text": "Target volumes: the EORTC-ESTRO and RTOG/NRG approaches",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-cp-sim",
+      "content": [
+        {
+          "text": "Patients are treated supine in a "
+        },
+        {
+          "text": "thermoplastic mask",
+          "bold": true
+        },
+        {
+          "text": ", planned on CT with thin slices, and the planning CT is "
+        },
+        {
+          "text": "fused with the postoperative MRI",
+          "bold": true
+        },
+        {
+          "text": " (T1 with contrast and FLAIR), adding the preoperative MRI when the anatomy has shifted. IMRT or VMAT is standard, with "
+        },
+        {
+          "text": "image guidance",
+          "bold": true
+        },
+        {
+          "text": "; with a mask and daily imaging, a "
+        },
+        {
+          "text": "PTV of 3 to 5 mm",
+          "bold": true
+        },
+        {
+          "text": " is usual."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-failure",
+      "content": [
+        {
+          "text": "Why focal fields? Older series that matched recurrence to the original tumour found that "
+        },
+        {
+          "text": "about 80% of glioblastoma recurrences lie within 2 cm of the enhancing edge",
+          "bold": true
+        },
+        {
+          "text": ", and unifocal tumours recur as unifocal tumours. Whole-brain radiation was dropped in favour of partial-brain fields. The open question has been how much of the "
+        },
+        {
+          "text": "T2/FLAIR change",
+          "bold": true
+        },
+        {
+          "text": " around the enhancement to cover, and that is where the two main schools differ."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-gbm-volumes",
+      "caption": "Glioblastoma target volumes: two accepted approaches",
+      "rowHeaders": false,
+      "columns": [
+        "Volume",
+        "EORTC-ESTRO (2016), ESTRO-EANO update (2023)",
+        "RTOG/NRG"
+      ],
+      "rows": [
+        {
+          "id": "r-cpv1",
+          "cells": [
+            [
+              {
+                "text": "GTV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Resection cavity plus residual enhancing tumour on postoperative T1 contrast; oedema not routinely included"
+              }
+            ],
+            [
+              {
+                "text": "GTV1: cavity, enhancement "
+              },
+              {
+                "text": "and",
+                "bold": true
+              },
+              {
+                "text": " T2/FLAIR change. GTV2: cavity and enhancement"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpv2",
+          "cells": [
+            [
+              {
+                "text": "CTV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "GTV plus "
+              },
+              {
+                "text": "2 cm",
+                "bold": true
+              },
+              {
+                "text": " (2016), reduced to "
+              },
+              {
+                "text": "1.5 cm",
+                "bold": true
+              },
+              {
+                "text": " in the 2023 update; trimmed at bone, falx, tentorium and ventricles"
+              }
+            ],
+            [
+              {
+                "text": "CTV1 = GTV1 plus 2 cm; CTV2 = GTV2 plus 2 cm; trimmed at the same barriers"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpv3",
+          "cells": [
+            [
+              {
+                "text": "Dose",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One phase: 60 Gy in 30 fractions",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Two phases: 46 Gy in 23 fractions",
+                "bold": true
+              },
+              {
+                "text": " to PTV1, then a "
+              },
+              {
+                "text": "14 Gy in 7 fractions",
+                "bold": true
+              },
+              {
+                "text": " boost to PTV2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpv4",
+          "cells": [
+            [
+              {
+                "text": "PTV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "3 to 5 mm"
+              }
+            ],
+            [
+              {
+                "text": "3 to 5 mm"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cp-volumes-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "e6ff55548656c1d77c60924785b319ca9b9eaf37efdade4221fd50051dc10c5c",
+        "width": 756,
+        "height": 318
+      },
+      "alt": "Three planning CT views (axial, coronal, sagittal) of a right hemisphere glioblastoma with colour outlines: a large pink RTOG initial PTV that reaches well beyond a smaller blue EORTC PTV and red ESTRO-EANO PTV, with a cyan shaded RTOG boost volume inside them.",
+      "caption": "The same glioblastoma planned three ways. The RTOG first-phase volume (pink) covers the FLAIR change with a 2 cm margin and is clearly the largest; the EORTC (blue) and ESTRO-EANO (red) single-phase volumes follow the cavity and enhancement and almost match the RTOG boost (cyan).",
+      "source": {
+        "origin": "open-licence",
+        "title": "RTOG, EORTC and ESTRO-EANO planning target volumes for glioblastoma (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12566177/",
+        "licence": "cc-by-4.0",
+        "credit": "Planning CT: Medicina (Kaunas) 2025;61(10):1860, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-cp-other-volumes",
+      "content": [
+        {
+          "text": "Other tumours, briefly. In "
+        },
+        {
+          "text": "IDH-mutant grade 2 and 3 gliomas",
+          "bold": true
+        },
+        {
+          "text": ", FLAIR change is mostly tumour, not oedema: GTV is the "
+        },
+        {
+          "text": "cavity plus the whole T2/FLAIR abnormality",
+          "bold": true
+        },
+        {
+          "text": " (and any enhancement), CTV adds "
+        },
+        {
+          "text": "1 to 1.5 cm",
+          "bold": true
+        },
+        {
+          "text": ". In "
+        },
+        {
+          "text": "meningioma",
+          "bold": true
+        },
+        {
+          "text": ", GTV is the enhancing tumour with its dural tail and any invaded bone; grade 1 needs little or no CTV margin, grades 2 and 3 get about "
+        },
+        {
+          "text": "1 cm",
+          "bold": true
+        },
+        {
+          "text": " along the dura. In "
+        },
+        {
+          "text": "ependymoma",
+          "bold": true
+        },
+        {
+          "text": ", the cavity and residual tumour plus "
+        },
+        {
+          "text": "1 cm",
+          "bold": true
+        },
+        {
+          "text": ". In "
+        },
+        {
+          "text": "primary CNS lymphoma",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "whole brain down to C2, including the posterior globes",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-volumes-pearl",
+      "content": [
+        {
+          "text": "Both approaches are accepted (NCCN lists both).",
+          "bold": true
+        },
+        {
+          "text": " Patterns-of-failure studies show that most recurrences are central or in-field whichever volume is used, so the smaller EORTC-ESTRO volume spares more brain without more marginal failures. Whatever the school, "
+        },
+        {
+          "text": "trim the CTV at anatomical barriers",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "extend it along white matter tracts",
+          "bold": true
+        },
+        {
+          "text": " such as the corpus callosum when the tumour is near them."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cp-barrier-trap",
+      "title": "Where people go wrong: margins that cross barriers, or stop short of the callosum",
+      "content": [
+        {
+          "text": "A geometric 2 cm expansion does not respect anatomy. Do not carry the CTV "
+        },
+        {
+          "text": "through the skull, across the falx into the other hemisphere, or through the tentorium",
+          "bold": true
+        },
+        {
+          "text": " into the posterior fossa when there is no tumour there. But gliomas spread along "
+        },
+        {
+          "text": "the corpus callosum",
+          "bold": true
+        },
+        {
+          "text": " and other tracts, so a tumour near the genu or splenium needs the CTV to follow that tract across."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cp-q-volumes",
+      "questionId": "q-cp-volumes"
+    },
+    {
+      "type": "question",
+      "id": "b-cp-q-lggctv",
+      "questionId": "q-cp-lggctv"
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-oar",
+      "level": 1,
+      "text": "Dose constraints, toxicity and follow-up",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-cp-oar-table",
+      "caption": "Organ-at-risk constraints for conventional fractionation (1.8 to 2 Gy). QUANTEC gives the classic numbers; the EPTN neuro-oncology consensus adds the small structures",
+      "rowHeaders": false,
+      "columns": [
+        "Organ",
+        "Constraint",
+        "Source and endpoint"
+      ],
+      "rows": [
+        {
+          "id": "r-cpo1",
+          "cells": [
+            [
+              {
+                "text": "Brain (partial)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Symptomatic necrosis about "
+              },
+              {
+                "text": "5% at 72 Gy",
+                "bold": true
+              },
+              {
+                "text": " and "
+              },
+              {
+                "text": "10% at 90 Gy",
+                "bold": true
+              },
+              {
+                "text": " (EQD2, fraction size under 2.5 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpo2",
+          "cells": [
+            [
+              {
+                "text": "Brainstem",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Whole brainstem Dmax "
+              },
+              {
+                "text": "under 54 Gy",
+                "bold": true
+              },
+              {
+                "text": "; small volumes (1 to 10 mL) up to 59 Gy"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC, neuropathy or necrosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpo3",
+          "cells": [
+            [
+              {
+                "text": "Optic nerves and chiasm",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dmax "
+              },
+              {
+                "text": "under 55 Gy",
+                "bold": true
+              },
+              {
+                "text": " (risk rare); 55 to 60 Gy carries about 3% to 7%"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC, optic neuropathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpo4",
+          "cells": [
+            [
+              {
+                "text": "Spinal cord",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dmax "
+              },
+              {
+                "text": "50 Gy",
+                "bold": true
+              },
+              {
+                "text": ": myelopathy 0.2%; 60 Gy about 6%; 69 Gy about 50%"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpo5",
+          "cells": [
+            [
+              {
+                "text": "Cochlea",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mean "
+              },
+              {
+                "text": "45 Gy or less",
+                "bold": true
+              },
+              {
+                "text": "; aim lower (about 35 Gy) when cisplatin is given"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC, sensorineural hearing loss"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpo6",
+          "cells": [
+            [
+              {
+                "text": "Lens",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "As low as possible; D0.03 mL "
+              },
+              {
+                "text": "10 Gy or less",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "EPTN, cataract"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpo7",
+          "cells": [
+            [
+              {
+                "text": "Retina",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "D0.03 mL "
+              },
+              {
+                "text": "45 Gy or less",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "EPTN, retinopathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpo8",
+          "cells": [
+            [
+              {
+                "text": "Lacrimal gland",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mean "
+              },
+              {
+                "text": "25 Gy or less",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "EPTN, dry eye"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpo9",
+          "cells": [
+            [
+              {
+                "text": "Pituitary and hypothalamus",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mean "
+              },
+              {
+                "text": "45 Gy or less",
+                "bold": true
+              },
+              {
+                "text": " to limit panhypopituitarism; growth hormone falls from about "
+              },
+              {
+                "text": "20 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "EPTN, endocrine deficit"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpo10",
+          "cells": [
+            [
+              {
+                "text": "Hippocampi",
+                "bold": true
+              },
+              {
+                "text": " (whole-brain 30 Gy in 10)"
+              }
+            ],
+            [
+              {
+                "text": "D100% "
+              },
+              {
+                "text": "9 Gy or less",
+                "bold": true
+              },
+              {
+                "text": ", Dmax "
+              },
+              {
+                "text": "16 Gy or less",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "NRG CC001, memory"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpo11",
+          "cells": [
+            [
+              {
+                "text": "Brain, single-fraction SRS",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Volume receiving 12 Gy kept "
+              },
+              {
+                "text": "under about 5 to 10 mL",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC, necrosis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cp-coverage-trap",
+      "title": "Where people go wrong: chasing coverage over the chiasm",
+      "content": [
+        {
+          "text": "When a glioblastoma PTV touches the chiasm or brainstem, the "
+        },
+        {
+          "text": "serial organ wins",
+          "bold": true
+        },
+        {
+          "text": ". Accept a cold edge in the PTV where it overlaps the organ (a planning-organ-at-risk volume helps) rather than push the chiasm past 55 Gy. Blindness from a 2% coverage gain is a bad trade."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cp-q-chiasm",
+      "questionId": "q-cp-chiasm"
+    },
+    {
+      "type": "text",
+      "id": "b-cp-toxicity",
+      "content": [
+        {
+          "text": "Brain radiation effects are timed in three phases (graded with "
+        },
+        {
+          "text": "CTCAE v5",
+          "bold": true
+        },
+        {
+          "text": "). "
+        },
+        {
+          "text": "Acute",
+          "bold": true
+        },
+        {
+          "text": " effects come during treatment and up to 6 weeks after: fatigue, headache, hair loss, scalp erythema, otitis, nausea with posterior fossa fields, and worsening of deficits from oedema, which responds to a short rise in steroids. "
+        },
+        {
+          "text": "Subacute (early-delayed)",
+          "bold": true
+        },
+        {
+          "text": " effects come at "
+        },
+        {
+          "text": "6 weeks to 6 months",
+          "bold": true
+        },
+        {
+          "text": ": somnolence and transient demyelination, and on MRI, "
+        },
+        {
+          "text": "pseudoprogression",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Late",
+          "bold": true
+        },
+        {
+          "text": " effects come after 6 months and are mostly permanent: "
+        },
+        {
+          "text": "radiation necrosis",
+          "bold": true
+        },
+        {
+          "text": ", leukoencephalopathy (worst when methotrexate is combined with whole-brain RT), cognitive decline, hypopituitarism, cataract, hearing loss, optic neuropathy, vasculopathy and second tumours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-pseudo",
+      "content": [
+        {
+          "text": "Pseudoprogression",
+          "bold": true
+        },
+        {
+          "text": " is new or larger enhancement in the first months after chemoradiation that settles without a change of treatment. It is seen in roughly "
+        },
+        {
+          "text": "a fifth to a third",
+          "bold": true
+        },
+        {
+          "text": " of glioblastomas after temozolomide-RT, more often when "
+        },
+        {
+          "text": "MGMT is methylated",
+          "bold": true
+        },
+        {
+          "text": ". Under "
+        },
+        {
+          "text": "RANO 2.0",
+          "bold": true
+        },
+        {
+          "text": " (2023), apparent progression within "
+        },
+        {
+          "text": "12 weeks of RT",
+          "bold": true
+        },
+        {
+          "text": " is not called progression unless it lies mostly outside the high-dose region or is confirmed on a repeat scan. Perfusion MRI (high rCBV in tumour) and amino-acid PET help. "
+        },
+        {
+          "text": "Symptomatic necrosis",
+          "bold": true
+        },
+        {
+          "text": " is treated with steroids, then "
+        },
+        {
+          "text": "bevacizumab",
+          "bold": true
+        },
+        {
+          "text": " (a small randomised trial showed benefit), resection or laser ablation; hyperbaric oxygen and anticoagulants are unproven."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-hippo-pearl",
+      "content": [
+        {
+          "text": "Memory loss after brain RT tracks dose to the "
+        },
+        {
+          "text": "hippocampi",
+          "bold": true
+        },
+        {
+          "text": ", where neural stem cells live. For whole-brain RT, "
+        },
+        {
+          "text": "hippocampal avoidance with memantine",
+          "bold": true
+        },
+        {
+          "text": " (NRG CC001) preserves cognition; for focal glioma plans, keeping the contralateral hippocampus low is a reasonable secondary aim."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cp-q-pseudo",
+      "questionId": "q-cp-pseudo"
+    },
+    {
+      "type": "text",
+      "id": "b-cp-followup",
+      "content": [
+        {
+          "text": "Follow-up is built around MRI. For high-grade glioma, a "
+        },
+        {
+          "text": "first MRI 2 to 6 weeks after RT",
+          "bold": true
+        },
+        {
+          "text": ", then "
+        },
+        {
+          "text": "every 2 to 4 months for 2 to 3 years",
+          "bold": true
+        },
+        {
+          "text": ", then less often; for low-grade tumours, every 3 to 6 months for 5 years, then yearly (NCCN). Taper steroids early. Check "
+        },
+        {
+          "text": "pituitary function yearly",
+          "bold": true
+        },
+        {
+          "text": " when the hypothalamic-pituitary axis was in the field, and test vision, hearing and cognition when the plan put dose there."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-cp-summary",
+      "points": [
+        {
+          "id": "p-cp1",
+          "text": [
+            {
+              "text": "CNS5: integrated diagnosis; Arabic grades within each type; NOS untested, NEC tested but unclassifiable."
+            }
+          ]
+        },
+        {
+          "id": "p-cp2",
+          "text": [
+            {
+              "text": "Adult diffuse gliomas: astrocytoma IDH-mutant (2 to 4; CDKN2A/B deletion = 4), oligodendroglioma IDH-mutant 1p/19q-codeleted (2 to 3), glioblastoma IDH-wildtype (4)."
+            }
+          ]
+        },
+        {
+          "id": "p-cp3",
+          "text": [
+            {
+              "text": "Molecular GBM: IDH-wildtype diffuse astrocytoma with TERT promoter mutation, EGFR amplification or +7/-10."
+            }
+          ]
+        },
+        {
+          "id": "p-cp4",
+          "text": [
+            {
+              "text": "MGMT methylation predicts temozolomide benefit; it does not make the diagnosis."
+            }
+          ]
+        },
+        {
+          "id": "p-cp5",
+          "text": [
+            {
+              "text": "No antiseizure prophylaxis without a seizure; use levetiracetam, not enzyme inducers. Hold steroids before biopsy of suspected lymphoma."
+            }
+          ]
+        },
+        {
+          "id": "p-cp6",
+          "text": [
+            {
+              "text": "GBM: EORTC-ESTRO single phase 60 Gy, CTV 2 cm (1.5 cm in 2023); RTOG/NRG 46 Gy to FLAIR plus 2 cm then 14 Gy boost; PTV 3 to 5 mm."
+            }
+          ]
+        },
+        {
+          "id": "p-cp7",
+          "text": [
+            {
+              "text": "IDH-mutant lower-grade glioma: GTV is the whole FLAIR abnormality; CTV 1 to 1.5 cm."
+            }
+          ]
+        },
+        {
+          "id": "p-cp8",
+          "text": [
+            {
+              "text": "Constraints: brainstem under 54 Gy, chiasm and optic nerves under 55 Gy, cochlea mean 45 Gy or less, cord 50 Gy; brain necrosis 5% at 72 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-cp9",
+          "text": [
+            {
+              "text": "Pseudoprogression in the first 12 weeks, more with MGMT methylation; RANO 2.0 asks for confirmation."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cp-molgbm",
+      "stem": [
+        {
+          "text": "A 47-year-old has a non-enhancing left frontal diffuse astrocytic tumour. Histology shows no necrosis or vascular proliferation. Molecular testing: IDH1/2 wild type on sequencing, H3 wild type, "
+        },
+        {
+          "text": "TERT promoter mutated",
+          "bold": true
+        },
+        {
+          "text": ". What is the CNS5 diagnosis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Diffuse astrocytoma, grade 2, IDH-wildtype"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Glioblastoma, IDH-wildtype, CNS WHO grade 4"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Astrocytoma, IDH-mutant, grade 2"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Diffuse astrocytoma, NOS"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The histology looks low grade, and older classifications graded by histology alone. CNS5 lets molecular features override the look."
+            }
+          ],
+          "C": [
+            {
+              "text": "The age and non-enhancing frontal tumour fit an IDH-mutant glioma, but sequencing has shown IDH wild type."
+            }
+          ],
+          "D": [
+            {
+              "text": "NOS is for a tumour that was not tested. This one was tested, and the result fits a defined type."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In CNS5, an adult "
+          },
+          {
+            "text": "IDH-wildtype, H3-wildtype diffuse astrocytic glioma",
+            "bold": true
+          },
+          {
+            "text": " with a "
+          },
+          {
+            "text": "TERT promoter mutation, EGFR amplification or +7/-10",
+            "bold": true
+          },
+          {
+            "text": " is "
+          },
+          {
+            "text": "glioblastoma, grade 4",
+            "bold": true
+          },
+          {
+            "text": ", even without necrosis or vascular proliferation. It behaves like glioblastoma and is treated with 60 Gy and temozolomide."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "IDH wild type plus TERT, EGFR or +7/-10 = GBM."
+            }
+          ],
+          [
+            {
+              "text": "Molecules beat the microscope."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not a CNS5 diagnosis for an adult IDH-wildtype tumour with these markers."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: molecular glioblastoma."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong IDH status."
+            }
+          ],
+          "D": [
+            {
+              "text": "Only when testing is not done."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO Classification of Tumours of the CNS, 5th edition (Louis DN et al. Neuro Oncol 2021)"
+          },
+          {
+            "source": "cIMPACT-NOW update 3 (Brat DJ et al. Acta Neuropathol 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pathology",
+        "molecular"
+      ],
+      "teaches": [
+        "b-cp-adult-gliomas",
+        "b-cp-molgbm-pearl"
+      ]
+    },
+    {
+      "id": "q-cp-mgmt",
+      "stem": [
+        {
+          "text": "Which statement about "
+        },
+        {
+          "text": "MGMT promoter methylation",
+          "bold": true
+        },
+        {
+          "text": " in glioblastoma is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It is required for the diagnosis of glioblastoma"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It predicts benefit from temozolomide and is linked to longer survival"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It upgrades an IDH-mutant astrocytoma to grade 4"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It predicts benefit from PCV in oligodendroglioma"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "MGMT is on every glioblastoma report, so it can feel diagnostic, but the diagnosis rests on IDH, H3 and histology or TERT/EGFR/+7-10."
+            }
+          ],
+          "C": [
+            {
+              "text": "Grade 4 upgrading in IDH-mutant astrocytoma comes from homozygous CDKN2A/B deletion, another report line."
+            }
+          ],
+          "D": [
+            {
+              "text": "MGMT is about alkylating agents, and PCV contains one, but in the oligodendroglioma trials MGMT was prognostic without predicting PCV benefit; codeletion is the marker that matters there."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "MGMT repairs the O6-methylguanine lesion that temozolomide makes. When the promoter is "
+          },
+          {
+            "text": "methylated",
+            "bold": true
+          },
+          {
+            "text": ", the enzyme is silenced and temozolomide works better. In the EORTC-NCIC trial, methylated patients lived longest with chemoradiation. It is a "
+          },
+          {
+            "text": "predictive and prognostic",
+            "bold": true
+          },
+          {
+            "text": " marker, not a diagnostic one."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "MGMT methylated: the repair man is gagged, TMZ works."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not diagnostic."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "That is CDKN2A/B."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not shown for PCV."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Hegi ME et al. N Engl J Med 2005"
+          },
+          {
+            "source": "WHO Classification of Tumours of the CNS, 5th edition (2021)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "molecular"
+      ],
+      "teaches": [
+        "b-cp-markers"
+      ]
+    },
+    {
+      "id": "q-cp-aed",
+      "stem": [
+        {
+          "text": "A 52-year-old with a new right frontal enhancing mass has "
+        },
+        {
+          "text": "never had a seizure",
+          "bold": true
+        },
+        {
+          "text": ". He is starting chemoradiation with temozolomide. What is the right antiseizure plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Phenytoin prophylaxis through radiation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "No prophylactic antiseizure drug; levetiracetam if a seizure occurs"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Carbamazepine because it is cheap and long acting"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Valproate prophylaxis for 12 months"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Phenytoin is familiar from neurosurgical wards, but it induces liver enzymes and speeds clearance of many drugs, including dexamethasone, and prophylaxis has no proven benefit."
+            }
+          ],
+          "C": [
+            {
+              "text": "Cost matters in India, but carbamazepine is an enzyme inducer, and prophylaxis is not indicated anyway."
+            }
+          ],
+          "D": [
+            {
+              "text": "Valproate does not induce enzymes, but there is no evidence for routine prophylaxis and it adds marrow and liver toxicity alongside temozolomide."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Patients with brain tumours who have "
+          },
+          {
+            "text": "never had a seizure should not get routine antiseizure prophylaxis",
+            "bold": true
+          },
+          {
+            "text": " (ASCO-SNO 2021; AAN). After a seizure, choose a "
+          },
+          {
+            "text": "non-enzyme-inducing",
+            "bold": true
+          },
+          {
+            "text": " drug such as "
+          },
+          {
+            "text": "levetiracetam",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "No seizure, no drug."
+            }
+          ],
+          [
+            {
+              "text": "Seizure: levetiracetam, not phenytoin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Enzyme inducer; no benefit."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Enzyme inducer."
+            }
+          ],
+          "D": [
+            {
+              "text": "No role for prophylaxis."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Walbert T et al. (ASCO-SNO guideline) J Clin Oncol 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "supportive care"
+      ],
+      "teaches": [
+        "b-cp-support"
+      ]
+    },
+    {
+      "id": "q-cp-volumes",
+      "stem": [
+        {
+          "text": "A 55-year-old with glioblastoma is planned the "
+        },
+        {
+          "text": "RTOG/NRG",
+          "bold": true
+        },
+        {
+          "text": " way. What does the "
+        },
+        {
+          "text": "first phase",
+          "bold": true
+        },
+        {
+          "text": " cover, and to what dose?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Cavity and enhancement plus 2 cm, 60 Gy in 30 fractions"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "T2/FLAIR change, cavity and enhancement plus 2 cm, 46 Gy in 23 fractions"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Whole brain, 40 Gy in 20 fractions"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Enhancement plus 5 mm, 46 Gy in 23 fractions"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "This is the EORTC-ESTRO single-phase volume. The two schools are easy to mix up."
+            }
+          ],
+          "C": [
+            {
+              "text": "Whole-brain fields were the old standard before patterns-of-failure studies showed most recurrences are within 2 cm of the enhancing edge."
+            }
+          ],
+          "D": [
+            {
+              "text": "Margins have shrunk over time, but the CTV margin in both schools is still well over 5 mm."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "RTOG/NRG treats "
+          },
+          {
+            "text": "GTV1 (cavity, enhancement and the T2/FLAIR change) plus 2 cm to 46 Gy in 23 fractions",
+            "bold": true
+          },
+          {
+            "text": ", then boosts "
+          },
+          {
+            "text": "GTV2 (cavity and enhancement) plus 2 cm by 14 Gy in 7 fractions",
+            "bold": true
+          },
+          {
+            "text": " to 60 Gy. EORTC-ESTRO uses one phase to 60 Gy without routinely including oedema."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "RTOG: 46 to FLAIR, 14 to the boost."
+            }
+          ],
+          [
+            {
+              "text": "EORTC: one phase, no oedema."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "EORTC volume and dose."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Obsolete."
+            }
+          ],
+          "D": [
+            {
+              "text": "Margin far too small."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Niyazi M et al. (ESTRO-ACROP) Radiother Oncol 2016"
+          },
+          {
+            "source": "Niyazi M et al. (ESTRO-EANO) Radiother Oncol 2023"
+          },
+          {
+            "source": "NRG Oncology glioblastoma protocols (BN001)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "target volume"
+      ],
+      "teaches": [
+        "b-cp-gbm-volumes"
+      ]
+    },
+    {
+      "id": "q-cp-lggctv",
+      "stem": [
+        {
+          "text": "For a subtotally resected "
+        },
+        {
+          "text": "IDH-mutant, 1p/19q-codeleted grade 3 oligodendroglioma",
+          "bold": true
+        },
+        {
+          "text": ", how is the GTV drawn?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Cavity and enhancing residual only; FLAIR is oedema"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cavity plus the whole T2/FLAIR abnormality and any enhancement"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Whole hemisphere"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Preoperative enhancing tumour only"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That is the EORTC-ESTRO rule for glioblastoma, where FLAIR change is largely oedema. In IDH-mutant glioma it is tumour."
+            }
+          ],
+          "C": [
+            {
+              "text": "These tumours infiltrate, which makes big fields tempting, but patterns of failure are local and long survivors pay for every extra cubic centimetre of brain."
+            }
+          ],
+          "D": [
+            {
+              "text": "Many of these tumours barely enhance; enhancement alone would miss most of the tumour."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In IDH-mutant grade 2 and 3 gliomas, the "
+          },
+          {
+            "text": "postoperative FLAIR or T2 abnormality is mostly tumour",
+            "bold": true
+          },
+          {
+            "text": ", so the GTV is the "
+          },
+          {
+            "text": "cavity plus the entire FLAIR abnormality",
+            "bold": true
+          },
+          {
+            "text": ", and the CTV adds "
+          },
+          {
+            "text": "1 to 1.5 cm",
+            "bold": true
+          },
+          {
+            "text": ", trimmed at barriers."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Lower-grade glioma: FLAIR is tumour."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "GBM logic, wrong here."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Far too large."
+            }
+          ],
+          "D": [
+            {
+              "text": "Misses non-enhancing tumour."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez and Brady 8e, chapter 40"
+          },
+          {
+            "source": "NCCN Guidelines: Central Nervous System Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "target volume"
+      ],
+      "teaches": [
+        "b-cp-other-volumes"
+      ]
+    },
+    {
+      "id": "q-cp-chiasm",
+      "stem": [
+        {
+          "text": "A glioblastoma PTV (60 Gy in 30) overlaps the optic chiasm. Planned chiasm maximum is 59 Gy. What should you do?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Accept it, because target coverage comes first in glioblastoma"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Limit the chiasm to under about 55 Gy and accept a cold edge in the overlapping PTV"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Drop the whole plan to 54 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Switch to whole-brain RT"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Glioblastoma is lethal, so coverage can feel like everything, but blindness from a small coverage gain is a poor trade and does not change survival."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lowering the whole prescription protects the chiasm but underdoses the entire tumour; only the overlap needs to give way."
+            }
+          ],
+          "D": [
+            {
+              "text": "Whole-brain RT does not solve the overlap and adds needless toxicity."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "QUANTEC puts optic neuropathy risk as rare below a "
+          },
+          {
+            "text": "Dmax of about 55 Gy",
+            "bold": true
+          },
+          {
+            "text": " and 3% to 7% at 55 to 60 Gy. The "
+          },
+          {
+            "text": "serial organ takes priority",
+            "bold": true
+          },
+          {
+            "text": ": underdose the overlapping PTV (often with a planning organ-at-risk volume) and keep full dose elsewhere."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Chiasm under 55; the tumour edge gives way."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Risks blindness."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Underdoses all of the tumour."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong technique."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mayo C et al. (QUANTEC optic nerves and chiasm) Int J Radiat Oncol Biol Phys 2010"
+          },
+          {
+            "source": "Lambrecht M et al. (EPTN consensus) Radiother Oncol 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dose constraints"
+      ],
+      "teaches": [
+        "b-cp-oar-table"
+      ]
+    },
+    {
+      "id": "q-cp-pseudo",
+      "stem": [
+        {
+          "text": "Eight weeks after 60 Gy with temozolomide, a patient with "
+        },
+        {
+          "text": "MGMT-methylated",
+          "bold": true
+        },
+        {
+          "text": " glioblastoma has a larger enhancing area "
+        },
+        {
+          "text": "inside the high-dose region",
+          "bold": true
+        },
+        {
+          "text": ". She is well on a stable steroid dose. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Declare progression and start bevacizumab"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue adjuvant temozolomide and repeat MRI, with perfusion, in about 4 to 8 weeks"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Re-irradiate the new enhancement"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stop temozolomide because it has failed"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Enlarging enhancement looks like progression, but under RANO 2.0 change inside the field within 12 weeks of RT is not called progression without confirmation."
+            }
+          ],
+          "C": [
+            {
+              "text": "Re-irradiating pseudoprogression adds necrosis risk to a lesion that would have settled."
+            }
+          ],
+          "D": [
+            {
+              "text": "Stopping temozolomide throws away the treatment most likely to be working in a methylated tumour."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is the textbook window for "
+          },
+          {
+            "text": "pseudoprogression",
+            "bold": true
+          },
+          {
+            "text": ": within 12 weeks of RT, inside the high-dose field, MGMT methylated, clinically well. Continue treatment and "
+          },
+          {
+            "text": "confirm with a repeat scan",
+            "bold": true
+          },
+          {
+            "text": " (perfusion or amino-acid PET helps)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Early, in-field, methylated, well: think pseudo."
+            }
+          ],
+          [
+            {
+              "text": "12 weeks: confirm before you call it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Premature."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Harmful."
+            }
+          ],
+          "D": [
+            {
+              "text": "Premature."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Wen PY et al. (RANO 2.0) J Clin Oncol 2023"
+          },
+          {
+            "source": "Brandes AA et al. J Clin Oncol 2008"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "follow-up",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-cp-pseudo"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cp-cns5-grade",
+      "front": [
+        {
+          "text": "How does CNS5 write and assign grades?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Arabic numerals (CNS WHO grade 1 to 4), assigned within each tumour type."
+        }
+      ],
+      "sourceBlockId": "b-cp-cns5",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-astro-g4",
+      "front": [
+        {
+          "text": "What makes an IDH-mutant astrocytoma grade 4?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Homozygous CDKN2A/B deletion (or necrosis or microvascular proliferation)."
+        }
+      ],
+      "sourceBlockId": "b-cp-adult-gliomas",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-oligo-def",
+      "front": [
+        {
+          "text": "Two markers that define oligodendroglioma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "IDH mutation and whole-arm 1p/19q codeletion."
+        }
+      ],
+      "sourceBlockId": "b-cp-adult-gliomas",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-molgbm",
+      "front": [
+        {
+          "text": "Three findings that make an IDH-wildtype diffuse astrocytoma a glioblastoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "TERT promoter mutation, EGFR amplification, or +7/-10."
+        }
+      ],
+      "sourceBlockId": "b-cp-molgbm-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-mgmt",
+      "front": [
+        {
+          "text": "MGMT methylation: diagnostic, prognostic or predictive?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Prognostic and predictive of temozolomide benefit in GBM; not diagnostic."
+        }
+      ],
+      "sourceBlockId": "b-cp-markers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-csf-timing",
+      "front": [
+        {
+          "text": "When should spine MRI and CSF cytology be done around surgery?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Before surgery, or more than 2 weeks after it."
+        }
+      ],
+      "sourceBlockId": "b-cp-tissue",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-aed",
+      "front": [
+        {
+          "text": "Antiseizure drug for a brain tumour patient who has never seized?"
+        }
+      ],
+      "back": [
+        {
+          "text": "None (no prophylaxis); after a seizure, levetiracetam."
+        }
+      ],
+      "sourceBlockId": "b-cp-support",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-steroid-lymphoma",
+      "front": [
+        {
+          "text": "Why hold steroids before biopsy of suspected PCNSL?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Steroids kill lymphoma cells and can make the biopsy non-diagnostic."
+        }
+      ],
+      "sourceBlockId": "b-cp-steroid-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-eortc",
+      "front": [
+        {
+          "text": "EORTC-ESTRO glioblastoma CTV and dose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cavity plus enhancement plus 2 cm (1.5 cm in 2023); one phase 60 Gy in 30."
+        }
+      ],
+      "sourceBlockId": "b-cp-gbm-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-rtog",
+      "front": [
+        {
+          "text": "RTOG/NRG glioblastoma phases?"
+        }
+      ],
+      "back": [
+        {
+          "text": "FLAIR, cavity and enhancement plus 2 cm to 46 Gy in 23; then cavity and enhancement plus 2 cm, 14 Gy in 7."
+        }
+      ],
+      "sourceBlockId": "b-cp-gbm-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-lgg-gtv",
+      "front": [
+        {
+          "text": "GTV for IDH-mutant lower-grade glioma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cavity plus the whole T2/FLAIR abnormality; CTV 1 to 1.5 cm."
+        }
+      ],
+      "sourceBlockId": "b-cp-other-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-brainstem",
+      "front": [
+        {
+          "text": "QUANTEC brainstem limit at conventional fractionation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Whole brainstem Dmax under 54 Gy; 1 to 10 mL up to 59 Gy."
+        }
+      ],
+      "sourceBlockId": "b-cp-oar-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-chiasm",
+      "front": [
+        {
+          "text": "Optic chiasm limit?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dmax under 55 Gy (neuropathy rare); 55 to 60 Gy about 3% to 7%."
+        }
+      ],
+      "sourceBlockId": "b-cp-oar-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-cochlea",
+      "front": [
+        {
+          "text": "Cochlea constraint?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mean 45 Gy or less (lower with cisplatin)."
+        }
+      ],
+      "sourceBlockId": "b-cp-oar-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-necrosis",
+      "front": [
+        {
+          "text": "QUANTEC brain necrosis risk by dose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 5% at 72 Gy and 10% at 90 Gy EQD2."
+        }
+      ],
+      "sourceBlockId": "b-cp-oar-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-pseudo",
+      "front": [
+        {
+          "text": "Pseudoprogression: when and in whom?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Within about 12 weeks of chemoradiation, inside the high-dose field, more with MGMT methylation."
+        }
+      ],
+      "sourceBlockId": "b-cp-pseudo",
+      "kind": "manual"
+    }
+  ]
+}

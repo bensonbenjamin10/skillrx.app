@@ -5,7 +5,9 @@ One line per level-1 section. 1 picture placed. No active lesson here (the chapt
 - `h-cx-epi`: none. Burden, HPV biology and WHO targets are numbers and mechanisms; a picture would decorate.
 - `h-cx-path`: none placed. A labelled schematic of the nodal stations (paracervical to para-aortic) would help; no CC BY figure found in the time cap. Candidate for an own Decode-style diagram later.
 - `h-cx-staging`: none. The FIGO table carries it; an own schematic of stages IB1 to IVA (sagittal and coronal) is a candidate for later.
+- `h-cx-staging-traps`: none. Definitions and traps; text carries them.
 - `h-cx-workup`: one picture. `b-cx-mri-image`, after `b-cx-mri`: axial T2 MRI of a bulky cervical tumour measured in two dimensions.
+- `h-cx-prognosis`: none. A list of factors; a picture would decorate.
 
 ## Pictures to import
 
@@ -31,6 +33,11 @@ One line per level-1 section. 1 picture placed. No active lesson here (the chapt
 8. NCCN: PET-CT recommended from IB3 (and considered for smaller tumours).
 9. AJCC 9th edition (version 9) cervix aligned with FIGO 2018.
 10. Ureter "about 2 cm lateral" to the cervix.
+11. Coverage review against licensed Perez 8e ch. 76 (21 Dec 2026). Contradiction fixed: FIGO 2018 bands now use the FIGO wording (IA1 3 mm or less; IA2 more than 3 up to 5 mm; IB1 deeper than 5 mm and 2 cm or less; IB2 more than 2 up to 4 cm; IB3 more than 4 cm; IIA1 4 cm or less) in the table, b-cx-figo-change, q-cx-figo-ia2, c-cx-ia and c-cx-ib. Check against Bhatla 2019 corrigendum.
+12. Added q-cx-figo-4cm and c-cx-figo-4cm (exactly 4 cm = IB2).
+13. Added h-cx-prognosis, b-cx-prognosis, b-cx-prognosis-pearl, q-cx-prognosis, c-cx-modifiable, c-cx-scc-ag, summary point p-prognosis: size, nodes (number, SUV, supraclavicular), corpus extension, Hb under about 10 g/dL, OTT, histology, SCC-Ag and HPV ctDNA. Check Hb threshold wording and that post-treatment SCC-Ag/ctDNA claims stay qualitative.
+14. b-cx-histo: adenoma malignum as the bland gastric-type form linked with Peutz-Jeghers; small cell staging with PET-CT and brain MRI, no PCI.
+15. b-cx-workup-clinic and c-cx-cysto: cystoscopy/proctoscopy indications (fistula symptoms, MRI suspicion, IIB+ without MRI); optional baseline SCC-Ag.
 
 ## Review (independent reviewer, 19 Dec 2026)
 
