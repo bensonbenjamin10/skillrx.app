@@ -97,3 +97,13 @@ None.
 15. GORTEC 94-01 (Calais 1999, Denis 2004): 5-year OS 22.4 vs 15.8%, LRC 47.6 vs 24.7%.
 16. Patil VM JCO 2023 docetaxel 15 mg/m2 weekly in cisplatin-ineligible (356 patients; 2-year OS 50.8 vs 41.7%).
 17. ICMR consensus document for head and neck cancer: title and year not checked.
+
+## Reviewer (independent, 21 Dec 2026)
+
+Checked against the chapter (read once) and the trial publications.
+- 2, 3: ORATOR (68 patients, 88% p16-positive, tracheostomy amendment after the bleeding death) and ORATOR2 (61 patients; deaths from haemorrhage and spondylodiscitis) confirmed by the chapter.
+- 5, 9, 10, 11, 13, 14, 15, 16: TLM figures, Peters doses, EORTC 22791, RTOG 9003, the six-fraction trial (42 vs 30% LRC), DAHANCA p16 analysis, the 59.4 Gy twice-daily trial, PMH 60 Gy/25 series (over 2,000 patients), GORTEC 94-01 and the docetaxel trial (2-year OS 50.8 vs 41.7%) all match the chapter.
+- 7: E3311 31% high-risk arm: block says "about 30%"; fine.
+- Fixed: share of oropharyngeal primaries in EORTC 22931 and RTOG 9501 is 30% and 43% (block said "30 to 40%").
+- Not reported yet as far as checked: BEST-OF, SCOPE (kept as ongoing).
+- Originality: no copied sentences; the subsite-choice and neck dissection paragraphs restate facts in our own order and words.

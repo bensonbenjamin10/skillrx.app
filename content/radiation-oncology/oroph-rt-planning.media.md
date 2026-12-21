@@ -95,3 +95,14 @@ Topics: T1 = oroph-hpv-anatomy-staging, T2 = oroph-surgery-vs-rt, T3 = oroph-rt-
 11. CT complete response: node under 1.5 cm, non-enhancing, non-necrotic (chapter).
 12. Re-irradiation: about 20% long-term survival; carotid blowout up to about 15%; SBRT 36-44 Gy/5-6 fx with cetuximab, median OS 10-12 months; Janot JCO 2008; Yamazaki 2013 for the 180-degree rule.
 13. Picture: case-report VMAT plan (Front Oncol 2026), patient had a giant neck mass; caption states plan A initial, B adapted as in source caption.
+
+## Reviewer (independent, 21 Dec 2026)
+
+Checked against the chapter (read once) and the guidelines.
+- 1, 2: CTV-P 5 and 10 mm and the node-positive rules match the chapter and the Grégoire 2018 / Biau 2019 consensus. Removed learner-facing "the chapter's rules" wording (b-oroph3-nodal, q-oroph3-retro, ipsilateral table caption).
+- 3: ipsilateral series numbers match the chapter (T1 0%, T2 1-2%, T3 3-10%; 13%, 10%, 16.5%; surgical 5%; HPV-independent).
+- 4: **ASTRO wording corrected** (Sher, Pract Radiat Oncol 2017): strong recommendation for unilateral RT only in T1-T2 N0-N1 tonsil with no soft palate extension and no base of tongue; conditional for T1-T2 N0-N2b with under 1 cm soft palate extension and no clinical or radiological ENE. Table row, N2b block and algorithm updated.
+- 5: **Larynx limit corrected**: QUANTEC mean under 44 Gy is for oedema; under 50 Gy for aspiration. OAR row rewritten. Parotid 26 Gy and SMG 39 Gy match the chapter.
+- 7: **Proton trial confirmed and corrected**: Frank et al., Lancet 2025 (440 patients; 3-year PFS 82.5% vs 83.0%, non-inferior; less feeding tube dependence and dysphagia; 5-year OS higher with IMPT, secondary). "Less weight loss" was not supported and was removed (block and card).
+- 9-12: late toxicity rates, Porceddu NPV 98.1%, PET-NECK 564 patients/84% OPC, CT CR definition, re-irradiation 20% and 15% carotid rupture, SBRT 36-44 Gy with cetuximab and the 180-degree rule all match the chapter.
+- Picture: downloaded and viewed; CC BY; sha256 matches; caption matches (A large right neck mass in the initial VMAT plan, B adapted plan after shrinkage); no faces or brands.

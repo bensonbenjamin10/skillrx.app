@@ -12,7 +12,7 @@ The coverage map for the whole chapter is in prost-risk-definitive.media.md.
 ## Book vs newer sources
 
 1. STAMPEDE: the 8e cites the earlier report (no OS gain for non-metastatic men, no trend in men over 70). The 2022 meta-analysis of the M0 comparisons (Attard, Lancet 2022) showed MFS 82% vs 69% and OS 86% vs 77%; NCCN now lists abiraterone for very-high-risk and N1 disease. Block `b-pa-stampede-m0` says so.
-2. RTOG 0924: the 8e expected results by early 2025 but has none; the note says "not in the 8e text; check the latest NRG report". A reviewer should search for the published result and add it.
+2. RTOG 0924: the 8e expected results by early 2025. Reviewer found it reported at ASTRO 2025 (Roach, plenary/clinical-trials session CT-01): no OS gain. Added to the trials table and as `b-pa-0924`; card `c-pa-0924`.
 3. PEACE-1 radiotherapy results (Bossi, Lancet 2024) and RADAR, MARCAP and DART long-term updates are newer than or absent from the chapter.
 4. The 8e's 18-month advice for PSA-only high risk is the authors' view; kept, labelled as such.
 
@@ -41,3 +41,12 @@ The coverage map for the whole chapter is in prost-risk-definitive.media.md.
 21. STAMPEDE arm H: 2,061 men; 36 Gy/6 weekly or 55 Gy/20; low burden 3-year OS 81% vs 73%.
 22. PEACE-1 RT: 74 Gy in 37; rPFS and castration-resistance-free survival gain; fewer serious GU events; OS not significant.
 23. CHAARTED volume definition as written.
+
+## Reviewer check (21 Dec 2026)
+
+- RTOG 0924 (Verify 17): ASTRO 2025 abstract (amportal.astro.org session CT-01; ASTRO daily news): 2,473 evaluable men (1,130 unfavourable IR, 1,343 favourable HR), accrual July 2011 to June 2019, median follow-up 7.3 years; 10-year OS 68% both arms, HR 1.01 (0.85-1.20), one-sided p 0.54; PCSS 98% both; Phoenix BF 17% PORT vs 13% WPRT, HR 0.82 (0.65-1.03), one-sided p 0.045; DM HR 1.05; grade 2+ GI 14.7% vs 18.7%. Full paper not found as of 21 Dec 2026; block tells readers to check for it.
+- 2026 meta-analysis of five WPRT trials (Clinical Oncology, doi 10.1016/j.clon.2026.104329, via RadOncToday 23 Aug 2026): OS HR 1.07 (0.94-1.21); biochemical benefit driven by POP-RT.
+- Roach formula (Verify, `b-pa-node-why`): rewritten to Abdollah 2012 as the 8e states it (accuracy about 80%; 15% cut-off misses about a third; suggested 6%). The earlier claim that the formula "underestimates" risk was not supported and was removed.
+- DART 01/05: dose was 76-82 Gy, not a fixed 78 Gy; table and card corrected.
+- RTOG 9413 subset (8e; Roach IJROBP 2006): 7-year PFS 40% / 31% / 27% for whole pelvis / mini-pelvis / prostate only after neoadjuvant ADT; added to the table.
+- Verify 1-15, 20-23 rechecked against the 8e and the trial publications; no change needed (STAMPEDE M0 6-year MFS 82% vs 69% and OS 86% vs 77%; arm H low burden 81% vs 73%; PEACE-1 RT 74 Gy/37; POP-RT 95.0% vs 81.2%; MARCAP 12 trials).

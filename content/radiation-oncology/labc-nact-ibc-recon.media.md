@@ -36,3 +36,17 @@ Picture checked: licence CC BY (PMC S3 json), 709 x 216 px (long side over 640, 
 9. ESTRO-ACROP 2019 implant-reconstruction target definition (tissue between skin and implant; dorsal tissue only for deep tumours): written from knowledge, check against the paper.
 10. Chest wall boost with reconstruction series (746 women; necrosis 8% vs 3%; infection 13% vs 6%; LRR 4.3% vs 5.4%): author not named.
 11. Panades 2005 (308 women, LRFS about 60% vs 34% with mastectomy).
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Picture: re-downloaded (sha256 matches), licence CC BY confirmed in the PMC S3 json, caption checked against the paper's Figure 1 legend (A non-classic, B classic with swelling, flattened nipple and diffuse skin change). It is only 709 x 216 px, but each panel still shows the teaching point (diffuse erythema and swelling vs patchy erythema); kept. No faces, no brands. A larger CC BY IBC photograph would be an upgrade later.
+
+Confirmed or changed (sources):
+- Verify 1: Alliance A011202 has NOT reported: ClinicalTrials.gov NCT01901094 (API, checked 21 Dec 2026) "active, not recruiting", primary completion estimated Jan 2031, no results. Blocks, q-labc-ypsln and summary now say so.
+- Verify 2: B-51 eligibility: biopsy-proven cT1-3N1, ypN0 by ALND or SLNB with 2 or more nodes; breast pCR NOT required (78-79% had breast pCR, randomisation stratified by it; CancerNetwork 10 Dec 2026). Block, algorithm and q-labc-b51 now state that residual breast disease was allowed; clipped-node removal is written as "ideally" (not a B-51 requirement).
+- Verify 3: B-51 8-year TNBC interaction: HR 2.40, i.e. MORE recurrences with nodal RT (22 vs 9 events), exploratory. The old "be cautious with triple-negative" advice pointed the wrong way; removed. 5-year figures confirmed (ASCO Post Jun 2025: 1,556; IBCR-FI 92.7% vs 91.8%, HR 0.88; LRRFI 98.9% vs 98.4%).
+- NEWER GUIDELINE: ASTRO-ASCO-SSO PMRT guideline (J Clin Oncol 2025): cT4 or cN2-3 PMRT regardless of response; ypN1 recommended; cT1-3N1 to ypN0 conditional (may omit with ypT0N0). Algorithm changed: cT3N1 no longer in the "irradiate whatever the response" branch (B-51 included cT3N1); pearl and summary narrowed to cT4/cN2-3/IBC.
+- RT CHARM checked (ASCO Post 21 Oct 2026, JCO 2026 doi 10.1200/JCO-26-00474): 898 enrolled, 825 evaluable; complications 12.3% hypofractionated vs 10.2% conventional (non-inferior); 3-year LRR 1.5% vs 2.2%; grade 2 dermatitis 20% vs 42%. The block listed the arms in one order and the rates in the other; now labelled by schedule. Autologous 8.7% vs implant-only 15.5% confirmed (ASTRO 2024 release).
+- Verify 4-8, 11: Huang 2004, McGuire 2007, B-18/B-27 table ranges, MSKCC 233, IBC definition and epidemiology (book 0.5% to 2%; kept "1% to 2%"), MD Anderson 51+15 Gy BID (77% vs 58%), Panades 308 (about 60% vs 34%) all match the 8e text. Bristol 2008 66 Gy factors from knowledge (consistent with the MD Anderson series); not re-checked against the paper.
+- Verify 9: ESTRO-ACROP 2019 implant target written from knowledge; still to check against the paper.
+- Verify 10: the 746-woman chest wall boost series matches the 8e text (necrosis 8% vs 3%, infection 13% vs 6%, 10-year LRR 4.3% vs 5.4%); author not found by search, so left unnamed.

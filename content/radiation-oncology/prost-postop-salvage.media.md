@@ -42,3 +42,10 @@ The coverage map for the whole chapter is in prost-risk-definitive.media.md.
 17. King dose-response about 2% per Gy (8e).
 18. Prostate-bed CTV borders (NRG 2021 update); inferior 8-12 mm below VUA.
 19. Salvage after primary RT: 5-year RFS 50-60% by modality (8e Table 73.1 meta-analysis).
+
+## Reviewer check (21 Dec 2026)
+
+- Verify 15 SAKK 09/10: clinical outcome paper is Ghadjar, Eur Urol 2021;80:306-315 (the 8e reference); block and question reference corrected from "JAMA Oncol".
+- Verify 16 NRG-GU003: Buyyounouski, JAMA Oncol 2024;10(5):584-591 (8e reference); corrected from "JCO".
+- Verify 1-14, 17-19 rechecked against the 8e text and the trial reports; numbers stand (SWOG 8794 74% vs 66%; EORTC 22911 60.6% vs 41.1%; ARO 96-02 56% vs 35%; RADICALS-RT 85% vs 88%; RAVES grade 2+ GU 70% vs 54%; GETUG-AFU 17 EFS 92% vs 90%; ARTISTIC HR 0.95; Tendulkar 71/63/54/43/37%; RTOG 9601 76.3% vs 71.3%; SPPORT 70.9/81.3/87.4%; RADICALS-HD 24 vs 6 months HR 0.77).
+- Picture `prostate-salvage-pelvic-node-boost`: downloaded, sha256 matches, CC BY, 1599 x 789, matches caption (patient's right node on image left), no faces or brands.

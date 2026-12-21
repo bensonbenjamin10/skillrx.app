@@ -26,3 +26,10 @@ Coverage map for the whole chapter: see npc-staging-workup.media.md.
 8. Bakst 2011: 70.2 Gy at 2.34 Gy, TLN 12% (chapter). Kwong 76 Gy at 2.17 Gy: 4% carotid bleed, 4% TLN (chapter).
 9. Elective neck relapse 11% vs 40% (Lee, chapter).
 10. PMJAY coverage of IMRT: general statement; check the current health benefit package.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+- Item 2 (Lee IJROBP 2019, accepted manuscript via core.ac.uk): priority list corrected. Priority 1 brainstem, cord, chiasm, less-involved optic nerve; priority 2 PTV, GTV, temporal lobes; priority 3 involved optic nerve (with consent), brachial plexus, pituitary/hypothalamus, eye, lens; priority 4 parotid, submandibular, cochlea, oral cavity, larynx, pharynx/oesophagus, mandible/TMJ, thyroid. Intermediate (CTV2) dose is a range: 60-63 Gy in 35 fractions, 59.4-63 Gy in 33; table and card corrected.
+- Item 6 paediatric doses: GPOH NPC-2003 54 Gy after CR, 59.4 Gy otherwise (PMC8909003); COG ARAR0331 61.2 Gy after CR/PR, 71.2 Gy for stable disease (COG abstract). Block corrected (it had said 70 Gy for poor responders).
+- Fraction-size pearl: the 76 Gy series had life-threatening (not necessarily fatal) carotid bleeding in 4% and TLN in 4%; reworded.
+- Added the intraparotid node check before parotid sparing (chapter point).

@@ -75,3 +75,12 @@ S = rectal-staging-surgery, N = rectal-neoadjuvant-tnt, O = rectal-organ-preserv
 12. T3N0: MSKCC 95 patients; MGH under 2 mm; Gunderson pooled 84%; German 18% overstaged; MSKCC 188 patients 22% node positive (chapter).
 13. India block: Patil/Saklani TMC audit (Indian J Surg Oncol 2017) and the stated pattern (rectal more than colon, younger, more signet ring/mucinous); ICMR consensus document title and year.
 14. ACOSOG Z6051 and ALaCaRT (JAMA 2015) non-inferiority not shown; Norway taTME moratorium.
+
+## Review (independent reviewer, 21 Dec 2026)
+
+Chapter 67 read once from Drive (copy deleted). Coverage map checked against every sub-heading: complete. Added: clinical prognostic features (fixation, circumferential or near-obstructing lumen under 1 cm, deep ulceration and nodes) to b-rectal-workup item i1. Originality: 7-word shingle comparison with the chapter found only shared technical strings (dose schedules, citations); no copied sentences, tables or captions.
+
+Confirmed or changed:
+- Item 1: AJCC's current-system list (facs.org, 2026) still gives the 8th edition for colon and rectum; kept 8th.
+- Item 12: the book says the German trial's overstaged 18% were "stage II"; Sauer 2004 reports pT1-2N0 (stage I). Note keeps "stage I".
+- Item 13 (India block rewritten with checked sources): Patil, Indian J Surg Oncol 2017;8(4):484-490 (800 adenocarcinomas; rectum/anorectum over half, rectosigmoid 21%; under 40 about 33%; signet ring 13.4%, mucinous 16.6%; stage III 50.7%, IV 28.8%; text and table differ on rectal share, so "over half" is used). Pokharkar, Indian J Surg Oncol 2017;8(4):491-498 (778 patients; 45 or younger had more stage III; 3-year DFS after curative surgery 62.8% vs 74.1%). ICMR consensus: Sirohi, Indian J Med Paediatr Oncol 2014;35(3):192-196 (pelvic MRI or EUS plus CECT). ISMPO consensus: Lavingia, Indian J Med Paediatr Oncol 2024;45:461-480 (MRI for locoregional staging; EUS mainly for early T1). The earlier claims "younger median age" (no median given) and "APR rates are higher" (not reported) were removed.

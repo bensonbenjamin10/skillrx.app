@@ -33,3 +33,14 @@ Coverage map for the whole chapter: see npc-staging-workup.media.md.
 15. DIAMOND: ASCO 2025 LBA6003; 532 patients; FFS 88.3 vs 87.6; vomiting 26.2 vs 59.8 (ASCO Post, checked). Not yet a full paper.
 16. NCCN category 1 for GP induction: check current NCCN version.
 17. India block: weekly cisplatin common in Indian practice and generic drug costs are general statements; Dr B. Borooah Cancer Institute as a TMC unit; check.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+- Item 6 Tang 2022 (PMC9399866): eligibility, 341, FFS 90.5 vs 91.9, grade 3-4 17 vs 46%, less grade 1-2 neuropathy (4 vs 10%) and hypothyroidism (19 vs 36%): confirmed.
+- Item 11 Chen 2012: 508 (251 vs 257), 2-year FFS 86 vs 84%, P = .13; 205 of 251 (82%) received adjuvant PF. Fixed "about three quarters" to 82%.
+- Item 12 Chen YP 2021 (ASCO Post): 406, FFS 85.3 vs 75.7, HR 0.50, grade 3 17 vs 6%; eligibility excluded T3-4N0 and T3N1, randomisation stratified by induction. Block corrected.
+- Item 13 CONTINUUM: published, Liu X, Lancet 2024;403:2720-2731; 425; 3-year EFS 86 vs 76%, HR 0.59; sintilimab 12 cycles. Block and reference updated.
+- Item 15 DIAMOND: ASCO 2025 LBA6003, 532, 3-year FFS 88.3 vs 87.6 (HR 0.92), vomiting 26.2 vs 59.8%; abstract only, block says so.
+- Chen 2011 block: removed the unsupported claim that the gain lies in bulky or low nodes.
+- India block: removed the unverified claim about Indian PD-1 biosimilars.
+- Wee 2005: the 8e text gives 3-year OS 85 vs 65%; the paper reports 80 vs 65% (2-year 85 vs 77%), a probable book slip. The note quotes no number.

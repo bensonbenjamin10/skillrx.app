@@ -9,7 +9,7 @@ Topics: T1 = labc-pmrt-evidence, T2 = labc-nact-ibc-recon, T3 = labc-technique-r
 | Background | T1 h-lp-stage (b-lp-define) |
 | Natural History | T1 b-lp-define (survival then and now, stage migration); nodal anatomy (levels I to III, Rotter) in T3 b-lt-atlas-use and brest-nodal-partial |
 | Histopathology and Clinical Presentation of LABC | T1 b-lp-define, b-lp-workup; interval vs neglected cancers in T2 b-ln-ibc-mimic |
-| Diagnostic Workup | T1 b-lp-workup |
+| Diagnostic Workup | T1 b-lp-workup (brain MRI for IBC with extracranial metastases added by reviewer) |
 | Staging of LABC | T1 b-lp-tn, q-labc-t4 |
 | Overview of Treatment Approaches: Combined Modality Therapy | T1 b-lp-define (operable vs inoperable), b-lp-nact |
 | Neoadjuvant Chemotherapy (B-18, EORTC 10902, pCR) | T1 b-lp-nact |
@@ -34,7 +34,7 @@ Topics: T1 = labc-pmrt-evidence, T2 = labc-nact-ibc-recon, T3 = labc-technique-r
 | Radiation Treatment Plan Evaluation (homogeneity, V95, DBCG constraints, bolus survey and ESTRO consensus) | T3 b-lt-fif, b-lt-oar, b-lt-bolus |
 | Breast RT and the Heart (Darby, van den Bogaard, substructures, heart block, protons, DIBH) | T3 h-lt-heart |
 | Conclusions re LABC | Summaries of T1 to T3 |
-| Locally or regionally recurrent disease: general; recurrence after BCT (true vs new primary, salvage mastectomy, repeat BCS, re-irradiation meta-analysis, RTOG 1014, axilla, nodal re-irradiation, reconstruction after salvage) | T3 b-lt-recur-intro, b-lt-ibtr, b-lt-reirr; RTOG 1014 detail cross-referred to brest-toxicity-followup |
+| Locally or regionally recurrent disease: general; recurrence after BCT (true vs new primary, salvage mastectomy, repeat BCS, re-irradiation meta-analysis, RTOG 1014, axilla, nodal re-irradiation, reconstruction after salvage) | T3 b-lt-recur-intro, b-lt-ibtr (incl. RT after salvage mastectomy, added by reviewer), b-lt-reirr; RTOG 1014 detail cross-referred to brest-toxicity-followup |
 | Locoregional Recurrence after Mastectomy (prognosis, comprehensive fields, doses, concurrent drugs, hyperthermia, CALOR, tamoxifen trial, prognostic factors) | T3 b-lt-cw, b-lt-prog, b-lt-systemic |
 | Axillary Metastases with Unknown Primary | T3 b-lt-occult |
 | Male Breast Cancer | T3 b-lt-male |
@@ -72,3 +72,16 @@ Picture checked: licence CC BY (PMC S3 json), 750 x 229 px, viewed; no faces, no
 8. B-18: 1,523 women; BCS 68% vs 60%; ypN0 59% vs 43%.
 9. India block: "30% to over 50% present at stage III" is a range from hospital series, not a national registry figure; check against ICMR-NCDIR hospital-based registry reports.
 10. DBCG-IMN 15-year reference (Thorsen, JCO 2022) in q-labc-imn.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Read the licensed chapter 63 once (Drive, whole text); coverage map checked against every sub-heading; two small gaps added (brain MRI in metastatic IBC; RT after salvage mastectomy). Originality: no sentence, table or caption copied; the trials, indications and atlas tables are our own layouts; two near-quotes from the book ("neither required nor sufficient") reworded in T2.
+
+Confirmed or changed (sources):
+- Verify 1, 3, 4, 8: DBCG 82b/82c, British Columbia, EBCTCG 2005/2014/2023 and B-18 numbers match the 8e text (Table 63.1 and prose); 82c kept as "about 1,400" (text 1,375, table 1,460).
+- Verify 2: the 8-or-more-nodes figures are the 15-year nodal-subgroup update cited by the book; kept with Overgaard Radiother Oncol 2007.
+- Verify 5: SUPREMO eligibility corrected from the NEJM 2025 abstract (pT1-2N1, pT3N0, or pT2N0 with grade 3 and/or LVI; 1,607; OS 81.4% vs 81.9%; chest wall recurrence 1.1% vs 2.5%; DFS 76.2% vs 75.5%).
+- Verify 6: NEWER GUIDELINE. Indications table rebuilt on Jimenez RB et al., ASTRO-ASCO-SSO PMRT guideline, J Clin Oncol 2025;43:3292-311 (replaces the 2016 focused update): pN1 PMRT recommended (strong), omission possible for low-burden favourable pN1; pT3N0 conditional; pT1-2N0 not recommended; positive margin chest wall conditional. Card c-lp-t3n0 and q-labc-1to3 updated.
+- Verify 7: KATHERINE and TRAIN-2 match the 8e text.
+- Verify 9: India stage III share left as a range from hospital series (not checked against an ICMR-NCDIR report; still uncertain).
+- Verify 10: DBCG-IMN 15-year = Thorsen, JCO 2022 (book: 14.8-year median follow-up, OS +4.7%).

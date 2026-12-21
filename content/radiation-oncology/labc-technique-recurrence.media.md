@@ -30,3 +30,14 @@ The full chapter-63 coverage map is in labc-pmrt-evidence.media.md. This topic t
 10. CALOR ER-negative DFS 70% vs 34% at 9 years; tamoxifen trial 40% to 61%.
 11. Palliative schedules in the India block (20 Gy/5, 30 Gy/10) are common practice examples, not from the chapter.
 12. Re-irradiation block gives principles only (no cumulative plexus number) on purpose.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Confirmed or changed (sources):
+- Verify 1: Beijing trial is **15 fractions**: Wang SL et al., Lancet Oncol 2019 (Europe PMC abstract, PMID 30711522): "43.5 Gy in 15 fractions over 3 weeks"; eligibility 4 or more positive nodes or T3-4 (was written "N2 or more"); 820 randomised; 5-year LRR 8.3% vs 8.1%; grade 3 acute skin 3% vs 8%. The 8e prose says 16 fractions (misprint); the dose-table row now says so in the note.
+- NEWER GUIDELINE: ASTRO-ASCO-SSO PMRT guideline (J Clin Oncol 2025): moderate hypofractionation recommended for PMRT without reconstruction (strong) and preferred with reconstruction; routine bolus not recommended for cT1-3, bolus for skin involvement, positive superficial margin, dermal lymphatic invasion or extensive LVI; chest wall boost conditional for T4 or close/positive margins; boost unresected nodes. Dose table, bolus block and q-labc-hypo-pmrt updated.
+- Verify 2, 4, 5, 6, 7, 8, 9, 10: Strom 2005 (1,031; 3%), bolus review (9.6% vs 1.2%; 3.5% vs 3.6%), DBCG constraints (Table 63.5), Darby 7.4%/Gy and van den Bogaard 16.5%/Gy with LV V5, Yale and MD Anderson true-recurrence figures, re-irradiation meta-analysis (34 studies; 89% vs 76%), Washington University 63% vs 18%, CALOR (70% vs 34%) and tamoxifen (40% to 61%) all match the 8e text.
+- Verify 3: ESTRO vs RTOG/RADCOMP supraclavicular border and IMN margins match the book's account of the TransAtlantic comparison. The RADCOMP chest-wall cell ("includes, like RTOG") could not be verified and was replaced with "follow the protocol atlas".
+- Added from the chapter: RT after salvage mastectomy in a previously irradiated breast (b-lt-ibtr). Occult primary question now says nodal RT is given with either breast option (as in the book).
+- Consistency with brest- notes: supraclavicular field angle kept at 10 to 15 degrees as in brest-nodal-partial (8e text gives 10 to 20); 26 Gy/5 nodal wording matches brest-nodal-partial and brest-wbi-hypofractionation (HYPORT-Adjuvant 5-year control awaited).
+- Still uncertain: Verify 11 (palliative schedules are practice examples).

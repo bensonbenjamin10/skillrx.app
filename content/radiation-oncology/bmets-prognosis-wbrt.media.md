@@ -11,7 +11,7 @@ Topics: PW = bmets-prognosis-wbrt, SS = bmets-srs-surgery.
 | Corticosteroids (Vecht dose trial, regimen) | PW `b-bm-steroid`, `b-bm-steroid-trap`. Dose bands from ASCO-SNO-ASTRO 2021 beside the chapter's regimen. |
 | Anticonvulsants (Klein, AAN 2000, fifth trial) | PW `b-bm-seizure`. |
 | Whole brain radiotherapy (response, Table 101.3 fractionation, QUARTZ, DeAngelis dementia, Li regression study, RTOG 0933/0614) | PW `b-bm-wbrt-role`, `b-bm-fx`, `b-bm-quartz`, `b-bm-quartz-pearl`, `b-bm-wbrt-tech` (technique from guidelines; chapter has none), `b-bm-dementia-trap`, `b-bm-cog-trials`. Haie-Meder split course left out (obsolete schedule). |
-| Hippocampal avoidance WBRT (CC001, Yang, Westover) | PW `h-bm-ha` (all blocks). |
+| Hippocampal avoidance WBRT (CC001, Yang, Westover) | PW `h-bm-ha` (all blocks; Yang and Westover in `b-bm-ha-tech`, added by reviewer). |
 | Targeted agents as an alternative to WBRT in NSCLC (EGFR, ALK, Magnuson, Gerber, FLAURA, ADAURA, ALEX, CROWN, NCT05236946) | PW `b-bm-drugs`, `b-bm-tki-sequence`, `b-bm-drug-pearl`, `b-bm-india`. HER2 breast and melanoma rows added from newer trials. |
 | Immunotherapy (Goldberg pembrolizumab, KEYNOTE pooled) | PW `b-bm-drugs` row 3, `b-bm-tki-sequence` (SRS with ICI). KEYNOTE pooled numbers left out (extracranial endpoint). |
 | Surgical resection (Table 101.4, Figure 101.1) | SS `h-bs-surgery`. |
@@ -38,7 +38,7 @@ One line per level-1 section: media or none, why. 1 picture, no video, no lesson
 
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|
-| ha-cranial-dose-tomo-vmat | https://pmc-oa-opendata.s3.amazonaws.com/PMC13050688.1/fonc-16-1790929-g001.jpg | Hippocampal-avoidance cranial irradiation dose distributions, tomotherapy and non-coplanar VMAT (Figure 1) | Plan: Front Oncol 2026;16:1790929, CC BY 4.0, via PMC | 108dfea98e6d5cf20dac17a94cc7c50d8e0476c5695e16f86ce5375dc58c4d26 |
+| ha-pci-dose-distribution (already imported for lungrt-sclc-pci; reuse) | https://pmc-oa-opendata.s3.amazonaws.com/PMC13050688.1/fonc-16-1790929-g001.jpg | Hippocampal-avoidance PCI dose distributions with two planning techniques (Figure 1) | Plan: Front Oncol 2026;16:1790929, CC BY 4.0, via PMC | 108dfea98e6d5cf20dac17a94cc7c50d8e0476c5695e16f86ce5375dc58c4d26 |
 
 757 × 447 px. Licence checked in the PMC open-data JSON: `license_code` "CC BY". No face, no brand visible in the image.
 
@@ -66,3 +66,26 @@ One line per level-1 section: media or none, why. 1 picture, no video, no lesson
 14. Leptomeningeal: MRI sensitivity 76% (chapter, Straathof), first CSF about 50% (chapter), Yang 2022 proton CSI 7.5 vs 2.3 months CNS PFS, OS 9.9 vs 6.0 (chapter).
 15. Repeat WBRT about 20 Gy in 1.8-2 Gy (chapter: Wong 1996, Son 2012).
 16. Location split 80/15/5% (classic Delattre 1988; chapter gives 80% hemispheric only).
+
+## Review (independent reviewer, 21 Dec 2026)
+
+Read chapter 101 once from the licensed text (Drive; local copy deleted). Coverage map checked against every sub-heading: complete; Yang 2021 HA-WBRT phase II was listed but not taught, now added to `b-bm-ha-tech`.
+
+Fixed:
+- Picture reuse: same file (sha256 108dfea...) was first placed in lungrt-sclc-pci with a different source.title; title now copied exactly from that note (sign-off refuses a mismatch) and library id changed to `ha-pci-dose-distribution`. Caption reworded to say the plans are PCI, techniques not named (not verifiable from the figure). Picture looked at: real CT dose wash, matches caption, no face or brand.
+- Seizure guideline: "ASCO-SNO (2021)" corrected to SNO-EANO 2021 (Walbert) in `b-bm-seizure` and `q-bm-seizure`.
+- Lung share "about half" softened to "up to half" (chapter range 20-50%).
+- Memantine: start by day 3 of RT; renal rule stated as the protocol states it (5 mg twice daily if CrCl under 30 mL/min); card updated.
+- HA constraints: per-protocol and acceptable-variation values and optic limit added, attributed to RTOG 0933 and CC001.
+- CC003: final report (Gondi, JCO 2025) added, HR 0.78; NVALT-16 named as in lungrt-sclc-pci.
+- Originality: rewrote two sentences that tracked the chapter closely (the "until proven otherwise" line in `b-bm-present`, the 30 Gy in 10 dementia line in `b-bm-dementia-trap`). No book table or caption is reproduced.
+
+Verify list, outcome:
+1, 5, 6, 11, 14, 15: confirmed against the chapter. 6: Graham 2010 better intracranial control with 40 Gy/20 bd confirmed (PubMed 19836153 summary).
+2: original GPA cut-offs and 2.6 to 11.0 months match Sperduto 2008. 16: Delattre 1988 80/15/5 is the chapter's ref 51.
+4: ASCO-SNO-ASTRO 4-8 mg and 16 mg bands kept (Vogelbaum JCO 2022).
+7: RTOG 0614 554 accrued, 508 eligible (Brown Neuro Oncol 2013, PMC3779047); CC001 HR 0.74 (chapter).
+8: memantine schedule confirmed (PMC3779047): 5 mg daily, 5 mg bid, 10+5 mg, then 10 mg bid weeks 4-24; 5 mg bid if CrCl under 30.
+9: HA-WBRT limits confirmed (Radiat Oncol 2014;9:139 table 2): hippocampus D100% 9 Gy (10 acceptable), Dmax 16 Gy (17), PTV D2% 37.5 Gy (40), D98% 25 Gy, optic 37.5 Gy.
+CC003: primary end point 25.5 vs 30.0%, P = .28; any-test failure HR 0.78; 12-month intracranial relapse 14.7 vs 14.8% (JCO 2025, doi 10.1200/JCO-25-00221). Note: lungrt-sclc-pci says CC003 "found no clear cognitive gain"; that is true for the primary end point only. Flagged to the lungrt owner, not edited here.
+Still from memory, not re-checked: 3 (lung-molGPA about 47 months), 10 (ASTRO 2022 4-month survival threshold), 12, 13.

@@ -94,3 +94,18 @@ Topics: T1 = oroph-hpv-anatomy-staging, T2 = oroph-surgery-vs-rt, T3 = oroph-rt-
 10. NCCN p16-positive grouping by "single ipsilateral node 3 cm or less" vs "two or more nodes or one over 3 cm" (stated in b-oroph-deesc-trap; same as topic 2 table).
 11. Distant metastasis about 15% over the disease course; HPV-positive late and unusual sites (Huang, JCO 2013 style data; not cited by name).
 12. Picture: p16 image from a case report (Cureus 2025); caption describes diffuse staining as visible; magnification not stated in source caption.
+
+## Reviewer (independent, 21 Dec 2026)
+
+Read the licensed chapter 51 once (all of it except the reference list) and checked the Coverage map against it: every sub-heading is taught or left out with a reason. Added: parapharyngeal fullness as a sign of retropharyngeal nodes (b-oroph-exam). Originality: compared all three topics' text mechanically against the chapter (6- and 8-word runs) and by reading; only AJCC category wording, trial schedule strings and stock phrases ("grade 2 or worse xerostomia at 12 months") coincide; no sentence, table or caption is copied.
+
+Verify outcomes:
+1. **RTOG 0129 3-year OS: the book is wrong.** Ang, NEJM 2010 (PubMed 20530316) reports 82.4% HPV-positive against 57.1% HPV-negative, adjusted HR 0.42 (0.27-0.66). The 8e chapter prints 54%. b-oroph-smoke-pearl now gives the paper's numbers and names the misprint; new card c-oroph-0129. Consistent with hnla-hpv-deescalation (82% vs 57%).
+2. Chaturvedi 225%: confirmed by the chapter.
+3. HPV16 about 14-fold: confirmed by the chapter.
+4. **CAP guideline updated 2025** (Lewis et al., Arch Pathol Lab Med 2025; CAP summary of recommendations): p16 70% rule unchanged; p16 alone suffices for tonsil/base of tongue primaries in high-prevalence settings; HPV-specific testing required for equivocal p16 (50-70% or weak), p16-morphology mismatch, unknown primary nodes (confirm p16-positive), non-tonsil/BOT subsites, trials and low-prevalence regions; RNA-ISH or DNA PCR preferred; DNA-ISH not recommended. b-oroph-testing, b-oroph-india-stage, q-oroph-p16 explanations, card c-oroph-p16rule and source.guidelines rewritten to match.
+5. EPIC-OPC numbers: consistent with the published analysis.
+8. Soft palate motor supply: kept standard anatomy (pharyngeal plexus; tensor veli palatini V3). The chapter's list (V2, IX, X) is looser; ours is correct.
+9. p16-positive pathological stage II includes T3-T4 N0-N1: confirmed (chapter table and AJCC).
+11. Distant metastasis about 15%, lung first: confirmed by the chapter.
+Pictures: downloaded and viewed; licence CC BY (S3 json); sha256 matches; caption matches (diffuse brown p16 staining, pale stroma); no faces or brands.

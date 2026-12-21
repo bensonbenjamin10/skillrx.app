@@ -38,3 +38,11 @@ The chapter-wide Coverage map is in larynx-anatomy-staging.media.md (one map for
 15. Pectoralis major onlay lowers fistula after salvage laryngectomy (Patel/Sayles; not in chapter).
 16. Stomal recurrence median survival 6.3 months (Ampil 2009, chapter).
 17. Low-cost Indian voice prosthesis (e.g. Aum, Bengaluru): named generically only.
+
+## Review (independent reviewer, 21 Dec 2026)
+
+- Item 8 corrected: EORTC 24891 10-year update (Lefebvre, Ann Oncol 2012, PMC3457747): OS 13.8% surgery vs 13.1% induction; 10-year survival with a functional larynx 8.7%. The "about a third of long-term survivors" claim was removed.
+- VA trial wording: T4 tumours more often *needed* salvage laryngectomy.
+- "In US series about 80% treated with RT" corrected to University of Florida practice (chapter).
+- Added b-lx3-t3-rt (favourable T3, Florida bid 74.4 Gy, 63% LC from Hinerman 2007, IMRT indications) and card c-lx3-t3-bid to close a chapter coverage gap.
+- RTOG 91-11 long-term figures, GORTEC 2000-01, TREMPLIN, DeLOS-II, Michigan, postoperative doses and indications checked; consistent with hnla-postop-systemic and hnla-definitive-crt.

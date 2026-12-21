@@ -37,3 +37,10 @@ Coverage map for the whole chapter: see npc-staging-workup.media.md.
 14. You 2020 JAMA Oncol: 126 patients, 2-year OS 76.4% vs 54.5% (chapter gives the OS figures).
 15. Ng WT et al. international re-irradiation recommendations (IJROBP 2021): cited in guidelines list from memory; check.
 16. Patil VM JCO 2023 low-dose nivolumab in head and neck SCC (not NPC): check.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+- Picture rechecked: downloaded, sha256 matches, 656 x 899, CC BY (S3 json), article is an NPC case (keywords); shows ORN of the clivus and left temporal lobe necrosis; no faces or brands. The patient also had a stereotactic course; the caption now says so. Staging-topic MRI also rechecked (1064 x 1064, CC BY, sha256 matches, no faces).
+- Item 2 NCCN follow-up intervals and TSH every 6-12 months: consistent with NCCN Head and Neck follow-up section.
+- Added paraneoplastic syndrome as a sign of relapse (chapter point). Late-toxicity rate in 2D series corrected to a third to two thirds (chapter range 31-66%).
+- Endocrine sentence rewritten in our own structure. India block: removed the unverified PD-1 biosimilar claim.

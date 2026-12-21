@@ -34,6 +34,8 @@
 | Reirradiation for Recurrent Disease (Tables 47.16, 47.17, BED tolerance, protons, CRT) | npc-recurrence-toxicity b-npc-reirr-pearl, b-npc-rec-options, b-npc-reirr-tolerance. Historical 2D re-RT series left out (superseded) |
 | Surgical Treatment (neck dissection, maxillary swing, endoscopic) | npc-recurrence-toxicity b-npc-neckrec, b-npc-surgery. **Newer than the book: Liu Lancet Oncol 2021 randomised trial added.** |
 | Results of Treatment (Tables 47.18 to 47.22) | Left out as tables (historical series); key facts used: IMRT local control over 90%, distant failure the main problem (npc-chemoradiation b-npc-ic-why, npc-recurrence-toxicity b-npc-rec-intro) |
+| Early Detection: paraneoplastic syndrome as a sign of relapse | npc-recurrence-toxicity b-npc-mri-fibrosis (added by reviewer) |
+| Oral Complications: intraparotid nodes before parotid sparing (Cannon and Lee) | npc-imrt-technique b-npc-gtv (added by reviewer) |
 | Sequelae: overall incidence (Table 47.23) | npc-recurrence-toxicity b-npc-late-intro, b-npc-late-table |
 | Temporal Lobe Necrosis | npc-recurrence-toxicity b-npc-tln, b-npc-necrosis-trap; npc-imrt-technique b-npc-fx-pearl |
 | Cranial Neuropathy | npc-recurrence-toxicity b-npc-late-table |
@@ -72,3 +74,9 @@
 7. Sze 2004 volume: 15 cm³, 3-year local FFR 97% vs 82% (from the chapter).
 8. Ng MRI vs CT: T stage changed in about a quarter (chapter: 27%, 22% up).
 9. WHO 5th edition (2022) keeps the three NPC types; check whether basaloid is still listed as a separate type.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+- Read ch 47 once from Drive (pp 2895-2959; copy deleted), checked the coverage map against every sub-heading: complete; two reviewer additions above. Mechanical 6-word overlap check against the chapter: only trial numbers, regimen doses, AJCC definition wording and short stock phrases matched; reworded the cranial nerve, node-criteria, neck-lump, first-echelon and endocrine sentences so none follows the book's sentence shape.
+- Item 1 AJCC 9th: confirmed. Item 3 Chan NEJM 2017: 20,174 men, 71% vs 20% stage I-II, confirmed. Item 5 PET-CT: attribution changed to NCCN and ESMO-EURACAN 2021 (the ASCO-CSCO guideline is about chemotherapy). Item 6 NRG-HN001: NRG page shows closed to accrual and treatment Nov 2023, no results found 21 Dec 2026; "awaited" kept.
+- WHO table: removed the unsupported claim that the undifferentiated type has the highest distant risk.

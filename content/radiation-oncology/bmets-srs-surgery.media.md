@@ -17,7 +17,7 @@ One line per level-1 section: media or none, why. 0 pictures, no video, no lesso
 - Source: Perez & Brady 8e chapter 101 (licensed text, read in context only; nothing saved). Own words; trial tables re-built with our own columns and selection.
 - Consistent with cns-classification-principles `b-cp-techniques` and `q-cp-srs` (24/18/15 Gy; 27/3, 30/5; V12 about 10 mL; cavity 12 to 20 Gy). Our dose question uses a 2.6 cm lesion so it does not duplicate q-cp-srs.
 - Where the 8e authors favour WBRT after local therapy, the note reports that view and gives the current guideline position (ASTRO 2022, ASCO-SNO-ASTRO 2021, EANO-ESMO 2021: SRS alone).
-- Book inconsistency: FIRE-SCLC sentence says WBRT did "not" improve OS yet prints P = .003 for 6.5 vs 5.2 months (SRS longer). Note says only that WBRT did not improve survival.
+- FIRE-SCLC (reviewer): no inconsistency in the book. The P = .003 is for the matched survival difference favouring SRS (6.5 vs 5.2 months); WBRT improved time to CNS progression (HR 0.38) only. `b-bs-sclc` now says this.
 
 ## Verify
 
@@ -39,3 +39,16 @@ One line per level-1 section: media or none, why. 0 pictures, no video, no lesso
 16. BMV bands and OS 12.5 / 7.0 / 4.6 months (chapter).
 17. FIRE-SCLC: 710 patients, local failure 7.0%, distant 41.6%, OS 8.5 months (chapter).
 18. ASTRO 2022: SRS for 1 to 4 (strong) and 5 to 10 (conditional); fractionated SRS for large lesions and cavities (conditional).
+
+## Review (independent reviewer, 21 Dec 2026)
+
+Chapter 101 read once (licensed text, not saved). Coverage for this topic matches the chapter's sub-headings.
+
+Fixed:
+- N107C dose bands made specific in `b-bs-dose`: cavity under 4.2 mL 20 Gy; 4.2-7.9 mL 18 Gy; 8.0-14.3 mL 17 Gy; 14.4-19.9 mL 15 Gy; 20-29.9 mL 14 Gy; 30 mL or more (up to 5 cm) 12 Gy (Brown, Lancet Oncol 2017, protocol table as reproduced at timoteoalmeida.com/radiosurgery-dose-tables). Range 12-20 Gy matches cns-classification-principles `r-cpt3`.
+- EORTC 22952 "halved" relapse overstated for the SRS arm (19 vs 31%, 33 vs 48%); now "cut", with the surgical-arm numbers.
+- N0574 survival order clarified (7.4 months with WBRT, 10.4 without).
+- FIRE-SCLC: matched-comparison result added (CNS progression HR 0.38 favouring WBRT; CNS PFS about 4 months in both; OS 6.5 vs 5.2 months, longer with SRS, retrospective).
+- Originality: one sentence close to the chapter in `b-bs-terms` rewritten.
+
+Verify list, outcome: 1, 5, 9, 10, 11 (bed control, PFS), 12 (72 vs 43%, 91%), 14 (chapter 1,195; paper 1,194 eligible), 15, 16, 17 confirmed against the chapter. 2, 3, 6, 7 (TG-101 15 Gy / 10 Gy), 13 (Soliman), 18 consistent with guidelines and the cns note; not re-searched.

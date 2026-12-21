@@ -44,3 +44,13 @@ Licence checked from PMC13499583.1.json: license_code "CC BY". 1600 x 999 px. Lo
 19. FOxTROT: 1,053 patients; 16.9 vs 21.5% (chapter). NICHE-2: pCR about two thirds (chapter abstract figures 67%; NEJM 2024 reports 68%), "no recurrences in early follow-up".
 20. Palliative colon schedules (20 Gy/5, 30 Gy/10): common practice, not from the chapter.
 21. Lateral pelvic node boost row: 54 to 56 Gy and lateral node dissection (Ogura, JCO 2019 Lateral Node Study Consortium) from knowledge; check.
+
+## Review (independent reviewer, 21 Dec 2026)
+
+Chapter 67 read once (copy deleted); coverage of non-operative management, local excision after CRT, unresectable and recurrent disease, technique and colon sections confirmed. Picture downloaded and viewed: sha256 matches, licence CC BY, 12 labelled MRI panels, caption and alt text match (panel I is sagittal; alt text does not claim otherwise). Originality: no copied sentences.
+
+Confirmed or changed:
+- Item 9: Cercek, NEJM 2025;392:2297-2308: all 49 rectal patients who completed dostarlimab had cCR; 2-year RFS 92% across 117 patients (rectal and non-rectal). Block and card updated with these figures.
+- Item 14: RTOG 0822-style IMRT limits checked against a rectal IMRT protocol (NCT02550743): small bowel 180/100/65 cm³ above 35/40/45 Gy, none at 50 Gy; bladder 40% above 40 Gy, 15% above 45 Gy, none at 50 Gy; femoral heads 40% above 40 Gy, 25% above 45 Gy, none at 50 Gy. The femoral "5% above 50 Gy" figure was not confirmed and was replaced with "none above 50 Gy"; bladder row gained the same line.
+- India block rewritten with checked sources: Engineer, Indian J Surg Oncol 2021;12(4):664-670 (Tata Memorial authors; 36 patients on watch and wait; regrowth 6/36 = 17%, 5 from near-complete responders; 4 salvaged; 3-year organ preservation 80%; compliance 94.5%). Ostwal, J Gastrointest Oncol 2019 (dMMR 3/296, about 1%). ISMPO 2024 (watch and wait with intensive surveillance; MMR IHC on all rectal cancers). The unsourced claims about HDR endorectal boost adaptation and MMR availability in "most" departments were removed.
+- Cards: c-rectal-ww-india added; c-rectal-ccr-endo merged into c-rectal-ccr-mri to keep the section within 5 cards.

@@ -43,3 +43,12 @@ Both licences checked in the S3 .json (license_code "CC BY"). Sizes 777 x 735 an
 12. Pradhan 2003 TMC laser: T1a LC 90% (chapter table).
 13. Florida weekly cisplatin 30 mg/m² for T2b (chapter misprints "ng/M2"): block says "weekly low-dose cisplatin", no dose given.
 14. Mendenhall 2020 CIS radiation: 5-year LC 91%.
+
+## Review (independent reviewer, 21 Dec 2026)
+
+- Item 7 corrected: SVCI margins could not be confirmed (Rotterdam reports give CTV = whole involved cord; Frontiers 2020 series used PTV 3 mm), so the block now says "a few millimetres"; the unverified "8 to 10 times smaller" target removed. Long-term Rotterdam series (111 patients): 5-year LC 97.1%, ultimate 99% (Erasmus repository). Card c-lx2-svci-margins updated.
+- Item 8 confirmed (Eur Arch ORL 2023: 93 patients, 60 Gy/25, LC 100/97/77%, smoking HR 9.2).
+- Results table caption now credits both Florida reports (Mendenhall 2001 and Chera 2010), since the ranges blend them.
+- SVCI image looked at: caption corrected (the high-dose region wraps the front of the larynx weighted to one side; it does not spare the opposite cord as cleanly as the old caption said). Both pictures re-downloaded; sha256 match; no faces or brands.
+- Yamazaki, JCOG0701, RTOG 9512, NCCN 2.25 Gy schedules and follow-up intervals agree with the trial reports and guideline as written.
+- Originality: b-lx2-acute, b-lx2-open and the field-size row rewritten (too close to the chapter's wording).

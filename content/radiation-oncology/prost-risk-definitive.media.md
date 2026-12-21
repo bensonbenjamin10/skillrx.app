@@ -19,7 +19,7 @@ Topics: T1 = prost-risk-definitive, T2 = prost-adt-nodes, T3 = prost-postop-salv
 | ADT and other drugs (STAMPEDE) | T2 `b-pa-stampede-m0`, `b-pa-n1` |
 | #3 Dose and volume confusion | T2 `b-pa-why`, `b-pa-dose-trap` |
 | Novel imaging: PSMA PET, sentinel node, nanoparticles | T1 `b-pr-mri-ct`, `b-pr-psma`, `b-pr-psma-image`, `b-pr-psma-trap`, `b-pr-sentinel` |
-| Pelvic lymph nodes: rationale and evidence, Table 73.3, RTOG 9413, GETUG-01, RTOG 0924 | T2 `b-pa-node-why`, `b-pa-node-trials`, `b-pa-india-poprt` |
+| Pelvic lymph nodes: rationale and evidence, Table 73.3, RTOG 9413 (incl. whole vs mini-pelvis vs prostate-only subset), GETUG-01, RTOG 0924 | T2 `b-pa-node-why`, `b-pa-node-trials`, `b-pa-0924` (reported after the 8e), `b-pa-india-poprt` |
 | RT techniques: boost options, Table 73.4 | T1 `b-pr-boost-table`, `b-pr-boost-trap`, `b-pr-hdr` |
 | Brachytherapy boost (ASCENDE-RT, Hoskin, HDR vs LDR, contraindications, RTOG 0815/0924 doses and constraints) | T1 `b-pr-ascende`, `b-pr-hdr`, `b-pr-boost-table`, `b-pr-hdr-oar`, `b-pr-boost-trap` |
 | SBRT boost | T1 `b-pr-sbrt-boost` |
@@ -84,3 +84,19 @@ Added beyond the 8e text (focus list and newer evidence): NCCN favourable/unfavo
 16. RTOG 0126 erectile dysfunction about 50% vs 38% at 12 months (8e).
 17. PSA follow-up interval (NCCN: every 6-12 months for 5 years, then yearly).
 18. Race statement: Ma et al. pooled RTOG analysis (8e Table 73.2).
+
+## Reviewer check (21 Dec 2026, independent reviewer; chapter 73 read in full from Drive)
+
+Coverage: map checked against every chapter sub-heading; added the RTOG 9413 whole/mini-pelvis/prostate-only subset (T2 table) and the RTOG 0924 result (T2 `b-pa-0924`). Clinical presentation, Swedish RCT, reliability score and race trial-by-trial table stay left out as stated.
+Originality: no sentence, table or caption copied; two near-paraphrases rewritten (`b-pr-factors` Gleason 3+4/4+4 exceptions; Roach-formula sentence in `b-pa-node-why`).
+Confirmed (sources):
+- Verify 1 NCCN groups: as in current NCCN (IRFs cT2b-c, GG2-3, PSA 10-20; very high = T3b-4, primary pattern 5, 2-3 HR features, >4 cores GG4-5).
+- Verify 2 proPSMA 302 men, 92% vs 65% (Hofman Lancet 2020).
+- Verify 5 ProtecT 15-year 1,643 men, PCSM 3.1/2.2/2.9% (Hamdy NEJM 2023).
+- Verify 6 RTOG 0126 figures match the 8e and Michalski 2018.
+- Verify 8 ASCENDE-RT: 398 men (about 69% high risk, so "intermediate or high", not only unfavourable IR); 9-year bPFS 83% vs 62%; Rodda IJROBP 2017 abstract: 5-year cumulative grade 3 GU 18.4% vs 5.2% (P<.001), prevalence 8.6% vs 2.2%; grade 3 GI 8.1% vs 3.2%. Block, question and card updated with exact figures.
+- Verify 10 HDR boost: RTOG 0924 15 Gy x 1 and RTOG 0815 10.5 Gy x 2 (8e text, confirmed); NCCN lists 15 Gy x 1 or 10.75 Gy x 2 after 45-50.4 Gy, and 12-15 Gy x 1 after 37.5 Gy/15 (NCCN list as quoted on theMednet; NCCN itself is behind login). Table source column updated.
+- Verify 11 HDR OAR limits: as in the 8e text for RTOG 0815/0924.
+- Verify 12, 14: Salembier 2018 SV lengths; QUANTEC and Lawton 2009 values as written.
+- Picture `prostate-psma-stage-migration`: downloaded, sha256 matches, CC BY, 757 x 414, matches alt text, no faces or brands.
+Still uncertain: exact current NCCN version wording for HDR regimens (checked through a secondary source only).
