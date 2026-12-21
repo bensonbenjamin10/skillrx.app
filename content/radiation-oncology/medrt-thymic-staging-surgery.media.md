@@ -55,3 +55,11 @@ One line per level-1 section. 0 pictures placed.
 10. Checkpoint inhibitor toxicity in thymoma (Cho, JCO 2019 avelumab; Giaccone 2018 pembrolizumab in thymic carcinoma: ORR about 22.5%).
 11. Lenvatinib (REMORA) and sunitinib as later-line options in thymic carcinoma; CAP first line for thymoma; carboplatin-paclitaxel for carcinoma.
 12. KIT mutation "only a few percent" of thymic carcinomas.
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Coverage map checked against every chapter 58 sub-heading: complete. Originality: no copied or closely paraphrased sentences, tables or captions found.
+
+Verify results:
+- 4 9th edition thymic T: the draft was wrong in one point. IASLC proposals (Ruffini, J Thorac Oncol 2023;18:1655, PubMed 37689391): T1a 5 cm or less, T1b over 5 cm; mediastinal pleura dropped as a T descriptor; **lung or phrenic nerve invasion reclassified from T3 to T2**; N, M and stage groups unchanged. The draft said the T2 to T4 lists were kept and named "AJCC version 9" (not confirmed); b-mth-9th, card c-mth-9th and summary point p-mth-5 corrected. The 8th edition TNM table, stage groups and q-mth-tnm (vein plus lung, pleural nodule = IVA) remain correct under both editions.
+- Other items (MG rates, nodal rates, thymic NET figures, follow-up schedule) agree with the chapter; not rechecked online this pass (WebFetch budget exhausted).

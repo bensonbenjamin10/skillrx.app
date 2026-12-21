@@ -22,7 +22,7 @@
 | EBRT indications for DTC (MSDS, Table 56.10 UF/ATA/AHNS) | thyrt-ebrt-anaplastic-medullary b-te-evidence, b-te-indic-table (own layout: AHNS vs ATA vs practice), b-te-three, b-te-trap-nodes |
 | EBRT technique (simulation, mask, contrast, IMRT, bolus) | b-te-sim |
 | EBRT dose and target guidelines (Tables 56.11, 56.12; SBRT) | b-te-volumes, b-te-dose (AHNS ranges beside the book's SIB scheme), b-te-sbrt, b-te-oar (QUANTEC added) |
-| Sequencing EBRT and I-131 | b-te-seq, q-te-seq |
+| Sequencing EBRT and I-131 | b-te-seq, q-te-seq, c-te-seq (reviewer: rewritten; the 8e authors usually give EBRT first, AHNS favours EBRT first for bulky or iodine-poor disease) |
 | TSH suppression | b-tr-followup (ATA 2025 replaces the book's numeric targets: said so) |
 | Chemotherapy and targeted agents for DTC | b-tr-refractory (SELECT, DECISION, COSMIC-311 added) |
 | Management of MTC | b-te-mtc, b-te-mtc-rt (ATA 2015 MTC, Brierley 1996 added), b-te-mtc-sys (ZETA, EXAM, LIBRETTO-531 added; the book lists only early-phase agents) |
@@ -72,3 +72,15 @@ Licence checked in PMC13858269.1.json: license_code "CC BY". 768 x 651 px. No fa
 17. Wang LY et al. Thyroid 2015 (MSKCC margins); Veronese 2015 ENE meta-analysis; Mazzaferri and Jhiang 1994 (1,355 patients).
 18. NIDDCP renaming 1992; NGCP 1962; "Revised policy guidelines on NIDDCP 2006" as a source title.
 19. Book vs newer: TSH suppression numbers (book: below 0.1 high risk, 0.1-0.5 low risk) replaced with ATA 2025 approach and said so in b-tr-followup.
+
+## Reviewer check (22 Dec 2026, independent reviewer; chapter 56 read once from Drive, copy deleted)
+
+- Coverage map checked against every chapter sub-heading: complete. Added the children-under-12 prognosis point (b-tr-prog) and the 8e centre's 3-day sialagogue ban (b-tr-admin).
+- Originality: no copied sentences or tables found; the gamma-photon and age sentences were reworded further from the book's phrasing.
+- 4 ESTIMABL2: CONFIRMED 776 patients, 3-year event-free 95.6% (no RAI) vs 95.9% (RAI). Primary publication is **NEJM 2022** (Leboulleux), not Lancet Diabetes Endocrinol (that journal carried the 5-year follow-up). Fixed in b-tr-trials, q-tr-estimabl2, c-tr-estimabl2 (ASCO Post 2022 summary).
+- 5 IoN: CONFIRMED Mallick, Lancet 2025;406:52-62: 504 patients, R0 total thyroidectomy, pT1-T3 (TNM7)/pT3a (TNM8), N0/Nx/N1a; 1.1 GBq vs none; 5-year recurrence-free 97.9% vs 96.3%, non-inferior; recurrences commoner in pT3 and N1a. Numbers added (b-tr-trials, c-tr-ion, q-tr-estimabl2) (PubMed 40543520).
+- 6 Bal 2004 (AIIMS, JCEM): CONFIRMED 565 randomised, 509 analysed, eight groups 15-50 mCi in 5 mCi steps; success 61.8% below 25 mCi vs 81.6% at 25 mCi or more; plateau from 25 mCi. Block rewritten; c-tr-bal added (PubMed 15070929 abstract).
+- 7 AERB: isolation above 1110 MBq (30 mCi) and discharge below it under AERB/RF-MED/SC-2 is consistent with the code as I know it, but the AERB PDF could not be opened (web-fetch budget ran out). STILL UNCERTAIN: current revision number and any dose-rate criterion; check before publishing.
+- 11 Contrast clearance aligned to thyroca-cancer (4 to 6 weeks for most, some longer); the 8e centre checks urine iodine if contrast was given within 3 months.
+- 1, 13, 14 consistent with thyroca-cancer b-tc-rai, b-tc-tsh, b-tc-refrac (no contradiction).
+- Picture re-checked: downloaded, sha256 matches, 768 x 651, no faces or brands. Alt and caption corrected (FDG PET is not silent in every lesion; panels D-F show a few avid lesions; no limb deposits visible).

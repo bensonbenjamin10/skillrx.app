@@ -48,21 +48,28 @@ Built from the licensed 8e chapter (read once, 21 Dec 2026; no sub-headings in c
 - `h-rk-stage`: none. Staging and IMDC are tables.
 - `h-rk-surg`: none. Trial table.
 - `h-rk-myth`: none. Wanted later: a drawn dose-response figure (our own) of local control vs single-fraction dose.
-- `h-rk-sabr`: none placed (picture search not run: shared web-fetch budget exhausted this session). Wanted later: a CC BY axial SABR dose colour-wash of a renal tumour with ITV and duodenum (e.g. from an open-access FASTRACK II or IROCK technical paper; check licence is CC BY, not NC).
+- `h-rk-sabr`: b-rk-sabr-plan (added by reviewer 21 Dec 2026), right kidney SABR dose wash on planning CT beside the pre-treatment CBCT showing bowel moved, CC BY, Radiat Oncol 2022;17:112 (S3 licence_code "CC BY", 1770x661, looked at: no faces or brands).
+
+## Pictures to import
+
+| Library id | S3 file | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| kidney-sabr-plan-cbct-bowel | https://pmc-oa-opendata.s3.amazonaws.com/PMC9235197.1/13014_2022_2041_Fig1_HTML.jpg | Kidney SABR dose wash on planning CT and bowel position on pre-treatment CBCT (Figure 1) | Plan: Radiat Oncol 2022;17:112, CC BY 4.0, via PMC | a9a25ae90ffd021db2754c7f59366112a4b38275c0fa1955be26834622bb3677 |
 
 ## Verify
 
 1. FASTRACK II (Siva, Lancet Oncol 2024;25:308-316): 70 patients, median 4.6 cm, 26 Gy/1 if 4 cm or less, 42 Gy/3 if over 4 cm; 1-year LC 100%, CSS 100%, OS 99%; eGFR -10.8 at 12 months, -14.6 at 24 months; grade 3 in 10%, none grade 4-5 (ASCO Post March 2024). Longer follow-up (median 62 months) LC 100% at 84 months (ASCO Post June 2026). Checked.
-2. IROCK IPD (Siva, Lancet Oncol 2022): 190 patients, 12 institutions, 5-year local failure 5.5%, eGFR -14.2, 4% dialysis (numbers as in the 8e chapter; journal name from memory, check).
-3. ISRS guideline: Lancet Oncol 2024 (S1470-2045(23)00513-2), 36 studies, 822 patients, LC 94.1%, doses 25-26 Gy/1, 42-48 Gy/3, no routine post-SABR biopsy, safe in solitary kidney, imaging every 6 months initially. Checked from PubMed abstract; first author Siva assumed (check).
-4. Hannan phase 2: journal and year (Eur Urol 2023?) and whether "94% local control" was biopsy-defined. From the 8e chapter; check the paper.
+2. IROCK IPD (Siva S, Ali M, Correa RJM, et al.; 8e ref 113, '5-year outcomes after SABR for primary RCC'): 190 patients, 12 institutions, 5-year local failure 5.5%, eGFR -14.2, 4% dialysis, no grade 3, one grade 4 duodenal ulcer and gastritis (8e chapter). Reviewer removed the unsupported 'all had poor function before' from the dialysis figure (that statement belongs to the Correa review, where the 6 dialysis patients had pre-existing dysfunction).
+3. ISRS guideline: Siva S, Louie AV, Kotecha R, et al. Lancet Oncol 2024;25(1):e18-e28; 36 studies, 822 patients, LC 94.1%, doses 25-26 Gy/1, 42-48 Gy/3, no routine post-SABR biopsy, safe in solitary kidney, imaging every 6 months initially. Reviewer 21 Dec: first author Siva confirmed (Baptist Health Elsevier Pure record).
+4. Hannan R, McLaughlin MF, Pop LM, et al. Eur Urol 2023;84(3):275-286. Reviewer 21 Dec: confirmed; primary end point 1-year local control 94% in previously growing tumours, with pathological response on post-SABR biopsy (two radiographic failures despite histological response); 36 Gy/3 or 40 Gy/5 per the 8e chapter; no grade 2+ toxicity; eGFR 65.6 to 55.4.
 5. Correa systematic review: Eur Urol Focus 2019, 383 tumours, LC 97.2%, grade 3-4 1.5%, eGFR -7.7 (numbers from the 8e chapter; journal from memory).
 6. KEYNOTE-564 OS: HR 0.62, 48-month OS 91.2% vs 86.0% (ASCO Post April 2024). Checked. The 8e text says no adjuvant role: superseded.
 7. Tunio MA et al., Ann Oncol 2010 as the adjuvant RT meta-analysis (735 patients, 7 studies; numbers from chapter, author from memory).
-8. Newcastle trial named without author (8e table labels it Fugitt; the Newcastle trial is usually cited as Finney 1973). Check which reference fits.
+8. Newcastle trial: Finney R. An evaluation of postoperative radiotherapy in hypernephroma treatment, a clinical trial. Cancer 1973;32:1332-1340 (and Br J Urol 1973). Reviewer 21 Dec: the 8e reference 105 gives this title under the names Fugitt, Wu and Martinelli; the Kjaer 1987 reference list cites it as Finney. The note now says 'Finney, 1973'. Copenhagen (Kjaer, Scand J Urol Nephrol 1987;21:285): 65 evaluable, serious complications in 44% of 27 irradiated, complications contributed to death in about a fifth; confirmed.
 9. Kidney function dose-response after SABR (26 Gy/1 vs 42 Gy/3, plateau beyond BED3 100 Gy): from chapter, authors not named in note.
 10. RCR dose fractionation 4th edition renal: 26/1, 42/3, 40/5 for inoperable; no role for conventional neoadjuvant/adjuvant RT. Checked (RCR PDF).
 11. Genetics referral at age 46 or younger (NCCN): from chapter; check current NCCN.
 12. WHO/ISUP grading replacing Fuhrman; AJCC 8th still current for kidney (no AJCC v9 kidney chapter known at drafting).
 13. Endothelial apoptosis threshold "about 10 Gy or more per fraction" (Garcia-Barros 2003 work): approximate teaching, debated.
 14. India block: no specific Indian incidence number given; GLOBOCAN statement is qualitative.
+15. Reviewer 21 Dec 2026 (independent): chapter read once from Drive. Coverage map checked against the chapter's printed headings; no resident-level gap found that the two topics do not teach. Originality: no copied sentences or tables found; b-rk-sabr-tech fasting sentence reworded. Copenhagen row reworded to 5 of 27 deaths from complications.

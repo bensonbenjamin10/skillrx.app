@@ -43,3 +43,16 @@ Licence checked in PMC13666402.1.json: license_code "CC BY". 1487 x 581 px. No f
 15. Seminoma RT 30 to 36 Gy (expert practice; chapter range 30 to 50 Gy); local control 89 to 100% historically.
 16. MPNST in NF1 lifetime risk about 8 to 13% (chapter quotes 7.5 to 15%); Mayo series 60 Gy local control benefit.
 17. Lymphangioma low-dose RT 15 to 20 Gy for refractory chylothorax (chapter).
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Chapter 58 re-read from the licensed text; no sentence, table or caption is copied or closely paraphrased (tracheal staging and Masaoka/TNM tables are our own wording of the published definitions). Picture re-downloaded: sha256 matches, 1487 x 581, CC BY confirmed in PMC13666402.1.json; alt text corrected (the left-panel mass fills about half the lumen, not most of it).
+
+Verify results:
+- 2 MARS2: confirmed (PubMed 38740044): 335 randomised; median OS 19.3 vs 24.8 months; serious adverse events IRR 3.6. Block and question now give the numbers.
+- 4 9th edition mesothelioma: confirmed (Gill, J Thorac Oncol 2024;19:1310, PubMed 38521202): Psum cut-points 12 and 30 mm in cT1 to cT3; fissural thickness over 5 mm adverse; cT4 and pT kept, fissural invasion pT2. b-mmt-9th rewritten; card c-mmt-9th added.
+- 8 Trovo: corrected (PubMed 33259933): 108 randomised (55 radical, 53 palliative) after non-radical lung-sparing surgery; 2-year OS 58% vs 28%, HR 0.54. Toxicity was wrong in the draft ("grade 3 or worse pneumonitis about 20%"): actually grade 2 or worse pneumonitis 9 of 55 (one grade 5); grade 3 or worse acute toxicity 11 of 55.
+- 9 NRG-LU006: ClinicalTrials.gov NCT04158141 is TERMINATED (permanent administrative closure, Nov 2023) with 16 patients enrolled. Wording changed to say so.
+- 12 SYSTEMS-2: only the protocol (Ashton, Clin Transl Radiat Oncol 2018; 112 patients, 20 Gy/5 vs 36 Gy/6) could be found; no published result. The draft's "did not improve pain control" was removed. SYSTEMS response rate stated as about a third (week 5).
+- 5 Allen 2006: confirmed (PubMed 16751058), 13 patients after EPP, 54 Gy IMRT. Contralateral lung limits (mean about 8 Gy, V20 about 7%) not rechecked against the current NCCN text (WebFetch budget exhausted); still uncertain.
+- Not rechecked this pass (budget): CheckMate 743, IND.227, SAKK 17/04, IMPRINT, UK SMART and PIT numbers, Toronto SMART, tracheal and germ cell items (consistent with the chapter where the chapter covers them).

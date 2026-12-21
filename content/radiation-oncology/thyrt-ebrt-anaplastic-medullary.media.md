@@ -22,7 +22,7 @@
 | EBRT indications for DTC (MSDS, Table 56.10 UF/ATA/AHNS) | thyrt-ebrt-anaplastic-medullary b-te-evidence, b-te-indic-table (own layout: AHNS vs ATA vs practice), b-te-three, b-te-trap-nodes |
 | EBRT technique (simulation, mask, contrast, IMRT, bolus) | b-te-sim |
 | EBRT dose and target guidelines (Tables 56.11, 56.12; SBRT) | b-te-volumes, b-te-dose (AHNS ranges beside the book's SIB scheme), b-te-sbrt, b-te-oar (QUANTEC added) |
-| Sequencing EBRT and I-131 | b-te-seq, q-te-seq |
+| Sequencing EBRT and I-131 | b-te-seq, q-te-seq, c-te-seq (reviewer: rewritten; the 8e authors usually give EBRT first, AHNS favours EBRT first for bulky or iodine-poor disease) |
 | TSH suppression | b-tr-followup (ATA 2025 replaces the book's numeric targets: said so) |
 | Chemotherapy and targeted agents for DTC | b-tr-refractory (SELECT, DECISION, COSMIC-311 added) |
 | Management of MTC | b-te-mtc, b-te-mtc-rt (ATA 2015 MTC, Brierley 1996 added), b-te-mtc-sys (ZETA, EXAM, LIBRETTO-531 added; the book lists only early-phase agents) |
@@ -62,3 +62,13 @@ Newer than the 8e text and used instead: ATA 2025 four-tier risk and RAI stance 
 15. SBRT 35 Gy/5 and 50 Gy/10 with 2 mm PTV for <2 cm³: single-centre (University of Florida) practice from the 8e text.
 16. CTCAE v5 dysphagia grade 3 definition.
 17. TMC thyroid guideline statement in b-te-india-ebrt ("follows the AHNS position"): confirm against the TMC EBM document; remove if not stated there.
+
+## Reviewer check (22 Dec 2026, independent reviewer; chapter 56 read once from Drive, copy deleted)
+
+- **Major error fixed, AHNS doses (Verify 1):** the statement gives single levels, not ranges: gross 70 Gy; positive margin or shave 66 Gy; high-risk (thyroid bed, TE groove, level VI) about 60 Gy; low-risk (uninvolved II-V, VII) about 54 Gy; 2 Gy or less per fraction (Kiess, Head Neck 2016, PMC4975923). b-te-dose rebuilt (AHNS beside the 8e centre's 70/63/56 and 60/54 schemes, arithmetic rechecked: 35 x 2 = 70, 35 x 1.8 = 63, 35 x 1.6 = 56, 30 x 2 = 60, 30 x 1.8 = 54); q-te-dose, q-te-gross, c-te-dose and the summary corrected.
+- **Book contradiction fixed, sequencing:** b-te-seq said most give radioiodine first; the 8e authors usually give EBRT first and the AHNS favours EBRT first for bulky gross disease or low likelihood of RAI response. Block rewritten; q-te-seq reworked to test the no-contrast rule (order has no consensus); c-te-seq added.
+- AHNS nodes: nodal disease alone not an indication, but EBRT may be considered with extensive extracapsular spread and likely microscopic residual. Added to b-te-indic-table, b-te-trap-nodes, q-te-indic. AHNS gives no EBRT stance on raised thyroglobulin alone (advises FDG PET): row corrected.
+- ATA column relabelled "ATA 2015 (Haugen)": whether ATA 2025 keeps Recommendation 71 unchanged is not verified.
+- 17 TMC statement removed from b-te-india-ebrt (could not be verified); block now cites AHNS and AERB.
+- Originality: the simulation list (scan extent, IMRT rationale, scar bolus), the retropharyngeal sentence, the SBRT sentence and the India block's "straddling the shoulders" were close to the book's wording; all rewritten.
+- Still uncertain (not re-checked; web-fetch budget ran out): 6 Brierley 2005 / Schwartz 2009 numbers (kept as unnumbered), 8 Maniakas 2020, 9 ROAR response, 10 ATA 2021 anaplastic timing, 14 ILROG doses (standard), 15 SBRT schedules are the 8e centre's practice (confirmed in the chapter).

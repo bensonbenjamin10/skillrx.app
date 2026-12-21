@@ -24,12 +24,20 @@ Topics: T1 = dcis-pathology-trials, T2 = dcis-omission-boost. Cross-referred not
 
 ## Media, per level-1 section
 
-0 pictures placed. Searched Europe PMC (two queries) for CC BY DCIS calcification mammograms and comedo histology: the only clean candidates (PMC13711491, Case Rep Surg 2026, CC BY) are 600 px wide, under the 640 px minimum; rejected.
+1 picture placed (reviewer, 21 Dec 2026): `b-dcis-calc-img` in `h-dcis-bio`, after `b-dcis-imaging`. Builder had found none (PMC13711491 under 640 px). Also looked at and rejected: PMC12293493 Fig 3 (FLB calcifications + MRI non-mass enhancement; calcifications not visible at 755 px) and PMC12248651 Fig 5 (pleomorphic segmental calcifications, pathology not stated in caption).
 
 - `h-dcis-tis`: none; the comparison table carries it.
-- `h-dcis-bio`: wanted later: a CC BY mammogram pair, fine linear branching (high grade) vs punctate clustered (low grade) calcifications, and an H&E of comedo DCIS with an intact myoepithelial layer.
+- `h-dcis-bio`: `b-dcis-calc-img` (linear ductal calcifications, grade 2 DCIS, magnified mammogram). Still wanted later: a CC BY mammogram pair, fine linear branching (high grade) vs punctate clustered (low grade) calcifications, and an H&E of comedo DCIS with an intact myoepithelial layer.
 - `h-dcis-surg`: none; decisions only.
 - `h-dcis-trials`: none; the trials table carries it. A drawn forest-style chart of the four trials could be made later.
+
+## Pictures to import
+
+| Library id | S3 file | Title | Credit | sha256 |
+|---|---|---|---|---|
+| dcis-linear-ductal-calcifications | https://pmc-oa-opendata.s3.amazonaws.com/PMC11151354.1/SAJR-28-2852-g001.jpg | Linear ductal calcifications in grade 2 DCIS on mammography (Figure 1) | Mammogram: SA J Radiol 2024;28(1):2852, CC BY 4.0, via PMC | fd3c942403d1cbec8696ef1df9ea041b64d451a9893c6270dcd8d4078b1dfd00 |
+
+Licence checked from PMC11151354.1.json: license_code "CC BY" (article licence CC BY 4.0, AOSIS). 670 x 756 px (long side 756). Looked at: magnified mammogram, beaded linear calcifications with short branches; no faces, no text or brand. Caption in the article: 63-year-old asymptomatic woman, DCIS grade II, linear ductal calcifications.
 
 ## Verify
 
@@ -58,3 +66,14 @@ Topics: T1 = dcis-pathology-trials, T2 = dcis-omission-boost. Cross-referred not
 ## Drafting notes (builder, 21 Dec 2026)
 
 - Source: licensed Perez 8e ch. 61, read once from Drive; temp copy deleted. Own words, own tables; no sentence, table or caption copied. The trials table is a new layout (columns: era, design point, long-term events, invasive part), not the book's Table 61.1.
+
+## Reviewer checks (independent reviewer, 21 Dec 2026)
+
+Chapter 61 re-read once from Drive (temp copy deleted). Coverage map checked against every sub-heading: complete; nothing a resident needs was missing. Originality: 6-word overlap scan of every block, question and card against the chapter found only trial names, eligibility strings ("low or intermediate grade, 2.5 cm") and standard terms; one EBCTCG subgroup list reordered and one question phrase reworded. No copied sentences, tables or captions.
+
+- 2, 4, 7, 11, 13 confirmed against the chapter.
+- 14 **fixed**: the Ontario mastectomy cohort is Klein J et al., SpringerPlus 2015;4:335 (PMID 26185737), not Rashtian 2017; q-dcis-pmrt reference corrected. The <2% / 3.3% high-grade skin-sparing series is Chan 2011 (IJROBP).
+- 15 confirmed: COMET 957 analysed, 2-year ipsilateral invasive 4.2% vs 5.9% (Hwang, JAMA 2025;333:972, PMID 39665585).
+- 16 **fixed**: Wapnir 2011 (PMC3107729): B-17 15-year invasive IBTR 19.4% (lumpectomy only) vs 8.9% (with RT), not 20% vs 11%; trials table corrected. Total IBTR 35.0% vs 19.8%. 818 enrolled, 813 analysed. HR 1.75 is for death from any cause after invasive IBTR (breast-cancer death HR 7.06): b-dcis-b17, q-dcis-invasive and c-dcis-invasive reworded.
+- 17, 18, 19, 20 consistent with the chapter and publications.
+- Mastectomy local control: chapter gives 96% to 100%; b-dcis-mast changed from "98% or more". Contralateral risk: chapter 0.5% to 1% a year; b-dcis-natural changed to the range.

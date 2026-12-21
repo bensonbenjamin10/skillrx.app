@@ -31,3 +31,15 @@ The chapter's Coverage map is in dcis-pathology-trials.media.md (one map for bot
 15. B-43: 2,014 women; HR about 0.81, not significant (Cobleigh JCO 2021).
 16. Follow-up schedule (NCCN); invasive recurrence 15% to 20% metastatic at 8 years (chapter); RTOG 1014 for repeat BCS with PBI (invasive recurrences).
 17. HYPORT-Adjuvant (Tata Medical Center Kolkata): cited as the protocol paper (Trials 2020), matching brest-wbi-hypofractionation; efficacy results described as awaited, as in that note.
+
+## Reviewer checks (independent reviewer, 21 Dec 2026)
+
+- 2 confirmed: the 158-patient wide-excision-alone study is Wong JS et al., J Clin Oncol 2006;24:1031 and Breast Cancer Res Treat 2014;143:343 (PMID 24346130): 10-year LR 15.6%, 1.9% per patient-year, 32% invasive. The chapter's own reference list (refs 153, 155) is Wong; its text credits "McCormick et al" in error (it cites ref 154, the RTOG 9804 paper).
+- 4 **fixed**: RTOG 9804 entered 636 (McCormick, JCO 2015, PMID 25605856; tamoxifen 62%); 585 eligible in that report (the chapter's figure); 629 analysed in the 15-year report (PMC8577682: 15.1% vs 7.1%, invasive 9.5% vs 5.4%). b-dcis-9804 now says 636 entered, 585 eligible. Doses 50/25, 50.4/28, 42.5/16 (from 2001), no boost: confirmed.
+- 6 confirmed: Solin JNCI 2013 (PMID 23641039): 7 + 5 genes; 10-year IBE 10.6/26.7/25.9%, invasive 3.7/12.3/19.2%.
+- 7 **corrected**: SweDCIS DCISionRT validation is Wärnberg F et al., Cancers 2021;13:6103 (PMC8657230; not 2023): 504 women with clear margins, cut-off DS 3; elevated 10-year total IBE 23.8% vs 8.3% with RT; low 12.9% vs 7.2% (not significant). Residual Risk subtype: Vicini FA et al., IJROBP 2023;115:93 (PMID 36115740), 926 women, cut-off 2.8, residual-risk 10-year total IBR 14.7% after RT. Both now in b-dcis-dcisionrt.
+- 8 confirmed: RCR consensus statements "Postoperative radiotherapy for breast cancer: hypofractionation", May 2021 (BFCO(21)1): DCIS was not in FAST-Forward but can be offered 26 Gy in 5. Year added to b-dcis-dose.
+- 9 confirmed: Chua, Lancet 2022;400:431 (PMID 35934006): 1,608; 5-year free from local recurrence 97.1% vs 92.7%, HR 0.47; grade 2+ pain 14% vs 10%, induration 14% vs 6%.
+- 12 **added**: Wapnir 2011: B-24 15-year invasive IBTR 10.0% placebo vs 8.5% tamoxifen; contralateral 10.8% vs 7.3%. The chapter's 9.0% vs 6.6% (163-month figures) differs; b-dcis-b24 now gives the 15-year figures and says the 8e quotes different numbers.
+- 11, 13, 15, 16 consistent with the chapter.
+- Web fetch budget ran out mid-review; checks above used PubMed abstracts and PMC pages fetched earlier.

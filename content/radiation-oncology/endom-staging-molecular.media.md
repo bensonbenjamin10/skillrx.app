@@ -25,6 +25,8 @@
 | RT for local recurrence | endom-early-adjuvant b-ea-salvage; endom-advanced-ebrt b-eb-recur |
 | Uterine carcinosarcoma; uterine sarcoma | endom-advanced-ebrt b-eb-sarc (brief; GOG 150 and the NCDB sarcoma analysis left out: non-practice-changing) |
 
+Reviewer (21 Dec 2026, chapter re-read): coverage map confirmed against every sub-heading; added b-en-esgo-2025 (ESGO-ESTRO-ESP 2025 update). Still left out on purpose: FIGO annual-report survival tables, race (US data), GOG surgical node-count rules, robotic cost debate.
+
 Added beyond the 8e text: WHO 2020 hyperplasia/EIN, ESGO/ESTRO/ESP 2021 risk groups, FIRES and SENTOR named, fertility-sparing (ESGO/ESHRE/ESP 2023), PORTEC-4a (2026), RAINBO, PORTEC-3 updated OS and molecular analysis, AtTEnd/DUO-E/KEYNOTE-B21, follow-up.
 
 ## Media per section
@@ -49,3 +51,11 @@ Added beyond the 8e text: WHO 2020 hyperplasia/EIN, ESGO/ESTRO/ESP 2021 risk gro
 10. LAP2: 2,616 randomised, 5-year OS 89.8% both arms. FIRES (Rossi 2017): 385, sensitivity 97.2%, NPV 99.6%. SENTOR (Cusimano, JAMA Surg 2021): high-grade, sensitivity about 96% (from memory).
 11. ESGO 2021 risk-group table: simplified from the guideline's molecular table; check wording against Concin 2021 Table.
 12. 8e text claims GOG 99 had 190 patients; the trial had about 392 eligible. Used about 390 (in topic 2).
+
+## Reviewer check (21 Dec 2026, independent reviewer)
+
+- 1-3, 5-6, 9-10: match the 8e text and the primary papers (GOG 210 node rates re-checked against the chapter table; rounding fair). GOG 99 eligible n = 392 (8e prints 190).
+- 7: FIGO 2023 molecular modifiers and IVC wording match Berek 2023 as quoted in the 8e text.
+- 8: Schwameis: 27% stage shift (8e text); "about a quarter" kept.
+- 11: ESGO 2021 table kept but now captioned as 2021. **ESGO-ESTRO-ESP updated the guideline in 2025** (Concin, Lancet Oncol 2025): FIGO 2023-based groups, grade 3 endometrioid pooled with non-endometrioid as high grade, NSMP split by grade and ER (high-grade or ER-negative NSMP with myoinvasion = high risk), grade of little weight within MMRd. Sources: Europe PMC abstract of Concin 2025; Loukovaara, Int J Gynecol Pathol 2026; Baurain, J Gynecol Oncol 2026 (PMC12867655). Full 2025 tables not read (paywalled): re-check b-en-esgo-2025 against the guideline when it can be opened.
+- SENTOR: 8e text gives 123 patients, sensitivity 95%; note keeps "similar accuracy".

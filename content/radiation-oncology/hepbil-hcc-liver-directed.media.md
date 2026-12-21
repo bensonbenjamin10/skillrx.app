@@ -1,12 +1,20 @@
 # Media plan: hepbil-hcc-liver-directed (topic 1 of 3, chapter 66 Cancer of the Liver and Hepatobiliary Tract, Perez & Brady 8e)
 
-One line per level-1 section. 0 pictures placed (none searched; the builder's time went to coverage). The chapter's coverage map is below.
+One line per level-1 section. 1 picture placed (by the reviewer, 22 Dec 2026). The chapter's coverage map is below.
 
 - `h-h1-liver`: none. Wanted later: our own drawn Couinaud segment diagram with the hepatic veins, marking the OARs next to each segment.
 - `h-h1-bclc`: none. The BCLC table carries it.
 - `h-h1-tace`: none. Wanted later: a CC BY planning CT showing retained lipiodol used as a matching surrogate.
 - `h-h1-sirt`: none. Wanted later: a CC BY Tc-99m MAA SPECT-CT or post-treatment Y-90 PET/bremsstrahlung image.
-- `h-h1-pvtt`: none. Wanted later: a CC BY contrast CT of portal vein tumour thrombus (expanded, enhancing right portal vein).
+- `h-h1-pvtt`: b-h1-pvtt-img (after b-h1-pvtt-rt): Indian (ILBS New Delhi) PVTT case, PET-CT, RT plan with GTV/PTV and response at 3 months and 1 year.
+
+## Pictures to import
+
+| Library id | S3 file | Title | Credit | sha256 |
+|---|---|---|---|---|
+| hcc-pvtt-rt-plan-response | https://pmc-oa-opendata.s3.amazonaws.com/PMC11909637.1/tzaf002f1.jpg | Portal vein tumour thrombus in HCC: PET-CT, radiotherapy plan and response (Figure 1) | Scan: BJR Open 2025;7(1):tzaf002, CC BY 4.0, via PMC | b39b271e7799d1c2c913f9399126c3b35357c01e58983d762e98cb6923990ddc |
+
+Licence checked from PMC11909637.1.json: license_code "CC BY". 700 x 817 px. Looked at: six axial PET-CT and CT panels with contours and isodose line; no faces, no vendor name. Sha256 not used by any other note.
 
 ## Coverage map (chapter 66 sub-headings -> topic and section)
 
@@ -86,3 +94,14 @@ Book vs newer sources: the 8e text states RTOG 1112 results from the abstract; t
 16. India: INASL Puri II (Kumar, J Clin Exp Hepatol 2020;10:43) statement that most present at BCLC C or D with frequent PVTT (check wording); Lewis survey "about a third used liver SBRT" (the pancrt note confirms 37% for pancreatic SBRT; liver figure to check).
 17. Systemic: SHARP 10.7 vs 7.9, REFLECT 13.6 vs 12.3, IMbrave150 67.2% vs 54.6% and PFS 6.8 vs 4.3, HIMALAYA 16.43 vs 13.77 (chapter).
 18. Haemangioma RT dose (chapter: 13 to 30 Gy; note says roughly 15 to 30 Gy).
+
+## Reviewer (22 Dec 2026, a different agent; chapter 66 read once from Drive, copy deleted)
+
+Coverage map checked against the chapter: complete. Originality: no sentence, table or caption copied; tables are own layouts of facts.
+- 8 Comito: confirmed (Curr Oncol 2022;29:8802): 40 patients, closed early for slow accrual; LC median not reached vs 8 months (p 0.0002); OS no clear difference; no grade >3 toxicity. Numbers added.
+- 9 Sapir: confirmed (IJROBP 2018;100:122): 209 patients, retrospective with propensity (IPTW) weighting; "matched series" corrected; 91% vs 23% 2-year LC as widely cited; no OS difference.
+- 7 Bush: "final report" wording removed (could not confirm a 2023 final report); 2016 result kept.
+- 11 "a fifth to a quarter never received SIRT" changed to "roughly 20 to 30%" (SARAH about 22%, SIRveNIB about 28%).
+- 15 Wei: confirmed (JCO 2019;37:2141): 164 patients, Cheng type II-III PVTT (first-order branch or main trunk), 18 Gy/6 (3 Gy), 2-year OS 27.4% vs 9.4%. Note said "Vp2 to Vp3": corrected; algorithm node widened.
+- 16 Lewis survey: confirmed (Indian J Cancer 2021;58:532): 71 respondents, 29 practised liver SBRT, 32% formally trained. "About a third of Indian radiation oncologists used liver SBRT" and the barrier list were not supported: rewritten. INASL Puri II citation confirmed (J Clin Exp Hepatol 2020;10:43-80).
+- Picture source series: Sahai, BJR Open 2025 (ILBS, 24 patients, 12-31.5 Gy in 4-5 Gy fractions) added to India block.

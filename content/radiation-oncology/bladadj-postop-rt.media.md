@@ -16,6 +16,7 @@
 | Preoperative radiation therapy (six trials, Awwad, meta-analysis, rationale, RACE IT) | `h-ba-evidence` b-ba-preop |
 | Adjuvant immunotherapy (CheckMate 274, IMvigor010 and ctDNA, sequencing with RT, S1806, AMBASSADOR, ASTRO project) | `h-ba-evidence` b-ba-io; `h-ba-tox` b-ba-io-rt |
 | Conclusions and ongoing studies (who to offer, Table 70.4 trial designs, IBIS meta-analysis) | `h-ba-plan` b-ba-alg; `h-ba-evidence` b-ba-gu001, b-ba-india-bart; summary |
+| Added by reviewer | Pollack 1995 local-distant link (b-ba-salvage); Cairo post hoc non-inferiority reading (b-ba-trials-read); Figure 70.1 diversion mean dose about 5 Gy (b-ba-tech); BART efficacy and IMvigor011 numbers (b-ba-india-bart, b-ba-io). Baumann internal validation of the model and Orre 2017 retrospective series judged too fine-grained. |
 | Left out | Bladder-Aid (Milan) and Emory single-arm designs kept only as dose rows; El-Monim 2D trial (Table 70.4) left out as superseded 2D technique; reference list. |
 
 Cross-referred (not repeated): "Muscle-invasive bladder cancer: trimodality bladder preservation, the evidence and choosing patients" (perioperative systemic therapy, NIAGARA, CheckMate 274 eligibility) and "Bladder chemoradiation: sensitisers, BCON, 55 Gy versus 64 Gy, target volumes and adaptive radiation". The SCC block in "Bladder radiation: toxicity, follow-up, salvage, palliation and uncommon histologies" already points to chapter 70.
@@ -39,7 +40,7 @@ Cross-referred (not repeated): "Muscle-invasive bladder cancer: trimodality blad
 ## Drafting notes (builder, 21 Dec 2026)
 
 - Source: licensed Perez 8e chapter 70 (PDF pages 4539-4561), read once from Drive; not saved. Own words, own tables; the bed-border table restates Table 70.1 facts in our own wording and layout.
-- Newer than the 8e: AMBASSADOR (NEJM 2025) and IMvigor011 (2025) named in b-ba-io; IBIS guidance flagged as superseding the NRG bed rule.
+- Newer than the 8e: IMvigor011 (NEJM 2025) and BART efficacy (ASTRO 2025) named; AMBASSADOR (NEJM 2025) is cited by the 8e itself. IBIS guidance flagged as superseding the NRG bed rule.
 
 ## Verify
 
@@ -64,3 +65,19 @@ Cross-referred (not repeated): "Muscle-invasive bladder cancer: trimodality blad
 19. Follow-up schedule (CT every 3-6 months for 2 years; B12 with ileal diversion) from NCCN survivorship, general.
 20. Emory proton comparison numbers (mean PBM 26.5 to 16.1 Gy; small bowel 21.7 to 12.8 Gy) from the PMC8768898 abstract; the figure's single patient shows 21.13/13.57 and 25.98/18.43.
 21. EQD2 of 45 Gy/1.5 Gy at alpha/beta 10 = 43.1 Gy (calculated).
+
+## Reviewer check (22 Dec 2026, independent reviewer; chapter 70 read once from Drive, copy deleted)
+
+Confirmed or corrected against primary sources (PubMed abstracts via NCBI E-utilities, ClinicalTrials.gov API, NRG site, conference reports):
+- 7. NCDB HR confirmed: Fischer-Valuck, Cancer Med 2019;8:3698-3709 (PMID 31119885): 15,124 cystectomies, 512 PORT; multivariable OS HR 0.87 (95% CI 0.78-0.97), P = .008; propensity-matched median OS 19.8 vs 16.9 months. The book table's garbled "P<.01" row matches. Added to the trials table.
+- 6. Ghent: Fonteyne, Eur Urol Focus 2022;8:1238-1245 (PMID 34893458): 72 treated (76 enrolled, NCT02397434), 50 Gy/25 VMAT, nodes +/- bed; acute grade 3 GI 4 (6%) plus one grade 5 (obstruction) = the book's "5 (7%)"; 2-year cumulative grade >=3 GI 17%; 2-year LRFR 83%, OS 52%. ClinicalTrials.gov confirms a SIB to positive nodes (the 64 Gy value is from the book's Table 70.4 only, which reads "SIB 64 Gy to positive nodes" once the columns are untangled). Fixed tox rows.
+- 8. NRG GU001: randomised PHASE II (protocol title and ClinicalTrials.gov), target 185, terminated 1 Feb 2017 with 14 enrolled. The 8e Table 70.4 "phase III" is an error; the note now says so.
+- 9. BART: toxicity confirmed (IJROBP 2025;121:728-736, PMID 39353477: acute G3 4.2% obs vs 1.6% RT, P = .34; acute G2 17.5% vs 1.1%; late G3+ 10.5% vs 8.4%). The chapter's wording was right, not inverted. Efficacy presented at ASTRO 2025 (Abstract 2; UroToday, ASCO Post, Healio, ASTRO press release): locoregional recurrence 8% vs 26% (P = .006); 2-year locoregional failure-free survival significantly better (reports differ: 87.1 vs 76.0%, HR 0.43 ITT, or 91.2 vs 76.4%, HR 0.27; note gives no HR for that reason); DFS, cancer-specific survival and OS not significant. Only ~5% had positive margins; 71% neoadjuvant chemo; no immunotherapy. No full paper found as of Dec 2026.
+- 10. GETUG-AFU 30 (NCT03333356): randomised phase II, active not recruiting, 81 enrolled, primary completion est. 2027-12.
+- 5. Cairo 2024 confirmed (PMID 38879088): 122 randomised, 3-year adjusted LRRFS 81 vs 71% (P = .0457); 24 vs 30 had neoadjuvant chemo; IMRT with daily CBCT.
+- 14. IBIS update: Verghote et al., Pract Radiat Oncol 2022;12:524-532 (PMID 35691550): include entire common iliac region and the bed regardless of margin; do not crop CTV off bowel. Neobladder margin-negative exception taken from the 8e.
+- 16. IMvigor011: NEJM 2025;393:2395-2408 (PMID 41124204): 250 ctDNA-positive randomised 2:1; DFS HR 0.64, OS HR 0.59; persistent ctDNA-negative DFS 88% at 2 years. AMBASSADOR: NEJM 2025;392:45-55 (PMID 39282902): 702 patients, DFS 29.6 vs 14.2 months, HR 0.73; OS not shown at that analysis. Both added to b-ba-io.
+- 20. Emory numbers confirmed in PMC8768898 text and Table 4 (PBM 26.5 to 16.1 Gy; small bowel 21.7 to 12.8 Gy).
+- Picture: S3 file re-downloaded, sha256 matches; 800 x 1170; PMC json license_code "CC BY", article XML licence https://creativecommons.org/licenses/by/3.0/, so licence cc-by-3.0 and credit "CC BY 3.0" are right. Viewed: VMAT vs proton isodose slices and DVH, no faces or brands. Caption corrected: the plan has a higher-dose CTV (curves near 51 and 55 Gy), not 50.4 Gy alone.
+- Other fixes: "every modern trial required IMRT" corrected (Cairo used 3D); bed posterior border reworded (CTV touches, does not take in, the anterior anorectal wall) and the border table rephrased further from Table 70.1; S1806 wording aligned with bladrt-toxicity-palliation (more grade 3 events with atezolizumab, mostly haematological).
+- Still uncertain: BART efficacy HR (conflicting conference reports; no full paper); Ghent 64 Gy node SIB value (book table only); IBIS neobladder exception wording (8e only, full paper not seen).

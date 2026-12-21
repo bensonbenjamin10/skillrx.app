@@ -29,3 +29,12 @@ One line per level-1 section. 0 pictures placed.
 10. Vogel 2016 proton vs IMRT dosimetric comparison (chapter: 22 patients).
 11. Atkins 2019 LAD V15 10% threshold (JAMA Oncol).
 12. QUANTEC pericarditis: mean heart under 26 Gy, V30 under 46%.
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Chapter 58 re-read from the licensed text; prose and tables are our own. Coverage additions: preoperative radiation alone (R0 rates, no proven survival gain, consider platinum) added to b-mtr-neo; Fan 2020 phase II IMRT with cisplatin-etoposide (56 patients, response 86%, 5-year OS 56%; PubMed 31987968) added to b-mtr-def; hemithoracic IMPRINT for thymic pleural disease (NCT05354570) confirmed recruiting.
+
+Verify results:
+- 1 and 5 JART (Omasa, Cancer 2015;121:1008, PubMed 25565590): registry of 2,835; analysis of 1,265 stage II to III (1,110 thymoma, 155 thymic carcinoma). Draft said "about 1,200 R0 thymomas" and "about 300" carcinomas: corrected to 1,110 and 155. Carcinoma PORT improved RFS (HR 0.48) but not OS; table now says so.
+- 6 NCCN PORT wording: the NCCN 2.2025 text (Riely, JNCCN 2025;23:255) could not be opened directly. A 2026 review (PMC13071613) summarises it as: no PORT for R0 stage I thymoma; stage II PORT for high-risk features; stage III or more PORT even after R0; any R1/R2 PORT; thymic carcinoma PORT beyond stage I and case by case in stage I; doses R0 45 to 50, R1 50 to 54, R2 60 to 70 Gy. Our table ("consider" for IIB with adverse features and III to IVA; carcinoma stage I observation or PORT) is consistent; still uncertain whether the current algorithm says "consider" or "recommended" for R0 stage III.
+- 7 Doses: consistent with the same summary and with the chapter.

@@ -1,2541 +1,2467 @@
 {
- "schemaVersion": 2,
- "topic": {
-  "slug": "hepbil-hcc-sbrt-protons",
-  "title": "HCC radiotherapy: SBRT, protons, RTOG 1112 and liver tolerance (RILD, Child-Pugh)",
-  "book": "perez-brady-8e",
-  "chapter": 66,
-  "order": 2,
-  "highYield": true,
-  "segments": [
-   {
-    "segment": "resident",
-    "minutes": 42
-   },
-   {
-    "segment": "practice",
-    "minutes": 21
-   }
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hepbil-hcc-sbrt-protons",
+    "title": "HCC radiotherapy: SBRT, protons, RTOG 1112 and liver tolerance (RILD, Child-Pugh)",
+    "book": "perez-brady-8e",
+    "chapter": 66,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 42
+      },
+      {
+        "segment": "practice",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Liver SBRT",
+      "SBRT for hepatocellular carcinoma",
+      "RTOG 1112",
+      "NRG GI003",
+      "Proton therapy liver",
+      "Radiation-induced liver disease",
+      "RILD",
+      "Mean liver dose constraint",
+      "Child-Pugh decline after SBRT",
+      "Liver motion management"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 4305,
+      "to": 4358
+    },
+    "guidelines": [
+      "ASTRO clinical practice guideline: EBRT for primary liver cancers (Apisarnthanarax, Pract Radiat Oncol 2022)",
+      "QUANTEC: radiation-associated liver injury (Pan, IJROBP 2010)",
+      "AAPM TG-76: respiratory motion management (2006)",
+      "NCCN Guidelines: Hepatocellular Carcinoma (current version)",
+      "EASL clinical practice guidelines: management of HCC (2018; 2025 update)",
+      "INASL Puri II consensus on HCC in India (Kumar, J Clin Exp Hepatol 2020)",
+      "CTCAE v5.0"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T10:00:00Z"
+  },
+  "warmup": [
+    "q-h2-1112",
+    "q-h2-rild"
   ],
-  "aliases": [
-   "Liver SBRT",
-   "SBRT for hepatocellular carcinoma",
-   "RTOG 1112",
-   "NRG GI003",
-   "Proton therapy liver",
-   "Radiation-induced liver disease",
-   "RILD",
-   "Mean liver dose constraint",
-   "Child-Pugh decline after SBRT",
-   "Liver motion management"
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-h2-evidence",
+      "level": 1,
+      "text": "The evidence: from whole-liver failure to RTOG 1112 and protons",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-h2-history",
+      "content": [
+        {
+          "text": "HCC is a radiosensitive tumour inside a radiosensitive organ. In the two-dimensional era the "
+        },
+        {
+          "text": "whole liver tolerated only about 30 Gy",
+          "bold": true
+        },
+        {
+          "text": " in 2 Gy fractions (Emami), well below a tumouricidal dose. In RTOG 84-05, whole-liver RT of 27 to 30 Gy at 1.5 Gy twice daily caused no liver disease in 122 patients, but 33 Gy did so in about 10%. Response rates with such doses were under 30%. The turn came with "
+        },
+        {
+          "text": "partial-liver",
+          "bold": true
+        },
+        {
+          "text": " treatment: the Michigan group (Dawson, J Clin Oncol 2000) showed that small volumes tolerate far higher doses, and that patients given "
+        },
+        {
+          "text": "over 70 Gy",
+          "bold": true
+        },
+        {
+          "text": " lived longer. The "
+        },
+        {
+          "text": "parallel architecture",
+          "bold": true
+        },
+        {
+          "text": " of the liver is the reason: function survives if enough untreated liver is left."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h2-1112",
+      "content": [
+        {
+          "text": "NRG/RTOG 1112",
+          "bold": true
+        },
+        {
+          "text": " (Dawson, JAMA Oncol 2025) is the first phase 3 trial to show a survival gain from liver radiation. Patients with Child-Pugh A HCC unsuitable for surgery, ablation or TACE (many with "
+        },
+        {
+          "text": "macrovascular invasion",
+          "bold": true
+        },
+        {
+          "text": ") were randomised to "
+        },
+        {
+          "text": "SBRT followed by sorafenib",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "sorafenib alone",
+          "bold": true
+        },
+        {
+          "text": ". SBRT was "
+        },
+        {
+          "text": "27.5 to 50 Gy in 5 fractions",
+          "bold": true
+        },
+        {
+          "text": ", the dose chosen by the volume of uninvolved liver and the mean liver dose. Accrual was slow and the trial closed early with "
+        },
+        {
+          "text": "177 patients",
+          "bold": true
+        },
+        {
+          "text": ". SBRT improved median overall survival ("
+        },
+        {
+          "text": "15.8 vs 12.3 months",
+          "bold": true
+        },
+        {
+          "text": "; significant after adjustment for stratification factors), median PFS ("
+        },
+        {
+          "text": "9.2 vs 5.5 months",
+          "bold": true
+        },
+        {
+          "text": ") and quality of life at 6 months, with "
+        },
+        {
+          "text": "no increase in grade 3 or worse adverse events",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h2-sbrt-series",
+      "content": [
+        {
+          "text": "Single-arm data are consistent. Prospective SBRT studies report 1-year local control of 65 to 100%; at Princess Margaret (Bujold, J Clin Oncol 2013; 102 patients, median 36 Gy in 6 fractions, large tumours) 1-year local control was 87%, but grade 3 or worse toxicity was about 30%, mostly liver decline in the sickest patients. Local control depends on tumour size and dose; pooled analyses suggest better control when BED10 is near 100 Gy or above. Against RFA, a Michigan comparison (Wahl, J Clin Oncol 2016) found similar control overall and better control with SBRT for tumours 2 cm or larger. A Korean randomised non-inferiority trial (Kim, J Hepatol 2021; 144 patients with recurrent or residual HCC up to 3 cm) found proton therapy non-inferior to RFA: 2-year local progression-free survival about 95% vs 84% per protocol."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h2-protons",
+      "content": [
+        {
+          "text": "Protons stop at the Bragg peak, so the low-dose bath through uninvolved liver shrinks, which seemed to matter most for large tumours, small livers and Child-Pugh B. In a multi-institutional phase 2 trial (Hong, J Clin Oncol 2016), hypofractionated protons (67.5 Gy(RBE) in 15 fractions, 58.05 Gy(RBE) for central tumours) gave 2-year local control of about 95% in HCC, with little toxicity. The randomised Loma Linda trial against TACE is summarised in the previous note. "
+        },
+        {
+          "text": "NRG GI003",
+          "bold": true
+        },
+        {
+          "text": " then randomised 115 patients with unresectable HCC to protons or photons (30 to 50 Gy in 5 fractions or 37.5 to 67.5 Gy in 15). At its planned interim analysis (ASTRO 2026 plenary) it crossed the futility boundary: "
+        },
+        {
+          "text": "protons did not improve overall survival",
+          "bold": true
+        },
+        {
+          "text": " (HR 1.30; 2-year OS about 56% vs 69%), progression-free survival or local progression, and grade 3 or worse toxicity was lower with protons (11% vs 24%) but not significantly. Photon SBRT or hypofractionated IMRT therefore remains the standard; protons are a choice for cases where photons cannot meet the liver or bowel limits. Carbon ions (Japan, China, Europe) add higher biological effectiveness and are used in very large tumours. India has two operational proton centres (Apollo, Chennai, since 2019, and Tata Memorial Centre's ACTREC, Navi Mumbai), so most Indian patients are treated with photons."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-h2-trials",
+      "caption": "Key randomised and pivotal liver radiation trials (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Comparison",
+        "Main result"
+      ],
+      "rows": [
+        {
+          "id": "r-h2-trials-1",
+          "cells": [
+            [
+              {
+                "text": "NRG/RTOG 1112 (2025)"
+              }
+            ],
+            [
+              {
+                "text": "SBRT then sorafenib vs sorafenib, Child-Pugh A, advanced HCC"
+              }
+            ],
+            [
+              {
+                "text": "OS 15.8 vs 12.3 months; PFS 9.2 vs 5.5 months; no more grade 3+ toxicity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-trials-2",
+          "cells": [
+            [
+              {
+                "text": "START (2018)"
+              }
+            ],
+            [
+              {
+                "text": "TACE plus 45 Gy RT vs sorafenib, portal vein invasion"
+              }
+            ],
+            [
+              {
+                "text": "Better PFS, response and OS (55 vs 43 weeks)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-trials-3",
+          "cells": [
+            [
+              {
+                "text": "Bush, Loma Linda (2016)"
+              }
+            ],
+            [
+              {
+                "text": "Protons 70.2 Gy(RBE)/15 vs TACE"
+              }
+            ],
+            [
+              {
+                "text": "Better local control trend, fewer hospital days; same OS"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-trials-4",
+          "cells": [
+            [
+              {
+                "text": "Hong, phase 2 (2016)"
+              }
+            ],
+            [
+              {
+                "text": "Protons 67.5 Gy(RBE)/15, single arm"
+              }
+            ],
+            [
+              {
+                "text": "2-year local control about 95% (HCC)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-trials-5",
+          "cells": [
+            [
+              {
+                "text": "Kim, Korea (2021)"
+              }
+            ],
+            [
+              {
+                "text": "Protons vs RFA, recurrent small HCC"
+              }
+            ],
+            [
+              {
+                "text": "Protons non-inferior for local progression-free survival"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-trials-6",
+          "cells": [
+            [
+              {
+                "text": "NRG GI003 (ASTRO 2026)"
+              }
+            ],
+            [
+              {
+                "text": "Protons vs photons, 5 or 15 fractions, unresectable HCC (115 patients)"
+              }
+            ],
+            [
+              {
+                "text": "Stopped for futility: no OS gain (HR 1.30), no PFS or local control gain; fewer grade 3+ events, not significant"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-h2-1112-trap",
+      "title": "Where people go wrong: \"RTOG 1112 tells us to add SBRT to immunotherapy\"",
+      "content": [
+        {
+          "text": "RTOG 1112 used "
+        },
+        {
+          "text": "sorafenib",
+          "bold": true
+        },
+        {
+          "text": ", which first-line immunotherapy has replaced. It proves that liver radiation can lengthen life in advanced HCC; whether SBRT adds to "
+        },
+        {
+          "text": "atezolizumab-bevacizumab",
+          "bold": true
+        },
+        {
+          "text": " is being tested now. Outside a trial, adding SBRT to immunotherapy is a case-by-case decision, best for a dominant tumour or a thrombus that threatens the main portal vein."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-h2-1112",
+      "questionId": "q-h2-1112"
+    },
+    {
+      "type": "question",
+      "id": "b-q-h2-gi003",
+      "questionId": "q-h2-gi003"
+    },
+    {
+      "type": "heading",
+      "id": "h-h2-technique",
+      "level": 1,
+      "text": "Technique: simulation, motion, volumes and dose",
+      "minutes": 11
+    },
+    {
+      "type": "list",
+      "id": "b-h2-sim",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Position",
+              "bold": true
+            },
+            {
+              "text": ": supine, arms above the head, in a vacuum bag; fast for 2 to 3 hours so the stomach is similar each day."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "4D CT",
+              "bold": true
+            },
+            {
+              "text": " to measure tumour motion; add the motion strategy (compression, breath-hold or gating) at simulation, not later."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Multiphase IV contrast",
+              "bold": true
+            },
+            {
+              "text": ": arterial phase shows HCC enhancement, portal venous phase the washout and vessels, and the delayed phase the capsule."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Fuse a contrast MRI",
+              "bold": true
+            },
+            {
+              "text": " (ideally in the treatment breathing phase), including the hepatobiliary phase if gadoxetate is used."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Surrogates for daily matching",
+              "bold": true
+            },
+            {
+              "text": ": 1 to 3 gold fiducials, retained lipiodol, surgical clips or biliary stents; without them, match on the liver outline."
+            }
+          ]
+        },
+        {
+          "id": "i6",
+          "text": [
+            {
+              "text": "Oral contrast",
+              "bold": true
+            },
+            {
+              "text": " or a careful CT read to outline stomach, duodenum and bowel next to the target."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h2-motion",
+      "content": [
+        {
+          "text": "The liver moves mostly "
+        },
+        {
+          "text": "craniocaudally",
+          "bold": true
+        },
+        {
+          "text": ", typically 1 to 2 cm with quiet breathing (fiducial studies report about 18 mm craniocaudal against 3 to 5 mm in the other axes), and it also rotates and deforms. "
+        },
+        {
+          "text": "AAPM TG-76",
+          "bold": true
+        },
+        {
+          "text": " advises motion management when the target moves more than "
+        },
+        {
+          "text": "5 mm",
+          "bold": true
+        },
+        {
+          "text": " or when it lets more normal tissue be spared. Passive options are an "
+        },
+        {
+          "text": "ITV",
+          "bold": true
+        },
+        {
+          "text": " built from all 4D phases and "
+        },
+        {
+          "text": "abdominal compression",
+          "bold": true
+        },
+        {
+          "text": "; active options are "
+        },
+        {
+          "text": "breath-hold",
+          "bold": true
+        },
+        {
+          "text": " (often with an active breathing coordinator), "
+        },
+        {
+          "text": "respiratory gating",
+          "bold": true
+        },
+        {
+          "text": " (beam on for about 30 to 40% of the cycle) and "
+        },
+        {
+          "text": "tracking",
+          "bold": true
+        },
+        {
+          "text": ". With gating or breath-hold and daily imaging, margins shrink from the 1 to 2 cm of the 3D era to a few millimetres."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h2-volumes",
+      "content": [
+        {
+          "text": "GTV",
+          "bold": true
+        },
+        {
+          "text": ": the enhancing tumour plus any tumour thrombus. "
+        },
+        {
+          "text": "CTV",
+          "bold": true
+        },
+        {
+          "text": ": usually the GTV with "
+        },
+        {
+          "text": "little or no expansion",
+          "bold": true
+        },
+        {
+          "text": " for HCC (0 to 5 mm in most protocols), extended to cover a tumour thrombus, or an incompletely treated TACE or ablation cavity at risk. "
+        },
+        {
+          "text": "No elective nodes.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "ITV",
+          "bold": true
+        },
+        {
+          "text": " from 4D CT when free breathing. "
+        },
+        {
+          "text": "PTV",
+          "bold": true
+        },
+        {
+          "text": ": 3 to 5 mm with SBRT and daily image guidance, more when motion control is poor. Plan with "
+        },
+        {
+          "text": "VMAT or multiple non-coplanar beams",
+          "bold": true
+        },
+        {
+          "text": " for a steep fall-off. On a "
+        },
+        {
+          "text": "MR-linac",
+          "bold": true
+        },
+        {
+          "text": ", the tumour is seen directly and the plan can be adapted to each day's anatomy, which helps tumours next to bowel."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-h2-dose",
+      "caption": "Common HCC schedules and their BED10 (our calculation; choose by liver function, tumour size and nearby bowel)",
+      "rowHeaders": true,
+      "columns": [
+        "Schedule",
+        "BED10 (Gy)",
+        "Typical use"
+      ],
+      "rows": [
+        {
+          "id": "r-h2-dose-1",
+          "cells": [
+            [
+              {
+                "text": "54 Gy in 3 fractions"
+              }
+            ],
+            [
+              {
+                "text": "151"
+              }
+            ],
+            [
+              {
+                "text": "Small peripheral tumour, Child-Pugh A, far from bowel"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-dose-2",
+          "cells": [
+            [
+              {
+                "text": "45 Gy in 3 fractions"
+              }
+            ],
+            [
+              {
+                "text": "113"
+              }
+            ],
+            [
+              {
+                "text": "Child-Pugh A, tumour up to about 5 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-dose-3",
+          "cells": [
+            [
+              {
+                "text": "50 Gy in 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "100"
+              }
+            ],
+            [
+              {
+                "text": "Common Child-Pugh A schedule; RTOG 1112 upper dose level"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-dose-4",
+          "cells": [
+            [
+              {
+                "text": "40 Gy in 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "72"
+              }
+            ],
+            [
+              {
+                "text": "Child-Pugh B7, or larger volume"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-dose-5",
+          "cells": [
+            [
+              {
+                "text": "30 Gy in 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "48"
+              }
+            ],
+            [
+              {
+                "text": "Bowel next to target, or large liver volume; lower end of RTOG 1112"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-dose-6",
+          "cells": [
+            [
+              {
+                "text": "67.5 Gy in 15 fractions"
+              }
+            ],
+            [
+              {
+                "text": "98"
+              }
+            ],
+            [
+              {
+                "text": "Large or central tumour (photons or protons; 58.05 Gy if central)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-dose-7",
+          "cells": [
+            [
+              {
+                "text": "45 Gy in 15 to 18 fractions (2.5 to 3 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "56 to 59"
+              }
+            ],
+            [
+              {
+                "text": "Portal vein thrombus with TACE (START)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h2-response",
+      "content": [
+        {
+          "text": "Response after SBRT is slow and looks odd. "
+        },
+        {
+          "text": "Arterial enhancement and washout may persist for months",
+          "bold": true
+        },
+        {
+          "text": " without residual tumour, and the surrounding liver shows a wedge of enhancement (early inflammation, later fibrosis) that matches the high-dose region. A Michigan radiology-pathology study showed that persistent enhancement in a lesion that is "
+        },
+        {
+          "text": "not growing",
+          "bold": true
+        },
+        {
+          "text": " during the first year is usually not viable tumour. Use the "
+        },
+        {
+          "text": "LI-RADS treatment response algorithm for radiation",
+          "bold": true
+        },
+        {
+          "text": " or mRECIST, compare with the dose distribution, and do not call failure on enhancement alone in the first 6 to 12 months."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-h2-response-pearl",
+      "content": [
+        {
+          "text": "After liver SBRT, call progression on growth, not on enhancement.",
+          "bold": true
+        },
+        {
+          "text": " Overlay the isodose lines on the follow-up scan before you or the hepatologist re-treat."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-h2-bed",
+      "questionId": "q-h2-bed"
+    },
+    {
+      "type": "question",
+      "id": "b-q-h2-ctv",
+      "questionId": "q-h2-ctv"
+    },
+    {
+      "type": "question",
+      "id": "b-q-h2-response",
+      "questionId": "q-h2-response"
+    },
+    {
+      "type": "heading",
+      "id": "h-h2-rild",
+      "level": 1,
+      "text": "Liver tolerance: RILD, Child-Pugh decline and constraints",
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-h2-rild",
+      "content": [
+        {
+          "text": "Radiation-induced liver disease (RILD)",
+          "bold": true
+        },
+        {
+          "text": " comes in two forms. "
+        },
+        {
+          "text": "Classic RILD",
+          "bold": true
+        },
+        {
+          "text": " appears 2 weeks to 3 months after RT (often at 4 to 8 weeks) with "
+        },
+        {
+          "text": "anicteric hepatomegaly, ascites and alkaline phosphatase over twice normal",
+          "bold": true
+        },
+        {
+          "text": ", while transaminases and bilirubin stay near normal; the lesion is "
+        },
+        {
+          "text": "veno-occlusive",
+          "bold": true
+        },
+        {
+          "text": " (central vein fibrosis and sinusoidal congestion). It is seen even when baseline liver function was good. "
+        },
+        {
+          "text": "Non-classic RILD",
+          "bold": true
+        },
+        {
+          "text": " is the usual pattern in cirrhotic HCC: within 3 months, "
+        },
+        {
+          "text": "transaminases over 5 times normal",
+          "bold": true
+        },
+        {
+          "text": " or a "
+        },
+        {
+          "text": "Child-Pugh rise of 2 points or more",
+          "bold": true
+        },
+        {
+          "text": ", without the classic picture. Treatment is supportive (diuretics, paracentesis, nutrition); there is no proven antidote, so prevention is everything."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h2-quantec",
+      "content": [
+        {
+          "text": "QUANTEC (Pan, IJROBP 2010) turned the volume effect into limits. With conventional fractionation, keep the "
+        },
+        {
+          "text": "mean dose to normal liver (liver minus GTV) under about 28 Gy",
+          "bold": true
+        },
+        {
+          "text": " for primary liver cancer and "
+        },
+        {
+          "text": "under 32 Gy",
+          "bold": true
+        },
+        {
+          "text": " for metastases; whole-liver palliation is held to about 21 Gy in 7 fractions. For SBRT, QUANTEC gives two complementary rules: a "
+        },
+        {
+          "text": "critical volume",
+          "bold": true
+        },
+        {
+          "text": " of at least "
+        },
+        {
+          "text": "700 cc of normal liver receiving under 15 Gy",
+          "bold": true
+        },
+        {
+          "text": " in 3 to 5 fractions (borrowed from the safe remnant after hepatectomy), and a "
+        },
+        {
+          "text": "mean liver dose under about 13 Gy in 3 fractions or 18 Gy in 6 fractions",
+          "bold": true
+        },
+        {
+          "text": " for HCC (about 15 and 20 Gy for metastases). In cirrhotic Child-Pugh A livers treated with 3D-CRT, a Chinese series (Liang, IJROBP 2006) put the tolerated mean dose at about "
+        },
+        {
+          "text": "23 Gy",
+          "bold": true
+        },
+        {
+          "text": ", and the degree of cirrhosis was the strongest predictor of RILD."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-h2-constraints",
+      "caption": "Uninvolved-liver mean dose limits by liver function and fractionation (selected from ASTRO 2022; check the full guideline table for luminal organs)",
+      "rowHeaders": true,
+      "columns": [
+        "Liver",
+        "3 fractions",
+        "5 fractions",
+        "15 fractions",
+        "20 or more fractions"
+      ],
+      "rows": [
+        {
+          "id": "r-h2-constraints-1",
+          "cells": [
+            [
+              {
+                "text": "Non-cirrhotic"
+              }
+            ],
+            [
+              {
+                "text": "Under 12 to 15 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 15 to 18 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 24 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 32 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-constraints-2",
+          "cells": [
+            [
+              {
+                "text": "Child-Pugh A"
+              }
+            ],
+            [
+              {
+                "text": "Under 10 to 12 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 13 to 15 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 20 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 30 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h2-constraints-3",
+          "cells": [
+            [
+              {
+                "text": "Child-Pugh B7"
+              }
+            ],
+            [
+              {
+                "text": "Not recommended"
+              }
+            ],
+            [
+              {
+                "text": "Under 8 to 10 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 16 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 24 Gy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h2-cp-decline",
+      "content": [
+        {
+          "text": "In practice the commonest liver harm is not classic RILD but a "
+        },
+        {
+          "text": "fall in liver function",
+          "bold": true
+        },
+        {
+          "text": ". After SBRT, a Child-Pugh rise of 2 points within 3 months occurs in roughly "
+        },
+        {
+          "text": "10 to 20%",
+          "bold": true
+        },
+        {
+          "text": " of Child-Pugh A patients and in a much larger share of "
+        },
+        {
+          "text": "Child-Pugh B",
+          "bold": true
+        },
+        {
+          "text": " patients; in one Canadian series of Child-Pugh B and C patients, about two thirds declined. Risk rises with a higher baseline score or ALBI grade, a larger mean liver dose, low platelets, prior TACE and "
+        },
+        {
+          "text": "hepatitis B reactivation",
+          "bold": true
+        },
+        {
+          "text": ". Two practical rules follow: "
+        },
+        {
+          "text": "check HBV DNA and give antiviral prophylaxis",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "stop anti-angiogenic drugs",
+          "bold": true
+        },
+        {
+          "text": " (sorafenib, lenvatinib, bevacizumab) around radiation, because bowel perforation and bleeding have been reported with them; most centres pause them for about a week either side."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h2-oar",
+      "content": [
+        {
+          "text": "Other organs set the dose as often as the liver does. "
+        },
+        {
+          "text": "Stomach and duodenum",
+          "bold": true
+        },
+        {
+          "text": " (left-lobe and lower right-lobe tumours) risk ulcer and bleeding; ASTRO 2022 gives near-point (D0.03 cc) limits of about "
+        },
+        {
+          "text": "22 Gy in 3 fractions",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "32 Gy in 5 fractions",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Central bile ducts",
+          "bold": true
+        },
+        {
+          "text": " (hilar tumours) can stricture after high doses, causing cholangitis and jaundice months later. Dome tumours bring "
+        },
+        {
+          "text": "lung, heart and oesophagus",
+          "bold": true
+        },
+        {
+          "text": "; peripheral tumours bring "
+        },
+        {
+          "text": "chest wall pain and rib fracture",
+          "bold": true
+        },
+        {
+          "text": ". Acute effects are fatigue, nausea (left-lobe targets), and a transient transaminase rise. Grade all events with "
+        },
+        {
+          "text": "CTCAE v5",
+          "bold": true
+        },
+        {
+          "text": ", including the liver enzyme and ascites items."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-h2-oar-pearl",
+      "content": [
+        {
+          "text": "For a tumour touching the duodenum, lower the dose before you compromise the bowel limit.",
+          "bold": true
+        },
+        {
+          "text": " Local control falls a little at lower dose; a duodenal ulcer bleeding in a cirrhotic patient with varices can be fatal."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-h2-india",
+      "content": [
+        {
+          "text": "In India most HCC is "
+        },
+        {
+          "text": "HBV-related",
+          "bold": true
+        },
+        {
+          "text": ", so "
+        },
+        {
+          "text": "HBV reactivation",
+          "bold": true
+        },
+        {
+          "text": " is a real cause of liver failure after liver RT, TACE or immunotherapy: check "
+        },
+        {
+          "text": "HBsAg and HBV DNA",
+          "bold": true
+        },
+        {
+          "text": " and start "
+        },
+        {
+          "text": "tenofovir or entecavir",
+          "bold": true
+        },
+        {
+          "text": " before treatment, as the INASL consensus advises. Many centres without SBRT capability use "
+        },
+        {
+          "text": "moderately hypofractionated IMRT",
+          "bold": true
+        },
+        {
+          "text": " (for example 50 to 60 Gy in 15 to 20 fractions) with daily CBCT and abdominal compression, keeping within the 15- and 20-fraction mean liver limits above. SBRT use is spreading but uneven: in a 2017 survey of 71 Indian radiation oncology professionals, 29 delivered liver SBRT (commonly 45 Gy in 3 or 50 to 60 Gy in 6 fractions) and only about a third had formal SBRT training. Proton therapy is available at two centres (Chennai and Navi Mumbai), and NRG GI003 found no survival gain from it, so the realistic choice in most Indian departments is between photon SBRT and hypofractionated IMRT."
+        }
+      ],
+      "sources": [
+        "Kumar A et al. J Clin Exp Hepatol 2020;10:43 (INASL Puri II consensus on HCC)",
+        "Lewis S et al. Indian J Cancer 2021;58:532 (survey of liver and pancreatic SBRT practice in India)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-h2-rild",
+      "questionId": "q-h2-rild"
+    },
+    {
+      "type": "question",
+      "id": "b-q-h2-critical",
+      "questionId": "q-h2-critical"
+    },
+    {
+      "type": "question",
+      "id": "b-q-h2-cpb",
+      "questionId": "q-h2-cpb"
+    },
+    {
+      "type": "summary",
+      "id": "b-h2-sum",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "The liver is a parallel organ: whole-liver tolerance is about 30 Gy, but small volumes take ablative doses."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "NRG/RTOG 1112: SBRT before sorafenib improved OS (15.8 vs 12.3 months) and PFS without more serious toxicity."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Hong 2016 gave 95% 2-year control with 67.5 Gy(RBE)/15 protons, but NRG GI003 (2026) found no survival gain for protons over photons."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Simulate with 4D CT, multiphase contrast and MRI fusion; manage motion over 5 mm; CTV is GTV plus 0 to 5 mm with no elective nodes."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Aim for BED10 near 100 Gy when liver and bowel allow (for example 50 Gy/5 or 45 Gy/3); lower for Child-Pugh B7 and bowel-adjacent tumours."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Classic RILD: anicteric ascites and ALP rise; non-classic: transaminases over 5x or Child-Pugh up by 2."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "QUANTEC: mean normal liver under 28 Gy (conventional); 700 cc under 15 Gy for SBRT; ASTRO 2022 tightens limits by Child-Pugh class."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Check HBV DNA and give prophylaxis; pause anti-angiogenic drugs; judge response by growth, not enhancement."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-h2-1112",
+      "stem": [
+        {
+          "text": "What did NRG/RTOG 1112 show for patients with advanced HCC?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "SBRT before sorafenib improved overall and progression-free survival without more serious toxicity"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "SBRT improved progression-free survival only"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "SBRT improved survival but doubled grade 3 liver toxicity"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "SBRT was equivalent to sorafenib alone"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The PFS gain was the larger effect, but OS also improved (15.8 vs 12.3 months)."
+            }
+          ],
+          "C": [
+            {
+              "text": "Fear of liver toxicity is reasonable, but grade 3+ adverse events were not increased."
+            }
+          ],
+          "D": [
+            {
+              "text": "The trial closed early with 177 patients, which can make a result look equivocal, but the adjusted OS difference was significant."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "SBRT (27.5 to 50 Gy in 5 fractions) followed by sorafenib improved median "
+          },
+          {
+            "text": "OS (15.8 vs 12.3 months)",
+            "bold": true
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "PFS (9.2 vs 5.5 months)",
+            "bold": true
+          },
+          {
+            "text": ", with better quality of life and "
+          },
+          {
+            "text": "no excess grade 3+ toxicity",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "1112: one radiation course, about three months more life."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "OS improved too."
+            }
+          ],
+          "C": [
+            {
+              "text": "No toxicity excess."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not equivalent."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Dawson LA et al. JAMA Oncol 2025;11:136"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "evidence",
+        "SBRT"
+      ],
+      "teaches": [
+        "b-h2-1112"
+      ]
+    },
+    {
+      "id": "q-h2-gi003",
+      "stem": [
+        {
+          "text": "What did the phase 3 NRG GI003 trial, presented in 2026, show?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "SBRT was non-inferior to RFA for small HCC"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Protons did not improve overall survival over photons in unresectable HCC, and the trial stopped for futility"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Protons improved overall survival by sparing more liver"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "SBRT added to immunotherapy improved survival"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "SBRT against RFA is a real question, but GI003 did not ask it; the randomised RFA comparison was Kim 2021, with protons."
+            }
+          ],
+          "C": [
+            {
+              "text": "That was the hypothesis behind the trial, and dosimetry supports it, but the survival result did not follow."
+            }
+          ],
+          "D": [
+            {
+              "text": "SBRT with immunotherapy is being tested in other trials, not GI003."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "GI003 randomised "
+          },
+          {
+            "text": "protons vs photons",
+            "bold": true
+          },
+          {
+            "text": " (5 or 15 fractions) in 115 patients. At the planned interim analysis it crossed the futility boundary: "
+          },
+          {
+            "text": "no overall survival gain",
+            "bold": true
+          },
+          {
+            "text": " (HR 1.30; 2-year OS about 56% vs 69%), no gain in PFS or local progression, and a non-significant fall in grade 3+ toxicity (11% vs 24%). Photons remain the standard."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "GI003: sparing more liver with protons did not buy survival."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong trial."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "The hypothesis, not the result."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not GI003."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Hong TS et al. NRG-GI003 initial results, ASTRO Annual Meeting plenary, 2026 (NCT03186898)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "protons"
+      ],
+      "teaches": [
+        "b-h2-protons"
+      ]
+    },
+    {
+      "id": "q-h2-bed",
+      "stem": [
+        {
+          "text": "What is the BED10 of 45 Gy in 3 fractions?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "72 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "100 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "112.5 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "151 Gy"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "72 Gy is the BED10 of 40 Gy in 5 fractions."
+            }
+          ],
+          "B": [
+            {
+              "text": "100 Gy is the BED10 of 50 Gy in 5 fractions."
+            }
+          ],
+          "D": [
+            {
+              "text": "151 Gy is the BED10 of 54 Gy in 3 fractions."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "BED = nd x (1 + d/(alpha/beta)). With 15 Gy per fraction: "
+          },
+          {
+            "text": "45 x (1 + 15/10) = 45 x 2.5 = 112.5 Gy",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "BED = total dose x (1 + dose per fraction / alpha-beta)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "40/5."
+            }
+          ],
+          "B": [
+            {
+              "text": "50/5."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "54/3."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Fowler JF. Br J Radiol 1989;62:679"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology"
+      ],
+      "teaches": [
+        "b-h2-dose"
+      ]
+    },
+    {
+      "id": "q-h2-ctv",
+      "stem": [
+        {
+          "text": "How is the CTV usually defined for SBRT to HCC?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "GTV plus 1.5 cm and the hepatoduodenal ligament nodes"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "GTV with little or no expansion, including tumour thrombus; no elective nodes"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The whole involved lobe"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "GTV plus 1 cm along the portal vein"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Nodal CTVs belong to cholangiocarcinoma, which spreads to hepatoduodenal nodes; HCC rarely does."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lobar treatment is the radioembolisation concept, and would waste liver tolerance."
+            }
+          ],
+          "D": [
+            {
+              "text": "A thrombus is included in the GTV itself; a routine 1 cm vascular margin is not standard."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "HCC is usually well circumscribed and rarely spreads to nodes, so the "
+          },
+          {
+            "text": "CTV is the GTV with 0 to 5 mm",
+            "bold": true
+          },
+          {
+            "text": ", including any tumour thrombus, and "
+          },
+          {
+            "text": "no elective nodal irradiation",
+            "bold": true
+          },
+          {
+            "text": ". Margins for motion and set-up go into the ITV and PTV."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "HCC: CTV hugs the GTV; nodes are not elective."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "That is biliary practice."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wastes liver."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not routine."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Apisarnthanarax S et al. Pract Radiat Oncol 2022;12:28"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "contouring"
+      ],
+      "teaches": [
+        "b-h2-volumes"
+      ]
+    },
+    {
+      "id": "q-h2-response",
+      "stem": [
+        {
+          "text": "Three months after SBRT a 3 cm HCC still shows arterial enhancement and washout, and its size is unchanged. What is the best next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Repeat TACE at once"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Re-irradiate"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Continue imaging surveillance; persistent enhancement without growth is common after SBRT"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Start systemic therapy for progression"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "On ordinary criteria for TACE or ablation, persistent enhancement means residual tumour."
+            }
+          ],
+          "B": [
+            {
+              "text": "Re-treatment is for proven growth, and adds liver dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "This is not progression: there is no growth and no new lesion."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Enhancement can persist for months after SBRT without viable tumour. Without "
+          },
+          {
+            "text": "growth",
+            "bold": true
+          },
+          {
+            "text": ", keep imaging every 3 months and judge response with the radiation-specific LI-RADS treatment response algorithm or mRECIST."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "SBRT response: wait and watch the size."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Premature."
+            }
+          ],
+          "B": [
+            {
+              "text": "No proof of failure."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not progression."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Navin PJ et al. Radiographics 2022;42:2131 (imaging features of the liver after SBRT)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "follow-up"
+      ],
+      "teaches": [
+        "b-h2-response"
+      ]
+    },
+    {
+      "id": "q-h2-rild",
+      "stem": [
+        {
+          "text": "Seven weeks after conformal RT for a large liver metastasis, a patient with a normal liver at baseline develops tense ascites and an enlarged liver. Bilirubin is normal, ALT is mildly raised and alkaline phosphatase is three times normal. What is the most likely diagnosis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Non-classic RILD"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Classic RILD"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Hepatitis B reactivation"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Tumour progression with portal vein thrombosis"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Non-classic RILD fits a cirrhotic liver with transaminases over 5 times normal or a Child-Pugh fall; this patient had a normal liver and only a mild ALT rise."
+            }
+          ],
+          "C": [
+            {
+              "text": "HBV flares raise transaminases sharply, not alkaline phosphatase with ascites."
+            }
+          ],
+          "D": [
+            {
+              "text": "Progression can cause ascites, but the timing and the anicteric, cholestatic-enzyme picture point to RILD."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Classic RILD",
+            "bold": true
+          },
+          {
+            "text": ": 2 weeks to 3 months after RT, "
+          },
+          {
+            "text": "anicteric hepatomegaly, ascites and alkaline phosphatase over twice normal",
+            "bold": true
+          },
+          {
+            "text": ", from veno-occlusive injury. It can occur with a normal baseline liver."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Classic RILD: big liver, fluid, ALP up, no jaundice."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong pattern."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Pattern is hepatitic."
+            }
+          ],
+          "D": [
+            {
+              "text": "Timing and enzymes fit RILD."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Pan CC et al. Int J Radiat Oncol Biol Phys 2010;76(3 Suppl):S94"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "toxicity"
+      ],
+      "teaches": [
+        "b-h2-rild"
+      ]
+    },
+    {
+      "id": "q-h2-critical",
+      "stem": [
+        {
+          "text": "QUANTEC's critical-volume rule for liver SBRT in 3 to 5 fractions is:"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "At least 700 cc of normal liver receives under 15 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "At least 500 cc of normal liver receives under 21 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Mean liver dose under 28 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "V30 under 60%"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The numbers sound like a stricter Child-Pugh B rule, but the QUANTEC rule is 700 cc under 15 Gy."
+            }
+          ],
+          "C": [
+            {
+              "text": "Under 28 Gy is the conventional-fractionation mean liver dose for primary liver cancer."
+            }
+          ],
+          "D": [
+            {
+              "text": "V30 limits belong to conventional fractionation in other organs."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Keep "
+          },
+          {
+            "text": "700 cc or more of uninvolved liver under 15 Gy",
+            "bold": true
+          },
+          {
+            "text": " in 3 to 5 fractions, the remnant volume that is safe after hepatectomy. Use it with the mean liver dose limit, not instead of it."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "700 under 15."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong numbers."
+            }
+          ],
+          "C": [
+            {
+              "text": "Conventional rule."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the QUANTEC SBRT rule."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Pan CC et al. Int J Radiat Oncol Biol Phys 2010;76(3 Suppl):S94"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "constraints"
+      ],
+      "teaches": [
+        "b-h2-quantec"
+      ]
+    },
+    {
+      "id": "q-h2-cpb",
+      "stem": [
+        {
+          "text": "A patient with Child-Pugh B7 cirrhosis has a 4 cm HCC. Which plan is most appropriate if SBRT is chosen?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "54 Gy in 3 fractions with mean liver dose 14 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A lower dose, such as 30 to 40 Gy in 5 fractions, keeping the mean liver dose about 8 to 10 Gy or less"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Whole-liver RT 30 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "SBRT is never possible in Child-Pugh B"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "This is a Child-Pugh A schedule; 3-fraction SBRT is not recommended in B7 and the mean liver dose is too high."
+            }
+          ],
+          "C": [
+            {
+              "text": "Whole-liver RT is palliative only and would overwhelm a B7 liver."
+            }
+          ],
+          "D": [
+            {
+              "text": "B7 patients can be treated with lower doses and tighter limits; series such as Indiana's used 40 Gy in 5 fractions."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "For "
+          },
+          {
+            "text": "Child-Pugh B7",
+            "bold": true
+          },
+          {
+            "text": ", ASTRO 2022 does not recommend 3-fraction SBRT and suggests a "
+          },
+          {
+            "text": "5-fraction mean liver dose under about 8 to 10 Gy",
+            "bold": true
+          },
+          {
+            "text": ". A reduced dose such as "
+          },
+          {
+            "text": "30 to 40 Gy in 5 fractions",
+            "bold": true
+          },
+          {
+            "text": " fits, with frank counselling about Child-Pugh decline."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "B7: fewer Gy, more fractions, lower mean liver dose."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too much."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong intent and too toxic."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too absolute."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Apisarnthanarax S et al. Pract Radiat Oncol 2022;12:28"
+          },
+          {
+            "source": "Andolino DL et al. Int J Radiat Oncol Biol Phys 2011;81:e447"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "constraints"
+      ],
+      "teaches": [
+        "b-h2-constraints",
+        "b-h2-cp-decline"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-h2-1112",
+      "front": [
+        {
+          "text": "NRG/RTOG 1112: design and result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "SBRT (27.5-50 Gy/5) then sorafenib vs sorafenib; OS 15.8 vs 12.3 months, PFS 9.2 vs 5.5 months; no more grade 3+ toxicity."
+        }
+      ],
+      "sourceBlockId": "b-h2-1112",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-gi003",
+      "front": [
+        {
+          "text": "NRG GI003?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Protons vs photons for unresectable HCC (115 patients): stopped for futility at interim, no OS, PFS or local control gain; grade 3+ toxicity 11% vs 24% (not significant)."
+        }
+      ],
+      "sourceBlockId": "b-h2-protons",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-hong",
+      "front": [
+        {
+          "text": "Hong 2016 proton phase 2 schedule and result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "67.5 Gy(RBE) in 15 fractions (58.05 central); 2-year local control about 95% in HCC."
+        }
+      ],
+      "sourceBlockId": "b-h2-protons",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-history",
+      "front": [
+        {
+          "text": "Classic whole-liver tolerance?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 30 Gy in 2 Gy fractions (Emami); RTOG 84-05: 33 Gy at 1.5 Gy bid caused RILD in about 10%."
+        }
+      ],
+      "sourceBlockId": "b-h2-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-wahl",
+      "front": [
+        {
+          "text": "SBRT vs RFA (Wahl 2016): who benefits most from SBRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumours 2 cm or larger: better local control than RFA."
+        }
+      ],
+      "sourceBlockId": "b-h2-sbrt-series",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-tg76",
+      "front": [
+        {
+          "text": "When does AAPM TG-76 advise motion management?"
+        }
+      ],
+      "back": [
+        {
+          "text": "When target motion is more than 5 mm, or when it allows better normal-tissue sparing."
+        }
+      ],
+      "sourceBlockId": "b-h2-motion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-motion",
+      "front": [
+        {
+          "text": "Main direction of liver motion with breathing?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Craniocaudal, typically 1 to 2 cm; much less in the other axes."
+        }
+      ],
+      "sourceBlockId": "b-h2-motion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-ctv",
+      "front": [
+        {
+          "text": "HCC SBRT CTV?"
+        }
+      ],
+      "back": [
+        {
+          "text": "GTV (including tumour thrombus) plus 0 to 5 mm; no elective nodes."
+        }
+      ],
+      "sourceBlockId": "b-h2-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-bed50",
+      "front": [
+        {
+          "text": "BED10 of 50 Gy in 5 fractions?"
+        }
+      ],
+      "back": [
+        {
+          "text": "100 Gy."
+        }
+      ],
+      "sourceBlockId": "b-h2-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-resp",
+      "front": [
+        {
+          "text": "How to judge response after liver SBRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "By growth, not enhancement: enhancement can persist for months; use the LI-RADS radiation TR algorithm or mRECIST."
+        }
+      ],
+      "sourceBlockId": "b-h2-response",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-classic",
+      "front": [
+        {
+          "text": "Classic RILD?"
+        }
+      ],
+      "back": [
+        {
+          "text": "2 weeks to 3 months after RT: anicteric hepatomegaly, ascites, ALP over 2x normal; veno-occlusive pathology."
+        }
+      ],
+      "sourceBlockId": "b-h2-rild",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-nonclassic",
+      "front": [
+        {
+          "text": "Non-classic RILD?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Within 3 months: transaminases over 5x normal or Child-Pugh rise of 2 or more points; typical in cirrhosis."
+        }
+      ],
+      "sourceBlockId": "b-h2-rild",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-mld",
+      "front": [
+        {
+          "text": "QUANTEC mean normal-liver dose limit, conventional fractionation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Under about 28 Gy for primary liver cancer; under 32 Gy for metastases."
+        }
+      ],
+      "sourceBlockId": "b-h2-quantec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-700",
+      "front": [
+        {
+          "text": "QUANTEC critical-volume rule for liver SBRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "At least 700 cc of normal liver under 15 Gy in 3 to 5 fractions."
+        }
+      ],
+      "sourceBlockId": "b-h2-quantec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h2-antiangio",
+      "front": [
+        {
+          "text": "Sorafenib, lenvatinib or bevacizumab during liver RT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pause around RT (about a week either side): bowel perforation and bleeding reported."
+        }
+      ],
+      "sourceBlockId": "b-h2-cp-decline",
+      "kind": "manual"
+    }
   ]
- },
- "source": {
-  "pages": {
-   "from": 4305,
-   "to": 4358
-  },
-  "guidelines": [
-   "ASTRO clinical practice guideline: EBRT for primary liver cancers (Apisarnthanarax, Pract Radiat Oncol 2022)",
-   "QUANTEC: radiation-associated liver injury (Pan, IJROBP 2010)",
-   "AAPM TG-76: respiratory motion management (2006)",
-   "NCCN Guidelines: Hepatocellular Carcinoma (current version)",
-   "EASL clinical practice guidelines: management of HCC (2018; 2025 update)",
-   "INASL Puri II consensus on HCC in India (Kumar, J Clin Exp Hepatol 2020)",
-   "CTCAE v5.0"
-  ]
- },
- "drafting": {
-  "model": "claude-opus-5-5",
-  "draftedAt": "2026-12-22T10:00:00Z"
- },
- "warmup": [
-  "q-h2-1112",
-  "q-h2-rild"
- ],
- "blocks": [
-  {
-   "type": "heading",
-   "id": "h-h2-evidence",
-   "level": 1,
-   "text": "The evidence: from whole-liver failure to RTOG 1112 and protons",
-   "minutes": 10
-  },
-  {
-   "type": "text",
-   "id": "b-h2-history",
-   "content": [
-    {
-     "text": "HCC is a radiosensitive tumour inside a radiosensitive organ. In the two-dimensional era the "
-    },
-    {
-     "text": "whole liver tolerated only about 30 Gy",
-     "bold": true
-    },
-    {
-     "text": " in 2 Gy fractions (Emami), well below a tumouricidal dose. In RTOG 84-05, whole-liver RT of 27 to 30 Gy at 1.5 Gy twice daily caused no liver disease in 122 patients, but 33 Gy did so in about 10%. Response rates with such doses were under 30%. The turn came with "
-    },
-    {
-     "text": "partial-liver",
-     "bold": true
-    },
-    {
-     "text": " treatment: the Michigan group (Dawson, J Clin Oncol 2000) showed that small volumes tolerate far higher doses, and that patients given "
-    },
-    {
-     "text": "over 70 Gy",
-     "bold": true
-    },
-    {
-     "text": " lived longer. The "
-    },
-    {
-     "text": "parallel architecture",
-     "bold": true
-    },
-    {
-     "text": " of the liver is the reason: function survives if enough untreated liver is left."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-h2-1112",
-   "content": [
-    {
-     "text": "NRG/RTOG 1112",
-     "bold": true
-    },
-    {
-     "text": " (Dawson, JAMA Oncol 2025) is the first phase 3 trial to show a survival gain from liver radiation. Patients with Child-Pugh A HCC unsuitable for surgery, ablation or TACE (many with "
-    },
-    {
-     "text": "macrovascular invasion",
-     "bold": true
-    },
-    {
-     "text": ") were randomised to "
-    },
-    {
-     "text": "SBRT followed by sorafenib",
-     "bold": true
-    },
-    {
-     "text": " or "
-    },
-    {
-     "text": "sorafenib alone",
-     "bold": true
-    },
-    {
-     "text": ". SBRT was "
-    },
-    {
-     "text": "27.5 to 50 Gy in 5 fractions",
-     "bold": true
-    },
-    {
-     "text": ", the dose chosen by the volume of uninvolved liver and the mean liver dose. Accrual was slow and the trial closed early with "
-    },
-    {
-     "text": "177 patients",
-     "bold": true
-    },
-    {
-     "text": ". SBRT improved median overall survival ("
-    },
-    {
-     "text": "15.8 vs 12.3 months",
-     "bold": true
-    },
-    {
-     "text": "; significant after adjustment for stratification factors), median PFS ("
-    },
-    {
-     "text": "9.2 vs 5.5 months",
-     "bold": true
-    },
-    {
-     "text": ") and quality of life at 6 months, with "
-    },
-    {
-     "text": "no increase in grade 3 or worse adverse events",
-     "bold": true
-    },
-    {
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-h2-sbrt-series",
-   "content": [
-    {
-     "text": "Single-arm data are consistent. Prospective SBRT studies report "
-    },
-    {
-     "text": "1-year local control of 65 to 100%",
-     "bold": true
-    },
-    {
-     "text": "; at Princess Margaret (Bujold, J Clin Oncol 2013; 102 patients, median 36 Gy in 6 fractions, large tumours) 1-year local control was 87%, but grade 3 or worse toxicity was about 30%, mostly liver decline in the sickest patients. Local control depends on "
-    },
-    {
-     "text": "tumour size and dose",
-     "bold": true
-    },
-    {
-     "text": "; pooled analyses suggest better control when BED10 is near "
-    },
-    {
-     "text": "100 Gy",
-     "bold": true
-    },
-    {
-     "text": " or above. Against "
-    },
-    {
-     "text": "RFA",
-     "bold": true
-    },
-    {
-     "text": ", a Michigan comparison (Wahl, J Clin Oncol 2016) found similar 2-year control overall and better control with SBRT for tumours "
-    },
-    {
-     "text": "2 cm or larger",
-     "bold": true
-    },
-    {
-     "text": ". A Korean randomised non-inferiority trial (Kim, J Hepatol 2021) found "
-    },
-    {
-     "text": "proton therapy non-inferior to RFA",
-     "bold": true
-    },
-    {
-     "text": " for recurrent or residual small HCC."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-h2-protons",
-   "content": [
-    {
-     "text": "Protons",
-     "bold": true
-    },
-    {
-     "text": " stop at the Bragg peak, so the low-dose bath through uninvolved liver shrinks; this matters most for "
-    },
-    {
-     "text": "large tumours, small livers and Child-Pugh B",
-     "bold": true
-    },
-    {
-     "text": ". In a multi-institutional phase 2 trial (Hong, J Clin Oncol 2016), hypofractionated protons ("
-    },
-    {
-     "text": "67.5 Gy(RBE) in 15 fractions",
-     "bold": true
-    },
-    {
-     "text": ", 58.05 Gy(RBE) for central tumours) gave 2-year local control of about "
-    },
-    {
-     "text": "95%",
-     "bold": true
-    },
-    {
-     "text": " in HCC, with little toxicity. The randomised Loma Linda trial against TACE is summarised in the previous note. "
-    },
-    {
-     "text": "NRG GI003",
-     "bold": true
-    },
-    {
-     "text": " randomises protons against photons (both hypofractionated) in unresectable HCC with "
-    },
-    {
-     "text": "overall survival",
-     "bold": true
-    },
-    {
-     "text": " as the primary end point; its result will decide whether protons should be preferred. "
-    },
-    {
-     "text": "Carbon ions",
-     "bold": true
-    },
-    {
-     "text": " (Japan, China, Europe) add higher biological effectiveness and are used in very large tumours. India's proton capacity is small (one operational centre in Chennai since 2019, with others under construction), so most Indian patients are treated with photons."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-h2-trials",
-   "caption": "Key randomised and pivotal liver radiation trials (our summary)",
-   "rowHeaders": true,
-   "columns": [
-    "Trial",
-    "Comparison",
-    "Main result"
-   ],
-   "rows": [
-    {
-     "id": "r-h2-trials-1",
-     "cells": [
-      [
-       {
-        "text": "NRG/RTOG 1112 (2025)"
-       }
-      ],
-      [
-       {
-        "text": "SBRT then sorafenib vs sorafenib, Child-Pugh A, advanced HCC"
-       }
-      ],
-      [
-       {
-        "text": "OS 15.8 vs 12.3 months; PFS 9.2 vs 5.5 months; no more grade 3+ toxicity"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-trials-2",
-     "cells": [
-      [
-       {
-        "text": "START (2018)"
-       }
-      ],
-      [
-       {
-        "text": "TACE plus 45 Gy RT vs sorafenib, portal vein invasion"
-       }
-      ],
-      [
-       {
-        "text": "Better PFS, response and OS (55 vs 43 weeks)"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-trials-3",
-     "cells": [
-      [
-       {
-        "text": "Bush, Loma Linda (2016; final 2023)"
-       }
-      ],
-      [
-       {
-        "text": "Protons 70.2 Gy(RBE)/15 vs TACE"
-       }
-      ],
-      [
-       {
-        "text": "Better local control trend, fewer hospital days; same OS"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-trials-4",
-     "cells": [
-      [
-       {
-        "text": "Hong, phase 2 (2016)"
-       }
-      ],
-      [
-       {
-        "text": "Protons 67.5 Gy(RBE)/15, single arm"
-       }
-      ],
-      [
-       {
-        "text": "2-year local control about 95% (HCC)"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-trials-5",
-     "cells": [
-      [
-       {
-        "text": "Kim, Korea (2021)"
-       }
-      ],
-      [
-       {
-        "text": "Protons vs RFA, recurrent small HCC"
-       }
-      ],
-      [
-       {
-        "text": "Protons non-inferior for local progression-free survival"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-trials-6",
-     "cells": [
-      [
-       {
-        "text": "NRG GI003 (ongoing)"
-       }
-      ],
-      [
-       {
-        "text": "Protons vs photons, unresectable HCC"
-       }
-      ],
-      [
-       {
-        "text": "Primary end point OS; awaited"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-h2-1112-trap",
-   "title": "Where people go wrong: \"RTOG 1112 tells us to add SBRT to immunotherapy\"",
-   "content": [
-    {
-     "text": "RTOG 1112 used "
-    },
-    {
-     "text": "sorafenib",
-     "bold": true
-    },
-    {
-     "text": ", which first-line immunotherapy has replaced. It proves that liver radiation can lengthen life in advanced HCC; whether SBRT adds to "
-    },
-    {
-     "text": "atezolizumab-bevacizumab",
-     "bold": true
-    },
-    {
-     "text": " is being tested now. Outside a trial, adding SBRT to immunotherapy is a case-by-case decision, best for a dominant tumour or a thrombus that threatens the main portal vein."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-q-h2-1112",
-   "questionId": "q-h2-1112"
-  },
-  {
-   "type": "question",
-   "id": "b-q-h2-gi003",
-   "questionId": "q-h2-gi003"
-  },
-  {
-   "type": "heading",
-   "id": "h-h2-technique",
-   "level": 1,
-   "text": "Technique: simulation, motion, volumes and dose",
-   "minutes": 11
-  },
-  {
-   "type": "list",
-   "id": "b-h2-sim",
-   "style": "bullet",
-   "items": [
-    {
-     "id": "i1",
-     "text": [
-      {
-       "text": "Position",
-       "bold": true
-      },
-      {
-       "text": ": supine, arms above the head, in a vacuum bag; fast for 2 to 3 hours so the stomach is similar each day."
-      }
-     ]
-    },
-    {
-     "id": "i2",
-     "text": [
-      {
-       "text": "4D CT",
-       "bold": true
-      },
-      {
-       "text": " to measure tumour motion; add the motion strategy (compression, breath-hold or gating) at simulation, not later."
-      }
-     ]
-    },
-    {
-     "id": "i3",
-     "text": [
-      {
-       "text": "Multiphase IV contrast",
-       "bold": true
-      },
-      {
-       "text": ": arterial phase shows HCC enhancement, portal venous phase the washout and vessels, and the delayed phase the capsule."
-      }
-     ]
-    },
-    {
-     "id": "i4",
-     "text": [
-      {
-       "text": "Fuse a contrast MRI",
-       "bold": true
-      },
-      {
-       "text": " (ideally in the treatment breathing phase), including the hepatobiliary phase if gadoxetate is used."
-      }
-     ]
-    },
-    {
-     "id": "i5",
-     "text": [
-      {
-       "text": "Surrogates for daily matching",
-       "bold": true
-      },
-      {
-       "text": ": 1 to 3 gold fiducials, retained lipiodol, surgical clips or biliary stents; without them, match on the liver outline."
-      }
-     ]
-    },
-    {
-     "id": "i6",
-     "text": [
-      {
-       "text": "Oral contrast",
-       "bold": true
-      },
-      {
-       "text": " or a careful CT read to outline stomach, duodenum and bowel next to the target."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-h2-motion",
-   "content": [
-    {
-     "text": "The liver moves mostly "
-    },
-    {
-     "text": "craniocaudally",
-     "bold": true
-    },
-    {
-     "text": ", typically 1 to 2 cm with quiet breathing (fiducial studies report about 18 mm craniocaudal against 3 to 5 mm in the other axes), and it also rotates and deforms. "
-    },
-    {
-     "text": "AAPM TG-76",
-     "bold": true
-    },
-    {
-     "text": " advises motion management when the target moves more than "
-    },
-    {
-     "text": "5 mm",
-     "bold": true
-    },
-    {
-     "text": " or when it lets more normal tissue be spared. Passive options are an "
-    },
-    {
-     "text": "ITV",
-     "bold": true
-    },
-    {
-     "text": " built from all 4D phases and "
-    },
-    {
-     "text": "abdominal compression",
-     "bold": true
-    },
-    {
-     "text": "; active options are "
-    },
-    {
-     "text": "breath-hold",
-     "bold": true
-    },
-    {
-     "text": " (often with an active breathing coordinator), "
-    },
-    {
-     "text": "respiratory gating",
-     "bold": true
-    },
-    {
-     "text": " (beam on for about 30 to 40% of the cycle) and "
-    },
-    {
-     "text": "tracking",
-     "bold": true
-    },
-    {
-     "text": ". With gating or breath-hold and daily imaging, margins shrink from the 1 to 2 cm of the 3D era to a few millimetres."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-h2-volumes",
-   "content": [
-    {
-     "text": "GTV",
-     "bold": true
-    },
-    {
-     "text": ": the enhancing tumour plus any tumour thrombus. "
-    },
-    {
-     "text": "CTV",
-     "bold": true
-    },
-    {
-     "text": ": usually the GTV with "
-    },
-    {
-     "text": "little or no expansion",
-     "bold": true
-    },
-    {
-     "text": " for HCC (0 to 5 mm in most protocols), extended to cover a tumour thrombus, or an incompletely treated TACE or ablation cavity at risk. "
-    },
-    {
-     "text": "No elective nodes.",
-     "bold": true
-    },
-    {
-     "text": " "
-    },
-    {
-     "text": "ITV",
-     "bold": true
-    },
-    {
-     "text": " from 4D CT when free breathing. "
-    },
-    {
-     "text": "PTV",
-     "bold": true
-    },
-    {
-     "text": ": 3 to 5 mm with SBRT and daily image guidance, more when motion control is poor. Plan with "
-    },
-    {
-     "text": "VMAT or multiple non-coplanar beams",
-     "bold": true
-    },
-    {
-     "text": " for a steep fall-off. On a "
-    },
-    {
-     "text": "MR-linac",
-     "bold": true
-    },
-    {
-     "text": ", the tumour is seen directly and the plan can be adapted to each day's anatomy, which helps tumours next to bowel."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-h2-dose",
-   "caption": "Common HCC schedules and their BED10 (our calculation; choose by liver function, tumour size and nearby bowel)",
-   "rowHeaders": true,
-   "columns": [
-    "Schedule",
-    "BED10 (Gy)",
-    "Typical use"
-   ],
-   "rows": [
-    {
-     "id": "r-h2-dose-1",
-     "cells": [
-      [
-       {
-        "text": "54 Gy in 3 fractions"
-       }
-      ],
-      [
-       {
-        "text": "151"
-       }
-      ],
-      [
-       {
-        "text": "Small peripheral tumour, Child-Pugh A, far from bowel"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-dose-2",
-     "cells": [
-      [
-       {
-        "text": "45 Gy in 3 fractions"
-       }
-      ],
-      [
-       {
-        "text": "113"
-       }
-      ],
-      [
-       {
-        "text": "Child-Pugh A, tumour up to about 5 cm"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-dose-3",
-     "cells": [
-      [
-       {
-        "text": "50 Gy in 5 fractions"
-       }
-      ],
-      [
-       {
-        "text": "100"
-       }
-      ],
-      [
-       {
-        "text": "Common Child-Pugh A schedule; RTOG 1112 upper dose level"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-dose-4",
-     "cells": [
-      [
-       {
-        "text": "40 Gy in 5 fractions"
-       }
-      ],
-      [
-       {
-        "text": "72"
-       }
-      ],
-      [
-       {
-        "text": "Child-Pugh B7, or larger volume"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-dose-5",
-     "cells": [
-      [
-       {
-        "text": "30 Gy in 5 fractions"
-       }
-      ],
-      [
-       {
-        "text": "48"
-       }
-      ],
-      [
-       {
-        "text": "Bowel next to target, or large liver volume; lower end of RTOG 1112"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-dose-6",
-     "cells": [
-      [
-       {
-        "text": "67.5 Gy in 15 fractions"
-       }
-      ],
-      [
-       {
-        "text": "98"
-       }
-      ],
-      [
-       {
-        "text": "Large or central tumour (photons or protons; 58.05 Gy if central)"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-dose-7",
-     "cells": [
-      [
-       {
-        "text": "45 Gy in 15 to 18 fractions (2.5 to 3 Gy)"
-       }
-      ],
-      [
-       {
-        "text": "56 to 59"
-       }
-      ],
-      [
-       {
-        "text": "Portal vein thrombus with TACE (START)"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-h2-response",
-   "content": [
-    {
-     "text": "Response after SBRT is slow and looks odd. "
-    },
-    {
-     "text": "Arterial enhancement and washout may persist for months",
-     "bold": true
-    },
-    {
-     "text": " without residual tumour, and the surrounding liver shows a wedge of enhancement (early inflammation, later fibrosis) that matches the high-dose region. A Michigan radiology-pathology study showed that persistent enhancement in a lesion that is "
-    },
-    {
-     "text": "not growing",
-     "bold": true
-    },
-    {
-     "text": " during the first year is usually not viable tumour. Use the "
-    },
-    {
-     "text": "LI-RADS treatment response algorithm for radiation",
-     "bold": true
-    },
-    {
-     "text": " or mRECIST, compare with the dose distribution, and do not call failure on enhancement alone in the first 6 to 12 months."
-    }
-   ]
-  },
-  {
-   "type": "pearl",
-   "id": "b-h2-response-pearl",
-   "content": [
-    {
-     "text": "After liver SBRT, call progression on growth, not on enhancement.",
-     "bold": true
-    },
-    {
-     "text": " Overlay the isodose lines on the follow-up scan before you or the hepatologist re-treat."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-q-h2-bed",
-   "questionId": "q-h2-bed"
-  },
-  {
-   "type": "question",
-   "id": "b-q-h2-ctv",
-   "questionId": "q-h2-ctv"
-  },
-  {
-   "type": "question",
-   "id": "b-q-h2-response",
-   "questionId": "q-h2-response"
-  },
-  {
-   "type": "heading",
-   "id": "h-h2-rild",
-   "level": 1,
-   "text": "Liver tolerance: RILD, Child-Pugh decline and constraints",
-   "minutes": 11
-  },
-  {
-   "type": "text",
-   "id": "b-h2-rild",
-   "content": [
-    {
-     "text": "Radiation-induced liver disease (RILD)",
-     "bold": true
-    },
-    {
-     "text": " comes in two forms. "
-    },
-    {
-     "text": "Classic RILD",
-     "bold": true
-    },
-    {
-     "text": " appears 2 weeks to 3 months after RT (often at 4 to 8 weeks) with "
-    },
-    {
-     "text": "anicteric hepatomegaly, ascites and alkaline phosphatase over twice normal",
-     "bold": true
-    },
-    {
-     "text": ", while transaminases and bilirubin stay near normal; the lesion is "
-    },
-    {
-     "text": "veno-occlusive",
-     "bold": true
-    },
-    {
-     "text": " (central vein fibrosis and sinusoidal congestion). It is seen even when baseline liver function was good. "
-    },
-    {
-     "text": "Non-classic RILD",
-     "bold": true
-    },
-    {
-     "text": " is the usual pattern in cirrhotic HCC: within 3 months, "
-    },
-    {
-     "text": "transaminases over 5 times normal",
-     "bold": true
-    },
-    {
-     "text": " or a "
-    },
-    {
-     "text": "Child-Pugh rise of 2 points or more",
-     "bold": true
-    },
-    {
-     "text": ", without the classic picture. Treatment is supportive (diuretics, paracentesis, nutrition); there is no proven antidote, so prevention is everything."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-h2-quantec",
-   "content": [
-    {
-     "text": "QUANTEC (Pan, IJROBP 2010) turned the volume effect into limits. With conventional fractionation, keep the "
-    },
-    {
-     "text": "mean dose to normal liver (liver minus GTV) under about 28 Gy",
-     "bold": true
-    },
-    {
-     "text": " for primary liver cancer and "
-    },
-    {
-     "text": "under 32 Gy",
-     "bold": true
-    },
-    {
-     "text": " for metastases; whole-liver palliation is held to about 21 Gy in 7 fractions. For SBRT, QUANTEC gives two complementary rules: a "
-    },
-    {
-     "text": "critical volume",
-     "bold": true
-    },
-    {
-     "text": " of at least "
-    },
-    {
-     "text": "700 cc of normal liver receiving under 15 Gy",
-     "bold": true
-    },
-    {
-     "text": " in 3 to 5 fractions (borrowed from the safe remnant after hepatectomy), and a "
-    },
-    {
-     "text": "mean liver dose under about 13 Gy in 3 fractions or 18 Gy in 6 fractions",
-     "bold": true
-    },
-    {
-     "text": " for HCC (about 15 and 20 Gy for metastases). In cirrhotic Child-Pugh A livers treated with 3D-CRT, a Chinese series (Liang, IJROBP 2006) put the tolerated mean dose at about "
-    },
-    {
-     "text": "23 Gy",
-     "bold": true
-    },
-    {
-     "text": ", and the degree of cirrhosis was the strongest predictor of RILD."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-h2-constraints",
-   "caption": "Uninvolved-liver mean dose limits by liver function and fractionation (selected from ASTRO 2022; check the full guideline table for luminal organs)",
-   "rowHeaders": true,
-   "columns": [
-    "Liver",
-    "3 fractions",
-    "5 fractions",
-    "15 fractions",
-    "20 or more fractions"
-   ],
-   "rows": [
-    {
-     "id": "r-h2-constraints-1",
-     "cells": [
-      [
-       {
-        "text": "Non-cirrhotic"
-       }
-      ],
-      [
-       {
-        "text": "Under 12 to 15 Gy"
-       }
-      ],
-      [
-       {
-        "text": "Under 15 to 18 Gy"
-       }
-      ],
-      [
-       {
-        "text": "Under 24 Gy"
-       }
-      ],
-      [
-       {
-        "text": "Under 32 Gy"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-constraints-2",
-     "cells": [
-      [
-       {
-        "text": "Child-Pugh A"
-       }
-      ],
-      [
-       {
-        "text": "Under 10 to 12 Gy"
-       }
-      ],
-      [
-       {
-        "text": "Under 13 to 15 Gy"
-       }
-      ],
-      [
-       {
-        "text": "Under 20 Gy"
-       }
-      ],
-      [
-       {
-        "text": "Under 30 Gy"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-h2-constraints-3",
-     "cells": [
-      [
-       {
-        "text": "Child-Pugh B7"
-       }
-      ],
-      [
-       {
-        "text": "Not recommended"
-       }
-      ],
-      [
-       {
-        "text": "Under 8 to 10 Gy"
-       }
-      ],
-      [
-       {
-        "text": "Under 16 Gy"
-       }
-      ],
-      [
-       {
-        "text": "Under 24 Gy"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-h2-cp-decline",
-   "content": [
-    {
-     "text": "In practice the commonest liver harm is not classic RILD but a "
-    },
-    {
-     "text": "fall in liver function",
-     "bold": true
-    },
-    {
-     "text": ". After SBRT, a Child-Pugh rise of 2 points within 3 months occurs in roughly "
-    },
-    {
-     "text": "10 to 20%",
-     "bold": true
-    },
-    {
-     "text": " of Child-Pugh A patients and in a much larger share of "
-    },
-    {
-     "text": "Child-Pugh B",
-     "bold": true
-    },
-    {
-     "text": " patients; in one Canadian series of Child-Pugh B and C patients, about two thirds declined. Risk rises with a higher baseline score or ALBI grade, a larger mean liver dose, low platelets, prior TACE and "
-    },
-    {
-     "text": "hepatitis B reactivation",
-     "bold": true
-    },
-    {
-     "text": ". Two practical rules follow: "
-    },
-    {
-     "text": "check HBV DNA and give antiviral prophylaxis",
-     "bold": true
-    },
-    {
-     "text": ", and "
-    },
-    {
-     "text": "stop anti-angiogenic drugs",
-     "bold": true
-    },
-    {
-     "text": " (sorafenib, lenvatinib, bevacizumab) around radiation, because bowel perforation and bleeding have been reported with them; most centres pause them for about a week either side."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-h2-oar",
-   "content": [
-    {
-     "text": "Other organs set the dose as often as the liver does. "
-    },
-    {
-     "text": "Stomach and duodenum",
-     "bold": true
-    },
-    {
-     "text": " (left-lobe and lower right-lobe tumours) risk ulcer and bleeding; ASTRO 2022 gives near-point (D0.03 cc) limits of about "
-    },
-    {
-     "text": "22 Gy in 3 fractions",
-     "bold": true
-    },
-    {
-     "text": " and "
-    },
-    {
-     "text": "32 Gy in 5 fractions",
-     "bold": true
-    },
-    {
-     "text": ". "
-    },
-    {
-     "text": "Central bile ducts",
-     "bold": true
-    },
-    {
-     "text": " (hilar tumours) can stricture after high doses, causing cholangitis and jaundice months later. Dome tumours bring "
-    },
-    {
-     "text": "lung, heart and oesophagus",
-     "bold": true
-    },
-    {
-     "text": "; peripheral tumours bring "
-    },
-    {
-     "text": "chest wall pain and rib fracture",
-     "bold": true
-    },
-    {
-     "text": ". Acute effects are fatigue, nausea (left-lobe targets), and a transient transaminase rise. Grade all events with "
-    },
-    {
-     "text": "CTCAE v5",
-     "bold": true
-    },
-    {
-     "text": ", including the liver enzyme and ascites items."
-    }
-   ]
-  },
-  {
-   "type": "pearl",
-   "id": "b-h2-oar-pearl",
-   "content": [
-    {
-     "text": "For a tumour touching the duodenum, lower the dose before you compromise the bowel limit.",
-     "bold": true
-    },
-    {
-     "text": " Local control falls a little at lower dose; a duodenal ulcer bleeding in a cirrhotic patient with varices can be fatal."
-    }
-   ]
-  },
-  {
-   "type": "india",
-   "id": "b-h2-india",
-   "content": [
-    {
-     "text": "In India most HCC is "
-    },
-    {
-     "text": "HBV-related",
-     "bold": true
-    },
-    {
-     "text": ", so "
-    },
-    {
-     "text": "HBV reactivation",
-     "bold": true
-    },
-    {
-     "text": " is a real cause of liver failure after liver RT, TACE or immunotherapy: check "
-    },
-    {
-     "text": "HBsAg and HBV DNA",
-     "bold": true
-    },
-    {
-     "text": " and start "
-    },
-    {
-     "text": "tenofovir or entecavir",
-     "bold": true
-    },
-    {
-     "text": " before treatment, as the INASL consensus advises. Many centres without SBRT capability use "
-    },
-    {
-     "text": "moderately hypofractionated IMRT",
-     "bold": true
-    },
-    {
-     "text": " (for example 50 to 60 Gy in 15 to 20 fractions) with daily CBCT and abdominal compression, keeping within the 15- and 20-fraction mean liver limits above. SBRT use is spreading but uneven: in a national survey led from Tata Memorial Centre, about a third of radiation oncologists practised liver SBRT, citing lack of motion management, imaging and training as barriers. Proton therapy is available at one Chennai centre, so the choice in most Indian departments is between photon SBRT and hypofractionated IMRT."
-    }
-   ],
-   "sources": [
-    "Kumar A et al. J Clin Exp Hepatol 2020;10:43 (INASL Puri II consensus on HCC)",
-    "Lewis S et al. Indian J Cancer 2021;58:532 (survey of liver and pancreatic SBRT practice in India)"
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-q-h2-rild",
-   "questionId": "q-h2-rild"
-  },
-  {
-   "type": "question",
-   "id": "b-q-h2-critical",
-   "questionId": "q-h2-critical"
-  },
-  {
-   "type": "question",
-   "id": "b-q-h2-cpb",
-   "questionId": "q-h2-cpb"
-  },
-  {
-   "type": "summary",
-   "id": "b-h2-sum",
-   "points": [
-    {
-     "id": "p1",
-     "text": [
-      {
-       "text": "The liver is a parallel organ: whole-liver tolerance is about 30 Gy, but small volumes take ablative doses."
-      }
-     ]
-    },
-    {
-     "id": "p2",
-     "text": [
-      {
-       "text": "NRG/RTOG 1112: SBRT before sorafenib improved OS (15.8 vs 12.3 months) and PFS without more serious toxicity."
-      }
-     ]
-    },
-    {
-     "id": "p3",
-     "text": [
-      {
-       "text": "Protons spare more liver; Hong 2016 gave 95% 2-year control with 67.5 Gy(RBE)/15; NRG GI003 tests protons vs photons for survival."
-      }
-     ]
-    },
-    {
-     "id": "p4",
-     "text": [
-      {
-       "text": "Simulate with 4D CT, multiphase contrast and MRI fusion; manage motion over 5 mm; CTV is GTV plus 0 to 5 mm with no elective nodes."
-      }
-     ]
-    },
-    {
-     "id": "p5",
-     "text": [
-      {
-       "text": "Aim for BED10 near 100 Gy when liver and bowel allow (for example 50 Gy/5 or 45 Gy/3); lower for Child-Pugh B7 and bowel-adjacent tumours."
-      }
-     ]
-    },
-    {
-     "id": "p6",
-     "text": [
-      {
-       "text": "Classic RILD: anicteric ascites and ALP rise; non-classic: transaminases over 5x or Child-Pugh up by 2."
-      }
-     ]
-    },
-    {
-     "id": "p7",
-     "text": [
-      {
-       "text": "QUANTEC: mean normal liver under 28 Gy (conventional); 700 cc under 15 Gy for SBRT; ASTRO 2022 tightens limits by Child-Pugh class."
-      }
-     ]
-    },
-    {
-     "id": "p8",
-     "text": [
-      {
-       "text": "Check HBV DNA and give prophylaxis; pause anti-angiogenic drugs; judge response by growth, not enhancement."
-      }
-     ]
-    }
-   ]
-  }
- ],
- "questions": [
-  {
-   "id": "q-h2-1112",
-   "stem": [
-    {
-     "text": "What did NRG/RTOG 1112 show for patients with advanced HCC?"
-    }
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": [
-      {
-       "text": "SBRT before sorafenib improved overall and progression-free survival without more serious toxicity"
-      }
-     ]
-    },
-    {
-     "key": "B",
-     "text": [
-      {
-       "text": "SBRT improved progression-free survival only"
-      }
-     ]
-    },
-    {
-     "key": "C",
-     "text": [
-      {
-       "text": "SBRT improved survival but doubled grade 3 liver toxicity"
-      }
-     ]
-    },
-    {
-     "key": "D",
-     "text": [
-      {
-       "text": "SBRT was equivalent to sorafenib alone"
-      }
-     ]
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": [
-      {
-       "text": "The PFS gain was the larger effect, but OS also improved (15.8 vs 12.3 months)."
-      }
-     ],
-     "C": [
-      {
-       "text": "Fear of liver toxicity is reasonable, but grade 3+ adverse events were not increased."
-      }
-     ],
-     "D": [
-      {
-       "text": "The trial closed early with 177 patients, which can make a result look equivocal, but the adjusted OS difference was significant."
-      }
-     ]
-    },
-    "whyRight": [
-     {
-      "text": "SBRT (27.5 to 50 Gy in 5 fractions) followed by sorafenib improved median "
-     },
-     {
-      "text": "OS (15.8 vs 12.3 months)",
-      "bold": true
-     },
-     {
-      "text": " and "
-     },
-     {
-      "text": "PFS (9.2 vs 5.5 months)",
-      "bold": true
-     },
-     {
-      "text": ", with better quality of life and "
-     },
-     {
-      "text": "no excess grade 3+ toxicity",
-      "bold": true
-     },
-     {
-      "text": "."
-     }
-    ],
-    "memoryCues": [
-     [
-      {
-       "text": "1112: one radiation course, about three months more life."
-      }
-     ]
-    ],
-    "allOptions": {
-     "A": [
-      {
-       "text": "Correct."
-      }
-     ],
-     "B": [
-      {
-       "text": "OS improved too."
-      }
-     ],
-     "C": [
-      {
-       "text": "No toxicity excess."
-      }
-     ],
-     "D": [
-      {
-       "text": "Not equivalent."
-      }
-     ]
-    },
-    "references": [
-     {
-      "source": "Dawson LA et al. JAMA Oncol 2025;11:136"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "evidence",
-    "SBRT"
-   ],
-   "teaches": [
-    "b-h2-1112"
-   ]
-  },
-  {
-   "id": "q-h2-gi003",
-   "stem": [
-    {
-     "text": "What is NRG GI003 testing?"
-    }
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": [
-      {
-       "text": "SBRT vs RFA for small HCC"
-      }
-     ]
-    },
-    {
-     "key": "B",
-     "text": [
-      {
-       "text": "Proton vs photon radiotherapy for unresectable HCC, with overall survival as the primary end point"
-      }
-     ]
-    },
-    {
-     "key": "C",
-     "text": [
-      {
-       "text": "Radioembolisation vs TACE"
-      }
-     ]
-    },
-    {
-     "key": "D",
-     "text": [
-      {
-       "text": "SBRT plus immunotherapy vs immunotherapy"
-      }
-     ]
-    }
-   ],
-   "correct": "B",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": [
-      {
-       "text": "SBRT vs RFA is an open question, but GI003 is not that trial."
-      }
-     ],
-     "C": [
-      {
-       "text": "Radioembolisation vs TACE was TRACE."
-      }
-     ],
-     "D": [
-      {
-       "text": "SBRT with immunotherapy is being tested in other trials."
-      }
-     ]
-    },
-    "whyRight": [
-     {
-      "text": "NRG GI003 randomises "
-     },
-     {
-      "text": "protons vs photons",
-      "bold": true
-     },
-     {
-      "text": " in unresectable or locally recurrent HCC, both hypofractionated, with "
-     },
-     {
-      "text": "overall survival",
-      "bold": true
-     },
-     {
-      "text": " as the primary end point: the hypothesis is that sparing more liver lets patients live longer."
-     }
-    ],
-    "memoryCues": [
-     [
-      {
-       "text": "GI003: does sparing the liver with protons buy survival?"
-      }
-     ]
-    ],
-    "allOptions": {
-     "A": [
-      {
-       "text": "Wrong question."
-      }
-     ],
-     "B": [
-      {
-       "text": "Correct."
-      }
-     ],
-     "C": [
-      {
-       "text": "That is TRACE."
-      }
-     ],
-     "D": [
-      {
-       "text": "Not GI003."
-      }
-     ]
-    },
-    "references": [
-     {
-      "source": "NRG Oncology GI003 protocol, NCT03186898"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "protons"
-   ],
-   "teaches": [
-    "b-h2-protons"
-   ]
-  },
-  {
-   "id": "q-h2-bed",
-   "stem": [
-    {
-     "text": "What is the BED10 of 45 Gy in 3 fractions?"
-    }
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": [
-      {
-       "text": "72 Gy"
-      }
-     ]
-    },
-    {
-     "key": "B",
-     "text": [
-      {
-       "text": "100 Gy"
-      }
-     ]
-    },
-    {
-     "key": "C",
-     "text": [
-      {
-       "text": "112.5 Gy"
-      }
-     ]
-    },
-    {
-     "key": "D",
-     "text": [
-      {
-       "text": "151 Gy"
-      }
-     ]
-    }
-   ],
-   "correct": "C",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": [
-      {
-       "text": "72 Gy is the BED10 of 40 Gy in 5 fractions."
-      }
-     ],
-     "B": [
-      {
-       "text": "100 Gy is the BED10 of 50 Gy in 5 fractions."
-      }
-     ],
-     "D": [
-      {
-       "text": "151 Gy is the BED10 of 54 Gy in 3 fractions."
-      }
-     ]
-    },
-    "whyRight": [
-     {
-      "text": "BED = nd x (1 + d/(alpha/beta)). With 15 Gy per fraction: "
-     },
-     {
-      "text": "45 x (1 + 15/10) = 45 x 2.5 = 112.5 Gy",
-      "bold": true
-     },
-     {
-      "text": "."
-     }
-    ],
-    "memoryCues": [
-     [
-      {
-       "text": "BED = total dose x (1 + dose per fraction / alpha-beta)."
-      }
-     ]
-    ],
-    "allOptions": {
-     "A": [
-      {
-       "text": "40/5."
-      }
-     ],
-     "B": [
-      {
-       "text": "50/5."
-      }
-     ],
-     "C": [
-      {
-       "text": "Correct."
-      }
-     ],
-     "D": [
-      {
-       "text": "54/3."
-      }
-     ]
-    },
-    "references": [
-     {
-      "source": "Fowler JF. Br J Radiol 1989;62:679"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "radiobiology"
-   ],
-   "teaches": [
-    "b-h2-dose"
-   ]
-  },
-  {
-   "id": "q-h2-ctv",
-   "stem": [
-    {
-     "text": "How is the CTV usually defined for SBRT to HCC?"
-    }
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": [
-      {
-       "text": "GTV plus 1.5 cm and the hepatoduodenal ligament nodes"
-      }
-     ]
-    },
-    {
-     "key": "B",
-     "text": [
-      {
-       "text": "GTV with little or no expansion, including tumour thrombus; no elective nodes"
-      }
-     ]
-    },
-    {
-     "key": "C",
-     "text": [
-      {
-       "text": "The whole involved lobe"
-      }
-     ]
-    },
-    {
-     "key": "D",
-     "text": [
-      {
-       "text": "GTV plus 1 cm along the portal vein"
-      }
-     ]
-    }
-   ],
-   "correct": "B",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": [
-      {
-       "text": "Nodal CTVs belong to cholangiocarcinoma, which spreads to hepatoduodenal nodes; HCC rarely does."
-      }
-     ],
-     "C": [
-      {
-       "text": "Lobar treatment is the radioembolisation concept, and would waste liver tolerance."
-      }
-     ],
-     "D": [
-      {
-       "text": "A thrombus is included in the GTV itself; a routine 1 cm vascular margin is not standard."
-      }
-     ]
-    },
-    "whyRight": [
-     {
-      "text": "HCC is usually well circumscribed and rarely spreads to nodes, so the "
-     },
-     {
-      "text": "CTV is the GTV with 0 to 5 mm",
-      "bold": true
-     },
-     {
-      "text": ", including any tumour thrombus, and "
-     },
-     {
-      "text": "no elective nodal irradiation",
-      "bold": true
-     },
-     {
-      "text": ". Margins for motion and set-up go into the ITV and PTV."
-     }
-    ],
-    "memoryCues": [
-     [
-      {
-       "text": "HCC: CTV hugs the GTV; nodes are not elective."
-      }
-     ]
-    ],
-    "allOptions": {
-     "A": [
-      {
-       "text": "That is biliary practice."
-      }
-     ],
-     "B": [
-      {
-       "text": "Correct."
-      }
-     ],
-     "C": [
-      {
-       "text": "Wastes liver."
-      }
-     ],
-     "D": [
-      {
-       "text": "Not routine."
-      }
-     ]
-    },
-    "references": [
-     {
-      "source": "Apisarnthanarax S et al. Pract Radiat Oncol 2022;12:28"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "contouring"
-   ],
-   "teaches": [
-    "b-h2-volumes"
-   ]
-  },
-  {
-   "id": "q-h2-response",
-   "stem": [
-    {
-     "text": "Three months after SBRT a 3 cm HCC still shows arterial enhancement and washout, and its size is unchanged. What is the best next step?"
-    }
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": [
-      {
-       "text": "Repeat TACE at once"
-      }
-     ]
-    },
-    {
-     "key": "B",
-     "text": [
-      {
-       "text": "Re-irradiate"
-      }
-     ]
-    },
-    {
-     "key": "C",
-     "text": [
-      {
-       "text": "Continue imaging surveillance; persistent enhancement without growth is common after SBRT"
-      }
-     ]
-    },
-    {
-     "key": "D",
-     "text": [
-      {
-       "text": "Start systemic therapy for progression"
-      }
-     ]
-    }
-   ],
-   "correct": "C",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": [
-      {
-       "text": "On ordinary criteria for TACE or ablation, persistent enhancement means residual tumour."
-      }
-     ],
-     "B": [
-      {
-       "text": "Re-treatment is for proven growth, and adds liver dose."
-      }
-     ],
-     "D": [
-      {
-       "text": "This is not progression: there is no growth and no new lesion."
-      }
-     ]
-    },
-    "whyRight": [
-     {
-      "text": "Enhancement can persist for months after SBRT without viable tumour. Without "
-     },
-     {
-      "text": "growth",
-      "bold": true
-     },
-     {
-      "text": ", keep imaging every 3 months and judge response with the radiation-specific LI-RADS treatment response algorithm or mRECIST."
-     }
-    ],
-    "memoryCues": [
-     [
-      {
-       "text": "SBRT response: wait and watch the size."
-      }
-     ]
-    ],
-    "allOptions": {
-     "A": [
-      {
-       "text": "Premature."
-      }
-     ],
-     "B": [
-      {
-       "text": "No proof of failure."
-      }
-     ],
-     "C": [
-      {
-       "text": "Correct."
-      }
-     ],
-     "D": [
-      {
-       "text": "Not progression."
-      }
-     ]
-    },
-    "references": [
-     {
-      "source": "Mendiratta-Lala M et al., University of Michigan radiology-pathology correlation of HCC after SBRT (Hepatology)"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "follow-up"
-   ],
-   "teaches": [
-    "b-h2-response"
-   ]
-  },
-  {
-   "id": "q-h2-rild",
-   "stem": [
-    {
-     "text": "Seven weeks after conformal RT for a large liver metastasis, a patient with a normal liver at baseline develops tense ascites and an enlarged liver. Bilirubin is normal, ALT is mildly raised and alkaline phosphatase is three times normal. What is the most likely diagnosis?"
-    }
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": [
-      {
-       "text": "Non-classic RILD"
-      }
-     ]
-    },
-    {
-     "key": "B",
-     "text": [
-      {
-       "text": "Classic RILD"
-      }
-     ]
-    },
-    {
-     "key": "C",
-     "text": [
-      {
-       "text": "Hepatitis B reactivation"
-      }
-     ]
-    },
-    {
-     "key": "D",
-     "text": [
-      {
-       "text": "Tumour progression with portal vein thrombosis"
-      }
-     ]
-    }
-   ],
-   "correct": "B",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": [
-      {
-       "text": "Non-classic RILD fits a cirrhotic liver with transaminases over 5 times normal or a Child-Pugh fall; this patient had a normal liver and only a mild ALT rise."
-      }
-     ],
-     "C": [
-      {
-       "text": "HBV flares raise transaminases sharply, not alkaline phosphatase with ascites."
-      }
-     ],
-     "D": [
-      {
-       "text": "Progression can cause ascites, but the timing and the anicteric, cholestatic-enzyme picture point to RILD."
-      }
-     ]
-    },
-    "whyRight": [
-     {
-      "text": "Classic RILD",
-      "bold": true
-     },
-     {
-      "text": ": 2 weeks to 3 months after RT, "
-     },
-     {
-      "text": "anicteric hepatomegaly, ascites and alkaline phosphatase over twice normal",
-      "bold": true
-     },
-     {
-      "text": ", from veno-occlusive injury. It can occur with a normal baseline liver."
-     }
-    ],
-    "memoryCues": [
-     [
-      {
-       "text": "Classic RILD: big liver, fluid, ALP up, no jaundice."
-      }
-     ]
-    ],
-    "allOptions": {
-     "A": [
-      {
-       "text": "Wrong pattern."
-      }
-     ],
-     "B": [
-      {
-       "text": "Correct."
-      }
-     ],
-     "C": [
-      {
-       "text": "Pattern is hepatitic."
-      }
-     ],
-     "D": [
-      {
-       "text": "Timing and enzymes fit RILD."
-      }
-     ]
-    },
-    "references": [
-     {
-      "source": "Pan CC et al. Int J Radiat Oncol Biol Phys 2010;76(3 Suppl):S94"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "toxicity"
-   ],
-   "teaches": [
-    "b-h2-rild"
-   ]
-  },
-  {
-   "id": "q-h2-critical",
-   "stem": [
-    {
-     "text": "QUANTEC's critical-volume rule for liver SBRT in 3 to 5 fractions is:"
-    }
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": [
-      {
-       "text": "At least 700 cc of normal liver receives under 15 Gy"
-      }
-     ]
-    },
-    {
-     "key": "B",
-     "text": [
-      {
-       "text": "At least 500 cc of normal liver receives under 21 Gy"
-      }
-     ]
-    },
-    {
-     "key": "C",
-     "text": [
-      {
-       "text": "Mean liver dose under 28 Gy"
-      }
-     ]
-    },
-    {
-     "key": "D",
-     "text": [
-      {
-       "text": "V30 under 60%"
-      }
-     ]
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": [
-      {
-       "text": "The numbers sound like a stricter Child-Pugh B rule, but the QUANTEC rule is 700 cc under 15 Gy."
-      }
-     ],
-     "C": [
-      {
-       "text": "Under 28 Gy is the conventional-fractionation mean liver dose for primary liver cancer."
-      }
-     ],
-     "D": [
-      {
-       "text": "V30 limits belong to conventional fractionation in other organs."
-      }
-     ]
-    },
-    "whyRight": [
-     {
-      "text": "Keep "
-     },
-     {
-      "text": "700 cc or more of uninvolved liver under 15 Gy",
-      "bold": true
-     },
-     {
-      "text": " in 3 to 5 fractions, the remnant volume that is safe after hepatectomy. Use it with the mean liver dose limit, not instead of it."
-     }
-    ],
-    "memoryCues": [
-     [
-      {
-       "text": "700 under 15."
-      }
-     ]
-    ],
-    "allOptions": {
-     "A": [
-      {
-       "text": "Correct."
-      }
-     ],
-     "B": [
-      {
-       "text": "Wrong numbers."
-      }
-     ],
-     "C": [
-      {
-       "text": "Conventional rule."
-      }
-     ],
-     "D": [
-      {
-       "text": "Not the QUANTEC SBRT rule."
-      }
-     ]
-    },
-    "references": [
-     {
-      "source": "Pan CC et al. Int J Radiat Oncol Biol Phys 2010;76(3 Suppl):S94"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "constraints"
-   ],
-   "teaches": [
-    "b-h2-quantec"
-   ]
-  },
-  {
-   "id": "q-h2-cpb",
-   "stem": [
-    {
-     "text": "A patient with Child-Pugh B7 cirrhosis has a 4 cm HCC. Which plan is most appropriate if SBRT is chosen?"
-    }
-   ],
-   "options": [
-    {
-     "key": "A",
-     "text": [
-      {
-       "text": "54 Gy in 3 fractions with mean liver dose 14 Gy"
-      }
-     ]
-    },
-    {
-     "key": "B",
-     "text": [
-      {
-       "text": "A lower dose, such as 30 to 40 Gy in 5 fractions, keeping the mean liver dose about 8 to 10 Gy or less"
-      }
-     ]
-    },
-    {
-     "key": "C",
-     "text": [
-      {
-       "text": "Whole-liver RT 30 Gy"
-      }
-     ]
-    },
-    {
-     "key": "D",
-     "text": [
-      {
-       "text": "SBRT is never possible in Child-Pugh B"
-      }
-     ]
-    }
-   ],
-   "correct": "B",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": [
-      {
-       "text": "This is a Child-Pugh A schedule; 3-fraction SBRT is not recommended in B7 and the mean liver dose is too high."
-      }
-     ],
-     "C": [
-      {
-       "text": "Whole-liver RT is palliative only and would overwhelm a B7 liver."
-      }
-     ],
-     "D": [
-      {
-       "text": "B7 patients can be treated with lower doses and tighter limits; series such as Indiana's used 40 Gy in 5 fractions."
-      }
-     ]
-    },
-    "whyRight": [
-     {
-      "text": "For "
-     },
-     {
-      "text": "Child-Pugh B7",
-      "bold": true
-     },
-     {
-      "text": ", ASTRO 2022 does not recommend 3-fraction SBRT and suggests a "
-     },
-     {
-      "text": "5-fraction mean liver dose under about 8 to 10 Gy",
-      "bold": true
-     },
-     {
-      "text": ". A reduced dose such as "
-     },
-     {
-      "text": "30 to 40 Gy in 5 fractions",
-      "bold": true
-     },
-     {
-      "text": " fits, with frank counselling about Child-Pugh decline."
-     }
-    ],
-    "memoryCues": [
-     [
-      {
-       "text": "B7: fewer Gy, more fractions, lower mean liver dose."
-      }
-     ]
-    ],
-    "allOptions": {
-     "A": [
-      {
-       "text": "Too much."
-      }
-     ],
-     "B": [
-      {
-       "text": "Correct."
-      }
-     ],
-     "C": [
-      {
-       "text": "Wrong intent and too toxic."
-      }
-     ],
-     "D": [
-      {
-       "text": "Too absolute."
-      }
-     ]
-    },
-    "references": [
-     {
-      "source": "Apisarnthanarax S et al. Pract Radiat Oncol 2022;12:28"
-     },
-     {
-      "source": "Andolino DL et al. Int J Radiat Oncol Biol Phys 2011;81:e447"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "constraints"
-   ],
-   "teaches": [
-    "b-h2-constraints",
-    "b-h2-cp-decline"
-   ]
-  }
- ],
- "cards": [
-  {
-   "id": "c-h2-1112",
-   "front": [
-    {
-     "text": "NRG/RTOG 1112: design and result?"
-    }
-   ],
-   "back": [
-    {
-     "text": "SBRT (27.5-50 Gy/5) then sorafenib vs sorafenib; OS 15.8 vs 12.3 months, PFS 9.2 vs 5.5 months; no more grade 3+ toxicity."
-    }
-   ],
-   "sourceBlockId": "b-h2-1112",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-gi003",
-   "front": [
-    {
-     "text": "NRG GI003?"
-    }
-   ],
-   "back": [
-    {
-     "text": "Randomised protons vs photons for unresectable HCC; primary end point overall survival."
-    }
-   ],
-   "sourceBlockId": "b-h2-protons",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-hong",
-   "front": [
-    {
-     "text": "Hong 2016 proton phase 2 schedule and result?"
-    }
-   ],
-   "back": [
-    {
-     "text": "67.5 Gy(RBE) in 15 fractions (58.05 central); 2-year local control about 95% in HCC."
-    }
-   ],
-   "sourceBlockId": "b-h2-protons",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-history",
-   "front": [
-    {
-     "text": "Classic whole-liver tolerance?"
-    }
-   ],
-   "back": [
-    {
-     "text": "About 30 Gy in 2 Gy fractions (Emami); RTOG 84-05: 33 Gy at 1.5 Gy bid caused RILD in about 10%."
-    }
-   ],
-   "sourceBlockId": "b-h2-history",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-wahl",
-   "front": [
-    {
-     "text": "SBRT vs RFA (Wahl 2016): who benefits most from SBRT?"
-    }
-   ],
-   "back": [
-    {
-     "text": "Tumours 2 cm or larger: better local control than RFA."
-    }
-   ],
-   "sourceBlockId": "b-h2-sbrt-series",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-tg76",
-   "front": [
-    {
-     "text": "When does AAPM TG-76 advise motion management?"
-    }
-   ],
-   "back": [
-    {
-     "text": "When target motion is more than 5 mm, or when it allows better normal-tissue sparing."
-    }
-   ],
-   "sourceBlockId": "b-h2-motion",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-motion",
-   "front": [
-    {
-     "text": "Main direction of liver motion with breathing?"
-    }
-   ],
-   "back": [
-    {
-     "text": "Craniocaudal, typically 1 to 2 cm; much less in the other axes."
-    }
-   ],
-   "sourceBlockId": "b-h2-motion",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-ctv",
-   "front": [
-    {
-     "text": "HCC SBRT CTV?"
-    }
-   ],
-   "back": [
-    {
-     "text": "GTV (including tumour thrombus) plus 0 to 5 mm; no elective nodes."
-    }
-   ],
-   "sourceBlockId": "b-h2-volumes",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-bed50",
-   "front": [
-    {
-     "text": "BED10 of 50 Gy in 5 fractions?"
-    }
-   ],
-   "back": [
-    {
-     "text": "100 Gy."
-    }
-   ],
-   "sourceBlockId": "b-h2-dose",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-resp",
-   "front": [
-    {
-     "text": "How to judge response after liver SBRT?"
-    }
-   ],
-   "back": [
-    {
-     "text": "By growth, not enhancement: enhancement can persist for months; use the LI-RADS radiation TR algorithm or mRECIST."
-    }
-   ],
-   "sourceBlockId": "b-h2-response",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-classic",
-   "front": [
-    {
-     "text": "Classic RILD?"
-    }
-   ],
-   "back": [
-    {
-     "text": "2 weeks to 3 months after RT: anicteric hepatomegaly, ascites, ALP over 2x normal; veno-occlusive pathology."
-    }
-   ],
-   "sourceBlockId": "b-h2-rild",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-nonclassic",
-   "front": [
-    {
-     "text": "Non-classic RILD?"
-    }
-   ],
-   "back": [
-    {
-     "text": "Within 3 months: transaminases over 5x normal or Child-Pugh rise of 2 or more points; typical in cirrhosis."
-    }
-   ],
-   "sourceBlockId": "b-h2-rild",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-mld",
-   "front": [
-    {
-     "text": "QUANTEC mean normal-liver dose limit, conventional fractionation?"
-    }
-   ],
-   "back": [
-    {
-     "text": "Under about 28 Gy for primary liver cancer; under 32 Gy for metastases."
-    }
-   ],
-   "sourceBlockId": "b-h2-quantec",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-700",
-   "front": [
-    {
-     "text": "QUANTEC critical-volume rule for liver SBRT?"
-    }
-   ],
-   "back": [
-    {
-     "text": "At least 700 cc of normal liver under 15 Gy in 3 to 5 fractions."
-    }
-   ],
-   "sourceBlockId": "b-h2-quantec",
-   "kind": "manual"
-  },
-  {
-   "id": "c-h2-antiangio",
-   "front": [
-    {
-     "text": "Sorafenib, lenvatinib or bevacizumab during liver RT?"
-    }
-   ],
-   "back": [
-    {
-     "text": "Pause around RT (about a week either side): bowel perforation and bleeding reported."
-    }
-   ],
-   "sourceBlockId": "b-h2-cp-decline",
-   "kind": "manual"
-  }
- ]
 }
