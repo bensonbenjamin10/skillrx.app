@@ -9,4 +9,6 @@
  */
 export const REVIEWED_CONTENTS: Readonly<Record<string, string>> = {
   'harrisons-21e': '9947f962170b2ec84c3c735391e20f4d3976657cf74a9059bd3a7378e99bf841',
+  /** Perez & Brady 8e (ADR-0031). Its pages are the ebook's PDF pages: the 8e ebook prints no page numbers. */
+  'perez-brady-8e': 'c8f33d804d0ececf33eecfd22ca5099ae7a898ab79dc6dd8111bac5209e8dad2',
 };
