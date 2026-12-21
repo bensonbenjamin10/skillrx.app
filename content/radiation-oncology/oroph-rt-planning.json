@@ -1,0 +1,2122 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "oroph-rt-planning",
+    "title": "Oropharyngeal cancer: radiation volumes, one neck or both, IMRT and follow-up",
+    "book": "perez-brady-8e",
+    "chapter": 51,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 39
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Ipsilateral neck irradiation tonsil",
+      "Oropharynx IMRT contouring",
+      "Unilateral neck radiotherapy",
+      "DARS trial",
+      "Re-irradiation oropharynx"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3221,
+      "to": 3268
+    },
+    "guidelines": [
+      "Grégoire V et al. CTV-P consensus, Radiother Oncol 2018",
+      "Biau J et al. nodal CTV selection update, Radiother Oncol 2019",
+      "ASTRO guideline: RT for oropharyngeal SCC (Sher, 2017)",
+      "NCCN Guidelines: Head and Neck Cancers (current version)",
+      "QUANTEC, IJROBP 2010",
+      "CTCAE v5"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-oroph3-ctvp",
+    "q-oroph3-ipsi"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-oroph3-volumes",
+      "level": 1,
+      "text": "Simulation and target volumes",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-sim",
+      "content": [
+        {
+          "text": "Simulate "
+        },
+        {
+          "text": "supine with the neck gently extended",
+          "bold": true
+        },
+        {
+          "text": ", the head in a rigid head rest and a "
+        },
+        {
+          "text": "thermoplastic mask over head and shoulders",
+          "bold": true
+        },
+        {
+          "text": ", with the shoulders pulled down (straps or a shoulder device) so the low neck is clear. A "
+        },
+        {
+          "text": "mouth bite",
+          "bold": true
+        },
+        {
+          "text": " pushes the oral tongue and palate away from the oropharyngeal target and keeps the jaw reproducible; immobilise the tongue when the tumour reaches it. Give "
+        },
+        {
+          "text": "intravenous contrast",
+          "bold": true
+        },
+        {
+          "text": " to separate nodes from vessels, scan from the vertex to the carina with "
+        },
+        {
+          "text": "slices of 3 mm or less",
+          "bold": true
+        },
+        {
+          "text": ", and fuse a "
+        },
+        {
+          "text": "planning MRI and the staging PET-CT",
+          "bold": true
+        },
+        {
+          "text": ", which improve outlining of the primary. Dental fillings scatter: use metal-artefact reduction or a custom tray."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-gtv-ctv",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "GTV",
+          "bold": true
+        },
+        {
+          "text": " is all known primary and nodal disease from examination, endoscopy and imaging; draw the endoscopic findings in, because mucosal spread is invisible on CT. The international consensus on primary target volumes (Grégoire, Radiother Oncol 2018) grows the primary in two steps: "
+        },
+        {
+          "text": "CTV-P1 (high risk) = GTV + 5 mm",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "CTV-P2 (low risk) = GTV + 10 mm",
+          "bold": true
+        },
+        {
+          "text": ", each trimmed at barriers the tumour has not crossed (bone, air, fascia) and extended along routes it likes (for a tonsil cancer, the glossotonsillar sulcus and parapharyngeal space). Involved nodes get a "
+        },
+        {
+          "text": "3 to 5 mm",
+          "bold": true
+        },
+        {
+          "text": " CTV margin, more where ENE is suspected. Nodal levels are drawn by the Grégoire 2014 atlas; for the clinically negative oropharyngeal neck, "
+        },
+        {
+          "text": "levels II to IV",
+          "bold": true
+        },
+        {
+          "text": " (with the lateral retropharyngeal nodes for most primaries) form the elective volume."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oroph3-volumes-table",
+      "caption": "Definitive IMRT volumes and doses for oropharyngeal SCC (simultaneous integrated boost; doses per NCCN and RTOG/NRG protocols, which vary)",
+      "rowHeaders": true,
+      "columns": [
+        "Volume",
+        "What it contains",
+        "Typical dose"
+      ],
+      "rows": [
+        {
+          "id": "r-v-high",
+          "cells": [
+            [
+              {
+                "text": "High risk (GTV + CTV-P1, involved nodes)"
+              }
+            ],
+            [
+              {
+                "text": "Primary and nodes with their 5 mm (primary) or 3 to 5 mm (node) margin"
+              }
+            ],
+            [
+              {
+                "text": "70 Gy in 33 to 35 fractions",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v-int",
+          "cells": [
+            [
+              {
+                "text": "Intermediate risk"
+              }
+            ],
+            [
+              {
+                "text": "CTV-P2 around the primary; the nodal level holding involved nodes"
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "59.4 to 63 Gy",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v-low",
+          "cells": [
+            [
+              {
+                "text": "Low risk (elective)"
+              }
+            ],
+            [
+              {
+                "text": "Uninvolved levels at risk (II to IV, retropharyngeal, plus extra levels by the rules below)"
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "54 to 56 Gy",
+                "bold": true
+              },
+              {
+                "text": " (1.6 to 1.7 Gy per fraction)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v-seq",
+          "cells": [
+            [
+              {
+                "text": "Sequential alternative"
+              }
+            ],
+            [
+              {
+                "text": "Elective plan, then a boost plan"
+              }
+            ],
+            [
+              {
+                "text": "44 to 50 Gy at 2 Gy, then 20 to 26 Gy boost to 70 Gy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-nodal",
+      "content": [
+        {
+          "text": "For a "
+        },
+        {
+          "text": "node-positive neck",
+          "bold": true
+        },
+        {
+          "text": ", the 2019 update on nodal target selection (Biau, Radiother Oncol 2019) and the chapter give practical rules. "
+        },
+        {
+          "text": "Add the next level beyond the last involved one",
+          "bold": true
+        },
+        {
+          "text": ": a level II node brings level Ib into the elective volume. "
+        },
+        {
+          "text": "Level II involvement brings in the retrostyloid space",
+          "bold": true
+        },
+        {
+          "text": " (level VIIb) up to the skull base. "
+        },
+        {
+          "text": "High level II nodes, or a primary reaching the nasopharynx or pterygoids, bring in the retropharyngeal nodes.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Level IV or Vb nodes bring in the supraclavicular fossa.",
+          "bold": true
+        },
+        {
+          "text": " A node that "
+        },
+        {
+          "text": "straddles two levels",
+          "bold": true
+        },
+        {
+          "text": " puts both whole levels in the higher-dose volume, and a muscle invaded by ENE (for example the sternocleidomastoid) is covered across its full thickness at that height."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oroph3-level-pearl",
+      "content": [
+        {
+          "text": "The neck fills from the top down and one step at a time.",
+          "bold": true
+        },
+        {
+          "text": " Cover the first echelon that is clear of disease beyond the last involved node, and cover the path upwards to the skull base (retrostyloid and retropharyngeal) whenever level II is involved."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph3-q-retro",
+      "questionId": "q-oroph3-retro"
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-ptv",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "PTV",
+          "bold": true
+        },
+        {
+          "text": " margin should come from the department's own set-up data. With "
+        },
+        {
+          "text": "daily kV imaging or cone-beam CT, 3 to 5 mm",
+          "bold": true
+        },
+        {
+          "text": " is standard. The "
+        },
+        {
+          "text": "base of tongue moves with swallowing",
+          "bold": true
+        },
+        {
+          "text": " and tongue position, so do not cut its margin to the bone. Larger margins (or a bigger CTV) are needed where daily imaging is not available."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph3-q-ctvp",
+      "questionId": "q-oroph3-ctvp"
+    },
+    {
+      "type": "heading",
+      "id": "h-oroph3-neck",
+      "level": 1,
+      "text": "One side of the neck or both",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-ipsi-why",
+      "content": [
+        {
+          "text": "Treating only the ipsilateral neck keeps the "
+        },
+        {
+          "text": "contralateral parotid, submandibular gland and much of the pharyngeal constrictors",
+          "bold": true
+        },
+        {
+          "text": " out of the high-dose region, which means less dry mouth and better swallowing for decades. The price is the risk of a contralateral nodal relapse. The "
+        },
+        {
+          "text": "tonsil",
+          "bold": true
+        },
+        {
+          "text": " is the one oropharyngeal subsite where that risk can be low enough to accept, because it sits laterally and drains to its own side until it reaches the midline structures."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-ipsi-evidence",
+      "content": [
+        {
+          "text": "Large single-institution series of "
+        },
+        {
+          "text": "tonsil cancers treated with radiation to the primary and ipsilateral neck only",
+          "bold": true
+        },
+        {
+          "text": " (Princess Margaret, O'Sullivan, IJROBP 2001; MD Anderson, Chronowski, IJROBP 2012) found "
+        },
+        {
+          "text": "no contralateral failures in T1 tumours, about 1 to 2% in T2",
+          "bold": true
+        },
+        {
+          "text": ", and about 3 to 10% in the few T3 tumours. Contralateral failure clustered where the tumour "
+        },
+        {
+          "text": "involved the base of tongue and soft palate (about 13%)",
+          "bold": true
+        },
+        {
+          "text": ", was "
+        },
+        {
+          "text": "T3 (about 10%)",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "reached the middle of the soft palate (about 16%)",
+          "bold": true
+        },
+        {
+          "text": ". Surgical series with resection and ipsilateral dissection agree (about 5% contralateral progression), and the results "
+        },
+        {
+          "text": "hold regardless of HPV status",
+          "bold": true
+        },
+        {
+          "text": ". Contralateral nodes appear mainly when the ipsilateral neck is heavily involved or the tumour approaches the midline."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oroph3-ipsi-table",
+      "caption": "Who can have ipsilateral neck radiation (ASTRO guideline, Sher 2017; ACR Appropriateness Criteria; the chapter's criteria)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Ipsilateral is reasonable",
+        "Treat both sides"
+      ],
+      "rows": [
+        {
+          "id": "r-ip-site",
+          "cells": [
+            [
+              {
+                "text": "Primary site"
+              }
+            ],
+            [
+              {
+                "text": "Tonsil",
+                "bold": true
+              },
+              {
+                "text": " (lateral wall)"
+              }
+            ],
+            [
+              {
+                "text": "Base of tongue, soft palate midline, posterior wall"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ip-t",
+          "cells": [
+            [
+              {
+                "text": "T category"
+              }
+            ],
+            [
+              {
+                "text": "T1 to T2"
+              }
+            ],
+            [
+              {
+                "text": "T3 to T4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ip-ext",
+          "cells": [
+            [
+              {
+                "text": "Spread"
+              }
+            ],
+            [
+              {
+                "text": "No base of tongue involvement",
+                "bold": true
+              },
+              {
+                "text": "; at most minor soft palate extension, keeping "
+              },
+              {
+                "text": "more than 1 cm from midline",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Base of tongue involvement, or soft palate within 1 cm of or across the midline"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ip-n",
+          "cells": [
+            [
+              {
+                "text": "Nodes (stated in 7th edition terms)"
+              }
+            ],
+            [
+              {
+                "text": "N0 or a "
+              },
+              {
+                "text": "single ipsilateral node 3 cm or less",
+                "bold": true
+              },
+              {
+                "text": " (7th N1)"
+              }
+            ],
+            [
+              {
+                "text": "Contralateral or bilateral nodes; bulky or multiple ipsilateral nodes (7th N2b) are debated"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph3-q-ipsi",
+      "questionId": "q-oroph3-ipsi"
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-n2b",
+      "content": [
+        {
+          "text": "Multiple ipsilateral nodes (7th edition N2a to N2b)",
+          "bold": true
+        },
+        {
+          "text": " are the grey zone. The data are small retrospective series: three patients at MD Anderson, 20 in another series (most of whom also had surgery) and 41 in a third, almost all staged with PET-CT and treated with chemoradiation, with "
+        },
+        {
+          "text": "no or very few contralateral neck failures",
+          "bold": true
+        },
+        {
+          "text": ". ASTRO allows ipsilateral treatment to be "
+        },
+        {
+          "text": "considered",
+          "bold": true
+        },
+        {
+          "text": " in selected such patients; many centres still treat both sides. Discuss it, stage with PET-CT, and record the reasoning."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oroph3-edition-trap",
+      "title": "Where people go wrong: applying the ipsilateral rules to 8th edition N1",
+      "content": [
+        {
+          "text": "The ipsilateral evidence is written in "
+        },
+        {
+          "text": "7th edition N categories",
+          "bold": true
+        },
+        {
+          "text": ". In the p16-positive 8th edition, "
+        },
+        {
+          "text": "N1 means any number of ipsilateral nodes up to 6 cm",
+          "bold": true
+        },
+        {
+          "text": ", so an 8th edition N1 patient may have multiple nodes (old N2b) or a 5 cm node (old N2a). Restage the neck by size and number before deciding that one side is enough."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-oroph3-neck-alg",
+      "title": "Elective neck: one side or both in oropharyngeal cancer",
+      "nodes": [
+        {
+          "id": "n-site",
+          "text": "Where is the primary?",
+          "branches": [
+            {
+              "label": "Base of tongue, posterior wall or soft palate",
+              "outcome": "Treat both necks (and the retropharyngeal nodes for posterior wall and soft palate)."
+            },
+            {
+              "label": "Tonsil",
+              "to": "n-ext"
+            }
+          ]
+        },
+        {
+          "id": "n-ext",
+          "text": "Is it T1 to T2, with no base of tongue involvement and its medial edge more than 1 cm from midline?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Treat both necks."
+            },
+            {
+              "label": "Yes",
+              "to": "n-nodes"
+            }
+          ]
+        },
+        {
+          "id": "n-nodes",
+          "text": "What does the neck show (count and measure nodes, not just the 8th edition N)?",
+          "branches": [
+            {
+              "label": "N0 or a single ipsilateral node of 3 cm or less",
+              "outcome": "Ipsilateral neck only (ASTRO strong recommendation)."
+            },
+            {
+              "label": "Multiple ipsilateral or larger nodes, none contralateral",
+              "outcome": "Either is defensible: consider ipsilateral after PET-CT staging and team discussion; many treat both sides."
+            },
+            {
+              "label": "Any contralateral node",
+              "outcome": "Treat both necks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph3-q-ipsitrap",
+      "questionId": "q-oroph3-ipsitrap"
+    },
+    {
+      "type": "india",
+      "id": "b-oroph3-india-neck",
+      "content": [
+        {
+          "text": "Most Indian oropharyngeal cancers are "
+        },
+        {
+          "text": "base of tongue or advanced tonsil tumours",
+          "bold": true
+        },
+        {
+          "text": ", so bilateral treatment is the rule and ipsilateral treatment applies to few. Where only cobalt or 3D conformal radiation with opposed lateral fields is available, both parotids are irradiated whichever neck is targeted; "
+        },
+        {
+          "text": "IMRT reduces xerostomia",
+          "bold": true
+        },
+        {
+          "text": " in Indian patients too, as the Tata Memorial randomised trial of IMRT against 3D conformal radiation showed (details in “Locally advanced head and neck cancer: the case for concurrent chemoradiation and the definitive prescription”). A well-lateralised early tonsil cancer is where IMRT plus an ipsilateral field gives the greatest gain, and it deserves a referral to a centre that can deliver it."
+        }
+      ],
+      "sources": [
+        "Gupta T et al. Radiother Oncol 2012 (TMC IMRT vs 3D-CRT)",
+        "TMC evidence-based management guidelines: oropharyngeal cancer"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-oroph3-imrt",
+      "level": 1,
+      "text": "IMRT, protons and the organs that decide function",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-imrt",
+      "content": [
+        {
+          "text": "IMRT is standard for oropharyngeal cancer because the targets wrap around the organs that make life worth living: "
+        },
+        {
+          "text": "parotids (saliva), submandibular glands, oral cavity, pharyngeal constrictors and larynx (swallowing)",
+          "bold": true
+        },
+        {
+          "text": ". In "
+        },
+        {
+          "text": "PARSPORT",
+          "bold": true
+        },
+        {
+          "text": " (Nutting, Lancet Oncol 2011; 85% oropharyngeal), parotid-sparing IMRT cut grade 2 or worse xerostomia at 12 months from "
+        },
+        {
+          "text": "74% to 38%",
+          "bold": true
+        },
+        {
+          "text": " with the same tumour control (details in “Locally advanced head and neck cancer: HPV-positive oropharynx, de-escalation, immunotherapy and toxicity”). Aim for a "
+        },
+        {
+          "text": "contralateral parotid mean of 26 Gy or less",
+          "bold": true
+        },
+        {
+          "text": " (RTOG/NRG protocols; QUANTEC: one gland under about 20 Gy or both under about 25 Gy) and a "
+        },
+        {
+          "text": "contralateral submandibular mean under about 39 Gy",
+          "bold": true
+        },
+        {
+          "text": " where the target allows."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oroph3-oar-table",
+      "caption": "Organs at risk that matter most in oropharyngeal IMRT (conventional fractionation; full table in the oral cavity technique note)",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Limit",
+        "Source"
+      ],
+      "rows": [
+        {
+          "id": "r-o-par",
+          "cells": [
+            [
+              {
+                "text": "Parotid (spared side)"
+              }
+            ],
+            [
+              {
+                "text": "Mean "
+              },
+              {
+                "text": "26 Gy or less",
+                "bold": true
+              },
+              {
+                "text": "; one gland under 20 Gy or both under 25 Gy"
+              }
+            ],
+            [
+              {
+                "text": "RTOG/NRG protocols; QUANTEC 2010"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-smg",
+          "cells": [
+            [
+              {
+                "text": "Submandibular gland (spared side)"
+              }
+            ],
+            [
+              {
+                "text": "Mean under about "
+              },
+              {
+                "text": "39 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Murdoch-Kinch, IJROBP 2008"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-con",
+          "cells": [
+            [
+              {
+                "text": "Pharyngeal constrictors"
+              }
+            ],
+            [
+              {
+                "text": "Superior and middle constrictor mean "
+              },
+              {
+                "text": "under 50 Gy",
+                "bold": true
+              },
+              {
+                "text": " where the target allows"
+              }
+            ],
+            [
+              {
+                "text": "DARS trial (dysphagia-optimised IMRT)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-lar",
+          "cells": [
+            [
+              {
+                "text": "Larynx"
+              }
+            ],
+            [
+              {
+                "text": "As low as possible; mean under about "
+              },
+              {
+                "text": "44 Gy",
+                "bold": true
+              },
+              {
+                "text": " to limit aspiration"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC 2010"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-cord",
+          "cells": [
+            [
+              {
+                "text": "Spinal cord (PRV)"
+              }
+            ],
+            [
+              {
+                "text": "Maximum "
+              },
+              {
+                "text": "45 to 50 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC 2010; protocols"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-coch",
+          "cells": [
+            [
+              {
+                "text": "Cochlea"
+              }
+            ],
+            [
+              {
+                "text": "Mean "
+              },
+              {
+                "text": "45 Gy or less",
+                "bold": true
+              },
+              {
+                "text": " (lower with cisplatin)"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC 2010"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-mand",
+          "cells": [
+            [
+              {
+                "text": "Mandible"
+              }
+            ],
+            [
+              {
+                "text": "Avoid hot spots over 70 Gy in the bone"
+              }
+            ],
+            [
+              {
+                "text": "Protocols"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-dars",
+      "content": [
+        {
+          "text": "Swallowing was the outcome without randomised dose data when the 8e text was written; it now has one. "
+        },
+        {
+          "text": "DARS",
+          "bold": true
+        },
+        {
+          "text": " (Nutting, Lancet Oncol 2023), in oropharyngeal and hypopharyngeal cancer, compared standard IMRT with "
+        },
+        {
+          "text": "dysphagia-optimised IMRT",
+          "bold": true
+        },
+        {
+          "text": " that held the dose to the pharyngeal constrictors (superior and middle constrictor mean below 50 Gy where safe) and other swallowing structures. Patient-reported swallowing (MDADI composite) at "
+        },
+        {
+          "text": "12 months was better with dysphagia-optimised IMRT",
+          "bold": true
+        },
+        {
+          "text": ", with no loss of tumour control. Contour the constrictors, the glottic and supraglottic larynx and the cricopharyngeal inlet, and push their dose down."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oroph3-constrictor-pearl",
+      "content": [
+        {
+          "text": "Parotid dose is saliva; constrictor dose is swallowing.",
+          "bold": true
+        },
+        {
+          "text": " Feeding tube dependence and aspiration track the dose to the constrictors and larynx, so they deserve the same planning effort as the parotids."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph3-q-dars",
+      "questionId": "q-oroph3-dars"
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-sib",
+      "content": [
+        {
+          "text": "Two IMRT delivery strategies are in use. A "
+        },
+        {
+          "text": "simultaneous integrated boost (SIB)",
+          "bold": true
+        },
+        {
+          "text": " treats all targets in every fraction (for example 70 Gy, about 63 Gy and about 56 Gy in 35 fractions), which is efficient but gives hotter spots and lower dose per fraction to elective volumes. A "
+        },
+        {
+          "text": "sequential boost",
+          "bold": true
+        },
+        {
+          "text": " treats the elective volumes at 2 Gy to 44 to 50 Gy and then boosts gross disease to 70 Gy with a second plan. A meta-analysis of seven trials (1,049 patients) found "
+        },
+        {
+          "text": "no difference in survival or grade 3 or worse toxicity",
+          "bold": true
+        },
+        {
+          "text": ", so either is acceptable. Dose levels are discussed in “Locally advanced head and neck cancer: the case for concurrent chemoradiation and the definitive prescription”."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-adaptive",
+      "content": [
+        {
+          "text": "Patients lose weight and nodes shrink during the course, the mask loosens and the dose moves. "
+        },
+        {
+          "text": "Review the cone-beam CT every day",
+          "bold": true
+        },
+        {
+          "text": ", weigh the patient weekly and "
+        },
+        {
+          "text": "replan",
+          "bold": true
+        },
+        {
+          "text": " when the contour or the fit of the mask changes enough to shift dose onto the cord, parotids or into the target edge. Bulky nodes that shrink fast are the commonest trigger."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-oroph3-vmat-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "44a5745bcee4b78a7ff74cce877116ac30689d176e4b666c74b50ae6461184f0",
+        "width": 798,
+        "height": 385
+      },
+      "alt": "Two axial CT slices of the neck with coloured isodose lines. In the left image a very large right-sided neck mass is wrapped by the high-dose lines; in the right image, taken later, the mass is much smaller and the isodose lines hug the smaller target.",
+      "caption": [
+        {
+          "text": "Why adaptive replanning matters.",
+          "bold": true
+        },
+        {
+          "text": " A: the initial VMAT plan around a giant right neck node from a tonsil cancer. B: the replanned dose after the node shrank during treatment. Without replanning, the high-dose region would no longer match the target and normal tissue would take the excess."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Isodose distribution of the initial and adapted VMAT plans for a tonsillar carcinoma neck mass (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13193910/",
+        "licence": "cc-by-4.0",
+        "credit": "Plan: Front Oncol 2026;16:1816432, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-proton",
+      "content": [
+        {
+          "text": "Proton therapy",
+          "bold": true
+        },
+        {
+          "text": " stops in tissue and so spares the oral cavity, mandible, larynx and contralateral structures more than IMRT. The 8e text relied on case-matched and single-institution data showing less taste loss, mucositis, opioid use and feeding tube dependence. "
+        },
+        {
+          "text": "Newer than the textbook",
+          "bold": true
+        },
+        {
+          "text": ", a randomised phase III trial from MD Anderson (Frank, Lancet 2025) found "
+        },
+        {
+          "text": "intensity-modulated proton therapy non-inferior to IMRT for progression-free survival",
+          "bold": true
+        },
+        {
+          "text": " in oropharyngeal cancer, with less weight loss and feeding tube use. Access and cost limit it; use it where IMRT cannot meet the constraints, ideally in a trial or registry."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph3-q-parotid",
+      "questionId": "q-oroph3-parotid"
+    },
+    {
+      "type": "heading",
+      "id": "h-oroph3-after",
+      "level": 1,
+      "text": "Toxicity, response and follow-up",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-acute",
+      "content": [
+        {
+          "text": "Chemoradiation for oropharyngeal cancer is hard to live through: fatigue, "
+        },
+        {
+          "text": "mucositis (about 70%)",
+          "bold": true
+        },
+        {
+          "text": ", thick saliva, pain, taste loss, dermatitis, dysphagia and weight loss. Treat mucositis pain with mixed mouthwashes, doxepin rinse, gabapentin or pregabalin and opioids as needed (grading and supportive care are in “Locally advanced head and neck cancer: HPV-positive oropharynx, de-escalation, immunotherapy and toxicity”). Avasopasem manganese reduced severe oral mucositis in trials, but the FDA declined approval in 2023 and it is not available. Start "
+        },
+        {
+          "text": "swallowing exercises",
+          "bold": true
+        },
+        {
+          "text": " before and during treatment, keep the patient eating by mouth, and have a dietitian see them "
+        },
+        {
+          "text": "before, during and after",
+          "bold": true
+        },
+        {
+          "text": ", especially if more than 5% of body weight is lost in a month. A "
+        },
+        {
+          "text": "reactive feeding tube",
+          "bold": true
+        },
+        {
+          "text": " (placed when needed) is usually preferred to a prophylactic one; place a "
+        },
+        {
+          "text": "prophylactic",
+          "bold": true
+        },
+        {
+          "text": " tube for those with major weight loss, aspiration or severe dysphagia before treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-late",
+      "content": [
+        {
+          "text": "Late effects include "
+        },
+        {
+          "text": "xerostomia, dental caries, dysphagia and aspiration, neck fibrosis and lymphoedema, trismus, osteoradionecrosis and late lower cranial neuropathy",
+          "bold": true
+        },
+        {
+          "text": " (especially hypoglossal palsy). With IMRT, about "
+        },
+        {
+          "text": "one in five",
+          "bold": true
+        },
+        {
+          "text": " patients has a grade 3 or worse late effect, "
+        },
+        {
+          "text": "3 to 4% stay feeding tube dependent",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "4 to 5% develop a late cranial neuropathy",
+          "bold": true
+        },
+        {
+          "text": ". A dentist should see them at least twice a year, with daily fluoride; dental extractions after radiation need a conversation with the radiation oncologist (osteoradionecrosis prevention is in “Oral cavity cancer: radiation volumes, brachytherapy, subsites and aftercare”). Pilocarpine helps some with dry mouth; jaw-stretching devices help trismus; lymphoedema therapy helps neck swelling. Encouragingly, HPV-positive survivors rarely develop "
+        },
+        {
+          "text": "new",
+          "bold": true
+        },
+        {
+          "text": " late effects after 2 years, and their long-term quality of life returns close to baseline."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-response",
+      "content": [
+        {
+          "text": "Assess response with PET-CT at about 12 weeks",
+          "bold": true
+        },
+        {
+          "text": ", not earlier, because radiation inflammation gives false positives before then. In the prospective Australian study (Porceddu), a negative 12-week PET predicted no isolated neck relapse even with a residual CT mass, with a "
+        },
+        {
+          "text": "negative predictive value of about 98%",
+          "bold": true
+        },
+        {
+          "text": ", and false positives were far fewer than with CT. "
+        },
+        {
+          "text": "PET-NECK",
+          "bold": true
+        },
+        {
+          "text": " (Mehanna, NEJM 2016; 84% oropharyngeal) then showed that "
+        },
+        {
+          "text": "PET-CT surveillance, with neck dissection only for an incomplete response, gave the same 2-year survival as planned neck dissection",
+          "bold": true
+        },
+        {
+          "text": " and saved money. On contrast CT alone, a node under 1.5 cm that is not enhancing or necrotic counts as a complete response."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-oroph3-pet-alg",
+      "title": "The 12-week PET-CT after chemoradiation",
+      "nodes": [
+        {
+          "id": "n-pet",
+          "text": "PET-CT at about 12 weeks: what does it show?",
+          "branches": [
+            {
+              "label": "Complete metabolic response in primary and neck",
+              "outcome": "Observe with clinical and endoscopic follow-up; no planned neck dissection, even if a small CT mass remains."
+            },
+            {
+              "label": "Equivocal (low-grade uptake, small node)",
+              "outcome": "Repeat PET-CT in about 4 to 6 weeks, or ultrasound with FNA; act on progression."
+            },
+            {
+              "label": "Incomplete in the neck, primary controlled",
+              "outcome": "Salvage neck dissection."
+            },
+            {
+              "label": "Residual uptake at the primary",
+              "to": "n-bx"
+            }
+          ]
+        },
+        {
+          "id": "n-bx",
+          "text": "Biopsy of the primary site under endoscopy",
+          "branches": [
+            {
+              "label": "Tumour confirmed",
+              "outcome": "Salvage surgery if resectable; otherwise re-irradiation or systemic therapy by team decision."
+            },
+            {
+              "label": "No tumour",
+              "outcome": "Close surveillance with repeat examination and imaging."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph3-q-pettiming",
+      "questionId": "q-oroph3-pettiming"
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-follow",
+      "content": [
+        {
+          "text": "Follow-up",
+          "bold": true
+        },
+        {
+          "text": " (NCCN): examination with endoscopy every 1 to 3 months in year 1, every 2 to 6 months in year 2, every 4 to 8 months in years 3 to 5, then yearly; most recurrences come in the first 2 years. Check "
+        },
+        {
+          "text": "TSH every 6 to 12 months",
+          "bold": true
+        },
+        {
+          "text": " after neck radiation, consider "
+        },
+        {
+          "text": "carotid ultrasound",
+          "bold": true
+        },
+        {
+          "text": " in those at high vascular risk (radiation accelerates carotid stenosis and stroke), keep speech and swallowing therapy going, and keep asking about tobacco and alcohol. Routine imaging beyond the post-treatment PET-CT is not needed when that scan and the examination are clear; recurrences found by symptoms do as well as those found by scheduled scans. "
+        },
+        {
+          "text": "Circulating tumour HPV DNA",
+          "bold": true
+        },
+        {
+          "text": " is sensitive and specific for detecting HPV-positive recurrence early, but is not yet standard."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-oroph3-india-follow",
+      "content": [
+        {
+          "text": "PET-CT costs more than many Indian patients can pay twice. Where it is not affordable, use "
+        },
+        {
+          "text": "contrast CT or MRI at about 12 weeks with ultrasound-guided FNA of any residual node",
+          "bold": true
+        },
+        {
+          "text": ", and examine the primary with endoscopy; the CT complete-response definition (node under 1.5 cm, not enhancing or necrotic) is reliable. Prioritise "
+        },
+        {
+          "text": "dental care, fluoride and nutrition",
+          "bold": true
+        },
+        {
+          "text": ", and test TSH, because hypothyroidism after neck radiation is common and cheap to treat."
+        }
+      ],
+      "sources": [
+        "Mehanna H et al. NEJM 2016 (PET-NECK)",
+        "TMC evidence-based management guidelines: oropharyngeal cancer"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-oroph3-recur",
+      "level": 1,
+      "text": "Recurrence and re-irradiation",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-salvage",
+      "content": [
+        {
+          "text": "A locoregional recurrence is treated by "
+        },
+        {
+          "text": "salvage surgery whenever it is resectable",
+          "bold": true
+        },
+        {
+          "text": ", which applies to a minority. After salvage, or when surgery is not possible in a fit patient, a "
+        },
+        {
+          "text": "second course of radiation with chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " cures about "
+        },
+        {
+          "text": "one patient in five",
+          "bold": true
+        },
+        {
+          "text": " in the long term. Outcomes are best after resection, with a longer gap since the first course, and in patients who have not had chemotherapy before. In a French randomised trial (Janot, JCO 2008), postoperative re-irradiation with chemotherapy improved disease-free but not overall survival and caused substantial late toxicity. Re-irradiation belongs in experienced centres."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-reirr",
+      "content": [
+        {
+          "text": "How to re-irradiate.",
+          "bold": true
+        },
+        {
+          "text": " Conventionally fractionated re-irradiation (about 60 Gy with IMRT or protons, with weekly platinum) carries a "
+        },
+        {
+          "text": "risk of fatal carotid blowout of up to about 15%",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "SBRT",
+          "bold": true
+        },
+        {
+          "text": " (about 35 to 44 Gy in 5 fractions over 1 to 2 weeks, often with cetuximab, in phase I to II trials) is shorter and tolerable, with median survival around 10 to 12 months. The blowout risk is highest when tumour "
+        },
+        {
+          "text": "surrounds the carotid by 180 degrees or more",
+          "bold": true
+        },
+        {
+          "text": " and with a high maximum carotid dose; ulceration and skin involvement add to it. "
+        },
+        {
+          "text": "Protons",
+          "bold": true
+        },
+        {
+          "text": " have retrospective data only, with grade 5 bleeding reported. "
+        },
+        {
+          "text": "Brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " now has a narrow role, for a small recurrent target that needs a very conformal dose."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oroph3-blowout-trap",
+      "title": "Where people go wrong: re-irradiating a carotid-encasing recurrence",
+      "content": [
+        {
+          "text": "A recurrence wrapped "
+        },
+        {
+          "text": "halfway or more round the carotid",
+          "bold": true
+        },
+        {
+          "text": " in a previously irradiated neck is the setting for carotid blowout. Count the degrees on the planning scan, keep the carotid maximum dose as low as the target allows, and discuss the bleeding risk and a plan for it (vascular team, family, palliative care) before starting."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph3-q-blowout",
+      "questionId": "q-oroph3-blowout"
+    },
+    {
+      "type": "text",
+      "id": "b-oroph3-rm",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "recurrent or metastatic disease not suitable for local treatment",
+          "bold": true
+        },
+        {
+          "text": ", first-line "
+        },
+        {
+          "text": "pembrolizumab with platinum and 5-FU",
+          "bold": true
+        },
+        {
+          "text": " (or pembrolizumab alone when PD-L1 CPS is 1 or more) improved survival over the EXTREME regimen in KEYNOTE-048; nivolumab (CheckMate 141) and pembrolizumab (KEYNOTE-040) improve survival after platinum. HPV-positive patients live longer after progression than HPV-negative patients. Systemic therapy is covered in “Locally advanced head and neck cancer: HPV-positive oropharynx, de-escalation, immunotherapy and toxicity”."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-oroph3-summary",
+      "points": [
+        {
+          "id": "p-sim",
+          "text": [
+            {
+              "text": "Supine, neck extended, five-point mask, bite block, contrast, 3 mm slices, fused MRI and PET."
+            }
+          ]
+        },
+        {
+          "id": "p-ctv",
+          "text": [
+            {
+              "text": "CTV-P1 = GTV + 5 mm; CTV-P2 = GTV + 10 mm, trimmed at barriers (Grégoire 2018); PTV 3 to 5 mm with daily IGRT."
+            }
+          ]
+        },
+        {
+          "id": "p-nodal",
+          "text": [
+            {
+              "text": "Node-positive rules: next level down, retrostyloid with level II, retropharyngeal with high level II, supraclavicular with level IV or Vb."
+            }
+          ]
+        },
+        {
+          "id": "p-ipsi",
+          "text": [
+            {
+              "text": "Ipsilateral neck for lateralised T1 to T2 tonsil, no base of tongue, more than 1 cm from midline, N0 to single small node; restage 8th edition N1 by count and size."
+            }
+          ]
+        },
+        {
+          "id": "p-imrt",
+          "text": [
+            {
+              "text": "Parotid mean 26 Gy or less (PARSPORT); constrictors under 50 Gy where possible (DARS improved swallowing)."
+            }
+          ]
+        },
+        {
+          "id": "p-proton",
+          "text": [
+            {
+              "text": "Protons: non-inferior to IMRT for PFS in a 2025 phase III trial with less feeding tube use; access limited."
+            }
+          ]
+        },
+        {
+          "id": "p-pet",
+          "text": [
+            {
+              "text": "Response PET-CT at 12 weeks; complete response means no neck dissection (PET-NECK)."
+            }
+          ]
+        },
+        {
+          "id": "p-reirr",
+          "text": [
+            {
+              "text": "Re-irradiation cures about 1 in 5; carotid blowout risk up to about 15%, highest with 180 degree encasement."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-oroph3-retro",
+      "stem": "A p16-positive right tonsil cancer has a 3 cm right level II node and no other nodes. Which additional elective region should the nodal CTV include on the right, besides levels II to IV?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Level VI (central compartment)"
+        },
+        {
+          "key": "B",
+          "text": "The retrostyloid space up to the skull base, and level Ib"
+        },
+        {
+          "key": "C",
+          "text": "The supraclavicular fossa only"
+        },
+        {
+          "key": "D",
+          "text": "No additional region: levels II to IV are enough"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Level VI is covered for larynx, hypopharynx and thyroid primaries, which can make it feel routine, but it is not at risk from a tonsil primary.",
+          "C": "The supraclavicular fossa is added for level IV or Vb nodes, not level II.",
+          "D": "That is the rule for a clinically negative neck; a positive level II node changes it."
+        },
+        "whyRight": "With **level II involved**, cover the **retrostyloid space (VIIb)** up to the skull base, and add **level Ib** as the next echelon beyond the involved level (Biau 2019; the chapter's rules). Add the retropharyngeal nodes if the node is high in level II.",
+        "memoryCues": [
+          "Level II positive: add retrostyloid and Ib.",
+          "Level IV or Vb positive: add supraclavicular."
+        ],
+        "allOptions": {
+          "A": "Not at risk.",
+          "B": "Correct.",
+          "C": "Wrong trigger.",
+          "D": "N0 rule only."
+        },
+        "references": [
+          {
+            "source": "Biau J et al. Radiother Oncol 2019"
+          },
+          {
+            "source": "Grégoire V et al. Radiother Oncol 2014 (nodal atlas)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "contouring",
+        "nodes"
+      ],
+      "teaches": [
+        "b-oroph3-nodal"
+      ]
+    },
+    {
+      "id": "q-oroph3-ctvp",
+      "stem": "Using the 2018 international consensus, how are the primary tumour CTVs built for a tonsil cancer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CTV-P1 = GTV + 5 mm and CTV-P2 = GTV + 10 mm, both edited at anatomical barriers"
+        },
+        {
+          "key": "B",
+          "text": "CTV = GTV + 20 mm uniform expansion"
+        },
+        {
+          "key": "C",
+          "text": "CTV-P1 = GTV + 1 mm and CTV-P2 = GTV + 2 mm"
+        },
+        {
+          "key": "D",
+          "text": "No CTV is needed because PET defines the edge exactly"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Older 3D practice used generous margins, which feels safe, but a uniform 2 cm grows into bone and air and is not the consensus.",
+          "C": "Tight margins sound appropriate for IMRT precision, but microscopic spread extends several millimetres.",
+          "D": "PET helps outline the GTV, but no imaging shows microscopic or mucosal spread."
+        },
+        "whyRight": "The consensus (Grégoire, Radiother Oncol 2018) uses **two steps: 5 mm for the high-risk CTV-P1 and 10 mm from the GTV for the low-risk CTV-P2**, trimmed at barriers not breached (bone, air, fascia) and extended along known routes of spread.",
+        "memoryCues": [
+          "Primary CTVs: 5 mm then 10 mm, edited.",
+          "Then PTV 3 to 5 mm with daily IGRT."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not consensus.",
+          "C": "Too tight.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Grégoire V et al. Radiother Oncol 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "contouring"
+      ],
+      "teaches": [
+        "b-oroph3-gtv-ctv"
+      ]
+    },
+    {
+      "id": "q-oroph3-ipsi",
+      "stem": "Which tonsil cancer is the best candidate for radiation to the ipsilateral neck only?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T2 N0, confined to the tonsillar fossa, medial edge 1.5 cm from midline, no base of tongue involvement"
+        },
+        {
+          "key": "B",
+          "text": "T2 N1 with spread onto the base of tongue"
+        },
+        {
+          "key": "C",
+          "text": "T3 N0 reaching the middle of the soft palate"
+        },
+        {
+          "key": "D",
+          "text": "T2 with a contralateral level II node"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "T2 N1 sounds like early disease, but base of tongue involvement raised contralateral failure in the radiation series.",
+          "C": "N0 is reassuring, but T3 and midline soft palate involvement each carried contralateral failure of about 10 to 16%.",
+          "D": "A contralateral node means the other side is already involved."
+        },
+        "whyRight": "Ipsilateral treatment fits a **lateralised T1 to T2 tonsil cancer with no base of tongue involvement, staying more than 1 cm from midline, N0 or a single small ipsilateral node**. In such patients contralateral failure was 0 to 2% (Princess Margaret, MD Anderson series), regardless of HPV status.",
+        "memoryCues": [
+          "Ipsilateral: lateral tonsil, T1 to T2, no tongue base, more than 1 cm from midline.",
+          "Tongue base, midline palate or T3: both sides."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Base of tongue: bilateral.",
+          "C": "T3 and midline palate: bilateral.",
+          "D": "Bilateral."
+        },
+        "references": [
+          {
+            "source": "Sher DJ et al. Pract Radiat Oncol 2017 (ASTRO OPC guideline)"
+          },
+          {
+            "source": "O'Sullivan B et al. IJROBP 2001"
+          },
+          {
+            "source": "Chronowski GM et al. IJROBP 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neck",
+        "ipsilateral"
+      ],
+      "teaches": [
+        "b-oroph3-ipsi-evidence"
+      ]
+    },
+    {
+      "id": "q-oroph3-ipsitrap",
+      "stem": "A p16-positive T1 left tonsil cancer is staged cN1 (AJCC 8th). A colleague says 'N1, so ipsilateral radiation is standard'. Imaging shows four left level II to III nodes, the largest 5 cm. What is the best response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Agree: 8th edition N1 is the group in which ipsilateral treatment is proven"
+        },
+        {
+          "key": "B",
+          "text": "Point out that this neck is 7th edition N2b, where ipsilateral treatment is debated and many treat both sides"
+        },
+        {
+          "key": "C",
+          "text": "Insist on bilateral treatment because all p16-positive cancers need it"
+        },
+        {
+          "key": "D",
+          "text": "Recommend no elective neck treatment"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The label N1 matches the ipsilateral guidance on the surface, but that guidance used 7th edition N1, a single node of 3 cm or less.",
+          "C": "Bilateral treatment is often chosen here, but HPV status is not the reason; lateralised early tonsil cancer can be treated on one side whatever the HPV status.",
+          "D": "Omitting elective neck treatment ignores the high nodal risk."
+        },
+        "whyRight": "In the p16-positive 8th edition, **N1 covers multiple ipsilateral nodes up to 6 cm**. The ipsilateral evidence uses **7th edition** categories; four nodes up to 5 cm is old **N2b**, where the data are small series and the choice is debated. Restage by count and size before deciding.",
+        "memoryCues": [
+          "Ipsilateral rules speak 7th edition.",
+          "8th edition p16-positive N1 can be old N2b."
+        ],
+        "allOptions": {
+          "A": "Wrong translation.",
+          "B": "Correct.",
+          "C": "Wrong reason.",
+          "D": "Unsafe."
+        },
+        "references": [
+          {
+            "source": "Sher DJ et al. Pract Radiat Oncol 2017"
+          },
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition (2017)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "neck",
+        "staging"
+      ],
+      "teaches": [
+        "b-oroph3-ipsi-table",
+        "b-oroph3-n2b"
+      ]
+    },
+    {
+      "id": "q-oroph3-dars",
+      "stem": "What did the DARS trial add to oropharyngeal radiation planning?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Proof that parotid sparing reduces xerostomia"
+        },
+        {
+          "key": "B",
+          "text": "Randomised evidence that dysphagia-optimised IMRT, limiting constrictor dose, improves patient-reported swallowing at 12 months"
+        },
+        {
+          "key": "C",
+          "text": "Evidence that protons are non-inferior to IMRT"
+        },
+        {
+          "key": "D",
+          "text": "Proof that elective neck dose can be reduced to 40 Gy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Parotid sparing is the famous IMRT trial result, but that was PARSPORT.",
+          "C": "The proton comparison was the MD Anderson phase III trial, not DARS.",
+          "D": "Elective dose reduction has been studied elsewhere; DARS was about swallowing structures."
+        },
+        "whyRight": "**DARS** (Nutting, Lancet Oncol 2023) randomised standard IMRT against **dysphagia-optimised IMRT** that lowered dose to the **pharyngeal constrictors** and other swallowing structures, and found **better MDADI swallowing scores at 12 months** without loss of control. Until then, constrictor limits rested on retrospective data.",
+        "memoryCues": [
+          "PARSPORT: parotid. DARS: constrictors."
+        ],
+        "allOptions": {
+          "A": "That was PARSPORT.",
+          "B": "Correct.",
+          "C": "Proton trial.",
+          "D": "Not DARS."
+        },
+        "references": [
+          {
+            "source": "Nutting C et al. Lancet Oncol 2023 (DARS)"
+          },
+          {
+            "source": "Nutting CM et al. Lancet Oncol 2011 (PARSPORT)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "imrt",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-oroph3-dars"
+      ]
+    },
+    {
+      "id": "q-oroph3-parotid",
+      "stem": "For a right tonsil cancer treated with IMRT to both necks, which plan objective for the left parotid is most widely used?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Maximum dose under 26 Gy"
+        },
+        {
+          "key": "B",
+          "text": "Mean dose of 26 Gy or less"
+        },
+        {
+          "key": "C",
+          "text": "V30 under 90%"
+        },
+        {
+          "key": "D",
+          "text": "No limit: the parotid recovers fully"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "26 Gy is the right number, but a parallel organ like the parotid is limited by its mean dose, not its maximum.",
+          "C": "Volume limits exist for some organs, but the standard parotid objective is a mean dose.",
+          "D": "Parotids recover partly over time if spared, but high doses cause permanent loss."
+        },
+        "whyRight": "The parotid is a **parallel organ**: function follows the **mean dose**. RTOG/NRG protocols use a **mean of 26 Gy or less** for the spared gland; QUANTEC suggests one gland under about 20 Gy or both under about 25 Gy.",
+        "memoryCues": [
+          "Parotid: mean 26 Gy or less.",
+          "Parallel organs: mean dose."
+        ],
+        "allOptions": {
+          "A": "Wrong metric.",
+          "B": "Correct.",
+          "C": "Not the standard.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Deasy JO et al. IJROBP 2010 (QUANTEC salivary)"
+          },
+          {
+            "source": "Nutting CM et al. Lancet Oncol 2011 (PARSPORT)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "imrt",
+        "oar"
+      ],
+      "teaches": [
+        "b-oroph3-imrt",
+        "b-oroph3-oar-table"
+      ]
+    },
+    {
+      "id": "q-oroph3-pettiming",
+      "stem": "Six weeks after chemoradiation for p16-positive T2 N2 tonsil cancer, a PET-CT shows mild uptake (SUVmax 4) in a 1.8 cm left level II node. The primary looks clear on endoscopy. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neck dissection now"
+        },
+        {
+          "key": "B",
+          "text": "Re-image with PET-CT at 12 weeks or later, since early scans give false positives"
+        },
+        {
+          "key": "C",
+          "text": "Start palliative chemotherapy"
+        },
+        {
+          "key": "D",
+          "text": "Re-irradiate the node"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Residual uptake looks like residual tumour, but at 6 weeks radiation inflammation commonly causes it.",
+          "C": "There is no evidence of incurable disease.",
+          "D": "Re-irradiation is for proven recurrence, not an early equivocal scan."
+        },
+        "whyRight": "**Response PET-CT should be done at about 12 weeks**; earlier scans give false positives from inflammation. HPV-positive nodes also shrink slowly. With a complete response at 12 weeks, observe (PET-NECK); with persistent uptake, neck dissection.",
+        "memoryCues": [
+          "Response PET: 12 weeks.",
+          "Complete response: no neck dissection."
+        ],
+        "allOptions": {
+          "A": "Premature.",
+          "B": "Correct.",
+          "C": "Unjustified.",
+          "D": "Unjustified."
+        },
+        "references": [
+          {
+            "source": "Mehanna H et al. NEJM 2016 (PET-NECK)"
+          },
+          {
+            "source": "Porceddu SV et al. Head Neck 2011"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "response",
+        "follow-up"
+      ],
+      "teaches": [
+        "b-oroph3-response"
+      ]
+    },
+    {
+      "id": "q-oroph3-blowout",
+      "stem": "A man irradiated to 70 Gy for oropharyngeal cancer 3 years ago has an unresectable recurrence in the left neck surrounding 270 degrees of the common carotid artery. SBRT re-irradiation is proposed. Which feature most raises his risk of a fatal complication?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The 3-year interval since the first course"
+        },
+        {
+          "key": "B",
+          "text": "Carotid encasement of 180 degrees or more"
+        },
+        {
+          "key": "C",
+          "text": "Prior cisplatin"
+        },
+        {
+          "key": "D",
+          "text": "A recurrence in the neck rather than the primary"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A short interval increases risk, so the interval feels relevant, but 3 years is a relatively favourable gap.",
+          "C": "Prior chemotherapy affects tolerance and response, but it is not the main predictor of carotid blowout.",
+          "D": "Neck recurrences are closer to the carotid, but the defining factor is the degree of encasement."
+        },
+        "whyRight": "**Carotid blowout** after re-irradiation is linked to **tumour encasing 180 degrees or more of the carotid** and a **high carotid maximum dose**; overall risk with conventional re-irradiation is up to about 15%. Discuss it openly and plan for it.",
+        "memoryCues": [
+          "180 degrees of carotid: blowout risk.",
+          "Keep carotid maximum dose down."
+        ],
+        "allOptions": {
+          "A": "Not the main factor.",
+          "B": "Correct.",
+          "C": "Not the main factor.",
+          "D": "Not the main factor."
+        },
+        "references": [
+          {
+            "source": "Yamazaki H et al. Radiother Oncol 2013 (carotid blowout after SBRT re-irradiation)"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "recurrence",
+        "re-irradiation"
+      ],
+      "teaches": [
+        "b-oroph3-reirr"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-oroph3-sim",
+      "front": "Key simulation points for oropharyngeal IMRT?",
+      "back": "Supine, neck extended, five-point mask, shoulders down, bite block, IV contrast, 3 mm slices vertex to carina, fused MRI and PET.",
+      "sourceBlockId": "b-oroph3-sim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-ctvp",
+      "front": "Primary CTVs by the 2018 consensus?",
+      "back": "CTV-P1 = GTV + 5 mm; CTV-P2 = GTV + 10 mm; both edited at barriers.",
+      "sourceBlockId": "b-oroph3-gtv-ctv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-retro",
+      "front": "Level II node positive: what to add?",
+      "back": "Retrostyloid space (VIIb) to the skull base, and level Ib.",
+      "sourceBlockId": "b-oroph3-nodal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-scf",
+      "front": "When to cover the supraclavicular fossa?",
+      "back": "When level IV or Vb nodes are involved.",
+      "sourceBlockId": "b-oroph3-nodal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-ptv",
+      "front": "CTV to PTV margin with daily IGRT?",
+      "back": "3 to 5 mm.",
+      "sourceBlockId": "b-oroph3-ptv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-ipsi-crit",
+      "front": "Criteria for ipsilateral neck radiation?",
+      "back": "Lateralised T1 to T2 tonsil, no base of tongue, more than 1 cm from midline, N0 or single ipsilateral node 3 cm or less (7th).",
+      "sourceBlockId": "b-oroph3-ipsi-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-contra-risk",
+      "front": "Contralateral failure risk factors after ipsilateral radiation?",
+      "back": "Base of tongue plus soft palate involvement (about 13%), T3 (about 10%), midline soft palate (about 16%).",
+      "sourceBlockId": "b-oroph3-ipsi-evidence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-parsport",
+      "front": "PARSPORT result?",
+      "back": "Grade 2 or worse xerostomia at 12 months: 38% with IMRT vs 74% with conventional.",
+      "sourceBlockId": "b-oroph3-imrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-smg",
+      "front": "Submandibular gland mean dose objective?",
+      "back": "Under about 39 Gy.",
+      "sourceBlockId": "b-oroph3-oar-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-dars",
+      "front": "DARS trial?",
+      "back": "Dysphagia-optimised IMRT (constrictor sparing) improved MDADI swallowing at 12 months.",
+      "sourceBlockId": "b-oroph3-dars",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-sib",
+      "front": "SIB vs sequential boost?",
+      "back": "Meta-analysis of 7 trials: no difference in survival or grade 3+ toxicity.",
+      "sourceBlockId": "b-oroph3-sib",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-proton",
+      "front": "Phase III proton vs IMRT in oropharyngeal cancer?",
+      "back": "IMPT non-inferior for PFS with less weight loss and feeding tube use (Frank, 2025).",
+      "sourceBlockId": "b-oroph3-proton",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-tube",
+      "front": "Reactive or prophylactic feeding tube?",
+      "back": "Reactive usually; prophylactic for major weight loss, aspiration or severe dysphagia before treatment.",
+      "sourceBlockId": "b-oroph3-acute",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-pet",
+      "front": "Timing of response PET-CT after chemoradiation?",
+      "back": "About 12 weeks; earlier gives false positives.",
+      "sourceBlockId": "b-oroph3-response",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-ctcr",
+      "front": "CT definition of nodal complete response?",
+      "back": "Node under 1.5 cm, not enhancing, not necrotic.",
+      "sourceBlockId": "b-oroph3-response",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-tsh",
+      "front": "Thyroid check after neck radiation?",
+      "back": "TSH every 6 to 12 months.",
+      "sourceBlockId": "b-oroph3-follow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-reirr",
+      "front": "Long-term survival after full-dose re-irradiation with chemotherapy?",
+      "back": "About 20%; fatal carotid blowout up to about 15%.",
+      "sourceBlockId": "b-oroph3-salvage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph3-blowout",
+      "front": "Main risk factor for carotid blowout after re-irradiation?",
+      "back": "Tumour encasing 180 degrees or more of the carotid (plus high carotid dose).",
+      "sourceBlockId": "b-oroph3-reirr",
+      "kind": "manual"
+    }
+  ]
+}
