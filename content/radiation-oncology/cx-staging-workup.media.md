@@ -47,3 +47,8 @@ Picture checked: downloaded from S3, sha256 matches, licence CC BY (PMC OA JSON)
 2. Confirmed: WHO 90-70-90 wording (WHO cervical cancer fact sheet); elimination threshold 4/100,000.
 3. Confirmed: Mumbai trial (Shastri, JNCI 2014) biennial VIA, about 31% mortality reduction (ASCO Post coverage; PMC3982783).
 4. Confirmed from knowledge, not re-searched: FIGO 2018 table and 2019 IB1 corrigendum, pelvic wall and "lower stage when in doubt" rules, NCCN PET-CT for IB3 and above, Uterus-11 (no overall PFS gain), small cell etoposide-platinum, WHO 2020 gastric type p16-negative, NP-NCD VIA 30 to 65 every 5 years, Cervavac 2022.
+
+## Review 2 (independent reviewer, 21 Dec 2026: the coverage additions)
+
+1. Confirmed: FIGO 2018 bands with included upper limits (q-cx-figo-4cm key IB2 is right); prognostic factors match ch 76 (size inside IIIC from the SEER validation; corpus spread; Hb; OTT; histology argued); adenoma malignum and Peutz-Jeghers; brain spread rare without lung metastases.
+2. Fixed (originality): the cystoscopy/proctoscopy sentence in b-cx-workup-clinic listed the book's three indications in near-book wording; rewritten in our own terms. Card c-cx-cysto reworded to match.

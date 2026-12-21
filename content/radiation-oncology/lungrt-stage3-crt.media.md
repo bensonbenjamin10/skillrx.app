@@ -1,5 +1,7 @@
 # Media plan: lungrt-stage3-crt (topic 2 of 3, chapter 57 Lung Cancer, Perez & Brady 8e)
 
+Coverage map: see lungrt-early-sbrt.media.md (one map for the whole chapter).
+
 One line per level-1 section. 1 picture placed.
 
 - `h-ls3-who`: none. Trial history in text; nothing to see.
@@ -39,3 +41,12 @@ Licence checked in PMC13605950.1.json: license_code "CC BY". 1600 x 1139 px.
 15. R1 54-60 Gy and R2 60-70 Gy (NCCN).
 16. SWOG 9416: 45 Gy/25 with cisplatin-etoposide, 5-year OS 44%; plexus maximum about 66 Gy.
 17. India: radiotherapy machine density vs IAEA benchmark (we gave no number for India).
+
+## Reviewer checks (independent reviewer, 21 Dec 2026)
+
+- Chapter's etoposide "days 19 through 33" is a misprint; days 29 to 33 kept (RTOG 9309 / Albain schedule). Chapter's paclitaxel 40-50 mg/m²; we keep 45-50 (common practice), consistent.
+- Aupérin 2010: 4.5% at 5 years (chapter quotes 5.7% at 3 years: both correct, different time points). Oesophagitis 4% to 18% confirmed.
+- PACIFIC, LAURA (39.1 vs 5.6 months, HR 0.16), RTOG 0617 (28.7 vs 20.3 months), PORT-C, Lung ART (3-year DFS 47% vs 44%, mediastinal relapse 25% vs 46%) confirmed. Lung ART: the chapter reports cardiopulmonary deaths 8% vs 0%; we give no figure.
+- India block: removed the "one machine per 250,000" figure (IAEA and WHO benchmarks are quoted variously as one per million or four per million); now says only that India is far below international benchmarks.
+- Picture: sha256 matches, CC BY, 1600 x 1139; tumour is right perihilar at carina level, so alt now says "right perihilar" (was "right lower lobe").
+- Originality: no copied sentences or tables.

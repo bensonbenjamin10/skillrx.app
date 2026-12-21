@@ -49,3 +49,10 @@ Picture checked: S3 download, sha256 matches, CC BY, 750×731; endoscopy of pale
 2. Fixed: response PET-CT timing given as 3 to 6 months after treatment (NCCN), about 3 months in most studies (block, question, card, summary).
 3. Confirmed from knowledge: Wallace 2003 oocyte LD50 under 2 Gy; NCCN follow-up intervals; GOG 240 13.3 vs 17.0 months; KEYNOTE-826 CPS 1 or more; EMPOWER-Cervical 1, innovaTV 301 OS gains; RTOG 85-02 3.7 Gy BID × 2 days, up to three courses; radical hysterectomy for central recurrence 2 cm or less (NCCN); Basu 2021 single dose.
 4. Cross-topic: OTT (8 weeks, 50 days), para-aortic rule, NP-NCD screening and HPV single dose agree with topics 1 to 3.
+
+## Review 2 (independent reviewer, 21 Dec 2026: the coverage additions)
+
+1. Duodenal V55 (Verify 14): confirmed from the primary paper, Verma J et al., IJROBP 2014;88(2):357-362 (MD Anderson): 105 women with gynaecological cancers and gross para-aortic nodes, IMRT 45-50.4 Gy with a 60-66 Gy boost; 3-year duodenal toxicity (G2-5, endoscopy-proven) 11.7% overall, 48.6% with V55 over 15 cm³ vs 7.4% below; two perforation deaths. b-cx-pa and c-cx-duodenum now give the limit as "under 15 cm³" with the numbers and citation.
+2. Fixed: RTOG 0116 "about 40%" late G3-4 is from part 1 only (Small, IJROBP 2007, 26 women); part 2 with amifostine reported 20% (Small, IJGC 2011). Text now says "part 1 of RTOG 0116 (26 women)".
+3. Confirmed against ch 76: Chiantera 2014 (167 women, 5-year OS 38%, 10 operative deaths, 6%); rectal D2cm³ over 75 Gy fistula 12.5% (vs 0-2.7%), under 65 Gy protective, 10% G2+ risk at 69.5 Gy; late diarrhoea G2 8.3% + G3 1.5% with V43, V57, extended field, smoking, diabetes; ureteral G3-4 stricture 2.1% at 5 years (pooled EMBRACE); plexopathy features (painless weakness, myokymia vs pain in tumour); supraclavicular curative series 3-year OS 49%. BEATcc OS 32.1 vs 22.8 months (Oaknin, Lancet 2024).
+4. Originality: new blocks restate facts in our own structure; no sentence or table copied.

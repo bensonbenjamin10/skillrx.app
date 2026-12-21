@@ -1,5 +1,9 @@
 # Media plan: brest-nodal-partial (topic 3 of 4, chapter 62 Breast Cancer: Early Stage, Perez & Brady 8e)
 
+## Coverage map
+
+The full chapter-62 coverage map is in brest-bct-evidence.media.md. This topic teaches: natural history of nodal spread, axillary surgery and SLNB (Z0011, IBCSG 23-01, AMAROS, SENOMAC), field design by nodal risk, RNI trials (MA.20, EORTC 22922, DBCG-IMN, KROG 08-06, EBCTCG 2023), IMN irradiation, nodal volumes and doses, supraclavicular, axillary, posterior axillary and IMN field technique and matching (added by reviewer), and APBI (trials, interstitial, balloon, external beam, IORT, ASTRO 2024 selection).
+
 One line per level-1 section. 1 picture placed.
 
 - `h-np-axilla`: none. The trials table carries it. Wanted later: an own diagram of axillary levels I to III relative to pectoralis minor and the tangent fields.
@@ -31,3 +35,10 @@ One line per level-1 section. 1 picture placed.
 10. Skagen trial 1 design (40 Gy/15 vs 50 Gy/25 locoregional; lymphoedema end point) and FAST-Forward nodal substudy findings: kept qualitative.
 11. PBI numbers: IMPORT LOW 0.5% vs 1.1%; Florence 3.7% vs 2.5%; GEC-ESTRO 1.44% vs 0.92%; RAPID 3.0% vs 2.8%; B-39 4.6% vs 3.9%.
 12. ASTRO 2024 PBI guideline selection (age 40 or over with favourable features; preferred schedules) and its wording on IORT.
+
+## Reviewer checks (21 Dec 2026, a different agent)
+
+- Confirmed against the chapter and sources: B-04 (pathological node positivity about 40%, axillary failure about 20% untreated; corrected the draft's 'a quarter to a third'), Z0011 (891; high tangents about 50%, nodal fields about 20%), IBCSG 23-01, AMAROS (1,425; 0.93% vs 1.82%; lymphoedema 24.5% vs 11.9%), MA.20 (1,832; DFS 82% vs 77%), EORTC 22922 (4,004), DBCG-IMN (3,089; 48 Gy/24; OS 75.9% vs 72.2%), B-39 (4,216; 4.6% vs 3.9%), RAPID (2,135; 3.0% vs 2.8%), Florence (520; 3.7% vs 2.5%), TARGIT-A (20 Gy at the applicator surface; the chapter's 'to a depth of 1 cm' wording is not used), ELIOT 21 Gy.
+- Added field-based nodal technique block (supraclavicular borders and angle, posterior axillary boost, partly wide tangents vs matched IMN field, high tangents definition), from the chapter facts in own words.
+- FAST-Forward nodal substudy: 469 women, 5-year results Lancet Oncol 2026, consistent but not powered (added).
+- Picture: supraclavicular CT downloaded from S3 and viewed; matches caption; no faces or brands.

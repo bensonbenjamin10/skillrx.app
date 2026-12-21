@@ -1,5 +1,7 @@
 # Media plan: lungrt-sclc-pci (topic 3 of 3, chapter 57 Lung Cancer, Perez & Brady 8e)
 
+Coverage map: see lungrt-early-sbrt.media.md (one map for the whole chapter).
+
 One line per level-1 section. 1 picture placed.
 
 - `h-lsc-ls`: none. The trials table carries it. Wanted later: a CC BY LS-SCLC involved-field plan.
@@ -38,3 +40,11 @@ Licence checked in PMC13050688.1.json: license_code "CC BY". 757 x 447 px (long 
 14. PREMER, NVALT-16 and NRG CC003 results as summarised.
 15. CREST: 495 patients, 1-year OS 33% vs 28%, 2-year OS 13% vs 3%.
 16. ASTRO 2018 palliative schedules and concurrent chemotherapy for ECOG 0-2, life expectancy over 3 months.
+
+## Reviewer checks (independent reviewer, 21 Dec 2026)
+
+- Added b-lsc-oligo (oligometastatic and oligoprogressive NSCLC), a chapter sub-heading no topic covered; heading renamed to "Palliative and oligometastatic radiation, SVC obstruction". Figures from the publications: Gomez JCO 2019 PFS 14.2 vs 4.4 months, OS 41.2 vs 17.0 months (the chapter prints a PFS of 42.2 months, which is the OS figure misplaced); SABR-COMET 5-year OS 42.3% vs 17.7% (Palma JCO 2020); CURB NSCLC PFS 10.0 vs 2.2 months (Tsai Lancet 2024, matches chapter); SINDAS OS gain (Wang JCO 2023). Card c-lsc-oligo added.
+- Turrisi oesophagitis 27% vs 11% (NEJM 1999; chapter prints 26%). Grønberg figures left out (published abstract and chapter differ). Le Péchoux 2-year OS 42% vs 37% (chapter 36%): we say only "worse survival".
+- Slotman 2007, Takahashi 2017, Aupérin 1999, CREST, ADRIATIC (55.9 vs 33.4 months), RTOG 0933 limits confirmed.
+- Picture: sha256 matches, CC BY, 757 x 447; hippocampi outlined, no identifiable face.
+- Originality: no copied sentences or tables.

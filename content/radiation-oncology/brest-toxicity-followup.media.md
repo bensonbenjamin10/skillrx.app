@@ -1,5 +1,9 @@
 # Media plan: brest-toxicity-followup (topic 4 of 4, chapter 62 Breast Cancer: Early Stage, Perez & Brady 8e)
 
+## Coverage map
+
+The full chapter-62 coverage map is in brest-bct-evidence.media.md. This topic teaches: sequelae (lymphoedema, skin, plexopathy, lung, heart follow-up, stroke after supraclavicular RT (added by reviewer), contralateral and other second cancers, angiosarcoma), special circumstances (CVD, germline variants, pregnancy, lactation, Hodgkin survivors, implants, large breasts), cosmesis, follow-up, mammographic change and in-breast recurrence.
+
 One line per level-1 section. 0 pictures placed.
 
 - `h-tox-skin`: none placed. Wanted: a clinical photo of grade 2 moist desquamation in the inframammary fold (no face, no brand); the Europe PMC search within the cap returned only mouse and immunotherapy images.
@@ -25,3 +29,10 @@ One line per level-1 section. 0 pictures placed.
 9. Hodgkin survivors: cumulative risk about 29% by age 55 (Travis 2005, per chapter); screening from 8 years after RT or age 25.
 10. ASCO follow-up intervals (Khatcheressian 2013; reaffirmed by ASCO/ACS survivorship guidance).
 11. RTOG 1014: 45 Gy in 30 twice-daily 1.5 Gy fractions; 5-year IBTR about 5%; breast preservation about 90%.
+
+## Reviewer checks (21 Dec 2026, a different agent)
+
+- Pregnancy incidence: the chapter gives 1.5 to 2 per 10,000; widely quoted reviews give about 1 in 3,000. The note now gives the range.
+- Brachial plexopathy: chapter cites Pierce (1,624 women, 1.8%, higher with axillary dose over 50 Gy); note now says 1% to 2% in older series and 1% or less with modern doses.
+- Added stroke after supraclavicular RT (Jagsi, 820 women, no association; Nilsson case-control OR 1.8).
+- Confirmed: MA.20 pneumonitis (NEJM 1.2% vs 0.2%; chapter 1.3%), Travis 2005 (29% by 55), angiosarcoma prevalence about 5 per 10,000 and interval about 6 to 7 years (Marchal), ASCO follow-up, Taylor 2017, RTOG 1014.

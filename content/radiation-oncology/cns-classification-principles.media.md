@@ -1,5 +1,40 @@
 # Media plan: cns-classification-principles (topic 1 of 4, chapter 40 Primary Intracranial Neoplasms, Perez & Brady 8e)
 
+## Coverage map (chapter 40, every sub-heading; written by the reviewer, 21 Dec 2026, from the licensed 8e text)
+
+Topics: CP = cns-classification-principles, GB = cns-glioblastoma, LG = cns-lower-grade-glioma, MX = cns-meningioma-lymphoma-ependymoma.
+
+| Chapter sub-heading | Where it is taught |
+|---|---|
+| Anatomy (meninges, lobes, ventricles, CSF flow, glymphatics) | Left out: basic anatomy; covered in the anatomy and contouring notes. Barriers used for CTV trimming are in CP `b-cp-barrier-trap`. |
+| Epidemiology (incidence, radiation, phones, hereditary syndromes) | CP `b-cp-risk` (added by reviewer). US incidence figures left out. |
+| Natural history (infiltration, oedema, CSF seeding, extracranial spread) | CP `b-cp-failure`, MX `b-mx-epn-intro`, `b-mx-medullo`. |
+| Clinical presentation, Table 40.1 | CP `b-cp-risk` (added); tumour-specific signs in each topic intro. |
+| Diagnostic workup: imaging, MRI, neuraxis imaging, histological confirmation, CSF cytology | CP `b-cp-imaging`, `b-cp-tissue`. CSF chemistry thresholds left out (low yield). |
+| Differential diagnosis, Table 40.2 | CP `b-cp-india-ddx` (India-weighted: tuberculoma, neurocysticercosis); necrosis versus tumour in `b-cp-pseudo`. |
+| Pathology, Table 40.3 (WHO 2021) | CP `h-cp-who` (own tables; full list not reproduced). |
+| General management: cerebral oedema, seizures | CP `b-cp-support`, `b-cp-steroid-trap`. |
+| Surgery, operative technique (navigation, awake mapping, 5-ALA, stereotactic biopsy, LITT) | CP `b-cp-tissue` (expanded by reviewer); GB `b-gb-surgery`. |
+| Radiotherapy: radiobiology of brain injury, TD5/5 | CP `b-cp-oar-table` (QUANTEC replaces the Emami TD figures). |
+| Treatment set-up, target volume definition | CP `b-cp-sim`, `h-cp-volumes`. |
+| WBRT, HA-WBRT, CSI, SRS (RTOG 90-05), Table 40.4 cavity SRS, FSRS, heavy particles, brachytherapy | CP `b-cp-techniques` + `q-cp-srs` (added by reviewer). Brain-metastasis detail is left to the metastases chapter. |
+| Chemotherapy and targeted agents; direct delivery (wafers, CED); TTFields | GB `h-gb-stupp`, `h-gb-ttf`, `b-gb-recurrence`; LG `b-lg-indigo`. Chemosensitivity assays (ChemoID) and CED trials left out: investigational. |
+| Follow-up | CP `b-cp-followup`. |
+| Sequelae: surgery; RT acute, subacute, late | CP `b-cp-toxicity`, `b-cp-pseudo`, `b-cp-hippo-pearl`. Surgical complication rates left out. |
+| Malignant glioma; glioblastoma (RPA Table 40.5, molecular genetics, target volume, dose, escalation, sensitisers, chemotherapy, TTFields, immunotherapy, radioimmunotherapy, targeted therapy, older patients, recurrence, summary) | GB all sections. Radioimmunotherapy and vaccine trials left out (negative or investigational). |
+| WHO grade 3 gliomas; anaplastic oligodendroglioma; anaplastic astrocytoma | LG `h-lg-g3`. |
+| Low-grade glioma; pilocytic astrocytoma | LG `b-lg-pilocytic`. Paediatric LGG chemotherapy regimens left to the paediatric chapter. |
+| WHO grade 2 gliomas (Pignatti, molecular, surgery, RT Table 40.6, chemotherapy, IDH inhibitors) | LG `h-lg-bio`, `h-lg-g2`, `b-lg-indigo`. |
+| Gliomatosis cerebri | LG `b-lg-gliomatosis` (added by reviewer). |
+| Adult brainstem glioma, diffuse midline glioma, ONC201 | LG `b-lg-dmg` + `q-lg-dmg` (added by reviewer). Long list of DMG phase 1 trials left out. |
+| Ependymoma | MX `h-mx-epn`. |
+| Medulloblastoma (adult) | MX `b-mx-medullo` (added by reviewer); full detail in the paediatric chapter. |
+| Primary CNS lymphoma | MX `h-mx-pcnsl`. |
+| Meningioma (Table 40.7, genetics, grade 1, grades 2 and 3, unresectable or recurrent) | MX `h-mx-men`. Meningioma sequencing studies (AKT1, SMO, BAP1) left out: no treatment consequence yet. |
+| Craniopharyngioma | MX `b-mx-cranio` + `q-mx-cranio` (added by reviewer). |
+| Vestibular schwannoma and neurofibroma | MX `b-mx-vs` + `q-mx-vs` (added by reviewer). |
+| Hemangioblastoma and hemangiopericytoma | MX `b-mx-hb` (added by reviewer; hemangiopericytoma renamed solitary fibrous tumour per CNS5). |
+
 One line per level-1 section: what media it has, or none and why. 1 picture placed, no video, no lesson (no
 step-by-step case in this chapter teaches better as a lesson than as text; none used in chapter 40).
 
@@ -36,3 +71,13 @@ step-by-step case in this chapter teaches better as a lesson than as text; none 
 10. Pseudoprogression frequency "a fifth to a third"; RANO 2.0 12-week rule and confirmation scan.
 11. NCCN follow-up intervals for high-grade (2 to 6 weeks after RT, then every 2 to 4 months for 2 to 3 years) and low-grade glioma.
 12. Myxopapillary ependymoma CNS5 grade 2 (the chapter still calls it grade I; CNS5 changed it).
+
+## Reviewer checks (independent reviewer, 21 Dec 2026)
+
+- Picture re-downloaded from S3, sha256 matches, 756 x 318, `license_code` "CC BY" in the PMC JSON; looked at: four PTV outlines on planning CT, matches the caption, no face or brand.
+- Confirmed: ESTRO-EANO 2023 (Niyazi, Radiother Oncol 2023; PubMed 37059335) single-phase 60 Gy, CTV 15 mm, FLAIR not routinely in GTV (item 1). QUANTEC items (7) and EPTN items (8) as stated. NRG CC001 hippocampal D100% 9 Gy, Dmax 16 Gy (9). Dexamethasone 4 to 8 mg a day matches the chapter's 2 to 4 mg twice daily (4). RANO 2.0 (Wen, JCO 2023; PMC10860967): confirmation scan within 12 weeks after RT; progression clearly outside the 80% isodose or proven on pathology counts (10).
+- Fixed: follow-up first MRI "2 to 6 weeks" changed to "2 to 8 weeks" (NCCN). H3 K27 DMG dose "54 Gy in 30" widened to "54 to 60 Gy" (chapter: 55.8 to 60 Gy for pontine glioma; NCCN 54 to 60 Gy).
+- Added: `b-cp-risk` (epidemiology, syndromes, presentation), `b-cp-techniques` table (WBRT borders, HA-WBRT 5 mm, CSI junctions, RTOG 90-05, V12, FSRT, protons, brachytherapy), surgery adjuncts in `b-cp-tissue`, question `q-cp-srs`, cards `c-cp-rtog9005`, `c-cp-hawbrt`, `c-cp-radiation-cause`.
+- Book misprint recorded: the 8e text gives RTOG 90-05 doses for tumours "20 or higher, 21 to 30, 31 to 40 mm"; the trial (Shaw, IJROBP 2000) is 20 mm **or less**. Note uses the trial.
+- ASTRO 2022 cavity SRS dose bands (20 Gy under 4.2 mL to 12 Gy for 30 mL to 5 cm) checked against the guideline table cited in the chapter; only the end points are used.
+- Originality: blocks compared with the chapter text; no sentence, table or caption copied.
