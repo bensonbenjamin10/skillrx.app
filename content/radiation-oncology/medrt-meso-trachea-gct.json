@@ -1,0 +1,1911 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "medrt-meso-trachea-gct",
+    "title": "Pleural mesothelioma, tracheal tumours and mediastinal germ cell tumours: where radiation fits",
+    "book": "perez-brady-8e",
+    "chapter": 58,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Mesothelioma radiotherapy",
+      "Hemithoracic IMRT",
+      "IMPRINT mesothelioma",
+      "MARS2 trial",
+      "SMART trial mesothelioma",
+      "Prophylactic tract irradiation",
+      "Tracheal adenoid cystic carcinoma",
+      "Mediastinal germ cell tumour"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3624,
+      "to": 3740
+    },
+    "guidelines": [
+      "NCCN Guidelines: Mesothelioma: Pleural (current version)",
+      "ESMO clinical practice guideline: pleural mesothelioma (Popat, Ann Oncol 2022)",
+      "ASCO guideline: treatment of pleural mesothelioma (Kindler, J Clin Oncol 2018)",
+      "AJCC Cancer Staging Manual 8th edition: pleural mesothelioma",
+      "NCCN Guidelines: Testicular Cancer (current version), extragonadal germ cell tumours",
+      "IGCCCG update (Gillessen, J Clin Oncol 2021)",
+      "QUANTEC lung, heart, oesophagus and spinal cord papers (IJROBP 2010)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-mmt-mars2",
+    "q-mmt-pit"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mmt-meso",
+      "level": 1,
+      "text": "Pleural mesothelioma: diagnosis, staging and the surgery question",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-meso-basics",
+      "content": [
+        {
+          "text": "Pleural mesothelioma arises from the pleural lining, usually "
+        },
+        {
+          "text": "30 to 40 years after asbestos exposure",
+          "bold": true
+        },
+        {
+          "text": ". WHO (2021) dropped the word “malignant” and recognises "
+        },
+        {
+          "text": "mesothelioma in situ",
+          "bold": true
+        },
+        {
+          "text": ". Histology drives prognosis: "
+        },
+        {
+          "text": "epithelioid",
+          "bold": true
+        },
+        {
+          "text": " does best, "
+        },
+        {
+          "text": "biphasic",
+          "bold": true
+        },
+        {
+          "text": " is intermediate and "
+        },
+        {
+          "text": "sarcomatoid",
+          "bold": true
+        },
+        {
+          "text": " worst. Loss of "
+        },
+        {
+          "text": "BAP1",
+          "bold": true
+        },
+        {
+          "text": " on immunohistochemistry or "
+        },
+        {
+          "text": "CDKN2A (MTAP) deletion",
+          "bold": true
+        },
+        {
+          "text": " helps separate mesothelioma from benign reactive pleura. Diagnose by "
+        },
+        {
+          "text": "thoracoscopic pleural biopsy",
+          "bold": true
+        },
+        {
+          "text": " (cytology of fluid is often not enough), stage with contrast CT and PET-CT, and use EBUS or mediastinoscopy when surgery is being considered. Mesothelioma is not covered in the 8e chapter on the mediastinum; this section follows current guidelines and trials."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mmt-meso-tnm",
+      "caption": "Pleural mesothelioma TNM (AJCC 8th edition), in short",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-mt-t1",
+          "cells": [
+            [
+              {
+                "text": "T1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ipsilateral parietal pleura, with or without visceral, mediastinal or diaphragmatic pleura"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mt-t2",
+          "cells": [
+            [
+              {
+                "text": "T2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Also diaphragmatic muscle or lung parenchyma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mt-t3",
+          "cells": [
+            [
+              {
+                "text": "T3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Locally advanced but "
+              },
+              {
+                "text": "potentially resectable",
+                "bold": true
+              },
+              {
+                "text": ": endothoracic fascia, mediastinal fat, a solitary resectable chest wall focus, non-transmural pericardium"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mt-t4",
+          "cells": [
+            [
+              {
+                "text": "T4",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Unresectable",
+                "bold": true
+              },
+              {
+                "text": ": diffuse chest wall, through the diaphragm to peritoneum, contralateral pleura, mediastinal organs, spine, transmural pericardium or myocardium"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mt-n",
+          "cells": [
+            [
+              {
+                "text": "N1 / N2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "N1: ipsilateral intrathoracic nodes (hilar, mediastinal, internal mammary). N2: contralateral or supraclavicular nodes"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-9th",
+      "content": [
+        {
+          "text": "The 9th edition (IASLC proposals, 2024) keeps this frame but brings "
+        },
+        {
+          "text": "pleural thickness measurements",
+          "bold": true
+        },
+        {
+          "text": " on CT into clinical T staging, because thickness predicts survival better than the anatomical descriptors that are hard to see on imaging. Check which edition a trial or report uses."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-mars",
+      "content": [
+        {
+          "text": "Surgery has lost its place as a routine part of treatment.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "MARS",
+          "bold": true
+        },
+        {
+          "text": " (Treasure, Lancet Oncol 2011) randomised 50 patients to extrapleural pneumonectomy (EPP) or no EPP within trimodality care; it was a feasibility trial, but survival was worse with EPP (median about 14 vs 19 months) and morbidity high. "
+        },
+        {
+          "text": "MARS2",
+          "bold": true
+        },
+        {
+          "text": " (Lim, Lancet Respir Med 2024), with about 335 patients, compared "
+        },
+        {
+          "text": "extended pleurectomy-decortication (P/D) plus chemotherapy with chemotherapy alone",
+          "bold": true
+        },
+        {
+          "text": ": survival was "
+        },
+        {
+          "text": "worse with surgery",
+          "bold": true
+        },
+        {
+          "text": " over two years, with more serious adverse events. EPP is now essentially abandoned, and P/D is reserved for selected patients in expert centres or trials."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-sys",
+      "content": [
+        {
+          "text": "Systemic therapy is the backbone for most patients. "
+        },
+        {
+          "text": "CheckMate 743",
+          "bold": true
+        },
+        {
+          "text": " (Baas, Lancet 2021) showed "
+        },
+        {
+          "text": "nivolumab plus ipilimumab",
+          "bold": true
+        },
+        {
+          "text": " beat platinum-pemetrexed (median survival 18.1 vs 14.1 months), with the clearest gain in "
+        },
+        {
+          "text": "non-epithelioid",
+          "bold": true
+        },
+        {
+          "text": " disease. Adding "
+        },
+        {
+          "text": "bevacizumab",
+          "bold": true
+        },
+        {
+          "text": " to cisplatin-pemetrexed (MAPS, Zalcman, Lancet 2016) or "
+        },
+        {
+          "text": "pembrolizumab",
+          "bold": true
+        },
+        {
+          "text": " to platinum-pemetrexed (IND.227, 2023) also improved survival. For epithelioid tumours, chemotherapy with or without immunotherapy are both reasonable first choices."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mmt-mars2",
+      "questionId": "q-mmt-mars2"
+    },
+    {
+      "type": "heading",
+      "id": "h-mmt-meso-rt",
+      "level": 1,
+      "text": "Radiation in mesothelioma: hemithoracic IMRT, the two SMARTs and the procedure tract",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-epp-rt",
+      "content": [
+        {
+          "text": "After EPP",
+          "bold": true
+        },
+        {
+          "text": " the whole empty hemithorax can be treated, typically to about 50 to 54 Gy. Early IMRT experience gave good local control but showed the danger: in one Dana-Farber series "
+        },
+        {
+          "text": "6 of 13 patients died of pneumonitis",
+          "bold": true
+        },
+        {
+          "text": " in the remaining lung after hemithoracic IMRT, because low doses were spread through the contralateral lung. Later practice kept the "
+        },
+        {
+          "text": "contralateral lung mean dose under about 8 Gy and V20 under about 7%",
+          "bold": true
+        },
+        {
+          "text": ", with V5 kept low. Then "
+        },
+        {
+          "text": "SAKK 17/04",
+          "bold": true
+        },
+        {
+          "text": " (Stahel, Lancet Oncol 2015) randomised patients after neoadjuvant chemotherapy and EPP to hemithoracic radiation or none and found "
+        },
+        {
+          "text": "no gain in locoregional relapse-free survival",
+          "bold": true
+        },
+        {
+          "text": ", so post-EPP radiation is not routine."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-imprint",
+      "content": [
+        {
+          "text": "After P/D, both lungs remain",
+          "bold": true
+        },
+        {
+          "text": ", so the pleural surface is treated as a thin shell around a working lung: "
+        },
+        {
+          "text": "hemithoracic intensity-modulated pleural radiation (IMPRINT)",
+          "bold": true
+        },
+        {
+          "text": ". The MSKCC phase II study (Rimner, J Clin Oncol 2016) gave "
+        },
+        {
+          "text": "50.4 Gy in 28 fractions",
+          "bold": true
+        },
+        {
+          "text": " after P/D and chemotherapy; grade 2 to 3 pneumonitis occurred in about 30% with no grade 4 to 5 events. An Italian "
+        },
+        {
+          "text": "phase III trial (Trovo, IJROBP 2021)",
+          "bold": true
+        },
+        {
+          "text": " randomised about 100 patients after non-radical surgery (P/D or partial pleurectomy) and chemotherapy to "
+        },
+        {
+          "text": "radical hemithoracic radiation (50 Gy in 25 with a boost to 60 Gy)",
+          "bold": true
+        },
+        {
+          "text": " or palliative radiation: "
+        },
+        {
+          "text": "two-year survival was 58% vs 28%",
+          "bold": true
+        },
+        {
+          "text": ", with grade 3 or worse pneumonitis in about 20%. NRG-LU006 set out to test P/D and chemotherapy with or without IMPRINT. Hemithoracic radiation is therefore an option in expert centres for selected patients, not a routine step."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mmt-hemi-ctv",
+      "caption": "Hemithoracic pleural radiation after P/D: target and limits (IMPRINT experience; NCCN principles)",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-h-ctv",
+          "cells": [
+            [
+              {
+                "text": "CTV"
+              }
+            ],
+            [
+              {
+                "text": "The whole ipsilateral pleural space as a shell: costal, mediastinal and diaphragmatic surfaces, the fissures, down to the "
+              },
+              {
+                "text": "lowest costophrenic recess (about L1 to L2)",
+                "bold": true
+              },
+              {
+                "text": ", plus incisions and drain sites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-dose",
+          "cells": [
+            [
+              {
+                "text": "Dose"
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "50 Gy in 25 to 28 fractions",
+                "bold": true
+              },
+              {
+                "text": "; gross residual boosted to about 60 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-lung",
+          "cells": [
+            [
+              {
+                "text": "Lungs"
+              }
+            ],
+            [
+              {
+                "text": "Keep the "
+              },
+              {
+                "text": "total lung mean dose low (about 20 Gy or less)",
+                "bold": true
+              },
+              {
+                "text": " and the contralateral lung as low as possible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-other",
+          "cells": [
+            [
+              {
+                "text": "Other organs"
+              }
+            ],
+            [
+              {
+                "text": "Heart, oesophagus, liver (right side), stomach and kidney (left side), cord: standard thoracic limits"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-tract",
+      "content": [
+        {
+          "text": "Prophylactic irradiation of procedure tracts (PIT)",
+          "bold": true
+        },
+        {
+          "text": " was once routine, after a small French trial (Boutin, Chest 1995) suggested fewer tract nodules. Two larger randomised trials overturned it. The UK "
+        },
+        {
+          "text": "SMART trial",
+          "bold": true
+        },
+        {
+          "text": " (Clive, Lancet Oncol 2016; about 200 patients) gave "
+        },
+        {
+          "text": "21 Gy in 3 fractions within 42 days",
+          "bold": true
+        },
+        {
+          "text": " of a large-bore procedure or deferred radiation until a nodule appeared: tract metastases were "
+        },
+        {
+          "text": "9% vs 16%, not significant",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "PIT",
+          "bold": true
+        },
+        {
+          "text": " (Bayman, J Clin Oncol 2019; about 375 patients, same dose) found "
+        },
+        {
+          "text": "6% vs 10%, not significant",
+          "bold": true
+        },
+        {
+          "text": ". ESMO and ASCO now advise "
+        },
+        {
+          "text": "against routine prophylactic tract radiation",
+          "bold": true
+        },
+        {
+          "text": "; treat a tract nodule when it appears."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mmt-smart-trap",
+      "title": "Where people go wrong: mixing up the two SMARTs",
+      "content": [
+        {
+          "text": "Toronto SMART",
+          "bold": true
+        },
+        {
+          "text": " (Surgery for Mesothelioma After Radiation Therapy; Cho and de Perrot, J Thorac Oncol 2014) gave a "
+        },
+        {
+          "text": "short hemithoracic course of 25 Gy in 5 fractions, with a boost to 30 Gy to tumour and tracts, followed within about a week by EPP",
+          "bold": true
+        },
+        {
+          "text": ". It reported long survival in epithelioid, node-negative patients in one centre, but it depends on EPP, which MARS and MARS2 have pushed out of practice. "
+        },
+        {
+          "text": "UK SMART",
+          "bold": true
+        },
+        {
+          "text": " is the "
+        },
+        {
+          "text": "negative trial of prophylactic tract radiation",
+          "bold": true
+        },
+        {
+          "text": " above. Same acronym, opposite questions."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-pall",
+      "content": [
+        {
+          "text": "Palliation is the commonest reason to irradiate mesothelioma. "
+        },
+        {
+          "text": "Chest wall pain",
+          "bold": true
+        },
+        {
+          "text": " from invasion responds to modest doses, such as "
+        },
+        {
+          "text": "20 Gy in 5 fractions",
+          "bold": true
+        },
+        {
+          "text": " or 30 Gy in 10, in about a third to half of patients (SYSTEMS); a higher dose (36 Gy in 6, SYSTEMS-2) did not improve pain control. Treat painful tract nodules and bone or soft tissue masses the same way."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mmt-pit",
+      "questionId": "q-mmt-pit"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mmt-epp",
+      "questionId": "q-mmt-epp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mmt-trovo",
+      "questionId": "q-mmt-trovo"
+    },
+    {
+      "type": "heading",
+      "id": "h-mmt-trachea",
+      "level": 1,
+      "text": "Primary tracheal tumours",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-tr-basics",
+      "content": [
+        {
+          "text": "Primary tracheal cancer is very rare, a fraction of a percent of all cancers. Two types dominate. "
+        },
+        {
+          "text": "Squamous cell carcinoma",
+          "bold": true
+        },
+        {
+          "text": " affects smokers, mostly men in their sixties, presents with "
+        },
+        {
+          "text": "haemoptysis",
+          "bold": true
+        },
+        {
+          "text": ", spreads to paratracheal nodes and has a poor outlook. "
+        },
+        {
+          "text": "Adenoid cystic carcinoma (ACC)",
+          "bold": true
+        },
+        {
+          "text": " affects younger adults of either sex, grows "
+        },
+        {
+          "text": "submucosally and along nerves",
+          "bold": true
+        },
+        {
+          "text": ", rarely involves nodes, recurs locally even after 10 years and metastasises to lung with "
+        },
+        {
+          "text": "long survival despite metastases",
+          "bold": true
+        },
+        {
+          "text": ". Both cause cough, breathlessness and "
+        },
+        {
+          "text": "stridor that is often treated as asthma",
+          "bold": true
+        },
+        {
+          "text": " for months; a flattened flow-volume loop and normal chest films are the classic trap."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mmt-bronch-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "a9350d94e0c0ad9dcc0e80405309aae8ad16ce2e59e7b79b87ef1be2ce2fa5da",
+        "width": 1487,
+        "height": 581
+      },
+      "alt": "Three bronchoscopic views inside the trachea. Left: a red, friable, lobulated tumour growing from the wall into the lumen and blocking most of it, with cartilage rings visible beside it. Middle: the lumen narrowed to a small central opening by thickened, infiltrated mucosa all around. Right: a smooth, pink, rounded mass with fine surface vessels nearly filling the airway.",
+      "caption": "Three ways a tumour narrows the trachea at bronchoscopy: an exophytic friable mass (left), circumferential infiltration of the wall (middle) and a smooth submucosal-looking mass (right). Rigid bronchoscopy can core out the first and restore the airway before radiation; infiltration along the wall, typical of adenoid cystic carcinoma, is what makes margins hard to clear.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Endoscopic views of malignant tracheal stenosis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13666402/",
+        "licence": "cc-by-4.0",
+        "credit": "Endoscopy: J Clin Med 2026;15(19):7638, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-tr-work",
+      "content": [
+        {
+          "text": "Work-up: "
+        },
+        {
+          "text": "bronchoscopy",
+          "bold": true
+        },
+        {
+          "text": " for biopsy and to measure the length involved (rigid bronchoscopy can also "
+        },
+        {
+          "text": "core out",
+          "bold": true
+        },
+        {
+          "text": " an obstructing tumour), "
+        },
+        {
+          "text": "CT of the neck and chest",
+          "bold": true
+        },
+        {
+          "text": " with coronal and sagittal reformats or virtual bronchoscopy, "
+        },
+        {
+          "text": "oesophagoscopy",
+          "bold": true
+        },
+        {
+          "text": " if invasion is suspected, and PET-CT for squamous cancer. There is "
+        },
+        {
+          "text": "no AJCC staging",
+          "bold": true
+        },
+        {
+          "text": " for the trachea; proposed systems (Bhattacharyya 2004 from SEER: T1 confined and 2 cm or less, T2 confined and over 2 cm, T3 beyond the trachea, T4 into adjacent organs; Macchiarini 2006; Piórek 2022) are not universally used. The adult trachea is about 11 to 12 cm long with about two cartilage rings per centimetre."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-tr-surg",
+      "content": [
+        {
+          "text": "Resection with end-to-end anastomosis",
+          "bold": true
+        },
+        {
+          "text": " is the treatment of choice when possible: experienced surgeons remove up to about "
+        },
+        {
+          "text": "half the trachea",
+          "bold": true
+        },
+        {
+          "text": ", using release manoeuvres, and carinal resection when needed. Margins are often sacrificed to keep a tension-free anastomosis, especially in ACC with its submucosal spread, so "
+        },
+        {
+          "text": "microscopically positive margins are common",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Postoperative radiation is usually recommended",
+          "bold": true
+        },
+        {
+          "text": " for ACC and for squamous cancer; series from MGH, MD Anderson and the Chinese National Cancer Center link adjuvant radiation with better survival or local control, particularly after R1 resection."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mmt-tr-rt",
+      "caption": "Radiation for primary tracheal tumours (retrospective series and expert practice)",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Dose and method",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-tr-port",
+          "cells": [
+            [
+              {
+                "text": "Postoperative"
+              }
+            ],
+            [
+              {
+                "text": "About 60 Gy",
+                "bold": true
+              },
+              {
+                "text": " (54 to 66 Gy) in 1.8 to 2 Gy fractions, IMRT"
+              }
+            ],
+            [
+              {
+                "text": "Start 4 to 6 weeks after surgery once the anastomosis has healed; boost close or positive margins"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-def",
+          "cells": [
+            [
+              {
+                "text": "Definitive (unresectable or unfit)"
+              }
+            ],
+            [
+              {
+                "text": "60 to 70 Gy",
+                "bold": true
+              },
+              {
+                "text": " EBRT, with an "
+              },
+              {
+                "text": "endoluminal HDR brachytherapy boost",
+                "bold": true
+              },
+              {
+                "text": " in selected patients"
+              }
+            ],
+            [
+              {
+                "text": "Local control better above 60 Gy; higher doses raise stenosis and fistula risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-chemo",
+          "cells": [
+            [
+              {
+                "text": "Concurrent chemotherapy"
+              }
+            ],
+            [
+              {
+                "text": "Platinum-based for squamous cancer, by extrapolation"
+              }
+            ],
+            [
+              {
+                "text": "No proven benefit; ACC responds poorly to chemotherapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-pall",
+          "cells": [
+            [
+              {
+                "text": "Palliation"
+              }
+            ],
+            [
+              {
+                "text": "EBRT (for example 30 Gy in 10) or "
+              },
+              {
+                "text": "endoluminal HDR",
+                "bold": true
+              },
+              {
+                "text": " (about 10 to 30 Gy in 1 to 3 fractions)"
+              }
+            ],
+            [
+              {
+                "text": "After the airway is secured"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-nodes",
+          "cells": [
+            [
+              {
+                "text": "Nodes"
+              }
+            ],
+            [
+              {
+                "text": "No elective nodal radiation for ACC",
+                "bold": true
+              },
+              {
+                "text": "; cover involved nodes"
+              }
+            ],
+            [
+              {
+                "text": "For squamous cancer, include adjacent paratracheal nodes if involved or high risk"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mmt-airway-trap",
+      "title": "Where people go wrong: urgent radiation for stridor",
+      "content": [
+        {
+          "text": "A patient with "
+        },
+        {
+          "text": "critical tracheal narrowing",
+          "bold": true
+        },
+        {
+          "text": " needs the airway opened first: "
+        },
+        {
+          "text": "rigid bronchoscopy with core-out, laser or a stent",
+          "bold": true
+        },
+        {
+          "text": ", then radiation. Starting radiation on a near-obstructed trachea risks swelling and loss of the airway in the first days. Late, the gravest risk is a "
+        },
+        {
+          "text": "tracheo-oesophageal fistula",
+          "bold": true
+        },
+        {
+          "text": ", especially when tumour invades the posterior membranous wall and high doses or brachytherapy are added."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mmt-acc",
+      "questionId": "q-mmt-acc"
+    },
+    {
+      "type": "heading",
+      "id": "h-mmt-gct",
+      "level": 1,
+      "text": "Mediastinal germ cell tumours and posterior mediastinal tumours",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-gct-basics",
+      "content": [
+        {
+          "text": "The anterior mediastinum is the "
+        },
+        {
+          "text": "commonest site of extragonadal germ cell tumours",
+          "bold": true
+        },
+        {
+          "text": ", almost all in "
+        },
+        {
+          "text": "young men",
+          "bold": true
+        },
+        {
+          "text": ". Mature teratoma is the commonest and is cured by surgery; this section covers the malignant ones. Remember the associations: "
+        },
+        {
+          "text": "Klinefelter syndrome",
+          "bold": true
+        },
+        {
+          "text": " (47,XXY) is over-represented, and "
+        },
+        {
+          "text": "nonseminomatous tumours can be followed by haematological malignancies",
+          "bold": true
+        },
+        {
+          "text": " (notably acute megakaryoblastic leukaemia, sharing isochromosome 12p). Work-up: "
+        },
+        {
+          "text": "AFP, beta-hCG and LDH",
+          "bold": true
+        },
+        {
+          "text": " before treatment, "
+        },
+        {
+          "text": "testicular ultrasound",
+          "bold": true
+        },
+        {
+          "text": " to exclude a gonadal primary, and CT of chest, abdomen and pelvis. "
+        },
+        {
+          "text": "Any raised AFP excludes pure seminoma.",
+          "bold": true
+        },
+        {
+          "text": " Markers alone can be enough to start chemotherapy for a nonseminoma when the patient is unwell."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mmt-gct-tab",
+      "caption": "Mediastinal seminoma versus nonseminoma (NCCN; IGCCCG 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Seminoma",
+        "Nonseminoma"
+      ],
+      "rows": [
+        {
+          "id": "r-g-mark",
+          "cells": [
+            [
+              {
+                "text": "Markers"
+              }
+            ],
+            [
+              {
+                "text": "AFP normal; beta-hCG normal or mildly raised"
+              }
+            ],
+            [
+              {
+                "text": "AFP raised in most; beta-hCG often raised"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g-risk",
+          "cells": [
+            [
+              {
+                "text": "IGCCCG risk"
+              }
+            ],
+            [
+              {
+                "text": "Good",
+                "bold": true
+              },
+              {
+                "text": " (intermediate if non-pulmonary visceral metastases)"
+              }
+            ],
+            [
+              {
+                "text": "Always poor risk",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g-chemo",
+          "cells": [
+            [
+              {
+                "text": "Chemotherapy"
+              }
+            ],
+            [
+              {
+                "text": "BEP for 3 cycles or EP for 4",
+                "bold": true
+              },
+              {
+                "text": " (good risk)"
+              }
+            ],
+            [
+              {
+                "text": "BEP or VIP for 4 cycles",
+                "bold": true
+              },
+              {
+                "text": "; VIP avoids bleomycin when thoracic surgery is planned"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g-resid",
+          "cells": [
+            [
+              {
+                "text": "Residual mass"
+              }
+            ],
+            [
+              {
+                "text": "Usually fibrosis; "
+              },
+              {
+                "text": "PET-CT at least 6 weeks after chemotherapy",
+                "bold": true
+              },
+              {
+                "text": " for masses over 3 cm; observe if negative"
+              }
+            ],
+            [
+              {
+                "text": "Resect all residual masses",
+                "bold": true
+              },
+              {
+                "text": " after markers normalise"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g-out",
+          "cells": [
+            [
+              {
+                "text": "Outcome"
+              }
+            ],
+            [
+              {
+                "text": "Cure in about 90%",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Long-term survival about 40 to 50%; poor after relapse"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-gct-rt",
+      "content": [
+        {
+          "text": "Radiation now has a small role. For "
+        },
+        {
+          "text": "seminoma",
+          "bold": true
+        },
+        {
+          "text": ", cisplatin chemotherapy replaced radiation, and "
+        },
+        {
+          "text": "radiating a residual mass after chemotherapy has not been shown to help",
+          "bold": true
+        },
+        {
+          "text": ". Radiation is still an option when chemotherapy is refused or contraindicated, or for proven viable residual disease: "
+        },
+        {
+          "text": "about 30 to 36 Gy",
+          "bold": true
+        },
+        {
+          "text": " to the involved mediastinum (series range up to about 50 Gy, according to bulk), with historical local control of about 90% or more. For "
+        },
+        {
+          "text": "nonseminoma",
+          "bold": true
+        },
+        {
+          "text": ", radiation is reserved for "
+        },
+        {
+          "text": "unresectable residual disease",
+          "bold": true
+        },
+        {
+          "text": " after chemotherapy, when "
+        },
+        {
+          "text": "60 Gy or more",
+          "bold": true
+        },
+        {
+          "text": " is needed. Cross-check systemic details with the note “Testicular cancer: germ cell tumours, markers, IGCCCG risk and BEP”."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mmt-post",
+      "content": [
+        {
+          "text": "Posterior mediastinum:",
+          "bold": true
+        },
+        {
+          "text": " most tumours are "
+        },
+        {
+          "text": "neurogenic",
+          "bold": true
+        },
+        {
+          "text": ". Schwannomas and neurofibromas are benign and cured by resection. "
+        },
+        {
+          "text": "Malignant peripheral nerve sheath tumour (MPNST)",
+          "bold": true
+        },
+        {
+          "text": ", often in "
+        },
+        {
+          "text": "NF1",
+          "bold": true
+        },
+        {
+          "text": " (lifetime risk about 8 to 13%), is treated like a soft tissue sarcoma: resection plus "
+        },
+        {
+          "text": "radiation to 60 Gy or more",
+          "bold": true
+        },
+        {
+          "text": ", which improved local control in a Mayo series; use IMRT with daily image guidance to shape dose around the cord. Rarer mesenchymal tumours follow sarcoma rules: well-differentiated liposarcoma needs no radiation after clear resection; myxoid liposarcoma is radiosensitive; low-dose radiation (about 15 to 20 Gy) can control refractory lymphangioma with chylothorax; benign haemangiomas are not irradiated. Neuroblastoma belongs to paediatric practice."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mmt-india",
+      "content": [
+        {
+          "text": "India banned "
+        },
+        {
+          "text": "asbestos mining in 1986",
+          "bold": true
+        },
+        {
+          "text": ", but "
+        },
+        {
+          "text": "chrysotile asbestos is still imported",
+          "bold": true
+        },
+        {
+          "text": " and used in cement roofing sheets and pipes, and ship-breaking yards (Alang in Gujarat) expose workers to old insulation. Mesothelioma is under-recognised because many workers are informal and histology often stops at “poorly differentiated carcinoma”: ask for "
+        },
+        {
+          "text": "calretinin, WT1 and BAP1",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Endoluminal HDR brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " for tracheal and bronchial tumours is widely available in Indian centres with HDR units, making palliation and boosts practical. Germ cell tumour care with BEP is covered under "
+        },
+        {
+          "text": "Ayushman Bharat PM-JAY",
+          "bold": true
+        },
+        {
+          "text": ", and cure rates in good-risk disease match those abroad when dose and schedule are kept."
+        }
+      ],
+      "sources": [
+        "ICMR National Institute of Occupational Health (NIOH), Ahmedabad: asbestos exposure studies",
+        "Ministry of Mines, Government of India: ban on asbestos mining (1986)",
+        "Ayushman Bharat PM-JAY health benefit packages"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mmt-gct",
+      "questionId": "q-mmt-gct"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mmt-sem",
+      "questionId": "q-mmt-sem"
+    },
+    {
+      "type": "summary",
+      "id": "b-mmt-summary",
+      "points": [
+        {
+          "id": "p-mmt-1",
+          "text": [
+            {
+              "text": "Mesothelioma: MARS (EPP) and MARS2 (P/D) both favoured no radical surgery; nivolumab-ipilimumab or chemotherapy are first line."
+            }
+          ]
+        },
+        {
+          "id": "p-mmt-2",
+          "text": [
+            {
+              "text": "Post-EPP hemithoracic RT did not help (SAKK 17/04) and risks fatal pneumonitis; keep the remaining lung's low dose down."
+            }
+          ]
+        },
+        {
+          "id": "p-mmt-3",
+          "text": [
+            {
+              "text": "After P/D, IMPRINT 50 Gy is an option in expert centres (Trovo phase III positive)."
+            }
+          ]
+        },
+        {
+          "id": "p-mmt-4",
+          "text": [
+            {
+              "text": "No routine prophylactic tract RT (UK SMART, PIT); Toronto SMART is a different study (RT then EPP)."
+            }
+          ]
+        },
+        {
+          "id": "p-mmt-5",
+          "text": [
+            {
+              "text": "Trachea: resect if possible, then PORT about 60 Gy; definitive 60 to 70 Gy plus HDR boost; secure the airway before RT; no ENI for ACC."
+            }
+          ]
+        },
+        {
+          "id": "p-mmt-6",
+          "text": [
+            {
+              "text": "Mediastinal germ cell tumours: chemotherapy first; seminoma residual PET at 6 weeks; nonseminoma poor risk, resect residuals; RT is a niche."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mmt-mars2",
+      "stem": "A fit 62-year-old man with epithelioid pleural mesothelioma (cT2 N0 M0) asks whether he should have extended pleurectomy-decortication with chemotherapy, since “removing it all” sounds best. What does the best randomised evidence show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "P/D plus chemotherapy doubles median survival compared with chemotherapy alone"
+        },
+        {
+          "key": "B",
+          "text": "P/D plus chemotherapy gave worse survival and more serious adverse events than chemotherapy alone (MARS2)"
+        },
+        {
+          "key": "C",
+          "text": "Extrapleural pneumonectomy is preferred over P/D because it allows hemithoracic radiation"
+        },
+        {
+          "key": "D",
+          "text": "Surgery is mandatory before any immunotherapy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Macroscopic clearance sounds curative, but in MARS2 the surgical arm did worse, not better.",
+          "C": "EPP was the older operation; MARS found worse survival with it, and post-EPP hemithoracic radiation did not help in SAKK 17/04.",
+          "D": "Nivolumab with ipilimumab is given without surgery; CheckMate 743 enrolled unresectable patients."
+        },
+        "whyRight": "**MARS2** randomised about 335 patients to **extended P/D plus chemotherapy or chemotherapy alone**: survival was **worse with surgery** and serious adverse events more common. Together with MARS (EPP), it moves radical surgery out of routine care; offer it only in trials or highly selected cases at expert centres.",
+        "memoryCues": [
+          "MARS: EPP worse. MARS2: P/D worse."
+        ],
+        "allOptions": {
+          "A": "Opposite of the result.",
+          "B": "Correct.",
+          "C": "EPP is abandoned.",
+          "D": "Not required."
+        },
+        "references": [
+          {
+            "source": "Lim E et al. Lancet Respir Med 2024 (MARS2)"
+          },
+          {
+            "source": "Treasure T et al. Lancet Oncol 2011 (MARS)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "surgery",
+        "trials"
+      ],
+      "teaches": [
+        "b-mmt-mars"
+      ]
+    },
+    {
+      "id": "q-mmt-pit",
+      "stem": "A 70-year-old man has epithelioid mesothelioma diagnosed by thoracoscopic pleural biopsy two weeks ago, with an indwelling pleural catheter placed at the same time. The respiratory physician asks you to irradiate the port sites to prevent tract metastases. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "21 Gy in 3 fractions to each site within 42 days, as standard practice"
+        },
+        {
+          "key": "B",
+          "text": "No routine prophylactic radiation; examine the sites and irradiate a nodule if it develops"
+        },
+        {
+          "key": "C",
+          "text": "Hemithoracic IMRT 50 Gy to cover the tracts and pleura"
+        },
+        {
+          "key": "D",
+          "text": "Prophylactic electron boost of 30 Gy to all incisions"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This was standard after an early small trial, but SMART (2016) and PIT (2019) found no significant reduction in tract metastases.",
+          "C": "Hemithoracic radiation is a radical treatment after P/D in selected patients, not a way to prevent tract nodules.",
+          "D": "No trial supports a higher prophylactic dose."
+        },
+        "whyRight": "Two randomised trials, **SMART** (Clive 2016) and **PIT** (Bayman 2019), both using **21 Gy in 3 fractions**, showed **no significant fall in procedure-tract metastases**. Guidelines (ESMO 2022, ASCO 2018) advise **against routine prophylactic tract irradiation**; treat tract nodules when they appear.",
+        "memoryCues": [
+          "Prophylactic tract RT: not routine (SMART, PIT)."
+        ],
+        "allOptions": {
+          "A": "No longer routine.",
+          "B": "Correct.",
+          "C": "Not prophylaxis.",
+          "D": "Unsupported."
+        },
+        "references": [
+          {
+            "source": "Clive AO et al. Lancet Oncol 2016 (SMART)"
+          },
+          {
+            "source": "Bayman N et al. J Clin Oncol 2019 (PIT)"
+          },
+          {
+            "source": "Popat S et al. Ann Oncol 2022 (ESMO mesothelioma)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "palliation",
+        "trials"
+      ],
+      "teaches": [
+        "b-mmt-tract"
+      ]
+    },
+    {
+      "id": "q-mmt-epp",
+      "stem": "A centre reports that 6 of 13 patients died of pneumonitis after hemithoracic IMRT following extrapleural pneumonectomy. Which planning factor best explains this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "High dose to the ipsilateral chest wall"
+        },
+        {
+          "key": "B",
+          "text": "Low-dose spread through the remaining contralateral lung (high V5 and mean lung dose)"
+        },
+        {
+          "key": "C",
+          "text": "Cord dose above 45 Gy"
+        },
+        {
+          "key": "D",
+          "text": "Too narrow a margin at the diaphragmatic insertion"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The chest wall is part of the target after EPP; chest wall dose does not cause pneumonitis in the other lung.",
+          "C": "Cord overdose causes myelopathy, not pneumonitis.",
+          "D": "A narrow margin risks recurrence, not fatal pneumonitis."
+        },
+        "whyRight": "After EPP the patient has **one lung**. IMRT beams sweeping around the hemithorax spread **low dose through that lung**; high **V5, V20 and mean lung dose** led to fatal pneumonitis (Allen, Dana-Farber, 2006). Keep the **contralateral lung mean under about 8 Gy and V20 under about 7%**, with V5 low.",
+        "memoryCues": [
+          "One lung left: guard its low-dose bath."
+        ],
+        "allOptions": {
+          "A": "Chest wall is target.",
+          "B": "Correct.",
+          "C": "Causes myelopathy.",
+          "D": "Causes recurrence."
+        },
+        "references": [
+          {
+            "source": "Allen AM et al. IJROBP 2006 (fatal pneumonitis after IMRT for mesothelioma)"
+          },
+          {
+            "source": "NCCN Guidelines: Mesothelioma: Pleural (current version)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "toxicity",
+        "planning"
+      ],
+      "teaches": [
+        "b-mmt-epp-rt"
+      ]
+    },
+    {
+      "id": "q-mmt-trovo",
+      "stem": "After partial pleurectomy and four cycles of platinum-pemetrexed, a 58-year-old woman with epithelioid mesothelioma has no distant disease. Which statement about radical hemithoracic radiation is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is contraindicated because both lungs remain"
+        },
+        {
+          "key": "B",
+          "text": "A phase III trial (Trovo 2021) found better two-year survival with radical hemithoracic radiation (50 Gy with a 60 Gy boost) than with palliative radiation"
+        },
+        {
+          "key": "C",
+          "text": "SAKK 17/04 proved its benefit after pleurectomy"
+        },
+        {
+          "key": "D",
+          "text": "It is given as 21 Gy in 3 fractions"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Both lungs remain, which is exactly why IMPRINT treats the pleura as a thin shell; it is feasible with careful lung limits.",
+          "C": "SAKK 17/04 studied radiation after EPP, and it was negative.",
+          "D": "21 Gy in 3 fractions is the prophylactic tract dose from SMART and PIT."
+        },
+        "whyRight": "The Italian **phase III trial (Trovo, IJROBP 2021)** randomised patients after **non-radical surgery** and chemotherapy to **radical hemithoracic radiation (50 Gy in 25, boost to 60 Gy)** or palliative radiation; **two-year survival was 58% vs 28%**, at the cost of more pneumonitis. With the IMPRINT phase II data, this supports hemithoracic radiation in selected patients at expert centres.",
+        "memoryCues": [
+          "After P/D: IMPRINT 50 Gy; Trovo phase III positive."
+        ],
+        "allOptions": {
+          "A": "Feasible with care.",
+          "B": "Correct.",
+          "C": "Wrong setting, negative.",
+          "D": "Tract dose."
+        },
+        "references": [
+          {
+            "source": "Trovo M et al. Int J Radiat Oncol Biol Phys 2021"
+          },
+          {
+            "source": "Rimner A et al. J Clin Oncol 2016 (IMPRINT)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "technique"
+      ],
+      "teaches": [
+        "b-mmt-imprint"
+      ]
+    },
+    {
+      "id": "q-mmt-acc",
+      "stem": "A 41-year-old woman, never a smoker, has a 3 cm adenoid cystic carcinoma of the mid-trachea resected with end-to-end anastomosis. The distal margin shows perineural and submucosal tumour; no nodes were involved. What adjuvant treatment is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Observation, since ACC grows slowly"
+        },
+        {
+          "key": "B",
+          "text": "Postoperative radiation to about 60 Gy to the tumour bed and anastomosis, starting after the anastomosis heals"
+        },
+        {
+          "key": "C",
+          "text": "Elective radiation of the whole mediastinum and both supraclavicular fossae to 50 Gy"
+        },
+        {
+          "key": "D",
+          "text": "Adjuvant cisplatin and vinorelbine for four cycles"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "ACC is slow, but local recurrence is the main way it fails and can appear a decade later; a positive margin needs treatment.",
+          "C": "ACC rarely spreads to nodes; elective nodal fields add toxicity without benefit.",
+          "D": "ACC responds poorly to chemotherapy, and no adjuvant chemotherapy has a proven role."
+        },
+        "whyRight": "**Tracheal ACC with a positive margin** should receive **postoperative radiation to about 60 Gy** (54 to 66 Gy) to the tumour bed, with the anastomosis healed first (about 4 to 6 weeks). **No elective nodal radiation** is needed for ACC, which spreads along the submucosa and nerves rather than to nodes.",
+        "memoryCues": [
+          "Tracheal ACC: PORT about 60 Gy, no ENI."
+        ],
+        "allOptions": {
+          "A": "Local recurrence risk.",
+          "B": "Correct.",
+          "C": "No ENI for ACC.",
+          "D": "No proven role."
+        },
+        "references": [
+          {
+            "source": "Webb BD et al. J Am Coll Surg 2006 (MD Anderson tracheal series)"
+          },
+          {
+            "source": "Gaissert HA et al. Ann Thorac Surg 2004 (MGH tracheal series)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adjuvant",
+        "dose"
+      ],
+      "teaches": [
+        "b-mmt-tr-surg",
+        "b-mmt-tr-rt"
+      ]
+    },
+    {
+      "id": "q-mmt-gct",
+      "stem": "A 24-year-old man has a 10 cm anterior mediastinal mass, AFP 3,200 ng/mL and beta-hCG 85 IU/L. Testicular ultrasound is normal. What is the right first step in treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mediastinal radiation to 36 Gy"
+        },
+        {
+          "key": "B",
+          "text": "Upfront resection of the mass"
+        },
+        {
+          "key": "C",
+          "text": "Four cycles of cisplatin-based chemotherapy (BEP or VIP), then resection of any residual mass"
+        },
+        {
+          "key": "D",
+          "text": "Three cycles of BEP, then observation"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "36 Gy suits seminoma when chemotherapy cannot be given; a raised AFP rules out pure seminoma, and nonseminoma needs chemotherapy.",
+          "B": "Resecting first leaves systemic disease untreated; chemotherapy comes first and surgery removes what remains.",
+          "D": "Three cycles of BEP is for good-risk disease; a mediastinal nonseminoma is always poor risk."
+        },
+        "whyRight": "A raised **AFP** marks a **nonseminomatous germ cell tumour**, and a **mediastinal primary is always IGCCCG poor risk**. Treatment is **four cycles of BEP or VIP** (VIP spares the lungs from bleomycin before thoracic surgery), then **resection of all residual masses** once markers normalise.",
+        "memoryCues": [
+          "Mediastinal nonseminoma = poor risk = 4 cycles, then resect."
+        ],
+        "allOptions": {
+          "A": "Seminoma option only.",
+          "B": "Chemotherapy first.",
+          "C": "Correct.",
+          "D": "Under-treats poor risk."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Testicular Cancer (current version)"
+          },
+          {
+            "source": "Gillessen S et al. J Clin Oncol 2021 (IGCCCG update)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "systemic",
+        "staging"
+      ],
+      "teaches": [
+        "b-mmt-gct-basics",
+        "b-mmt-gct-tab"
+      ]
+    },
+    {
+      "id": "q-mmt-sem",
+      "stem": "A 31-year-old man with primary mediastinal seminoma (normal AFP) completes four cycles of EP. Six weeks later CT shows a 4 cm residual mass and PET-CT shows no FDG uptake. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Consolidation radiation 30 Gy to the residual mass"
+        },
+        {
+          "key": "B",
+          "text": "Observation with imaging"
+        },
+        {
+          "key": "C",
+          "text": "Resection of the residual mass"
+        },
+        {
+          "key": "D",
+          "text": "Two further cycles of chemotherapy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Seminoma is radiosensitive, so consolidation feels logical, but radiating residual masses after chemotherapy has not been shown to help, and most are fibrosis.",
+          "C": "Resection of seminoma residuals is difficult because of fibrosis and rarely finds tumour when PET is negative.",
+          "D": "More chemotherapy adds toxicity without evidence of viable tumour."
+        },
+        "whyRight": "Residual masses after chemotherapy for seminoma are **usually fibrosis**. For masses over 3 cm, **PET-CT at least 6 weeks after chemotherapy** has a high negative predictive value; a **PET-negative mass is observed**. Radiation is kept for proven or strongly suspected viable residual disease.",
+        "memoryCues": [
+          "Seminoma residual over 3 cm: PET at 6 weeks or more; negative means watch."
+        ],
+        "allOptions": {
+          "A": "No proven benefit.",
+          "B": "Correct.",
+          "C": "Not needed when PET negative.",
+          "D": "No indication."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Testicular Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "response",
+        "follow-up"
+      ],
+      "teaches": [
+        "b-mmt-gct-tab",
+        "b-mmt-gct-rt"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mmt-histo",
+      "front": "Mesothelioma histology and prognosis?",
+      "back": "Epithelioid best, biphasic intermediate, sarcomatoid worst.",
+      "sourceBlockId": "b-mmt-meso-basics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-mars",
+      "front": "MARS and MARS2 in one line each?",
+      "back": "MARS (2011): EPP gave worse survival than no EPP. MARS2 (2024): extended P/D plus chemotherapy worse than chemotherapy alone.",
+      "sourceBlockId": "b-mmt-mars",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-cm743",
+      "front": "CheckMate 743 result?",
+      "back": "Nivolumab plus ipilimumab beat platinum-pemetrexed (median OS 18.1 vs 14.1 months), most in non-epithelioid disease.",
+      "sourceBlockId": "b-mmt-sys",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-t3t4",
+      "front": "Mesothelioma T3 versus T4?",
+      "back": "T3: locally advanced but potentially resectable. T4: unresectable (diffuse chest wall, contralateral pleura, mediastinal organs, spine, myocardium).",
+      "sourceBlockId": "b-mmt-meso-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-sakk",
+      "front": "SAKK 17/04 result?",
+      "back": "Hemithoracic RT after neoadjuvant chemotherapy and EPP did not improve locoregional relapse-free survival.",
+      "sourceBlockId": "b-mmt-epp-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-imprint",
+      "front": "IMPRINT dose and setting?",
+      "back": "50.4 Gy in 28 fractions to the pleura after P/D and chemotherapy, both lungs in place (MSKCC phase II, 2016).",
+      "sourceBlockId": "b-mmt-imprint",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-trovo",
+      "front": "Trovo phase III (2021) in mesothelioma?",
+      "back": "Radical hemithoracic RT (50 Gy, boost 60 Gy) after non-radical surgery: 2-year OS 58% vs 28% with palliative RT.",
+      "sourceBlockId": "b-mmt-imprint",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-pit",
+      "front": "Prophylactic tract radiation trials and dose?",
+      "back": "SMART (2016) and PIT (2019), 21 Gy in 3: no significant reduction; not routine.",
+      "sourceBlockId": "b-mmt-tract",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-two-smarts",
+      "front": "Toronto SMART versus UK SMART?",
+      "back": "Toronto: 25 Gy in 5 hemithoracic RT then EPP within a week. UK: negative trial of prophylactic tract RT.",
+      "sourceBlockId": "b-mmt-smart-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-tr-types",
+      "front": "Tracheal squamous carcinoma versus adenoid cystic carcinoma?",
+      "back": "SCC: smokers, older men, haemoptysis, nodes, poor survival. ACC: younger, either sex, submucosal and perineural spread, few nodes, late local recurrence, long survival.",
+      "sourceBlockId": "b-mmt-tr-basics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-tr-dose",
+      "front": "Radiation dose for tracheal cancer?",
+      "back": "Postoperative about 60 Gy; definitive 60 to 70 Gy with optional endoluminal HDR boost.",
+      "sourceBlockId": "b-mmt-tr-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-tr-airway",
+      "front": "Tracheal tumour with stridor: radiation first?",
+      "back": "No; secure the airway by rigid bronchoscopy (core-out, laser or stent), then radiate.",
+      "sourceBlockId": "b-mmt-airway-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-tr-stage",
+      "front": "Official AJCC staging for tracheal cancer?",
+      "back": "None; Bhattacharyya (SEER) and Macchiarini systems are proposals.",
+      "sourceBlockId": "b-mmt-tr-work",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-gct-afp",
+      "front": "Mediastinal mass with raised AFP in a young man?",
+      "back": "Nonseminomatous germ cell tumour (AFP excludes pure seminoma); always IGCCCG poor risk.",
+      "sourceBlockId": "b-mmt-gct-basics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-gct-assoc",
+      "front": "Two associations of mediastinal nonseminoma?",
+      "back": "Klinefelter syndrome and haematological malignancy (acute megakaryoblastic leukaemia, i(12p)).",
+      "sourceBlockId": "b-mmt-gct-basics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-gct-rt",
+      "front": "Radiation dose for mediastinal seminoma when chemotherapy cannot be given?",
+      "back": "About 30 to 36 Gy to the involved mediastinum.",
+      "sourceBlockId": "b-mmt-gct-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mmt-mpnst",
+      "front": "Adjuvant radiation for mediastinal MPNST?",
+      "back": "60 Gy or more, IMRT around the cord; improves local control (Mayo series).",
+      "sourceBlockId": "b-mmt-post",
+      "kind": "manual"
+    }
+  ]
+}

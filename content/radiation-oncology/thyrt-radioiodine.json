@@ -1,0 +1,1992 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "thyrt-radioiodine",
+    "title": "Thyroid cancer: radioiodine therapy for differentiated disease (ATA 2025, HiLo, ESTIMABL)",
+    "book": "perez-brady-8e",
+    "chapter": 56,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Radioiodine ablation",
+      "I-131 therapy for thyroid cancer",
+      "HiLo trial",
+      "ESTIMABL trial",
+      "Low-iodine diet",
+      "Radioiodine-refractory thyroid cancer"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3531,
+      "to": 3576
+    },
+    "guidelines": [
+      "American Thyroid Association 2025 guideline for adult differentiated thyroid cancer",
+      "ATA 2015 guidelines for thyroid nodules and differentiated thyroid cancer (Haugen, Thyroid 2016)",
+      "SNMMI/EANM practice guideline for radioiodine therapy of differentiated thyroid cancer",
+      "AERB safety code for nuclear medicine facilities (India)",
+      "TMC evidence-based management guidelines: thyroid cancer"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T09:00:00Z"
+  },
+  "warmup": [
+    "q-tr-hilo",
+    "q-tr-avid"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tr-avidity",
+      "level": 1,
+      "text": "Which thyroid cancers take up iodine, and what predicts relapse",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-tr-nis",
+      "content": [
+        {
+          "text": "Radioiodine works because follicular cells carry the "
+        },
+        {
+          "text": "sodium-iodide symporter (NIS)",
+          "bold": true
+        },
+        {
+          "text": ", a membrane pump that concentrates iodide against its gradient. "
+        },
+        {
+          "text": "TSH switches NIS on",
+          "bold": true
+        },
+        {
+          "text": ", which is why every treatment is given with TSH high. NIS is not unique to the thyroid: the "
+        },
+        {
+          "text": "salivary glands, lacrimal and nasolacrimal ducts, stomach and lactating breast",
+          "bold": true
+        },
+        {
+          "text": " also carry it, and these are exactly where radioiodine causes side effects. The endocrinology (cell types, staging by age 55, the ATA risk tiers, thyroglobulin and TSH targets) is in the medicine note \"Thyroid cancer: differentiated, medullary and anaplastic\"; this note is about the radiation decisions."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tr-avid-table",
+      "caption": "How reliably each thyroid cancer concentrates iodine, and what that means for treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Histologies",
+        "What it means in practice"
+      ],
+      "rows": [
+        {
+          "id": "r-av-1",
+          "cells": [
+            [
+              {
+                "text": "Usually avid, often curable with I-131"
+              }
+            ],
+            [
+              {
+                "text": "Classic papillary, follicular-variant papillary, oncocytic-variant papillary, classic follicular"
+              }
+            ],
+            [
+              {
+                "text": "Radioiodine can ablate the remnant, treat microscopic disease and even cure lung metastases"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-av-2",
+          "cells": [
+            [
+              {
+                "text": "Often weakly avid"
+              }
+            ],
+            [
+              {
+                "text": "Tall cell, columnar, hobnail and diffuse sclerosing papillary; oncocytic (Hürthle cell) carcinoma"
+              }
+            ],
+            [
+              {
+                "text": "Give radioiodine when indicated, but check the post-therapy scan; metastases may not take it up, so surgery and EBRT carry more weight"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-av-3",
+          "cells": [
+            [
+              {
+                "text": "Rarely avid"
+              }
+            ],
+            [
+              {
+                "text": "Poorly differentiated (insular) carcinoma"
+              }
+            ],
+            [
+              {
+                "text": "Do not rely on radioiodine; local control rests on surgery and EBRT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-av-4",
+          "cells": [
+            [
+              {
+                "text": "Never usefully avid"
+              }
+            ],
+            [
+              {
+                "text": "Anaplastic carcinoma; medullary carcinoma (C cells)"
+              }
+            ],
+            [
+              {
+                "text": "No role for radioiodine or TSH suppression"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tr-prog",
+      "content": [
+        {
+          "text": "Beyond the AJCC stage and the ATA risk tier, radiation oncologists weigh a few factors that the guidelines play down. "
+        },
+        {
+          "text": "Histology",
+          "bold": true
+        },
+        {
+          "text": " matters most: an unfavourable papillary subtype does worse than classic papillary cancer of the same stage, while the follicular variant behaves like the classic form. "
+        },
+        {
+          "text": "Many positive nodes",
+          "bold": true
+        },
+        {
+          "text": " (roughly five or more) and "
+        },
+        {
+          "text": "extranodal extension",
+          "bold": true
+        },
+        {
+          "text": " predict recurrence (meta-analysis, Veronese 2015), even though neither changes the AJCC stage. A "
+        },
+        {
+          "text": "microscopically positive margin",
+          "bold": true
+        },
+        {
+          "text": " did not predict clinical recurrence in the large Memorial Sloan Kettering series (Wang, Thyroid 2015), but that study counted only visible relapse. "
+        },
+        {
+          "text": "Age",
+          "bold": true
+        },
+        {
+          "text": " is a continuous risk: the AJCC cut at 55 is a convenience, and young children often present with nodal and lung disease. Oncocytic carcinoma is now treated as a separate entity with its own biology."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tr-endpoint",
+      "content": [
+        {
+          "text": "Ask which end point a study used.",
+          "bold": true
+        },
+        {
+          "text": " Differentiated cancer recurs far more often than it kills: in Mazzaferri's 1,355-patient cohort, recurrence curves sat well above death curves for decades. A treatment can lower recurrence (with its repeat surgery, scans and worry) without changing survival. Most arguments about radioiodine and EBRT are really arguments about which end point counts."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tr-q-avid",
+      "questionId": "q-tr-avid"
+    },
+    {
+      "type": "heading",
+      "id": "h-tr-decide",
+      "level": 1,
+      "text": "Physics, imaging and who should get radioiodine (ATA 2025)",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-tr-physics",
+      "content": [
+        {
+          "text": "I-131",
+          "bold": true
+        },
+        {
+          "text": " has a "
+        },
+        {
+          "text": "physical half-life of about 8 days",
+          "bold": true
+        },
+        {
+          "text": ". It decays by "
+        },
+        {
+          "text": "beta emission",
+          "bold": true
+        },
+        {
+          "text": ": the electrons (mean energy about 0.19 MeV, maximum about 0.6 MeV) travel well under a millimetre on average (up to about 2 mm), so they kill only the cells that trapped the iodine and their near neighbours. Each decay also releases a "
+        },
+        {
+          "text": "364 keV gamma photon",
+          "bold": true
+        },
+        {
+          "text": ". The photon adds little to tumour kill but irradiates the whole body and bystanders, and it is what the gamma camera images. Biological clearance shortens the time the dose stays: "
+        },
+        {
+          "text": "1/T(effective) = 1/T(physical) + 1/T(biological)",
+          "bold": true
+        },
+        {
+          "text": ". For thyroid tissue holding iodine for about 80 days, T(effective) = 1/(1/8 + 1/80) ≈ "
+        },
+        {
+          "text": "7.3 days",
+          "bold": true
+        },
+        {
+          "text": ". Units: "
+        },
+        {
+          "text": "1 mCi = 37 MBq",
+          "bold": true
+        },
+        {
+          "text": ", so 30 mCi ≈ 1.1 GBq, 100 mCi ≈ 3.7 GBq and 150 mCi ≈ 5.55 GBq."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tr-scans",
+      "caption": "Nuclear medicine studies around radioiodine therapy",
+      "rowHeaders": true,
+      "columns": [
+        "Study",
+        "What is done",
+        "How it is used now"
+      ],
+      "rows": [
+        {
+          "id": "r-sc-1",
+          "cells": [
+            [
+              {
+                "text": "Radioiodine uptake (RAIU)"
+              }
+            ],
+            [
+              {
+                "text": "A small I-123 or I-131 tracer; counts over the neck at hours to a day, giving a percentage"
+              }
+            ],
+            [
+              {
+                "text": "Estimates the remnant; some regulators require it before outpatient therapy. After a good total thyroidectomy uptake is only a few per cent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-2",
+          "cells": [
+            [
+              {
+                "text": "Diagnostic whole-body scan (DxWBS)"
+              }
+            ],
+            [
+              {
+                "text": "1 to 3 mCi I-131 or I-123 with TSH raised; whole-body images a day to 3 days later"
+              }
+            ],
+            [
+              {
+                "text": "Contested. Low sensitivity, and an I-131 tracer may 'stun' remnant and tumour so they take up less of the therapy dose. Many centres skip it; others use it to choose the activity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-3",
+          "cells": [
+            [
+              {
+                "text": "Post-therapy whole-body scan (RxWBS)"
+              }
+            ],
+            [
+              {
+                "text": "The therapy dose itself imaged about 3 to 7 days later, ideally with SPECT-CT"
+              }
+            ],
+            [
+              {
+                "text": "Do it after every therapy dose. It is the most sensitive iodine scan and shows unsuspected nodal or distant uptake"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-4",
+          "cells": [
+            [
+              {
+                "text": "FDG PET-CT"
+              }
+            ],
+            [
+              {
+                "text": "Glucose uptake, sharper when TSH is raised"
+              }
+            ],
+            [
+              {
+                "text": "For rising thyroglobulin with a negative iodine scan; FDG-avid disease tends to be iodine-poor and carries a worse prognosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-5",
+          "cells": [
+            [
+              {
+                "text": "Thyroid scan (Tc-99m or iodine)"
+              }
+            ],
+            [
+              {
+                "text": "Image of the gland's function"
+              }
+            ],
+            [
+              {
+                "text": "For nodules (hot or cold); no part in cancer treatment or follow-up"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tr-img-rxwbs",
+      "kind": "scan",
+      "asset": {
+        "sha256": "df36eb888f57e30363476e2e4bc9b909749c4c3af1ef4ca47415a5692e3ad5e6",
+        "width": 768,
+        "height": 651
+      },
+      "alt": "Panel A: whole-body FDG PET with uptake mainly in brain, heart, kidneys and bladder and little in bone. Panel B: anterior and posterior post-therapy iodine-131 whole-body images with dozens of dark focal spots in the spine, pelvis, ribs and limbs. Panels C to F: axial pelvic PET and fused PET-CT slices of individual bone lesions.",
+      "caption": "Follicular cancer with widespread bone metastases: FDG PET (A) is nearly silent, while the scan taken a week after the therapy dose of I-131 (B) lights up dozens of deposits. Well-differentiated disease traps iodine and uses little glucose; the post-therapy scan is the most sensitive iodine study.",
+      "source": {
+        "origin": "open-licence",
+        "title": "FDG PET-CT and post-therapy I-131 whole-body scan in metastatic follicular thyroid carcinoma (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13858269/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Diagnostics (Basel) 2026;16(23):4139, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-tr-aims",
+      "content": [
+        {
+          "text": "Radioiodine after total thyroidectomy has three distinct aims, and naming the aim fixes the activity. "
+        },
+        {
+          "text": "Remnant ablation",
+          "bold": true
+        },
+        {
+          "text": " destroys normal thyroid left behind (always some at the ligament of Berry and where the recurrent laryngeal nerve enters the larynx), so that thyroglobulin becomes a clean marker. "
+        },
+        {
+          "text": "Adjuvant therapy",
+          "bold": true
+        },
+        {
+          "text": " treats suspected microscopic disease. "
+        },
+        {
+          "text": "Therapy",
+          "bold": true
+        },
+        {
+          "text": " treats known persistent or metastatic disease. The "
+        },
+        {
+          "text": "ATA 2025",
+          "bold": true
+        },
+        {
+          "text": " guideline ties the decision to its four-tier recurrence risk."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tr-ata",
+      "caption": "ATA 2025: radioiodine by recurrence risk after total thyroidectomy (activities as commonly used)",
+      "rowHeaders": true,
+      "columns": [
+        "Risk tier",
+        "Radioiodine",
+        "Usual activity when given"
+      ],
+      "rows": [
+        {
+          "id": "r-ata-1",
+          "cells": [
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Not routinely; follow-up with thyroglobulin and ultrasound"
+              }
+            ],
+            [
+              {
+                "text": "If given for ablation, 30 mCi (1.1 GBq)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ata-2",
+          "cells": [
+            [
+              {
+                "text": "Low-intermediate"
+              }
+            ],
+            [
+              {
+                "text": "Usually not needed; selective use"
+              }
+            ],
+            [
+              {
+                "text": "30 mCi (1.1 GBq) for ablation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ata-3",
+          "cells": [
+            [
+              {
+                "text": "Intermediate-high"
+              }
+            ],
+            [
+              {
+                "text": "Considered, decided case by case (often given)"
+              }
+            ],
+            [
+              {
+                "text": "Adjuvant: about 30 to 100 mCi (1.1 to 3.7 GBq)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ata-4",
+          "cells": [
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "Recommended"
+              }
+            ],
+            [
+              {
+                "text": "Adjuvant or therapy: about 100 to 150 mCi (3.7 to 5.55 GBq) or more for known metastases; dosimetry in special cases"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tr-trials",
+      "caption": "The trials that cut radioiodine activity and use",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Who",
+        "Comparison",
+        "Result and lesson"
+      ],
+      "rows": [
+        {
+          "id": "r-tri-1",
+          "cells": [
+            [
+              {
+                "text": "HiLo (Mallick, NEJM 2012; UK)"
+              }
+            ],
+            [
+              {
+                "text": "438 patients, T1 to T3, limited nodes, no metastases"
+              }
+            ],
+            [
+              {
+                "text": "1.1 vs 3.7 GBq, each with rhTSH or withdrawal (2 x 2)"
+              }
+            ],
+            [
+              {
+                "text": "Ablation success about 85% vs 89%, equivalent; rhTSH equal to withdrawal. Recurrence similar on long follow-up (2019). "
+              },
+              {
+                "text": "Low activity is enough to ablate",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tri-2",
+          "cells": [
+            [
+              {
+                "text": "ESTIMABL (Schlumberger, NEJM 2012; France)"
+              }
+            ],
+            [
+              {
+                "text": "752 low-risk patients"
+              }
+            ],
+            [
+              {
+                "text": "Same 2 x 2 design"
+              }
+            ],
+            [
+              {
+                "text": "Complete ablation about 92% in every arm. "
+              },
+              {
+                "text": "Low activity with rhTSH became the standard for ablation",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tri-3",
+          "cells": [
+            [
+              {
+                "text": "ESTIMABL2 (Leboulleux, Lancet Diabetes Endocrinol 2022)"
+              }
+            ],
+            [
+              {
+                "text": "776 low-risk patients (pT1a with nodes or Nx, pT1b N0 or Nx)"
+              }
+            ],
+            [
+              {
+                "text": "1.1 GBq after rhTSH vs no radioiodine"
+              }
+            ],
+            [
+              {
+                "text": "3-year event-free outcome about 95% in both arms. "
+              },
+              {
+                "text": "For low risk, radioiodine can be left out",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tri-4",
+          "cells": [
+            [
+              {
+                "text": "IoN (UK)"
+              }
+            ],
+            [
+              {
+                "text": "A broader low-risk group, including some pT3 and N1a"
+              }
+            ],
+            [
+              {
+                "text": "Ablation vs no ablation"
+              }
+            ],
+            [
+              {
+                "text": "Reported in the same direction as ESTIMABL2; check the final publication before quoting numbers"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tr-trap-extrap",
+      "title": "Where people go wrong: stretching the low-activity trials",
+      "content": [
+        {
+          "text": "HiLo and ESTIMABL studied "
+        },
+        {
+          "text": "ablation in low- and intermediate-risk patients without gross residual disease or distant metastases",
+          "bold": true
+        },
+        {
+          "text": ". They say nothing about adjuvant therapy for "
+        },
+        {
+          "text": "extensive nodal disease with extranodal extension, gross extrathyroidal extension or lung metastases",
+          "bold": true
+        },
+        {
+          "text": ". Giving 30 mCi to a high-risk patient because 'the trials showed low dose works' under-treats the very patients in whom radioiodine can change survival."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tr-q-hilo",
+      "questionId": "q-tr-hilo"
+    },
+    {
+      "type": "text",
+      "id": "b-tr-dosimetry",
+      "content": [
+        {
+          "text": "Activity is chosen either "
+        },
+        {
+          "text": "empirically",
+          "bold": true
+        },
+        {
+          "text": " (a fixed activity by risk group; the usual approach) or by "
+        },
+        {
+          "text": "dosimetry",
+          "bold": true
+        },
+        {
+          "text": ". Blood-based dosimetry (the Benua approach) keeps the "
+        },
+        {
+          "text": "blood dose under about 2 Gy",
+          "bold": true
+        },
+        {
+          "text": ", with whole-body retention at 48 hours under about 120 mCi, or under about "
+        },
+        {
+          "text": "80 mCi when lungs are diffusely involved",
+          "bold": true
+        },
+        {
+          "text": ", to avoid marrow failure and radiation pneumonitis. Lesion dosimetry aims a target dose at each deposit. Dosimetry earns its effort in "
+        },
+        {
+          "text": "renal failure",
+          "bold": true
+        },
+        {
+          "text": " (iodine is cleared by the kidney, so the same activity gives a much higher dose), "
+        },
+        {
+          "text": "children",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "diffuse lung metastases",
+          "bold": true
+        },
+        {
+          "text": ", the elderly and patients needing "
+        },
+        {
+          "text": "repeated",
+          "bold": true
+        },
+        {
+          "text": " high activities. Some radiation oncology programmes also escalate for factors ATA weighs lightly, such as four or more positive nodes or extranodal extension."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tr-india-access",
+      "content": [
+        {
+          "text": "Radioiodine in India is limited less by evidence than by "
+        },
+        {
+          "text": "beds and regulation",
+          "bold": true
+        },
+        {
+          "text": ". Under the "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": " nuclear medicine safety code, a patient given more than about "
+        },
+        {
+          "text": "1.1 GBq (30 mCi)",
+          "bold": true
+        },
+        {
+          "text": " of I-131 is admitted to a shielded "
+        },
+        {
+          "text": "isolation ward",
+          "bold": true
+        },
+        {
+          "text": " and released only once the retained activity falls below that level. Isolation rooms are few and concentrated in large cities and teaching hospitals, so waiting lists of weeks are common. That makes the "
+        },
+        {
+          "text": "30 mCi outpatient ablation",
+          "bold": true
+        },
+        {
+          "text": " supported by HiLo and ESTIMABL attractive, and an Indian trial agrees: "
+        },
+        {
+          "text": "Bal et al. (AIIMS, JCEM 2004)",
+          "bold": true
+        },
+        {
+          "text": " randomised about 500 patients across activities of about 15 to 50 mCi and found ablation success rose up to roughly 25 to 30 mCi and changed little above it. Patients from small towns often travel far, so plan scans, diet and withdrawal to fit one admission."
+        }
+      ],
+      "sources": [
+        "AERB safety code: Nuclear Medicine Facilities (AERB/RF-MED/SC-2)",
+        "Bal CS et al. J Clin Endocrinol Metab 2004"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tr-q-estimabl2",
+      "questionId": "q-tr-estimabl2"
+    },
+    {
+      "type": "heading",
+      "id": "h-tr-prep",
+      "level": 1,
+      "text": "Preparing the patient and giving the dose safely",
+      "minutes": 7
+    },
+    {
+      "type": "list",
+      "id": "b-tr-prep-list",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Raise TSH above about 30 mU/L.",
+              "bold": true
+            },
+            {
+              "text": " Either "
+            },
+            {
+              "text": "recombinant human TSH",
+              "bold": true
+            },
+            {
+              "text": " (rhTSH, thyrotropin alfa) 0.9 mg intramuscularly on two consecutive days, with I-131 given 24 hours after the second injection, or "
+            },
+            {
+              "text": "withdrawal",
+              "bold": true
+            },
+            {
+              "text": " of levothyroxine for about "
+            },
+            {
+              "text": "3 to 4 weeks",
+              "bold": true
+            },
+            {
+              "text": " (some centres bridge with liothyronine and stop it 2 weeks before). Check TSH before dosing after withdrawal."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Low-iodine diet for 1 to 2 weeks",
+              "bold": true
+            },
+            {
+              "text": " (under about 50 µg iodine a day): no iodised salt, seafood, seaweed, iodine-containing supplements, and limited dairy and egg yolk."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Iodinated contrast and amiodarone",
+              "bold": true
+            },
+            {
+              "text": " flood the iodine pool. Most patients clear a contrast load within about 4 to 8 weeks; if contrast was given in the last 2 to 3 months, a "
+            },
+            {
+              "text": "spot urinary iodine",
+              "bold": true
+            },
+            {
+              "text": " (or iodine-to-creatinine ratio) shows whether the stores are low enough. Amiodarone may block uptake for many months."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Pregnancy test",
+              "bold": true
+            },
+            {
+              "text": " in every woman who could be pregnant. "
+            },
+            {
+              "text": "Stop breastfeeding",
+              "bold": true
+            },
+            {
+              "text": " at least 6 weeks, ideally 3 months, before therapy (the lactating breast concentrates iodine) and do not resume for that child."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Renal function and blood counts",
+              "bold": true
+            },
+            {
+              "text": ": poor clearance raises whole-body dose; low counts argue for a lower activity or dosimetry."
+            }
+          ]
+        },
+        {
+          "id": "i6",
+          "text": [
+            {
+              "text": "Optional adjuncts",
+              "bold": true
+            },
+            {
+              "text": " with weak evidence: lithium to prolong iodine retention, and an anticholinergic patch to rest the salivary glands. Neither is part of the ATA standard."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tr-rhtsh",
+      "content": [
+        {
+          "text": "rhTSH or withdrawal?",
+          "bold": true
+        },
+        {
+          "text": " For ablation and adjuvant therapy, HiLo and ESTIMABL showed rhTSH works as well as withdrawal, spares the patient weeks of hypothyroidism, and "
+        },
+        {
+          "text": "clears iodine faster, so the whole-body dose is lower",
+          "bold": true
+        },
+        {
+          "text": ". Withdrawal remains common when rhTSH is unaffordable, in children, and for treating known distant metastases, where some centres feel slower clearance gives tumour more dose."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tr-q-contrast",
+      "questionId": "q-tr-contrast"
+    },
+    {
+      "type": "text",
+      "id": "b-tr-admin",
+      "content": [
+        {
+          "text": "On the day, give the capsule fasting, with an "
+        },
+        {
+          "text": "anti-emetic",
+          "bold": true
+        },
+        {
+          "text": ". Over the next few days the patient "
+        },
+        {
+          "text": "drinks freely and voids often",
+          "bold": true
+        },
+        {
+          "text": " (the bladder is the main excretion route), keeps the bowels moving with a laxative, and sleeps and eats apart from others. Whether to suck "
+        },
+        {
+          "text": "sour sweets",
+          "bold": true
+        },
+        {
+          "text": " is unsettled: one study found that starting them within the first hour "
+        },
+        {
+          "text": "raised",
+          "bold": true
+        },
+        {
+          "text": " salivary dose, so many centres wait about a day before stimulating saliva. A "
+        },
+        {
+          "text": "post-therapy whole-body scan",
+          "bold": true
+        },
+        {
+          "text": " is done about 3 to 7 days later. Release from hospital follows the regulator's activity or dose-rate rule (in the US, the projected dose to any household member must stay under 5 mSv; in India, the AERB rule above). Household members in measured studies received well under 1 mSv."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tr-india-iodine",
+      "content": [
+        {
+          "text": "India was an "
+        },
+        {
+          "text": "iodine-deficient country",
+          "bold": true
+        },
+        {
+          "text": ": the sub-Himalayan "
+        },
+        {
+          "text": "goitre belt",
+          "bold": true
+        },
+        {
+          "text": " ran from Jammu and Kashmir to the North-East. The National Goitre Control Programme (1962) became the "
+        },
+        {
+          "text": "National Iodine Deficiency Disorders Control Programme",
+          "bold": true
+        },
+        {
+          "text": " (1992), built on "
+        },
+        {
+          "text": "universal salt iodisation",
+          "bold": true
+        },
+        {
+          "text": ". As iodine intake rose, the mix of thyroid cancers shifted, as it has worldwide, towards "
+        },
+        {
+          "text": "papillary",
+          "bold": true
+        },
+        {
+          "text": " cancer and away from follicular and anaplastic cancer, which cluster in long-standing endemic goitres. Two practical effects for radioiodine: iodised salt is everywhere, so the "
+        },
+        {
+          "text": "low-iodine diet needs plain non-iodised salt",
+          "bold": true
+        },
+        {
+          "text": " and attention to packaged and restaurant food; and because rhTSH is costly and rarely reimbursed, "
+        },
+        {
+          "text": "withdrawal",
+          "bold": true
+        },
+        {
+          "text": " remains the usual preparation in many Indian centres."
+        }
+      ],
+      "sources": [
+        "National Iodine Deficiency Disorders Control Programme (NIDDCP), Ministry of Health and Family Welfare",
+        "Revised policy guidelines on the NIDDCP, Directorate General of Health Services, 2006"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tr-q-pregnancy",
+      "questionId": "q-tr-pregnancy"
+    },
+    {
+      "type": "heading",
+      "id": "h-tr-tox",
+      "level": 1,
+      "text": "Toxicity, follow-up and radioiodine-refractory disease",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-tr-tox",
+      "caption": "Side effects of radioiodine and how to reduce them",
+      "rowHeaders": true,
+      "columns": [
+        "Effect",
+        "When",
+        "What drives it, and prevention"
+      ],
+      "rows": [
+        {
+          "id": "r-tox-1",
+          "cells": [
+            [
+              {
+                "text": "Sialadenitis, salivary swelling and pain"
+              }
+            ],
+            [
+              {
+                "text": "Days; may recur"
+              }
+            ],
+            [
+              {
+                "text": "Dose to the parotids and submandibulars; hydration, delayed sialagogues, NSAIDs. Chronic dry mouth and caries can follow after high or repeated activities"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tox-2",
+          "cells": [
+            [
+              {
+                "text": "Taste change, nausea"
+              }
+            ],
+            [
+              {
+                "text": "Days to weeks"
+              }
+            ],
+            [
+              {
+                "text": "Usually settles within about 3 weeks; anti-emetic on the day"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tox-3",
+          "cells": [
+            [
+              {
+                "text": "Radiation thyroiditis or neck swelling"
+              }
+            ],
+            [
+              {
+                "text": "First days"
+              }
+            ],
+            [
+              {
+                "text": "A large remnant; rarely compresses the airway, so check the remnant size before high activity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tox-4",
+          "cells": [
+            [
+              {
+                "text": "Nasolacrimal duct obstruction, dry eye"
+              }
+            ],
+            [
+              {
+                "text": "Months"
+              }
+            ],
+            [
+              {
+                "text": "Cumulative activity; refer early for watering eyes; avoid contact lenses for a few days"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tox-5",
+          "cells": [
+            [
+              {
+                "text": "Marrow suppression"
+              }
+            ],
+            [
+              {
+                "text": "Weeks"
+              }
+            ],
+            [
+              {
+                "text": "High activity, repeated doses, bone metastases, renal failure; check counts; dosimetry"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tox-6",
+          "cells": [
+            [
+              {
+                "text": "Gonadal effects"
+              }
+            ],
+            [
+              {
+                "text": "Months"
+              }
+            ],
+            [
+              {
+                "text": "Transient amenorrhoea and lower sperm counts; avoid conception for about 6 months; consider sperm banking before repeated high activities"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tox-7",
+          "cells": [
+            [
+              {
+                "text": "Radiation pneumonitis and fibrosis"
+              }
+            ],
+            [
+              {
+                "text": "Months"
+              }
+            ],
+            [
+              {
+                "text": "Diffuse iodine-avid lung metastases; limit the 48-hour lung retention by dosimetry"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tox-8",
+          "cells": [
+            [
+              {
+                "text": "Second cancers (solid tumours, leukaemia)"
+              }
+            ],
+            [
+              {
+                "text": "Years"
+              }
+            ],
+            [
+              {
+                "text": "Rises with cumulative activity; a reason not to give radioiodine to low-risk patients"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tr-followup",
+      "content": [
+        {
+          "text": "Follow-up after radioiodine uses "
+        },
+        {
+          "text": "thyroglobulin with thyroglobulin antibodies",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "neck ultrasound",
+          "bold": true
+        },
+        {
+          "text": ", sorted into the ATA response categories (excellent, indeterminate, biochemical incomplete, structural incomplete); the categories and TSH targets are in the medicine note \"Thyroid cancer: differentiated, medullary and anaplastic\". The 8e text still quotes numeric TSH-suppression targets (below 0.1 mU/L for high risk); "
+        },
+        {
+          "text": "ATA 2025 has moved away from fixed numbers",
+          "bold": true
+        },
+        {
+          "text": ", keeping TSH in the normal range after an excellent or indeterminate response and below it when disease persists, because suppression costs bone and heart rhythm (atrial fibrillation) in older patients. A rising thyroglobulin with no visible disease is not an automatic reason to treat: observation is often right, and an empiric dose is reserved for selected patients with good organ function."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tr-refractory",
+      "content": [
+        {
+          "text": "Disease is called "
+        },
+        {
+          "text": "radioiodine-refractory",
+          "bold": true
+        },
+        {
+          "text": " when metastases do not take up iodine on a post-therapy scan, lose uptake over time, take it up in some lesions but not others, or progress within about a year despite uptake. Benefit is also unlikely once the "
+        },
+        {
+          "text": "cumulative activity passes about 600 mCi (22 GBq)",
+          "bold": true
+        },
+        {
+          "text": ". Many such patients have slow, symptom-free disease and are watched. "
+        },
+        {
+          "text": "Local treatment",
+          "bold": true
+        },
+        {
+          "text": " comes first for a single threatening site: surgery, EBRT or SBRT for a bone, brain or neck deposit. Systemic therapy is for progressive or symptomatic disease: lenvatinib (SELECT) or sorafenib (DECISION) first line, cabozantinib (COSMIC-311) after them, and drugs matched to the tumour's gene (BRAF, RET, NTRK). "
+        },
+        {
+          "text": "Redifferentiation",
+          "bold": true
+        },
+        {
+          "text": ", giving a MEK or BRAF inhibitor to restore iodine uptake before another dose, is under study."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tr-trap-fdg",
+      "title": "Where people go wrong: more iodine for FDG-avid disease",
+      "content": [
+        {
+          "text": "Iodine and glucose uptake tend to move in "
+        },
+        {
+          "text": "opposite directions",
+          "bold": true
+        },
+        {
+          "text": " (the 'flip-flop'): well-differentiated deposits trap iodine and use little glucose, while dedifferentiated deposits do the reverse. A patient with a rising thyroglobulin, a negative post-therapy scan and "
+        },
+        {
+          "text": "FDG-avid metastases",
+          "bold": true
+        },
+        {
+          "text": " has dedifferentiated disease. Another empirical 100 to 200 mCi adds marrow, salivary and second-cancer risk with little chance of benefit. Treat the avid sites locally and think about systemic therapy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tr-q-renal",
+      "questionId": "q-tr-renal"
+    },
+    {
+      "type": "question",
+      "id": "b-tr-q-flipflop",
+      "questionId": "q-tr-flipflop"
+    },
+    {
+      "type": "summary",
+      "id": "b-tr-summary",
+      "points": [
+        {
+          "id": "p-tr-nis",
+          "text": [
+            {
+              "text": "NIS concentrates iodine; TSH drives it; salivary glands, tear ducts, stomach and breast share it."
+            }
+          ]
+        },
+        {
+          "id": "p-tr-avid",
+          "text": [
+            {
+              "text": "Classic papillary and follicular are avid; tall cell, hobnail and oncocytic often weak; poorly differentiated rarely; anaplastic and medullary never."
+            }
+          ]
+        },
+        {
+          "id": "p-tr-phys",
+          "text": [
+            {
+              "text": "I-131: 8-day half-life, beta kills within about 2 mm, 364 keV gamma for imaging; 1 mCi = 37 MBq."
+            }
+          ]
+        },
+        {
+          "id": "p-tr-ata",
+          "text": [
+            {
+              "text": "ATA 2025: no routine RAI for low risk, selective for intermediate tiers, recommended for high risk."
+            }
+          ]
+        },
+        {
+          "id": "p-tr-trials",
+          "text": [
+            {
+              "text": "HiLo and ESTIMABL: 1.1 GBq ablates as well as 3.7 GBq, rhTSH as well as withdrawal. ESTIMABL2: low risk can skip RAI."
+            }
+          ]
+        },
+        {
+          "id": "p-tr-prep",
+          "text": [
+            {
+              "text": "TSH over 30, low-iodine diet 1 to 2 weeks, no recent contrast, pregnancy test, stop breastfeeding early; post-therapy scan after every dose."
+            }
+          ]
+        },
+        {
+          "id": "p-tr-ref",
+          "text": [
+            {
+              "text": "Refractory: no uptake, lost uptake, mixed uptake or progression despite uptake; FDG-avid means iodine-poor."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tr-avid",
+      "stem": "Four patients have lung metastases after total thyroidectomy. In which is radioiodine most likely to be curative?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Follicular-variant papillary carcinoma with miliary lung nodules in a 24-year-old"
+        },
+        {
+          "key": "B",
+          "text": "Medullary carcinoma with a calcitonin of 2,000 pg/mL"
+        },
+        {
+          "key": "C",
+          "text": "Poorly differentiated (insular) carcinoma with FDG-avid nodules"
+        },
+        {
+          "key": "D",
+          "text": "Anaplastic carcinoma arising in a goitre"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Medullary cancer is a thyroid cancer with lung metastases, so iodine sounds logical, but it arises from C cells, which have no NIS.",
+          "C": "It is follicular-derived, so it seems it should trap iodine, but poorly differentiated cancer rarely does, and FDG avidity points to dedifferentiation.",
+          "D": "Anaplastic cancer also arises from follicular cells, but it has lost every differentiated function, including iodine uptake."
+        },
+        "whyRight": "The **follicular variant of papillary cancer** traps iodine like classic papillary cancer. Small-volume **miliary lung metastases in a young patient** are the classic setting where repeated radioiodine can clear disease and give long survival. Iodine uptake falls with dedifferentiation and is absent in medullary and anaplastic cancer.",
+        "memoryCues": [
+          "Young, miliary, papillary: iodine can cure.",
+          "C cells and anaplastic cells ignore iodine."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No NIS in C cells.",
+          "C": "Rarely avid; FDG-positive.",
+          "D": "Never avid."
+        },
+        "references": [
+          {
+            "source": "ATA 2025 differentiated thyroid cancer guideline"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 56"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "histology"
+      ],
+      "teaches": [
+        "b-tr-avid-table"
+      ]
+    },
+    {
+      "id": "q-tr-hilo",
+      "stem": "A 40-year-old has a total thyroidectomy for a 3 cm classic papillary cancer with two micrometastatic central nodes, no extrathyroidal extension and clear margins. The team decides to ablate the remnant. Which plan fits the trial evidence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "30 mCi (1.1 GBq) after rhTSH"
+        },
+        {
+          "key": "B",
+          "text": "100 mCi (3.7 GBq) after 6 weeks of withdrawal"
+        },
+        {
+          "key": "C",
+          "text": "150 mCi (5.55 GBq) after a diagnostic I-131 scan"
+        },
+        {
+          "key": "D",
+          "text": "Dosimetry-guided activity to deliver 2 Gy to blood"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Higher activity and full withdrawal feel safer, but HiLo and ESTIMABL showed equal ablation with 1.1 GBq and with rhTSH, at less radiation and no hypothyroidism.",
+          "C": "A big dose after a diagnostic scan sounds thorough, but the diagnostic I-131 scan can stun the remnant, and 150 mCi is for known disease.",
+          "D": "Dosimetry is precise, but it is for renal failure, children, diffuse lung disease or repeated high doses, not routine ablation."
+        },
+        "whyRight": "For **remnant ablation** in a low or intermediate risk patient, **1.1 GBq (30 mCi)** ablates as reliably as 3.7 GBq, and **rhTSH** works as well as withdrawal (HiLo and ESTIMABL, both NEJM 2012). ATA 2025 favours the low activity when ablation is the aim.",
+        "memoryCues": [
+          "Ablation: low and rhTSH.",
+          "Trial pair: HiLo (UK), ESTIMABL (France)."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "More dose, no gain for ablation.",
+          "C": "Activity for known disease; stunning risk.",
+          "D": "Reserved for special cases."
+        },
+        "references": [
+          {
+            "source": "Mallick U et al. (HiLo) NEJM 2012"
+          },
+          {
+            "source": "Schlumberger M et al. (ESTIMABL) NEJM 2012"
+          },
+          {
+            "source": "ATA 2025 differentiated thyroid cancer guideline"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radioiodine",
+        "trials"
+      ],
+      "teaches": [
+        "b-tr-trials",
+        "b-tr-ata"
+      ]
+    },
+    {
+      "id": "q-tr-estimabl2",
+      "stem": "A 35-year-old has a lobectomy then completion thyroidectomy for a 1.6 cm classic papillary cancer, no nodes on ultrasound (Nx), clear margins, no vascular invasion. Postoperative thyroglobulin is low with no antibodies. What does the best evidence support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No radioiodine; follow with thyroglobulin and ultrasound"
+        },
+        {
+          "key": "B",
+          "text": "30 mCi ablation after rhTSH"
+        },
+        {
+          "key": "C",
+          "text": "100 mCi adjuvant therapy"
+        },
+        {
+          "key": "D",
+          "text": "Neck EBRT 54 Gy to the thyroid bed"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Low-dose ablation was once routine and is harmless-looking, but ESTIMABL2 showed no loss of event-free outcome without it in exactly this kind of patient.",
+          "C": "Higher activity might seem to lower relapse, but there is no microscopic disease to target and second-cancer risk rises with dose.",
+          "D": "EBRT is for gross residual or high-risk unresectable disease, never for low-risk cancer."
+        },
+        "whyRight": "This is **ATA low risk** (pT1b, Nx, clear margins). **ESTIMABL2** randomised such patients to 1.1 GBq after rhTSH or no radioiodine: 3-year event-free outcome was about 95% in both arms. ATA 2025 does not recommend routine radioiodine here; thyroglobulin and ultrasound do the follow-up.",
+        "memoryCues": [
+          "Low risk: no routine RAI.",
+          "ESTIMABL2: none equals some."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No proven gain (ESTIMABL2).",
+          "C": "Overtreatment.",
+          "D": "Wrong tool entirely."
+        },
+        "references": [
+          {
+            "source": "Leboulleux S et al. (ESTIMABL2) Lancet Diabetes Endocrinol 2022"
+          },
+          {
+            "source": "ATA 2025 differentiated thyroid cancer guideline"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radioiodine",
+        "de-escalation"
+      ],
+      "teaches": [
+        "b-tr-trials",
+        "b-tr-ata"
+      ]
+    },
+    {
+      "id": "q-tr-contrast",
+      "stem": "A 58-year-old with a 5 cm papillary cancer and gross invasion of the strap muscles had a contrast-enhanced neck CT 10 days before total thyroidectomy. Adjuvant radioiodine is planned. What should you do about the timing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give radioiodine as soon as TSH is above 30"
+        },
+        {
+          "key": "B",
+          "text": "Wait, keep her on a low-iodine diet, and check spot urinary iodine before dosing"
+        },
+        {
+          "key": "C",
+          "text": "Give a higher activity to overcome the iodine load"
+        },
+        {
+          "key": "D",
+          "text": "Give EBRT instead, since radioiodine will not work after contrast"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Prompt adjuvant treatment feels right, but the contrast iodine pool will dilute the I-131 and the dose may be wasted.",
+          "C": "More activity sounds like a fix, but the stable iodine competes for NIS; raising activity raises whole-body dose without restoring uptake.",
+          "D": "Contrast delays radioiodine; it does not rule it out, and strap-muscle invasion alone is not an EBRT indication."
+        },
+        "whyRight": "Iodinated contrast saturates the iodine pool for weeks. Most patients clear it within about **4 to 8 weeks**; when contrast was given within the last 2 to 3 months, check a **spot urinary iodine** after at least a week of low-iodine diet and dose once it is low. This is also why many surgeons prefer ultrasound or MRI, or non-contrast CT, before thyroid cancer surgery.",
+        "memoryCues": [
+          "Contrast in: iodine out first.",
+          "Check urine iodine, then treat."
+        ],
+        "allOptions": {
+          "A": "Uptake blocked.",
+          "B": "Correct.",
+          "C": "Competes, does not fix.",
+          "D": "Delay, not abandon."
+        },
+        "references": [
+          {
+            "source": "ATA 2025 differentiated thyroid cancer guideline"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 56"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "preparation",
+        "radioiodine"
+      ],
+      "teaches": [
+        "b-tr-prep-list"
+      ]
+    },
+    {
+      "id": "q-tr-pregnancy",
+      "stem": "A 29-year-old who is breastfeeding her 4-month-old needs adjuvant radioiodine for intermediate-high risk papillary cancer. What is the right advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pump and discard milk for 48 hours after the dose, then resume"
+        },
+        {
+          "key": "B",
+          "text": "Stop breastfeeding at least 6 weeks (ideally 3 months) before therapy, not resume for this child, and avoid pregnancy for about 6 months after"
+        },
+        {
+          "key": "C",
+          "text": "Give the dose now; breast uptake is trivial"
+        },
+        {
+          "key": "D",
+          "text": "Postpone radioiodine until the child is weaned at 2 years"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Short pump-and-discard works for many drugs and some diagnostic tracers, but the lactating breast concentrates I-131, giving the breast a high dose and the infant a dangerous thyroid dose.",
+          "C": "The breast seems a minor organ here, but lactating breast tissue expresses NIS and can trap a large share of the activity.",
+          "D": "Waiting feels safest for the baby, but a 20-month delay in adjuvant treatment is not needed: stopping lactation and waiting about 3 months is enough."
+        },
+        "whyRight": "The **lactating breast carries NIS**. Stopping lactation **6 weeks to 3 months** before therapy lets the breast involute so it does not trap iodine, and breastfeeding is **not resumed** for that child. A **pregnancy test** precedes every dose, and conception is deferred for about **6 months** afterwards.",
+        "memoryCues": [
+          "Breast holds NIS: stop early, never resume.",
+          "Six months before pregnancy."
+        ],
+        "allOptions": {
+          "A": "Infant exposure; breast dose.",
+          "B": "Correct.",
+          "C": "Breast traps iodine.",
+          "D": "Unnecessary delay."
+        },
+        "references": [
+          {
+            "source": "ATA 2025 differentiated thyroid cancer guideline"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 56"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "safety",
+        "preparation"
+      ],
+      "teaches": [
+        "b-tr-prep-list",
+        "b-tr-nis"
+      ]
+    },
+    {
+      "id": "q-tr-flipflop",
+      "stem": "Two years after 150 mCi for papillary cancer with lung nodules, a 66-year-old has a thyroglobulin rising from 20 to 85 ng/mL. A post-therapy scan after a second dose showed no uptake; FDG PET-CT shows growing avid lung nodules and a new avid T10 vertebral deposit with no cord compression. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A third empirical dose of 200 mCi"
+        },
+        {
+          "key": "B",
+          "text": "SBRT or EBRT to T10, and consider systemic therapy such as lenvatinib for progressive lung disease"
+        },
+        {
+          "key": "C",
+          "text": "Stop levothyroxine to raise TSH and repeat a diagnostic I-131 scan"
+        },
+        {
+          "key": "D",
+          "text": "Observe, since thyroglobulin is only a marker"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More iodine has worked before, but a negative post-therapy scan with FDG-avid lesions means the disease no longer traps iodine; the dose adds toxicity, not benefit.",
+          "C": "A diagnostic scan is less sensitive than the post-therapy scan that was already negative.",
+          "D": "Observation suits slow, symptom-free refractory disease, but here lesions are growing and a vertebral deposit threatens the cord."
+        },
+        "whyRight": "This is **radioiodine-refractory** disease: no uptake on a post-therapy scan and **FDG-avid** progression (the flip-flop pattern). Treat the threatening site locally (**SBRT or EBRT to the spine**) and consider **systemic therapy** (lenvatinib or sorafenib, or a gene-matched drug) for progressive multi-site disease.",
+        "memoryCues": [
+          "FDG on, iodine off.",
+          "Refractory: local first, then kinase inhibitor."
+        ],
+        "allOptions": {
+          "A": "Futile and toxic.",
+          "B": "Correct.",
+          "C": "Less sensitive than RxWBS.",
+          "D": "Progressive and threatening."
+        },
+        "references": [
+          {
+            "source": "ATA 2025 differentiated thyroid cancer guideline"
+          },
+          {
+            "source": "Schlumberger M et al. (SELECT) NEJM 2015"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "refractory",
+        "systemic"
+      ],
+      "teaches": [
+        "b-tr-refractory",
+        "b-tr-trap-fdg"
+      ]
+    },
+    {
+      "id": "q-tr-renal",
+      "stem": "A 70-year-old on haemodialysis needs radioiodine for papillary cancer with iodine-avid lung metastases. Why is a standard empirical activity unsafe?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dialysis removes the iodine before the tumour can take it up"
+        },
+        {
+          "key": "B",
+          "text": "The kidneys clear I-131, so retention and marrow dose rise sharply; use dosimetry and time the dose with dialysis"
+        },
+        {
+          "key": "C",
+          "text": "Uraemia blocks NIS, so the dose must be doubled"
+        },
+        {
+          "key": "D",
+          "text": "rhTSH is contraindicated, so radioiodine is impossible"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Dialysis does remove iodine, which is why timing matters, but the danger is the opposite: between sessions nothing clears it.",
+          "C": "Uraemia does not block NIS; doubling the activity would be dangerous.",
+          "D": "rhTSH can be used in renal failure with care; the issue is iodine clearance, not TSH."
+        },
+        "whyRight": "I-131 is excreted by the **kidneys**. Without renal clearance, the whole-body and **marrow dose** for a given activity rises steeply. Use **dosimetry** (blood dose under about 2 Gy; lower whole-body retention limits with lung metastases), reduce the activity, and coordinate dosing with dialysis sessions with nuclear medicine and nephrology.",
+        "memoryCues": [
+          "No kidneys, no clearance: dosimetry.",
+          "Blood dose under 2 Gy."
+        ],
+        "allOptions": {
+          "A": "Clearance is the danger, not the help.",
+          "B": "Correct.",
+          "C": "Not true; would be dangerous.",
+          "D": "Not contraindicated."
+        },
+        "references": [
+          {
+            "source": "ATA 2025 differentiated thyroid cancer guideline"
+          },
+          {
+            "source": "Benua RS et al. Am J Roentgenol 1962"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "dosimetry",
+        "safety"
+      ],
+      "teaches": [
+        "b-tr-dosimetry"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tr-nis",
+      "front": "Which protein lets thyroid cancer trap I-131, and what switches it on?",
+      "back": "The sodium-iodide symporter (NIS); TSH up-regulates it.",
+      "sourceBlockId": "b-tr-nis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-nis-sites",
+      "front": "Outside the thyroid, which tissues carry NIS and suffer from radioiodine?",
+      "back": "Salivary glands, lacrimal and nasolacrimal ducts, stomach, lactating breast.",
+      "sourceBlockId": "b-tr-nis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-nonavid",
+      "front": "Which thyroid cancers never take up iodine usefully?",
+      "back": "Anaplastic and medullary carcinoma.",
+      "sourceBlockId": "b-tr-avid-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-weak",
+      "front": "Name the thyroid histologies that are often only weakly iodine-avid.",
+      "back": "Tall cell, columnar, hobnail, diffuse sclerosing papillary; oncocytic (Hürthle cell) carcinoma; poorly differentiated rarely avid.",
+      "sourceBlockId": "b-tr-avid-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-ene",
+      "front": "Which two nodal features predict recurrence but do not change AJCC stage?",
+      "back": "Many positive nodes (about five or more) and extranodal extension.",
+      "sourceBlockId": "b-tr-prog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-teff",
+      "front": "Effective half-life of I-131 in thyroid tissue (physical 8 d, biological 80 d)?",
+      "back": "1/(1/8 + 1/80) ≈ 7.3 days.",
+      "sourceBlockId": "b-tr-physics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-ata",
+      "front": "ATA 2025 radioiodine stance by risk tier?",
+      "back": "Low: not routine. Low-intermediate: usually not. Intermediate-high: case by case. High: recommended.",
+      "sourceBlockId": "b-tr-ata",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-hilo",
+      "front": "HiLo and ESTIMABL (NEJM 2012): the two findings?",
+      "back": "1.1 GBq ablates as well as 3.7 GBq; rhTSH works as well as thyroid hormone withdrawal.",
+      "sourceBlockId": "b-tr-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-estimabl2",
+      "front": "ESTIMABL2 (2022) finding?",
+      "back": "In low-risk patients, no radioiodine gave the same 3-year event-free outcome (about 95%) as 1.1 GBq.",
+      "sourceBlockId": "b-tr-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-aerb",
+      "front": "In India, above what activity must an I-131 patient be admitted to an isolation ward (AERB)?",
+      "back": "About 1.1 GBq (30 mCi); discharge once retained activity falls below it.",
+      "sourceBlockId": "b-tr-india-access",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-rhtsh",
+      "front": "rhTSH schedule before I-131?",
+      "back": "0.9 mg IM on two consecutive days; I-131 24 hours after the second injection.",
+      "sourceBlockId": "b-tr-prep-list",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-lid",
+      "front": "How long is the low-iodine diet before radioiodine?",
+      "back": "1 to 2 weeks, under about 50 µg iodine a day.",
+      "sourceBlockId": "b-tr-prep-list",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-bf",
+      "front": "Breastfeeding and radioiodine?",
+      "back": "Stop at least 6 weeks (ideally 3 months) before; do not resume for that child.",
+      "sourceBlockId": "b-tr-prep-list",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-niddcp",
+      "front": "Which Indian programme replaced the National Goitre Control Programme in 1992?",
+      "back": "The National Iodine Deficiency Disorders Control Programme (universal salt iodisation).",
+      "sourceBlockId": "b-tr-india-iodine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-sour",
+      "front": "Why do many centres delay sour sweets after radioiodine?",
+      "back": "Starting them in the first hour raised salivary dose in one study; most wait about a day.",
+      "sourceBlockId": "b-tr-admin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-refr",
+      "front": "Four definitions of radioiodine-refractory disease?",
+      "back": "No uptake; lost uptake; uptake in some lesions not others; progression within about a year despite uptake.",
+      "sourceBlockId": "b-tr-refractory",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-cum",
+      "front": "Cumulative I-131 activity beyond which benefit is unlikely?",
+      "back": "About 600 mCi (22 GBq).",
+      "sourceBlockId": "b-tr-refractory",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-flip",
+      "front": "What is the flip-flop phenomenon?",
+      "back": "Iodine-avid deposits are FDG-poor and FDG-avid deposits are iodine-poor; FDG avidity marks dedifferentiation and worse prognosis.",
+      "sourceBlockId": "b-tr-trap-fdg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tr-lung",
+      "front": "Which late toxicity follows radioiodine for diffuse lung metastases?",
+      "back": "Radiation pneumonitis and pulmonary fibrosis; limit lung retention by dosimetry.",
+      "sourceBlockId": "b-tr-tox",
+      "kind": "manual"
+    }
+  ]
+}
