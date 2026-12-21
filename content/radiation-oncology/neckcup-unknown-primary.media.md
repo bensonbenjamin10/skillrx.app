@@ -50,3 +50,15 @@ Licence from the S3 JSON: license_code "CC BY". 1524 x 1656 px. No faces, no bra
 ## Drafting notes (builder, 21 Dec 2026)
 
 Source: licensed Perez & Brady 8e chapter 55, read once; own words and structure. Cross-refers: oroph-hpv-anatomy-staging (HPV testing), neckcup-levels-ene (levels, N, ENE), npc notes by implication.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Chapter 55 CUP section re-read once from Drive (copy deleted). Originality: rewrote b-nu-site, b-nu-eua, b-nu-palliation and b-nu-tox, which tracked the book's sentences. Coverage: complete against the chapter; no additions needed beyond the corrections below.
+
+Verify results:
+1. Mucosal dose (item 11): NCCN Head and Neck v1.2026, occult primary RT principles (OCC-A): putative mucosal sites 50-66 Gy at 2 Gy depending on field size, 60-66 Gy to particularly suspicious areas; gross nodes 66 Gy/2.2 Gy to 70 Gy/2 Gy; elective 44-50 Gy or 54-63 Gy; "If HPV positive, target oropharynx. If EBV positive, target nasopharynx. Avoid total mucosal irradiation." b-nu-dose, c-nu-dose, summary and q-nu-dose references updated (the draft's "about 50 to 60 Gy" was narrower than NCCN).
+2. HPV testing (item 3): NCCN OCC-1 footnote: p16+ unknown primary is HPV-positive only with HPV-specific testing. b-nu-markers now cites NCCN as well as CAP.
+3. Item 9 and 10 against the chapter: corrected b-nu-narrow (92% mucosal control was the whole Florida-Wisconsin series; 100% was the 28-patient nasopharynx-plus-oropharynx subset; De Leo 50 patients, no mucosal primary). Erkal: 119 of 126 had mucosal RT (b-nu-prognosis reworded).
+4. Biau 2019 unknown-primary text: II-IVa for N1; VIIb if upper IIa invaded; IVb if IVa; Vc if Va/Vb; contralateral II-IVa. b-nu-volumes rewritten to match.
+5. Picture re-checked: S3 file sha256 matches; legend in the paper (Fig. 2) confirms symmetrical tonsil uptake, papillomatous lesion at the caudal pole of the right tonsil, 3 mm pT1 p16-positive carcinoma; licence CC BY from the S3 metadata; no faces or brands.
+6. Still uncertain: lingual tonsillectomy yield "about half" after negative PET and palatine tonsillectomy (Farooq 2019 meta-analysis, from memory, not re-read); EORTC 24001 closure reason.

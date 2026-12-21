@@ -43,3 +43,16 @@ Licence checked in the PMC S3 .json (license_code "CC BY") and the article XML (
 17. FOLFIRINOX 11.1 vs 6.8 months; MPACT 8.5 vs 6.7; NALIRIFOX NAPOLI-3 (11.1 vs 9.2, not quoted); erlotinib about 10 days (5.9 to 6.2 months; chapter); S0205 and CALGB 80303 negative (chapter); POLO PFS gain, no OS (from knowledge).
 18. dMMR about 1% of PDAC.
 19. India block: practice statements only; "handful of MR-linacs in India" (check current number).
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Chapter 65 read once (not saved). Picture downloaded from S3, looked at: real axial and sagittal planning CT, matches the caption, no faces or brands; sha256 matches; licence "CC BY" in the PMC .json; Figure 4 caption in the article XML confirms abdominal compression, red/orange GTVs, violet ITV, 3 mm PTV (cyan), duodenum (pink).
+Major corrections:
+- SMART (item 13): the 41% 2-year OS is from SMART, not from diagnosis (from diagnosis 53.6%) (Chuong, Radiother Oncol 2024;191:110064). Toxicity now given exactly: no acute grade 3+ GI toxicity definitely attributed (Parikh, IJROBP 2023;117:799); 8.8% possibly or probably, including 2 postoperative deaths; late grade 3+ 0% definitely, 4.6% probably, 11.5% possibly; eligibility CA19-9 500 U/mL or less; caution with surgery after SMART. Block and card fixed.
+- CONKO-007 (item 5): full report Fietkau, J Clin Oncol 2025;43:3266 (PMID 40802908). 525 enrolled, 495 induction (402 FOLFIRINOX), 336 randomised (169 CRT, 167 chemo); primary end point changed to overall R0: 25% vs 18% (NS); R0 among resected 69.4% vs 50.0% (P = .04); OS HR 0.94. pCR claim removed (not in the full abstract). Block, question, card, summary fixed.
+- Coeliac plexus radiosurgery (item 16): Hammer, IJROBP 2022;113:588 is a single-arm proof-of-concept study with 18 evaluable patients (84% less pain at 3 weeks, grade 1-2 toxicity only); "Israeli" removed; later international phase 2 (EClinicalMedicine 2026 QoL analysis) and a 2025 meta-analysis of 4 small RCTs noted.
+- India block (item 19): unverified "handful of MR-linacs" removed; rewritten with Lewis, Indian J Cancer 2021;58:532 (TMC survey: 37% practised pancreatic SBRT); Thakur, J Gastrointest Cancer 2025;56:208 (PGIMER 20-patient randomised pilot, SBRT vs CRT); Alam, J Cancer Res Ther 2025;21:1000 (TMC Varanasi, 29 patients).
+- Herman 2015 (item 11): 49 patients, late grade 2+ 11%, 1-year FFLP 78%, 4 R0 resections confirmed (Cancer 2015;121:1128). Constraint values (item 12) not in the abstract; still from knowledge.
+- b-pl-support last sentence reworded (was close to the chapter's QoL sentence).
+BED table recalculated: all eight values correct.
+Confirmed against the chapter: Mayo, GITSG 1981/1985/1988, E8282, ECOG 1985, FFCD/SFRO, E4201, SCALOP, LAP07, Jefferson, Mayo 72%, MGH IORT, Yovino, Ben-Josef, Stanford, Petrelli, Reyngold, Rao PRO, erlotinib, S0205, CALGB 80303, RTOG 0411.

@@ -38,3 +38,16 @@ One line per level-1 section. 0 pictures placed; trial tables carry the topic. T
 18. NORPACT-1 (Labori, Lancet Gastroenterol Hepatol 2024): no benefit, trend favouring upfront surgery; 140 patients (from knowledge; check).
 19. MD Anderson 30 Gy/10 rapid schedule; SBRT TVI boost to 40 Gy/5 (practice descriptions).
 20. India block: practice statements only; reviewer may add an Indian (TMC or other) pancreatic neoadjuvant series if one is confirmed.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Chapter 65 read once (not saved). Abstracts checked in Europe PMC (WebFetch budget ran out midway).
+Major corrections:
+- RTOG 0848 (item 9): full paper Abrams, J Clin Oncol 2026;44:2316 (PMID 42456089). 354 in step 2 (174 vs 180); OS not improved (median 2.6 vs 2.3 years; 5-year 23.1% vs 27.9%; HR 0.96); DFS only a trend (HR 0.82, P = .089), not the "improved DFS" of the 2024 abstract and the 8e text; grade 3 toxicity 38% vs 19%; no excess grade 4-5; node-negative OS and DFS better (5-year OS 48.1% vs 28.6% in the ASCO 2024 report, ASCO Post). Block, card, summary and b-pa-adj-indic rewritten.
+- ESPAC-5 (item 16): Ghaneh, Lancet Gastroenterol Hepatol 2023;8:157 (PMID 36521500). 90 randomised (33/20/20/17); resection 68% vs 55% (NS); 1-year OS 39% immediate surgery vs 78% GemCap, 84% FOLFIRINOX, 60% CRT. The note's pooled "77% vs 40%" was not in the abstract; replaced by the per-arm figures.
+- NORPACT-1 (item 18): Labori, Lancet Gastroenterol Hepatol 2024;9:205 (PMID 38237621). 140 (77 vs 63); 4 cycles FOLFIRINOX; 18-month OS 60% vs 73% (P = .032); median OS 25.1 vs 38.5 months (HR 1.52). Numbers added.
+- PREOPANC-2 (item 14): now published, Lancet Oncol 2025;26:1346 (PMID 40945523). 375; OS 21.9 vs 21.3 months (HR 0.88); SAE 49% vs 43%; grade 3-4 diarrhoea 23% vs 1%; FOLFIRINOX arm had no adjuvant therapy. Block and table updated.
+- Alliance A021501 and b-pa-neo-why rewritten to break from the chapter's order and wording (originality).
+- India block rewritten with real Indian sources: Chaudhari, BJS Open 2024;8:zrae065 (Tata Memorial extended pancreatectomy, neoadjuvant therapy in about 74%); Kapoor, Ann Surg Oncol 2025;32:7410 (PRIME, 389 vein resections, 11 Indian centres; preoperative RT predicted 90-day mortality and major complications).
+Confirmed against the chapter: GITSG, EORTC 40891, ESPAC-1, CONKO-001 (final JAMA 2013 figures used), ESPAC-3, ESPAC-4, PRODIGE 24, APACT, RTOG 9704, PREOPANC, A021501, Prep-02, S1505.
+Still open: JASPAC-01 5-year 44.1% vs 24.4% (from knowledge, consistent with Lancet 2016); item 12 stomach/duodenum "below about 54 Gy" (protocol paraphrase).

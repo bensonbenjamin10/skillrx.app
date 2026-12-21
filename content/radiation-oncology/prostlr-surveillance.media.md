@@ -72,3 +72,10 @@ Added beyond the 8e text: ProtecT 15-year numbers from the primary paper (metast
 ## Drafting notes (builder, 21 Dec 2026)
 
 Read the licensed Perez 8e chapter 72 once (Drive file ch072, read by sub-heading); the chapter copy in /tmp/claude-tool-results was deleted after reading. All text is our own; tables are our own structure from guideline and trial facts.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+- Coverage map checked against the chapter's sub-headings (anatomy to focal ablation): complete; nothing silently dropped.
+- 3 confirmed: PIVOT randomised 731 (Wilt, NEJM 2012; 2017 follow-up to 19.5 years, median 12.7); the 8e "761" is wrong. Possible benefit limited to intermediate risk in the 2017 update.
+- 2 confirmed from memory of Hamdy 2023 (deaths 3.1/2.2/2.9%; metastasis 9.4/4.7/5.0%; long-term ADT 12.7/7.2/7.7%); web check not possible (fetch budget ran out).
+- Originality: one close paraphrase ("its effect on sexual function was greatest at 6 months") rewritten in b-plra-protect-qol.

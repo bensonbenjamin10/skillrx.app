@@ -40,3 +40,12 @@ Licence checked in PMC8200501.1.json: CC BY. 709 x 967 px. No faces or brand nam
 ## Drafting notes (builder, 21 Dec 2026)
 
 Same source handling as topic 1. Lesson numbers are a constructed case, not from the chapter.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+- 3 and 4 confirmed against TG-137 (Nath, Med Phys 2009): postimplant CT at 1 month ±1 week for I-125, 16 ±4 days for Pd-103, 10 ±2 days for Cs-131; urethra primary metric D10 (secondary D30, D5, D0.1cc); rectum primary D2cc (secondary D0.1cc, V100, absolute volumes). The timing block now gives the three isotope-specific windows. The chapter itself only contrasts day 0 with day 30.
+- 6 matches the chapter (D90 ≥80%, V100 ≥85%; rectal V100 <1 mL, <0.5 mL for Cs-131).
+- 8 matches the chapter (Morton: 73.5%/29% vs 95%/3%).
+- Lesson arithmetic redone: 118/145 = 81%. Consistent with ph-bt-sources (half-lives, energies, 145 Gy).
+- Originality: scan found no copied sentences.
+- Picture b-plrb-plan-image checked (709x967, sha256 matches, real ultrasound plan, no faces or brands); caption's unverified reason for the hot V150 (a 160 Gy intermediate-risk policy) removed. Picture b-plre-spacer-image checked (794x330, sha256 matches, gel and balloon spacers visible).

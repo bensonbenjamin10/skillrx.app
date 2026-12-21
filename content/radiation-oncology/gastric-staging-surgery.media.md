@@ -67,3 +67,14 @@ S = gastric-staging-surgery, A = gastric-periop-adjuvant-trials, R = gastric-rt-
 11. MRC ST01, Italian IGCSG (Degiuli BJS 2014), Taiwan (Wu Lancet Oncol 2006), JCOG 9501, JCOG 0110 results as summarised.
 12. Bozzetti Ann Surg 1999 subtotal vs total gastrectomy.
 13. KLASS-01/02, CLASS-01, LOGICA, REGATTA (Fujitani Lancet Oncol 2016) as summarised.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Read Perez 8e ch 64 once from Drive (copy in /tmp deleted). Coverage map checked against every sub-heading: complete. Added: the EORTC-ROG 5 cm mucosal CTV margin and the under-5%-beyond-3-cm surgical finding (R b-gas-gtv-ctv); the T/N logic for remnant, bed and nodes after surgery (Tepper and Gunderson; R b-gas-postop-ctv). Originality: 6- and 8-word overlap scan of all three JSONs against the chapter found only trial numbers, citations and stock phrases; the one table phrase close to the book (left hemidiaphragm, R b-gas-ctv-table) was rewritten. No sentence, table or caption copied. Pictures: both downloaded from S3 and viewed; real, match captions, no faces or brands; PMC12945401 licence CC BY confirmed.
+
+Confirmed or fixed (reviewer):
+- Verify 1 GLOBOCAN 2022 (968,784 cases, 660,175 deaths): confirmed. Verify 2 IGCLC: Blair VR, Lancet Oncol 2020;21:e386 confirmed. Verify 3 TCGA 295 tumours and proportions: match the chapter. Verify 4, 5: match the chapter (Chang, Radiother Oncol, ref 112).
+- Verify 6 India: Phukan J Gastroenterol 2006;41:418 is about diet (sa-um, smoked salted meat and fish, soda), not tuibur; tuibur is Phukan, Cancer Epidemiol Biomarkers Prev 2005;14:1892. Block text and sources fixed; ICMR consensus document (Shrikhande, IJMPO 2014;35:239) added.
+- Verify 8: the MSKCC series is Sarela AI, Am J Surg 2006;191:134 (not Ann Surg); question reference fixed. More than 600 patients, M1 in 31%: matches the chapter.
+- Verify 10: Dutch D1D2 row reworded so the mortality order is unambiguous (D1 4%, D2 10%).
+- AJCC 8 clinical stage groups and T/N definitions checked against the AJCC table: correct. Japanese 2021 ER indications: correct.

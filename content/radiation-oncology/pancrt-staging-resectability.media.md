@@ -54,3 +54,19 @@ Added beyond the chapter (task focus or newer evidence): NCCN resectability cate
 7. Node count 12 to 15 (NCCN wording "at least 15"? check) and R1 at ink vs 1 mm.
 8. PRODIGE 24 5-year OS about 43% quoted in b-pc-prog.
 9. NCCN: metal biliary stent preferred; PET-CT in high-risk patients; staging laparoscopy indications.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Chapter 65 read once from Drive (PDF pages 4247-4304), not saved. Coverage map checked against every sub-heading; additions:
+- Anatomy and spread: lung and pleural spread through caval venous drainage after posterior extension (b-pc-spread).
+- Resectability: NCCN unresectable criteria now include contact with the first jejunal SMA branch and the most proximal jejunal vein (b-pc-nccn-table), as in NCCN and the 8e list.
+- RT techniques: the 2D four-field borders for body and tail tumours (splenic hilum, left-kidney share) and the lateral-field posterior border added to T2 b-pa-postop-tech.
+Originality: b-pc-failure "cause of death" sentence reworded (was close to the book). No book table or caption reproduced; stage and NCCN tables are our own layout.
+
+Verify list, reviewer results:
+1. AJCC 8th: could not confirm whether an AJCC version 9 exocrine pancreas chapter exists (facs.org blocked here). Wording changed from "still the current edition" to "the edition registries and trials use". Open.
+2. ACS 2025 third leading cause, 5-year about 13%: consistent with ACS Cancer Statistics 2025; the 8e (2023 data) says fourth. Kept, recorded as a book-vs-newer difference.
+4. Isaji 2018 criteria (BR-PV, BR-A, vein below the inferior duodenal border = unresectable; aortic involvement unresectable): match the 8e Table 65.2. Confirmed.
+5. Chari ST et al. Pancreas 1994;9:62-66: confirmed (Europe PMC, PMID 8108373; 185 TCP patients, Madras; RR about 100; mean age at cancer 45.6).
+7. Node count 12 to 15 and extended lymphadenectomy without benefit: match the chapter.
+Other numbers in the chapter's range (local failure 50 to 86%, distant 71 to 75% in RTOG 9704, liver up to 92%) checked against the chapter's Table 65.3.

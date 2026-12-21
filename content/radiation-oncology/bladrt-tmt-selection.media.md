@@ -70,3 +70,12 @@ Chapter 70 (adjuvant and neoadjuvant RT with cystectomy) is not covered here, by
 14. S1806 accrual: chapter says 485; INTACT results not reported in the 8e text; check whether reported since.
 15. TMC GU guidelines listing bladder preservation as a standard alternative (named, not quoted).
 16. Mak KS QoL 2016 and QALY modelling (0.59 QALY gain).
+
+## Reviewer checks (independent reviewer, 21 Dec 2026)
+
+- Coverage map checked against the chapter's sub-headings: complete. Added to the note: intermediate-risk NMIBC management (b-bl-nmibc), and the 2026 ASTRO guideline (b-bl-trimodality).
+- SWOG S1011: Lerner SP et al., NEJM 2024;391:1206-1216. 592 randomised; 5-year DFS 56% (extended) vs 60% (standard), HR 1.10; OS 59% vs 63%; grade 3-5 adverse events 54% vs 44%; 90-day mortality 7% vs 2%. Block and card updated.
+- NIAGARA: Powles T et al., NEJM 2024;391:1773-1786. 1,063 patients; EFS HR 0.68, OS HR 0.75. Added.
+- Zlotta (Lancet Oncol 2023;24:669-681), checked in the full paper: salvage cystectomy 38 of 282 TMT patients (13%), 37 of them for recurrence; OS HR 0.70 (IPTW). Confirmed; "most likely selection" softened to "may partly reflect".
+- INTACT (S1806): 485 randomised, accrual closed March 2025 (JAMA Netw Open 2026, design paper); primary end point not reported as of 21 Dec 2026. Block updated.
+- AJCC 8th is still the current bladder staging (AJCC current-systems list, 2026).

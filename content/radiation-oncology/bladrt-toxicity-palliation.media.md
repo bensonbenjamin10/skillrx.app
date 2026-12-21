@@ -31,3 +31,10 @@ Coverage map for the whole chapter: see bladrt-tmt-selection.media.md.
 18. Urachal adenocarcinoma: Mayo series 66 patients, 5-year OS 49%.
 19. Krasnow variant histology: 303 TMT patients, 66 variants, CR 82% vs 83%, 5-year DSS 64% vs 75%.
 20. India block: claims about access to enfortumab vedotin and cobalt use are general practice statements, not from a cited study.
+
+## Reviewer checks (independent reviewer, 21 Dec 2026)
+
+- Pieretti salvage cystectomy study is J Urol 2021;206:29-36 (265 patients, late complications HR 2.3, DSS and OS no different); q-bt-recur reference corrected from "Urol Oncol 2017".
+- Pasquier small cell series: Int J Radiat Oncol Biol Phys 2015 (107 patients, Rare Cancer Network); reference completed.
+- S1806 toxicity numbers (213 patients, 44 vs 65 grade 3+) match the chapter (Singh, IJROBP 2022 abstract). Efficacy not yet reported.
+- Still unverified against primary sources (kept as general statements): exact current NCCN surveillance intervals; item 14 (20 Gy in 5 for bleeding, practice only).

@@ -43,3 +43,12 @@ Licence checked in PMC13214214.1.json: CC BY. 794 x 330 px. Product names appear
 ## Drafting notes (builder, 21 Dec 2026)
 
 Same source handling as topic 1.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Read Perez 8e ch 72 once (Drive ch072; tool copy deleted). Originality: automated 6-word overlap and sentence-similarity scan against the chapter found only shared facts and generic phrases; no copied sentences, tables or captions.
+
+- 7 confirmed: PACE-B (van As, NEJM 2024; ASCO Post summary) 874 randomised (433 SBRT, 441 control), 9.3% low and 90.7% favourable intermediate risk, no ADT; 5-year 95.8% vs 94.6%; 5-year cumulative late RTOG grade 2+ GU 26.9% vs 18.3% (P <0.001), GI 10.7% vs 10.2%. The chapter's "8.5% vs 5.9%" GU figure and 2-year 3% vs 2% are different measures (prevalence at a time point); the note uses the cumulative incidence.
+- 8 confirmed: SBRT 36.25 Gy/5 to 95% of the PTV with a secondary 40 Gy to 95% of the CTV (PACE-B protocol paper, Lancet Oncol 2019). Rectal wall V18.1 Gy <50%, V29 Gy <20%, V36 Gy <1 cm³ is the published PACE-style constraint set (BMJ Open 2024 table); kept as "for example".
+- 11 corrected: MIRAGE randomised 178 (the chapter is right), 156 treated, 154 analysed; acute grade 2+ GU 24.4% vs 43.4%, GI 0% vs 10.5% (P = .003); spacers 47% vs 42%; only ~19% favourable risk. Block now says 178 randomised and 156 treated, gives spacer balance, and attributes the benefit to the smaller margins as the authors do (the earlier "not the machine alone" claim went beyond the trial). Summary "halves" changed to "nearly halves" (43% to 24%).
+- 15 confirmed: QUANTEC bladder (Viswanathan, IJROBP 2010, from RTOG 0415) V65 ≤50%, V70 ≤35%, V75 ≤25%, V80 ≤15%. The 8e "V80 less than 5%" is a misprint; the table now says so. The GU010 cell no longer says "lowers each step" (the chapter's GU010 V70 equals QUANTEC); GU010 values remain attributed to the chapter, not independently verified.

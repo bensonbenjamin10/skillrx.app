@@ -49,3 +49,11 @@ The chapter-wide Coverage map is in hypo-anatomy-early.media.md (one map for bot
 21. Patil 2020 Lancet Glob Health (metronomic methotrexate + celecoxib vs IV cisplatin: better OS); Patil 2023 JCO low-dose nivolumab 1-year OS 43.4% vs 16.3%.
 22. NCCN follow-up intervals (years 1, 2, 3-5, after 5) and baseline imaging within 6 months.
 23. Terrell 2004: feeding tube the strongest negative QoL predictor.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+- Fixed: EORTC 24891 5-year survival figures removed (order was reversed and not verifiable); medians 44 vs 25 months kept (chapter and trial). TREMPLIN row no longer claims "induction then radiation alone is reasonable" (the trial did not test it); now gives 43% vs 71% full-dose delivery and no clear winner. QUAD shot corrected: Corry 2005 (the head and neck "QUAD shot") used 3.5 Gy x 4 = 14 Gy every 4 weeks; 3.7 Gy x 4 = 14.8 Gy is the RTOG 85-02 version the chapter cites (Chen 2008). Block, q-hx2-quad and c-hx2-quad now give 3.5 to 3.7 Gy. Note: cx-toxicity-recurrence gives only 3.7 Gy; not wrong for the pelvis.
+- Added from the chapter: Bonner cetuximab-RT showed no clear gain in the hypopharynx subset (b-hx2-dose).
+- Confirmed against the chapter: Verify 5 (TREMPLIN 95/93%, 43/71%), 8 (12%, 706/6,055; 15% vs 6% stage IVB), 13, 15, 16 (Hermans <50% reduction: failure in all), 17, 18, 19, 20 (Christie, Hypo trial), 22 (NCCN schedule; chapter gives 2-4 and 4-6 months, NCCN 2-6 and 4-8), 23. From trial knowledge: 1 (202 randomised, 194 eligible), 2, 3, 6, 7, 12, 14.
+- Still uncertain (web budget ran out): 9 (KEYNOTE-689 approval in India), 11 (Biau 2019 hypopharynx level detail), 21 (Patil 2020 and 2023 figures not re-fetched).
+- Originality: checked block by block against the chapter; no copied or closely paraphrased sentence, table or caption.

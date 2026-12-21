@@ -13,7 +13,7 @@
 | Complications of neck dissection (post-RT, staged vs simultaneous bilateral, dose and wound complications) | b-nl-nd-complications (staged vs simultaneous bilateral numbers left out: small series, P = .24) |
 | Radiation therapy: elective RT when primary treated by RT (15-20% threshold, low-risk sites, glottis, larynx in fields, IMRT goals, low neck field) | b-nl-eni, b-nl-risk, b-nl-technique, b-nl-india-tech |
 | Treatment of clinically positive nodes when primary treated by RT (dose by size, CR and neck dissection, Liauw CT, PET at 3 months, Goenka, Mehanna, preoperative doses, wedge pair/electron boosts, superficial nodes) | b-nl-def-dose, b-nl-response, b-nl-alg-response, b-nl-technique. Preoperative dose-by-size tables (50 Gy for 3-4 cm, 60+ for 5-6 cm, 70-75 Gy for fixed) left out: planned preoperative RT is no longer standard; wedge-pair cobalt and electron-photon mixing summarised in one line of b-nl-india-tech |
-| Complications of neck irradiation | b-nl-technique (fibrosis, submental/laryngeal lymphoedema) |
+| Complications of neck irradiation | b-nl-technique (fibrosis, submental/laryngeal lymphoedema; IMRT goals and drawbacks added by reviewer) |
 | Treatment of the neck after incisional or excisional biopsy; Results after biopsy (Ellis, Zenga HPV) | b-nl-biopsy, q-nl-biopsy |
 | Treatment of the neck after surgery (indications, dose, timing) | b-nl-postop, b-nl-ene-why, q-nl-postop |
 | Results: clinically negative nodes (ENI vs END, Florida ENI results, salvage, Vandenbrouck, Fakih, D'Cruz, Dearnaley, Piedbois) | b-nl-eni, b-nl-salvage, b-nl-india-dcruz (Dearnaley and Piedbois brachytherapy series left out: retrospective, superseded by D'Cruz) |
@@ -51,3 +51,15 @@ Newer than the 8e text and added: Grégoire 2014 radiological levels; Biau 2019 
 ## Drafting notes (builder, 21 Dec 2026)
 
 Source: licensed Perez & Brady 8e chapter 55 (pages 3472-3530), read once; own words, own tables (no book table reproduced; risk bands, ENE-by-size and response criteria restated as facts). Cross-refers: oral-staging-neck (D'Cruz detail), hnla-postop-systemic (cisplatin vs cetuximab), oroph-rt-planning (PET-CT surveillance).
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Chapter 55 re-read once from Drive (copy deleted). Coverage map checked against every sub-heading; added the chapter's IMRT goals and drawbacks (b-nl-technique). Originality: rewrote b-nl-exam, b-nl-nd-types (IJV sentence), b-nl-imaging (necrosis sentence) and b-nl-technique (late effects) which followed the book's wording or order too closely. No book table reproduced.
+
+Verify results:
+1. Grégoire 2014 (Radiother Oncol 2014;110:172-181, boundary tables 2-9, checked against the paper): II, III, IVa, IVb, Vb, Vc, VIIa, VIIb, VIII confirmed as drafted. Corrected: Ia caudal limit is the platysma (not the hyoid); Ib caudal limit is a plane through the lower edges of hyoid and mandible (or the gland's lower edge), not "middle of hyoid"; Va starts at the upper edge of the hyoid body; VIb starts at the lower edge of the thyroid cartilage (hyoid for anterior floor of mouth, tongue tip, lower lip); IX and X limits added.
+2. Biau 2019 (Radiother Oncol 2019;134:1-9): corrected. VIIb is added for bulky involvement of the upper part of level II (not any level II); IVb when IVa is involved; Vc when Va or Vb is involved; IX is for buccal mucosa, anterior nasal cavity and maxillary sinus (the draft's "Ib brings in IX" removed); GTV-N to CTV margin 5 mm; ENE or node abutting muscle/skin/parotid: include the structure with at least 1 cm margin and the whole level. q-nl-viib, c-nl-extend, b-nl-trap-c1 and summary aligned. Note for oroph-rt-planning's reviewer: that topic still says any level II involvement brings in VIIb.
+3. AJCC 8 pN (checked in the AJCC table reproduced in NCCN v1.2026): pN2a = single ipsilateral node 3 cm or less ENE(+); pN3b includes a single contralateral node of any size with ENE. Trap block updated.
+4. PATHOS: high-risk arm (ENE or positive margin after TORS) randomises postoperative RT with or without cisplatin; I could not confirm that this arm has reported, so the text says "until it reports, cisplatin remains standard" (NCCN v1.2026 still lists ENE as an indication for systemic therapy/RT).
+5. NCCN v1.2026: elective 44-50 Gy (2 Gy) or 54-63 Gy (1.6-1.8 Gy); postoperative start within 6 weeks; confirmed.
+6. D'Cruz 2015, PET-NECK, Liauw 2006, Florida ENI 6/28 vs 8/162, salvage ~60%, retropharyngeal 74/19/9%, ENE by size (Richard 1987) checked against the chapter.

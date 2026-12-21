@@ -67,3 +67,16 @@ S = gastric-staging-surgery, A = gastric-periop-adjuvant-trials, R = gastric-rt-
 17. TOPGEAR (Leong NEJM 2024;391:1810): 574; pCR 17% vs 8%; median OS 46 vs 49; HR 1.05; RTQA 28% resubmission. Check page number.
 18. POET: pCR 16% vs 2%; 3-year OS 47% vs 28%; local PFS HR 0.37.
 19. NCCN current wording on postoperative chemoradiation (R1/R2; less than D2 without preoperative therapy, pT3-4 or N+).
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Read Perez 8e ch 64 once from Drive (copy in /tmp deleted). Coverage map checked against every sub-heading: complete. Added: the EORTC-ROG 5 cm mucosal CTV margin and the under-5%-beyond-3-cm surgical finding (R b-gas-gtv-ctv); the T/N logic for remnant, bed and nodes after surgery (Tepper and Gunderson; R b-gas-postop-ctv). Originality: 6- and 8-word overlap scan of all three JSONs against the chapter found only trial numbers, citations and stock phrases; the one table phrase close to the book (left hemidiaphragm, R b-gas-ctv-table) was rewritten. No sentence, table or caption copied. Pictures: both downloaded from S3 and viewed; real, match captions, no faces or brands; PMC12945401 licence CC BY confirmed.
+
+Confirmed or fixed (reviewer; PubMed abstracts):
+- Verify 11 MATTERHORN: Janjigian NEJM 2025;393:217: 948 patients, 2-year EFS 67.4% vs 58.5% (HR 0.71), pCR 19.2% vs 7.2%; final OS Lancet 2026;408:1114, HR 0.78 (p=0.021). Numbers added to b-gas-immuno, the card and the q-gas-flot reference. Indian approval and the current NCCN category not checked (wording kept as "where approved").
+- Verify 17 TOPGEAR final: Leong NEJM 2024;391:1810-1821: 574 (286 vs 288); pCR 17% vs 8%; median OS 46 vs 49 months, HR 1.05 (0.83 to 1.31); PFS 31 vs 32 months; median follow-up 67 months. Fixed: concurrent drug is infusional 5-FU (capecitabine removed), and "more than 90% received it" is now attributed to the 120-patient interim analysis (92%).
+- Verify 6: the Dutch R1 registry is Stiekema J, Ann Surg Oncol 2015;22:581 (named in the block). Korean D2 series: Kim S, IJROBP 2005;63:1279 (named).
+- Verify 13: ARTIST 2 Park Ann Oncol 2021;32:368: 546 (182/181/183), 3-year DFS 64.8/74.3/72.8%: confirmed.
+- Verify 14: Wang X, JAMA Netw Open 2026;9:e2616154: 620, 50.4 Gy/28 with S-1, 3-year DFS 70.5% vs 69.3%, HR 0.98: confirmed.
+- Verify 15: Chinese IMRT trial is Zhu, Radiother Oncol 2012;104:361 (named).
+- Verify 3, 4, 5, 7, 8, 9, 10, 16, 18: match the chapter (TOPGEAR, CRITICS, CALGB, INT-0116, MAGIC no pCR, ACCORD 07, ARTIST figures).

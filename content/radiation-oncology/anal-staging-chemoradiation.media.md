@@ -67,3 +67,13 @@ S = anal-staging-chemoradiation, R = anal-imrt-response.
 13. PLATO ACT3 design: T1N0 anal margin tumours, observation if margin more than 1 mm, lower-dose CRT if 1 mm or less (Leeds CTRU page says tumours 2 cm or less; 83 recruited). Exact ACT3 dose not stated in the block.
 14. India: AIIMS series (Gulf J Oncolog 2011, 83 patients, 62 men, 47% advanced, 26.5% DFS with sphincter preservation; authors not listed on the abstract page). NACO 2023 estimate of about 2.5 million (25.44 lakh) people living with HIV: check.
 15. Radiation alone control by T stage (chapter table 68.6, rounded).
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Chapter 68 read once from Drive (not saved). Coverage map checked against every sub-heading; added: perianal elective groin RT for T3-4/poorly differentiated, "local excision plus RT has no proven role in canal cancer" (b-anal-perianal), selected T2 N0 margin tumours for excision (book: T1-2 N0). Originality: rewrote b-anal-anat-canal (verge and perineal-origin sentences tracked the book), b-anal-spread (septum/prostate sentence), b-anal-hiv (toxicity site list). Tables 68.3 and 68.4 restated as own layouts with own wording; acceptable.
+
+- Item 1/2 (AJCC v9): confirmed on the AJCC version 9 anus webinar slides (facs.org): stage groups as taught; Tis and stage 0 removed; obturator nodes added to N1a; **perianal tumours within 5 cm are staged with the anus system** (the builder's "cutaneous SCC system" was wrong; fixed in b-anal-ajcc9-why and b-anal-tnm).
+- Item 8 (ACT II): the 8e text prints 6-month CR 94% vs 95%; the primary paper (James 2013) reports about 90% in each arm (90.5 vs 89.6% from memory of the abstract; PubMed page did not render). Block now says so. The 78% at 26 weeks in the 2017 post hoc analysis is of all 940 randomised (PMC5337624, checked).
+- Item 14 (NACO): about 25 lakh PLHIV in India HIV Estimates 2023 (Tribune/PIB coverage of the NACO report; the PIB page itself gives no count). Kept "about 2.5 million".
+- Items 3-7, 9 checked against the chapter text: match.
+- b-anal-unfit RT-alone control rates restated from the chapter's table 68.6 range (T2 66-100%, T3-4 42-65%).

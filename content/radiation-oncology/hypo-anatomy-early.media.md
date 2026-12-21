@@ -72,3 +72,12 @@ One line per level-1 section. 1 picture placed.
 14. Overall treatment time: about 1% or more local control per day of prolongation (Fowler & Lindstrom 1992; Hansen 1997).
 15. Fein 1993 posterior wall LC (5-year): T1 100, T2 74, T3 49, T4 36%. Amdur 2001 pyriform CSS: I 96, III 62, IVA 49, IVB 33%; OS stage I 57%.
 16. Conventional field borders and cord-off dose (44-45 Gy): chapter Table 52.5 and text; standard practice.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+- Chapter 52 re-read once from Drive (copy deleted). Coverage map checked heading by heading: complete. Added: Bonner cetuximab hypopharynx subset (now one sentence in hypo-advanced-preservation b-hx2-dose).
+- Originality: no sentence, table or caption follows the book's wording; tables are rebuilt (T table in AJCC 8th wording, Table 52.5 borders restated inside a technique paragraph). Three sentences tightened where they overstated the chapter's claim.
+- Fixed: Lonneux 2010 (PET was discordant in 43% and correctly restaged about 20%; the block had said it "changed the stage" in one in five) in i-w-pet and c-hx1-pet; second cancers "a leading cause of death after 2 years" (was "kill more than the first"); pN3b now includes a contralateral ENE-positive node; the 7th-to-8th T change is now stated correctly (8th sharpened oesophageal mucosa = T3, muscle = T4a); kwai is raw areca nut, not a tobacco mix.
+- Confirmed: Verify 5 (IARC India fact sheet: hypopharynx about 35,500 and larynx about 35,200 new cases a year); 1-3, 8-9, 11-16 against the chapter itself (Ho 1993, Koo 2006, NCDB 19.8%, Lonneux Table 52.2, Table 52.4, Finegersh, MARCH 3.4%, Fein and Amdur tables, Table 52.5); 10 (AJCC 8th T3 oesophageal mucosa, T4a oesophageal muscle, from the manual's wording); CTCAE v5 dysphagia grades.
+- Still uncertain: Verify 4 (distant metastasis rank after nasopharynx; the chapter says only that the rate is high), 6-7 (Sapkota 2007, north-east registry data: not re-fetched, web budget ran out).
+- Picture: downloaded, sha256 and 788 x 679 match, licence CC BY in the S3 .json, content matches alt and caption, no faces or brands.

@@ -66,3 +66,17 @@ S = gastric-staging-surgery, A = gastric-periop-adjuvant-trials, R = gastric-rt-
 16. Late gastric effects: <50 Gy uncommon; 50 to 55 Gy up to 9%; 60 Gy 5 to 15% (book).
 17. NCCN follow-up intervals as written.
 18. India block: NCG gastric guideline existence and wording; no specific Indian trial cited.
+
+## Reviewer check (independent reviewer, 21 Dec 2026)
+
+Read Perez 8e ch 64 once from Drive (copy in /tmp deleted). Coverage map checked against every sub-heading: complete. Added: the EORTC-ROG 5 cm mucosal CTV margin and the under-5%-beyond-3-cm surgical finding (R b-gas-gtv-ctv); the T/N logic for remnant, bed and nodes after surgery (Tepper and Gunderson; R b-gas-postop-ctv). Originality: 6- and 8-word overlap scan of all three JSONs against the chapter found only trial numbers, citations and stock phrases; the one table phrase close to the book (left hemidiaphragm, R b-gas-ctv-table) was rewritten. No sentence, table or caption copied. Pictures: both downloaded from S3 and viewed; real, match captions, no faces or brands; PMC12945401 licence CC BY confirmed.
+
+Confirmed or fixed (reviewer):
+- Verify 5: the book's per-site station lists come from Hallemeier and Haddock (Springer 2017, book ref 118), not Wo 2013; table caption now credits Smalley 2002, Hallemeier 2017 and EORTC-ROG; Wo 2013 kept as the CT atlas.
+- Verify 7: the 202-patient series is Monigi, Adv Radiat Oncol 2020;5:369 (preoperative chemoradiation); named.
+- Verify 8: the "boost to 50.4 to 54 Gy" figure could not be traced to NCCN; removed (NCCN allows a higher boost to a positive margin in selected cases). Dose-escalation series named (Henning IJROBP 2000; Arcangeli IJROBP 2002, 55 Gy, in-field recurrence 7.5%).
+- Verify 11: Saito T, JROSG 17-3, Gastric Cancer 2022;25:411: 55 patients; 56/78/90% are per-protocol rates, intention-to-treat 47/53/49%. Block now says so; q-gas-bleed distractor C reworded.
+- Verify 12: Tey J, Cancer Med 2019 phase II (named); responses 80% bleeding, 100% obstruction and pain; median survival 85 days.
+- Verify 13: RANTIGA (Epifani, Strahlenther Onkol 2026;202:862) is retrospective; wording fixed.
+- Verify 15: McMillan IJROBP 2015 (named). Verify 16 and Walter Reed: ulceration 20 to 30% at 45 to 59 Gy (was "a fifth"). Verify 1-4, 6, 9 (book constraints): match the chapter.
+- Verify 18: NCG GI guidelines 2019 include "Management of gastric cancer" (tmc.gov.in): exists.

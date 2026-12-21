@@ -7,15 +7,15 @@ Coverage map for the whole chapter: see bladrt-tmt-selection.media.md.
 - `h-br-sens`: none. Trial results and sensitiser choices; tables carry them.
 - `h-br-dose`: none. Schedules table and EQD2 question carry it. Wanted later: our own diagram of EQD2 and overall time for 55/20 vs 64/32.
 - `h-br-volumes`: none placed. Wanted later: a CC BY axial CT contouring figure (whole-bladder CTV, anisotropic PTV, small-pelvis nodal CTV).
-- `h-br-adaptive`: b-br-ptv-image (sagittal planning CT with small and large PTVs for a plan library). The picture is a photograph of a planning screen (some moiré) at 750 px; replace with a cleaner CC BY plan-of-the-day figure if one is found.
+- `h-br-adaptive`: b-br-ptv-image (sagittal CT: bladder, adaptive PTV and fixed-margin PTV). Reviewer (21 Dec 2026) replaced the builder's moiré screen photo (Cureus 2025, PMC12413917 Fig 3) with a clean CC BY screen capture from Strahlenther Onkol 2025 (PMC12546546 Fig 7). The old library id bladder-pod-ptv-sagittal is no longer used by this note.
 
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |
 | --- | --- | --- | --- | --- |
-| bladder-pod-ptv-sagittal | https://pmc-oa-opendata.s3.amazonaws.com/PMC12413917.1/cureus-0017-00000089460-i03.jpg | Sagittal planning CT with bladder CTV, small and large PTVs and bowel bag (Figure 3) | Scan: Cureus 2025;17(8):e89460, CC BY 4.0, via PMC | 2a4baaae625737f1bafbf472d791b9d42dd871f12b0c5c428294baa664985d7a |
+| bladder-oart-ptv-sagittal | https://pmc-oa-opendata.s3.amazonaws.com/PMC12546546.1/66_2025_2397_Fig7_HTML.jpg | Sagittal CT with bladder, adaptive PTV and non-adaptive PTV (Figure 7) | Scan: Strahlenther Onkol 2025;201(11):1162-9, CC BY 4.0, via PMC | 8df5d8a3cb60d55b4652986a844c5cd33d06ac9da16c75346a86c19b77e6ec0c |
 
-Licence checked in PMC12413917.1.json: license_code "CC BY". 750 x 447 px. The source caption's colour key (red bladder, cyan CTV, dark blue PTV, pink bowel bag, yellow colon, green rectum) was matched to what is visible.
+Licence checked in PMC12546546.1.json: license_code "CC BY" (Strahlenther Onkol 2025;201(11):1162-9, doi 10.1007/s00066-025-02397-w). 661 x 408 px. Source caption: green bladder contour (CBCT 1), blue online-adaptive PTV, red non-adaptive PTV; matched to what is visible. No faces or brand names.
 
 ## Verify
 
@@ -36,3 +36,15 @@ Licence checked in PMC12413917.1.json: license_code "CC BY". 750 x 447 px. The s
 15. RAIDER: 345 patients; DART 70 Gy/32 or 60 Gy/20; grade 3+ 1/58 and 0/57. HYBRID: 65 patients, 36 Gy/6 weekly, toxicity 6% vs 13%, local control 81.3% at 3 months.
 16. India block: Murthy V et al., IJROBP 2016, TMC prospective adaptive bladder RT with dose-escalated boost. Check citation details.
 17. Bladder brachytherapy candidates (solitary T1-T2 under about 5 cm) and GEC-ESTRO/ACROP recommendation (Pieters et al.; check year).
+
+## Reviewer checks (independent reviewer, 21 Dec 2026; chapter 71 read once from Drive)
+
+- RTOG 0712 (Coen, JCO 2019;37:44-51, PMC6354769): 66 eligible; 3-year DMF 78% (5-FU/cisplatin BID) and 84% (gemcitabine 27 mg/m² twice weekly, daily RT); BI-DMFS 67% and 72%. Both figure pairs are real: Table 71.4 reports BI-DMFS. Non-comparative; block, table and card now say so.
+- RAIDER published (Huddart, Eur Urol 2025;87:60-70): 32-fraction DART grade 3+ was 0 of 56 (abstract said 57); salvage cystectomy 3.8%. Fixed.
+- HYBRID is Huddart R et al., IJROBP 2021;110:412-424 (chapter ref 235), not Hafeez 2022. Fixed in block and q-br-pod.
+- Foroudi BOLART is Radiother Oncol 2014;111:316-320 (TROG 10.01, Trans-Tasman), not IJROBP. Fixed.
+- TMC adaptive study: Murthy V et al., IJROBP 2016;94(1):60-66. 44 patients, plan of the day from 3 or 6 concentric PTVs on daily megavoltage imaging (not cone-beam CT, as drafted), 64 Gy/32 whole bladder, SIB 68 Gy in 55%; 3-year LRC 78%, bladder preservation 83%, late grade 3 GU 4%. India block rewritten.
+- New since the 8e text: ASTRO Clinical Practice Guideline, Radiation Therapy for Bladder Cancer (Ballas et al., Pract Radiat Oncol 2026): IMRT with daily IGRT; whole bladder at full dose or reduced dose to uninvolved bladder with a partial tumour boost; elective nodal RT conditional. Added to b-br-targets, b-br-nodes, b-br-rhdv.
+- BCON/CON: NCCN does not list carbogen-nicotinamide; wording changed to UK practice (NICE NG2).
+- Arithmetic: 55 x 12.75/12 = 58.4 Gy; 55 x 5.75/5 = 63.25 Gy; 64/32 takes 6.4 weeks vs 4 weeks, so 55/20 saves about 2.4 weeks (draft said 1.6; fixed).
+- Originality: target-volume, field-border and meta-analysis stem wording sat close to the chapter's phrasing; rewritten.
