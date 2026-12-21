@@ -1,6 +1,6 @@
 # ADR-0001 — Foundational decisions
 
-- **Status:** Accepted (Benson, 10 Dec 2026)
+- **Status:** Accepted (Benson, 10 Dec 2026). §2's pilot specialties amended by ADR-0031 (Radiation Oncology)
 - **Date:** 2026-12-10
 - **Deciders:** Benson (product owner); Claude (product head seat, architecture)
 - **Source:** SkillRx Decision Log D-01 to D-18, D-23, D-24 (Drive, 01 Plan & Decisions)
@@ -18,7 +18,7 @@ modular monolith with enforced boundaries, every vendor behind a port, schema as
 2. **Product** (D-02 to D-09): SkillRx serves four freely switchable segments (MBBS student, PG aspirant, Resident,
    Clinical practice). The doctor sets a goal, target exam and date; SkillRx builds a path and acts as a learning buddy.
    Learning is notes-driven on a licensed textbook curriculum (Harrison's for Medicine; pilot Medicine, Surgery, OBGYN
-   plus NEET SS, USMLE, AMC, PLAB paths). Onboarding has a taster and walkthrough modelled on Alpha (ADR-0034, 0037).
+   plus NEET SS, USMLE, AMC, PLAB paths). Onboarding has a taster and walkthrough modelled on Alpha (Alpha's ADR-0034 and ADR-0037, another repository).
    Everything is open and metered per plan, like Medico (ADR-0008); subscriptions through RevenueCat.
 3. **Surfaces** (D-06, D-16): one Expo / React Native codebase with RN-Web for iOS and Android phones and tablets and
    the web (`apps/learner`); Next.js for the console (`apps/console`). Tablet and web are first-class on every screen.

@@ -125,18 +125,22 @@ export function minutesNote(limit: number | null, freeMinutesPerDay: number): st
 /** The unread topics the guided questions list, at most. */
 const TOPICS_LISTED = 600;
 
+/** The longest subject name the third example uses (the board's "Neurology first, my posting starts 21 Dec"). */
+const EXAMPLE_SUBJECT_MAX = 24;
+
 /**
  * What she could type, on her own dates (the board's chips: "Nights Tue 15 to Thu 17 Dec", "A day off on Fri 18
  * Dec", "Neurology first, my posting starts 21 Dec"): the Tuesday to Thursday of next week, the Friday after them,
  * and a later subject of her book with the Monday after. One is left out when its days cannot be set, and the
- * third when her book has no second subject ahead.
+ * third when her book has no later subject ahead whose name is short enough to read as one.
  */
 export function examplesOf(w: { today: string; from: string; to: string }, parts: ReadonlyArray<{ title: string }>): string[] {
   // Next week's Monday: the first Monday after today.
   const monday = addDays(w.today, ((8 - weekday(w.today)) % 7) || 7);
   const [tue, thu, fri, next] = [addDays(monday, 1), addDays(monday, 3), addDays(monday, 4), addDays(monday, 7)];
   const can = (d: string): boolean => d >= w.from && d <= w.to;
-  const later = parts[1]?.title ?? null;
+  // A subject short enough to read as one ("Neurology"), not a long part title that runs off a phone's chip.
+  const later = parts.slice(1).find((p) => p.title.length <= EXAMPLE_SUBJECT_MAX)?.title ?? null;
   return [
     ...(can(tue) && can(thu) ? [`Nights ${runWord({ from: tue, to: thu })}`] : []),
     ...(can(fri) ? [`A day off on ${dayWord(fri)}`] : []),

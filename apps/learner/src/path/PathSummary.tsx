@@ -1,6 +1,6 @@
 import type { PathPlan } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Button, RxMark } from '@skillrx/ui';
+import { color, font, numerals, radius, space, type } from '@skillrx/tokens';
+import { Button, ProgressFill, RxMark } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { countOf, paceChip } from './view';
 
@@ -27,7 +27,7 @@ export function PathSummary({ plan, phone, onChange, onClearWeeks, clearing = fa
           {`  ${words}`}
         </Text>
         <View style={styles.track} role="progressbar" aria-label="Topics read" aria-valuemin={0} aria-valuemax={100} aria-valuenow={plan.percent}>
-          <View style={[styles.fill, { width: `${plan.percent}%` }]} />
+          <ProgressFill percent={plan.percent} style={styles.fill} />
         </View>
         {phone ? null : chip}
       </View>
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.xxl, padding: space.lg, gap: space.md },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   words: { fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
-  count: { fontFamily: font.headingBold, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
+  count: { fontFamily: font.headingBold, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, ...numerals },
   track: { flex: 1, minWidth: 48, height: 6, borderRadius: 3, backgroundColor: color.skeleton, overflow: 'hidden' },
   fill: { height: 6, borderRadius: 3, backgroundColor: color.teal },
   under: { flexDirection: 'row' },

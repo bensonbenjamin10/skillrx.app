@@ -16,5 +16,6 @@ export const network: NetworkStatus = {
   online: flag.get,
   subscribe: flag.subscribe,
   observe: (f) => f,
+  report: () => undefined,
   setProbe: () => undefined,
 };

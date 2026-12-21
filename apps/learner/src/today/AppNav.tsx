@@ -1,4 +1,4 @@
-import { color, radius, space } from '@skillrx/tokens';
+import { color, level, radius, space } from '@skillrx/tokens';
 import { ISLAND } from '@skillrx/ui';
 import type { AppNav as NavKind } from '@skillrx/ui';
 import { Link, router } from 'expo-router';
@@ -91,7 +91,26 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
   });
   // Read only as a tab's description, never seen and never met on their own: what `aria-describedby` points at
   // (a description is read from a hidden element too).
-  const spoken = keys ? ITEMS.map((it) => <Text key={tabKeysId(it.key)} nativeID={tabKeysId(it.key)} style={styles.unseen}>{`G then ${TAB_KEYS[it.key].toUpperCase()}`}</Text>) : null;
+  const spoken = keys
+    ? [...ITEMS.map((it) => it.key), ...(island ? (['search'] as const) : [])].map((k) => <Text key={tabKeysId(k)} nativeID={tabKeysId(k)} style={styles.unseen}>{`G then ${TAB_KEYS[k].toUpperCase()}`}</Text>)
+    : null;
+  // Search, the island's door (ADR-0032): after a divider, the size and states of a tab, never current (its page has
+  // no island). The phone's bar keeps its four tabs; there Search is reached through the Library's Find.
+  const searchTab = <NavTab kind={kind} icon="search" label="Search" active={false} accessibilityLabel="Search" {...(keys ? { 'aria-describedby': tabKeysId('search') } : null)} {...(web ? null : { accessibilityRole: 'button' as const, onPress: () => router.push('/search') })} />;
+  const search = island ? (
+    <>
+      <View style={styles.divider} />
+      {web && keys ? (
+        <TabTip key="search" name="Search" letter={TAB_KEYS.search.toUpperCase()}>
+          <Link href="/search" asChild>{searchTab}</Link>
+        </TabTip>
+      ) : web ? (
+        <Link href="/search" asChild>{searchTab}</Link>
+      ) : (
+        searchTab
+      )}
+    </>
+  ) : null;
   const listRole = web ? { role: 'navigation' as const, 'aria-label': 'Main' } : { accessibilityRole: 'tablist' as const };
   if (island)
     return (
@@ -99,6 +118,7 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
       <View style={[styles.strip, web ? { paddingTop: ISLAND.webStrip.top, paddingBottom: ISLAND.webStrip.bottom } : { paddingBottom: bottom + ISLAND.stripPad }]}>
         <View {...listRole} style={styles.pill}>
           {items}
+          {search}
           {spoken}
         </View>
       </View>
@@ -113,6 +133,7 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
 
 const styles = StyleSheet.create({
   unseen: { display: 'none' },
+  divider: { width: ISLAND.divider.width, height: ISLAND.divider.height, marginHorizontal: ISLAND.divider.marginX, alignSelf: 'center', backgroundColor: color.line },
   bar: { flexDirection: 'row', justifyContent: 'space-around', paddingTop: 6, paddingHorizontal: space.sm, paddingBottom: 4 },
   strip: { backgroundColor: color.frame, alignItems: 'center', paddingTop: ISLAND.stripPad },
   pill: {
@@ -123,10 +144,7 @@ const styles = StyleSheet.create({
     borderColor: color.control,
     borderWidth: 1,
     borderRadius: radius.pill,
-    shadowColor: color.ink,
-    shadowOpacity: 0.1,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 4,
+    // Level 2: it floats above the page (premium pass SH2).
+    ...level.float,
   },
 });

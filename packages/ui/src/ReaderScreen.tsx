@@ -1,14 +1,21 @@
 import { color } from '@skillrx/tokens';
 import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent, type ViewStyle } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentsDrawer, ReaderContents, type ReaderContentsValue } from './ContentsDrawer';
 import { READER_PILL, readerPillBottom, topShift } from './readerLayout';
-import { SideSlot } from './SideSlot';
+import { SideSlot, type ReaderLog } from './SideSlot';
 import { ReaderListHidden, ReaderPanelOpen, useReaderLayout } from './useLayout';
 
 /** The most of the column's height a docked card takes: the note keeps the rest. */
 const DOCK_SHARE = '62%';
+
+/**
+ * On the web the browser's own scroll anchoring is off: Chromium would move the note itself when the head above the
+ * column grows, with a scroll event that ends the reader's hold, and Safari has none. The reader's hold keeps her place,
+ * one way everywhere (R1-175, review L1). RN-Web passes the style through as `overflow-anchor: none`.
+ */
+const NO_BROWSER_ANCHOR = Platform.OS === 'web' ? ({ overflowAnchor: 'none' } as unknown as ViewStyle) : null;
 
 /** What the reader needs of its scroll view: to scroll to a place in the note, and to say how tall it is on screen now. */
 export interface Scroller {
@@ -30,10 +37,17 @@ export interface ReaderScreenProps {
   strip?: ReactNode;
   /**
    * Docked at the top of the note's view, under the strip, centred on the column: the pen's bar on a tablet (R1-167
-   * device check: floating over the note it hid the top of a picture). It takes its own room, so it covers nothing, and
-   * as it comes and goes the note is scrolled by its height, so the words on screen do not move.
+   * device check: floating over the note it hid the top of a picture). It takes its own room: as it comes the note's view
+   * starts under it, and the note is scrolled by at most `topRoom()` of its height (`topShift`), the rest pushing the note
+   * down; as it goes, that scroll is undone. So a pen on the note keeps the words under it still (R1-167 L7) and only what
+   * was above her pen goes under the bar, and a button that opens it pushes the note down, hiding nothing at the view's
+   * top (R1-176, Benson's Tab S9: an option she was answering went up behind the bar; review H1).
    */
   top?: ReactNode;
+  /** How much of the note's view, from its top, may go under `top` as it comes (read as it lays out). Absent: 0, the note is pushed down. */
+  topRoom?: () => number;
+  /** The apps' release log: each side slot logs its laid-out width once it settles (`READER_SLOT_WIDTH`, R1-176 review M2). */
+  log?: ReaderLog;
   /**
    * The section list, left of the column where the window has room (width from the seam). While an open panel needs
    * its room it gives way, and Contents opens it as a drawer over the note, from the left; given as a function, it is
@@ -104,7 +118,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, strip, top, sections, listHidden = false, onListHidden, panel, dock, foot, pill, cover, overlay, surface, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
+function ReaderFrame({ children, background, header, strip, top, topRoom, log, sections, listHidden = false, onListHidden, panel, dock, foot, pill, cover, overlay, surface, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
   const { gutter, contentWidth, markLane, sectionsWidth, panelWidth, contents: button, rxWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   const insets = useSafeAreaInsets();
@@ -126,12 +140,13 @@ function ReaderFrame({ children, background, header, strip, top, sections, listH
   );
   const scroller = useRef<Scroller | null>(null);
   const scrolled = useRef(0);
-  const topHeight = useRef<number | null>(null);
-  // The docked top came or went: the note moves by its height, so what was on screen stays where it was.
+  const topAt = useRef<{ height: number | null; shifted: number }>({ height: null, shifted: 0 });
+  // The docked top came, changed or went: the note scrolls by as much of it as `topRoom` allows, and back as it goes.
   const onTopLayout = (h: number) => {
-    const y = topShift(topHeight.current, h, scrolled.current);
-    topHeight.current = h;
-    if (y !== null) scroller.current?.scrollTo({ y, animated: false });
+    const was = topAt.current;
+    const r = topShift(was.height, h, scrolled.current, h > (was.height ?? 0) ? (topRoom?.() ?? 0) : 0, was.shifted);
+    topAt.current = { height: h, shifted: r.shifted };
+    if (r.y !== null) scroller.current?.scrollTo({ y: r.y, animated: false });
   };
   const list = typeof sections === 'function' ? sections(() => setDrawerOpen(false)) : sections;
   const page = (
@@ -148,7 +163,7 @@ function ReaderFrame({ children, background, header, strip, top, sections, listH
           <View style={styles.row}>
             {/* The list and the panel open and close in one movement with the note between them (rule 3). No wall
                 stands between the list and the note (rule 4). */}
-            <SideSlot side="left" width={list ? sectionsWidth : 0}>
+            <SideSlot side="left" width={list ? sectionsWidth : 0} log={log}>
               {sectionsWidth > 0 ? list : null}
             </SideSlot>
             <View style={styles.fill}>
@@ -162,7 +177,7 @@ function ReaderFrame({ children, background, header, strip, top, sections, listH
                     scroller.current = r;
                     if (scrollRef) scrollRef.current = r;
                   }}
-                  style={styles.fill}
+                  style={[styles.fill, NO_BROWSER_ANCHOR]}
                   onScroll={(e) => {
                     scrolled.current = e.nativeEvent.contentOffset.y;
                     onScroll?.(e);
@@ -193,7 +208,7 @@ function ReaderFrame({ children, background, header, strip, top, sections, listH
               {foot}
             </View>
             {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
-            <SideSlot side="right" width={panel ? panelWidth : 0} style={[styles.panel, line]}>
+            <SideSlot side="right" width={panel ? panelWidth : 0} style={[styles.panel, line]} log={log}>
               {panelWidth > 0 ? panel : null}
             </SideSlot>
           </View>

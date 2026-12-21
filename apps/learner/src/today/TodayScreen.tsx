@@ -14,6 +14,9 @@ import { SessionCard } from './SessionCard';
 import { TodayHeader } from './TodayHeader';
 import { TodayStates } from './TodayStates';
 import { useAppChrome } from './useAppChrome';
+import { useStartDraft } from '../start/draft';
+import { Waiting } from '../start/Waiting';
+import { WelcomeBack } from '../start/WelcomeBack';
 import { useToday } from './useToday';
 import { todayView } from './view';
 import { usePageTitle } from '../nav/usePageTitle';
@@ -69,7 +72,10 @@ export function TodayScreen() {
   // A saved switch reloads the plan: from its loading shapes when there was none, quietly (with the meter) over one.
   usePageTitle('Today');
   // A plan bought or restored from Me's plans: the Subscribed banner, and the meter read again (the meter line goes).
-  const { nav, sheets, banner, openSwitch } = useAppChrome('today', name, ready ? refreshAll : retry, refreshAll);
+  // A number that already had a plan, met at "Save my plan" (OP17): her new answers wait for her choice.
+  const draft = useStartDraft();
+  const welcomeBack = draft.awaitingChoice && !!draft.segment;
+  const { nav, sheets, banner, openSwitch, openSwitchWith } = useAppChrome('today', name, ready ? refreshAll : retry, refreshAll);
   const overlay = (
     <>
       <Toast text={flash} onDone={hideFlash} />
@@ -84,11 +90,11 @@ export function TodayScreen() {
     if (needsGoal) openSwitch();
   }, [needsGoal, openSwitch]);
 
-  if (view.kind === 'onboarding') return <Redirect href="/onboarding/goal" />;
+  if (view.kind === 'onboarding') return <Redirect href="/start" />;
   if (view.kind !== 'ready' || load.state !== 'ready' || !load.data.today)
     return (
       <AppScreen nav={nav} overlay={overlay}>
-        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? openSwitch : undefined} wide={layout.layoutClass !== 'phone'} />
+        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? openSwitch : undefined} layout={layout} />
         {sheets}
       </AppScreen>
     );
@@ -134,19 +140,28 @@ export function TodayScreen() {
           {view.offline ? <StatusStrip text={OFFLINE_TODAY.line} action={{ label: OFFLINE_TODAY.action, onPress: refreshAll }} /> : null}
           <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={openSwitch} />
         </View>
-        <View style={two ? styles.row : styles.stack}>
+        {welcomeBack ? <WelcomeBack draft={draft} onUseNew={openSwitchWith} /> : null}
+        {/* Today waits behind her choice, dimmed and out of reach until she makes it (board OP17). */}
+        <Waiting on={welcomeBack} style={two ? styles.row : styles.stack}>
           {/* "Resume listening" stands under the day's session (board ListenStates2). */}
           <View style={[two ? styles.main : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
             {main}
             {resume}
           </View>
           {/* One grid at every width with two columns (round 2, A39): the week, then the path, beside the session. */}
-          <View style={[two ? styles.side : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
-            <WeekCard today={today} layoutClass={lc} />
+          {/* Upright on a tablet the two short cards sit side by side, as tall as each other (ADR-0033, board SH5). */}
+          <View style={[two ? styles.side : undefined, layout.todayPair ? styles.pair : lc === 'phone' ? styles.stackPhone : styles.stack]}>
+            <View style={layout.todayPair ? styles.half : undefined}>
+              <WeekCard today={today} layoutClass={lc} fill={layout.todayPair} />
+            </View>
             {/* The same short card at every size (board TodayPhoneShortPath): the week's notes are on the Path. */}
-            <PathCard today={today} onOpen={() => openTab('path', '/path')} />
+            {today.progress.topicsTotal ? (
+              <View style={layout.todayPair ? styles.half : undefined}>
+                <PathCard today={today} onOpen={() => openTab('path', '/path')} fill={layout.todayPair} />
+              </View>
+            ) : null}
           </View>
-        </View>
+        </Waiting>
         <TodayMeterLine meter={meter.meter} reload={meter.reload} />
       </View>
       {sheets}
@@ -162,4 +177,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.xxl, alignItems: 'flex-start' },
   main: { flex: 3 },
   side: { flex: 2 },
+  pair: { flexDirection: 'row', gap: space.xxl, alignItems: 'stretch' },
+  half: { flex: 1 },
 });

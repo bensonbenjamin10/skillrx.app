@@ -1,6 +1,6 @@
-import { font, type } from '@skillrx/tokens';
 import { Text } from 'react-native';
 import { useReaderTheme } from '../theme';
+import { PAGE_REF_FACE, pageRefText } from './runText';
 
 /**
  * "H21 p.134", set small after a label or a block's last line (boards "Warm-up", "Taster"). Small text, so it uses the
@@ -9,5 +9,5 @@ import { useReaderTheme } from '../theme';
 export function PageRef({ label }: { label: string | null }) {
   const t = useReaderTheme();
   if (!label) return null;
-  return <Text style={{ fontFamily: font.ui, fontSize: type.small.size, color: t.muted, letterSpacing: 0 }}>{`  ${label}`}</Text>;
+  return <Text style={{ ...PAGE_REF_FACE, color: t.muted }}>{pageRefText(label)}</Text>;
 }

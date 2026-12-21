@@ -2,6 +2,7 @@ import type { Block } from '@skillrx/contracts';
 import type { InkLine } from '../ink/engine';
 import { removedAnchor } from '../ink/plan';
 import { sectionIndexAt, type Section } from '../model';
+import { PICTURE } from './inkCrop';
 import type { MarkRow } from './markRows';
 
 /**
@@ -66,11 +67,14 @@ export function inkRows(spots: readonly InkSpot[], blocks: readonly Block[], sec
     const where = gone ? 'no longer in the note' : elsewhere ? 'not in your note' : (sections[sectionIndexAt(sections, i)]?.title ?? null);
     const line = lines.get(block);
     const opens = i >= 0 ? block : gone && line ? removedAnchor(line, blocks, sections) : undefined;
+    // Ink on a picture says so (board MarksInk: "Your ink · Picture · Echocardiography"); a margin note beside one does not.
+    const type = blocks[i]?.type;
+    const picture = !margin && (type === 'image' || type === 'labelled-image');
     return {
       id: inkKey(block, margin),
       key: inkKey(block, margin),
       rx: false,
-      heading: `${margin ? 'Margin note' : 'Your ink'}${where ? ` · ${where}` : ''}`,
+      heading: `${margin ? 'Margin note' : 'Your ink'}${picture ? ` · ${PICTURE}` : ''}${where ? ` · ${where}` : ''}`,
       body: { kind: 'ink', block, changed: changed || gone, ...(margin ? { margin } : {}) },
       rxLine: null,
       opens: opens ? { block: opens } : null,

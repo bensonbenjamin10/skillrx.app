@@ -3,7 +3,8 @@
 ## In scope
 
 - Doctors in four segments: MBBS student, PG aspirant, Resident, Clinical practice (switchable).
-- Goal and exam driven paths over licensed textbook curricula. Pilot: Medicine (Harrison's), Surgery, OBGYN residency;
+- Goal and exam driven paths over licensed textbook curricula. Pilot: Medicine (Harrison's), Surgery, OBGYN, Radiation Oncology
+  (ADR-0031) residency;
   NEET SS, USMLE, AMC, PLAB paths.
 - Notes-driven learning: reader, cards (spaced recall), questions, mocks, live and recorded sessions.
 - Metered freemium with store subscriptions.

@@ -1,7 +1,7 @@
 # identity
 
 Owns the `identity` Postgres schema: doctors (and the name Rx calls them), refresh tokens and the code-send log.
-Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` (`path.md`).
+Spine steps 6–7 (ADR-0034: the save step and the code). Where a doctor stands and what they aim for belong to `path` (`path.md`).
 
 ## Tables
 
@@ -24,7 +24,7 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | `POST /v1/auth/refresh` `{refreshToken?}` | none | Spends the token and returns a new session in the same family (with `adMeasurement {allowed}`, as verify). A retry within 20 s (lost response, or the app racing itself) gets the same next token. `CONFLICT` means that next token is already spent: use the newest one you hold, do not sign out. With no `refreshToken`, spends the web cookie (needs `x-skillrx-client: web` and a listed Origin, else `FORBIDDEN`), sets the next one and leaves the token out of the body. |
 | `POST /v1/auth/sign-out` `{refreshToken?, pushToken?}` | none | Revokes the token's family (the body's, else the web cookie's) and, for the web, clears the cookie. Unknown tokens are ignored. With `pushToken` (the install's Expo push token, which the app sends when it has one) messaging deletes that token through the `DeviceSignOut` port (`platform/devices.ts`), so the install stops getting reminders; a failure there is logged (`SIGN_OUT_PUSH_FORGET_FAILED`) and never fails the sign-out. |
 | `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`), `credentials` and `publicName` (how a trust line they sign names them; null until they have a display name), `deletion`: the open request to delete the account `{requestedAt, dueOn, daysLeft}`, or null, and `adMeasurement {allowed, firstNoteDone}` ("Ad measurement"). |
-| `PATCH /v1/me` `{displayName}` | bearer | Sets what Rx calls the doctor (onboarding's first question). Trimmed, 1–60 characters. Returns the doctor. |
+| `PATCH /v1/me` `{displayName}` | bearer | Sets what Rx calls the doctor (asked at the save step, ADR-0034; it may be skipped and set later in Me). Trimmed, 1–60 characters. Returns the doctor. |
 | `PUT /v1/me/ad-measurement` `{allowed, notice, app?}` | bearer | Me's ad measurement switch (ADR-0023): the value itself. Returns `{allowed, firstNoteDone}`. The same value twice changes nothing. `allowed: true` under a notice version the server does not hold: `VALIDATION_FAILED` on `notice`. An account whose deletion has begun: `ACCOUNT_DELETED` (410). |
 | `GET /v1/account/deletion` | bearer | The delete screen's one read: `{windowDays, wouldBeDueOn, request, plan, duties}`. `request` is the open request or null; `plan` the plan that is running (`name`, `source` `web` · `store` · `grant`, `store`, `willRenew`, `paidUntil`) or null; `duties` true for an admin. For an account already deleted: `ACCOUNT_DELETED` (410). |
 | `POST /v1/account/deletion` `{requestId}` | bearer | Asks to delete the account. Ends every session at once and returns `{requestedAt, dueOn}`. A request that already stands is answered as it is. An admin: `ACCOUNT_HAS_DUTIES` (409). |

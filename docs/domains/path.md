@@ -1,6 +1,6 @@
 # path
 
-Owns the doctor's goal, the daily reminder time, the plan, Today, and switching stage or goal with its history (R1-10). Spine steps 4–7, 9, 10 and 14.
+Owns the doctor's goal, the daily reminder time, the plan, Today, and switching stage or goal with its history (R1-10). Spine steps 2–5, 9, 10 and 14.
 
 ## Tables
 
@@ -746,7 +746,7 @@ Computed by the server (`domain/preview.ts`) whenever there is a date and a dail
 The planned pass keeps the approved Goal board's example (a first-year resident on 10 Dec 2026, exit exam May 2028:
 15 min → 1 round, 30 → 2, 45 → 3; first mock 3 Jan).
 
-## The public preview (R1-60, `domain/public-preview.ts`, pure; scaffolding for spine step 1)
+## The public preview (R1-60, `domain/public-preview.ts`, pure; spine steps 1 and 5: the website's plan card and, since ADR-0034, the plan a new doctor sees in the app before sign-up)
 
 The plan card of the public website (ADR-0020): a visitor chooses a stage, a specialty, a year or an exam and the
 minutes of a night, and sees the plan a doctor who signs up now would get. No sign-in, no secret, nothing saved, and
@@ -779,6 +779,21 @@ nothing about any doctor: only what the catalogue and the published notes show a
     Tonight and Up next). `upNext`: at most three, each with its date and "Tonight" (it still fits today), the
     weekday for the six days after, or "21 Dec" from a week on. A note longer than a day takes several, so the days
     need not follow one another.
+  - `finish` (ADR-0034, `domain/public-finish.ts`): the day the last live note ends at the daily time, the day the
+    Path of a doctor who signs up now ends on (a test checks the two), said always with its year: "At 30 min a day you
+    finish all 173 notes by Sun 16 May 2027, about 17 months before your exit exam." (`span`'s words, as the Path's
+    line; "the day before" and "the day of" close in). After the exam: "… on Fri 11 Jun 2027, about 2 months after your
+    exit exam.", `after: true`, and `fits` names the least daily time on offer that finishes before it ("finishes
+    before it"), or null when none does. Null while nothing is published. The app shows it before sign-up; the website
+    keeps its `facts` (its own card, its own owner) and may take it later.
+  - For the app's opening (ADR-0034) the options also carry each stage's `subtitle`, each specialty's `degree` and each
+    exam's `calendar`, `announcedDate` and `when` ("usually held in May", "booked any time", "announced for Aug
+    2027"); still no textbook. `?date=YYYY-MM-DD` on a choice is the exam date she set: onboarding's rules refuse the
+    same dates in the same words, `toExam` reads "to your exit exam, Mar 2027 (you changed it)", and such a plan is
+    made each time and never held, so the held plans stay bounded by the catalogue's choices; the topics laid at each
+    daily time are held by day and stage, so a set date lays nothing new. A date equal to the usual one is no date of
+    hers. `fits` is a time that finishes strictly before the exam. Around 4 am a cached answer from just before can name
+    a finish a day earlier than the Path she gets after sign-up, for the five minutes of `max-age`: accepted.
   - `live`: "5 Medicine notes are live now. Your plan uses the full course." while the plan is the planned course
     (`provisional`); without the second sentence once the live notes are the course; "1 Medicine note is live now.";
     with none, "Medicine notes are being written. Your plan uses the full course."
@@ -1086,6 +1101,23 @@ and when they finish.
 - The learner app's Welcome reads `GET /v1/path/profile` for a signed-in doctor and goes to `/onboarding/stage`,
   `/onboarding/goal` or `/today` by `step`. Every answer is saved when given; saves run one after another.
 - "Start my taster topic" on the goal step reads `GET /v1/today` and opens the session's topic (the taster).
+- Search is the island's fifth button (ADR-0032): after a divider, a magnifier labelled "Search", never current; it
+  opens Search (which has no island) and "g" then "s" does the same on the web, at every width (a narrow browser window
+  has no Search button but keeps the key, as it keeps the tabs'). The phone's bar keeps four tabs. Held
+  upright on a tablet, Today's week and path sit side by side, as tall as each other (ADR-0033, `todayPair` in the
+  layout seam). While Today loads, the shapes of the whole page stand in the page's own grid at the cards' usual
+  heights (premium pass SH9, `TodayLoading`): the session in ink, the week and the path as white cards, so nothing
+  jumps when it fills (a day off or a book with nothing published still moves, as the loader cannot know).
+- Motion on Today and the Path (premium pass SH3, R1-255 part 1): a progress bar fills from where it was in 400 ms
+  (never from zero: on arrival it is simply there); when today turns read while the week is on screen, today's dot
+  pulses once (600 ms) and its tick comes in. With reduced motion both are the end state at once.
+- Today's path card (premium pass R1-252/253, ADR-0032/0033 boards): the path's one finish date, the same as the
+  Path's (`Today.finishBy`, "On track to finish Tue 18 May 2027", "At this pace you finish …" when behind, "You finish …, after your exam" past the exam; the first
+  mock is no longer named), and while there is a session the first topic laid after today with its day
+  (`Today.later`, "Next, tomorrow" / "Next, on Monday"). The week marks the days before the path began
+  (`week.days[].before`): no ring, a short dash, and "Your path began on Friday." under it ("begins today" on its first day, "Your new path began …" when she read
+  before a goal switch laid it). The
+  countdown's number is in Inter with digits of one width, its word in the display face; the streak reads "N days in a row".
 - `/today` is home: header with the countdown, the session card, the week and the path (the short "Your path" card with its door to the Path tab, at every size: board TodayPhoneShortPath; its line breaks only at the dot, never inside "first mock Wed 30 Sep") (phone stacked with a bottom
   bar; tablet and web the floating tab island below the page, two columns only when wider than tall; ADR-0013). On the
   web at every width: "Skip to content" first, then the tabs, the shortcuts g then t, p, l, m, and the focus moving to
@@ -1145,7 +1177,19 @@ and when they finish.
   (`src/nav/useTabLink.ts`), so no tab is mounted twice, and a second Back then leaves that page as it would have
   before the visit (Today → Library → Today → Back leaves Today; a tab navigator would be the full fix). Each tab names the page in the browser ("Library · SkillRx", `usePageTitle`). A tab opened again in
   the same run of the app paints what it last showed and refreshes quietly (`src/states/lastLoad.ts`: in memory, per
-  doctor, never stored; forgotten at sign-out and when a goal switch is saved).
+  doctor, never stored; forgotten at sign-out and when a goal switch is saved). A Library part opened again paints its
+  kept page at once too when the shared last meter still holds (`meter/lastMeter.ts`, `meterHolds`), because the daily
+  limit is then known in the first frame, panel and chips included. When that meter has expired (a free or lastFive
+  meter older than its time left) or was never read, the part holds its loading shapes until the meter answers, or for
+  at most `LIMIT_HOLD_MS` (4 s), as for a first open (`holdsForLimit`): drawn early, its rows would move down by the
+  limit panel's height when the answer is "limit" (RCA build 4 review, HIGH-1). The doctor's states for Find are read
+  once per open, shared by every ask while a read is out; a screen coming back into focus starts a fresh read rather
+  than joining one begun before the doctor left (`library/book/statesRead.ts`; RCA build 4). In the apps the offline
+  strip follows a whole call, after its retries (api-client `onNetwork`, the last try's outcome), never one failed try.
+  So it comes later than it did per try: about 2 s on a device with no connection (the 0.5 s and 1.5 s retry waits,
+  each try failing at once), and up to the read's 30 s deadline on a link where fetch hangs (captive Wi-Fi: the first
+  try waits up to 15 s, the retry fills the rest). A try that fails fast with NETWORK is not reported early: those are
+  exactly the drops on a weak line that the next try recovers, the offline flash this change removed.
 - The switch (board "Switch"): Today's stage chip ("Resident ▾") and Me → "Change my goal" open a sheet on phones and a
   centred card on tablet and web (the one `Sheet` primitive). "Where do you stand now?" (the four stages, a year for
   residents), "Your goals" (the main goal; Change opens onboarding's goal rows, exam and date choices and daily-time

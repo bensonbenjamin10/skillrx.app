@@ -59,17 +59,26 @@ export function chaptersOf(p: Plan): Today['progress']['chapters'] {
 /**
  * Monday to Sunday of `today`'s week, and the run of active days up to today (or up to yesterday, before today counts).
  * `off`: the days the doctor set off (Your weeks), gone by or ahead. A day off does not end the run: one that was not
- * read on is passed over, one that was counts like any day (D-53).
+ * read on is passed over, one that was counts like any day (D-53). `before`: a day ahead of `start`, the path's first.
  */
-export function weekOf(today: string, active: ReadonlySet<string>, off: ReadonlySet<string> = new Set()): Today['week'] {
+export function weekOf(today: string, active: ReadonlySet<string>, off: ReadonlySet<string> = new Set(), start: string | null = null): Today['week'] {
   const monday = addDays(today, -((weekday(today) + 6) % 7));
   const days = Array.from({ length: 7 }, (_, n) => {
     const date = addDays(monday, n);
-    return { date, active: date <= today && active.has(date), off: off.has(date) };
+    return { date, active: date <= today && active.has(date), off: off.has(date), before: start !== null && date < start };
   });
   let streak = 0;
   for (let d = active.has(today) ? today : addDays(today, -1); active.has(d) || off.has(d); d = addDays(d, -1)) streak += active.has(d) ? 1 : 0;
   return { days, streak };
+}
+
+/**
+ * The first unread topic laid on a day after today (`elapsed` days into the plan), with its date: "Next, on Monday".
+ * Null when nothing unread lies beyond today.
+ */
+export function laterOf(p: Plan, elapsed: number, start: string, tasterSlug: string | null): Today['later'] {
+  const t = p.queue.find((q) => !q.done && q.day > elapsed);
+  return t ? { topic: topicWire(t, tasterSlug), on: addDays(start, t.day) } : null;
 }
 
 export interface TodayInput {
@@ -132,7 +141,9 @@ export function todayFrom(i: TodayInput): Today {
       weeks: Math.max(week, Math.ceil(Math.max(1, daysBetween(i.start, i.exam.date)) / 7)),
       chapters: chaptersOf(p),
     },
-    week: weekOf(i.today, i.activeDates, i.offDates),
+    week: weekOf(i.today, i.activeDates, i.offDates, i.start),
+    finishBy: p.finishDay === null ? null : addDays(i.start, p.finishDay),
+    later: laterOf(p, elapsed, i.start, i.tasterSlug),
     // The planner does not know the exam: a day off with no reading day left before it resumes nowhere.
     // On a day off: what was read today was read ahead ("You read ahead today.", D-53).
     readAhead: p.status === 'dayOff' && p.finishedToday,

@@ -4,14 +4,17 @@ import type { PublicPathPreview } from '@skillrx/contracts';
 export const PREVIEW: PublicPathPreview = {
   options: {
     segments: [
-      { id: 'mbbs', title: 'MBBS student', hasSpecialty: false, hasResidencyYear: false, examIds: ['neet-pg'] },
-      { id: 'resident', title: 'Resident', hasSpecialty: true, hasResidencyYear: true, examIds: ['exit-md'] },
+      { id: 'mbbs', title: 'MBBS student', subtitle: 'University exams and a strong base for PG', hasSpecialty: false, hasResidencyYear: false, examIds: ['neet-pg'] },
+      { id: 'resident', title: 'Resident', subtitle: 'Learn your specialty, exit exam, NEET SS', hasSpecialty: true, hasResidencyYear: true, examIds: ['exit-md'] },
     ],
     specialties: [
-      { id: 'general-medicine', name: 'General Medicine', short: 'Medicine' },
-      { id: 'general-surgery', name: 'General Surgery', short: 'Surgery' },
+      { id: 'general-medicine', name: 'General Medicine', short: 'Medicine', degree: 'MD' },
+      { id: 'general-surgery', name: 'General Surgery', short: 'Surgery', degree: 'MS' },
     ],
-    exams: [{ id: 'exit-md', name: 'exit exam' }, { id: 'neet-pg', name: 'NEET PG' }],
+    exams: [
+      { id: 'exit-md', name: 'exit exam', calendar: { kind: 'months', months: [5] }, announcedDate: null, when: 'usually held in May' },
+      { id: 'neet-pg', name: 'NEET PG', calendar: { kind: 'months', months: [8] }, announcedDate: null, when: 'usually held in August' },
+    ],
     dailyMinutes: [15, 30, 45, 60],
   },
   chosen: { segment: 'resident', specialtyId: 'general-medicine', residencyYear: 1, examId: 'exit-md', dailyMinutes: 15, targetDate: '2028-05-15' },
@@ -25,5 +28,6 @@ export const PREVIEW: PublicPathPreview = {
     { title: 'Infective endocarditis', date: '2026-12-15', day: 'Tue' },
   ],
   live: { count: 5, line: '5 Medicine notes are live now. Your plan uses the full course.' },
+  finish: null,
   preview: { monthsLeft: 17, daysLeft: 519, rounds: 1, pathDoneBy: '2027-11-20', firstMock: '2027-01-03', roundsByMinutes: [{ minutes: 15, rounds: 1 }], provisional: true },
 };

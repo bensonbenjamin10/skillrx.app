@@ -18,7 +18,8 @@ export function RecallEmpty({ ratedToday, wide }: { ratedToday: number; wide: bo
 }
 
 const styles = StyleSheet.create({
-  box: { paddingTop: 48, gap: space.sm, paddingHorizontal: space.xs },
+  // No side inset of its own: the words line up with the Back to Today button under them.
+  box: { paddingTop: 48, gap: space.sm },
   boxWide: { paddingTop: space.xxxl },
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   line: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },

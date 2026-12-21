@@ -1,4 +1,4 @@
-import { addDays, DAILY_MINUTES, formatDayMonth, formatMonthYear, NOT_GIVEN, SegmentId, weekday, type DailyMinutes, type PathPreview, type PublicPathPreview, type PublicPreviewParams, type UpdatePathProfileBody } from '@skillrx/contracts';
+import { addDays, DAILY_MINUTES, formatDayMonth, formatMonthYear, NOT_GIVEN, SegmentId, weekday, type DailyMinutes, type ExamCalendar, type PathPreview, type PublicPathPreview, type PublicPreviewParams, type UpdatePathProfileBody } from '@skillrx/contracts';
 import type { CatalogueView } from './profile';
 
 /**
@@ -22,7 +22,7 @@ const given = (v: string): boolean => v !== NOT_GIVEN;
  * choices. A place not given takes the stage's default: onboarding's own for the specialty and the exam, year 1 for
  * a stage with a year, 15 minutes.
  */
-export function choiceOf(p: PublicPreviewParams, cat: CatalogueView): Choice {
+export function choiceOf(p: PublicPreviewParams, cat: CatalogueView, date?: string): Choice {
   const segment = SegmentId.safeParse(p.segment);
   const stage = segment.success ? cat.segment(segment.data) : null;
   if (!segment.success || !stage) return { ok: false, message: `Unknown stage "${p.segment}".` };
@@ -37,6 +37,7 @@ export function choiceOf(p: PublicPreviewParams, cat: CatalogueView): Choice {
       ...(given(p.specialtyId) ? { specialtyId: p.specialtyId } : {}),
       ...(year === null ? {} : { residencyYear: year }),
       ...(given(p.examId) ? { examId: p.examId } : {}),
+      ...(date ? { targetDate: date } : {}),
       dailyMinutes: minutes,
       complete: true,
     },
@@ -49,7 +50,8 @@ export interface PlanWords {
   /** The subject the plan learns, as a sentence says it: "Medicine". */
   subject: string;
   residencyYear: number | null;
-  exam: { name: string; kind: 'months' | 'rolling'; announced: boolean };
+  /** `changed`: she set the date herself (`?date=`), so it is no usual month. */
+  exam: { name: string; kind: 'months' | 'rolling'; announced: boolean; changed?: boolean };
   targetDate: string;
   dailyMinutes: number;
   preview: PathPreview;
@@ -77,8 +79,19 @@ export function examPhrase(name: string): string {
 /** "to your exit exam, usually May 2028". A rolling exam has no usual month, and an announced date is said as a date. */
 export function toExamLine(exam: PlanWords['exam'], targetDate: string): string {
   const to = `to ${examPhrase(exam.name)}`;
+  if (exam.changed) return `${to}, ${formatMonthYear(targetDate)} (you changed it)`;
   if (exam.announced) return `${to} on ${formatDayMonth(targetDate, true)}`;
   return exam.kind === 'rolling' ? `${to}, if you sit it in ${formatMonthYear(targetDate)}` : `${to}, usually ${formatMonthYear(targetDate)}`;
+}
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** An exam's month in the opening's words (OP2): "usually held in May", "usually held in June or December". */
+export function examWhen(calendar: ExamCalendar, announcedDate: string | null): string {
+  if (announcedDate) return `announced for ${formatMonthYear(announcedDate)}`;
+  if (calendar.kind === 'rolling') return 'booked any time';
+  const m = calendar.months.map((n) => MONTH_NAMES[n - 1]!);
+  return `usually held in ${m.length > 1 ? `${m.slice(0, -1).join(', ')} or ${m.at(-1)}` : m[0]}`;
 }
 
 /** "Mon" for the six days after today, the date from a week on, "Tonight" for a topic that still fits today. */

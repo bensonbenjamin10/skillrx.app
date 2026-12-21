@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useOnline } from '../../network/useOnline';
 import { useSession } from '../../session/context';
 import { statesOf } from './findView';
+import { readStates } from './statesRead';
 
 /** The contents a doctor's app holds, per subject, kept for this run of the app and fetched again only when the hash moves. */
 const held = new Map<string, LibraryContents>();
@@ -16,7 +17,9 @@ export type NotesHits = { state: 'idle' } | { state: 'loading' } | { state: 'off
 /**
  * Find in the Library (rules 5 and 11): the book's contents, kept on the device and read again only when Home's
  * `contentsHash` differs, searched on every keystroke by the server's one rule (`findInLibrary`); the doctor's states,
- * read again each time the screen comes back and each time Find opens (`active`), so a note just read says so; and the first hits inside the notes, from Search, a moment after the doctor stops typing.
+ * read again each time the screen comes back and each time Find opens (`active`), so a note just read says so, and
+ * once for the page's mount and its first focus together (`readStates`, RCA build 4); and the first hits inside the
+ * notes, from Search, a moment after the doctor stops typing.
  * Offline, the contents still answer and the notes say they need a connection (board LibStates).
  */
 export function useFind(subject: string | null, hash: string | null, query: string, part: number | null, active: boolean, ready = true) {
@@ -38,7 +41,14 @@ export function useFind(subject: string | null, hash: string | null, query: stri
     setStates(null);
     setContentsFailed(false);
   }
-  useFocusEffect(useCallback(() => setFocus((n) => n + 1), []));
+  // The first focus is the mount, which already reads (RCA build 4: counted, it asked for the states twice at once).
+  const focused = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (focused.current) setFocus((n) => n + 1);
+      focused.current = true;
+    }, []),
+  );
   const waiting = !contents && contentsFailed;
 
   useEffect(() => {
@@ -64,12 +74,15 @@ export function useFind(subject: string | null, hash: string | null, query: stri
     // Contents that failed load again by themselves once the connection is back.
   }, [client, key, s, hash, attempt, waiting && online, ready]);
 
+  // A focus that came since the last read asks afresh, never joining a read begun before the doctor left (review LOW-3).
+  const readAt = useRef(focus);
   useEffect(() => {
     if (!ready) return;
     let live = true;
-    client.path
-      .libraryStates({ subject: s })
-      .then(({ states: st }) => live && setStates(st))
+    const fresh = readAt.current !== focus;
+    readAt.current = focus;
+    readStates(key, () => client.path.libraryStates({ subject: s }).then((r) => r.states), fresh)
+      .then((st) => live && setStates(st))
       .catch(() => undefined); // a note's state is a nicety in Find; its rows still list
     return () => {
       live = false;

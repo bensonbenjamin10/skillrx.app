@@ -89,10 +89,11 @@ export function useFormTop(): number {
 
 /**
  * Whether the primary pointer is fine (a mouse or trackpad), read in the seam like every other device question: on
- * the web from `(pointer: fine)`; false where there is no such query (phone and tablet apps, a server render).
+ * the web from `(pointer: fine)`; false where there is no such query (phone and tablet apps, a server render). `any`:
+ * whether any pointer is fine (a tablet with a trackpad keyboard), not only the primary one.
  */
-export function hasFinePointer(): boolean {
-  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: fine)').matches;
+export function hasFinePointer(any = false): boolean {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(any ? '(any-pointer: fine)' : '(pointer: fine)').matches;
 }
 
 /**
