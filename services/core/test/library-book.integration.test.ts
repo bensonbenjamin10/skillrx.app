@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { type BookContentsFile, canonicalContents, canonicalLibraryContents, findInLibrary, LibraryContents, LibraryHome, LibraryPart, LibraryStates, TERMS_VERSION } from '@skillrx/contracts';
+import { type BookContentsFile, canonicalContents, canonicalLibraryContents, findInLibrary, LibraryContents, LibraryHome, LibraryPart, LibraryStates, minutesOf, sectionName, shareAhead, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -122,7 +122,7 @@ describe('a resident opens the Library of a whole book: Home, a part, Find’s c
     await call('PUT', '/v1/path/profile', { dailyMinutes: 30, complete: true, timezone: 'Asia/Kolkata' });
     const h = await home();
     expect(h).toMatchObject({ subject: { id: 'obgyn' }, own: true, book: null, contentsHash: null, parts: [], continue: null, today: null, stand: { slugs: [], first: [] } });
-    expect(h.counts).toEqual({ notes: 0, read: 0, highYield: 0, highYieldRead: 0, chapters: 0, chaptersWithNotes: 0 });
+    expect(h.counts).toEqual({ notes: 0, read: 0, highYield: 0, highYieldRead: 0, short: 0, shortRead: 0, shortHighYield: 0, shortHighYieldRead: 0, chapters: 0, chaptersWithNotes: 0 });
     for (const path of ['own/parts/5', 'own/contents', 'own/states']) {
       const r = await call('GET', `${L}/${path}`);
       expect([r.status, r.json.error.code], path).toEqual([404, 'NOT_FOUND']);
@@ -143,7 +143,7 @@ describe('a resident opens the Library of a whole book: Home, a part, Find’s c
     await publish(AKI, 310, 'Acute kidney injury', { from: 2296, to: 2308 }, ['AKI', 'acute renal failure']);
     const h = await home();
     expect(h).toMatchObject({ book: { slug: book, shortLabel: 'WB21' }, elsewhere: null, today: { slug: CAP, part: 0 } });
-    expect(h.parts).toEqual([{ number: 0, title: null, counts: { notes: 2, read: 0, highYield: 2, highYieldRead: 0, chapters: 2, chaptersWithNotes: 2 }, today: true }]);
+    expect(h.parts).toEqual([{ number: 0, title: null, counts: { notes: 2, read: 0, highYield: 2, highYieldRead: 0, short: 2, shortRead: 0, shortHighYield: 2, shortHighYieldRead: 0, chapters: 2, chaptersWithNotes: 2 }, today: true }]);
     const p = await part(0);
     expect(p).toMatchObject({ number: 0, title: null, sections: [], parts: [{ number: 0, title: null, notes: 2, read: 0 }] });
     expect(p.chapters.map((c) => [c.number, c.section, c.notes.map((n) => n.slug)])).toEqual([[126, null, [CAP]], [310, null, [AKI]]]);
@@ -169,7 +169,7 @@ describe('a resident opens the Library of a whole book: Home, a part, Find’s c
     await publish(IE, 128, 'Infective endocarditis', { from: 1022, to: 1033 });
 
     const h = await home();
-    expect(h.counts).toEqual({ notes: 4, read: 0, highYield: 4, highYieldRead: 0, chapters: 492, chaptersWithNotes: 4 });
+    expect(h.counts).toEqual({ notes: 4, read: 0, highYield: 4, highYieldRead: 0, short: 4, shortRead: 0, shortHighYield: 4, shortHighYieldRead: 0, chapters: 492, chaptersWithNotes: 4 });
     expect(h.parts.map((p) => p.number)).toEqual(Array.from({ length: 20 }, (_, n) => n + 1));
     expect(h.parts.map((p) => p.title)).toEqual(file.parts.map((p) => p.title));
     expect(h.parts.map((p) => p.counts.chapters)).toEqual(file.parts.map((p) => chaptersOf(p.number).length));
@@ -198,7 +198,7 @@ describe('a resident opens the Library of a whole book: Home, a part, Find’s c
   it('a part lists its sections and EVERY chapter in book order: notes where there are some, the nearest note where there are none', async () => {
     const p = await part(5);
     expect(p).toMatchObject({ subject: { id: 'obgyn' }, own: true, book: { slug: book }, number: 5, title: 'Infectious Diseases', today: null });
-    expect(p.counts).toEqual({ notes: 2, read: 0, highYield: 2, highYieldRead: 0, chapters: 117, chaptersWithNotes: 2 });
+    expect(p.counts).toEqual({ notes: 2, read: 0, highYield: 2, highYieldRead: 0, short: 2, shortRead: 0, shortHighYield: 2, shortHighYieldRead: 0, chapters: 117, chaptersWithNotes: 2 });
     expect(p.chapters.map((c) => c.number)).toEqual(chaptersOf(5));
     const printed = file.parts[4]!.sections!;
     expect(p.sections.map((s) => [s.number, s.title, s.from, s.to, s.counts.chapters])).toEqual(printed.map((s) => [s.number, s.title, s.chapters[0]!.number, s.chapters[s.chapters.length - 1]!.number, s.chapters.length]));
@@ -280,9 +280,16 @@ describe('a resident opens the Library of a whole book: Home, a part, Find’s c
     // Half-way into the kidney note.
     const at = Math.floor(BLOCKS.length / 2);
     await place(AKI, BLOCKS[at]!);
-    const left = Math.round(12 * (1 - at / BLOCKS.length));
+    // The reader's own rule, over the blocks a resident sees of this note (ADR-0035 §6).
+    const seen = (fixture.blocks as Json[]).filter((b, i) => i <= at || !b.segments || b.segments.includes('resident'));
+    const sections = seen.flatMap((b, start) => (b.type === 'heading' && b.level === 1 ? [{ title: sectionName(b.text as string), minutes: (b.minutes as number | undefined) ?? null, start }] : []));
+    const left = minutesOf(12, shareAhead(sections, at, seen.length));
     expect((await states())[AKI]).toEqual({ slug: AKI, state: 'continue', minutes: 12, minutesLeft: left, checksAnswered: 0, checksRight: 0 });
     expect((await home()).continue).toMatchObject({ slug: AKI, state: 'continue', minutesLeft: left, part: 9, section: null, chapter: { number: 310, title: 'Acute Kidney Injury' } });
+    const { progress, stoppedAt } = (await home()).continue!;
+    expect(stoppedAt).toBe(sections.filter((x) => x.start <= at).pop()?.title ?? null);
+    expect(progress.map((x: Json) => x.title)).toEqual(sections.map((x) => x.title));
+    expect(progress.reduce((n: number, x: Json) => n + x.minutes, 0)).toBe(12);
     // Answers today's one check, reads to the end, finishes.
     expect((await call('POST', `/v1/learning/topics/${FUO}/attempts`, { attemptId: randomUUID(), questionId: 'q-definition', phase: 'note', chosen: 'B', confidence: 'sure' })).json.attempt.correct).toBe(true);
     await place(FUO, BLOCKS.at(-1)!);

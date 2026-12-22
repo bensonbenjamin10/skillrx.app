@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { partItems, runLine, sectionLine } from './part';
 import { emptySections, homeEyebrow, noteMeta, partLine, SHOW_ALL } from './show';
 
-const counts = (o: Partial<LibraryCounts> = {}): LibraryCounts => ({ notes: 3, read: 1, highYield: 2, highYieldRead: 0, chapters: 6, chaptersWithNotes: 3, ...o });
+const counts = (o: Partial<LibraryCounts> = {}): LibraryCounts => ({ notes: 3, read: 1, highYield: 2, highYieldRead: 0, short: 1, shortRead: 0, shortHighYield: 1, shortHighYieldRead: 0, chapters: 6, chaptersWithNotes: 3, ...o });
 const note = (slug: string, chapter: number, o: Partial<LibraryNoteRow> = {}): LibraryNoteRow => ({
   slug,
   title: slug,
@@ -15,6 +15,7 @@ const note = (slug: string, chapter: number, o: Partial<LibraryNoteRow> = {}): L
   checks: 4,
   checksAnswered: 0,
   checksRight: 0,
+  stoppedAt: null,
   sections: [],
   reviewedBy: 'x',
   reviewedAt: null,

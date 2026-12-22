@@ -1,4 +1,4 @@
-import type { BookToc, Library, LibraryNote } from '@skillrx/contracts';
+import { type BookToc, type Library, type LibraryNote, minutesOf } from '@skillrx/contracts';
 import type { Plan } from './planner';
 
 /** The doctor's state in a note they touched (learning's `ShelfNote`, by shape). */
@@ -6,6 +6,8 @@ export interface ShelfEntry {
   slug: string;
   finishedAt: Date | null;
   readFraction: number | null;
+  /** Their place among the note's sections; set exactly when `readFraction` is. */
+  place: { blocks: number; stoppedAt: string | null; sections: ReadonlyArray<{ title: string; minutes: number | null; start: number; read: number }> } | null;
   /** When the doctor's place in the note was last saved; null when they never opened it. */
   placedAt: Date | null;
   checksAnswered: number;
@@ -25,7 +27,7 @@ export interface LibraryInput {
 }
 
 /** Minutes left from a place `fraction` of the way in: never under a minute, never more than the note. */
-export const minutesLeftAt = (minutes: number, fraction: number): number => Math.max(1, Math.min(minutes, Math.round(minutes * (1 - fraction))));
+export const minutesLeftAt = (minutes: number, fraction: number): number => minutesOf(minutes, 1 - fraction);
 
 /**
  * Where the doctor stands in one note, in the one wording the Library and the Path share: `read` once finished; else

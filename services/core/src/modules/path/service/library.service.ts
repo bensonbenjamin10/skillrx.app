@@ -36,7 +36,7 @@ export class LibraryService {
 
     const laid = await this.plans.lay(doctorId, mine.goal, mine.when, subject.id);
     // Only this book's notes, with the finishes already read: nothing is asked of the database twice.
-    const shelf = await this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished });
+    const shelf = await this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished, segment: mine.goal.segment });
     return {
       library: libraryFrom({
         subject: { id: subject.id, name: subject.name, textbook: subject.textbook },

@@ -23,7 +23,7 @@ export class PathPlanService {
     const mine = await this.plans.saved(doctorId, now);
     if (!mine) return { plan: null };
     const laid = await this.plans.lay(doctorId, mine.goal, mine.when);
-    const shelf = await this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished });
+    const shelf = await this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished, segment: mine.goal.segment });
     const { kept, topics, free } = laid.weeks;
     const days = { today: mine.when.today, exam: mine.goal.targetDate, dailyMinutes: mine.goal.dailyMinutes };
     // The same limit the plan was laid at, so the sentence and the pace line say what the weeks below show.

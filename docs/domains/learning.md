@@ -79,8 +79,8 @@ lesson's step, an answer, or a recall card rated, so a recall-only day is never 
 `doctor_id` first (`recall_answers_doctor_at_idx`, migration 0061).
 
 `ShelfService` (exported, R1-36) gives path the doctor's standing in every note they have touched, in five queries
-(`domain/shelf.ts`, pure): finished or not, how far the saved place (reading's or, when later, listening's: R1-25 P7) is through the live version's blocks (null on the
-first block or with no place), when the place was saved, and how many of the note's checks they answered and got right
+(`domain/shelf.ts`, pure): finished or not, how far the saved place (reading's or, when later, listening's: R1-25 P7) is through the live version (the reader's own rule, `shareAhead` over the blocks the doctor's
+depth shows, ADR-0035 §6; null on the first block or with no place), its place among the note's sections, when the place was saved, and how many of the note's checks they answered and got right
 first time, by the same rule as the summary (`stillApplies`: an answer counts only while its question is in the live
 note with the same right option). The Library is built from it; nothing here knows what a Library is.
 

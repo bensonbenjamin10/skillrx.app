@@ -1,4 +1,4 @@
-import type { Block, Question, Span, TopicRead } from '@skillrx/contracts';
+import { type Block, minutesOf, type Question, sectionName, shareAhead, type Span, type TopicRead } from '@skillrx/contracts';
 
 /**
  * The doctor's depth (canon 07 part 8): a block that names segments shows only for those. A doctor whose segment the
@@ -25,7 +25,7 @@ export interface Section {
 
 /** The note's sections: its level-1 headings, in order. */
 export function sectionsOf(blocks: readonly Block[]): Section[] {
-  return blocks.flatMap((b, i) => (b.type === 'heading' && b.level === 1 ? [{ blockId: b.id, title: b.text.replace(/^\d+\s*·\s*/, ''), minutes: b.minutes ?? null, start: i }] : []));
+  return blocks.flatMap((b, i) => (b.type === 'heading' && b.level === 1 ? [{ blockId: b.id, title: sectionName(b.text), minutes: b.minutes ?? null, start: i }] : []));
 }
 
 /** The index of the section a block belongs to (-1 before the first). */
@@ -40,28 +40,14 @@ export const sectionMisses = (sections: readonly Section[], ids: readonly string
   sections.map((s, i) => ids.slice(s.start, sections[i + 1]?.start ?? ids.length).filter((id) => markOf.get(id) === 'missed').length);
 
 /**
- * "About N min left", one number wherever the reader shows it: the topic's minutes for this doctor (the same estimate
+ * "About N min left", one number wherever the reader shows it, and the Library too (`shareAhead`, ADR-0035 §6): the topic's minutes for this doctor (the same estimate
  * Today shows) times the share of the note still ahead. The share is weighted by the sections' own minutes when every
  * section carries them (part of the current section counts as read, by block), else it is the blocks still ahead. It
  * only ever goes down as the doctor reads on (it once summed the sections alone, so the bar said 7 min at one place and
  * 11 at another).
  */
 export function minutesLeft(sections: readonly Section[], blockIndex: number, blockCount: number, total: number): number {
-  const progress = blockCount > 1 ? Math.min(1, blockIndex / (blockCount - 1)) : 0;
-  const timed = sections.length > 0 && sections.every((s) => s.minutes !== null);
-  let ahead = 1 - progress;
-  if (timed) {
-    const all = sections.reduce((n, s) => n + (s.minutes ?? 0), 0);
-    const here = sectionIndexAt(sections, blockIndex);
-    if (all > 0 && here >= 0) {
-      const s = sections[here]!;
-      const end = sections[here + 1]?.start ?? blockCount;
-      const through = end > s.start + 1 ? (blockIndex - s.start) / (end - 1 - s.start) : 1;
-      const later = sections.slice(here + 1).reduce((n, x) => n + (x.minutes ?? 0), 0);
-      ahead = (later + (s.minutes ?? 0) * (1 - Math.min(1, through))) / all;
-    } else if (all > 0) ahead = 1;
-  }
-  return Math.max(1, Math.round(total * ahead));
+  return minutesOf(total, shareAhead(sections, blockIndex, blockCount));
 }
 
 /** A rich text's words, for places that show it plain (a subtitle, an accessibility label). */

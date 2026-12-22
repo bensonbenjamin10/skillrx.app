@@ -16,7 +16,7 @@ const map: BookToc = {
 const subject = { id: 'general-medicine', name: 'General Medicine', textbook: "Harrison's 21e" };
 const laid = (m: BookToc | null, finished: Array<{ slug: string; date: string; readingSeconds: number | null }> = [], today = '2026-12-12') =>
   plan({ topics: topicsOf(m), tasterSlug: 'fuo', segment: 'resident', dailyMinutes: 30, start: '2026-12-10', today, finished });
-const entry = (slug: string, e: Partial<ShelfEntry>): ShelfEntry => ({ slug, finishedAt: null, readFraction: null, placedAt: null, checksAnswered: 0, checksRight: 0, ...e });
+const entry = (slug: string, e: Partial<ShelfEntry>): ShelfEntry => ({ slug, finishedAt: null, readFraction: null, place: null, placedAt: null, checksAnswered: 0, checksRight: 0, ...e });
 const lib = (shelf: ShelfEntry[] = [], finished: Parameters<typeof laid>[1] = [], own = true, today?: string) =>
   libraryFrom({ subject, own, map, plan: laid(map, finished, today), shelf, elsewhere: null });
 const states = (l: ReturnType<typeof lib>) => Object.fromEntries(l.parts.flatMap((p) => p.notes).map((n) => [n.slug, n.state]));

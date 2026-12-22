@@ -39,7 +39,7 @@ const book = (edit: (b: BookMap) => void = () => undefined): BookMap => {
   return b;
 };
 const subject = { id: 'general-medicine', name: 'General Medicine', textbook: "Harrison's 21e" };
-const entry = (slug: string, e: Partial<ShelfEntry>): ShelfEntry => ({ slug, finishedAt: null, readFraction: null, placedAt: null, checksAnswered: 0, checksRight: 0, ...e });
+const entry = (slug: string, e: Partial<ShelfEntry>): ShelfEntry => ({ slug, finishedAt: null, readFraction: null, place: null, placedAt: null, checksAnswered: 0, checksRight: 0, ...e });
 type Finish = { slug: string; date: string; readingSeconds: number | null };
 const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; book?: BookMap; today?: string; first?: string[]; off?: string[]; metered?: (slug: string) => boolean } = {}): BookInput => {
   const b = o.book ?? book();
@@ -61,16 +61,35 @@ const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; bo
 const HASH = 'a'.repeat(64);
 const at = new Date('2026-12-11T10:00:00Z');
 
+describe('time and place on the rows (ADR-0035)', () => {
+  const place = { blocks: 10, stoppedAt: 'Causes', sections: [{ title: 'Definition', minutes: 1, start: 0, read: 1 }, { title: 'Causes', minutes: 2, start: 3, read: 0.5 }] };
+  const part = entry('aki', { readFraction: 0.5, place, placedAt: at });
+  it('Continue carries its sections in whole minutes that add up to the note, and where the doctor stopped', () => {
+    const h = homeFrom(input({ shelf: [part] }), HASH);
+    expect(h.continue).toMatchObject({ slug: 'aki', minutes: 12, minutesLeft: 6, stoppedAt: 'Causes', progress: [{ title: 'Definition', minutes: 4, read: 1 }, { title: 'Causes', minutes: 8, read: 0.5 }] });
+    expect(LibraryHome.parse(h)).toEqual(h);
+  });
+  it('a finished note has no place, however far the shelf puts it', () => {
+    const row = partFrom(input({ shelf: [{ ...part, finishedAt: at }] }), 2)!.chapters[0]!.notes[0]!;
+    expect(row).toMatchObject({ state: 'read', minutesLeft: null, stoppedAt: null });
+  });
+  it('"Up to 15 min" counts by the time left: a long note joins once little of it is left', () => {
+    const long = book((b) => (b.chapters[3]!.topics[0]!.segments = [{ segment: 'resident', minutes: 28 }]));
+    expect(homeFrom(input({ book: long }), HASH).counts).toMatchObject({ short: 3, shortRead: 0, shortHighYield: 2 });
+    expect(homeFrom(input({ book: long, shelf: [part] }), HASH).counts).toMatchObject({ short: 4, shortHighYield: 3 });
+  });
+});
+
 describe('the Library at full-book scale: Home', () => {
   it('lists every part in book order with its counts, a part with no notes included, and the whole book’s counts', () => {
     const h = homeFrom(input(), HASH);
     expect(LibraryHome.parse(h)).toEqual(h);
     expect(h).toMatchObject({ subject, own: true, book: { slug: 'harrisons-21e', shortLabel: 'H21' }, elsewhere: null, contentsHash: HASH, continue: null });
-    expect(h.counts).toEqual({ notes: 4, read: 0, highYield: 3, highYieldRead: 0, chapters: 7, chaptersWithNotes: 3 });
+    expect(h.counts).toEqual({ notes: 4, read: 0, highYield: 3, highYieldRead: 0, short: 4, shortRead: 0, shortHighYield: 3, shortHighYieldRead: 0, chapters: 7, chaptersWithNotes: 3 });
     expect(h.parts).toEqual([
-      { number: 1, title: 'Infectious Diseases', counts: { notes: 3, read: 0, highYield: 2, highYieldRead: 0, chapters: 3, chaptersWithNotes: 2 }, today: true },
-      { number: 2, title: 'Disorders of the Kidney', counts: { notes: 1, read: 0, highYield: 1, highYieldRead: 0, chapters: 2, chaptersWithNotes: 1 }, today: false },
-      { number: 3, title: 'Neurologic Disorders', counts: { notes: 0, read: 0, highYield: 0, highYieldRead: 0, chapters: 2, chaptersWithNotes: 0 }, today: false },
+      { number: 1, title: 'Infectious Diseases', counts: { notes: 3, read: 0, highYield: 2, highYieldRead: 0, short: 3, shortRead: 0, shortHighYield: 2, shortHighYieldRead: 0, chapters: 3, chaptersWithNotes: 2 }, today: true },
+      { number: 2, title: 'Disorders of the Kidney', counts: { notes: 1, read: 0, highYield: 1, highYieldRead: 0, short: 1, shortRead: 0, shortHighYield: 1, shortHighYieldRead: 0, chapters: 2, chaptersWithNotes: 1 }, today: false },
+      { number: 3, title: 'Neurologic Disorders', counts: { notes: 0, read: 0, highYield: 0, highYieldRead: 0, short: 0, shortRead: 0, shortHighYield: 0, shortHighYieldRead: 0, chapters: 2, chaptersWithNotes: 0 }, today: false },
     ]);
   });
 
@@ -133,7 +152,7 @@ describe('the Library at full-book scale: Home', () => {
       for (const c of b.chapters) Object.assign(c, { partNumber: null, sectionNumber: null, part: null });
     });
     const h = homeFrom(input({ book: loose }), HASH);
-    expect(h.parts).toEqual([{ number: 0, title: null, counts: { notes: 4, read: 0, highYield: 3, highYieldRead: 0, chapters: 7, chaptersWithNotes: 3 }, today: true }]);
+    expect(h.parts).toEqual([{ number: 0, title: null, counts: { notes: 4, read: 0, highYield: 3, highYieldRead: 0, short: 4, shortRead: 0, shortHighYield: 3, shortHighYieldRead: 0, chapters: 7, chaptersWithNotes: 3 }, today: true }]);
     expect(h.today).toMatchObject({ slug: 'cap', part: 0 });
     const p = partFrom(input({ book: loose }), 0)!;
     expect(LibraryPart.parse(p)).toEqual(p);
@@ -169,8 +188,8 @@ describe('the Library at full-book scale: one part', () => {
     expect(p).toMatchObject({ subject, own: true, number: 1, title: 'Infectious Diseases', counts: { notes: 3, chapters: 3, chaptersWithNotes: 2 } });
     // The section no chapter sits in is not listed.
     expect(p.sections).toEqual([
-      { number: 1, title: 'Basic Considerations', counts: { notes: 1, read: 0, highYield: 0, highYieldRead: 0, chapters: 1, chaptersWithNotes: 1 }, from: 1, to: 1 },
-      { number: 2, title: 'Clinical Syndromes', counts: { notes: 2, read: 0, highYield: 2, highYieldRead: 0, chapters: 2, chaptersWithNotes: 1 }, from: 2, to: 3 },
+      { number: 1, title: 'Basic Considerations', counts: { notes: 1, read: 0, highYield: 0, highYieldRead: 0, short: 1, shortRead: 0, shortHighYield: 0, shortHighYieldRead: 0, chapters: 1, chaptersWithNotes: 1 }, from: 1, to: 1 },
+      { number: 2, title: 'Clinical Syndromes', counts: { notes: 2, read: 0, highYield: 2, highYieldRead: 0, short: 2, shortRead: 0, shortHighYield: 2, shortHighYieldRead: 0, chapters: 2, chaptersWithNotes: 1 }, from: 2, to: 3 },
     ]);
     expect(p.chapters.map((c) => [c.number, c.title, c.section, c.pages, c.notes.map((n) => n.slug)])).toEqual([
       [1, 'Approach to the Patient with an Infectious Disease', 1, { from: 10, to: 18 }, ['approach']],

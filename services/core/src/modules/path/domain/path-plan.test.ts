@@ -18,7 +18,7 @@ const map: BookToc = {
 };
 const START = '2026-12-01';
 const exam = { id: 'exit', name: 'Exit exam', date: '2027-05-15' };
-const entry = (slug: string, e: Partial<ShelfEntry>): ShelfEntry => ({ slug, finishedAt: null, readFraction: null, placedAt: null, checksAnswered: 0, checksRight: 0, ...e });
+const entry = (slug: string, e: Partial<ShelfEntry>): ShelfEntry => ({ slug, finishedAt: null, readFraction: null, place: null, placedAt: null, checksAnswered: 0, checksRight: 0, ...e });
 const path = (today: string, finished: Finished[] = [], shelf: ShelfEntry[] = [], m: BookToc | null = map, start = START) => {
   const p = plan({ topics: topicsOf(m), tasterSlug: null, segment: 'resident', dailyMinutes: 5, start, today, finished });
   const week = Math.floor(Math.max(0, (Date.parse(today) - Date.parse(start)) / 86_400_000) / 7) + 1;
