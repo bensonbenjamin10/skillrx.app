@@ -68,3 +68,15 @@ Topic 1 = skinrt-bcc-scc (`skr`); topic 2 = skinrt-technique-merkel-melanoma (`s
 9. India block: arsenic (West Bengal, Bihar), kangri cancer (Kashmir): well known; source titles generic for the kangri literature; reviewer to name a specific paper.
 10. CTCAE v5 radiation dermatitis grades restated in own words.
 11. Transplant patients: switching to mTOR inhibitor lowers new SCC rate (from memory, e.g. TUMORAPA / Euler trials).
+
+## Reviewer check (22 Dec 2026, independent reviewer; 8e chapter 39 read once from Drive)
+
+Coverage map checked against the chapter's sub-headings: complete; nothing a resident needs was missing.
+
+- 1 (TROG 05.01): **confirmed** from the abstract (Europe PMC): 5-year FFLRR 83% RT alone vs 87% CRT, HR 0.84 (0.46-1.55), P = .58; arms now named in b-skr-trog, q-skr-trog, c-skr-trog and the summary.
+- 3 (KEYNOTE-630): **confirmed**, halted for futility August 2024 (Merck; OncLive, Targeted Oncology). Year added.
+- 6 (NCCN doses): **corrected.** NCCN cSCC v2.2026 (PDF, Principles of RT) no longer has an incidental/clinical PNI split: perineural tumour spread 50-66 Gy along the involved nerve to the skull base and its interconnections; dissected node-positive basin 60 Gy; gross residual nodes 66-70 Gy; undissected at-risk basin 1.8-2 Gy x 25-30; adjuvant primary 60-66 Gy. b-skr-pni-table dose row, b-skr-nodal-tech, q-skr-pni (option C and key), c-skr-pni-dose and summary p-6 rewritten. The 8e figures (at-risk nerves 50-70 Gy; parotid 60/66/70 Gy) are kept and labelled as the 8e's.
+- 9 (kangri): **sourced.** Teli MA, Khan NA, Darzi MA, et al. Indian J Dermatol 2009;54(4):342-346 (PMC2807710, SKIMS Srinagar, 244 analysed, thighs/legs/abdominal wall on erythema ab igne, locoregional spread 30-50% as cited by the authors, postoperative RT reduced locoregional recurrence). India block updated; the generic source replaced.
+- NCCN v2.2026 also confirms: Gorlin syndrome a contraindication to RT, re-irradiation not routine, ENI for multiple high-risk features especially if immunocompromised (added to b-skr-elective; the Gorlin and re-irradiation points to b-skr-adj-scc-margin).
+- Originality: b-skr-bone-trap, b-skr-mohs-pearl, b-skr-adj-scc-margin, b-skr-parotid, b-skr-nodal-tech and b-skr-fu followed the 8e paragraphs closely in order and wording; all rewritten in new structure and words. No table or caption is copied (b-skr-ajcc and b-skr-path are our own condensations).
+- Still from memory, not rechecked this session: Westmead/Hinerman/Balamucki/Al-Othman/Schulte numbers match the 8e text (read); ASTRO 2020 "under about 60" wording (generic in the note); mTOR switch in transplant recipients.

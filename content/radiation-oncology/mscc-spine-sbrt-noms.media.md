@@ -31,3 +31,14 @@ Source: Perez & Brady 8e ch 102 (licensed text, read once, not saved). Own words
 13. Rades MSCC survival score factors (Cancer 2010): six factors as listed; the 8e lists five in prose but names six. Score-group survival percentages left out.
 14. SORG factors and NOMS radiosensitive/radioresistant lists: from the chapter (Laufer 2013 figure legend).
 15. NICE NG234 SBRT: consider for non-mechanical pain without MSCC with good prognosis or up to 3 discrete metastases. Confirmed from the recommendations page.
+
+## Reviewer pass (independent reviewer, 22 Dec 2026)
+
+- Verify 2 SC.24: confirmed from the Lancet Oncol paper: SINS 12 or less (13-18 excluded; the 8e's "less than 12" is wrong), BPI worst pain 2 or more, up to 3 consecutive segments, ECOG 0-2, solid tumours (seminoma, SCLC excluded), no neurological deficit from MESCC. CR 3 months 35% vs 14%, 6 months 32% vs 16%; VCF 11% vs 17%; no myelopathy. Added to the trial table and a new card (c-sb-sc24-entry). Consistent with renal-mets-utuc (24/2 vs 20/5, 35% vs 14%); bmets- notes do not mention SC.24.
+- Verify 3 Zeng: IJROBP 2022;114(2):293-300 (was cited 2023; fixed).
+- Verify 5 HyTEC cord Dmax confirmed from the PubMed abstract (Sahgal IJROBP 2021): 12.4-14.0 / 17.0 / 20.3 / 23.0 / 25.3 Gy for 1-5 fractions, 1-5% risk.
+- Verify 6 reirradiation: same abstract confirms cumulative thecal-sac Dmax EQD2 70 Gy or less, SBRT part 25 Gy or less, ratio 0.5 or less, 5 months or more. Thecal-sac table (8e Table 102.7, from HyTEC): added 16.2 Gy in 4, the 43 Gy EQD2 upper prior range for 2-5 fractions, and "single fraction not recommended after 40-50 Gy".
+- Verify 8 SC.20: arms written as 8 Gy/1 vs 20 Gy in multiple fractions (the 8e says 20 Gy in 8; protocol detail not rechecked). ITT pain response 28% vs 32% (non-inferior), per-protocol 45% vs 51% (not shown); less anorexia and diarrhoea with 8 Gy. ITT figures from reviewer knowledge; per-protocol matches the 8e. Previous "non-inferior" sentence now says which analysis.
+- Verify 9 meta-analysis: Guninski, Radiother Oncol 2024;190:109969, prepared for the ESTRO guideline (Guckenberger, Radiother Oncol 2024;190:109966). Attributed in b-sb-why-differ.
+- Verify 7 Nieder: the 8e cites the 2006 update (IJROBP 66:1446); text now says 2005, updated 2006. Arithmetic rechecked (75 + 60 = 135; 75 + 40 = 115; 75 + 75 = 150 Gy2).
+- SINS question arithmetic rechecked (3+3+2+0+2+1 = 11).

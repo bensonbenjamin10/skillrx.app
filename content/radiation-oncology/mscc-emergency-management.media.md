@@ -62,3 +62,13 @@ Source: Perez & Brady 8e ch 102 (licensed text, read once, not saved). Own words
 15. NBL-90 paediatric cohort (42 children): from the chapter; "about nine in ten" neurological improvement rounds 92%.
 16. Conventional field width 7 to 8 cm and prescription depth guidance are standard teaching, not a guideline number.
 17. ASTRO 2024 MSCC schedules: the 8e text lists 8/1, 20/5, 24/6, 30/10; the table here names NICE and RCR schedules and does not quote ASTRO's list. Check the guideline's key question on MSCC dose.
+
+## Reviewer pass (independent reviewer, 22 Dec 2026)
+
+Chapter 102 read once from Drive (not saved). Coverage map checked against every sub-heading: complete. Added: Patchell subgroup of walkers at entry (94% vs 74%), ASTRO 2024 MSCC schedule list (8/1, 20/5, 24/6, 30/10) and its conditional surgery-then-RT recommendation, thermal ablation as a stabilising/palliative option, Laufer 2013 single 24 Gy group. Picture re-downloaded: sha256 matches, CC BY confirmed, looked at; real, matches caption, no faces or brands.
+
+- Verify 5 (NICE NG234 1.8.1) confirmed from the NG234 PDF: 16 mg oral dexamethasone (or parenteral equivalent) as soon as possible, continue 16 mg daily while awaiting surgery or RT, reduce gradually to stop after surgery or at the start of RT. 1.8.8: PPI and glucose monitoring for everyone on steroids (the note had PPI only for selected patients: fixed). 1.8.6: haematology advice first when lymphoma or myeloma is suspected. The 10 mg IV bolus and 8 mg twice daily split is now labelled as US practice (the 8e).
+- NICE NG234 1.4: immobilisation is "consider", nursed supine, expert stability advice within 24 h; no log-rolling wording. Fixed b-ms-support-i1.
+- NICE 1.10.4-1.10.6: RT within 24 h for MSCC not suitable for surgery; 8 Gy single fraction unless high risk of side effects. Confirmed.
+- Verify 7 Laufer 2013: 186 patients; 1-year local progression about 4% (24-30 Gy/3), 9% (24 Gy/1), over 20% (18-36 Gy in 5-6). From reviewer knowledge (web fetch budget ran out); consistent with the 8e's reference.
+- Verify 17 ASTRO 2024 MSCC schedules: taken from the 8e summary of Alcorn 2024 (8/1, 20/5, 24/6, 30/10); the guideline text itself was not re-read (fetch budget). Echt 2021 wording narrowed to what the series showed (less blood loss, trend to earlier RT).

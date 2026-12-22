@@ -41,3 +41,19 @@ The chapter-wide coverage map (every chapter 74 sub-heading -> topic and block) 
 20. Travis JNCI 2000 leukaemia (9 and 16 excess per 10,000 over 15 years).
 21. Zagars JCO 2004 cardiac SMR 1.8 to 1.85 beyond 15 years.
 22. Brydøy 2009: Raynaud 39%, paraesthesia 29%, hearing 22%, tinnitus 22%.
+
+## Reviewer check (independent reviewer, 22 Dec 2026)
+
+Chapter 74 read once; the shared Coverage map (in testis-seminoma-stage1.media.md) checked. Added: routine contralateral biopsy does not lower metachronous cancers (b-ts2-gcnis).
+Originality: rewrote the obturator-foramen sentence in b-ts2-dogleg (it followed the 8e figure caption) and the plaque-like mass sentence in b-ts2-residual.
+
+Verify list outcomes:
+6. SAKK 01/10: the publication title is "Single-dose carboplatin followed by involved-node radiotherapy" (Lancet Oncol 2022;23:1441-1450); the 8e text calls it "involved field". Note uses involved-node and says so. 116 men (46 IIA, 70 IIB); 3-year PFS 93.7% overall (target 95% not met), 95.2% IIA, 92.6% IIB; grade 3-4 neutropenia 4%, thrombocytopenia 3% (ASCO Post summary). Fixed in b-ts2-deesc-trials.
+9. PRIMETEST (Hiester, Eur Urol 2023;84:25-31): 33 men, 10 relapses (30%) at median 32 months, primary endpoint not met (PubMed 36372627). The 8e text says PFS 64%; note uses the publication. SEMS (Daneshmand, JCO 2023;41:3009-3018): 55 men, 2-year RFS 81%: confirmed.
+5. Domont: Urol Oncol 2013;31:697-705. 7. SEMITEP: Loriot, Eur Urol 2022;82:172-179 (102 men, 73% PET-negative). 8. Krege, Ann Oncol 2006 (AUC 7, 18% failure); Alifrangis, Eur J Cancer 2022 (AUC 10, 216 men, PFS 96.5%, grade 3 neutropenia 37%): confirmed from the 8e reference list.
+12. IGCCCG 2021 nonseminoma (Gillessen, JCO 2021): 5-year PFS 90/78/54%, OS 96/89/67%: from knowledge, not re-fetched (fetch budget ran out). Seminoma update (Beyer, JCO 2021): LDH over 2.5 x ULN adverse within good risk: from knowledge.
+17. Travis 2005 (JNCI 97:1354-1365): the 36% vs 23% figure is the cumulative risk to age 75 for a man diagnosed with seminoma at 35: wording fixed.
+18. Milano: JNCI Cancer Spectr 2020;4(3):pkaa017, 24,900 survivors, 1973-2014; AML about 7-fold after chemotherapy, not after RT: added.
+19. Hauptmann stomach: Br J Cancer 2015;112:44-51 (not JCO). Pancreas: Br J Cancer 2016 (from knowledge).
+20. Travis 2000 (JNCI 92:1165-1171; 18,567 men): 9 and 16 excess per 10,000 over 15 years: confirmed. 21. Zagars, JCO 2004;22:640-647, cardiac SMR 1.85: confirmed.
+Picture: re-downloaded, sha256 matches, S3 licence "CC BY", looked at (dog-leg CTV with GTV and boost ring on DRRs; no face, no brand). Caption doses (20-24 Gy elective, 10-16 Gy boost, protons) confirmed from the article text.

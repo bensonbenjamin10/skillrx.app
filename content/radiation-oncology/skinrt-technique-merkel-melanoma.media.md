@@ -10,9 +10,9 @@ Where the 8e text differs from newer sources (said so in the note):
 
 ## Media per section
 
-0 pictures placed. Wanted later:
+1 picture placed (reviewer, 22 Dec 2026): `h-skt-dose` b-skt-mould-img, HDR scalp surface mould with CT plan (PMC12665901 Fig 2, CC BY 4.0, 663 x 740 px, top of scalp only, no face; planning-software text too small to read, no brand visible). Wanted later:
 - `h-skt-beam`: CC BY isodose comparison of kV x-rays vs electrons with and without skin collimation; photo of internal eye shield.
-- `h-skt-dose`: CC BY photo of an HDR surface mould on the nose or scalp, and CT plan with catheters.
+- `h-skt-dose`: done (scalp mould); a nasal mould photo without a face would add to it.
 - `h-skt-mcc`: CC BY clinical photo of MCC nodule (no face); CK20 dot stain.
 - `h-skt-mel`: CC BY ilioinguinal IMRT CTV contour.
 
@@ -34,3 +34,19 @@ Where the 8e text differs from newer sources (said so in the note):
 14. SLNB positivity by thickness: own rounded ranges from the 8e table's six series.
 15. MDACC 30 Gy/5 twice weekly; cord and CNS limited to 24 Gy (8e text).
 16. Lentigo maligna RT local control 86% (Tsang) and 93% (Farshad), 8e text.
+
+## Pictures to import
+
+| Library id | S3 file | Title | Credit | sha256 |
+|---|---|---|---|---|
+| skin-hdr-scalp-mould-plan | https://pmc-oa-opendata.s3.amazonaws.com/PMC12665901.1/can-19-1968fig2.jpg | HDR surface mould brachytherapy on the scalp: CT plan, catheter reconstruction and mould in place (Figure 2) | Case report: Ecancermedicalscience 2025;19:1968, CC BY 4.0, via PMC | 3030a61efbf42c2390def81d8ca20e323af6084ea211a2294121a2ef57a9308a |
+
+## Reviewer check (22 Dec 2026, independent reviewer; 8e chapter 39 read once from Drive)
+
+- 3 (dose table): **corrected.** NCCN cSCC v2.2026 (read from the PDF, Principles of RT) now gives examples, not the old ranges: definitive 60 Gy (small, cosmetic sites) or 66-70 Gy (bone/cartilage); hypofractionated 2.5 Gy x 20, 3 Gy x 17-18, 4.4 Gy x 10 (4/week), 6-7 Gy x 5 twice weekly for older patients; adjuvant 60-66 Gy or 2.5 Gy x 20, 3 Gy x 15-17, 6 Gy x 5; dissected node-positive basin 60 Gy, gross nodes 66-70 Gy, undissected basin 1.8-2 Gy x 25-30, PNTS 50-66 Gy. Table rebuilt from these; "40 Gy in 10", "single 15-20 Gy" and "5-8 Gy weekly" removed (single 20 Gy kept only as an 8e statement). q-skt-frac and c-skt-def-small aligned.
+- 5 (MCC doses): **confirmed** against NCCN MCC v2.2019 PDF (merkelcell.org copy): bed 50-56 / 56-60 / 60-66 Gy; basin 46-50 Gy clinically N0 without SLNB, 50-56 Gy SLN+, 50-60 Gy after dissection with multiple nodes or ECE, 60-66 Gy clinical nodes; observation of a small (<1 cm) widely excised primary without LVI or immunosuppression. The current (2025-26) version could not be opened; ranges assumed unchanged.
+- 6 (MCC field margin): **corrected** from "3 to 5 cm" to NCCN wording "wide margins (5 cm) if possible", with bolus. Surgical margins 1-2 cm to fascia confirmed (NCCN). The 8e uses 2 cm surgical margins.
+- 11 (ANZMTG 01.02): **confirmed** from the PubMed abstracts: 250 randomised (123 RT, 127 observation; 217 analysed), 48 Gy/20; LNF relapse HR 0.56 (0.32-0.98, P = .041) in 2012; HR 0.52 (0.31-0.88, P = .023), 21% vs 36%, at 6 years; RFS HR 0.89, OS HR 1.27 (NS); lower-limb volume +15.0% vs +7.7% (P = .014). Eligibility thresholds (parotid >= 1, neck >= 2 or >= 3 cm, axilla >= 2 or >= 4 cm, groin >= 3 or >= 4 cm; ENE) confirmed via PMC11394305 (review quoting the trial). Block b-skt-anzmtg now carries these numbers.
+- MCC immunotherapy response "about half" changed to "roughly 40 to 60%" (avelumab first-line about 40%, pembrolizumab about 56%).
+- Jouary 2012 named in b-skt-mcc-rx.
+- Originality: b-skt-margin restructured (its order followed the 8e paragraph on margins).

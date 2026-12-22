@@ -37,3 +37,16 @@ The chapter-wide coverage map is in ovary-staging-systemic.media.md. This topic 
 13. Granulosa RT dose "around 45-50 Gy with boost": practice, no guideline number.
 14. Dysgerminoma bilateral 10-15% (8e says up to 20% including microscopic); historical RT 20-25 Gy plus ~10 Gy boost (8e: 25 Gy in 12-14 fractions plus 10 Gy).
 15. ESMO non-epithelial guideline (Ray-Coquard, Ann Oncol 2018) recommendations quoted.
+
+## Reviewer check (22 Dec 2026, a different agent; chapter read once from Drive)
+
+- Picture re-checked: downloaded from S3, sha256 matches, 1600 x 2239, PMC JSON licence "CC BY" (Open Med (Wars) 2026;21(1):20261546). Shows the arcs, axial and coronal dose wash as the caption says; no faces or brands.
+- Item 1: Dembo, Am J Obstet Gynecol 1979;134:793 (147 patients) confirmed from the chapter's reference list. `b-ow-pmh` reworded.
+- Danish (Sell, Gynecol Oncol 1990: WAI vs pelvic RT plus cyclophosphamide) and Italian (Chiara, Am J Clin Oncol 1994: WAI vs cisplatin-cyclophosphamide) comparisons made precise in `b-ow-trials`.
+- Item 3: Pickel, Gynecol Oncol 1999;72:215-219 confirmed.
+- Item 5: the French series is Petit, Gynecol Oncol 2007 (106 stage III women).
+- Item 8: OVAR-IMRT-02 final phase II results published (Radiat Oncol 2019); named in `b-ow-moving`.
+- Items 9-10: Hoskins JCO 2012;30:1656 and Swenerton Ann Oncol 2011;22:341 confirmed as citations. The 8e text reports the Hoskins benefit as disease-free survival and says it was largest with negative or unknown cytology; the note keeps the paper's disease-specific survival framing and does not quote the cytology subgroup. Swenerton: the note claims only "non-serous, not serous", which the 8e text also states.
+- Added the PMH 27.5 Gy escalation (no gain) to `b-ow-decline`; dysgerminoma bilaterality now notes up to 20% with microscopic disease (8e).
+- Originality: `b-ow-dose-bowel` and the clear cell / renal sentence in `b-ow-cc-bio` were close to the book's sentence order and were rewritten.
+- CTCAE v5 named in the toxicity table caption, to match the cx- and endom- notes.

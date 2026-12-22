@@ -2,7 +2,7 @@
 
 ## Coverage map
 
-The chapter-wide coverage map is in ovary-staging-systemic.media.md. This topic teaches: palliative radiation (response rates, platinum status, clear cell response, schedules), vaginal and rectal recurrence (Firat and Erickson), interaction with bevacizumab and PARP inhibitors, salvage involved-field RT (Albuquerque, MD Anderson Brown 2013, Corrigan), IORT, oligometastatic definitions, SABR-COMET, MITO SBRT data, oligoprogression on PARP inhibitors, SBRT planning, brain metastases (incidence, prognostic factors, SRS), follow-up, India. Added beyond the 8e text: ESTRO-ASTRO and ESTRO-EORTC definitions, SABR-COMET, MITO-RT1 and RT2, ASTRO 2022 brain metastasis guideline. The 8e chapter states there were no prospective data on RT for oligometastatic ovarian cancer; MITO-RT1 (phase II, 2020) is the newer source.
+The chapter-wide coverage map is in ovary-staging-systemic.media.md. This topic teaches: palliative radiation (response rates, platinum status, clear cell response, schedules), vaginal and rectal recurrence (Firat and Erickson), interaction with bevacizumab and PARP inhibitors, salvage involved-field RT (Albuquerque, MD Anderson Brown 2013, Corrigan), IORT, oligometastatic definitions, SABR-COMET, MITO SBRT data, oligoprogression on PARP inhibitors, SBRT planning, brain metastases (incidence, prognostic factors, SRS), follow-up, India. Added beyond the 8e text: ESTRO-ASTRO and ESTRO-EORTC definitions, SABR-COMET, MITO-RT1 and RT2, ASTRO 2022 brain metastasis guideline. The 8e chapter states there were no prospective data on RT for oligometastatic ovarian cancer; MITO-RT3/RAD (prospective phase II, IJROBP 2024 nodal, 2025 parenchymal) is the newer source. MITO RT1 is retrospective.
 
 ## Media per section
 
@@ -27,3 +27,14 @@ The chapter-wide coverage map is in ovary-staging-systemic.media.md. This topic 
 12. PARP inhibitor and bevacizumab holds around RT: no guideline; practice statement.
 13. Brain metastases: 1-2%; BRCA association (Ratner, Gynecol Oncol 2019?); German series (4,277 women, 1.7%, platinum sensitivity HR 0.23) and MITO series (174 women) from 8e text.
 14. NCCN follow-up intervals.
+
+## Reviewer check (22 Dec 2026, a different agent; chapter read once from Drive)
+
+- Item 5, Brown 2013: the book transposed the figures. The paper (Gynecol Oncol 2013;130:300-305) reports 5-year OS 40% and PFS 24%, in-field control 71%, 25 patients without relapse at median 61 months; the note's wording stands.
+- Item 6, Corrigan: Gynecol Oncol 2022;164(3):550-557 (landmark analysis); journal added to the table.
+- Item 7, IORT: Yap, IJROBP 2005 (Stanford); named. Corrected the toxicity attribution: grade 3 was 41% overall, and all bowel obstructions were in women who also had WAI.
+- Item 10, MITO: **corrected.** MITO RT1 (Macchia, The Oncologist 2020;25:e311) is a large multicentre retrospective study (about 260 women, 450 lesions), not a phase II trial and not IJROBP. "MITO-RT2" removed (not an ovarian SBRT cohort). The prospective phase II is MITO-RT3/RAD (IJROBP 2024 nodal; 2025 parenchymal); numbers from it are not quoted. Fixed in `b-or-mito`, `c-or-mito`, `q-or-comet`, `q-or-oligoprog`.
+- ESTRO-ASTRO (Lievens 2020): a controlled primary is optional, not required; fixed in `b-or-oligo-def` and `c-or-oligo`.
+- Palliative response figures and platinum/clear cell finding: from the 8e text and Jiang, Int J Gynecol Cancer 2018; `b-or-response` rewritten in our own words and the source named.
+- Item 13: German series is Sehouli, Ann Oncol 2010; MITO 19 is Marchetti, Gynecol Oncol 2016; the 24-patient solitary-versus-multiple series is Ratner, IJGC 2009. BRCA association: Ratner, Gynecol Oncol 2019.
+- SABR-COMET figures confirmed (Palma JCO 2020). NCCN follow-up intervals confirmed.

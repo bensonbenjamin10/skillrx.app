@@ -54,3 +54,19 @@ Built from the licensed 8e chapter (read once, 22 Dec 2026; chapter headings use
 10. India incidence 0.5 per 100,000 (Gupta 2025, citing GLOBOCAN); Chandigarh 5-year OS for seminoma 88%.
 11. IGCCCG 2021 seminoma update: LDH over 2.5 x ULN as adverse within good risk (Beyer JCO 2021).
 12. Kidney mean dose QUANTEC 15 to 18 Gy (bilateral whole-kidney).
+
+## Reviewer check (independent reviewer, 22 Dec 2026)
+
+Chapter 74 read once from the licensed 8e file; Coverage map checked against every sub-heading. Added: the German single-arm para-aortic trial (Classen 2004) to b-ts1-fields; the 8e vs EAU hCG half-life difference to b-ts1-workup.
+Originality: rewrote b-ts1-epi (opening), b-ts1-scrotal-trap, b-ts1-markers, b-ts1-imaging (PET sentence), b-ts1-trisst (result sentence) and b-ts1-shield, which followed the 8e sentences too closely.
+
+Verify list outcomes:
+1. Half-lives: EAU Guidelines (Diagnostic evaluation chapter) state AFP 5 to 7 days and hCG 1 to 3 days. The 8e text gives AFP about 5 days and hCG 18 to 24 hours. Note keeps the EAU figures and now names the 8e difference (block and card).
+2. Warde: 5-year relapse-free 87.8% (neither) and 68.5% (both) in the 8e text, so about 12% and about 32%: arithmetic confirmed.
+3. EAU IPD: Boormans et al, Eur Urol Oncol 2024;7(3):537-543 (not Eur Urol); 1,016 men, groups 56%/41%/<3%, relapse 8%/20%/44%: confirmed against the 8e text and its reference.
+4. TRISST: Joffe, JCO 2022;40:2468-2478; bulky relapse 2.8% (three scans) vs 0.3% (seven scans): direction confirmed. Chavarriaga is BJU Int 2023 (was "2022"): fixed.
+5. ESMO 2022 / EAU: both advise against routine adjuvant RT in stage I seminoma; NCCN keeps RT as a less-preferred option. Not re-fetched in this review (web fetch budget ran out); wording kept general ("generally not recommended") so no grade or level is quoted.
+6. TE10 pelvic relapses: 4 of 242 in the PA arm, 0 in the DL arm (8e table): "a few percent" changed to "about 2%".
+8. Paly 2013: Radiother Oncol 2013;106:64-68 (not IJROBP): fixed in b-ts1-ctv. 90 patients; 2.5 cm lateral/posterior, 2.1 cm anterior; none above L1: confirmed.
+9. Jacobsen 1997 (IJROBP 38:95): testis median 9 cGy PA vs 32 cGy DL; clamshell 1 cm, about four-fold: confirmed against the 8e text.
+Still uncertain: 10 (India incidence and Chandigarh series) not re-checked; 12 QUANTEC kidney figure from knowledge.

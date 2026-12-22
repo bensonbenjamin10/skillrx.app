@@ -46,3 +46,12 @@ Extras beyond the book: GOG 173 (Levenback 2012), ESGO 2023 lateralisation rule,
 11. Heaps 1990 8 mm rule and 20% shrinkage; Te Grootenhuis 2019 margin paper.
 12. Lichen sclerosus "lifetime risk of a few per cent" (book 5-7%).
 13. India block: availability statements are general; ICG use in India is a practice statement, no single source.
+
+## Reviewer checks (independent reviewer, 22 Dec 2026; chapter re-read from the licensed 8e text)
+
+- 4. GOG 173 (Levenback 2012): 452 women, FNR 8.3%, FNPV 2.0% under 4 cm. Kept.
+- 5. Te Grootenhuis 2016: local recurrence about 27% at 5 and 40% at 10 years; "roughly 4 in 10 by 10 years" kept. The chapter's 36.4%/46.4% are overall recurrence rates (any site), not local.
+- 7. Koh 1993: mean femoral vessel depth about 6 cm. Kept.
+- 8. Lateralisation confirmed: ESGO 2023 (PMC10359596) defines non-lateralised as medial border under 1 cm from midline; NCCN: unilateral evaluation for tumours under 4 cm and 2 cm or more from midline, bilateral if within 2 cm or crossing it. The 8e text uses over 2 cm (NCCN). Block wording correct.
+- Originality: path table and DOI-risk table are restructured in our own words (bands, not the book's rows); no copied sentences found.
+- No picture added for this topic (the CC BY groin CTV figure went to vulva-rt-chemoradiation, where it teaches).
