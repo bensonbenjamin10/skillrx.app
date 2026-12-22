@@ -1,10 +1,10 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { RowChevron, useAppLayout } from '@skillrx/ui';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { PREVIEW_ID } from '../NotePreview';
 import { StateMark } from '../StateMark';
 import type { FindRow } from './findView';
 import { Marked } from './Marked';
+import { OPEN_PAGE_ID } from './openPage';
 
 const web = Platform.OS === 'web';
 
@@ -44,7 +44,7 @@ export function FindRowView({ row, lit, onPress }: { row: Exclude<FindRow, { kin
       accessibilityLabel={`${row.title}.${row.also ? ` ${row.also.text}.` : ''} ${row.line.replace(/ · /g, ', ')}${row.highYield ? ', high yield' : ''}.`}
       onPress={onPress}
       accessibilityHint={lit ? 'Chosen. Press again to open the note' : undefined}
-      {...(web && lit ? { 'aria-controls': PREVIEW_ID } : null)}
+      {...(web && lit ? { 'aria-controls': OPEN_PAGE_ID } : null)}
       {...(web && lit ? { 'aria-current': 'true' as const } : null)}
       style={({ pressed }) => [styles.row, lit && styles.lit, pressed && styles.pressed]}
     >
@@ -67,12 +67,10 @@ export function FindRowView({ row, lit, onPress }: { row: Exclude<FindRow, { kin
 }
 
 const styles = StyleSheet.create({
-  row: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: space.sm, paddingHorizontal: space.lg },
+  row: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: space.sm, paddingHorizontal: space.xl },
   pressed: { opacity: 0.7 },
-  // Previewed beside the results (board LibFindWeb): a teal wash and a teal rule at its left edge.
-  // Lit, the row sits inset in its card with its own corners (board LibFindWeb, design L8); the inset and the rule come
-  // out of its padding, so the words do not move.
-  lit: { marginHorizontal: space.sm, backgroundColor: color.tealTint, borderLeftWidth: 3, borderLeftColor: color.teal, borderRadius: radius.md, paddingLeft: space.lg - space.sm - 3, paddingRight: space.lg - space.sm },
+  // Open beside the results: on the page's own ground, as the list's chosen row is (board LibrarySide).
+  lit: { backgroundColor: color.page },
   words: { flex: 1, gap: 2 },
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   quiet: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },

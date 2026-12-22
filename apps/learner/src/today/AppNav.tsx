@@ -115,7 +115,7 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
   if (island)
     return (
       // A browser window has no safe area: the web's strip has its own measures (boards *WebIsland*).
-      <View style={[styles.strip, web ? { paddingTop: ISLAND.webStrip.top, paddingBottom: ISLAND.webStrip.bottom } : { paddingBottom: bottom + ISLAND.stripPad }]}>
+      <View pointerEvents="box-none" style={[styles.strip, web ? { paddingTop: ISLAND.webStrip.top, paddingBottom: ISLAND.webStrip.bottom } : { paddingBottom: bottom + ISLAND.stripPad }]}>
         <View {...listRole} style={styles.pill}>
           {items}
           {search}
@@ -135,7 +135,8 @@ const styles = StyleSheet.create({
   unseen: { display: 'none' },
   divider: { width: ISLAND.divider.width, height: ISLAND.divider.height, marginHorizontal: ISLAND.divider.marginX, alignSelf: 'center', backgroundColor: color.line },
   bar: { flexDirection: 'row', justifyContent: 'space-around', paddingTop: 6, paddingHorizontal: space.sm, paddingBottom: 4 },
-  strip: { backgroundColor: color.frame, alignItems: 'center', paddingTop: ISLAND.stripPad },
+  // The screen gives the strip its ground: none where the island floats over the Library's panes (ADR-0035 §1).
+  strip: { alignItems: 'center', paddingTop: ISLAND.stripPad },
   pill: {
     flexDirection: 'row',
     gap: ISLAND.gap,

@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type RecallLayout, type SheetLayout } from './layout';
+import { libraryLayoutFor, type LibraryLayout } from './libraryLayout';
 import { readerLayoutFor, type ReaderLayout } from './readerLayout';
 import { besidePanelFor, panelFitsFor, panelPlaceFor, type BesidePanel, type PanelPlace } from './panel';
 
@@ -58,6 +59,12 @@ export function useReaderLayout(panelOpen?: boolean | 'rx', listHidden?: boolean
 export function useAppLayout(reserve = 0): AppLayout {
   const { width, height } = useWindowDimensions();
   return appLayoutFor(width - reserve, height, Platform.OS === 'web');
+}
+
+/** The Library's panes for the current window ({@link libraryLayoutFor}); re-renders on rotate and resize. */
+export function useLibraryLayout(): LibraryLayout {
+  const { width, height } = useWindowDimensions();
+  return libraryLayoutFor(width, height, Platform.OS === 'web');
 }
 
 /** A card over the screen for the current window: a bottom sheet on phones, a centred card at most 640 wide on tablet and web. */

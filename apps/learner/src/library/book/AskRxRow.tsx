@@ -20,7 +20,7 @@ export function AskRxRow({ words, onPress }: { words: string; onPress: () => voi
 }
 
 const styles = StyleSheet.create({
-  row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.sm, marginTop: space.sm, borderTopWidth: 1, borderTopColor: color.border },
+  row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.xl, paddingVertical: space.sm, marginTop: space.sm, borderTopWidth: 1, borderTopColor: color.border },
   pressed: { opacity: 0.7 },
   text: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.tealText },
 });

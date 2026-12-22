@@ -1,21 +1,21 @@
-import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
-import { forwardRef, type ComponentRef } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { color, touchTarget } from '@skillrx/tokens';
+import { forwardRef, type ComponentRef, type Ref } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 /**
- * The part's two tools (boards LibPartPhone, LibPartFilteredPhone): Find in this part (a round magnifier) and Sections
- * (a pill with a list mark; just the mark in the compact head). Drawn without an icon font.
+ * The part's tools (boards PartPhone, PartPhoneShort): Find in this part, where the part has its own (`onFind`), and
+ * Sections, each a bare mark in a 44-point target. Drawn without an icon font.
  */
-export const PartTools = forwardRef<ComponentRef<typeof View>, { onFind: () => void; onSections: () => void; compact?: boolean; sections: boolean }>(function PartTools({ onFind, onSections, compact, sections }, ref) {
+export const PartTools = forwardRef<ComponentRef<typeof View>, { findRef?: Ref<ComponentRef<typeof View>>; onFind?: () => void; onSections: () => void; sections: boolean }>(function PartTools({ findRef, onFind, onSections, sections }, ref) {
   return (
     <View style={styles.row}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Find in this part" onPress={onFind} style={({ pressed }) => [styles.round, pressed && styles.pressed]}>
+      {onFind ? <Pressable ref={findRef} accessibilityRole="button" accessibilityLabel="Find in this part" onPress={onFind} style={({ pressed }) => [styles.round, pressed && styles.pressed]}>
         <View style={styles.glass} aria-hidden>
           <View style={styles.lens} />
           <View style={styles.handle} />
         </View>
-      </Pressable>
-      <Pressable ref={ref} accessibilityRole="button" accessibilityLabel={sections ? 'Sections' : 'Parts'} onPress={onSections} style={({ pressed }) => [compact ? styles.round : styles.pill, pressed && styles.pressed]}>
+      </Pressable> : null}
+      <Pressable ref={ref} accessibilityRole="button" accessibilityLabel={sections ? 'Sections' : 'Parts'} onPress={onSections} style={({ pressed }) => [styles.round, pressed && styles.pressed]}>
         <View style={styles.list} aria-hidden>
           {[0, 1, 2].map((i) => (
             <View key={i} style={styles.listRow}>
@@ -24,16 +24,14 @@ export const PartTools = forwardRef<ComponentRef<typeof View>, { onFind: () => v
             </View>
           ))}
         </View>
-        {compact ? null : <Text style={styles.label}>{sections ? 'Sections' : 'Parts'}</Text>}
       </Pressable>
     </View>
   );
 });
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  round: { width: touchTarget, height: touchTarget, borderRadius: touchTarget / 2, borderWidth: 1, borderColor: color.border, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
-  pill: { height: touchTarget, flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg, borderRadius: radius.pill, borderWidth: 1, borderColor: color.border, backgroundColor: color.surface },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  round: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.7 },
   glass: { width: 18, height: 18 },
   lens: { position: 'absolute', left: 1, top: 1, width: 12, height: 12, borderRadius: 6, borderWidth: 1.8, borderColor: color.ink },
@@ -42,5 +40,4 @@ const styles = StyleSheet.create({
   listRow: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   dot: { width: 3, height: 3, borderRadius: 1.5, backgroundColor: color.ink },
   bar: { width: 11, height: 1.8, borderRadius: 1, backgroundColor: color.ink },
-  label: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
 });

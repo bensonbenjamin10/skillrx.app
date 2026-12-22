@@ -1,104 +1,84 @@
 import type { LibraryNoteRow, LibraryPart } from '@skillrx/contracts';
-import { space } from '@skillrx/tokens';
-import { BONES, Skeleton, StatePanel } from '@skillrx/ui';
-import { router } from 'expo-router';
-import { useMemo, type ComponentRef, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { noAnswerCopy } from '../../states/failure';
+import { useMemo, useState, type ComponentRef, type RefObject } from 'react';
+import type { LayoutChangeEvent, View } from 'react-native';
 import type { TabLoad } from '../../states/useTabLoad';
+import { LibraryBones } from '../LibraryBones';
+import { LibraryMessage } from '../LibraryMessage';
+import { failureWords } from '../LibraryStates';
+import { InkCountsContext, useInkCounts } from '../useInkCounts';
 import { ChapterSheet } from './ChapterSheet';
 import { filterEmpty } from './empty';
-import type { PartItem } from './part';
+import { partItems } from './part';
 import { PartFoot } from './PartFoot';
-import { PartHead } from './PartHead';
 import { PartList } from './PartList';
-import { ShowChips } from './ShowChips';
 import type { Show } from './show';
-import { InkCountsContext, useInkCounts } from '../useInkCounts';
 
 interface Props {
-  number: number | null;
   load: TabLoad<LibraryPart | null>;
   retry: () => void;
+  /** Leaves a part that is not in the book. */
+  onLibrary: () => void;
   show: Show;
   setShow: (s: Show) => void;
-  wide: boolean;
-  items: PartItem[];
-  opened: ReadonlySet<number>;
-  onRun: (from: number) => void;
+  /** A row pressed. */
   onNote: (n: LibraryNoteRow) => void;
-  onToday: (slug: string) => void;
-  chapter: number | null;
-  onChapter: (n: number | null) => void;
+  /** A note named by its slug: a covered chapter's, or the nearest to one with none. */
+  onSlug: (slug: string) => void;
   onPart: (n: number) => void;
   headRef: (n: number) => (node: ComponentRef<typeof View> | null) => void;
-  onListLayout: () => void;
-  /** Where a section's head is held from the scroller's top (the web). */
-  stick: number;
-  /** Two columns: the part's head is in the pane, and rows choose (`selected`). */
-  two: boolean;
-  selected: string | null;
-  /** The daily limit's panel, said once at the top of the list (R1-179, rule 1); null when free reading is left. */
-  banner?: ReactNode;
+  onListLayout: (e: LayoutChangeEvent) => void;
+  rowRef?: RefObject<ComponentRef<typeof View> | null>;
+  /** Beside the open note: the one it shows. */
+  selected?: string | null;
+  gutter?: number;
 }
 
 /**
- * A part's page under its tools, in every state (board LibStates): loading shapes, not found, couldn't load, a part
- * with no notes yet, a filter with nothing in it, and the list with the parts on either side. With the pen, each note
- * she wrote in shows a pen mark and a count (board PenAcrossApp, R1-173; `useInkCounts`).
+ * A part's list, in every state: loading shapes, not found, couldn't load, a part with no notes yet, a filter with
+ * nothing in it (board StatePartNone), and the list with the parts on either side. With the pen, each note she wrote in
+ * shows a pen mark and a count (board PenAcrossApp, R1-173; `useInkCounts`).
  */
-export function PartBody({ number, load, retry, show, setShow, wide, items, opened, onRun, onNote, onToday, chapter, onChapter, onPart, headRef, onListLayout, stick, two, selected, banner }: Props) {
-  const loaded = load.state === 'ready' ? load.data : null;
-  const inkCounts = useInkCounts(useMemo(() => loaded?.chapters.flatMap((c) => c.notes) ?? [], [loaded]));
-  if (number === null || (load.state === 'failed' && load.failure.kind === 'notFound'))
-    return <StatePanel title="This part isn’t in the Library" body="It may have moved when the book’s contents were updated." actions={[{ label: 'Back to the Library', onPress: () => router.replace('/library') }]} />;
-  if (load.state === 'loading') return <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} />;
+export function PartBody({ load, retry, onLibrary, show, setShow, onNote, onSlug, onPart, headRef, onListLayout, rowRef, selected, gutter }: Props) {
+  const part = load.state === 'ready' ? load.data : null;
+  const inkCounts = useInkCounts(useMemo(() => part?.chapters.flatMap((c) => c.notes) ?? [], [part]));
+  const [chapter, setChapter] = useState<number | null>(null);
+  const [opened, setOpened] = useState<ReadonlySet<number>>(new Set());
+  const { pick, hy, short } = show;
+  const items = useMemo(() => (part ? partItems(part, { pick, hy, short }) : []), [part, pick, hy, short]);
+  if (load.state === 'loading') return <LibraryBones kind="notes" label="Loading the part" gutter={gutter} />;
   if (load.state === 'failed') {
-    const none = noAnswerCopy(load.failure);
-    return none ? (
-      <StatePanel announce="status" title={none.title} body={none.body} actions={[{ label: none.action, onPress: retry }]} />
-    ) : (
-      // LibStates: the server's reference when it sent one, and "Try again" as the quieter button (design pass M4).
-      <StatePanel title="Couldn’t load this part" body={`Something went wrong, on our side or with the connection. Your place in each note is safe.${load.failure.kind === 'other' && load.failure.ref ? ` (Ref ${load.failure.ref})` : ''}`} actions={[{ label: 'Try again', onPress: retry, kind: 'secondary' }]} />
-    );
+    if (load.failure.kind === 'notFound') return <LibraryMessage announce="alert" gutter={gutter} title="This part isn’t in the Library" body="It may have moved when the book’s contents were updated." action={{ label: 'Back to the Library', onPress: onLibrary }} />;
+    const w = failureWords(load.failure, 'this part');
+    return <LibraryMessage announce={w.quiet ? 'status' : 'alert'} gutter={gutter} title={w.title} body={w.body} action={{ label: w.action, onPress: retry }} />;
   }
-  const part = load.data;
   if (!part) return null;
-  const toRead = part.chapters.flatMap((c) => c.notes).filter((n) => n.state !== 'read' && (!show.hy || n.highYield) && n.planWeek !== null);
-  const firstWeek = toRead.length ? Math.min(...toRead.map((n) => n.planWeek!)) : null;
-  const empty = filterEmpty(part.counts, show, part.number > 0 ? `Part ${part.number}` : 'these chapters', firstWeek);
-  const card = part.chapters.find((c) => c.number === chapter) ?? null;
+  const empty = filterEmpty(part.counts, show, part.number > 0 ? `Part ${part.number}` : 'these chapters');
+  const onRun = (from: number) =>
+    setOpened((o) => {
+      const next = new Set(o);
+      if (!next.delete(from)) next.add(from);
+      return next;
+    });
+  // Its chapters may still all be covered by notes of other parts: then its rows say so.
+  const waiting = part.counts.notes === 0 && part.counts.chaptersWithNotes === 0;
   return (
-    <View style={styles.body}>
-      {two ? null : <PartHead part={part} onToday={onToday} />}
-      {banner}
-      {part.counts.notes > 0 ? <ShowChips show={show} onShow={setShow} counts={wide ? part.counts : undefined} /> : null}
-      {/* A part whose chapters are all covered by notes of other parts has nothing on the way: its rows say so. */}
-      {part.counts.notes === 0 && part.counts.chaptersWithNotes === 0 ? (
-        <StatePanel level={2} fill announce="status" title="Notes for this part are on the way" body="Each note appears here as soon as a doctor has reviewed it. Your plan does not wait for them." />
-      ) : empty ? (
-        <StatePanel level={2} announce="status" title={empty.title} body={empty.body ?? undefined} actions={[{ label: empty.action.label, onPress: () => setShow(empty.action.show), kind: 'secondary' }]} />
-      ) : null}
-      {/* A filter with nothing in it shows its panel alone (LibStates). */}
-      {empty ? null : (
-        <InkCountsContext.Provider value={inkCounts}>
-          <PartList items={items} highYield={show.hy} opened={opened} onRun={onRun} onNote={onNote} onChapter={onChapter} onCovered={onToday} headRef={headRef} onLayout={onListLayout} stick={stick} selected={two ? selected : undefined} />
-        </InkCountsContext.Provider>
+    <InkCountsContext.Provider value={inkCounts}>
+      {waiting ? <LibraryMessage announce="status" level={2} gutter={gutter} title="Notes for this part are on the way" body="Each note appears here as soon as a doctor has reviewed it. Your plan does not wait for them." /> : null}
+      {empty ? (
+        <LibraryMessage announce="status" level={2} gutter={gutter} title={empty.title} body={empty.body} action={{ label: empty.action.label, onPress: () => setShow(empty.action.show) }} />
+      ) : (
+        <PartList items={items} opened={opened} onRun={onRun} onNote={onNote} onChapter={setChapter} onCovered={onSlug} headRef={headRef} onLayout={onListLayout} rowRef={rowRef} selected={selected} gutter={gutter} />
       )}
-      <PartFoot part={part} onPart={onPart} />
+      <PartFoot part={part} onPart={onPart} gutter={gutter} />
       <ChapterSheet
         part={part.number}
-        chapter={card}
-        onClose={() => onChapter(null)}
+        chapter={part.chapters.find((c) => c.number === chapter) ?? null}
+        onClose={() => setChapter(null)}
         onNote={(slug) => {
-          onChapter(null);
-          onToday(slug);
+          setChapter(null);
+          onSlug(slug);
         }}
       />
-    </View>
+    </InkCountsContext.Provider>
   );
 }
-
-const styles = StyleSheet.create({
-  body: { gap: space.lg },
-});

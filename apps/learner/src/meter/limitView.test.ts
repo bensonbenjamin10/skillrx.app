@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BACK_SLOT, TIME_SLOT, backAtLabel, backLine, barSlot, buySoonLine, chipLabel, everyMetered, heldAtLimit, libraryLimitOf, limitDayOf, limitLead, nextReadIn, previewLine, recallLabel, reopenLine, resetClock, sheetLook, stopButtons, stopLine, untilReset, usedLine } from './limitView';
+import { BACK_SLOT, TIME_SLOT, backAtLabel, backLine, barSlot, buySoonLine, chipLabel, everyMetered, heldAtLimit, libraryLimitOf, limitDayOf, limitLead, nextReadIn, opensLine, recallLabel, reopenLine, resetClock, sheetLook, stopButtons, stopLine, untilReset, usedLine } from './limitView';
 
 const four = new Date(2026, 11, 17, 4, 0).toISOString();
 const half = new Date(2026, 11, 17, 6, 30).toISOString();
@@ -43,7 +43,7 @@ describe('the daily limit in the Library (R1-179, D-89)', () => {
     expect(libraryLimitOf({ state: 'unlimited', allowanceSeconds: 900, resetsAt: four })).toBeNull();
   });
   it('words the preview’s line (rule 4)', () => {
-    expect(previewLine({ minutes: 15, resetsAt: four })).toBe('Opens at 4 am. Today’s 15 free minutes are used.');
+    expect(opensLine(four)).toBe('Opens at 4\u00a0am');
   });
   it('reads Today’s due cards, and nothing about the taster (billing says that on the rows, R1-186)', () => {
     expect(limitDayOf({ recall: { cards: 8, minutes: 4, answered: 0 } })).toEqual({ due: 8 });
