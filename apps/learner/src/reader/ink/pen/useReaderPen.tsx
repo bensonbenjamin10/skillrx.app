@@ -100,8 +100,8 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   );
   const topRoom = useCallback(() => room.current, []);
   const layout = useReaderLayout();
-  // A phone's reader (no Contents button: a phone, also on its side) docks the bar under the note and writes `phone`.
-  const phone = layout.contents === 'none';
+  // A phone's reader (Contents is a sheet: a phone, also on its side) docks the bar under the note and writes `phone`.
+  const phone = layout.contents === 'sheet';
   // "3 strokes erased." stays only while its Undo would undo it: a new stroke, Undo or Redo takes it away (L5).
   const toastFor = useRef<string | null>(null);
   useEffect(

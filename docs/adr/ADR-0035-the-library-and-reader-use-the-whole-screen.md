@@ -27,7 +27,8 @@ question's explanation opened over the page it was about.
    left in it when it is begun, else by its length. The server sends the counts.
 4. **The reader's bar hides as she reads down** and returns on a 12-point scroll up or a tap. A thin line stays, cut into
    the note's sections by their minutes. The bar never hides at the daily limit, while the keyboard is in it, or for a
-   screen reader.
+   screen reader. Nor does it hide while the contents or a panel stand beside the note: its buttons work them, and hiding
+   it would leave them under an empty strip.
 5. **One measure on tablets and the web.** Text is 672 wide at 20/32 in both orientations, so turning a tablet moves no
    line and ink stays on its words. Where there is room beside the column, the margin holds mnemonics, a question's
    further explanation, Ask Rx and pen notes. **A question, and the pearl before it, stay in the text** (canon 07).

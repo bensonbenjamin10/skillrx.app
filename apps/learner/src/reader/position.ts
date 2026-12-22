@@ -4,8 +4,11 @@
  * a stale `y`, while every height stays current.
  */
 
-/** A block is "where the doctor is" once its top passes this far below the top of the scroll view. */
-export const READ_LINE = 96;
+/**
+ * A block is "where the doctor is" once its top passes this far below the bar. The note opened at her place puts the
+ * block just above this line, with "You stopped here" over it (board ReaderPhoneBar): the space is that line's.
+ */
+export const READ_LINE = 48;
 
 /** The top of a block inside the column of blocks, or undefined while a block before it has not been measured. */
 export function blockTop(ids: readonly string[], heights: ReadonlyMap<string, number>, id: string): number | undefined {

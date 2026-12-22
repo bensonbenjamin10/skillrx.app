@@ -304,7 +304,7 @@ later of the stop block and the furthest block the server holds as reached (lear
 current from each position save's response: the server's own rule, so nothing shown is refused). Crossing into the
 limit it first saves the block on the reading line and waits, so the server holds it. A **402 `METER_LIMIT`** on a
 save or an answer is the limit, never a failure to retry: the pick goes back, the meter is read again and the plans
-open. The warm-up is hidden when nothing in the note is open. The top bar reads "0 min free left" (board "Limit").
+open. The warm-up is hidden when nothing in the note is open. The top bar reads "Back at 4 am" and stays (ADR-0035 §4).
 The meter is read again at `resetsAt` and whenever the app or tab comes back to the front, so the reader leaves the
 limit after 4 am without a reload. Any touch in the note or the explanation (answers, algorithm steps, tabs) counts
 as reading, like a scroll. After the last open block: "You finished this block. Your free
@@ -366,8 +366,8 @@ chevron becomes a grey clock chip with the reset time on the device's clock, and
 over the list without loading the note (two columns: the preview's Open becomes "Opens at 4 am. Today’s 15 free minutes
 are used." with Recall filled and See plans outlined). Only a note billing meters is held: each Library row of Home
 and of a part carries `metered` (R1-186), so the taster, and every note for a doctor with a plan or a grant, always
-opens. In the note, the top bar's time slot reads "Back at 4 am" with a
-clock, and the stop reads "You finished this section. Free reading is back at 4 am." with Recall and See plans. The list
+opens. In the note, the top bar reads "Back at 4 am" under
+the note's name, and the stop reads "You finished this section. Free reading is back at 4 am." with Recall and See plans. The list
 reads the meter and Today's count together each time it comes into focus and changes once both have answered (its
 first frame starts from the last meter any screen read while it still holds, kept in memory per doctor; until then it
 shows its loading shapes and a tap waits), so no chip is drawn and then taken away; the callers hand the sheet the count

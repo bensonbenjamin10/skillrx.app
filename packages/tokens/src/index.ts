@@ -242,6 +242,10 @@ export const type = {
   /** The part's name over its notes, where the parts stand beside it (boards LibraryUpright, LibrarySide). */
   paneTitle: { size: 24, line: 30 },
   title: { size: 22, line: 28 },
+  /** The open note's own title and its sections' headings: on a phone (boards ReaderPhoneOpen, ReaderPhoneBar), then on tablet and web. */
+  noteTitle: { size: 32, line: 38 },
+  noteHeading: { size: 28, line: 34 },
+  noteHeadingWide: { size: 32, line: 38 },
   /** A sheet's name in the display face on a phone (the concept peek, board LinkPeekPhone). */
   headline: { size: 20, line: 26 },
   /** The large button's label, a card's lead line ("Community-acquired pneumonia"). */

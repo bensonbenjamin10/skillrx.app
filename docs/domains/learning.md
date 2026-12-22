@@ -1398,28 +1398,43 @@ window has no list beside the note at all (`listBeside`), so it does not come an
 the panel leaves; wanted later: it keeps its columns and scrolls sideways in a narrower frame); Ask Rx's panel between
 336 and 439 wide has no board (the design thread has seen 360, 386 and 416); not run on a device.
 
-**The Contents list and its one button** (R1-82; board ReaderLayout rule 4, D-50; `SectionList.tsx`, `SectionRow.tsx`,
-`SectionMark.tsx`, `ReaderTopBar.tsx`, `packages/ui/src/ReaderScreen.tsx`). "In this note" is the note's sections on
-a short rail: one solid teal dot where the doctor is, an outlined tick on a section she has read, a ring
-(`reader.ring`, 3:1 on the page) on one ahead. Under each title, in the small text: "Read", "You are here" or the
-section's minutes, and in amber "1 check missed" for a quick check she answered wrongly there (`sectionMisses`).
-Every title has one weight and wraps, and the line under it is always one line, so no row changes height as she
-reads on: where the state and the amber count do not fit together (a 220 list, "You are here"), the count stands
-alone (the dot and the tint say where she is; the row's spoken name still says both). The row she is in stands on
-the teal tint and is kept in view, as she reads on and whenever the list is laid out again (it comes back, the drawer
-opens, Sources opens); a row the keyboard is on takes a teal ring. "My marks" shows no number when there are none. No wall stands between
-the list and the note. The rows scroll; at the foot, pinned, are "My marks" with its count and "Sources" with its
-count. Sources opens in place (its chevron turns down; a second tap closes it): who reviewed the note and when, the
-book with its chapter, then each guideline. Open, it takes at most half the list's height and scrolls inside itself,
-so My marks never leaves view; it is closed at the start of every note. The trust line under the note's title is
-drawn only where no list stands beside the note (`listBeside`): a phone, a tablet held upright, and a list put away.
+**The reader's bar steps away as she reads** (R1-266; ADR-0035 §4; boards ReaderPhone*, ReaderUpright*;
+`packages/ui/src/readerBar.ts`, `useReaderBar.ts`, `ReaderBar.tsx`, `ReaderTopBar.tsx`, `useReaderHead.tsx`). The bar
+lies over the note, 48 on a phone and 56 on a tablet and the web, taller with larger text. It goes after 12 points down
+and returns after 12 up from where she turned, or on a tap nothing else on the page took. A thin line stays: the note's
+sections, each as long as its minutes, filled as far as she has read. Nothing in the note moves as it goes or returns.
+It stays at the daily limit, while the contents are open, for TalkBack and VoiceOver, while the keyboard is in it, and
+wherever the list or a panel stands beside the note (its buttons are theirs). Away, the web's Tab still reaches it and
+brings it back. The reader's own scrolls (her place put back) never move it (`usePosition.onScroll` answers whose scroll
+it was). **One frame:** `ReaderScreen` hands every scroll, height and measure to the reader from under the bar, the strip
+and the docked pen tools (`ReaderScroll`), so a place in the note is one number with the bar there or away.
+**Its words** (`barWords`): as the note opens, its name and "14 min" or "7 min left"; once she reads, the section and
+"2 min here, 6 in the note", and in the last section only what is left. Bar, line and contents take their numbers from
+one place. At the limit it reads "Back at 4 am" over the note's name; listening, "Listening" or "Paused".
+
+**Opened at her place** (`useOpening.ts`, `StoppedHere.tsx`): the block she stopped in stands just under the bar with
+"You stopped here" over it, or its section's heading when that is the block before it. The line covers the end of what
+came before, takes no room, and fades as soon as she scrolls. It is not said in a finished note, nor for a note opened at a card or
+the listen place. A saved block her depth now hides opens at the next one she sees (`placeShown`), as the Library counts
+it; the furthest block reached gives the last one she sees before it (`reachedShown`), never one she has not reached.
+**The note's head:** title, one trust line whose tap lists the sources, and the warm-up as one row until she takes it
+(`WarmupRow`). **Offline** is one quiet line under the bar: "Offline. 2 answers waiting to send."
+
+**The Contents list and its one button** (R1-82, redrawn by R1-266; boards ReaderPhoneContents, ReaderWeb; D-50;
+`SectionList.tsx`, `SectionRow.tsx`, `ContentsDoor.tsx`, `packages/ui/src/useContents.tsx`). Each section by name, with a
+teal tick once read, "2 min left" in teal where she is, or its minutes, and in amber "1 check missed" for a quick check
+she answered wrongly there (`sectionMisses`). The row she is in is kept in view as she reads on and whenever the list is
+laid out again. The rows scroll; at the foot are "Checks you missed" (it goes to the next one after her place, then
+round again), "My marks" and "Sources", each with its count. Sources opens in place: who reviewed the note and when, the
+book with its chapter, then each guideline, at most half the list's height. The trust line under the note's title is
+drawn only where no list stands beside the note (`listBeside`).
 The top bar has ONE Contents button, beside Aa (`readerLayoutFor(...).contents`): where the list can stand beside
 the column (`toggle`) it puts the list away and brings it back, lit while the list shows, in the same 250 ms movement
 as a panel (a cut with reduced motion), and the choice is kept on the device (`prefs.ts`, `useListHidden`); the line
 she is reading stays where it is (`keepInView`). Where it cannot (`drawer`: a tablet held upright, or while an open
 panel has the list's room) it opens the same rows as the Contents drawer: from the right when upright, from the left
-over the dimmed note while a panel is open (`SideDrawer` `side`), where a tap on the note or on a row closes it. A
-phone has no button (`none`). **The side slots and the pen's bar (R1-176, Benson's Tab S9):** the list's and the
+over the dimmed note while a panel is open (`SideDrawer` `side`), where a tap on the note or on a row closes it. On a
+phone, also on its side, it is the bottom sheet (`sheet`); My marks opens from it once it has gone. **The side slots and the pen's bar (R1-176, Benson's Tab S9):** the list's and the
 panel's slots, and the top bar's title, move as `Animated` values only while the 250 ms movement runs and rest as plain
 numbers in React's own render (`useReaderMoved`, `readerMoveStep`, `readerMoveRests` in the seam, tested). The
 likely cause of the list's foot showing only its counts and My marks cut at the right, suspected and not shown: a
