@@ -85,7 +85,7 @@ export class LibraryBookService {
   private async input(doctorId: string, at: { mine: SavedGoal; subject: BookInput['subject']; own: boolean }, book: BookMap, metering: boolean): Promise<BookInput> {
     const laid = await this.plans.lay(doctorId, at.mine.goal, at.mine.when, at.subject.id, null, { map: tocOfBook(book) });
     const [shelf, metered] = await Promise.all([
-      this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished }),
+      this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished, segment: at.mine.goal.segment }),
       metering ? this.metering(doctorId, at.mine.when.at) : everyNote,
     ]);
     return { subject: at.subject, own: at.own, book, plan: laid.plan, shelf, metered };

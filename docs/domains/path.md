@@ -863,7 +863,8 @@ notes, saved places, first answers to the checks).
 - **State**, one wording on every screen: `read` (finished) > `today` (the topic Today offers; only in the doctor's own
   subject) > `continue` (a saved place past the note's first block) > `new`.
 - `minutes` is the doctor's estimate for the whole note; `minutesLeft` is set for any unfinished note with a place past
-  the first block (a `today` note keeps it), from the share of blocks still ahead, never under 1.
+  the first block (a `today` note keeps it), never under 1. The share ahead is the reader's own rule (`shareAhead`,
+  ADR-0035 §6): the sections' minutes, over the blocks the doctor's depth shows.
 - `planWeek`: the week of the plan an unfinished note is laid in from today (`floor(day / 7) + 1`, the Path's week for
   it), so never a week already past; null once read and in another subject's book.
 - `checks`, `checksAnswered`, `checksRight`: the note's quick checks, how many the doctor answered (first answers that
@@ -927,7 +928,9 @@ published yet answers `book: null` on Home (with `elsewhere`), and its other thr
 
 - **Counts** (`LibraryCounts`, on the book, each part and each section): `notes`, `read`, `highYield`,
   `highYieldRead`, `chapters`, `chaptersWithNotes`. "To read" is `notes - read`; with High yield on,
-  `highYield - highYieldRead`. The filter chips need nothing more from the server.
+  `highYield - highYieldRead`. `short`, `shortRead`, `shortHighYield` and `shortHighYieldRead` are the same four for
+  "Up to 15 min" (ADR-0035 §3, `isShortNote`: by the time left in a note begun, else its length). The filter needs
+  nothing more from the server.
 - **A covered chapter** (R1-215): a chapter with no live note of its own that a live note lists in `topic.alsoCovers`
   (content rule 12). A part's chapter carries `coveredBy` (the note's slug, title, chapter, part and minutes) and no
   `nearest`; Find's contents carry `coveredBy` (a slug) and no `nearest`, and `findInLibrary` lists the covering note
@@ -937,7 +940,9 @@ published yet answers `book: null` on Home (with `elsewhere`), and its other thr
   opening that note), never joined into a run of chapters with no note; like a run it hides under a filter. Path and
   Today are unchanged: plans are laid over notes, never over empty chapters.
 - **A note row** (`LibraryNoteRow`) is the Library's note plus `highYield`, `aliases`, and the book's `part` and
-  `section` numbers (the inherited `sections` are the note's own headings).
+  `section` numbers (the inherited `sections` are the note's own headings), and `stoppedAt`, the section the doctor
+  stopped in while part-way through. Home's `continue` also has `progress`: each section's title, whole minutes (they
+  add up to the note's) and the share read.
 - **Metered** (`LibraryNoteRow.metered`, R1-186, for the daily-limit screens, D-89): billing's answer, per row, to
   "does the daily limit stop this note for this doctor now?". True: reading it counts against her free minutes, and
   once they are used up it opens only as far as she had read (402 `METER_LIMIT` past that, `billing.md`). False: the

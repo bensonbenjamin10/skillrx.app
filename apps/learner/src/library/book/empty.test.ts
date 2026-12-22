@@ -2,7 +2,7 @@ import type { LibraryCounts } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { filterEmpty } from './empty';
 
-const c = (o: Partial<LibraryCounts>): LibraryCounts => ({ notes: 2, read: 0, highYield: 2, highYieldRead: 0, chapters: 12, chaptersWithNotes: 2, ...o });
+const c = (o: Partial<LibraryCounts>): LibraryCounts => ({ notes: 2, read: 0, highYield: 2, highYieldRead: 0, short: 1, shortRead: 0, shortHighYield: 1, shortHighYieldRead: 0, chapters: 12, chaptersWithNotes: 2, ...o });
 
 describe('a filter with nothing in it', () => {
   it('is null while something shows, and for a part with no notes', () => {
