@@ -44,7 +44,7 @@ export function useReaderHead({ topic, ids, sections, total, at, reading, markOf
   const words = barWords({ title, sections, line, at, reading, left, total });
   const draw = (d: Doors): { bar: ReactNode; line: ReactNode; sections: (close: CloseContents) => ReactNode } => ({
     // At the limit the bar says when reading is back, over the note's own name (board ReaderPhoneLimit).
-    bar: <ReaderTopBar title={d.backAt ? title : words.title} sub={words.sub} backAt={d.backAt} onClose={d.onClose} onTheme={d.onTheme} listen={d.listen} />,
+    bar: <ReaderTopBar title={d.backAt ? title : words.title} sub={words.sub} short={`${left} min left`} backAt={d.backAt} onClose={d.onClose} onTheme={d.onTheme} listen={d.listen} />,
     line: <SectionLine progress={line} track={t.track} fill={t.teal} />,
     sections: (close) => (
       <SectionList

@@ -22,6 +22,9 @@ const DOCK_SHARE = '62%';
  */
 const NO_BROWSER_ANCHOR = Platform.OS === 'web' ? ({ overflowAnchor: 'none' } as unknown as ViewStyle) : null;
 
+/** On the web, what the keyboard moves to is brought clear of the bar and the strip that lie over the note's top. */
+const underBar = (lead: number) => (Platform.OS === 'web' ? ({ scrollPaddingTop: lead } as unknown as ViewStyle) : null);
+
 /** What the reader needs of its scroll view: to scroll to a place in the note, and to say how tall it is on screen now. */
 export interface Scroller {
   scrollTo(options: { x?: number; y?: number; animated?: boolean }): void;
@@ -212,9 +215,17 @@ function ReaderFrame({ children, background, bar, line, keepBar = false, strip, 
             </SideSlot>
             <View style={styles.fill}>
               <View style={styles.fill}>
+                <Animated.View pointerEvents="box-none" style={[styles.strip, { top: barHeight + READER_LINE, transform: [{ translateY: head.slide }] }]}>
+                  <View style={{ backgroundColor: background }} onLayout={(e) => setStripHeight(e.nativeEvent.layout.height)}>
+                    {strip}
+                  </View>
+                  <View style={[styles.top, { paddingLeft: markLane }]} onLayout={(e) => setTopHeight(e.nativeEvent.layout.height)}>
+                    {top}
+                  </View>
+                </Animated.View>
                 <ScrollView
                   ref={setScroller}
-                  style={[styles.fill, NO_BROWSER_ANCHOR]}
+                  style={[styles.fill, NO_BROWSER_ANCHOR, underBar(lead)]}
                   onScroll={(e) => {
                     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
                     scrolled.current = contentOffset.y;
@@ -235,16 +246,8 @@ function ReaderFrame({ children, background, bar, line, keepBar = false, strip, 
                     <View style={{ width: contentWidth, alignSelf: 'center' }}>{cover}</View>
                   </View>
                 ) : null}
-                <Animated.View pointerEvents="box-none" style={[styles.strip, { top: barHeight + READER_LINE, transform: [{ translateY: head.slide }] }]}>
-                  <View style={{ backgroundColor: background }} onLayout={(e) => setStripHeight(e.nativeEvent.layout.height)}>
-                    {strip}
-                  </View>
-                  <View style={[styles.top, { paddingLeft: markLane }]} onLayout={(e) => setTopHeight(e.nativeEvent.layout.height)}>
-                    {top}
-                  </View>
-                </Animated.View>
                 {pill ? (
-                  <View pointerEvents="box-none" style={[styles.pill, { paddingLeft: markLane, bottom: readerPillBottom(docked, insets.bottom) }]}>
+                  <View pointerEvents="box-none" style={[styles.pill, { top: lead, paddingLeft: markLane, bottom: readerPillBottom(docked, insets.bottom) }]}>
                     {pill}
                   </View>
                 ) : null}
@@ -278,9 +281,10 @@ const styles = StyleSheet.create({
   page: { flexGrow: 1, paddingBottom: 48 },
   // With a pill over the foot, the note's last control can be scrolled clear of it.
   clearOfPill: { paddingBottom: READER_PILL.noteEnd },
-  // Over the whole of the note's view, ending where the pill rests: what is in it sits at its foot.
-  pill: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'flex-end' },
-  strip: { position: 'absolute', left: 0, right: 0 },
+  // Over the note's view from under the bar, ending where the pill rests: what is in it sits at its foot.
+  pill: { position: 'absolute', left: 0, right: 0, alignItems: 'center', justifyContent: 'flex-end' },
+  // Before the note in the tree, as it is read; over it on the page.
+  strip: { position: 'absolute', left: 0, right: 0, zIndex: 1 },
   top: { alignItems: 'center' },
   cover: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden' },
   dock: { maxHeight: DOCK_SHARE, alignItems: 'center', paddingBottom: 24 },

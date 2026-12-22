@@ -78,21 +78,25 @@ export function lineOf(sections: readonly Section[], blockIndex: number, blockCo
   return sectionMinutes(sections, blockCount, total).map((minutes, i) => ({ minutes, read: read[i]! }));
 }
 
-/** The minutes ahead in the section she is in, never under one and never more than the note has left. */
+/**
+ * The minutes ahead in the section she is in: what the note has left, less the sections after it, so the contents always
+ * add up to the bar's number. 0: under a minute.
+ */
 export function minutesHere(line: readonly { minutes: number; read: number }[], section: number, left: number): number {
-  const s = line[section];
-  return s ? Math.max(1, Math.min(left, Math.round(s.minutes * (1 - s.read)))) : left;
+  const after = line.slice(section + 1).reduce((n, s) => n + s.minutes, 0);
+  return Math.max(0, Math.min(line[section]?.minutes ?? left, left - after));
 }
 
 /**
  * The bar's two lines (boards ReaderPhoneOpen, ReaderPhoneBar, ReaderPhoneUp): the note's name and its minutes as it
- * opens; once she reads, the section she is in, "2 min here, 6 in the note", and in the last one only what is left.
+ * opens; once she reads, the section she is in, "2 min here, 6 in the note", and in the last one, or with
+ * under a minute to go here, only what is left.
  */
 export function barWords(o: { title: string; sections: readonly Section[]; line: readonly { minutes: number; read: number }[]; at: number; reading: boolean; left: number; total: number }): { title: string; sub: string } {
   const i = sectionIndexAt(o.sections, o.at);
   if (!o.reading || o.at === 0 || i < 0) return { title: o.title, sub: o.at === 0 ? `${o.total} min` : `${o.left} min left` };
   const here = minutesHere(o.line, i, o.left);
-  const last = i === o.sections.length - 1 || here >= o.left;
+  const last = i === o.sections.length - 1 || here < 1 || here >= o.left;
   return { title: o.sections[i]!.title, sub: last ? `${o.left} min left` : `${here} min here, ${o.left} in the note` };
 }
 

@@ -32,8 +32,8 @@ export function SectionRow({ section, state, minutes, misses, beside, onGo, onTo
   const t = useReaderTheme();
   const [ring, setRing] = useState(false);
   const here = state === 'here';
-  const time = beside || !here ? `${minutes} min` : `${minutes} min left`;
-  const said = state === 'read' ? 'read' : here ? `you are here, ${minutes} min left` : `${minutes} minutes`;
+  const time = here && minutes < 1 ? (beside ? '<1 min' : 'Under 1 min') : beside || !here ? `${minutes} min` : `${minutes} min left`;
+  const said = state === 'read' ? 'read' : here ? `you are here, ${minutes < 1 ? 'under 1 min' : `${minutes} min`} left` : `${minutes} minutes`;
   return (
     <Pressable
       accessibilityRole="button"

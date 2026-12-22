@@ -1,7 +1,7 @@
 import type { Question, TopicRead } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { tabBody, tabsFor } from './explanationTabs';
-import { barWords, blockFor, lineOf, minutesLeft, newAttemptId, nextMissed, pageLabel, placeShown, reachedShown, sectionMisses, sectionsOf, visibleBlocks } from './model';
+import { barWords, blockFor, lineOf, minutesHere, minutesLeft, newAttemptId, nextMissed, pageLabel, placeShown, reachedShown, sectionMisses, sectionsOf, visibleBlocks } from './model';
 import { optionState } from './options';
 import { readerFailureCopy } from './failure';
 
@@ -144,6 +144,19 @@ describe('the reader’s bar and its line (R1-266)', () => {
     expect(words(7)).toEqual({ title: 'How it forms', sub: '2 min here, 5 in the note' });
     // Back at the top, it is the note again.
     expect(words(0)).toEqual({ title: 'Endocarditis', sub: '10 min' });
+  });
+  it('adds up: here, and the sections after it, are what the note has left', () => {
+    for (let at = 0; at < 15; at++) {
+      const line = lineOf(s, at, 15, 10);
+      const i = at < 5 ? 0 : at < 10 ? 1 : 2;
+      const left = minutesLeft(s, at, 15, 10);
+      const after = line.slice(i + 1).reduce((n, x) => n + x.minutes, 0);
+      const here = minutesHere(line, i, left);
+      expect(here + after).toBe(Math.max(left, after));
+      // Under a minute here: only the note's number, never "0 min here".
+      expect(words(at).sub).not.toMatch(/^0 /);
+    }
+    expect(words(9)).toEqual({ title: 'How it forms', sub: '3 min left' });
   });
   it('says one number in the last section', () => {
     expect(words(12)).toEqual({ title: 'The picture', sub: '2 min left' });

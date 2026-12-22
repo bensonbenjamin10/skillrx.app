@@ -15,7 +15,7 @@ import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
 import { beginsAtStart } from './position';
-import { askingBlock, blockNoun, pageLabel, questionIndex, sectionsOf, topicMinutes, visibleBlocks } from './model';
+import { askingBlock, blockNoun, pageLabel, questionIndex, reachedShown, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { useSelectionActions } from './pill/useSelectionActions';
 import { NOTE_MARK } from './rx/select';
 import { useHighlights } from './rx/useHighlights';
@@ -94,7 +94,10 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const pos = usePosition(slug, ids, opening.saved, opening.furthest, onLimit, opening.own, opening.headOf);
   const ink = useReaderInk(slug, topic.version.number, blocks, topic.blocks, pos);
   const cover = useOpeningCover(ink.shown, t.track);
-  const m = useMeterInReader(slug, data.meter, ids, pos.current, pos.furthest, pos.saveHere);
+  // Every save answers with the furthest block the server holds, which her depth may hide: always one she sees, or the
+  // limit would find it nowhere and close the whole note.
+  const furthest = useMemo(() => reachedShown(topic.blocks, ids, pos.furthest), [topic, ids, pos.furthest]);
+  const m = useMeterInReader(slug, data.meter, ids, pos.current, furthest, pos.saveHere);
   limitRef.current = m.reachedLimit;
   /** Any touch in the note or the explanation counts as reading (answers, algorithm steps, tabs), as a scroll does. */
   const { moved } = m;
