@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { backAtLabel, backLine, buySoonLine, chipLabel, everyMetered, heldAtLimit, libraryLimitOf, limitDayOf, limitLead, nextReadIn, opensLine, recallLabel, reopenLine, resetClock, sheetLook, stopButtons, stopLine, untilReset, usedLine } from './limitView';
+import { backAtLabel, backLine, buySoonLine, chipLabel, everyMetered, heldAtLimit, libraryLimitOf, limitDayOf, limitLead, nextReadIn, opensLine, recallLabel, reopenLine, resetClock, sheetLook, stopButtons, stopWords, untilReset, usedLine } from './limitView';
 
 const four = new Date(2026, 11, 17, 4, 0).toISOString();
 const half = new Date(2026, 11, 17, 6, 30).toISOString();
@@ -80,9 +80,9 @@ describe('the note at the limit (rules 9 and 11)', () => {
   });
   it('the stop says when free reading is back', () => {
     expect(backLine(four)).toBe('Free reading is back at 4 am');
-    expect(stopLine(false, four)).toBe('You finished this section. Free reading is back at 4 am.');
-    expect(stopLine(true, four)).toBe('Free reading is back at 4 am. This note opens then.');
-    expect(stopLine(false, null)).toBe('You finished this section. Free reading comes back when your daily free time resets.');
+    expect(stopWords(false, four)).toEqual({ title: 'You finished this section', line: 'Free reading is back at 4 am. Your place is saved.' });
+    expect(stopWords(true, four)).toEqual({ title: 'Opens at 4 am', line: 'Free reading is back at 4 am.' });
+    expect(stopWords(false, null).line).toBe('Free reading comes back when your daily free time resets. Your place is saved.');
   });
 });
 
@@ -102,7 +102,7 @@ describe('a doctor at the limit, from the notes list to the note (narrative)', (
     expect(limitLead(day.due, false).buy).toBe('line');
     // In a note already open when free time ran out: the bar and the stop.
     expect(backAtLabel(limit!.resetsAt)).toBe('Back at 4 am');
-    expect(stopLine(false, limit!.resetsAt)).toBe('You finished this section. Free reading is back at 4 am.');
+    expect(stopWords(false, limit!.resetsAt).line).toBe('Free reading is back at 4 am. Your place is saved.');
   });
 });
 

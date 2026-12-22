@@ -164,3 +164,14 @@ export function blockFor(topic: TopicRead, sourceId: string, shown: readonly str
   ];
   return candidates.find((id): id is string => !!id && shown.includes(id)) ?? null;
 }
+
+/**
+ * The blocks drawn when the limit cuts the note after block `upTo` (null: the whole note). A heading left last, with
+ * nothing of its section open under it, is not drawn: the note never ends on a bare name, unless that is where she is.
+ */
+export function openBlocks<B extends { id: string; type: string }>(blocks: readonly B[], upTo: number | null, current: string | null): readonly B[] {
+  if (upTo === null) return blocks;
+  let n = upTo + 1;
+  while (n > 1 && blocks[n - 1]?.type === 'heading' && blocks[n - 1]?.id !== current) n--;
+  return blocks.slice(0, n);
+}

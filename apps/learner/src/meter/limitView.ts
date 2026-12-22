@@ -112,12 +112,12 @@ export function backLine(resetsAt: string | null): string {
 }
 
 /**
- * Where the note stops at the limit (rule 11): "You finished this section. Free reading is back at 4 am." A note with
- * nothing open says when it opens.
+ * Where the note stops at the limit (rule 11; board ReaderPhoneLimit): "You finished this section", over "Free reading is
+ * back at 4 am. Your place is saved." A note with nothing open says when it opens.
  */
-export function stopLine(nothingOpen: boolean, resetsAt: string | null): string {
+export function stopWords(nothingOpen: boolean, resetsAt: string | null): { title: string; line: string } {
   const back = backLine(resetsAt);
-  return nothingOpen ? `${back}. This note opens then.` : `You finished this section. ${back}.`;
+  return nothingOpen ? { title: opensLine(resetsAt), line: `${back}.` } : { title: 'You finished this section', line: `${back}. Your place is saved.` };
 }
 
 /**

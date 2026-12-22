@@ -6,7 +6,7 @@ import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
 import { anchorAtTop, anchoredY, anchorOfBlock, nearView, type PlaceAnchor } from './anchor';
 import { endsHold, holdOnShape, isHerScroll, rememberOffset } from './hold';
-import { blockAtLine, blockTop, firstBlockInView, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
+import { blockAtLine, blockTop, endInView, firstBlockInView, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const SAVE_AFTER_MS = 1500;
 /** The note shows anyway if its place cannot be put back by then (its block is past the limit's cut, say). */
@@ -122,7 +122,11 @@ export function usePosition(
       timer.current = null;
       pending.current = null;
       const now = new Date().toISOString();
-      const r = await client.learning.putPosition({ slug }, { blockId, at: now, sentAt: now });
+      const r = await client.learning.putPosition({ slug }, { blockId, at: now, sentAt: now }).catch((e: unknown) => {
+        // Kept for the next save, or for leaving the note.
+        if (!isMeterLimit(e)) pending.current ??= { blockId, at: now };
+        throw e;
+      });
       setFurthest(r.furthestBlockId);
     },
     [client, slug],
@@ -319,6 +323,9 @@ export function usePosition(
     scrollRef.current?.scrollTo({ y: Math.max(0, contentY - markLine(view.current)), animated: true });
   }, [setMoved]);
 
+  /** The note's last words are in view (what stands under them can be read). */
+  const atEnd = useCallback(() => base.current !== null && endInView(blockIds, heights.current, base.current, y.current, view.current), [blockIds]);
+
   /** How far the note is scrolled now (a link's "Back to where you were" returns to it). */
   const scrollY = useCallback(() => y.current, []);
 
@@ -379,5 +386,5 @@ export function usePosition(
   }, [blockIds, setMoved]);
 
   here.current = current;
-  return { scrollRef, current, reading, stoppedAt, placed, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, columnWidth, saveAt, saveHere, nearView: nearViewNow };
+  return { scrollRef, current, reading, stoppedAt, placed, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, columnWidth, atEnd, saveAt, saveHere, nearView: nearViewNow };
 }

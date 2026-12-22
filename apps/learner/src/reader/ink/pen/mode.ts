@@ -81,7 +81,7 @@ export const FINGER_OFF_SAID = 'Draw with a finger is off: a pen is in use.';
 export const fingerOffSaid = (m: Pick<PenMode, 'finger'>): string | null => (m.finger ? FINGER_OFF_SAID : null);
 
 /** What is kept clear above where her pen came down: one line of the note on a tablet (her stroke rises from it). */
-export const PEN_CLEAR = type.noteLarge.line;
+export const PEN_CLEAR = type.readWide.line;
 
 /**
  * How much of the note's view, from its top, may go under the pen's bar as it docks (`ReaderScreen`'s `topRoom`; R1-176

@@ -2,6 +2,7 @@ import type { Block, BlockMark } from '@skillrx/contracts';
 import { font, radius, type as typeScale } from '@skillrx/tokens';
 import { useReaderLayout } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
+import { useGrown } from '../textSize';
 import { useReaderTheme } from '../theme';
 import { BoxLabel } from './BoxLabel';
 import { PageRef } from './PageRef';
@@ -17,19 +18,20 @@ type ListLike = Extract<Block, { type: 'list' | 'summary' }>;
  */
 export function ListView({ block, pageRef, mark }: { block: ListLike; pageRef: string | null; mark?: BlockMark['mark'] }) {
   const t = useReaderTheme();
+  const grow = useGrown();
   const pad = useBoxPad(styles.card.borderWidth);
   const { layoutClass } = useReaderLayout();
   const summary = block.type === 'summary';
   const items = summary ? block.points : block.items;
   const numbered = block.type === 'list' && block.style === 'number';
-  const size = summary ? typeScale.body : layoutClass === 'phone' ? typeScale.note : typeScale.noteLarge;
+  const size = summary ? typeScale.body : layoutClass === 'phone' ? typeScale.read : typeScale.readWide;
   const text = { fontFamily: summary ? font.ui : font.note, fontSize: size.size, lineHeight: size.line, color: t.body };
   return (
     <View style={[styles.list, summary && [styles.card, pad === undefined ? null : { paddingHorizontal: pad }, { backgroundColor: t.surface, borderColor: t.border }]]}>
       {summary ? <BoxLabel mark={mark} style={[styles.label, { color: t.muted }]}>Summary<PageRef label={pageRef} /></BoxLabel> : null}
       {items.map((item, i) => (
         <View key={item.id} style={styles.item}>
-          <Text style={[text, styles.marker, { color: t.muted }]}>{numbered ? `${i + 1}.` : '•'}</Text>
+          <Text style={grow([text, styles.marker, { color: t.muted }])}>{numbered ? `${i + 1}.` : '•'}</Text>
           <Rich serif={!summary} spans={item.text} anchor={{ block: block.id, part: item.id }} style={[text, styles.flex]}>
             {!summary && i === items.length - 1 ? <PageRef label={pageRef} /> : null}
           </Rich>

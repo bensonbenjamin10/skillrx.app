@@ -128,3 +128,14 @@ export function beginsAtStart(ids: readonly string[], furthest: string | null): 
   const reached = furthest ? ids.indexOf(furthest) : -1;
   return reached <= Math.floor(ids.length / 10);
 }
+
+/** What must show of the note's end, under its last block, for the end to count as reached. */
+const END_SHOWN = 40;
+
+/** Whether the note's last block has its foot in view, with a little of the end under it. False until all are measured. */
+export function endInView(ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, scrollY: number, view: number): boolean {
+  const last = ids[ids.length - 1];
+  const top = last === undefined || view <= 0 ? undefined : blockTop(ids, heights, last);
+  const height = last === undefined ? undefined : heights.get(last);
+  return top !== undefined && height !== undefined && base + top + height + END_SHOWN <= scrollY + view;
+}

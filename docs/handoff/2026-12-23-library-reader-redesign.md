@@ -7,7 +7,7 @@ Decision: docs/adr/ADR-0035. Work: LEDGER R1-263 to R1-268. Branch: claude/proje
 
 - R1-263, server and rules: merged, PR 254.
 - R1-264 and R1-265, the Library: merged, PR 255.
-- R1-266, the reader. Part 1 (hiding bar, section line, "You stopped here", Contents, note's head, offline line): in review. Part 2 (the end of a note with what is next, Aa with text size): next.
+- R1-266, the reader. Part 1 (hiding bar, section line, "You stopped here", Contents, note's head, offline line): merged, PR 256. Part 2 (reading to the end finishes the note, what is next, Aa with text size, the daily-limit foot): in review.
 - R1-267: questions answered in place, tables as rows on a phone. Also there: the phone's 20-point gutters on both sides (the text starts at 34 now, because the margin marks have a lane of their own).
 - R1-268: 672 at 20/32 on tablets and the web, the margin beside it, the pen's tools in the bar. Also there: whether a tablet on its side opens with the contents beside the note (today) or closed (board ReaderSide).
 

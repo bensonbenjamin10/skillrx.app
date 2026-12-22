@@ -87,7 +87,17 @@ function probe() {
   await p.getByLabel('Mobile number').fill(phone);
   await step('send-code', () => p.getByRole('button', { name: 'Send code on WhatsApp' }).click());
   await step('enter-code', () => p.getByLabel('6-digit code').fill('000000'));
-  await step('finish', () => p.getByRole('button', { name: 'Finish topic' }).click());
+  // The note is flung to its end, so the end asks (ADR-0035 §4); the first finish ever leads on to the first win.
+  await step('finish', async () => {
+    const read = p.getByRole('button', { name: 'Mark as read' });
+    await p.mouse.move(W / 2, H / 2);
+    for (let i = 0; i < 40 && !(await read.count()); i++) {
+      await p.mouse.wheel(0, 2000);
+      await p.waitForTimeout(100);
+    }
+    await read.click();
+  });
+  await step('to-first-win', () => p.getByRole('button', { name: 'Continue' }).click());
   await step('first-win', () => p.getByRole('button', { name: 'Not now' }).click());
   await step('reload-today', () => p.reload());
   // The tabs (R1-36): Today → Library → Back → Library → a note → Back → Today. No blank frame, no page load, and

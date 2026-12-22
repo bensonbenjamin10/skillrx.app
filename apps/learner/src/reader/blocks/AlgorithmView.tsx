@@ -3,6 +3,7 @@ import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Anchored } from '../rx/Anchored';
+import { useGrown } from '../textSize';
 import { useReaderTheme } from '../theme';
 import { BoxLabel } from './BoxLabel';
 import { useBoxPad } from './useBoxPad';
@@ -18,6 +19,7 @@ type Step = { nodeId: string; choice?: number };
  */
 export function AlgorithmView({ block, pageRef, mark }: { block: AlgorithmBlock; pageRef: string | null; mark?: BlockMark['mark'] }) {
   const t = useReaderTheme();
+  const grow = useGrown();
   const pad = useBoxPad(styles.card.borderWidth);
   const [path, setPath] = useState<Step[]>([{ nodeId: block.nodes[0]!.id }]);
   const node = (id: string) => block.nodes.find((n) => n.id === id)!;
@@ -39,7 +41,7 @@ export function AlgorithmView({ block, pageRef, mark }: { block: AlgorithmBlock;
         return (
           <View key={`${step.nodeId}-${depth}`} style={styles.step}>
             {depth > 0 ? <Text style={[styles.arrow, { color: t.muted }]}>↓</Text> : null}
-            <Text style={[styles.node, { color: t.ink, borderColor: t.control, backgroundColor: t.panel }]}><Anchored anchor={{ block: block.id, part: n.id }} text={n.text} /></Text>
+            <Text style={grow([styles.node, { color: t.ink, borderColor: t.control, backgroundColor: t.panel }])}><Anchored anchor={{ block: block.id, part: n.id }} text={n.text} /></Text>
             <View style={styles.branches}>
               {n.branches.map((br, i) => {
                 const on = step.choice === i;
@@ -51,7 +53,7 @@ export function AlgorithmView({ block, pageRef, mark }: { block: AlgorithmBlock;
                     onPress={() => choose(depth, i)}
                     style={[styles.branch, { borderColor: on ? t.teal : t.control, backgroundColor: on ? t.tealTint : t.surface }]}
                   >
-                    <Text style={[styles.branchText, { color: on ? t.tealText : t.ink }]}>{br.label}</Text>
+                    <Text style={grow([styles.branchText, { color: on ? t.tealText : t.ink }])}>{br.label}</Text>
                   </Pressable>
                 );
               })}
@@ -61,7 +63,7 @@ export function AlgorithmView({ block, pageRef, mark }: { block: AlgorithmBlock;
       })}
       {outcome ? (
         <View style={[styles.outcome, { backgroundColor: t.tealTint }]}>
-          <Text style={[styles.outcomeText, { color: t.tealText }]}>{outcome}</Text>
+          <Text style={grow([styles.outcomeText, { color: t.tealText }])}>{outcome}</Text>
         </View>
       ) : null}
       {path.length > 1 || last.choice !== undefined ? (

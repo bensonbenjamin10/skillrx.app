@@ -1,6 +1,6 @@
 import type { Block } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
-import { READER_TABLE, useFontScale, useReaderLayout } from '@skillrx/ui';
+import { READER_TABLE, useReaderLayout } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type TextStyle } from 'react-native';
 import { PEN_ON } from '../ink/flag';
@@ -9,6 +9,7 @@ import { tableRings } from '../rx/noteMarks';
 import { ringOfRow, ringOfTable } from '../rx/ring';
 import { RxRing } from '../rx/RxRing';
 import { useRings, useRowRings } from '../rx/select';
+import { useGrown, useNoteScale } from '../textSize';
 import { useReaderTheme } from '../theme';
 import { firstColumnShort } from './boxEdge';
 import { PageRef } from './PageRef';
@@ -42,7 +43,8 @@ export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef
   const column = room ?? layout.contentWidth;
   const lane = room === undefined ? layout.markLane : 0;
   const wideWidth = room ?? layout.wideWidth;
-  const scale = useFontScale();
+  const scale = useNoteScale();
+  const grow = useGrown();
   const n = block.columns.length;
   // On a phone the frame runs from margin to margin, into the mark lane (`BlockView` moves the block there), and the
   // first column's words stay on the note's line: `first` is what its side padding lacks (board ReaderLayout, rule 1).
@@ -100,7 +102,7 @@ export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef
             <View style={{ width }}>
               <View style={styles.row} onLayout={(e) => rows.onRow(null, e.nativeEvent.layout.height)}>
                 {block.columns.map((c, i) => (
-                  <Text key={i} style={[cell, { width: widths[i] }, i === 0 && firstPad, styles.head, WHOLE_WORDS, { color: t.ink }, i === n - 1 && styles.last]}>{c}</Text>
+                  <Text key={i} style={grow([cell, { width: widths[i] }, i === 0 && firstPad, styles.head, WHOLE_WORDS, { color: t.ink }, i === n - 1 && styles.last])}>{c}</Text>
                 ))}
               </View>
               {block.rows.map((r, j) => (

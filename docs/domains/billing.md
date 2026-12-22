@@ -367,7 +367,8 @@ over the list without loading the note (two columns: the preview's Open becomes 
 are used." with Recall filled and See plans outlined). Only a note billing meters is held: each Library row of Home
 and of a part carries `metered` (R1-186), so the taster, and every note for a doctor with a plan or a grant, always
 opens. In the note, the top bar reads "Back at 4 am" under
-the note's name, and the stop reads "You finished this section. Free reading is back at 4 am." with Recall and See plans. The list
+the note's name, and the stop is a grey block (board ReaderPhoneLimit): "You finished this section", "Free reading is back at 4 am. Your place
+is saved.", then Recall 8 cards and See plans. A heading with nothing open under it is not drawn last (`openBlocks`). The list
 reads the meter and Today's count together each time it comes into focus and changes once both have answered (its
 first frame starts from the last meter any screen read while it still holds, kept in memory per doctor; until then it
 shows its loading shapes and a tap waits), so no chip is drawn and then taken away; the callers hand the sheet the count

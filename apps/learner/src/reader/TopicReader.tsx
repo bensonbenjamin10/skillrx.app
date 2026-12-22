@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { useColorScheme } from 'react-native';
 import { ReaderStates } from './ReaderStates';
 import { ReadingView } from './ReadingView';
+import { TextSizeProvider } from './TextSizeProvider';
 import { ReaderThemeContext, themeFor } from './theme';
 import { useThemePref } from './useThemePref';
 import { useTopicData } from './useTopicData';
@@ -25,7 +26,9 @@ export function TopicReader({ slug, at, listen }: { slug: string; at?: string; l
   return (
     <ReaderThemeContext.Provider value={theme}>
       {load.state === 'ready' ? (
-        <ReadingView key={slug} slug={slug} openAt={at} listenNow={listen} data={load.data} pref={pref} onPref={setPref} onClose={onClose} onReload={retry} />
+        <TextSizeProvider>
+          <ReadingView key={slug} slug={slug} openAt={at} listenNow={listen} data={load.data} pref={pref} onPref={setPref} onClose={onClose} onReload={retry} />
+        </TextSizeProvider>
       ) : (
         <ReaderStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onClose={onClose} />
       )}

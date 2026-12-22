@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beginsAtStart, blockAtLine, blockTop, firstBlockInView, isDoctorsScroll, laterOf, markLine, playerOffset, READ_LINE, restoreOffset, revealOffset, wholeOffset } from './position';
+import { beginsAtStart, blockAtLine, blockTop, endInView, firstBlockInView, isDoctorsScroll, laterOf, markLine, playerOffset, READ_LINE, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const ids = ['a', 'b', 'c', 'd'];
 const heights = new Map([
@@ -135,5 +135,20 @@ describe('a play link brings its video into view (R1-159, review U1)', () => {
     expect(playerOffset(0, 844, 900, 197)).toBe(828);
     expect(playerOffset(1000, 844, 900, 197)).toBe(828);
     expect(playerOffset(0, 0, 40, 197)).toBe(0);
+  });
+});
+
+describe('the end of the note in view (R1-266)', () => {
+  // The column starts at 100: a 120, b 300, c 80, then d.
+  const all = new Map([...heights, ['d', 200]]);
+  it('is reached once the last block’s foot and a little of the end show', () => {
+    const foot = 100 + 120 + 300 + 80 + 200;
+    expect(endInView(ids, all, 100, foot + 40 - 600, 600)).toBe(true);
+    expect(endInView(ids, all, 100, foot + 39 - 600, 600)).toBe(false);
+  });
+  it('is not reached before the note is laid out, or cut before its last block', () => {
+    expect(endInView(ids, new Map([['a', 120]]), 100, 9999, 600)).toBe(false);
+    expect(endInView(ids, all, 100, 9999, 0)).toBe(false);
+    expect(endInView([], all, 100, 9999, 600)).toBe(false);
   });
 });

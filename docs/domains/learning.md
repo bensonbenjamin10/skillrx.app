@@ -1420,6 +1420,28 @@ it; the furthest block reached gives the last one she sees before it (`reachedSh
 **The note's head:** title, one trust line whose tap lists the sources, and the warm-up as one row until she takes it
 (`WarmupRow`). **Offline** is one quiet line under the bar: "Offline. 2 answers waiting to send."
 
+**The end of the note** (R1-266; ADR-0035 §4; boards ReaderPhoneEnd, StateFinishFailed; `useNoteEnd.ts`, `noteEnd.ts`,
+`NoteEnd.tsx`, `NextUp.tsx`): reading to it finishes the note. It counts on her own scroll, with the last block's foot in
+view for a second, no voice reading, and at least a fifth of the note's minutes spent in front of her on this device,
+over every visit (`readToEnd`, `useReadSoFar`): a note flung to its end and opened there again still asks. Otherwise the
+end offers "Mark as read". A note finished before reads "Read" and is brought up to date by itself, never asked. She stays
+on the note: "Read, 4 of 6 right" (the server's `summary`), when the missed checks come back (cards are due the day after
+the answer and the sure ones lead, so "tomorrow" is said only when all were answered in this visit; else "in recall"),
+and "Go back to the 2 you missed". A check answered after the finish is counted again (`GET …/summary`). Under it, what `GET /v1/today` offers now, never this note, with its minutes: "Read
+next" and "Done for now" (Today). A doctor's first finish ever offers "Continue" to the first win instead, and Back goes
+there too, waiting up to 2.5 s for a finish on its way (a phone's own back gesture does not; Me → Notifications sets the same reminder). A finish that fails says
+"Couldn't save that you finished" with Try again, and is sent by itself when the device is back online while the note is
+open; the end place is kept for the next save. Listen's end card
+still has its Finish topic, which finishes and leaves.
+
+**Text and theme** (Aa; board ReaderPhoneAa; `ThemePicker.tsx`, `textSize.ts`, `textStops.ts`): a sheet on a phone, a card
+under the button on tablet and web. Text size has five stops (0.88 to 1.25; the middle is 18/28 on a phone, 20/32 on
+tablet and web), over the device's own text size, kept on the device. `Rich` grows every run of the note; a plain `Text`
+of the note uses `useGrown`, and anything measured by the words' size uses `useNoteScale`. Her line stays where it is as
+the size changes. Ink written at one size shows in a card at another, as with the device's size (`INK_LAYOUT` 2; My marks
+draws older ink at the sizes it was written over). "Match this device's dark mode" is on until she picks a page. My marks
+is in the contents, no longer here.
+
 **The Contents list and its one button** (R1-82, redrawn by R1-266; boards ReaderPhoneContents, ReaderWeb; D-50;
 `SectionList.tsx`, `SectionRow.tsx`, `ContentsDoor.tsx`, `packages/ui/src/useContents.tsx`). Each section by name, with a
 teal tick once read, "2 min left" in teal where she is, or its minutes, and in amber "1 check missed" for a quick check
@@ -1615,14 +1637,13 @@ doctor's own highlighter, a haptic on a failure, a spoken name for kept words, a
 KeepLook; rules 4, 5, 8 and 10 to 12 of `design/reviews/keep-marks/spec.md`; `reader/marks/`: `markRows.ts` (pure,
 pinned by `markRows.test.ts`), `MyMarks`, `MarkRowView`, `useMyMarks`, `MarksDoor`; `reader/NoteToast`,
 `reader/noteToasts.ts`; `SideDrawer` in `packages/ui`). The doctor's highlights in the open note, as a list in the note's order (`placeOf`: block, the whole
-thing before its parts, part, cell, range). Flow: a doctor with kept marks opens the Aa menu → "My marks (5)" → the
+thing before its parts, part, cell, range). Flow: a doctor with kept marks opens Contents → "My marks" → the
 list → taps a row → the note opens at that place; or taps "Remove" → the mark leaves the list and the note at once →
 "Removed from My marks." with Undo for 6 seconds → Undo puts it back, or the toast goes and
 `DELETE /v1/learning/highlights/:id` is sent. **Where it opens:** beside the note where Ask Rx is a side panel (a
 tablet on its side, the web; it takes Ask Rx's place and the explanation's, and each keeps its state), a drawer from
-the right, 420 wide, on a tablet held upright, a tall sheet on a phone. **Doors:** "My marks (5)" under the themes in
-the Aa menu (the one way to it on a phone; the menu closes first), the same row at the foot of the section list and
-of the Contents drawer, the yellow tab of a kept whole thing in the note (a 44 px button named for what it is on:
+the right, 420 wide, on a tablet held upright, a tall sheet on a phone. **Doors:** "My marks" with its count at the foot of the
+section list, the Contents drawer and a phone's Contents sheet (which closes first), the yellow tab of a kept whole thing in the note (a 44 px button named for what it is on:
 "Kept from Rx: Row, Inflammatory. Opens in My marks"; the row it opens is edged for 2.4 seconds), and the link
 "My marks" on the strip where "Keep them" found the note full. **A row** says where the mark came from and its section
 ("Kept from Rx · The four causes", "Highlight · …"), then the words on the highlight yellow, or for a whole thing the
