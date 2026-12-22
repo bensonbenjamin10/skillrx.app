@@ -27,3 +27,11 @@ Coverage map for the whole chapter: see hnrare-mucosal-melanoma.media.md.
 14. RMS IMRT series (Wolden 95%, McDonald 100% local control) (8e).
 15. EMP: 80% upper aerodigestive tract; 40-50 Gy (ILROG 2018); consistent with myel-solitary-plasmacytoma.
 16. India block: TMC and NCG sarcoma guidance exist (named generally); radiation-induced sarcoma after oral cancer RT is a general statement, no Indian series cited.
+
+## Reviewer check (22 Dec 2026)
+
+- AJCC 8th head and neck soft tissue sarcoma (Verify 4): confirmed against the CAP/AJCC template (U Michigan copy): T1 2 cm or less, T2 over 2 to 4 cm, T3 over 4 cm, T4a orbit, skull base or dura, central compartment viscera, facial skeleton or pterygoid muscles, T4b brain parenchyma, carotid encasement, prevertebral muscle or CNS via perineural spread; no stage groups. No change needed.
+- Farhood 88% vs 20% at 10 years: matches the 8e text.
+- Removed "about half of distant metastases appear only after a local recurrence" (b-hns-behav, q-hns-death): no source found; replaced with the Princess Margaret figure from the 8e text (about two thirds of deaths from uncontrolled local disease, 73 patients).
+- b-hns-rtwhen boost sentence was internally inconsistent ("in both ... after postoperative"); now states the older 50-60 Gy plus 10-15 Gy boost advice for close (3 mm or less) or positive margins.
+- b-hns-dose rows d1 and d3 reworded further from Table 54.15.

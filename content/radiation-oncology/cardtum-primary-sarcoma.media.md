@@ -70,3 +70,24 @@ limits (the 8e quotes both), neoadjuvant chemotherapy for right-heart sarcoma (H
 12. QUANTEC heart: pericardial mean under 26 Gy, V30 under 46%; V25 under 10% for under 1% 15-year cardiac mortality. Lung V20 30 to 35%, MLD 20 to 23 Gy. Oesophagus mean under 34 Gy. Cord 50 Gy, 0.2%.
 13. AAPM TG-101 and UK SABR Consortium named for SBRT limits without numbers.
 14. India block: NCG referral and PM-JAY package coverage of sarcoma chemotherapy and RT (general statement; check package names if a reviewer wants specifics).
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Chapter 60 read once from Drive (not stored). Coverage map checked against the chapter's sub-headings: complete; no
+gaps a resident needs. Originality: no sentence, table or caption copied or closely paraphrased; tables are our own.
+Pictures downloaded and viewed: both real, match captions, no faces or brands; sha256 and CC BY licences re-checked.
+
+Confirmed or fixed against sources:
+- Verify 8 (Houston Methodist): Abu Saleh WK, Ramlawi B et al. Ann Thorac Surg 2017;104(1):90-96. 44 right-heart
+  sarcomas (68% angiosarcoma), 73% neoadjuvant chemotherapy; median survival about 20 vs 9.5 months; R0 53.5 vs R1 9.5
+  months; authors conclude it enhances R0 resectability. Numbers now added to b-ct-systemic and c-ct-neo.
+- Verify 10 (SBRT): Corradini 2021 (Radiat Oncol 16:60, PMC7995725): 4 patients, all recurrent after surgery; prescribed
+  5 x 7 Gy (3 patients) and 5 x 6 Gy (1); mean GTV dose 38.9 Gy (30.1-41.1). Fixed r-cd-sbrt ("30 to 35 Gy in 5,
+  mean GTV about 39 Gy"), the b-ct-mrplan caption and q-ct-sbrt (now "roughly 24 to 36 Gy in 3 to 5").
+- Verify 11 (carbon ions): Aoka 2004 (Lancet Oncol 5:636) was a right atrial angiosarcoma, 64 Gy (RBE) in 4 Gy
+  fractions (16), locally controlled at 18 months, lung metastases at 4 months (per Corradini 2021 table 5 and the 8e).
+  A separate 2020 Japanese case (spindle cell sarcoma, PMC7528050) used the same 64 Gy in 16. Row r-cd-c now names Aoka.
+- Verify 12: QUANTEC heart, lung, oesophagus and cord numbers match Gagliardi, Marks, Werner-Wasik and Kirkpatrick 2010.
+- Verify 7, 5, 6: match the 8e text and its cited sources (Putnam 1991, Burke 1992, Llombart-Cussac 1998, Burke and
+  Virmani Cancer 1993;71:1761).
+Still uncertain: Verify 14 (PM-JAY package names) left general.

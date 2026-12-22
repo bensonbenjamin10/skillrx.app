@@ -20,7 +20,7 @@
 | High-risk cHL (GPOH-HD 95, C1 TG-3, COG 59704, AHOD0831, AHOD1331, HLHR13, EuroNet-PHL-C2) | `h-pl1-high`. Left out: COG 59704 BEACOPP detail (superseded; toxicity noted only by drug principles) |
 | NLPHL; refractory or relapsed HL | pedlym-hl-isrt-late-effects `h-pl2-nlphl` |
 | Modern RT techniques, simulation, target delineation, dose, planning, complications | pedlym-hl-isrt-late-effects |
-| HL: Future investigations (PET volume, ctDNA, host genetics) | left out: research directions only; AHOD2131 and S1826 covered in b-pl1-new |
+| HL: Future investigations (PET volume, ctDNA, host genetics) | left out: research directions only; AHOD2131 and S1826 covered in b-pl1-new; EuroNet-PHL-C2 results (post-8e) added in b-pl1-c2 |
 | Non-Hodgkin lymphoma (all sub-headings) | pedlym-nhl-radiation |
 
 ## Media per section
@@ -52,3 +52,13 @@
 12. GPOH-HD 2002 TG-1: 93% vs 92% 5-year EFS; boosts to 30 Gy (<75% reduction) or 35 Gy (>100 mL).
 13. InPOG-HL-15-01: design described only; no numbers. Check publication details.
 14. Anthracycline cap 250 mg/m², bleomycin 60-100 U/m² (fibrosis >400 U/m²), etoposide 5 g/m²: from 8e.
+
+## Reviewer pass (independent reviewer, 22 Dec 2026; chapter 97 read once from Drive, copy deleted)
+
+- Coverage map checked against the chapter's sub-headings: complete. Originality: no sentence, table or caption copied; two near-paraphrases reworded (b-pl1-present collateral sentence; b-pl1-workup PET stage-change sentence now says "changes the stage, usually upward" as the 8e data say, not "upstages").
+- Verify 1 EuroNet-PHL-C2: CONFIRMED NCT02684708 (the 8e's NCT01026220 is not C2). Results added to b-pl1-c2 as provisional: interim randomised TL2/3 analysis (ISHL abstract, hodgkinsymposium.org abstract 808): ~2,249 evaluable; 3-year EFS adequate responders DECOPDAC-21 96.0% vs COPDAC-28 91.2% (p=0.0001); inadequate responders 85.7% vs 88.3% (non-inferior); RT 12.8% vs 35.6%. TL1 (early, no risk factors): Mascarin et al. SSRN preprint 2025 (not peer reviewed): 444 patients, 87.3% adequate, 2 OEPA + 1 COPDAC without RT, 5-year EFS 95.7%. Replace with the journal papers when they appear.
+- Verify 11: "about half avoided radiation" was wrong; 514 of 1,287 (40%) in TG-2/3 were adequate responders. Fixed in b-pl1-c1-tg23.
+- Verify 13 InPOG-HL-15-01: CONFIRMED and numbers added to b-pl1-india: Mahajan A et al. Pediatr Blood Cancer 2021;68(10):e29219 (410 enrolled, 27 centres; early stage 134, RT 40%, 5-year EFS 94%, OS 95.5%); Jain S et al. Leuk Lymphoma 2022;63(5):1111-1118 (advanced 262; RT 111; 5-year EFS 81.1%, OS 90.8%; EFS 89% with vs 74.2% without RT).
+- Verify 9 AHOD1331 boost: 8e says 9 Gy boost when the final PET is Deauville 3-5; b-pl1-1331 and q-pl1-1331 (option D) aligned. Full NEJM methods not re-read (paywalled).
+- AHOD0831 (Kelly KM et al. Br J Haematol 2019, PMC6857800): 91.9% is the 4-year SECOND EFS (primary endpoint; a salvaged first relapse is not an event); first EFS about 80% (3-year 81%, 5-year 79.1%), which is the 80% printed in the 8e Table 97.4; 5-year OS 95%. b-pl1-0831 corrected (it called 91.9% plain EFS).
+- Other trial numbers (AHOD0031, AHOD0431, GPOH-HD 2002, C1 TG-1, VAMP, HLHR13, CHIPS 27%) match the 8e text.

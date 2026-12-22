@@ -45,3 +45,22 @@ Licence checked: PMC8473532 license_code "CC BY" (S3 JSON, 22 Dec 2026). 686 x 1
 19. van Sörnsen de Koste et al., Phys Imaging Radiat Oncol 2021: 20 patients, 5 fractions of 8-10 Gy, ipsilateral V20 best correlated with volume loss (median 6%); function stable in 18 tested.
 20. Adrenal motion "about 1 cm or more" cranio-caudal and fasting 2-3 hours: practice, not a guideline number.
 21. India block: EGFR/ALK prevalence in Indian NSCLC and AERB licensing for radionuclide therapy (general; reviewer to check sources).
+
+## Reviewer check (independent reviewer, 22 Dec 2026)
+
+- Item 11 belzutifan: confirmed, FDA approval 14 May 2025 (LITESPARK-015), adults and children 12 and over with
+  locally advanced, unresectable or metastatic PPGL (fda.gov). Block now gives month and indication.
+- Item 13 iobenguane (Azedra): Lantheus announced in Aug 2023 that it would stop production, making it into Q1 2024
+  (pheopara.org). "Withdrawn from the US market in 2024" reworded to "production stopped early 2024".
+- Item 14 Breen: the paper is **Adv Radiat Oncol 2018;3:25-29**, not IJROBP. 41 patients, 107 sites, median 40 Gy;
+  5-year LC 81%; 91% with BED10 53 Gy or more vs 62% below; symptoms improved at 94% of symptomatic sites (DOAJ
+  abstract). The "45 to 50 Gy" inference replaced by the paper's BED10 53 threshold (45 Gy in 25 = BED10 53.1).
+- Item 18 TG-101: renal cortex 200 cm³ 16 / 17.5 Gy, liver 700 cm³ 19.2 / 21 Gy, cord 0.35 cm³ 18 / 23 Gy and max
+  21.9 / 30 Gy, duodenum max 22.2 / 32 Gy confirmed in two secondary copies of the table. **Duodenum 5 cm³ for
+  3 fractions is 16.5 Gy, not 15.6 Gy** (fixed); 5 fractions given as "about 18 Gy" (copies show 18; the original may
+  read 18.3). Renal hilum two thirds 23 Gy (5 fractions) confirmed; the 3-fraction 18.6 Gy appears only in a garbled
+  secondary copy, kept as consistent with the table's pattern. A later TG-101 revision changed some parallel-organ
+  limits (lung, liver, renal cortex): caption now says so.
+- VHL phaeochromocytoma frequency (book 25%) added to b-ph-genetics as 10-25%.
+- Picture re-downloaded from S3: sha256 matches, 686 x 1027, content matches alt and caption, no faces or brands.
+- BED arithmetic in b-am-dose and q-am-bed redone: 60, 79, 72, 86 (85.5), 100, 39 Gy10, all correct.

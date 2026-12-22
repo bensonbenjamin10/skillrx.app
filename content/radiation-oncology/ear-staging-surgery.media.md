@@ -60,3 +60,18 @@ Topic 1 = ear-staging-surgery (`ears`); topic 2 = ear-rt-dose-limits (`earr`). C
 10. Endolymphatic sac tumour link with VHL (standard; included from knowledge).
 11. Morita 2016 figures from 8e Table 45.5 (OP 100%, RT 81%, CRT 52%, OP+CRT 56%).
 12. Japanese TPF / intra-arterial CRT 5-year survival near 50% for T4 (approximate).
+
+## Reviewer check (independent reviewer, 22 Dec 2026; 8e chapter read once)
+
+Coverage map checked against the 8e sub-headings: complete. Added: the 8e's local excision with a 1 cm margin for outer canal lesions versus LTBR as today's minimum (b-ears-tbr), and bone scan and angiography (b-ears-workup). Originality: no sentence, table or caption copied; outcome and Pittsburgh tables are own wording.
+
+Verify results:
+1. Pittsburgh: Moody, Hirsch and Myers (Am J Otol 2000;21(4):582-588; 32 patients) validated Arriaga 1990 and proposed the modification that put facial paresis in T4 (the earlier version, as reprinted by Gaudet 2010, had facial paralysis in T3). Higgins and Antonio (Otol Neurotol 2010; 348 pooled patients) confirmed that survival with facial palsy matches T4, "in accordance with the PITT-2000 system". Hirsch 2002 is a short revision letter; the note credits Moody 2000. CONFIRMED.
+2. Stage grouping with nodes (T1 N1 III; T2-T4 N1 IV): Moody 2000; kept. Moody 2-year survival 100/80/50/7% for T1-T4 added to b-ears-evid.
+3-4. Ogawa 2007: 87 patients, 1984-2005, 5-year OS 55%, DFS 54%; institution count not stated in the abstract, so "9 centres" changed to "several Japanese centres". DFS 83% clear margin, 55% positive, 38% gross residual (S+RT group): added to b-ears-prog.
+5. Survival by T stage: FIXED. Replaced the builder's pooled ranges with the J Clin Med 2023;12(7):2490 meta-analysis (15 series, 282 patients): 5-year OS 82.6% T1, 80.2% T2, 62.2% T3, 32.0% T4; overall 61.8%. 8e gives 40-60% with combined therapy and about 70% for early stage (consistent).
+6. Positive margin: "roughly halves survival" not supported as stated. FIXED to "doubles to triples the risk of death": J Clin Med 2023 HR 2.38 (univariate); Gore, Cureus 2022 pooled 825 patients OR 3.7 for death at 5 years; Cancers 2023;15(17):4289 (40 patients) 7 of 9 positive-margin patients recurred, DFS HR 16.5. Ihler 2015 not opened.
+7. UK guideline: real title is "Management of lateral skull base cancer: United Kingdom National Multidisciplinary Guidelines", J Laryngol Otol 2016;130(S2):S119-S124 (titles fixed). It says LTBR is the minimum operation for T1-T2; "most T2-T4 SCCs will require post-operative RT"; T1 and selected T2 without adverse histology (especially PNI) with proven clear margins may not need it. FIXED in b-ears-port-ind, algorithm, summary and card (the builder had T2 as optional, and only T1 observable).
+8. Chen WY: the paper is IJROBP 2012;82(4):1485-1493 (not 2010), 11 patients, National Taiwan University; marginal failures at the preauricular space/glenoid fossa, ear canal apex/glenoid fossa, and postauricular/parotid. FIXED year in both notes.
+9. Takenaka, Head Neck 2015;37(7):1073-1080: 752 patients, pooled 5-year OS 57%; preoperative CRT 85.7%, definitive CRT 43.6% vs surgery with or without RT 53.5%. CONFIRMED; 8e cites it as ref 70 (Nakagawa) in error.
+10. Morita 2016 numbers match 8e Table 45.5. WHO CSOM, VHL and Japanese T4 CRT figure not rechecked (left as builder's).

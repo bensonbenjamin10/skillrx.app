@@ -6,7 +6,7 @@ Chapter read from the licensed Drive copy on 22 Dec 2026. The paraganglioma, sol
 
 | Chapter sub-heading | Where it is taught |
 | --- | --- |
-| Paragangliomas: anatomy, epidemiology, presentation, workup, staging, management, surgery, RT, RT technique, results | Existing note skullbase-paraganglioma ("Head and neck paraganglioma: genetics, workup, wait-and-scan, surgery or radiotherapy, and dose"); cross-referred in hnrare-angiofibroma-sft b-hnrare-other. Gap for the consistency pass: the Glasscock-Jackson and McCabe-Fletcher classifications (Table 54.2) are not in that note (it teaches Fisch); left out here as superseded by Fisch in practice. |
+| Paragangliomas: anatomy, epidemiology, presentation, workup, staging, management, surgery, RT, RT technique, results | Existing note skullbase-paraganglioma ("Head and neck paraganglioma: genetics, workup, wait-and-scan, surgery or radiotherapy, and dose"); cross-referred in hnrare-angiofibroma-sft b-hnrare-other. The Glasscock-Jackson classification and the older McCabe-Fletcher groups (Table 54.2) were added to that note by the chapter 54 reviewer (table b-sbpg-gj, after the Fisch table). |
 | Paraganglioma workup: endolymphatic sac tumour distinction (66 Gy or more) | hnrare-angiofibroma-sft b-hnrare-other, card c-elst |
 | Solitary fibrous tumours: epidemiology, pathology, presentation, management, RT technique, results | hnrare-angiofibroma-sft, section h-sft (b-sft-what, b-sft-risk, b-sft-image, b-sft-treat, b-sft-dose, b-sft-systemic). Intracranial HPC: cross-ref to cns-meningioma-lymphoma-ependymoma |
 | Base of skull chordoma: anatomy, epidemiology, natural history, pathology, presentation, workup (Table 54.6), management, RT technique, constraints, results (photons, particles), sequelae | Existing notes skullbase-chordoma and skullbase-chondrosarcoma-limits; cross-referred in hnrare-angiofibroma-sft b-hnrare-other and hnrare-sarcomas b-hns-chondro |
@@ -70,3 +70,12 @@ Licence: PMC13633550.1.json and PMC13275972.1.json both license_code "CC BY". Si
 10. Adjuvant anti-PD-1 in mucosal melanoma: "mucosal primaries few or excluded" in the pivotal skin trials (KEYNOTE-054 excluded mucosal; CheckMate 238 status to confirm).
 11. Imatinib for KIT exon 11/13 mutations (phase 2 data; general knowledge).
 12. India block: TMC low-dose nivolumab trial (Patil, JCO 2023) is in head and neck SCC; proton centres at Apollo Chennai and TMC ACTREC.
+
+## Reviewer check (22 Dec 2026, a different agent from the builder)
+
+Chapter 54 re-read from Drive for the mucosal melanoma, angiofibroma, solitary fibrous tumour, sarcoma and paraganglioma staging sections; Drive copy deleted after reading. No sentences, tables or captions copied; two sarcoma table rows reworded further.
+
+- NCCN Head and Neck Cancers 2.2025 (MM-2, MM-3, MM-A), read in full: postoperative RT "strongly consider" for T3 N0, given for T4a and N1; high-risk dose 60-66 Gy at 2 Gy, low to intermediate risk 44-50 Gy or 54-63 Gy at 1.6-1.8 Gy; definitive 66 Gy (2.2 Gy) to 70 Gy (2 Gy); optional 48-50 Gy (2.4-3 Gy) and 30-36 Gy (6 Gy fractions); RT start under 6 weeks; adjuvant systemic therapy category 2B (nivolumab or cisplatin/temozolomide); sinonasal neck dissection only for N1, oral T4a resection with or without neck dissection. Fixed b-hnmm-port ("an option to consider for all" was wrong), b-hnmm-dose (all rows), b-hnmm-io, b-hnmm-alg, p-hnmm4, p-hnmm5, c-hnmm-dose. Verify item 6 closed.
+- Nodal rates (Verify 5): sinonasal 12% node positive at presentation and 17% neck relapse when N0 (Amit et al, Cancer 2018;124:514, 198 MD Anderson patients); oral cavity 37% N1 at presentation and 28-45% occult nodes in elective dissections (Haimowitz et al, Laryngoscope 2023;133:317, NCDB). The 8e text says 30-60% may later develop nodal disease (oral context). b-hnmm-neck and c-hnmm-neck now give these numbers.
+- Koto J-CROS (Verify 8): 260 patients (Int J Radiat Oncol Biol Phys 2017;97(5), abstract via OSTI); the 8e prose figure of 206 is a misprint (its Table 54.14 says 260). 2-year LC 83.9%, OS 69.4%; late grade 3 in 27, grade 4 in 7 (5 ipsilateral blindness, 1 ulcer, 1 second malignancy). b-hnmm-particles and r-hnmm-i1 updated.
+- Unchanged and still from the 8e text only: Krengli, Lechner, Yanagi, Takayasu, Zenda, D'Angelo figures (match the chapter).

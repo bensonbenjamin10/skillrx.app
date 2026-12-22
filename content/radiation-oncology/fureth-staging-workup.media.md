@@ -24,6 +24,8 @@
 | Chemotherapy and Multimodality | fureth-rt-chemoradiation b-fu2-chemo, b-fu2-crt, b-fu2-newer |
 | Sequelae of Therapy | fureth-rt-chemoradiation `h-fu2-tox` |
 | Future Direction | left out: a closing plea for trials, no teaching point beyond b-fu2-principle |
+| Recent series in Table 80.4 (Qian 2022 Emory, Eng 2018 UTHSCSA, Kang 2015 Seoul) | Qian's brachytherapy finding is in fureth-rt-chemoradiation b-fu2-bt-role (no numbers: abstract only, mixed sexes not confirmed); the table's ranges (5-year OS 32-59%, recurrence 58-64%) back b-fu1-fail. Eng and Kang left out as named items. Added by reviewer. |
+| Anterior lesions about 30% of cases (Natural History) | b-fu1-spread (added by reviewer) |
 | Individual older series (Grabstald, Bracken, Peterson, Mayer, Klein, Weghaupt, Chu) | left out as named items: their lessons (site, size, poor results of surgery alone for advanced disease) are carried by the series kept |
 
 Not in the chapter but added: CT/MR urography and PET-CT in place of IVU and barium enema (EAU, NCCN); follow-up schedule (EAU); NCCN postoperative and definitive doses; metastatic urothelial practice (EV-302); Gustave Roussy 2022 brachytherapy series; Indian series (TMC 2005, AIIMS 2016).
@@ -50,3 +52,12 @@ Not in the chapter but added: CT/MR urography and PET-CT in place of IVU and bar
 11. Champ 2012 SEER (722 women): median OS 42 months; OS 43%/32%; CSS 53%/46% (book).
 12. Son 2018 NCDB 2,614: 3-year OS 54% (book).
 13. EAU: PET-CT for systemic staging (stated in TMC 2025 review); note words it as "helps when equivocal".
+
+## Reviewer check (22 Dec 2026, independent reviewer; chapter 80 read once from Drive)
+
+- 4 (diverticulum): confirmed and sharpened. O'Connor et al., Transl Androl Urol 2018;7(4):703-729, 126 cases: adenocarcinoma 75%, urothelial 15%, squamous 10%. Added to b-fu1-cause, q-fu1-histo, c-fu1-div.
+- 8 (AJCC): AJCC "current staging system 2026" list (facs.org) still names the 8th edition for chapter 63 Urethra; NCCN Bladder 2.2025 prints the AJCC 8th urethra table; EAU 2026 uses TNM 2017. N1/N2 and stage groups match NCCN's reprint. Common iliac: not named in the AJCC 8th regional list (perivesical, obturator, internal and external iliac, presacral, inguinal), but SEER Summary Stage 2018 lists common iliac as regional for urethra. Could not see the AJCC chapter text, so the note no longer calls common iliac M1; para-aortic kept as distant (in neither regional list).
+- 9 (Dalbagni): the chapter gives 83% in one sentence and 89% in the table and the surgery section; the note keeps 89% DSS (table).
+- 1, 3, 6, 7, 10, 11, 12: match the chapter.
+- Originality: blocks, tables, questions and cards compared against the chapter; no copied sentences, tables or captions found in this topic.
+- Book vs newer: Table 80.1 still lists IVU and barium enema (b-fu1-modern says so); NCCN 2.2025 work-up is EUA, cystourethroscopy, TUR or transvaginal biopsy, chest imaging, pelvic MRI with and without contrast, plus CT chest-abdomen-pelvis and node biopsy for T3-T4 or palpable groin nodes.

@@ -46,16 +46,17 @@ Chapter size: about 18k tokens of text (23 PDF pages, a third of it references),
 
 ## Verify
 
-1. ARST0332 numbers: enrolled 2007 to 2012, about 530 evaluable (550 enrolled); 5-year EFS 88.9 / 65.0 / 21.2% and OS 96.2 / 79.2 / 35.5% by risk group (8e gives 89-91%, 65.0%, 79.2%, 21%, 36%).
+1. ARST0332 numbers: enrolled 2007 to 2012, 529 eligible and evaluable of 588 enrolled (38 ineligible, 21 treated on the wrong arm; Spunt 2020, PMC6946838, confirmed 22 Dec); 5-year EFS 88.9 / 65.0 / 21.2% and OS 96.2 / 79.2 / 35.5% by risk group (8e gives 89-91%, 65.0%, 79.2%, 21%, 36%).
 2. ARST0332 low-risk definition includes high grade 5 cm or less with R1 (RT 55.8 Gy). The 8e prose says "high grade 5 cm or less with R0" in one place and lists R1 with adjuvant RT in Table 94.4; we follow Spunt 2020 (R0 or R1).
 3. ARST0332 negative margin defined as 5 mm or more (8e); INSTRuCT more than 1 mm.
 4. FNCLCC: 8e Table 94.3 scores necrosis 1 to 3 and gives grade 3 as 6 to 9; the published system (Trojani 1984, Guillou 1997) scores necrosis 0 to 2, totals 2 to 8. We use the published system, matching stsrt-staging-surgery-margins. Book misprint recorded.
 5. POG grade 3 cut-offs: over 15% necrosis or over 5 mitoses per 10 HPF (Parham 1995).
 6. Nodal rates epithelioid 18%, angiosarcoma 17%, clear cell 14% (8e, ref 51). ARST0332 nodal 4%, isolated nodal OS 86%.
-7. ARST0332 local recurrence synovial 2.7%, MPNST 27.9%; 94% R0/R1 after neoadjuvant therapy; wound complications under 15%.
+7. ARST0332 local recurrence synovial 2.7%, MPNST 27.9%; 94% R0/R1 after neoadjuvant therapy; significant wound complications 11% (15 of 135 delayed-surgery patients; Spunt 2020, confirmed), the 8e says under 15%.
 8. EpSSG NRSTS 2005 results: 91/98, 76/88, 66/76, 56/70 (EFS/OS) by group; MPNST OS 58%, EFS 43%. Doses 50.4 / 54 / 50.4 to 59.4 Gy.
-9. Pooled low-risk synovial sarcoma (about 60 patients): surgery alone 3-year EFS about 90% (8e). Citation not checked (Venkatramani / Ferrari?).
-10. ARST1321 (Weiss, Lancet Oncol 2020): near-complete response 58.3 vs 22.2% in the chemotherapy cohort; 3-year EFS 76 vs 65%, p = 0.19 (8e, ref 64); wound complications higher with pazopanib (8e gives 50 vs 22%; cohort not clear, number left out).
+9. Pooled low-risk synovial sarcoma: Ferrari A et al. Eur J Cancer 2017;78:1-6 (PMC5567853), 60 patients (36 ARST0332, 24 EpSSG), R0 and 5 cm or less, surgery alone: 3-year EFS 90%, OS 100%, all 8 events local. Confirmed 22 Dec (reviewer).
+10. ARST1321 (Weiss, Lancet Oncol 2020;21(8):1110-1122, PMC7745646): near-complete response 58.3% (14/24) vs 22.2% (4/18) in the chemotherapy cohort, confirmed. **Book error fixed (reviewer, 22 Dec):** the 8e (from the 2022 ASCO abstract) gives "3-year EFS 76 vs 65%, p = 0.19"; the final report (Weiss, J Clin Oncol 2023, doi 10.1200/JCO.23.00045) gives 3-year EFS 52.5 vs 50.6% (p = 0.87) and 3-year OS 75.7 vs 65.4% (p = 0.19), so 76 vs 65 is OS. Note now says so. Wound complications higher with pazopanib (8e gives 50 vs 22%; cohort not clear, number left out).
+15. **ARST1321 boost rules (reviewer, 22 Dec, Lancet Oncol 2020 methods and the protocol schema on ClinicalTrials.gov NCT02180867):** 45 Gy in 25 preoperatively; no boost after R0; R1 boost 16.2 Gy "highly recommended but optional"; R2 boost 21.6 Gy or re-resection required. The 8e says ARST1321 boosted only gross disease, with 19.8 Gy: contradicted by the primary source; notes corrected (b-nr1-1321, and in topic 2 b-nr2-dose, b-nr2-boost, q-nr2-dose, q-nr2-boost, summary). Non-chemotherapy cohort RT dose not verified, so the note no longer gives a number for it.
 11. BERNIE: no EFS gain (8e gives 2-year EFS 41% in both arms; number left out).
 12. NF1 lifetime MPNST risk about 10% (8e "around 10%"; literature 8 to 13%).
 13. FNCLCC not recommended for MPNST, angiosarcoma, ASPS, clear cell and epithelioid sarcoma (WHO/CAP guidance; from knowledge).

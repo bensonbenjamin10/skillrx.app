@@ -38,3 +38,7 @@ Licence: PMC13782098.1.json license_code "CC BY". Sizes 1350x2005 and 865x2500 (
 ## Review (independent reviewer, 22 Dec 2026)
 
 Every number checked against chapter 42 (Tables 42.3 and 42.5, dose and metastasis sections). BED arithmetic in q-sbpg-bed and b-sbpg-mets recalculated: correct. Added: population prognostic factors (b-sbpg-epi), no routine biochemical follow-up for non-secreting tumours (b-sbpg-biochem), indications for surgery over RT (b-sbpg-wait), FIRSTMAPPP effect size and the belzutifan approval (b-sbpg-systemic, new card c-sbpg-belz). Rewritten in our own structure: b-sbpg-wait, b-sbpg-volumes. India block: Ladakh sentence now states reasoning (hypoxia), not an unsourced incidence claim.
+
+## Added by the chapter 54 reviewer (22 Dec 2026)
+
+- New table b-sbpg-gj after the Fisch table: Glasscock-Jackson types I-IV for tympanic and jugular tumours, plus the older McCabe-Fletcher groups I-III (Perez 8e chapter 54, Table 54.2, a modification published by Wang et al 1988). Checked against a tabulated reproduction (World J Clin Cases 2024, PMC11185345 Table 1). Alias "Glasscock-Jackson classification" added. No card added (section h-sbpg-dx is at its 5-card tuning limit). Fisch was already taught (b-sbpg-fisch, q-sbpg-fisch).

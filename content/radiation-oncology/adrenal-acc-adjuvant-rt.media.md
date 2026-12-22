@@ -10,7 +10,7 @@ T1 = adrenal-acc-adjuvant-rt, T2 = adrenal-pheo-mets-sbrt.
 | --- | --- |
 | Anatomy (relations of each gland, arteries, single vein by side, lymph drainage incl. retrocrural and liver) | T1 b-acc-anat, b-acc-neigh |
 | Epidemiology: adrenal cortical tumours (incidence, bimodal age, sex and function, hereditary syndromes) | T1 b-acc-epi (Lynch and FAP added from ESE-ENSAT 2018), b-acc-present. Left out: US case counts and death share (epidemiology detail) |
-| Epidemiology: adrenal medulla tumours (ganglioneuroma, neuroblastoma, phaeochromocytoma prevalence, malignancy rate, MEN2, VHL, NF1) | T2 b-ph-what, b-ph-genetics. Neuroblastoma and ganglioneuroma left out here: taught in the neuroblastoma notes (nbl-*) |
+| Epidemiology: adrenal medulla tumours (ganglioneuroma, neuroblastoma, phaeochromocytoma prevalence, malignancy rate, MEN2, VHL, NF1) | T2 b-ph-what, b-ph-genetics (VHL 25% from the book added by reviewer). Neuroblastoma and ganglioneuroma left out here: taught in the neuroblastoma notes (nbl-*) |
 | Natural history (function share, side, size, incidentaloma under 4 cm, spread, survival; Table 83.1 TNM) | T1 b-acc-present, b-acc-tnm (own layout from AJCC 8th/ENSAT), b-acc-tnm-old (book grouping differs); T2 b-ph-what for malignant phaeochromocytoma spread |
 | Clinical presentation: cortical (Cushing, virilisation, child vs adult, non-functioning) | T1 b-acc-present |
 | Clinical presentation: phaeochromocytoma (inherited vs sporadic site, bilaterality, size over 4 cm, triad, normotension) | T2 b-ph-present, b-ph-genetics |
@@ -20,7 +20,7 @@ T1 = adrenal-acc-adjuvant-rt, T2 = adrenal-pheo-mets-sbrt.
 | Workup: Cushing (ACTH, DHEA-S, dexamethasone; large inhomogeneous mass suspicious) | T1 b-acc-hormones, b-acc-present |
 | Pathologic classification (size, repeat imaging intervals, Table 83.3, phaeochromocytoma histology, FNA limits) | T1 b-acc-path (Weiss, Ki-67, WHO 2022 grade added), b-acc-imaging (repeat-imaging intervals updated to ESE-ENSAT 2023); T2 b-ph-what. Table 83.3 connective tissue tumours (myelolipoma etc.) left out: benign, no radiation role |
 | General management: incidentaloma follow-up, surgery (OA vs MIA, margin, en bloc, thrombus, lymphadenectomy), debulking, neoadjuvant chemo | T1 b-acc-surg, b-acc-imaging |
-| General management: adjuvant risk groups, Ki-67, mitotane (response rates, Terzolo, levels, toxicity), chemo (EDP-M), radiation role | T1 b-acc-risk, b-acc-mitotane (ADIUVO added), b-acc-chemo (FIRM-ACT added), b-acc-mito-rt, b-acc-rt-evidence, b-acc-rt-ind |
+| General management: adjuvant risk groups, Ki-67, mitotane (response rates, Terzolo, levels, toxicity), chemo (EDP-M), radiation role | T1 b-acc-risk, b-acc-mitotane (measurable-disease response 14-36% added by reviewer; ADIUVO added), b-acc-chemo (FIRM-ACT added), b-acc-mito-rt, b-acc-rt-evidence (Magee 1987 10-year survival added by reviewer), b-acc-rt-ind (spill row added: book vs ESE-ENSAT) |
 | General management: phaeochromocytoma surgery, blockade, perioperative risk, recurrence, bilateral, debulking, MIBG, CVD | T2 b-ph-prep, b-ph-mets, b-ph-mibg, b-ph-mibg-tips. Perioperative mortality and morbidity percentages left out (old surgical series) |
 | Radiation therapy techniques: roles, Kimpel 2023, doses (50-60, 45, 45-54 Gy), volumes incl. contralateral para-aortic and interaortocaval, IMRT/VMAT, timing 12 weeks, SBRT primary and metastatic, palliation, bone hypofractionation | T1 b-acc-rt-vol, b-acc-rt-dose, b-acc-oar, b-acc-kidney; T2 b-am-evidence, b-am-dose, b-am-tech, b-am-oar |
 | Radiation therapy for phaeochromocytoma (palliative only in 8e) | T2 b-ph-ebrt (newer Mayo data, said so) |
@@ -62,3 +62,31 @@ No pictures to import for this topic.
 18. ACC follow-up: ESE-ENSAT 2018 every 3 months for 2 years, then longer intervals to 5 years (and often to 10).
 19. India block: mitotane imported and levels measured by few laboratories (from practice knowledge, not a published source; reviewer to confirm or soften).
 20. Mitotane radiosensitisation (Cerquetti et al., in vitro) and safety of concurrent mitotane with RT: retrospective only.
+
+## Reviewer check (independent reviewer, 22 Dec 2026)
+
+Chapter 83 re-read once from Drive; coverage map checked heading by heading (additions marked "added by reviewer"
+above). Originality: no copied sentence or table found; the anatomy block's fascia and lymph sentences sat close to the
+book's wording and were rewritten.
+
+Confirmed or corrected (sources):
+- Item 1: the book's table is credited to UICC 8th but prints the UICC/AJCC 7th-edition grouping (stage IV = T3-4 N1 or
+  M1); b-acc-tnm-old corrected (it had called it the pre-2009 Macfarlane-Sullivan scheme).
+- Items 5 and 13, ESE-ENSAT 2018 text (ese-hormones.org PDF, R.5.2, R.7.2-R.7.7): low/moderate risk = stage I-II, R0,
+  Ki-67 10% or less; high = stage III, R1 or Ki-67 over 10% (panel calls the split arbitrary); very high examples =
+  Ki-67 over 30%, large vena cava thrombus, stage IV, R1. Radiation: suggest against routine use in R0 stage I-II;
+  consider on an individualised basis with mitotane for R1, Rx or stage III; **not advised after widespread spill**;
+  dose **50-60 Gy** to the tumour bed in about 2 Gy fractions; start **as soon as clinically possible** (not "within
+  3 months", which is the guideline's mitotane timing). Mitotane at least 2 and not more than 5 years. Fixed: R1 was
+  "Recommend", now "Consider, case by case"; spill split into its own row; dose and timing wording; q-acc-r1,
+  c-acc-ind, c-acc-postop, algorithm and summary aligned.
+- Genetic counselling for all: not found in the ESE-ENSAT text read; reworded to rest on the revised Chompret criteria
+  (any ACC qualifies for TP53 testing).
+- Kimpel, Br J Cancer 2023: five European centres, 80 patients, 132 lesions; best response CR 6, PR 52, SD 60, PD 14
+  (objective about 44%); median time to lesion progression 7.6 months. Block had called it a German series with longer
+  time to progression; corrected.
+- Item 19 (India, mitotane): only the branded product (Lysodren, BMS India listing; sold through distributors such as
+  GNH India) was found; no source for "imported only" or "few laboratories measure levels". Block softened to: costly
+  specialty drug, confirm supply and cost, arrange where levels will be measured.
+- Items 6-11, 15 checked against memory of the primary papers and unchanged (Terzolo 2007, ADIUVO, FIRM-ACT,
+  Fassnacht 2006, QUANTEC kidney, liver, cord, bowel).

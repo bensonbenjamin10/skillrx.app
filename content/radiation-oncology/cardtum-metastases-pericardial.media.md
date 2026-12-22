@@ -13,7 +13,7 @@ The full sub-heading map for chapter 60 is in cardtum-primary-sarcoma.media.md. 
 | Management: metastatic tumours of heart and pericardium | h-cm-effusion: b-cm-tamp, b-cm-manage, b-cm-options, b-cm-algo |
 | Radiotherapy: pericardial mesothelioma dose (40 Gy whole heart, 64 Gy focal), nodes; palliative schedules | b-cm-meso-rt, b-cm-rt |
 | Radiotherapy: heart tolerance, RIHD, Emami and QUANTEC | h-cm-rihd: b-cm-rihd, b-cm-tol |
-| Results: metastases (Cham series, survival 3 to 4 months, window control up to 90%) | b-cm-rt, b-cm-manage |
+| Results: metastases (Cham series, survival 3 to 4 months, window control up to 90%) | b-cm-rt, b-cm-manage, b-cm-options (r-cmo-window) |
 | Treatment sequelae (Lestuzzi, doxorubicin) | b-cm-late |
 
 ## Media per section
@@ -33,7 +33,7 @@ Licence checked in PMC6195937.1.json: license_code "CC BY". 779 x 221 px (long s
 
 ## Drafting notes (builder, 22 Dec 2026)
 
-Newer than the 8e: ESC 2015 pericardial guideline items (extended drainage, intrapericardial cisplatin or thiotepa,
+Newer than the 8e: ESC 2025 myocarditis and pericarditis guideline items (replacing ESC 2015) (extended drainage, intrapericardial cisplatin or thiotepa,
 window, balloon pericardiotomy, RT for radiosensitive tumours); Darby 2013 and ESC 2022 cardio-oncology for heart dose;
 CheckMate 743 named as pleural-only; BAP1/MTAP for mesothelioma; INDEX-TB for the Indian differential.
 
@@ -52,3 +52,32 @@ CheckMate 743 named as pleural-only; BAP1/MTAP for mesothelioma; INDEX-TB for th
 11. Lestuzzi: 17 patients, follow-up 5 to 137 months; AF 3, hypokinesis 2, constriction 1.
 12. Electrical alternans, Beck triad, echo signs: standard cardiology teaching.
 13. INDEX-TB 2016 pericardial TB workup (ADA, Xpert); NTEP algorithm name.
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Chapter 60 read once from Drive (not stored). Coverage map checked against the chapter: complete (window or sclerosis
+control "up to 9 of 10" added to r-cmo-window, which the map promised but the text lacked). Originality: no copied
+sentences, tables or captions. Picture downloaded and viewed: real, matches caption, no faces or brands; CC BY re-checked.
+
+Confirmed or fixed against sources:
+- Verify 3 (melanoma): Bussani 2007 (J Clin Pathol 60:27, PMC1860601) found heart metastases in 27.8% of melanoma
+  deaths (pleural mesothelioma 48.4%, by contiguity); a 2023 systematic review (PMC9939187) gives 28-64% across autopsy
+  series and under 2% recognised in life. "About half" replaced by "roughly 28 to 64%" in r-cms-mel and q-cm-source;
+  pearl now notes mesothelioma's direct spread.
+- Verify 4 (ESC): the ESC 2025 Guidelines for the management of myocarditis and pericarditis (Schulz-Menger, Imazio et
+  al., Eur Heart J 2025, doi 10.1093/eurheartj/ehaf192; Recommendation Table 21) replace ESC 2015. Pericardiocentesis
+  for tamponade I C; extended drainage 3-6 days I B; cytology I C; systemic treatment I C; diagnostic pericardiocentesis
+  IIa C; pericardial/epicardial biopsy IIb C; intrapericardial therapy for effusions refractory to systemic therapy IIb C
+  (text: cisplatin in lung, thiotepa in breast). Recurrence over 50%; window and balloon pericardiotomy for recurrence;
+  radiation "very effective" in lymphoma and leukaemia (text, no class). Nearly two-thirds of effusions in known cancer
+  are non-malignant. b-cm-manage, r-cmo-instil, b-cm-rt, b-cm-trap, c-cm-instil, references and source.guidelines
+  updated; new card c-cm-nonmalig.
+- Verify 5 (Cham): Cham WC, Freiman AH, Carstens PH, Chu FC. Radiology 1975;114(3):701-704. Numbers match.
+- Verify 7 (McGehee): Clin Lung Cancer 2019;20(2):e152-e157. Median age 55, median OS 6 months (added), chemotherapy
+  13 vs 0.5 months (p=0.002); 61% men and 16% autopsy diagnosis are from the 8e's reading of the paper.
+- Verify 8 (mesothelioma dose): the 64 Gy comes from one case (Reardon, Rare Tumors 2010;2:e51, PMC2994533): 64 Gy in
+  32 fractions to a focal mass, no progression at 50 months. Text, q-cm-meso and c-cm-meso-dose now say so; the 40 Gy
+  whole-heart figure is the 8e's reasoning, not a trial.
+- Removed the unverified "single 8 Gy fraction" for pericardial palliation (b-cm-rt, b-cm-india).
+- Verify 9 (Darby), 10, 11 (Lestuzzi, Future Cardiol 2015;11:485): match.
+Still uncertain: none material.

@@ -32,3 +32,11 @@ Where the 8e text differs from newer sources (said so in the note):
 11. QUAD shot schedule 14.8 Gy in 4 fractions twice daily (standard; from knowledge).
 12. NPPCD: funds audiometry and hearing aids at district level (check current scheme name; it may now sit under NPCBVI-style umbrella).
 13. Mandible/TMJ max about 70 Gy (RTOG protocols; 8e temporal bone under 70 Gy).
+
+## Reviewer check (22 Dec 2026)
+
+1. Chen WY: IJROBP 2012;82(4):1485-1493 (11 patients); doses 60-66 / 54-60 / 50-54 Gy match the 8e. Year FIXED in note.
+2. Definitive CTV doses: 8e gives CTV2 63 Gy at 1.8 Gy and CTV3 56 Gy at 1.6 Gy; note ranges consistent.
+3. Koto M, Head Neck 2016;38(4):512-516 (online 2014): 13 patients T3-T4 SCC, 3-year local control 54%, OS 40% (as cited in the 2018 multicentre carbon-ion paper, PMC6346229). Added numbers. The 8e names "Murai" for this; corrected attribution kept.
+4. Murai T, Cancer Control 2016;23(3):311-316: 29 patients, first-line SRT; 3-year OS 69% T1-2, 79% T3, 0% T4; more grade 2+ skin/soft tissue necrosis with bolus. Added. Schedule: PubMed abstract read as 35 Gy in 3 or 40 Gy in 5; the 8e says 37.5 Gy in 3. Schedules left out of the note.
+5. Organ limits match the 8e Table 45.6 and current guidance as stated; no change.

@@ -38,3 +38,10 @@
 11. Emergency schedules (2-3 Gy daily, 1.2-1.5 Gy twice daily, 4 Gy relief, 20-30 Gy durable): from the 8e.
 12. T-LL advanced EFS "about 80 to 85%": from POG 9404 (82-88%) and AALL1231; approximate.
 13. India block (Burkitt and LL predominance, resource-adapted protocols, biosimilar rituximab): general statements without numbers.
+
+## Reviewer pass (independent reviewer, 22 Dec 2026; chapter 97 read once from Drive, copy deleted)
+
+- Coverage map checked against the chapter: complete. Originality: b-pl3-who follicle description reworded.
+- Verify 1 ALCL salvage: CONFIRMED vinblastine. Brugières L et al. J Clin Oncol 2009;27(30):5056-5061: 36 patients, vinblastine 6 mg/m2 weekly; CR 25/30 evaluable (83%); 5-year EFS 30%, OS 65%. The 8e's "weekly vincristine" is a slip; b-pl3-ll-alcl now says so; new question q-pl3-alcl and card c-pl3-alcl-vbl.
+- Verify 6 ANHL1931: CONFIRMED on ClinicalTrials.gov (NCT04759586): arms DA-EPOCH-R +/- nivolumab, R-CHOP +/- nivolumab, R-CHOP + RT +/- nivolumab (RT within 6-8 weeks, 25 fractions); minimum age 2. 30 Gy with 9-15 Gy boost as in the 8e.
+- Verify 2-5, 8, 11: match the 8e text (Inter-B-NHL ritux 2010 94% vs 82%; Burke 69.6%; AALL1231 T-LL benefit; Link NEJM 1990 and the pooled POG bone series of 31, 24 chemotherapy alone; emergency schedules).
