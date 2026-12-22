@@ -1,5 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
+import { MIDDLE_STOP, validStop } from './textStops';
 import type { ThemePref } from './theme';
 
 const KEY = 'skillrx.reader.theme.v1';
@@ -22,7 +23,7 @@ export function themePrefNow(): ThemePref | null {
 }
 
 export async function loadThemePref(): Promise<ThemePref> {
-  await loadListHidden();
+  await Promise.all([loadListHidden(), loadTextStop()]);
   try {
     return valid(Platform.OS === 'web' ? (globalThis.localStorage?.getItem(KEY) ?? null) : await SecureStore.getItemAsync(KEY));
   } catch {
@@ -77,6 +78,41 @@ export async function saveListHidden(hidden: boolean): Promise<void> {
   }
 }
 
+const TEXT_KEY = 'skillrx.reader.text.v1';
+let textStop: number | null = null;
+
+/** On phone and tablet the text size is read with the theme, so the note is never drawn at one size and then another. */
+async function loadTextStop(): Promise<void> {
+  if (Platform.OS === 'web' || textStop !== null) return;
+  try {
+    textStop = validStop(await SecureStore.getItemAsync(TEXT_KEY));
+  } catch {
+    textStop = MIDDLE_STOP;
+  }
+}
+
+/** The Aa sheet's text size on this device (board ReaderPhoneAa), known when the note is first drawn. */
+export function textStopNow(): number {
+  if (textStop === null && Platform.OS === 'web') {
+    try {
+      textStop = validStop(globalThis.localStorage?.getItem(TEXT_KEY) ?? null);
+    } catch {
+      textStop = MIDDLE_STOP;
+    }
+  }
+  return textStop ?? MIDDLE_STOP;
+}
+
+export async function saveTextStop(stop: number): Promise<void> {
+  textStop = stop;
+  try {
+    if (Platform.OS === 'web') globalThis.localStorage?.setItem(TEXT_KEY, String(stop));
+    else await SecureStore.setItemAsync(TEXT_KEY, String(stop));
+  } catch {
+    // A size that cannot be kept still applies for this visit.
+  }
+}
+
 const SPEED_KEY = 'skillrx.listen.speed.v1';
 const SPEEDS: readonly number[] = [0.75, 1, 1.25, 1.5, 2];
 let speed: number | null = null;
@@ -126,6 +162,31 @@ export async function saveWarnedDay(day: string): Promise<void> {
     else await SecureStore.setItemAsync(WARNED_KEY, day);
   } catch {
     // Not kept: at worst the warning is said once more today.
+  }
+}
+
+/** How long a doctor has read an unfinished note on this device (a shared tablet keeps each one's own), across visits: its end finishes it by itself only after enough of it. */
+const readKey = (doctorId: string, slug: string) => `skillrx.reader.read.v1.${doctorId}.${slug}`.replace(/[^A-Za-z0-9._-]/g, '_');
+
+export async function loadReadSeconds(doctorId: string, slug: string): Promise<number> {
+  try {
+    const n = Number((Platform.OS === 'web' ? globalThis.localStorage?.getItem(readKey(doctorId, slug)) : await SecureStore.getItemAsync(readKey(doctorId, slug))) ?? 0);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** Null once the note is finished: nothing more to count. */
+export async function saveReadSeconds(doctorId: string, slug: string, seconds: number | null): Promise<void> {
+  try {
+    if (Platform.OS === 'web') {
+      if (seconds === null) globalThis.localStorage?.removeItem(readKey(doctorId, slug));
+      else globalThis.localStorage?.setItem(readKey(doctorId, slug), String(seconds));
+    } else if (seconds === null) await SecureStore.deleteItemAsync(readKey(doctorId, slug));
+    else await SecureStore.setItemAsync(readKey(doctorId, slug), String(seconds));
+  } catch {
+    // Not kept: this visit counts alone, and the end may ask.
   }
 }
 

@@ -1,6 +1,7 @@
 import type { BlockMark } from '@skillrx/contracts';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
+import { useGrown } from '../textSize';
 import { MarginMark } from './MarginMark';
 
 /**
@@ -9,10 +10,11 @@ import { MarginMark } from './MarginMark';
  * line (board ReaderLayout, rule 2). With no mark the line is the label alone, as it always was.
  */
 export function BoxLabel({ children, style, mark }: { children: ReactNode; style: StyleProp<TextStyle>; mark?: BlockMark['mark'] }) {
-  if (!mark) return <Text style={style}>{children}</Text>;
+  const grow = useGrown();
+  if (!mark) return <Text style={grow(style)}>{children}</Text>;
   return (
     <View style={styles.row}>
-      <Text style={[style, styles.words]}>{children}</Text>
+      <Text style={[grow(style), styles.words]}>{children}</Text>
       <MarginMark mark={mark} inLabel />
     </View>
   );

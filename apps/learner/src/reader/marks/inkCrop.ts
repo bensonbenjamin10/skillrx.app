@@ -27,7 +27,7 @@ export const GAP_SHARE = 0.2;
 /** How the block's words stood when she wrote: the reader's note face at her text size, in the width she wrote at. */
 export interface PageText {
   width: number;
-  /** The note face as `Prose` set it (17/27 or 18/29), before her text size. */
+  /** The note face as `Prose` set it (18/28 or 20/32; before typography version 2, 17/27 or 18/29), before her text size. */
   base: { size: number; line: number };
   textScale: number;
   /** The face times her text size: the page's px. */
@@ -36,13 +36,14 @@ export interface PageText {
 }
 
 /**
- * The page as written in `frame`. `Prose` sets 17/27 in the reader's phone layout class and 18/29 otherwise, and that
+ * The page as written in `frame`. `Prose` sets one size in the reader's phone layout class and a larger one otherwise, and that
  * class is the window's (a phone on its side is the tablet's class, review M1), which a frame does not record. A frame
  * from a reader with Contents (`device: 'tablet'`) was never in the phone's class; for the rest, the column's width says
  * which (`phoneColumn`: the layout seam's `readerColumnIsPhone`).
  */
 export function pageText(frame: InkFrameEntry, block: string, phoneColumn: (width: number) => boolean): PageText {
-  const base = frame.device === 'phone' && phoneColumn(frame.width) ? typeScale.note : typeScale.noteLarge;
+  const [small, large] = frame.layout < 2 ? [typeScale.note, typeScale.noteLarge] : [typeScale.read, typeScale.readWide];
+  const base = frame.device === 'phone' && phoneColumn(frame.width) ? small : large;
   return { width: writtenWidth(frame, block), base, textScale: frame.textScale, size: base.size * frame.textScale, line: base.line * frame.textScale };
 }
 

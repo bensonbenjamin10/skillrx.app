@@ -253,7 +253,11 @@ export const type = {
   body: { size: 16, line: 23 },
   /** UI labels: the medium button, list rows, option text. */
   label: { size: 15, line: 21 },
-  note: { size: 17, line: 27 }, // phone; tablet and web 18/29
+  /** The open note's prose at the middle text size (boards ReaderPhone, ReaderSide): on a phone, then on tablet and web. */
+  read: { size: 18, line: 28 },
+  readWide: { size: 20, line: 32 },
+  /** The note face outside the open note: recall, an explanation, a saved passage. */
+  note: { size: 17, line: 27 },
   noteLarge: { size: 18, line: 29 },
   /** Secondary lines: hints, meta, page refs on the app frame. */
   caption: { size: 13, line: 18 },

@@ -1,10 +1,10 @@
 import type { Block } from '@skillrx/contracts';
 import { font, radius, space, type } from '@skillrx/tokens';
-import { useFontScale } from '@skillrx/ui';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import type { RingMark } from '../rx/noteMarks';
 import { ringOfCard } from '../rx/ring';
 import { RxRing } from '../rx/RxRing';
+import { useGrown, useNoteScale } from '../textSize';
 import { useReaderTheme } from '../theme';
 import { useBoxPad } from './useBoxPad';
 import { Rich } from './Rich';
@@ -27,7 +27,8 @@ const WEB_TAB_STOP = Platform.OS === 'web' ? false : undefined;
  */
 export function TableCards({ block, rings }: { block: TableBlock; rings: ReadonlyMap<string, readonly RingMark[]> }) {
   const t = useReaderTheme();
-  const ring = ringOfCard(styles.card.paddingVertical, type.body.line * useFontScale());
+  const grow = useGrown();
+  const ring = ringOfCard(styles.card.paddingVertical, type.body.line * useNoteScale());
   const [, ...heads] = block.columns;
   const pad = useBoxPad(styles.card.borderWidth);
   return (
@@ -41,7 +42,7 @@ export function TableCards({ block, rings }: { block: TableBlock; rings: Readonl
               <Rich spans={name ?? []} anchor={{ block: block.id, part: r.id, cell: 0 }} style={[styles.name, { color: t.ink }]} />
               {cells.map((c, i) => (
                 <View key={i} style={styles.line}>
-                  <Text style={[styles.head, { color: t.muted }]}>{heads[i] ?? ''}</Text>
+                  <Text style={grow([styles.head, { color: t.muted }])}>{heads[i] ?? ''}</Text>
                   <Rich spans={c} anchor={{ block: block.id, part: r.id, cell: i + 1 }} style={[styles.value, { color: t.ink }]} />
                 </View>
               ))}

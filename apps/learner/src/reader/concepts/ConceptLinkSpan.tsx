@@ -1,5 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Platform, Text, type GestureResponderEvent, type StyleProp, type TextStyle } from 'react-native';
+import { useGrown } from '../textSize';
 import { useReaderTheme } from '../theme';
 import { TermBlockContext, useConceptLinks } from './ConceptLinks';
 import type { LinkPiece } from './linkPieces';
@@ -32,6 +33,7 @@ interface Props {
  */
 export function ConceptLinkSpan({ text, slug, style, piece, at, onLongPress }: Props) {
   const t = useReaderTheme();
+  const grow = useGrown();
   const links = useConceptLinks();
   const block = useContext(TermBlockContext);
   const [focused, setFocused] = useState(false);
@@ -83,7 +85,7 @@ export function ConceptLinkSpan({ text, slug, style, piece, at, onLongPress }: P
       >
         <Text style={missed ? { textDecorationLine: 'underline', textDecorationStyle: 'double', textDecorationColor: t.ink } : { textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: t.ring }}>{text}</Text>
       </Text>
-      {missed && (piece?.last ?? true) ? <Text aria-hidden style={[style, { color: t.amber }, web ? DOT_WEB : DOT]} {...NOT_TEXT}>{MISSED_DOT}</Text> : null}
+      {missed && (piece?.last ?? true) ? <Text aria-hidden style={grow([style, { color: t.amber }, web ? DOT_WEB : DOT])} {...NOT_TEXT}>{MISSED_DOT}</Text> : null}
     </>
   );
 }

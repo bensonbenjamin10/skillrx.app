@@ -1,7 +1,7 @@
 import type { Question, TopicRead } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { tabBody, tabsFor } from './explanationTabs';
-import { barWords, blockFor, lineOf, minutesHere, minutesLeft, newAttemptId, nextMissed, pageLabel, placeShown, reachedShown, sectionMisses, sectionsOf, visibleBlocks } from './model';
+import { barWords, blockFor, lineOf, minutesHere, minutesLeft, newAttemptId, nextMissed, openBlocks, pageLabel, placeShown, reachedShown, sectionMisses, sectionsOf, visibleBlocks } from './model';
 import { optionState } from './options';
 import { readerFailureCopy } from './failure';
 
@@ -169,5 +169,20 @@ describe('the reader’s bar and its line (R1-266)', () => {
     const ids = ['a', 'b', 'c', 'd'];
     expect([0, 1, 3].map((at) => nextMissed(ids, marks, at))).toEqual(['b', 'd', 'b']);
     expect(nextMissed(ids, new Map(), 0)).toBeNull();
+  });
+});
+
+describe('the note cut at the daily limit', () => {
+  const bs = ['heading', 'text', 'heading', 'heading', 'text'].map((type, i) => ({ id: `b${i}`, type }));
+  const drawn = (upTo: number | null, current: string | null = 'b1') => openBlocks(bs, upTo, current).map((b) => b.id);
+  it('never ends on a bare heading, unless she is on it', () => {
+    expect(drawn(3)).toEqual(['b0', 'b1']);
+    expect(drawn(1)).toEqual(['b0', 'b1']);
+    expect(drawn(2, 'b2')).toEqual(['b0', 'b1', 'b2']);
+    expect(drawn(0, null)).toEqual(['b0']);
+  });
+  it('is the whole note with no limit, and nothing where nothing is open', () => {
+    expect(drawn(null)).toHaveLength(5);
+    expect(drawn(-1)).toEqual([]);
   });
 });

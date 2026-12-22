@@ -11,6 +11,7 @@ import { useLassoText } from '../ink/lasso/useLassoText';
 import { ConceptLinkSpan } from '../concepts/ConceptLinkSpan';
 import { linkPieces } from '../concepts/linkPieces';
 import { useLitText } from '../concepts/litText';
+import { grown, useTextSize } from '../textSize';
 import { useReaderTheme } from '../theme';
 import { useListenLine } from '../listen/line';
 import { cutFound, useFindWords } from './findWords';
@@ -24,10 +25,11 @@ import { PlayLinkSpan } from './PlayLinkSpan';
  * own, apart from `children` (a page ref is not the note's text). Where Rx marked words of the part, its runs are cut
  * there and the marked ones drawn as Rx's mark (`RxMarked`); words the doctor has kept are drawn on their yellow.
  * `line`: where Listen's reading line finds these runs when they are not a part Ask Rx can cut (a case's later steps and
- * reveals, review L8); `lineReveal` for a reveal's runs.
+ * reveals, review L8); `lineReveal` for a reveal's runs. The words are drawn at the doctor's text size (Aa).
  */
 export function Rich({ spans, style, spanStyle, serif, anchor, line, lineReveal, children }: { spans: readonly Span[]; style?: StyleProp<TextStyle>; spanStyle?: StyleProp<TextStyle>; serif?: boolean; anchor?: PartAnchor; line?: PartAnchor; lineReveal?: boolean; children?: React.ReactNode }) {
   const t = useReaderTheme();
+  const { grow } = useTextSize();
   const text = anchor ? spans.map((s) => s.text).join('') : '';
   const part = useAnchorProps(anchor, text);
   const marks = usePartMarks(anchor);
@@ -96,7 +98,7 @@ export function Rich({ spans, style, spanStyle, serif, anchor, line, lineReveal,
   const runs = heard === 'all' ? <Text style={{ backgroundColor: t.listenLine }}>{drawn}</Text> : drawn;
   const words = lit ? <Animated.Text style={{ backgroundColor: lit }}>{runs}</Animated.Text> : runs;
   return (
-    <Text style={style} ref={lined?.ref as never} onTextLayout={lined?.onTextLayout}>
+    <Text style={grown(style, grow)} ref={lined?.ref as never} onTextLayout={lined?.onTextLayout}>
       {part ? <Text {...part}>{words}</Text> : words}
       {children}
     </Text>

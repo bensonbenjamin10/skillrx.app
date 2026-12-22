@@ -205,8 +205,6 @@ export function markRows(highlights: readonly Highlight[], blocks: readonly Bloc
 
 /** "5 marks, in reading order"; "1 mark". */
 export const countLine = (n: number): string => (n === 1 ? '1 mark' : `${n} marks, in reading order`);
-/** The door's words: "My marks (5)"; with none yet, "My marks". */
-export const doorLabel = (n: number): string => (n > 0 ? `My marks (${n})` : 'My marks');
 
 const NOT_SHOWN = { changed: 'Not shown. The note has changed here.', removed: 'Not shown. This part was removed from the note.', hidden: 'Not shown. This part is not in the note for where you stand.' } as const;
 /** An ink row as a screen reader says it: handwriting cannot be read out (no handwriting vendor yet). */

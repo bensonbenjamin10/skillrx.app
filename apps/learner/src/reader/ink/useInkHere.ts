@@ -1,18 +1,19 @@
-import { useFontScale, useReaderLayout } from '@skillrx/ui';
+import { useReaderLayout } from '@skillrx/ui';
 import { useMemo } from 'react';
 import { Platform } from 'react-native';
+import { useNoteScale } from '../textSize';
 import type { InkHere } from './engine';
 
 /**
  * The reader's typography version for ink frames: bumped whenever line metrics change (fonts, sizes, line heights,
  * the column's padding), so ink written before a change shows in a card, not over words that moved. The pen (R1-167)
- * writes it into every frame.
+ * writes it into every frame. 2: the note at 18/28 and 20/32 (ADR-0035).
  */
-export const INK_LAYOUT = 1;
+export const INK_LAYOUT = 2;
 
 /** Where the note is read now, for the as-written decision. Read inside the reader's screen (the column's width there). */
 export function useInkHere(): InkHere {
   const columnWidth = useReaderLayout().contentWidth;
-  const scale = useFontScale();
+  const scale = useNoteScale();
   return useMemo(() => ({ platform: Platform.OS === 'ios' || Platform.OS === 'android' ? Platform.OS : 'web', layout: INK_LAYOUT, textScale: Math.round(scale * 100) / 100, columnWidth }), [columnWidth, scale]);
 }

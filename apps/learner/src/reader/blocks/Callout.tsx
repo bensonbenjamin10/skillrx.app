@@ -1,6 +1,7 @@
 import type { Block, BlockMark } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
+import { useGrown } from '../textSize';
 import { useReaderTheme } from '../theme';
 import { BoxLabel } from './BoxLabel';
 import { useBoxPad } from './useBoxPad';
@@ -17,6 +18,7 @@ type CalloutBlock = Extract<Block, { type: 'pearl' | 'trap' | 'india' | 'mnemoni
  */
 export function Callout({ block, pageRef, mark }: { block: CalloutBlock; pageRef: string | null; mark?: BlockMark['mark'] }) {
   const t = useReaderTheme();
+  const grow = useGrown();
   const pad = useBoxPad();
   const ruled = useBoxPad(styles.rule.borderLeftWidth);
   // On a rule the words run to the note's right edge; in a box they keep the same room on both sides.
@@ -51,7 +53,7 @@ export function Callout({ block, pageRef, mark }: { block: CalloutBlock; pageRef
       return (
         <View style={[styles.rule, onRule, { borderLeftColor: t.teal }]}>
           <BoxLabel mark={mark} style={[styles.label, { color: t.tealText }]}>Mnemonic<PageRef label={pageRef} /></BoxLabel>
-          <Text style={[styles.mnemonic, { color: t.ink }]}>{block.mnemonic}</Text>
+          <Text style={grow([styles.mnemonic, { color: t.ink }])}>{block.mnemonic}</Text>
           <Rich spans={block.expansion} style={text} anchor={{ block: block.id }} />
         </View>
       );

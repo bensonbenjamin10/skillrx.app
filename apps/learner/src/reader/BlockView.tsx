@@ -1,5 +1,5 @@
 import type { Block, BlockMark } from '@skillrx/contracts';
-import { useFontScale, useReaderLayout } from '@skillrx/ui';
+import { useReaderLayout } from '@skillrx/ui';
 import { useRef, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AlgorithmView } from './blocks/AlgorithmView';
@@ -11,6 +11,7 @@ import { InkCards } from './ink/InkCards';
 import { InkLayer } from './ink/InkLayer';
 import { MarginInk } from './ink/MarginInk';
 import { INK_LAYER_ELSEWHERE } from './ink/plan';
+import { useNoteScale } from './textSize';
 import { useNotePlaces } from './notes/NotePlaces';
 import { SectionNoteCard } from './notes/SectionNoteCard';
 import { CaseView } from './blocks/CaseView';
@@ -60,7 +61,7 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props
   const size = shift ? EDGE_NUMBER : LANE_NUMBER;
   // On a box's edge the numbers of its ring come first, and the word marks' numbers under them.
   const ring = useRings(b.id).filter((m) => m.n !== TAB).length;
-  const scale = useFontScale();
+  const scale = useNoteScale();
   const rx = useLane(ref, size, shift && ring ? ringFoot(ringOfBlock(b.type, scale, true), ring, RING_LINE) : -Infinity);
   // Her typed notes stand at the end of their section, inside the block measured, so the note's positions count them (R1-158).
   const notes = useNotePlaces();
