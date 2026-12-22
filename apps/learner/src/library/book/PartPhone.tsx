@@ -42,6 +42,7 @@ export function PartPhone() {
   const online = useOnline();
   const [drawer, setDrawer] = useState(false);
   const findButton = useRef<ComponentRef<typeof View>>(null);
+  const heldFind = useRef<ComponentRef<typeof View>>(null);
   const twin = useRef<ComponentRef<typeof View>>(null);
   const [here, setHere] = useState<number | null>(null);
   const tools = useRef<ComponentRef<typeof View>>(null);
@@ -58,7 +59,7 @@ export function PartPhone() {
   const jumper = usePartPlace({ under: PART_BAR + SHOW_TABS_HEIGHT, place, at: partFrom(params.at), ready: !!part, away: finding.finding, shape: 'phone' });
   const head = useHeldHead(PART_BAR);
   const find = useFind(subject?.id ?? null, null, finding.finding ? finding.query : '', number, finding.finding, !!part);
-  useFocusBack(finding.finding, findButton);
+  useFocusBack(finding.finding, heldFind, findButton);
   usePageTitle(part ? partTitle(part) : 'Library');
   const openSections = async (from: typeof tools) => {
     setOpener(from);
@@ -123,7 +124,7 @@ export function PartPhone() {
             {held && part ? (
               <View style={styles.held}>
                 <HeldTwin twin={twin}>
-                <PartBar title={partTitle(part)} onBack={back} onFind={finding.open} onSections={() => void openSections(heldTools)} sections={sections} anchor={heldTools} />
+                <PartBar title={partTitle(part)} onBack={back} onFind={finding.open} onSections={() => void openSections(heldTools)} sections={sections} anchor={heldTools} findRef={heldFind} />
                 {tabs}
                 </HeldTwin>
               </View>
