@@ -136,17 +136,23 @@ export class DrizzleTopics implements Topics {
     if (!asks.length) return [];
     const doc = topicVersions.document;
     const asked = sql.join(asks.map((a) => sql`(${a.slug}::text, ${a.blockId}::text)`), sql`, `);
-    const blockIndex = sql<number | null>`(select (i - 1)::int from jsonb_array_elements(${doc}->'blocks') with ordinality as x(b, i) where b->>'id' = a.block_id limit 1)`;
+    // One pass over the note's blocks answers everything about them (its length, the asked block's place, its sections,
+    // the blocks only some segments see, the questions it shows): unrolling them once a fact doubles this query's time.
+    const facts = sql`lateral (select count(*)::int as blocks,
+        min(x.i - 1) filter (where x.b->>'id' = a.block_id)::int as block_index,
+        coalesce(jsonb_agg(jsonb_build_object('index', x.i - 1, 'title', x.b->>'text', 'minutes', x.b->'minutes') order by x.i) filter (where x.b->>'type' = 'heading' and x.b->>'level' = '1'), '[]'::jsonb) as sections,
+        coalesce(jsonb_agg(jsonb_build_object('index', x.i - 1, 'segments', x.b->'segments') order by x.i) filter (where jsonb_typeof(x.b->'segments') = 'array'), '[]'::jsonb) as narrowed,
+        array_agg(x.b->>'questionId') filter (where x.b->>'type' = 'question') as asked
+      from jsonb_array_elements(${doc}->'blocks') with ordinality as x(b, i)) as f`;
     // The quick checks: the questions the note's question blocks show (the same set as the answer key's `checkIds`).
-    const checks = sql<NoteFacts['checks']>`coalesce((select jsonb_agg(jsonb_build_object('id', q->>'id', 'correct', q->>'correct')) from jsonb_array_elements(${doc}->'questions') as q where q->>'id' in (select b->>'questionId' from jsonb_array_elements(${doc}->'blocks') as b where b->>'type' = 'question')), '[]'::jsonb)`;
+    const checks = sql<NoteFacts['checks']>`coalesce((select jsonb_agg(jsonb_build_object('id', q->>'id', 'correct', q->>'correct')) from jsonb_array_elements(${doc}->'questions') as q where q->>'id' = any(f.asked)), '[]'::jsonb)`;
     const segments = sql<string[]>`coalesce((select jsonb_agg(s->>'segment') from jsonb_array_elements(${doc}->'topic'->'segments') as s), '[]'::jsonb)`;
-    const sections = sql<NoteFacts['sections']>`coalesce((select jsonb_agg(jsonb_build_object('index', i - 1, 'title', b->>'text', 'minutes', b->'minutes') order by i) from jsonb_array_elements(${doc}->'blocks') with ordinality as x(b, i) where b->>'type' = 'heading' and b->>'level' = '1'), '[]'::jsonb)`;
-    const narrowed = sql<NoteFacts['narrowed']>`coalesce((select jsonb_agg(jsonb_build_object('index', i - 1, 'segments', b->'segments') order by i) from jsonb_array_elements(${doc}->'blocks') with ordinality as x(b, i) where jsonb_typeof(b->'segments') = 'array'), '[]'::jsonb)`;
     const rows = await this.handle.db
-      .select({ slug: topics.slug, blocks: sql<number>`jsonb_array_length(${doc}->'blocks')`, blockIndex, checks, segments, sections, narrowed })
+      .select({ slug: topics.slug, blocks: sql<number>`f.blocks`, blockIndex: sql<number | null>`f.block_index`, checks, segments, sections: sql<NoteFacts['sections']>`f.sections`, narrowed: sql<NoteFacts['narrowed']>`f.narrowed` })
       .from(sql`(values ${asked}) as a(slug, block_id)`)
       .innerJoin(topics, sql`${topics.slug} = a.slug`)
-      .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published'), isNotNull(topicVersions.signedOffAt)));
+      .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published'), isNotNull(topicVersions.signedOffAt)))
+      .innerJoin(facts, sql`true`);
     return rows.map((r) => ({ slug: r.slug, blocks: Number(r.blocks), blockIndex: r.blockIndex === null ? null : Number(r.blockIndex), checks: r.checks, segments: r.segments, sections: r.sections.map((s) => ({ ...s, minutes: s.minutes ?? null })), narrowed: r.narrowed }));
   }
 

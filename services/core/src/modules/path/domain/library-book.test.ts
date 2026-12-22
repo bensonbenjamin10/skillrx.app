@@ -62,7 +62,7 @@ const HASH = 'a'.repeat(64);
 const at = new Date('2026-12-11T10:00:00Z');
 
 describe('time and place on the rows (ADR-0035)', () => {
-  const place = { blocks: 10, stoppedAt: 'Causes', sections: [{ title: 'Definition', minutes: 1, start: 0, read: 1 }, { title: 'Causes', minutes: 2, start: 3, read: 0.5 }] };
+  const place = { ahead: 0.5, blocks: 10, stoppedAt: 'Causes', sections: [{ title: 'Definition', minutes: 1, start: 0, read: 1 }, { title: 'Causes', minutes: 2, start: 3, read: 0.5 }] };
   const part = entry('aki', { readFraction: 0.5, place, placedAt: at });
   it('Continue carries its sections in whole minutes that add up to the note, and where the doctor stopped', () => {
     const h = homeFrom(input({ shelf: [part] }), HASH);

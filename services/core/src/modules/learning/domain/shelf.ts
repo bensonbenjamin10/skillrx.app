@@ -14,6 +14,8 @@ export interface NoteFactsLike {
 
 /** The note's sections as this doctor sees them, and how much of each is behind their place. */
 export interface ShelfPlace {
+  /** The share of the note still ahead, exactly as the reader works it out: minutes left are rounded from this, never from its complement. */
+  ahead: number;
   /** How many blocks the doctor sees, and each section's name, own minutes, first block among those, and share read. */
   blocks: number;
   sections: Array<TimedSection & { title: string; read: number }>;
@@ -89,9 +91,10 @@ function placeOf(f: NoteFactsLike, segment: string | null): { fraction: number; 
   if (at <= 0 || blocks <= 0) return null;
   const timed = f.sections.map((s) => ({ title: sectionName(s.title), minutes: s.minutes, start: seen(s.index) }));
   const read = sectionsRead(timed, at, blocks);
+  const ahead = shareAhead(timed, at, blocks);
   return {
-    fraction: 1 - shareAhead(timed, at, blocks),
-    place: { blocks, sections: timed.map((s, i) => ({ ...s, read: read[i]! })), stoppedAt: timed.filter((s) => s.start <= at).pop()?.title ?? null },
+    fraction: 1 - ahead,
+    place: { ahead, blocks, sections: timed.map((s, i) => ({ ...s, read: read[i]! })), stoppedAt: timed.filter((s) => s.start <= at).pop()?.title ?? null },
   };
 }
 

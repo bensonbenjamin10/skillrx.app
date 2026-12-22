@@ -1,3 +1,4 @@
+import { minutesOf, shareAhead } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { furthestFacts, latestPlaces, shelfOf } from './shelf';
 
@@ -10,7 +11,7 @@ describe('shelfOf: a doctor\'s state in the notes they touched', () => {
   it('a finished note keeps its finish and its checks right', () => {
     const at = new Date('2026-12-12T10:00:00Z');
     const [n] = shelfOf([facts('ie', 9)], [{ topicSlug: 'ie', completedAt: at }], [answer('ie', 'q1', true, 'B'), answer('ie', 'q2', false, 'A')]);
-    expect(n).toEqual({ slug: 'ie', finishedAt: at, readFraction: expect.closeTo(0.9), place: { blocks: 11, sections: [], stoppedAt: null }, placedAt: null, checksAnswered: 2, checksRight: 1 });
+    expect(n).toEqual({ slug: 'ie', finishedAt: at, readFraction: expect.closeTo(0.9), place: { ahead: expect.any(Number), blocks: 11, sections: [], stoppedAt: null }, placedAt: null, checksAnswered: 2, checksRight: 1 });
     expect(shelfOf([facts('ie', 9)], [], [], [{ topicSlug: 'ie', at }])[0]!.placedAt).toEqual(at);
   });
   it('opening a note is not starting it: the first block, or no place, has no fraction', () => {
@@ -35,6 +36,14 @@ describe('how far in, by the reader’s own rule (ADR-0035 §6)', () => {
     // The start of the third section: 2 and 6 of the 12 minutes are behind.
     expect(at(9, null).readFraction).toBeCloseTo(8 / 12);
     expect(at(9, null).place).toMatchObject({ stoppedAt: 'The picture', sections: [{ title: 'What it is', read: 1 }, { read: 1 }, { read: 0 }] });
+  });
+  it('hands on the share ahead itself, so the Library rounds to the minute the reader shows', () => {
+    // 0.35 of 10 minutes is 3.5: worked out as 1 - (1 - 0.35) it is a hair under, and rounds to 3, not 4.
+    const sections = [{ index: 0, title: 'A', minutes: 13 }, { index: 5, title: 'B', minutes: 7 }];
+    const [n] = shelfOf([{ ...plain, slug: 'x', blocks: 9, blockIndex: 5, checks: [], sections }], [], []);
+    const share = shareAhead([{ minutes: 13, start: 0 }, { minutes: 7, start: 5 }], 5, 9);
+    expect(n!.place!.ahead).toBe(share);
+    expect(minutesOf(10, share)).toBe(4);
   });
   it('measures over the blocks the doctor’s depth shows', () => {
     // A resident sees neither block 3 nor 6: the second section is four blocks, and block 7 is its third.
@@ -76,7 +85,7 @@ describe('latestPlaces: the shelf reads listen places too (R1-25 P7, PR 195 revi
 
   it('read to 70%, then listened from the top: still 70%, dated by the listen (review M1)', () => {
     expect(shelfFrom([{ topicSlug: 'x', blockId: 'b-7', at: t(8) }], [listen('x', '', t(20))], blocks)).toEqual([
-      { slug: 'x', finishedAt: null, readFraction: expect.closeTo(0.7), place: { blocks: 11, sections: [], stoppedAt: null }, placedAt: t(20), checksAnswered: 0, checksRight: 0 },
+      { slug: 'x', finishedAt: null, readFraction: expect.closeTo(0.7), place: { ahead: expect.any(Number), blocks: 11, sections: [], stoppedAt: null }, placedAt: t(20), checksAnswered: 0, checksRight: 0 },
     ]);
   });
 

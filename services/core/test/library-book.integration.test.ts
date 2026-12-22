@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { type BookContentsFile, canonicalContents, canonicalLibraryContents, findInLibrary, LibraryContents, LibraryHome, LibraryPart, LibraryStates, minutesOf, sectionName, shareAhead, TERMS_VERSION } from '@skillrx/contracts';
+import { type BookContentsFile, canonicalContents, canonicalLibraryContents, findInLibrary, LibraryContents, LibraryHome, LibraryPart, LibraryStates, minutesOf, sectionName, sectionsRead, shareAhead, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -277,18 +277,22 @@ describe('a resident opens the Library of a whole book: Home, a part, Find’s c
 
   it('her states move as she reads: part-way is Continue with the minutes left; finished is Read with her score; today moves on', async () => {
     expect(Object.fromEntries(Object.entries(await states()).map(([slug, s]) => [slug, s.state]))).toEqual({ [FUO]: 'today', [CAP]: 'new', [IE]: 'new', [AKI]: 'new' });
-    // Half-way into the kidney note.
-    const at = Math.floor(BLOCKS.length / 2);
+    // Well into the kidney note, past a block only a PG aspirant sees: she is measured over the blocks she sees.
+    const blocks = fixture.blocks as Json[];
+    const at = blocks.findIndex((b) => b.segments && !b.segments.includes('resident')) + 1;
+    expect(at).toBeGreaterThan(0);
     await place(AKI, BLOCKS[at]!);
-    // The reader's own rule, over the blocks a resident sees of this note (ADR-0035 §6).
-    const seen = (fixture.blocks as Json[]).filter((b, i) => i <= at || !b.segments || b.segments.includes('resident'));
+    const seen = blocks.filter((b) => !b.segments || b.segments.includes('resident'));
+    const here = seen.indexOf(blocks[at]!);
+    expect(here).toBe(at - 1);
     const sections = seen.flatMap((b, start) => (b.type === 'heading' && b.level === 1 ? [{ title: sectionName(b.text as string), minutes: (b.minutes as number | undefined) ?? null, start }] : []));
-    const left = minutesOf(12, shareAhead(sections, at, seen.length));
+    const left = minutesOf(12, shareAhead(sections, here, seen.length));
     expect((await states())[AKI]).toEqual({ slug: AKI, state: 'continue', minutes: 12, minutesLeft: left, checksAnswered: 0, checksRight: 0 });
     expect((await home()).continue).toMatchObject({ slug: AKI, state: 'continue', minutesLeft: left, part: 9, section: null, chapter: { number: 310, title: 'Acute Kidney Injury' } });
     const { progress, stoppedAt } = (await home()).continue!;
-    expect(stoppedAt).toBe(sections.filter((x) => x.start <= at).pop()?.title ?? null);
+    expect(stoppedAt).toBe(sections.filter((x) => x.start <= here).pop()?.title ?? null);
     expect(progress.map((x: Json) => x.title)).toEqual(sections.map((x) => x.title));
+    expect(progress.map((x: Json) => x.read)).toEqual(sectionsRead(sections, here, seen.length));
     expect(progress.reduce((n: number, x: Json) => n + x.minutes, 0)).toBe(12);
     // Answers today's one check, reads to the end, finishes.
     expect((await call('POST', `/v1/learning/topics/${FUO}/attempts`, { attemptId: randomUUID(), questionId: 'q-definition', phase: 'note', chosen: 'B', confidence: 'sure' })).json.attempt.correct).toBe(true);

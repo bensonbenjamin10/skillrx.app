@@ -7,7 +7,7 @@ export interface ShelfEntry {
   finishedAt: Date | null;
   readFraction: number | null;
   /** Their place among the note's sections; set exactly when `readFraction` is. */
-  place: { blocks: number; stoppedAt: string | null; sections: ReadonlyArray<{ title: string; minutes: number | null; start: number; read: number }> } | null;
+  place: { ahead: number; blocks: number; stoppedAt: string | null; sections: ReadonlyArray<{ title: string; minutes: number | null; start: number; read: number }> } | null;
   /** When the doctor's place in the note was last saved; null when they never opened it. */
   placedAt: Date | null;
   checksAnswered: number;
@@ -46,7 +46,7 @@ export function standing(
   return {
     state: finished ? 'read' : t.slug === todaySlug ? 'today' : partWay ? 'continue' : 'new',
     minutes,
-    minutesLeft: partWay ? minutesLeftAt(minutes, mine!.readFraction!) : null,
+    minutesLeft: partWay ? (mine!.place ? minutesOf(minutes, mine!.place.ahead) : minutesLeftAt(minutes, mine!.readFraction!)) : null,
     checks: t.checks,
     checksAnswered: Math.min(t.checks, mine?.checksAnswered ?? 0),
     checksRight: Math.min(t.checks, mine?.checksAnswered ?? 0, mine?.checksRight ?? 0),
