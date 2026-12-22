@@ -1,6 +1,6 @@
 import type { LibraryNoteRow } from '@skillrx/contracts';
-import { useEffect, useState, type ComponentRef } from 'react';
-import { View } from 'react-native';
+import { useEffect, useState, type ComponentRef, type RefObject } from 'react';
+import { View, type LayoutChangeEvent } from 'react-native';
 import { CoveredRow } from './CoveredRow';
 import { NoteLine } from './NoteLine';
 import type { PartItem } from './part';
@@ -20,7 +20,9 @@ interface Props {
   selected?: string | null;
   gutter?: number;
   /** The list's layout changed: its heads are measured again. */
-  onLayout?: () => void;
+  onLayout?: (e: LayoutChangeEvent) => void;
+  /** The lit row's node (`selected`). */
+  rowRef?: RefObject<ComponentRef<typeof View> | null>;
   /** Each section head's node, for a jump from Sections. */
   headRef?: (n: number) => (node: ComponentRef<typeof View> | null) => void;
 }
@@ -33,7 +35,7 @@ const FIRST = 40;
  * closed by a rule; a chapter another note covers opens that note; chapters with no note wait as one quiet row. The
  * book's order throughout; sections never fold.
  */
-export function PartList({ items, opened, onRun, onNote, onChapter, onCovered, headRef, selected, onLayout, gutter }: Props) {
+export function PartList({ items, opened, onRun, onNote, onChapter, onCovered, headRef, selected, onLayout, rowRef, gutter }: Props) {
   const [all, setAll] = useState(items.length <= FIRST);
   useEffect(() => {
     if (all) return;
@@ -44,7 +46,7 @@ export function PartList({ items, opened, onRun, onNote, onChapter, onCovered, h
     <View onLayout={onLayout}>
       {(all ? items : items.slice(0, FIRST)).map((item) => {
         if (item.kind === 'section') return <SectionHead key={item.key} ref={headRef?.(item.number)} number={item.number} title={item.title} line={item.line} gutter={gutter} />;
-        if (item.kind === 'note') return <NoteLine key={item.key} note={item.note} onPress={onNote} selected={selected === undefined ? undefined : selected === item.note.slug} gutter={gutter} />;
+        if (item.kind === 'note') return <NoteLine key={item.key} rowRef={selected === item.note.slug ? rowRef : undefined} note={item.note} onPress={onNote} selected={selected === undefined ? undefined : selected === item.note.slug} gutter={gutter} />;
         if (item.kind === 'covered') return <CoveredRow key={item.key} number={item.number} title={item.title} by={item.by} onPress={() => onCovered(item.by.slug)} gutter={gutter} />;
         return <RunRow key={item.key} from={item.from} to={item.to} chapters={item.chapters} open={opened.has(item.from)} onToggle={() => onRun(item.from)} onChapter={onChapter} gutter={gutter} />;
       })}

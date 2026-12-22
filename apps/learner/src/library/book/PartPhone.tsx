@@ -15,6 +15,8 @@ import { useFinding } from '../useFinding';
 import { useHeldHead } from '../useHeldHead';
 import { useMeanwhileSubject } from '../useMeanwhileSubject';
 import { FindArea, submitFind, type InPart } from './FindArea';
+import { HeldTwin } from './HeldTwin';
+import { useFocusBack } from './useFocusBack';
 import { partFrom, showChange, showFrom, showParams } from './params';
 import { PART_BAR, PartBar } from './PartBar';
 import { PartBody } from './PartBody';
@@ -39,6 +41,8 @@ export function PartPhone() {
   const { load, retry, refresh, reload, refreshing, stale } = useLibraryPart(subject?.id ?? null, number ?? -1);
   const online = useOnline();
   const [drawer, setDrawer] = useState(false);
+  const findButton = useRef<ComponentRef<typeof View>>(null);
+  const twin = useRef<ComponentRef<typeof View>>(null);
   const [here, setHere] = useState<number | null>(null);
   const tools = useRef<ComponentRef<typeof View>>(null);
   const heldTools = useRef<ComponentRef<typeof View>>(null);
@@ -50,10 +54,11 @@ export function PartPhone() {
   const shown = holdsForLimit(load.state === 'ready', limit.known) ? ({ state: 'loading' } as const) : load;
   const part = shown.state === 'ready' ? shown.data : null;
   const place = `${subject?.id ?? 'own'}:${number}`;
-  const jumper = usePartPlace({ under: PART_BAR + SHOW_TABS_HEIGHT, place, at: partFrom(params.at), ready: !!part, shape: 'phone' });
+  const finding = useFinding();
+  const jumper = usePartPlace({ under: PART_BAR + SHOW_TABS_HEIGHT, place, at: partFrom(params.at), ready: !!part, away: finding.finding, shape: 'phone' });
   const head = useHeldHead(PART_BAR);
-  const finding = useFinding('', jumper.toTop);
   const find = useFind(subject?.id ?? null, null, finding.finding ? finding.query : '', number, finding.finding, !!part);
+  useFocusBack(finding.finding, findButton);
   usePageTitle(part ? partTitle(part) : 'Library');
   const openSections = async (from: typeof tools) => {
     setOpener(from);
@@ -78,9 +83,9 @@ export function PartPhone() {
   };
   const toSection = (n: number) => {
     setDrawer(false);
-    finding.cancel();
     setHere(n);
-    setTimeout(() => void jumper.jump(n), 50);
+    jumper.goTo(n);
+    finding.cancel();
   };
   const inPart: InPart | undefined = part
     ? {
@@ -91,8 +96,8 @@ export function PartPhone() {
           void openSections(tools);
         },
         onTop: () => {
+          jumper.goTo(0);
           finding.cancel();
-          jumper.toTop();
         },
       }
     : undefined;
@@ -117,8 +122,10 @@ export function PartPhone() {
           <>
             {held && part ? (
               <View style={styles.held}>
+                <HeldTwin twin={twin}>
                 <PartBar title={partTitle(part)} onBack={back} onFind={finding.open} onSections={() => void openSections(heldTools)} sections={sections} anchor={heldTools} />
                 {tabs}
+                </HeldTwin>
               </View>
             ) : null}
             {banner}
@@ -126,7 +133,7 @@ export function PartPhone() {
         }
       >
         <View onLayout={head.onHead}>
-          <PartBar title={null} onBack={back} onFind={finding.open} onSections={part ? () => void openSections(tools) : undefined} sections={sections} anchor={tools} />
+          <PartBar title={null} onBack={back} onFind={finding.open} onSections={part ? () => void openSections(tools) : undefined} sections={sections} anchor={tools} findRef={findButton} />
           {part ? (
             <View style={styles.head}>
               <Text accessibilityRole="header" aria-level={1} style={styles.title}>{partTitle(part)}</Text>
@@ -139,7 +146,7 @@ export function PartPhone() {
         {finding.finding && part ? (
           <View>
             <View style={styles.find}>
-              <FindBox find={finding} onSubmit={() => submitFind(find, finding.query, finding.setChapter, false, inPart, undefined, gate)} placeholder={`Find in ${partTitle(part)}`} />
+              <FindBox find={finding} onSubmit={() => submitFind(find, finding.query, finding.setChapter, inPart, undefined, gate)} placeholder={`Find in ${partTitle(part)}`} />
             </View>
             {finding.searching ? (
               <>
@@ -151,7 +158,7 @@ export function PartPhone() {
         ) : null}
         {finding.searching ? null : (
           <>
-            <View style={held ? styles.under : null} aria-hidden={held} accessibilityElementsHidden={held} importantForAccessibility={held ? 'no-hide-descendants' : 'auto'}>
+            <View ref={twin} style={held ? styles.under : null} aria-hidden={held} accessibilityElementsHidden={held} importantForAccessibility={held ? 'no-hide-descendants' : 'auto'}>
               {finding.finding ? null : tabs}
             </View>
             <PartBody

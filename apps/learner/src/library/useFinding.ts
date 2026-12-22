@@ -6,10 +6,9 @@ import { useSlashFind } from './book/useSlashFind';
 
 /**
  * The Library's Find box as a page holds it: its words, whether it is open, and the chapter card a result opened. "/"
- * opens it (the web); Escape, Cancel and Android's Back close it and take its words. `onOpen` runs first where the box is
- * out of view (a part scrolled down on a phone).
+ * opens it (the web); Escape, Cancel and Android's Back close it and take its words.
  */
-export function useFinding(initial = '', onOpen?: () => void) {
+export function useFinding(initial = '') {
   const [query, setQuery] = useState(initial);
   const [finding, setFinding] = useState(false);
   const [chapter, setChapter] = useState<number | null>(null);
@@ -22,7 +21,6 @@ export function useFinding(initial = '', onOpen?: () => void) {
     field.current?.blur();
   };
   const open = () => {
-    onOpen?.();
     setFinding(true);
     setTimeout(() => field.current?.focus(), 50);
   };

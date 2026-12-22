@@ -24,27 +24,26 @@ const tap = (s: LimitState, way: Way): string => (way.to === 'note' ? gateMove(s
 
 describe('Find’s rows: a note reaches the reader only through the gate (R1-179 follow-up)', () => {
   it('one column, Library-wide or in a part: a note is the reader, through the gate', () => {
-    expect(rowWay(noteRow('dka'), false, null, false)).toEqual({ to: 'note', slug: 'dka' });
-    expect(rowWay(noteRow('dka'), false, 3, false)).toEqual({ to: 'note', slug: 'dka' });
+    expect(rowWay(noteRow('dka'), null, false)).toEqual({ to: 'note', slug: 'dka' });
+    expect(rowWay(noteRow('dka'), 3, false)).toEqual({ to: 'note', slug: 'dka' });
   });
-  it('two columns: previewed beside the results, or chosen in its part, never opened', () => {
-    expect(rowWay(noteRow('dka', 5), true, null, true)).toEqual({ to: 'peek', slug: 'dka', part: 5 });
-    expect(rowWay(noteRow('dka', 5), true, null, false)).toEqual({ to: 'choose', slug: 'dka', part: 5 });
+  it('beside the open note: shown there, never opened', () => {
+    expect(rowWay(noteRow('dka', 5), null, true)).toEqual({ to: 'peek', slug: 'dka', part: 5 });
   });
   it('chapters, sections and parts lead where they did', () => {
-    expect(rowWay(chapterRow, false, null, false)).toEqual({ to: 'chapter', number: 12 });
-    expect(rowWay(sectionRow, false, 3, false)).toEqual({ to: 'section-here', number: 2 });
-    expect(rowWay(sectionRow, false, null, false)).toEqual({ to: 'part', number: 3, section: 2 });
-    expect(rowWay(partRow, false, 3, false)).toEqual({ to: 'top' });
-    expect(rowWay(partRow, false, null, false)).toEqual({ to: 'part', number: 3 });
+    expect(rowWay(chapterRow, null, false)).toEqual({ to: 'chapter', number: 12 });
+    expect(rowWay(sectionRow, 3, false)).toEqual({ to: 'section-here', number: 2 });
+    expect(rowWay(sectionRow, null, false)).toEqual({ to: 'part', number: 3, section: 2 });
+    expect(rowWay(partRow, 3, false)).toEqual({ to: 'top' });
+    expect(rowWay(partRow, null, false)).toEqual({ to: 'part', number: 3 });
   });
   it('at the limit a found note opens the limit sheet; one not metered opens; before the meter answers the tap waits', () => {
-    expect(tap(atLimit, rowWay(noteRow('dka'), false, null, false))).toBe('limit');
-    expect(tap(atLimit, rowWay(noteRow('fuo'), false, null, false))).toBe('open');
+    expect(tap(atLimit, rowWay(noteRow('dka'), null, false))).toBe('limit');
+    expect(tap(atLimit, rowWay(noteRow('fuo'), null, false))).toBe('open');
     // A Find hit no Library row has named: metered, so held (R1-186; the reader still stops server-side).
     expect(gateMove(atLimit, 'dka', now, true, (slug) => new Map([['fuo', false]]).get(slug) ?? true)).toBe('limit');
-    expect(tap(seedState(null, null), rowWay(noteRow('dka'), false, null, false))).toBe('hold');
-    expect(tap({ phase: 'ready', meter: free, day: null }, rowWay(noteRow('dka'), false, null, false))).toBe('open');
+    expect(tap(seedState(null, null), rowWay(noteRow('dka'), null, false))).toBe('hold');
+    expect(tap({ phase: 'ready', meter: free, day: null }, rowWay(noteRow('dka'), null, false))).toBe('open');
   });
 });
 

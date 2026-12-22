@@ -9,8 +9,6 @@ import type { FindRow } from './findView';
 export type Way =
   /** The reader, through the gate. */
   | { to: 'note'; slug: string }
-  /** Beside the parts, with no pane to show it in: the note's part, with the note chosen. */
-  | { to: 'choose'; slug: string; part: number }
   /** Beside the open note: shown there (`OpenPage`, whose Resume is gated). */
   | { to: 'peek'; slug: string; part: number }
   | { to: 'chapter'; number: number }
@@ -20,10 +18,10 @@ export type Way =
   /** The part Find was opened in: back to its top. */
   | { to: 'top' };
 
-/** A Find row, tapped (`here`: the part Find was opened in; `peeks`: two columns with a pane to preview in). */
-export function rowWay(row: FindRow, wide: boolean, here: number | null, peeks: boolean): Way {
+/** A Find row, tapped (`here`: the part Find was opened in; `peeks`: beside the open note, which shows it). */
+export function rowWay(row: FindRow, here: number | null, peeks: boolean): Way {
   if (row.kind === 'section') return here !== null && row.part === here ? { to: 'section-here', number: row.number } : { to: 'part', number: row.part, section: row.number };
-  if (row.kind === 'note') return wide && peeks ? { to: 'peek', slug: row.slug, part: row.part } : wide ? { to: 'choose', slug: row.slug, part: row.part } : { to: 'note', slug: row.slug };
+  if (row.kind === 'note') return peeks ? { to: 'peek', slug: row.slug, part: row.part } : { to: 'note', slug: row.slug };
   if (row.kind === 'chapter') return { to: 'chapter', number: row.number };
   return here !== null && row.number === here ? { to: 'top' } : { to: 'part', number: row.number };
 }

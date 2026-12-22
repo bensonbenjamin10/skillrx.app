@@ -1,6 +1,6 @@
 import type { LibraryNoteRow, LibraryPart } from '@skillrx/contracts';
-import { useMemo, useState, type ComponentRef } from 'react';
-import type { View } from 'react-native';
+import { useMemo, useState, type ComponentRef, type RefObject } from 'react';
+import type { LayoutChangeEvent, View } from 'react-native';
 import type { TabLoad } from '../../states/useTabLoad';
 import { LibraryBones } from '../LibraryBones';
 import { LibraryMessage } from '../LibraryMessage';
@@ -26,7 +26,8 @@ interface Props {
   onSlug: (slug: string) => void;
   onPart: (n: number) => void;
   headRef: (n: number) => (node: ComponentRef<typeof View> | null) => void;
-  onListLayout: () => void;
+  onListLayout: (e: LayoutChangeEvent) => void;
+  rowRef?: RefObject<ComponentRef<typeof View> | null>;
   /** Beside the open note: the one it shows. */
   selected?: string | null;
   gutter?: number;
@@ -37,7 +38,7 @@ interface Props {
  * nothing in it (board StatePartNone), and the list with the parts on either side. With the pen, each note she wrote in
  * shows a pen mark and a count (board PenAcrossApp, R1-173; `useInkCounts`).
  */
-export function PartBody({ load, retry, onLibrary, show, setShow, onNote, onSlug, onPart, headRef, onListLayout, selected, gutter }: Props) {
+export function PartBody({ load, retry, onLibrary, show, setShow, onNote, onSlug, onPart, headRef, onListLayout, rowRef, selected, gutter }: Props) {
   const part = load.state === 'ready' ? load.data : null;
   const inkCounts = useInkCounts(useMemo(() => part?.chapters.flatMap((c) => c.notes) ?? [], [part]));
   const [chapter, setChapter] = useState<number | null>(null);
@@ -66,7 +67,7 @@ export function PartBody({ load, retry, onLibrary, show, setShow, onNote, onSlug
       {empty ? (
         <LibraryMessage announce="status" level={2} gutter={gutter} title={empty.title} body={empty.body} action={{ label: empty.action.label, onPress: () => setShow(empty.action.show) }} />
       ) : (
-        <PartList items={items} opened={opened} onRun={onRun} onNote={onNote} onChapter={setChapter} onCovered={onSlug} headRef={headRef} onLayout={onListLayout} selected={selected} gutter={gutter} />
+        <PartList items={items} opened={opened} onRun={onRun} onNote={onNote} onChapter={setChapter} onCovered={onSlug} headRef={headRef} onLayout={onListLayout} rowRef={rowRef} selected={selected} gutter={gutter} />
       )}
       <PartFoot part={part} onPart={onPart} gutter={gutter} />
       <ChapterSheet

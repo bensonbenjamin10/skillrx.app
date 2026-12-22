@@ -1,7 +1,10 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { AppScreen } from '@skillrx/ui';
 import { router } from 'expo-router';
+import { useRef, type ComponentRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { usePageTitle } from '../nav/usePageTitle';
+import { HeldTwin } from './book/HeldTwin';
 import { filterEmpty } from './book/empty';
 import { FindArea, submitFind } from './book/FindArea';
 import { HomeParts } from './book/HomeParts';
@@ -28,6 +31,8 @@ import type { HomePage } from './useHomePage';
  */
 export function LibraryPhone({ page }: { page: HomePage }) {
   const { book, lead, finding, find, show, setShow, limit } = page;
+  usePageTitle('Library');
+  const twin = useRef<ComponentRef<typeof View>>(null);
   const head = useHeldHead(lead ? RESUME_BAR : 0);
   const searching = finding.searching;
   const toPart = (n: number) => router.push({ pathname: '/library/part/[number]', params: { number: String(n), ...showParams(show) } });
@@ -46,8 +51,10 @@ export function LibraryPhone({ page }: { page: HomePage }) {
           <>
             {held ? (
               <View style={styles.held}>
+                <HeldTwin twin={twin}>
                 {lead ? <ResumeBar lead={lead} onPress={resume} /> : null}
                 <ShowTabs show={show} onShow={setShow} />
+                </HeldTwin>
               </View>
             ) : null}
             {page.banner}
@@ -56,7 +63,7 @@ export function LibraryPhone({ page }: { page: HomePage }) {
       >
         <View onLayout={head.onHead}>
           <View style={styles.find}>
-            {book || page.load.state === 'loading' ? <FindBox find={finding} onSubmit={() => submitFind(find, finding.query, finding.setChapter, false, undefined, undefined, limit.gate)} placeholder="Find a chapter or topic" /> : <Text accessibilityRole="header" aria-level={1} style={styles.name}>Library</Text>}
+            {book || page.load.state === 'loading' ? <FindBox find={finding} onSubmit={() => submitFind(find, finding.query, finding.setChapter, undefined, undefined, limit.gate)} placeholder="Find a chapter or topic" /> : <Text accessibilityRole="header" aria-level={1} style={styles.name}>Library</Text>}
             {finding.finding || searching ? null : <SavedLink onPress={() => router.setParams({ view: 'saved', show: undefined, hy: undefined, short: undefined, q: undefined })} />}
           </View>
           <LibraryStrip strip={page.strip} onPress={page.refresh} />
@@ -74,7 +81,7 @@ export function LibraryPhone({ page }: { page: HomePage }) {
         ) : (
           <>
             {/* Under its held twin it is out of the way of a screen reader and the keyboard, and keeps its place. */}
-            <View style={held ? styles.under : null} aria-hidden={held} accessibilityElementsHidden={held} importantForAccessibility={held ? 'no-hide-descendants' : 'auto'}>
+            <View ref={twin} style={held ? styles.under : null} aria-hidden={held} accessibilityElementsHidden={held} importantForAccessibility={held ? 'no-hide-descendants' : 'auto'}>
               <ShowTabs show={show} onShow={setShow} />
             </View>
             {empty ? (

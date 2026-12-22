@@ -161,6 +161,8 @@ export function AppScreen({ children, header, aside, asideFills, nav, refreshing
     ) : (
       <ScrollView
         ref={scrollRef}
+        // A first tap on Find's results opens one, with the keyboard still up.
+        keyboardShouldPersistTaps={edge ? 'handled' : undefined}
         onScroll={track ? scrolled : onScroll}
         scrollEventThrottle={track || onScroll ? 16 : undefined}
         // The held island's room is out of view to the browser: what it scrolls to, and a page of Page Down, stop above it.

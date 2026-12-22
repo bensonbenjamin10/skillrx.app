@@ -1,11 +1,10 @@
-import type { Block, LibraryNoteRow, TopicRead } from '@skillrx/contracts';
+import type { Block, LibraryNoteRow } from '@skillrx/contracts';
 import { useEffect, useState } from 'react';
 import { useSession } from '../../session/context';
 import { visibleBlocks } from '../../reader/model';
 
 interface Held {
   blocks: Block[];
-  trust: TopicRead['trust'];
   place: string | null;
 }
 
@@ -34,7 +33,7 @@ export function useOpenNote(note: LibraryNoteRow | null, off: boolean): { note: 
       client.path.getProfile().then((r) => r.profile?.segment ?? null).catch(() => null),
     ]).then(
       ([topic, state, segment]) => {
-        const next: Held = { blocks: visibleBlocks(topic, segment), trust: topic.trust, place: state.position?.blockId ?? null };
+        const next: Held = { blocks: visibleBlocks(topic, segment), place: state.position?.blockId ?? null };
         held.set(key, next);
         if (live) setLoaded({ key, note: next });
       },

@@ -1,6 +1,6 @@
 import type { LibraryNoteRow } from '@skillrx/contracts';
 import { color, font, numerals, space, type } from '@skillrx/tokens';
-import { memo } from 'react';
+import { memo, type ComponentRef, type RefObject } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ClockGlyph } from '../../meter/ClockGlyph';
 import { inkCountLabel } from '../inkCounts';
@@ -20,7 +20,7 @@ const web = Platform.OS === 'web';
  * side is a clock and the reset time (board LibraryPhoneLimit), never amber. With the pen, a note she wrote in shows how
  * many parts carry her ink. Beside the open note (`selected` set) a tap shows it there; pressed again, it opens.
  */
-export const NoteLine = memo(function NoteLine({ note, onPress, selected, gutter = 20 }: { note: LibraryNoteRow; onPress: (note: LibraryNoteRow) => void; selected?: boolean; gutter?: number }) {
+export const NoteLine = memo(function NoteLine({ note, onPress, selected, rowRef, gutter = 20 }: { rowRef?: RefObject<ComponentRef<typeof View> | null>; note: LibraryNoteRow; onPress: (note: LibraryNoteRow) => void; selected?: boolean; gutter?: number }) {
   const w = rowWords(note);
   const picks = selected !== undefined;
   const read = note.state === 'read';
@@ -31,6 +31,7 @@ export const NoteLine = memo(function NoteLine({ note, onPress, selected, gutter
   const hint = until && (!picks || selected) ? 'Shows today’s free minutes' : !picks ? 'Opens the note' : selected ? 'Chosen. Press again to open the note' : 'Shows this note beside the list';
   return (
     <Pressable
+      ref={rowRef}
       accessibilityRole="button"
       accessibilityLabel={web && picks ? `${label} ${hint}.` : label}
       accessibilityHint={hint}

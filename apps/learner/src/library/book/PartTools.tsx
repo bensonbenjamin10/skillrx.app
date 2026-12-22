@@ -1,15 +1,15 @@
 import { color, touchTarget } from '@skillrx/tokens';
-import { forwardRef, type ComponentRef } from 'react';
+import { forwardRef, type ComponentRef, type Ref } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 /**
  * The part's tools (boards PartPhone, PartPhoneShort): Find in this part, where the part has its own (`onFind`), and
  * Sections, each a bare mark in a 44-point target. Drawn without an icon font.
  */
-export const PartTools = forwardRef<ComponentRef<typeof View>, { onFind?: () => void; onSections: () => void; sections: boolean }>(function PartTools({ onFind, onSections, sections }, ref) {
+export const PartTools = forwardRef<ComponentRef<typeof View>, { findRef?: Ref<ComponentRef<typeof View>>; onFind?: () => void; onSections: () => void; sections: boolean }>(function PartTools({ findRef, onFind, onSections, sections }, ref) {
   return (
     <View style={styles.row}>
-      {onFind ? <Pressable accessibilityRole="button" accessibilityLabel="Find in this part" onPress={onFind} style={({ pressed }) => [styles.round, pressed && styles.pressed]}>
+      {onFind ? <Pressable ref={findRef} accessibilityRole="button" accessibilityLabel="Find in this part" onPress={onFind} style={({ pressed }) => [styles.round, pressed && styles.pressed]}>
         <View style={styles.glass} aria-hidden>
           <View style={styles.lens} />
           <View style={styles.handle} />

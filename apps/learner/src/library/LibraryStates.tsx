@@ -20,9 +20,9 @@ export function LibraryStates({ page }: { page: Pick<HomePage, 'load' | 'coming'
   if (coming) {
     const c = comingCopy(coming);
     const to = coming.elsewhere;
-    return <LibraryMessage announce="status" title={c.title} body={c.body} action={c.action && to ? { label: c.action, onPress: () => page.setSubject({ id: to.id, name: to.name }) } : undefined} />;
+    return <LibraryMessage announce="status" level={2} title={c.title} body={c.body} action={c.action && to ? { label: c.action, onPress: () => page.setSubject({ id: to.id, name: to.name }) } : undefined} />;
   }
   if (load.state !== 'failed') return null;
   const w = failureWords(load.failure, 'the Library');
-  return <LibraryMessage announce={w.quiet ? 'status' : 'alert'} title={w.title} body={w.body} action={{ label: w.action, onPress: page.retry }} />;
+  return <LibraryMessage announce={w.quiet ? 'status' : 'alert'} level={2} title={w.title} body={w.body} action={{ label: w.action, onPress: page.retry }} />;
 }

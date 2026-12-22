@@ -1066,9 +1066,10 @@ the app fetches them once for each `contentsHash`.
 - **A part's list** (`part.ts`): sections head their notes; chapters with no note are one quiet run ("List them") whose
   chapters each open a chapter card with the nearest note. A row leads with the topic, the rest of the title under it
   (`titleParts`), or where she stopped, or her checks. Sections is a drawer on one pane, a card beside the parts, with
-  "You're here", Today and the part switcher; `?at=12` opens at section 12. A part opens again where it was left.
+  "You're here", Today and the part switcher; `?at=12` opens at section 12. A part opens again where it was left,
+  kept as a share of its section (`place.ts`) so it stands when a turn changes the rows' heights, and through a Find.
 - **At the daily limit** the rows carry the time notes open again, a part has the panel over its filter, and the open
-  page keeps its name and sections and never the text.
+  page keeps its name and sections and never the text. Until the meter has answered, neither the list nor the open page draws.
 - **Find** runs `findInLibrary` on the device over the contents, kept per subject for the run and fetched again only
   when Home's `contentsHash` moves; the states are read when the page opens. Groups of three with "Show all" when
   words reach several parts; Enter opens the first result. "Inside the notes" is the first three hits of Search

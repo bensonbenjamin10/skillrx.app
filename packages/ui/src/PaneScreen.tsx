@@ -103,6 +103,7 @@ function PaneBody({ pane, inset, under, page, refresh }: { pane: Pane; inset: nu
       {web ? null : head}
       <ScrollView
         ref={pane.scrollRef}
+        keyboardShouldPersistTaps="handled"
         style={[styles.fill, web ? ({ scrollPaddingTop: headH, scrollPaddingBottom: under } as object) : null]}
         contentContainerStyle={{ paddingTop: pane.head ? 0 : inset, paddingBottom: under + END }}
         onScroll={pane.onScroll}

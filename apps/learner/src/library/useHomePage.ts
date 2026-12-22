@@ -1,5 +1,4 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { usePageTitle } from '../nav/usePageTitle';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../states/copy';
 import { showChange, showFrom } from './book/params';
@@ -16,14 +15,21 @@ import { useTabBack } from './useTabBack';
  * What the Library's Home holds however many panes the window has: the book's parts and counts, the subject (her own, or
  * the one opened meanwhile), the filter in the page's URL, Find over the whole book, the daily limit's gate, and the note
  * it leads with. `tab`: the page is the tab itself (/library), not a part opened from somewhere.
+ * `onBook`: the book has changed, by a goal switched or a subject opened or left.
  */
-export function useHomePage(tab = true) {
-  const [subject, setSubject] = useMeanwhileSubject();
+export function useHomePage(tab = true, onBook: () => void = () => undefined) {
+  const [subject, chooseSubject] = useMeanwhileSubject();
+  const setSubject = (next: Parameters<typeof chooseSubject>[0]) => {
+    chooseSubject(next);
+    onBook();
+  };
   const home = useLibraryHome(subject?.id ?? null);
   const params = useLocalSearchParams<{ show?: string; hy?: string; short?: string; q?: string }>();
   const online = useOnline();
   const data = home.load.state === 'ready' ? home.load.data : null;
   const book = data?.home?.book ? data.home : null;
+  // Before Find's own Back handling, which then runs first and closes it.
+  useTabBack(tab);
   // "Search all of Harrison's" from a part's Find arrives with its words.
   const finding = useFinding(typeof params.q === 'string' ? params.q : '');
   const find = useFind(subject?.id ?? null, data?.home?.contentsHash ?? null, finding.query, null, finding.finding, !!book);
@@ -31,8 +37,6 @@ export function useHomePage(tab = true) {
     setSubject(null);
     home.retry();
   }, home.reload);
-  useTabBack(tab);
-  usePageTitle('Library');
   return {
     ...home,
     ...chrome,

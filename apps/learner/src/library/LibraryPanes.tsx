@@ -14,6 +14,9 @@ import { SavedLink } from './book/SavedLink';
 import { SectionsDrawer } from './book/SectionsDrawer';
 import { useLibraryPart } from './book/useBook';
 import { usePartPlace } from './book/usePartPlace';
+import { partTitle } from './book/show';
+import { usePageTitle } from '../nav/usePageTitle';
+import { STALE_LIBRARY } from '../states/copy';
 import { FindBox } from './FindBox';
 import { LibraryBones } from './LibraryBones';
 import { LibraryPhone } from './LibraryPhone';
@@ -40,20 +43,25 @@ const PARTS_IN_VIEW = 400;
 export function LibraryPanes({ number: named }: { number?: number }) {
   const l = useLibraryLayout();
   const three = l.panes === 3;
+  const rereadPart = useRef<() => void>(() => undefined);
   const params = useLocalSearchParams<{ part?: string; note?: string; at?: string; sections?: string }>();
-  const page = useHomePage(named === undefined);
+  // The book changes (a goal switched, a subject opened or left): the part and note open were the other book's.
+  const page = useHomePage(named === undefined, () => {
+    if (named !== undefined) return router.replace('/library');
+    router.setParams({ part: undefined, note: undefined, at: undefined });
+    rereadPart.current();
+  });
   const { book: home, lead, finding, find, show, setShow, limit, open } = page;
   const number = named ?? partFrom(params.part) ?? lead?.part ?? home?.parts.find((p) => p.counts.notes > 0)?.number ?? null;
   const own = useLibraryPart(page.subject?.id ?? null, number);
+  rereadPart.current = own.retry;
   // Until the limit is known the notes hold their loading shapes, so none is drawn open and then held (R1-179 review H2).
   const shown = holdsForLimit(own.load.state === 'ready', limit.known) ? ({ state: 'loading' } as const) : own.load;
   const part = shown.state === 'ready' ? shown.data : null;
   const [headH, setHeadH] = useState(0);
   const place = `${page.subject?.id ?? 'own'}:${number}`;
   // The web's head is stuck inside the list's own scroller; the apps' stands over it.
-  // Beside the note she left open, the list starts at that note's section, with it lit.
-  const start = three && part ? (part.chapters.flatMap((c) => c.notes).find((n) => n.slug === (params.note ?? lead?.slug))?.section ?? null) : null;
-  const jumper = usePartPlace({ under: web ? headH : 0, place, at: partFrom(params.at), start, ready: !!part && headH > 0, shape: 'panes' });
+  const jumper = usePartPlace({ under: web ? headH : 0, place, at: partFrom(params.at), open: three ? (params.note ?? lead?.slug ?? null) : null, ready: !!part && headH > 0, away: finding.searching, shape: `panes-${l.panes}` });
   const [drawer, setDrawer] = useState(false);
   const [here, setHere] = useState<number | null>(null);
   const tools = useRef<ComponentRef<typeof View>>(null);
@@ -65,7 +73,7 @@ export function LibraryPanes({ number: named }: { number?: number }) {
     partShown.current = true;
     if (y > PARTS_IN_VIEW) partsScroll.current?.scrollTo({ y: y - PARTS_IN_VIEW / 2, animated: false });
   }, []);
-  const { here: whereNow, jump } = jumper;
+  const { here: whereNow, goTo } = jumper;
   const openSections = useCallback(async () => {
     setHere(await whereNow());
     setDrawer(true);
@@ -83,6 +91,9 @@ export function LibraryPanes({ number: named }: { number?: number }) {
   const showing = useRef<string | null>(null);
   const onNote = useCallback((n: LibraryNoteRow) => (!three || showing.current === n.slug ? openRow.current(n.slug) : router.setParams({ note: n.slug, ...inUrl(n.part) })), [three, inUrl]);
 
+  const listed = home?.parts.find((p) => p.number === number) ?? null;
+  usePageTitle(named !== undefined && listed ? partTitle(listed) : 'Library');
+
   if (page.unset) return <Redirect href="/today" />;
   // Nothing to put in panes: a failure, or a subject whose notes are on the way.
   if (!home && page.load.state !== 'loading') return <LibraryPhone page={page} />;
@@ -92,16 +103,19 @@ export function LibraryPanes({ number: named }: { number?: number }) {
   showing.current = note?.slug ?? null;
   const toPart = (n: number, section?: number) => {
     setDrawer(false);
+    // Found in the part already open: its section, once the list is back.
+    if (section && n === number) goTo(section);
     finding.cancel();
+    if (section && n === number) return;
     router.setParams({ note: undefined, at: section ? String(section) : undefined, ...inUrl(n) });
   };
   const toSection = (n: number) => {
     setDrawer(false);
     setHere(n);
-    setTimeout(() => void jump(n), 50);
+    goTo(n);
   };
   const choose = three ? (slug: string, n: number) => (showing.current === slug ? open(slug) : router.setParams({ note: slug, at: undefined, ...inUrl(n) })) : undefined;
-  const submit = () => submitFind(find, finding.query, finding.setChapter, three, undefined, choose, limit.gate, toPart);
+  const submit = () => submitFind(find, finding.query, finding.setChapter, undefined, choose, limit.gate, toPart);
   const toSaved = () => (named === undefined ? router.setParams({ view: 'saved', part: undefined, note: undefined, at: undefined, show: undefined, hy: undefined, short: undefined, q: undefined }) : router.push({ pathname: '/library', params: { view: 'saved' } }));
   const g = l.gutter;
   const findRow = (placeholder: string, gutter: number) => (
@@ -110,14 +124,17 @@ export function LibraryPanes({ number: named }: { number?: number }) {
       <SavedLink onPress={toSaved} />
     </View>
   );
+  const refresh = () => {
+    page.refresh();
+    own.refresh();
+  };
   const about = (
     <>
-      <LibraryStrip strip={page.strip} onPress={page.refresh} gutter={three ? g.notes : g.page} />
+      <LibraryStrip strip={page.strip ?? (own.stale ? STALE_LIBRARY : null)} onPress={refresh} gutter={three ? g.notes : g.page} />
       {page.subject ? <MeanwhileLine name={home?.subject.name ?? page.subject.name} onBack={() => page.setSubject(null)} gutter={three ? g.notes : g.page} /> : null}
     </>
   );
   const resume = () => lead && open(lead.slug);
-  const listed = home?.parts.find((p) => p.number === number) ?? null;
   const panes: Pane[] = [
     {
       key: 'parts',
@@ -145,7 +162,7 @@ export function LibraryPanes({ number: named }: { number?: number }) {
       ),
       children:
         finding.searching && home ? (
-          <FindArea query={finding.query} book={home.subject.textbook} parts={home.parts} find={find} chapter={finding.chapter} onChapter={finding.setChapter} wide={three} peeked={three ? (note?.slug ?? null) : null} onPeek={choose} onPart={toPart} />
+          <FindArea query={finding.query} book={home.subject.textbook} parts={home.parts} find={find} chapter={finding.chapter} onChapter={finding.setChapter} peeked={three ? (note?.slug ?? null) : null} onPeek={choose} onPart={toPart} />
         ) : (
           <>
             {three ? null : limit.banner(g.notes)}
@@ -161,6 +178,7 @@ export function LibraryPanes({ number: named }: { number?: number }) {
               onPart={toPart}
               headRef={jumper.headRef}
               onListLayout={jumper.onListLayout}
+              rowRef={jumper.rowRef}
               selected={three ? (note?.slug ?? null) : undefined}
               gutter={g.notes}
             />
@@ -175,7 +193,7 @@ export function LibraryPanes({ number: named }: { number?: number }) {
       ground: color.page,
       children: (
         <View style={[styles.page, { paddingHorizontal: g.page }]}>
-          {note ? <OpenPage note={note} kicker={note.slug === home?.continue?.slug ? 'Continue reading' : note.state === 'today' ? 'Today’s note' : null} onOpen={(at) => open(note.slug, at)} limit={limit.rows.preview(note.slug)} /> : shown.state === 'failed' ? null : <LibraryBones kind="page" label="Loading the note" />}
+          {note && limit.known ? <OpenPage note={note} kicker={note.slug === home?.continue?.slug ? 'Continue reading' : note.state === 'today' ? 'Today’s note' : null} onOpen={(at) => open(note.slug, at)} limit={limit.rows.preview(note.slug)} /> : shown.state === 'failed' ? null : <LibraryBones kind="page" label="Loading the note" />}
         </View>
       ),
     });
@@ -186,10 +204,6 @@ export function LibraryPanes({ number: named }: { number?: number }) {
       {finding.searching ? null : lead ? l.lead === 'block' ? <ResumeBlock lead={lead} onPress={resume} gutter={g.page} wide level={2} /> : <ResumeBar lead={lead} onPress={resume} gutter={g.page} /> : home ? null : l.lead === 'block' ? <LibraryBones kind="block" label="Loading the Library" gutter={g.page} /> : null}
     </View>
   );
-  const refresh = () => {
-    page.refresh();
-    own.refresh();
-  };
   return (
     <LimitContext.Provider value={limit.rows}>
       <PaneScreen panes={panes} main="notes" top={top} nav={page.nav} overlay={page.banner} refreshing={page.refreshing || own.refreshing} onRefresh={refresh} />

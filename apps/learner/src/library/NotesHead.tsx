@@ -11,7 +11,7 @@ export function NotesHead({ part, show, onShow, gutter, sections, onSections, an
   return (
     <View>
       <View style={[styles.row, { paddingLeft: gutter, paddingRight: gutter - 12 }]}>
-        <Text accessibilityRole="header" aria-level={1} style={styles.title}>{part ? partTitle(part) : ' '}</Text>
+        {part ? <Text accessibilityRole="header" aria-level={1} style={styles.title}>{partTitle(part)}</Text> : <Text style={styles.title}> </Text>}
         {part ? <Text style={styles.line}>{partLine(part.number, part.counts, true)}</Text> : null}
         <View style={styles.tools}>{onSections && sections ? <PartTools ref={anchor} sections onSections={onSections} /> : null}</View>
       </View>
