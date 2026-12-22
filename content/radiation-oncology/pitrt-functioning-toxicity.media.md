@@ -43,3 +43,16 @@
 13. Washout before testing off long-acting somatostatin analogues (about 2 to 3 months): practice, not a guideline number.
 14. India block: hydrocortisone tablet availability and prednisolone 2.5 to 5 mg substitution are practice statements, not from a published Indian guideline; check with an Indian endocrinologist. The acromegaly cost statement is a judgement, labelled as such in the block.
 15. Classic axis order after fractionated RT (GH, gonadotrophin, ACTH, TSH): standard teaching (Darzy and Shalet); SRS series differ (thyroid first), which the block states.
+
+## Reviewer checks (independent reviewer, 22 Dec 2026; chapter re-read from the licensed 8e text)
+
+- Coverage map checked against the chapter: complete. Added to `b-pf-hypo-risk`: lower prescription isodose line (Cordeiro 2018), older age and male sex. Added to `b-pf-late`: no excess stroke after SRS in a long acromegaly cohort (Sims-Williams 2021, cited by the chapter).
+- Verify 3 confirmed: first author Hung YC (J Neurosurg, online 2019, print 2020;133:717-726), 289 patients, 10 centres; remission 28/41/54% at 3/5/8 years; progression 5%; new deficiency 25%; predictors PRL at or under 270 ng/mL and higher margin dose. Block now says "progressed in about 5%" instead of "control over 90%".
+- Verify 6 confirmed: first author Cordeiro D (J Neurosurg, online Nov 2018, 131(4):1188-1196), 1,023 patients; 7.8/16.2/22.4/27.5/31.3%; vasopressin deficiency 11 patients (1.1%); thyrotropin axis most often newly deficient (35.6% of new deficiencies).
+- Verify 7 decided: Graffeo 2018 (IJROBP) association with mean gland dose over 11 Gy confirmed via secondary citation (BMC Cancer 2024; review PMC13242380). Kept 11 Gy as the evidence-based ceiling and added CORSAIR's under-9-Gy single-fraction mean as the ideal (taken from the 8e Table 41.5 citing Bisello 2022; not re-read in the CORSAIR paper itself).
+- Verify 9: TG-101 brainstem 15 Gy/1, 23.1 Gy/3, 31 Gy/5 maximum; the 8e table's 5-fraction "< 1 Gy" is a misprint. Now stated in the `b-pf-oar` source cell.
+- Verify 5 (Jenkins 2006): "about 60% by 10 years" kept; consistent with the published 10-year figures (GH under 2.5 µg/L about 60%, IGF-1 normal in a similar share). Full text not re-read: the fetch budget ran out. Still uncertain on the exact IGF-1 percentage.
+- Verify 12 corrected: Hamblin 2022 is 4% vs 2.1% in unirradiated controls (about double), not "a few times the background rate"; block and card `c-pf-second` fixed.
+- Cranial nerve rate without tumour progression is 1.6 to 2.9% in the chapter's series: `b-pf-optic` now says about 2 to 3%.
+- Originality: rewrote `b-pf-hold`, `b-pf-whole-sella`, `b-pf-optic` and the selection-bias sentence of `b-pf-prl`, which followed the chapter's sentence order too closely.
+- India blocks: acromegaly block reworded; the Endocrine Society 2014 guideline itself allows radiation when medical therapy is unavailable, so earlier radiation for cost is within the guideline, not beyond it. Hypopituitarism block softened ("not stocked everywhere" rather than "hard to find"); prednisolone dosing remains practice, not an Indian guideline. Both now fair.

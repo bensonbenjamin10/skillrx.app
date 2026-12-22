@@ -20,7 +20,7 @@ Coverage map for the whole chapter: see skullbase-chordoma.media.md.
 7. Gamma Knife: Kawashima 51 patients (≥16 Gy 83% at 5 and 10 years; <15 Gy about 50%); NAGKC 46 patients (≥15 Gy 100% at 10 years vs 47%; ARE 7%). Sahgal IMRT 70 Gy/35, 88%.
 8. PSI pattern of failure: GTV volume under 66 Gy (RBE) over 3 cm³: 86% vs 97% 5-year LC.
 9. EPTN numbers (Lambrecht, Radiother Oncol 2018) as tabulated in Perez 8e Table 42.6: brainstem surface D0.03cc 60, interior 54; optic 55; brain V60 3 cm³; cochlea mean 45/32; pituitary 45/20; lens 10; retina 45; lacrimal 25; hippocampus D40% 7.3; skin 25. Check against the EPTN paper and its 2023 update (Eekers et al.), which may have changed some values.
-10. Chordoma consensus column as printed in the 8e table: brainstem surface under 63 Gy (RBE); cord surface under 67 and centre under 55; optic D2% under 60; temporal lobe D2% under 71. The brainstem centre value in the 8e table was hard to read in the text extraction and is left out ("kept lower than the surface"); the cord numbers look high and need checking against Stacchiotti 2015.
+10. Chordoma consensus column. **Reviewer CONFIRMED against the full text of Stacchiotti, Lancet Oncol 2015, Table 3 (standard fractionation)**: optic pathway D2 under 60; brainstem surface under 63 and **centre under 50** (was left out; now added); temporal lobe **dose to 2 mL (2 cm³) under 71** (the note had "D2%"; corrected); **cervical** cord surface 67 and centre 55 (lumbar or thoracic cord 63 and 54). For carbon hypofractionation the consensus gives separate limits (optic D2 under 40, brainstem Dmax under 40, temporal lobe DmaxV-1cc under 68.8), not taught here.
 11. QUANTEC: partial brain 72 Gy about 5% necrosis; temporal lobe V60 over 5.5 cm³, V70 over 1.7 cm³ (single series); NPC OAR consensus (Lee 2019) temporal lobe D0.03cc 70 (72 acceptable).
 12. Late effects: review of 818 (hypopituitarism 15%, hearing 7%, necrosis 4%, CN 2%, ORN 1%); 112 chordomas with protons (17%, 5%, 5%, under 3%).
 13. RION: mean latency 31 months; PSI/CPO 289 patients 4.2% crude; Florida 148 patients 2% at 5 years, none under 60 Gy (RBE) max.
@@ -28,8 +28,12 @@ Coverage map for the whole chapter: see skullbase-chordoma.media.md.
 15. Pentoxifylline 400 mg + vitamin E 400 IU twice daily; bevacizumab RCTs (Levin 2011; Xu 2018 in NPC); hyperbaric oxygen.
 16. Cochlear mean 45 Gy -> about 19 dB high-frequency loss; mastoid mean over 30 Gy -> effusion.
 17. Ivosidenib in IDH1-mutant chondrosarcoma (Tap, JCO 2020): mostly stable disease; investigational.
-18. India block sources: the ICMR soft tissue sarcoma document and TMC bone and soft tissue guideline are general; the CDSCO biosimilar list is cited for bevacizumab availability. Replace with a closer Indian source if one exists.
+18. India block sources (reviewer: the ICMR soft tissue sarcoma document was dropped as not supporting the block; the unsupported "audiometry in most district hospitals" claim was replaced by advice to get a baseline audiogram): the ICMR soft tissue sarcoma document and TMC bone and soft tissue guideline are general; the CDSCO biosimilar list is cited for bevacizumab availability. Replace with a closer Indian source if one exists.
 
 ## Drafting notes (builder, 22 Dec 2026)
 
 Worked EQD2 example and the two-phase EQD2 question use our own numbers (the book's example is different). Dose-limit table built in our own layout with an end-point column.
+
+## Review (independent reviewer, 22 Dec 2026)
+
+EPTN values in b-sbcs-limits match the chapter's Table 42.6 (Lambrecht 2018); the 2023 EPTN update could not be checked (search budget ran out). Worked EQD2 example (62 Gy in 37 to brainstem: 1.68 Gy per fraction, EQD2 about 57) and q-sbcs-eqd2 (42.75 + 19.25 = 62 Gy) recalculated: correct, and the numbers differ from the book's example. Card c-sbcs-bs now gives both EPTN and consensus brainstem limits. Rewritten in our own structure: b-sbcs-workup, b-sbcs-surg, b-sbcs-acute, b-sbcs-rion, b-sbcs-oto, b-sbcs-india.

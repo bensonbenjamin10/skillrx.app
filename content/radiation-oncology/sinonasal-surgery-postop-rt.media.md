@@ -73,3 +73,11 @@ None.
 12. Nasal vestibule doses and HDR mould 3 Gy BID to 18 Gy after 50 Gy (chapter). GEC 1,676 control by size and site (chapter).
 13. Ang MD Anderson nasal cavity: septum 86% vs lateral wall/floor 68% (chapter).
 14. Kovács GEC-ESTRO ACROP head and neck brachytherapy recommendations 2017: check year and that nasal vestibule is covered.
+
+## Reviewer pass (independent reviewer, 22 Dec 2026)
+
+Originality: rewrote sentences that were close paraphrases of the chapter: cartilage invasion and necrosis (b-sn2-vest-choice, q-sn2-cart option A, B explanation and whyRight, summary p7), septal implant and ala sentences (b-sn2-cavity), Kadish A single-modality control (b-sn2-enb-tx), proton aperture and bolus (b-sn2-vest-tech).
+Verify results:
+- 6. ENB neck relapse: the builder's "a fifth to a quarter" overstated the pooled figure. Naples JG et al. Laryngoscope 2016;126:1373-1379 (systematic review): neck recurrence 14.1% overall; 0% Kadish A, 11% B, 21% C, 18% D. Single-centre series up to about a quarter (Ziai, J Neurol Surg B 2021;82:608-614: 23% of 43). Higher in Hyams high grade (meta-analysis cited by Ziai: 18.2% vs 7.9%). b-sn2-enb-neck and c-sn2-enbneck rewritten to these numbers. The claim that the retropharyngeal nodes are a main relapse site was removed (level II is commonest).
+- 10. Rimmer J et al. Olfactory neuroblastoma: a 35-year experience and suggested follow-up protocol. Laryngoscope 2014;124(7):1542-1549: confirmed (95 patients, recurrence up to 19.4 years, lifelong follow-up advised). Added to b-sn2-enb-late; q-sn2-enblate reference given in full.
+- Still uncertain: 14 (Kovacs 2017 GEC-ESTRO ACROP covering the nasal vestibule) not re-checked; web budget ran out.

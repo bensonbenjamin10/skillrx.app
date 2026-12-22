@@ -28,9 +28,13 @@ Licence: PMC13782098.1.json license_code "CC BY". Sizes 1350x2005 and 865x2500 (
 6. Vagal tumour displacement pattern (both carotids forward, no splaying): from radiology teaching, not the 8e text.
 7. Fisch classes and De/Di modifiers (Sivalingam/Sanna 2012 revision as in the book).
 8. Surgery: CN deficits 40% or more; vagal surgery 60% additional deficit; Fisch A/B under 1% vs C 71-74%; jugular GTR 60% new lower CN deficits.
-9. Ivan 2011 and Campbell 2023 numbers; Suárez 2013 (91.5% vs 78.2%; 11.4% vs 28.2%; 89% vs 94%). Campbell first author and journal to confirm.
+9. Ivan 2011 and Campbell 2023 numbers; Suárez 2013 (91.5% vs 78.2%; 11.4% vs 28.2%; 89% vs 94%). Reviewer: all numbers match the chapter's Table 42.5 and text. The chapter names the 2023 meta-analysis's first author as Campbell; the initials, journal and title could not be confirmed (search budget ran out), so the question reference now cites it as "Campbell et al. 2023, as cited in Perez 8e" without the unverified initials. STILL UNCERTAIN.
 10. Florida 45 Gy/25, 15-year LC 95%; Princess Margaret 35 Gy/15, about 93% at 10 years; SRS meta-analysis 15 Gy for 90% control; SRT 25 Gy/5 in 34 tumours, 97% at 66 months; protons 107 patients 97-100%.
 11. RCR guidance: older minimum 5 mm GTV-CTV; current "no CTV margin required" (check the current RCR dose-fractionation edition).
 12. Metastases: BED10 53 Gy threshold, 91% vs 62% (107 sites, 41 patients).
-13. Systemic: CVD PR 37% CR 4%; FIRSTMAPPP (sunitinib vs placebo, Lancet 2024) PFS benefit; belzutifan approval for advanced PPGL (FDA 2025); 131I-MIBG (Azedra) withdrawn from the US market. All newer than or beyond the 8e text.
+13. Systemic: CVD PR 37% CR 4% (matches the chapter); FIRSTMAPPP (sunitinib vs placebo, Baudin, Lancet 2024): median PFS about 9 vs 4 months (reviewer's knowledge, 8.9 vs 3.6 months; not re-checked online); belzutifan FDA approval May 2025 for adult and paediatric (12 years and over) advanced, unresectable or metastatic PPGL on LITESPARK-015 (reviewer's knowledge; not re-checked online). The Azedra withdrawal is not stated in the note. The 8e text names only temozolomide and sunitinib as second line, without FIRSTMAPPP or belzutifan.
 14. India block: Lu-177 supplied domestically (BRIT/BARC); Ga-68 DOTATATE availability; high-altitude carotid body tumours in Ladakh and the Himalayas (general statement; no Indian series cited).
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Every number checked against chapter 42 (Tables 42.3 and 42.5, dose and metastasis sections). BED arithmetic in q-sbpg-bed and b-sbpg-mets recalculated: correct. Added: population prognostic factors (b-sbpg-epi), no routine biochemical follow-up for non-secreting tumours (b-sbpg-biochem), indications for surgery over RT (b-sbpg-wait), FIRSTMAPPP effect size and the belzutifan approval (b-sbpg-systemic, new card c-sbpg-belz). Rewritten in our own structure: b-sbpg-wait, b-sbpg-volumes. India block: Ladakh sentence now states reasoning (hypoxia), not an unsourced incidence claim.

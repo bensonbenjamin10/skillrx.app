@@ -79,3 +79,14 @@ None.
 17. India: Apollo Proton Cancer Centre Chennai and ACTREC (Tata Memorial) proton facility both treating patients as of 2026: check.
 18. Palliative examples 30 Gy in 10 and 20 Gy in 5: common practice, not from the chapter (chapter says large fractions without chemo, 2 Gy with chemo).
 19. Cisplatin 100 mg/m2 three-weekly or 40 mg/m2 weekly: standard H&N (cross-check hnla-postop-systemic).
+
+## Reviewer pass (independent reviewer, 22 Dec 2026)
+
+Originality: rewrote close paraphrases of the chapter in b-sn3-sim (water-filled balloon for palatal and orbital defects), b-sn3-beams (the three beam-selection rules) and b-sn3-trap-eye (chiasm up to 60 Gy with consent).
+Verify results:
+- 12. Hanna EY et al. Arch Otolaryngol Head Neck Surg 2011;137(1):78-81: confirmed. 46 patients, stage III-IV paranasal SCC; about 80% taxane-platinum based; 67% at least partial response; 2-year survival 77% (partial response or stable disease) vs 36% (progression). b-sn3-ic-data r2 corrected (the builder's "responders vs non-responders" was loose).
+- 14. EA3163 (NCT03493425): **design and status were wrong** ("induction before local therapy vs surgery first; results awaited"). Corrected: randomised phase II, T3-T4a and selected T4b SCC needing orbit or skull base resection; 3 cycles docetaxel-cisplatin (or carboplatin) then surgery and PORT vs surgery and PORT (surgery in both arms); co-primary endpoints structural preservation and OS; closed Nov 2023 for slow accrual, 29 of 82 enrolled; preservation about 50% vs 15% in treated patients (not significant), 2-year OS about 90% both arms. Presented ESMO 2024 (Saba); published Saba NF et al. Clin Cancer Res 2025;31(12). Sources: ECOG-ACRIN results summary (Dec 2024), OncLive ESMO 2024 report.
+- 8. Patel SH et al. Lancet Oncol 2014: OS RR 1.51 (95% CI 1.14-1.99) and DFS RR 1.93 (1.36-2.75) at 5 years for particles vs photons; vs IMRT better DFS and locoregional control; more neurological toxicity with particles (added to b-sn3-pt-data). The chapter's citation gives issue 4; the paper is in volume 15 issue 9 (pages 1027-1038).
+- 16. PTCOG: Lin A et al. (last author Frank SJ). PTCOG Head and Neck Subcommittee consensus guidelines on particle therapy for the management of head and neck tumors. Int J Part Ther 2021;8(1):84-94. Confirmed; recommends robust multifield IMPT with daily anatomical imaging to guide adaptation for sinonasal tumours. q-sn3-range reference given in full.
+- 17. India: Apollo Proton Cancer Centre, Chennai (since 2019) and Tata Memorial Centre proton facility at ACTREC, Kharghar, Navi Mumbai (first government centre, treating since 2023, past 1,000 patients by 2026): both confirmed treating.
+- Not re-checked this pass (web budget ran out): 15 (NCCN proton wording).

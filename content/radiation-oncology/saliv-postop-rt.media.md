@@ -32,3 +32,13 @@ Coverage map: see saliv-histology-staging.media.md (one map for the chapter).
 11. QUANTEC cochlea mean <=45 Gy (<=35 Gy conservative).
 12. NCDB IMRT vs 3D 5-year OS 84.7% vs 80.7% (P = .06) (chapter).
 13. Scar failure ~1% (chapter).
+
+## Reviewer check (22 Dec 2026)
+
+Major fixes:
+- Chen skull-base series (item 3): verified on the PubMed abstract (Chen AM et al. Clin Otolaryngol 2009;34:539-45, 140 patients with PNI). Postoperative radiation (any field) cut actuarial skull-base recurrence 15% to 5% (P = .03); crude skull-base failure was 6% with the skull base confirmed in field vs 10% without. The note had attributed the 15% to 5% to "including the skull base to 50 Gy"; rewritten in b-sv2-pni-evidence.
+- RTOG 1008 (item 5): ClinicalTrials.gov API (NCT01220583, checked 22 Dec 2026): active, not recruiting; primary completion September 2026 (actual); completion 2031 (estimated); no results posted. Eligibility listed there includes high-grade ADCC defined as >30% solid. A Cancer Medicine 2026 paper (PMC13140899) still calls it ongoing, weekly cisplatin 40 mg/m². No publication or meeting presentation found. b-sv2-chemo updated.
+- Originality: b-sv2-gain, b-sv2-noport, b-sv2-pni-rules (focal PNI sentence), b-sv2-ctv and b-sv2-india (beam angulation sentence) were close paraphrases of the 8e text; rewritten. "Lower bend" of VII corrected to the second genu (chapter: distal genu); q-sv2-focal option B and c-sv2-focal aligned.
+- ASCO 2021 elective neck (item 7): now worded as elective neck dissection for cN0 T3-T4 or high grade, elective neck irradiation if the neck is not dissected. From the guideline's known recommendations; the full text was not re-read this pass (web budget ran out). Next reviewer with access: confirm the ENI clause.
+- Mallik 2010 is a Tata Memorial Centre audit (J Oral Maxillofac Surg 2010;68:2104-10): added to the India block.
+Confirmed against chapter: items 1, 2, 4, 8, 10, 12, 13. Item 11 QUANTEC cochlea mean <=45 Gy (<=35 Gy conservative): standard.

@@ -74,3 +74,13 @@ Topics: T1 = sinonasal-histology-staging, T2 = sinonasal-surgery-postop-rt, T3 =
 9. Ghent IMRT series (Madani 2009): cribriform invasion predicted local control and survival (from the chapter).
 10. Orbit preservation criteria (bone or periorbita only vs apex, muscle, fat): standard surgical teaching; check against NCCN or a skull base consensus.
 11. India block: ICMR mucormycosis guidance 2021 named as source; check exact title.
+
+## Reviewer pass (independent reviewer, 22 Dec 2026)
+
+Read ch 48 once from Drive (tmp copy deleted). Coverage map checked against every sub-heading: complete; nothing added.
+Picture b-sn1-enb-img downloaded from S3: sha256 and 709 x 419 match, licence_code "CC BY", T1 (left) and T2 (right) coronal MRI of an ENB crossing the cribriform plate; no face or brand; caption correct.
+Originality: b-sn1-mri bone-pattern sentence reworded (was close to the chapter's wording).
+Verify results:
+- 1. Ahn SEER 1,811 patients: confirmed as the ASTRO 2013 abstract (IJROBP 2013;87(2 Suppl):S58-S59, abstract 149), which the chapter cites; no full paper with this cohort. Full SEER papers by the same group: Acta Oncol 2016 (nasal cavity and maxillary SCC) and Br J Radiol 2016 (SNUC and small cell, 141 patients, 22% node positive). q-sn1-neckrisk references corrected.
+- 2. The 38% vs 8% maxillary figures come from the MD Anderson series (Jiang GL, Radiother Oncol 1991), not Le QT (UCSF, IJROBP 2000); reference corrected.
+- Still uncertain (not re-checked this pass): AJCC v9 sinus chapter status (3), ENB age distribution wording (6).

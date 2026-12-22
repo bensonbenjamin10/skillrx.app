@@ -34,15 +34,19 @@ Chapter read from the licensed Drive copy on 22 Dec 2026 (about 25k tokens, so t
 | Intraocular lymphoma (VRL, choroidal) | eyert-lymphoma-metastases-adnexa b-om-vrl, b-om-vrl-rx, b-om-chor, q-om-vrl |
 | Orbital tumours: adult optic pathway glioma | b-om-glioma, q-om-glioma |
 | Primary orbital lymphoma | b-om-oal, b-om-dose, b-om-4gy, b-om-tech, b-om-alg, q-om-4gy, q-om-tech, q-om-dlbcl |
-| Conjunctival tumours (MALT, SCC) | b-om-tech, b-om-ossn, b-om-india, b-om-adnexa-table, q-om-ossn; conjunctival melanoma added (b-om-conjmel) |
+| Conjunctival tumours (MALT, SCC) | b-om-tech, b-om-ossn, b-om-india, b-om-adnexa-table, q-om-ossn; conjunctival melanoma added (b-om-conjmel; not in the chapter) |
 | Sebaceous carcinoma of the eyelid | b-om-seb, q-om-seb |
 | Periorbital skin cancers | b-om-lid (cross-refers the skin technique note) |
 
 Added beyond the 8e text (newer evidence or resident need): AJCC 8th T suffixes, TFSOM-DIM, Pinnix JAMA Oncol 2024 and the 2025 ULD-RT review (4 Gy vs 24 Gy), EUGOGO 2021 and teprotumumab, PDT first line for circumscribed choroidal haemangioma, propranolol for infantile haemangioma, VRL diagnostics (IL-10/IL-6, MYD88), conjunctival melanoma.
 
+Reviewer check of this map against the chapter (22 Dec 2026, independent reviewer): every sub-heading is placed; nothing resident-level found missing beyond small additions (choroidal lymphoma rituximab option). Conjunctival melanoma is not in the 8e chapter at all (taught from current reviews).
+
 Where the 8e text and newer sources differ:
 - Orbital lymphoma: the chapter gives 30 to 36 Gy for orbital NHL; current standard for indolent histology is 24 Gy (BNLI, ILROG 2015, NCCN) or response-adapted 4 Gy (Pinnix 2024). Said in b-om-dose and b-om-4gy.
-- Vitreoretinal lymphoma: chapter cites 35 to 45 Gy (older series); current practice about 30 to 36 Gy or lower. Said in b-om-vrl-rx.
+- Vitreoretinal lymphoma: chapter cites 35 to 45 Gy (older series); recent series about 30 to 36 Gy (up to about 40). Said in b-om-vrl-rx.
+- Uveal melanoma COMS: the 8e text calls the 5- and 10-year rates of 19% and 35% "cause-specific mortality"; COMS Report 28 gives these as all-cause mortality (proven melanoma-metastasis deaths were about 10% and 18%). The note uses the Report 28 wording.
+- Vitreoretinal lymphoma: the chapter's "35 to 45 Gy" sentence cites a retinoblastoma paper (its ref 155, a mis-citation); recent series use about 30 to 40 Gy (median 36 Gy).
 - Choroidal metastases: chapter describes bilateral treatment for unilateral disease (older series) and favours unilateral with modern technique; we teach involved-eye treatment.
 
 ## Media by section
@@ -74,3 +78,11 @@ Where the 8e text and newer sources differ:
 13. STAR (Jackson, Lancet 2024): 411 patients, 2:1, 16 Gy, 22% fewer injections, microvascular abnormalities 35% vs 12%; INTREPID 29% (chapter).
 14. Pterygium beta trial (Jurgenliemk-Schulz 2004): 96 eyes, control 93.2% vs 33.3%; single dose (the dose, 25 Gy, is left out of the note; verify if added).
 15. Central India Eye and Medical Study (Jonas, PLoS One 2013): pterygium prevalence about 13% in adults 30+ (read 22 Dec 2026).
+
+## Reviewer pass (22 Dec 2026, independent reviewer)
+
+Confirmed or corrected:
+- Lacrimal threshold corrected: Bhandare N et al., IJROBP 2012 (78 patients): severe dry eye about 6% at 35 to 40 Gy, 50% at 45 to 50 Gy, 90% at 60 to 65 Gy; NTCP 5% at 34 Gy, 10% at 38 Gy; dose per fraction also significant. Parsons 1994 and the chapter: 30 to 45 Gy gives late dry eye years later, over about 57 Gy within 9 to 10 months. The table and card now say "rare below about 30 Gy; about 5% at 34 Gy and about half at 45 to 50 Gy" (was "rises above about 25 to 30 Gy").
+- Kahaly GJ et al., JCEM 2000;85:102-108: arms were 1 Gy weekly x 20 (20 Gy), 1 Gy daily x 10 (10 Gy) and 2 Gy daily x 10 (20 Gy); response 67%, 59%, 55%; conjunctivitis 0%, 18%, 36%. The table wrongly had "1 Gy daily x 20"; fixed.
+- QUANTEC, Parsons 1994, Li 2019, STAR, Fionda 2022, Levy-Gabriel 2009, de Melo 2021 and the pterygium trial match the chapter.
+- Picture eye-radiation-retinopathy-fa: CC BY confirmed (PMC12643826.1.json), sha256 matches, image matches the alt text, no face.

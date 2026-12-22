@@ -54,7 +54,7 @@ Added beyond the chapter (newer or resident-level): NCCN dose range and below-co
 
 Source: Perez & Brady 8e ch 43 (licensed text, read once from Drive, not saved; tool copy deleted). Chapter about 85k characters (about 21k tokens with references), so 2 topics per the size rule. Own words, own tables and algorithms; no book table or figure reproduced. Cross-referred notes by exact title: mscc-emergency-management, mscc-spine-sbrt-noms, cns-meningioma-lymphoma-ependymoma, medicine cord-syndromes-compression.
 
-Cross-note fix for the consistency pass: cns-meningioma-lymphoma-ependymoma `b-mx-mpe` says the myxopapillary field goes "down to S4 or S5". The 8e chapter (and this note, `b-si-vol`) say the CTV goes to the end of the thecal sac (about S2 to S3), widened for the sacral root sleeves. Align the cns note (I did not edit it: not my chapter).
+Cross-note fix (done by the ch 43 reviewer, 22 Dec 2026; see cns media.md): cns-meningioma-lymphoma-ependymoma `b-mx-mpe` said the myxopapillary field goes "down to S4 or S5". The 8e chapter (and this note, `b-si-vol`) say the CTV goes to the end of the thecal sac (about S2 to S3), widened for the sacral root sleeves. Align the cns note (I did not edit it: not my chapter).
 
 ## Verify
 
@@ -72,3 +72,16 @@ Cross-note fix for the consistency pass: cns-meningioma-lymphoma-ependymoma `b-m
 12. WHO CNS5: spinal ependymoma NF2 association; MYCN-amplified type aggressive with early dissemination. From the WHO summary (Louis 2021) and the CNS notes.
 13. Proton centres in India (Apollo Proton Cancer Centre, Chennai; ACTREC, Navi Mumbai): check ACTREC is treating patients.
 14. Adult intramedullary: ependymoma "roughly two thirds" of glial tumours (book 60 to 70%); cervical cord the commonest site for adult intramedullary ependymoma (from general knowledge).
+
+## Reviewer checks (independent reviewer, 22 Dec 2026)
+
+- Chapter 43 read once from Drive (tool copy deleted). Coverage map checked against every sub-heading; added: CSF high-risk entities (glioblastoma with primitive neuronal component, diffuse leptomeningeal glioneuronal tumour) to `b-si-workup`; local failure after adjuvant RT (about 20% ependymoma, up to 40% astrocytoma) and late ependymoma relapse to `b-si-recur`.
+- Originality: 6-word overlap scan against the chapter; one close phrase in `b-si-child` ("low-grade astrocytomas or well-differentiated ependymomas") rewritten. Remaining overlaps are stock phrases (e.g. "spinal ependymoma grade 2 or 3").
+- Item 1 NCCN: 45 to 54 Gy for spinal ependymoma, up to 60 Gy below the conus, confirmed via a 2024 case series quoting NCCN (PMC11196153; NCCN itself not open). Craniospinal row changed to the NCCN pattern (36 Gy, boost spinal deposits to about 45 Gy, more below the conus), with the 8e 36-39.6 / 50.4-54 Gy kept as the book's figure. Algorithm node `n-spread` aligned.
+- Item 2 Pica 2009 confirmed (IJROBP 74:1114, PMID 19250760): 85 patients; 5-year PFS 50.4% surgery alone vs 74.8% with RT; postoperative RT of 50.4 Gy or more the only independent predictor.
+- Items 3, 4, 5, 9 confirmed against the chapter (Weber 92%/61%, age 36 or over; Milano; piecemeal LF 20-43%; Constantini 78%/30%).
+- Item 7 confirmed: dordaviprone (Modeyso) FDA accelerated approval 6 Aug 2025, adults and children 1 year and older, H3 K27M-mutant diffuse midline glioma progressing after prior therapy.
+- Item 8: tovorafenib FDA April 2024; dabrafenib-trametinib Bouffet NEJM 2023: consistent with known approvals.
+- Item 13 confirmed: ACTREC (Kharghar, Navi Mumbai) proton centre is treating patients (about 1,000 treated in under 3 years, Free Press Journal 2025).
+- Myxopapillary inferior border: book (sac end, S2-3) is right; the cns note's S4-S5 was fixed (see cns media.md). `b-si-vol` r4 now says why not to go lower.
+- Picture re-downloaded from S3: sha256 matches, 1524 x 748, licence "CC BY" (J Neurooncol 2026;180(1):6); looked at: four sagittal lumbar MRIs, matches caption and alt, no face or brand.

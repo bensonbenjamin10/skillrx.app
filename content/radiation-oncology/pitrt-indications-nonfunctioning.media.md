@@ -57,3 +57,11 @@ Licence checked in the PMC S3 json: license_code "CC BY". 1600 x 957 px. De-iden
 9. Fractionated CTV/PTV margins (no CTV or a few mm; PTV 2 to 5 mm) are practice ranges, not a named guideline.
 10. Hypofractionated schedules for functioning tumours: "little data" (chapter cites Iwata 2016 CyberKnife 3 to 5 fractions, 17.3% Cortina remission).
 11. Chapter text gives the hypofractionated schedule "20 Gy in 4 fractions"; not used (not in ISRS 2020).
+
+## Reviewer checks (independent reviewer, 22 Dec 2026; chapter re-read from the licensed 8e text)
+
+- Coverage map checked against every chapter sub-heading: complete; omissions (embryology, Wilson and Ronson series, carbon ions, 20 Gy in 4) are reasoned. The chapter's typical single-fraction NF dose is 16 Gy (range 13 to 18 Gy, Pollock); our "14 to 16 Gy typical, 12 to 18 range" is consistent.
+- `b-pr-nf-srs`: series range corrected to 93 to 100% at 5 years and 76 to 92% at 10 (chapter's tabulated series); optic neuropathy without growth "about 1 to 3%".
+- Originality: `b-pr-retreat` rewritten (the re-irradiation sentences tracked the chapter's wording and order); card `c-pr-reirr` aligned.
+- Verify 7 (Maldar 2022): figures match the chapter's Table 41.1 (109 patients, median 13 Gy, 93.3% at 5 years, 29.7% at 10 years, CN II 1.6%); the authors include Pattankar and Misra (Mumbai).
+- India block: fair. Gamma Knife scarcity and LINAC SRS availability are practice statements, labelled as such by context.

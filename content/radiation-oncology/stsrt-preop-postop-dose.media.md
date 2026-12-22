@@ -38,3 +38,14 @@ Sections and media:
 11. Myxoid LPS round cell over 5% as high-grade cut-off: WHO teaching; some use 5%, older papers 10%.
 12. Postop timing 4 to 6 weeks; surgery 4 to 6 weeks after preop RT (common practice; chapter gives postop timing).
 13. Originality: comparison, dose and hypofractionation tables are our own layouts; no chapter sentence reused.
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Chapter 89 read once from Drive; coverage map complete for this topic (prophylactic fixation, from the chapter's OAR section, added to b-st2-fracture).
+- NCIC SR2 wound complications 35% vs 17% (P = .01), LC 93% vs 92%, OS 73% vs 67% NS: confirmed against the chapter text and Table 89.2 and against Salerno et al., Cancer 2026 (PMC13426042, full text from the PMC S3 copy).
+- ASTRO 2021 wording corrected: the guideline (Salerno, Pract Radiat Oncol 2021;11:339-51) recommends 50 Gy in 25 (strong) and makes no recommendation on hypofractionation; it does not formally call it "a question for trials". Now stated that way, with the 2026 ESTRO guideline (Roohani, Radiother Oncol 2026, endorsed by ASTRO: hypofractionation not yet routine; R1 boost after preop RT not recommended; 36 Gy for myxoid LPS investigational) added to b-st2-hypo-status, b-st2-boost, the cards and source.guidelines.
+- UCLA 30 Gy in 5: primary paper is Kalbasi, Clin Cancer Res 2020;26:1829-36. There is no separate "Kalbasi 2022" trial report; the 2022 papers in this table are HYPORT-STS (Guadagnolo, Lancet Oncol 2022) and the MCW 35 Gy in 5 study (Bedi, Adv Radiat Oncol 2022;7:100850, PMC9133395, full text read). Expanded UCLA cohort (Nikitas, JAMA Netw Open 2025): 5-year LC 86%, MWC 30%, reoperation 15%, amputation 5% (per Salerno 2026 Table 1) added.
+- HYPORT-STS 4-year LRFS 93% attributed to Bishop, Cancer 2025;131:e35542; late grade 2+ 9%.
+- MCW 7 Gy x 5: LC 100% (32 patients), grade 2+ fibrosis 35%, amputation 6% for complications. Sao Paulo 8 Gy x 5 (Leite 2021): 16% amputations, all for complications. Polish 5 x 5: LR 19.1%.
+- b-st2-boost and b-st2-hypo-status rewritten: the old wording followed the chapter's three-condition sentence and its "established alternative" phrase too closely.
+- DOREMY 79 patients and about 91% extensive response: from the builder's reading; chapter confirms LC 100% at 25 months, 22% wound complications, 17% needing intervention. Not re-checked online (search budget).

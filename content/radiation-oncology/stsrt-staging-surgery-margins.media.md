@@ -7,8 +7,8 @@ Built from the licensed 8e chapter (read once, 22 Dec 2026; contents.json has no
 | Chapter heading | Where it is taught |
 | --- | --- |
 | Incidence | T1 b-st1-epi (US case counts left out) |
-| Etiology and genetics | T1 b-st1-cause |
-| Histologic classification (WHO categories, subtypes, translocations, grading NCI vs FNCLCC, ungraded subtypes, expert pathology review) | T1 b-st1-path (own table), b-st1-grade (FNCLCC scoring added from the FNCLCC system itself). WHO four biological-potential categories named only implicitly (desmoid and ALT in b-st1-planned) |
+| Etiology and genetics | T1 b-st1-cause (reviewer added Li-Fraumeni as a relative contraindication to RT, ESTRO 2026) |
+| Histologic classification (WHO categories, subtypes, translocations, grading NCI vs FNCLCC, ungraded subtypes, expert pathology review) | T1 b-st1-path (own table), b-st1-grade (FNCLCC scoring added from the FNCLCC system itself; WHO four behaviour categories added by the reviewer) |
 | Natural history (site distribution, site-specific histologies, pseudocapsule and longitudinal spread, nodes and CARE, distant spread, myxoid LPS, epithelioid, myxofibrosarcoma) | T1 b-st1-epi, b-st1-local, b-st1-spread, b-st1-pearl; myxoid LPS also T2 h-st2-mlps |
 | Initial evaluation (history, examination, MRI vs CT, peritumoral oedema, core vs incisional vs excisional biopsy, FNA, chest CT, subtype imaging, PET) | T1 b-st1-exam, b-st1-mri, b-st1-biopsy, b-st1-stage, b-st1-trap-oedema |
 | Staging (AJCC 8th, Table 89.1) | T1 b-st1-ajcc (own layout), b-st1-ajcc-notes (AJCC 2026 list checked: 8th still current) |
@@ -40,3 +40,12 @@ Sections and media:
 10. ICMR consensus document for STS: name as cited; confirm title and year.
 11. India block statements are general practice observations, not from a cited Indian study.
 12. Originality: tables (subtypes, margins, trials, AJCC) are our own layouts; no chapter sentence or caption reused.
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Chapter 89 read once from Drive (all prose and tables; Drive copy deleted). Coverage map checked against the chapter's headings: complete after the additions above.
+- Fixed: b-st1-prog low-grade 5-year DFS "well above 90%" -> "90% or more" (chapter range 90-100%).
+- Rewritten for originality (close paraphrase of chapter sentences or lists): b-st1-unplanned (re-excision scope), b-st1-alone (surgery-alone criteria now our own three-check structure), b-st1-trap-oedema (now states that cell position did not follow the oedema, per the chapter's source study).
+- Added: WHO 2020 four behaviour categories (b-st1-grade); Li-Fraumeni as a relative contraindication to RT (ESTRO clinical practice guideline, Roohani, Radiother Oncol 2026, endorsed by ASTRO; AJMC report 7 May 2026).
+- Confirmed against the chapter: NCI I 0/16 vs 4/27; NCI II high grade 9/44 vs 0/47 in the prose (table swaps denominators), low grade 8/24 vs 1/26, 20-year OS 64% vs 71%; MSKCC 19/63 vs 5/56 high grade, 6/23 vs 8/22 low grade; Gerrand 4% vs 32-38%; residual disease 24-83%; surgery alone 10.6% (prospective) and 7% with none at margins of 1 cm or more; node rate 1.8-3.7%; CARE ranges; metastases at presentation 23%.
+- Not re-verified online this session (web search budget ran out): NCCN brain imaging for ASPS and angiosarcoma (item 8), ICMR consensus title (item 10).

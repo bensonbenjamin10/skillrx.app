@@ -58,11 +58,11 @@ Topics: T1 = skullbase-chordoma, T2 = skullbase-chondrosarcoma-limits, T3 = skul
 3. Pittsburgh FISH group thresholds and outcomes (Zenonos 2018 and the later 152-patient report).
 4. Residual-volume thresholds: over 20 cm³ (McDonald IJROBP 2016) and over 4.9 cm³ (195-patient series).
 5. Series of 284 (planned postoperative RT) and 210 (Passeri J Neurosurg 2022).
-6. Chordoma Global Consensus (Stacchiotti, Lancet Oncol 2015): at least 74 Gy (RBE), postoperative particles after GTR and STR; MRI every 6 months for 5 years then yearly to 15 years.
+6. Chordoma Global Consensus (Stacchiotti, Lancet Oncol 2015): at least 74 Gy (RBE), postoperative particles after GTR and STR; MRI every 6 months for 5 years then yearly to 15 years. **Reviewer CONFIRMED** against the full text: at least 74 GyE at 1.8 to 2 GyE to CTV2 and CTV3; MRI every 6 months for the first 4 to 5 years, then yearly for at least 15 years.
 7. Dose-response model (Kim et al.): 74 Gy (RBE) -> about 82%, 79 Gy (RBE) -> 90%.
 8. PSI PBS: 151 patients, 5-year LC 81%; 7-year LC 71% (Weber 2016); review of 16 studies, 752 patients, 77%.
 9. MGH paediatric 204 patients, median 76.7 Gy (RBE), 20-year PFS and OS 64% (Ioakeim-Ioannidou, Neuro Oncol 2023).
-10. Carbon schedules and control, not in the 8e chapter: Heidelberg about 60 Gy (RBE) in 20 (3 Gy (RBE) per fraction), 5-year LC about 72% (Uhl, Cancer 2014); Japanese 60.8 Gy (RBE) in 16 (QST/NIRS); stated as "roughly 70% to 80%". HIT-1 trial (Nikoghosyan, BMC Cancer 2010) design and current status.
+10. Carbon schedules and control, not in the 8e chapter: Heidelberg about 60 Gy (RBE) in 20 (3 Gy (RBE) per fraction), later 66 in 22, 5-year LC about 72% (Uhl, Cancer 2014; from memory, not re-checked in the review); Japanese 60.8 Gy (RBE) in 16 (QST/NIRS); stated as "roughly 70% to 80%". **Reviewer 22 Dec: CONFIRMED** the consensus carbon range (Stacchiotti, Lancet Oncol 2015, full text: 66 to 67.6 GyE in 16 to 22 fractions of 3 to 4.2 GyE to CTV2/3, CTV1 at least 36 GyE) and the HIT-1 design (Nikoghosyan, BMC Cancer 2010;10:607, full text: carbon 63 Gy E ± 5% in 20 to 22 fractions vs protons 72 Gy E ± 5% in 34 to 37; primary end point LPFS; 319 patients, 344 with dropout). HIT-1 results: not checked (web search budget ran out); the block says mature results are awaited.
 11. Gamma Knife consortium 71 patients, median 15 Gy, 66% treated-tumour and 58% skull base control (Kano, Neurosurgery 2011). Mayo 6 of 8 marginal or remote failures.
 12. IMRT series: 47% (70 Gy/35, 57 patients) and 65% (Sahgal, median 76 Gy); CyberKnife 37.5 Gy/5, 60%.
 13. Imatinib phase II (Stacchiotti 2012): 56 patients, median PFS 9 months; sorafenib (Bompas 2015): 1-year PFS 73%; brachyury vaccine RCT stopped early.
@@ -72,3 +72,9 @@ Topics: T1 = skullbase-chordoma, T2 = skullbase-chondrosarcoma-limits, T3 = skul
 ## Drafting notes (builder, 22 Dec 2026)
 
 Licensed Perez 8e chapter 42 read once from Drive (about 38k tokens of text before the references) and deleted from /tmp/claude-tool-results. Topic count 3 (25-60k band). Own words, own tables and algorithm; no figure, table or caption reproduced.
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Read the licensed chapter 42 once from Drive (all text before the references) and deleted the copy. Coverage map checked against the chapter: complete; added fibrous dysplasia CT variants (sclerotic and cystic) to b-sbc-mimics, dural penetration to b-sbc-spread, paraganglioma prognostic factors and biochemical follow-up of non-secreting tumours (T3), and indications for surgery over RT (T3 b-sbpg-wait).
+Originality: compared every block, question and card against the chapter text for shared 5- and 7-word runs. Only dose phrases and names overlapped; blocks that followed the book's sentence order closely were rewritten in our own structure: b-sbc-clivus, b-sbc-bnct, b-sbc-spread, b-sbc-follow, b-sbc-adjrt (T1); b-sbcs-workup, b-sbcs-surg, b-sbcs-acute, b-sbcs-rion, b-sbcs-oto (T2); b-sbpg-wait, b-sbpg-volumes (T3).
+Carbon: b-sbc-carbon, b-sbc-modal, the algorithm and c-sbc-carbon now give the consensus carbon range and the HIT-1 arms.

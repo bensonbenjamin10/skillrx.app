@@ -27,3 +27,12 @@ Coverage map: see saliv-histology-staging.media.md (one map for the chapter).
 13. ADCC relapse-free survival ~70/50/45% at 5/10/15 years (chapter).
 14. Pleomorphic adenoma: enucleation ~25%; superficial parotidectomy up to ~6.5%; malignant change 0.15% vs 3.2% in recurrent (Dutch study, chapter); first recurrence mean 7 years, second 2 years; Witt review 63% vs 91%; 50-60 Gy whole bed.
 15. Karam SBRT 5 x 6 Gy, ~50% locoregional control; avoid within 1 year (chapter).
+
+## Reviewer check (22 Dec 2026)
+
+- RTOG-MRC (item 1): Laramore IJROBP 1993 abstract (PMID 8407397): 32 entered, 25 analysable; LRC significant (P = .009); survival "15% vs 25%" not significant; distant metastasis dominated failures on the neutron arm, local failure on the photon arm; severe morbidity higher with neutrons, life-threatening not different. The abstract does not label the arms; 15% neutrons / 25% photons is the standard reading in later reviews and fits the failure pattern. b-sv3-rtogmrc now names the arms explicitly.
+- Japanese particle series (item 7): the chapter's "61% protons vs 39% carbon late grade >=3" and ">72 GyE" do not match the publication. Takagi M et al. Radiother Oncol 2014;113:364-70 (PMID 25467004): 80 patients, 40 protons and 40 carbon, most 65 GyE in 26 fractions; 5-year LC 75% overall, 66% T4, 68% inoperable; no difference between protons and carbon; grade >=3 late toxicity 26% overall, 3 fatal bleeds. The "64 Gy(RBE)/16 fractions" schedule was not this series and was removed. b-sv3-carbon rewritten.
+- Trastuzumab-docetaxel (item 9): Takahashi JCO 2019;37:125-34: 57 patients, ORR 70.2%, CBR 84.2%, median PFS 8.9 months. Confirmed.
+- Androgen blockade (item 9): Fushimi Ann Oncol 2018;29:979-84: 36 patients (94% SDC), leuprorelin + bicalutamide, ORR 41.7%, CBR 75%, PFS 8.8 months. Confirmed.
+- India protons (item 10): Apollo Proton Cancer Centre Chennai treating since 2019 kept; the "ACTREC from 2023" year could not be verified this pass (web budget ran out), so the year was removed. Trastuzumab biosimilars: block now says first approved 2013, marketed since 2014, matching its source line.
+- Items 2-6, 8 and 11-15 match the chapter. Stannard/Douglas/Spratt paragraph of the chapter was not available to the reviewer (a gap in the Drive read); Douglas CSS 67% not used in the note.

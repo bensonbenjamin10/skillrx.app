@@ -6,7 +6,7 @@ See the full map in stsrt-staging-surgery-margins.media.md. This topic teaches:
 
 | Chapter heading | Where it is taught |
 | --- | --- |
-| Target volumes: preoperative (history, GTV, CTV, subcutaneous, skin crop, oedema, no nodes, PTV) | T3 b-st3-hist, b-st3-preop (own table) |
+| Target volumes: preoperative (history, GTV, CTV, subcutaneous, skin crop, oedema, no nodes, PTV) | T3 b-st3-hist, b-st3-preop (own table; reviewer added the myxofibrosarcoma 4 cm row, ESTRO 2026) |
 | Target volumes: postoperative (pseudo-GTV, CTV1, CTV2, subcutaneous, SIB) | T3 b-st3-postop |
 | RTOG 0630 and VORTEX | T3 b-st3-0630, b-st3-vortex |
 | RT planning: positioning, immobilisation, tattoos, CT, wires, fertility | T3 b-st3-sim, b-st3-fert |
@@ -53,3 +53,14 @@ Licence: PMC8702420.1.json license_code "CC BY" (checked 22 Dec 2026). Sizes 708
 12. Proton centres in India: Apollo Proton Cancer Centre, Chennai; TMC proton facility at ACTREC, Navi Mumbai (confirm it is treating patients).
 13. CTCAE v5 dermatitis grades: from the CTCAE v5.0 table.
 14. Originality: volume, OAR and brachytherapy tables are our own layouts; image captions are our own and describe what is visible.
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Chapter 89 read once from Drive; coverage map complete. Pictures re-downloaded from S3: licence CC BY (PMC8702420.1.json), sha256 values match, 708x740 and 708x809, looked at: an axial and two reformatted planning CT views with yellow GTV and red PTV at the right hip and proximal thigh, and a colour-wash VMAT plan of the same case. Captions match; no faces or brand names (planning label "Trial_1" only).
+- RTOG 0630 confirmed from the full text (PMC4486342): 79 eligible in cohort B, 5 local failures all in field, 3 of them with positive margins; late grade 2+ 10.5% vs 37% in SR2; wound complications 36.6%, all lower limb; CTV 3/1.5 cm or 2/1 cm; PTV 5 mm. The 8e prose does print "2-year local control was 11%": the misprint note in b-st3-0630 stands.
+- VORTEX: the arm-by-arm LRFS figures (94% vs 91%) could not be re-checked and were not tied to a named arm; replaced with "few and similar in both arms". Design (216 patients; 5 cm/2 cm to 50 Gy then boost vs 2 cm to 66 Gy) matches the chapter.
+- ABS 2017: catheter spacing widened to 1 to 1.5 cm and LDR monotherapy restated as about 45 Gy (42-45 Gy in the MSKCC trial, as in the chapter). The 15-25 Gy LDR boost and 5-6 day loading are standard ABS teaching but were not re-read against the consensus this session (web search budget ran out); HDR numbers stay out.
+- NCCN follow-up: stage II-III intervals as written; stage I chest imaging every 6-12 months added. From knowledge of the NCCN STS follow-up page; not re-read online this session.
+- Tata Memorial proton facility (ACTREC, Navi Mumbai) and Apollo Chennai: kept as named. Both treat patients as far as the reviewer knows; the TMC start date was not re-checked online.
+- Added: SU2C-SARC032 (pembrolizumab with preoperative RT, Lancet 2024; not yet routine per ESTRO 2026) in b-st3-chemo; chemotherapy size threshold corrected to "over about 8 to 10 cm" (chapter).
+- Rewritten for originality (close paraphrase of chapter sentences): b-st3-hist, b-st3-imrt (IMRT vs 3D comparison and the distal-limb 3D sentence), b-st3-acute (moist desquamation sentence), b-st3-late (list of late effects).
