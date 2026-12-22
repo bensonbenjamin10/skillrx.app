@@ -11,11 +11,10 @@ import { RxRing } from '../rx/RxRing';
 import { useRings, useRowRings } from '../rx/select';
 import { useGrown, useNoteScale } from '../textSize';
 import { useReaderTheme } from '../theme';
-import { firstColumnShort } from './boxEdge';
 import { PageRef } from './PageRef';
 import { Rich } from './Rich';
-import { TableCards } from './TableCards';
-import { tableAsCards, tableColumns } from './tableColumns';
+import { TableRows } from './TableRows';
+import { tableAsRows, tableColumns } from './tableColumns';
 import { useRowBoxes } from './useRowBoxes';
 
 type TableBlock = Extract<Block, { type: 'table' }>;
@@ -26,38 +25,32 @@ const FADE = [0.25, 0.5, 0.75, 0.92];
 const WHOLE_WORDS = (Platform.OS === 'web' ? { wordBreak: 'normal', overflowWrap: 'normal', wordWrap: 'normal', hyphens: 'none' } : {}) as TextStyle;
 
 /**
- * A table on a white card (board "Taster"). On a phone, a table whose first column names its rows (`rowHeaders`) and
- * that has three or more columns, or words that need more than the column, is a stack of row cards ({@link TableCards},
- * {@link tableAsCards}); a table of independent columns stays a grid (R4-01), its first column no bolder than the rest. Elsewhere it is a grid
- * whose columns are sized by their words ({@link tableColumns}): it may run past the reading measure, centred on the
- * column, up to the seam's `wideWidth`, and no word is ever broken mid-word. A table wider still scrolls sideways and
- * says so: a fade at the right edge and "Swipe for more ›" until its last column is in view. Where Rx marked the whole
- * table, or a whole row, it gets Rx's ring (boards RxBlockTablePhone, RxBlockRowTablet): round the table and its title
- * line; round a row on the row's own lines, 3 px outside the frame. Nothing inside the table changes.
+ * A table (boards ReaderPhoneTable, ReaderUpright). On a phone, a table whose first column names its rows (`rowHeaders`)
+ * and that has three or more columns, or words that need more than the column, is rows from edge to edge
+ * ({@link TableRows}, {@link tableAsRows}); a table of independent columns stays a grid (R4-01), its first column no
+ * bolder than the rest. Elsewhere it is a grid whose columns are sized by their words ({@link tableColumns}): it may run
+ * past the reading measure, centred on the column, up to the seam's `wideWidth`, and no word is ever broken mid-word. A
+ * table wider still scrolls sideways and says so: a fade at the right edge and "Swipe for more ›" until its last column
+ * is in view. Where Rx marked the whole table, or a whole row, it gets Rx's ring (boards RxBlockTablePhone,
+ * RxBlockRowTablet): round the table and its title line; round a row on the row's own lines. Nothing inside it changes.
  */
 export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef: string | null; room?: number }) {
   const t = useReaderTheme();
   const layout = useReaderLayout();
   // `room`: the width the table has outside the reader (a pane, a sheet): it fits there or scrolls sideways.
   const { layoutClass } = layout;
-  const column = room ?? layout.contentWidth;
-  const lane = room === undefined ? layout.markLane : 0;
+  const contentWidth = room ?? layout.contentWidth;
   const wideWidth = room ?? layout.wideWidth;
   const scale = useNoteScale();
   const grow = useGrown();
   const n = block.columns.length;
-  // On a phone the frame runs from margin to margin, into the mark lane (`BlockView` moves the block there), and the
-  // first column's words stay on the note's line: `first` is what its side padding lacks (board ReaderLayout, rule 1).
-  const contentWidth = column + lane;
-  const first = firstColumnShort(lane, styles.card.borderWidth, styles.cell.paddingHorizontal);
-  const size = (w: number) => tableColumns(block.columns, block.rows.map((r) => r.cells), w - first, type.label.size, type.caption.size, scale, Platform.OS === 'web');
-  const natural = size(contentWidth).natural + first;
-  const cards = tableAsCards({ rowHeaders: block.rowHeaders, columns: n, natural, contentWidth, phone: layoutClass === 'phone', cardsFrom: READER_TABLE.cardsFrom });
+  const size = (w: number) => tableColumns(block.columns, block.rows.map((r) => r.cells), w, type.label.size, type.caption.size, scale, Platform.OS === 'web');
+  const natural = size(contentWidth).natural;
+  const asRows = tableAsRows({ rowHeaders: block.rowHeaders, columns: n, natural, contentWidth, phone: layoutClass === 'phone', rowsFrom: READER_TABLE.rowsFrom });
   const rowNames = block.rowHeaders === true;
   // As wide as the table needs, between the column's measure and the widest the seam allows.
-  const view = Math.min(wideWidth + lane, Math.max(contentWidth, natural));
-  const widths = size(view).widths.map((w, i) => (i === 0 ? w + first : w));
-  const firstPad = first ? { paddingLeft: styles.cell.paddingHorizontal + first } : null;
+  const view = Math.min(wideWidth, Math.max(contentWidth, natural));
+  const widths = size(view).widths;
   const width = widths.reduce((a, b) => a + b, 0);
   const runsOn = width > view + 1;
   const [atEnd, setAtEnd] = useState(false);
@@ -70,17 +63,17 @@ export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef
   const { table: whole, rows: rowRings } = tableRings(useRings(block.id), useRowRings(block.id), block.rows.map((r) => r.id));
   const rows = useRowBoxes(block.rows, rowRings.size > 0);
   // Drawn before the rows, so a row's waiting number stands whole on the lit ring's line.
-  const tableRing = whole.length > 0 ? <RxRing marks={whole} shape={ringOfTable(!!block.caption)} /> : null;
-  // Her ink in the note (R1-166, pen on): as row cards the table is bound to the column, so its ink layer lies over it
+  const tableRing = whole.length > 0 ? <RxRing marks={whole} shape={ringOfTable(!!block.caption, asRows ? layout.gutter : 0)} /> : null;
+  // Her ink in the note (R1-166, pen on): as rows the table is bound to the column, so its ink layer lies over it
   // (no own width); as a grid it lies over the scroll content, moves with the columns and has the grid's own width.
   const inNote = PEN_ON && room === undefined;
-  const caption = block.caption ? <Text style={[styles.caption, { color: t.muted, paddingLeft: lane }]}>{block.caption}<PageRef label={pageRef} /></Text> : null;
-  if (cards)
+  const caption = block.caption ? <Text style={grow([layoutClass === 'phone' ? styles.captionPhone : styles.caption, { color: t.ink }])}>{block.caption}<PageRef label={pageRef} /></Text> : null;
+  if (asRows)
     return (
       <View style={styles.wrap}>
         {caption}
         {tableRing}
-        <TableCards block={block} rings={rowRings} />
+        <TableRows block={block} rings={rowRings} past={room === undefined ? layout.gutter : 0} />
         {inNote ? <InkLayer block={block.id} space="px" /> : null}
       </View>
     );
@@ -102,13 +95,13 @@ export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef
             <View style={{ width }}>
               <View style={styles.row} onLayout={(e) => rows.onRow(null, e.nativeEvent.layout.height)}>
                 {block.columns.map((c, i) => (
-                  <Text key={i} style={grow([cell, { width: widths[i] }, i === 0 && firstPad, styles.head, WHOLE_WORDS, { color: t.ink }, i === n - 1 && styles.last])}>{c}</Text>
+                  <Text key={i} style={grow([cell, { width: widths[i] }, styles.head, WHOLE_WORDS, { color: t.ink }, i === n - 1 && styles.last])}>{c}</Text>
                 ))}
               </View>
               {block.rows.map((r, j) => (
                 <View key={r.id} style={styles.row} onLayout={(e) => rows.onRow(r.id, e.nativeEvent.layout.height)}>
                   {r.cells.map((c, i) => (
-                    <View key={i} style={[cell, { width: widths[i] }, i === 0 && firstPad, i === r.cells.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
+                    <View key={i} style={[cell, { width: widths[i] }, i === r.cells.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
                       <Rich spans={c} spanStyle={WHOLE_WORDS} anchor={{ block: block.id, part: r.id, cell: i }} style={i === 0 && rowNames ? [text, styles.rowName] : text} />
                     </View>
                   ))}
@@ -135,7 +128,8 @@ export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef
 
 const styles = StyleSheet.create({
   wrap: { gap: 6 },
-  caption: { fontFamily: font.uiMedium, fontSize: type.caption.size, lineHeight: type.caption.line },
+  caption: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line },
+  captionPhone: { fontFamily: font.uiSemibold, fontSize: type.lead.size, lineHeight: type.lead.line },
   card: { borderWidth: 1, borderRadius: radius.md, overflow: 'hidden' },
   rowName: { fontFamily: font.uiSemibold },
   row: { flexDirection: 'row' },

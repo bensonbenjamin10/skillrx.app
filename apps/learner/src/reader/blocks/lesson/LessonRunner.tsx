@@ -3,7 +3,6 @@ import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { type ComponentRef, useEffect, useRef } from 'react';
 import { AccessibilityInfo, findNodeHandle, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../../theme';
-import { useBoxPad } from '../useBoxPad';
 import { LessonCase } from './LessonCase';
 import { caseLines, STEP_LABEL, type Lesson } from './lessonModel';
 import { OrderStepView } from './OrderStepView';
@@ -25,8 +24,6 @@ interface Props {
  */
 export function LessonRunner({ lesson, at, onDone, onStop }: Props) {
   const t = useReaderTheme();
-  // On a phone the card runs from margin to margin and its words stay on the note's line (board ReaderLayout, rule 1).
-  const pad = useBoxPad(styles.card.borderWidth);
   const step = lesson.steps[at]!;
   const last = at === lesson.steps.length - 1;
   const done = (o: LessonOutcome) => onDone(at, o);
@@ -39,7 +36,7 @@ export function LessonRunner({ lesson, at, onDone, onStop }: Props) {
   }, [at, lesson.steps.length, step.prompt]);
   return (
     <View accessibilityLabel="Active lesson, running" style={[styles.card, { borderColor: t.teal, backgroundColor: t.surface }]}>
-      <View style={[styles.head, pad === undefined ? null : { paddingLeft: pad }, { borderBottomColor: t.border }]}>
+      <View style={[styles.head, { borderBottomColor: t.border }]}>
         <View style={styles.titleRow}>
           <View style={styles.titles}>
             <Text numberOfLines={1} style={[styles.title, { color: t.ink }]}>
@@ -64,7 +61,7 @@ export function LessonRunner({ lesson, at, onDone, onStop }: Props) {
           ))}
         </View>
       </View>
-      <View style={[styles.body, pad === undefined ? null : { paddingHorizontal: pad }]}>
+      <View style={styles.body}>
         <LessonCase lines={caseLines(lesson, at)} />
         <Text ref={prompt} accessibilityRole="header" style={[styles.prompt, { color: t.ink }]}>
           {step.prompt}

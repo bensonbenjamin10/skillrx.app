@@ -3,8 +3,8 @@ import { BREAKPOINTS, GUTTER, layoutClassFor, MAX_WIDTH, TABLET_MIN_SIDE, type L
 /**
  * The note reader's frame (boards "Reader, tablet", "Reader, web" and ReaderLayout): a section list on the left and a
  * panel on the right (an explanation, or Ask Rx) when the window has room for them beside a comfortable column; on
- * phones and narrow tablets the note takes the whole width and explanations open as a bottom sheet. `markLane` is
- * room left of the column for the margin marks on phones (on wider windows the gutter holds them).
+ * phones and narrow tablets the note takes the whole width and explanations open as a bottom sheet. The
+ * margin marks stand in the gutter at every size, so a phone's words are as wide as its gutters leave (ADR-0035).
  *
  * No empty space is held for a panel that is not open (round 3, A3-10): with the panel closed the column is centred in
  * the room right of the section list. The note never changes width when a panel opens (board ReaderLayout, rule 3,
@@ -22,7 +22,6 @@ export interface ReaderLayout extends Layout {
   listBeside: boolean;
   /** The panel's width where the window has room for one (whether or not it is open); 0: explanations open as a sheet. */
   panelWidth: number;
-  markLane: number;
   /**
    * How wide a wide block (a table) may run, centred on the column: past the reading measure into the room between the
    * side panels, at most {@link READER_TABLE}.maxWidth. The column's own width on phones.
@@ -133,10 +132,10 @@ export function topShift(was: number | null, height: number, scrolled: number, r
 
 /**
  * A note's table (rounds 2 and 3, A15): its columns are sized by their words in the reader (no word is broken
- * mid-word); on a phone a table of `cardsFrom` columns or more, or one whose words need more than the column, is drawn
- * as one card per row instead. On tablet and web a table may run wider than the reading measure, up to `maxWidth`.
+ * mid-word); on a phone a table of `rowsFrom` columns or more, or one whose words need more than the column, is drawn
+ * as a row of lines per thing instead. On tablet and web a table may run wider than the reading measure, up to `maxWidth`.
  */
-export const READER_TABLE = { cardsFrom: 3, maxWidth: { tablet: 760, desktop: 900 } } as const;
+export const READER_TABLE = { rowsFrom: 3, maxWidth: { tablet: 760, desktop: 900 } } as const;
 
 /**
  * The reader's frame. `height` is the window's: held upright (taller than wide), a tablet or a browser window keeps the
@@ -149,8 +148,8 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
   const layoutClass = layoutClassFor(width);
   const gutter = GUTTER[layoutClass];
   if (layoutClass === 'phone') {
-    const contentWidth = Math.max(0, width - gutter * 2 - 14);
-    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14, contents: 'sheet', contentsDrawer: false, barLeft: gutter + 14, barWidth: contentWidth, rx: 'sheet', rxWidth: 0, marginLeft: gutter + 14, marginRight: gutter };
+    const contentWidth = Math.max(0, width - gutter * 2);
+    return { layoutClass, gutter, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter, contents: 'sheet', contentsDrawer: false, barLeft: gutter, barWidth: contentWidth, rx: 'sheet', rxWidth: 0, marginLeft: gutter, marginRight: gutter };
   }
   // In the apps a tablet reads at the tablet's measure however it is held, split or zoomed (R1-167 device check and its
   // review, M1 and M2): a Galaxy Tab S9 Ultra on its side is 1,690 wide (desktop by width) and was given 680, upright
@@ -164,7 +163,7 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
     const contentWidth = Math.min(cap, available);
     const wideWidth = Math.max(contentWidth, Math.min(tableMax, available));
     const columnLeft = gutter + (available - contentWidth) / 2;
-    return { layoutClass, gutter, markLane: 0, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft, contents: 'drawer', contentsDrawer: true, ...readerBar(width, columnLeft, contentWidth), rx: 'dock', rxWidth: Math.min(READER_ASIDES.rxDock, available), marginLeft: columnLeft, marginRight: width - columnLeft - contentWidth };
+    return { layoutClass, gutter, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft, contents: 'drawer', contentsDrawer: true, ...readerBar(width, columnLeft, contentWidth), rx: 'dock', rxWidth: Math.min(READER_ASIDES.rxDock, available), marginLeft: columnLeft, marginRight: width - columnLeft - contentWidth };
   }
   const sizes = READER_ASIDES[layoutClass];
   // What the full column leaves beside it: a panel is never given more, so the note keeps its width (rule 3).
@@ -187,15 +186,15 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
   // A phone on its side (under 600 tall) keeps the phone's reader: Contents is the sheet (ADR-0013 §2, ADR-0035).
   const contents = !web && height > 0 && height < TABLET_MIN_SIDE ? 'sheet' : room ? 'toggle' : 'drawer';
   const wideWidth = Math.max(contentWidth, Math.min(tableMax, available));
-  return { layoutClass, gutter, markLane: 0, sectionsWidth, listBeside: asides && !listHidden, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contents, contentsDrawer: contents === 'drawer', ...readerBar(width, columnLeft, contentWidth), rx, rxWidth: 0, marginLeft: columnLeft - sectionsWidth, marginRight: width - (open ? panelWidth : 0) - columnLeft - contentWidth };
+  return { layoutClass, gutter, sectionsWidth, listBeside: asides && !listHidden, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contents, contentsDrawer: contents === 'drawer', ...readerBar(width, columnLeft, contentWidth), rx, rxWidth: 0, marginLeft: columnLeft - sectionsWidth, marginRight: width - (open ? panelWidth : 0) - columnLeft - contentWidth };
 }
 
 /**
  * Whether a reader column `columnWidth` wide was drawn in the phone's layout class, from the column alone (R1-178 M1:
  * My marks lays an ink frame's words out again, and a frame records the column's width, not the window's). A phone's
- * column is its window less the gutters and the mark lane, so a column is a phone's only where the window it implies
- * is under the tablet breakpoint: up to 545 wide. A window 600 to 609 wide (a narrow split, a small phone on its side)
- * gives a column of 536 to 545 in the tablet's class, which this reads as a phone's: the frame's `device: 'tablet'`
+ * column is its window less the gutters, so a column is a phone's only where the window it implies
+ * is under the tablet breakpoint: up to 559 wide. A window 600 to 623 wide (a narrow split, a small phone on its side)
+ * gives a column of 536 to 559 in the tablet's class, which this reads as a phone's: the frame's `device: 'tablet'`
  * (the reader had Contents, so it was never the phone's class) settles those it can.
  */
 export function readerColumnIsPhone(columnWidth: number): boolean {

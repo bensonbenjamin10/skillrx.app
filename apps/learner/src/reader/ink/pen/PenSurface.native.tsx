@@ -45,7 +45,7 @@ const afterFrames = (n: number, run: () => void): void => void requestAnimationF
 /**
  * The pen's input adapter (R1-167, iOS and Android): with `GestureRoot`, the only code that loads Gesture Handler, and
  * only with the pen on (`PenArea.native.tsx`). It lies over the whole of the note's scroll content (the column, its
- * margins and the mark lane: H2), and feeds each touch to the touch machine (`touch.ts`), doing what it says: hold the
+ * margins: H2), and feeds each touch to the touch machine (`touch.ts`), doing what it says: hold the
  * touch, give it to the page, draw. Each pointer's tool comes from the device where it can say (`toolAdapter`: Android's
  * per-pointer tool type). A hovering pen shows a dot where it will land, and, where the device cannot say, tells a pen
  * that lands next to a resting finger from the finger (H1).

@@ -64,11 +64,11 @@ export function tableColumns(
 }
 
 /**
- * Whether a table is drawn as row cards (round 4, R4-01): only on a phone, and only when the content says its first
+ * Whether a table is drawn as rows of lines (round 4, R4-01): only on a phone, and only when the content says its first
  * column names the row (`rowHeaders`) and the grid would not fit (three or more columns, or words wider than the
  * column). A table of independent columns (major and minor criteria) stays a grid and scrolls sideways with its fade:
- * a card titled by one column would pair cells that are not a pair.
+ * a row titled by one column would pair cells that are not a pair.
  */
-export function tableAsCards(t: { rowHeaders: boolean | undefined; columns: number; natural: number; contentWidth: number; phone: boolean; cardsFrom: number }): boolean {
-  return t.phone && t.rowHeaders === true && t.columns >= 2 && (t.columns >= t.cardsFrom || t.natural > t.contentWidth);
+export function tableAsRows(t: { rowHeaders: boolean | undefined; columns: number; natural: number; contentWidth: number; phone: boolean; rowsFrom: number }): boolean {
+  return t.phone && t.rowHeaders === true && t.columns >= 2 && (t.columns >= t.rowsFrom || t.natural > t.contentWidth);
 }

@@ -28,12 +28,13 @@ export function endStep(o: { finish: 'idle' | 'sending' | 'failed' | 'done'; atE
 }
 
 /** The answers the end speaks of, each as it first counted: one from an earlier visit has no `answeredAt` (its card may be due already). */
-export function countedAnswers(answers: Readonly<Record<string, Answer>>, earlier: readonly { questionId: string; phase: string; correct: boolean; confidence: Answer['confidence'] }[]): Pick<Answer, 'status' | 'correct' | 'confidence' | 'answeredAt'>[] {
+export function countedAnswers(answers: Readonly<Record<string, Answer>>, earlier: readonly { questionId: string; phase: string; correct: boolean; confidence: Answer['confidence'] }[]): (Pick<Answer, 'status' | 'correct' | 'confidence' | 'answeredAt'> & { questionId: string })[] {
   const old = new Map<string, (typeof earlier)[number]>(earlier.flatMap((a) => (a.phase === 'note' ? [[`note:${a.questionId}`, a] as const] : [])));
   return Object.entries(answers).flatMap(([k, a]) => {
     if (!k.startsWith('note:')) return [];
     const was = old.get(k);
-    return [was ? { status: 'done' as const, correct: was.correct, confidence: was.confidence } : a];
+    const questionId = k.slice('note:'.length);
+    return [was ? { questionId, status: 'done' as const, correct: was.correct, confidence: was.confidence } : { ...a, questionId }];
   });
 }
 

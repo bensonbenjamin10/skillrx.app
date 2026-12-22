@@ -10,12 +10,12 @@ import { CLIP_KEYS } from './videoPart';
  * T transcript · F full screen", each key in a small outlined cap. Only on the web at the layout seam's tablet and desktop
  * classes, where a keyboard is likely; never at a phone's width, and never in the apps (design pass V4).
  */
-export function VideoKeys({ inset }: { inset: number }) {
+export function VideoKeys() {
   const t = useReaderTheme();
   const { layoutClass } = useLayout('reader');
   if (!showsKeys(Platform.OS === 'web', layoutClass)) return null;
   return (
-    <View style={[styles.row, { paddingHorizontal: inset }]} accessibilityLabel={`Keys: ${CLIP_KEYS.map((k) => `${k.keys === '← →' ? 'left and right arrows' : k.keys} ${k.does}`).join(', ')}`}>
+    <View style={styles.row} accessibilityLabel={`Keys: ${CLIP_KEYS.map((k) => `${k.keys === '← →' ? 'left and right arrows' : k.keys} ${k.does}`).join(', ')}`}>
       {CLIP_KEYS.map((k, i) => (
         <View key={k.keys} style={styles.item} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
           <Text style={[styles.cap, { color: t.ink, borderColor: t.control }]}>{k.keys}</Text>

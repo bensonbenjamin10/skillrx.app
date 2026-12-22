@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { READER_TABLE, readerColumnIsPhone, readerLayoutFor, READER_PILL, readerMoveRests, readerMoveStep, readerPillBottom, sideHeldWidth, topShift } from './readerLayout';
 
 describe('reader frame', () => {
-  it('phone: the whole width, with a lane for margin marks; no side panels', () => {
-    expect(readerLayoutFor(390)).toMatchObject({ layoutClass: 'phone', gutter: 20, markLane: 14, contentWidth: 336, sectionsWidth: 0, panelWidth: 0 });
+  it('phone: the whole width, less its gutters; no side panels', () => {
+    expect(readerLayoutFor(390)).toMatchObject({ layoutClass: 'phone', gutter: 20, contentWidth: 350, columnLeft: 20, sectionsWidth: 0, panelWidth: 0 });
   });
   it('tablet landscape: sections beside a centred 600 column; an open panel takes the list\'s room and the note keeps its width (rule 3)', () => {
     expect(readerLayoutFor(1194)).toMatchObject({ layoutClass: 'tablet', sectionsWidth: 220, panelWidth: 330, contentWidth: 600 });
@@ -65,7 +65,7 @@ describe('reader frame', () => {
     expect(readerLayoutFor(1440, true)).toMatchObject({ sectionsWidth: 280, contentWidth: 680, columnLeft: 280 + 40 + 10 });
   });
   it('a table may run past the measure into the room between the panels, at most 760 on tablet and 900 on web (A15)', () => {
-    expect(readerLayoutFor(390).wideWidth).toBe(336);
+    expect(readerLayoutFor(390).wideWidth).toBe(350);
     expect(readerLayoutFor(834).wideWidth).toBe(760);
     expect(readerLayoutFor(1194).wideWidth).toBe(760);
     expect(readerLayoutFor(1194, true).wideWidth).toBe(760);
@@ -130,8 +130,8 @@ describe('reader frame', () => {
     // Room to spare: the bar is the column itself.
     expect(readerLayoutFor(1056, false, 1690)).toMatchObject({ barLeft: 228, barWidth: 600 });
     expect(readerLayoutFor(1440)).toMatchObject({ barLeft: 520, barWidth: 680 });
-    // Phones: unchanged, the column inside the mark lane.
-    expect(readerLayoutFor(390)).toMatchObject({ barLeft: 34, barWidth: 336 });
+    // Phones: unchanged, the column.
+    expect(readerLayoutFor(390)).toMatchObject({ barLeft: 20, barWidth: 350 });
   });
   it('says where the column starts, for the top bar to line up with it (A21)', () => {
     expect(readerLayoutFor(834).columnLeft).toBe(117);
@@ -252,8 +252,8 @@ describe('the margins beside the column (pen margin boards, D-86)', () => {
     expect(l.marginLeft).toBe(l.marginRight);
     expect(l.marginLeft * 2 + l.contentWidth).toBe(1058);
   });
-  it('a phone has its gutters and the mark lane, no more', () => {
-    expect(readerLayoutFor(390)).toMatchObject({ marginLeft: 34, marginRight: 20 });
+  it('a phone has its gutters, no more', () => {
+    expect(readerLayoutFor(390)).toMatchObject({ marginLeft: 20, marginRight: 20 });
   });
 });
 

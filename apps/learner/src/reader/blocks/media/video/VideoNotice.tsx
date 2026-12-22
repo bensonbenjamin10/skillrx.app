@@ -8,11 +8,11 @@ import { useArrival } from './useArrival';
  * YouTube part scrubbed away, "Outside the checked part." with "Back to 12:40". Its action sits at the right. It is said
  * as it appears, on every platform (review M3).
  */
-export function VideoNotice({ words, action, actionLabel, onAction, inset }: { words: string; action: string; actionLabel: string; onAction: () => void; inset: number }) {
+export function VideoNotice({ words, action, actionLabel, onAction }: { words: string; action: string; actionLabel: string; onAction: () => void }) {
   const t = useReaderTheme();
   const said = useArrival(words);
   return (
-    <View style={{ paddingHorizontal: inset }}>
+    <View>
       <Text accessibilityLiveRegion="polite" style={styles.hidden}>
         {said}
       </Text>

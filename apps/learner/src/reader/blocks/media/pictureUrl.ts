@@ -16,7 +16,7 @@ export const pictureUrl = (asset: Asset, cssWidth: number, scale: number, pass: 
   `${API_URL}${picturePath(asset.sha256, pickImageWidth(asset.width, cssWidth, scale), pass)}`;
 
 /**
- * The box a picture is drawn in: the column's width (on phones also the mark lane), its height by the picture's shape;
+ * The box a picture is drawn in: the column's width, its height by the picture's shape;
  * a picture taller than `maxHeight` is drawn at that height and narrower, keeping its shape.
  */
 export function pictureBox(asset: Asset, width: number, maxHeight = Infinity): { width: number; height: number } {

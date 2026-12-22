@@ -1,9 +1,10 @@
 import type { Question } from '@skillrx/contracts';
 import { font, radius, space, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
-import { useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
+import { focusOn, NO_RING, TAKES_FOCUS } from './focusOn';
 import { readerButtons, useReaderTheme } from './theme';
 
 type Cards = NonNullable<Question['stillConfused']>;
@@ -15,12 +16,15 @@ type Cards = NonNullable<Question['stillConfused']>;
 export function StillConfused({ cards, onDone }: { cards: Cards; onDone: () => void }) {
   const t = useReaderTheme();
   const [i, setI] = useState(0);
+  // The link that opened it is gone, and each step changes the card: the keyboard and the screen reader go to its title.
+  const title = useRef<ComponentRef<typeof Text>>(null);
+  useEffect(() => focusOn(title.current), [i]);
   const card = cards[i]!;
   const last = i === cards.length - 1;
   return (
     <View style={[styles.card, { backgroundColor: t.surface, borderColor: t.border }]}>
       <Text style={[styles.count, { color: t.muted }]}>{`${i + 1} of ${cards.length}`}</Text>
-      <Text style={[styles.title, { color: t.ink }]}>{card.title}</Text>
+      <Text ref={title} {...TAKES_FOCUS} style={[styles.title, NO_RING, { color: t.ink }]}>{card.title}</Text>
       <Rich serif spans={card.body} style={[styles.body, { color: t.body }]} />
       <View style={styles.row}>
         {i > 0 ? (

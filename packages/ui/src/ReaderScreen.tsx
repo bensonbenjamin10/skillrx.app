@@ -111,7 +111,7 @@ export interface ReaderScreenProps {
   /** Drawn over everything: the theme picker, the explanation sheet. */
   overlay?: ReactNode;
   /**
-   * Wraps the whole of the scroll content: the column with its gutters, the mark lane and the space below the note (the
+   * Wraps the whole of the scroll content: the column with its gutters and the space below the note (the
    * pen's surface, R1-167: ink may start in a margin). Its view is laid out as the content, so nothing moves.
    */
   surface?: (content: ReactNode) => ReactNode;
@@ -144,7 +144,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
 }
 
 function ReaderFrame({ children, background, bar, line, keepBar = false, strip, top, topRoom, log, sections, sheetColors, listHidden = false, onListHidden, panel, dock, foot, pill, cover, overlay, surface, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
-  const { gutter, contentWidth, markLane, sectionsWidth, panelWidth, rxWidth, layoutClass } = useReaderLayout();
+  const { gutter, contentWidth, sectionsWidth, panelWidth, rxWidth, layoutClass } = useReaderLayout();
   const side = edge ? { borderColor: edge } : null;
   const insets = useSafeAreaInsets();
   // Something is docked under the note: the pill stands clear of it, not of the screen's edge.
@@ -194,7 +194,7 @@ function ReaderFrame({ children, background, bar, line, keepBar = false, strip, 
     [scrollRef],
   );
   const page = (
-    <View style={[styles.page, pill ? styles.clearOfPill : null, { paddingLeft: gutter + markLane, paddingRight: gutter }]}>
+    <View style={[styles.page, pill ? styles.clearOfPill : null, { paddingLeft: gutter, paddingRight: gutter }]}>
       <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
     </View>
   );
@@ -219,7 +219,7 @@ function ReaderFrame({ children, background, bar, line, keepBar = false, strip, 
                   <View style={{ backgroundColor: background }} onLayout={(e) => setStripHeight(e.nativeEvent.layout.height)}>
                     {strip}
                   </View>
-                  <View style={[styles.top, { paddingLeft: markLane }]} onLayout={(e) => setTopHeight(e.nativeEvent.layout.height)}>
+                  <View style={styles.top} onLayout={(e) => setTopHeight(e.nativeEvent.layout.height)}>
                     {top}
                   </View>
                 </Animated.View>
@@ -242,12 +242,12 @@ function ReaderFrame({ children, background, bar, line, keepBar = false, strip, 
                   </View>
                 </ScrollView>
                 {cover ? (
-                  <View pointerEvents="none" style={[styles.cover, { backgroundColor: background, paddingTop: lead, paddingLeft: gutter + markLane, paddingRight: gutter }]}>
+                  <View pointerEvents="none" style={[styles.cover, { backgroundColor: background, paddingTop: lead, paddingLeft: gutter, paddingRight: gutter }]}>
                     <View style={{ width: contentWidth, alignSelf: 'center' }}>{cover}</View>
                   </View>
                 ) : null}
                 {pill ? (
-                  <View pointerEvents="box-none" style={[styles.pill, { top: lead, paddingLeft: markLane, bottom: readerPillBottom(docked, insets.bottom) }]}>
+                  <View pointerEvents="box-none" style={[styles.pill, { top: lead, bottom: readerPillBottom(docked, insets.bottom) }]}>
                     {pill}
                   </View>
                 ) : null}

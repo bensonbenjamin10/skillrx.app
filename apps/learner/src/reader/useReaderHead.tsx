@@ -17,7 +17,8 @@ interface Args {
   at: number;
   /** She has scrolled since the note opened. */
   reading: boolean;
-  markOf: ReadonlyMap<string, 'knew' | 'missed' | undefined>;
+  /** Where she missed a check (`missedAt`). */
+  missed: readonly string[];
 }
 
 interface Doors {
@@ -34,7 +35,7 @@ interface Doors {
  * Where she is in the note, in one place for the bar, its thin line and the contents (ADR-0035 §4, §6): they never say
  * two different numbers. `left`: the note's minutes ahead. `draw`: the three, once what they open is known.
  */
-export function useReaderHead({ topic, ids, sections, total, at, reading, markOf }: Args) {
+export function useReaderHead({ topic, ids, sections, total, at, reading, missed }: Args) {
   const t = useReaderTheme();
   const title = topic.topic.title;
   const left = minutesLeft(sections, at, ids.length, total);
@@ -52,14 +53,14 @@ export function useReaderHead({ topic, ids, sections, total, at, reading, markOf
         sections={sections}
         minutes={minutes}
         current={current}
-        misses={sectionMisses(sections, ids, markOf)}
+        misses={sectionMisses(sections, ids, missed)}
         trust={topic.trust}
         onGo={(id) => {
           close();
           d.goTo(id);
         }}
         onMissed={() => {
-          const next = nextMissed(ids, markOf, at);
+          const next = nextMissed(ids, missed, at);
           close();
           if (next) d.goTo(next);
         }}

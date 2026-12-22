@@ -24,8 +24,8 @@ interface Props {
  * lines and never part of one. In the slot at all times (`NoteToast`), so a screen reader hears a line as it is written.
  */
 export function FootToast({ line, onDone, column, lift }: Props) {
-  const { contentWidth, markLane } = useReaderLayout();
-  const width = column ? { width: Math.min(contentWidth, READER_ASIDES.rxDock), maxWidth: '100%' as const } : { alignSelf: 'stretch' as const, marginLeft: PHONE_SIDE - markLane, marginRight: PHONE_SIDE };
+  const { contentWidth } = useReaderLayout();
+  const width = column ? { width: Math.min(contentWidth, READER_ASIDES.rxDock), maxWidth: '100%' as const } : { alignSelf: 'stretch' as const, marginHorizontal: PHONE_SIDE };
   return <NoteToast line={line} onDone={onDone} onLostKeys={TO_NOTE} style={[styles.above, width, lift && styles.lift]} />;
 }
 

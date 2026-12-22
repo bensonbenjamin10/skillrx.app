@@ -1,4 +1,4 @@
-import type { Confidence, OptionKey, RxAnchor } from '@skillrx/contracts';
+import type { RxAnchor } from '@skillrx/contracts';
 import { readerTheme } from '@skillrx/tokens';
 import { ReaderScreen, useReaderLayout, type ReaderScroll } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
@@ -13,7 +13,7 @@ import { InkMarksContext, useInkMarks } from './marks/useInkMarks';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
-import { askingBlock, blockNoun, nextMissed, openBlocks, pageLabel, questionIndex, reachedShown, sectionsOf, topicMinutes, visibleBlocks } from './model';
+import { askingBlock, blockNoun, missedAt, openBlocks, pageLabel, questionIndex, reachedShown, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { useSelectionActions } from './pill/useSelectionActions';
 import { NOTE_MARK } from './rx/select';
 import { useHighlights } from './rx/useHighlights';
@@ -68,8 +68,8 @@ interface Props {
 
 /**
  * The note (canon 07): title and trust line, the optional warm-up, then every block in order at the doctor's depth,
- * with quick checks inside it. Answers go to the server, which grades them; its verdict opens the explanation as a
- * sheet on phones and in the side panel on tablet and web. The place is saved as the doctor reads.
+ * with quick checks inside it. Answers go to the server, which grades them; its verdict and the
+ * reason show under the options, and the fuller explanation opens from there (a sheet, or the side panel). The place is saved as the doctor reads.
  */
 export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClose, onReload }: Props) {
   const { topic, state, segment } = data;
@@ -120,9 +120,9 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const [listHidden, setListHidden] = useListHidden();
 
   const markOf = useMemo(() => new Map(marks.map((m) => [m.blockId, m.mark] as const)), [marks]);
-  const missed = nextMissed(ids, markOf, -1);
+  const missed = useMemo(() => missedAt(blocks, ending.checked), [blocks, ending.checked]);
   const at = Math.max(0, ids.indexOf(pos.current ?? ''));
-  const head = useReaderHead({ topic, ids, sections, total, at, reading: pos.reading, markOf });
+  const head = useReaderHead({ topic, ids, sections, total, at, reading: pos.reading, missed });
 
   const onScroll = (to: ReaderScroll) => {
     const hers = pos.onScroll(to);
@@ -142,9 +142,10 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const videoLinks = useVideoLinkState(pos.showPlayer);
   const actions = useReaderActions({ slug, blocks, ids, readable: m.readable, current: pos.current, questions, scrollTo, scrollToY: pos.scrollToY, showWhole: pos.showWhole, video: videoLinks });
   // "Check me" in Ask Rx: the note's own questions, answered by the same route as in the note.
+  const fromRx = useRef(new Set<string>()).current;
   const checks = useMemo<CheckData>(
-    () => ({ question: (id) => questions.get(id), answerOf: (id) => answers[answerKey('note', id)], answer: (id, chosen, c, attemptId) => void answer('note', id, chosen, c, attemptId), retry: (id) => void retry('note', id) }),
-    [questions, answers, answer, retry],
+    () => ({ question: (id) => questions.get(id), answerOf: (id) => answers[answerKey('note', id)], answer: (id, chosen, c, attemptId) => void (fromRx.add(attemptId), answer('note', id, chosen, c, attemptId)), retry: (id) => void retry('note', id) }),
+    [questions, answers, answer, retry, fromRx],
   );
   const mine = useHighlights(slug, topic.version.number, blocks, ink.source?.hidden);
   const { dispatcher } = actions;
@@ -191,14 +192,9 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     },
     [blocks, keepInView, panel, closeMarks],
   );
-  const answerInNote = useCallback(
-    (qid: string, chosen: OptionKey, c: Confidence) => void answer('note', qid, chosen, c).then((ok) => ok && !listen.on && explain(qid, qid)),
-    [answer, explain, listen.on],
-  );
-  const retryInNote = useCallback((qid: string) => void retry('note', qid).then((ok) => ok && !listen.on && explain(qid, qid)), [retry, explain, listen.on]);
   const closeExplanation = useCallback(() => explain(null, explaining), [explain, explaining]);
 
-  const question = noteQuestion({ questions, answers, onAnswer: answerInNote, onRetry: retryInNote, onExplain: (qid) => explain(qid, qid), revealed: listen.revealed });
+  const question = noteQuestion({ questions, answers, misses, onAnswer: (qid, chosen, c) => void answer('note', qid, chosen, c), onRetry: (qid) => void retry('note', qid), onExplain: (qid) => explain(qid, qid), revealed: listen.revealed, fromRx });
 
   const explained = explaining ? questions.get(explaining) : undefined;
   const explainedAnswer = explaining ? answers[answerKey('note', explaining)] : undefined;
@@ -209,7 +205,6 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
         key={explained.id}
         question={explained}
         answer={explainedAnswer as Answer & { status: 'done' }}
-        misses={misses[explained.id] ?? 0}
         variant={panel ? 'panel' : 'sheet'}
         showBlock={teaches ? { noun: blockNoun(blocks.find((b) => b.id === teaches)), go: () => { if (!panel) setExplaining(null); pos.scrollTo(teaches); } } : undefined}
         onClose={closeExplanation}
@@ -281,7 +276,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
         ))}
       </LessonRuns>
       {opening.stopped ? <StoppedHere at={pos.stoppedAt} heading={opening.onHeading} /> : null}
-      <ReaderEnd cut={cut} upTo={upTo} resetsAt={m.meter?.resetsAt ?? null} due={m.day?.due ?? null} onPlans={m.openPlans} ending={ending} onMissed={missed ? () => scrollTo(missed) : null} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} away={listen.endShown} />
+      <ReaderEnd cut={cut} upTo={upTo} resetsAt={m.meter?.resetsAt ?? null} due={m.day?.due ?? null} onPlans={m.openPlans} ending={ending} onMissed={missed[0] ? () => scrollTo(missed[0]!) : null} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} away={listen.endShown} />
       </View>
       </NoteContexts></View>
     </ReaderScreen>

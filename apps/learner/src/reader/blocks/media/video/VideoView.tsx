@@ -46,7 +46,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   const t = useReaderTheme();
   const links = useVideoLinks();
   const topic = links?.topic ?? '';
-  const { width, shift, inset } = usePictureWidth();
+  const { width } = usePictureWidth();
   const height = Math.round((width * 9) / 16);
   const online = useOnline();
   const poster = useVideoPoster(topic, block.video.id);
@@ -168,7 +168,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   const open = transcript.state.status === 'open' || transcript.state.status === 'loading';
   const rings = useRings(block.id);
   return (
-    <View style={[styles.figure, { marginLeft: shift }]}>
+    <View style={styles.figure}>
       {/* The outer view is the player's box and nothing more, so Rx's ring round a whole video is not cut off. */}
       <View style={{ width, height }}>
         {part && clip.ended ? (
@@ -199,13 +199,13 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
         )}
         <RxRing marks={rings} shape={ringOfBox(FRAME_RADIUS)} />
       </View>
-      {offersResume ? <ResumeChoice at={resumeAt} onStart={fromStart} onResume={() => play({ start: resumeAt, end: null })} inset={inset} /> : null}
+      {offersResume ? <ResumeChoice at={resumeAt} onStart={fromStart} onResume={() => play({ start: resumeAt, end: null })} /> : null}
       {clip.outside && part ? (
-        <VideoNotice words="Outside the checked part." action={`Back to ${clock(part.from)}`} actionLabel={`Back to ${clock(part.from)}, the start of the checked part`} onAction={fromStart} inset={inset} />
+        <VideoNotice words="Outside the checked part." action={`Back to ${clock(part.from)}`} actionLabel={`Back to ${clock(part.from)}, the start of the checked part`} onAction={fromStart} />
       ) : null}
-      {part && problem === 'offline' && !playing ? <VideoNotice words="Offline. Plays when you’re online." action="Try again" actionLabel="Try the clip again" onAction={fromStart} inset={inset} /> : null}
+      {part && problem === 'offline' && !playing ? <VideoNotice words="Offline. Plays when you’re online." action="Try again" actionLabel="Try the clip again" onAction={fromStart} /> : null}
       {cueLine ? (
-        <View style={[styles.cueHead, { paddingHorizontal: inset }]}>
+        <View style={styles.cueHead}>
           <View style={styles.cueWords}>
             <Text style={[styles.title, { color: t.ink }]}>{block.title}</Text>
             <Text style={[styles.meta, { color: t.muted }]}>{cueLine}</Text>
@@ -215,7 +215,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
           </Pressable>
         </View>
       ) : null}
-      <View style={[styles.head, { paddingHorizontal: inset }]}>
+      <View style={styles.head}>
         {cueLine ? null : <Text style={[styles.title, { color: t.ink }]}>{block.title}</Text>}
         <Text style={[styles.meta, { color: t.muted }]}>
           {meta}
@@ -230,14 +230,14 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
         {part && youtube ? <Text style={[styles.credit, { color: t.muted }]}>Credit: {block.source.credit}</Text> : null}
       </View>
       {youtube ? null : (
-        <Text style={[styles.credit, { color: t.muted, paddingHorizontal: inset }]}>
+        <Text style={[styles.credit, { color: t.muted }]}>
           Credit: {block.source.credit}
           <PageRef label={pageRef} />
         </Text>
       )}
-      {part && !youtube ? <VideoKeys inset={inset} /> : null}
-      <VideoChapters chapters={block.chapters} inset={inset} disabled={problem === 'offline'} onPlay={(c) => play({ start: c.from, end: null })} heading={part ? 'In this clip' : undefined} current={currentChapter(block.chapters, clip.at)} />
-      <VideoTranscript state={transcript.state} toggle={transcript.toggle} inset={inset} link={!youtube} />
+      {part && !youtube ? <VideoKeys /> : null}
+      <VideoChapters chapters={block.chapters} disabled={problem === 'offline'} onPlay={(c) => play({ start: c.from, end: null })} heading={part ? 'In this clip' : undefined} current={currentChapter(block.chapters, clip.at)} />
+      <VideoTranscript state={transcript.state} toggle={transcript.toggle} link={!youtube} />
     </View>
   );
 }

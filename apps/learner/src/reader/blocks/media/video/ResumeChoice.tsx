@@ -8,11 +8,11 @@ import { clock } from './videoTime';
  * the poster, on the page, of two equal buttons, "Start again" and "Resume 1:20" (teal). They take the place of the
  * play button, which the poster then leaves out. A shorter part has no resume offer: it just starts again.
  */
-export function ResumeChoice({ at, onStart, onResume, inset }: { at: number; onStart: () => void; onResume: () => void; inset: number }) {
+export function ResumeChoice({ at, onStart, onResume }: { at: number; onStart: () => void; onResume: () => void }) {
   const t = useReaderTheme();
   const colors = readerButtons(t);
   return (
-    <View style={[styles.row, { paddingHorizontal: inset }]}>
+    <View style={styles.row}>
       <Button variant="secondary" size="md" label="Start again" accessibilityLabel="Start the clip again" onPress={onStart} colors={colors} style={styles.button} />
       <Button variant="primary" size="md" label={`Resume ${clock(at)}`} accessibilityLabel={`Resume the clip at ${clock(at)}`} onPress={onResume} colors={colors} style={styles.button} />
     </View>

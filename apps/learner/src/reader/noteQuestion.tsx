@@ -5,18 +5,22 @@ import { answerKey, type Answer } from './useAnswers';
 interface Args {
   questions: ReadonlyMap<string, Question>;
   answers: Record<string, Answer>;
+  /** Wrong answers by question id (the server's count). */
+  misses: Record<string, number>;
   onAnswer: (qid: string, chosen: OptionKey, c: Confidence) => void;
   onRetry: (qid: string) => void;
   onExplain: (qid: string) => void;
   /** Questions whose answer was shown while listening: closed for answering in this visit. */
   revealed: ReadonlySet<string>;
+  /** The attempts sent from Ask Rx's "Check me". */
+  fromRx: ReadonlySet<string>;
 }
 
 /**
  * The note's quick check for a question id, as `BlockView` draws it inside the note: its answer in the note, and
  * whether the doctor met it in the warm-up (missed there, it comes back here, canon 07 part 4).
  */
-export function noteQuestion({ questions, answers, onAnswer, onRetry, onExplain, revealed }: Args) {
+export function noteQuestion({ questions, answers, misses, onAnswer, onRetry, onExplain, revealed, fromRx }: Args) {
   return (qid: string) => {
     const q = questions.get(qid);
     if (!q) return null;
@@ -25,11 +29,13 @@ export function noteQuestion({ questions, answers, onAnswer, onRetry, onExplain,
       <QuestionCard
         question={q}
         answer={answers[answerKey('note', qid)]}
+        misses={misses[qid] ?? 0}
         backFromWarmup={warm?.status === 'done' && warm.correct === false}
         seenInWarmup={warm?.status === 'done'}
         onAnswer={(chosen, c) => onAnswer(qid, chosen, c)}
         onRetry={() => onRetry(qid)}
         onExplain={() => onExplain(qid)}
+        held={fromRx.has(answers[answerKey('note', qid)]?.attemptId ?? '')}
         locked={revealed.has(qid)}
       />
     );
