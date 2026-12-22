@@ -33,14 +33,14 @@ interface Props {
  */
 export function ListenEnd({ ending, onToday, onPrimary, onClose, finish, finishedBefore, watchLater = [], onOpen = () => {} }: Props) {
   const t = useReaderTheme();
-  const { layoutClass, contentWidth } = useReaderLayout();
+  const { layoutClass, contentWidth, marginLeft } = useReaderLayout();
   const wide = layoutClass !== 'phone';
   const colors = readerButtons(t);
   const failed = finish?.state === 'failed';
   const end = ending.kind === 'end';
   const onlyToday = end && finishedBefore && !failed;
   return (
-    <View style={[styles.slot, wide ? { alignItems: 'center' } : null]}>
+    <View style={[styles.slot, wide ? { alignItems: 'flex-start', paddingHorizontal: 0, marginLeft } : null]}>
       <View accessibilityRole="summary" style={[styles.card, { backgroundColor: t.surface, borderColor: t.border }, wide ? { width: contentWidth } : null]}>
         <View style={styles.head}>
           {end ? (

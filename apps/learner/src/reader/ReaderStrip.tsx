@@ -17,10 +17,10 @@ interface Props {
 /** The strip under the reader's bar: the meter's pill, and the offline line, one quiet band whose words start with the note's. */
 export function ReaderStrip({ meterSeconds, place, offline }: Props) {
   const t = useReaderTheme();
-  const { gutter, marginLeft } = useReaderLayout();
+  const { gutter, marginLeft, contentWidth, layoutClass } = useReaderLayout();
   return (
     <>
-      {meterSeconds !== null ? <MeterPill remainingSeconds={meterSeconds} place={place} /> : null}
+      {meterSeconds !== null ? <View style={layoutClass === 'phone' ? null : { marginLeft, width: contentWidth }}><MeterPill remainingSeconds={meterSeconds} place={place} /></View> : null}
       {offline ? (
         <View {...(Platform.OS === 'web' ? { role: 'status' as const } : { accessibilityLiveRegion: 'polite' as const })} style={[styles.offline, { backgroundColor: t.panel, paddingLeft: Math.max(marginLeft, gutter), paddingRight: gutter }]}>
           <Text style={[styles.text, { color: t.secondary }]}>{offline}</Text>

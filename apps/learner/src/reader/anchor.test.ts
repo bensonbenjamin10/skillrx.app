@@ -24,6 +24,20 @@ describe('her place held through a window change (R1-175)', () => {
     expect(anchorAtTop(ids, heights, 100, 5000)).toBeNull();
   });
 
+  it('a mnemonic at the top of the view that goes to the margin: what followed it stays where it stood', () => {
+    const a = anchorAtTop(ids, heights, 100, 300)!;
+    // c started at 520, 220 under the view's top; with b gone from the text it starts at 220.
+    expect(anchoredY(a, ids, new Map(heights).set('b', 0), 100)).toBe(0);
+    expect(anchoredY(anchorAtTop(ids, heights, 100, 450)!, ids, new Map(heights).set('b', 0), 100)).toBe(150);
+  });
+
+  it('Ask Rx opened from a mnemonic in the margin and closed: the page is where it was', () => {
+    const margin = new Map(heights).set('b', 0);
+    // Beside a, 50 under the view's top; into the text as the panel opens, and back out.
+    const open = anchoredY(anchorOfBlock(ids, margin, 100, 50, 'b')!, ids, heights, 100)!;
+    expect(anchoredY({ ...anchorOfBlock(ids, heights, 100, open, 'b')!, itself: true }, ids, margin, 100)).toBe(50);
+  });
+
   it('the tablet turned: the head above the column grew (the trust line came into the note), the same words stay at the top', () => {
     const a = anchorAtTop(ids, heights, 100, 300)!;
     // The trust line adds 44 above the column; no block re-wraps (one measure both ways).
@@ -74,6 +88,7 @@ describe('her place held through a window change (R1-175)', () => {
     const long = ['a', 'b', 'c', 'd', 'e', 'f'];
     const h = new Map(long.map((id) => [id, 400] as const));
     expect(long.filter((id) => nearView(long, h, 0, 1000, 400, id))).toEqual(['b', 'c', 'd', 'e']);
+    expect(long.filter((id) => nearView(long, h, 0, 1000, 150, id, 0))).toEqual(['c']);
     expect(nearView(long, h, 0, 1000, 0, 'a')).toBe(true);
     expect(nearView(long, new Map(), 0, 1000, 400, 'f')).toBe(true);
   });

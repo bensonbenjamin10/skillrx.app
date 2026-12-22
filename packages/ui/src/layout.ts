@@ -27,7 +27,7 @@ export const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> 
   form: { phone: null, tablet: 520, desktop: 560 },
   /** Onboarding's setup steps: the same column as sign-in, so nothing jumps between steps. */
   chat: { phone: null, tablet: 520, desktop: 560 },
-  reader: { phone: null, tablet: 600, desktop: 680 },
+  reader: { phone: null, tablet: 672, desktop: 672 },
   /** Daily recall's card (boards "Recall", "Recall, web"): a centred card on tablet and web. */
   recall: { phone: null, tablet: 680, desktop: 680 },
   /** Daily recall on a wide tablet (board "Recall, tablet"): the card's column and the source block beside it. */

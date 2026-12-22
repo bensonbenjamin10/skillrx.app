@@ -14,7 +14,6 @@ import { ERASER_RADIUS, sweepHits, type HitLine } from './hit';
 import { nearHover, penHovering, restsAt, type HoverMark, type Pointer } from './input';
 import { inkHitLines, measureOrigins, originsNear } from './measure';
 import { marginOf, tapsTab } from './margin';
-import { MarginRules } from './MarginRules';
 import type { PenTool } from './mode';
 import { penDown } from './showInk';
 import { eraseChange } from './steps';
@@ -106,7 +105,7 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
     const draw = (from: Touch) => {
       const { pen: p, t: theme } = now.current;
       if (!p.mode.open) {
-        p.act({ kind: 'penTouched', at: from.at.y });
+        p.act({ kind: 'penTouched' });
         announce('Pen tools open');
       }
       const tool = p.mode.tool;
@@ -285,7 +284,6 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
   return (
     <GestureDetector gesture={both}>
       <View ref={surface} collapsable={false} style={styles.surface} onLayout={() => (origins.clear(), rows.clear())} onStartShouldSetResponderCapture={fingerDraws ? yes : handlers.rests} onMoveShouldSetResponderCapture={handlers.holds} onTouchStart={pen.lasso ? touchStart : undefined} onTouchEnd={pen.lasso ? touchEnd : undefined}>
-        <MarginRules pen={pen} />
         <LassoTextsContext.Provider value={pen.lasso?.texts ?? null}>{children}</LassoTextsContext.Provider>
         {pen.lasso?.overlay}
       </View>

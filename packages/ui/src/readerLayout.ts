@@ -1,16 +1,16 @@
 import { BREAKPOINTS, GUTTER, layoutClassFor, MAX_WIDTH, TABLET_MIN_SIDE, type Layout } from './layout';
 
 /**
- * The note reader's frame (boards "Reader, tablet", "Reader, web" and ReaderLayout): a section list on the left and a
- * panel on the right (an explanation, or Ask Rx) when the window has room for them beside a comfortable column; on
- * phones and narrow tablets the note takes the whole width and explanations open as a bottom sheet. The
- * margin marks stand in the gutter at every size, so a phone's words are as wide as its gutters leave (ADR-0035).
+ * The note reader's frame (boards ReaderSide, ReaderUpright, ReaderUltraSide, ReaderWeb; ADR-0035 §5): one column of
+ * words, 672 wide on tablets and the web however the window is held; where the window has room, a margin to its right
+ * for what belongs beside the words (a mnemonic, a question's further explanation, pen notes); the section list on the
+ * left where it fits as well as the margin; and the panel on the right for Ask Rx and My marks. On phones the note takes
+ * the whole width between its gutters, where the margin marks stand.
  *
- * No empty space is held for a panel that is not open (round 3, A3-10): with the panel closed the column is centred in
- * the room right of the section list. The note never changes width when a panel opens (board ReaderLayout, rule 3,
- * D-50): she must not lose her line. The column moves, and where the list, the full column and the panel do not all
- * fit, the list gives way and Contents opens it as a drawer over the note; where even Ask Rx's panel at its drawn
- * width does not fit beside the full column, the panel takes what is left.
+ * With a margin the words start near the left edge and stay there, whether or not anything stands in the margin; with
+ * no room for one the column is centred. The note never changes width when a panel opens (board ReaderLayout, rule 3,
+ * D-50): she must not lose her line. The column moves, and the list, then the margin, give way to the panel; where even
+ * the panel at its drawn width does not fit beside the full column, it takes what is left.
  */
 export interface ReaderLayout extends Layout {
   /** The section list's width now: 0 where there is no room, while an open panel needs its room, or while the doctor has put the list away. */
@@ -20,13 +20,12 @@ export interface ReaderLayout extends Layout {
    * away): what the list carries is then never drawn in the note too.
    */
   listBeside: boolean;
-  /** The panel's width where the window has room for one (whether or not it is open); 0: explanations open as a sheet. */
+  /** The side panel's width (Ask Rx, My marks) where the window has room for one, whether or not it is open; 0: they open as a sheet or a docked card. */
   panelWidth: number;
-  /**
-   * How wide a wide block (a table) may run, centred on the column: past the reading measure into the room between the
-   * side panels, at most {@link READER_TABLE}.maxWidth. The column's own width on phones.
-   */
-  wideWidth: number;
+  /** The margin's width beside the column, {@link READER_MARGIN}.gap from it: what stands beside the words is this wide. 0: no room for one now. */
+  asideWidth: number;
+  /** How far a table's rows run past the words on each side: to the screen's edges on a phone and on a tablet held upright, else a little. */
+  tablePast: number;
   /** Where the column starts, from the window's left edge: the reader's top bar lines its title up with it (A21). */
   columnLeft: number;
   /**
@@ -40,7 +39,7 @@ export interface ReaderLayout extends Layout {
   contentsDrawer: boolean;
   /**
    * The top bar's title and progress line: they follow the column, but never run under the bar's buttons (back on
-   * the left; Listen, Contents and Aa on the right).
+   * the left; the pen, Listen, Contents and Aa on the right).
    */
   barLeft: number;
   barWidth: number;
@@ -68,24 +67,37 @@ export const READER_BAR = { pad: 16, button: 44, gap: 4 } as const;
 function readerBar(width: number, columnLeft: number, contentWidth: number): { barLeft: number; barWidth: number } {
   const { pad, button, gap } = READER_BAR;
   const leftEdge = pad + button + gap;
-  // Listen, Contents and Aa.
-  const rightEdge = width - pad - (button + gap) * 3;
+  // The pen, Listen, Contents and Aa.
+  const rightEdge = width - pad - (button + gap) * 4;
   const barLeft = Math.max(columnLeft, leftEdge);
   return { barLeft, barWidth: Math.max(0, Math.min(columnLeft + contentWidth, rightEdge) - barLeft) };
 }
 
 export const READER_ASIDES = {
-  tablet: { sections: 220, panel: 330 },
-  desktop: { sections: 280, panel: 380 },
-  /**
-   * Narrower than this, a tablet has nothing beside the note: no section list, and an explanation and Ask Rx open as the
-   * sheet. One line for the list and every panel (design pass on PR 145); the web has them at every width.
-   */
-  minWidth: 1000,
-  /** Ask Rx beside the note: its panel's width as drawn, and the docked card's width. */
+  /** The section list's width. */
+  sections: 280,
+  /** Ask Rx beside the note: its panel's width as drawn, the least it is given (narrower, it opens as the sheet), and the docked card's width. */
   rx: 440,
+  rxMin: 336,
   rxDock: 640,
 } as const;
+
+/**
+ * The margin beside the words (boards ReaderSide, ReaderUltraSide, ReaderUltraUpright, ReaderWeb). `lead`: where the
+ * words start from the window's edge (they clear the back button over them) or from the section list; `gap`: between the
+ * words and the margin, clear of a question's band, which runs 20 past them; `min`, `max`: how wide what stands in it may
+ * be; `edge`: the room kept at the window's edge.
+ */
+export const READER_MARGIN = { lead: { edge: 72, list: 48 }, gap: 52, min: 224, max: 440, edge: 32 } as const;
+
+/** Where the words start in the room beside the list and the panel, and the margin's width; null: no room for a margin. What is left over once the margin is at its widest goes to both sides. */
+function marginIn(room: number, column: number, list: boolean): { lead: number; width: number } | null {
+  const lead = READER_MARGIN.lead[list ? 'list' : 'edge'];
+  const left = room - lead - column - READER_MARGIN.gap - READER_MARGIN.edge;
+  if (left < READER_MARGIN.min) return null;
+  const width = Math.min(left, READER_MARGIN.max);
+  return { lead: lead + Math.floor((left - width) / 2), width };
+}
 
 /**
  * The one pill that may float over the foot of the note, centred on its column (board ReaderMeetings; Decision Log
@@ -114,79 +126,61 @@ export function readerMoveStep(was: { to: number; panel: string }, now: { to: nu
 export const readerMoveRests = (step: 'move' | 'arrive' | 'set', moving: boolean): boolean => step === 'set' && !moving;
 
 /**
- * How the note's view meets the docked top (the pen's bar) as it comes, changes height or goes (R1-176 review H1).
- * `room`: how much of the view's top may go under it as it comes, so the words below stay where they are (R1-167 L7):
- * opened by a pen on the note, the room above her pen; opened by a button, 0 (the note is pushed down, nothing goes
- * under). `shifted`: how far the note has been scrolled for it so far. As it goes, that scroll is undone, so the note
- * ends where it was. `y`: where the note scrolls to (null: it stays); never above the top. Pure.
- */
-export function topShift(was: number | null, height: number, scrolled: number, room: number, shifted: number): { y: number | null; shifted: number } {
-  if (was === null || height === was) return { y: null, shifted };
-  const d = height - was;
-  const by = d > 0 ? Math.min(d, Math.max(0, room - shifted)) : -Math.min(-d, shifted);
-  if (!by) return { y: null, shifted };
-  const y = Math.max(0, scrolled + by);
-  // Never more than the top's height: with it gone, nothing is left shifted (she may have scrolled up meanwhile).
-  return { y, shifted: Math.min(height, Math.max(0, shifted + (y - scrolled))) };
-}
-
-/**
  * A note's table (rounds 2 and 3, A15): its columns are sized by their words in the reader (no word is broken
  * mid-word); on a phone a table of `rowsFrom` columns or more, or one whose words need more than the column, is drawn
- * as a row of lines per thing instead. On tablet and web a table may run wider than the reading measure, up to `maxWidth`.
+ * as a row of lines per thing instead. `past`: how far its rows run past the words beside a margin.
  */
-export const READER_TABLE = { rowsFrom: 3, maxWidth: { tablet: 760, desktop: 900 } } as const;
+export const READER_TABLE = { rowsFrom: 3, past: 20 } as const;
 
 /**
- * The reader's frame. `height` is the window's: held upright (taller than wide), a tablet or a browser window keeps the
- * note's full column, with no section list or panel beside it; Contents opens as a drawer and explanations as the sheet
- * (ADR-0013, device test 12 Dec: the section list took a fifth of an upright Galaxy Tab S9 Ultra). 0: width alone.
- * `web`: only a device can be a phone on its side; a short browser window keeps its Contents. `listHidden`: the doctor
- * has put the list away with the bar's Contents button; the note is then centred in the window.
+ * The reader's frame. `height` is the window's: held upright (taller than wide), a tablet or a browser window has no
+ * section list or panel beside the note; Contents opens as a drawer and Ask Rx as a docked card (ADR-0013). 0: width
+ * alone. `web`: only a device can be a phone on its side; a short browser window keeps its Contents. `listHidden`: the
+ * doctor has put the list away with the bar's Contents button.
  */
-export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false, height = 0, web = true, listHidden = false): ReaderLayout {
+export function readerLayoutFor(width: number, panelOpen = false, height = 0, web = true, listHidden = false): ReaderLayout {
   const layoutClass = layoutClassFor(width);
   const gutter = GUTTER[layoutClass];
   if (layoutClass === 'phone') {
     const contentWidth = Math.max(0, width - gutter * 2);
-    return { layoutClass, gutter, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter, contents: 'sheet', contentsDrawer: false, barLeft: gutter, barWidth: contentWidth, rx: 'sheet', rxWidth: 0, marginLeft: gutter, marginRight: gutter };
+    return { layoutClass, gutter, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, tablePast: gutter, columnLeft: gutter, contents: 'sheet', contentsDrawer: false, barLeft: gutter, barWidth: contentWidth, rx: 'sheet', rxWidth: 0, marginLeft: gutter, marginRight: gutter };
   }
-  // In the apps a tablet reads at the tablet's measure however it is held, split or zoomed (R1-167 device check and its
-  // review, M1 and M2): a Galaxy Tab S9 Ultra on its side is 1,690 wide (desktop by width) and was given 680, upright
-  // 600, and with a smaller Screen zoom (or in DeX, or a desktop window) an upright window passes 1,200 too. So every
-  // line moved when the window changed and the ink she had just written went into a card. One measure, and one widest
-  // table, keep the lines and her ink over them. The web keeps 680 (and 900 for a table) from 1,200 wide: it writes no ink.
-  const cap = MAX_WIDTH.reader[web ? layoutClass : 'tablet']!;
-  const tableMax = READER_TABLE.maxWidth[web ? layoutClass : 'tablet'];
-  if (height > width) {
-    const available = Math.max(0, width - gutter * 2);
-    const contentWidth = Math.min(cap, available);
-    const wideWidth = Math.max(contentWidth, Math.min(tableMax, available));
-    const columnLeft = gutter + (available - contentWidth) / 2;
-    return { layoutClass, gutter, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft, contents: 'drawer', contentsDrawer: true, ...readerBar(width, columnLeft, contentWidth), rx: 'dock', rxWidth: Math.min(READER_ASIDES.rxDock, available), marginLeft: columnLeft, marginRight: width - columnLeft - contentWidth };
-  }
-  const sizes = READER_ASIDES[layoutClass];
+  const upright = height > width;
+  const cap = MAX_WIDTH.reader[layoutClass]!;
   // What the full column leaves beside it: a panel is never given more, so the note keeps its width (rule 3).
   const beside = width - cap - gutter * 2;
-  // One line for the list and every panel: a window with nothing beside the note opens explanations and Ask Rx as the sheet.
-  const asides = layoutClass === 'desktop' || width >= READER_ASIDES.minWidth;
-  const rx = asides ? 'panel' : 'sheet';
-  const rxOpen = panelOpen === 'rx' && asides;
-  // An explanation's panel is always as drawn: it fits beside the full column wherever there are panels. Ask Rx's is
-  // wider: from 1000 to 1103 wide a tablet's is what is left (336 to 439). The panel gives way, never the note.
-  const panelWidth = !asides ? 0 : rxOpen ? Math.min(READER_ASIDES.rx, beside) : sizes.panel;
-  const open = (panelOpen === true || rxOpen) && panelWidth > 0;
-  // The list stays beside an open panel only where all three fit (the web from 1420 wide with an explanation, from
-  // 1480 with Ask Rx; no tablet); otherwise it gives way until the panel closes.
-  const room = asides && (!open || sizes.sections + panelWidth <= beside);
-  const sectionsWidth = room && !listHidden ? sizes.sections : 0;
-  const available = Math.max(0, width - sectionsWidth - (open ? panelWidth : 0) - gutter * 2);
-  const contentWidth = Math.min(cap, available);
-  const columnLeft = sectionsWidth + gutter + Math.max(0, (available - contentWidth) / 2);
+  const panelWidth = upright || beside < READER_ASIDES.rxMin ? 0 : Math.min(READER_ASIDES.rx, beside);
+  const open = panelOpen ? panelWidth : 0;
+  // The list stands beside the note only where the margin fits too: the words' own margin comes before it.
+  const list = READER_ASIDES.sections;
+  const fits = (room: number) => !upright && marginIn(room - list, cap, true) !== null;
+  const sectionsWidth = fits(width - open) && !listHidden ? list : 0;
+  const room = width - open - sectionsWidth;
+  const margin = marginIn(room, cap, sectionsWidth > 0);
+  const contentWidth = Math.min(cap, Math.max(0, room - gutter * 2));
+  const marginLeft = margin ? margin.lead : (room - contentWidth) / 2;
+  const columnLeft = sectionsWidth + marginLeft;
   // A phone on its side (under 600 tall) keeps the phone's reader: Contents is the sheet (ADR-0013 §2, ADR-0035).
-  const contents = !web && height > 0 && height < TABLET_MIN_SIDE ? 'sheet' : room ? 'toggle' : 'drawer';
-  const wideWidth = Math.max(contentWidth, Math.min(tableMax, available));
-  return { layoutClass, gutter, sectionsWidth, listBeside: asides && !listHidden, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contents, contentsDrawer: contents === 'drawer', ...readerBar(width, columnLeft, contentWidth), rx, rxWidth: 0, marginLeft: columnLeft - sectionsWidth, marginRight: width - (open ? panelWidth : 0) - columnLeft - contentWidth };
+  const contents = !web && height > 0 && height < TABLET_MIN_SIDE ? 'sheet' : fits(width - open) ? 'toggle' : 'drawer';
+  const rx = upright ? 'dock' : panelWidth > 0 ? 'panel' : 'sheet';
+  return {
+    layoutClass,
+    gutter,
+    sectionsWidth,
+    listBeside: fits(width) && !listHidden,
+    panelWidth,
+    asideWidth: margin?.width ?? 0,
+    contentWidth,
+    tablePast: upright && !margin ? marginLeft : READER_TABLE.past,
+    columnLeft,
+    contents,
+    contentsDrawer: contents === 'drawer',
+    ...readerBar(width, columnLeft, contentWidth),
+    rx,
+    rxWidth: rx === 'dock' ? Math.min(READER_ASIDES.rxDock, width - gutter * 2) : 0,
+    marginLeft,
+    marginRight: room - marginLeft - contentWidth,
+  };
 }
 
 /**

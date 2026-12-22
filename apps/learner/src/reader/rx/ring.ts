@@ -12,8 +12,13 @@ import { radius, type } from '@skillrx/tokens';
 export const RING_LINE = 2;
 const EDGED = 3;
 const TEXT = 6;
-/** The clear space under every block of the note (`BlockView`): the gap to the block above. */
+/** The least clear space under a block of the note (`BlockView`): the gap to the block above. */
 export const BLOCK_SPACE = 14;
+/** Beside a surface that runs past the words (a question's band, a table's rows) the words stand further off (boards ReaderPhoneAnswered, ReaderSideAnswered). */
+const APART = 22;
+
+/** The clear space under a block, by it and what follows it in the text. A table brings its own title line, so it asks for more only under it. */
+export const spaceUnder = (type: string, next: string | undefined): number => (type === 'question' || type === 'table' || next === 'question' ? APART : BLOCK_SPACE);
 
 /**
  * The clear space above a block inside a ring whose number sits on its top corner: what the ring wants, but never so
@@ -65,22 +70,25 @@ export const ringOfBox = (r: number, firstLine?: number, border = 0): RingShape 
  */
 const wide = (past: number, phone: boolean) => (phone ? { side: past - 4 - RING_LINE, numberX: past / 2 } : { side: past + EDGED });
 
-/** The ring round a whole table and its title line: it clears the title on top (10 px where the block above leaves room), so the corner number sits above it. `past`: a phone's table of rows runs that far past the words. */
-export const ringOfTable = (titled: boolean, past = 0): RingShape => ringAround({ gap: EDGED, top: titled ? clearAbove(10) : EDGED, radius: radius.md + 5, ...(past ? wide(past, true) : null) });
+/**
+ * The ring round a whole table and its title line: it clears the title on top (10 px where the block above leaves
+ * room), so the corner number sits above it. `past`: how far its rows run past the words; `edge`: to the screen's edges.
+ */
+export const ringOfTable = (titled: boolean, past = 0, edge = false): RingShape => ringAround({ gap: EDGED, top: titled ? clearAbove(10) : EDGED, radius: radius.md + 5, ...(past ? wide(past, edge) : null) });
 
 /** A table's row on a phone runs from edge to edge between its lines: the ring stands inside it, on the lines, its number on the top corner. */
 export const ringOfBand: RingShape = { box: { top: 0, left: 4, right: 4, bottom: 0 }, radius: 6, numberY: RING_LINE / 2, numberX: 10, lead: 0 };
 
 /**
- * A row of a real table (tablet, web). The ring is laid out over the table's frame: its top and bottom sit on the
- * row's own lines and its sides 3 px outside the frame; radius 6. `y`, `height`: the row inside the frame's 1 px edge
- * (the line above it is the last pixel of the row before; its own line is its last pixel, or the frame's edge for the
- * last row). A table that runs on sideways: the ring is cut at the frame, its sides on the frame's own edge, and the
- * number stands 4 px outside the frame, clear of the row's name.
+ * A row of a real table (tablet, web). The ring is laid out over the table's rows: its top and bottom sit on the
+ * row's own lines (the line above it is the last pixel of the row before; its own is its last pixel) and its sides 3 px
+ * outside the rows; radius 6. A table that runs on sideways: the ring is cut at the rows' sides, and the number stands
+ * 4 px outside them, clear of the row's name. `edge`: rows from edge to edge of the screen, with the ring 4 px inside it
+ * and the number clear of the edge.
  */
-export function ringOfRow({ y, height, last, runsOn, pad, nameLine }: { y: number; height: number; last: boolean; runsOn: boolean; pad: number; nameLine: number }): RingShape {
-  const side = runsOn ? 0 : -(EDGED + RING_LINE);
-  return { box: { top: y, left: side, right: side, height: height + (last ? 2 : 1) }, radius: 6, numberY: 1 + pad + nameLine / 2, ...(runsOn ? { numberX: -4 } : {}), lead: 0 };
+export function ringOfRow({ y, height, runsOn, edge = false, pad, nameLine }: { y: number; height: number; runsOn: boolean; edge?: boolean; pad: number; nameLine: number }): RingShape {
+  const side = edge ? 4 : runsOn ? 0 : -(EDGED + RING_LINE);
+  return { box: { top: y - 1, left: side, right: side, height: height + 1 }, radius: 6, numberY: 1 + pad + nameLine / 2, ...(edge ? { numberX: 10 } : runsOn ? { numberX: -4 } : {}), lead: 0 };
 }
 
 /**

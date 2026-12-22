@@ -109,7 +109,6 @@ export function nextFolded(order: readonly string[], block: string): string | nu
 
 /** Board words. */
 export const MARGIN_NOTE_TITLE = 'Margin note';
-export const MARGIN_HINT = 'Write anywhere, the margins too. A margin note sticks to the paragraph beside it.';
 export const MARGIN_WEB_LABEL = 'Written on your tablet';
 /** A margin note in place, for a screen reader (review L9): the hover label's words, said. */
 export const MARGIN_IN_PLACE_LABEL = 'Your margin note. Written on your tablet';
@@ -167,41 +166,4 @@ export function boxOf(placed: readonly PlacedLine[]): { left: number; top: numbe
     height: Math.ceil(e.maxY) - top,
     lines: placed.map((l) => ({ line: l.line, width: l.width, points: l.points.map((p) => ({ x: p.x - left, y: p.y - top })) })),
   };
-}
-
-/** The faint lines in a margin while the pen's tools are out (board Main): one every `RULE_GAP_PX`. */
-export const RULE_GAP_PX = 27;
-
-/** The rules in a window of the note (`ruledWindow`), in px from the window's top: every whole rule of the note in it. */
-export function ruleYs(top: number, height: number, gap = RULE_GAP_PX): number[] {
-  const out: number[] = [];
-  for (let y = Math.max(gap, Math.ceil(top / gap) * gap); y < top + height; y += gap) out.push(y - top);
-  return out;
-}
-
-/**
- * The margin's ruled strip beside the column on one side (board Main: 40 from the view's edge to 24 short of the
- * column), in px from the column's left; null where the margin is too narrow to write in.
- */
-export const RULE_INSET = { edge: 40, column: 24, least: 48 } as const;
-export function ruleStrip(side: 'left' | 'right', room: MarginRoom, columnWidth: number): { left: number; width: number } | null {
-  const width = room[side] - RULE_INSET.edge - RULE_INSET.column;
-  if (width < RULE_INSET.least) return null;
-  return { left: side === 'left' ? -room.left + RULE_INSET.edge : columnWidth + RULE_INSET.column, width };
-}
-
-/** Whether either margin is wide enough to write in (a ruled strip): the hint under the bar promises margins only then (L12). */
-export const marginsToWrite = (room: MarginRoom, columnWidth: number): boolean => !!ruleStrip('left', room, columnWidth) || !!ruleStrip('right', room, columnWidth);
-
-/**
- * The ruled window (H1): rules are drawn only round what is on screen, one strip per side for the whole note, never one
- * per block. `y`: the note's scroll offset, `height`: its view's height. The window starts at least half a view above the
- * screen and ends at least half a view below it, on a whole rule (so a line never moves when the window does), and moves
- * on in steps of half a view, so a scroll redraws it a few times a screen and not on every frame.
- */
-export function ruledWindow(y: number, height: number, gap = RULE_GAP_PX): { top: number; height: number } | null {
-  if (height <= 0) return null;
-  const step = Math.max(gap, Math.round(height / 2 / gap) * gap);
-  const top = Math.max(0, Math.floor((y - height / 2) / step) * step);
-  return { top, height: Math.ceil((height * 2 + step) / gap) * gap };
 }

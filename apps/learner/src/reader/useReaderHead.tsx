@@ -25,6 +25,8 @@ interface Doors {
   /** "Back at 4 am" at the daily limit; null: not at it. */
   backAt: string | null;
   listen: Parameters<typeof ReaderTopBar>[0]['listen'];
+  /** The pen in a tablet's bar. */
+  pen: Parameters<typeof ReaderTopBar>[0]['pen'];
   onClose: () => void;
   onTheme: () => void;
   goTo: (blockId: string) => void;
@@ -45,7 +47,7 @@ export function useReaderHead({ topic, ids, sections, total, at, reading, missed
   const words = barWords({ title, sections, line, at, reading, left, total });
   const draw = (d: Doors): { bar: ReactNode; line: ReactNode; sections: (close: CloseContents) => ReactNode } => ({
     // At the limit the bar says when reading is back, over the note's own name (board ReaderPhoneLimit).
-    bar: <ReaderTopBar title={d.backAt ? title : words.title} sub={words.sub} short={`${left} min left`} backAt={d.backAt} onClose={d.onClose} onTheme={d.onTheme} listen={d.listen} />,
+    bar: <ReaderTopBar title={d.backAt ? title : words.title} sub={words.sub} short={`${left} min left`} backAt={d.backAt} onClose={d.onClose} onTheme={d.onTheme} listen={d.listen} pen={d.pen} />,
     line: <SectionLine progress={line} track={t.track} fill={t.teal} />,
     sections: (close) => (
       <SectionList

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BLOCK_SPACE, clearAbove, ringAround, ringOfBlock, ringOfBox, ringOfBand, ringOfRow, ringOfTable } from './ring';
+import { BLOCK_SPACE, clearAbove, ringAround, ringOfBlock, ringOfBox, ringOfBand, ringOfRow, ringOfTable, spaceUnder } from './ring';
 
 describe('Rx’s ring round a whole thing (boards RxBlockStates, RxBlockRowPhone, RxBlockRowTablet)', () => {
   it('a block with its own edge: 3 px clear, then the 2 px line; the radius is the block’s plus 5', () => {
@@ -38,19 +38,34 @@ describe('Rx’s ring round a whole thing (boards RxBlockStates, RxBlockRowPhone
     expect(ringOfTable(true)).toEqual({ box: { top: -8, left: -5, right: -5, bottom: -5 }, radius: 17, numberY: 1, lead: 8 });
     expect(ringOfTable(false).box.top).toBe(-5);
     // A phone's table of rows runs the 20 of the gutter past the words.
-    expect(ringOfTable(true, 20)).toMatchObject({ box: { left: -16, right: -16 }, numberX: 10 });
+    expect(ringOfTable(true, 20, true)).toMatchObject({ box: { left: -16, right: -16 }, numberX: 10 });
   });
 
-  it('a row of a real table: on the row’s own lines, its sides 3 px outside the frame, radius 6', () => {
+  it('the words stand further off a question’s band and a table’s rows than off each other', () => {
+    expect(spaceUnder('text', 'text')).toBe(BLOCK_SPACE);
+    expect(spaceUnder('text', undefined)).toBe(BLOCK_SPACE);
+    expect(spaceUnder('pearl', 'question')).toBe(22);
+    expect(spaceUnder('question', 'text')).toBe(22);
+    expect(spaceUnder('table', 'text')).toBe(22);
+    expect(spaceUnder('text', 'table')).toBe(BLOCK_SPACE);
+  });
+
+  it('a real table runs 20 past the words: the ring clears its rows, or on a tablet held upright stands inside the screen’s edges', () => {
+    expect(ringOfTable(true, 20).box).toMatchObject({ left: -25, right: -25 });
+    const upright = ringOfTable(true, 81, true);
+    expect(81 + upright.box.left).toBe(4);
+    expect(81 + upright.box.left + upright.numberX!).toBeGreaterThan(14);
+  });
+
+  it('a row of a real table: on the row’s own lines, its sides 3 px outside the rows, radius 6', () => {
     const row = { y: 120, height: 80, pad: 9, nameLine: 21 };
-    expect(ringOfRow({ ...row, last: false, runsOn: false })).toEqual({ box: { top: 120, left: -5, right: -5, height: 81 }, radius: 6, numberY: 20.5, lead: 0 });
-    // The last row's own line is the frame's edge, one pixel further down.
-    expect(ringOfRow({ ...row, last: true, runsOn: false }).box.height).toBe(82);
-    // A table that runs on sideways: the ring is cut at the frame.
-    expect(ringOfRow({ ...row, last: false, runsOn: true }).box).toMatchObject({ left: 0, right: 0 });
-    // There the number stands 4 px outside the frame, clear of the row's name; a table that fits keeps it on the ring's line.
-    expect(ringOfRow({ ...row, last: false, runsOn: true }).numberX).toBe(-4);
-    expect(ringOfRow({ ...row, last: false, runsOn: false }).numberX).toBeUndefined();
+    // From the last pixel of the line above it to its own line, its last pixel.
+    expect(ringOfRow({ ...row, runsOn: false })).toEqual({ box: { top: 119, left: -5, right: -5, height: 81 }, radius: 6, numberY: 20.5, lead: 0 });
+    // A table that runs on sideways: the ring is cut at the rows' sides, the number 4 px outside, clear of the row's name.
+    expect(ringOfRow({ ...row, runsOn: true })).toMatchObject({ box: { left: 0, right: 0 }, numberX: -4 });
+    expect(ringOfRow({ ...row, runsOn: false }).numberX).toBeUndefined();
+    // Rows to the screen's edges: the ring and its number stay on the screen, whether or not the table runs on.
+    for (const runsOn of [false, true]) expect(ringOfRow({ ...row, runsOn, edge: true })).toMatchObject({ box: { left: 4, right: 4 }, numberX: 10 });
   });
 
   it('the clear space above a corner number: what the ring wants, never more than the gap above less 8, never under 2', () => {

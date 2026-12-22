@@ -34,8 +34,8 @@ export function useWindowShape(): string {
   return `${width}x${height}`;
 }
 
-/** Whether the reader's side panel is open, and whether it is Ask Rx's (wider): set by `ReaderScreen` for everything inside it. */
-export const ReaderPanelOpen = createContext<boolean | 'rx'>(false);
+/** Whether the reader's side panel is open: set by `ReaderScreen` for everything inside it. */
+export const ReaderPanelOpen = createContext(false);
 
 /** Whether the doctor has put the section list away with the top bar's Contents button: set by `ReaderScreen` for everything inside it. */
 export const ReaderListHidden = createContext(false);
@@ -45,7 +45,7 @@ export const ReaderListHidden = createContext(false);
  * `ReaderScreen`, as it says; outside it (the screen that renders `ReaderScreen`), pass `panelOpen` and `listHidden`
  * as that screen is about to render it, or the frame is the closed one while the panel is open (review M3).
  */
-export function useReaderLayout(panelOpen?: boolean | 'rx', listHidden?: boolean): ReaderLayout {
+export function useReaderLayout(panelOpen?: boolean, listHidden?: boolean): ReaderLayout {
   const { width, height } = useWindowDimensions();
   const inside = useContext(ReaderPanelOpen);
   const hidden = useContext(ReaderListHidden);
