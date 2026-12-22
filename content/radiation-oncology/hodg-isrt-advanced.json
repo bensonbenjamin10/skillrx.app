@@ -1,0 +1,2081 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hodg-isrt-advanced",
+    "title": "Hodgkin lymphoma: ISRT volumes, dose, technique and radiation in advanced and relapsed disease",
+    "book": "perez-brady-8e",
+    "chapter": 84,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Involved-site radiotherapy Hodgkin",
+      "ILROG ISRT guidelines",
+      "GHSG HD15 and HD18",
+      "ECHELON-1 and S1826",
+      "Hodgkin lymphoma radiation dose"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 5511,
+      "to": 5559
+    },
+    "guidelines": [
+      "ILROG ISRT guidelines (Specht, IJROBP 2014)",
+      "ILROG proton therapy guideline for mediastinal lymphoma (Dabaja, Blood 2018)",
+      "ILROG guideline on radiation with stem cell transplant (Constine, IJROBP 2018)",
+      "NCCN Guidelines: Hodgkin Lymphoma (current version)",
+      "QUANTEC (IJROBP 2010)",
+      "TMC evidence-based management guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T09:00:00Z"
+  },
+  "warmup": [
+    "q-hodg2-isrt",
+    "q-hodg2-hd15"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hodg2-vol",
+      "level": 1,
+      "text": "From mantle to involved site: defining the target",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-history",
+      "content": [
+        {
+          "text": "Radiation for HL used to cover every nodal region at risk: the "
+        },
+        {
+          "text": "mantle",
+          "bold": true
+        },
+        {
+          "text": " above the diaphragm, the "
+        },
+        {
+          "text": "inverted Y",
+          "bold": true
+        },
+        {
+          "text": " below it, and their union, "
+        },
+        {
+          "text": "total lymphoid irradiation",
+          "bold": true
+        },
+        {
+          "text": ". Once chemotherapy could clear subclinical disease, trials (for example GHSG HD8 and EORTC H8) showed that "
+        },
+        {
+          "text": "involved-field radiation (IFRT)",
+          "bold": true
+        },
+        {
+          "text": " after chemotherapy was as effective as extended fields. Fields have shrunk twice since then, to "
+        },
+        {
+          "text": "involved-node (INRT)",
+          "bold": true
+        },
+        {
+          "text": " and then "
+        },
+        {
+          "text": "involved-site radiation (ISRT)",
+          "bold": true
+        },
+        {
+          "text": ", and each step lowered the dose to the heart, lungs and breasts."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hodg2-fields-image",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "56ee35920fcbdfebb449d65f91c3209426362c526c5bf667623cc600fbfefcdb",
+        "width": 741,
+        "height": 570
+      },
+      "alt": "Three drawings of the same young woman with involved nodes in the left neck and upper chest: a broad blue field over both sides of the neck, both axillae and the mediastinum; a smaller field over the left neck, supraclavicular region and mediastinum; and two small ovals around the involved nodes only.",
+      "longDescription": "Three side-by-side drawings of the same standing woman, each with three red dots marking involved nodes in the left lower neck and left upper chest. Panel (a), the mantle field: a broad blue area covers both sides of the neck, both supraclavicular regions, both axillae and the whole mediastinum, with the lungs blocked out as two pale cut-outs. Panel (b), involved field: a smaller blue area covers the left neck, left supraclavicular region and the mediastinum. Panel (c), involved site: two small blue ovals sit tightly around the red dots only, leaving the rest of the neck and chest untreated.",
+      "caption": "How fields shrank, shown on one patient: mantle field (left), involved-field radiation (centre) and involved-site radiation (right). Red dots are the involved nodes; blue is the treated volume.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Evolution of lymphoma radiation volumes from mantle field to ISRT (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13320509/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Clin Transl Radiat Oncol 2026;60:101221, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-inrt",
+      "content": [
+        {
+          "text": "INRT (EORTC-GELA, Girinsky 2006)",
+          "bold": true
+        },
+        {
+          "text": " is the strictest version. It needs a "
+        },
+        {
+          "text": "pre-chemotherapy PET-CT taken in the treatment position",
+          "bold": true
+        },
+        {
+          "text": ", a contrast planning CT after chemotherapy and good image fusion. The CTV is the originally involved nodes adapted to their new position, and the PTV adds the set-up margin. When any part of that chain is missing, the volume has to be drawn a little larger to cover uncertainty. That pragmatic version is "
+        },
+        {
+          "text": "ISRT (ILROG, Specht IJROBP 2014)",
+          "bold": true
+        },
+        {
+          "text": ", now the standard in guidelines and trials."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-isrt",
+      "content": [
+        {
+          "text": "How to draw ISRT after chemotherapy.",
+          "bold": true
+        },
+        {
+          "text": " The "
+        },
+        {
+          "text": "GTV-prechemo",
+          "bold": true
+        },
+        {
+          "text": " is every originally involved node or extranodal site on the baseline PET-CT fused to the planning CT. The "
+        },
+        {
+          "text": "GTV-postchemo",
+          "bold": true
+        },
+        {
+          "text": " is any residual mass on the planning CT. The "
+        },
+        {
+          "text": "CTV",
+          "bold": true
+        },
+        {
+          "text": " covers the whole pre-chemotherapy extent "
+        },
+        {
+          "text": "along the length of the body",
+          "bold": true
+        },
+        {
+          "text": ", but in the axial plane it follows the "
+        },
+        {
+          "text": "shrunken tissue",
+          "bold": true
+        },
+        {
+          "text": ": lung, bone, muscle, heart and great vessels that were only pushed aside by the mass are taken out. A margin (often up to 1 to 1.5 cm cranio-caudally along the lymphatic chain) can be added for poor image quality or fusion. An "
+        },
+        {
+          "text": "ITV",
+          "bold": true
+        },
+        {
+          "text": " is added for motion in the chest and upper abdomen, then the "
+        },
+        {
+          "text": "PTV",
+          "bold": true
+        },
+        {
+          "text": " for set-up error."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hodg2-width",
+      "content": [
+        {
+          "text": "Length from before, width from after.",
+          "bold": true
+        },
+        {
+          "text": " In a large mediastinal mass, the field keeps the original top and bottom but narrows to the residual width; the lung that the mass compressed is not tumour once the mass has gone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-rsrt",
+      "content": [
+        {
+          "text": "Two newer ideas shrink the target further. "
+        },
+        {
+          "text": "Residual-site radiation (RSRT)",
+          "bold": true
+        },
+        {
+          "text": " treats only the residual mass seen after chemotherapy (above a size cut-off set by protocol), with a PTV margin; it ignores the original cranio-caudal extent. "
+        },
+        {
+          "text": "PET-directed radiation (PD-RT, NRG nomenclature)",
+          "bold": true
+        },
+        {
+          "text": " targets only what stays PET-avid. It has three forms: "
+        },
+        {
+          "text": "pISRT",
+          "bold": true
+        },
+        {
+          "text": " (the original involved site that is still avid), "
+        },
+        {
+          "text": "pRSRT",
+          "bold": true
+        },
+        {
+          "text": " (the residual CT mass containing the avid focus) and "
+        },
+        {
+          "text": "pRPRT",
+          "bold": true
+        },
+        {
+          "text": " (the avid focus alone, usually as a boost). These volumes belong in advanced-stage trials such as SWOG S1826 and AHOD2131; ISRT remains the standard in limited-stage combined treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hodg2-vol-table",
+      "caption": "Target volumes in lymphoma radiation: what each one covers",
+      "rowHeaders": true,
+      "columns": [
+        "Volume",
+        "What it contains",
+        "Where it is used"
+      ],
+      "rows": [
+        {
+          "id": "r-vol-1",
+          "cells": [
+            [
+              {
+                "text": "IFRT"
+              }
+            ],
+            [
+              {
+                "text": "Whole nodal regions that were involved, set by bony landmarks"
+              }
+            ],
+            [
+              {
+                "text": "Historical trials (HD10, HD14, RAPID)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vol-2",
+          "cells": [
+            [
+              {
+                "text": "INRT"
+              }
+            ],
+            [
+              {
+                "text": "Originally involved nodes only, needs baseline PET in the treatment position"
+              }
+            ],
+            [
+              {
+                "text": "EORTC H10, GHSG HD17 (PET-positive arm)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vol-3",
+          "cells": [
+            [
+              {
+                "text": "ISRT"
+              }
+            ],
+            [
+              {
+                "text": "Pre-chemotherapy extent cranio-caudally, post-chemotherapy extent axially, plus margin for uncertainty"
+              }
+            ],
+            [
+              {
+                "text": "Standard of care (ILROG, NCCN)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vol-4",
+          "cells": [
+            [
+              {
+                "text": "RSRT"
+              }
+            ],
+            [
+              {
+                "text": "Residual CT mass after chemotherapy only"
+              }
+            ],
+            [
+              {
+                "text": "Trials; selected advanced disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vol-5",
+          "cells": [
+            [
+              {
+                "text": "PD-RT (pISRT, pRSRT, pRPRT)"
+              }
+            ],
+            [
+              {
+                "text": "Only sites still PET-avid at interim or end of treatment"
+              }
+            ],
+            [
+              {
+                "text": "Advanced-stage trials (S1826, AHOD2131); boosts"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hodg2-width-trap",
+      "title": "Where people go wrong: contouring the pre-chemotherapy width",
+      "content": [
+        {
+          "text": "Copying the baseline mass outline onto the planning CT puts healthy lung and heart into the CTV and raises lung V20 and heart dose for no benefit. Keep the original length, shrink the width to what is left, and use the baseline PET to remember which nodes were involved."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hodg2-q-isrt",
+      "questionId": "q-hodg2-isrt"
+    },
+    {
+      "type": "question",
+      "id": "b-hodg2-q-pdrt",
+      "questionId": "q-hodg2-pdrt"
+    },
+    {
+      "type": "heading",
+      "id": "h-hodg2-tech",
+      "level": 1,
+      "text": "Simulation, technique and organs at risk",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-sim",
+      "content": [
+        {
+          "text": "Simulation.",
+          "bold": true
+        },
+        {
+          "text": " Treat in a reproducible position that moves organs out of the way. For neck and upper mediastinal disease, a "
+        },
+        {
+          "text": "thermoplastic mask with the neck extended",
+          "bold": true
+        },
+        {
+          "text": " lifts the chin and oral cavity out of the field. For axillary or infraclavicular disease, "
+        },
+        {
+          "text": "arms up",
+          "bold": true
+        },
+        {
+          "text": " in a vacuum bag often matches the staging PET better and lowers lung dose; arms down or akimbo can move breast tissue out of an upper mediastinal field. Try to match the position of the baseline PET. Give "
+        },
+        {
+          "text": "intravenous contrast",
+          "bold": true
+        },
+        {
+          "text": " at planning to separate residual disease from vessels and to see the cardiac chambers."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-motion",
+      "content": [
+        {
+          "text": "Motion and breath-hold.",
+          "bold": true
+        },
+        {
+          "text": " Mediastinal and splenic targets need a "
+        },
+        {
+          "text": "4D CT",
+          "bold": true
+        },
+        {
+          "text": " (to build an ITV over the breathing cycle) or "
+        },
+        {
+          "text": "deep-inspiration breath-hold (DIBH)",
+          "bold": true
+        },
+        {
+          "text": ". DIBH inflates the lungs, lowering the fraction of lung irradiated, and pulls the heart down and away from an upper mediastinal target; its cardiac gain is smaller when disease sits low around the heart or in the cardiophrenic angle. Check breath-hold reproducibility at simulation, for example with repeated breath-hold scans, and verify it daily with surface guidance or CBCT."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-modality",
+      "content": [
+        {
+          "text": "3D, IMRT and protons.",
+          "bold": true
+        },
+        {
+          "text": " IMRT and VMAT conform the high dose and spare the heart and coronary arteries better than opposed fields, but spread a "
+        },
+        {
+          "text": "low-dose bath",
+          "bold": true
+        },
+        {
+          "text": " across lung and breast. A "
+        },
+        {
+          "text": "'butterfly' VMAT",
+          "bold": true
+        },
+        {
+          "text": " arrangement (arcs limited to anterior and posterior sectors, with a non-coplanar segment) keeps that bath down in mediastinal cases. "
+        },
+        {
+          "text": "Protons",
+          "bold": true
+        },
+        {
+          "text": " lower both high and low dose to heart, lungs and breasts, and are most useful in young patients, especially women with low mediastinal disease (ILROG proton guideline, Dabaja Blood 2018). For high neck disease IMRT spares the parotids and mouth but can raise thyroid dose. Below the diaphragm, IMRT or protons spare the kidneys, stomach and bowel."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hodg2-oar",
+      "caption": "Organs at risk in HL radiation: the numbers to watch (keep every one as low as reasonably achievable)",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "What to track",
+        "Why it matters"
+      ],
+      "rows": [
+        {
+          "id": "r-oar-1",
+          "cells": [
+            [
+              {
+                "text": "Heart"
+              }
+            ],
+            [
+              {
+                "text": "Mean heart dose; contour chambers, valves and LAD with a cardiac atlas"
+              }
+            ],
+            [
+              {
+                "text": "Coronary risk rises about 7.4% per Gy of mean heart dose (van Nimwegen, JCO 2016)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oar-2",
+          "cells": [
+            [
+              {
+                "text": "Left ventricle"
+              }
+            ],
+            [
+              {
+                "text": "Mean dose; V30"
+              }
+            ],
+            [
+              {
+                "text": "Heart failure risk higher with LV mean above about 15 Gy, more so with anthracycline"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oar-3",
+          "cells": [
+            [
+              {
+                "text": "Heart valves"
+              }
+            ],
+            [
+              {
+                "text": "Valve dose"
+              }
+            ],
+            [
+              {
+                "text": "Little excess at low dose; risk climbs steeply at high valve doses (Cutter, JNCI 2015)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oar-4",
+          "cells": [
+            [
+              {
+                "text": "Breast (women)"
+              }
+            ],
+            [
+              {
+                "text": "Glandular tissue V4 and mean dose (often aim under about 4 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "Breast cancer risk rises from about 4 Gy, highest under age 30 (Travis, JAMA 2003)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oar-5",
+          "cells": [
+            [
+              {
+                "text": "Lung"
+              }
+            ],
+            [
+              {
+                "text": "Mean lung dose, V20 and V5"
+              }
+            ],
+            [
+              {
+                "text": "Pneumonitis; second lung cancer risk from about 5 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oar-6",
+          "cells": [
+            [
+              {
+                "text": "Thyroid"
+              }
+            ],
+            [
+              {
+                "text": "V30"
+              }
+            ],
+            [
+              {
+                "text": "Hypothyroidism risk much higher if V30 exceeds about 62.5% (Cella, IJROBP 2012)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oar-7",
+          "cells": [
+            [
+              {
+                "text": "Kidneys"
+              }
+            ],
+            [
+              {
+                "text": "Mean dose under about 18 Gy (QUANTEC)"
+              }
+            ],
+            [
+              {
+                "text": "Para-aortic or splenic fields"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oar-8",
+          "cells": [
+            [
+              {
+                "text": "Ovaries and testes"
+              }
+            ],
+            [
+              {
+                "text": "Dose; oophoropexy with clips; clamshell testicular shield"
+              }
+            ],
+            [
+              {
+                "text": "Premature menopause; azoospermia from about 2 Gy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-fertility",
+      "content": [
+        {
+          "text": "Fertility.",
+          "bold": true
+        },
+        {
+          "text": " The ovaries lie close to the iliac nodes. If pelvic radiation is unavoidable in a young woman, "
+        },
+        {
+          "text": "oophoropexy",
+          "bold": true
+        },
+        {
+          "text": " moves them out of the field; the surgeon should mark each ovary with clips so they can be found at planning. The dose that sterilises falls with age (about 16.5 Gy at age 20 and 14.3 Gy at 30 by Wallace's model), and alkylating chemotherapy such as escalated BEACOPP adds its own risk. Inguinal or femoral fields can scatter dose to the testes; a "
+        },
+        {
+          "text": "clamshell shield",
+          "bold": true
+        },
+        {
+          "text": " cuts that dose several-fold."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hodg2-q-dibh",
+      "questionId": "q-hodg2-dibh"
+    },
+    {
+      "type": "heading",
+      "id": "h-hodg2-dose",
+      "level": 1,
+      "text": "Dose by clinical setting",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-hodg2-dose-table",
+      "caption": "Radiation dose in classic and lymphocyte-predominant HL (1.5 to 2 Gy per fraction)",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Dose",
+        "Evidence or guideline"
+      ],
+      "rows": [
+        {
+          "id": "r-dose-1",
+          "cells": [
+            [
+              {
+                "text": "GHSG-favourable after 2 ABVD"
+              }
+            ],
+            [
+              {
+                "text": "20 Gy"
+              }
+            ],
+            [
+              {
+                "text": "HD10, HD16"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dose-2",
+          "cells": [
+            [
+              {
+                "text": "Favourable after 3 ABVD (RAPID/H10F style)"
+              }
+            ],
+            [
+              {
+                "text": "30 Gy"
+              }
+            ],
+            [
+              {
+                "text": "RAPID, H10"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dose-3",
+          "cells": [
+            [
+              {
+                "text": "Unfavourable after 4 ABVD or 2+2, non-bulky"
+              }
+            ],
+            [
+              {
+                "text": "30 Gy"
+              }
+            ],
+            [
+              {
+                "text": "HD14, HD17, H10U"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dose-4",
+          "cells": [
+            [
+              {
+                "text": "Bulky site after chemotherapy"
+              }
+            ],
+            [
+              {
+                "text": "30 to 36 Gy"
+              }
+            ],
+            [
+              {
+                "text": "NCCN, ILROG"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dose-5",
+          "cells": [
+            [
+              {
+                "text": "PET-positive residual (Deauville 4-5) after full chemotherapy"
+              }
+            ],
+            [
+              {
+                "text": "30 Gy (GHSG HD15/HD18) up to 36 to 45 Gy (NCCN)"
+              }
+            ],
+            [
+              {
+                "text": "Biopsy first if feasible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dose-6",
+          "cells": [
+            [
+              {
+                "text": "Radiation alone (NLPHL)"
+              }
+            ],
+            [
+              {
+                "text": "30 to 36 Gy involved; about 25 to 30 Gy to adjacent subclinical regions"
+              }
+            ],
+            [
+              {
+                "text": "NCCN, ILROG"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dose-7",
+          "cells": [
+            [
+              {
+                "text": "Around transplant for relapsed disease"
+              }
+            ],
+            [
+              {
+                "text": "About 20 to 40 Gy, by response and prior dose"
+              }
+            ],
+            [
+              {
+                "text": "ILROG HCT guideline"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-dose-why",
+      "content": [
+        {
+          "text": "The doses are low because "
+        },
+        {
+          "text": "classic HL is very radiosensitive once chemotherapy has worked",
+          "bold": true
+        },
+        {
+          "text": ". In a complete metabolic responder, 20 to 30 Gy controls the site in well over 90%. Higher doses add little control and push heart, valve, thyroid and muscle effects up; "
+        },
+        {
+          "text": "dropped-head syndrome",
+          "bold": true
+        },
+        {
+          "text": " and valve disease belong to the old 36 to 44 Gy era. When a site stays PET-positive, it is more resistant, so the dose goes up or a biopsy decides whether salvage therapy is needed instead."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hodg2-q-dose",
+      "questionId": "q-hodg2-dose"
+    },
+    {
+      "type": "heading",
+      "id": "h-hodg2-adv",
+      "level": 1,
+      "text": "Advanced stage: when radiation still helps",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-adv-chemo",
+      "content": [
+        {
+          "text": "Advanced HL (stage III to IV, and GHSG IIB with bulk or E lesion) is a "
+        },
+        {
+          "text": "systemic-therapy disease",
+          "bold": true
+        },
+        {
+          "text": ". ABVD x6 was the long-standing North American standard; "
+        },
+        {
+          "text": "RATHL",
+          "bold": true
+        },
+        {
+          "text": " showed that after a negative PET-2 the bleomycin can go (AVD), and that a positive PET-2 needs escalation. GHSG built its programme on "
+        },
+        {
+          "text": "escalated BEACOPP",
+          "bold": true
+        },
+        {
+          "text": ", later replaced by "
+        },
+        {
+          "text": "BrECADD",
+          "bold": true
+        },
+        {
+          "text": " (brentuximab-based) in "
+        },
+        {
+          "text": "HD21 (Borchmann, Lancet 2024)",
+          "bold": true
+        },
+        {
+          "text": ", which was more effective and less toxic. Radiation has narrowed to "
+        },
+        {
+          "text": "sites that stay PET-positive",
+          "bold": true
+        },
+        {
+          "text": " after systemic therapy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-hd15",
+      "content": [
+        {
+          "text": "GHSG HD15 (Engert, Lancet 2012)",
+          "bold": true
+        },
+        {
+          "text": " is the trial that moved radiation to the PET. After escalated BEACOPP, only patients with a "
+        },
+        {
+          "text": "residual mass of 2.5 cm or more that was still PET-positive",
+          "bold": true
+        },
+        {
+          "text": " received "
+        },
+        {
+          "text": "30 Gy",
+          "bold": true
+        },
+        {
+          "text": "; about 1 in 9 patients needed it. PET-negative residual masses were watched, and their PFS (about 92% at 4 years) matched that of patients in complete response. "
+        },
+        {
+          "text": "HD18 (Borchmann, Lancet 2018)",
+          "bold": true
+        },
+        {
+          "text": " kept the same rule and showed that a negative PET-2 allows just "
+        },
+        {
+          "text": "4 cycles",
+          "bold": true
+        },
+        {
+          "text": " of escalated BEACOPP. "
+        },
+        {
+          "text": "HD21",
+          "bold": true
+        },
+        {
+          "text": " kept the rule again with BrECADD."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-bulky",
+      "content": [
+        {
+          "text": "Radiation to initially bulky sites after a negative PET is not needed.",
+          "bold": true
+        },
+        {
+          "text": " In "
+        },
+        {
+          "text": "GITIL/FIL HD0607 (Gallamini, JCO 2018)",
+          "bold": true
+        },
+        {
+          "text": ", patients PET-negative after 2 ABVD who had a large (5 cm or more) baseline mass and a negative end-of-treatment PET were randomised to "
+        },
+        {
+          "text": "30 Gy or observation",
+          "bold": true
+        },
+        {
+          "text": " after ABVD x6; 6-year PFS was about 92% versus 90%, with no significant difference. "
+        },
+        {
+          "text": "FIL HD0801",
+          "bold": true
+        },
+        {
+          "text": " pointed the same way. RATHL, ECHELON-1 and S1826 planned no routine radiation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-echelon",
+      "content": [
+        {
+          "text": "ECHELON-1 (Connors, NEJM 2018; Ansell, NEJM 2022)",
+          "bold": true
+        },
+        {
+          "text": " randomised 1,334 stage III to IV patients to "
+        },
+        {
+          "text": "BV-AVD or ABVD x6",
+          "bold": true
+        },
+        {
+          "text": ". BV-AVD improved 2-year modified PFS (82.1% versus 77.2%) and, with longer follow-up, "
+        },
+        {
+          "text": "6-year overall survival (93.9% versus 89.4%)",
+          "bold": true
+        },
+        {
+          "text": ", at the cost of more "
+        },
+        {
+          "text": "neuropathy",
+          "bold": true
+        },
+        {
+          "text": " and the need for "
+        },
+        {
+          "text": "G-CSF prophylaxis",
+          "bold": true
+        },
+        {
+          "text": ". Radiation was not planned, and a non-complete response treated with radiation counted as an event. Its interim PET was prognostic but did not change treatment: PET-2-positive patients did much worse in both arms (3-year PFS roughly 52% to 68%), which is the group in which consolidation radiation is still argued for."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-s1826",
+      "content": [
+        {
+          "text": "SWOG S1826 (Herrera, NEJM 2024)",
+          "bold": true
+        },
+        {
+          "text": " compared "
+        },
+        {
+          "text": "nivolumab-AVD with BV-AVD",
+          "bold": true
+        },
+        {
+          "text": " in 994 patients aged 12 and over with stage III to IV disease. N-AVD gave better 2-year PFS (about "
+        },
+        {
+          "text": "92% versus 83%",
+          "bold": true
+        },
+        {
+          "text": ") with less neuropathy, and is now a preferred first-line option in NCCN. Radiation was allowed only for residual PET-avid sites and was rarely used. The 8e text quotes the first 1-year figures; the longer report confirms the gap. Interim PET after immunotherapy needs care, because inflammation and flare can look like disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hodg2-adv-table",
+      "caption": "Advanced classic HL: trials that set the role of radiation",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Systemic therapy",
+        "Radiation rule",
+        "What it showed"
+      ],
+      "rows": [
+        {
+          "id": "r-adv-1",
+          "cells": [
+            [
+              {
+                "text": "GHSG HD15"
+              }
+            ],
+            [
+              {
+                "text": "eBEACOPP x6 (or 8 BEACOPP-14)"
+              }
+            ],
+            [
+              {
+                "text": "30 Gy only to PET-positive residuals of 2.5 cm or more"
+              }
+            ],
+            [
+              {
+                "text": "About 11% irradiated; PET-negative residuals safe to watch"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-adv-2",
+          "cells": [
+            [
+              {
+                "text": "GHSG HD18"
+              }
+            ],
+            [
+              {
+                "text": "eBEACOPP, 4 cycles if PET-2 negative"
+              }
+            ],
+            [
+              {
+                "text": "Same as HD15"
+              }
+            ],
+            [
+              {
+                "text": "4 cycles non-inferior to 6-8 for PET-2 negative"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-adv-3",
+          "cells": [
+            [
+              {
+                "text": "GITIL/FIL HD0607"
+              }
+            ],
+            [
+              {
+                "text": "ABVD x6 (PET-2 negative)"
+              }
+            ],
+            [
+              {
+                "text": "Randomised 30 Gy to bulky sites vs none"
+              }
+            ],
+            [
+              {
+                "text": "No PFS gain from radiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-adv-4",
+          "cells": [
+            [
+              {
+                "text": "ECHELON-1"
+              }
+            ],
+            [
+              {
+                "text": "BV-AVD vs ABVD x6"
+              }
+            ],
+            [
+              {
+                "text": "Not planned"
+              }
+            ],
+            [
+              {
+                "text": "BV-AVD improved PFS and OS"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-adv-5",
+          "cells": [
+            [
+              {
+                "text": "SWOG S1826"
+              }
+            ],
+            [
+              {
+                "text": "N-AVD vs BV-AVD x6"
+              }
+            ],
+            [
+              {
+                "text": "Only residual PET-avid sites, rarely used"
+              }
+            ],
+            [
+              {
+                "text": "N-AVD better PFS"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-adv-practice",
+      "content": [
+        {
+          "text": "In practice, for advanced disease:",
+          "bold": true
+        },
+        {
+          "text": " do not irradiate PET-negative sites, bulky or not. Consider "
+        },
+        {
+          "text": "ISRT or RSRT of about 30 to 36 Gy",
+          "bold": true
+        },
+        {
+          "text": " to a site that is "
+        },
+        {
+          "text": "Deauville 4 to 5 at the end of treatment",
+          "bold": true
+        },
+        {
+          "text": " (biopsy first when salvage would change), and to a "
+        },
+        {
+          "text": "single slow-responding bulky site",
+          "bold": true
+        },
+        {
+          "text": ". Discuss radiation to a site that was PET-positive at the interim scan and is negative at the end, but expect little evidence either way."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hodg2-bulk-trap",
+      "title": "Where people go wrong: irradiating every bulky site after ABVD",
+      "content": [
+        {
+          "text": "Bulk at diagnosis was the classic reason to add radiation in advanced disease. HD0607 and HD15 show that a PET-negative residual mass after full chemotherapy does as well without it. Let the end-of-treatment PET, not the baseline size, pick the site."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hodg2-q-hd15",
+      "questionId": "q-hodg2-hd15"
+    },
+    {
+      "type": "question",
+      "id": "b-hodg2-q-adv",
+      "questionId": "q-hodg2-adv"
+    },
+    {
+      "type": "question",
+      "id": "b-hodg2-q-ech",
+      "questionId": "q-hodg2-echelon"
+    },
+    {
+      "type": "heading",
+      "id": "h-hodg2-rel",
+      "level": 1,
+      "text": "Relapse, transplant and older patients",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-salvage",
+      "content": [
+        {
+          "text": "Relapsed or refractory classic HL",
+          "bold": true
+        },
+        {
+          "text": " is usually treated with second-line chemotherapy (often with brentuximab or a checkpoint inhibitor) and, if chemosensitive, "
+        },
+        {
+          "text": "high-dose therapy with autologous stem cell transplant",
+          "bold": true
+        },
+        {
+          "text": ", which cures about half. Brentuximab maintenance after transplant (AETHERA) and checkpoint inhibitors for later relapse have improved results. Always "
+        },
+        {
+          "text": "biopsy the first relapse",
+          "bold": true
+        },
+        {
+          "text": ": thymic rebound, sarcoid-like reactions, inflammation after immunotherapy and progressive transformation of germinal centres can all be FDG-avid."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-hct-rt",
+      "content": [
+        {
+          "text": "Radiation around transplant.",
+          "bold": true
+        },
+        {
+          "text": " Many relapses after chemotherapy alone occur in "
+        },
+        {
+          "text": "originally involved or bulky sites",
+          "bold": true
+        },
+        {
+          "text": ", so radiation to those sites lowers local failure. A Stanford series of relapsed stage I to III patients found better freedom from relapse when involved-field radiation was added to transplant. Radiation can come "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " high-dose therapy (debulks, no delay from transplant recovery, but risks overlapping mucositis and pneumonitis) or "
+        },
+        {
+          "text": "1 to 4 months after",
+          "bold": true
+        },
+        {
+          "text": " (most series). The "
+        },
+        {
+          "text": "ILROG guideline for radiation with transplant",
+          "bold": true
+        },
+        {
+          "text": " suggests treating sites of relapse that are bulky or remain PET-positive, at about "
+        },
+        {
+          "text": "20 to 30 Gy after a complete response and up to 36 to 40 Gy for residual disease",
+          "bold": true
+        },
+        {
+          "text": ", with total body irradiation reserved for selected conditioning regimens."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-limited-relapse",
+      "content": [
+        {
+          "text": "Limited relapse after chemotherapy alone.",
+          "bold": true
+        },
+        {
+          "text": " When an early-stage patient treated with ABVD alone relapses only in the original sites, transplant may not be needed. In the small "
+        },
+        {
+          "text": "CheckMate 744",
+          "bold": true
+        },
+        {
+          "text": " low-risk cohort, brentuximab plus nivolumab followed by "
+        },
+        {
+          "text": "30 Gy ISRT",
+          "bold": true
+        },
+        {
+          "text": " gave about 95% 3-year PFS. Radiation is also an effective palliative and salvage tool for patients not fit for transplant."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hodg2-older",
+      "content": [
+        {
+          "text": "Older patients (over 60)",
+          "bold": true
+        },
+        {
+          "text": " do worse: more mixed cellularity and EBV-positive disease, comorbidity, and poor tolerance of bleomycin (lung toxicity) and anthracyclines. Avoid bleomycin after 2 cycles and "
+        },
+        {
+          "text": "do not use escalated BEACOPP over 60",
+          "bold": true
+        },
+        {
+          "text": ". Options include fewer cycles of ABVD or AVD, brentuximab with dacarbazine, or brentuximab with nivolumab. For limited disease, "
+        },
+        {
+          "text": "ISRT is a useful way to shorten chemotherapy",
+          "bold": true
+        },
+        {
+          "text": "; watch weight and performance status closely during radiation."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hodg2-india",
+      "content": [
+        {
+          "text": "In India most patients with advanced HL still receive "
+        },
+        {
+          "text": "ABVD",
+          "bold": true
+        },
+        {
+          "text": ", because brentuximab and nivolumab cost more than most can pay and escalated BEACOPP brings infertility and infection risks that are harder to manage. Where PET is not available at the end of treatment, a "
+        },
+        {
+          "text": "contrast CT",
+          "bold": true
+        },
+        {
+          "text": " with a residual mass over about 2.5 cm raises the question that HD15 answered with PET: obtain PET or a biopsy before irradiating, rather than treating every residual mass. Tuberculosis is common and can cause FDG-avid nodes after treatment, so a new avid node needs tissue before it is called relapse."
+        }
+      ],
+      "sources": [
+        "TMC evidence-based management guidelines: Hodgkin lymphoma",
+        "Engert A et al. Lancet 2012;379:1791-1799 (HD15)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hodg2-q-relapse",
+      "questionId": "q-hodg2-relapse"
+    },
+    {
+      "type": "summary",
+      "id": "b-hodg2-summary",
+      "points": [
+        {
+          "id": "p-hodg2-1",
+          "text": [
+            {
+              "text": "ISRT: GTV from the baseline PET fused to the planning CT; keep the original length, shrink to the residual width; add ITV and PTV."
+            }
+          ]
+        },
+        {
+          "id": "p-hodg2-2",
+          "text": [
+            {
+              "text": "RSRT and PET-directed RT (pISRT, pRSRT, pRPRT) are smaller, protocol-defined volumes used mainly in advanced-stage trials."
+            }
+          ]
+        },
+        {
+          "id": "p-hodg2-3",
+          "text": [
+            {
+              "text": "Simulate with contrast, match the baseline PET position, use DIBH or 4D CT in the chest; consider butterfly VMAT or protons."
+            }
+          ]
+        },
+        {
+          "id": "p-hodg2-4",
+          "text": [
+            {
+              "text": "Track mean heart dose (about 7.4% coronary risk per Gy), LAD and valves, breast V4, lung V5 and V20, thyroid V30, kidneys under 18 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-hodg2-5",
+          "text": [
+            {
+              "text": "Dose: 20 Gy (2 ABVD, favourable), 30 Gy (most combined treatment), 30-36 Gy bulky, up to 36-45 Gy for PET-positive residual; NLPHL alone 30-36 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-hodg2-6",
+          "text": [
+            {
+              "text": "Advanced stage: no RT to PET-negative sites (HD15, HD0607); RT to PET-positive residuals; BV-AVD (ECHELON-1) and N-AVD (S1826) lead systemic therapy."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hodg2-isrt",
+      "stem": "A 22-year-old had a 12 cm anterior mediastinal mass. After 4 ABVD a 3 cm residual mass remains, PET-negative. You are contouring 30 Gy ISRT. How should the CTV be drawn in the chest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Copy the full pre-chemotherapy outline, including the lung it displaced"
+        },
+        {
+          "key": "B",
+          "text": "Cover the original cranio-caudal extent, narrowed axially to the residual tissue"
+        },
+        {
+          "key": "C",
+          "text": "Treat only the 3 cm residual mass with a 1 cm margin"
+        },
+        {
+          "key": "D",
+          "text": "Treat the whole mediastinum and both hila as an involved field"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The baseline outline feels like the safest target, but the lung it pushed aside is not tumour once the mass shrinks.",
+          "C": "Treating only what is left is residual-site radiation, a trial volume, not standard ISRT.",
+          "D": "Whole regions are the old IFRT, which adds dose without benefit."
+        },
+        "whyRight": "ISRT keeps the **pre-chemotherapy length** along the mediastinum but **shrinks to the post-chemotherapy width**, removing normal lung, heart and vessels that were only displaced. Add ITV and PTV margins.",
+        "memoryCues": [
+          "Length from before, width from after."
+        ],
+        "allOptions": {
+          "A": "Over-treats lung.",
+          "B": "Correct.",
+          "C": "RSRT, not ISRT.",
+          "D": "IFRT, outdated."
+        },
+        "references": [
+          {
+            "source": "Specht L et al. IJROBP 2014;89(4):854-862 (ILROG ISRT)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "volumes"
+      ],
+      "teaches": [
+        "b-hodg2-isrt",
+        "b-hodg2-width"
+      ]
+    },
+    {
+      "id": "q-hodg2-pdrt",
+      "stem": "In the NRG nomenclature for PET-directed radiation, which volume contains only the PET-avid focus itself, regardless of the size of the residual CT mass?",
+      "options": [
+        {
+          "key": "A",
+          "text": "pISRT"
+        },
+        {
+          "key": "B",
+          "text": "pRSRT"
+        },
+        {
+          "key": "C",
+          "text": "pRPRT"
+        },
+        {
+          "key": "D",
+          "text": "RSRT"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "pISRT is PET-directed, but it covers the whole original involved site that is still avid.",
+          "B": "pRSRT also targets PET-positive disease, but it covers the whole residual CT mass that contains the avid focus.",
+          "D": "RSRT is the residual CT mass, whatever its PET status."
+        },
+        "whyRight": "**pRPRT** (PET-directed residual PET radiotherapy) treats **only the avid focus**, typically as a boost when a big residual mass has a small avid area.",
+        "memoryCues": [
+          "pRPRT: PET only."
+        ],
+        "allOptions": {
+          "A": "Whole avid site.",
+          "B": "Whole residual mass.",
+          "C": "Correct.",
+          "D": "Not PET-based."
+        },
+        "references": [
+          {
+            "source": "NRG Hematologic Malignancies working group nomenclature, as summarised in Perez & Brady 8e ch. 84"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "volumes"
+      ],
+      "teaches": [
+        "b-hodg2-rsrt"
+      ]
+    },
+    {
+      "id": "q-hodg2-dibh",
+      "stem": "A 20-year-old woman needs ISRT to the upper and middle mediastinum above the heart. Which approach most reduces heart and lung dose without adding a breast low-dose bath?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Free-breathing full-arc VMAT"
+        },
+        {
+          "key": "B",
+          "text": "Deep-inspiration breath-hold with butterfly VMAT or protons"
+        },
+        {
+          "key": "C",
+          "text": "Opposed AP-PA fields to 36 Gy"
+        },
+        {
+          "key": "D",
+          "text": "Arms by the side with a 2 cm PTV"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Full arcs conform the high dose, but they spread low dose across both breasts and lungs.",
+          "C": "Opposed fields are simple, but they put the whole heart slab in the beam and 36 Gy is more than needed.",
+          "D": "Bigger margins only add dose."
+        },
+        "whyRight": "**DIBH** expands the lungs and pulls the heart down from an upper mediastinal target. Combined with **butterfly VMAT** (limited arc sectors) or **protons**, it lowers heart, lung and breast dose together.",
+        "memoryCues": [
+          "Upper mediastinum, young woman: DIBH plus butterfly or protons."
+        ],
+        "allOptions": {
+          "A": "Low-dose bath.",
+          "B": "Correct.",
+          "C": "Outdated, too high.",
+          "D": "Margins too big."
+        },
+        "references": [
+          {
+            "source": "Dabaja BS et al. Blood 2018;132(16):1635-1646 (ILROG protons)"
+          },
+          {
+            "source": "Specht L et al. IJROBP 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique"
+      ],
+      "teaches": [
+        "b-hodg2-motion",
+        "b-hodg2-modality"
+      ]
+    },
+    {
+      "id": "q-hodg2-dose",
+      "stem": "A 25-year-old with GHSG-favourable stage IA classic HL in the right neck is Deauville 3 after 2 ABVD. What ISRT dose matches the trial that treated this group?",
+      "options": [
+        {
+          "key": "A",
+          "text": "20 Gy"
+        },
+        {
+          "key": "B",
+          "text": "30 Gy"
+        },
+        {
+          "key": "C",
+          "text": "36 Gy"
+        },
+        {
+          "key": "D",
+          "text": "45 Gy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "30 Gy is the common combined-treatment dose, but GHSG used 20 Gy after 2 ABVD in favourable disease.",
+          "C": "36 Gy feels safer for a non-negative scan, but it is the bulky or radiation-alone dose.",
+          "D": "45 Gy is the old radiation-alone dose."
+        },
+        "whyRight": "In **HD16**, interim PET-positive (Deauville 3 or more) favourable patients received **20 Gy** after 2 ABVD, the same dose HD10 proved for this group.",
+        "memoryCues": [
+          "Favourable, 2 ABVD: 20 Gy."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too much for HD10/HD16.",
+          "C": "Bulky or RT alone.",
+          "D": "Outdated."
+        },
+        "references": [
+          {
+            "source": "Engert A et al. NEJM 2010 (HD10)"
+          },
+          {
+            "source": "Fuchs M et al. JCO 2019 (HD16)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dose"
+      ],
+      "teaches": [
+        "b-hodg2-dose-table"
+      ]
+    },
+    {
+      "id": "q-hodg2-hd15",
+      "stem": "After 6 escalated BEACOPP for stage IV classic HL, a 4 cm mediastinal residual mass is PET-negative (Deauville 2). What did GHSG HD15 show about this situation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "30 Gy to the residual mass improves survival"
+        },
+        {
+          "key": "B",
+          "text": "PET-negative residual masses of 2.5 cm or more can be watched without radiation"
+        },
+        {
+          "key": "C",
+          "text": "A biopsy is mandatory before observation"
+        },
+        {
+          "key": "D",
+          "text": "Two more cycles of BEACOPP are needed"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A residual mass feels like disease, but PET-negative residuals did as well without radiation.",
+          "C": "Biopsy is for a PET-positive or growing mass, not a PET-negative one.",
+          "D": "More chemotherapy adds toxicity without benefit."
+        },
+        "whyRight": "In **HD15**, only residuals **2.5 cm or more and PET-positive** were irradiated (30 Gy). PET-negative residual masses were observed and did as well as complete responders.",
+        "memoryCues": [
+          "HD15: PET-negative residual, no RT."
+        ],
+        "allOptions": {
+          "A": "No RT needed.",
+          "B": "Correct.",
+          "C": "Not needed.",
+          "D": "Not needed."
+        },
+        "references": [
+          {
+            "source": "Engert A et al. Lancet 2012;379(9828):1791-1799 (HD15)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "advanced"
+      ],
+      "teaches": [
+        "b-hodg2-hd15"
+      ]
+    },
+    {
+      "id": "q-hodg2-adv",
+      "stem": "A 29-year-old has stage IIIB classic HL with a 9 cm baseline mediastinal mass. PET-2 is Deauville 2; after 6 cycles the end-of-treatment PET is Deauville 2 with a 2 cm residuum. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "30 Gy ISRT to the initially bulky site"
+        },
+        {
+          "key": "B",
+          "text": "Observation"
+        },
+        {
+          "key": "C",
+          "text": "Autologous transplant"
+        },
+        {
+          "key": "D",
+          "text": "36 Gy to all initially involved sites"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Bulk at diagnosis was the old trigger for radiation, but HD0607 randomised this situation and radiation added no PFS benefit.",
+          "C": "Transplant is for relapse or refractory disease.",
+          "D": "Comprehensive radiation in advanced disease is no longer used."
+        },
+        "whyRight": "In advanced disease with a negative interim and end-of-treatment PET, **consolidation radiation to bulky sites adds nothing** (GITIL/FIL HD0607). Observe.",
+        "memoryCues": [
+          "Advanced, PET-negative: observe, bulky or not."
+        ],
+        "allOptions": {
+          "A": "No benefit (HD0607).",
+          "B": "Correct.",
+          "C": "Not indicated.",
+          "D": "Over-treatment."
+        },
+        "references": [
+          {
+            "source": "Gallamini A et al. J Clin Oncol 2018;36(5):454-462 (HD0607)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "advanced"
+      ],
+      "teaches": [
+        "b-hodg2-bulky"
+      ]
+    },
+    {
+      "id": "q-hodg2-echelon",
+      "stem": "What did ECHELON-1 show for stage III to IV classic HL?",
+      "options": [
+        {
+          "key": "A",
+          "text": "BV-AVD improved PFS but never overall survival"
+        },
+        {
+          "key": "B",
+          "text": "BV-AVD improved modified PFS and later 6-year overall survival compared with ABVD"
+        },
+        {
+          "key": "C",
+          "text": "Nivolumab-AVD beat brentuximab-AVD"
+        },
+        {
+          "key": "D",
+          "text": "Consolidation radiation to PET-positive sites improved survival"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The early report showed only PFS, so this was true in 2018, but the 6-year update showed OS benefit.",
+          "C": "That is S1826, the next trial.",
+          "D": "Radiation was not part of ECHELON-1's design."
+        },
+        "whyRight": "**ECHELON-1**: BV-AVD gave 2-year modified PFS of 82.1% versus 77.2%, and **6-year OS 93.9% versus 89.4%**. More neuropathy; G-CSF prophylaxis needed.",
+        "memoryCues": [
+          "ECHELON-1: BV replaces bleomycin; OS gain at 6 years."
+        ],
+        "allOptions": {
+          "A": "OS improved later.",
+          "B": "Correct.",
+          "C": "That is S1826.",
+          "D": "Not tested."
+        },
+        "references": [
+          {
+            "source": "Connors JM et al. NEJM 2018;378:331-344"
+          },
+          {
+            "source": "Ansell SM et al. NEJM 2022;387:310-320"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "advanced",
+        "trials"
+      ],
+      "teaches": [
+        "b-hodg2-echelon"
+      ]
+    },
+    {
+      "id": "q-hodg2-relapse",
+      "stem": "A 26-year-old treated with ABVD x4 alone for stage IIA disease relapses 18 months later in the original left neck site only, biopsy-proven. Which radiation role is supported?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None: radiation has no place once chemotherapy has failed"
+        },
+        {
+          "key": "B",
+          "text": "ISRT to the relapsed site as part of salvage, with or without transplant"
+        },
+        {
+          "key": "C",
+          "text": "Total body irradiation alone"
+        },
+        {
+          "key": "D",
+          "text": "Mantle field to 40 Gy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Relapse after chemotherapy suggests a systemic problem, but relapses after chemotherapy alone are often confined to original sites, where radiation controls them.",
+          "C": "TBI belongs only in some conditioning regimens.",
+          "D": "Mantle fields are obsolete and toxic."
+        },
+        "whyRight": "Localised relapse in an original site after chemotherapy alone is often treated with **salvage systemic therapy plus ISRT**; in selected low-risk cases (CheckMate 744 cohort) transplant can be avoided. ILROG supports radiation to relapsed sites around transplant.",
+        "memoryCues": [
+          "Original-site relapse after chemo alone: ISRT is part of salvage."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Correct.",
+          "C": "Not alone.",
+          "D": "Obsolete."
+        },
+        "references": [
+          {
+            "source": "Constine LS et al. IJROBP 2018 (ILROG radiation with transplant)"
+          },
+          {
+            "source": "Harker-Murray P et al. Blood 2023 (CheckMate 744)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "relapse"
+      ],
+      "teaches": [
+        "b-hodg2-hct-rt",
+        "b-hodg2-limited-relapse"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hodg2-inrt",
+      "front": "What does INRT need that ISRT does not?",
+      "back": "A pre-chemotherapy PET-CT in the treatment position with good fusion to the planning CT.",
+      "sourceBlockId": "b-hodg2-inrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-isrt",
+      "front": "ISRT CTV in a shrunken mediastinal mass?",
+      "back": "Original cranio-caudal extent, narrowed axially to the residual tissue; displaced lung, heart and vessels excluded.",
+      "sourceBlockId": "b-hodg2-isrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-rsrt",
+      "front": "What is RSRT?",
+      "back": "Residual-site radiation: only the residual CT mass after chemotherapy (above a protocol size cut-off) plus PTV margin.",
+      "sourceBlockId": "b-hodg2-rsrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-pdrt",
+      "front": "Three forms of PET-directed RT?",
+      "back": "pISRT (avid original site), pRSRT (residual CT mass containing avid focus), pRPRT (avid focus only).",
+      "sourceBlockId": "b-hodg2-rsrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-dibh",
+      "front": "How does DIBH help mediastinal HL?",
+      "back": "Expands lungs (less lung irradiated) and pulls the heart down from upper mediastinal targets; less gain for low cardiophrenic disease.",
+      "sourceBlockId": "b-hodg2-motion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-mhd",
+      "front": "Coronary risk per Gy of mean heart dose?",
+      "back": "About 7.4% excess relative risk per Gy (van Nimwegen, JCO 2016).",
+      "sourceBlockId": "b-hodg2-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-breast",
+      "front": "Breast dose metric in young women with HL?",
+      "back": "Glandular breast V4 and mean dose; risk rises from about 4 Gy.",
+      "sourceBlockId": "b-hodg2-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-thyroid",
+      "front": "Thyroid V30 threshold for hypothyroidism?",
+      "back": "About 62.5%: risk rises sharply above it (Cella 2012).",
+      "sourceBlockId": "b-hodg2-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-dose-fav",
+      "front": "ISRT dose after 2 ABVD in GHSG-favourable HL?",
+      "back": "20 Gy.",
+      "sourceBlockId": "b-hodg2-dose-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-dose-nlphl",
+      "front": "Dose for NLPHL treated with radiation alone?",
+      "back": "30 to 36 Gy to involved sites.",
+      "sourceBlockId": "b-hodg2-dose-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-hd15",
+      "front": "GHSG HD15 radiation rule?",
+      "back": "30 Gy only to residual masses 2.5 cm or more that stay PET-positive after eBEACOPP.",
+      "sourceBlockId": "b-hodg2-hd15",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-hd0607",
+      "front": "GITIL/FIL HD0607 result?",
+      "back": "PET-2 negative advanced HL after ABVD x6: 30 Gy to bulky sites did not improve PFS.",
+      "sourceBlockId": "b-hodg2-bulky",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-ech",
+      "front": "ECHELON-1 6-year OS?",
+      "back": "93.9% with BV-AVD vs 89.4% with ABVD.",
+      "sourceBlockId": "b-hodg2-echelon",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-s1826",
+      "front": "SWOG S1826 result?",
+      "back": "Nivolumab-AVD beat BV-AVD for PFS (about 92% vs 83% at 2 years) in stage III-IV HL.",
+      "sourceBlockId": "b-hodg2-s1826",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-hctrt",
+      "front": "ILROG radiation doses with transplant?",
+      "back": "About 20-30 Gy after complete response, up to 36-40 Gy for residual disease, to relapsed bulky or PET-positive sites.",
+      "sourceBlockId": "b-hodg2-hct-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hodg2-older",
+      "front": "Which chemotherapy to avoid in HL over 60?",
+      "back": "Escalated BEACOPP; limit bleomycin (lung toxicity).",
+      "sourceBlockId": "b-hodg2-older",
+      "kind": "manual"
+    }
+  ]
+}
