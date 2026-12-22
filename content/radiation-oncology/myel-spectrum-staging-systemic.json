@@ -1,0 +1,1566 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "myel-spectrum-staging-systemic",
+    "title": "Plasma cell neoplasms for the radiation oncologist: spectrum, workup, staging and systemic therapy",
+    "book": "perez-brady-8e",
+    "chapter": 88,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "SLiM-CRAB criteria",
+      "Myeloma R-ISS staging",
+      "Plasma cell leukaemia",
+      "Myeloma imaging PET-CT whole-body MRI",
+      "Myeloma drugs and radiation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 5763,
+      "to": 5816
+    },
+    "guidelines": [
+      "IMWG updated diagnostic criteria (Rajkumar, Lancet Oncol 2014)",
+      "IMWG imaging consensus (Hillengass, Lancet Oncol 2019)",
+      "NCCN Guidelines: Multiple Myeloma (current version)",
+      "EHA-ESMO Clinical Practice Guidelines: multiple myeloma (Dimopoulos, Ann Oncol 2021)",
+      "ILROG guidelines for plasma cell neoplasms (Tsang, IJROBP 2018)",
+      "Tata Memorial Centre evidence-based management guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-ps-slim",
+    "q-ps-harvest"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ps-spectrum",
+      "level": 1,
+      "text": "The plasma cell spectrum: MGUS to plasma cell leukaemia",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ps-epi",
+      "content": [
+        {
+          "text": "Plasma cell neoplasms are clonal expansions of terminally differentiated B cells that usually secrete a whole immunoglobulin (most often IgG, then IgA) or only a free light chain. "
+        },
+        {
+          "text": "Multiple myeloma makes up about 95% of them",
+          "bold": true
+        },
+        {
+          "text": "; solitary plasmacytoma and plasma cell leukaemia make up the rest. Myeloma is the "
+        },
+        {
+          "text": "second commonest blood cancer",
+          "bold": true
+        },
+        {
+          "text": " after lymphoma. It is a disease of older adults (median age near 70 in Western registries, rare under 45), with a male excess of roughly 1.5 to 1, double the incidence in people of African descent, and lower recorded rates in Asia than in Europe or North America. Survival has climbed steeply since 2000 because of new drugs, so many patients a radiation oncologist sees will live for years, and "
+        },
+        {
+          "text": "every radiation decision has to protect marrow and future treatment options",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-patho",
+      "content": [
+        {
+          "text": "Myeloma begins in a post-germinal-centre B cell. An early event is a translocation that brings an oncogene next to the "
+        },
+        {
+          "text": "immunoglobulin heavy chain locus on chromosome 14",
+          "bold": true
+        },
+        {
+          "text": " (t(4;14), t(11;14), t(14;16) and others) or hyperdiploidy; later hits (RAS mutation, MYC rearrangement, del(17p), 1q gain) drive progression. The clone lives in a marrow niche sustained by stromal cells and interleukin-6. Bone loss comes from "
+        },
+        {
+          "text": "osteoclasts switched on through RANKL",
+          "bold": true
+        },
+        {
+          "text": " while "
+        },
+        {
+          "text": "osteoblasts are switched off",
+          "bold": true
+        },
+        {
+          "text": " (Wnt inhibition by DKK1): lesions are purely lytic and do not heal with sclerosis, which is why a bone scan is often normal."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ps-spectrum-tab",
+      "caption": "The plasma cell spectrum (IMWG 2014 definitions; IMWG 2021 for plasma cell leukaemia)",
+      "rowHeaders": true,
+      "columns": [
+        "Entity",
+        "What defines it",
+        "Risk of progression",
+        "Usual management"
+      ],
+      "rows": [
+        {
+          "id": "r-ps-mgus",
+          "cells": [
+            [
+              {
+                "text": "MGUS"
+              }
+            ],
+            [
+              {
+                "text": "M-protein under 30 g/L and marrow clonal plasma cells under 10%; no myeloma-defining event"
+              }
+            ],
+            [
+              {
+                "text": "About 1% a year, lifelong"
+              }
+            ],
+            [
+              {
+                "text": "Watch; frequency set by risk (M-protein size, type, FLC ratio)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ps-smm",
+          "cells": [
+            [
+              {
+                "text": "Smouldering myeloma"
+              }
+            ],
+            [
+              {
+                "text": "M-protein 30 g/L or more (or urine M-protein 500 mg/24 h or more) and/or clonal plasma cells 10 to 59%; no myeloma-defining event or amyloid"
+              }
+            ],
+            [
+              {
+                "text": "About 10% a year for the first 5 years, then falls"
+              }
+            ],
+            [
+              {
+                "text": "Watch closely; high-risk patients discussed for early treatment or trials"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ps-mm",
+          "cells": [
+            [
+              {
+                "text": "Multiple myeloma"
+              }
+            ],
+            [
+              {
+                "text": "Clonal plasma cells 10% or more, or a biopsy-proven plasmacytoma, plus one or more myeloma-defining events (SLiM-CRAB)"
+              }
+            ],
+            [
+              {
+                "text": "Not applicable"
+              }
+            ],
+            [
+              {
+                "text": "Systemic therapy; radiation for symptoms"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ps-sp",
+          "cells": [
+            [
+              {
+                "text": "Solitary plasmacytoma"
+              }
+            ],
+            [
+              {
+                "text": "One biopsy-proven lesion of bone or soft tissue, clean whole-body imaging elsewhere, no CRAB, marrow without clonal cells (or under 10%: minimal marrow involvement)"
+              }
+            ],
+            [
+              {
+                "text": "Bone far higher than extramedullary (see the solitary plasmacytoma note)"
+              }
+            ],
+            [
+              {
+                "text": "Curative local radiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ps-pcl",
+          "cells": [
+            [
+              {
+                "text": "Plasma cell leukaemia"
+              }
+            ],
+            [
+              {
+                "text": "5% or more circulating plasma cells in a patient with myeloma (IMWG 2021; the old cut-off was 20%)"
+              }
+            ],
+            [
+              {
+                "text": "Already systemic and aggressive"
+              }
+            ],
+            [
+              {
+                "text": "Intensive induction and transplant; median survival historically about a year"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-slim",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "IMWG 2014",
+          "bold": true
+        },
+        {
+          "text": " definition of myeloma needs a clone (marrow clonal plasma cells "
+        },
+        {
+          "text": "10% or more",
+          "bold": true
+        },
+        {
+          "text": ", or a biopsy-proven plasmacytoma) and one myeloma-defining event. The events are the four CRAB features of organ damage: "
+        },
+        {
+          "text": "hypercalcaemia",
+          "bold": true
+        },
+        {
+          "text": " (above 2.75 mmol/L, or more than 0.25 mmol/L above normal), "
+        },
+        {
+          "text": "renal insufficiency",
+          "bold": true
+        },
+        {
+          "text": " (creatinine above 177 µmol/L or clearance under 40 mL/min), "
+        },
+        {
+          "text": "anaemia",
+          "bold": true
+        },
+        {
+          "text": " (haemoglobin under 10 g/dL or 2 g/dL below normal) and "
+        },
+        {
+          "text": "bone lesions",
+          "bold": true
+        },
+        {
+          "text": " (one or more lytic lesions of 5 mm or more on CT, PET-CT or radiographs). Three biomarkers count even without damage because they predict about 80% progression within 2 years: "
+        },
+        {
+          "text": "clonal plasma cells 60% or more",
+          "bold": true
+        },
+        {
+          "text": ", an "
+        },
+        {
+          "text": "involved to uninvolved free light chain ratio of 100 or more",
+          "bold": true
+        },
+        {
+          "text": " (involved chain at least 100 mg/L), and "
+        },
+        {
+          "text": "more than one focal MRI lesion",
+          "bold": true
+        },
+        {
+          "text": " of 5 mm or more."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-ps-slim-mn",
+      "mnemonic": "SLiM-CRAB",
+      "expansion": [
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "ixty per cent plasma cells, "
+        },
+        {
+          "text": "Li",
+          "bold": true
+        },
+        {
+          "text": "ght chain ratio 100 or more, "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "RI more than one focal lesion; "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "alcium, "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "enal, "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "naemia, "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": "one. Any one, with a clone, means myeloma."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ps-q-slim",
+      "questionId": "q-ps-slim"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ps-poems",
+      "content": [
+        {
+          "text": "A sclerotic bone lesion with a lambda M-protein and a neuropathy is POEMS, not myeloma.",
+          "bold": true
+        },
+        {
+          "text": " Myeloma lesions are lytic. POEMS (polyneuropathy, organomegaly, endocrinopathy, M-protein, skin change) is driven by VEGF; when it has one to three sclerotic bone lesions and no clonal plasma cells in an iliac crest biopsy, "
+        },
+        {
+          "text": "radiation to the lesions (about 40 to 50 Gy) is the treatment",
+          "bold": true
+        },
+        {
+          "text": ", and the neuropathy improves slowly over months to years."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ps-q-pcl",
+      "questionId": "q-ps-pcl"
+    },
+    {
+      "type": "heading",
+      "id": "h-ps-workup",
+      "level": 1,
+      "text": "Workup and imaging",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ps-labs",
+      "content": [
+        {
+          "text": "The workup answers three questions: is there a clone, is there organ damage, and how much disease is there. "
+        },
+        {
+          "text": "Blood",
+          "bold": true
+        },
+        {
+          "text": ": full count and film, calcium, creatinine, albumin, LDH and β2-microglobulin. "
+        },
+        {
+          "text": "The protein",
+          "bold": true
+        },
+        {
+          "text": ": serum electrophoresis with immunofixation, serum free light chains, and 24-hour urine electrophoresis with immunofixation (light chain myeloma makes up about a fifth of cases and can be missed on serum electrophoresis alone; about 2 to 3% are non-secretory). "
+        },
+        {
+          "text": "The marrow",
+          "bold": true
+        },
+        {
+          "text": ": aspirate and trephine with flow cytometry for clonality, and "
+        },
+        {
+          "text": "FISH on purified plasma cells",
+          "bold": true
+        },
+        {
+          "text": " for t(4;14), t(14;16), t(14;20), del(17p) and 1q gain or amplification, which drive risk staging. For a presumed solitary lesion the biopsy of the lesion itself makes the diagnosis, and the marrow is taken from a separate site."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ps-imaging",
+      "caption": "Imaging in plasma cell neoplasms (IMWG imaging consensus, Hillengass, Lancet Oncol 2019)",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Strength",
+        "Weakness",
+        "Where it fits"
+      ],
+      "rows": [
+        {
+          "id": "r-im-survey",
+          "cells": [
+            [
+              {
+                "text": "Skeletal survey (plain films)"
+              }
+            ],
+            [
+              {
+                "text": "Cheap, everywhere"
+              }
+            ],
+            [
+              {
+                "text": "Shows a lesion only after much of the trabecular bone has gone; misses many"
+              }
+            ],
+            [
+              {
+                "text": "Only if nothing better is available"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-ldct",
+          "cells": [
+            [
+              {
+                "text": "Whole-body low-dose CT"
+              }
+            ],
+            [
+              {
+                "text": "More sensitive than the survey for lytic lesions; fast; shows fractures and soft tissue"
+              }
+            ],
+            [
+              {
+                "text": "Does not show marrow infiltration before bone is destroyed"
+              }
+            ],
+            [
+              {
+                "text": "IMWG first choice for bone disease at diagnosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-mri",
+          "cells": [
+            [
+              {
+                "text": "MRI (whole body, or spine and pelvis)"
+              }
+            ],
+            [
+              {
+                "text": "Sees marrow infiltration before bone loss; best for cord and root compression and for planning soft-tissue extent"
+              }
+            ],
+            [
+              {
+                "text": "Slow; less useful for response"
+              }
+            ],
+            [
+              {
+                "text": "Smouldering myeloma (focal lesions), suspected solitary plasmacytoma, cord compression, planning"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-pet",
+          "cells": [
+            [
+              {
+                "text": "FDG PET-CT"
+              }
+            ],
+            [
+              {
+                "text": "Finds extramedullary disease and active lesions; best for response"
+              }
+            ],
+            [
+              {
+                "text": "False positives after surgery, fracture, infection or radiation; false negatives with steroids or hyperglycaemia"
+              }
+            ],
+            [
+              {
+                "text": "Suspected solitary plasmacytoma, response after treatment, residual mass"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-bone",
+          "cells": [
+            [
+              {
+                "text": "Bone scan"
+              }
+            ],
+            [
+              {
+                "text": "Little"
+              }
+            ],
+            [
+              {
+                "text": "Lytic lesions without new bone do not light up"
+              }
+            ],
+            [
+              {
+                "text": "Not used for myeloma"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ps-bonescan-trap",
+      "title": "Where people go wrong: a normal bone scan",
+      "content": [
+        {
+          "text": "A clear technetium bone scan does not exclude myeloma. The tracer marks new bone formation, and myeloma lesions destroy bone without repair, so the scan is often falsely reassuring. Ask for low-dose whole-body CT, MRI or PET-CT."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-sp-imaging",
+      "content": [
+        {
+          "text": "For a patient who seems to have "
+        },
+        {
+          "text": "a single plasmacytoma",
+          "bold": true
+        },
+        {
+          "text": ", the IMWG regards "
+        },
+        {
+          "text": "whole-body MRI or FDG PET-CT as mandatory",
+          "bold": true
+        },
+        {
+          "text": ", with marrow flow cytometry. In older series, MRI of the spine found further silent lesions in roughly a third to a half of such patients. Each extra lesion found moves the patient from 'solitary' to myeloma, which is why outcomes of solitary plasmacytoma look better in modern series: part of the gain is better staging, the "
+        },
+        {
+          "text": "Will Rogers effect",
+          "bold": true
+        },
+        {
+          "text": ", not better treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ps-q-bonescan",
+      "questionId": "q-ps-bonescan"
+    },
+    {
+      "type": "heading",
+      "id": "h-ps-staging",
+      "level": 1,
+      "text": "Staging and prognosis",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ps-ds",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Durie-Salmon system (1975)",
+          "bold": true
+        },
+        {
+          "text": " estimated tumour mass from haemoglobin, calcium, the size of the M-protein and the extent of lytic disease, with an A or B suffix for creatinine below or above 2 mg/dL. In it a solitary plasmacytoma counted as stage I. It depends on reading the survey and is now mostly of historical interest; modern staging uses serum markers and genetics."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ps-iss",
+      "caption": "ISS, R-ISS and R2-ISS: what each adds",
+      "rowHeaders": true,
+      "columns": [
+        "System",
+        "Built from",
+        "Groups"
+      ],
+      "rows": [
+        {
+          "id": "r-iss",
+          "cells": [
+            [
+              {
+                "text": "ISS (Greipp, JCO 2005)"
+              }
+            ],
+            [
+              {
+                "text": "Serum β2-microglobulin and albumin"
+              }
+            ],
+            [
+              {
+                "text": "I: β2M under 3.5 mg/L with albumin 3.5 g/dL or more. III: β2M 5.5 mg/L or more. II: the rest. Median survival in the original series about 62, 44 and 29 months"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-riss",
+          "cells": [
+            [
+              {
+                "text": "R-ISS (Palumbo, JCO 2015)"
+              }
+            ],
+            [
+              {
+                "text": "ISS plus LDH plus high-risk FISH: del(17p), t(4;14), t(14;16)"
+              }
+            ],
+            [
+              {
+                "text": "I: ISS I, standard-risk FISH, normal LDH. III: ISS III with high-risk FISH or high LDH. II: the rest. 5-year survival about 82%, 62% and 40%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r2iss",
+          "cells": [
+            [
+              {
+                "text": "R2-ISS (D'Agostino, JCO 2022)"
+              }
+            ],
+            [
+              {
+                "text": "Weighted points: ISS III 1.5, ISS II 1, del(17p) 1, high LDH 1, t(4;14) 1, 1q gain 0.5"
+              }
+            ],
+            [
+              {
+                "text": "Four groups (low, low-intermediate, intermediate-high, high); splits the large R-ISS II group, where most patients sit"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-highrisk",
+      "content": [
+        {
+          "text": "High-risk disease is now defined by genetics and behaviour rather than stage alone. The "
+        },
+        {
+          "text": "IMWG 2025 consensus",
+          "bold": true
+        },
+        {
+          "text": " counts as high risk: del(17p) in a substantial fraction of plasma cells or a TP53 mutation; t(4;14), t(14;16) or t(14;20) occurring with 1q gain or del(1p32); biallelic del(1p32); and a high β2-microglobulin not explained by renal failure. Clinical markers of aggressive biology are "
+        },
+        {
+          "text": "extramedullary (soft-tissue) disease",
+          "bold": true
+        },
+        {
+          "text": ", circulating plasma cells, failure of first-line treatment and "
+        },
+        {
+          "text": "relapse within 12 to 18 months",
+          "bold": true
+        },
+        {
+          "text": ". These patients tend to receive intensified induction and maintenance; for the radiation oncologist they also mean more soft-tissue masses and earlier recurrence in the field."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-oldfactors",
+      "content": [
+        {
+          "text": "Before genetics, large series (for example the Mayo Clinic analysis of more than 1,000 patients) linked poor survival with poor performance status, low albumin, raised creatinine, low platelets, older age, high β2-microglobulin, a high plasma cell labelling index, hypercalcaemia, anaemia and heavy marrow infiltration. Most of these now enter decisions through the ISS and frailty scores rather than on their own."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ps-q-riss",
+      "questionId": "q-ps-riss"
+    },
+    {
+      "type": "heading",
+      "id": "h-ps-systemic",
+      "level": 1,
+      "text": "Systemic therapy and supportive care: what the radiation oncologist must know",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ps-induction",
+      "content": [
+        {
+          "text": "The first decision is "
+        },
+        {
+          "text": "transplant eligibility",
+          "bold": true
+        },
+        {
+          "text": ", judged by fitness and frailty more than by a strict age limit (commonly up to about 70, fit patients to 75). Eligible patients get "
+        },
+        {
+          "text": "quadruplet induction",
+          "bold": true
+        },
+        {
+          "text": ": daratumumab with bortezomib, lenalidomide and dexamethasone (D-VRd). In "
+        },
+        {
+          "text": "PERSEUS (Sonneveld, NEJM 2024)",
+          "bold": true
+        },
+        {
+          "text": " the quadruplet gave 4-year progression-free survival of about 84% against 68% for VRd, building on the phase II "
+        },
+        {
+          "text": "GRIFFIN",
+          "bold": true
+        },
+        {
+          "text": " trial. Stem cells are collected, then "
+        },
+        {
+          "text": "high-dose melphalan 200 mg/m² with autologous stem cell rescue",
+          "bold": true
+        },
+        {
+          "text": " follows, then "
+        },
+        {
+          "text": "lenalidomide maintenance",
+          "bold": true
+        },
+        {
+          "text": ", which adds years of progression-free survival in pooled trials. Patients not going to transplant receive "
+        },
+        {
+          "text": "daratumumab with lenalidomide and dexamethasone",
+          "bold": true
+        },
+        {
+          "text": " (MAIA: median progression-free survival about 62 vs 34 months) or a bortezomib-lenalidomide based triplet or quadruplet (IMROZ, CEPHEUS)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-relapse",
+      "content": [
+        {
+          "text": "Relapse is treated by switching drug class: carfilzomib or pomalidomide combinations, anti-CD38 antibodies (daratumumab, isatuximab), elotuzumab, selinexor. The large recent advance is "
+        },
+        {
+          "text": "T-cell redirection",
+          "bold": true
+        },
+        {
+          "text": ": BCMA bispecific antibodies (teclistamab, elranatamab), the GPRC5D bispecific talquetamab, and BCMA "
+        },
+        {
+          "text": "CAR-T cells",
+          "bold": true
+        },
+        {
+          "text": " (idecabtagene vicleucel; ciltacabtagene autoleucel, with responses in almost all heavily pretreated patients in CARTITUDE-1), now moving to earlier lines (KarMMa-3, CARTITUDE-4). All cause "
+        },
+        {
+          "text": "cytokine release syndrome, neurotoxicity, cytopenias and serious infections",
+          "bold": true
+        },
+        {
+          "text": ". For the drugs in detail see 'Treating myeloma, and AL amyloid, Waldenström and POEMS'."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ps-drugs-rt",
+      "caption": "Drug classes and the point that matters when radiation is planned",
+      "rowHeaders": true,
+      "columns": [
+        "Class (examples)",
+        "Main toxicities",
+        "Why the radiation oncologist cares"
+      ],
+      "rows": [
+        {
+          "id": "r-dr-pi",
+          "cells": [
+            [
+              {
+                "text": "Proteasome inhibitors (bortezomib, carfilzomib)"
+              }
+            ],
+            [
+              {
+                "text": "Neuropathy; diarrhoea; carfilzomib cardiac"
+              }
+            ],
+            [
+              {
+                "text": "Reports of severe enteritis and mucositis when given with radiation through bowel or mucosa; discuss holding the drug"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dr-imid",
+          "cells": [
+            [
+              {
+                "text": "Immunomodulators (lenalidomide, pomalidomide, thalidomide)"
+              }
+            ],
+            [
+              {
+                "text": "Cytopenias, venous thrombosis, rash"
+              }
+            ],
+            [
+              {
+                "text": "Lowers counts with wide fields; long lenalidomide exposure and wide marrow radiation both hamper stem cell collection"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dr-cd38",
+          "cells": [
+            [
+              {
+                "text": "Anti-CD38 antibodies (daratumumab, isatuximab)"
+              }
+            ],
+            [
+              {
+                "text": "Infusion reactions, infection"
+              }
+            ],
+            [
+              {
+                "text": "Make the blood bank's antibody screen falsely positive (warn the transfusion lab); can show as a band on immunofixation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dr-tcell",
+          "cells": [
+            [
+              {
+                "text": "CAR-T and bispecific antibodies"
+              }
+            ],
+            [
+              {
+                "text": "Cytokine release, neurotoxicity, prolonged cytopenias, infection"
+              }
+            ],
+            [
+              {
+                "text": "Bridging radiation before CAR-T; timing relative to apheresis; poor marrow reserve"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dr-bone",
+          "cells": [
+            [
+              {
+                "text": "Zoledronic acid, denosumab"
+              }
+            ],
+            [
+              {
+                "text": "Osteonecrosis of the jaw, hypocalcaemia, renal effects (zoledronic acid)"
+              }
+            ],
+            [
+              {
+                "text": "Dental review before jaw or oral radiation; fewer fractures and less need for radiation"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-support",
+      "content": [
+        {
+          "text": "Supportive care keeps patients well enough to benefit from treatment. "
+        },
+        {
+          "text": "Every patient starting myeloma therapy gets a bone-modifying agent",
+          "bold": true
+        },
+        {
+          "text": ": zoledronic acid (which also improved survival in the MRC Myeloma IX trial) or denosumab (preferred in renal impairment). These cut fractures, pain and the need for radiation. Hypercalcaemia is treated with fluids, steroids and a bisphosphonate. Renal protection means hydration, no NSAIDs and care with iodinated contrast. Long-bone lesions at high risk of fracture go to an orthopaedic surgeon for fixation before radiation, and painful vertebral collapse without cord compromise may respond to "
+        },
+        {
+          "text": "vertebroplasty or kyphoplasty",
+          "bold": true
+        },
+        {
+          "text": " (CAFE trial, Berenson 2011). Radiation remains the quickest way to relieve a painful lesion or shrink a threatening mass (see 'Radiation in multiple myeloma: palliative bone doses, cord compression, drug interactions, hemibody, TBI and CAR-T bridging')."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ps-harvest-pearl",
+      "content": [
+        {
+          "text": "Ask about stem cell collection before you irradiate a big marrow volume.",
+          "bold": true
+        },
+        {
+          "text": " The pelvis and spine hold most of the adult marrow. Wide fields there before harvest can leave too few stem cells for a transplant, which is the patient's best chance of long remission. Keep fields small and talk to the haematologist about timing."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ps-india",
+      "content": [
+        {
+          "text": "Indian patients with myeloma are on average "
+        },
+        {
+          "text": "about a decade younger",
+          "bold": true
+        },
+        {
+          "text": " than in Western series (median age in the mid-50s in Indian hospital cohorts) and more often present late, with "
+        },
+        {
+          "text": "renal failure, advanced ISS stage and cord compression",
+          "bold": true
+        },
+        {
+          "text": " as the first sign. Myeloma is one of the cancers to suspect when back pain and compression appear with no known primary, alongside the commoner mimic, spinal tuberculosis. Generic bortezomib, lenalidomide and pomalidomide have made triplet induction affordable for many, and autologous transplant is done in a growing number of centres; daratumumab and CAR-T remain costly, though Indian-made CAR-T products have begun to appear. When PET-CT or whole-body MRI is out of reach, "
+        },
+        {
+          "text": "whole-body low-dose CT",
+          "bold": true
+        },
+        {
+          "text": " is an acceptable and cheaper staging test, and MRI is kept for the spine."
+        }
+      ],
+      "sources": [
+        "ICMR consensus document for management of multiple myeloma",
+        "Tata Memorial Centre evidence-based management guidelines: haematolymphoid malignancies",
+        "IMWG imaging consensus, Hillengass J et al. Lancet Oncol 2019"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ps-q-harvest",
+      "questionId": "q-ps-harvest"
+    },
+    {
+      "type": "question",
+      "id": "b-ps-q-dara",
+      "questionId": "q-ps-dara"
+    },
+    {
+      "type": "summary",
+      "id": "b-ps-summary",
+      "points": [
+        {
+          "id": "p-ps-1",
+          "text": [
+            {
+              "text": "Myeloma is about 95% of plasma cell neoplasms; lesions are lytic, so a bone scan misses them."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-2",
+          "text": [
+            {
+              "text": "Myeloma = clone (10% or more, or a plasmacytoma) plus SLiM-CRAB."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-3",
+          "text": [
+            {
+              "text": "Plasma cell leukaemia: 5% or more circulating plasma cells (IMWG 2021)."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-4",
+          "text": [
+            {
+              "text": "Suspected solitary plasmacytoma: whole-body MRI or PET-CT and marrow flow are mandatory."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-5",
+          "text": [
+            {
+              "text": "ISS uses β2M and albumin; R-ISS adds LDH and FISH; R2-ISS weights them and adds 1q gain."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-6",
+          "text": [
+            {
+              "text": "Transplant-eligible: D-VRd, melphalan 200 ASCT, lenalidomide maintenance."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-7",
+          "text": [
+            {
+              "text": "Protect marrow before harvest; warn the blood bank about anti-CD38; dental check before jaw radiation."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ps-slim",
+      "stem": "A 62-year-old has 30% clonal marrow plasma cells, an IgG M-protein of 28 g/L, normal calcium, creatinine and haemoglobin, a clear low-dose CT, and two 8 mm focal lesions in the lumbar spine on MRI. How should this be classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Smouldering myeloma, because there is no CRAB feature"
+        },
+        {
+          "key": "B",
+          "text": "Multiple myeloma, because more than one focal MRI lesion is a myeloma-defining event"
+        },
+        {
+          "key": "C",
+          "text": "MGUS, because the M-protein is under 30 g/L"
+        },
+        {
+          "key": "D",
+          "text": "Solitary plasmacytoma of the spine with minimal marrow involvement"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "No CRAB feature tempts you to call it smouldering, but the SLiM biomarkers count as myeloma-defining events since 2014.",
+          "C": "An M-protein under 30 g/L fits MGUS, but 30% marrow plasma cells already exceeds the MGUS limit of 10%.",
+          "D": "There are lesions in bone, but there are two of them and the marrow is heavily involved; a plasmacytoma is single and the marrow is under 10%."
+        },
+        "whyRight": "IMWG 2014 added three biomarkers (the **SLiM** criteria). **More than one focal MRI lesion of 5 mm or more** is one of them, so with a clone of 10% or more this is **multiple myeloma** even without CRAB, and treatment is indicated.",
+        "memoryCues": [
+          "Two spots on MRI make myeloma.",
+          "SLiM counts like CRAB."
+        ],
+        "allOptions": {
+          "A": "Ignores the MRI criterion.",
+          "B": "Correct.",
+          "C": "Marrow over 10% excludes MGUS.",
+          "D": "Two lesions and heavy marrow disease are not solitary."
+        },
+        "references": [
+          {
+            "source": "Rajkumar SV et al. IMWG updated criteria. Lancet Oncol 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-ps-slim"
+      ]
+    },
+    {
+      "id": "q-ps-pcl",
+      "stem": "Under the IMWG 2021 definition, which finding makes a diagnosis of plasma cell leukaemia in a patient with myeloma?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Circulating plasma cells of 20% or more, or 2 × 10⁹/L"
+        },
+        {
+          "key": "B",
+          "text": "Circulating plasma cells of 5% or more on the blood film"
+        },
+        {
+          "key": "C",
+          "text": "Any circulating clonal plasma cells on flow cytometry"
+        },
+        {
+          "key": "D",
+          "text": "Marrow plasma cells of 60% or more"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This was the long-standing definition, so it is the one many textbooks still print; the 2021 consensus lowered it because 5% carries the same poor outlook.",
+          "C": "Low levels on flow are adverse, but they are not the defining threshold.",
+          "D": "60% marrow plasma cells is a SLiM criterion for myeloma, not for leukaemia."
+        },
+        "whyRight": "The IMWG (Fernández de Larrea, Blood Cancer J 2021) redefined **plasma cell leukaemia as 5% or more circulating plasma cells**, because patients at that level do as badly as those above 20%.",
+        "memoryCues": [
+          "Five in the blood: leukaemia."
+        ],
+        "allOptions": {
+          "A": "Old definition.",
+          "B": "Correct.",
+          "C": "Prognostic, not defining.",
+          "D": "Myeloma biomarker."
+        },
+        "references": [
+          {
+            "source": "Fernández de Larrea C et al. Blood Cancer J 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-ps-spectrum-tab"
+      ]
+    },
+    {
+      "id": "q-ps-bonescan",
+      "stem": "A 66-year-old with back pain, anaemia and an IgA M-protein has a normal technetium bone scan. What is the next imaging test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None; the normal scan rules out bone disease"
+        },
+        {
+          "key": "B",
+          "text": "Whole-body low-dose CT (or PET-CT or MRI)"
+        },
+        {
+          "key": "C",
+          "text": "A repeat bone scan in 3 months"
+        },
+        {
+          "key": "D",
+          "text": "Plain films of the painful area only"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A normal scan feels reassuring, but myeloma lesions are lytic without new bone formation, so the tracer does not collect.",
+          "C": "Waiting assumes the scan was the right test; it was not.",
+          "D": "Plain films of one area are insensitive and miss disease elsewhere."
+        },
+        "whyRight": "Bone scans are falsely negative in myeloma. The IMWG recommends **whole-body low-dose CT** as the standard test for lytic disease, with **PET-CT or MRI** where available.",
+        "memoryCues": [
+          "No blast, no scan."
+        ],
+        "allOptions": {
+          "A": "False negatives are common.",
+          "B": "Correct.",
+          "C": "Wrong test repeated.",
+          "D": "Insensitive and incomplete."
+        },
+        "references": [
+          {
+            "source": "Hillengass J et al. Lancet Oncol 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "imaging"
+      ],
+      "teaches": [
+        "b-ps-imaging",
+        "b-ps-bonescan-trap"
+      ]
+    },
+    {
+      "id": "q-ps-riss",
+      "stem": "A patient has β2-microglobulin 6.1 mg/L, albumin 3.0 g/dL, a raised LDH and t(4;14) on FISH. What is the R-ISS stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "R-ISS I"
+        },
+        {
+          "key": "B",
+          "text": "R-ISS II"
+        },
+        {
+          "key": "C",
+          "text": "R-ISS III"
+        },
+        {
+          "key": "D",
+          "text": "Cannot be staged without a skeletal survey"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Stage I needs ISS I with standard-risk FISH and normal LDH; none of those holds here.",
+          "B": "Stage II is the default when neither I nor III fits; here III fits.",
+          "D": "Bone imaging mattered in Durie-Salmon, not in the ISS family."
+        },
+        "whyRight": "R-ISS III is **ISS III (β2M 5.5 mg/L or more) plus high-risk FISH (del(17p), t(4;14), t(14;16)) or a high LDH**. This patient has both.",
+        "memoryCues": [
+          "Three: high β2M plus bad genes or bad LDH."
+        ],
+        "allOptions": {
+          "A": "Fails every criterion.",
+          "B": "III is met.",
+          "C": "Correct.",
+          "D": "Skeletal survey is Durie-Salmon."
+        },
+        "references": [
+          {
+            "source": "Palumbo A et al. J Clin Oncol 2015"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-ps-iss"
+      ]
+    },
+    {
+      "id": "q-ps-harvest",
+      "stem": "A 58-year-old with newly diagnosed myeloma, planned for transplant, has painful lytic disease in L2 to L5 and both iliac bones, no cord compression. Induction is starting this week. What is the best radiation approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wide-field pelvis and lumbar spine, 30 Gy in 10, before induction"
+        },
+        {
+          "key": "B",
+          "text": "Small fields to the most painful lesion only, low dose, after discussing timing of harvest with haematology"
+        },
+        {
+          "key": "C",
+          "text": "Hemibody radiation to the lower half"
+        },
+        {
+          "key": "D",
+          "text": "No radiation ever, because systemic therapy will control pain"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Treating everything sounds thorough, but large marrow volumes at 30 Gy can ruin stem cell collection, and induction itself relieves most bone pain.",
+          "C": "Hemibody radiation covers the pain, but it irradiates even more marrow and has no place in a transplant candidate.",
+          "D": "Induction often relieves pain, but a lesion that stays painful or threatens fracture still benefits from a focal course."
+        },
+        "whyRight": "Induction will treat the whole skeleton. Radiation should be **focal, low dose and coordinated with stem cell harvest**, because the pelvis and spine hold most of the marrow and the transplant depends on collecting enough cells.",
+        "memoryCues": [
+          "Harvest first, fields small."
+        ],
+        "allOptions": {
+          "A": "Marrow harm before harvest.",
+          "B": "Correct.",
+          "C": "Too much marrow.",
+          "D": "Focal RT still has a role."
+        },
+        "references": [
+          {
+            "source": "Tsang RW et al. ILROG guidelines. Int J Radiat Oncol Biol Phys 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "treatment",
+        "marrow"
+      ],
+      "teaches": [
+        "b-ps-harvest-pearl"
+      ]
+    },
+    {
+      "id": "q-ps-dara",
+      "stem": "A patient on daratumumab needs a transfusion before palliative radiation. The blood bank reports pan-reactive antibodies on the screen. What is the most likely reason?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A new alloantibody from previous transfusions"
+        },
+        {
+          "key": "B",
+          "text": "Daratumumab binding CD38 on the reagent red cells"
+        },
+        {
+          "key": "C",
+          "text": "Cold agglutinins from the myeloma protein"
+        },
+        {
+          "key": "D",
+          "text": "Haemolysis from radiation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Alloantibodies are the usual cause of a positive screen, but a pan-reactive pattern in a patient on anti-CD38 therapy points to the drug.",
+          "C": "Paraproteins can cause rouleaux, but this is not the classic interference here.",
+          "D": "Radiation does not cause a positive antibody screen."
+        },
+        "whyRight": "Red cells carry CD38, so **anti-CD38 antibodies make the indirect antiglobulin test pan-reactive** for months. Tell the transfusion lab before the first dose so they can use DTT-treated cells and extended phenotyping.",
+        "memoryCues": [
+          "CD38 is on red cells too."
+        ],
+        "allOptions": {
+          "A": "Possible but not the pattern.",
+          "B": "Correct.",
+          "C": "Not this mechanism.",
+          "D": "Not a cause."
+        },
+        "references": [
+          {
+            "source": "Chapuy CI et al. Transfusion 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "supportive care"
+      ],
+      "teaches": [
+        "b-ps-drugs-rt"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ps-95",
+      "front": "What share of plasma cell neoplasms is myeloma?",
+      "back": "About 95%.",
+      "sourceBlockId": "b-ps-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-crab",
+      "front": "CRAB thresholds?",
+      "back": "Calcium over 2.75 mmol/L; creatinine over 177 µmol/L or CrCl under 40; Hb under 10 g/dL; one or more lytic lesions 5 mm or more.",
+      "sourceBlockId": "b-ps-slim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-slim",
+      "front": "SLiM biomarkers?",
+      "back": "Clonal plasma cells 60% or more; FLC ratio 100 or more; more than one MRI focal lesion 5 mm or more.",
+      "sourceBlockId": "b-ps-slim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-pcl",
+      "front": "Plasma cell leukaemia threshold (IMWG 2021)?",
+      "back": "5% or more circulating plasma cells.",
+      "sourceBlockId": "b-ps-spectrum-tab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-poems",
+      "front": "POEMS with 1 to 3 sclerotic lesions and clean marrow: treatment?",
+      "back": "Radiation to the lesions, about 40 to 50 Gy.",
+      "sourceBlockId": "b-ps-poems",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-fish",
+      "front": "Which FISH abnormalities enter R-ISS?",
+      "back": "del(17p), t(4;14), t(14;16).",
+      "sourceBlockId": "b-ps-labs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-sp-img",
+      "front": "Mandatory imaging for suspected solitary plasmacytoma?",
+      "back": "Whole-body MRI or FDG PET-CT (IMWG), plus marrow flow cytometry.",
+      "sourceBlockId": "b-ps-sp-imaging",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-ldct",
+      "front": "IMWG first-choice test for lytic bone disease?",
+      "back": "Whole-body low-dose CT.",
+      "sourceBlockId": "b-ps-imaging",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-iss",
+      "front": "ISS stages?",
+      "back": "I: β2M under 3.5 and albumin 3.5 g/dL or more; III: β2M 5.5 or more; II: the rest.",
+      "sourceBlockId": "b-ps-iss",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-r2iss",
+      "front": "What does R2-ISS add?",
+      "back": "Weighted points and 1q gain; four groups.",
+      "sourceBlockId": "b-ps-iss",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-hr",
+      "front": "Clinical markers of high-risk myeloma?",
+      "back": "Extramedullary disease, circulating plasma cells, primary refractory disease, relapse within 12 to 18 months.",
+      "sourceBlockId": "b-ps-highrisk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-perseus",
+      "front": "PERSEUS result?",
+      "back": "D-VRd vs VRd before and after ASCT: 4-year PFS about 84% vs 68%.",
+      "sourceBlockId": "b-ps-induction",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-maia",
+      "front": "MAIA regimen and result?",
+      "back": "Daratumumab-lenalidomide-dexamethasone in transplant-ineligible: median PFS about 62 vs 34 months.",
+      "sourceBlockId": "b-ps-induction",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-cd38",
+      "front": "Anti-CD38 and the blood bank?",
+      "back": "Pan-reactive antibody screen; warn the lab (DTT-treated cells).",
+      "sourceBlockId": "b-ps-drugs-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-bone",
+      "front": "Bone agent for every treated myeloma patient?",
+      "back": "Zoledronic acid (survival gain in Myeloma IX) or denosumab in renal impairment.",
+      "sourceBlockId": "b-ps-support",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-harvest",
+      "front": "Why limit pelvic and spinal fields before transplant?",
+      "back": "They hold most marrow; wide radiation impairs stem cell collection.",
+      "sourceBlockId": "b-ps-harvest-pearl",
+      "kind": "manual"
+    }
+  ]
+}

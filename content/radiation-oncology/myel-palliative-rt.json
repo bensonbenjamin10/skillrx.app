@@ -1,0 +1,1377 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "myel-palliative-rt",
+    "title": "Radiation in multiple myeloma: palliative bone doses, cord compression, drug interactions, hemibody, TBI and CAR-T bridging",
+    "book": "perez-brady-8e",
+    "chapter": 88,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 29
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Myeloma palliative radiotherapy",
+      "Myeloma cord compression radiotherapy",
+      "8 Gy single fraction myeloma",
+      "Hemibody irradiation",
+      "Total marrow irradiation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 5763,
+      "to": 5816
+    },
+    "guidelines": [
+      "ILROG guidelines for plasma cell neoplasms (Tsang, IJROBP 2018)",
+      "NCCN Guidelines: Multiple Myeloma (current version)",
+      "NICE NG234 Spinal metastases and metastatic spinal cord compression (2023)",
+      "ASTRO guideline: palliative radiation for symptomatic bone metastases (2024)",
+      "Tata Memorial Centre evidence-based management guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-pr-dose",
+    "q-pr-mscc-dose"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pr-bone",
+      "level": 1,
+      "text": "Palliative radiation for painful bone disease",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-pr-use",
+      "content": [
+        {
+          "text": "Palliation of bone disease is the commonest reason a patient with myeloma meets a radiation oncologist: painful lytic lesions, soft-tissue masses growing out of bone, and compression of the cord, cranial nerves or peripheral nerves. Modelling suggests close to half of patients would benefit from radiation at some point, yet registry data show only about a tenth to a third receive it, and use is falling as drugs improve. "
+        },
+        {
+          "text": "Myeloma is one of the most radiosensitive tumours",
+          "bold": true
+        },
+        {
+          "text": ", so modest doses work, and the challenge is to relieve symptoms while "
+        },
+        {
+          "text": "sparing marrow",
+          "bold": true
+        },
+        {
+          "text": " that the patient will need for years of further treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-response",
+      "content": [
+        {
+          "text": "Response is reliable. Overall pain response exceeds 80%, with complete relief in roughly a third. In one recent retrospective series (312 patients, 577 lesions), lesions treated by radiation alone reached pain control in about 83% by the end of treatment and almost all by 1 to 3 months, and about 90% showed a radiological response or stability at 6 months. In a large series of more than 1,500 irradiated sites only about "
+        },
+        {
+          "text": "2 to 3% needed re-irradiation",
+          "bold": true
+        },
+        {
+          "text": ". Patient-reported symptom scores, not only pain, are better in patients who receive palliative radiation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pr-dose",
+      "caption": "Palliative dose in myeloma (ILROG 2018 recommends 8 to 30 Gy hypofractionated; newer data support lower doses)",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Schedule",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-pd-single",
+          "cells": [
+            [
+              {
+                "text": "Painful uncomplicated bone lesion, limited prognosis or poor performance"
+              }
+            ],
+            [
+              {
+                "text": "8 Gy in 1"
+              }
+            ],
+            [
+              {
+                "text": "ILROG's preferred choice for bone pain with poor prognosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pd-mid",
+          "cells": [
+            [
+              {
+                "text": "Painful lesion, reasonable prognosis"
+              }
+            ],
+            [
+              {
+                "text": "20 Gy in 5 (or 4 Gy x 5)"
+              }
+            ],
+            [
+              {
+                "text": "Common default; also suits larger fields"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pd-low",
+          "cells": [
+            [
+              {
+                "text": "Uncomplicated painful lesion (no fracture risk, no hardware, no epidural disease)"
+              }
+            ],
+            [
+              {
+                "text": "Low dose, for example 2 Gy x 2 or EQD2 under 12 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Retrospective data show similar pain duration to higher doses; prospective study under way"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pd-mass",
+          "cells": [
+            [
+              {
+                "text": "Soft-tissue mass, epidural disease, cord or nerve compression, or long expected survival"
+              }
+            ],
+            [
+              {
+                "text": "30 Gy in 10 (up to 15 fractions)"
+              }
+            ],
+            [
+              {
+                "text": "Durable control matters; ILROG dose for cord compression"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pd-post",
+          "cells": [
+            [
+              {
+                "text": "After fixation of a fracture or impending fracture"
+              }
+            ],
+            [
+              {
+                "text": "20 Gy in 5 to 30 Gy in 10, covering the whole hardware"
+              }
+            ],
+            [
+              {
+                "text": "Prevents regrowth and loosening"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-bed",
+      "content": [
+        {
+          "text": "Dose-response data cut both ways. Higher doses (BED₁₀ above about 38 Gy) were linked to more durable pain control in some series, but also to more low-grade toxicity, and marrow given more than about 36 Gy BED₁₀ recovers poorly. A retrospective series of uncomplicated lesions found "
+        },
+        {
+          "text": "no difference in the duration of pain relief between EQD2 under and over 12 Gy",
+          "bold": true
+        },
+        {
+          "text": ". The practical result: "
+        },
+        {
+          "text": "8 Gy in 1 or 20 Gy in 5 for most painful bones, 30 Gy for masses and compression, and low doses are a reasonable option",
+          "bold": true
+        },
+        {
+          "text": " for simple pain. Practice is moving towards fewer fractions: in Australian population data courses of 2 to 5 fractions rose from about half to 60% between 2012 and 2017."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-fields",
+      "content": [
+        {
+          "text": "Keep fields "
+        },
+        {
+          "text": "small and conformal",
+          "bold": true
+        },
+        {
+          "text": ". Cover the symptomatic lesion with a margin, not the whole bone: smaller fields palliate just as well and leave marrow for chemotherapy, stem cell collection and CAR-T. The CTV is the GTV plus about 1 to 2 cm in bone (more along a long-bone canal), with a PTV of 0.5 to 1 cm. In the spine, treat the involved vertebrae, not two above and below. CT-planned parallel-opposed fields are adequate for most limb and rib lesions; use conformal techniques where bowel, kidney or a large marrow volume lie in the path."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-fracture",
+      "content": [
+        {
+          "text": "Fracture risk is an orthopaedic question first.",
+          "bold": true
+        },
+        {
+          "text": " A long-bone lesion at high risk of fracture (for example a Mirels score of 9 or more, or a lesion destroying much of the cortex) should be fixed, then irradiated to the whole length of the implant once the wound has healed. Radiation alone does not restore strength quickly and may not prevent the fracture. In the spine, collapse without instability may be helped by "
+        },
+        {
+          "text": "vertebroplasty or kyphoplasty",
+          "bold": true
+        },
+        {
+          "text": "; displaced fragments in the canal or an unstable segment need surgery first. Irradiated vertebrae fracture and grow new lesions less often than unirradiated ones in small MRI follow-up studies, but "
+        },
+        {
+          "text": "prophylactic radiation to stable, painless lesions is not standard",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pr-marrow-pearl",
+      "content": [
+        {
+          "text": "Treat the symptom, spare the marrow.",
+          "bold": true
+        },
+        {
+          "text": " In a myeloma patient who may live for a decade, every unnecessary centimetre of pelvis or spine in the field reduces the reserve needed for the next line of treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pr-q-dose",
+      "questionId": "q-pr-dose"
+    },
+    {
+      "type": "question",
+      "id": "b-pr-q-fracture",
+      "questionId": "q-pr-fracture"
+    },
+    {
+      "type": "heading",
+      "id": "h-pr-mscc",
+      "level": 1,
+      "text": "Cord and nerve compression in myeloma",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pr-mscc",
+      "content": [
+        {
+          "text": "Myeloma behaves differently from most solid tumours that compress the cord, and the general management of compression is in 'Metastatic spinal cord compression: recognition, steroids, surgery and radiation dose'. Myeloma was "
+        },
+        {
+          "text": "excluded from Patchell's surgery trial",
+          "bold": true
+        },
+        {
+          "text": " because radiation alone works so well. In a large series of 238 myeloma patients treated with radiation alone, almost all responded (about half improved in motor function and the rest stopped progressing), about 88% walked afterwards, and nearly two thirds of those who could not walk at the start regained walking. Myeloma is also a common cause of compression as the "
+        },
+        {
+          "text": "first sign of an undiagnosed cancer",
+          "bold": true
+        },
+        {
+          "text": ", so get tissue (or at least the M-protein and free light chains) early, without delaying treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-mscc-dose",
+      "content": [
+        {
+          "text": "Dose matters more in myeloma than in short-prognosis solid tumours.",
+          "bold": true
+        },
+        {
+          "text": " In a series of 172 myeloma patients, motor function improved more often with longer courses (30 Gy in 10, 37.5 Gy in 15, 40 Gy in 20) than with 8 Gy in 1 or 20 Gy in 5. In 162 patients with severe compression, good outcomes were most frequent after 30 Gy or more. "
+        },
+        {
+          "text": "ILROG recommends 30 Gy in 10 to 15 fractions for cord compression in myeloma.",
+          "bold": true
+        },
+        {
+          "text": " This fits the general schedule table in the cord compression note, which places myeloma with the good-prognosis tumours. Keep 8 Gy in 1 for a patient who is dying and needs comfort."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-mscc-steroid",
+      "content": [
+        {
+          "text": "Give "
+        },
+        {
+          "text": "dexamethasone",
+          "bold": true
+        },
+        {
+          "text": " at the first suspicion with neurological signs, about "
+        },
+        {
+          "text": "16 mg a day",
+          "bold": true
+        },
+        {
+          "text": " (for example 4 mg four times a day), the same as for other cancers. In myeloma the steroid is also part of the anti-myeloma treatment, so plan its taper with the haematologist rather than stopping it on a fixed schedule; watch glucose and infection."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-mscc-surgery",
+      "content": [
+        {
+          "text": "Surgery is still needed for "
+        },
+        {
+          "text": "mechanical",
+          "bold": true
+        },
+        {
+          "text": " problems: an unstable spine (use SINS, see 'Spinal metastases: SINS, NOMS, prognosis, spine SBRT and reirradiation'), bone fragments pushed into the canal, neurological decline during radiation, or a diagnosis that is in doubt. Radiation follows once the wound has healed, usually 2 to 4 weeks after surgery (the 8e suggests 4 to 6 weeks after spinal fixation). Spine SBRT is seldom needed for myeloma, because conventional doses control it; it is used mainly for re-irradiation or after separation surgery."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-nerves",
+      "content": [
+        {
+          "text": "The same logic applies to other compressions. A "
+        },
+        {
+          "text": "skull base or orbital plasmacytoma",
+          "bold": true
+        },
+        {
+          "text": " causing a cranial nerve palsy or proptosis, a rib or paraspinal mass compressing a nerve root, or a mass narrowing the airway responds to 20 to 30 Gy within days to weeks. Treat early, because a nerve palsy of long standing recovers less."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pr-mscc-alg",
+      "title": "Myeloma with suspected cord compression",
+      "nodes": [
+        {
+          "id": "n-pr-1",
+          "text": "Neurological signs or MRI-proven epidural disease compressing the cord?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-pr-2"
+            },
+            {
+              "label": "No, pain only",
+              "outcome": "Palliative radiation 8 Gy in 1 or 20 Gy in 5; no steroid needed for radiation alone."
+            }
+          ]
+        },
+        {
+          "id": "n-pr-2",
+          "text": "Dexamethasone 16 mg a day now. Is the spine unstable or the canal blocked by bone?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Decompression and stabilisation, then radiation (30 Gy in 10) once healed."
+            },
+            {
+              "label": "No",
+              "to": "n-pr-3"
+            }
+          ]
+        },
+        {
+          "id": "n-pr-3",
+          "text": "Expected survival?",
+          "branches": [
+            {
+              "label": "Months to years (most patients)",
+              "outcome": "30 Gy in 10 to 15 fractions (ILROG)."
+            },
+            {
+              "label": "Days to weeks",
+              "outcome": "8 Gy in 1 for comfort."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pr-8gy-trap",
+      "title": "Where people go wrong: treating myeloma compression like lung cancer compression",
+      "content": [
+        {
+          "text": "Single 8 Gy fractions are rightly used for cord compression in patients with weeks to live. Most myeloma patients have years ahead and more effective drugs to come, and their compression responds better to 30 Gy in 10 to 15. Choosing the short course out of habit risks recurrence in the field."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pr-q-mscc",
+      "questionId": "q-pr-mscc-dose"
+    },
+    {
+      "type": "question",
+      "id": "b-pr-q-mscc-surg",
+      "questionId": "q-pr-mscc-surgery"
+    },
+    {
+      "type": "heading",
+      "id": "h-pr-drugs",
+      "level": 1,
+      "text": "Radiation alongside modern drugs",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pr-concurrent",
+      "content": [
+        {
+          "text": "Most series find radiation given with modern myeloma drugs is "
+        },
+        {
+          "text": "well tolerated",
+          "bold": true
+        },
+        {
+          "text": ". In the 312-patient series, toxicity rose with concurrent systemic therapy but grade 3 to 4 events stayed under about 4% in every group, and in 130 patients given a median of 20 Gy in 10 with bortezomib, carfilzomib, daratumumab or other drugs, there was no grade 3 toxicity and no difference from radiation alone. The warning comes from "
+        },
+        {
+          "text": "proteasome inhibitors at higher doses",
+          "bold": true
+        },
+        {
+          "text": ": in 82 patients treated to a median of 40 Gy, high-grade toxicity was 49% with concurrent therapy (mostly including a proteasome inhibitor) against 17% without, and case reports describe "
+        },
+        {
+          "text": "severe enteritis when bortezomib is given during spinal radiation that crosses bowel",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pr-drug-table",
+      "caption": "Planning radiation around myeloma drugs: a practical guide (based on series and expert practice, not trials)",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Concern with radiation",
+        "Practical step"
+      ],
+      "rows": [
+        {
+          "id": "r-pdr-pi",
+          "cells": [
+            [
+              {
+                "text": "Bortezomib, carfilzomib"
+              }
+            ],
+            [
+              {
+                "text": "Enteritis, mucositis, oesophagitis when the field crosses bowel or mucosa"
+              }
+            ],
+            [
+              {
+                "text": "Consider holding during and just after abdominal, pelvic or mediastinal radiation; keep dose modest"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pdr-imid",
+          "cells": [
+            [
+              {
+                "text": "Lenalidomide, pomalidomide"
+              }
+            ],
+            [
+              {
+                "text": "Additive cytopenias with wide fields"
+              }
+            ],
+            [
+              {
+                "text": "Check counts weekly with large fields"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pdr-cd38",
+          "cells": [
+            [
+              {
+                "text": "Daratumumab, isatuximab"
+              }
+            ],
+            [
+              {
+                "text": "No clear added radiation toxicity"
+              }
+            ],
+            [
+              {
+                "text": "Tell the blood bank before transfusion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pdr-steroid",
+          "cells": [
+            [
+              {
+                "text": "Dexamethasone"
+              }
+            ],
+            [
+              {
+                "text": "Helpful (anti-oedema and anti-myeloma)"
+              }
+            ],
+            [
+              {
+                "text": "Watch glucose; plan taper with haematology"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pdr-bone",
+          "cells": [
+            [
+              {
+                "text": "Zoledronic acid, denosumab"
+              }
+            ],
+            [
+              {
+                "text": "Osteonecrosis of the jaw"
+              }
+            ],
+            [
+              {
+                "text": "Dental check before any jaw or oral cavity radiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pdr-tcell",
+          "cells": [
+            [
+              {
+                "text": "CAR-T, bispecific antibodies"
+              }
+            ],
+            [
+              {
+                "text": "Prolonged cytopenias; infection"
+              }
+            ],
+            [
+              {
+                "text": "Radiation timing relative to apheresis and infusion agreed with the cell therapy team"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-cart",
+      "content": [
+        {
+          "text": "Bridging radiation before CAR-T",
+          "bold": true
+        },
+        {
+          "text": " is used to control a bulky or painful lesion while the cells are made. Early series of BCMA CAR-T in myeloma found it safe and feasible: in one report of 25 patients, those who had bridging radiation after apheresis and within about 5 weeks of infusion had no excess haematological toxicity or neurotoxicity. Radiation given in the year before apheresis was linked with "
+        },
+        {
+          "text": "slower growth of the cells during manufacture",
+          "bold": true
+        },
+        {
+          "text": ", although expansion in the patient looked similar. So, where possible, "
+        },
+        {
+          "text": "collect the T cells first, then irradiate",
+          "bold": true
+        },
+        {
+          "text": ", with small fields. Evidence for combining radiation with bispecific antibodies is still emerging."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pr-q-pi",
+      "questionId": "q-pr-pi"
+    },
+    {
+      "type": "heading",
+      "id": "h-pr-wide",
+      "level": 1,
+      "text": "Wide-field radiation: hemibody, TBI, TMI and radiopharmaceuticals",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pr-hbi",
+      "content": [
+        {
+          "text": "Hemibody irradiation",
+          "bold": true
+        },
+        {
+          "text": " treats diffuse, drug-resistant bone pain with one large field above or below the umbilicus. Typical single doses are "
+        },
+        {
+          "text": "6 Gy to the upper half",
+          "bold": true
+        },
+        {
+          "text": " (the lungs limit it: above about 6 to 8 Gy in one fraction, pneumonitis risk climbs) and "
+        },
+        {
+          "text": "8 Gy to the lower half",
+          "bold": true
+        },
+        {
+          "text": ". Pain relief begins within days. The unirradiated half supplies marrow to repopulate the treated half, so the second half is treated only after counts recover, typically "
+        },
+        {
+          "text": "4 to 6 weeks later",
+          "bold": true
+        },
+        {
+          "text": ". Premedicate with antiemetics, steroids and hydration; expect nausea, diarrhoea and cytopenias, and take care in patients with poor marrow after many lines of therapy. It is rarely used now that drugs are better, but it still has a place where effective drugs are not available."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-hbi-trial",
+      "content": [
+        {
+          "text": "Hemibody radiation does "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " work as consolidation. In a Southwest Oncology Group phase III trial (Salmon, JCO 1990), patients in remission after chemotherapy were randomised to sequential hemibody radiation (7.5 Gy in 5 fractions to each half, 6 weeks apart) or further chemotherapy: relapse-free and overall survival were "
+        },
+        {
+          "text": "worse",
+          "bold": true
+        },
+        {
+          "text": " with radiation, and myelosuppression was greater."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-tbi",
+      "content": [
+        {
+          "text": "Total body irradiation",
+          "bold": true
+        },
+        {
+          "text": " has left myeloma transplant conditioning. In the IFM 9502 trial (Moreau, Blood 2002), melphalan 200 mg/m² alone was compared with melphalan 140 mg/m² plus TBI 8 Gy in 4 fractions: the TBI arm had more severe mucositis, more transfusions, longer admissions and more toxic deaths (about 4% vs none), with similar event-free survival and "
+        },
+        {
+          "text": "worse overall survival at 45 months (about 46% vs 66%)",
+          "bold": true
+        },
+        {
+          "text": ". Melphalan 200 alone is standard. "
+        },
+        {
+          "text": "Total marrow irradiation",
+          "bold": true
+        },
+        {
+          "text": " with helical tomotherapy or VMAT targets the skeleton while sparing mucosa, lungs and gut; phase I to II studies have escalated it to about 16 Gy as sole ablation, or combined lower doses with melphalan. It remains investigational."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pr-radiopharm",
+      "content": [
+        {
+          "text": "Bone-seeking radiopharmaceuticals such as "
+        },
+        {
+          "text": "samarium-153 EDTMP",
+          "bold": true
+        },
+        {
+          "text": " (a beta emitter with an imageable gamma photon) and holmium-166 DOTMP can give the marrow tens of grays while sparing lungs, gut and mucosa, and have been tested before transplant. Uptake across the skeleton is uneven and the short beta range makes microscopic dose uneven too, so this remains experimental for ablation; samarium is used for palliation of widespread bone pain."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pr-hbi-trap",
+      "title": "Where people go wrong: upper hemibody at 8 Gy",
+      "content": [
+        {
+          "text": "Giving 8 Gy in one fraction to the upper half body without lung correction or shielding risks fatal radiation pneumonitis. Keep the upper field at about 6 Gy (lung dose corrected), and never treat both halves at once."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pr-india",
+      "content": [
+        {
+          "text": "Many Indian myeloma patients first reach the radiation oncologist with "
+        },
+        {
+          "text": "cord compression or a pathological fracture",
+          "bold": true
+        },
+        {
+          "text": ", often after weeks of back pain treated elsewhere and frequently with renal failure. On a "
+        },
+        {
+          "text": "cobalt-60 unit",
+          "bold": true
+        },
+        {
+          "text": ", 8 Gy in 1 or 20 Gy in 5 to a painful bone is quick and effective, and 30 Gy in 10 for compression is practical with CT or even fluoroscopic planning. Where newer drugs cannot be afforded, hemibody radiation still palliates diffuse pain, provided counts are watched. Samarium-153 EDTMP is produced in India (Board of Radiation and Isotope Technology) and is used in nuclear medicine departments for widespread painful bone disease. Coordinate with haematology before large fields in transplant candidates; autologous transplant is now available in many Indian centres."
+        }
+      ],
+      "sources": [
+        "Tsang RW, Campbell BA, Goda JS et al. ILROG guidelines. Int J Radiat Oncol Biol Phys 2018",
+        "Tata Memorial Centre evidence-based management guidelines: haematolymphoid malignancies",
+        "Board of Radiation and Isotope Technology (BRIT), radiopharmaceutical product list"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pr-q-hbi",
+      "questionId": "q-pr-hbi"
+    },
+    {
+      "type": "question",
+      "id": "b-pr-q-tbi",
+      "questionId": "q-pr-tbi"
+    },
+    {
+      "type": "summary",
+      "id": "b-pr-summary",
+      "points": [
+        {
+          "id": "p-pr-1",
+          "text": [
+            {
+              "text": "Myeloma is very radiosensitive: pain response over 80%, re-irradiation rare."
+            }
+          ]
+        },
+        {
+          "id": "p-pr-2",
+          "text": [
+            {
+              "text": "ILROG: 8 to 30 Gy; 8 Gy in 1 preferred for bone pain with poor prognosis; low doses (2 Gy x 2) emerging for simple pain."
+            }
+          ]
+        },
+        {
+          "id": "p-pr-3",
+          "text": [
+            {
+              "text": "Cord compression in myeloma: dexamethasone 16 mg a day and 30 Gy in 10 to 15 (ILROG); surgery for instability or bone in the canal."
+            }
+          ]
+        },
+        {
+          "id": "p-pr-4",
+          "text": [
+            {
+              "text": "Small fields; fix high-risk long bones first; protect marrow for harvest and CAR-T."
+            }
+          ]
+        },
+        {
+          "id": "p-pr-5",
+          "text": [
+            {
+              "text": "Proteasome inhibitors with higher-dose radiation through bowel or mucosa raise toxicity; consider holding them."
+            }
+          ]
+        },
+        {
+          "id": "p-pr-6",
+          "text": [
+            {
+              "text": "Hemibody: 6 Gy upper, 8 Gy lower, 4 to 6 weeks apart; not as consolidation (SWOG)."
+            }
+          ]
+        },
+        {
+          "id": "p-pr-7",
+          "text": [
+            {
+              "text": "TBI is out (IFM 9502 worse survival); TMI investigational."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pr-dose",
+      "stem": "A 74-year-old with relapsed myeloma on third-line therapy, ECOG 3, has a painful lytic lesion in the left femoral shaft with an intact cortex and no fracture risk. What is the most appropriate radiation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "30 Gy in 10 fractions to the whole femur"
+        },
+        {
+          "key": "B",
+          "text": "8 Gy in 1 fraction to the lesion with a margin"
+        },
+        {
+          "key": "C",
+          "text": "45 Gy in 25 fractions"
+        },
+        {
+          "key": "D",
+          "text": "No radiation; increase opioids only"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Treating the whole bone sounds complete, but it adds marrow dose and visits without better pain relief in a frail patient.",
+          "C": "45 Gy is a curative dose for a solitary plasmacytoma, not for a painful lesion in myeloma.",
+          "D": "Opioids help, but a single fraction relieves pain in most patients and may let opioids be reduced."
+        },
+        "whyRight": "For an uncomplicated painful lesion with poor prognosis, ILROG prefers a **single 8 Gy fraction** to a **local field**. Myeloma responds to low doses, and small fields save marrow.",
+        "memoryCues": [
+          "Poor prognosis, simple pain: one fraction, small field."
+        ],
+        "allOptions": {
+          "A": "Too big, too long.",
+          "B": "Correct.",
+          "C": "Curative dose.",
+          "D": "Misses an effective option."
+        },
+        "references": [
+          {
+            "source": "Tsang RW et al. Int J Radiat Oncol Biol Phys 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dose",
+        "palliation"
+      ],
+      "teaches": [
+        "b-pr-dose"
+      ]
+    },
+    {
+      "id": "q-pr-fracture",
+      "stem": "A 60-year-old with myeloma has a painful lytic lesion destroying most of the cortex of the proximal humerus (Mirels score 10). What is the best sequence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radiation 8 Gy in 1, then reassess for fixation if it fractures"
+        },
+        {
+          "key": "B",
+          "text": "Orthopaedic fixation, then radiation covering the whole implant once healed"
+        },
+        {
+          "key": "C",
+          "text": "Radiation 30 Gy in 10 alone, since myeloma is radiosensitive"
+        },
+        {
+          "key": "D",
+          "text": "Bisphosphonate alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Radiation relieves pain quickly, but it does not restore strength in time and a fracture is much harder to manage.",
+          "C": "Radiosensitivity controls the tumour, but bone strength returns slowly; the fracture risk remains.",
+          "D": "Bone agents reduce events over months but cannot protect a bone that is about to break."
+        },
+        "whyRight": "An **impending fracture** is fixed first; **radiation then covers the whole length of the hardware** to prevent regrowth and loosening.",
+        "memoryCues": [
+          "Fix first, then irradiate the metal."
+        ],
+        "allOptions": {
+          "A": "Wrong order.",
+          "B": "Correct.",
+          "C": "Leaves fracture risk.",
+          "D": "Too slow."
+        },
+        "references": [
+          {
+            "source": "Tsang RW et al. Int J Radiat Oncol Biol Phys 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fracture"
+      ],
+      "teaches": [
+        "b-pr-fracture"
+      ]
+    },
+    {
+      "id": "q-pr-mscc-dose",
+      "stem": "A 63-year-old with myeloma diagnosed 2 years ago, responding to treatment, develops leg weakness (4/5) from epidural disease at T7 with no instability. She has started dexamethasone. What radiation schedule does ILROG recommend?",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 Gy in 1"
+        },
+        {
+          "key": "B",
+          "text": "20 Gy in 5"
+        },
+        {
+          "key": "C",
+          "text": "30 Gy in 10 to 15 fractions"
+        },
+        {
+          "key": "D",
+          "text": "Spine SBRT 24 Gy in 2"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A single fraction is the standard for many solid-tumour patients with short prognosis, but she may live for years and myeloma data favour longer courses.",
+          "B": "20 Gy in 5 is non-inferior for poor-prognosis solid tumours (SCORE-2), but myeloma series show better motor recovery after 30 Gy or more.",
+          "D": "SBRT is not needed for a radiosensitive tumour with high-grade epidural disease and no separation surgery."
+        },
+        "whyRight": "ILROG recommends **30 Gy in 10 to 15 fractions** for cord compression in myeloma. Myeloma series show more motor improvement after longer courses, and these patients often live long enough to recur after short ones.",
+        "memoryCues": [
+          "Myeloma cord: thirty."
+        ],
+        "allOptions": {
+          "A": "Comfort only.",
+          "B": "Less durable.",
+          "C": "Correct.",
+          "D": "Not indicated."
+        },
+        "references": [
+          {
+            "source": "Tsang RW et al. Int J Radiat Oncol Biol Phys 2018"
+          },
+          {
+            "source": "Rades D et al. Int J Radiat Oncol Biol Phys 2006"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cord compression"
+      ],
+      "teaches": [
+        "b-pr-mscc-dose"
+      ]
+    },
+    {
+      "id": "q-pr-mscc-surgery",
+      "stem": "A patient with myeloma and cord compression at L1 has a retropulsed bone fragment narrowing the canal and a SINS score of 14. What should come first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radiation 30 Gy in 10 alone, since myeloma is radiosensitive"
+        },
+        {
+          "key": "B",
+          "text": "Surgical decompression and stabilisation, then radiation"
+        },
+        {
+          "key": "C",
+          "text": "Chemotherapy alone"
+        },
+        {
+          "key": "D",
+          "text": "Vertebroplasty, then radiation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Radiosensitivity shrinks tumour, but it does not remove bone or stabilise an unstable spine.",
+          "C": "Systemic therapy treats the clone but not a mechanical compression.",
+          "D": "Cement is for painful stable collapse; it can push more material into a narrowed canal and does not decompress."
+        },
+        "whyRight": "Bone in the canal and an **unstable spine (SINS 13 or more)** are mechanical problems: **decompress and fix first**, then irradiate once healed.",
+        "memoryCues": [
+          "Bone and instability need a surgeon."
+        ],
+        "allOptions": {
+          "A": "Leaves the mechanics.",
+          "B": "Correct.",
+          "C": "Does not decompress.",
+          "D": "Wrong tool."
+        },
+        "references": [
+          {
+            "source": "Tsang RW et al. Int J Radiat Oncol Biol Phys 2018"
+          },
+          {
+            "source": "Fisher CG et al. Spine 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cord compression",
+        "surgery"
+      ],
+      "teaches": [
+        "b-pr-mscc-surgery"
+      ]
+    },
+    {
+      "id": "q-pr-pi",
+      "stem": "A patient on weekly bortezomib needs 30 Gy in 10 to a lumbar vertebra with a large anterior soft-tissue mass; small bowel lies in the field. What is the most sensible plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Proceed without discussion; drug interactions are not reported"
+        },
+        {
+          "key": "B",
+          "text": "Discuss holding bortezomib during radiation and shortly after, and shape the plan to spare bowel"
+        },
+        {
+          "key": "C",
+          "text": "Switch to hemibody radiation"
+        },
+        {
+          "key": "D",
+          "text": "Reduce the dose to 8 Gy in 1 because of the drug"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Most series show concurrent therapy is tolerable, but severe enteritis with bortezomib and spinal radiation through bowel has been reported.",
+          "C": "Hemibody radiation would increase bowel and marrow dose.",
+          "D": "Cutting the dose undertreats a mass that needs durable control; managing the drug is the better lever."
+        },
+        "whyRight": "Concurrent radiation and systemic therapy is usually safe, but **proteasome inhibitors with higher doses through bowel or mucosa** have caused high-grade toxicity. **Coordinate with haematology to pause the drug** and use conformal planning.",
+        "memoryCues": [
+          "PI plus bowel in the field: pause and talk."
+        ],
+        "allOptions": {
+          "A": "Ignores the signal.",
+          "B": "Correct.",
+          "C": "Worse.",
+          "D": "Undertreats."
+        },
+        "references": [
+          {
+            "source": "Tsang RW et al. Int J Radiat Oncol Biol Phys 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "drug interactions"
+      ],
+      "teaches": [
+        "b-pr-concurrent",
+        "b-pr-drug-table"
+      ]
+    },
+    {
+      "id": "q-pr-hbi",
+      "stem": "A patient with refractory myeloma and diffuse bone pain is planned for sequential hemibody radiation. Which plan is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Upper and lower halves on the same day, 8 Gy each"
+        },
+        {
+          "key": "B",
+          "text": "Upper half 8 Gy without lung correction, lower half 6 Gy a week later"
+        },
+        {
+          "key": "C",
+          "text": "Upper half about 6 Gy (lung corrected), lower half about 8 Gy, the second half after counts recover in 4 to 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Upper half 7.5 Gy in 5 fractions, as consolidation in remission"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Treating everything at once seems efficient, but it leaves no marrow to repopulate and causes profound cytopenias.",
+          "B": "The doses are reversed: the lungs limit the upper field, and a week is too short for marrow recovery.",
+          "D": "The SWOG trial used this as consolidation and found worse survival than more chemotherapy."
+        },
+        "whyRight": "**Lungs limit the upper field to about 6 Gy**; the lower field takes about 8 Gy. Treat the halves **4 to 6 weeks apart** so the spared marrow can repopulate.",
+        "memoryCues": [
+          "Six up, eight down, weeks apart."
+        ],
+        "allOptions": {
+          "A": "No marrow reserve.",
+          "B": "Reversed and too soon.",
+          "C": "Correct.",
+          "D": "Harmful as consolidation."
+        },
+        "references": [
+          {
+            "source": "Salmon SE et al. J Clin Oncol 1990"
+          },
+          {
+            "source": "Tsang RW et al. Int J Radiat Oncol Biol Phys 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hemibody"
+      ],
+      "teaches": [
+        "b-pr-hbi"
+      ]
+    },
+    {
+      "id": "q-pr-tbi",
+      "stem": "Why is TBI no longer used in conditioning for autologous transplant in myeloma?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It was never tested in a randomised trial"
+        },
+        {
+          "key": "B",
+          "text": "IFM 9502 found melphalan 140 plus TBI 8 Gy more toxic than melphalan 200 alone, with worse overall survival"
+        },
+        {
+          "key": "C",
+          "text": "TBI cannot be delivered to adults"
+        },
+        {
+          "key": "D",
+          "text": "TBI improved survival but was too costly"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It was tested, and lost.",
+          "C": "TBI is routinely delivered to adults for leukaemia transplants.",
+          "D": "Cost was not the reason; survival was worse."
+        },
+        "whyRight": "In **IFM 9502**, the TBI arm had more mucositis, transfusions and toxic deaths and **worse overall survival at 45 months**, so **melphalan 200 mg/m² alone** became standard.",
+        "memoryCues": [
+          "Melphalan 200 beat TBI."
+        ],
+        "allOptions": {
+          "A": "False.",
+          "B": "Correct.",
+          "C": "False.",
+          "D": "False."
+        },
+        "references": [
+          {
+            "source": "Moreau P et al. Blood 2002"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "TBI"
+      ],
+      "teaches": [
+        "b-pr-tbi"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pr-sens",
+      "front": "Pain response to palliative RT in myeloma?",
+      "back": "Over 80%; complete in about a third; re-irradiation in 2 to 3% of sites.",
+      "sourceBlockId": "b-pr-response",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-ilrog",
+      "front": "ILROG palliative dose range in myeloma?",
+      "back": "8 to 30 Gy; 8 Gy in 1 preferred for bone pain with poor prognosis.",
+      "sourceBlockId": "b-pr-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-low",
+      "front": "Low-dose option for uncomplicated myeloma bone pain?",
+      "back": "For example 2 Gy x 2 (EQD2 under 12 Gy gave similar pain duration).",
+      "sourceBlockId": "b-pr-bed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-field",
+      "front": "Field size for palliative myeloma RT?",
+      "back": "The lesion with a margin, not the whole bone; spare marrow.",
+      "sourceBlockId": "b-pr-fields",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-fix",
+      "front": "Impending long-bone fracture in myeloma?",
+      "back": "Fix first, then RT to the whole implant once healed.",
+      "sourceBlockId": "b-pr-fracture",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-patchell",
+      "front": "Was myeloma in Patchell's trial?",
+      "back": "No; excluded as very radiosensitive.",
+      "sourceBlockId": "b-pr-mscc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-mscc-dose",
+      "front": "ILROG dose for cord compression in myeloma?",
+      "back": "30 Gy in 10 to 15 fractions.",
+      "sourceBlockId": "b-pr-mscc-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-dex",
+      "front": "Dexamethasone dose for myeloma cord compression?",
+      "back": "About 16 mg a day (4 mg four times daily); taper with haematology.",
+      "sourceBlockId": "b-pr-mscc-steroid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-postop",
+      "front": "When to start RT after spinal surgery?",
+      "back": "Once the wound heals: usually 2 to 4 weeks (8e: 4 to 6).",
+      "sourceBlockId": "b-pr-mscc-surgery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-pi",
+      "front": "Which drug class raises RT toxicity at higher doses through bowel?",
+      "back": "Proteasome inhibitors (bortezomib, carfilzomib).",
+      "sourceBlockId": "b-pr-concurrent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-cart",
+      "front": "Bridging RT and CAR-T timing?",
+      "back": "Collect T cells first, then irradiate; RT in the year before apheresis slowed cell growth in manufacture.",
+      "sourceBlockId": "b-pr-cart",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-hbi",
+      "front": "Hemibody doses?",
+      "back": "Upper about 6 Gy (lung corrected), lower about 8 Gy; 4 to 6 weeks apart.",
+      "sourceBlockId": "b-pr-hbi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-swog",
+      "front": "Hemibody RT as consolidation (SWOG)?",
+      "back": "Worse relapse-free and overall survival than chemotherapy.",
+      "sourceBlockId": "b-pr-hbi-trial",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-ifm",
+      "front": "IFM 9502 result?",
+      "back": "Melphalan 200 beat melphalan 140 + TBI 8 Gy: less toxicity, better 45-month OS (about 66% vs 46%).",
+      "sourceBlockId": "b-pr-tbi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pr-sm",
+      "front": "Bone-seeking radiopharmaceutical used for diffuse bone pain?",
+      "back": "Samarium-153 EDTMP.",
+      "sourceBlockId": "b-pr-radiopharm",
+      "kind": "manual"
+    }
+  ]
+}
