@@ -18,12 +18,13 @@ interface Props {
   misses: number;
   /** The verdict has just come, in answer to her tap: the keyboard and the screen reader go to it, since the button tapped is gone. */
   fresh: boolean;
-  onMore: () => void;
+  /** Opens the rest; null where it stands in the margin beside the question. */
+  onMore: (() => void) | null;
 }
 
 /**
  * What came of her answer, in the note under the options (boards ReaderPhoneAnswered, ReaderSideAnswered; ADR-0035 §7):
- * the verdict, why the answer is right, and a link to the rest. After two misses the short lesson is offered here too.
+ * the verdict, why the answer is right, and a link to the rest where the margin does not hold it. After two misses the short lesson is offered here too.
  */
 export function QuestionVerdict({ question: q, answer, misses, fresh, onMore }: Props) {
   const t = useReaderTheme();
@@ -31,6 +32,7 @@ export function QuestionVerdict({ question: q, answer, misses, fresh, onMore }: 
   const correct = !!answer.correct;
   const size = useReaderLayout().layoutClass === 'phone' ? type.body : type.note;
   const [lesson, setLesson] = useState(false);
+  const confused = !correct && misses >= 2 && !!q.stillConfused?.length;
   const head = useRef<ComponentRef<typeof Text>>(null);
   // As the verdict comes, and as the short lesson goes, the button she tapped is gone: the keyboard goes to the heading.
   const moves = useRef(fresh);
@@ -44,10 +46,10 @@ export function QuestionVerdict({ question: q, answer, misses, fresh, onMore }: 
       <Rich spans={q.explanation.whyRight} style={{ fontFamily: font.ui, fontSize: size.size, lineHeight: size.line, color: t.body }} />
       {lesson && q.stillConfused ? (
         <StillConfused cards={q.stillConfused} onDone={() => setLesson(false)} />
-      ) : (
+      ) : !onMore && !confused ? null : (
         <View style={styles.links}>
-          <Button variant="link" label={moreLink(correct, answer.chosen)} onPress={onMore} colors={readerButtons(t)} />
-          {!correct && misses >= 2 && q.stillConfused?.length ? <Button variant="link" label="Still confused?" onPress={() => setLesson(true)} colors={readerButtons(t)} /> : null}
+          {onMore ? <Button variant="link" label={moreLink(correct, answer.chosen)} onPress={onMore} colors={readerButtons(t)} /> : null}
+          {confused ? <Button variant="link" label="Still confused?" onPress={() => setLesson(true)} colors={readerButtons(t)} /> : null}
         </View>
       )}
     </View>
@@ -55,8 +57,8 @@ export function QuestionVerdict({ question: q, answer, misses, fresh, onMore }: 
 }
 
 const styles = StyleSheet.create({
-  root: { gap: 4, marginBottom: -8 },
+  root: { gap: 4 },
   verdict: { fontFamily: font.heading, fontSize: type.headline.size, lineHeight: type.headline.line },
   // A link's words start on the band's line; its own side padding stands outside it.
-  links: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 6, marginHorizontal: -8 },
+  links: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 6, marginHorizontal: -8, marginBottom: -8 },
 });

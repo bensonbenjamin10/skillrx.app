@@ -23,7 +23,7 @@ interface Props extends StripActions {
  * phone's sheet, the docked card), the keyboard is put on the strip, so Tab goes on to Stop; Esc inside it is Stop.
  */
 export function RxShowFoot({ show, frame, ...actions }: Props) {
-  const { gutter, contentWidth } = useReaderLayout();
+  const { marginLeft, contentWidth } = useReaderLayout();
   const view = stripOf(show);
   const { onStop } = actions;
   useEffect(() => (WEB ? watchEscape(RX_STRIP_ID, onStop) : undefined), [onStop]);
@@ -38,7 +38,7 @@ export function RxShowFoot({ show, frame, ...actions }: Props) {
       </View>
     );
   return (
-    <View style={[styles.wrap, { paddingHorizontal: gutter }]}>
+    <View style={[styles.wrap, { marginLeft, width: contentWidth }]}>
       <View {...HOLD} style={[{ width: Math.min(contentWidth, READER_ASIDES.rxDock), maxWidth: '100%' }, WEB ? styles.noRing : null]}>
         {frame === 'dock' ? <RxStrip view={view} moving={show.moving} docked={false} {...actions} /> : <RxStripWide view={view} moving={show.moving} {...actions} />}
       </View>

@@ -7,7 +7,7 @@ import type { Span } from '@skillrx/contracts';
  * the font size per character on average, even for a run of "m"s.
  */
 export const EM_PER_CHAR = 0.62;
-/** A cell's side padding (12 + 12) and its border. */
+/** The clear space after a cell (`TableView`), and a little for a word wider than the estimate. */
 export const CELL_CHROME = 26;
 /** No column is narrower than this, however short its words. */
 export const MIN_COLUMN = 96;

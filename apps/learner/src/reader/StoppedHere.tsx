@@ -15,9 +15,9 @@ const FADE_MS = 200;
  */
 export function StoppedHere({ at, heading }: { at: number | null; heading: boolean }) {
   const t = useReaderTheme();
-  const { gutter, contentWidth, wideWidth } = useReaderLayout();
   // Past the column as far as the widest thing in it (a table), so nothing of what came before shows beside the words.
-  const past = Math.max(gutter, Math.ceil((wideWidth - contentWidth) / 2));
+  const { gutter, tablePast } = useReaderLayout();
+  const past = Math.max(gutter, tablePast);
   const still = useReducedMotion();
   const last = useRef(at);
   if (at !== null) last.current = at;

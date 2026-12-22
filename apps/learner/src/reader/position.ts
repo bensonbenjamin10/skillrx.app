@@ -10,14 +10,31 @@
  */
 export const READ_LINE = 48;
 
-/** The top of a block inside the column of blocks, or undefined while a block before it has not been measured. */
+/**
+ * The top of a block inside the column of blocks, or undefined while a block before it has not been measured. A block
+ * with no height of its own stands in the margin beside the one before it, and starts where that one does.
+ */
 export function blockTop(ids: readonly string[], heights: ReadonlyMap<string, number>, id: string): number | undefined {
   let y = 0;
+  let before = 0;
   for (const b of ids) {
-    if (b === id) return y;
+    const h = heights.get(b);
+    if (b === id) return h === 0 ? before : y;
+    if (h === undefined) return undefined;
+    if (h > 0) before = y;
+    y += h;
+  }
+  return undefined;
+}
+
+/** The foot of a block inside the column of blocks, or undefined while it or a block before it has not been measured. */
+export function blockFoot(ids: readonly string[], heights: ReadonlyMap<string, number>, id: string | undefined): number | undefined {
+  let y = 0;
+  for (const b of ids) {
     const h = heights.get(b);
     if (h === undefined) return undefined;
     y += h;
+    if (b === id) return y;
   }
   return undefined;
 }
@@ -134,8 +151,6 @@ const END_SHOWN = 40;
 
 /** Whether the note's last block has its foot in view, with a little of the end under it. False until all are measured. */
 export function endInView(ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, scrollY: number, view: number): boolean {
-  const last = ids[ids.length - 1];
-  const top = last === undefined || view <= 0 ? undefined : blockTop(ids, heights, last);
-  const height = last === undefined ? undefined : heights.get(last);
-  return top !== undefined && height !== undefined && base + top + height + END_SHOWN <= scrollY + view;
+  const foot = view <= 0 ? undefined : blockFoot(ids, heights, ids[ids.length - 1]);
+  return foot !== undefined && base + foot + END_SHOWN <= scrollY + view;
 }

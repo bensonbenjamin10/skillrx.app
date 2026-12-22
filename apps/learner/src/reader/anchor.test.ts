@@ -24,6 +24,13 @@ describe('her place held through a window change (R1-175)', () => {
     expect(anchorAtTop(ids, heights, 100, 5000)).toBeNull();
   });
 
+  it('a mnemonic at the top of the view that goes to the margin: what followed it stays where it stood', () => {
+    const a = anchorAtTop(ids, heights, 100, 300)!;
+    // c started at 520, 220 under the view's top; with b gone from the text it starts at 220.
+    expect(anchoredY(a, ids, new Map(heights).set('b', 0), 100)).toBe(0);
+    expect(anchoredY(anchorAtTop(ids, heights, 100, 450)!, ids, new Map(heights).set('b', 0), 100)).toBe(150);
+  });
+
   it('the tablet turned: the head above the column grew (the trust line came into the note), the same words stay at the top', () => {
     const a = anchorAtTop(ids, heights, 100, 300)!;
     // The trust line adds 44 above the column; no block re-wraps (one measure both ways).

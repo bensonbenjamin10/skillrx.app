@@ -1,5 +1,5 @@
 import type { Block } from '@skillrx/contracts';
-import { font, radius, type } from '@skillrx/tokens';
+import { font, type } from '@skillrx/tokens';
 import { READER_TABLE, useReaderLayout } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type TextStyle } from 'react-native';
@@ -28,10 +28,10 @@ const WHOLE_WORDS = (Platform.OS === 'web' ? { wordBreak: 'normal', overflowWrap
  * A table (boards ReaderPhoneTable, ReaderUpright). On a phone, a table whose first column names its rows (`rowHeaders`)
  * and that has three or more columns, or words that need more than the column, is rows from edge to edge
  * ({@link TableRows}, {@link tableAsRows}); a table of independent columns stays a grid (R4-01), its first column no
- * bolder than the rest. Elsewhere it is a grid whose columns are sized by their words ({@link tableColumns}): it may run
- * past the reading measure, centred on the column, up to the seam's `wideWidth`, and no word is ever broken mid-word. A
- * table wider still scrolls sideways and says so: a fade at the right edge and "Swipe for more ›" until its last column
- * is in view. Where Rx marked the whole table, or a whole row, it gets Rx's ring (boards RxBlockTablePhone,
+ * bolder than the rest. Elsewhere it is a grid whose columns are sized by their words ({@link tableColumns}), as wide as
+ * the note's words, with no frame: a line under each row, the rows running a little past the words (to the screen's
+ * edges on a tablet held upright, `tablePast`). No word is ever broken mid-word: a table whose words need more scrolls
+ * sideways and says so, with a fade at the right edge and "Swipe for more ›" until its last column is in view. Where Rx marked the whole table, or a whole row, it gets Rx's ring (boards RxBlockTablePhone,
  * RxBlockRowTablet): round the table and its title line; round a row on the row's own lines. Nothing inside it changes.
  */
 export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef: string | null; room?: number }) {
@@ -40,30 +40,32 @@ export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef
   // `room`: the width the table has outside the reader (a pane, a sheet): it fits there or scrolls sideways.
   const { layoutClass } = layout;
   const contentWidth = room ?? layout.contentWidth;
-  const wideWidth = room ?? layout.wideWidth;
+  const past = room === undefined ? layout.tablePast : 0;
+  // The rows reach the screen's edges: a phone, and a tablet held upright with no margin beside the note.
+  const edge = past > READER_TABLE.past || layoutClass === 'phone';
   const scale = useNoteScale();
   const grow = useGrown();
   const n = block.columns.length;
-  const size = (w: number) => tableColumns(block.columns, block.rows.map((r) => r.cells), w, type.label.size, type.caption.size, scale, Platform.OS === 'web');
+  // In the note on tablet and web the cells read at the body size (board ReaderSide); a pane or a phone keeps the label's.
+  const words = room === undefined && layoutClass !== 'phone' ? type.body : type.label;
+  const size = (w: number) => tableColumns(block.columns, block.rows.map((r) => r.cells), w, words.size, type.caption.size, scale, Platform.OS === 'web');
   const natural = size(contentWidth).natural;
   const asRows = tableAsRows({ rowHeaders: block.rowHeaders, columns: n, natural, contentWidth, phone: layoutClass === 'phone', rowsFrom: READER_TABLE.rowsFrom });
   const rowNames = block.rowHeaders === true;
-  // As wide as the table needs, between the column's measure and the widest the seam allows.
-  const view = Math.min(wideWidth, Math.max(contentWidth, natural));
-  const widths = size(view).widths;
+  const widths = size(contentWidth).widths;
   const width = widths.reduce((a, b) => a + b, 0);
-  const runsOn = width > view + 1;
+  const runsOn = width > contentWidth + 1;
   const [atEnd, setAtEnd] = useState(false);
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
     setAtEnd(contentOffset.x + layoutMeasurement.width >= contentSize.width - 4);
   };
-  const cell = [styles.cell, { borderColor: t.border }];
-  const text = [{ fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: t.ink }, WHOLE_WORDS];
+  const line = { borderBottomColor: t.track };
+  const text = [{ fontFamily: font.ui, fontSize: words.size, lineHeight: words.line, color: t.ink }, WHOLE_WORDS];
   const { table: whole, rows: rowRings } = tableRings(useRings(block.id), useRowRings(block.id), block.rows.map((r) => r.id));
   const rows = useRowBoxes(block.rows, rowRings.size > 0);
   // Drawn before the rows, so a row's waiting number stands whole on the lit ring's line.
-  const tableRing = whole.length > 0 ? <RxRing marks={whole} shape={ringOfTable(!!block.caption, asRows ? layout.gutter : 0)} /> : null;
+  const tableRing = whole.length > 0 ? <RxRing marks={whole} shape={ringOfTable(!!block.caption, past, edge)} /> : null;
   // Her ink in the note (R1-166, pen on): as rows the table is bound to the column, so its ink layer lies over it
   // (no own width); as a grid it lies over the scroll content, moves with the columns and has the grid's own width.
   const inNote = PEN_ON && room === undefined;
@@ -73,41 +75,42 @@ export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef
       <View style={styles.wrap}>
         {caption}
         {tableRing}
-        <TableRows block={block} rings={rowRings} past={room === undefined ? layout.gutter : 0} />
+        <TableRows block={block} rings={rowRings} past={past} />
         {inNote ? <InkLayer block={block.id} space="px" /> : null}
       </View>
     );
-  const nameLine = type.label.line * scale;
+  const nameLine = words.line * scale;
   return (
-    <View style={[styles.wrap, { width: view, marginLeft: -(view - contentWidth) / 2 }]}>
+    <View style={styles.wrap}>
       <View style={styles.wrap}>
         {caption}
         {tableRing}
-        <View>
+        <View style={{ marginHorizontal: -past }}>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={runsOn}
             onScroll={runsOn ? onScroll : undefined}
             scrollEventThrottle={64}
             accessibilityHint={runsOn ? 'Scroll sideways for more columns' : undefined}
-            style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}
+            style={{ backgroundColor: t.surface }}
           >
-            <View style={{ width }}>
-              <View style={styles.row} onLayout={(e) => rows.onRow(null, e.nativeEvent.layout.height)}>
+            <View>
+              <View style={[styles.row, line, { paddingHorizontal: past }]} onLayout={(e) => rows.onRow(null, e.nativeEvent.layout.height)}>
                 {block.columns.map((c, i) => (
-                  <Text key={i} style={grow([cell, { width: widths[i] }, styles.head, WHOLE_WORDS, { color: t.ink }, i === n - 1 && styles.last])}>{c}</Text>
+                  <Text key={i} style={grow([styles.cell, { width: widths[i] }, styles.head, WHOLE_WORDS, { color: t.muted }])}>{c}</Text>
                 ))}
               </View>
-              {block.rows.map((r, j) => (
-                <View key={r.id} style={styles.row} onLayout={(e) => rows.onRow(r.id, e.nativeEvent.layout.height)}>
+              {block.rows.map((r) => (
+                <View key={r.id} style={[styles.row, line, { paddingHorizontal: past }]} onLayout={(e) => rows.onRow(r.id, e.nativeEvent.layout.height)}>
                   {r.cells.map((c, i) => (
-                    <View key={i} style={[cell, { width: widths[i] }, i === r.cells.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
+                    <View key={i} style={[styles.cell, { width: widths[i] }]}>
                       <Rich spans={c} spanStyle={WHOLE_WORDS} anchor={{ block: block.id, part: r.id, cell: i }} style={i === 0 && rowNames ? [text, styles.rowName] : text} />
                     </View>
                   ))}
                 </View>
               ))}
-              {inNote ? <InkLayer block={block.id} space="px" own /> : null}
+              {/* Over the columns alone, so ink on them stays put however far the rows run past the words. */}
+              {inNote ? <View pointerEvents="none" style={[styles.ink, { left: past, right: past }]}><InkLayer block={block.id} space="px" own /></View> : null}
             </View>
           </ScrollView>
           {runsOn && !atEnd ? (
@@ -117,7 +120,7 @@ export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef
           ) : null}
           {[...rowRings].map(([id, marks]) => {
             const box = rows.boxOf(id);
-            return box ? <RxRing key={id} marks={marks} shape={ringOfRow({ ...box, last: id === block.rows[block.rows.length - 1]?.id, runsOn, pad: styles.cell.paddingVertical, nameLine })} /> : null;
+            return box ? <RxRing key={id} marks={marks} shape={ringOfRow({ ...box, runsOn, edge, pad: styles.cell.paddingVertical, nameLine })} /> : null;
           })}
         </View>
       </View>
@@ -130,14 +133,12 @@ const styles = StyleSheet.create({
   wrap: { gap: 6 },
   caption: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line },
   captionPhone: { fontFamily: font.uiSemibold, fontSize: type.lead.size, lineHeight: type.lead.line },
-  card: { borderWidth: 1, borderRadius: radius.md, overflow: 'hidden' },
   rowName: { fontFamily: font.uiSemibold },
-  row: { flexDirection: 'row' },
-  cell: { paddingVertical: 9, paddingHorizontal: 12, borderRightWidth: 1, borderBottomWidth: 1 },
+  row: { flexDirection: 'row', borderBottomWidth: 1 },
+  cell: { paddingVertical: 11, paddingRight: 22 },
   head: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
-  last: { borderRightWidth: 0 },
-  bottom: { borderBottomWidth: 0 },
-  fade: { position: 'absolute', top: 1, bottom: 1, right: 1, flexDirection: 'row', borderTopRightRadius: radius.md, borderBottomRightRadius: radius.md, overflow: 'hidden' },
+  ink: { position: 'absolute', top: 0, bottom: 0 },
+  fade: { position: 'absolute', top: 0, bottom: 1, right: 0, flexDirection: 'row' },
   fadeStep: { width: 8 },
   more: { alignSelf: 'flex-end', fontFamily: font.uiMedium, fontSize: type.caption.size, lineHeight: type.caption.line },
 });

@@ -6,7 +6,7 @@ import { readerButtons, useReaderTheme } from './theme';
 /**
  * The explanation as a sheet over the note (board "Explain"): the note stays where it was beneath a scrim, so closing
  * it ("Keep reading", the ✕, a tap on the scrim, Back) returns the doctor to the same line. A bottom sheet on phones;
- * on a tablet without room for the side panel the one `Sheet`'s centred card, at most 640 wide (A17, A3-02), in the
+ * on a tablet with no margin beside the note the one `Sheet`'s centred card, at most 640 wide (A17, A3-02), in the
  * reader's theme. "Keep reading" is pinned under the scrolling explanation, so it is always in view (device test 12 Dec:
  * on a phone it sat below the fold).
  */

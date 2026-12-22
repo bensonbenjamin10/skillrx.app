@@ -4,6 +4,7 @@ import { Animated, Platform, ScrollView, StyleSheet, View, type ViewStyle } from
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ReaderContents } from './ContentsDrawer';
 import { ReaderBar } from './ReaderBar';
+import { useReaderMoved } from './readerMove';
 import { READER_LINE, readerBarHeight } from './readerBar';
 import { READER_PILL, readerPillBottom, topShift } from './readerLayout';
 import type { SheetColors } from './Sheet';
@@ -84,13 +85,8 @@ export interface ReaderScreenProps {
    */
   listHidden?: boolean;
   onListHidden?: (hidden: boolean) => void;
-  /**
-   * The explanation panel, right of the column where the window has room (width from the seam). Null until there is
-   * something in it: the space stays open page, with no placeholder.
-   */
+  /** The side panel (Ask Rx, My marks), right of the note where the window has room (width from the seam). Null: none is open, and no space is held for it. */
   panel?: ReactNode;
-  /** `rx`: the panel is Ask Rx's, which is wider than the explanation's (the seam sizes the frame for it). */
-  panelKind?: 'rx';
   /**
    * Under the note, in the column's own flow (Ask Rx on a tablet held upright): the note scrolls above it and nothing
    * is covered. The seam gives its width; it takes at most {@link DOCK_SHARE} of the column's height.
@@ -135,7 +131,7 @@ export interface ReaderScreenProps {
  */
 export function ReaderScreen(props: ReaderScreenProps) {
   return (
-    <ReaderPanelOpen.Provider value={props.panel ? (props.panelKind ?? true) : false}>
+    <ReaderPanelOpen.Provider value={!!props.panel}>
       <ReaderListHidden.Provider value={!!props.listHidden}>
         <ReaderFrame {...props} />
       </ReaderListHidden.Provider>
@@ -144,7 +140,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
 }
 
 function ReaderFrame({ children, background, bar, line, keepBar = false, strip, top, topRoom, log, sections, sheetColors, listHidden = false, onListHidden, panel, dock, foot, pill, cover, overlay, surface, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
-  const { gutter, contentWidth, sectionsWidth, panelWidth, rxWidth, layoutClass } = useReaderLayout();
+  const { contentWidth, marginLeft, sectionsWidth, panelWidth, rxWidth, layoutClass } = useReaderLayout();
   const side = edge ? { borderColor: edge } : null;
   const insets = useSafeAreaInsets();
   // Something is docked under the note: the pill stands clear of it, not of the screen's edge.
@@ -193,10 +189,13 @@ function ReaderFrame({ children, background, bar, line, keepBar = false, strip, 
     },
     [scrollRef],
   );
+  // The column's start moves with the panel and the list, as they do.
+  const left = useReaderMoved(marginLeft);
+  const column = { marginLeft, width: contentWidth };
   const page = (
-    <View style={[styles.page, pill ? styles.clearOfPill : null, { paddingLeft: gutter, paddingRight: gutter }]}>
-      <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
-    </View>
+    <Animated.View style={[styles.page, pill ? styles.clearOfPill : null, { paddingLeft: left }]}>
+      <View style={{ width: contentWidth }}>{children}</View>
+    </Animated.View>
   );
   return (
     <ReaderContents.Provider value={contents}>
@@ -219,7 +218,7 @@ function ReaderFrame({ children, background, bar, line, keepBar = false, strip, 
                   <View style={{ backgroundColor: background }} onLayout={(e) => setStripHeight(e.nativeEvent.layout.height)}>
                     {strip}
                   </View>
-                  <View style={styles.top} onLayout={(e) => setTopHeight(e.nativeEvent.layout.height)}>
+                  <View style={[styles.top, column]} onLayout={(e) => setTopHeight(e.nativeEvent.layout.height)}>
                     {top}
                   </View>
                 </Animated.View>
@@ -242,24 +241,24 @@ function ReaderFrame({ children, background, bar, line, keepBar = false, strip, 
                   </View>
                 </ScrollView>
                 {cover ? (
-                  <View pointerEvents="none" style={[styles.cover, { backgroundColor: background, paddingTop: lead, paddingLeft: gutter, paddingRight: gutter }]}>
-                    <View style={{ width: contentWidth, alignSelf: 'center' }}>{cover}</View>
+                  <View pointerEvents="none" style={[styles.cover, { backgroundColor: background, paddingTop: lead }]}>
+                    <View style={column}>{cover}</View>
                   </View>
                 ) : null}
                 {pill ? (
-                  <View pointerEvents="box-none" style={[styles.pill, { top: lead, bottom: readerPillBottom(docked, insets.bottom) }]}>
+                  <View pointerEvents="box-none" style={[styles.pill, column, { top: lead, bottom: readerPillBottom(docked, insets.bottom) }]}>
                     {pill}
                   </View>
                 ) : null}
               </View>
               {dock && rxWidth > 0 ? (
-                <View style={[styles.dock, { paddingHorizontal: gutter }]}>
-                  <View style={[styles.docked, { width: rxWidth }]}>{dock}</View>
+                <View style={styles.dock}>
+                  <View style={[styles.docked, { marginLeft: marginLeft + (contentWidth - rxWidth) / 2, width: rxWidth }]}>{dock}</View>
                 </View>
               ) : null}
               {foot}
             </View>
-            {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
+            {/* No panel open: no space is held for it (A3-10). */}
             <SideSlot side="right" width={panel ? panelWidth : 0} style={[styles.panel, side, { paddingTop: barHeight + READER_LINE }]} log={log}>
               {panelWidth > 0 ? panel : null}
             </SideSlot>
@@ -282,12 +281,12 @@ const styles = StyleSheet.create({
   // With a pill over the foot, the note's last control can be scrolled clear of it.
   clearOfPill: { paddingBottom: READER_PILL.noteEnd },
   // Over the note's view from under the bar, ending where the pill rests: what is in it sits at its foot.
-  pill: { position: 'absolute', left: 0, right: 0, alignItems: 'center', justifyContent: 'flex-end' },
+  pill: { position: 'absolute', left: 0, alignItems: 'center', justifyContent: 'flex-end' },
   // Before the note in the tree, as it is read; over it on the page.
   strip: { position: 'absolute', left: 0, right: 0, zIndex: 1 },
   top: { alignItems: 'center' },
   cover: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden' },
-  dock: { maxHeight: DOCK_SHARE, alignItems: 'center', paddingBottom: 24 },
+  dock: { maxHeight: DOCK_SHARE, paddingBottom: 24 },
   docked: { flexShrink: 1, minHeight: 0 },
   panel: { borderLeftWidth: 1 },
 });

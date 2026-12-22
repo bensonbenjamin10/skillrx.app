@@ -30,7 +30,7 @@ export function MarginRules({ pen }: { pen: PenWiring }) {
   if (!strips.length) return null;
   const ys = ruleYs(top, height);
   return (
-    <View pointerEvents="none" style={[styles.window, { top, height, paddingHorizontal: layout.gutter }]}>
+    <View pointerEvents="none" style={[styles.window, { top, height, paddingLeft: layout.marginLeft }]}>
       <View style={[styles.column, { width: layout.contentWidth }]}>
         {strips.map((s) =>
           ys.map((y) => <View key={`${s.side}${y + top}`} style={[styles.rule, { left: s.left, width: s.width, top: y, backgroundColor: t.border }]} />),
@@ -48,6 +48,6 @@ function windowKey(v: { y: number; height: number }): string {
 
 const styles = StyleSheet.create({
   window: { position: 'absolute', left: 0, right: 0 },
-  column: { flex: 1, alignSelf: 'center' },
+  column: { flex: 1 },
   rule: { position: 'absolute', height: 1 },
 });

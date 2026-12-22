@@ -13,9 +13,10 @@ type CalloutBlock = Extract<Block, { type: 'pearl' | 'trap' | 'india' | 'mnemoni
 /**
  * The note's set-apart blocks: a pearl between two rules, "Where people go wrong" on amber
  * (amber means traps and misses only), "India vs the textbook" on indigo with its sources, and a mnemonic, which
- * is words under its label (boards ReaderPhone, ReaderUpright).
+ * is words under its label (boards ReaderPhone, ReaderUpright). `inMargin`: a mnemonic beside the text (board ReaderSide),
+ * a size down.
  */
-export function Callout({ block, pageRef }: { block: CalloutBlock; pageRef: string | null }) {
+export function Callout({ block, pageRef, inMargin = false }: { block: CalloutBlock; pageRef: string | null; inMargin?: boolean }) {
   const t = useReaderTheme();
   const grow = useGrown();
   const size = useReaderLayout().layoutClass === 'phone' ? type.aside : type.asideWide;
@@ -47,10 +48,10 @@ export function Callout({ block, pageRef }: { block: CalloutBlock; pageRef: stri
       );
     case 'mnemonic':
       return (
-        <View style={styles.mnemonicBox}>
+        <View style={inMargin ? null : styles.mnemonicBox}>
           <BoxLabel style={[styles.label, { color: t.tealText }]}>Mnemonic<PageRef label={pageRef} /></BoxLabel>
-          <Text style={grow([styles.mnemonic, { color: t.ink }])}>{block.mnemonic}</Text>
-          <Rich spans={block.expansion} style={aside} anchor={{ block: block.id }} />
+          <Text style={grow([inMargin ? styles.beside : styles.mnemonic, { color: t.ink }])}>{block.mnemonic}</Text>
+          <Rich spans={block.expansion} style={inMargin ? text : aside} anchor={{ block: block.id }} />
         </View>
       );
   }
@@ -62,5 +63,6 @@ const styles = StyleSheet.create({
   trap: { borderLeftWidth: 3, paddingLeft: 11 },
   box: { borderRadius: radius.md, paddingVertical: 11, paddingHorizontal: 14, gap: 3 },
   label: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
+  beside: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line },
   mnemonic: { fontFamily: font.headingBold, fontSize: type.title.size, lineHeight: type.title.line, letterSpacing: 1 },
 });

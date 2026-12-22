@@ -1,5 +1,5 @@
 import type { OptionKey, Question } from '@skillrx/contracts';
-import { font, radius, type } from '@skillrx/tokens';
+import { font, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AccessibilityInfo, Platform, StyleSheet, Text, View } from 'react-native';
@@ -14,20 +14,17 @@ import type { Answer } from './useAnswers';
 interface Props {
   question: Question;
   answer: Answer & { status: 'done' };
-  /** The sheet lies over the question, so it says the question and the answer; the side panel sits beside it. */
-  variant: 'sheet' | 'panel';
   /** "Show the pearl": back to the block that teaches it, after a wrong pick. */
   showBlock?: { noun: string; go: () => void };
-  onClose: () => void;
 }
 
 /**
- * Medico's fuller explanation (canon 07 part 2), opened from the verdict in the note (`QuestionVerdict`): the verdict
- * again, then the tabs (why your pick felt right, why the answer is right, the clue, all options, references) and a way
+ * Medico's fuller explanation (canon 07 part 2), opened from the verdict in the note (`QuestionVerdict`) where there is
+ * no margin for it (`QuestionMore`). Its sheet lies over the question, so it says the question and the verdict again, then the tabs (why your pick felt right, why the answer is right, the clue, all options, references) and a way
  * back to the teaching block. She has read why the answer is right in the note, so it opens on what is new to her. Peer
  * %, Rx's memory line and "Report an error" are not built yet.
  */
-export function Explanation({ question: q, answer, variant, showBlock, onClose }: Props) {
+export function Explanation({ question: q, answer, showBlock }: Props) {
   const t = useReaderTheme();
   const correct = !!answer.correct;
   const right: OptionKey = answer.correctOption ?? q.correct;
@@ -48,13 +45,13 @@ export function Explanation({ question: q, answer, variant, showBlock, onClose }
     <View style={styles.root}>
       <Text ref={verdict} accessibilityRole="header" accessibilityLiveRegion="polite" {...(Platform.OS === 'web' ? { tabIndex: -1 as const } : null)} style={[styles.verdict, { color: t.ink }]}>{verdictLine(correct, right)}</Text>
       <Text style={[styles.sub, { color: t.muted }]} numberOfLines={2}>
-        {variant === 'sheet' ? plain(q.stem) : answer.confidence === 'sure' ? 'You were sure' : 'You were guessing'}
+        {plain(q.stem)}
       </Text>
-      {variant === 'sheet' && !correct ? (
+      {!correct ? (
         <Text style={[styles.pick, { color: t.secondary }]}>{`Your answer: ${answer.chosen}`}</Text>
       ) : null}
-      <TabBar tabs={tabs} value={tab} onChange={setTab} surface={variant === 'panel' ? t.panel : t.sheet} accent={correct ? t.teal : t.amber} />
-      <View style={[styles.body, variant === 'panel' && { backgroundColor: t.surface, borderRadius: radius.md, padding: 14 }]}>
+      <TabBar tabs={tabs} value={tab} onChange={setTab} surface={t.sheet} accent={correct ? t.teal : t.amber} />
+      <View style={styles.body}>
         {tabBody(q, tab, answer.chosen).map((p, i) => (
           <Rich key={i} serif spans={p} style={[styles.para, { color: t.body }]} />
         ))}
@@ -64,8 +61,6 @@ export function Explanation({ question: q, answer, variant, showBlock, onClose }
           <Button variant="link" label={`Show ${showBlock.noun}`} onPress={showBlock.go} colors={readerButtons(t)} />
         ) : null}
       </View>
-      {/* In the sheet, "Keep reading" is pinned under the scrolling explanation (ExplanationSheet), never below the fold. */}
-      {variant === 'panel' ? <Button label="Keep reading" onPress={onClose} colors={readerButtons(t)} style={styles.keep} /> : null}
     </View>
   );
 }
@@ -78,5 +73,4 @@ const styles = StyleSheet.create({
   body: { gap: 8 },
   para: { fontFamily: font.note, fontSize: type.note.size, lineHeight: type.note.line },
   links: { flexDirection: 'row', marginHorizontal: -8 },
-  keep: { marginTop: 4 },
 });

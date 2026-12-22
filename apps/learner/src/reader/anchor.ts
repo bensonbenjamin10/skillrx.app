@@ -1,4 +1,4 @@
-import { blockTop } from './position';
+import { blockFoot, blockTop } from './position';
 
 /**
  * Her place on the screen held through a change of the window (R1-175: the tablet turned, an iPad or a browser window
@@ -52,12 +52,14 @@ export function anchorOfBlock(ids: readonly string[], heights: ReadonlyMap<strin
  * above it is not measured. With the column now `width` wide: a block re-wrapped to another height by a change of width
  * keeps the same share of it above the view's top (never past its foot), so the words she was reading stay at the top;
  * a block that only grew or shrank at its foot (the width unchanged or unknown) keeps the distance, so its first lines
- * stay put (review M2); a block below the view's top keeps its distance.
+ * stay put (review M2); a block below the view's top keeps its distance. A block that has gone to the margin leaves the
+ * text: what followed it stays where it stood.
  */
 export function anchoredY(anchor: PlaceAnchor, ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, width: number | null = null): number | undefined {
   const top = blockTop(ids, heights, anchor.id);
   if (top === undefined) return undefined;
   const now = heights.get(anchor.id);
+  if (now === 0 && anchor.height) return Math.max(0, base + blockFoot(ids, heights, anchor.id)! + anchor.into - anchor.height);
   const rewrapped = anchor.width !== null && width !== null && width !== anchor.width;
   let into = anchor.into;
   if (rewrapped && into > 0 && anchor.height && now !== undefined && now !== anchor.height) {
