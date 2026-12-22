@@ -1,0 +1,2067 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "photon-2d-planning-junctions",
+  "title": "Two-dimensional photon planning: combining fields, field shaping, field matching, and patients with cardiac devices or pregnancy",
+  "book": "perez-brady-8e",
+  "chapter": 8,
+  "order": 3,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 37
+   },
+   {
+    "segment": "practice",
+    "minutes": 18
+   }
+  ],
+  "aliases": [
+   "2D treatment planning",
+   "Parallel opposed fields",
+   "Four-field box",
+   "Field matching",
+   "Craniospinal junction",
+   "Cerrobend",
+   "Pacemaker radiotherapy"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 766,
+   "to": 855
+  },
+  "guidelines": [
+   "AAPM TG-203 (Miften, Med Phys 2019)",
+   "AAPM TG-36 (Stovall, Med Phys 1995)",
+   "AAPM TG-158 (Kry, Med Phys 2017)",
+   "AAPM TG-50 (Boyer 2001)",
+   "ICRP Publication 84 (2000)",
+   "IAEA TECDOC-1040"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-pj-pop",
+  "q-pj-gap"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-pj-combo",
+   "level": 1,
+   "text": "Combining fields: opposed pairs, weighting, three and four fields, and arcs",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-pj-weight",
+   "content": [
+    {
+     "text": "A 2D plan adds single-field isodose charts. Each beam carries a "
+    },
+    {
+     "text": "weight",
+     "bold": true
+    },
+    {
+     "text": ", its share of the dose at a normalisation point: for SSD beams the weight is the dose given at "
+    },
+    {
+     "text": "d_max",
+     "bold": true
+    },
+    {
+     "text": ", for isocentric beams the dose given at the "
+    },
+    {
+     "text": "isocentre",
+     "bold": true
+    },
+    {
+     "text": ". The same 1:1 weighting therefore means different things in the two systems, so a plan states which convention it uses."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-pop",
+   "content": [
+    {
+     "text": "Parallel-opposed pairs",
+     "bold": true
+    },
+    {
+     "text": " (AP/PA or two laterals) are the simplest arrangement. With equal weights the dose along the axis is flattest at midline and higher towards both surfaces; that excess grows with "
+    },
+    {
+     "text": "patient separation",
+     "bold": true
+    },
+    {
+     "text": " and shrinks with "
+    },
+    {
+     "text": "higher energy",
+     "bold": true
+    },
+    {
+     "text": ". For a midplane target taking up to about 50 Gy with low-energy megavoltage beams (cobalt, 4 to 6 MV), separations up to about "
+    },
+    {
+     "text": "18 cm",
+     "bold": true
+    },
+    {
+     "text": " are comfortable; beyond that, higher energy (10 to 18 MV) flattens the profile without more fields. The price of high energy is a cooler build-up region under both skins and, in a thin patient, an exit dose that can exceed the entry dose."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-unequal",
+   "content": [
+    {
+     "text": "Unequal weighting",
+     "bold": true
+    },
+    {
+     "text": " (2:1, 3:1) moves the high-dose region towards the heavier beam, which helps when the target is off midline (a lateralised neck, a posterior spine lesion). The heavier the weighting, the closer the plan comes to a single field, with its hot entry region. Before accepting it, look at what now sits in the hot zone: cord, bowel, the skin of the heavier field."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-three",
+   "content": [
+    {
+     "text": "Three fields.",
+     "bold": true
+    },
+    {
+     "text": " An anterior field with two anterior obliques gives a high-dose region where all three overlap and a cooler zone behind it, so in the mediastinum the obliques can spare the cord that the anterior field crosses. Opening the obliques out into a lateral pair gives a squarer distribution. An anterior field with two posterior obliques gives elongated isodoses. Three-field plans suit targets off the midline; wedges on the oblique pair correct the tilt."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-box",
+   "content": [
+    {
+     "text": "Four-field box",
+     "bold": true
+    },
+    {
+     "text": " (AP/PA plus two laterals, all meeting at one point) gives a box-shaped high-dose region and is the classic 2D pelvic technique (cervix, bladder, rectum, prostate in low-resource settings). The central dose is similar at 6 and 18 MV, but "
+    },
+    {
+     "text": "higher energy lowers the dose outside the box",
+     "bold": true
+    },
+    {
+     "text": ", notably to the femoral heads in the lateral fields; differential weighting of the two pairs reshapes it. Angling the beams gives a "
+    },
+    {
+     "text": "diamond",
+     "bold": true
+    },
+    {
+     "text": "; intersecting points offset along a line give a "
+    },
+    {
+     "text": "butterfly",
+     "bold": true
+    },
+    {
+     "text": " shape. The box borders for cervix are in 'Cervical cancer: surgery, adjuvant radiation and definitive chemoradiation'."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-noncop",
+   "content": [
+    {
+     "text": "Non-coplanar fields",
+     "bold": true
+    },
+    {
+     "text": " use couch rotation. Classic examples: two lateral fields plus a "
+    },
+    {
+     "text": "vertex",
+     "bold": true
+    },
+    {
+     "text": " field for pituitary tumours, or laterals plus a frontal field for brain tumours, with the couch at 90° for the vertex or frontal beam and the collimator turned so the lateral wedges' heels lie in the plane of the third beam. Since 3D planning, six or more beams (prostate) and seven to nine IMRT beams (head and neck) are routine."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-arc",
+   "content": [
+    {
+     "text": "Rotation and arc therapy",
+     "bold": true
+    },
+    {
+     "text": " is the limit of many fields: the beam turns around the isocentre while on. It suits small, deep, centrally placed targets, and its dose is "
+    },
+    {
+     "text": "much less sensitive to energy",
+     "bold": true
+    },
+    {
+     "text": " than fixed fields. If a sector is skipped to spare an organ, the high-dose region moves away from the skipped side, so the isocentre is placed deeper towards the skipped sector ("
+    },
+    {
+     "text": "past pointing",
+     "bold": true
+    },
+    {
+     "text": ") or extra arcs are added. Arcs spread a larger volume of normal tissue to low dose. "
+    },
+    {
+     "text": "VMAT",
+     "bold": true
+    },
+    {
+     "text": " and helical tomotherapy are its intensity-modulated forms; flattening-filter-free beams reach about 1,400 MU/min at 6 MV and 2,400 MU/min at 10 MV, which shortens SBRT treatments."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pj-combo-pearl",
+   "content": [
+    {
+     "text": "Thicker patient, higher energy; off-midline target, unequal weights or more fields; deep central target, more fields or an arc.",
+     "bold": true
+    },
+    {
+     "text": " Every extra field trades hot spots near the skin for a larger low-dose volume."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pj-pop",
+   "questionId": "q-pj-pop"
+  },
+  {
+   "type": "question",
+   "id": "b-q-pj-weight",
+   "questionId": "q-pj-weight"
+  },
+  {
+   "type": "question",
+   "id": "b-q-pj-arc",
+   "questionId": "q-pj-arc"
+  },
+  {
+   "type": "heading",
+   "id": "h-pj-shape",
+   "level": 1,
+   "text": "Field shaping: jaws, MLCs and alloy blocks",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-pj-shield-why",
+   "content": [
+    {
+     "text": "Shielding is what lets the tumour dose rise while organs stay below their limits. How much an organ can take depends on its architecture: a "
+    },
+    {
+     "text": "parallel",
+     "bold": true
+    },
+    {
+     "text": " organ (lung, liver, kidney) tolerates a high dose to part of its volume, a "
+    },
+    {
+     "text": "serial",
+     "bold": true
+    },
+    {
+     "text": " organ (cord, bowel) is limited by its hottest point. Dose-volume limits are in 'Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models'. Today the jaws and the multileaf collimator (MLC) do almost all shaping; poured alloy blocks survive mainly where no MLC exists."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-asym",
+   "content": [
+    {
+     "text": "Asymmetric jaws",
+     "bold": true
+    },
+    {
+     "text": " move independently, so one jaw can sit at the central axis and make a "
+    },
+    {
+     "text": "half-beam block",
+     "bold": true
+    },
+    {
+     "text": " with a non-divergent edge. This is the basis of the "
+    },
+    {
+     "text": "mono-isocentric",
+     "bold": true
+    },
+    {
+     "text": " breast technique: one isocentre at the junction, the Y jaws splitting the beam into the tangents below and the supraclavicular field above, the X jaws trimming lung and the opposite breast. The patient does not move between fields, set-up time roughly halves, and because a jaw transmits less than an MLC leaf, out-of-field dose falls."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-mlc",
+   "content": [
+    {
+     "text": "MLC designs differ. Varian's is a "
+    },
+    {
+     "text": "tertiary",
+     "bold": true
+    },
+    {
+     "text": " collimator below the jaws, 120 leaves with "
+    },
+    {
+     "text": "5 mm",
+     "bold": true
+    },
+    {
+     "text": " leaves across the central 20 cm and "
+    },
+    {
+     "text": "10 mm",
+     "bold": true
+    },
+    {
+     "text": " leaves outside, interlocked by a tongue-and-groove edge. Elekta's MLC replaces one jaw pair and works with backup diaphragms (newer heads use fast leaves with diaphragms only). Halcyon has no jaws: two stacked layers of 1 cm leaves offset by half a leaf, moving 5 cm/s while the gantry turns up to four times a minute. MR-linacs and newer heads use double-layer, double-focused leaves to cut leakage and penumbra. "
+    },
+    {
+     "text": "Each design changes how MLC area enters the output calculation",
+     "bold": true
+    },
+    {
+     "text": ", so every new machine's MU method is commissioned before use."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pj-trans",
+   "caption": "Typical transmission of shaping devices (measured values vary by machine; use your own)",
+   "rowHeaders": true,
+   "columns": [
+    "Device",
+    "Transmission",
+    "Notes"
+   ],
+   "rows": [
+    {
+     "id": "r-tr-jaw",
+     "cells": [
+      [
+       {
+        "text": "Collimator jaws",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "under 1%"
+       }
+      ],
+      [
+       {
+        "text": "Thickest; prefer them to define the edge nearest a critical organ or a fetus"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tr-mlc",
+     "cells": [
+      [
+       {
+        "text": "MLC leaves",
+        "bold": true
+       },
+       {
+        "text": " (single layer)"
+       }
+      ],
+      [
+       {
+        "text": "about 1.5 to 2% at 6 MV; higher at 18 MV"
+       }
+      ],
+      [
+       {
+        "text": "Plus interleaf leakage; closed leaf pairs leak far more (up to about 28% on the axis at 18 MV in an early study, less off axis)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tr-block",
+     "cells": [
+      [
+       {
+        "text": "Alloy block",
+        "bold": true
+       },
+       {
+        "text": ", 7.6 cm"
+       }
+      ],
+      [
+       {
+        "text": "about 3.5 to 5%"
+       }
+      ],
+      [
+       {
+        "text": "About 4 to 5 HVL for megavoltage beams; dose under the block is higher than this because of scatter from the open field"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tr-hvl",
+     "cells": [
+      [
+       {
+        "text": "Partial (one HVL) shield",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "50%"
+       }
+      ],
+      [
+       {
+        "text": "Used for lung or kidney transmission blocks, for example in TBI"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-mlc-pen",
+   "content": [
+    {
+     "text": "MLC edges are slightly "
+    },
+    {
+     "text": "less sharp",
+     "bold": true
+    },
+    {
+     "text": " than jaw edges: the 80 to 20% penumbra at the leaf ends is about 1 to 2.5 mm wider than at the jaws, and the stepped edge makes the isodoses ripple. The ripple is worst at d_max and fades with depth, with an opposed beam and in multi-beam plans, where MLC and alloy blocks give practically the same distribution. To fit a shape, the planner chooses how leaves meet the outline: "
+    },
+    {
+     "text": "outside",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "inside",
+     "bold": true
+    },
+    {
+     "text": " or "
+    },
+    {
+     "text": "crossing at mid-leaf",
+     "bold": true
+    },
+    {
+     "text": " (the usual choice, keeping the area right), and turns the collimator so leaves travel along the field's "
+    },
+    {
+     "text": "narrower axis",
+     "bold": true
+    },
+    {
+     "text": ". Penumbra widens in lung, especially at 18 MV, and narrows in bone."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-alloy",
+   "content": [
+    {
+     "text": "Low-melting-point alloy",
+     "bold": true
+    },
+    {
+     "text": " (Lipowitz metal, often called Cerrobend) is about "
+    },
+    {
+     "text": "50% bismuth, 26.7% lead, 13.3% tin and 10% cadmium",
+     "bold": true
+    },
+    {
+     "text": ", melts at about 70°C and has a density of 9.4 g/cm³ against 11.35 for lead, so it needs about 1.2 times the thickness of lead for the same attenuation. Blocks are cut in foam with a hot-wire cutter set to the simulator geometry and poured. A "
+    },
+    {
+     "text": "full block",
+     "bold": true
+    },
+    {
+     "text": " is usually 5 HVL (about 3% transmission) or 6 HVL (about 1.6%); thicker blocks are not worth the weight because scatter under the block, which rises with depth and field size, then dominates. Drawbacks: time, cost, heavy blocks (up to about 7 kg) that can injure staff or patients if dropped, and toxic fumes of lead and cadmium during melting."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-pj-block-trap",
+   "title": "Where people go wrong: block transmission is not the dose under the block",
+   "content": [
+    {
+     "text": "A 5 HVL block lets through about 3% of the "
+    },
+    {
+     "text": "primary",
+     "bold": true
+    },
+    {
+     "text": " beam, but the tissue under it also receives scatter from the open field around it, more at depth and for large fields. The dose to a shielded kidney or cord can be several times the stated transmission. Calculate or measure it; do not quote 3%."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-pj-india",
+   "content": [
+    {
+     "text": "Many Indian cobalt units and older linacs have "
+    },
+    {
+     "text": "no MLC",
+     "bold": true
+    },
+    {
+     "text": ", so "
+    },
+    {
+     "text": "alloy blocks are still poured",
+     "bold": true
+    },
+    {
+     "text": " in mould rooms: fume extraction, gloves and a lifting routine for heavy blocks matter there, and every block is checked on the first portal or simulator image. Without an MLC, half-beam blocking for breast or head-and-neck matching needs either asymmetric jaws (check your unit) or a beam-splitter block. Cobalt's wide geometric penumbra (from its 1 to 2 cm source) also widens the edge of every shaped field, so margins to a block edge are larger than on a linac. The IAEA's guidance on setting up a radiotherapy programme treats cobalt plus a simulator and 2D planning as a valid basic level of service, provided its physics QA is done."
+    }
+   ],
+   "sources": [
+    "IAEA TECDOC-1040: Design and implementation of a radiotherapy programme",
+    "AERB Safety Code AERB/RF-MED/SC-1"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pj-mlc",
+   "questionId": "q-pj-mlc"
+  },
+  {
+   "type": "question",
+   "id": "b-q-pj-block",
+   "questionId": "q-pj-block"
+  },
+  {
+   "type": "heading",
+   "id": "h-pj-match",
+   "level": 1,
+   "text": "Matching adjacent fields: gaps, half-beam blocks and craniospinal junctions",
+   "minutes": 11
+  },
+  {
+   "type": "text",
+   "id": "b-pj-junc-why",
+   "content": [
+    {
+     "text": "Two fields that touch on the skin "
+    },
+    {
+     "text": "overlap at depth",
+     "bold": true
+    },
+    {
+     "text": " because both diverge; two fields that meet at depth leave a "
+    },
+    {
+     "text": "cold gap on the skin",
+     "bold": true
+    },
+    {
+     "text": ". Where the overlap falls on the cord (head and neck with a low neck field, craniospinal irradiation, a long spine treated in two fields) the extra dose can cause "
+    },
+    {
+     "text": "myelopathy",
+     "bold": true
+    },
+    {
+     "text": "; where the gap falls on tumour it risks recurrence. Field edges are defined by the 50% isodose, so two matched 50% edges add up to about 100% at the chosen depth."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-gap",
+   "content": [
+    {
+     "text": "Skin gap for two adjacent fields",
+     "bold": true
+    },
+    {
+     "text": " meeting at depth d (similar triangles): S = (L₁/2) × (d/SSD₁) + (L₂/2) × (d/SSD₂), with L the field lengths at the skin. Worked example: two fields at SSD 100 cm, lengths 20 and 24 cm, matched at 5 cm: S = 10 × 0.05 + 12 × 0.05 = "
+    },
+    {
+     "text": "1.1 cm",
+     "bold": true
+    },
+    {
+     "text": ". Fields of different lengths at the same SSD can still overlap where a third field crosses them, so check the cord at its own depth and adjust the gap. A sloping surface needs a modified calculation."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-pj-methods",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-mt-angle",
+     "text": [
+      {
+       "text": "Angle the beams",
+       "bold": true
+      },
+      {
+       "text": " so their adjacent edges are parallel (tilting the gantry, or rotating the couch for a field that diverges along the couch axis)."
+      }
+     ]
+    },
+    {
+     "id": "i-mt-half",
+     "text": [
+      {
+       "text": "Half-beam block",
+       "bold": true
+      },
+      {
+       "text": " with an asymmetric jaw or a beam splitter, so both fields have non-divergent edges on a common plane; the commonest modern answer."
+      }
+     ]
+    },
+    {
+     "id": "i-mt-gap",
+     "text": [
+      {
+       "text": "Calculated skin gap",
+       "bold": true
+      },
+      {
+       "text": ", matching at a chosen depth (usually the cord or the target's midplane)."
+      }
+     ]
+    },
+    {
+     "id": "i-mt-move",
+     "text": [
+      {
+       "text": "Moving the junction (feathering)",
+       "bold": true
+      },
+      {
+       "text": " every few fractions, so any hot or cold seam is spread out."
+      }
+     ]
+    },
+    {
+     "id": "i-mt-penum",
+     "text": [
+      {
+       "text": "Penumbra generators",
+       "bold": true
+      },
+      {
+       "text": " (small wedges at the field edge) that broaden the edge so small errors matter less; little used."
+      }
+     ]
+    },
+    {
+     "id": "i-mt-block",
+     "text": [
+      {
+       "text": "Junction block",
+       "bold": true
+      },
+      {
+       "text": " over the cord where an anterior low-neck field meets lateral upper-neck fields."
+      }
+     ]
+    },
+    {
+     "id": "i-mt-imrt",
+     "text": [
+      {
+       "text": "Gradient (overlapping) junction",
+       "bold": true
+      },
+      {
+       "text": " with IMRT or VMAT: a long, intentionally graded overlap, which makes a few millimetres of set-up error matter much less."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-ortho",
+   "content": [
+    {
+     "text": "Orthogonal fields.",
+     "bold": true
+    },
+    {
+     "text": " In 2D head and neck plans, opposed lateral upper-neck fields meet an anterior low-neck field. The usual solution is a "
+    },
+    {
+     "text": "single isocentre at the match line with a half-beam block",
+     "bold": true
+    },
+    {
+     "text": " on both, so the lateral fields' lower edge and the anterior field's upper edge share a non-divergent plane. When that is not possible, a "
+    },
+    {
+     "text": "notch",
+     "bold": true
+    },
+    {
+     "text": " in the posterior-inferior corner of the lateral fields or a "
+    },
+    {
+     "text": "midline cord block",
+     "bold": true
+    },
+    {
+     "text": " on the anterior field keeps the cord out of the overlap, or the couch is turned to remove the lateral fields' divergence. A posterior spine field matched to lateral fields can also use a skin gap calculated for the depth of the cord."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-csi",
+   "content": [
+    {
+     "text": "Craniospinal irradiation",
+     "bold": true
+    },
+    {
+     "text": " (CSI) in 2D: opposed lateral brain fields meet a posterior spine field (two spine fields in a tall patient). Two rotations remove the divergence. The "
+    },
+    {
+     "text": "collimator",
+     "bold": true
+    },
+    {
+     "text": " of the brain fields is turned by "
+    },
+    {
+     "text": "arctan[(L_spine/2) ÷ SSD_spine]",
+     "bold": true
+    },
+    {
+     "text": " so their lower edge follows the diverging upper edge of the spine field; the "
+    },
+    {
+     "text": "couch",
+     "bold": true
+    },
+    {
+     "text": " is turned by "
+    },
+    {
+     "text": "arctan[(L_brain/2) ÷ SAD]",
+     "bold": true
+    },
+    {
+     "text": " so the brain fields' own divergence along the couch axis does not reach into the spine field. Worked example: spine field 36 cm long at SSD 100 → collimator about "
+    },
+    {
+     "text": "10°",
+     "bold": true
+    },
+    {
+     "text": "; brain field 20 cm long at SAD 100 → couch about "
+    },
+    {
+     "text": "6°",
+     "bold": true
+    },
+    {
+     "text": ". The junction is then moved, typically twice (after about one third and two thirds of the dose) by about 0.5 to 1 cm each time. Modern CSI uses image-guided IMRT, VMAT or protons with gradient junctions; see 'Medulloblastoma and other embryonal tumours in children: molecular groups, craniospinal dose and the COG trials'."
+    }
+   ]
+  },
+  {
+   "type": "case",
+   "id": "b-pj-case",
+   "title": "Matching a supraclavicular field to breast tangents",
+   "presentation": [
+    {
+     "text": "A 46-year-old woman needs whole-breast and supraclavicular radiation after breast conservation with four positive axillary nodes. Your centre plans in 2D on a linac with asymmetric jaws."
+    }
+   ],
+   "steps": [
+    {
+     "id": "s-pc-iso",
+     "prompt": [
+      {
+       "text": "Where do you put the isocentre?"
+      }
+     ],
+     "reveal": [
+      {
+       "text": "At the "
+      },
+      {
+       "text": "match plane",
+       "bold": true
+      },
+      {
+       "text": ", the junction between the tangents and the supraclavicular field, so one isocentre serves all fields and the patient does not move."
+      }
+     ]
+    },
+    {
+     "id": "s-pc-match",
+     "prompt": [
+      {
+       "text": "How do you make the match non-divergent?"
+      }
+     ],
+     "reveal": [
+      {
+       "text": "Close the "
+      },
+      {
+       "text": "lower Y jaw to the central axis",
+       "bold": true
+      },
+      {
+       "text": " for the supraclavicular field and the "
+      },
+      {
+       "text": "upper Y jaw",
+       "bold": true
+      },
+      {
+       "text": " for the tangents: each field then has a straight edge on the same plane. The tangents also need their "
+      },
+      {
+       "text": "posterior edge made non-divergent",
+       "bold": true
+      },
+      {
+       "text": " so they do not diverge into lung: close the posterior X jaw to the central axis as well (a quarter field). Do not turn the collimator for this, because that would tilt the half-blocked superior edge off the match plane."
+      }
+     ]
+    },
+    {
+     "id": "s-pc-gantry",
+     "prompt": [
+      {
+       "text": "The supraclavicular field is angled 10 to 15° away from the spinal cord. Does that break the match?"
+      }
+     ],
+     "reveal": [
+      {
+       "text": "No, as long as the gantry turns about the isocentre on the match plane: the half-blocked edge stays on that plane. Check on the first images that the junction shows neither a gap nor an overlap."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-pj-match-trap",
+   "title": "Where people go wrong: matching at the wrong depth",
+   "content": [
+    {
+     "text": "A gap calculated for the skin or for the target midplane may still leave an overlap at the "
+    },
+    {
+     "text": "depth of the cord",
+     "bold": true
+    },
+    {
+     "text": ", especially when the fields differ in size or a third field crosses the junction. Always ask where the critical structure sits, calculate or display the dose at that depth, and feather the junction if any seam is unavoidable."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pj-gap",
+   "questionId": "q-pj-gap"
+  },
+  {
+   "type": "question",
+   "id": "b-q-pj-csi",
+   "questionId": "q-pj-csi"
+  },
+  {
+   "type": "question",
+   "id": "b-q-pj-ortho",
+   "questionId": "q-pj-ortho"
+  },
+  {
+   "type": "heading",
+   "id": "h-pj-special",
+   "level": 1,
+   "text": "Cardiac devices, pregnancy and gonadal shielding",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-pj-cied",
+   "content": [
+    {
+     "text": "Cardiac implanted electronic devices (CIEDs)",
+     "bold": true
+    },
+    {
+     "text": ": pacemakers and implantable cardioverter-defibrillators. Modern devices use "
+    },
+    {
+     "text": "CMOS circuits, which are far more radiosensitive",
+     "bold": true
+    },
+    {
+     "text": " than older designs. Electromagnetic interference from the linac is now a minor concern; the risks are "
+    },
+    {
+     "text": "cumulative dose to the device and neutrons",
+     "bold": true
+    },
+    {
+     "text": ", which can cause sudden resets or failure at doses well below any normal-tissue limit. Published device limits differ between manufacturers and have not held up well in testing; even so, a clinically serious malfunction is uncommon. "
+    },
+    {
+     "text": "AAPM TG-203 (Miften, 2019)",
+     "bold": true
+    },
+    {
+     "text": " replaced the 1994 TG-34 report and grades risk by expected device dose, pacing dependence and beam type."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pj-tg203",
+   "caption": "CIED risk groups after AAPM TG-203 (our summary of the dose bands; the exact rules, including how pacing dependence moves a patient between groups, are in the report)",
+   "rowHeaders": true,
+   "columns": [
+    "Risk group",
+    "Typical definition",
+    "What it means"
+   ],
+   "rows": [
+    {
+     "id": "r-cd-low",
+     "cells": [
+      [
+       {
+        "text": "Low",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Expected device dose under about 2 Gy, not pacing-dependent, beams of 10 MV or less"
+       }
+      ],
+      [
+       {
+        "text": "Standard precautions; device checked as the centre's policy and cardiology advise"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cd-med",
+     "cells": [
+      [
+       {
+        "text": "Medium",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Higher device dose but still within the cumulative limit of about 5 Gy; pacing dependence raises a patient's group"
+       }
+      ],
+      [
+       {
+        "text": "Closer monitoring and a written plan to manage a malfunction"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cd-high",
+     "cells": [
+      [
+       {
+        "text": "High",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Device dose above about 5 Gy, a pacing-dependent patient at higher dose, or any "
+       },
+       {
+        "text": "neutron-producing beam",
+        "bold": true
+       },
+       {
+        "text": " (photons over 10 MV, protons, neutrons)"
+       }
+      ],
+      [
+       {
+        "text": "Cardiology plan, monitoring at each fraction with resuscitation available; consider replanning, or relocating a device that lies in the field"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-pj-cied-steps",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-cs-beam",
+     "text": [
+      {
+       "text": "Never put the device in the direct beam; keep its generator "
+      },
+      {
+       "text": "at least about 5 cm from the field edge",
+       "bold": true
+      },
+      {
+       "text": " if possible, including imaging fields."
+      }
+     ]
+    },
+    {
+     "id": "i-cs-energy",
+     "text": [
+      {
+       "text": "Use "
+      },
+      {
+       "text": "10 MV or less",
+       "bold": true
+      },
+      {
+       "text": "; any beam above 10 MV, protons or neutrons puts the patient in the high-risk group."
+      }
+     ]
+    },
+    {
+     "id": "i-cs-ct",
+     "text": [
+      {
+       "text": "Avoid scanning the device in the CT beam for more than a few seconds; confirm MRI conditionality before MR simulation."
+      }
+     ]
+    },
+    {
+     "id": "i-cs-dose",
+     "text": [
+      {
+       "text": "Estimate device dose on the plan; measure it in vivo at the first fraction if the device is within about 10 cm of the field (within about 3 cm of the edge, rely on the planning-system estimate instead). Keep the cumulative dose under about 5 Gy where possible, or under the manufacturer's threshold if that is higher."
+      }
+     ]
+    },
+    {
+     "id": "i-cs-lead",
+     "text": [
+      {
+       "text": "Do "
+      },
+      {
+       "text": "not",
+       "bold": true
+      },
+      {
+       "text": " use lead shielding over the device: it does little for scatter and complicates set-up."
+      }
+     ]
+    },
+    {
+     "id": "i-cs-lowrate",
+     "text": [
+      {
+       "text": "Prefer lower dose rates; monitor patients at the frequency their risk group sets."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-otherdev",
+   "content": [
+    {
+     "text": "Other implanted electronics, such as insulin and pain pumps, neurostimulators and cochlear implants, follow the same logic: ask the manufacturer for dose and dose-rate limits, involve the clinician who manages the device, estimate the dose and write a risk-based plan."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-fetal",
+   "content": [
+    {
+     "text": "Pregnancy.",
+     "bold": true
+    },
+    {
+     "text": " When radiation cannot wait until after delivery, the fetal dose is estimated and reduced (AAPM TG-36, Stovall 1995; out-of-field dose for modern MLC machines in AAPM TG-158, Kry 2017). Dose outside the field comes from "
+    },
+    {
+     "text": "leakage from the head, scatter from the collimator and accessories, and scatter inside the patient",
+     "bold": true
+    },
+    {
+     "text": "; it falls with distance from the field edge, and the fetus moves nearer the field as pregnancy advances. Estimate it at the fundus, umbilicus and symphysis for the stage of pregnancy. As a guide from ICRP 84, fetal doses "
+    },
+    {
+     "text": "below about 0.1 Gy",
+     "bold": true
+    },
+    {
+     "text": " carry no measurable risk of malformation; the risk of severe intellectual disability is greatest at "
+    },
+    {
+     "text": "8 to 15 weeks",
+     "bold": true
+    },
+    {
+     "text": " after conception at doses of a few tenths of a gray. Breast radiation is usually deferred until after delivery (see 'Breast radiation: toxicity, special situations and follow-up'); brain, head and neck and limb fields far from the uterus can often proceed."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-pj-fetal-steps",
+   "style": "number",
+   "items": [
+    {
+     "id": "i-ft-plan",
+     "text": [
+      {
+       "text": "Plan as if the patient were not pregnant, then adjust: smaller fields, beam angles that keep the gantry head away from the abdomen, a field edge defined by the jaws or a tertiary MLC on the fetal side (a tertiary MLC with its leaves running along the patient cut fetal dose about 2.5 to 3 times against TG-36 data in one study)."
+      }
+     ]
+    },
+    {
+     "id": "i-ft-energy",
+     "text": [
+      {
+       "text": "Choose energy carefully: avoid "
+      },
+      {
+       "text": "cobalt",
+       "bold": true
+      },
+      {
+       "text": " (high head leakage) and "
+      },
+      {
+       "text": "beams above 10 MV",
+       "bold": true
+      },
+      {
+       "text": " (neutrons); 6 MV is usual."
+      }
+     ]
+    },
+    {
+     "id": "i-ft-shield",
+     "text": [
+      {
+       "text": "Estimate the dose without shielding (phantom measurement or TG-36 data); if needed, build a shield of "
+      },
+      {
+       "text": "4 to 5 HVL of lead",
+       "bold": true
+      },
+      {
+       "text": " on a bridge over the abdomen, never resting on the patient, and check the couch load limits."
+      }
+     ]
+    },
+    {
+     "id": "i-ft-measure",
+     "text": [
+      {
+       "text": "Measure the fetal dose in a phantom with the shield in place, and in vivo during treatment."
+      }
+     ]
+    },
+    {
+     "id": "i-ft-record",
+     "text": [
+      {
+       "text": "Document the plan, brief every staff member, photograph each set-up, re-estimate as the uterus grows, and record the total fetal dose at the end."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pj-gonad",
+   "content": [
+    {
+     "text": "Gonads.",
+     "bold": true
+    },
+    {
+     "text": " Scatter to the testes or ovaries from distant fields is usually small, but some situations need active protection. For "
+    },
+    {
+     "text": "seminoma",
+     "bold": true
+    },
+    {
+     "text": " treated to para-aortic or dog-leg fields, a "
+    },
+    {
+     "text": "testicular (clamshell) shield",
+     "bold": true
+    },
+    {
+     "text": " around the scrotum cuts collimator scatter and leakage and some internal scatter; in women needing pelvic radiation who wish to preserve ovarian function, "
+    },
+    {
+     "text": "ovarian transposition",
+     "bold": true
+    },
+    {
+     "text": " out of the field before treatment is the main tool. Fertility outcomes are covered in the site notes."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pj-special-pearl",
+   "content": [
+    {
+     "text": "For a device or a fetus near the field: distance first, then energy (10 MV or less), then the jaw on that side, then measurement.",
+     "bold": true
+    },
+    {
+     "text": " Lead over a pacemaker is not a fix; lead over a pregnant abdomen is, if it sits on a bridge."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pj-cied",
+   "questionId": "q-pj-cied"
+  },
+  {
+   "type": "question",
+   "id": "b-q-pj-fetal",
+   "questionId": "q-pj-fetal"
+  },
+  {
+   "type": "summary",
+   "id": "b-pj-summary",
+   "points": [
+    {
+     "id": "p-pj-1",
+     "text": [
+      {
+       "text": "Weights: at d_max for SSD beams, at the isocentre for isocentric beams."
+      }
+     ]
+    },
+    {
+     "id": "p-pj-2",
+     "text": [
+      {
+       "text": "Opposed pair: flattest at midline; low-energy MV comfortable to about 18 cm separation; thicker needs higher energy."
+      }
+     ]
+    },
+    {
+     "id": "p-pj-3",
+     "text": [
+      {
+       "text": "Unequal weights shift the high dose towards the heavier beam; check what lies in it."
+      }
+     ]
+    },
+    {
+     "id": "p-pj-4",
+     "text": [
+      {
+       "text": "Box: higher energy lowers dose outside the box (femoral heads). Arcs: energy-insensitive; skipped sector needs past pointing."
+      }
+     ]
+    },
+    {
+     "id": "p-pj-5",
+     "text": [
+      {
+       "text": "Jaws transmit under 1%, MLC about 1.5 to 2%, 7.6 cm alloy about 3.5 to 5%; scatter makes the dose under a block higher."
+      }
+     ]
+    },
+    {
+     "id": "p-pj-6",
+     "text": [
+      {
+       "text": "MLC penumbra 1 to 2.5 mm wider than jaws; mid-leaf crossing; leaves along the narrow axis."
+      }
+     ]
+    },
+    {
+     "id": "p-pj-7",
+     "text": [
+      {
+       "text": "Lipowitz alloy: Bi 50, Pb 26.7, Sn 13.3, Cd 10; 9.4 g/cm³; 1.2 times lead thickness; 5 HVL full block."
+      }
+     ]
+    },
+    {
+     "id": "p-pj-8",
+     "text": [
+      {
+       "text": "Skin gap S = (L₁/2)(d/SSD₁) + (L₂/2)(d/SSD₂); check the cord at its own depth."
+      }
+     ]
+    },
+    {
+     "id": "p-pj-9",
+     "text": [
+      {
+       "text": "CSI: collimator arctan(½L_spine/SSD), couch arctan(½L_brain/SAD); move the junction."
+      }
+     ]
+    },
+    {
+     "id": "p-pj-10",
+     "text": [
+      {
+       "text": "CIED (TG-203): risk by device dose (about 2 and 5 Gy), pacing dependence and neutrons; at least 5 cm from the edge; 10 MV or less; no lead."
+      }
+     ]
+    },
+    {
+     "id": "p-pj-11",
+     "text": [
+      {
+       "text": "Fetus (TG-36): avoid cobalt and >10 MV; 4 to 5 HVL lead on a bridge; below 0.1 Gy no measurable malformation risk."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-pj-pop",
+   "stem": "A palliative AP/PA pelvic plan is needed for a patient with a 28 cm separation. Which change most improves dose uniformity along the axis without adding fields?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use 15 to 18 MV instead of cobalt or 6 MV"
+    },
+    {
+     "key": "B",
+     "text": "Weight the fields 2:1"
+    },
+    {
+     "key": "C",
+     "text": "Treat at extended SSD"
+    },
+    {
+     "key": "D",
+     "text": "Add bolus to both surfaces"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Unequal weights move the hot region towards one side; they do not flatten a symmetric profile.",
+     "C": "Extended SSD raises PDD slightly, but far less than a change of energy.",
+     "D": "Bolus raises skin dose; it makes the surface regions hotter, not more uniform."
+    },
+    "whyRight": "Excess dose near the surfaces of an opposed pair grows with separation and falls with energy. Beyond about **18 cm** with low-energy MV, **higher energy** is the simplest fix.",
+    "memoryCues": [
+     "Thick patient, high energy."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Shifts, not flattens.",
+     "C": "Small effect.",
+     "D": "Makes skin hotter."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 8"
+     },
+     {
+      "source": "Khan's The Physics of Radiation Therapy 6e"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "planning",
+    "2d"
+   ],
+   "teaches": [
+    "b-pj-pop"
+   ]
+  },
+  {
+   "id": "q-pj-weight",
+   "stem": "In an SSD-based 2D plan, a pair of opposed fields is weighted 1:1. What does that mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Each beam gives the same dose at its own d_max"
+    },
+    {
+     "key": "B",
+     "text": "Each beam gives the same dose at the isocentre"
+    },
+    {
+     "key": "C",
+     "text": "Each beam has the same MU"
+    },
+    {
+     "key": "D",
+     "text": "Each beam gives the same dose at midline only if separation is under 18 cm"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "That is the isocentric convention.",
+     "C": "Equal MU gives equal weights only if the beams' output factors and set-ups are identical.",
+     "D": "Weight is a normalisation convention, not a condition on separation."
+    },
+    "whyRight": "For **SSD beams the weight is the dose at d_max**; for isocentric beams it is the dose at the isocentre.",
+    "memoryCues": [
+     "SSD weight at d_max; SAD weight at isocentre."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "SAD convention.",
+     "C": "Not the definition.",
+     "D": "Unrelated."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 8"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "planning",
+    "weighting"
+   ],
+   "teaches": [
+    "b-pj-weight"
+   ]
+  },
+  {
+   "id": "q-pj-arc",
+   "stem": "A 160° arc is planned and the posterior sector is skipped to spare the rectum. How should the isocentre be placed to keep the high dose on the target?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Deeper, towards the skipped sector (past pointing)"
+    },
+    {
+     "key": "B",
+     "text": "Shallower, away from the skipped sector"
+    },
+    {
+     "key": "C",
+     "text": "Exactly at the target centre: arcs are symmetric"
+    },
+    {
+     "key": "D",
+     "text": "It does not matter at 6 MV"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The high dose already drifts away from the skipped sector; moving the isocentre that way makes it worse.",
+     "C": "A partial arc is not symmetric; its high-dose region shifts towards the irradiated side.",
+     "D": "Arcs are less sensitive to energy, but geometry still shifts the dose."
+    },
+    "whyRight": "Skipping a sector shifts the high-dose region towards the treated side, so the isocentre is placed **towards the skipped sector**, past the target centre: **past pointing**.",
+    "memoryCues": [
+     "Skip a sector, point past it."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Wrong way.",
+     "C": "Not symmetric.",
+     "D": "Geometry matters."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 8"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "planning",
+    "arc"
+   ],
+   "teaches": [
+    "b-pj-arc"
+   ]
+  },
+  {
+   "id": "q-pj-mlc",
+   "stem": "How does an MLC-shaped photon field compare with a field shaped by an alloy block?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Slightly wider penumbra with a rippled edge at shallow depth, which largely disappears in multi-beam plans"
+    },
+    {
+     "key": "B",
+     "text": "Much lower transmission than the block"
+    },
+    {
+     "key": "C",
+     "text": "Identical in every respect"
+    },
+    {
+     "key": "D",
+     "text": "A sharper edge than the collimator jaws"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Single-layer MLC transmission (about 1.5 to 2%) is lower than a typical block's but not dramatically; and leakage between and through closed leaves adds to it.",
+     "C": "The stepped edge and leaf-end penumbra differ, at least at d_max.",
+     "D": "Leaf ends give a penumbra 1 to 2.5 mm wider than the jaws."
+    },
+    "whyRight": "MLC steps make the isodoses undulate and widen the effective penumbra near d_max; the effect fades with depth and with opposed or multiple beams, where MLC and blocks give **practically the same plans**.",
+    "memoryCues": [
+     "Steps ripple at d_max, smooth at depth."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Overstated.",
+     "C": "Not identical.",
+     "D": "Jaws are sharper."
+    },
+    "references": [
+     {
+      "source": "Klein EE et al, Int J Radiat Oncol Biol Phys 1995"
+     },
+     {
+      "source": "AAPM TG-50 (Boyer 2001)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "mlc"
+   ],
+   "teaches": [
+    "b-pj-mlc-pen",
+    "b-pj-trans"
+   ]
+  },
+  {
+   "id": "q-pj-block",
+   "stem": "A full-thickness alloy block of 5 HVL is placed over the kidney in a large field. Why is the kidney dose higher than about 3% of the open-field dose?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Scatter from the surrounding open field reaches the tissue under the block, more so at depth"
+    },
+    {
+     "key": "B",
+     "text": "Alloy blocks melt slightly in the beam"
+    },
+    {
+     "key": "C",
+     "text": "5 HVL transmits 30%"
+    },
+    {
+     "key": "D",
+     "text": "The block is too close to the skin"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Alloy melts at about 70°C, far above anything the beam causes.",
+     "C": "5 HVL is (1/2)⁵, about 3%.",
+     "D": "Block-to-skin distance affects skin dose from electrons, not the deep kidney dose."
+    },
+    "whyRight": "Block transmission describes the **primary** beam. The shielded tissue also receives **scatter** from the open parts of the field, which rises with depth and field size.",
+    "memoryCues": [
+     "Block stops primary, not scatter."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "No.",
+     "C": "Arithmetic.",
+     "D": "Not the reason."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 8"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "shielding"
+   ],
+   "teaches": [
+    "b-pj-alloy",
+    "b-pj-block-trap"
+   ]
+  },
+  {
+   "id": "q-pj-gap",
+   "stem": "Two adjacent spine fields at SSD 100 cm are 30 cm and 20 cm long. What skin gap makes them meet at 6 cm depth?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1.5 cm"
+    },
+    {
+     "key": "B",
+     "text": "3.0 cm"
+    },
+    {
+     "key": "C",
+     "text": "0.9 cm"
+    },
+    {
+     "key": "D",
+     "text": "0 cm: abut them on the skin"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "That uses the full field lengths instead of the half-lengths.",
+     "C": "That counts only the longer field's divergence (15 × 6/100) and forgets the shorter one's.",
+     "D": "Abutting on the skin overlaps them at depth, over the cord."
+    },
+    "whyRight": "S = (30/2)(6/100) + (20/2)(6/100) = 0.9 + 0.6 = **1.5 cm**.",
+    "memoryCues": [
+     "Half-length times depth over SSD, for each field."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Full lengths.",
+     "C": "One field only.",
+     "D": "Overlap at depth."
+    },
+    "references": [
+     {
+      "source": "Khan's The Physics of Radiation Therapy 6e"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "planning",
+    "junction",
+    "calculation"
+   ],
+   "teaches": [
+    "b-pj-gap"
+   ]
+  },
+  {
+   "id": "q-pj-csi",
+   "stem": "In 2D craniospinal irradiation, the spine field is 40 cm long at SSD 100 cm. About what collimator rotation of the lateral brain fields matches its divergent upper edge?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 11°"
+    },
+    {
+     "key": "B",
+     "text": "About 22°"
+    },
+    {
+     "key": "C",
+     "text": "About 6°"
+    },
+    {
+     "key": "D",
+     "text": "No rotation: rotate the couch instead"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "That uses the full spine length, not half of it.",
+     "C": "That is the couch angle for a 20 cm brain field (arctan of 10/100), a different correction.",
+     "D": "The couch rotation removes the brain fields' own divergence; the collimator rotation is still needed for the spine field's."
+    },
+    "whyRight": "Collimator angle = arctan[(40/2) ÷ 100] = arctan 0.2 ≈ **11.3°**. The couch angle is a separate correction: arctan[(L_brain/2) ÷ SAD].",
+    "memoryCues": [
+     "Collimator follows the spine; couch follows the brain."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Full length.",
+     "C": "Couch angle.",
+     "D": "Both are needed."
+    },
+    "references": [
+     {
+      "source": "Khan's The Physics of Radiation Therapy 6e"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "planning",
+    "csi",
+    "junction"
+   ],
+   "teaches": [
+    "b-pj-csi"
+   ]
+  },
+  {
+   "id": "q-pj-ortho",
+   "stem": "In a 2D head and neck plan, how is overlap of the lateral upper-neck fields and the anterior low-neck field over the cord most simply avoided on a linac with asymmetric jaws?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A single isocentre on the match line with both fields half-beam blocked by the jaws"
+    },
+    {
+     "key": "B",
+     "text": "A 1 cm skin gap with separate isocentres"
+    },
+    {
+     "key": "C",
+     "text": "Higher energy for the anterior field"
+    },
+    {
+     "key": "D",
+     "text": "Weighting the lateral fields 2:1"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A skin gap leaves a cold seam that may fall on nodes, and separate isocentres add set-up error.",
+     "C": "Energy does not remove divergence.",
+     "D": "Weighting changes dose distribution, not the geometry of the junction."
+    },
+    "whyRight": "With a **half-beam block at a shared isocentre**, both edges are non-divergent on one plane, so they meet without overlap or gap. Cord notches or midline blocks are the alternatives.",
+    "memoryCues": [
+     "One isocentre, half-beam blocks."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Cold seam.",
+     "C": "Irrelevant.",
+     "D": "Irrelevant."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 8"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "planning",
+    "junction",
+    "head-neck"
+   ],
+   "teaches": [
+    "b-pj-ortho"
+   ]
+  },
+  {
+   "id": "q-pj-cied",
+   "stem": "A patient with a pacemaker, not pacing-dependent, needs radiation for a right lung cancer. The plan uses 15 MV and the estimated device dose is 0.5 Gy. How does AAPM TG-203 classify this, and what is the best change?",
+   "options": [
+    {
+     "key": "A",
+     "text": "High risk because of the beam energy; replan with 10 MV or less if possible"
+    },
+    {
+     "key": "B",
+     "text": "Low risk because the device dose is under 2 Gy; no change"
+    },
+    {
+     "key": "C",
+     "text": "Medium risk; cover the device with lead during treatment"
+    },
+    {
+     "key": "D",
+     "text": "High risk; move the device into the field edge so it can be monitored"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The device dose is low, but beams above 10 MV produce neutrons, and TG-203 manages any such plan in the high-risk group whatever the photon dose.",
+     "C": "TG-203 advises against lead over the device: it does little against neutrons and scatter and complicates set-up.",
+     "D": "The device should be kept out of the beam, ideally at least 5 cm from the field edge, including imaging fields."
+    },
+    "whyRight": "Photon beams **over 10 MV** (and protons or neutrons) put the patient in the **high-risk group** because of neutrons, which can reset or damage the device even at a low photon dose. The simplest fix is to **replan at 10 MV or less**; then a non-pacing-dependent patient with a device dose under about 2 Gy is low risk.",
+    "memoryCues": [
+     "Over 10 MV means neutrons means high risk; lead does not help."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Ignores neutrons.",
+     "C": "Lead not advised.",
+     "D": "Keep it out."
+    },
+    "references": [
+     {
+      "source": "AAPM TG-203 (Miften, Med Phys 2019)"
+     },
+     {
+      "source": "Perez & Brady 8e, ch 8"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "cied",
+    "safety"
+   ],
+   "teaches": [
+    "b-pj-tg203",
+    "b-pj-cied-steps"
+   ]
+  },
+  {
+   "id": "q-pj-fetal",
+   "stem": "A pregnant woman at 20 weeks needs urgent radiation for a cervical spine metastasis causing cord compression. Which choice best limits fetal dose?",
+   "options": [
+    {
+     "key": "A",
+     "text": "6 MV, small fields angled away from the abdomen, jaw-defined inferior edge, and a lead shield of 4 to 5 HVL on a bridge"
+    },
+    {
+     "key": "B",
+     "text": "Cobalt-60, because its lower energy scatters less"
+    },
+    {
+     "key": "C",
+     "text": "18 MV, because higher energy scatters less to the side"
+    },
+    {
+     "key": "D",
+     "text": "Lead apron draped directly on the abdomen, no measurement needed"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Cobalt units have relatively high head leakage, which adds to dose outside the field.",
+     "C": "Beams above 10 MV produce neutrons that add fetal dose.",
+     "D": "A heavy shield must not rest on the patient, and the dose should be measured with it in place."
+    },
+    "whyRight": "TG-36: plan as usual, then reduce the field, angle away, use the jaw on the fetal side, choose **about 6 MV** (not cobalt, not over 10 MV), add **4 to 5 HVL of lead on a bridge**, and measure.",
+    "memoryCues": [
+     "Fetus: 6 MV, distance, jaw, bridge shield, measure."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Leakage.",
+     "C": "Neutrons.",
+     "D": "Unsafe and unmeasured."
+    },
+    "references": [
+     {
+      "source": "AAPM TG-36 (Stovall, Med Phys 1995)"
+     },
+     {
+      "source": "AAPM TG-158 (Kry, Med Phys 2017)"
+     },
+     {
+      "source": "ICRP Publication 84 (2000)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "pregnancy",
+    "safety"
+   ],
+   "teaches": [
+    "b-pj-fetal",
+    "b-pj-fetal-steps"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-pj-weight",
+   "front": "Beam weight in SSD versus isocentric plans?",
+   "back": "SSD: dose at d_max. Isocentric: dose at the isocentre.",
+   "sourceBlockId": "b-pj-weight",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-pop",
+   "front": "Separation limit for a comfortable opposed pair at low-energy MV?",
+   "back": "About 18 cm for a midplane target up to about 50 Gy; thicker patients need higher energy.",
+   "sourceBlockId": "b-pj-pop",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-box",
+   "front": "Effect of 18 MV versus 6 MV on a four-field box?",
+   "back": "Similar central dose, lower dose outside the box (femoral heads).",
+   "sourceBlockId": "b-pj-box",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-past",
+   "front": "What is past pointing?",
+   "back": "With a skipped arc sector, placing the isocentre towards the skipped side to keep the high dose on target.",
+   "sourceBlockId": "b-pj-arc",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-asym",
+   "front": "Why use a mono-isocentric half-beam technique for breast and supraclavicular fields?",
+   "back": "A non-divergent match on one plane, no patient move, shorter set-up, less out-of-field dose.",
+   "sourceBlockId": "b-pj-asym",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-trans",
+   "front": "Transmission of jaws, MLC and alloy block?",
+   "back": "Under 1%; about 1.5 to 2% at 6 MV; about 3.5 to 5% for 7.5 cm alloy.",
+   "sourceBlockId": "b-pj-trans",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-leaf",
+   "front": "Usual MLC leaf-fitting rule?",
+   "back": "Leaves cross the outline at mid-leaf; leaves travel along the field's narrower axis.",
+   "sourceBlockId": "b-pj-mlc-pen",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-alloy",
+   "front": "Lipowitz metal composition and density?",
+   "back": "Bi 50%, Pb 26.7%, Sn 13.3%, Cd 10%; 9.4 g/cm³ (lead 11.35); about 1.2 times lead thickness.",
+   "sourceBlockId": "b-pj-alloy",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-gap",
+   "front": "Skin gap formula for adjacent fields?",
+   "back": "S = (L₁/2)(d/SSD₁) + (L₂/2)(d/SSD₂).",
+   "sourceBlockId": "b-pj-gap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-csi",
+   "front": "CSI collimator and couch angles?",
+   "back": "Collimator arctan[(L_spine/2)/SSD_spine]; couch arctan[(L_brain/2)/SAD].",
+   "sourceBlockId": "b-pj-csi",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-ortho",
+   "front": "Simplest orthogonal match in 2D head and neck?",
+   "back": "Single isocentre at the match line, half-beam blocked lateral and anterior fields.",
+   "sourceBlockId": "b-pj-ortho",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-cied",
+   "front": "TG-203 risk factors?",
+   "back": "Device dose (about 2 Gy and 5 Gy bands), pacing dependence, and any neutron-producing beam (over 10 MV, protons): high risk.",
+   "sourceBlockId": "b-pj-tg203",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-ciedrules",
+   "front": "Practical CIED rules?",
+   "back": "Out of the beam, at least 5 cm from the edge, 10 MV or less, no lead, in vivo dose if within 10 cm, monitoring by risk.",
+   "sourceBlockId": "b-pj-cied-steps",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-fetal",
+   "front": "Energy choice for a pregnant patient?",
+   "back": "About 6 MV: avoid cobalt (leakage) and over 10 MV (neutrons).",
+   "sourceBlockId": "b-pj-fetal-steps",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-fetalrisk",
+   "front": "ICRP 84 fetal dose guide?",
+   "back": "Below about 0.1 Gy no measurable malformation risk; intellectual disability risk highest at 8 to 15 weeks.",
+   "sourceBlockId": "b-pj-fetal",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pj-gonad",
+   "front": "How are gonads protected?",
+   "back": "Testicular clamshell shield for seminoma fields; ovarian transposition before pelvic RT.",
+   "sourceBlockId": "b-pj-gonad",
+   "kind": "manual"
+  }
+ ]
+}

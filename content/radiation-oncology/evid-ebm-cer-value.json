@@ -1,0 +1,3410 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "evid-ebm-cer-value",
+    "title": "Evidence-based radiation oncology: levels of evidence, GRADE, comparative effectiveness and technology assessment",
+    "book": "perez-brady-8e",
+    "chapter": 33,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 50
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      }
+    ],
+    "aliases": [
+      "Levels of evidence",
+      "GRADE approach",
+      "Comparative effectiveness research",
+      "Real-world evidence",
+      "Instrumental variable analysis",
+      "Propensity score analysis",
+      "E-value",
+      "Health technology assessment",
+      "Patient-reported outcome measures"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2211,
+      "to": 2230
+    },
+    "guidelines": [
+      "GRADE Handbook and GRADE guidelines series (Guyatt, J Clin Epidemiol 2011 onward)",
+      "Oxford Centre for Evidence-Based Medicine Levels of Evidence 2011",
+      "NCCN Categories of Evidence and Consensus (current version)",
+      "Institute of Medicine. Clinical Practice Guidelines We Can Trust, 2011",
+      "Institute of Medicine. Initial National Priorities for Comparative Effectiveness Research, 2009",
+      "HTAIn methods manual (Department of Health Research, India)",
+      "Second Panel on Cost-Effectiveness in Health and Medicine (Sanders, JAMA 2016)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-evd-level",
+    "q-evd-iv"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-evd-levels",
+      "level": 1,
+      "text": "Levels of evidence, and why a trial cannot answer every question",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-evd-why",
+      "content": [
+        {
+          "text": "Radiation oncology adopts new machines and techniques faster than most specialties, because one department treats many tumour sites and a new linac feature can be used on all of them the week it is installed. The evidence arrives far more slowly. A phase III trial takes years to design, accrue and mature, and in a disease such as prostate cancer the endpoint may come a decade later. By then the technique tested has often been replaced, and no one can run a trial for every site the technology touches. So the practical question is not \"is there a randomised trial?\" but "
+        },
+        {
+          "text": "\"how strong is the evidence we have, and is it strong enough for this decision?\"",
+          "bold": true
+        },
+        {
+          "text": " That needs a ladder of study designs and, above it, a way to grade a whole body of evidence (next section)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-evd-pyramid",
+      "caption": "The ladder of evidence for a treatment benefit (after the Oxford CEBM 2011 levels), with radiation examples",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "Design",
+        "A radiation example",
+        "Its main weakness"
+      ],
+      "rows": [
+        {
+          "id": "r-lv-1",
+          "cells": [
+            [
+              {
+                "text": "1"
+              }
+            ],
+            [
+              {
+                "text": "Systematic review of randomised trials (ideally individual patient data)"
+              }
+            ],
+            [
+              {
+                "text": "EBCTCG overview of radiation after breast-conserving surgery"
+              }
+            ],
+            [
+              {
+                "text": "Only as good as the trials pooled and the search"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lv-2",
+          "cells": [
+            [
+              {
+                "text": "2"
+              }
+            ],
+            [
+              {
+                "text": "A randomised trial (or an observational study with a dramatic effect)"
+              }
+            ],
+            [
+              {
+                "text": "A phase III trial of hypofractionated whole-breast radiation"
+              }
+            ],
+            [
+              {
+                "text": "Selected patients, ideal delivery, slow and costly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lv-3",
+          "cells": [
+            [
+              {
+                "text": "3"
+              }
+            ],
+            [
+              {
+                "text": "Non-randomised controlled cohort or follow-up study"
+              }
+            ],
+            [
+              {
+                "text": "A registry comparison of SBRT and lobectomy for stage I lung cancer"
+              }
+            ],
+            [
+              {
+                "text": "Confounding by who gets which treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lv-4",
+          "cells": [
+            [
+              {
+                "text": "4"
+              }
+            ],
+            [
+              {
+                "text": "Case series, case-control or historically controlled study"
+              }
+            ],
+            [
+              {
+                "text": "A single-centre series of re-irradiation outcomes"
+              }
+            ],
+            [
+              {
+                "text": "No fair comparison group"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lv-5",
+          "cells": [
+            [
+              {
+                "text": "5"
+              }
+            ],
+            [
+              {
+                "text": "Mechanism-based reasoning"
+              }
+            ],
+            [
+              {
+                "text": "A planning study showing a lower heart dose with protons"
+              }
+            ],
+            [
+              {
+                "text": "Shows a dose difference, not a patient outcome"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-evd-planning-trap",
+      "title": "Where people go wrong: \"the plan is better, so the patient will do better\"",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "dosimetric comparison is level 5 evidence",
+          "bold": true
+        },
+        {
+          "text": ": it proves that the dose moved, not that outcomes change. The step from dose to outcome rests on a dose-response model that may not hold for the new dose distribution. In the randomised phase II trial of IMRT against passively scattered protons for locally advanced lung cancer (Liao, JCO 2018), protons spared more lung at low doses yet did "
+        },
+        {
+          "text": "not reduce radiation pneumonitis or local failure",
+          "bold": true
+        },
+        {
+          "text": ". Plan comparisons justify a trial; they do not replace it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-evd-efficacy",
+      "content": [
+        {
+          "text": "Efficacy",
+          "bold": true
+        },
+        {
+          "text": " is what a treatment achieves under trial conditions: chosen patients, protocol delivery, central quality assurance. "
+        },
+        {
+          "text": "Effectiveness",
+          "bold": true
+        },
+        {
+          "text": " is what it achieves in ordinary practice. The gap between them has several sources. Trial participants tend to be younger and fitter than the patients we treat, and their outcomes differ from those of eligible non-participants even with the same treatment (Elting, Cancer 2006). The experimental arm may simply get more attention (extra visits, closer supportive care), so part of its benefit belongs to the care around the treatment rather than the treatment itself. And trials are expensive and slow. Pragmatic trial designs narrow the gap (see Clinical trials in radiation oncology: ethics, phases, dose finding and trial designs); observational comparative effectiveness research (section 3) tries to measure effectiveness directly. The ladder ranks designs, not individual studies: a large, careful cohort can be more trustworthy than a small, unconcealed randomised trial, which is exactly what GRADE is built to capture."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-evd-level",
+      "questionId": "q-evd-level"
+    },
+    {
+      "type": "heading",
+      "id": "h-evd-grade",
+      "level": 1,
+      "text": "Grading evidence and recommendations: GRADE and the guidelines we use",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-evd-grade-start",
+      "content": [
+        {
+          "text": "GRADE",
+          "bold": true
+        },
+        {
+          "text": " (Grading of Recommendations Assessment, Development and Evaluation) rates the "
+        },
+        {
+          "text": "certainty of evidence for each outcome",
+          "bold": true
+        },
+        {
+          "text": ", across all the studies that address it, not study by study. There are four levels: "
+        },
+        {
+          "text": "high",
+          "bold": true
+        },
+        {
+          "text": " (the true effect is probably close to the estimate), "
+        },
+        {
+          "text": "moderate",
+          "bold": true
+        },
+        {
+          "text": " (probably close, but could differ substantially), "
+        },
+        {
+          "text": "low",
+          "bold": true
+        },
+        {
+          "text": " (may differ substantially) and "
+        },
+        {
+          "text": "very low",
+          "bold": true
+        },
+        {
+          "text": " (likely to differ substantially). A body of randomised trials starts at high; observational studies start at low (or at high when their risk of bias is judged with ROBINS-I, which then does the downgrading). The rating then moves down or up for the reasons in the table. Certainty can therefore differ between outcomes of the same trials: high for local control, low for late toxicity if few patients were followed long enough."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-evd-grade-table",
+      "caption": "What moves a GRADE certainty rating, with the radiation version of each",
+      "rowHeaders": true,
+      "columns": [
+        "Domain",
+        "Direction",
+        "What it looks like in radiation oncology"
+      ],
+      "rows": [
+        {
+          "id": "r-gr-1",
+          "cells": [
+            [
+              {
+                "text": "Risk of bias"
+              }
+            ],
+            [
+              {
+                "text": "Down"
+              }
+            ],
+            [
+              {
+                "text": "Unconcealed allocation; toxicity graded by the treating doctor who knows the arm; many patients lost before late effects"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gr-2",
+          "cells": [
+            [
+              {
+                "text": "Inconsistency"
+              }
+            ],
+            [
+              {
+                "text": "Down"
+              }
+            ],
+            [
+              {
+                "text": "Trials of the same schedule disagree and no difference in dose, technique or population explains it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gr-3",
+          "cells": [
+            [
+              {
+                "text": "Indirectness"
+              }
+            ],
+            [
+              {
+                "text": "Down"
+              }
+            ],
+            [
+              {
+                "text": "2D-era trials applied to IMRT; a dosimetric or PSA endpoint standing in for survival; protons compared with photons only through separate trials"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gr-4",
+          "cells": [
+            [
+              {
+                "text": "Imprecision"
+              }
+            ],
+            [
+              {
+                "text": "Down"
+              }
+            ],
+            [
+              {
+                "text": "Few events; a confidence interval that includes both a worthwhile benefit and real harm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gr-5",
+          "cells": [
+            [
+              {
+                "text": "Publication bias"
+              }
+            ],
+            [
+              {
+                "text": "Down"
+              }
+            ],
+            [
+              {
+                "text": "Only small positive single-centre studies published; industry-funded series without a registry entry"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gr-6",
+          "cells": [
+            [
+              {
+                "text": "Large effect"
+              }
+            ],
+            [
+              {
+                "text": "Up"
+              }
+            ],
+            [
+              {
+                "text": "Relative risk below 0.5 or above 2 (one level), below 0.2 or above 5 (two levels), in studies without serious bias"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gr-7",
+          "cells": [
+            [
+              {
+                "text": "Dose-response gradient"
+              }
+            ],
+            [
+              {
+                "text": "Up"
+              }
+            ],
+            [
+              {
+                "text": "Toxicity rising steadily with dose to the organ, across studies"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gr-8",
+          "cells": [
+            [
+              {
+                "text": "Confounding that works against the finding"
+              }
+            ],
+            [
+              {
+                "text": "Up"
+              }
+            ],
+            [
+              {
+                "text": "Fitter patients went to the comparison arm, yet the treatment still looked better"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-evd-grade-rec",
+      "content": [
+        {
+          "text": "GRADE then separates the evidence from the "
+        },
+        {
+          "text": "recommendation",
+          "bold": true
+        },
+        {
+          "text": ", which is "
+        },
+        {
+          "text": "strong",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "conditional",
+          "bold": true
+        },
+        {
+          "text": " (weak). Four things set its strength: the balance of benefits and harms, the certainty of evidence, how much patients' values and preferences vary, and resource use. The Evidence-to-Decision framework adds equity, acceptability and feasibility, which matter when a guideline written for a well-equipped centre is read in one with a single cobalt unit. A strong recommendation means nearly every informed patient would choose the same; a conditional one means the choice should be shared and documented."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-evd-grade-pearl",
+      "content": [
+        {
+          "text": "Certainty and strength are different axes.",
+          "bold": true
+        },
+        {
+          "text": " High-certainty evidence can still give a conditional recommendation when the trade-off is close: in PRIME II (Kunkler, NEJM 2023), omitting breast radiation in women aged 65 or more with low-risk hormone-sensitive disease raised 10-year local recurrence (about 9.5% vs 0.9%) without changing survival, so whether to irradiate depends on what the woman values. See Early breast cancer: breast conservation, local recurrence risk and when radiation can be omitted."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-evd-grade-down",
+      "questionId": "q-evd-grade-down"
+    },
+    {
+      "type": "table",
+      "id": "b-evd-systems",
+      "caption": "Grading systems in the guidelines a radiation oncologist reads",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "How evidence and recommendations are labelled"
+      ],
+      "rows": [
+        {
+          "id": "r-sy-1",
+          "cells": [
+            [
+              {
+                "text": "NCCN"
+              }
+            ],
+            [
+              {
+                "text": "Category 1: high-level evidence, uniform consensus (at least 85% of the panel). 2A: lower-level evidence, uniform consensus. 2B: lower-level evidence, consensus (at least 50%). 3: major disagreement. Options are also marked preferred, other recommended, or useful in certain circumstances"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sy-2",
+          "cells": [
+            [
+              {
+                "text": "ASTRO"
+              }
+            ],
+            [
+              {
+                "text": "Built on GRADE: quality of evidence high, moderate, low or expert opinion; recommendation strong or conditional; agreement reached by a modified Delphi process"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sy-3",
+          "cells": [
+            [
+              {
+                "text": "ESMO"
+              }
+            ],
+            [
+              {
+                "text": "Levels of evidence I to V and grades of recommendation A to E"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sy-4",
+          "cells": [
+            [
+              {
+                "text": "ACR Appropriateness Criteria"
+              }
+            ],
+            [
+              {
+                "text": "Each option rated 1 to 9 by a panel (7 to 9 usually appropriate, 4 to 6 may be appropriate, 1 to 3 usually not appropriate)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sy-5",
+          "cells": [
+            [
+              {
+                "text": "WHO, NICE, many systematic reviews"
+              }
+            ],
+            [
+              {
+                "text": "GRADE certainty (high to very low) and strong or conditional recommendations"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-evd-nccn-trap",
+      "title": "Where people go wrong: \"category 2A means the evidence is too weak to follow\"",
+      "content": [
+        {
+          "text": "Most NCCN recommendations are "
+        },
+        {
+          "text": "category 2A",
+          "bold": true
+        },
+        {
+          "text": ": the evidence is below a randomised trial, but the panel agreed uniformly. The category describes evidence and agreement, not whether the option is good, and it says nothing about how two category 1 options compare. Read the preference label too."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-evd-trust",
+      "content": [
+        {
+          "text": "Evidence-based medicine",
+          "bold": true
+        },
+        {
+          "text": " joins the best current research with clinical expertise and the patient's values (Sackett, BMJ 1996). In radiation oncology it began, in effect, with the American College of Radiology's "
+        },
+        {
+          "text": "Patterns of Care Studies",
+          "bold": true
+        },
+        {
+          "text": " (funded from 1973): national audits of how patients were actually treated, which set standards for physics, staffing and technique and linked adherence to better outcomes. Their decision trees became clinical pathways, and pathways became guidelines. Where evidence is thin, guideline panels use structured consensus such as the "
+        },
+        {
+          "text": "Delphi method",
+          "bold": true
+        },
+        {
+          "text": ": anonymous rounds of rating with feedback, repeated until a preset level of agreement is reached. A guideline is only as trustworthy as its method. The Institute of Medicine (2011) standards ask for a transparent process, declared and managed conflicts of interest, a multidisciplinary panel with patient input, a systematic review behind each recommendation, a rating of evidence and strength, clear wording, external review and planned updating. Departments that write their own pathways reduce variation between consultants, but the same tests apply."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-evd-india-guidelines",
+      "content": [
+        {
+          "text": "Indian radiation oncologists read NCCN and ESMO alongside home-grown guidance: the "
+        },
+        {
+          "text": "National Cancer Grid",
+          "bold": true
+        },
+        {
+          "text": " (resource-stratified guidelines across its member centres), "
+        },
+        {
+          "text": "ICMR consensus documents",
+          "bold": true
+        },
+        {
+          "text": " for major sites, "
+        },
+        {
+          "text": "Tata Memorial Centre evidence-based management guidelines",
+          "bold": true
+        },
+        {
+          "text": " and AROI statements. The GRADE Evidence-to-Decision questions (cost, feasibility, equity) are where these differ most from Western guidance: for example, they accept 2D or 3D techniques, cobalt units and shorter schedules where IMRT, a linac or a long course is not available or affordable."
+        }
+      ],
+      "sources": [
+        "National Cancer Grid guidelines",
+        "ICMR consensus documents for cancer management",
+        "Tata Memorial Centre evidence-based management guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-evd-nccn",
+      "questionId": "q-evd-nccn"
+    },
+    {
+      "type": "heading",
+      "id": "h-evd-cer",
+      "level": 1,
+      "text": "Comparative effectiveness research, registries and real-world data",
+      "minutes": 12
+    },
+    {
+      "type": "text",
+      "id": "b-evd-cer-def",
+      "content": [
+        {
+          "text": "Comparative effectiveness research (CER)",
+          "bold": true
+        },
+        {
+          "text": " produces and pulls together evidence on the benefits and harms of the real alternatives for preventing, diagnosing, treating or monitoring a condition, so that patients, doctors, payers and policy makers can choose between them (the Institute of Medicine's 2009 framing). Pragmatic trials count, but in practice CER usually means "
+        },
+        {
+          "text": "observational analyses of registries, insurance claims and health records",
+          "bold": true
+        },
+        {
+          "text": ". Radiation questions studied this way include radiation against surgery (prostate cancer, stage I lung cancer), adjuvant radiation against observation, ultra-hypofractionation against conventional schedules, protons against photons and brachytherapy against external beam. The data are cheap and large and include the elderly and comorbid patients that trials leave out. Their weakness is that nobody chose the treatment at random."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-evd-sources",
+      "caption": "Where real-world radiation data come from",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Good for",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-src-1",
+          "cells": [
+            [
+              {
+                "text": "Population-based registry (SEER; India's population-based registries)"
+              }
+            ],
+            [
+              {
+                "text": "Incidence, stage, survival for a whole population"
+              }
+            ],
+            [
+              {
+                "text": "Treatment fields thin: SEER under-records radiation actually given (Jagsi, Cancer 2012); no dose or technique"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-src-2",
+          "cells": [
+            [
+              {
+                "text": "Hospital-based registry (NCDB; India's hospital-based registries)"
+              }
+            ],
+            [
+              {
+                "text": "Treatment patterns, larger treatment detail"
+              }
+            ],
+            [
+              {
+                "text": "Only reporting hospitals; no recurrence or cause of death in NCDB"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-src-3",
+          "cells": [
+            [
+              {
+                "text": "Insurance claims (e.g. SEER-Medicare)"
+              }
+            ],
+            [
+              {
+                "text": "Procedures, costs, severe toxicity that leads to a billed intervention"
+              }
+            ],
+            [
+              {
+                "text": "Coding errors; no stage, dose or symptoms; only insured populations"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-src-4",
+          "cells": [
+            [
+              {
+                "text": "Health records and institutional databases"
+              }
+            ],
+            [
+              {
+                "text": "Dose-volume data, imaging, detailed toxicity"
+              }
+            ],
+            [
+              {
+                "text": "One centre's patients and habits; missing data"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-src-5",
+          "cells": [
+            [
+              {
+                "text": "Prospective clinical or quality registries (e.g. a multicentre proton registry, a regional quality consortium)"
+              }
+            ],
+            [
+              {
+                "text": "Prespecified outcomes, patient-reported outcomes and dose collected the same way everywhere"
+              }
+            ],
+            [
+              {
+                "text": "Who chose to enrol; cost of running it"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-evd-selection",
+      "content": [
+        {
+          "text": "The central problem is "
+        },
+        {
+          "text": "confounding by indication",
+          "bold": true
+        },
+        {
+          "text": ": the reasons a patient received a treatment also affect the outcome. It is worst when "
+        },
+        {
+          "text": "radiation is compared with surgery",
+          "bold": true
+        },
+        {
+          "text": ", because surgeons operate on the fit and radiation oncologists treat everyone else, and the variables that capture fitness (performance status, lung function, frailty, social support) are often missing. In low-risk prostate cancer, where the cancer itself rarely kills within the follow-up of these databases, surgery still shows a large survival advantage after standard adjustment (Miccio, Prostate Cancer Prostatic Dis 2021): the gap measures selection, not treatment. A useful check is a "
+        },
+        {
+          "text": "negative control outcome",
+          "bold": true
+        },
+        {
+          "text": ": if a treatment appears to prevent deaths it cannot plausibly influence (heart attacks, accidents), residual confounding is present. Newer technologies add "
+        },
+        {
+          "text": "era effects",
+          "bold": true
+        },
+        {
+          "text": ": patients treated recently also benefit from PET and MRI staging, better systemic therapy and supportive care. Better staging moves small metastatic deposits into a higher stage, which improves the apparent survival of both stages without anyone living longer ("
+        },
+        {
+          "text": "stage migration",
+          "bold": true
+        },
+        {
+          "text": ", the Will Rogers phenomenon)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-evd-methods",
+      "caption": "Analytic tools for observational comparisons: what each can and cannot fix",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "What it does",
+        "What it cannot do"
+      ],
+      "rows": [
+        {
+          "id": "r-mt-1",
+          "cells": [
+            [
+              {
+                "text": "Multivariable regression (logistic, Cox)"
+              }
+            ],
+            [
+              {
+                "text": "Adjusts for measured covariates"
+              }
+            ],
+            [
+              {
+                "text": "Touch unmeasured confounders; fails if groups barely overlap"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mt-2",
+          "cells": [
+            [
+              {
+                "text": "Propensity score (matching, inverse probability weighting, stratification)"
+              }
+            ],
+            [
+              {
+                "text": "Models each patient's probability of receiving the treatment from measured covariates, then compares like with like; balance is shown, e.g. standardised mean differences under 0.1"
+              }
+            ],
+            [
+              {
+                "text": "Balance what was not measured; extreme weights make estimates unstable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mt-3",
+          "cells": [
+            [
+              {
+                "text": "Instrumental variable"
+              }
+            ],
+            [
+              {
+                "text": "Uses something that pushes patients toward one treatment but has no other route to the outcome, mimicking randomisation"
+              }
+            ],
+            [
+              {
+                "text": "Work with a weak or invalid instrument; it estimates the effect only in patients whose treatment the instrument changes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mt-4",
+          "cells": [
+            [
+              {
+                "text": "Target trial emulation"
+              }
+            ],
+            [
+              {
+                "text": "Writes the protocol of the trial one would run, then copies its eligibility, treatment strategies and time zero in the data"
+              }
+            ],
+            [
+              {
+                "text": "Remove confounding by itself; it removes design errors such as immortal time"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mt-5",
+          "cells": [
+            [
+              {
+                "text": "Sensitivity analysis (E-value, negative controls)"
+              }
+            ],
+            [
+              {
+                "text": "Asks how strong unmeasured confounding would need to be to explain the result away"
+              }
+            ],
+            [
+              {
+                "text": "Prove there is no such confounder"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-evd-iv",
+      "content": [
+        {
+          "text": "An "
+        },
+        {
+          "text": "instrumental variable",
+          "bold": true
+        },
+        {
+          "text": " must meet three conditions. It must be "
+        },
+        {
+          "text": "related to the treatment received",
+          "bold": true
+        },
+        {
+          "text": " (relevance). It must affect the outcome "
+        },
+        {
+          "text": "only through that treatment",
+          "bold": true
+        },
+        {
+          "text": " (exclusion). And it must "
+        },
+        {
+          "text": "share no causes with the outcome",
+          "bold": true
+        },
+        {
+          "text": " (independence). Typical instruments are a hospital's or region's habit of using a treatment, distance to the nearest radiation centre, or a date when policy changed. In a study of SBRT against surgery for stage I lung cancer, the instrument was how often each hospital used SBRT (Littau, JTCVS Open 2022). The objection is easy to state: hospitals that use a lot of SBRT may also have newer technology, tumour boards and academic staff, any of which could improve survival directly, and that breaks the exclusion condition. Instruments that pass all three tests are rare, and a weak one gives wide, biased estimates."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-evd-evalue",
+      "content": [
+        {
+          "text": "The E-value",
+          "bold": true
+        },
+        {
+          "text": " (VanderWeele and Ding, 2017) is the minimum strength of association, on the risk ratio scale, that an unmeasured confounder would need with both the treatment and the outcome to explain the result away. For a risk ratio RR above 1 it is "
+        },
+        {
+          "text": "RR + √(RR × (RR − 1))",
+          "bold": true
+        },
+        {
+          "text": "; for a protective effect, invert first. A hazard ratio of 0.70 (treated as a risk ratio, as is fair when the outcome is uncommon) gives 1/0.70 = 1.43, and an E-value of 1.43 + √(1.43 × 0.43) ≈ "
+        },
+        {
+          "text": "2.2",
+          "bold": true
+        },
+        {
+          "text": ". If frailty plausibly doubles both the chance of being sent for radiation and the risk of death, the finding is fragile."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-evd-ps",
+      "questionId": "q-evd-ps"
+    },
+    {
+      "type": "question",
+      "id": "b-q-evd-iv",
+      "questionId": "q-evd-iv"
+    },
+    {
+      "type": "india",
+      "id": "b-evd-india-cer",
+      "content": [
+        {
+          "text": "India's "
+        },
+        {
+          "text": "hospital-based cancer registries",
+          "bold": true
+        },
+        {
+          "text": " (ICMR-NCDIR, National Cancer Registry Programme) record first treatment for patients seen at participating hospitals, which makes them the nearest Indian equivalent of a hospital database for patterns of care, though without dose, technique or toxicity. The "
+        },
+        {
+          "text": "National Cancer Grid",
+          "bold": true
+        },
+        {
+          "text": " links several hundred cancer centres and is the natural home for prospective multicentre registries with common data items. Indian CER questions that matter locally are those that trials from elsewhere will not answer: outcomes of short schedules on cobalt and 3D-CRT, completion rates when patients travel far, and the effect of treatment gaps. Report such series with the same design safeguards (clear time zero, a stated comparison group, sensitivity analysis), and see Survival analysis, hazard ratios and reading a radiation trial critically for registry biases such as immortal time."
+        }
+      ],
+      "sources": [
+        "ICMR-NCDIR National Cancer Registry Programme: hospital-based cancer registries",
+        "National Cancer Grid"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-evd-evalue",
+      "questionId": "q-evd-evalue"
+    },
+    {
+      "type": "heading",
+      "id": "h-evd-outcomes",
+      "level": 1,
+      "text": "Measuring outcomes: response, toxicity and patient-reported outcomes",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-evd-endpoint-choice",
+      "content": [
+        {
+          "text": "Which outcome a study measures is a deliberate choice that can decide whether it succeeds. Overall survival is the hardest bar, and most radiation technologies never face it directly: survival differences between two ways of giving radiation are small and need very large trials. That is why the first claims for a new technique are nearly always about "
+        },
+        {
+          "text": "fewer side effects or better quality of life",
+          "bold": true
+        },
+        {
+          "text": ", and why those outcomes have to be measured well. Where patients often die of other causes (older men with prostate cancer), cause-specific outcomes and competing-risk methods are needed. Endpoint definitions and surrogate validation are covered in Clinical trials: endpoints, randomisation, sample size and non-inferiority; Kaplan-Meier, Cox and competing-risk analysis in Survival analysis, hazard ratios and reading a radiation trial critically."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-evd-response",
+      "content": [
+        {
+          "text": "Earlier signals are attractive because they arrive in months: imaging response (RECIST, PET), tumour markers (PSA, CEA, CA 19-9), radiomic features, and circulating tumour cells or tumour DNA. Each must be checked against the outcome it is meant to predict before it decides treatment. Response-adapted radiation shows why. In early favourable Hodgkin lymphoma, the GHSG HD16 trial (Fuchs, JCO 2019) omitted radiation after a negative PET following two cycles of chemotherapy, and 5-year progression-free survival fell (about 93% with radiation vs 86% without): a negative PET did not make radiation unnecessary (see Hodgkin lymphoma: staging, risk groups and early-stage treatment). In localised prostate cancer, PSA-based endpoints guide salvage treatment, but metastasis-free survival is the endpoint validated as a surrogate for survival."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-evd-tox",
+      "content": [
+        {
+          "text": "Toxicity is measured in three ways, each with blind spots. "
+        },
+        {
+          "text": "Clinician grading",
+          "bold": true
+        },
+        {
+          "text": " with CTCAE v5.0 at set time points is standard in trials but under-records symptoms that patients notice. "
+        },
+        {
+          "text": "Patient-reported outcomes",
+          "bold": true
+        },
+        {
+          "text": " (PRO-CTCAE items and quality-of-life questionnaires) capture those symptoms but need validated instruments and complete returns. "
+        },
+        {
+          "text": "Claims-based measures",
+          "bold": true
+        },
+        {
+          "text": " look for billing codes of diagnoses or procedures that signal a complication, for example argon plasma coagulation for rectal bleeding or urethral dilatation after prostate radiation. Claims are cheap and cover whole populations, but they count only events serious enough to lead to a coded intervention, and coding habits differ."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-evd-prom",
+      "caption": "What makes a patient-reported outcome instrument fit for use",
+      "rowHeaders": true,
+      "columns": [
+        "Property",
+        "Meaning",
+        "How it is shown"
+      ],
+      "rows": [
+        {
+          "id": "r-pr-1",
+          "cells": [
+            [
+              {
+                "text": "Content validity"
+              }
+            ],
+            [
+              {
+                "text": "The questions cover what matters to patients with this condition"
+              }
+            ],
+            [
+              {
+                "text": "Built from patient interviews and focus groups"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pr-2",
+          "cells": [
+            [
+              {
+                "text": "Reliability"
+              }
+            ],
+            [
+              {
+                "text": "Gives consistent results"
+              }
+            ],
+            [
+              {
+                "text": "Internal consistency (Cronbach's alpha, usually 0.70 or more for group comparisons); stable scores on retest when nothing has changed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pr-3",
+          "cells": [
+            [
+              {
+                "text": "Construct validity"
+              }
+            ],
+            [
+              {
+                "text": "Measures the concept it claims to"
+              }
+            ],
+            [
+              {
+                "text": "Correlates as expected with related measures and separates groups known to differ"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pr-4",
+          "cells": [
+            [
+              {
+                "text": "Responsiveness"
+              }
+            ],
+            [
+              {
+                "text": "Detects change when the patient changes"
+              }
+            ],
+            [
+              {
+                "text": "Scores move after treatment or toxicity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pr-5",
+          "cells": [
+            [
+              {
+                "text": "Interpretability"
+              }
+            ],
+            [
+              {
+                "text": "A score change can be translated into clinical meaning"
+              }
+            ],
+            [
+              {
+                "text": "A minimal clinically important difference (MCID), from anchors or roughly half a standard deviation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pr-6",
+          "cells": [
+            [
+              {
+                "text": "Low burden"
+              }
+            ],
+            [
+              {
+                "text": "Short enough to be completed"
+              }
+            ],
+            [
+              {
+                "text": "Redundant, highly correlated items removed in testing"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-evd-mcid-trap",
+      "title": "Where people go wrong: a significant quality-of-life difference that no patient would notice",
+      "content": [
+        {
+          "text": "A large trial can make a 3-point difference on a 100-point scale statistically significant. For the EORTC QLQ-C30, changes of about "
+        },
+        {
+          "text": "10 points",
+          "bold": true
+        },
+        {
+          "text": " are classically taken as a moderate change that patients notice (Osoba 1998), and later work gives smaller, scale-specific thresholds. Compare the difference with the instrument's MCID, and look at the proportion of patients who crossed it, before calling a technique \"better tolerated\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-evd-india-prom",
+      "content": [
+        {
+          "text": "Quality-of-life instruments used in India must be "
+        },
+        {
+          "text": "translated and culturally validated",
+          "bold": true
+        },
+        {
+          "text": " versions (the EORTC questionnaires and FACT scales exist in several Indian languages), and many patients need interviewer administration, which itself shifts answers. "
+        },
+        {
+          "text": "Financial toxicity",
+          "bold": true
+        },
+        {
+          "text": " is a central outcome here: much cancer care is paid out of pocket, and for radiation the costs of travel, lodging and lost wages over a 5 to 7 week course can exceed the treatment fee. Studies comparing schedules or techniques in India should collect these costs and treatment completion, not only clinician-graded toxicity."
+        }
+      ],
+      "sources": [
+        "EORTC Quality of Life Group translation programme",
+        "FACIT measurement system translations"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-evd-mcid",
+      "questionId": "q-evd-mcid"
+    },
+    {
+      "type": "question",
+      "id": "b-q-evd-claims",
+      "questionId": "q-evd-claims"
+    },
+    {
+      "type": "heading",
+      "id": "h-evd-hta",
+      "level": 1,
+      "text": "Technology assessment and cost-effectiveness",
+      "minutes": 13
+    },
+    {
+      "type": "text",
+      "id": "b-evd-hta-def",
+      "content": [
+        {
+          "text": "Health technology assessment (HTA)",
+          "bold": true
+        },
+        {
+          "text": " asks whether a new technology works, for whom, at what cost and with what effect on equity and services, so a health system can decide whether to pay for it. Regulatory clearance answers a narrower question. In the US, most radiation devices are cleared through the "
+        },
+        {
+          "text": "510(k)",
+          "bold": true
+        },
+        {
+          "text": " route by showing they are substantially equivalent to an existing device, which tests safety and similarity, not benefit (device classes, clearance and billing codes are in \"Value and payment in radiation oncology: the value equation, payment models, regulation and India's schemes\"); a device with no equivalent can use the "
+        },
+        {
+          "text": "De Novo",
+          "bold": true
+        },
+        {
+          "text": " route, as PET-guided (biology-guided) delivery did. Software and AI tools follow the same routes (see AI outcome prediction, radiomics, model validation, pitfalls and regulation). After clearance, adoption follows payment more than evidence. "
+        },
+        {
+          "text": "Coverage with evidence development",
+          "bold": true
+        },
+        {
+          "text": " links the two: a payer funds the new technology only for patients treated within a registry or trial that collects outcomes. NHS England's Commissioning through Evaluation programme did this for SABR in oligometastatic disease from 2015 and moved to routine funding after the registry data and SABR-COMET (see Oligometastatic disease: ESTRO-EORTC classification, SABR-COMET and the trials, and SBRT for liver and lung metastases). HTA bodies include NICE and the NIHR HTA programme in England, the US Veterans Affairs value framework and, in India, HTAIn."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-evd-cea-table",
+      "caption": "The parts of a cost-effectiveness model",
+      "rowHeaders": true,
+      "columns": [
+        "Element",
+        "The question it answers",
+        "Usual choice"
+      ],
+      "rows": [
+        {
+          "id": "r-ce-1",
+          "cells": [
+            [
+              {
+                "text": "Comparators"
+              }
+            ],
+            [
+              {
+                "text": "What is the new technology compared with?"
+              }
+            ],
+            [
+              {
+                "text": "Current standard practice, not a straw man"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ce-2",
+          "cells": [
+            [
+              {
+                "text": "Perspective"
+              }
+            ],
+            [
+              {
+                "text": "Whose costs count?"
+              }
+            ],
+            [
+              {
+                "text": "Health system or payer; societal adds patient travel, lost work, carers"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ce-3",
+          "cells": [
+            [
+              {
+                "text": "Time horizon"
+              }
+            ],
+            [
+              {
+                "text": "How long is followed?"
+              }
+            ],
+            [
+              {
+                "text": "Lifetime for curative treatment; shorter if only acute effects differ"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ce-4",
+          "cells": [
+            [
+              {
+                "text": "Health states and transitions"
+              }
+            ],
+            [
+              {
+                "text": "What can happen to the patient, and how likely is each move?"
+              }
+            ],
+            [
+              {
+                "text": "E.g. well, late toxicity, recurrence, death; probabilities from trials where possible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ce-5",
+          "cells": [
+            [
+              {
+                "text": "Utilities"
+              }
+            ],
+            [
+              {
+                "text": "How good is life in each state?"
+              }
+            ],
+            [
+              {
+                "text": "A value from 0 (dead) to 1 (full health)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ce-6",
+          "cells": [
+            [
+              {
+                "text": "Costs"
+              }
+            ],
+            [
+              {
+                "text": "What does each treatment and each state cost?"
+              }
+            ],
+            [
+              {
+                "text": "Valued from the chosen perspective"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ce-7",
+          "cells": [
+            [
+              {
+                "text": "Discounting"
+              }
+            ],
+            [
+              {
+                "text": "How are future costs and benefits weighted?"
+              }
+            ],
+            [
+              {
+                "text": "3% a year in US and Indian methods; 3.5% for NICE"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ce-8",
+          "cells": [
+            [
+              {
+                "text": "Uncertainty"
+              }
+            ],
+            [
+              {
+                "text": "How sure are we?"
+              }
+            ],
+            [
+              {
+                "text": "One-way and probabilistic sensitivity analysis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-evd-qaly",
+      "content": [
+        {
+          "text": "A cost-effectiveness model counts effect in "
+        },
+        {
+          "text": "quality-adjusted life years (QALYs)",
+          "bold": true
+        },
+        {
+          "text": ": the time spent in each health state multiplied by its "
+        },
+        {
+          "text": "utility",
+          "bold": true
+        },
+        {
+          "text": " (0 for death, 1 for full health), added up over the states. Utilities come from the standard gamble, the time trade-off or a questionnaire such as EQ-5D scored with a national value set (India has its own EQ-5D-5L set, published in 2022). How each method is run, and how the QALY differs from the DALY, are taught in \"Cost-effectiveness and costing in radiation oncology: QALYs, ICERs, thresholds, sensitivity analysis and TDABC\"; here they are the inputs to the worked case below."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-evd-icer",
+      "content": [
+        {
+          "text": "The result is the "
+        },
+        {
+          "text": "incremental cost-effectiveness ratio (ICER)",
+          "bold": true
+        },
+        {
+          "text": ": the extra cost of the new option divided by the extra QALYs it gives. An option that costs less and gives more QALYs "
+        },
+        {
+          "text": "dominates",
+          "bold": true
+        },
+        {
+          "text": " and needs no threshold; one that costs more and gives less is dominated. Otherwise the ICER is set against a "
+        },
+        {
+          "text": "willingness-to-pay threshold",
+          "bold": true
+        },
+        {
+          "text": ": in the US there is no official figure and about $100,000 to $150,000 per QALY is the range most used now; NICE in England uses about £20,000 to £30,000; HTAIn in India uses "
+        },
+        {
+          "text": "1 times GDP per capita per QALY",
+          "bold": true
+        },
+        {
+          "text": ". Decision trees, Markov models, extended dominance and probabilistic sensitivity analysis are worked through in the same cost-effectiveness note; the case below walks the chain once, from the ratio to the decision."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-evd-cea-trap",
+      "title": "Where people go wrong: forgetting that machine time is the scarce resource",
+      "content": [
+        {
+          "text": "A cost per QALY prices money, but in many departments, and in most Indian ones, the binding limit is "
+        },
+        {
+          "text": "linac or cobalt time",
+          "bold": true
+        },
+        {
+          "text": ". A longer schedule then carries an opportunity cost that no ICER shows: the patients who wait, or are never treated. Count capacity alongside the ratio. Hypofractionation is valuable partly because it frees machine time for the next patient."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-evd-india-hta",
+      "content": [
+        {
+          "text": "HTAIn",
+          "bold": true
+        },
+        {
+          "text": " (Health Technology Assessment in India), set up in 2017 under the Department of Health Research, appraises technologies for the Union health ministry, the states and the Ayushman Bharat PM-JAY benefit packages. Its method uses a health-system perspective (with patients' out-of-pocket costs reported alongside), 3% discounting and a threshold of 1 times GDP per capita per QALY, about ₹2 lakh or a little more in recent years (the figure moves with each year's GDP estimate). Costing work from PGIMER Chandigarh and others gives Indian costs for radiotherapy techniques. Because linac and cobalt time is short across much of India, schedules tested in Indian trials, such as the 1-week breast schedule of HYPORT-Adjuvant (Tata Medical Center, Kolkata), matter for access as much as for cost."
+        }
+      ],
+      "sources": [
+        "HTAIn, Department of Health Research, Ministry of Health and Family Welfare",
+        "HTAIn methods manual",
+        "Ayushman Bharat PM-JAY health benefit packages"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-evd-lesson",
+      "title": "Work out one ICER and decide whether a regional centre should adopt IMRT",
+      "minutes": 7,
+      "reason": "Cost-effectiveness is a chain: incremental cost, incremental QALYs, the ratio, the threshold, the uncertainty and the perspective. Doing each step on one set of numbers shows where the usual errors enter better than reading the formula.",
+      "intro": "One constructed costing, four steps, from the ratio to what it means for the department.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "constructed teaching example",
+          "bold": true
+        },
+        {
+          "text": ", not a real analysis. A regional cancer centre in India compares IMRT with 3D-CRT for patients with head and neck cancer. Per patient, discounted over a lifetime: 3D-CRT costs "
+        },
+        {
+          "text": "₹1,10,000",
+          "bold": true
+        },
+        {
+          "text": " and gives "
+        },
+        {
+          "text": "3.60 QALYs",
+          "bold": true
+        },
+        {
+          "text": ". IMRT costs ₹1,75,000 to plan and deliver but saves ₹15,000 of later dental and xerostomia care, a total of "
+        },
+        {
+          "text": "₹1,60,000",
+          "bold": true
+        },
+        {
+          "text": ", and gives "
+        },
+        {
+          "text": "3.80 QALYs",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-evd-icer",
+          "prompt": "What is the ICER of IMRT against 3D-CRT?",
+          "hint": "Divide the difference in total cost by the difference in QALYs.",
+          "why": [
+            {
+              "text": "Incremental cost ₹1,60,000 − ₹1,10,000 = "
+            },
+            {
+              "text": "₹50,000",
+              "bold": true
+            },
+            {
+              "text": "; incremental QALYs 3.80 − 3.60 = "
+            },
+            {
+              "text": "0.20",
+              "bold": true
+            },
+            {
+              "text": ". ICER = 50,000 / 0.20 = "
+            },
+            {
+              "text": "₹2,50,000 per QALY",
+              "bold": true
+            },
+            {
+              "text": ". The downstream saving belongs in the total cost."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-evd-250",
+              "text": "₹2,50,000 per QALY",
+              "right": true
+            },
+            {
+              "id": "op-evd-325",
+              "text": "₹3,25,000 per QALY",
+              "why": "That uses ₹65,000, the delivery cost difference, and leaves out the ₹15,000 saved later."
+            },
+            {
+              "id": "op-evd-42",
+              "text": "About ₹42,000 per QALY",
+              "why": "That is IMRT's total cost divided by its QALYs, an average ratio; decisions need the incremental one."
+            },
+            {
+              "id": "op-evd-dom",
+              "text": "IMRT dominates",
+              "why": "Dominance needs lower cost and more QALYs; IMRT costs more here."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-evd-threshold",
+          "prompt": "Take the threshold as ₹2,30,000 per QALY (about one GDP per capita). What does the base case show?",
+          "adds": [
+            {
+              "text": "Threshold: ₹2,30,000 per QALY."
+            }
+          ],
+          "why": [
+            {
+              "text": "₹2,50,000 is "
+            },
+            {
+              "text": "just above",
+              "bold": true
+            },
+            {
+              "text": " the threshold, so at base-case values IMRT is not cost-effective, but only by a small margin. A result this close calls for the uncertainty analysis before any decision."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-evd-above",
+              "text": "Slightly above the threshold: not cost-effective at base case, and close enough that uncertainty decides",
+              "right": true
+            },
+            {
+              "id": "op-evd-ce",
+              "text": "Cost-effective, because IMRT gives more QALYs",
+              "why": "More QALYs at a higher cost is judged by the ratio against the threshold, not by QALYs alone."
+            },
+            {
+              "id": "op-evd-never",
+              "text": "Never cost-effective in India",
+              "why": "One base case near the threshold cannot support \"never\"; sensitivity analysis may change it."
+            },
+            {
+              "id": "op-evd-cheap",
+              "text": "Cost-saving, because of the ₹15,000 saved",
+              "why": "The saving is already in the total; IMRT still costs ₹50,000 more."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-evd-sens",
+          "prompt": "The QALY gain rests on one small utility study of xerostomia. If the true gain is 0.25 QALYs, the ICER is ₹2,00,000. What should the analysts do?",
+          "adds": [
+            {
+              "text": "One-way sensitivity: ΔQALY 0.25 gives ICER ₹2,00,000 per QALY."
+            }
+          ],
+          "hint": "One input flips the answer.",
+          "why": [
+            {
+              "text": "When a plausible change in one input moves the ICER across the threshold, the decision is "
+            },
+            {
+              "text": "sensitive to that input",
+              "bold": true
+            },
+            {
+              "text": ". Run a probabilistic sensitivity analysis and report the probability that IMRT is cost-effective at ₹2,30,000; the value of better utility data may itself be worth estimating."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-evd-psa",
+              "text": "Report the decision as uncertain, run a probabilistic analysis and give the probability that IMRT is cost-effective",
+              "right": true
+            },
+            {
+              "id": "op-evd-pick",
+              "text": "Report the 0.25 result, because it favours the better technique",
+              "why": "Choosing the input that gives the wanted answer is bias, not analysis."
+            },
+            {
+              "id": "op-evd-ignore",
+              "text": "Keep the base case and ignore the sensitivity result",
+              "why": "Hiding a threshold-crossing sensitivity result misleads the decision maker."
+            },
+            {
+              "id": "op-evd-qaly",
+              "text": "Drop QALYs and compare life-years instead",
+              "why": "IMRT's benefit here is quality of life; life-years would erase it."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-evd-persp",
+          "prompt": "Sort each cost: counted from the health-system perspective, or only when the societal perspective is used?",
+          "why": [
+            {
+              "text": "The health system counts what it pays for: planning, QA, machine and staff time, treatment of complications. The "
+            },
+            {
+              "text": "societal perspective",
+              "bold": true
+            },
+            {
+              "text": " adds costs borne by patients and families, such as travel, lodging and lost earnings, which in India can be as large as the treatment fee."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-evd-sys",
+              "label": "Health system"
+            },
+            {
+              "id": "bin-evd-soc",
+              "label": "Societal only"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-evd-qa",
+              "text": "Physics time for IMRT plan quality assurance",
+              "bin": "bin-evd-sys",
+              "why": "The centre pays its physicists."
+            },
+            {
+              "id": "it-evd-linac",
+              "text": "Extra linac minutes per fraction",
+              "bin": "bin-evd-sys",
+              "why": "Machine time is a health-system resource."
+            },
+            {
+              "id": "it-evd-dental",
+              "text": "Dental extractions for radiation caries",
+              "bin": "bin-evd-sys",
+              "why": "Treating a complication is a care cost."
+            },
+            {
+              "id": "it-evd-travel",
+              "text": "The patient's bus fares and lodging for six weeks",
+              "bin": "bin-evd-soc",
+              "why": "Borne by the patient, not the provider."
+            },
+            {
+              "id": "it-evd-wages",
+              "text": "Wages lost by the son who accompanies him",
+              "bin": "bin-evd-soc",
+              "why": "A productivity cost to the family."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Working one ICER. "
+        },
+        {
+          "text": "Step 1:",
+          "bold": true
+        },
+        {
+          "text": " incremental cost ₹1,60,000 − ₹1,10,000 = ₹50,000 (downstream savings included); incremental QALYs 3.80 − 3.60 = 0.20; ICER = ₹2,50,000 per QALY. An average ratio (total cost / total QALYs) is the wrong measure. "
+        },
+        {
+          "text": "Step 2:",
+          "bold": true
+        },
+        {
+          "text": " against a threshold of about one GDP per capita (₹2,30,000) the base case is just above, so not cost-effective but close. "
+        },
+        {
+          "text": "Step 3:",
+          "bold": true
+        },
+        {
+          "text": " if the QALY gain is 0.25, the ICER falls to ₹2,00,000 and crosses the threshold, so the decision is sensitive to the utility estimate: run a probabilistic analysis and report the probability of cost-effectiveness. "
+        },
+        {
+          "text": "Step 4:",
+          "bold": true
+        },
+        {
+          "text": " the health-system perspective counts planning, QA, machine time and complication care; the societal perspective adds patient travel, lodging and lost family earnings."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-evd-ced",
+      "questionId": "q-evd-ced"
+    },
+    {
+      "type": "summary",
+      "id": "b-evd-summary",
+      "points": [
+        {
+          "id": "p-evd-ladder",
+          "text": [
+            {
+              "text": "Ladder: systematic review of RCTs, RCT, cohort, case series, mechanism. Planning studies are mechanism only."
+            }
+          ]
+        },
+        {
+          "id": "p-evd-eff",
+          "text": [
+            {
+              "text": "Efficacy (trial conditions) is not effectiveness (ordinary practice)."
+            }
+          ]
+        },
+        {
+          "id": "p-evd-grade",
+          "text": [
+            {
+              "text": "GRADE rates certainty per outcome: RCTs start high, observational low; down for bias, inconsistency, indirectness, imprecision, publication bias; up for large effect, dose-response, opposing confounding."
+            }
+          ]
+        },
+        {
+          "id": "p-evd-rec",
+          "text": [
+            {
+              "text": "Recommendations are strong or conditional; certainty and strength are separate."
+            }
+          ]
+        },
+        {
+          "id": "p-evd-nccn",
+          "text": [
+            {
+              "text": "NCCN 1, 2A, 2B, 3 combine evidence level and panel agreement; preference is labelled separately."
+            }
+          ]
+        },
+        {
+          "id": "p-evd-cer",
+          "text": [
+            {
+              "text": "CER on registries and claims: confounding by indication (worst for surgery vs RT), era effects, stage migration."
+            }
+          ]
+        },
+        {
+          "id": "p-evd-tools",
+          "text": [
+            {
+              "text": "Propensity scores balance measured covariates only; instruments need relevance, exclusion and independence; target trial emulation fixes time zero; E-values size the confounding needed."
+            }
+          ]
+        },
+        {
+          "id": "p-evd-pro",
+          "text": [
+            {
+              "text": "PRO instruments need validity, reliability, responsiveness and an MCID; claims see only coded interventions."
+            }
+          ]
+        },
+        {
+          "id": "p-evd-icer",
+          "text": [
+            {
+              "text": "ICER = Δcost / ΔQALY against a threshold (USA about $100,000 to 150,000; NICE about £20,000 to 30,000; HTAIn 1 times GDP per capita per QALY); dominance needs no threshold; test uncertainty; count machine time too."
+            }
+          ]
+        },
+        {
+          "id": "p-evd-ced",
+          "text": [
+            {
+              "text": "Clearance tests safety and equivalence, not benefit; coverage with evidence development pays while outcomes are collected."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-evd-level",
+      "stem": [
+        {
+          "text": "A treatment-planning study of 20 patients with oesophageal cancer shows that intensity-modulated protons lower mean heart dose by 6 Gy compared with VMAT. Where does this sit as evidence that protons improve survival?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Level 2: each patient acts as their own control, like a crossover trial"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Level 3: it compares two treatments in the same cohort"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Level 5: mechanism-based reasoning; it shows a dose difference, not an outcome"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Level 1: dosimetry is objective, so it cannot be biased"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Both plans being made for the same patient sounds like a crossover, but no patient received either treatment for the study and no outcome was measured."
+            }
+          ],
+          "B": [
+            {
+              "text": "It does compare two techniques, but a cohort study follows real patients to real outcomes; a planning study follows none."
+            }
+          ],
+          "D": [
+            {
+              "text": "The dose calculation is objective, but the claim about survival depends on a dose-outcome model that the study does not test."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A planning study is "
+          },
+          {
+            "text": "mechanism-based reasoning",
+            "bold": true
+          },
+          {
+            "text": ": it shows the dose moved. Whether a 6 Gy lower heart dose improves survival needs outcome evidence, ideally a randomised trial; in lung cancer, better proton dosimetry did not reduce pneumonitis in the randomised comparison (Liao 2018)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Plan comparison = dose proven, outcome not."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No outcome measured."
+            }
+          ],
+          "B": [
+            {
+              "text": "No patients followed."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Objective dose is not an objective outcome."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "OCEBM Levels of Evidence Working Group, Oxford 2011"
+          },
+          {
+            "source": "Liao Z et al. J Clin Oncol 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "levels of evidence"
+      ],
+      "teaches": [
+        "b-evd-pyramid",
+        "b-evd-planning-trap"
+      ]
+    },
+    {
+      "id": "q-evd-grade-down",
+      "stem": [
+        {
+          "text": "Four randomised trials compare two fractionation schedules for late rectal toxicity. In all of them toxicity was graded by the treating clinicians, who knew the arm, and the pooled confidence interval runs from a meaningful benefit to meaningful harm. What GRADE certainty does this outcome get?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "High, because all four studies are randomised"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Moderate: down one level for imprecision only"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Low: down one level for risk of bias and one for imprecision"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Very low, because toxicity is a secondary endpoint"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Randomised evidence does start at high, but the start is only the start; the domains then move it."
+            }
+          ],
+          "B": [
+            {
+              "text": "The wide interval is the obvious problem, but unblinded grading of a subjective outcome is a separate risk of bias."
+            }
+          ],
+          "D": [
+            {
+              "text": "Being a secondary endpoint is not itself a GRADE domain; the rating follows the five reasons to downgrade."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Start at "
+          },
+          {
+            "text": "high",
+            "bold": true
+          },
+          {
+            "text": " (randomised), move down one for "
+          },
+          {
+            "text": "risk of bias",
+            "bold": true
+          },
+          {
+            "text": " (unblinded assessment of a subjective outcome) and one for "
+          },
+          {
+            "text": "imprecision",
+            "bold": true
+          },
+          {
+            "text": " (the interval includes benefit and harm): "
+          },
+          {
+            "text": "low",
+            "bold": true
+          },
+          {
+            "text": " certainty."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "RCT starts high; count the downgrades."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Ignores the domains."
+            }
+          ],
+          "B": [
+            {
+              "text": "Misses risk of bias."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a GRADE reason."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Guyatt GH et al. GRADE guidelines series, J Clin Epidemiol 2011"
+          },
+          {
+            "source": "GRADE Handbook (GRADE Working Group)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "GRADE"
+      ],
+      "teaches": [
+        "b-evd-grade-start",
+        "b-evd-grade-table"
+      ]
+    },
+    {
+      "id": "q-evd-nccn",
+      "stem": [
+        {
+          "text": "An NCCN radiation option is marked category 2B. What does that mean?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It rests on randomised evidence but half the panel disagreed"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It rests on lower-level evidence and most, but not nearly all, of the panel agreed it is appropriate"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It is the second-preferred option after the category 1 option"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The panel disagreed so strongly that it is not recommended"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Category numbers do combine evidence and agreement, but 2 means evidence below the high level, not randomised evidence."
+            }
+          ],
+          "C": [
+            {
+              "text": "The number sounds like a ranking, but NCCN shows preference separately (preferred, other recommended, certain circumstances)."
+            }
+          ],
+          "D": [
+            {
+              "text": "Major disagreement is category 3, not 2B."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "2B: lower-level evidence, with consensus",
+            "bold": true
+          },
+          {
+            "text": " (at least half the panel, but short of the 85% uniform consensus of 2A)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "NCCN: 1 high + uniform; 2A lower + uniform; 2B lower + consensus; 3 disagreement."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong evidence level."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Preference is labelled separately."
+            }
+          ],
+          "D": [
+            {
+              "text": "That is category 3."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN Categories of Evidence and Consensus (NCCN Guidelines, current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "guidelines"
+      ],
+      "teaches": [
+        "b-evd-systems",
+        "b-evd-nccn-trap"
+      ]
+    },
+    {
+      "id": "q-evd-ps",
+      "stem": [
+        {
+          "text": "A propensity-matched analysis of a national database finds that patients given SBRT for stage I lung cancer had worse overall survival than those given lobectomy. After matching, every recorded covariate is balanced. What is the best reading?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "SBRT causes worse survival, because measured confounding has been removed"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The difference may still reflect fitness and lung function that the database does not record"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The result is unreliable only if the number of patients is small"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Matching has created immortal time bias"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Good balance on measured covariates is reassuring, but a propensity score is built only from what was recorded; frailty and FEV1 are not."
+            }
+          ],
+          "C": [
+            {
+              "text": "A large sample shrinks the confidence interval, but bias does not shrink with sample size; a precise wrong answer is still wrong."
+            }
+          ],
+          "D": [
+            {
+              "text": "Immortal time comes from how time zero is set, not from matching itself."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Propensity methods "
+          },
+          {
+            "text": "balance measured covariates only",
+            "bold": true
+          },
+          {
+            "text": ". Patients sent for SBRT are usually those judged unfit for surgery for reasons the database does not hold, so "
+          },
+          {
+            "text": "unmeasured confounding",
+            "bold": true
+          },
+          {
+            "text": " can explain the survival gap. Randomised comparisons, not database studies, have to settle this question."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Propensity balances the measured; frailty is unmeasured."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Ignores unmeasured confounding."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Size does not cure bias."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong bias."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Meyer AM et al. Semin Radiat Oncol 2014"
+          },
+          {
+            "source": "Rosenbaum PR, Rubin DB. Biometrika 1983"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "comparative effectiveness"
+      ],
+      "teaches": [
+        "b-evd-selection",
+        "b-evd-methods"
+      ]
+    },
+    {
+      "id": "q-evd-iv",
+      "stem": [
+        {
+          "text": "Investigators use each hospital's overall rate of SBRT use as an instrumental variable to compare SBRT with surgery. Which finding would most undermine this instrument?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Hospitals with high SBRT use treat more patients in total"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Hospitals with high SBRT use are mostly academic centres with tumour boards and better supportive care"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The hospital's SBRT rate strongly predicts which treatment a patient receives"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Some patients at high-use hospitals still had surgery"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Volume is worth checking, but a busy hospital is not by itself a route to better survival unless volume also brings better care."
+            }
+          ],
+          "C": [
+            {
+              "text": "This is the relevance condition being met, which an instrument needs; it strengthens the instrument."
+            }
+          ],
+          "D": [
+            {
+              "text": "Instruments only need to shift the probability of treatment; not everyone has to follow it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "An instrument must affect the outcome "
+          },
+          {
+            "text": "only through the treatment",
+            "bold": true
+          },
+          {
+            "text": ". If high-SBRT hospitals also give better care in other ways, the instrument has its own path to survival and the "
+          },
+          {
+            "text": "exclusion condition fails",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Instrument: moves the treatment, touches the outcome by no other road."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not itself a path to the outcome."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "That is relevance: needed."
+            }
+          ],
+          "D": [
+            {
+              "text": "Instruments shift probability only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Littau MJ et al. JTCVS Open 2022"
+          },
+          {
+            "source": "Meyer AM et al. Semin Radiat Oncol 2014"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "comparative effectiveness"
+      ],
+      "teaches": [
+        "b-evd-iv"
+      ]
+    },
+    {
+      "id": "q-evd-evalue",
+      "stem": [
+        {
+          "text": "An observational study reports that adjuvant radiation is associated with lower mortality, hazard ratio 0.70, and gives an E-value of 2.2. What does this tell you?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "There is a 2.2% chance that the result is due to confounding"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "An unmeasured confounder would need a risk ratio of at least about 2.2 with both treatment and death to explain the result away"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Radiation reduces mortality 2.2-fold"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The study needed 2.2 times as many patients to be conclusive"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It is a single number about confounding, which makes a probability tempting, but the E-value is a strength of association, not a chance."
+            }
+          ],
+          "C": [
+            {
+              "text": "The 0.70 hazard ratio is the effect; the E-value is calculated from it but is not itself an effect size."
+            }
+          ],
+          "D": [
+            {
+              "text": "Sample size affects precision, which the E-value does not address."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The E-value is the "
+          },
+          {
+            "text": "minimum joint strength",
+            "bold": true
+          },
+          {
+            "text": " (risk ratio scale) an unmeasured confounder needs with treatment and outcome to erase the association. Here about 2.2; ask whether frailty or performance status could be that strong."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "E-value: how strong would the hidden confounder have to be?"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not a probability."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the effect."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not about sample size."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "VanderWeele TJ, Ding P. Ann Intern Med 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "comparative effectiveness"
+      ],
+      "teaches": [
+        "b-evd-evalue"
+      ]
+    },
+    {
+      "id": "q-evd-mcid",
+      "stem": [
+        {
+          "text": "A trial of 1,200 patients reports that a new technique improved EORTC QLQ-C30 global health status by 3 points at one year (P = 0.01). How should this be described?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A clear quality-of-life benefit, because P is below 0.05"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Statistically significant, but smaller than the change patients usually notice"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Meaningless, because quality-of-life scores cannot be compared between arms"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A benefit only if it was the primary endpoint"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "P below 0.05 does say the difference is unlikely to be chance, but not that it is large enough to matter."
+            }
+          ],
+          "C": [
+            {
+              "text": "Validated instruments are designed to compare groups; the problem here is size, not comparability."
+            }
+          ],
+          "D": [
+            {
+              "text": "Being primary protects against multiplicity, but a 3-point change is still below a meaningful difference."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With 1,200 patients, small differences become significant. Three points is "
+          },
+          {
+            "text": "below the commonly used MCID",
+            "bold": true
+          },
+          {
+            "text": " (about 10 points classically, smaller domain-specific thresholds in later work), so the benefit is unlikely to be felt."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Significant is not noticeable: compare with the MCID."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Significance is not size."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "They can be compared."
+            }
+          ],
+          "D": [
+            {
+              "text": "Still below the MCID."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Osoba D et al. J Clin Oncol 1998"
+          },
+          {
+            "source": "Cocks K et al. J Clin Oncol 2011"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "patient-reported outcomes"
+      ],
+      "teaches": [
+        "b-evd-prom",
+        "b-evd-mcid-trap"
+      ]
+    },
+    {
+      "id": "q-evd-claims",
+      "stem": [
+        {
+          "text": "A claims-based study counts argon plasma coagulation procedures after prostate radiation as its measure of rectal toxicity. What is the main limitation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It overestimates toxicity, because every coded procedure is for radiation damage"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It counts only toxicity severe enough to lead to a billed procedure and misses symptom burden"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It cannot be used in older patients"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It measures acute rather than late toxicity"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Some procedures are done for other causes, but the larger and more systematic error is that milder toxicity never generates a code."
+            }
+          ],
+          "C": [
+            {
+              "text": "Claims data are often richest for older insured patients, not poorest."
+            }
+          ],
+          "D": [
+            {
+              "text": "Rectal bleeding treated with coagulation is a late effect; that is what the measure captures."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Claims see "
+          },
+          {
+            "text": "interventions",
+            "bold": true
+          },
+          {
+            "text": ", not symptoms. Urgency, frequency and mild bleeding that are managed without a procedure are invisible, so claims measures under-count toxicity and should be paired with patient-reported outcomes."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Claims count codes, not symptoms."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the main error."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Older patients are well covered."
+            }
+          ],
+          "D": [
+            {
+              "text": "It captures late effects."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Meyer AM et al. Semin Radiat Oncol 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "outcomes"
+      ],
+      "teaches": [
+        "b-evd-tox"
+      ]
+    },
+    {
+      "id": "q-evd-ced",
+      "stem": [
+        {
+          "text": "A payer agrees to fund a new radiation technique only for patients treated within a prospective registry that collects outcomes and toxicity. What is this arrangement called?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "510(k) clearance"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Coverage with evidence development"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Budget impact analysis"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Prior authorisation"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "510(k) is a regulatory route, which concerns marketing a device, not paying for its use."
+            }
+          ],
+          "C": [
+            {
+              "text": "Budget impact estimates affordability; it does not tie payment to data collection."
+            }
+          ],
+          "D": [
+            {
+              "text": "Prior authorisation reviews individual cases before payment but does not generate evidence."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Coverage with evidence development",
+            "bold": true
+          },
+          {
+            "text": " pays for a promising technology while requiring that outcomes be collected, so evidence grows during adoption. NHS England did this for SABR through Commissioning through Evaluation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Pay while you prove."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "A regulatory route."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "An affordability tool."
+            }
+          ],
+          "D": [
+            {
+              "text": "Case-by-case approval."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "National Academies of Sciences, Engineering, and Medicine. Appropriate Use of Advanced Technologies for Radiation Therapy and Surgery in Oncology, 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "technology assessment"
+      ],
+      "teaches": [
+        "b-evd-hta-def"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-evd-ladder",
+      "front": [
+        {
+          "text": "Rank the designs for a treatment benefit, top to bottom (Oxford CEBM 2011)."
+        }
+      ],
+      "back": [
+        {
+          "text": "Systematic review of RCTs; RCT; non-randomised cohort; case series or case-control; mechanism-based reasoning."
+        }
+      ],
+      "sourceBlockId": "b-evd-pyramid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-planning",
+      "front": [
+        {
+          "text": "What level of evidence is a dosimetric planning comparison?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mechanism-based reasoning (level 5): it shows a dose difference, not a patient outcome."
+        }
+      ],
+      "sourceBlockId": "b-evd-planning-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-efficacy",
+      "front": [
+        {
+          "text": "Efficacy versus effectiveness?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Efficacy: benefit under trial conditions. Effectiveness: benefit in ordinary practice, in unselected patients."
+        }
+      ],
+      "sourceBlockId": "b-evd-efficacy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-grade-levels",
+      "front": [
+        {
+          "text": "GRADE: the four certainty levels, and where randomised and observational evidence start?"
+        }
+      ],
+      "back": [
+        {
+          "text": "High, moderate, low, very low. Randomised trials start high; observational studies start low."
+        }
+      ],
+      "sourceBlockId": "b-evd-grade-start",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-grade-down",
+      "front": [
+        {
+          "text": "The five reasons GRADE downgrades certainty?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Risk of bias, inconsistency, indirectness, imprecision, publication bias."
+        }
+      ],
+      "sourceBlockId": "b-evd-grade-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-grade-up",
+      "front": [
+        {
+          "text": "The three reasons GRADE can upgrade observational evidence?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A large effect, a dose-response gradient, and plausible confounding that would have worked against the observed effect."
+        }
+      ],
+      "sourceBlockId": "b-evd-grade-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-grade-rec",
+      "front": [
+        {
+          "text": "What decides whether a GRADE recommendation is strong or conditional?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Benefit-harm balance, certainty, variability of patient values, resources (plus equity, acceptability, feasibility)."
+        }
+      ],
+      "sourceBlockId": "b-evd-grade-rec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-nccn",
+      "front": [
+        {
+          "text": "NCCN categories 1, 2A, 2B, 3?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1: high-level evidence, uniform consensus (85% or more). 2A: lower evidence, uniform consensus. 2B: lower evidence, consensus (50% or more). 3: major disagreement."
+        }
+      ],
+      "sourceBlockId": "b-evd-systems",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-cer",
+      "front": [
+        {
+          "text": "What is comparative effectiveness research, and its usual data?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Evidence comparing benefits and harms of real alternatives to help decisions; mostly registries, claims and health records (plus pragmatic trials)."
+        }
+      ],
+      "sourceBlockId": "b-evd-cer-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-surgery-rt",
+      "front": [
+        {
+          "text": "Why are database comparisons of surgery with radiation especially unreliable?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Confounding by indication: fitter patients go to surgery, and fitness measures are usually missing; standard adjustment does not remove it."
+        }
+      ],
+      "sourceBlockId": "b-evd-selection",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-will-rogers",
+      "front": [
+        {
+          "text": "What is stage migration (the Will Rogers phenomenon)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Better staging moves patients with small occult spread into a higher stage, improving apparent survival in both stages without real gain."
+        }
+      ],
+      "sourceBlockId": "b-evd-selection",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-iv",
+      "front": [
+        {
+          "text": "The three conditions for an instrumental variable?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Related to treatment (relevance); affects outcome only through treatment (exclusion); no common causes with outcome (independence)."
+        }
+      ],
+      "sourceBlockId": "b-evd-iv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-evalue",
+      "front": [
+        {
+          "text": "E-value for a risk ratio RR above 1?"
+        }
+      ],
+      "back": [
+        {
+          "text": "RR + √(RR × (RR − 1)); invert a protective RR first. HR 0.70 gives about 2.2."
+        }
+      ],
+      "sourceBlockId": "b-evd-evalue",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-hd16",
+      "front": [
+        {
+          "text": "HD16: what happened when radiation was omitted after a negative interim PET in early favourable Hodgkin lymphoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Progression-free survival fell (about 93% vs 86% at 5 years): a negative PET did not make radiation unnecessary."
+        }
+      ],
+      "sourceBlockId": "b-evd-response",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-tox-ways",
+      "front": [
+        {
+          "text": "Three ways to measure radiation toxicity, and each one's blind spot?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Clinician CTCAE grading (misses symptoms); patient-reported outcomes (needs validated tools and returns); claims codes (only events that lead to a procedure)."
+        }
+      ],
+      "sourceBlockId": "b-evd-tox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-prom",
+      "front": [
+        {
+          "text": "Properties a patient-reported outcome instrument must show?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Content validity, reliability, construct validity, responsiveness, interpretability (an MCID) and low burden."
+        }
+      ],
+      "sourceBlockId": "b-evd-prom",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-mcid",
+      "front": [
+        {
+          "text": "What is the MCID, and how is it estimated?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The smallest score change patients notice as meaningful; from clinical anchors or roughly half a standard deviation."
+        }
+      ],
+      "sourceBlockId": "b-evd-mcid-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-evd-ced",
+      "front": [
+        {
+          "text": "Coverage with evidence development?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Paying for a new technology only for patients treated within a registry or trial that collects outcomes."
+        }
+      ],
+      "sourceBlockId": "b-evd-hta-def",
+      "kind": "manual"
+    }
+  ]
+}

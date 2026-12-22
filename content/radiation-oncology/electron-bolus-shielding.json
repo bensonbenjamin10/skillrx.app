@@ -1,0 +1,1883 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "electron-bolus-shielding",
+    "title": "Electron beams in the patient: obliquity, air, lung and bone; cut-outs, bolus and internal shields",
+    "book": "perez-brady-8e",
+    "chapter": 9,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "Electron bolus",
+      "Electron cut-out thickness",
+      "Skin collimation electrons",
+      "Electron eye shield",
+      "Electron backscatter from lead",
+      "Electron inhomogeneity",
+      "Bolus electron conformal therapy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 856,
+      "to": 939
+    },
+    "guidelines": [
+      "AAPM TG-25: clinical electron-beam dosimetry (Khan, Med Phys 1991)",
+      "AAPM TG-70: supplement to TG-25 (Gerbi, Med Phys 2009)",
+      "McDermott PN. Internal lead shielding for clinical electron treatments. J Appl Clin Med Phys 2024",
+      "ESTRO-ACROP / ASTRO-ASCO-SSO guidance on chest wall bolus (2021, 2025)",
+      "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-eb-oblique",
+    "q-eb-lead"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-eb-surface",
+      "level": 1,
+      "text": "Oblique and irregular surfaces",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-eb-ideal",
+      "content": [
+        {
+          "text": "An electron beam behaves as its water data promise only when it meets a "
+        },
+        {
+          "text": "flat surface at right angles",
+          "bold": true
+        },
+        {
+          "text": " over uniform soft tissue: an even dose from the surface to R90 and the sharpest fall-off sideways and in depth. Three things spoil this in patients: "
+        },
+        {
+          "text": "oblique incidence",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "irregular surfaces",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "internal heterogeneities",
+          "bold": true
+        },
+        {
+          "text": " (air, lung, bone). They change how deep the beam reaches, which can underdose the PTV or overdose what lies behind, and they upset side-scatter balance, which creates hot and cold streaks. Most can be reduced by changing the technique."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eb-oblique",
+      "content": [
+        {
+          "text": "Oblique incidence.",
+          "bold": true
+        },
+        {
+          "text": " When the beam meets the skin at an angle, measured along the beam axis the "
+        },
+        {
+          "text": "surface dose rises",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "maximum dose rises",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "therapeutic depth (R90) shrinks",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "tail reaches slightly further",
+          "bold": true
+        },
+        {
+          "text": ". The cause is crowding: at an angle, neighbouring pencil beams scatter more electrons into the shallow tissue and fewer reach deep. The change becomes clinically important "
+        },
+        {
+          "text": "beyond about 30 degrees",
+          "bold": true
+        },
+        {
+          "text": " from the normal, which is common on the curved chest wall, scalp, neck and limbs with large fields. Depth measured "
+        },
+        {
+          "text": "perpendicular to the skin",
+          "bold": true
+        },
+        {
+          "text": " shrinks further, by roughly the cosine of the angle. Aim the beam as close to perpendicular as you can, split a large curved surface into more than one field, or use an arc."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eb-step",
+      "content": [
+        {
+          "text": "Steps, protrusions and hollows.",
+          "bold": true
+        },
+        {
+          "text": " A sharp change in surface height breaks side-scatter balance: a "
+        },
+        {
+          "text": "cold streak under the raised side",
+          "bold": true
+        },
+        {
+          "text": " and a "
+        },
+        {
+          "text": "hot streak under the lower side",
+          "bold": true
+        },
+        {
+          "text": ". A slab of bolus with a square edge covering only part of a field can produce hot and cold regions of up to about "
+        },
+        {
+          "text": "20%",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "tapering the edge",
+          "bold": true
+        },
+        {
+          "text": " (around 45 degrees) shrinks the hot spot and keeps the 90% line deeper. The "
+        },
+        {
+          "text": "nose",
+          "bold": true
+        },
+        {
+          "text": " is a protrusion that runs cold, often exactly where the tumour is. "
+        },
+        {
+          "text": "Hollows",
+          "bold": true
+        },
+        {
+          "text": " such as the ear canal or a surgical cavity concentrate dose, by "
+        },
+        {
+          "text": "50% or more",
+          "bold": true
+        },
+        {
+          "text": " in the worst cases: an MD Anderson ear canal plan showed a hot spot of about 160% in the middle ear that disappeared when the canal was filled with "
+        },
+        {
+          "text": "saline or water bolus",
+          "bold": true
+        },
+        {
+          "text": ". Fill hollows, build out protrusions, and calculate on CT."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-eb-hetero-table",
+      "caption": "Situations that distort an electron dose distribution",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "What happens",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-eb-h-obl",
+          "cells": [
+            [
+              {
+                "text": "Oblique surface (over about 30 degrees)"
+              }
+            ],
+            [
+              {
+                "text": "Higher surface and peak dose; shallower R90; slightly longer tail"
+              }
+            ],
+            [
+              {
+                "text": "Aim perpendicular; split fields; arc; calculate on CT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eb-h-prot",
+          "cells": [
+            [
+              {
+                "text": "Protrusion (nose, partial-bolus edge)"
+              }
+            ],
+            [
+              {
+                "text": "Cold streak beneath"
+              }
+            ],
+            [
+              {
+                "text": "Build out with bolus; taper edges"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eb-h-hollow",
+          "cells": [
+            [
+              {
+                "text": "Hollow (ear canal, surgical cavity)"
+              }
+            ],
+            [
+              {
+                "text": "Hot streak, up to 50% or more"
+              }
+            ],
+            [
+              {
+                "text": "Fill with water, saline, wax or gel bolus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eb-h-air",
+          "cells": [
+            [
+              {
+                "text": "Internal air (sinuses, nasal cavity, larynx, mastoid)"
+              }
+            ],
+            [
+              {
+                "text": "Dose reaches deeper behind the air; hot region beneath; cold tissue beside it"
+              }
+            ],
+            [
+              {
+                "text": "Bolus into cavities where possible; Monte Carlo calculation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eb-h-lung",
+          "cells": [
+            [
+              {
+                "text": "Lung behind the target"
+              }
+            ],
+            [
+              {
+                "text": "Range 3 to 4 times longer; more lung irradiated"
+              }
+            ],
+            [
+              {
+                "text": "Exact energy; bolus to trim; heterogeneity-corrected plan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eb-h-bone",
+          "cells": [
+            [
+              {
+                "text": "Dense bone in the path"
+              }
+            ],
+            [
+              {
+                "text": "Penetration shortened; a few per cent hot beside and cold inside the edge"
+              }
+            ],
+            [
+              {
+                "text": "Account in the calculation; usually not clinically significant"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-eb-oblique",
+      "questionId": "q-eb-oblique"
+    },
+    {
+      "type": "pearl",
+      "id": "b-eb-pearl",
+      "content": [
+        {
+          "text": "Hollows run hot, bumps run cold, slopes run shallow.",
+          "bold": true
+        },
+        {
+          "text": " Fill, build out, or aim straighter."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-eb-inside",
+      "level": 1,
+      "text": "Air, lung and bone inside the patient",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-eb-air",
+      "content": [
+        {
+          "text": "Air cavities.",
+          "bold": true
+        },
+        {
+          "text": " Behind an air pocket the beam has lost less energy, so the "
+        },
+        {
+          "text": "isodoses shift deeper",
+          "bold": true
+        },
+        {
+          "text": " in its shadow, and because fewer electrons are scattered out of the column than in, the tissue "
+        },
+        {
+          "text": "beneath the cavity runs hot",
+          "bold": true
+        },
+        {
+          "text": "; the disturbed region spreads sideways with depth. Tissue "
+        },
+        {
+          "text": "beside",
+          "bold": true
+        },
+        {
+          "text": " an air space runs "
+        },
+        {
+          "text": "cold",
+          "bold": true
+        },
+        {
+          "text": ": electrons scatter out of it into the air and the air sends few back. This matters most in the head and neck (nasal cavity, ethmoid and maxillary sinuses, larynx, mastoid). A nasal tumour that reaches the septum is a classic place to put "
+        },
+        {
+          "text": "bolus into the nostril",
+          "bold": true
+        },
+        {
+          "text": " to restore dose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eb-lung",
+      "content": [
+        {
+          "text": "Lung.",
+          "bold": true
+        },
+        {
+          "text": " Electrons travel roughly "
+        },
+        {
+          "text": "three to four times further in lung",
+          "bold": true
+        },
+        {
+          "text": " than in soft tissue. A chest wall plan calculated as if the patient were water shows the low isodoses ending at the pleura; with true lung density they run several centimetres into the lung. Even a low isodose matters: 40% of a 50 Gy course is 20 Gy, the level counted in the lung V20, so a water-only calculation can badly understate it. Surplus energy is the usual culprit. Every 1 MeV above what the target needs adds about "
+        },
+        {
+          "text": "0.5 cm of tissue range",
+          "bold": true
+        },
+        {
+          "text": ", which in lung of about a quarter to a third of water density becomes roughly "
+        },
+        {
+          "text": "1.5 to 2 cm",
+          "bold": true
+        },
+        {
+          "text": ". If a chest wall needs about 13 MeV and the machine offers 12 or 16, choosing 16 adds about 1.5 cm of tissue range, which is 4.5 to 6 cm of lung; about "
+        },
+        {
+          "text": "1.5 cm of bolus",
+          "bold": true
+        },
+        {
+          "text": " takes off the 3 MeV surplus."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eb-bone",
+      "content": [
+        {
+          "text": "Bone.",
+          "bold": true
+        },
+        {
+          "text": " Dense bone slows electrons more than soft tissue, so the "
+        },
+        {
+          "text": "isodoses behind it move towards the surface",
+          "bold": true
+        },
+        {
+          "text": ". Near its edges the side-scatter imbalance makes dose a few per cent "
+        },
+        {
+          "text": "higher just outside",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "lower just inside",
+          "bold": true
+        },
+        {
+          "text": " the bone, and the disturbed region widens with depth. Real bone is less dense than the hard-bone phantoms used to study it, and its edges are seldom parallel to the beam, so the clinical effect is smaller: the expected maximum rise is about 5% from backscatter in front of bone and about 7% inside bone and the tissue just beyond, and no complications attributable to these effects have been reported. The bones that matter most are the "
+        },
+        {
+          "text": "mandible",
+          "bold": true
+        },
+        {
+          "text": ", the skull (frontal bone and zygoma in orbital fields, temporal bone in parotid fields), the "
+        },
+        {
+          "text": "clavicle",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "vertebrae",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-eb-trap",
+      "title": "Where people go wrong: trusting a water-only plan over lung",
+      "content": [
+        {
+          "text": "A plan calculated without heterogeneity correction shows a tidy fall-off at the rib line and a reassuring lung dose. "
+        },
+        {
+          "text": "The real lung V20 can be several times larger.",
+          "bold": true
+        },
+        {
+          "text": " Always calculate electron chest wall and lung-adjacent fields with lung density on, and recheck if the energy changes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-eb-lung",
+      "questionId": "q-eb-lung"
+    },
+    {
+      "type": "question",
+      "id": "b-q-eb-bone",
+      "questionId": "q-eb-bone"
+    },
+    {
+      "type": "heading",
+      "id": "h-eb-shape",
+      "level": 1,
+      "text": "Cut-outs, skin collimation and multileaf collimation",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-eb-lead",
+      "content": [
+        {
+          "text": "An electron field is shaped by a "
+        },
+        {
+          "text": "cut-out in the applicator",
+          "bold": true
+        },
+        {
+          "text": " and, when needed, by "
+        },
+        {
+          "text": "lead on the skin",
+          "bold": true
+        },
+        {
+          "text": ". To stop the primary electrons, lead needs about "
+        },
+        {
+          "text": "half the energy in MeV, in millimetres",
+          "bold": true
+        },
+        {
+          "text": ", plus about 1 mm for sheet tolerance: "
+        },
+        {
+          "text": "lead (mm) ≈ E ÷ 2 + 1",
+          "bold": true
+        },
+        {
+          "text": ". Low-melting-point alloy (Lipowitz metal, Cerrobend) is about "
+        },
+        {
+          "text": "20% less dense",
+          "bold": true
+        },
+        {
+          "text": ", so it must be about "
+        },
+        {
+          "text": "1.2 times thicker",
+          "bold": true
+        },
+        {
+          "text": ". Departments usually cast every cut-out thick enough for the machine's highest energy: about 13 mm of alloy for a 20 MeV machine. Example: a 15 MeV field needs about 8.5 mm of lead, or about 10 mm of alloy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eb-skin",
+      "content": [
+        {
+          "text": "Skin collimation",
+          "bold": true
+        },
+        {
+          "text": " gives the sharpest penumbra possible because the collimator sits on the patient. It costs effort, so it is kept for: "
+        },
+        {
+          "text": "small fields",
+          "bold": true
+        },
+        {
+          "text": " (under about 4 cm) next to critical structures such as the eye; sharpening an edge; treating at an "
+        },
+        {
+          "text": "extended air gap",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "electron arcs",
+          "bold": true
+        },
+        {
+          "text": "; and patients who may move. The lead must touch the skin and extend far enough, inside and outside the opening, to catch the penumbra from the upstream cut-out. A 3 × 3 cm field formed in the applicator 10 cm above the skin at 6 MeV is almost all penumbra; the same 3 × 3 cm formed in lead on the skin, under a 6 × 6 cm applicator opening, gives a usable distribution for an eyelid or nose. Dose under the lead is a little bremsstrahlung from the beam and the lead itself; keep a measured table of dose under lead by thickness for each energy, or use in vivo dosimetry when it matters. Leaded vinyl and bismuth-based mouldable putties also work, after commissioning."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eb-skin-calc",
+      "content": [
+        {
+          "text": "Calculating a skin-collimated field.",
+          "bold": true
+        },
+        {
+          "text": " Take the "
+        },
+        {
+          "text": "depth dose of the field on the skin",
+          "bold": true
+        },
+        {
+          "text": " (the small opening) but the "
+        },
+        {
+          "text": "output of the field at the applicator",
+          "bold": true
+        },
+        {
+          "text": " (the larger cut-out). If the two fields have different depths of maximum, this slightly overstates the output; correct it by multiplying the larger field's output by its own relative depth dose at the smaller field's dmax."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eb-mlc",
+      "content": [
+        {
+          "text": "Multileaf collimation of electrons",
+          "bold": true
+        },
+        {
+          "text": " is not routine. The photon MLC sits far from the skin, and electrons scatter so much in the air below it that acceptable edges need the SSD brought down to about 70 cm. Research add-ons put an electron MLC or a few-leaf collimator near the patient, or fill the head with helium to cut air scatter. Modulated electron therapy built on these ideas is covered in \"Electron field matching, mixed beams and special techniques: total skin, scalp, limb, arc, intraoperative and modulated electrons\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-eb-lead",
+      "questionId": "q-eb-lead"
+    },
+    {
+      "type": "question",
+      "id": "b-q-eb-skincoll",
+      "questionId": "q-eb-skincoll"
+    },
+    {
+      "type": "heading",
+      "id": "h-eb-bolus",
+      "level": 1,
+      "text": "Bolus: three jobs, energy-bolus pairs and custom bolus",
+      "minutes": 9
+    },
+    {
+      "type": "list",
+      "id": "b-eb-bolus-jobs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-eb-j1",
+          "text": [
+            {
+              "text": "Shape the depth of the dose",
+              "bold": true
+            },
+            {
+              "text": ": pull the 90% surface up where the target is shallow, so a critical structure behind it is spared."
+            }
+          ]
+        },
+        {
+          "id": "i-eb-j2",
+          "text": [
+            {
+              "text": "Raise the skin dose",
+              "bold": true
+            },
+            {
+              "text": " when the skin is part of the target."
+            }
+          ]
+        },
+        {
+          "id": "i-eb-j3",
+          "text": [
+            {
+              "text": "Compensate missing tissue",
+              "bold": true
+            },
+            {
+              "text": ": fill hollows and cavities and smooth an irregular surface, so heterogeneities do not cause a deep miss, uneven dose or an overdose behind the target."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eb-bolus-pair",
+      "content": [
+        {
+          "text": "Energy-bolus pairing.",
+          "bold": true
+        },
+        {
+          "text": " Low-energy electrons have a low skin dose (in the 70s per cent at 6 MeV). If the skin needs about 90% or more, go "
+        },
+        {
+          "text": "up one energy and add uniform bolus",
+          "bold": true
+        },
+        {
+          "text": ": the higher energy has a higher surface dose, and the bolus places the skin deeper on the curve, raising it further, while the extra energy keeps R90 at the depth required. For example, a target up to about 1.6 cm deep with skin involvement can be treated with 9 MeV under about 1 cm of bolus (skin near 90%; R90 in the patient about 2.7 − 1 ≈ 1.7 cm by the E ÷ 3.3 rule, nearer 2 cm on some machines) instead of 6 MeV alone (skin in the low 70s). Each department should keep a "
+        },
+        {
+          "text": "table of surface dose and R90 for each energy and bolus thickness",
+          "bold": true
+        },
+        {
+          "text": " from its own measurements."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eb-bolus-kinds",
+      "content": [
+        {
+          "text": "Two ways to apply uniform bolus.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Flexible sheet bolus",
+          "bold": true
+        },
+        {
+          "text": " (tissue-equivalent gel, from a few millimetres to a few centimetres) lies directly on the skin; it suits the chest wall for fixed or arced beams, and where it covers only part of a field its "
+        },
+        {
+          "text": "edge must be tapered",
+          "bold": true
+        },
+        {
+          "text": ". For tender or very irregular skin, a "
+        },
+        {
+          "text": "rigid scatter plate",
+          "bold": true
+        },
+        {
+          "text": " of acrylic (roughly 3 to 6 mm) is held close to, but not necessarily touching, the skin; it lowers the energy and scatters the beam, so it is paired with "
+        },
+        {
+          "text": "skin collimation",
+          "bold": true
+        },
+        {
+          "text": " to restore the edge, and the gap must stay small or the penumbra balloons. Thick bolus also shortens the effective SSD, so the output is corrected by inverse square for its thickness. Whether a mastectomy chest wall needs bolus at all is a clinical decision; see \"Comprehensive chest wall and nodal radiation: technique, and locoregional recurrence with re-irradiation\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-eb-bolus",
+      "questionId": "q-eb-bolus"
+    },
+    {
+      "type": "text",
+      "id": "b-eb-ect",
+      "content": [
+        {
+          "text": "Custom (variable-thickness) bolus",
+          "bold": true
+        },
+        {
+          "text": " turns a single electron field into a conformal treatment: "
+        },
+        {
+          "text": "bolus electron conformal therapy (BECT)",
+          "bold": true
+        },
+        {
+          "text": ". The planning system designs bolus that is thick where the target is shallow and thin where it is deep, so the "
+        },
+        {
+          "text": "90% surface follows the deep edge of the PTV",
+          "bold": true
+        },
+        {
+          "text": " and the structure behind is spared, while keeping dose inside the 90% surface as even as possible. MD Anderson used it for a distorted post-mastectomy chest wall and a chest wall recurrence, in the head and neck, and over the paraspinal muscles to spare cord, lung and kidney. Bolus can be milled in wax by a vendor from the plan, and more recently combined with a "
+        },
+        {
+          "text": "passive intensity modulator",
+          "bold": true
+        },
+        {
+          "text": " (tungsten island blocks in the cut-out) to even out dose where bolus thickness changes quickly."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-eb-cw-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "5ff7fd5a05ebe5057ff13c204b3ca69b939093fda21aab83e6b20b59096bc533",
+        "width": 709,
+        "height": 790
+      },
+      "alt": "Three CT views of a chest wall with coloured isodose lines from 50% to 105% hugging a thin target along the ribs, and a blue-shaded custom bolus lying over the skin, thicker in some places than others. The isodose lines fall off just beyond the ribs into the dark lung. A fourth panel is a dose-volume histogram with curves for the target, both lungs and the heart.",
+      "caption": "A post-mastectomy chest wall planned with variable-thickness bolus (blue) and intensity modulation. The 90% line (yellow) follows the deep edge of the target, so the lung behind gets a steep fall-off; the histogram shows the target near full dose and the lungs and heart sparing.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest wall plan with custom electron bolus and intensity modulation (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8504596/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: J Appl Clin Med Phys 2021;22(10):8-21, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-eb-print",
+      "content": [
+        {
+          "text": "3D-printed bolus",
+          "bold": true
+        },
+        {
+          "text": " is designed on the planning CT, exported as a surface mesh (STL) and printed, usually in "
+        },
+        {
+          "text": "PLA or ABS",
+          "bold": true
+        },
+        {
+          "text": ". Before clinical use, measure the printed material's "
+        },
+        {
+          "text": "density and CT number",
+          "bold": true
+        },
+        {
+          "text": " (it is not water), look for "
+        },
+        {
+          "text": "air pockets",
+          "bold": true
+        },
+        {
+          "text": " from the infill, and set up QA for each print. Printing takes several hours to about a day for a face or scalp piece, longer if a print fails, so plan the timeline; commercial services can design and ship bolus but add transit time. Every bolus, of whatever kind, should be "
+        },
+        {
+          "text": "verified",
+          "bold": true
+        },
+        {
+          "text": ": CT the patient with it in place and recalculate, and measure skin dose in vivo (TLD, OSLD, diodes or film) at the first fraction."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-eb-india",
+      "content": [
+        {
+          "text": "Commercial gel sheets and 3D printing are not available everywhere in India. Many departments make bolus from "
+        },
+        {
+          "text": "paraffin or dental wax",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "wet gauze",
+          "bold": true
+        },
+        {
+          "text": " or thermoplastic layers, which work if their thickness is even and the air gap under them small; wax can be warmed and moulded to the nose, ear or scalp. Measure the surface dose under home-made bolus once with TLD or OSLD, because its density and fit vary. Where a low-cost printer is available, the main cost of printed bolus is physics time for commissioning and QA, not the plastic."
+        }
+      ],
+      "sources": [
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), radiation therapy",
+        "AAPM TG-70 (Gerbi, Med Phys 2009)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-eb-print",
+      "questionId": "q-eb-print"
+    },
+    {
+      "type": "heading",
+      "id": "h-eb-internal",
+      "level": 1,
+      "text": "Internal shields and backscatter from lead",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-eb-int-thick",
+      "content": [
+        {
+          "text": "Internal shields",
+          "bold": true
+        },
+        {
+          "text": " stop electrons inside the body before they reach a structure: an "
+        },
+        {
+          "text": "intraoral stent",
+          "bold": true
+        },
+        {
+          "text": " to protect the tongue, salivary tissue or mandible; an "
+        },
+        {
+          "text": "eye shield",
+          "bold": true
+        },
+        {
+          "text": " under the lids for eyelid, orbit or retinal fields; lead sheets in "
+        },
+        {
+          "text": "intraoperative",
+          "bold": true
+        },
+        {
+          "text": " fields. The first rule: the shield must be thick enough for the energy "
+        },
+        {
+          "text": "at its depth",
+          "bold": true
+        },
+        {
+          "text": ", not at the surface. Subtract about "
+        },
+        {
+          "text": "2 MeV per cm",
+          "bold": true
+        },
+        {
+          "text": " of tissue in front, then apply about "
+        },
+        {
+          "text": "0.5 mm of lead per MeV",
+          "bold": true
+        },
+        {
+          "text": ". Example: a 9 MeV lip field with a stent 1.5 cm behind the skin surface: about 9 − 3 = 6 MeV reaches the stent, so about "
+        },
+        {
+          "text": "3 mm of lead",
+          "bold": true
+        },
+        {
+          "text": " is needed, plus a margin. Recent Monte Carlo work (McDermott, 2024) suggests the traditional TG-25 lead and coating thicknesses are somewhat generous; erring thick is safe where space allows."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eb-eye",
+      "content": [
+        {
+          "text": "Eye shields must be electron shields.",
+          "bold": true
+        },
+        {
+          "text": " Lead x-ray eye shields made for kilovoltage beams let through roughly "
+        },
+        {
+          "text": "half the dose at 6 MeV",
+          "bold": true
+        },
+        {
+          "text": ". Tungsten electron shields, being denser than lead (about 19.3 against 11.3 g/cm³), stay thin enough to sit under the lid yet stop electrons up to about "
+        },
+        {
+          "text": "9 MeV",
+          "bold": true
+        },
+        {
+          "text": ". If only an x-ray shield is available, lower the energy reaching it by placing "
+        },
+        {
+          "text": "bolus over the eye and shield",
+          "bold": true
+        },
+        {
+          "text": ". Above about 9 to 10 MeV even a good shield lets dose through to the lens, which is why eyelid and inner-canthus lesions often go to kilovoltage x-rays (see \"Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma\")."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eb-backscatter",
+      "content": [
+        {
+          "text": "The second rule: lead throws electrons back.",
+          "bold": true
+        },
+        {
+          "text": " At a tissue-lead interface, backscattered electrons raise the dose to the tissue just in front of the lead, by about "
+        },
+        {
+          "text": "20% at 20 MeV up to about 60% at 4 MeV",
+          "bold": true
+        },
+        {
+          "text": " (the energy that reaches the lead). Their range is only a few millimetres and grows with energy. A "
+        },
+        {
+          "text": "low-atomic-number coating",
+          "bold": true
+        },
+        {
+          "text": " between lead and tissue absorbs them. One half-value thickness of tissue-equivalent coating is about 0.5 cm at 3 MeV and about 1 cm at 10 MeV, and two of them (roughly 1 to 2 cm) usually bring the extra dose to an acceptable level. Intraoral stents are coated with acrylic or dental wax. Eye shields have room for only "
+        },
+        {
+          "text": "1 to 2 mm",
+          "bold": true
+        },
+        {
+          "text": " of enamel or acrylic, so the inner lid gets some backscatter dose; plan for it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-eb-shield-table",
+      "caption": "Planning an internal shield",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Rule",
+        "Example (9 MeV, shield 1.5 cm deep)"
+      ],
+      "rows": [
+        {
+          "id": "r-eb-s1",
+          "cells": [
+            [
+              {
+                "text": "Energy at the shield?"
+              }
+            ],
+            [
+              {
+                "text": "Surface energy minus about 2 MeV per cm"
+              }
+            ],
+            [
+              {
+                "text": "About 6 MeV"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eb-s2",
+          "cells": [
+            [
+              {
+                "text": "Lead thickness?"
+              }
+            ],
+            [
+              {
+                "text": "About 0.5 mm per MeV at that depth, plus margin"
+              }
+            ],
+            [
+              {
+                "text": "About 3 mm, more if space allows"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eb-s3",
+          "cells": [
+            [
+              {
+                "text": "Backscatter in front?"
+              }
+            ],
+            [
+              {
+                "text": "About 20% (high energy) to 60% (low energy)"
+              }
+            ],
+            [
+              {
+                "text": "Coat the tissue-facing side"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eb-s4",
+          "cells": [
+            [
+              {
+                "text": "Coating?"
+              }
+            ],
+            [
+              {
+                "text": "Low-Z material, about two half-value thicknesses (one is about 0.5 cm at 3 MeV to 1 cm at 10 MeV)"
+              }
+            ],
+            [
+              {
+                "text": "Acrylic or wax on a stent, as thick as space allows; 1 to 2 mm only on an eye shield"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-eb-eye",
+      "questionId": "q-eb-eye"
+    },
+    {
+      "type": "trap",
+      "id": "b-eb-trap2",
+      "title": "Where people go wrong: a shield that adds dose",
+      "content": [
+        {
+          "text": "An uncoated lead stent can "
+        },
+        {
+          "text": "raise the mucosal dose in front of it by a third to a half",
+          "bold": true
+        },
+        {
+          "text": " while protecting what lies behind. Coat every intraoral shield, check its thickness against the energy at its depth, and never use a kilovoltage eye shield under a megavoltage electron beam."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-eb-backscatter",
+      "questionId": "q-eb-backscatter"
+    },
+    {
+      "type": "summary",
+      "id": "b-eb-summary",
+      "points": [
+        {
+          "id": "p-eb-1",
+          "text": [
+            {
+              "text": "Oblique incidence (over about 30 degrees): higher surface and peak dose, shallower R90, slightly longer tail."
+            }
+          ]
+        },
+        {
+          "id": "p-eb-2",
+          "text": [
+            {
+              "text": "Steps: cold under bumps, hot under hollows (ear canal up to 50% or more); fill and taper."
+            }
+          ]
+        },
+        {
+          "id": "p-eb-3",
+          "text": [
+            {
+              "text": "Air: deeper and hotter behind, colder beside. Lung: range 3 to 4 times longer. Bone: shallower, about 5 to 7% local changes."
+            }
+          ]
+        },
+        {
+          "id": "p-eb-4",
+          "text": [
+            {
+              "text": "Cut-outs: lead mm ≈ E ÷ 2 + 1; alloy 1.2 times thicker."
+            }
+          ]
+        },
+        {
+          "id": "p-eb-5",
+          "text": [
+            {
+              "text": "Skin collimation: sharpest edge; depth dose from the skin field, output from the applicator field."
+            }
+          ]
+        },
+        {
+          "id": "p-eb-6",
+          "text": [
+            {
+              "text": "Bolus jobs: shape depth, raise skin dose, compensate missing tissue; go up an energy and add bolus to keep R90."
+            }
+          ]
+        },
+        {
+          "id": "p-eb-7",
+          "text": [
+            {
+              "text": "Custom bolus (BECT) conforms the 90% surface to the deep PTV edge; verify every bolus on CT and in vivo."
+            }
+          ]
+        },
+        {
+          "id": "p-eb-8",
+          "text": [
+            {
+              "text": "Internal shield: energy at depth (minus 2 MeV/cm), 0.5 mm lead per MeV, coat against 20 to 60% backscatter."
+            }
+          ]
+        },
+        {
+          "id": "p-eb-9",
+          "text": [
+            {
+              "text": "Tungsten electron eye shields stop up to about 9 MeV; kilovoltage lead shields fail at 6 MeV."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-eb-oblique",
+      "stem": "An electron field strikes a curved chest wall at about 45 degrees from the normal. Compared with normal incidence, along the beam axis:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Surface dose falls and R90 deepens"
+        },
+        {
+          "key": "B",
+          "text": "Surface and peak dose rise and R90 becomes shallower"
+        },
+        {
+          "key": "C",
+          "text": "Nothing changes below 60 degrees"
+        },
+        {
+          "key": "D",
+          "text": "Only the output changes, by inverse square"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "With photons, obliquity reduces the dose; electrons behave differently.",
+          "C": "Clinically relevant changes start beyond about 30 degrees.",
+          "D": "Distance changes a little, but scatter is the main effect."
+        },
+        "whyRight": "Obliquity crowds scattered electrons into shallow tissue: **surface and maximum dose rise**, **R90 shortens**, and the tail extends slightly.",
+        "memoryCues": [
+          "Slopes run shallow and hot at the top."
+        ],
+        "allOptions": {
+          "A": "Opposite.",
+          "B": "Correct.",
+          "C": "Threshold about 30 degrees.",
+          "D": "Scatter dominates."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Ekstrand KE, Dixon RL. Med Phys 1982"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "obliquity"
+      ],
+      "teaches": [
+        "b-eb-oblique"
+      ]
+    },
+    {
+      "id": "q-eb-lung",
+      "stem": "A chest wall needs about 13 MeV, but the machine offers 12 and 16 MeV. The PTV is too deep for 12 MeV. What is the best approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "16 MeV without bolus"
+        },
+        {
+          "key": "B",
+          "text": "16 MeV with about 1.5 cm of bolus"
+        },
+        {
+          "key": "C",
+          "text": "12 MeV prescribed to the 80% line"
+        },
+        {
+          "key": "D",
+          "text": "20 MeV with 3.5 cm of bolus"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "16 MeV covers the target, but its spare range adds several centimetres of irradiated lung.",
+          "C": "Prescribing lower deepens the covered line a little but leaves the deep PTV underdosed relative to the rest.",
+          "D": "It may cover, but thick bolus is hard to fit evenly and any error sends a very penetrating beam into lung."
+        },
+        "whyRight": "About 1.5 cm of bolus takes about 3 MeV off a 16 MeV beam, giving an **effective 13 MeV** in the patient: coverage without the extra lung.",
+        "memoryCues": [
+          "Bolus lowers the effective energy: about 2 MeV per cm."
+        ],
+        "allOptions": {
+          "A": "Too much lung.",
+          "B": "Correct.",
+          "C": "Underdoses depth.",
+          "D": "Needless risk."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lung",
+        "bolus"
+      ],
+      "teaches": [
+        "b-eb-lung"
+      ]
+    },
+    {
+      "id": "q-eb-bone",
+      "stem": "Which statement about electrons and bone is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Isodoses behind dense bone are pushed deeper"
+        },
+        {
+          "key": "B",
+          "text": "Isodoses behind dense bone move towards the surface, with small hot and cold streaks at its edges"
+        },
+        {
+          "key": "C",
+          "text": "Bone causes 30% hot spots that commonly cause necrosis"
+        },
+        {
+          "key": "D",
+          "text": "Bone has no effect on electrons"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That is what air and lung do.",
+          "C": "Hot spots near bone sound dangerous, but the expected rise is only about 5 to 7%.",
+          "D": "Bone does slow electrons more than soft tissue."
+        },
+        "whyRight": "Dense bone **shortens penetration** behind it; side-scatter imbalance at its edges gives a few per cent hot outside and cold inside. The clinical effect is small.",
+        "memoryCues": [
+          "Bone pulls up; air and lung push down."
+        ],
+        "allOptions": {
+          "A": "Air and lung.",
+          "B": "Correct.",
+          "C": "Overstated.",
+          "D": "False."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Shiu AS, Hogstrom KR. Int J Radiat Oncol Biol Phys 1991"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "bone"
+      ],
+      "teaches": [
+        "b-eb-bone"
+      ]
+    },
+    {
+      "id": "q-eb-lead",
+      "stem": "A department's highest electron energy is 16 MeV. About how thick must a Cerrobend cut-out be?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 5 mm"
+        },
+        {
+          "key": "B",
+          "text": "About 9 mm"
+        },
+        {
+          "key": "C",
+          "text": "About 11 mm"
+        },
+        {
+          "key": "D",
+          "text": "About 20 mm"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Half the energy feels like enough, but this forgets the tolerance and the lower density of the alloy.",
+          "B": "This is right for lead (16 ÷ 2 + 1), but the alloy is about 20% less dense.",
+          "D": "Thicker is safe but heavy, and not what the rule requires."
+        },
+        "whyRight": "Lead: 16 ÷ 2 + 1 = 9 mm. Alloy: 9 × 1.2 ≈ **11 mm**.",
+        "memoryCues": [
+          "Lead: half the MeV plus one. Alloy: one-fifth more."
+        ],
+        "allOptions": {
+          "A": "Too thin.",
+          "B": "Lead value.",
+          "C": "Correct.",
+          "D": "Excessive."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "AAPM TG-25 (Khan, Med Phys 1991)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "collimation"
+      ],
+      "teaches": [
+        "b-eb-lead"
+      ]
+    },
+    {
+      "id": "q-eb-skincoll",
+      "stem": "A 3 × 3 cm eyelid field is formed with lead on the skin under a 6 × 6 cm applicator cut-out. Which data are used for the calculation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Depth dose and output both of the 3 × 3 cm field"
+        },
+        {
+          "key": "B",
+          "text": "Depth dose of the 3 × 3 cm field; output of the 6 × 6 cm field"
+        },
+        {
+          "key": "C",
+          "text": "Depth dose of the 6 × 6 cm field; output of the 3 × 3 cm field"
+        },
+        {
+          "key": "D",
+          "text": "Depth dose and output both of the 6 × 6 cm field"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The treated field is 3 × 3 cm, but the machine output is set by the opening it passes through.",
+          "C": "This reverses the two roles.",
+          "D": "The applicator decides output, but penetration follows the skin-level field."
+        },
+        "whyRight": "Penetration follows the **field on the skin**; output follows the **applicator opening**. Correct the output if the two fields' dmax differ.",
+        "memoryCues": [
+          "Depth from the skin, dose rate from the head."
+        ],
+        "allOptions": {
+          "A": "Output wrong.",
+          "B": "Correct.",
+          "C": "Reversed.",
+          "D": "Depth wrong."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Hogstrom KR et al. Monitor unit calculations for electron beams (2000)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "skin collimation"
+      ],
+      "teaches": [
+        "b-eb-skin-calc"
+      ]
+    },
+    {
+      "id": "q-eb-bolus",
+      "stem": "A 1.6 cm-deep skin target needs about 90% at the surface. Which plan fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 MeV alone"
+        },
+        {
+          "key": "B",
+          "text": "9 MeV with about 1 cm bolus"
+        },
+        {
+          "key": "C",
+          "text": "12 MeV alone"
+        },
+        {
+          "key": "D",
+          "text": "6 MeV with 1.5 cm bolus"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Its R90 roughly reaches 1.6 cm, but the skin gets only about 70 to 75%.",
+          "C": "Surface dose is good, but R90 near 3.6 cm treats far deeper than needed.",
+          "D": "Lots of bolus lifts the skin dose, but R90 in the patient shrinks to about 0.3 cm."
+        },
+        "whyRight": "Going up one energy and adding uniform bolus **raises the skin dose and keeps R90** at the target depth: 9 MeV under about 1 cm bolus puts R90 at about 1.7 cm in the patient and the skin near 90%.",
+        "memoryCues": [
+          "Up an energy, add bolus."
+        ],
+        "allOptions": {
+          "A": "Skin underdosed.",
+          "B": "Correct.",
+          "C": "Too deep.",
+          "D": "Too shallow."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bolus"
+      ],
+      "teaches": [
+        "b-eb-bolus-pair"
+      ]
+    },
+    {
+      "id": "q-eb-print",
+      "stem": "Before using a 3D-printed PLA bolus for an electron scalp field, which check matters most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its colour"
+        },
+        {
+          "key": "B",
+          "text": "Its measured density or CT number, freedom from air pockets, and a CT-based recalculation with it in place"
+        },
+        {
+          "key": "C",
+          "text": "Whether it was printed in under an hour"
+        },
+        {
+          "key": "D",
+          "text": "Nothing, since PLA is water-equivalent"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Appearance is irrelevant to dose.",
+          "C": "Print time affects scheduling, not dose.",
+          "D": "PLA is close to, but not, water; its density varies with infill."
+        },
+        "whyRight": "Printed bolus differs from water and may hold **air pockets**; characterise it, CT the patient with it, recalculate, and confirm skin dose in vivo.",
+        "memoryCues": [
+          "Characterise, image, recalculate, measure."
+        ],
+        "allOptions": {
+          "A": "Irrelevant.",
+          "B": "Correct.",
+          "C": "Scheduling only.",
+          "D": "False premise."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Burleson S et al. J Appl Clin Med Phys 2015"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "bolus"
+      ],
+      "teaches": [
+        "b-eb-print"
+      ]
+    },
+    {
+      "id": "q-eb-eye",
+      "stem": "A lower-lid lesion is to be treated with 9 MeV electrons. Only a lead shield designed for kilovoltage x-rays is available. What is the best course?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Use it as it is"
+        },
+        {
+          "key": "B",
+          "text": "Place bolus over the eye and shield to lower the electron energy at the shield, or obtain a tungsten electron shield"
+        },
+        {
+          "key": "C",
+          "text": "Increase the energy so electrons pass the eye quickly"
+        },
+        {
+          "key": "D",
+          "text": "Use two x-ray shields stacked"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It looks like a shield, but at 6 MeV and above a kilovoltage lead shield passes about half the dose.",
+          "C": "Higher energy penetrates further, making things worse.",
+          "D": "Stacking may not fit under the lid and still adds backscatter."
+        },
+        "whyRight": "Use a **tungsten electron eye shield** (stops up to about 9 MeV), or reduce the energy reaching an x-ray shield with **bolus**; consider kilovoltage x-rays for eyelid lesions.",
+        "memoryCues": [
+          "Electron eye shield: tungsten, up to about 9 MeV."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Correct.",
+          "C": "Worse.",
+          "D": "Impractical."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Shiu AS et al. Int J Radiat Oncol Biol Phys 1996"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shielding"
+      ],
+      "teaches": [
+        "b-eb-eye"
+      ]
+    },
+    {
+      "id": "q-eb-backscatter",
+      "stem": "An uncoated lead stent lies behind the buccal mucosa in a low-energy electron field. What happens to the mucosa in front of it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its dose falls because lead absorbs electrons"
+        },
+        {
+          "key": "B",
+          "text": "Its dose rises, by roughly a third to a half at low energy, from backscattered electrons"
+        },
+        {
+          "key": "C",
+          "text": "No change"
+        },
+        {
+          "key": "D",
+          "text": "It receives only bremsstrahlung"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lead does stop electrons behind it, but sends many back towards the source.",
+          "C": "The interface clearly changes the dose.",
+          "D": "Bremsstrahlung is small; backscatter dominates."
+        },
+        "whyRight": "Backscatter from lead adds about **20% at 20 MeV to 60% at 4 MeV** within a few millimetres. Coat the stent with acrylic or wax.",
+        "memoryCues": [
+          "Lead throws electrons back: coat it."
+        ],
+        "allOptions": {
+          "A": "Opposite in front.",
+          "B": "Correct.",
+          "C": "False.",
+          "D": "Minor."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Klevenhagen SC et al. Phys Med Biol 1982"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shielding"
+      ],
+      "teaches": [
+        "b-eb-backscatter"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-eb-obl",
+      "front": "Electron obliquity (over 30 degrees): effects along the axis?",
+      "back": "Higher surface and peak dose, shallower R90, slightly longer tail.",
+      "sourceBlockId": "b-eb-oblique",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-step",
+      "front": "Dose under a protrusion and under a hollow?",
+      "back": "Protrusion: cold streak. Hollow: hot streak (ear canal up to 50% or more); fill it.",
+      "sourceBlockId": "b-eb-step",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-taper",
+      "front": "Why taper a partial-field bolus edge?",
+      "back": "A square step gives hot and cold spots up to about 20%; a taper reduces them.",
+      "sourceBlockId": "b-eb-step",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-air",
+      "front": "Effect of an internal air cavity on electrons?",
+      "back": "Deeper isodoses and a hot region behind it; cold tissue beside it.",
+      "sourceBlockId": "b-eb-air",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-lung",
+      "front": "How much further do electrons travel in lung?",
+      "back": "About 3 to 4 times further than in soft tissue.",
+      "sourceBlockId": "b-eb-lung",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-bone",
+      "front": "Electron dose effects of bone?",
+      "back": "Isodoses move shallower behind it; about 5% backscatter in front and about 7% within; rarely significant.",
+      "sourceBlockId": "b-eb-bone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-lead",
+      "front": "Lead and alloy thickness to stop electrons?",
+      "back": "Lead mm ≈ E ÷ 2 + 1; Cerrobend about 1.2 times that.",
+      "sourceBlockId": "b-eb-lead",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-skin",
+      "front": "Indications for skin collimation?",
+      "back": "Small fields near critical structures, sharper edges, extended air gap, electron arcs, movement.",
+      "sourceBlockId": "b-eb-skin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-skincalc",
+      "front": "Skin-collimated field: depth dose and output from which field?",
+      "back": "Depth dose: skin field. Output: applicator field.",
+      "sourceBlockId": "b-eb-skin-calc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-jobs",
+      "front": "Three jobs of electron bolus?",
+      "back": "Shape dose in depth, raise skin dose, compensate missing tissue.",
+      "sourceBlockId": "b-eb-bolus-jobs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-pair",
+      "front": "How to raise skin dose without losing depth?",
+      "back": "Go up one energy and add uniform bolus.",
+      "sourceBlockId": "b-eb-bolus-pair",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-ect",
+      "front": "What is bolus electron conformal therapy?",
+      "back": "Variable-thickness bolus so the 90% surface follows the deep PTV edge.",
+      "sourceBlockId": "b-eb-ect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-verify",
+      "front": "How to verify any electron bolus?",
+      "back": "CT with bolus in place and recalculate; in vivo skin dose at first fraction.",
+      "sourceBlockId": "b-eb-print",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-int",
+      "front": "Lead for an internal shield?",
+      "back": "Energy at its depth (surface minus 2 MeV/cm) × 0.5 mm per MeV, plus margin.",
+      "sourceBlockId": "b-eb-int-thick",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-eye",
+      "front": "Electron eye shield material and limit?",
+      "back": "Tungsten; stops up to about 9 MeV. Kilovoltage lead shields pass about half at 6 MeV.",
+      "sourceBlockId": "b-eb-eye",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eb-bs",
+      "front": "Backscatter from lead and its fix?",
+      "back": "About 20% (20 MeV) to 60% (4 MeV); coat with low-Z material.",
+      "sourceBlockId": "b-eb-backscatter",
+      "kind": "manual"
+    }
+  ]
+}

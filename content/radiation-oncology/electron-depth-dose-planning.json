@@ -1,0 +1,2010 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "electron-depth-dose-planning",
+    "title": "Electron beams: depth-dose rules, choosing energy and field, prescription, monitor units and dose calculation",
+    "book": "perez-brady-8e",
+    "chapter": 9,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Electron depth dose",
+      "Electron energy selection",
+      "R90 and practical range",
+      "Electron monitor unit calculation",
+      "Electron pencil-beam algorithm",
+      "Electron beam rules of thumb"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 856,
+      "to": 939
+    },
+    "guidelines": [
+      "AAPM TG-25: clinical electron-beam dosimetry (Khan, Med Phys 1991)",
+      "AAPM TG-70: supplement to TG-25 (Gerbi, Med Phys 2009)",
+      "AAPM TG-51 protocol and its electron addendum (Muir, Med Phys 2024)",
+      "IAEA TRS-398 Rev. 1 (2024)",
+      "AAPM TG-142 (Klein, Med Phys 2009) and MPPG 8.b (2023)",
+      "ICRU Report 71: prescribing and reporting electron beam therapy (2004)",
+      "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-ed-rules",
+    "q-ed-mu"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ed-curve",
+      "level": 1,
+      "text": "Why electrons, and how the depth-dose curve is built",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ed-why",
+      "content": [
+        {
+          "text": "A megavoltage photon beam passes right through the patient, so a shallow target cannot be treated without dosing everything behind it. An electron beam has a "
+        },
+        {
+          "text": "finite range",
+          "bold": true
+        },
+        {
+          "text": ": it gives a fairly even dose from near the surface to a chosen depth, then falls steeply to a small tail. That makes it the beam for "
+        },
+        {
+          "text": "targets within about 5 to 6 cm of the skin",
+          "bold": true
+        },
+        {
+          "text": ": skin and lip cancers, the scalp, the chest wall and internal mammary nodes, a tumour-bed boost, superficial nodes, and intraoperative fields. Depth is set by the "
+        },
+        {
+          "text": "energy",
+          "bold": true
+        },
+        {
+          "text": ", and fine-tuned with "
+        },
+        {
+          "text": "bolus",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ed-parts",
+      "content": [
+        {
+          "text": "Read an electron percentage depth dose (PDD) curve from the surface down. The "
+        },
+        {
+          "text": "surface dose",
+          "bold": true
+        },
+        {
+          "text": " is high but below the maximum, roughly 75% at the lowest energies rising to about 95% at 18 to 20 MeV, because the build-up comes from electrons scattering sideways and lengthening their paths rather than from secondary electrons set in motion, as with photons. The curve peaks at "
+        },
+        {
+          "text": "R100",
+          "bold": true
+        },
+        {
+          "text": " (dmax), stays near-flat, then falls through "
+        },
+        {
+          "text": "R90",
+          "bold": true
+        },
+        {
+          "text": " (the usual prescription depth), "
+        },
+        {
+          "text": "R80",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "R50",
+          "bold": true
+        },
+        {
+          "text": " to the "
+        },
+        {
+          "text": "practical range Rp",
+          "bold": true
+        },
+        {
+          "text": ", where the straight descending part, extended, meets the background. Beyond Rp lies a low "
+        },
+        {
+          "text": "bremsstrahlung tail",
+          "bold": true
+        },
+        {
+          "text": " (Dx) of x-rays made in the scattering foils, collimators and patient; it rises with energy and machines are built to keep it "
+        },
+        {
+          "text": "under about 5%",
+          "bold": true
+        },
+        {
+          "text": ". Higher energy moves every depth deeper and raises the surface dose, but the fall-off between R90 and Rp becomes less steep."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ed-rules",
+      "caption": "Electron rules of thumb in water (E = most probable energy at the surface, MeV; broad field)",
+      "rowHeaders": true,
+      "columns": [
+        "Quantity",
+        "Rule",
+        "Example at 12 MeV"
+      ],
+      "rows": [
+        {
+          "id": "r-ed-r90",
+          "cells": [
+            [
+              {
+                "text": "R90",
+                "bold": true
+              },
+              {
+                "text": " (therapeutic depth)"
+              }
+            ],
+            [
+              {
+                "text": "about E ÷ 3.2 to 3.3 cm"
+              }
+            ],
+            [
+              {
+                "text": "about 3.6 to 3.8 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-r80",
+          "cells": [
+            [
+              {
+                "text": "R80"
+              }
+            ],
+            [
+              {
+                "text": "about E ÷ 2.8 cm"
+              }
+            ],
+            [
+              {
+                "text": "about 4.3 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-r50",
+          "cells": [
+            [
+              {
+                "text": "R50 (beam quality)"
+              }
+            ],
+            [
+              {
+                "text": "mean surface energy E0 ≈ 2.33 × R50"
+              }
+            ],
+            [
+              {
+                "text": "R50 about 5 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-rp",
+          "cells": [
+            [
+              {
+                "text": "Rp",
+                "bold": true
+              },
+              {
+                "text": " (practical range)"
+              }
+            ],
+            [
+              {
+                "text": "about E ÷ 2 cm"
+              }
+            ],
+            [
+              {
+                "text": "about 6 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-loss",
+          "cells": [
+            [
+              {
+                "text": "Energy lost in tissue"
+              }
+            ],
+            [
+              {
+                "text": "about 2 MeV per cm of water-like tissue"
+              }
+            ],
+            [
+              {
+                "text": "about 8 MeV left at 2 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-dx",
+          "cells": [
+            [
+              {
+                "text": "Bremsstrahlung tail Dx"
+              }
+            ],
+            [
+              {
+                "text": "rises with energy; kept under about 5%"
+              }
+            ],
+            [
+              {
+                "text": "about 1%"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ed-rules-note",
+      "content": [
+        {
+          "text": "These are planning estimates; the measured PDD of your own machine decides. Some skin-cancer teaching uses a deliberately conservative shortcut (90% at about E ÷ 4, 80% at about E ÷ 3) that builds in a safety margin for small fields and uneven surfaces; see \"Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma\". Both lead to the same habit: "
+        },
+        {
+          "text": "choose the energy from the deepest point of the target, then check the plan",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ed-rules",
+      "questionId": "q-ed-rules"
+    },
+    {
+      "type": "text",
+      "id": "b-ed-fieldsize",
+      "content": [
+        {
+          "text": "Field size matters more for electrons than for photons.",
+          "bold": true
+        },
+        {
+          "text": " A point on the central axis keeps receiving electrons scattered in from the sides only while the field is wide enough; once it is about as wide as the practical range, side-scatter equilibrium holds and widening further changes little (a 10 × 10 cm field reaches it up to about 20 MeV). Narrower fields lose the scatter first at depth: "
+        },
+        {
+          "text": "R90 moves towards the surface",
+          "bold": true
+        },
+        {
+          "text": ", the peak dose falls, and the surface dose, expressed relative to that lower peak, rises. The effect is larger at higher energies and becomes clinically important "
+        },
+        {
+          "text": "below about 5 cm",
+          "bold": true
+        },
+        {
+          "text": ". A small eyelid or nose field may need the next energy up, and "
+        },
+        {
+          "text": "very small or irregular fields should be measured",
+          "bold": true
+        },
+        {
+          "text": ", not estimated."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ed-ssd",
+      "content": [
+        {
+          "text": "Moving the patient further away (extended SSD) changes the depth dose only a little, because electrons penetrate only a few centimetres; at higher energies R90 lies a few millimetres deeper. What changes a lot is the "
+        },
+        {
+          "text": "penumbra",
+          "bold": true
+        },
+        {
+          "text": ", which widens quickly with the air gap, so clinical electron SSDs are usually kept at about "
+        },
+        {
+          "text": "115 cm or less",
+          "bold": true
+        },
+        {
+          "text": ". For "
+        },
+        {
+          "text": "rectangular fields",
+          "bold": true
+        },
+        {
+          "text": " the PDD is close to the geometric mean of the two square fields (the "
+        },
+        {
+          "text": "square-root method",
+          "bold": true
+        },
+        {
+          "text": ": PDD of L × W ≈ √[PDD(L × L) × PDD(W × W)]), renormalised to 100% if the two peaks differ. Circular cones (intraoral, intravaginal, intraoperative) need their own measured data, and an irregular cut-out is approximated by a representative rectangle or, better, calculated in the planning system."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ed-pearl",
+      "content": [
+        {
+          "text": "Energy sets the depth; field size and obliquity quietly steal it.",
+          "bold": true
+        },
+        {
+          "text": " Small fields and sloping surfaces both make R90 shallower than the table says."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ed-profile",
+      "level": 1,
+      "text": "Beam flatness, penumbra and the shape of the isodoses",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ed-oar",
+      "content": [
+        {
+          "text": "Across the beam, dose is described by the "
+        },
+        {
+          "text": "off-axis ratio",
+          "bold": true
+        },
+        {
+          "text": " (dose at a point off axis ÷ dose on the axis at the same depth). Flatness and symmetry are judged inside the penumbra, about 2 cm in from the field edge (2√2 cm on the diagonals), along the main axes and the diagonals, at a shallow depth and near the therapeutic depth, as AAPM Task Group 25 advised. Vendors usually specify symmetry within about 2% and flatness within about ±3% of the central value on the main axes (±4% on the diagonals). Modern linacs achieve this with "
+        },
+        {
+          "text": "dual scattering foils",
+          "bold": true
+        },
+        {
+          "text": " and well-designed applicators, and beams from different vendors now behave much alike. Routine QA (AAPM TG-142 and the 2023 MPPG 8.b) checks electron "
+        },
+        {
+          "text": "output daily",
+          "bold": true
+        },
+        {
+          "text": " constancy (within about 3%) and "
+        },
+        {
+          "text": "energy and profile constancy",
+          "bold": true
+        },
+        {
+          "text": " against the acceptance baseline (profiles reviewed monthly, within about 1%); machine QA is set out in \"QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ed-penumbra",
+      "content": [
+        {
+          "text": "Electron penumbra has two parts added in quadrature: spread from the "
+        },
+        {
+          "text": "air gap",
+          "bold": true
+        },
+        {
+          "text": " between the last collimator and the skin, and spread from "
+        },
+        {
+          "text": "scatter in tissue",
+          "bold": true
+        },
+        {
+          "text": ". The air-gap part dominates at low energy; the tissue part dominates at high energy. Penumbra widens with depth in a non-linear way, and the planning system's pencil-beam or Monte Carlo model reproduces this well. The single most effective way to sharpen an electron edge is to "
+        },
+        {
+          "text": "put the collimation on the skin",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ed-bulge",
+      "content": [
+        {
+          "text": "The isodose shape is the electron beam's signature. The "
+        },
+        {
+          "text": "high isodoses (90%, 80%) pull inwards with depth",
+          "bold": true
+        },
+        {
+          "text": ", so the fully treated region is narrower at R90 than the field at the surface, with rounded deep corners. The "
+        },
+        {
+          "text": "low isodoses (20%, 10%) bulge outwards",
+          "bold": true
+        },
+        {
+          "text": " beyond the geometric edge, especially at higher energies, so a structure just outside the field can still receive a modest dose. Only the volume "
+        },
+        {
+          "text": "inside the 90% contour",
+          "bold": true
+        },
+        {
+          "text": " is uniformly treated. For planning this means a margin of roughly "
+        },
+        {
+          "text": "1 cm",
+          "bold": true
+        },
+        {
+          "text": " between the projected cut-out edge and the edge of the target, more at depth, at higher energy or with a large air gap, and less when the cut-out lies on the skin."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ed-shape-table",
+      "caption": "What changes the electron dose distribution, and which way",
+      "rowHeaders": true,
+      "columns": [
+        "Change",
+        "Depth dose",
+        "Edge and isodose shape"
+      ],
+      "rows": [
+        {
+          "id": "r-ed-s-energy",
+          "cells": [
+            [
+              {
+                "text": "Higher energy"
+              }
+            ],
+            [
+              {
+                "text": "Deeper R90 and Rp; higher surface dose; slower fall-off; larger x-ray tail"
+              }
+            ],
+            [
+              {
+                "text": "Wider lateral bulge of low isodoses; tissue scatter dominates penumbra"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-s-small",
+          "cells": [
+            [
+              {
+                "text": "Smaller field (below about 5 cm)"
+              }
+            ],
+            [
+              {
+                "text": "R90 shallower; lower peak; relatively higher surface dose"
+              }
+            ],
+            [
+              {
+                "text": "90% region shrinks to a dome; consider skin collimation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-s-ssd",
+          "cells": [
+            [
+              {
+                "text": "Extended SSD"
+              }
+            ],
+            [
+              {
+                "text": "R90 a few mm deeper at high energy; output falls"
+              }
+            ],
+            [
+              {
+                "text": "Penumbra widens a lot, most at low energy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-s-skin",
+          "cells": [
+            [
+              {
+                "text": "Cut-out on the skin"
+              }
+            ],
+            [
+              {
+                "text": "Depth dose of the skin-level field"
+              }
+            ],
+            [
+              {
+                "text": "Sharpest edge possible"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ed-bulge",
+      "questionId": "q-ed-bulge"
+    },
+    {
+      "type": "heading",
+      "id": "h-ed-energy",
+      "level": 1,
+      "text": "Choosing the energy, the field and the margin",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ed-choose",
+      "content": [
+        {
+          "text": "Plan an electron field in a fixed order. "
+        },
+        {
+          "text": "Direction first",
+          "bold": true
+        },
+        {
+          "text": ": aim as near perpendicular to the skin as practical, because obliquity degrades the distribution. "
+        },
+        {
+          "text": "Energy next",
+          "bold": true
+        },
+        {
+          "text": ": pick the lowest energy whose "
+        },
+        {
+          "text": "R90 just passes the deepest point of the PTV",
+          "bold": true
+        },
+        {
+          "text": ", that is E ≈ 3.3 × (maximum PTV depth in cm), and check that "
+        },
+        {
+          "text": "Rp stays short of any structure that must be spared",
+          "bold": true
+        },
+        {
+          "text": ", E ≤ 2 × (minimum depth of that structure). If no single energy satisfies both, bolus, a mixed beam or another technique is needed. "
+        },
+        {
+          "text": "Field last",
+          "bold": true
+        },
+        {
+          "text": ": draw the cut-out about 1 cm beyond the PTV as projected to the skin, then confirm everything on a "
+        },
+        {
+          "text": "3D calculation on CT",
+          "bold": true
+        },
+        {
+          "text": ", ideally with any bolus already in place at simulation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ed-modify",
+      "content": [
+        {
+          "text": "The rules assume a broad field on flat water. Adjust for what the patient adds. A "
+        },
+        {
+          "text": "small field",
+          "bold": true
+        },
+        {
+          "text": " gives less penetration, so the energy may need to go up. "
+        },
+        {
+          "text": "Bone",
+          "bold": true
+        },
+        {
+          "text": " in the path shortens penetration; "
+        },
+        {
+          "text": "air or lung",
+          "bold": true
+        },
+        {
+          "text": " lengthens it, sometimes dramatically. "
+        },
+        {
+          "text": "Oblique incidence",
+          "bold": true
+        },
+        {
+          "text": " makes R90 shallower, and measured perpendicular to the skin the depth shrinks further by about the cosine of the angle. "
+        },
+        {
+          "text": "Bolus",
+          "bold": true
+        },
+        {
+          "text": " subtracts its own thickness from the depth reached in the patient. Each of these is covered in \"Electron beams in the patient: obliquity, air, lung and bone; cut-outs, bolus and internal shields\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ed-trap",
+      "title": "Where people go wrong: rounding the energy up \"to be safe\"",
+      "content": [
+        {
+          "text": "A higher energy does not make coverage safer; it moves dose into whatever lies behind the target. Over lung, each extra 1 cm of tissue range can become "
+        },
+        {
+          "text": "3 to 4 cm of irradiated lung",
+          "bold": true
+        },
+        {
+          "text": "; over brain or cord it uses up tolerance. Pick the "
+        },
+        {
+          "text": "lowest energy that covers",
+          "bold": true
+        },
+        {
+          "text": ", and solve skin-dose or small-field problems with bolus or skin collimation, not with blind energy increases."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ed-margin",
+      "content": [
+        {
+          "text": "Lateral margin in practice.",
+          "bold": true
+        },
+        {
+          "text": " The cut-out edge sits about 1 cm outside the PTV at the skin for a typical 9 to 12 MeV field at standard SSD, because the 90% line pulls in at depth. Increase it for deep targets, high energies and air gaps; reduce it, or sharpen the edge, with skin collimation when an eye, the lens or another critical structure lies close. Write the margin on the "
+        },
+        {
+          "text": "skin and at depth",
+          "bold": true
+        },
+        {
+          "text": ", and check the 90% contour on every CT slice through the target, not just the central one."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ed-lesson",
+      "title": "Choose the electron energy for a chest wall over lung",
+      "minutes": 6,
+      "reason": "Energy choice is a sequence of linked decisions (R90, Rp, bolus, checks); doing it with numbers shows how bolus and lung interact, which reading the rules alone does not.",
+      "case": [
+        {
+          "text": "A woman needs a chest wall field for skin-involving (T4b) disease. On CT the PTV runs from the "
+        },
+        {
+          "text": "skin to 2.4 cm deep",
+          "bold": true
+        },
+        {
+          "text": " at its thickest, and "
+        },
+        {
+          "text": "lung begins right under it",
+          "bold": true
+        },
+        {
+          "text": ". Full dose is wanted "
+        },
+        {
+          "text": "on the skin",
+          "bold": true
+        },
+        {
+          "text": ". The machine offers 6, 9, 12, 16 and 20 MeV. Use R90 ≈ E ÷ 3.3, Rp ≈ E ÷ 2, and about 2 MeV lost per cm."
+        }
+      ],
+      "intro": "Pick the energy, test it against the lung, then fix the skin dose without losing depth.",
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "s-ed-l1",
+          "prompt": "Which is the lowest energy whose R90 covers 2.4 cm?",
+          "hint": "Multiply the deepest PTV depth by about 3.3.",
+          "why": [
+            {
+              "text": "2.4 × 3.3 ≈ 7.9 MeV, so "
+            },
+            {
+              "text": "9 MeV",
+              "bold": true
+            },
+            {
+              "text": " (R90 about 9 ÷ 3.3 ≈ 2.7 cm) is the lowest available energy that covers the deepest point."
+            }
+          ],
+          "options": [
+            {
+              "id": "o-ed-l1a",
+              "text": "6 MeV",
+              "why": "R90 is only about 6 ÷ 3.3 ≈ 1.8 cm, so the deep chest wall is underdosed."
+            },
+            {
+              "id": "o-ed-l1b",
+              "text": "9 MeV",
+              "right": true
+            },
+            {
+              "id": "o-ed-l1c",
+              "text": "12 MeV",
+              "why": "It covers the PTV but its Rp of about 6 cm, against 4.5 cm at 9 MeV, pushes about 1.5 cm of extra tissue range into the lung for no gain."
+            },
+            {
+              "id": "o-ed-l1d",
+              "text": "16 MeV",
+              "why": "Far too penetrating: R90 about 4.8 cm, deep into the lung."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "s-ed-l2",
+          "prompt": "9 MeV has Rp about 4.5 cm. How far beyond the PTV can its electrons reach if the tissue beyond is lung?",
+          "hint": "Subtract the PTV depth from Rp, then remember lung is about a quarter to a third of water density.",
+          "why": [
+            {
+              "text": "Low-density lung stretches the remaining range three- to four-fold. This is why the energy must be "
+            },
+            {
+              "text": "just enough",
+              "bold": true
+            },
+            {
+              "text": ", never rounded up for comfort."
+            }
+          ],
+          "answer": [
+            {
+              "text": "About 4.5 − 2.4 ≈ "
+            },
+            {
+              "text": "2 cm of water-equivalent range",
+              "bold": true
+            },
+            {
+              "text": " remains. In lung of density about 0.25 to 0.3 that is roughly "
+            },
+            {
+              "text": "6 to 8 cm",
+              "bold": true
+            },
+            {
+              "text": " of lung that can receive some dose, though most of it is low dose in the fall-off."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "s-ed-l3",
+          "prompt": "At 9 MeV the skin gets only about 80%. How do you bring the skin to about 90% without losing depth?",
+          "hint": "Bolus moves the whole curve towards the skin by its thickness.",
+          "why": [
+            {
+              "text": "Bolus raises the skin dose but subtracts its thickness from penetration. "
+            },
+            {
+              "text": "Going one energy up and adding bolus",
+              "bold": true
+            },
+            {
+              "text": " keeps R90 beyond the deep edge: 12 MeV R90 about 12 ÷ 3.3 ≈ 3.6 cm, minus 1 cm of bolus, leaves about 2.6 cm in the patient, with the skin near 90%. Its Rp in the patient is about 5 cm, half a centimetre more than 9 MeV alone, so check lung dose on the heterogeneity-corrected plan, or design a variable-thickness bolus."
+            }
+          ],
+          "options": [
+            {
+              "id": "o-ed-l3a",
+              "text": "9 MeV with 1 cm bolus",
+              "why": "R90 falls to about 2.7 − 1 ≈ 1.7 cm in the patient: the deep chest wall is missed."
+            },
+            {
+              "id": "o-ed-l3b",
+              "text": "12 MeV with 1 cm bolus",
+              "right": true
+            },
+            {
+              "id": "o-ed-l3c",
+              "text": "9 MeV, prescribe to the 100% line instead",
+              "why": "Changing the prescription line does not change the shape of the curve; the skin stays relatively cold."
+            },
+            {
+              "id": "o-ed-l3d",
+              "text": "16 MeV without bolus",
+              "why": "Surface dose rises, but R90 near 4.8 cm puts far too much dose into the lung."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "s-ed-l4",
+          "prompt": "Put the checks for this plan in order.",
+          "why": [
+            {
+              "text": "Image the patient "
+            },
+            {
+              "text": "with the bolus on",
+              "bold": true
+            },
+            {
+              "text": ", calculate in 3D with heterogeneity correction, judge coverage and lung, then calculate MU and confirm the skin dose in vivo on day 1."
+            }
+          ],
+          "items": [
+            {
+              "id": "i-ed-l4a",
+              "text": "CT simulation with the bolus in place"
+            },
+            {
+              "id": "i-ed-l4b",
+              "text": "3D dose calculation with lung density corrected"
+            },
+            {
+              "id": "i-ed-l4c",
+              "text": "Check the 90% surface covers the PTV and review lung dose"
+            },
+            {
+              "id": "i-ed-l4d",
+              "text": "Calculate and independently check the monitor units"
+            },
+            {
+              "id": "i-ed-l4e",
+              "text": "In vivo skin dosimetry at the first fraction"
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "PTV from skin to 2.4 cm over lung, full skin dose wanted. Energy: 2.4 × 3.3 ≈ 8 MeV, so 9 MeV (R90 about 2.7 cm) is the lowest that covers. Its Rp of about 4.5 cm leaves about 2 cm of water-equivalent range, which becomes 6 to 8 cm in lung, so never round the energy up. To lift the skin to about 90% without losing depth, go up to 12 MeV and add 1 cm bolus (R90 about 3.6 − 1 ≈ 2.6 cm in the patient); 9 MeV with 1 cm bolus would leave R90 at about 1.7 cm and miss the deep chest wall. Then: CT with bolus, heterogeneity-corrected 3D calculation, coverage and lung review, MU check, in vivo skin dose on day 1."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ed-round",
+      "questionId": "q-ed-round"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ed-energy",
+      "questionId": "q-ed-energy"
+    },
+    {
+      "type": "heading",
+      "id": "h-ed-dose",
+      "level": 1,
+      "text": "Prescription, monitor units, calibration and dose algorithms",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-ed-rx",
+      "content": [
+        {
+          "text": "Prescribe to the given dose or a stated percentage of it",
+          "bold": true
+        },
+        {
+          "text": ", not to a point in the patient. The "
+        },
+        {
+          "text": "given dose",
+          "bold": true
+        },
+        {
+          "text": " is the maximum central-axis dose in water at the patient's SSD for the same energy, applicator and cut-out. Most centres prescribe to the "
+        },
+        {
+          "text": "90%",
+          "bold": true
+        },
+        {
+          "text": " line. Another line (80%, 85% or 95%) is acceptable when the available energies, often 3 to 4 MeV apart, leave none whose 90% depth fits the target. A point inside the patient may sit in a hot or cold spot caused by an air cavity, bone or an irregular surface, so prescribing to it can silently under- or overdose the PTV. Whatever the line, the chart should state the energy, the isodose line, the dose at dmax and any bolus, and ICRU Report 71 asks that the "
+        },
+        {
+          "text": "maximum dose and the dose range in the PTV",
+          "bold": true
+        },
+        {
+          "text": " be reported as well."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ed-mu",
+      "content": [
+        {
+          "text": "Monitor units for an electron field: "
+        },
+        {
+          "text": "MU = prescribed dose ÷ (prescription isodose fraction × output)",
+          "bold": true
+        },
+        {
+          "text": ", where output (cGy per MU at the given-dose depth) depends on energy, applicator, cut-out and SSD. Output for each energy and applicator is measured at commissioning as a function of square cut-out size and SSD. A "
+        },
+        {
+          "text": "rectangular",
+          "bold": true
+        },
+        {
+          "text": " cut-out's output is the geometric mean of the two square outputs (square-root method, accurate at any aspect ratio); the equivalent-square method should be kept to aspect ratios up to about 2:1. A "
+        },
+        {
+          "text": "small or odd-shaped cut-out",
+          "bold": true
+        },
+        {
+          "text": " gets its own measured output factor, because the output falls steeply once the field is narrower than the practical range."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ed-ext",
+      "content": [
+        {
+          "text": "At an "
+        },
+        {
+          "text": "extended SSD",
+          "bold": true
+        },
+        {
+          "text": " the output falls by more than simple inverse square from the nominal source, because electrons appear to come from a "
+        },
+        {
+          "text": "virtual (effective) source",
+          "bold": true
+        },
+        {
+          "text": " closer than the target and because scatter from the applicator changes with the gap. Two approaches are used: the "
+        },
+        {
+          "text": "effective-SSD method",
+          "bold": true
+        },
+        {
+          "text": " (inverse square from the effective source, measured for each energy and applicator) and the "
+        },
+        {
+          "text": "air-gap factor method",
+          "bold": true
+        },
+        {
+          "text": " (output at nominal SSD × inverse square from the nominal source × a measured air-gap factor, which depends on field size but hardly on applicator). The 8e text prefers the air-gap method as physically sounder; both give similar answers. Many departments simply tabulate outputs at fixed SSDs, for example 100, 105, 110 and 115 cm."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ed-mu-example",
+      "caption": "A worked electron MU calculation (illustrative numbers)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Value",
+        "Working"
+      ],
+      "rows": [
+        {
+          "id": "r-ed-m1",
+          "cells": [
+            [
+              {
+                "text": "Prescription"
+              }
+            ],
+            [
+              {
+                "text": "200 cGy per fraction to the 90% line"
+              }
+            ],
+            [
+              {
+                "text": "Given dose needed = 200 ÷ 0.90 = 222 cGy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-m2",
+          "cells": [
+            [
+              {
+                "text": "Output at 100 cm, open applicator"
+              }
+            ],
+            [
+              {
+                "text": "1.000 cGy/MU"
+              }
+            ],
+            [
+              {
+                "text": "Measured at commissioning"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-m3",
+          "cells": [
+            [
+              {
+                "text": "Cut-out factor"
+              }
+            ],
+            [
+              {
+                "text": "0.960"
+              }
+            ],
+            [
+              {
+                "text": "Measured for this cut-out"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-m4",
+          "cells": [
+            [
+              {
+                "text": "MU at 100 cm SSD",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "about 231 MU",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "222 ÷ (1.000 × 0.960)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-m5",
+          "cells": [
+            [
+              {
+                "text": "Move to 110 cm; effective SSD 85 cm; dmax 2 cm"
+              }
+            ],
+            [
+              {
+                "text": "Inverse-square factor 0.804"
+              }
+            ],
+            [
+              {
+                "text": "(85 + 2)² ÷ (85 + 10 + 2)² = 87² ÷ 97²"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-m6",
+          "cells": [
+            [
+              {
+                "text": "MU at 110 cm SSD",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "about 288 MU",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "231 ÷ 0.804; a 10 cm gap costs about a fifth of the output"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ed-mu",
+      "questionId": "q-ed-mu"
+    },
+    {
+      "type": "text",
+      "id": "b-ed-calib",
+      "content": [
+        {
+          "text": "Calibration.",
+          "bold": true
+        },
+        {
+          "text": " Electron beams are calibrated in water by the AAPM TG-51 protocol (with its 2024 electron addendum) or IAEA TRS-398 (revised 2024). Beam quality is specified by "
+        },
+        {
+          "text": "R50",
+          "bold": true
+        },
+        {
+          "text": "; the reference depth is "
+        },
+        {
+          "text": "0.6 × R50 − 0.1 cm",
+          "bold": true
+        },
+        {
+          "text": ", which lies close to dmax at low energies and deeper than dmax at high energies (about 5 cm for a 20 MeV beam with R50 near 8.4 cm, where dmax is only 2 to 3 cm), so the dose is then carried to dmax with the measured PDD. Plane-parallel chambers are preferred at low energies; check the chamber rules in the current protocol text, which the 2024 revisions updated. These protocols decide the numbers; this chapter's rules of thumb never replace a measurement. Brachytherapy sources are calibrated quite differently, by air-kerma strength in a well chamber; see \"Brachytherapy sources, source strength and calibration\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ed-algo",
+      "content": [
+        {
+          "text": "Calculating dose in the patient.",
+          "bold": true
+        },
+        {
+          "text": " Three standards apply to any electron plan: calculate in "
+        },
+        {
+          "text": "full 3D",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "account for heterogeneity",
+          "bold": true
+        },
+        {
+          "text": ", and use an algorithm whose accuracy is known, aiming for about "
+        },
+        {
+          "text": "4% in low-gradient regions or 2 mm in steep gradients",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "pencil-beam algorithm (PBA)",
+          "bold": true
+        },
+        {
+          "text": ", in clinical use since the early 1980s, handles water, extended SSD, obliquity and lung penetration well, but it misses the hot and cold streaks under air-tissue interfaces, slightly underestimates those under the edge of thick bone such as the mandible, and ignores backscatter at a bone surface. The "
+        },
+        {
+          "text": "pencil-beam redefinition algorithm",
+          "bold": true
+        },
+        {
+          "text": " improves on it. "
+        },
+        {
+          "text": "Electron Monte Carlo",
+          "bold": true
+        },
+        {
+          "text": ", which the 8e describes as arriving in commercial systems, is now the routine engine in the main planning systems and is the method to trust near air, bone and lung."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ed-algo-table",
+      "caption": "Electron dose algorithms compared",
+      "rowHeaders": true,
+      "columns": [
+        "Algorithm",
+        "Handles well",
+        "Known weaknesses"
+      ],
+      "rows": [
+        {
+          "id": "r-ed-a-pba",
+          "cells": [
+            [
+              {
+                "text": "Pencil beam (Hogstrom type)"
+              }
+            ],
+            [
+              {
+                "text": "Water, extended SSD, obliquity, irregular surfaces, lung penetration and penumbra growth"
+              }
+            ],
+            [
+              {
+                "text": "Under-predicts hot and cold spots beneath small air cavities and bone edges; misses backscatter at bone; low dose in lung near the mediastinum"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-a-pbra",
+          "cells": [
+            [
+              {
+                "text": "Pencil-beam redefinition"
+              }
+            ],
+            [
+              {
+                "text": "Tracks energy and direction changes through heterogeneities"
+              }
+            ],
+            [
+              {
+                "text": "Fewer commercial implementations; still a model"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ed-a-mc",
+          "cells": [
+            [
+              {
+                "text": "Monte Carlo (e.g. macro Monte Carlo)"
+              }
+            ],
+            [
+              {
+                "text": "Air cavities, bone, lung and irregular surfaces close to measurement"
+              }
+            ],
+            [
+              {
+                "text": "Statistical noise; results depend on the beam model and CT density conversion"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ed-algo",
+      "questionId": "q-ed-algo"
+    },
+    {
+      "type": "india",
+      "id": "b-ed-india",
+      "content": [
+        {
+          "text": "In India the dose a doctor prescribes rests on "
+        },
+        {
+          "text": "calibration traceable to the national standards laboratory",
+          "bold": true
+        },
+        {
+          "text": " at BARC, and AERB licensing requires acceptance tests, commissioning and periodic QA by a certified medical physicist before a linac treats patients. Most departments calibrate with "
+        },
+        {
+          "text": "IAEA TRS-398",
+          "bold": true
+        },
+        {
+          "text": ". Two practical points follow for electrons. Older or entry-level linacs may offer only a few electron energies (or none), and a "
+        },
+        {
+          "text": "cobalt unit has no electron beam at all",
+          "bold": true
+        },
+        {
+          "text": ", so en face cobalt fields, HDR surface moulds or referral replace electrons in many districts. And where electron cut-outs are cast in-house, each new cut-out needs its "
+        },
+        {
+          "text": "own output factor",
+          "bold": true
+        },
+        {
+          "text": ", which a busy department can measure in minutes with a small water or solid-water phantom."
+        }
+      ],
+      "sources": [
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), radiation therapy",
+        "IAEA TRS-398 Rev. 1 (2024)",
+        "Datta NR et al. Int J Radiat Oncol Biol Phys 2014;89(3):448-457"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ed-calib",
+      "questionId": "q-ed-calib"
+    },
+    {
+      "type": "summary",
+      "id": "b-ed-summary",
+      "points": [
+        {
+          "id": "p-ed-1",
+          "text": [
+            {
+              "text": "Electrons treat targets within about 5 to 6 cm of the skin and spare what lies beyond their range."
+            }
+          ]
+        },
+        {
+          "id": "p-ed-2",
+          "text": [
+            {
+              "text": "Rules (E in MeV, broad field): R90 ≈ E ÷ 3.3, R80 ≈ E ÷ 2.8, Rp ≈ E ÷ 2; about 2 MeV lost per cm; E0 ≈ 2.33 × R50."
+            }
+          ]
+        },
+        {
+          "id": "p-ed-3",
+          "text": [
+            {
+              "text": "Surface dose about 75 to 95%, rising with energy; x-ray tail under about 5%."
+            }
+          ]
+        },
+        {
+          "id": "p-ed-4",
+          "text": [
+            {
+              "text": "Fields under about 5 cm lose side-scatter: R90 becomes shallower; measure small fields."
+            }
+          ]
+        },
+        {
+          "id": "p-ed-5",
+          "text": [
+            {
+              "text": "High isodoses constrict and low isodoses bulge: cut-out about 1 cm beyond the PTV, less with skin collimation."
+            }
+          ]
+        },
+        {
+          "id": "p-ed-6",
+          "text": [
+            {
+              "text": "Choose the lowest energy whose R90 passes the deepest PTV, with Rp short of the structure to spare; confirm on CT."
+            }
+          ]
+        },
+        {
+          "id": "p-ed-7",
+          "text": [
+            {
+              "text": "Prescribe to the given dose or a percentage (usually 90%), never to a point in the patient."
+            }
+          ]
+        },
+        {
+          "id": "p-ed-8",
+          "text": [
+            {
+              "text": "MU = dose ÷ (isodose fraction × output); rectangular outputs by the square-root method; extended SSD by effective SSD or air-gap factors."
+            }
+          ]
+        },
+        {
+          "id": "p-ed-9",
+          "text": [
+            {
+              "text": "Calibrate by TG-51 or TRS-398: quality R50, reference depth 0.6 R50 − 0.1 cm."
+            }
+          ]
+        },
+        {
+          "id": "p-ed-10",
+          "text": [
+            {
+              "text": "Calculate in 3D with heterogeneity correction; Monte Carlo is the engine to trust near air, bone and lung."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ed-rules",
+      "stem": "A parasternal skin recurrence extends to 2.7 cm deep; the anterior surface of the heart lies 5 cm deep. Which electron energy range satisfies both planning rules?",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 to 8 MeV"
+        },
+        {
+          "key": "B",
+          "text": "About 9 to 10 MeV"
+        },
+        {
+          "key": "C",
+          "text": "12 to 14 MeV"
+        },
+        {
+          "key": "D",
+          "text": "Any energy above 9 MeV"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Low energies feel safest over the heart, but R90 would fall short of 2.7 cm.",
+          "C": "12 MeV is a common default for chest wall work, but its Rp of about 6 cm reaches the heart.",
+          "D": "Covering the recurrence is only half the job; Rp must stay short of the heart."
+        },
+        "whyRight": "Coverage: E ≈ 3.3 × 2.7 cm ≈ **9 MeV**. Sparing: E ≤ 2 × 5 cm = **10 MeV**. So about 9 to 10 MeV, confirmed on a 3D CT plan with lung and heart density.",
+        "memoryCues": [
+          "R90 ≈ E ÷ 3.3 covers; Rp ≈ E ÷ 2 spares."
+        ],
+        "allOptions": {
+          "A": "Underdoses the recurrence.",
+          "B": "Correct: between 3.3 × 2.7 and 2 × 5.",
+          "C": "Rp reaches the heart.",
+          "D": "Ignores the heart limit."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "AAPM TG-25 (Khan, Med Phys 1991)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "energy"
+      ],
+      "teaches": [
+        "b-ed-rules"
+      ]
+    },
+    {
+      "id": "q-ed-bulge",
+      "stem": "A 12 MeV field treats a scalp lesion. Which statement about its isodose shape is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The 90% isodose is as wide at depth as the field is at the surface"
+        },
+        {
+          "key": "B",
+          "text": "The 90% isodose narrows with depth while the 20% isodose bulges beyond the field edge"
+        },
+        {
+          "key": "C",
+          "text": "Isodoses are shaped like a photon beam's, diverging with the field"
+        },
+        {
+          "key": "D",
+          "text": "Penumbra is narrowest when a large air gap is used"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The light field suggests a square-sided treated volume, but scatter rounds off the deep corners.",
+          "C": "Photon isodoses are familiar, but electrons scatter far more sideways.",
+          "D": "A gap can seem to let the beam spread evenly, but it widens the penumbra."
+        },
+        "whyRight": "High isodoses **constrict** at depth and low isodoses **balloon** out laterally. Hence a margin of about 1 cm at the skin, and attention to structures just outside the field.",
+        "memoryCues": [
+          "High lines pull in, low lines bulge out."
+        ],
+        "allOptions": {
+          "A": "False: constriction.",
+          "B": "Correct.",
+          "C": "Electron shape differs.",
+          "D": "Air gap widens penumbra."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "isodose"
+      ],
+      "teaches": [
+        "b-ed-bulge"
+      ]
+    },
+    {
+      "id": "q-ed-energy",
+      "stem": "For a 3 × 3 cm electron field to the nose, the planner finds R90 shallower than the broad-field table predicts. Why, and what follows?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inverse square at the short SSD; move the patient further away"
+        },
+        {
+          "key": "B",
+          "text": "Loss of side-scatter equilibrium; consider a higher energy and measured small-field data"
+        },
+        {
+          "key": "C",
+          "text": "More bremsstrahlung in small fields; add a lead filter"
+        },
+        {
+          "key": "D",
+          "text": "Calibration error; recalibrate the beam"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "SSD does affect output, but depth dose barely changes with SSD.",
+          "C": "The x-ray tail is real, but it does not shorten R90.",
+          "D": "Unexpected numbers can suggest calibration, but this pattern is expected physics."
+        },
+        "whyRight": "A field narrower than the practical range **loses side-scatter equilibrium**, first at depth, so **R90 moves up**. A higher energy, measured small-field PDDs, or skin collimation of a larger applicator field may be needed.",
+        "memoryCues": [
+          "Small field, shallow R90."
+        ],
+        "allOptions": {
+          "A": "Wrong mechanism.",
+          "B": "Correct.",
+          "C": "Wrong mechanism.",
+          "D": "Not an error."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "field size"
+      ],
+      "teaches": [
+        "b-ed-fieldsize"
+      ]
+    },
+    {
+      "id": "q-ed-mu",
+      "stem": "200 cGy is prescribed to the 90% line. Output is 1.00 cGy/MU and the cut-out factor 0.95 at 100 cm SSD. About how many MU are needed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "190 MU"
+        },
+        {
+          "key": "B",
+          "text": "211 MU"
+        },
+        {
+          "key": "C",
+          "text": "234 MU"
+        },
+        {
+          "key": "D",
+          "text": "180 MU"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Multiplying by the cut-out factor feels natural, but output factors divide.",
+          "B": "This divides by the cut-out factor (200 ÷ 0.95) but forgets the 90% line.",
+          "D": "Multiplying by 0.90 lowers MU, but prescribing to 90% needs more given dose, not less."
+        },
+        "whyRight": "MU = 200 ÷ (0.90 × 1.00 × 0.95) = 200 ÷ 0.855 ≈ **234 MU**.",
+        "memoryCues": [
+          "Divide by every factor below 1: the isodose line and the output."
+        ],
+        "allOptions": {
+          "A": "200 × 0.95.",
+          "B": "200 ÷ 0.95 only.",
+          "C": "Correct.",
+          "D": "200 × 0.90."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Hogstrom KR et al. Monitor unit calculations for electron beams (2000)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "MU"
+      ],
+      "teaches": [
+        "b-ed-mu"
+      ]
+    },
+    {
+      "id": "q-ed-algo",
+      "stem": "An electron plan for a nasal lesion uses a pencil-beam algorithm. Where is it most likely to mislead?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Penetration through uniform soft tissue"
+        },
+        {
+          "key": "B",
+          "text": "Hot and cold streaks beneath the nasal cavity and sinus air"
+        },
+        {
+          "key": "C",
+          "text": "Dose at extended SSD"
+        },
+        {
+          "key": "D",
+          "text": "Effect of oblique incidence on the cheek"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Uniform tissue is the easy case, which every algorithm handles.",
+          "C": "Extended SSD feels hard, but the pencil beam models penumbra growth well.",
+          "D": "Obliquity is a classic trap for hand rules, but the pencil beam predicts it well."
+        },
+        "whyRight": "The pencil beam's central-axis approximation **underestimates hot and cold spots under small air cavities** and bone edges. Use Monte Carlo, or check with measurement, for sinus and nasal fields.",
+        "memoryCues": [
+          "Air cavities: trust Monte Carlo."
+        ],
+        "allOptions": {
+          "A": "Handled.",
+          "B": "Correct.",
+          "C": "Handled.",
+          "D": "Handled."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Hogstrom KR, Steadham RE. Electron beam dose computation (1996)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "algorithm"
+      ],
+      "teaches": [
+        "b-ed-algo"
+      ]
+    },
+    {
+      "id": "q-ed-round",
+      "stem": "A chest wall PTV is 2.6 cm thick over lung. 9 MeV just covers it on the CT plan. A colleague suggests 12 MeV \"for a safety margin\". What is the main cost?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lower skin dose"
+        },
+        {
+          "key": "B",
+          "text": "Several extra centimetres of lung in the electron range"
+        },
+        {
+          "key": "C",
+          "text": "A wider penumbra at the skin"
+        },
+        {
+          "key": "D",
+          "text": "Nothing, because electrons stop at R90"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Energy and skin dose are linked, but a higher energy raises, not lowers, surface dose.",
+          "C": "Penumbra does change with energy, but that is not the main cost here.",
+          "D": "R90 is the prescription depth, not the end of the range; dose continues to Rp."
+        },
+        "whyRight": "Going from 9 to 12 MeV adds about 1.5 cm of tissue range. In low-density lung that becomes **roughly 4 to 6 cm** more lung within reach of the beam. Pick the lowest energy that covers.",
+        "memoryCues": [
+          "Lung multiplies spare range three- to four-fold."
+        ],
+        "allOptions": {
+          "A": "Skin dose rises with energy.",
+          "B": "Correct.",
+          "C": "Minor.",
+          "D": "Electrons travel on to Rp."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "lung",
+        "energy"
+      ],
+      "teaches": [
+        "b-ed-trap"
+      ]
+    },
+    {
+      "id": "q-ed-calib",
+      "stem": "In TG-51 or TRS-398 electron calibration, what specifies beam quality and where is the reference depth?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nominal energy; at dmax"
+        },
+        {
+          "key": "B",
+          "text": "R50; at 0.6 × R50 − 0.1 cm"
+        },
+        {
+          "key": "C",
+          "text": "Rp; at R90"
+        },
+        {
+          "key": "D",
+          "text": "%dd(10)x; at 10 cm"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The console shows the nominal energy, but beam quality is measured, not labelled.",
+          "C": "Rp and R90 matter for planning, but not for calibration.",
+          "D": "%dd(10)x is the TG-51 photon beam-quality index."
+        },
+        "whyRight": "Electron beam quality is **R50**, and the reference depth is **0.6 × R50 − 0.1 cm**; dose is then carried to dmax with the PDD.",
+        "memoryCues": [
+          "Electrons: R50 and 0.6 R50 − 0.1."
+        ],
+        "allOptions": {
+          "A": "Not a measured quality.",
+          "B": "Correct.",
+          "C": "Planning depths.",
+          "D": "Photon index."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "AAPM TG-51 (Almond, Med Phys 1999)"
+          },
+          {
+            "source": "IAEA TRS-398 Rev. 1 (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "calibration"
+      ],
+      "teaches": [
+        "b-ed-calib"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ed-surface",
+      "front": "Electron surface dose and x-ray tail: values and trend?",
+      "back": "Surface about 75% at low energy to about 95% at 18 to 20 MeV; tail kept under about 5%; both rise with energy.",
+      "sourceBlockId": "b-ed-parts",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-r90",
+      "front": "Rule for R90?",
+      "back": "About E ÷ 3.2 to 3.3 cm (E in MeV, broad field).",
+      "sourceBlockId": "b-ed-rules",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-rp",
+      "front": "Rule for practical range Rp?",
+      "back": "About E ÷ 2 cm; electrons lose about 2 MeV per cm of soft tissue.",
+      "sourceBlockId": "b-ed-rules",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-small",
+      "front": "What happens to R90 in a field under about 5 cm?",
+      "back": "It becomes shallower (loss of side-scatter equilibrium); consider a higher energy and measure.",
+      "sourceBlockId": "b-ed-fieldsize",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-sqrt",
+      "front": "PDD or output of a rectangular electron field?",
+      "back": "Geometric mean of the two square fields (square-root method).",
+      "sourceBlockId": "b-ed-ssd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-bulge",
+      "front": "Electron isodose shape at depth?",
+      "back": "High isodoses constrict; low isodoses bulge beyond the edge.",
+      "sourceBlockId": "b-ed-bulge",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-margin",
+      "front": "Typical cut-out margin beyond the PTV for electrons?",
+      "back": "About 1 cm at the skin; more at depth, high energy or with an air gap.",
+      "sourceBlockId": "b-ed-bulge",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-pen",
+      "front": "Two parts of electron penumbra?",
+      "back": "Air-gap spread (dominates at low energy) and tissue scatter (dominates at high energy).",
+      "sourceBlockId": "b-ed-penumbra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-choose",
+      "front": "Two energy rules for planning?",
+      "back": "R90 just beyond the deepest PTV (E ≈ 3.3 × depth); Rp short of the organ to spare (E ≤ 2 × depth).",
+      "sourceBlockId": "b-ed-choose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-bolus-depth",
+      "front": "Effect of 1 cm bolus on penetration in the patient?",
+      "back": "R90 in the patient moves about 1 cm shallower.",
+      "sourceBlockId": "b-ed-modify",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-round",
+      "front": "Why not round electron energy up for safety?",
+      "back": "Extra range goes into lung (3 to 4 cm per cm of tissue) or uses cord or brain tolerance; pick the lowest energy that covers.",
+      "sourceBlockId": "b-ed-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-given",
+      "front": "Define the given dose.",
+      "back": "Maximum central-axis dose in water at the patient's SSD, same energy, applicator and cut-out.",
+      "sourceBlockId": "b-ed-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-mu",
+      "front": "Electron MU formula?",
+      "back": "Dose ÷ (isodose fraction × output for energy, applicator, cut-out and SSD).",
+      "sourceBlockId": "b-ed-mu",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-ext",
+      "front": "Two methods for output at extended SSD?",
+      "back": "Effective (virtual) SSD inverse square, or air-gap factor method.",
+      "sourceBlockId": "b-ed-ext",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-dref",
+      "front": "Electron reference depth in TG-51/TRS-398?",
+      "back": "0.6 × R50 − 0.1 cm; beam quality is R50.",
+      "sourceBlockId": "b-ed-calib",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ed-pba",
+      "front": "Main blind spots of the electron pencil-beam algorithm?",
+      "back": "Hot and cold streaks under air cavities and bone edges; backscatter at bone. Accuracy goal for any algorithm: about 4% or 2 mm.",
+      "sourceBlockId": "b-ed-algo",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1649 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "electron-matching-special",
+    "title": "Electron field matching, mixed beams and special techniques: total skin, scalp, limb, arc, intraoperative and modulated electrons",
+    "book": "perez-brady-8e",
+    "chapter": 9,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 33
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Electron-photon junction",
+      "Total skin electron technique",
+      "Stanford six-dual-field technique",
+      "Total scalp irradiation",
+      "Electron arc therapy",
+      "Modulated electron radiotherapy",
+      "Clinical uses of electrons"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 856,
+      "to": 939
+    },
+    "guidelines": [
+      "AAPM Report 23: total skin electron therapy (Karzmark, 1987)",
+      "EORTC consensus on TSEBT (Jones, J Am Acad Dermatol 2002)",
+      "AAPM TG-70: supplement to TG-25 (Gerbi, Med Phys 2009)",
+      "AAPM TG-72: mobile electron IORT linacs (Beddar, Med Phys 2006)",
+      "ICRU Report 35 (1984)",
+      "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-em-ep",
+    "q-em-tset"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-em-uses",
+      "level": 1,
+      "text": "Where electrons earn their place",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-em-uses",
+      "caption": "Clinical uses of electron beams, then and now",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "How electrons are used",
+        "Where it stands now"
+      ],
+      "rows": [
+        {
+          "id": "r-em-u-skin",
+          "cells": [
+            [
+              {
+                "text": "Skin and lip cancers; ear, nose, eyelid, scalp"
+              }
+            ],
+            [
+              {
+                "text": "En face fields with cut-outs and bolus, often 6 to 12 MeV"
+              }
+            ],
+            [
+              {
+                "text": "Still a mainstay; kilovoltage x-rays and HDR moulds are alternatives; see \"Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma\""
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-em-u-mf",
+          "cells": [
+            [
+              {
+                "text": "Mycosis fungoides and other skin lymphomas"
+              }
+            ],
+            [
+              {
+                "text": "Local fields; total skin electron therapy"
+              }
+            ],
+            [
+              {
+                "text": "Standard; doses in \"Mycosis fungoides and Sézary syndrome: TNMB staging, local radiation (8 Gy and 24 Gy) and total skin electron beam therapy (12 Gy versus 36 Gy)\""
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-em-u-breast",
+          "cells": [
+            [
+              {
+                "text": "Breast and chest wall"
+              }
+            ],
+            [
+              {
+                "text": "Tumour-bed boost; chest wall fields or arcs; internal mammary field matched to tangents"
+              }
+            ],
+            [
+              {
+                "text": "Boost and IMN fields common; many chest walls now planned with photons (VMAT, wide tangents)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-em-u-neck",
+          "cells": [
+            [
+              {
+                "text": "Head and neck nodes and parotid"
+              }
+            ],
+            [
+              {
+                "text": "Posterior neck strips after the cord limit; mixed electron-photon parotid fields"
+              }
+            ],
+            [
+              {
+                "text": "Largely replaced by IMRT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-em-u-iort",
+          "cells": [
+            [
+              {
+                "text": "Intraoperative and intracavitary"
+              }
+            ],
+            [
+              {
+                "text": "Cones in theatre (pancreas, rectum, sarcoma, breast); historic intraoral and transvaginal cones"
+              }
+            ],
+            [
+              {
+                "text": "IOERT in specialist centres; see \"Intraoperative radiotherapy: biology, electrons, HDR and low-kV methods, tolerance and dose\""
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-em-u-other",
+          "cells": [
+            [
+              {
+                "text": "Other"
+              }
+            ],
+            [
+              {
+                "text": "Orbit, retina (historic), paraspinal muscles with custom bolus, limbs, vulva"
+              }
+            ],
+            [
+              {
+                "text": "Mostly replaced by photon IMRT or protons; niche uses remain"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-em-today",
+      "content": [
+        {
+          "text": "The 8e chapter calls electrons indispensable for shallow targets, and that remains true where the target is the skin or lies just under it. What has changed since its sources were written is the "
+        },
+        {
+          "text": "photon side",
+          "bold": true
+        },
+        {
+          "text": ": IMRT and VMAT now treat many targets that once needed matched electron strips (posterior neck nodes, parotid beds, scalp and chest wall), with fewer junction problems. Electrons keep their edge where a "
+        },
+        {
+          "text": "sharp distal fall-off at shallow depth",
+          "bold": true
+        },
+        {
+          "text": " is the whole point: a skin lesion over bone or eye, a boost to a superficial tumour bed, an internal mammary field, total skin therapy, and intraoperative fields."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-em-refer",
+      "content": [
+        {
+          "text": "Special electron techniques (total skin, electron arcs, intraoperative electrons) take far more physics time than routine fields: commissioning, special dosimetry equipment and in vivo checks for each patient. Not every department should offer them all. A resident should know "
+        },
+        {
+          "text": "what each can do",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "refer",
+          "bold": true
+        },
+        {
+          "text": " to a centre that runs it regularly when a patient needs one."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-em-uses",
+      "questionId": "q-em-uses"
+    },
+    {
+      "type": "heading",
+      "id": "h-em-match",
+      "level": 1,
+      "text": "Abutting electron fields and matching electrons to photons",
+      "minutes": 9
+    },
+    {
+      "type": "list",
+      "id": "b-em-criteria",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-em-c1",
+          "text": [
+            {
+              "text": "The fields must meet along the whole junction.",
+              "bold": true
+            },
+            {
+              "text": " Ideally their edges share one plane, which needs diverging central axes."
+            }
+          ]
+        },
+        {
+          "id": "i-em-c2",
+          "text": [
+            {
+              "text": "Their penumbras should match.",
+              "bold": true
+            },
+            {
+              "text": " Two electron fields at the same energy and distance do; an electron and a photon field do not."
+            }
+          ]
+        },
+        {
+          "id": "i-em-c3",
+          "text": [
+            {
+              "text": "A broad penumbra is forgiving.",
+              "bold": true
+            },
+            {
+              "text": " Where the dose falls gradually, a few millimetres of misalignment changes the junction dose much less."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-em-geom",
+      "content": [
+        {
+          "text": "Geometry decides the junction.",
+          "bold": true
+        },
+        {
+          "text": " If two fields share one edge plane (central axes diverging), they behave like one wide field. If their central axes are "
+        },
+        {
+          "text": "parallel",
+          "bold": true
+        },
+        {
+          "text": ", the diverging edges cross under the skin: the surface junction runs "
+        },
+        {
+          "text": "cold",
+          "bold": true
+        },
+        {
+          "text": " and the region below runs "
+        },
+        {
+          "text": "hot",
+          "bold": true
+        },
+        {
+          "text": ". With "
+        },
+        {
+          "text": "converging",
+          "bold": true
+        },
+        {
+          "text": " axes, as with medial and lateral chest wall fields on a curved chest, the overlap is larger. Narrow fields with parallel axes (for example an internal mammary strip next to a medial chest wall field) usually match acceptably; converging chest wall fields usually do not. The standard remedy is "
+        },
+        {
+          "text": "feathering",
+          "bold": true
+        },
+        {
+          "text": ": move the junction, for example 1 cm each way at intervals during the course, so the hot and cold regions are spread out. Studies of abutted 12 MeV fields show that a small gap or overlap at the skin swings the junction dose substantially, so check the plan rather than relying on a fixed gap."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-em-ep",
+      "content": [
+        {
+          "text": "Electron to photon junctions",
+          "bold": true
+        },
+        {
+          "text": " are harder because the penumbras differ. Under the junction, electrons scatter sideways into the photon side, while the electron field's high isodoses pull back at depth. Result: a "
+        },
+        {
+          "text": "hot spot on the photon side",
+          "bold": true
+        },
+        {
+          "text": " and a "
+        },
+        {
+          "text": "cold spot on the electron side",
+          "bold": true
+        },
+        {
+          "text": ", both worse when the electron field is at an "
+        },
+        {
+          "text": "extended SSD",
+          "bold": true
+        },
+        {
+          "text": " and its penumbra is wide. Match on the skin (no gap), take the cold region out of the target or cover it from the photon side, and feather one or both edges if the junction lies over target."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-em-mixed",
+      "content": [
+        {
+          "text": "Mixed beams over one volume.",
+          "bold": true
+        },
+        {
+          "text": " Electrons and photons are also combined over the same tissue. A photon component adds depth and lowers skin dose; an electron component adds dose near the surface while sparing what lies deep. Classic examples: an "
+        },
+        {
+          "text": "electron boost",
+          "bold": true
+        },
+        {
+          "text": " to the tumour bed after whole-breast photons; electron strips to the "
+        },
+        {
+          "text": "posterior neck",
+          "bold": true
+        },
+        {
+          "text": " after photons were taken off the cord; an anterior electron field placed between split cobalt fields to cut cord dose in lymphoma. Inverse-planned combinations of photons and modulated electrons are an active research area (see the last section)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-em-imn",
+      "content": [
+        {
+          "text": "Internal mammary nodes",
+          "bold": true
+        },
+        {
+          "text": ": the classic photon-electron match places an anterior electron field next to a narrowed medial tangent, with a cold triangle or hot spot at the junction depending on angles. "
+        },
+        {
+          "text": "Partially wide tangents",
+          "bold": true
+        },
+        {
+          "text": " avoid the junction altogether at the cost of more lung in the tangents; a 3D comparison (Severin, 2003) showed the two techniques put their hot spots in different places. The choice and its trade-offs are in \"Comprehensive chest wall and nodal radiation: technique, and locoregional recurrence with re-irradiation\" and \"Breast radiation: the axilla, regional nodal irradiation and partial-breast irradiation\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-em-ep",
+      "questionId": "q-em-ep"
+    },
+    {
+      "type": "trap",
+      "id": "b-em-trap",
+      "title": "Where people go wrong: a skin gap \"to avoid overlap\"",
+      "content": [
+        {
+          "text": "Leaving a gap on the skin between an electron field and a photon or electron neighbour feels safe, but electrons do not diverge like photons: the gap simply becomes a "
+        },
+        {
+          "text": "cold strip in the skin and superficial target",
+          "bold": true
+        },
+        {
+          "text": ", while the deep junction may still be hot. Abut on the skin, check the junction on the 3D plan, and feather."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-em-feather",
+      "questionId": "q-em-feather"
+    },
+    {
+      "type": "heading",
+      "id": "h-em-skin",
+      "level": 1,
+      "text": "Total skin, total scalp and total limb",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-em-tset",
+      "content": [
+        {
+          "text": "Total skin electron therapy (TSET)",
+          "bold": true
+        },
+        {
+          "text": " must cover the whole body surface to a few millimetres' depth. The principles behind all techniques are set out in AAPM Report 23; the "
+        },
+        {
+          "text": "modified Stanford six-dual-field technique",
+          "bold": true
+        },
+        {
+          "text": " shows them. The patient stands about "
+        },
+        {
+          "text": "3 to 4 m",
+          "bold": true
+        },
+        {
+          "text": " from the machine so the beam is wide enough side to side. To cover head to foot, two fields are given with the gantry angled "
+        },
+        {
+          "text": "above and below horizontal",
+          "bold": true
+        },
+        {
+          "text": ", joined where each falls to about half its central value; because of this, the edges of the two light fields do not touch. Angling also keeps the beam's central axis, which carries most of the "
+        },
+        {
+          "text": "bremsstrahlung",
+          "bold": true
+        },
+        {
+          "text": ", off the patient. Six patient positions 60 degrees apart even out the dose around the body. An "
+        },
+        {
+          "text": "acrylic scatter screen",
+          "bold": true
+        },
+        {
+          "text": " in front of the patient lowers the energy and broadens the beam. As with any set of tangential beams, the combined surface dose is higher and the penetration shallower than for one beam."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-em-tset-gaps",
+      "content": [
+        {
+          "text": "Even with careful posing, some skin is "
+        },
+        {
+          "text": "underdosed",
+          "bold": true
+        },
+        {
+          "text": ": the top of the scalp, the soles, the perineum, under the breasts and under an abdominal skin fold. These need "
+        },
+        {
+          "text": "supplementary fields",
+          "bold": true
+        },
+        {
+          "text": ", and thick tumours need a "
+        },
+        {
+          "text": "boost",
+          "bold": true
+        },
+        {
+          "text": ". Other parts are "
+        },
+        {
+          "text": "overdosed",
+          "bold": true
+        },
+        {
+          "text": " (fingers, toes, feet) and are shielded for part of the course; the eyes are protected with internal or external shields. "
+        },
+        {
+          "text": "In vivo dosimetry",
+          "bold": true
+        },
+        {
+          "text": " on each patient (TLD, OSLD, diodes or film) guides these extra fields. Running TSET needs a dedicated stand and screen, special calibration and QA equipment, a high-dose-rate electron mode and interlocks on energy, gantry angle and jaws; an older survey estimated about 100 hours of physics work to set it up. Doses, schedules and the EORTC physics targets are in \"Mycosis fungoides and Sézary syndrome: TNMB staging, local radiation (8 Gy and 24 Gy) and total skin electron beam therapy (12 Gy versus 36 Gy)\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-em-tset",
+      "questionId": "q-em-tset"
+    },
+    {
+      "type": "text",
+      "id": "b-em-scalp",
+      "content": [
+        {
+          "text": "Total scalp irradiation",
+          "bold": true
+        },
+        {
+          "text": " is needed for disease spread over the scalp and forehead: cutaneous lymphoma, melanoma, angiosarcoma. The aim is an even dose to a curved shell of skin while sparing the brain beneath. Patching many small electron fields worked but was laborious. The "
+        },
+        {
+          "text": "lateral electron-photon technique",
+          "bold": true
+        },
+        {
+          "text": " (developed at UCSF and refined at MD Anderson) treats the crown and sides with "
+        },
+        {
+          "text": "lateral electron fields",
+          "bold": true
+        },
+        {
+          "text": " abutted to "
+        },
+        {
+          "text": "parallel-opposed 6 MV photon fields",
+          "bold": true
+        },
+        {
+          "text": " that treat the rim of the scalp tangentially. The electron edge is placed just inside the inner table of the skull, overlapping the photon edge by about "
+        },
+        {
+          "text": "3 mm",
+          "bold": true
+        },
+        {
+          "text": " to allow for divergence of the opposite photon field, and the junction is "
+        },
+        {
+          "text": "moved about 1 cm halfway through",
+          "bold": true
+        },
+        {
+          "text": " the course because the two penumbras do not match. Wax bolus about "
+        },
+        {
+          "text": "6 mm",
+          "bold": true
+        },
+        {
+          "text": " thick raises the surface dose for both. The weak point is a possible hot spot in superior midline brain. Newer practice, after the 8e's sources, increasingly uses "
+        },
+        {
+          "text": "VMAT or helical tomotherapy",
+          "bold": true
+        },
+        {
+          "text": " (often with a bolus cap) or "
+        },
+        {
+          "text": "HDR surface moulds",
+          "bold": true
+        },
+        {
+          "text": " for the whole scalp, which avoid junctions altogether (mould dosimetry follows \"The TG-43 dose formalism, dose-rate classes and implant systems\")."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-em-limb",
+      "content": [
+        {
+          "text": "Total limb irradiation",
+          "bold": true
+        },
+        {
+          "text": " treats the superficial tissues of a limb (for example Kaposi sarcoma, cutaneous lymphoma or melanoma) when the target lies within about "
+        },
+        {
+          "text": "2 cm",
+          "bold": true
+        },
+        {
+          "text": " of the skin. In the MD Anderson example, "
+        },
+        {
+          "text": "six equally spaced 5 MeV fields",
+          "bold": true
+        },
+        {
+          "text": " surrounded a calf about 9 cm across, each wide enough to include the whole limb. Because every beam grazes much of the surface, the combined distribution differs from a single beam: the summed maximum is about "
+        },
+        {
+          "text": "2.5 times",
+          "bold": true
+        },
+        {
+          "text": " one field's given dose, the 90% depth falls to about "
+        },
+        {
+          "text": "8 to 10 mm",
+          "bold": true
+        },
+        {
+          "text": " (against about 15 mm for one beam on a flat surface), and the "
+        },
+        {
+          "text": "surface dose rises to 90% or more",
+          "bold": true
+        },
+        {
+          "text": " through the self-bolusing of tangential beams. Six or more fields approximate a full rotation, which a couch cannot safely do around a leg. Check the distribution in your own planning system."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-em-india",
+      "content": [
+        {
+          "text": "TSET is offered at only a few Indian centres. PGIMER Chandigarh has published the commissioning of a Stanford-type technique on a standard linac at about 4 m, and Indian follow-up reports describe the skin and quality-of-life course after treatment. For most Indian patients the practical sequence is "
+        },
+        {
+          "text": "local electron fields and single 8 Gy fractions",
+          "bold": true
+        },
+        {
+          "text": " near home, with "
+        },
+        {
+          "text": "referral for a low-dose 12 Gy course",
+          "bold": true
+        },
+        {
+          "text": " when widespread disease needs it. Intraoperative electron units are rarer still, and many departments now treat whole-scalp disease with "
+        },
+        {
+          "text": "VMAT or tomotherapy",
+          "bold": true
+        },
+        {
+          "text": " rather than electron-photon junctions."
+        }
+      ],
+      "sources": [
+        "Trivedi G et al. Commissioning the TSET technique. J Cancer Res Ther 2024;20(1):389-95",
+        "Parida DK, Barik SK. Life after total skin electron irradiation. J Cancer Res Ther 2023;19:1419-22",
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), radiation therapy"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-em-limb",
+      "questionId": "q-em-limb"
+    },
+    {
+      "type": "question",
+      "id": "b-q-em-scalp",
+      "questionId": "q-em-scalp"
+    },
+    {
+      "type": "heading",
+      "id": "h-em-special",
+      "level": 1,
+      "text": "Intraoperative and intracavitary cones, electron arcs and modulated electrons",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-em-cone",
+      "content": [
+        {
+          "text": "Cones inside the body.",
+          "bold": true
+        },
+        {
+          "text": " Intraoperative, intraoral and transvaginal electron cones all follow the same rules. The applicator must "
+        },
+        {
+          "text": "hold normal tissue out of the beam",
+          "bold": true
+        },
+        {
+          "text": ", its wall must be thick enough to stop electrons escaping sideways yet thin enough to reach the tumour, and there must be a way to "
+        },
+        {
+          "text": "look down the cone",
+          "bold": true
+        },
+        {
+          "text": " to see what is being treated. The cone is then aligned to the machine by "
+        },
+        {
+          "text": "hard docking",
+          "bold": true
+        },
+        {
+          "text": " (physically attached, with a breakaway mechanism) or "
+        },
+        {
+          "text": "soft docking",
+          "bold": true
+        },
+        {
+          "text": " (aligned optically or by lasers without contact), the latter used by mobile intraoperative linacs such as the Mobetron (AAPM TG-72). Planning is done "
+        },
+        {
+          "text": "by hand from measured isodoses",
+          "bold": true
+        },
+        {
+          "text": ", because a CT in theatre is not usually possible: choose the cone and energy whose 90% depth covers the target. Two features of the measured data matter. Wide cones can show "
+        },
+        {
+          "text": "hot rims",
+          "bold": true
+        },
+        {
+          "text": " from electrons scattered off the cone wall. "
+        },
+        {
+          "text": "Bevelled",
+          "bold": true
+        },
+        {
+          "text": " cones, which sit flush on a sloping surface, behave like oblique beams: at 30 degrees the 90% depth is roughly half a centimetre shallower than with a flat cone. Clinical IORT is in \"Intraoperative radiotherapy: biology, electrons, HDR and low-kV methods, tolerance and dose\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-em-arc",
+      "content": [
+        {
+          "text": "Electron arc therapy",
+          "bold": true
+        },
+        {
+          "text": " rotates a narrow electron field around a curved chest wall. It was developed for women in whom tangents would irradiate too much lung (a barrel chest, bilateral disease) or in whom the internal mammary junction is troublesome. It uses "
+        },
+        {
+          "text": "three levels of collimation",
+          "bold": true
+        },
+        {
+          "text": ": the x-ray jaws, a shaped secondary insert projecting a field about "
+        },
+        {
+          "text": "5 to 6 cm wide",
+          "bold": true
+        },
+        {
+          "text": " at the isocentre, and "
+        },
+        {
+          "text": "skin collimation",
+          "bold": true
+        },
+        {
+          "text": " at the field ends, because the large air gap needed for rotation blurs the edges. The arc runs about "
+        },
+        {
+          "text": "15 degrees beyond",
+          "bold": true
+        },
+        {
+          "text": " each skin-collimated end so the edge is sharp. Two arc-specific effects: the surface dose is "
+        },
+        {
+          "text": "lower",
+          "bold": true
+        },
+        {
+          "text": " and the fall-off a little sharper than for a fixed beam, so bolus is often needed; and where the chest curves more tightly (towards the neck) the dose "
+        },
+        {
+          "text": "rises",
+          "bold": true
+        },
+        {
+          "text": ", not falls, because fluence converges towards the isocentre, so the insert is narrowed there. Planning needs CT, an isocentre, arc limits, energy and bolus choice and the insert design; commissioning takes weeks. The 8e expected modulated electrons to replace it; in practice photon VMAT has done so in most centres."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-em-special-table",
+      "caption": "Special electron techniques at a glance",
+      "rowHeaders": true,
+      "columns": [
+        "Technique",
+        "Key geometry",
+        "Numbers to know",
+        "Main pitfall"
+      ],
+      "rows": [
+        {
+          "id": "r-em-t-tset",
+          "cells": [
+            [
+              {
+                "text": "Total skin (Stanford)"
+              }
+            ],
+            [
+              {
+                "text": "Patient 3 to 4 m away; dual angled fields; six positions; scatter screen"
+              }
+            ],
+            [
+              {
+                "text": "Surface dose higher, depth shallower than one beam"
+              }
+            ],
+            [
+              {
+                "text": "Shadowed areas need boosts; shield nails, eyes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-em-t-scalp",
+          "cells": [
+            [
+              {
+                "text": "Total scalp (lateral electron-photon)"
+              }
+            ],
+            [
+              {
+                "text": "Lateral electrons abutted to opposed 6 MV photons"
+              }
+            ],
+            [
+              {
+                "text": "3 mm overlap; junction moved 1 cm halfway; about 6 mm wax"
+              }
+            ],
+            [
+              {
+                "text": "Superior midline brain hot spot; grazing incidence"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-em-t-limb",
+          "cells": [
+            [
+              {
+                "text": "Total limb"
+              }
+            ],
+            [
+              {
+                "text": "Six equally spaced fields around the limb"
+              }
+            ],
+            [
+              {
+                "text": "5 MeV, 9 cm calf: maximum about 2.5 × given dose; 90% at 8 to 10 mm"
+              }
+            ],
+            [
+              {
+                "text": "Shallower depth than one beam"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-em-t-arc",
+          "cells": [
+            [
+              {
+                "text": "Electron arc (chest wall)"
+              }
+            ],
+            [
+              {
+                "text": "Narrow insert, skin collimation, rotation past the ends"
+              }
+            ],
+            [
+              {
+                "text": "Insert about 5 to 6 cm; rotate about 15 degrees beyond"
+              }
+            ],
+            [
+              {
+                "text": "Dose rises where curvature tightens"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-em-t-cone",
+          "cells": [
+            [
+              {
+                "text": "IORT and intracavitary cones"
+              }
+            ],
+            [
+              {
+                "text": "Docked applicator; planned from measured data"
+              }
+            ],
+            [
+              {
+                "text": "Bevel of 30 degrees: 90% depth about 0.5 cm shallower"
+              }
+            ],
+            [
+              {
+                "text": "Wall-scatter hot rim; fluid pooling"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-em-arc",
+      "questionId": "q-em-arc"
+    },
+    {
+      "type": "text",
+      "id": "b-em-mert",
+      "content": [
+        {
+          "text": "Modulated electron radiotherapy (MERT)",
+          "bold": true
+        },
+        {
+          "text": " aims to do for electrons what IMRT did for photons: shape dose "
+        },
+        {
+          "text": "sideways by intensity",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "in depth by energy",
+          "bold": true
+        },
+        {
+          "text": ", with the sharp distal fall-off that photons lack. Obstacles remain: linac heads are built for photons, so electrons collimated by the photon MLC scatter widely unless the SSD is cut to about 70 cm; add-on electron MLCs, a few-leaf collimator at the applicator end, or helium in the head help; and leaf scatter can change dose by up to about 20%, so it must be modelled, usually with Monte Carlo. Research groups have optimised "
+        },
+        {
+          "text": "mixed photon-electron",
+          "bold": true
+        },
+        {
+          "text": " plans (for example for breast and soft-tissue sarcoma) that cut integral dose, verified with film, diode arrays and machine log files. As of 2026 these remain largely "
+        },
+        {
+          "text": "research or single-centre",
+          "bold": true
+        },
+        {
+          "text": " tools rather than routine practice."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-em-bevel",
+      "questionId": "q-em-bevel"
+    },
+    {
+      "type": "summary",
+      "id": "b-em-summary",
+      "points": [
+        {
+          "id": "p-em-1",
+          "text": [
+            {
+              "text": "Electrons remain first choice for skin, superficial boosts, internal mammary fields, total skin and IOERT; IMRT has taken over many old matched-strip uses."
+            }
+          ]
+        },
+        {
+          "id": "p-em-2",
+          "text": [
+            {
+              "text": "Good junctions: edges meet along the whole border, penumbras match, broad penumbra forgives misalignment."
+            }
+          ]
+        },
+        {
+          "id": "p-em-3",
+          "text": [
+            {
+              "text": "Parallel axes: cold at the surface, hot below; converging axes worse; feather about 1 cm."
+            }
+          ]
+        },
+        {
+          "id": "p-em-4",
+          "text": [
+            {
+              "text": "Electron-photon junction: hot on the photon side, cold on the electron side; worse at extended SSD; no skin gap."
+            }
+          ]
+        },
+        {
+          "id": "p-em-5",
+          "text": [
+            {
+              "text": "TSET (AAPM Report 23, Stanford): 3 to 4 m, dual angled fields, six positions, scatter screen; boost shadows, shield overdosed parts, in vivo checks."
+            }
+          ]
+        },
+        {
+          "id": "p-em-6",
+          "text": [
+            {
+              "text": "Total scalp: lateral electrons plus opposed 6 MV photons, 3 mm overlap, move 1 cm halfway, wax bolus; VMAT or tomotherapy now common."
+            }
+          ]
+        },
+        {
+          "id": "p-em-7",
+          "text": [
+            {
+              "text": "Total limb: six 5 MeV fields; surface dose up, depth down; maximum about 2.5 times one field."
+            }
+          ]
+        },
+        {
+          "id": "p-em-8",
+          "text": [
+            {
+              "text": "Cones: stop electrons in the wall, dock, plan from measured data; bevels shorten depth."
+            }
+          ]
+        },
+        {
+          "id": "p-em-9",
+          "text": [
+            {
+              "text": "Electron arc: three levels of collimation, 15 degrees past the ends; dose rises where curvature tightens."
+            }
+          ]
+        },
+        {
+          "id": "p-em-10",
+          "text": [
+            {
+              "text": "MERT and mixed photon-electron planning: promising, still mostly research."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-em-uses",
+      "stem": "In current practice, which situation most clearly still calls for an electron field rather than photon IMRT?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bilateral posterior neck nodes after the cord limit in a patient planned with IMRT"
+        },
+        {
+          "key": "B",
+          "text": "A 1.5 cm-thick skin cancer on the forehead over the frontal bone"
+        },
+        {
+          "key": "C",
+          "text": "A deep retroperitoneal sarcoma"
+        },
+        {
+          "key": "D",
+          "text": "Whole-brain radiation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Posterior neck electron strips were classic in 2D planning, but IMRT now covers these nodes without a junction.",
+          "C": "Electrons cannot reach deep targets; their useful range is about 5 to 6 cm.",
+          "D": "Whole brain needs penetrating photons."
+        },
+        "whyRight": "A shallow target over bone, where the dose should stop sharply, is the textbook electron case: an en face field with bolus.",
+        "memoryCues": [
+          "Shallow target, something to spare behind: electrons."
+        ],
+        "allOptions": {
+          "A": "Replaced by IMRT.",
+          "B": "Correct.",
+          "C": "Too deep.",
+          "D": "Photons."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "indications"
+      ],
+      "teaches": [
+        "b-em-today"
+      ]
+    },
+    {
+      "id": "q-em-ep",
+      "stem": "An electron field is abutted on the skin to a photon field. Where are the hot and cold regions under the junction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hot on the electron side, cold on the photon side"
+        },
+        {
+          "key": "B",
+          "text": "Hot on the photon side, cold on the electron side"
+        },
+        {
+          "key": "C",
+          "text": "Uniform if the light fields touch"
+        },
+        {
+          "key": "D",
+          "text": "Cold on both sides"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Electrons give the higher surface dose, so their side seems the likely hot one, but at depth the pattern reverses.",
+          "C": "Touching light fields match geometry, not penumbras.",
+          "D": "Scatter adds dose somewhere; it does not vanish."
+        },
+        "whyRight": "Electrons scatter into the **photon side** (hot), and the electron high isodoses pull in at depth (**cold electron side**). An extended-SSD electron field makes both worse.",
+        "memoryCues": [
+          "Electrons spill into photons: photon side hot."
+        ],
+        "allOptions": {
+          "A": "Reversed.",
+          "B": "Correct.",
+          "C": "Penumbras differ.",
+          "D": "False."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Johnson JM, Khan FM. Int J Radiat Oncol Biol Phys 1994"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "matching"
+      ],
+      "teaches": [
+        "b-em-ep"
+      ]
+    },
+    {
+      "id": "q-em-feather",
+      "stem": "Medial and lateral electron chest wall fields with converging central axes show a large hot spot at their junction. What is the usual remedy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Leave a 1 cm skin gap"
+        },
+        {
+          "key": "B",
+          "text": "Feather the junction, moving it about 1 cm at intervals during treatment"
+        },
+        {
+          "key": "C",
+          "text": "Raise the energy of both fields"
+        },
+        {
+          "key": "D",
+          "text": "Prescribe to the 80% line"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A gap trades the hot spot for a cold strip in the skin.",
+          "C": "Higher energy enlarges the bulge and the overlap at depth.",
+          "D": "Changing the prescription line does not change the junction geometry."
+        },
+        "whyRight": "Converging fields overlap most. **Feathering** spreads the hot and cold regions over a wider band, so no point gets the full excess.",
+        "memoryCues": [
+          "Converging fields: feather."
+        ],
+        "allOptions": {
+          "A": "Creates a cold strip.",
+          "B": "Correct.",
+          "C": "Worsens.",
+          "D": "No effect on junction."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "ICRU Report 35 (1984)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "matching"
+      ],
+      "teaches": [
+        "b-em-geom"
+      ]
+    },
+    {
+      "id": "q-em-tset",
+      "stem": "In the Stanford total skin technique, why are the two fields for each position angled above and below horizontal?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To raise the energy reaching the feet"
+        },
+        {
+          "key": "B",
+          "text": "To cover head to foot while keeping the bremsstrahlung-rich central axis off the patient"
+        },
+        {
+          "key": "C",
+          "text": "To avoid the scatter screen"
+        },
+        {
+          "key": "D",
+          "text": "To treat the soles directly"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Angling changes coverage, not energy.",
+          "C": "The screen is used deliberately to degrade and scatter the beam.",
+          "D": "The soles stay shadowed and need separate fields."
+        },
+        "whyRight": "Two angled fields joined near their half-dose points give **uniform head-to-foot coverage**, and aiming the central axes above and below the body keeps the **x-ray contamination** away from the patient.",
+        "memoryCues": [
+          "Angle up and down: cover the length, dodge the x-rays."
+        ],
+        "allOptions": {
+          "A": "No.",
+          "B": "Correct.",
+          "C": "Screen is intended.",
+          "D": "Soles need boosts."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "AAPM Report 23 (Karzmark, 1987)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "TSET"
+      ],
+      "teaches": [
+        "b-em-tset"
+      ]
+    },
+    {
+      "id": "q-em-limb",
+      "stem": "Six equally spaced 5 MeV electron fields treat a 9 cm-wide calf. Compared with one 5 MeV field on a flat surface, the combined distribution has:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lower surface dose and deeper 90% depth"
+        },
+        {
+          "key": "B",
+          "text": "Higher surface dose and shallower 90% depth"
+        },
+        {
+          "key": "C",
+          "text": "The same depth dose, six times higher"
+        },
+        {
+          "key": "D",
+          "text": "A cold surface needing thick bolus"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More beams might seem to go deeper, but each grazes the surface.",
+          "C": "Summed dose is higher, but the shape changes too.",
+          "D": "Tangential beams self-bolus; the surface is not cold."
+        },
+        "whyRight": "Tangential incidence **raises the surface dose** (to 90% or more) and **shortens penetration** (about 8 to 10 mm against 15 mm); the summed maximum is about 2.5 times one field's given dose.",
+        "memoryCues": [
+          "Many grazing beams: hotter skin, shallower depth."
+        ],
+        "allOptions": {
+          "A": "Reversed.",
+          "B": "Correct.",
+          "C": "Shape changes.",
+          "D": "Self-bolus."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Wooden KK et al. Med Dosim 1996"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "limb"
+      ],
+      "teaches": [
+        "b-em-limb"
+      ]
+    },
+    {
+      "id": "q-em-scalp",
+      "stem": "In the lateral electron-photon technique for total scalp irradiation, why is the junction moved about 1 cm halfway through?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To reduce the electron energy"
+        },
+        {
+          "key": "B",
+          "text": "Because electron and photon penumbras do not match, so moving it spreads the junction hot and cold regions"
+        },
+        {
+          "key": "C",
+          "text": "To follow hair regrowth"
+        },
+        {
+          "key": "D",
+          "text": "To shorten treatment time"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Energy is unchanged by moving the junction.",
+          "C": "Hair has nothing to do with it.",
+          "D": "Feathering adds work; it does not save time."
+        },
+        "whyRight": "Mismatched penumbras create hot and cold bands at the junction; **moving it** halfway through halves the excess at any point.",
+        "memoryCues": [
+          "Mismatched edges: move the line."
+        ],
+        "allOptions": {
+          "A": "No.",
+          "B": "Correct.",
+          "C": "No.",
+          "D": "No."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Tung SS et al. Int J Radiat Oncol Biol Phys 1993"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "scalp"
+      ],
+      "teaches": [
+        "b-em-scalp"
+      ]
+    },
+    {
+      "id": "q-em-arc",
+      "stem": "During electron arc therapy of the chest wall, the dose rises near the neck where the chest curves more tightly. Why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The SSD is shorter there"
+        },
+        {
+          "key": "B",
+          "text": "Electron fluence converges towards the isocentre where the radius of curvature is smaller"
+        },
+        {
+          "key": "C",
+          "text": "Bolus is thicker there"
+        },
+        {
+          "key": "D",
+          "text": "Bremsstrahlung accumulates"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "With fixed beams a greater SSD lowers dose; in arcs the geometry works the other way.",
+          "C": "Bolus is a choice, not the cause.",
+          "D": "The x-ray tail is small."
+        },
+        "whyRight": "In an arc, a smaller radius of curvature means the surface lies nearer the axis of rotation where fluence **converges**, so dose rises; the insert is **narrowed** there.",
+        "memoryCues": [
+          "Arcs focus: tighter curve, hotter dose."
+        ],
+        "allOptions": {
+          "A": "Reversed logic.",
+          "B": "Correct.",
+          "C": "Not the cause.",
+          "D": "Minor."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Hogstrom KR et al. Phys Med Biol 1989"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "arc"
+      ],
+      "teaches": [
+        "b-em-arc"
+      ]
+    },
+    {
+      "id": "q-em-bevel",
+      "stem": "A 12 MeV intraoperative cone with a 30-degree bevel is used on the sloping presacral surface. Compared with a flat cone, the 90% depth is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deeper by about 1 cm"
+        },
+        {
+          "key": "B",
+          "text": "Shallower by about half a centimetre"
+        },
+        {
+          "key": "C",
+          "text": "Unchanged"
+        },
+        {
+          "key": "D",
+          "text": "Doubled"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The beam axis is longer in tissue, but obliquity shortens the therapeutic depth.",
+          "C": "A bevel acts as oblique incidence.",
+          "D": "No geometry doubles depth."
+        },
+        "whyRight": "A bevelled cone behaves like **oblique incidence**: the 90% depth shrinks, about 0.5 cm at 30 degrees in measured data. Read depth from that cone's own isodoses.",
+        "memoryCues": [
+          "Bevel equals obliquity: shallower."
+        ],
+        "allOptions": {
+          "A": "Opposite.",
+          "B": "Correct.",
+          "C": "No.",
+          "D": "No."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 9"
+          },
+          {
+            "source": "Nyerick CE et al. Int J Radiat Oncol Biol Phys 1991"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IORT"
+      ],
+      "teaches": [
+        "b-em-cone"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-em-today",
+      "front": "Where do electrons remain first choice?",
+      "back": "Skin and superficial targets over sensitive tissue, boosts, internal mammary fields, total skin, IOERT.",
+      "sourceBlockId": "b-em-today",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-refer",
+      "front": "Special electron techniques: offer everywhere?",
+      "back": "No; they need major physics resources. Know them and refer.",
+      "sourceBlockId": "b-em-refer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-crit",
+      "front": "Three criteria for a uniform junction?",
+      "back": "Edges meet along the whole border; matched penumbras; broad penumbra.",
+      "sourceBlockId": "b-em-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-par",
+      "front": "Parallel central axes at a junction give?",
+      "back": "Cold at the surface, hot below.",
+      "sourceBlockId": "b-em-geom",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-feather",
+      "front": "Remedy for converging chest wall field overlap?",
+      "back": "Feather: move the junction about 1 cm at intervals.",
+      "sourceBlockId": "b-em-geom",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-ep",
+      "front": "Electron-photon junction hot and cold sides?",
+      "back": "Hot on photon side, cold on electron side.",
+      "sourceBlockId": "b-em-ep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-tset",
+      "front": "Stanford TSET key features?",
+      "back": "3 to 4 m, two angled fields per position, six positions, acrylic scatter screen.",
+      "sourceBlockId": "b-em-tset",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-tset-under",
+      "front": "TSET underdosed areas?",
+      "back": "Scalp vertex, soles, perineum, under breasts and skin folds.",
+      "sourceBlockId": "b-em-tset-gaps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-scalp",
+      "front": "Lateral electron-photon scalp technique numbers?",
+      "back": "3 mm overlap; junction moved 1 cm halfway; about 6 mm wax bolus.",
+      "sourceBlockId": "b-em-scalp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-limb",
+      "front": "Six-field 5 MeV total limb: effects?",
+      "back": "Surface 90% or more; 90% depth about 8 to 10 mm; maximum about 2.5 times one field.",
+      "sourceBlockId": "b-em-limb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-cone",
+      "front": "Intraoperative cone planning?",
+      "back": "By hand from measured isodoses; bevel shortens 90% depth; watch wall-scatter hot rim.",
+      "sourceBlockId": "b-em-cone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-arc",
+      "front": "Electron arc: collimation and rotation rule?",
+      "back": "Jaws, secondary insert (5 to 6 cm), skin collimation; rotate about 15 degrees past the ends.",
+      "sourceBlockId": "b-em-arc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-em-mert",
+      "front": "What does MERT add, and what limits it?",
+      "back": "Intensity for lateral shaping, energy for depth; limited by air scatter, MLC design and modelling.",
+      "sourceBlockId": "b-em-mert",
+      "kind": "manual"
+    }
+  ]
+}

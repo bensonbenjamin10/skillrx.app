@@ -1,0 +1,1670 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "imrt-psqa-adaptive",
+  "title": "IMRT quality assurance: commissioning, patient-specific QA and gamma, plan checks and adaptive radiotherapy",
+  "book": "perez-brady-8e",
+  "chapter": 10,
+  "order": 3,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 31
+   },
+   {
+    "segment": "practice",
+    "minutes": 17
+   }
+  ],
+  "aliases": [
+   "Gamma index",
+   "Patient-specific QA",
+   "IMRT QA",
+   "TG-218",
+   "Adaptive radiotherapy",
+   "Online adaptive RT",
+   "Plan of the day"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 940,
+   "to": 1013
+  },
+  "guidelines": [
+   "AAPM TG-218: tolerance limits for IMRT QA (Miften, Med Phys 2018)",
+   "AAPM TG-219: independent dose calculation for IMRT/VMAT (Zhu, Med Phys 2021)",
+   "AAPM TG-119: IMRT commissioning tests (Ezzell, Med Phys 2009)",
+   "AAPM MPPG 5: TPS commissioning",
+   "AAPM TG-114 and TG-275: MU checks and plan and chart review",
+   "AAPM TG-100: risk-based quality management (Huq, Med Phys 2016)",
+   "NRG Oncology review of adaptive RT (Glide-Hurst, IJROBP 2021)",
+   "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-qa-gamma",
+  "q-qa-online"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-qa-commission",
+   "level": 1,
+   "text": "Commissioning the planning system and the imaging chain",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-qa-shift",
+   "content": [
+    {
+     "text": "Conformal and IMRT treatment is a long chain of software, images and people, and QA has to follow the chain rather than test devices one at a time. Prescriptive tests (machine QA by AAPM TG-142) are still needed, but the field has moved towards "
+    },
+    {
+     "text": "process- and risk-based QA",
+     "bold": true
+    },
+    {
+     "text": " (AAPM TG-100: process maps, FMEA and fault trees), safety culture, external audit and peer review. Those are covered in \"QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules\". This note goes deeper into what is special about "
+    },
+    {
+     "text": "modulated and adaptive",
+     "bold": true
+    },
+    {
+     "text": " treatment: commissioning the planning system, patient-specific QA, and QA when the plan is rebuilt while the patient waits. Brachytherapy QA is in \"HDR afterloading: quality assurance, radiation protection and emergencies\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-qa-tps",
+   "content": [
+    {
+     "text": "A planning system is a medical device and must be "
+    },
+    {
+     "text": "accepted and commissioned",
+     "bold": true
+    },
+    {
+     "text": " before clinical use, following AAPM "
+    },
+    {
+     "text": "MPPG 5",
+     "bold": true
+    },
+    {
+     "text": " (5.a, updated as 5.b in 2022) and IAEA TRS-430. Test across the range of clinical use: data input and output, MU calculation, relative dose in water and in heterogeneous phantoms, small fields and MLC modelling (leaf transmission, dosimetric leaf gap), aperture and beam's eye view display, DVH and DRR tools. "
+    },
+    {
+     "text": "No planning system is bug-free",
+     "bold": true
+    },
+    {
+     "text": ": document the commissioning results as the baseline and repeat key tests after every upgrade, change of beam model or new technique. Many departments run more than one system (for example a machine-specific one for tomotherapy or the MR-linac), which multiplies the work."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-qa-e2e",
+   "content": [
+    {
+     "text": "For IMRT, AAPM "
+    },
+    {
+     "text": "TG-119",
+     "bold": true
+    },
+    {
+     "text": " gave a common set of test plans (prostate, head and neck, C-shape) with expected results, so a clinic can compare its own planning and delivery with others. The strongest single test is an "
+    },
+    {
+     "text": "end-to-end test",
+     "bold": true
+    },
+    {
+     "text": ": an anthropomorphic phantom is scanned, contoured, planned, checked and treated exactly like a patient, with dosimeters inside. "
+    },
+    {
+     "text": "IROC Houston",
+     "bold": true
+    },
+    {
+     "text": " credentialing phantoms do this for trials, with acceptance criteria of about 7% dose and 4 mm distance. In the first decade of its head and neck phantom, roughly "
+    },
+    {
+     "text": "one in six irradiations failed",
+     "bold": true
+    },
+    {
+     "text": ", often traced to the beam model or dose calculation, and in a later analysis most institutions whose phantom failed had judged the same plan acceptable with their own IMRT QA."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-qa-img",
+   "content": [
+    {
+     "text": "Every image used for planning needs QA of its own: "
+    },
+    {
+     "text": "CT number to electron density",
+     "bold": true
+    },
+    {
+     "text": " constancy and geometric accuracy for the CT simulator (AAPM TG-66), "
+    },
+    {
+     "text": "geometric distortion",
+     "bold": true
+    },
+    {
+     "text": " checks for MRI (TG-284), alignment of the PET and CT gantries and couch, and validation of rigid and deformable "
+    },
+    {
+     "text": "registration",
+     "bold": true
+    },
+    {
+     "text": " (TG-132). Watch for the "
+    },
+    {
+     "text": "extended field-of-view",
+     "bold": true
+    },
+    {
+     "text": " reconstruction of wide-bore CT, which can distort shape and CT numbers at the edge, for a wrong scan diameter, and for image transfer errors. Immobilisation must index identically on CT, MR and linac couches, and be MR-safe where used. AI contouring and planning tools are trained models, not fixed algorithms: commission them on local data and "
+    },
+    {
+     "text": "monitor them continuously",
+     "bold": true
+    },
+    {
+     "text": ", because a scanner or protocol change can quietly degrade them (see \"AI auto-contouring, knowledge-based planning and AI in radiotherapy QA\")."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-qa-e2e-pearl",
+   "content": [
+    {
+     "text": "Test the chain, not just the links.",
+     "bold": true
+    },
+    {
+     "text": " A planning system, a linac and an imaging system can each pass their own tests while the combination delivers the wrong dose. An end-to-end phantom test, and an external audit, check what the patient actually gets."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-qa-q-iroc",
+   "questionId": "q-qa-iroc"
+  },
+  {
+   "type": "heading",
+   "id": "h-qa-psqa",
+   "level": 1,
+   "text": "Patient-specific QA and the gamma index",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-qa-psqa-why",
+   "content": [
+    {
+     "text": "A modulated plan is checked before treatment because errors can hide between the optimiser and the beam: a beam model that is wrong for small segments, a corrupted transfer, a leaf sequence the machine cannot deliver accurately. "
+    },
+    {
+     "text": "Measurement-based patient-specific QA",
+     "bold": true
+    },
+    {
+     "text": " delivers the actual plan to a detector (a 2D or 3D diode or ion chamber array, an EPID, film, or an ion chamber in a phantom) and compares measured with calculated dose. "
+    },
+    {
+     "text": "Calculation-based checks",
+     "bold": true
+    },
+    {
+     "text": " recompute the plan with an independent algorithm (AAPM TG-219) or rebuild it from the machine's "
+    },
+    {
+     "text": "log files",
+     "bold": true
+    },
+    {
+     "text": " of leaf and gantry positions. In the United States measurement-based checks are standard for every IMRT plan."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-qa-gamma",
+   "content": [
+    {
+     "text": "Comparing two dose maps point by point fails in steep gradients, where a tiny shift gives a huge dose difference. The "
+    },
+    {
+     "text": "gamma index",
+     "bold": true
+    },
+    {
+     "text": " (Low, 1998) combines a "
+    },
+    {
+     "text": "dose-difference criterion (ΔD, e.g. 3%)",
+     "bold": true
+    },
+    {
+     "text": " and a "
+    },
+    {
+     "text": "distance-to-agreement criterion (Δd, e.g. 2 mm)",
+     "bold": true
+    },
+    {
+     "text": ". For each reference point, it searches the evaluated map for the point that minimises "
+    },
+    {
+     "text": "Γ = √[(Δr/Δd)² + (δD/ΔD)²]",
+     "bold": true
+    },
+    {
+     "text": ", where Δr is the distance between the points and δD their dose difference. The smallest Γ is the gamma value: "
+    },
+    {
+     "text": "γ ≤ 1 passes",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "passing rate",
+     "bold": true
+    },
+    {
+     "text": " is the percentage of points that pass, above a "
+    },
+    {
+     "text": "low-dose threshold",
+     "bold": true
+    },
+    {
+     "text": " so that near-zero regions do not inflate it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-qa-tg218",
+   "content": [
+    {
+     "text": "AAPM TG-218 (Miften, 2018)",
+     "bold": true
+    },
+    {
+     "text": " standardised IMRT and VMAT QA. Deliver the plan at the "
+    },
+    {
+     "text": "true treatment angles",
+     "bold": true
+    },
+    {
+     "text": " (true composite) or field by field perpendicular to the detector, compare "
+    },
+    {
+     "text": "absolute dose",
+     "bold": true
+    },
+    {
+     "text": " with "
+    },
+    {
+     "text": "global normalisation",
+     "bold": true
+    },
+    {
+     "text": ", ignore points below "
+    },
+    {
+     "text": "10% of the maximum",
+     "bold": true
+    },
+    {
+     "text": ", and use "
+    },
+    {
+     "text": "3%/2 mm",
+     "bold": true
+    },
+    {
+     "text": ". Its universal "
+    },
+    {
+     "text": "tolerance limit is a passing rate of at least 95%",
+     "bold": true
+    },
+    {
+     "text": ", and its "
+    },
+    {
+     "text": "action limit is at least 90%",
+     "bold": true
+    },
+    {
+     "text": ": below the action limit, do not treat until the cause is found. Clinics should also set their own limits by "
+    },
+    {
+     "text": "statistical process control",
+     "bold": true
+    },
+    {
+     "text": " of their results, and tighter criteria for SRS and SBRT. The older 3%/3 mm with field-by-field relative analysis passed nearly every plan, including some with real errors."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-qa-218-table",
+   "caption": "TG-218 settings for measurement-based IMRT/VMAT QA, and why each matters",
+   "rowHeaders": true,
+   "columns": [
+    "Setting",
+    "TG-218 choice",
+    "Why"
+   ],
+   "rows": [
+    {
+     "id": "r-qa-geom",
+     "cells": [
+      [
+       {
+        "text": "Delivery geometry"
+       }
+      ],
+      [
+       {
+        "text": "True composite at planned angles (or perpendicular field by field)"
+       }
+      ],
+      [
+       {
+        "text": "Catches gantry-dependent and composite effects"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-qa-abs",
+     "cells": [
+      [
+       {
+        "text": "Dose mode"
+       }
+      ],
+      [
+       {
+        "text": "Absolute dose"
+       }
+      ],
+      [
+       {
+        "text": "Relative comparison hides an output or MU error"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-qa-norm",
+     "cells": [
+      [
+       {
+        "text": "Normalisation"
+       }
+      ],
+      [
+       {
+        "text": "Global (to the maximum or a high-dose point)"
+       }
+      ],
+      [
+       {
+        "text": "Local normalisation is stricter in low dose; know which is used"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-qa-thr",
+     "cells": [
+      [
+       {
+        "text": "Low-dose threshold"
+       }
+      ],
+      [
+       {
+        "text": "10% of maximum"
+       }
+      ],
+      [
+       {
+        "text": "Stops empty low-dose regions inflating the pass rate"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-qa-crit",
+     "cells": [
+      [
+       {
+        "text": "Criteria"
+       }
+      ],
+      [
+       {
+        "text": "3% / 2 mm"
+       }
+      ],
+      [
+       {
+        "text": "3%/3 mm was too lenient to catch real errors"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-qa-lim",
+     "cells": [
+      [
+       {
+        "text": "Limits"
+       }
+      ],
+      [
+       {
+        "text": "Tolerance 95% or more; action 90% or more"
+       }
+      ],
+      [
+       {
+        "text": "Below 90%: investigate before treating"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-qa-limits",
+   "content": [
+    {
+     "text": "A pass rate is not proof that the dose is right. Studies that introduced deliberate errors found "
+    },
+    {
+     "text": "gamma passing rates correlate poorly with clinically relevant DVH errors",
+     "bold": true
+    },
+    {
+     "text": " (Nelms, 2011): a 2D array may sample too coarsely, per-field errors can cancel in the composite, the low-dose threshold hides spill, and a high-dose error in a small organ is a tiny fraction of all points. A plan can pass at 97% and still overdose the cord. When a plan fails, "
+    },
+    {
+     "text": "look at where the failing points are",
+     "bold": true
+    },
+    {
+     "text": " (target, organ at risk, low dose) and why, rather than re-measuring until it passes or loosening the criteria. Calculation-based checks, "
+    },
+    {
+     "text": "log-file analysis",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "EPID transit dosimetry",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "transmission detectors",
+     "bold": true
+    },
+    {
+     "text": " on the linac head each catch different errors, and together give defence in depth."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-qa-repeat-trap",
+   "title": "Where people go wrong: re-measuring or loosening criteria until the plan passes",
+   "content": [
+    {
+     "text": "A failed QA run is information. Repeating the measurement, re-normalising, switching to 3%/3 mm or choosing a lower threshold until the number goes green turns QA into theatre. Find the cause: detector set-up, a beam model weakness for small or highly modulated segments, or a plan too complex to deliver. Often the right answer is to "
+    },
+    {
+     "text": "simplify and re-optimise the plan",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-qa-q-gamma",
+   "questionId": "q-qa-gamma"
+  },
+  {
+   "type": "question",
+   "id": "b-qa-q-tg218",
+   "questionId": "q-qa-tg218"
+  },
+  {
+   "type": "question",
+   "id": "b-qa-q-limits",
+   "questionId": "q-qa-limits"
+  },
+  {
+   "type": "heading",
+   "id": "h-qa-treat",
+   "level": 1,
+   "text": "Checking the plan and the treatment",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-qa-review",
+   "content": [
+    {
+     "text": "In the Radiation Oncology Incident Learning System, roughly "
+    },
+    {
+     "text": "a third of reported events arose in treatment planning and plan review",
+     "bold": true
+    },
+    {
+     "text": ". Every plan is signed by the planner and approved by the treating oncologist, with a traceable electronic record of who approved what. A qualified medical physicist "
+    },
+    {
+     "text": "not involved in making the plan",
+     "bold": true
+    },
+    {
+     "text": " checks it before the first fraction (AAPM "
+    },
+    {
+     "text": "TG-275",
+     "bold": true
+    },
+    {
+     "text": ", MPPG "
+    },
+    {
+     "text": "11.a",
+     "bold": true
+    },
+    {
+     "text": "): patient identity, site, laterality and prescription verified by more than one person; set-up instructions; a normalisation point not in air, at a tissue interface or under a leaf edge; and an "
+    },
+    {
+     "text": "independent MU or dose check",
+     "bold": true
+    },
+    {
+     "text": " (AAPM "
+    },
+    {
+     "text": "TG-114",
+     "bold": true
+    },
+    {
+     "text": " for non-IMRT plans). The therapists make their own new-start check of the plan they will deliver. IMRT adds a review of optimisation goals, deliverability, MU, and maximum dose in and outside the target. Automated plan-checking software now does much of the routine comparison. The chart check sequence and peer review are in \"QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-qa-rv",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "record-and-verify system",
+     "bold": true
+    },
+    {
+     "text": " checks that each fraction uses the planned MU, energy, jaw and MLC settings, angles, couch position and accessories within tolerance. It gives a "
+    },
+    {
+     "text": "false sense of security",
+     "bold": true
+    },
+    {
+     "text": ": if a wrong value enters on day one, it verifies that wrong value faithfully every day after. Direct electronic transfer from the planning system reduces transcription errors; the first-day set-up must still be checked against the plan before parameters are captured, and "
+    },
+    {
+     "text": "overrides",
+     "bold": true
+    },
+    {
+     "text": " of tolerance tables should be logged and reviewed. A wedge or compensator mounted wrongly may only be noticed by someone watching the set-up. Compare the source-to-skin distance on the optical distance indicator (or the depth on CBCT) with the planned isocentre depth, and for a new technique or unusual couch angles run a verification set-up with the planning team at hand."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-qa-verify",
+   "content": [
+    {
+     "text": "During treatment, position is verified by imaging the patient (orthogonal kV, CBCT, MVCT, MRI or surface imaging) rather than imaging each IMRT beam, under written rules: what imaging when, the "
+    },
+    {
+     "text": "tolerance for moving a patient",
+     "bold": true
+    },
+    {
+     "text": ", whether to re-image after a move, and who reviews the images. Dose is checked by "
+    },
+    {
+     "text": "in vivo dosimetry",
+     "bold": true
+    },
+    {
+     "text": " (diodes, TLD, OSLD or MOSFET on the skin), by "
+    },
+    {
+     "text": "EPID exit or transit dosimetry",
+     "bold": true
+    },
+    {
+     "text": " that compares every fraction with its prediction, and by daily "
+    },
+    {
+     "text": "log-file analysis",
+     "bold": true
+    },
+    {
+     "text": ", which runs in the background at little cost. A medical physicist is the team member best placed to see the whole chain and to bring new tools in safely; departments that run part of the record on paper and part in two electronic systems (oncology and hospital records) should close those gaps, because hybrid records lose information."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-qa-q-rv",
+   "questionId": "q-qa-rv"
+  },
+  {
+   "type": "heading",
+   "id": "h-qa-art",
+   "level": 1,
+   "text": "Adaptive radiotherapy",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-qa-art-why",
+   "content": [
+    {
+     "text": "Image guidance corrects "
+    },
+    {
+     "text": "where",
+     "bold": true
+    },
+    {
+     "text": " the target is, not "
+    },
+    {
+     "text": "what shape",
+     "bold": true
+    },
+    {
+     "text": " it is. Over a course the anatomy changes: head and neck tumours and nodes shrink, patients lose weight and the mask loosens, "
+    },
+    {
+     "text": "parotids shrink and drift towards the high-dose region",
+     "bold": true
+    },
+    {
+     "text": "; lung tumours shrink or atelectasis opens; bladder and rectal filling change the pelvis daily. The delivered dose then drifts from the plan. "
+    },
+    {
+     "text": "Adaptive radiotherapy (ART)",
+     "bold": true
+    },
+    {
+     "text": " changes the plan in response to imaging during the course."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-qa-art-types",
+   "caption": "Kinds of adaptive radiotherapy",
+   "rowHeaders": true,
+   "columns": [
+    "Type",
+    "How it works",
+    "Typical uses"
+   ],
+   "rows": [
+    {
+     "id": "r-qa-off",
+     "cells": [
+      [
+       {
+        "text": "Offline adaptive"
+       }
+      ],
+      [
+       {
+        "text": "Review imaging; if anatomy has changed, rescan and re-plan for later fractions (days to a week)"
+       }
+      ],
+      [
+       {
+        "text": "Head and neck after weight loss or shrinkage; lung tumour regression or atelectasis"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-qa-lib",
+     "cells": [
+      [
+       {
+        "text": "Plan of the day (library)"
+       }
+      ],
+      [
+       {
+        "text": "Several plans made in advance for different filling states; the best fit is chosen on daily imaging"
+       }
+      ],
+      [
+       {
+        "text": "Bladder, cervix and uterus"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-qa-on",
+     "cells": [
+      [
+       {
+        "text": "Online adaptive"
+       }
+      ],
+      [
+       {
+        "text": "With the patient on the couch: image, edit contours, re-optimise, check and treat the same day"
+       }
+      ],
+      [
+       {
+        "text": "Pancreas, prostate, oligometastases, bladder; CBCT-based or MR-linac"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-qa-rt",
+     "cells": [
+      [
+       {
+        "text": "Real-time adaptation"
+       }
+      ],
+      [
+       {
+        "text": "Beam follows the target during delivery (gating, couch or MLC tracking)"
+       }
+      ],
+      [
+       {
+        "text": "Moving lung, liver and prostate targets"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-qa-art-steps",
+   "style": "number",
+   "items": [
+    {
+     "id": "i-qa-s1",
+     "text": [
+      {
+       "text": "Image",
+       "bold": true
+      },
+      {
+       "text": " the anatomy of the day (CBCT, MVCT or MRI)."
+      }
+     ]
+    },
+    {
+     "id": "i-qa-s2",
+     "text": [
+      {
+       "text": "Propagate and edit contours",
+       "bold": true
+      },
+      {
+       "text": ": deformable registration carries the plan contours over, and the oncologist corrects targets and nearby organs, usually only within a few centimetres of the target."
+      }
+     ]
+    },
+    {
+     "id": "i-qa-s3",
+     "text": [
+      {
+       "text": "Re-optimise",
+       "bold": true
+      },
+      {
+       "text": " on today's anatomy, and compare with the scheduled plan recalculated on the same image."
+      }
+     ]
+    },
+    {
+     "id": "i-qa-s4",
+     "text": [
+      {
+       "text": "Check",
+       "bold": true
+      },
+      {
+       "text": ": an independent dose calculation and automated rules (prescription, MU, structure names and constraints) replace a phantom measurement."
+      }
+     ]
+    },
+    {
+     "id": "i-qa-s5",
+     "text": [
+      {
+       "text": "Approve, re-image and treat",
+       "bold": true
+      },
+      {
+       "text": ", watching for motion during the session, which can run 20 to 60 minutes or more."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-qa-art-qa",
+   "content": [
+    {
+     "text": "QA has to change because there is "
+    },
+    {
+     "text": "no time for a phantom measurement",
+     "bold": true
+    },
+    {
+     "text": " of a plan made minutes ago. Programmes are built with "
+    },
+    {
+     "text": "TG-100-style risk analysis",
+     "bold": true
+    },
+    {
+     "text": " of the adaptive process (Noel and colleagues, 2014), which the first online MR-guided programmes used before treating. The safeguards are a "
+    },
+    {
+     "text": "secondary independent dose calculation",
+     "bold": true
+    },
+    {
+     "text": ", a "
+    },
+    {
+     "text": "rules engine and automated plan checks",
+     "bold": true
+    },
+    {
+     "text": ", a commissioned and regularly tested adaptive workflow, and trained staff on the console, often an oncologist, physicist and therapist together. Contours drawn under time pressure without peer review are a real risk, and "
+    },
+    {
+     "text": "dose accumulation",
+     "bold": true
+    },
+    {
+     "text": " across fractions relies on deformable registration whose error is hard to know. As online ART spreads, measurement-based QA of each plan will become less common and checks of the whole process more common."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-qa-art-evidence",
+   "content": [
+    {
+     "text": "Evidence is growing. In "
+    },
+    {
+     "text": "MIRAGE",
+     "bold": true
+    },
+    {
+     "text": " (Kishan, JAMA Oncol 2023), MR-guided prostate SBRT with "
+    },
+    {
+     "text": "2 mm margins",
+     "bold": true
+    },
+    {
+     "text": " cut acute grade 2 or worse genitourinary toxicity (about 24% vs 43%) and gastrointestinal toxicity compared with CT-guided SBRT with 4 mm margins. The prospective "
+    },
+    {
+     "text": "SMART",
+     "bold": true
+    },
+    {
+     "text": " trial (Parikh, 2023) gave "
+    },
+    {
+     "text": "50 Gy in 5 fractions",
+     "bold": true
+    },
+    {
+     "text": " with online adaptation to pancreatic cancer with low rates of serious gastrointestinal toxicity. In head and neck cancer, mid-course re-planning restores parotid and cord sparing in dosimetric series, but randomised proof of better patient outcomes is still limited. Details of MR-guided treatment are in \"Oncologic anatomy and imaging of the abdomen and pelvis, and MR-guided radiotherapy\"."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-qa-india",
+   "content": [
+    {
+     "text": "Online ART and MR-linacs are available in only a few Indian centres, but "
+    },
+    {
+     "text": "offline adaptation works on any linac",
+     "bold": true
+    },
+    {
+     "text": ": review weekly imaging, and re-scan and re-plan head and neck patients when the mask loosens, weight falls sharply or the neck contour visibly shrinks. Physicist time is the usual bottleneck. A risk-based mix, measurement QA for new techniques and complex plans, and "
+    },
+    {
+     "text": "independent calculation and log-file review",
+     "bold": true
+    },
+    {
+     "text": " for routine plans, fits the guidance of TG-218 and TG-219 and the AERB requirement that every technique is covered by the department's QA programme. Train and audit before starting adaptation, as TG-100 advises."
+    }
+   ],
+   "sources": [
+    "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011",
+    "AAPM TG-218 (Miften, Med Phys 2018)",
+    "AAPM TG-219 (Zhu, Med Phys 2021)"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-qa-q-online",
+   "questionId": "q-qa-online"
+  },
+  {
+   "type": "question",
+   "id": "b-qa-q-trigger",
+   "questionId": "q-qa-trigger"
+  },
+  {
+   "type": "question",
+   "id": "b-qa-q-artqa",
+   "questionId": "q-qa-artqa"
+  },
+  {
+   "type": "summary",
+   "id": "b-qa-summary",
+   "points": [
+    {
+     "id": "p-qa-1",
+     "text": [
+      {
+       "text": "Commission the planning system (MPPG 5, TRS-430), test IMRT with TG-119 plans and an end-to-end phantom; IROC phantoms use about 7%/4 mm."
+      }
+     ]
+    },
+    {
+     "id": "p-qa-2",
+     "text": [
+      {
+       "text": "Imaging QA: CT number to electron density, MR distortion (TG-284), registration (TG-132), extended field of view."
+      }
+     ]
+    },
+    {
+     "id": "p-qa-3",
+     "text": [
+      {
+       "text": "Gamma combines dose difference and distance to agreement; γ ≤ 1 passes."
+      }
+     ]
+    },
+    {
+     "id": "p-qa-4",
+     "text": [
+      {
+       "text": "TG-218: true composite, absolute dose, global normalisation, 10% threshold, 3%/2 mm; tolerance 95%, action 90%."
+      }
+     ]
+    },
+    {
+     "id": "p-qa-5",
+     "text": [
+      {
+       "text": "Pass rates correlate poorly with clinical dose errors; look where points fail; add log files, EPID and independent calculation."
+      }
+     ]
+    },
+    {
+     "id": "p-qa-6",
+     "text": [
+      {
+       "text": "About a third of reported incidents begin in planning and plan review: independent physics check, TG-114 MU check, careful R&V capture."
+      }
+     ]
+    },
+    {
+     "id": "p-qa-7",
+     "text": [
+      {
+       "text": "ART: offline, plan of the day, online, real time; IGRT fixes position, ART fixes shape."
+      }
+     ]
+    },
+    {
+     "id": "p-qa-8",
+     "text": [
+      {
+       "text": "Online ART QA: secondary calculation and rules engine instead of a phantom measurement, built on TG-100 risk analysis."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-qa-iroc",
+   "stem": "Why do trial groups require an IROC anthropomorphic phantom test before a centre may treat on an IMRT trial?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It tests the whole chain from CT to delivery, and has caught errors that local IMRT QA passed"
+    },
+    {
+     "key": "B",
+     "text": "It replaces the need for local commissioning of the planning system"
+    },
+    {
+     "key": "C",
+     "text": "It measures the centre's set-up error to set PTV margins"
+    },
+    {
+     "key": "D",
+     "text": "It checks that the linac's daily output is within 3%"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A passed phantom seems to prove the system, but it samples one plan; commissioning still covers the full range of use.",
+     "C": "Set-up error is measured on patients over many fractions, not on a single phantom delivery.",
+     "D": "Daily output is a TG-142 machine check done locally."
+    },
+    "whyRight": "An **end-to-end phantom** is scanned, planned and treated like a patient, so it tests imaging, beam model, planning, transfer and delivery together. IROC found a meaningful share of failures, and in later analysis most centres whose phantom failed had **passed the same plan with their own QA**.",
+    "memoryCues": [
+     "End-to-end beats link-by-link."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Commissioning still needed.",
+     "C": "Wrong purpose.",
+     "D": "Machine QA."
+    },
+    "references": [
+     {
+      "source": "Molineu A et al. Med Phys 2013;40:022101"
+     },
+     {
+      "source": "Kry SF et al. IJROBP 2014;90:1195-1201"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "QA",
+    "credentialing"
+   ],
+   "teaches": [
+    "b-qa-e2e"
+   ]
+  },
+  {
+   "id": "q-qa-gamma",
+   "stem": "Using 3%/2 mm criteria, a reference point has a best-matching evaluated point 1 mm away with a 2% dose difference. What is its gamma value, and does it pass?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 0.83: it passes"
+    },
+    {
+     "key": "B",
+     "text": "About 1.17: it fails"
+    },
+    {
+     "key": "C",
+     "text": "1.5: it fails"
+    },
+    {
+     "key": "D",
+     "text": "0.5: it passes"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Adding the two ratios (0.5 + 0.67) feels like combining the criteria, but gamma adds their squares and takes the root.",
+     "C": "1.5 would come from dividing 3 by 2, which mixes the criteria themselves.",
+     "D": "0.5 uses the distance term alone and forgets the dose term."
+    },
+    "whyRight": "Γ = √[(1/2)² + (2/3)²] = √(0.25 + 0.44) = √0.69 = **0.83**. Since **γ ≤ 1, the point passes**. The gamma value is the smallest Γ over all evaluated points.",
+    "memoryCues": [
+     "Gamma: root of the sum of squared ratios."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Linear sum.",
+     "C": "Mixed criteria.",
+     "D": "Dose term missing."
+    },
+    "references": [
+     {
+      "source": "Low DA et al. Med Phys 1998;25:656-661"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "QA",
+    "calculation"
+   ],
+   "teaches": [
+    "b-qa-gamma"
+   ]
+  },
+  {
+   "id": "q-qa-tg218",
+   "stem": "A head and neck VMAT plan gives a 92% gamma passing rate at 3%/2 mm, global normalisation, 10% threshold, true composite. Under TG-218, what is the right action?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Below the 95% tolerance but above the 90% action limit: investigate and judge before treating, looking at where points fail"
+    },
+    {
+     "key": "B",
+     "text": "Treat: anything above 90% is a pass with no further thought"
+    },
+    {
+     "key": "C",
+     "text": "Do not treat under any circumstances; re-plan from scratch"
+    },
+    {
+     "key": "D",
+     "text": "Repeat at 3%/3 mm and treat if it passes"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Above the action limit means it is not an automatic stop, but it is outside tolerance, which calls for a look.",
+     "C": "Below the action limit (under 90%) would mean stop; 92% calls for investigation, not an automatic re-plan.",
+     "D": "Loosening criteria to make a plan pass is exactly what TG-218 warns against."
+    },
+    "whyRight": "TG-218 sets a **tolerance limit of 95%** and an **action limit of 90%**. Between them the result is **outside normal process**: check the measurement, look at where failing points lie (target, cord, low dose) and decide whether the plan is safe or needs re-optimising.",
+    "memoryCues": [
+     "95 tolerance, 90 action."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Ignores tolerance.",
+     "C": "Too strict for 92%.",
+     "D": "Loosening criteria."
+    },
+    "references": [
+     {
+      "source": "Miften M et al. AAPM TG-218, Med Phys 2018;45:e53-e83"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "QA"
+   ],
+   "teaches": [
+    "b-qa-tg218",
+    "b-qa-218-table"
+   ]
+  },
+  {
+   "id": "q-qa-limits",
+   "stem": "A plan passes IMRT QA at 98% (3%/3 mm, per field, relative dose). Why might the patient still receive a clinically wrong dose?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Per-field relative analysis with loose criteria can miss composite and output errors, and pass rates correlate poorly with DVH errors"
+    },
+    {
+     "key": "B",
+     "text": "It cannot: 98% means 98% of the dose is correct"
+    },
+    {
+     "key": "C",
+     "text": "Only if the detector was out of calibration"
+    },
+    {
+     "key": "D",
+     "text": "Because gamma ignores the dose difference criterion"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "98% sounds like accuracy of the dose, but it is the fraction of points within loose criteria, not the fraction of dose that is right.",
+     "C": "Detector problems are one cause, but the method itself can hide errors.",
+     "D": "Gamma uses both dose difference and distance."
+    },
+    "whyRight": "Pass rates are **weak predictors of clinically relevant errors** (Nelms 2011). Relative mode hides an MU or output error, per-field analysis misses composite effects, and 3%/3 mm is lenient. TG-218 moved to **absolute, true composite, 3%/2 mm**, and suggests looking at where points fail.",
+    "memoryCues": [
+     "A pass is not a proof."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Misreads the pass rate.",
+     "C": "Not the only cause.",
+     "D": "Both criteria used."
+    },
+    "references": [
+     {
+      "source": "Nelms BE et al. Med Phys 2011;38:1037-1044"
+     },
+     {
+      "source": "Miften M et al. AAPM TG-218, Med Phys 2018"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "QA"
+   ],
+   "teaches": [
+    "b-qa-limits"
+   ]
+  },
+  {
+   "id": "q-qa-rv",
+   "stem": "On day 1 a therapist sets the couch 1 cm off the planned position and the record-and-verify system captures it. What happens next if nobody notices?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The system will verify the wrong position as correct every day"
+    },
+    {
+     "key": "B",
+     "text": "The system will flag the error on day 2"
+    },
+    {
+     "key": "C",
+     "text": "The planning system will correct the shift automatically"
+    },
+    {
+     "key": "D",
+     "text": "The independent MU check will catch it"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "R&V seems to be a check, but it checks against what was captured, not against the plan.",
+     "C": "The planning system does not see couch positions on the treatment day.",
+     "D": "An MU check verifies dose calculation, not couch position."
+    },
+    "whyRight": "Record-and-verify confirms **consistency with captured values**, so a wrong first-day value is **faithfully repeated**. Check the first set-up against the plan and imaging before capture, and transfer plan parameters electronically.",
+    "memoryCues": [
+     "R&V repeats yesterday, right or wrong."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "It will not.",
+     "C": "Not its role.",
+     "D": "Wrong check."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e ch. 10"
+     },
+     {
+      "source": "IAEA Human Health Reports No. 7: Record and verify systems for radiation treatment of cancer (2013)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "QA",
+    "safety"
+   ],
+   "teaches": [
+    "b-qa-rv"
+   ]
+  },
+  {
+   "id": "q-qa-online",
+   "stem": "Which feature defines online adaptive radiotherapy?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The plan is re-optimised on the day's anatomy with the patient on the couch, and treated in the same session"
+    },
+    {
+     "key": "B",
+     "text": "A library of plans for different bladder fillings is made before treatment"
+    },
+    {
+     "key": "C",
+     "text": "The patient is re-scanned and re-planned when weight loss is noted at weekly review"
+    },
+    {
+     "key": "D",
+     "text": "The couch is shifted to match bone on daily CBCT"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A plan library is adaptive, but it is the plan-of-the-day approach: plans are made in advance.",
+     "C": "That is offline adaptation, done between fractions.",
+     "D": "A couch shift is image guidance, which changes position, not the plan."
+    },
+    "whyRight": "**Online ART** images, edits contours, re-optimises and checks while the patient waits, then treats. Offline ART re-plans for later fractions; plan of the day chooses from pre-made plans; IGRT only shifts.",
+    "memoryCues": [
+     "Online: new plan, same session."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Plan of the day.",
+     "C": "Offline.",
+     "D": "IGRT only."
+    },
+    "references": [
+     {
+      "source": "Glide-Hurst CK et al. IJROBP 2021;109:1054-1075"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "adaptive"
+   ],
+   "teaches": [
+    "b-qa-art-types",
+    "b-qa-art-steps"
+   ]
+  },
+  {
+   "id": "q-qa-trigger",
+   "stem": "In week 4 of head and neck chemoradiation the mask is loose, the patient has lost weight and CBCT shows the neck has shrunk. What is the best course?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Re-simulate and re-plan (offline adaptation), checking target coverage and parotid and cord doses"
+    },
+    {
+     "key": "B",
+     "text": "Shift the couch to match bone and continue"
+    },
+    {
+     "key": "C",
+     "text": "Tighten the mask straps and continue"
+    },
+    {
+     "key": "D",
+     "text": "Add a 5 mm margin to the PTV for the rest of the course"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Matching bone fixes position but not the changed shape, which moves parotids into high dose and changes depth dose.",
+     "C": "A tighter strap does not restore the planned anatomy and can be painful.",
+     "D": "A bigger PTV adds dose to the shrinking normal tissues it is meant to protect."
+    },
+    "whyRight": "Shrinkage and weight loss change the **shape** of the anatomy, which image guidance cannot fix. **Re-scan with a new mask and re-plan**, then compare target coverage and organ doses.",
+    "memoryCues": [
+     "IGRT fixes position, ART fixes shape."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Position only.",
+     "C": "Does not fix anatomy.",
+     "D": "More normal tissue dose."
+    },
+    "references": [
+     {
+      "source": "Glide-Hurst CK et al. IJROBP 2021"
+     },
+     {
+      "source": "Perez & Brady 8e ch. 10"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "adaptive",
+    "head and neck"
+   ],
+   "teaches": [
+    "b-qa-art-why"
+   ]
+  },
+  {
+   "id": "q-qa-artqa",
+   "stem": "Why is phantom-based patient-specific QA not used for each online adaptive plan, and what replaces it?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The patient is on the couch, so there is no time; an independent dose calculation with automated rule checks replaces it"
+    },
+    {
+     "key": "B",
+     "text": "Adaptive plans are always simpler than standard IMRT, so no QA is needed"
+    },
+    {
+     "key": "C",
+     "text": "The MR or CBCT image itself verifies the dose"
+    },
+    {
+     "key": "D",
+     "text": "The planning system is certified for adaptive use by the vendor"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Adaptive plans are as complex as any IMRT plan; QA is still needed in another form.",
+     "C": "Imaging verifies anatomy and position, not dose.",
+     "D": "Vendor certification does not replace local commissioning and checks."
+    },
+    "whyRight": "A measurement would keep the patient waiting on the couch while anatomy changes. Online ART uses a **secondary independent dose calculation** and a **rules engine or automated plan checks**, inside a process designed with **TG-100 risk analysis** and commissioned end to end.",
+    "memoryCues": [
+     "Online ART: calculate and rule-check, do not measure."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not simpler.",
+     "C": "Imaging is not dosimetry.",
+     "D": "Local QA still needed."
+    },
+    "references": [
+     {
+      "source": "Noel CE et al. Med Phys 2014;41:081717"
+     },
+     {
+      "source": "Perez & Brady 8e ch. 10"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "adaptive",
+    "QA"
+   ],
+   "teaches": [
+    "b-qa-art-qa"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-qa-mppg5",
+   "front": "Which AAPM report covers planning system dose algorithm commissioning?",
+   "back": "MPPG 5 (5.a, updated as 5.b in 2022); also IAEA TRS-430.",
+   "sourceBlockId": "b-qa-tps",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-tg119",
+   "front": "What is AAPM TG-119?",
+   "back": "A set of IMRT test plans with expected results for commissioning comparison.",
+   "sourceBlockId": "b-qa-e2e",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-iroc",
+   "front": "IROC Houston phantom criteria?",
+   "back": "About 7% dose and 4 mm distance.",
+   "sourceBlockId": "b-qa-e2e",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-tg66",
+   "front": "AAPM report on CT simulator QA?",
+   "back": "TG-66.",
+   "sourceBlockId": "b-qa-img",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-gamma",
+   "front": "Gamma formula?",
+   "back": "Γ = √[(Δr/Δd)² + (δD/ΔD)²]; minimum over evaluated points; γ ≤ 1 passes.",
+   "sourceBlockId": "b-qa-gamma",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-218",
+   "front": "TG-218 analysis settings?",
+   "back": "True composite, absolute dose, global normalisation, 10% threshold, 3%/2 mm.",
+   "sourceBlockId": "b-qa-tg218",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-218lim",
+   "front": "TG-218 tolerance and action limits?",
+   "back": "Tolerance 95% passing or more; action 90% or more.",
+   "sourceBlockId": "b-qa-tg218",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-nelms",
+   "front": "Main limitation of gamma passing rates?",
+   "back": "They correlate poorly with clinically relevant DVH errors (Nelms 2011).",
+   "sourceBlockId": "b-qa-limits",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-alt",
+   "front": "Alternatives or additions to measurement PSQA?",
+   "back": "Independent calculation (TG-219), log files, EPID transit dosimetry, transmission detectors.",
+   "sourceBlockId": "b-qa-limits",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-roils",
+   "front": "Share of RO-ILS events from planning and plan review?",
+   "back": "About one-third.",
+   "sourceBlockId": "b-qa-review",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-tg114",
+   "front": "AAPM TG-114 covers?",
+   "back": "Independent MU verification for non-IMRT plans.",
+   "sourceBlockId": "b-qa-review",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-rv",
+   "front": "Main weakness of record-and-verify?",
+   "back": "It faithfully repeats a wrong value captured on day one.",
+   "sourceBlockId": "b-qa-rv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-art-why",
+   "front": "What can IGRT not correct that ART can?",
+   "back": "Changes in shape and size of targets and organs.",
+   "sourceBlockId": "b-qa-art-why",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-lib",
+   "front": "Plan of the day is used for?",
+   "back": "Bladder and cervix-uterus with variable filling.",
+   "sourceBlockId": "b-qa-art-types",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-artqa",
+   "front": "QA of each online adaptive plan?",
+   "back": "Secondary independent dose calculation plus rules engine; no phantom measurement.",
+   "sourceBlockId": "b-qa-art-qa",
+   "kind": "manual"
+  },
+  {
+   "id": "c-qa-mirage",
+   "front": "MIRAGE trial result?",
+   "back": "MR-guided prostate SBRT, 2 mm margins: less acute grade ≥2 GU (about 24% vs 43%) and GI toxicity than CT-guided.",
+   "sourceBlockId": "b-qa-art-evidence",
+   "kind": "manual"
+  }
+ ]
+}
