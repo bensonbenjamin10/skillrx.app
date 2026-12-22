@@ -1,7 +1,7 @@
 import type { Confidence, OptionKey, Question } from '@skillrx/contracts';
 import { font, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ConfidenceButtons } from './ConfidenceButtons';
 import { optionState } from './options';
@@ -47,6 +47,10 @@ export function QuestionCard({ question: q, answer, misses, backFromWarmup, seen
     go();
   };
   const [shown, setShown] = useState<string | null>(null);
+  // The verdict has used it (its own effect runs first): the next one is another tap's.
+  useEffect(() => {
+    if (answer?.status === 'done') tapped.current = false;
+  }, [answer?.status, shown]);
   const kept = held && answer?.status === 'done' && !answer.correct && shown !== answer.attemptId;
   const open = !answer && !locked;
   const quiet = grow([styles.note, { color: t.muted }]);
