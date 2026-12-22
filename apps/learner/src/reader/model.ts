@@ -84,7 +84,7 @@ export function lineOf(sections: readonly Section[], blockIndex: number, blockCo
  */
 export function minutesHere(line: readonly { minutes: number; read: number }[], section: number, left: number): number {
   const after = line.slice(section + 1).reduce((n, s) => n + s.minutes, 0);
-  return Math.max(0, Math.min(line[section]?.minutes ?? left, left - after));
+  return Math.max(0, left - after);
 }
 
 /**
