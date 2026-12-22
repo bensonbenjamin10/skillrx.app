@@ -80,4 +80,9 @@ Web search was unavailable in this review (the shared search budget was used up)
 - Originality: 7-word overlap scan against the chapter found only reference titles and unit names; no copied sentences.
 - Fixed: Co-60 half-life 5.26 → 5.27 years (b-pi-decay, c-pi-decay-rate), to match photon-depth-dose-mu.
 - Arithmetic re-done and correct: q-pi-meanlife (1.68 Gy/day × 85.5 days ≈ 144 Gy; distractors 4.2, 99.8, 199.6 Gy), q-pi-block (0.5^4.5 = 4.4%), q-pi-compton (0.511/(1 − cos θ)), q-pi-electron (E/3.2, E/2), Ir-192 0.94% a day, Co-60 1.1% a month.
-- Verify items 1 to 10: **unchecked** (no web search). Items 1 and 3 agree with the chapter as read; the rest rest on standard physics texts from memory.
+- Verify items 1 to 10: see the web check below (item 1 partly checked; the rest still unchecked). Items 1 and 3 agree with the chapter as read; the rest rest on standard physics texts from memory.
+
+## Web check (22 Dec 2026)
+
+- Item 1, bismuth: **checked**. de Marcillac et al., Nature 2003;422:876-878 (PMID 12712201) reports alpha decay of Bi-209. The half-life of about 1.9 × 10¹⁹ years is not in the abstract and is still unchecked. The other three item 1 points are corrections against definitions and were not looked up.
+- Items 2 to 10: **still unchecked**. The shared web-fetch budget ran out in this pass. No JSON change.

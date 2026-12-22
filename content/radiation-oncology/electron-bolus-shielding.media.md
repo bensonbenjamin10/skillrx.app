@@ -75,7 +75,7 @@ Licence checked from the S3 JSON (license_code "CC BY"); 709 × 790 px; no faces
 5. Bone: backscatter about 5%, within bone about 7% (Shiu and Hogstrom 1991).
 6. Lead mm = E/2 + 1; Lipowitz ×1.2; 13 mm for 20 MeV (8e).
 7. Scatter plate 0.125 to 0.25 inch acrylic (3.2 to 6.4 mm) (8e).
-8. Kilovoltage lead eye shield passes about 50% at 6 MeV; tungsten stops to 9 MeV (Shiu 1996). Tungsten density 19.3, lead 11.3 g/cm³.
+8. Kilovoltage lead eye shield passes about 50% at 6 MeV; tungsten stops to 9 MeV (Shiu 1996). Tungsten density 19.3, lead 11.3 g/cm³. **Web check 22 Dec 2026:** lead density not web-checked (budget ran out); 11.3 g/cm³ is a rounding of the 11.35 used in photon-2d-planning-junctions.
 9. Backscatter 20% at 20 MeV to 60% at 4 MeV; half-value coating 1 cm at 10 MeV to 0.5 cm at 3 MeV (8e citing Klevenhagen 1982, Lambert 1982).
 10. McDermott PN, J Appl Clin Med Phys 2024;25(3):e14196: TG-25 lead and coating thicknesses conservative.
 11. 3D-printed bolus print time 4 to 24 hours (8e, Burleson 2015, Canters 2016).

@@ -82,3 +82,22 @@ Confirmed or corrected:
 - 12 (signatures): Toustrup 15-gene (DAHANCA 5 reanalysis) and the 26-gene signature (NIMRAD hypoxic group, negative) now both named; BCON benefit confined to high-hypoxia score confirmed (Toronto 2025 teaching slides). Yang 2017 bladder signature kept without a gene count (count not verified).
 - 18 (Hb): the "about 10 g/dL" figure is stated as practice only and matches cx-staging-workup and cx-toxicity-recurrence. Transfusion row and q-tp-esa now cite the randomised transfusion arm of DAHANCA 5 (Hoff, Radiother Oncol 2011: no gain) instead of "no trial shows".
 - Not re-searched (web search limit reached in this pass): items 1-11, 14, 16, 19; checked from knowledge only, no change made.
+
+## Web check (22 Dec 2026, search restored; separate agent)
+
+Items previously "checked from knowledge only", now checked on PubMed or the regulator's page; all match, no edit:
+- 3 belzutifan: FDA approval for advanced RCC December 2023 (FDA "FDA approves belzutifan for advanced renal cell
+  carcinoma"); VHL approval August 2021 not re-fetched.
+- 4 Moeller, Cancer Cell 2004;5:429-41 (reoxygenation, free radicals, stress granules, HIF-1).
+- 8 Huang, Nat Med 2011;17:860-6 (caspase 3, PGE2). 9 Kioi, J Clin Invest 2010;120:694-705 (HIF-1, SDF-1/CXCR4).
+- 10 Hurwitz, NEJM 2004;350:2335-42: OS 20.3 vs 15.6 months. Levin, IJROBP 2011;79:1487-95: 14-patient randomised,
+  placebo-controlled bevacizumab for CNS necrosis.
+- 11 Höckel, Cancer Res 1996;56:4509-15: hypoxic = median pO2 < 10 mmHg.
+- 13 ARCON: Janssens JCO 2012 (PubMed 22508814): 345 patients; 5-year local control 78% vs 79%; regional control 93% vs
+  86% (p 0.04); in the pimonidazole subgroup regional control 100% vs 55% in hypoxic tumours. Current wording (gain in
+  pimonidazole-hypoxic tumours, no "node-positive" claim) is correct.
+- 16 HeadSTART: Rischin JCO 2010;28:2989-95 (861 patients, 2-year OS 65.7% vs 66.2%); ENHANCE, Henke Lancet 2003
+  (locoregional PFS worse with epoetin, RR 1.62); DAHANCA 10 (Overgaard, Radiother Oncol 2018: poorer tumour control with
+  darbepoetin); ASCO/ASH 2019 (Bohlius, Blood Adv 2019): ESAs only for chemotherapy-associated anaemia when treatment
+  is not curative in intent.
+Not re-checked this pass: items 1, 2, 5, 6, 7, 14, 19 (classic references, standard teaching).

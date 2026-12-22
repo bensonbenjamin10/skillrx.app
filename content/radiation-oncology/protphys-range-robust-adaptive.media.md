@@ -36,3 +36,19 @@ Reviewer pass, 22 Dec 2026. **Web search was unavailable to the reviewer** (shar
 15. Breast: skin dose higher (no build-up), range error at chest wall-lung interface, single en face beam, nodes within maximum field size: chapter.
 16. India block (both centres use robust optimisation and in-room volumetric imaging): UNCHECKED per centre.
 17. Reviewer fixes: smearing direction corrected in b-ppr-margins and c-ppr-smear (the thinnest compensator value pushes the distal dose surface deeper, not "back"); placeholder "{IMG}" in b-ppr-igrt replaced by the exact title of immob-setup-margins-igrt; eye row added to b-ppr-sites-table (ocular is the most-treated site by patient numbers, chapter; "about 70 MeV or less" from the chapter's 70 MeV); second-cancer sentence added to b-ppr-csi (chapter: lower out-of-field risk, similar in-field).
+
+### Web check (22 Dec 2026)
+
+Citations were checked against Europe PMC records.
+
+- Item 1: **checked**. Schneider U, Pedroni E, Lomax A. Phys Med Biol 1996;41:111-124 (PMID 8685250).
+- Item 2: **checked**. Peters N et al. Consensus guide on CT-based SPR prediction using a HLUT. Radiother Oncol 2023;184:109675 (PMID 37084884).
+- Item 3: **checked** for ICRU 90 water 78 eV, which TRS-398 Rev. 1 quotes. ICRU 49's 75 eV was not fetched.
+- Item 4: **checked, fixed**. Peters N et al. Radiother Oncol 2022;166:71-78 (HZDR record Publ-31015). The cut from 3.5% + 2 mm to 1.7% + 2 mm applies to **brain tumour** patients; prostate went to 2.0% + 2 mm. b-ppr-dect now says "for brain tumours", and the summary point says "brain margins".
+- Item 5: **checked, fixed**. Paganetti, Phys Med Biol 2012;57:R99 (PMID 22571913), as summarised by Schuemann et al., Phys Med Biol 2014;59:4007: with analytic calculation the total is 2.7% + 1.2 mm in simple geometry and 4.6% + 1.2 mm in complex geometry such as head and neck; with Monte Carlo it is 2.4% + 1.2 mm. Changed "under 3%" to "about 2.4%" and qualified 4.6% as complex anatomy (b-ppr-dect, the summary point and the card).
+- Item 6: **partly checked**. Fredriksson, Forsgren, Hårdemark, Med Phys 2011;38:1672 (minimax, PMID 21520880). The Unkelbach probabilistic papers were not fetched.
+- Item 8: **checked**. Lalonde A et al. (MGH), Radiother Oncol 2021;159:39-47 (PMID 33741469): robust optimisation versus online adaptation in head and neck IMPT.
+- Item 9: **checked**. Chang JY et al., PTCOG thoracic consensus, IJROBP 2017;99:41-50 (PMID 28816159).
+- Item 13: **checked** for first clinical use. Richter C et al., Radiother Oncol 2016;118:232-237 (PMID 26774764), the first clinical prompt-gamma range verification (knife-edge slit camera, head and neck, Dresden). The spectroscopy figure of 1-2 mm is still unchecked.
+- Item 14: **checked** for the citation. Parodi K et al., IJROBP 2007;68:920-934 (PMID 17544003). The half-lives were not fetched.
+- Items 7 and 16: **still unchecked** (web-fetch budget ran out).

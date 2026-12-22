@@ -53,3 +53,11 @@ Verify status. **Web search was unavailable for this review; nothing was checked
 - Item 3 NICE threshold: UNCHECKED (whether a higher range is in force is not known to this review).
 - Item 4 HTAIn threshold and GDP per capita: UNCHECKED.
 - Items 1-2, 5-13: UNCHECKED online; items 6, 8, 9, 10 agree with the chapter as read.
+
+## Web check (22 Dec 2026, web search working)
+
+- Item 3, NICE threshold: **CHECKED and updated.** £25,000 to £35,000 per QALY for technology appraisals from April 2026, for new and ongoing appraisals; highly specialised technologies keep a separate, higher range. Sources: NICE news "Changes to NICE's cost-effectiveness thresholds confirmed" and "... take effect"; NICE FAQ on the change. Updated: the r-th-uk row, the summary point and c-ce-thr. The severity modifier is kept from the 2022 manual (the FAQ does not mention it).
+- Item 4, HTAIn: **CHECKED.** The 1 x GDP per capita threshold is in Chauhan et al., BMJ Glob Health 2023;8:e012277 (citing the HTA Board of India). The 3% discount rate is in the Indian Reference Case (ISPOR India guideline page). **Corrected:** the Indian Reference Case asks for a societal perspective, so b-ce-htain no longer says "health-system perspective". The National Health System Cost Database was not re-checked.
+- Item 4, GDP per capita: **CHECKED and updated.** MoSPI/PIB, February 2026, new 2022-23 base: ₹2,25,896 (2024-25) and ₹2,43,180 (2025-26 advance estimate). Updated: the r-th-in comment and q-ce-htain (whyRight, distractor B) now say "about Rs 2.3 to 2.4 lakh". The Rs 1.5 lakh ICER is still below the threshold, so the key is unchanged.
+- Wording slips fixed (no change of fact): b-ce-costs (why cost per patient falls), q-ce-ccr option D explanation, and the p-ce-7 formula (rate = cost ÷ practical minutes; step cost = rate × minutes).
+- Items 1-2 and 5-13: not part of this pass; they stay as recorded above.

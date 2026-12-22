@@ -34,3 +34,9 @@ The chapter's Coverage map (all sub-headings) is in tumpath-hypoxia-hif-angiogen
 - 9 (NBTXR3): CORRECTED. Never EMA-approved: CE mark as a device (Hensify, April 2019); in July 2025 European authorities reclassified it as a medicinal product (Nanobiotix release, 7 Jul 2025), so it is now investigational (JNJ-1900). NANORAY-312 continues. Act.In.Sarc pCR 16% vs 8% (180 patients) matches modif-hypoxia-sensitisers.
 - b-tn-barriers: CORRECTED. The 8e says hypoxia makes cancer cells shed "MHC-I"; its own source (Siemens, Cancer Res 2008) is about the MHC class I-related chain molecule (MICA), an NKG2D ligand. The note now says MICA.
 - Not re-searched (web search limit reached in this pass): items 1-3, 5-8, 10, 11; checked from knowledge only, no change made.
+
+## Web check (22 Dec 2026, search restored; separate agent)
+
+- 2: Batchelor, Cancer Cell 2007;11:83-95 (cediranib normalisation; reversal began by 28 days) and REGAL (Batchelor JCO
+  2013;31:3212-8, PFS primary endpoint not met) confirmed on PubMed. No edit.
+Not re-checked this pass: items 1, 3, 5-8, 10, 11 (knowledge only, as before).

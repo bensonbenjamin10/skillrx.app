@@ -36,7 +36,7 @@ None.
 
 ## Verify
 
-Reviewer pass, 22 Dec 2026 (a different agent from the builder). Chapter 31 read once from Drive; the coverage map was checked against every sub-heading and nothing a resident needs is missing. Checked online against the primary source: NIMRAD, MASCC/ISOO amifostine wording, Eisbruch 2001, Bentzen 2007. The web search budget ran out after those, so the other doses and schedules were checked against the reviewer's own knowledge of the trial reports only, not re-searched: cisplatin 100 mg/m² 3-weekly and 40 mg/m² weekly (cervix cap 70 mg), Calvert, CROSS, 5-FU 225 mg/m²/day and ACT II, capecitabine 825 mg/m² twice daily, E4201, the Stupp temozolomide doses, cetuximab 400/250 mg/m², docetaxel 15 mg/m², nimorazole 1.2 g/m², amifostine timing. None looked wrong; a second online check of these is still owed. Edits: Eisbruch dose levels; NIMRAD citation; MASCC/ISOO wording; 5-FU "standard" sites narrowed (gastric and pancreatic now "selected"); carboplatin AUC 2 in cervix called common rather than NCCN-fixed; q-chd-gem no longer implies E4201 treated elective nodes (its field was not verified); tirapazamine sentence moved away from the 8e wording.
+Reviewer pass, 22 Dec 2026 (a different agent from the builder). Chapter 31 read once from Drive; the coverage map was checked against every sub-heading and nothing a resident needs is missing. Checked online against the primary source: NIMRAD, MASCC/ISOO amifostine wording, Eisbruch 2001, Bentzen 2007. The web search budget ran out after those, so the other doses and schedules were checked against the reviewer's own knowledge of the trial reports only, not re-searched: cisplatin 100 mg/m² 3-weekly and 40 mg/m² weekly (cervix cap 70 mg), Calvert, CROSS, 5-FU 225 mg/m²/day and ACT II, capecitabine 825 mg/m² twice daily, E4201, the Stupp temozolomide doses, cetuximab 400/250 mg/m², docetaxel 15 mg/m², nimorazole 1.2 g/m², amifostine timing. None looked wrong; a second online check of these is still owed (done 22 Dec 2026, see Web check below). Edits: Eisbruch dose levels; NIMRAD citation; MASCC/ISOO wording; 5-FU "standard" sites narrowed (gastric and pancreatic now "selected"); carboplatin AUC 2 in cervix called common rather than NCCN-fixed; q-chd-gem no longer implies E4201 treated elective nodes (its field was not verified); tirapazamine sentence moved away from the 8e wording.
 
 1. Cisplatin: mostly intrastrand 1,2-GG adducts; electron capture/damage fixation and SLDR inhibition as sensitising mechanisms (8e text).
 2. Weekly cisplatin cap of 70 mg in cervix (as in cx-treatment-chemoradiation, GOG 123).
@@ -55,8 +55,26 @@ Reviewer pass, 22 Dec 2026 (a different agent from the builder). Chapter 31 read
 15. TROG 02.02 HeadSTART (Rischin JCO 2010): 861 patients, no OS benefit; FMISO substudy from TROG 98.02 (Rischin JCO 2006). GOG 0219 closed early.
 16. DAHANCA 5: 422 patients, 5-year LRC 49% vs 33%; nimorazole 1.2 g/m² before each fraction.
 17. NIMRAD (review, checked online 22 Dec): Thomson D et al., IJROBP 2024;119:771-82 (Cardiff ORCA record): 338 patients unfit for cisplatin or cetuximab, IMRT; primary endpoint freedom from locoregional progression in hypoxic tumours (26-gene signature), adjusted HR 0.72 (0.36-1.44), p=0.35; no gain overall or in survival. Block now cites it.
-18. IAEA-HypoX: closed with 100 of 600 planned patients (8e text).
+18. IAEA-HypoX: closed with 104 of 600 planned patients (corrected 22 Dec 2026 from the 8e's "100": Radiother Oncol 2015;116:15-20).
 19. Amifostine: Brizel JCO 2000 (303 patients) acute grade 2+ xerostomia 78% to 51%, chronic 57% to 34%. MASCC/ISOO amifostine (review, checked online): Nicolatou-Galitis et al., Support Care Cancer 2013;21:357-64 gives "no guideline possible" for oral mucositis with head and neck RT and with CRT; the 2020 update (Elad, Cancer 2020) did not re-review it for oral mucositis. Block reworded to say this.
 20. QUANTEC cochlea: mean dose 45 Gy or less (35 Gy more conservative), lower when cisplatin is given.
 21. India block: cetuximab course cost "several lakh rupees" is an approximation; nimotuzumab Patil JCO 2019 (PFS and LRC gain); NFHS-5 anaemia.
 22. Erythropoietin with RT worsened outcomes (Henke, Lancet 2003; DAHANCA 10): not advised.
+
+## Web check (22 Dec 2026, search restored; separate agent)
+
+Doses and schedules checked against the primary trial reports (PubMed abstracts) or the label; all safe and matching,
+no dose edited:
+- Cisplatin 100 mg/m² 3-weekly vs 30 mg/m² weekly (Noronha JCO 2018;36:1064-72) and 40 mg/m² weekly non-inferior
+  (ConCERT, Sharma, J Natl Cancer Inst 2026;118:2178-88; 278 patients). Cervix 70 mg cap and JCOG1008 not re-fetched.
+- 5-FU 225 mg/m²/day PVI (O'Connell NEJM 1994;331:502-7). ACT II (James Lancet Oncol 2013;14:516-24): 5-FU 1000 mg/m²/day
+  days 1-4 and 29-32 with MMC 12 mg/m² or cisplatin 60 mg/m², 50.4 Gy/28.
+- Capecitabine 1650 mg/m²/day (= 825 mg/m² twice daily) with 50.4 Gy (Hofheinz Lancet Oncol 2012;13:579-88).
+- E4201 (Loehrer JCO 2011;29:4105-12): gemcitabine 600 mg/m² weekly weeks 1-5 with RT; median OS 11.1 vs 9.2 months.
+- CROSS (van Hagen NEJM 2012;366:2074-84): carboplatin AUC 2 + paclitaxel 50 mg/m² weekly, 41.4 Gy/23.
+- Bonner NEJM 2006;354:567-78: 424 patients, cetuximab 400 mg/m² then 250 mg/m² weekly; median OS 49.0 vs 29.3 months.
+- TMC docetaxel 15 mg/m² weekly (Patil JCO 2023;41:2350-61).
+- Stupp temozolomide 75 mg/m² daily with RT then 150-200 mg/m² days 1-5 every 28 days x6, and Calvert formula: standard,
+  not re-fetched this pass. Nimorazole 1.2 g/m²: DAHANCA guideline v3.0 (checked in modif-hypoxia-sensitisers).
+- Amifostine timing: Ethyol label (3-minute infusion, 15-30 min before the fraction).
+- Fixed: IAEA-HypoX "100" to "104" of 600.

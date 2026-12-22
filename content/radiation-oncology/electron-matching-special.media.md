@@ -73,12 +73,12 @@ Licence checked from the S3 JSON (license_code "CC BY"); 700 × 791 px; faces ar
 4. Total limb (Wooden 1996): six 5 MeV fields, 9 cm calf, maximum 2.55 × given dose, 90% at 8 to 10 mm vs 15 mm, surface 90% or more.
 5. Electron arc: insert 5 to 6 cm at isocentre, rotate 15 degrees past skin collimation, commissioning 4 to 6 weeks (8e).
 6. IOERT bevel: 12 MeV 12 cm cone, 90% depth 3.6 cm at 0 degrees vs 3.0 cm at 30 degrees (Nyerick 1991, as cited by 8e).
-7. Electron-photon junction: hot on photon side, cold on electron side (Johnson and Khan 1994; Khan textbook).
+7. Electron-photon junction: hot on photon side, cold on electron side (Johnson and Khan 1994; Khan textbook). **Web check 22 Dec 2026:** citation title seen only in a search listing (experts.umn.edu, Johnson and Khan, abutting extended-SSD electron fields with photons); the hot photon side, cold electron side direction not confirmed on the web.
 8. Photon MLC for electrons needs SSD about 70 cm (Klein 1996); leaf scatter up to 20% (Lee 2000).
 9. Severin 2003 IJROBP 55:633 (partially wide tangents vs photon-electron).
 10. Mills 1987 IJROBP 13:1571 (13 MeV electron field between split cobalt fields).
-11. India: Trivedi G et al. J Cancer Res Ther 2024;20(1):389-95 and Parida DK, Barik SK. J Cancer Res Ther 2023;19:1419-22 (copied from cutlym-mf-staging-tsebt India block; check both).
-12. Whole-scalp VMAT and helical tomotherapy as current alternatives (multiple dosimetric series; name one in review).
+11. India: Trivedi G et al. J Cancer Res Ther 2024;20(1):389-95 and Parida DK, Barik SK. J Cancer Res Ther 2023;19:1419-22 (copied from cutlym-mf-staging-tsebt India block; check both). **Web check 22 Dec 2026:** Parida 2023 not confirmed, so removed from b-em-india sources with its sentence on Indian follow-up reports. Trivedi 2024 not re-checked.
+12. Whole-scalp VMAT and helical tomotherapy as current alternatives (multiple dosimetric series; name one in review). **Web check 22 Dec 2026:** not confirmed; b-em-india now says "some departments" and p-em-6 "now an option".
 
 ## Review (independent reviewer, 22 Dec 2026)
 

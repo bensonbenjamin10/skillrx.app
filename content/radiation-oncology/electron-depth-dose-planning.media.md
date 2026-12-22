@@ -67,13 +67,13 @@ Added beyond the chapter (newer sources): AAPM TG-70 (2009); TG-51 electron adde
 1. R90 ≈ E/3.2 to 3.3, R80 ≈ E/2.8, Rp ≈ E/2, E0 = 2.33 × R50, 2 MeV/cm (Khan; 8e uses E/3.3 implicitly in its example).
 2. Side-scatter equilibrium once field width is about the practical range; 10 × 10 cm suffices to 20 MeV (8e).
 3. Surface dose about 75% to 95%; Dx under 5% (8e).
-4. TG-142: daily electron output 3%; monthly profile constancy 1%; MPPG 8.b (Krauss 2023) values. Check exact table wording.
-5. AAPM TG-51 electron addendum: Muir B et al., Med Phys 2024 (check year and citation). TRS-398 Rev. 1 published 2024.
-6. Reference depth 0.6 R50 − 0.1 cm (TG-51 and TRS-398).
-7. ICRU 71 (2004) asks to report maximum dose and PTV dose range for electrons; check exact reporting requirements.
+4. TG-142: daily electron output 3%; monthly profile constancy 1%; MPPG 8.b (Krauss 2023) values. Check exact table wording. **Web check 22 Dec 2026:** not fetched (budget ran out). Note softened: electron output is now checked "often" (within about 3%), not "daily"; TG-142 sets the frequency by machine. MPPG 8.b (2023) not confirmed.
+5. AAPM TG-51 electron addendum: Muir B et al., Med Phys 2024 (check year and citation). TRS-398 Rev. 1 published 2024. **Web check 22 Dec 2026:** TRS-398 Rev. 1 checked (IAEA 2024, iaea.org/publications/15048). Electron addendum exists as AAPM WGTG51 Report 385 (MD Anderson publication listing; PMID 38980220, 2024); first author not confirmed, so "Muir" was replaced by the report number in the guidelines list.
+6. Reference depth 0.6 R50 − 0.1 cm (TG-51 and TRS-398). **Web check 22 Dec 2026:** checked: d_ref = 0.6 R50 − 0.1 cm restated in McDermott, JACMP 2024;25(7):e14339 (PMC11244687).
+7. ICRU 71 (2004) asks to report maximum dose and PTV dose range for electrons; check exact reporting requirements. **Web check 22 Dec 2026:** not confirmed (budget ran out); b-ed-rx softened to "good practice, in line with ICRU Report 71".
 8. Equivalent square limited to aspect ratio about 2:1 (Biggs 1979, as cited by 8e); square-root method (Mills 1982, Shiu 1994).
 9. Algorithm accuracy goal 4% or 2 mm (8e citing TG-53 era sources).
-10. India block: calibration traceability to BARC SSDL; AERB QA by certified physicist; Datta 2014 IJROBP 89(3):448-457 (LMIC infrastructure).
+10. India block: calibration traceability to BARC SSDL; AERB QA by certified physicist; Datta 2014 IJROBP 89(3):448-457 (LMIC infrastructure). **Web check 22 Dec 2026:** not confirmed: Datta 2014 title matched an OSTI record (osti.gov/biblio/22420328) but volume and pages were not seen; BARC traceability and AERB QA wording left as is (SC-1 title confirmed on aerb.gov.in).
 11. MU example arithmetic: 200/0.9 = 222.2; ÷0.96 = 231.5; (87/97)² = 0.8044; 231.5/0.8044 = 287.8.
 
 ## Review (independent reviewer, 22 Dec 2026)

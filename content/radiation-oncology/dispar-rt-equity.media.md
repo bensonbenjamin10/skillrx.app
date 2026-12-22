@@ -76,3 +76,16 @@ Checks asked for in the review task:
 - Item 10 (NCG count): unchecked. "Over 300 centres" softened to "several hundred cancer centres", which matches disc-team-quality-india. Note: evid-ebm-cer-value still says "over 300"; whoever checks the NCG count should align both.
 - Items 4, 9, 11: unchecked, unchanged (4 stays left out; 9 consistent with other notes; 11 already says no count was found).
 - Other edits: b-dispar-india-fixes now says Indian centres "widely use 15-fraction and, increasingly, 5-fraction" breast radiation, not that they were "early adopters" (unsupported). The q-dispar-india distractor C now names the TMC trial's stages (IB2 to IIB) and says chemoradiation with brachytherapy is the standard for IIIB.
+
+## Web check (22 Dec 2026, web search working)
+
+- Item 2, Chapman 2013: **CHECKED** against the abstract (Int J Radiat Oncol Biol Phys 2013, via Europe PMC), 2010 data.
+  - Women: 33.3% of RO residents, 23.8% of faculty and 25.5% of practising physicians, against 48.3% of medical graduates and 50.8% of the population.
+  - Under-represented minorities: 6.9% of residents, 8.1% of faculty and 7.2% of practising physicians, against 15.6% of graduates and 30.0% of the population.
+  - No trend over 8 years.
+  - Numbers restored in b-dispar-workforce and c-dispar-workforce. q-dispar-workforce distractor C is corrected: URM faculty share (8.1%) is slightly *above* the residents' share, so "faculty less diverse" was wrong for URM.
+- Item 8, NFHS-5 screening: **CHECKED.** 1.9% of women aged 30-49 had ever had a cervical screen and 0.9% a breast examination (Indian J Community Med 2022 analysis of the NFHS-5 report; Frontiers 2023 gives 1.97%). The figures are restored in b-dispar-india-stage and c-dispar-nfhs.
+- Item 10, National Cancer Grid: **CHECKED.** 382 member organisations (PIB, DAE Parliament answer, 20 Aug 2025). b-dispar-india-fixes now says "about 380 member hospitals and organisations (2025)", which matches evid-ebm-cer-value.
+- Out-of-pocket 43.4% (NHA 2022-23): **CHECKED** (NHSRC NHA 2022-23 report, Table 1). econ-value-payment is now aligned to it.
+- Item 9, PM-JAY: Rs 5 lakh and the per-technique RT packages are confirmed (see econ-value-payment web check).
+- Items 4, 7 and 11: unchanged.

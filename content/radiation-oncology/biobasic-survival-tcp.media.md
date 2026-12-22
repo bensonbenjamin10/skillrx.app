@@ -56,5 +56,11 @@ The chapter has no sub-headings in contents.json; these are the prose headings o
 - Chapter 3 re-read once from Drive (copy deleted). Coverage map checked against the chapter's prose headings: complete; nothing added. No copied sentences, tables or captions found (the α/β table is our own selection; the TCP example uses 10^9 clonogens, not the book's 10^10).
 - Every worked number recalculated: multitarget S(6 Gy) 0.0712 (approx. 0.073), Dq 2.08 Gy, q-bb1-dq 3.22 Gy; β share 16.7% and 40%; effective D0 2.885 Gy, D10 6.64 Gy; TCP 39.4/79.2/94.3%; serial 9.6% and 63.4%; Tpot 80 h = 3.33 d, φ 0.944; q-bb1-phi 0.95. All correct.
 - Item 1: confirmed by the chapter (Figure 3.8 caption: Df about one tenth of α/β).
-- Item 6 (Begg 1999): reworded to what the paper supports, pretreatment Tpot did not significantly predict local control and no kinetic measure was strong enough to select patients; the earlier "Tpot and LI did not predict outcome" overstated LI. Web search was unavailable in this pass (shared budget used up), so the 476-patient figure and LI detail rest on recall; "nearly 500" kept.
+- Item 6 (Begg 1999): reworded to what the paper supports, pretreatment Tpot did not significantly predict local control and no kinetic measure was strong enough to select patients; the earlier "Tpot and LI did not predict outcome" overstated LI. Web search was unavailable in this pass (shared budget used up), so the 476-patient figure and LI detail rest on recall; "nearly 500" kept. Web-checked 22 Dec 2026 (below).
 - q-bb1-regress stem now states the 3 cm starting size that option D refers to; q-bb1-phi option B explanation corrected (80/4 = 20, the ratio inverted).
+
+## Web check (22 Dec 2026, search restored; separate agent)
+
+- Item 6, Begg 1999: **confirmed** (Radiother Oncol 1999;50:13-23, PMID 10225552): 476 patients from 11 centres;
+  Tpot no trend for local control (p 0.8); LI univariate p 0.02, lost in multivariate analysis; "relatively weak
+  predictor". The note's wording matches. No edit.

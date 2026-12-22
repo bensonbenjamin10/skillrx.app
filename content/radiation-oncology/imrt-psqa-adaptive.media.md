@@ -29,11 +29,11 @@ The chapter-wide coverage map is in imrt-volumes-reporting.media.md. Programme-l
 
 Web search was not available in this pass (search budget used up); nothing below was checked on the web. Items are **unchecked** unless the licensed chapter confirms them.
 
-1. TG-218 (3%/2 mm, 10% threshold, global, absolute, true composite or perpendicular field by field; tolerance 95%, action 90%): **unchecked** (not in the chapter; agrees with the reviewer's recall of Miften 2018). Gamma arithmetic checked: √(0.25 + 0.444) = 0.83; linear sum 1.17.
-2. IROC 7%/4 mm and **Molineu 2013** "roughly one in six failed": **unchecked**. Cause softened to "often traced to the beam model or dose calculation" because the stronger "mostly beam modelling" could not be checked. Kry 2014: unchecked.
+1. TG-218 (3%/2 mm, 10% threshold, global, absolute, true composite or perpendicular field by field; tolerance 95%, action 90%): **unchecked** (not in the chapter; agrees with the reviewer's recall of Miften 2018). Gamma arithmetic checked: √(0.25 + 0.444) = 0.83; linear sum 1.17. **Web check 22 Dec:** checked. Miften M et al., Med Phys 2018;45(4):e53-e83: arrays calibrated for absolute dose (report section 4.D); true composite, global normalisation, 10% threshold, 3%/2 mm, universal tolerance 95% and action 90% (as applied in an AAPM 2019 abstract, programAbs aid=44002, and PMC11163510). The note agrees; no change.
+2. IROC 7%/4 mm and **Molineu 2013** "roughly one in six failed": **unchecked**. Cause softened to "often traced to the beam model or dose calculation" because the stronger "mostly beam modelling" could not be checked. Kry 2014: unchecked. **Web check 22 Dec:** Molineu checked; **corrected**. Molineu A et al., Med Phys 2013;40(2):022101 (PMC3555917): ±7% dose and 4 mm DTA; 210 of 1,139 irradiations (18.4%) failed, so "one in six" is now "about 18% (nearly one in five)"; causes included wrong output factors or depth dose data in the TPS and poor beam modelling, so b-qa-e2e now says "dosimetry data or the beam model in the planning system". Kry 2014 still unchecked.
 3. Nelms 2011: unchecked.
 4. **RO-ILS** about one-third of events in planning and plan review: confirmed in the chapter (its ref 163, Hoopes, Pract Radiat Oncol 2015;5:312-318); not checked against Hoopes itself.
-5. **MIRAGE** (24.4% vs 43.4% acute grade ≥2 GU; 2 vs 4 mm): **unchecked**.
+5. **MIRAGE** (24.4% vs 43.4% acute grade ≥2 GU; 2 vs 4 mm): **unchecked**. **Web check 22 Dec:** checked. Kishan AU et al., JAMA Oncol 2023;9(3) (PMC9857817): 156 randomised, 40 Gy in 5 fractions, PTV margin 2 mm (MRI) vs 4 mm (CT); acute grade ≥2 GU 24.4% vs 43.4%, GI 0% vs 10.5%. The note agrees; no change.
 6. SMART 50 Gy/5: unchecked.
 7. Online ART session length: unchecked.
 8. Noel 2014, Med Phys 41(8):081717: confirmed in the chapter's reference list; Acharya IJROBP 2016 is the first clinical use.

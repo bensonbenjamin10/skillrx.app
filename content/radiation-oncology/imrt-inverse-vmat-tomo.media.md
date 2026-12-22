@@ -29,8 +29,8 @@ The chapter-wide coverage map is in imrt-volumes-reporting.media.md.
 
 Web search was not available in this pass (search budget used up); nothing below was checked on the web. Items are **unchecked** unless the licensed chapter confirms them.
 
-1. Hall and Wuu 2003, 1% to 1.75% at 10 years: **unchecked** (not in the chapter; agrees with the reviewer's recall).
-2. Tomotherapy (64-leaf binary MLC, jaws 1.0/2.5/5.0 cm, pitch under about 0.5 for the thread effect, MVCT about 3.5 MV, TG-148): **unchecked** (the chapter does not give these parameters).
+1. Hall and Wuu 2003, 1% to 1.75% at 10 years: **unchecked** (not in the chapter; agrees with the reviewer's recall). **Web check 22 Dec:** checked; **corrected**. Hall EJ, Wuu CS, IJROBP 2003;56(1):83-88 (abstract): IMRT may almost double second malignancies, about 1% to 1.75% in 10-year survivors, compared with conventional radiotherapy, not with 3D-CRT. b-ip-static and c-ip-hall now say "conventional radiotherapy".
+2. Tomotherapy (64-leaf binary MLC, jaws 1.0/2.5/5.0 cm, pitch under about 0.5 for the thread effect, MVCT about 3.5 MV, TG-148): **unchecked** (the chapter does not give these parameters). **Web check 22 Dec:** checked; **pitch softened**. 64-leaf binary MLC, 1, 2.5 and 5 cm jaw widths, 3.5 MV MVCT (treatment 6 MV): confirmed in a tomotherapy commissioning and QA paper (PMC2807140). Pitch: Kissick et al., Med Phys 2005;32:1414-1423 (abstract) finds ripple minima near 0.86/n; no "below 0.5" rule was found, so b-ip-tomo, p-ip-6, q-ip-tomo whyRight and c-ip-pitch now say a low pitch, ideally near 0.86/n (0.43, 0.287). TG-148 citation details still unchecked.
 3. VMAT 1 to 3 min per arc, fewer MU (Otto 2008): unchecked.
 4. 4π 14 to 22 beams: confirmed in the chapter (Dong, IJROBP 2013;85:1360).
 5. Dose grid: the chapter gives 5 mm for about 2%/2 mm in 3D plans (Drzymala) and finer grids in steep gradients; the 2 to 3 mm and 1 to 2 mm values remain common practice, unchecked.

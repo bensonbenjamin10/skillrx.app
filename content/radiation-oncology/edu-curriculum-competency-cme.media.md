@@ -96,3 +96,15 @@ Unchecked (no web search), and softened in the note:
 - Item 10 (Indian radiation oncologists giving chemotherapy): practice statement, kept as "in many centres".
 - Item 11 (FRCR format): unchecked; Part B now described as "oral and case-based", with a note that the RCR has revised its format.
 - Item 12 currency: ABR rules flagged in the table as "the rules as the 8e describes them; the ABR revises them".
+
+## Web check (22 Dec 2026)
+
+- Item 1 CHECKED: PGMER 2023 (NMC e-compendium 2024) lists MD Radiation Oncology; the NMC competency-based guidelines PDF (nmc.org.in, 2019) is titled "MD in Radiotherapy". Source titles corrected to that.
+- Item 2 CHECKED: PGMER 2023 cl. 5.2(xv): three-month District Residency Programme in district hospitals or the district health system, in semester 3, 4 or 5 (from the 2021 batch); research methodology course in year 1 is a condition for the final. Block now states this; the vague "timing revised" phrase was removed.
+- Item 3 CHECKED: same NMC guidelines PDF covers physics, radiobiology, brachytherapy, systemic therapy, palliative care, radiation protection and research; quarterly formative assessment; thesis at least six months before exams.
+- Item 4 CHECKED: NBEMS FAT page: broad-specialty DNB trainees must attend a minimum number of FATs to sit the final. Block now says so.
+- Item 5 CHECKED: INI-SS prospectus Jan 2024 (AIIMS): no DM in radiation oncology; AIIMS conducts the test.
+- Item 9 CHECKED: West Bengal Medical Council notice of 4 Apr 2025 (30 credit hours in 5 years); Telangana has granted exemptions. "Rules vary by state" is right; no edit.
+- Item 11 CHECKED in part: RCR pages: CO2B is a 12-station exam, format changed from autumn 2023, with communication and contouring stations. Block and q-edu explanation updated. CO1 subject list not re-checked.
+- Item 12 CHECKED in part: ABR pages: 75 CME credits every 3 years; OLA 2 questions a week, 52 a year, judged on the latest 200 questions. ABR news title "ABR Eliminating SA-CME Requirement for OLA Participants": the 25 SA-CME figure is now given as the 8e's older rule. PQI rule not re-checked.
+- Items 6, 7, 8, 10 and 13-19: still UNCHECKED on the web (fetch budget ran out).

@@ -58,5 +58,12 @@ Reviewer pass, 22 Dec 2026 (different agent): chapter read once; coverage map ch
 13. Cumulative cisplatin about 200 mg/m² (head and neck; widely quoted, e.g. Strojan 2016 review).
 14. RTOG 0129 (Nguyen-Tan JCO 2014) no OS difference; GORTEC 99-02 (Bourhis 2012): acceleration does not replace chemotherapy; Brizel NEJM 1998 HF + chemo better than HF alone.
 15. Turrisi 1999 (45 Gy bid better than daily); CONVERT 2017 (66 Gy daily not better); CALGB 30610 (Bogart JCO 2023: 70 Gy daily not better than 45 Gy bid).
-16. Noronha JCO 2018 (30 mg/m² weekly worse LRC); ConCERT (Sharma JCO 2022; AIIMS) weekly 40 non-inferior: as in hnla-postop-systemic and hypo-advanced-preservation. Review removed "with fewer treatment breaks" from b-chp-india (could not verify). ConCERT citation still unverified online.
+16. Noronha JCO 2018 (30 mg/m² weekly worse LRC); ConCERT (Sharma JCO 2022; AIIMS) weekly 40 non-inferior: as in hnla-postop-systemic and hypo-advanced-preservation. Review removed "with fewer treatment breaks" from b-chp-india (could not verify). ConCERT citation web-checked 22 Dec 2026 and corrected (see below).
 17. Older 8e statements superseded: Table 31.3 lists hydroxyurea (cervix, head and neck) and 5-FU/leucovorin postoperative gastric CRT; current practice uses cisplatin-based CRT and perioperative chemotherapy (FLOT) for gastric cancer. Left out rather than repeated.
+
+## Web check (22 Dec 2026, search restored; separate agent)
+
+- Item 16, ConCERT: the JCO 2022 citation was the meeting abstract. Full paper: Sharma A et al., J Natl Cancer Inst
+  2026;118(11):2178-88 (AIIMS New Delhi; 278 patients; weekly 40 mg/m² non-inferior to 100 mg/m² 3-weekly for 2-year
+  LRC, HR 0.72). Block text and source corrected. Noronha JCO 2018;36:1064-72 confirmed.
+- Other trial numbers here: not re-checked this pass.

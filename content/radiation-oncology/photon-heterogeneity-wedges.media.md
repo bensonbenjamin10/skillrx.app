@@ -38,9 +38,9 @@ Added beyond the chapter: type a/b algorithm classification (Knöös 2006); CT d
 3. Bone DPF 1.10 upstream, 0.95 downstream at 6 MV; steel upstream 1.30, downstream 1.19 at 24 MV; titanium implant 1.22/1.20 upstream; silicone +6%/−9% (chapter).
 4. TG-65 site recommendations as summarised in the chapter; TG-65 accuracy goal 2% for heterogeneity corrections.
 5. Universal wedge: tangent rule within 3° to 20 × 20 cm; Tatcher only below 45° (chapter). Petti & Siddon citation journal (Phys Med Biol 1985) from knowledge.
-6. Wedge angle defined at 10 cm (IEC 60976 / ICRU): from knowledge; chapter names 50% (cobalt), 80% or 10 cm.
+6. Wedge angle defined at 10 cm (IEC 60976 / ICRU): from knowledge; chapter names 50% (cobalt), 80% or 10 cm. **Web check 22 Dec 2026:** not confirmed (budget ran out); the IEC/ICRU attribution removed from b-ph-wedge-def and c-ph-wangle (now "most current beam data" and "the usual modern convention").
 7. Virtual wedge up to 30 cm in the wedge direction (chapter).
-8. Compensator thickness ratio about 0.7 (Khan, from knowledge).
+8. Compensator thickness ratio about 0.7 (Khan, from knowledge). **Web check 22 Dec 2026:** not confirmed; the note already hedges it ("often quoted, set by measurement"). Knöös 2006 attribution and 3D-printed bolus also not web-checked (3D-printed bolus agrees with the electron-bolus-shielding chapter check, Burleson 2015 and Canters 2016).
 9. Lipowitz/Cerrobend and bolus materials (chapter); 3D-printed bolus (general knowledge).
 10. AAPM TG-157 (Ma, Med Phys 2020) citation from knowledge.
 

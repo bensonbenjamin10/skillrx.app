@@ -67,3 +67,16 @@ Reviewer pass, 22 Dec 2026 (independent reviewer, chapter 11 read from Drive). *
 15. Lesson arithmetic, recomputed by the reviewer: kTP = (298.2/293.2) × (101.325/100.0) = 1.01705 × 1.01325 = 1.0305; M = 18.00 × 1.0305 × 1.000 × 1.005 = 18.642 nC; 18.64 × 0.0540 = 1.0066 Gy; × 1.032 = 1.0388 Gy per 100 MU = 1.039 cGy/MU (3.9% high). Distractors: no kQ 1.007; × 1.1 = 1.143; uncorrected reading and no kQ = 18.00 × 0.0540 = 0.972 (the builder's distractor explanation said "divides by kQ", which gives 0.942; fixed to "leaves out kQ"). 2 Gy (RBE) / 1.1 = 1.82 Gy. All correct after the fix.
 16. Nuclear interactions: reviewer corrected "a few percent of protons per 10 cm" to about 1% per cm (roughly a fifth over 20 cm), the standard textbook figure; exact value UNCHECKED.
 17. Placeholder "{T2}" in b-ppd-psqa replaced by the exact title of protphys-range-robust-adaptive.
+
+### Web check (22 Dec 2026)
+
+Sources: IAEA TRS-398 Rev. 1 (2024) full PDF, section 10 (protons); Ding et al., Ther Radiol Oncol 2021;5:22, Table 1, which reproduces the TG-224 daily table; Shi et al., JACMP 2021 (PMC7856486).
+
+- Item 2: **partly checked**. In TRS-398, Rp is the depth where dose falls to 10% beyond the peak or the SOBP, and Rres = Rp − z. That R80 approximates the mean projected range is still unchecked.
+- Item 4: **checked**. For broad beams, cylindrical or plane-parallel chambers are allowed for Rres > 0.5 g/cm² and plane-parallel only below that. The reference depth is mid-SOBP. The field is 10 × 10 cm², or the output-normalisation field if that is larger (Table 35).
+- Item 5: **checked, fixed**. For scanned beams, Rev. 1 uses a single-energy layer measured in its plateau at 2 g/cm² depth (1 g/cm² if Rp < 5 g/cm²). The field must be large enough for 99.5% lateral equilibrium, not a fixed 10 × 10 cm². The chamber is plane-parallel unless Rres ≥ 15 g/cm². The middle of a scanned volume is allowed if range shifters sit downstream of the monitor (Table 36). b-ppd-ref-table's scanned row is rewritten.
+- Item 6: **checked, fixed**. The Rev. 1 budget gives about 1.7% for a chamber calibrated in Co-60, against about 1.0% for MV photons. b-ppd-rev1 now says "about 1.7% ... larger than the about 1% for megavoltage photons".
+- Item 7: **checked, fixed**. Rev. 1 states that no primary standard of absorbed dose to water for proton beams is available yet, so all proton kQ values are calculated. b-ppd-chain no longer calls the calorimeters primary standards.
+- Item 10: **daily checked, monthly and annual not**. The TG-224 daily PBS values are output ±3%, range ±1 mm, and spot position ±2 mm absolute or ±1 mm relative. The monthly (2%, 1 mm, 10%) and annual (1-2%) figures could not be read: the TG-224 full text was unreachable. Those two cells are softened to point to the TG-224 tables and local settings. The lesson step that cited a "1-2% level" now cites the 3% daily tolerance. q-ppd-daily is unchanged and correct.
+- Item 13: consistent with the citation, not fetched.
+- Items 1 (PSTAR), 3, 8, 9, 11, 12, 14 and 16: **still unchecked** (web-fetch budget ran out).

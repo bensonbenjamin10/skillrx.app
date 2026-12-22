@@ -44,3 +44,13 @@ Read the licensed 8e ch 34 once (Drive copy deleted). WebSearch was unavailable 
 - HYPORT-Adjuvant (Verify 9): wording aligned with brest-wbi-hypofractionation ("nodal irradiation allowed", not "most with nodal irradiation").
 - Originality: b-grs-priorities' list for extreme resource limits was close to the book's list; rewritten.
 - **Unchecked (no web search):** Verify 6 (schedules table trials and years: CHHiP, PACE-B NEJM 2024, Roa 2004/2015, Choudhury Lancet Oncol 2021, rectum 25/5), throughput arithmetic redone and correct (300 ÷ 25 = 12, ÷ 15 = 20, ÷ 5 = 60).
+
+## Web check (22 Dec 2026, web search working)
+
+- Item 5, Bhabhatron: **CHECKED in part.**
+  - India donated a Bhabhatron unit to Vietnam (Can Tho Oncology Hospital) through IAEA PACT (IAEA news, iaea.org/node/4186).
+  - The units were developed with BARC by Panacea Medical Technologies and gifted to several African and Asian countries (Wikipedia, a secondary source).
+  - BRIT confirms that it supplies Bhabhatron cobalt sources.
+  - The SAMEER linac line was not checked online.
+- GTFRCC workforce (b-grs-wf-gap): the unconfirmed 30,000 / 22,000 / 80,000 figures are replaced with the confirmed 2025 training target. That target is 7,500 radiation oncologists, 20,000 radiation technologists and 6,000 medical physicists (UICC GTFRCC summary; see global-access-gap Verify item 5).
+- Items 1, 4 and 6: not part of this pass; they stay as recorded above.

@@ -37,4 +37,9 @@ Coverage map for the whole chapter: see biobasic-survival-tcp.media.md.
 - OER at 2 Gy (item 2): changed "possibly about 2" to "perhaps about 2 to 2.5" (Palcic and Skarsgard 1984), in line with rb-five-rs-lq ("a little lower at low doses") and modif-hypoxia-sensitisers ("lower, nearer 2"). The chapter gives OER 2 to 3 for low LET. Note for the consistency pass: a distractor explanation in rb-five-rs-lq says an OER of 1.5 to 2 is "not for X-rays at clinical doses", which sits uneasily with the low-dose data; not edited here (another agent's file).
 - Oxygen diffusion (item 6): Thomlinson and Gray's viable rim was about 100 to 180 µm with a calculated diffusion distance of about 150 µm; later estimates are nearer 70 µm. Block, summary and card now say 70 to 150 µm, matching tumpath-hypoxia-hif-angiogenesis.
 - Half-maximal oxygen effect: chapter Figure 3.2 gives about 4 mmHg; note keeps 3 mmHg "often quoted as 3 to 4" (Hall). Low-LET indirect share: chapter ">70%", note "about two thirds or more": consistent.
-- Item 10: GATS-2 28.6% and the national tobacco quitline 1800-11-2356 (toll-free) confirmed from recall; web search unavailable in this pass.
+- Item 10: GATS-2 28.6% and the national tobacco quitline 1800-11-2356 (toll-free) confirmed from recall; web search unavailable in this pass. Web-checked 22 Dec 2026 (below).
+
+## Web check (22 Dec 2026, search restored; separate agent)
+
+- Item 10: **confirmed**. NTCP FAQ (ntcp.mohfw.gov.in/faqs): National Tobacco Quit Line toll-free 1800-11-2356 (also
+  written 1800 112 356); GATS-2 (2016-17) any tobacco use 28.6% of people aged 15 and over (34.6% in GATS-1). No edit.

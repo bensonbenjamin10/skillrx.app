@@ -33,15 +33,15 @@ Added beyond the chapter: ICRP 84 fetal dose thresholds; ovarian transposition; 
 
 ## Verify
 
-1. AAPM TG-203 risk groups (low: <2 Gy and not pacing-dependent; medium: 2-10 Gy, or pacing-dependent <2 Gy; high: >10 Gy, pacing-dependent >2 Gy, or neutron-producing beams). Written from knowledge; web search was unavailable during the build. **Check against Miften 2019 before sign-off.** The chapter's Table 8.2 (from TG-203) gives the 5 cm, 10 cm/3 cm, >10 MV, no-lead and cumulative "<5 Gy" items; our list keeps "as low as practical, below the manufacturer's threshold" rather than a single number.
-2. TG-203 replaced TG-34 (Marbach 1994): knowledge.
-3. ICRP 84: <0.1 Gy no measurable malformation risk; severe intellectual disability risk highest 8-15 weeks at a few tenths of Gy (knowledge).
-4. FFF dose rates 1,400 (6 MV) and 2,400 MU/min (10 MV): knowledge plus chapter (2,400).
+1. AAPM TG-203 risk groups (low: <2 Gy and not pacing-dependent; medium: 2-10 Gy, or pacing-dependent <2 Gy; high: >10 Gy, pacing-dependent >2 Gy, or neutron-producing beams). Written from knowledge; web search was unavailable during the build. **Check against Miften 2019 before sign-off.** The chapter's Table 8.2 (from TG-203) gives the 5 cm, 10 cm/3 cm, >10 MV, no-lead and cumulative "<5 Gy" items; our list keeps "as low as practical, below the manufacturer's threshold" rather than a single number. **Web check 22 Dec 2026:** checked against Miften et al., Med Phys 2019;46(12):e757, Table VI: neutrons (photons over 10 MV or protons) mean high risk at any dose; pacing-independent <2 Gy low, 2-5 Gy medium, >5 Gy high; pacing-dependent <5 Gy medium, >5 Gy high. The draft's 10 Gy band above was wrong; b-pj-tg203 medium and high rows now state these rules.
+2. TG-203 replaced TG-34 (Marbach 1994): knowledge. **Web check 22 Dec 2026:** checked: TG-34 is AAPM Report 45 (Marbach, 1994), aapm.org reports docid 44; TG-203 says it updates TG-34's guidance.
+3. ICRP 84: <0.1 Gy no measurable malformation risk; severe intellectual disability risk highest 8-15 weeks at a few tenths of Gy (knowledge). **Web check 22 Dec 2026:** checked against the IAEA radiation-protection-of-patients page on pregnant women (citing ICRP 84): no measurable rise in malformation risk at doses under about 100 mGy; CNS most sensitive at 8 to 15 weeks.
+4. FFF dose rates 1,400 (6 MV) and 2,400 MU/min (10 MV): knowledge plus chapter (2,400). **Web check 22 Dec 2026:** checked: Varian TrueBeam maxima 1,400 MU/min (6 MV FFF) and 2,400 MU/min (10 MV FFF), JACMP (PMC5714642).
 5. MLC transmission 1.5-2% (6 MV), blocks 3.5%, jaws <1%, closed-leaf up to 28% at 18 MV on axis, falling to 12% (chapter); leaf-end penumbra 1-2.5 mm wider than jaws (chapter, Boyer).
-6. Lipowitz: Bi 50, Pb 26.7, Sn 13.3, Cd 10; 9.4 g/cm³ (chapter); melting point about 70°C and 1.2 × lead thickness (knowledge).
+6. Lipowitz: Bi 50, Pb 26.7, Sn 13.3, Cd 10; 9.4 g/cm³ (chapter); melting point about 70°C and 1.2 × lead thickness (knowledge). **Web check 22 Dec 2026:** melting point checked: Cerrobend/Lipowitz (Bi 50, Pb 26.7, Sn 13.3, Cd 10) melts at 70 °C (chemeurope encyclopedia; secondary source).
 7. Worked numbers: gap 1.1 cm and 1.5 cm; CSI collimator arctan(18/100) = 10.2°, arctan(20/100) = 11.3°; couch arctan(10/100) = 5.7° (script-checked).
 8. 18 cm opposed-pair limit for ≤50 Gy at low MV (chapter).
-9. IAEA TECDOC-1040 framing of cobalt plus 2D planning as a basic service level (knowledge, paraphrased loosely).
+9. IAEA TECDOC-1040 framing of cobalt plus 2D planning as a basic service level (knowledge, paraphrased loosely). **Web check 22 Dec 2026:** partly checked: TECDOC-1040 (IAEA 1998) is built around a cobalt unit, a simulator and simple planning tools with at least one physicist and a QA programme, but does not call 2D planning a "basic level of service"; that sentence in b-pj-india was rewritten to what the document says.
 
 Cross-references (exact titles): 'Cervical cancer: surgery, adjuvant radiation and definitive chemoradiation' (box borders); 'Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models'; 'Medulloblastoma and other embryonal tumours in children: molecular groups, craniospinal dose and the COG trials'; 'Breast radiation: toxicity, special situations and follow-up'. No ph- photon note exists to cross-refer.
 

@@ -70,4 +70,17 @@ Fixed:
 
 Confirmed: chapter figures for Brizel 2000 (303; 78 to 51%; saliva 72 vs 49%; grade 3+ drug toxicity <10%; about 20% stopped; SC 15-20%; severe skin 6-9/100,000), tumour-protection power argument and RTOG 9003 1113, Bourhis 2011 (12 trials, 1119, HR 0.98), RTOG 98-01 (500 mg IV four days a week before the afternoon fraction, 28% incomplete), ROMAN 64 vs 54% and 18 vs 8 days, FDA refusal 2023, BMX-001 29 patients 18/8/9%, Spielberger regimen (12 Gy at 1.5 Gy BID; 60 µg/kg/day x3 before and after), Brizel 2008 100 patients, Le 2011 180 µg/kg 54 vs 69%, Henke 2011 120 µg/kg 186 patients. Spielberger numbers: the chapter's "approached 90%/about 60%" and 10.4 vs 3.7 days differ from the NEJM abstract (98 vs 63%); the note keeps the abstract and says so.
 
-Not web-verified this pass (search budget used up), left as written because they match the reviewer's own knowledge: ARS approvals filgrastim (Mar 2015), pegfilgrastim (Nov 2015), sargramostim (Mar 2018), romiplostim (Jan 2021); SC amifostine 500 mg flat dose (Koukourakis 2000); RICH-ART result.
+Not web-verified this pass (search budget used up), left as written because they match the reviewer's own knowledge (all web-checked 22 Dec 2026, see below): ARS approvals filgrastim (Mar 2015), pegfilgrastim (Nov 2015), sargramostim (Mar 2018), romiplostim (Jan 2021); SC amifostine 500 mg flat dose (Koukourakis 2000); RICH-ART result.
+
+## Web check (22 Dec 2026, search restored; separate agent)
+
+- 3: Koukourakis JCO 2000;18:2226-33: amifostine 500 mg flat dose subcutaneously: **confirmed**.
+- 4 and `i-ag-bp`: Ethyol US label (DailyMed setid a17563f2): 200 mg/m² IV once daily as a 3-minute infusion 15-30 min
+  before standard fractions; supine; BP before and at the end of the infusion at the 200 mg/m² dose; the 24-hour
+  antihypertensive interruption is written for chemotherapy doses: **confirmed**, no edit.
+- 13: FDA radiological and nuclear preparedness page: Neupogen March 2015, Neulasta November 2015, Leukine 29 March 2018,
+  Nplate 28 January 2021: **confirmed**.
+- 15: RICH-ART, Oscarsson Lancet Oncol 2019: 87 randomised, 79 analysed; EPIC urinary score improved more with HBO
+  (difference 10.1 points, p 0.013): **confirmed**.
+- 10 (amifostine in the 2014 MASCC/ISOO review): not re-checked here; chemort-drugs-toxicity cites the 2013 review
+  (Nicolatou-Galitis): "no guideline possible".

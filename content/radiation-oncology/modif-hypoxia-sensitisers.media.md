@@ -94,4 +94,20 @@ Consistency with other notes (not edited here; for their owners):
 - ARCON: this note follows the chapter (benefit confined to tumours with a high hypoxic fraction, pimonidazole); tumpath says "node-positive patients". Not re-verified against Janssens 2012 (web search budget used up); both may be reported in the paper.
 - NIMRAD and nimorazole otherwise consistent with tumpath (standard in Denmark, NIMRAD no gain) and chemort (DAHANCA 5 33 to 49%, NIMRAD negative).
 
-Still from knowledge, not web-verified this pass: GOG 219 (tirapazamine in cervix), evofosfamide phase III failures, Toustrup "roughly a third" more hypoxic, NRG-GY006 status.
+Still from knowledge, not web-verified this pass (most now web-checked 22 Dec 2026, see below): GOG 219 (tirapazamine in cervix), evofosfamide phase III failures, Toustrup "roughly a third" more hypoxic, NRG-GY006 status.
+
+## Web check (22 Dec 2026, search restored; separate agent)
+
+- 7: Toustrup, Radiother Oncol 2012;102:122-9 (15-gene classifier, DAHANCA 5) and Lassen, Radiother Oncol 2010;94:30-5
+  (no significant nimorazole benefit in p16-positive tumours): citations **confirmed** on PubMed.
+- 16: Peters, JCO 2010;28:2996-3001 (radiotherapy quality in TROG 02.02) and Rischin JCO 2010;28:2989-95 (861; 65.7 vs
+  66.2%): **confirmed**.
+- 17: GOG 219, DiSilvestro JCO 2014;32:458-64: 402 randomised, accrual short of target, PFS and 3-year OS no different:
+  **confirmed**.
+- 18: evofosfamide: TH CR-406/SARC021 (Tap, Lancet Oncol 2017;18:1089-1103) no OS gain, **confirmed**; MAESTRO (pancreas,
+  NCT01746979) phase III failure not found as a full paper on PubMed this pass; wording kept general.
+- 23: **NRG-GY006 has reported** (Gynecol Oncol 2025;195:122-133): 450 randomised, triapine with cisplatin CRT, OS HR 1.02,
+  PFS HR 1.02, no gain. Triapine row now says "no survival gain in phase III (NRG-GY006, 2025)".
+- ARCON consistency: Janssens JCO 2012 abstract (PubMed 22508814) supports this note's pimonidazole wording (regional
+  control 100% vs 55% in hypoxic tumours); tumpath now agrees.
+- IAEA-HypoX: Radiother Oncol 2015;116:15-20 gives 104 randomised of 600 planned (chemort corrected to 104).

@@ -65,3 +65,10 @@ The chapter was read once from Drive. The Coverage map was checked against it an
 - V7 and V8 (Common Cause 2018; the 24 January 2023 modification: two witnesses, notary or gazetted officer, primary and secondary boards, JMFC informed; terminal illness or PVS). UNCHECKED. These match the reviewer's knowledge. b-er1-india-eol now adds that the Court can refine its directions and tells the reader to check for later orders (the 2026 Harish Rana decision cited by the medicine notes was not checked).
 - b-er1-codes row "2002 and 2023": this said both codes were binding. Corrected: IMC 2002 binds, and NMC 2023 was notified and then held in abeyance.
 - V2, V4, V6, V9, V10, V11: UNCHECKED. Kept as written.
+
+## Web check (22 Dec 2026)
+
+- V7 CHECKED: Common Cause order of 24 Jan 2023 (5-judge bench; sci.gov.in order, summarised by SCC Online): two attesting witnesses; attestation by a notary or gazetted officer replaces the JMFC countersignature; primary then secondary medical board; the hospital informs the JMFC before withdrawal. Note matches; no edit.
+- V8 (2018 scope: terminal illness or PVS with no hope of recovery): not fetched from the 2018 text; consistent with the 2023 order summary and the Harish Rana reports. Treat as UNCHECKED against the judgment.
+- Harish Rana (Supreme Court, March 2026; Pardiwala and Viswanathan JJ, reported by All India Radio): first passive-euthanasia permission, applying the 2018/2023 framework rather than changing it. The note's "check for later orders" line stays; no edit.
+- V1-V6, V9-V11: still UNCHECKED (outside this pass's legal focus; fetch budget ran out).

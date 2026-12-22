@@ -80,3 +80,20 @@ Read the licensed 8e ch 34 once (Drive copy deleted). WebSearch was unavailable 
 - Chapter-confirmed: World Bank bands (Verify 2: the FY2025 set as the 8e gives it), GLOBOCAN 2020 figures, 13,136 MV units, Africa 430 units in 28 of 52 (March 2020), TLD 16% / 91% and the 5% limit, 52% audit, IARC survival figures (Verify 10), corruption US$455 billion of US$7.35 trillion (Verify 13), century challenge, 17 of 26 African countries.
 - Originality: b-gag-pattern and the q-gag-mortality stem were close to the book's sentence on incidence and mortality; both rewritten. Oral cancer softened to "very common in South Asian men" (the chapter says high incidence, not leading).
 - **Unchecked (no web search):** Verify 1 (AERB count), 3 (GLOBOCAN 2022 numbers), 4 (ICMR-NCRP 15.7 lakh), 5 (GTFRCC workforce and 12,600 machines; not in the chapter), 7 (450-500 courses per machine; one per million), 8 (Barton 48.3%), 9 (Hanna BMJ 2020 detail), 11 (PM-JAY 70+ and TCCC under NP-NCD), 12 (QUATRO, SAFRON, BARC SSDL). Also unchecked: WHO 25 by 25 and SDG 3.4 wording.
+
+## Web check (22 Dec 2026, web search working)
+
+- Item 3, GLOBOCAN 2022: **CHECKED.**
+  - IARC press release, 1 Feb 2024 (pr345): 20 million cases, 9.7 million deaths; lung was commonest with 2.5 million cases and 1.8 million deaths.
+  - India: 1.41 million cases and 916,827 deaths (Down To Earth, 2 Feb 2024, quoting GLOBOCAN 2022).
+  - **Newer release:** GLOBOCAN 2024 (GCO, September 2026) gives about 20.6 million cases and 9.76 million deaths worldwide. For India it gives 1,562,581 cases and 901,828 deaths.
+  - Added to the b-gag-numbers caption and India row. The GLOBOCAN 2022 column is kept.
+- Item 5, GTFRCC workforce and machines: **NOT CONFIRMED.** The 12,600 MV units and 30,000 / 22,000 / 80,000 staff figures are not in the Atun 2015 abstract (Europe PMC) or the UICC GTFRCC summary.
+  - **Replaced** with the confirmed call-to-action training target: 7,500 radiation oncologists, 20,000 radiation technologists and 6,000 medical physicists in LMICs by 2025 (UICC GTFRCC 4-pager; 2015 Lancet Oncology press release).
+  - Changed in b-gag-gtf-gap and c-gag-gtf-staff, and in global-resource-strategies b-grs-wf-gap text.
+  - The abstract confirms the costs, net benefit and 26.9 million life-years.
+- Item 7, courses per machine: **CORRECTED.**
+  - IAEA Human Health Reports No. 17 (2022), Annex V, says the Lancet Oncology Commission assumed **12 hours a day (16 in its efficiency model)**, not 8. b-gag-benchmark is fixed.
+  - The 450-500 courses on one 8-hour shift figure is now derived in the text: 4 fractions an hour × 8 h × 248 days ≈ 7,900 fractions, divided by 16 to 18 fractions a course. The same report cites Zubizarreta's 8- and 10-hour benchmarks.
+  - The one-per-million origin is still unchecked.
+- Items 1, 4, 8-9 and 11-12: not part of this pass; they stay as recorded. PM-JAY 70+ (item 11): confirmed (PIB, 9 Dec 2024).

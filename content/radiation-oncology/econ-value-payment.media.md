@@ -72,3 +72,17 @@ Verify status. **Web search was unavailable for this review; none of these was c
 - PM-JAY structure (item 10: Rs 5 lakh, about 12 crore families, 70+ from 2024, HBP 2022, per-technique packages, tumour board): UNCHECKED. No rupee rates are given, so nothing numeric depends on it.
 - CGHS rates (item 11: city lists, NABH differential, revision history): UNCHECKED.
 - Items 1, 2, 4, 8 agree with the chapter as read (Boero: 6,212 patients, 21% per five extra patients a year). Items 3, 7, 12-14: UNCHECKED online.
+
+## Web check (22 Dec 2026, web search working)
+
+- Items 5-6, RO-APM: **CHECKED.** From the CMS RO Model page: the Consolidated Appropriations Act 2021 barred a start before 1 Jan 2022, and Pub. L. 117-71 (Dec 2021) barred one before 1 Jan 2023. A CMS final rule (CMS-5527-F2, 29 Aug 2022) then delayed the start to a date to be set by future rulemaking. The same page confirms randomly selected CBSAs, 90-day episodes and four quality measures. b-ev-roapm now says this.
+- Items 5-6, ROCR: **CHECKED.** The ASTRO ROCR page confirms reintroduction in March 2025 as S.1031 and H.R.2120 and does not report enactment. b-ev-roapm says so and still advises checking the status.
+- Item 9, out-of-pocket share: **CORRECTED.** The newest round is NHA 2022-23 (NHSRC, released May 2026), Table 1: OOPE 43.4% of THE (39.4% in 2021-22, 64.2% in 2013-14) and GHE 43.7% (48.0% in 2021-22, 28.6% in 2013-14). Moved to 2022-23 in b-ev-india-oop, q-ev-oop (key now "About 43%"), c-ev-oop and the summary. This now matches dispar-rt-equity (43.4%, 2022-23).
+- Item 10, PM-JAY: **CHECKED.**
+  - All aged 70 or over are covered since 29 Oct 2024 (Ayushman Vay Vandana; PIB 9 Dec 2024). Over 12 crore families before that expansion (news report of the launch).
+  - HBP 2.2 (PIB, 5 Oct 2021) revised about 400 rates, radiation oncology among them, from November 2021; added to b-ev-pmjay.
+  - Per-course, per-technique RT packages with HDR brachytherapy per fraction, pre-authorised with biopsy, imaging and RT plan, appear in the state PM-JAY package list on hpsbys.in.
+  - **Not confirmed:** the tumour-board requirement. It is removed from b-ev-pmjay and the schemes table (now "pre-authorisation (biopsy and RT plan)").
+  - Still no rupee rates in the note.
+- Item 11, CGHS: **CHECKED and updated.** The rate revision effective 13 Oct 2025 (about 2,000 procedures; the broadest in about 15 years) sets base rates for NABH hospitals: 15% less for non-NABH hospitals, 19% less in Tier-II and 20% less in Tier-III cities, and 15% more for super-speciality hospitals over 200 beds (Business Today, 6 Oct 2025, reporting the MoHFW notice). Updated: b-ev-cghs, c-ev-cghs and the summary. The MoHFW notice itself was not opened.
+- Items 1-4, 7-8 and 12-15: not part of this pass; they stay as recorded above.

@@ -85,3 +85,12 @@ Overlap with chapter 37 (econ-value-payment, econ-cost-effectiveness), resolved:
 Reviewer Verify status. **Web search was unavailable for this review (shared search budget exhausted); nothing below was checked online.**
 - Item 19 thresholds: UNCHECKED. NICE: whether a higher range has come into force is not known to this review; the notes give the long-standing £20,000 to £30,000 and econ-cost-effectiveness tells the reader to check the current NICE manual. HTAIn 1 x GDP per capita: UNCHECKED (consistent with both builders). Current India GDP per capita: UNCHECKED; the notes give no exact rupee figure beyond "about Rs 2 lakh or a little more".
 - Items 1-18 and 20-25: UNCHECKED online in this review (left as the builder recorded them). Items 9, 11-13, 15, 23 and the 510(k)/De Novo text agree with the chapter as read.
+
+## Web check (22 Dec 2026, web search working)
+
+- Item 19, NICE: **CHECKED.** NICE raised its standard technology-appraisal range to £25,000 to £35,000 per QALY from April 2026. It applies to new and ongoing appraisals but not to highly specialised technologies. Sources: NICE news "Changes to NICE's cost-effectiveness thresholds confirmed" and "... take effect"; NICE FAQ "Changes to NICE's cost-effectiveness thresholds". b-evd-icer and the summary are updated; the lesson does not use NICE.
+- Item 19, HTAIn 1 x GDP per capita: **CHECKED.** Chauhan et al., BMJ Glob Health 2023;8:e012277 states the one-time GDP per capita threshold of the HTA Board of India. Discounting at 3% matches the Indian Reference Case (ISPOR India pharmacoeconomic guideline page). **Corrected:** that reference case asks for a *societal* perspective, so b-evd-india-hta no longer says "health-system perspective".
+- Item 19, India GDP per capita: **CHECKED.** MoSPI/PIB, February 2026, new 2022-23 base series: ₹2,25,896 (2024-25 FRE) and ₹2,43,180 (2025-26 SAE). b-evd-india-hta now says "about ₹2.3 to 2.4 lakh". The lesson's ₹2,30,000 threshold still fits.
+- Item 17, National Cancer Grid: **CHECKED.** 382 member organisations (PIB, DAE Parliament answer, 20 Aug 2025). b-evd-india-cer now says "about 380 member hospitals and organisations (2025)", which matches dispar-rt-equity.
+- Item 20 (HTAIn 2017, DHR, feeds PM-JAY): DHR and the PM-JAY link fit the sources above; the 2017 start year is still unchecked.
+- Items 1-16, 18 and 21-25: not part of this web-check pass; they stay as recorded above.

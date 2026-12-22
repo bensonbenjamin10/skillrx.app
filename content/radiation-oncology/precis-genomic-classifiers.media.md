@@ -75,6 +75,20 @@ Confirmed or corrected (sources):
 - Item 5, GU009/GU010 arms: confirmed as written (lower stratum de-intensify, higher stratum add apalutamide/darolutamide).
 - Item 6, NRG-GU006 BALANCE has reported (ASTRO 2025 LBA, phase II, 295 men; astro.org and ASCO Post): stratified luminal B vs non-luminal B (not luminal vs basal); luminal B 5-year bPFS 72.4% vs 53.9%, MFS 94.7% vs 81.8%; non-luminal B 70.2% vs 71.1%. Added to table, b-pgc-pam50, summary and new card c-pgc-gu006. Full publication awaited.
 - MA.39: clarified that after breast conservation whole-breast RT is given in both arms (randomisation is regional nodal RT).
-- Items 9 (Mamounas 4.3/7.2/15.8%), 13 (GARD 2017: 8,271 tumours, beta 0.05; 2021: 1,615 patients, 11 cohorts, 7 types) and 15 (CanAssist: five IHC markers plus size, grade, nodes; Ramkumar 2018) match the reviewer's knowledge of the papers; the shared web-search budget ran out before they could be re-checked online. GARD arithmetic redone: 24, about 15, 47 fractions (94 Gy) correct.
+- Items 9 (Mamounas 4.3/7.2/15.8%), 13 (GARD 2017: 8,271 tumours, beta 0.05; 2021: 1,615 patients, 11 cohorts, 7 types) and 15 (CanAssist: five IHC markers plus size, grade, nodes; Ramkumar 2018) match the reviewer's knowledge of the papers; the shared web-search budget ran out before they could be re-checked online (web-checked 22 Dec 2026, see below). GARD arithmetic redone: 24, about 15, 47 fractions (94 Gy) correct.
 - T2: NIMRAD = Thomson, IJROBP 2024;119:771-782 (338 patients; primary endpoint FFLRP in the hypoxic subgroup by a 26-gene signature, HR 0.72, p 0.35; no gain overall). Chera JCO 2020 (PMC7106982): 115 patients, two consecutive positives PPV 94%, NPV 100%, median lead 3.9 months. NRG-HN005 (ASCO Post 2025): neither 60 Gy arm non-inferior (2-year PFS 98.1% vs 88.6% and 90.3%), as written.
 - T3: REQUITE recruited 4,438 (HRA summary), "about 4,400" kept.
+
+## Web check (22 Dec 2026, search restored; separate agent)
+
+- Item 9, Mamounas JCO 2010 (PMC2849763): 10-year LRR in tamoxifen-treated patients 4.3%, 7.2%, 15.8% by low,
+  intermediate, high RS: **confirmed**.
+- Item 13, GARD: Scott Lancet Oncol 2017;18:202-11: 8,271 TCC samples, 20 disease sites: confirmed. Scott Lancet Oncol
+  2021 (doi 10.1016/S1470-2045(21)00347-8): 1,615 patients, 11 cohorts, 7 cancer types; GARD associated with recurrence
+  (HR 0.98) and OS (0.97); physical dose and sham-GARD (unirradiated) not; **interaction with RT significant for OS (p
+  0.011) but not recurrence (p 0.22)**. Added that qualifier to `b-pgc-gard`.
+- Item 15, CanAssist Breast: Ramkumar, Biomark Insights 2018: CD44, ABCC4, ABCC11, N-cadherin, pan-cadherin plus size,
+  grade, node status; 5-year distant recurrence in HR-positive disease: **confirmed**.
+- T3 item 5 (ARS approvals): FDA radiological and nuclear preparedness page: Neupogen March 2015, Neulasta November
+  2015, Leukine 29 March 2018, Nplate 28 January 2021 (pegfilgrastim biosimilars since 2022): **confirmed**.
+- T3 item 18 (NDMA, BARC, INMAS wording): not re-checked this pass.

@@ -54,3 +54,12 @@ Legal items (all UNCHECKED on the web):
 - Charter of Patients' Rights: "adopted by the Ministry for the states in 2019" was changed to "circulated by the Ministry to the states for adoption" (the year was dropped as unchecked).
 
 Non-legal items V11-V16: they agree with the chapter text where the chapter gives them. They are UNCHECKED against the primary papers.
+
+## Web check (22 Dec 2026)
+
+- V1 CHECKED: PIB release 30 Dec 2021 (PRID 1786342): District up to ₹50 lakh, State ₹50 lakh to ₹2 crore, National above ₹2 crore, by value of consideration paid. s. 69 limitation and e-Daakhil not re-checked (fetch budget ran out).
+- V2 CHECKED: sci.gov.in order of 14 May 2024 (Trivedi and Mithal JJ): V.P. Shantha "deserves to be revisited" by a larger bench; matter referred to the Chief Justice. Block now says so. No later larger-bench decision was found; the "check later orders" line stays.
+- V3 CHECKED (secondary: Tribune; indiacode text not fetched): s. 106(1) up to 5 years and fine; registered medical practitioner during a medical procedure up to 2 years and fine.
+- V6 CHECKED for Aug 2023 (NMC abeyance notice of 23 Aug 2023, reported by Medical Dialogues and others; 2002 regulations apply). December 2026 status not confirmed on nmc.org.in; the "at the time of writing, check NMC" wording stays.
+- V10 CHECKED: PIB backgrounder (PRID 2190655): DPDP Rules notified 14 Nov 2025 with an 18-month phased rollout. Block now says "November 2025 ... in phases over 18 months".
+- V4, V5, V7, V8, V9, V11-V16: still UNCHECKED (not in this pass's scope or budget).

@@ -86,5 +86,21 @@ Web search was unavailable in this review (the shared search budget was used up)
 - q-pd-ktp re-done: 101.325/80 = 1.267 against 1.003 with the sea-level value; computed dose 21% low; delivered 1/0.792 ≈ 1.26, "about 25%" stands.
 - b-pd-compare: TRS-398 photon reference depth now "5 g/cm² also allowed for Co-60" (it said "for low-energy beams"); the electron plane-parallel rule is attributed to the 2000 edition, because Rev. 1 may have changed chamber choice for electrons and this could not be checked.
 - b-pd-india: the 5% figure is now attributed to the IAEA/WHO postal audit's acceptance limit; no BARC-specific window is stated.
-- Verify items, all **unchecked** (no web search): 2 (TRS-398 Rev. 1 year and content: ICRU 90 data, new kQ, FFF), 3, 4, 5, 6 (kQ 0.992 at TPR 0.670 for an NE 2571-type chamber; from memory the 2000 table gives about 0.991), 7 to 12, 13 (BARC/AERB calibration interval), 14 (BARC RPAD as SSDL, BARC postal audit and its acceptance window), 15 to 19. Item 1 and the TLD anneal and effective Z in item 17 agree with the chapter. Item 16 (TG-142 1%) is consistent with qa-tg142-fmea-checks but not rechecked against TG-142.
+- Verify items, all **unchecked** at review (no web search; see the web check below for what is now checked): 2 (TRS-398 Rev. 1 year and content: ICRU 90 data, new kQ, FFF), 3, 4, 5, 6 (kQ 0.992 at TPR 0.670 for an NE 2571-type chamber; from memory the 2000 table gives about 0.991), 7 to 12, 13 (BARC/AERB calibration interval), 14 (BARC RPAD as SSDL, BARC postal audit and its acceptance window), 15 to 19. Item 1 and the TLD anneal and effective Z in item 17 agree with the chapter. Item 16 (TG-142 1%) is consistent with qa-tg142-fmea-checks but not rechecked against TG-142.
 - Consistency with protphys-dosimetry-qa: both use kTP with 273.2 and 20 °C/101.325 kPa, and both describe Rev. 1 as adopting ICRU 90 and updating kQ.
+
+## Web check (22 Dec 2026)
+
+Source: IAEA TRS-398 Rev. 1 (2024), full PDF (iaea.org publication 15048). Other sources are named per item.
+
+- Item 2: **checked**. Rev. 1 was published in 2024. It uses ICRU 90 key data (I-value of water 78 eV, and new W_air for protons and ions), gives kQ for many newer chambers, and adds FFF guidance: TPR20,10 for FFF beams up to 10 MV, a volume-averaging correction kvol, and smaller chambers. b-pd-newer is correct as written.
+- Item 3: **checked, one fix**. Photon zref is 10 g/cm² at SSD or SCD 100 cm, with 5 or 10 g/cm² for Co-60, and air at 20 °C and 101.325 kPa. Electrons: plane-parallel chambers are recommended at all energies, and Rev. 1 **requires them only for R50 < 3 g/cm² (E0 ≤ 8 MeV)**, down from 4 g/cm² in the 2000 edition. Fixed in b-pd-compare and in the q-pd explanation that said "TRS-398: under 4 g/cm²".
+- Item 5: **checked** for TRS-398 (zref = 0.6 R50 − 0.1 g/cm², Table 19). TG-51 was not fetched.
+- Item 6: **checked**. The Rev. 1 Table 16 NE 2571 kQ is 0.9951 at TPR 0.65, 0.9919 at 0.68 and 0.9697 at 0.78. That gives about 0.993 at 0.67, about 0.99 at 6 MV and about 0.97 at 18 MV. The lesson's 0.992 is labelled illustrative and is left as it is (a 0.1% difference).
+- Item 7: **partly checked**. Rev. 1 gives W_air = 33.97 eV for electrons and photons. The R-to-cGy and f-factor values were not looked up.
+- Item 10: **checked**. Rev. 1 shifts by 0.6 rcyl for photons and 0.5 rcyl for electrons.
+- Item 11: **checked, one fix**. Rev. 1 estimates the combined standard uncertainty at about 1.0% for MV photons calibrated at an SSDL in Co-60. The 2000 figure was about 1.5%. b-pd-history now adds "(about 1% in TRS-398 Rev. 1)".
+- Item 12: **checked** by arithmetic: 1 J/kg ÷ 4186 J/(kg·K) ≈ 0.24 mK.
+- Item 13: **partly checked**. Rev. 1 sets its chamber-stability criterion over "a typical recalibration period of 2 years". The AERB/BARC interval is still unchecked.
+- Item 14: **partly checked**. The IAEA/WHO TLD postal audit's acceptance limit is ±5% (Izewska & Andreo, Radiother Oncol 2000;54:65-72, PMID 10719701). The SSDL at BARC, Mumbai, calibrates hospital chambers in ND,w (Semwal et al., J Med Phys 2021;46:125, PMID 34566293). Still unchecked: that RPAD is the division that runs it, and the BARC national postal audit.
+- Items 4, 8, 9, 15 to 19: **still unchecked** (web-fetch budget ran out).

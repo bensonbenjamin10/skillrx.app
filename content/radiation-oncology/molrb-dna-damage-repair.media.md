@@ -109,7 +109,7 @@ budget, which ran out part-way; items below say which rest on a fetched source a
 
 - Item 7, ATM heterozygote frequency: "roughly 1%" was at the top of the range. Now "about 0.5 to 1% of the population
   on most estimates; sequencing of unaffected controls gives figures at the lower end" (pedigree-era estimates near 1%,
-  population sequencing lower). Not re-checked on the web this pass (search budget); a later reviewer may add a
+  population sequencing lower). Web-checked 22 Dec 2026 (see Web check below; corrected); originally flagged for a later reviewer to add a
   primary source (for example, the control frequencies in CARRIERS, Hu et al., NEJM 2021).
 - Item 9, PARP inhibitors with radiotherapy: "dose-limiting mucosal and oesophageal toxicity" was too narrow and too
   uniform. Rewritten from the reviewer's knowledge of the trials: acute reactions limited dosing in some head and neck
@@ -117,7 +117,7 @@ budget, which ran out part-way; items below say which rest on a fetched source a
   acceptable acute tolerance but a high rate of late grade 3 toxicity at 3 years; RADIOPARP (olaparib with breast
   radiotherapy, Loap, JAMA Oncol 2022) was well tolerated; no randomised trial shows benefit from concurrent use. Added
   that in OlympiA adjuvant olaparib began after radiotherapy. Exact toxicity percentages are deliberately not quoted
-  (not re-verified this pass).
+  (trials web-checked 22 Dec 2026, see below).
 - Item 12, India: the claim that Indian-made generic olaparib has cut the cost was removed (not verifiable this pass);
   the block now says only that a PARP inhibitor remains beyond most self-paying families. The NCG wording was softened
   to "NCCN and Indian consensus guidance recommend germline BRCA testing for selected patients".
@@ -129,3 +129,16 @@ budget, which ran out part-way; items below say which rest on a fetched source a
 - `q-mol1-hr` option A: "the homologous chromosome is not used" softened to "rarely used".
 - Missing apostrophes (a builder export slip) restored where found ("the cell's own", "a cell's ability", "an
   individual patient's dose").
+
+## Web check (22 Dec 2026, search restored; separate agent)
+
+- Item 7, ATM carrier frequency: **corrected**. ACMG ATM management resource (gnomAD-based): heterozygote frequency
+  0.71% Latino, 0.36% non-Finnish European, 0.27-0.28% East Asian and African, 0.08% South Asian; counselling assumes
+  about 1 in 200; radiotherapy should not be avoided in heterozygotes. Note now says "about 0.3 to 0.7% in most
+  ancestries, nearer 0.1% in South Asians; older pedigree estimates near 1%". (CARRIERS abstract, Hu NEJM 2021, gives
+  no control ATM frequency.)
+- Item 9, PARP inhibitors with RT: checked on PubMed. TBCRC 024 (Jagsi JCO 2018, PMID 29558281): 30 patients, any grade 3
+  toxicity 10%, 16.7%, 46.7% at years 1-3: matches. RadioPARP (Loap JAMA Oncol 2022): 24 patients, no DLT up to 200 mg
+  BID, no late grade 3: matches. **New since mid-2026:** randomised phase II in inflammatory breast cancer (Jagsi, IJROBP
+  2027;Jan, PMID 42520859; 146 evaluable, olaparib 25 mg BID during 50 Gy + 10 Gy boost): grade 3 dermatitis 24.7% vs
+  5.5%; efficacy not in that report. Added one sentence to the PARP block; "no randomised benefit" still holds.

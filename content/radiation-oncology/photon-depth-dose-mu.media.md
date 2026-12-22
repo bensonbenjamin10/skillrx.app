@@ -42,11 +42,11 @@ Added beyond the chapter (task focus): TAR, BSF, TMR/TPR definitions and the com
 
 1. Rule-of-thumb fall-off beyond d_max (18 MV about 2%, 6 MV about 3.5%, cobalt about 4.5% per cm) and PDD10 values (cobalt 55%, 4 MV 61%, 6 MV 67%, 18 MV 80%) are from the chapter's Table 8.1 and text; 10 MV row (d_max 2.3-2.5 cm, PDD10 about 73%) and 4 MV loss about 4%/cm are from general physics knowledge (not in the chapter).
 2. Exit dose loss 15% (6 MV) and 11% (18 MV); two-thirds d_max restores it (chapter).
-3. BSF for 10 × 10 cobalt about 1.03-1.04 (Khan tables, from knowledge).
-4. TRS-398 uses TPR(20,10); TG-51 uses %dd(10)x (knowledge). TRS-398 Rev. 1 published 2024 (from knowledge; web search unavailable during the build).
+3. BSF for 10 × 10 cobalt about 1.03-1.04 (Khan tables, from knowledge). **Web check 22 Dec 2026:** not confirmed (search budget ran out); BSF values softened in the note to "a few per cent above 1".
+4. TRS-398 uses TPR(20,10); TG-51 uses %dd(10)x (knowledge). TRS-398 Rev. 1 published 2024 (from knowledge; web search unavailable during the build). **Web check 22 Dec 2026:** checked: TRS-398 Rev. 1 is IAEA TRS No. 398 (Rev. 1), 2024, and keeps TPR20,10 as the photon quality index (iaea.org/publications/15048 and the Rev. 1 PDF). TG-51 %dd(10)x not fetched (budget ran out); left as the standard protocol definition.
 5. Worked examples use realistic but illustrative factors (Sc, Sp, PDD, TMR), labelled as examples; arithmetic checked by script: 280 MU; 117.4 MU; Mayneord F 1.026 → 68.7%; 6 × 20 → 9.2 cm; decay 0.936; 1.49 min; forgotten decay → 6.4% underdose; 18 MV ISF (103.3/100)² = 1.067.
-6. Cobalt-60 decay about 1.1% per month (T½ 5.27 y): from knowledge.
-7. Bhabhatron: BARC design, Panacea Medical Technologies, SAD 80 cm (from knowledge).
+6. Cobalt-60 decay about 1.1% per month (T½ 5.27 y): from knowledge. **Web check 22 Dec 2026:** checked: Co-60 half-life 1925.28 d = 5.27 y (NNDC ENSDF adopted levels, nndc.bnl.gov/ensnds/60/Co/adopted.pdf); 1.1%/month follows.
+7. Bhabhatron: BARC design, Panacea Medical Technologies, SAD 80 cm (from knowledge). **Web check 22 Dec 2026:** checked: BARC's indigenous telecobalt unit has an 80 cm source-to-isocentre distance (barc.gov.in/technologies/cobalt). Panacea as maker not confirmed, so removed from b-pd-india. AERB/RF-MED/SC-1 (Rev. 1) title "Radiation Therapy Sources, Equipment and Installations" (March 2011) confirmed on aerb.gov.in.
 8. Chapter internal inconsistency: in the MU section it says Elekta's MLC replaces the lower jaws, in the MLC section the upper jaws; Siemens is said to replace the upper jaw. We left vendor jaw positions out of topic 1 and described Elekta generically in topic 3.
 9. AAPM report years: TG-71 (Gibbons 2014), TG-114 (Stern 2011), TG-219 (Zhu 2021), TG-218 (Miften 2018), TG-50 (Boyer 2001).
 10. "AAPM and ICRU aim for about 3 to 5% overall": ICRU 24 ±5%; TG-65 overall 3% goal (chapter).

@@ -17,7 +17,7 @@ No picture search was run (see topic 1). No image register rows.
 2. LNT below 100 mSv; ICRP 118 (2012) thresholds about 0.5 Gy for circulatory disease and cataract.
 3. Amifostine approval for xerostomia in head and neck radiation (Brizel 2000); use declining.
 4. Mitigator window: effective if started up to 24 hours after exposure (8e text).
-5. FDA Animal Rule approvals: filgrastim and pegfilgrastim 2015, sargramostim 2018, romiplostim 2021.
+5. FDA Animal Rule approvals: filgrastim and pegfilgrastim 2015, sargramostim 2018, romiplostim 2021. Web-checked 22 Dec 2026 against the FDA radiological and nuclear emergency preparedness page (March 2015, November 2015, 29 March 2018, 28 January 2021): confirmed.
 6. "Statistical power below about 0.75 Gy" (8e text).
 7. Syndromes table: AT, NBS, LIG4, Fanconi (severe toxicity); Li-Fraumeni (avoid RT where an equal option exists, NCCN); Gorlin; heritable RB; BRCA carriers no clear excess toxicity.
 8. Radiogenomics Consortium (2009); Fachal, Nat Genet 2014 (TANC1); Kerns, Eur Urol 2016 (KDM3B, DNAH5); ATM rs1801516 modest association (Andreassen 2016).
