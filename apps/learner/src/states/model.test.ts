@@ -23,11 +23,11 @@ describe('shared states', () => {
     expect(errorBody({ cause: 'unreachable', ref: null })).toBe("Nothing you’ve done is lost.");
     expect(errorBody({ cause: 'app', ref: null })).toBe('Something went wrong. Try again.');
   });
-  it('shows the offline reading card only offline, with the answers waiting to sync', () => {
+  it('shows the offline line only offline, with the answers waiting to send', () => {
     expect(readerBanner(true, 3)).toBeNull();
-    expect(readerBanner(false, 0)).toEqual({ title: "You’re offline", body: "This note stays open. Your answers sync when you’re back; explanations need a connection." });
-    expect(readerBanner(false, 3)?.chip).toBe('3 answers waiting to sync');
-    expect(readerBanner(false, 1)?.chip).toBe('1 answer waiting to sync');
+    expect(readerBanner(false, 0)).toBe('Offline. You can keep reading this note.');
+    expect(readerBanner(false, 3)).toBe('Offline. 3 answers waiting to send.');
+    expect(readerBanner(false, 1)).toBe('Offline. 1 answer waiting to send.');
   });
 });
 

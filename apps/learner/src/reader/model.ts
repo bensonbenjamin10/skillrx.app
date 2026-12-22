@@ -1,4 +1,4 @@
-import { type Block, minutesOf, type Question, sectionName, shareAhead, type Span, type TopicRead } from '@skillrx/contracts';
+import { type Block, minutesOf, type Question, sectionMinutes, sectionName, shareAhead, sectionsRead, type Span, type TopicRead } from '@skillrx/contracts';
 
 /**
  * The doctor's depth (canon 07 part 8): a block that names segments shows only for those. A doctor whose segment the
@@ -48,6 +48,62 @@ export const sectionMisses = (sections: readonly Section[], ids: readonly string
  */
 export function minutesLeft(sections: readonly Section[], blockIndex: number, blockCount: number, total: number): number {
   return minutesOf(total, shareAhead(sections, blockIndex, blockCount));
+}
+
+/**
+ * The block to open the note at for a saved place (R1-266). A block her depth now hides opens at the next one she sees
+ * (the last, after it), as the Library counts it. Null: no place, or one this version of the note does not have.
+ */
+export function placeShown(all: readonly { id: string }[], ids: readonly string[], place: string | null): string | null {
+  if (!place) return null;
+  if (ids.includes(place)) return place;
+  const from = all.findIndex((b) => b.id === place);
+  if (from < 0) return null;
+  const shown = new Set(ids);
+  return all.slice(from).find((b) => shown.has(b.id))?.id ?? ids[ids.length - 1] ?? null;
+}
+
+/** The furthest block she has reached, as one she sees: a hidden one gives the last she sees before it, never one she has not reached. */
+export function reachedShown(all: readonly { id: string }[], ids: readonly string[], furthest: string | null): string | null {
+  if (!furthest || ids.includes(furthest)) return furthest;
+  const to = all.findIndex((b) => b.id === furthest);
+  const shown = new Set(ids);
+  return to < 0 ? furthest : ([...all.slice(0, to)].reverse().find((b) => shown.has(b.id))?.id ?? null);
+}
+
+/** What the bar's thin line draws: each section's minutes and how much of it is read; one piece for a note with no sections. */
+export function lineOf(sections: readonly Section[], blockIndex: number, blockCount: number, total: number): { minutes: number; read: number }[] {
+  if (!sections.length) return [{ minutes: total, read: 1 - shareAhead(sections, blockIndex, blockCount) }];
+  const read = sectionsRead(sections, blockIndex, blockCount);
+  return sectionMinutes(sections, blockCount, total).map((minutes, i) => ({ minutes, read: read[i]! }));
+}
+
+/**
+ * The minutes ahead in the section she is in: what the note has left, less the sections after it, so the contents always
+ * add up to the bar's number. 0: under a minute.
+ */
+export function minutesHere(line: readonly { minutes: number; read: number }[], section: number, left: number): number {
+  const after = line.slice(section + 1).reduce((n, s) => n + s.minutes, 0);
+  return Math.max(0, left - after);
+}
+
+/**
+ * The bar's two lines (boards ReaderPhoneOpen, ReaderPhoneBar, ReaderPhoneUp): the note's name and its minutes as it
+ * opens; once she reads, the section she is in, "2 min here, 6 in the note", and in the last one, or with
+ * under a minute to go here, only what is left.
+ */
+export function barWords(o: { title: string; sections: readonly Section[]; line: readonly { minutes: number; read: number }[]; at: number; reading: boolean; left: number; total: number }): { title: string; sub: string } {
+  const i = sectionIndexAt(o.sections, o.at);
+  if (!o.reading || o.at === 0 || i < 0) return { title: o.title, sub: o.at === 0 ? `${o.total} min` : `${o.left} min left` };
+  const here = minutesHere(o.line, i, o.left);
+  const last = i === o.sections.length - 1 || here < 1 || here >= o.left;
+  return { title: o.sections[i]!.title, sub: last ? `${o.left} min left` : `${here} min here, ${o.left} in the note` };
+}
+
+/** The next block after `at` she missed a check on, starting again from the note's top; null when she missed none. */
+export function nextMissed(ids: readonly string[], markOf: ReadonlyMap<string, 'knew' | 'missed' | undefined>, at: number): string | null {
+  const missed = ids.filter((id) => markOf.get(id) === 'missed');
+  return missed.find((id) => ids.indexOf(id) > at) ?? missed[0] ?? null;
 }
 
 /** A rich text's words, for places that show it plain (a subtitle, an accessibility label). */

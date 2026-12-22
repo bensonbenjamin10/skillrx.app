@@ -9,10 +9,12 @@ export const monthYear = (iso: string): string => {
   return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 };
 
-/** The trust line's parts (canon 07): source book and chapter, guidelines, the named reviewer, last reviewed. */
+/** What a note is built from, one line each: the book's chapter, then each guideline. */
+export const sourcesOf = (t: TrustLine): string[] => [`${t.book.title} ${t.book.edition}, chapter ${t.chapter.number}`, ...t.guidelines];
+
+/** The trust line's parts (canon 07): source book and chapter, the named reviewer, last reviewed. */
 export function trustParts(t: TrustLine) {
   return {
-    book: `${t.book.title} ${t.book.edition} · Ch. ${t.chapter.number}`,
     builtFrom: `Built from ${t.book.title} ${t.book.edition}, Ch. ${t.chapter.number}`,
     guidelines: t.guidelines.length ? t.guidelines.join(' · ') : null,
     reviewer: `Reviewed by ${t.reviewedBy}`,

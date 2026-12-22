@@ -97,8 +97,8 @@ describe('reader frame', () => {
     // Held upright, or too narrow for the list: the drawer. Phones: no button.
     expect(readerLayoutFor(834, false, 1194)).toMatchObject({ contents: 'drawer' });
     expect(readerLayoutFor(980, false, 700)).toMatchObject({ contents: 'drawer', sectionsWidth: 0 });
-    expect(readerLayoutFor(390, false, 844)).toMatchObject({ contents: 'none', contentsDrawer: false });
-    expect(readerLayoutFor(932, false, 430, false)).toMatchObject({ contents: 'none' });
+    expect(readerLayoutFor(390, false, 844)).toMatchObject({ contents: 'sheet', contentsDrawer: false });
+    expect(readerLayoutFor(932, false, 430, false)).toMatchObject({ contents: 'sheet' });
   });
   it('the note keeps its width whether the list is showing or put away', () => {
     for (let w = 1000; w <= 1920; w += 7) {
@@ -110,7 +110,7 @@ describe('reader frame', () => {
   it('the bar’s title clears the Contents button wherever there is one', () => {
     for (const w of [1000, 1024, 1100, 1194, 1280, 1440]) {
       const l = readerLayoutFor(w, false, 700);
-      expect(l.barLeft + l.barWidth).toBeLessThanOrEqual(w - 20 - (44 + 12) * 3);
+      expect(l.barLeft + l.barWidth).toBeLessThanOrEqual(w - 16 - (44 + 4) * 3);
     }
   });
   it('a phone on its side gets no Contents drawer: there is no room for one under 600 tall (review M4)', () => {
@@ -120,11 +120,11 @@ describe('reader frame', () => {
     expect(readerLayoutFor(852, false, 393, true).contentsDrawer).toBe(true);
   });
   it('the top bar keeps to the column, and ends before the buttons at the window edge (review H2)', () => {
-    // Upright tablets: ✕ on the left, Listen, Contents and Aa on the right, each 44 with a 12 gap, 20 from the edge.
+    // Upright tablets: back on the left, Listen, Contents and Aa on the right, each 44 with a 4 gap, 16 from the edge.
     for (const [w, h] of [[744, 1133], [768, 1024], [820, 1180], [834, 1194]] as const) {
       const l = readerLayoutFor(w, false, h);
-      expect(l.barLeft).toBeGreaterThanOrEqual(20 + 44 + 12);
-      expect(l.barLeft + l.barWidth).toBeLessThanOrEqual(w - 20 - (44 + 12) * 3);
+      expect(l.barLeft).toBeGreaterThanOrEqual(16 + 44 + 4);
+      expect(l.barLeft + l.barWidth).toBeLessThanOrEqual(w - 16 - (44 + 4) * 3);
       expect(l.barWidth).toBeGreaterThan(300);
     }
     // Room to spare: the bar is the column itself.
@@ -262,7 +262,7 @@ describe('the layout class a reader column was drawn in, from its width alone (R
     expect(readerColumnIsPhone(readerLayoutFor(390).contentWidth)).toBe(true);
     expect(readerColumnIsPhone(readerLayoutFor(599).contentWidth)).toBe(true);
     // A phone on its side (844 × 390) and a tablet upright draw the tablet's column, 600.
-    expect(readerLayoutFor(844, false, 390, false)).toMatchObject({ layoutClass: 'tablet', contents: 'none', contentWidth: 600 });
+    expect(readerLayoutFor(844, false, 390, false)).toMatchObject({ layoutClass: 'tablet', contents: 'sheet', contentWidth: 600 });
     expect(readerColumnIsPhone(readerLayoutFor(844, false, 390, false).contentWidth)).toBe(false);
     expect(readerColumnIsPhone(readerLayoutFor(800, false, 1280, false).contentWidth)).toBe(false);
     // A small phone on its side, 640 wide: 576, the tablet's class.

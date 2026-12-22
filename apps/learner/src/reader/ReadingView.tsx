@@ -1,10 +1,10 @@
 import type { Confidence, OptionKey, RxAnchor } from '@skillrx/contracts';
 import { readerTheme } from '@skillrx/tokens';
-import { ReaderScreen, useReaderLayout } from '@skillrx/ui';
+import { ReaderScreen, useReaderLayout, type ReaderScroll } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { View } from 'react-native';
 import { BlockView } from './BlockView';
 import { LessonRuns } from './blocks/lesson/LessonRuns';
 import { doorLabel } from './marks/markRows';
@@ -14,16 +14,14 @@ import { InkMarksContext, useInkMarks } from './marks/useInkMarks';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
-import { beginsAtStart, laterOf } from './position';
-import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionMisses, sectionsOf, topicMinutes, visibleBlocks } from './model';
+import { beginsAtStart } from './position';
+import { askingBlock, blockNoun, pageLabel, questionIndex, reachedShown, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { useSelectionActions } from './pill/useSelectionActions';
-import { ReaderTopBar } from './ReaderTopBar';
 import { NOTE_MARK } from './rx/select';
 import { useHighlights } from './rx/useHighlights';
 import { useNoteSelection } from './rx/useNoteSelection';
 import { useReaderRx } from './rx/useReaderRx';
 import type { CheckData } from './rx/useRxChecks';
-import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
 import { ReaderEnd } from './ReaderEnd';
 import { NoteContexts } from './NoteContexts';
@@ -41,11 +39,12 @@ import { logCode } from './ink/log';
 import { stackFoot, useReaderPen } from './ink/pen/useReaderPen';
 import { noteQuestion } from './noteQuestion';
 import { useListenInReader } from './listen/useListenInReader';
-import { LISTEN_ON } from './listen/flag';
-import { listenOpenAt } from './listen/resume';
 import { useHeldPage } from './listen/useHeldPage';
 import { usePosition } from './usePosition';
+import { useOpening } from './useOpening';
 import { useReaderActions } from './useReaderActions';
+import { useReaderHead } from './useReaderHead';
+import { StoppedHere } from './StoppedHere';
 import type { TopicData } from './useTopicData';
 import { useVideoLinkState, VideoLinksProvider } from './blocks/media/video/VideoLinks';
 import { PlansSheet } from '../meter/PlansSheet';
@@ -91,14 +90,14 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const online = useOnline();
   const offline = readerBanner(online, waiting);
   useWhenBackOnline(retryAll, waiting > 0);
-  // Opened at a recall card, or at the listen place from Today's "Resume listening" (UX U1): the doctor's own place (the
-  // later of where they were and the furthest they reached) is not moved back by reading around it; saving starts past it.
-  const [opened] = useState(() => (openAt ? blockFor(topic, openAt, ids) : listenNow && LISTEN_ON ? listenOpenAt(state.listening, ids) : null));
-  const [own] = useState(() => (opened ? laterOf(ids, state.position?.blockId ?? null, state.furthestBlockId) : null));
-  const pos = usePosition(slug, ids, opened ? { blockId: opened } : state.position, state.furthestBlockId, onLimit, own);
+  const opening = useOpening(topic, state, blocks, ids, openAt, listenNow);
+  const pos = usePosition(slug, ids, opening.saved, opening.furthest, onLimit, opening.own, opening.headOf);
   const ink = useReaderInk(slug, topic.version.number, blocks, topic.blocks, pos);
   const cover = useOpeningCover(ink.shown, t.track);
-  const m = useMeterInReader(slug, data.meter, ids, pos.current, pos.furthest, pos.saveHere);
+  // Every save answers with the furthest block the server holds, which her depth may hide: always one she sees, or the
+  // limit would find it nowhere and close the whole note.
+  const furthest = useMemo(() => reachedShown(topic.blocks, ids, pos.furthest), [topic, ids, pos.furthest]);
+  const m = useMeterInReader(slug, data.meter, ids, pos.current, furthest, pos.saveHere);
   limitRef.current = m.reachedLimit;
   /** Any touch in the note or the explanation counts as reading (answers, algorithm steps, tabs), as a scroll does. */
   const { moved } = m;
@@ -110,7 +109,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const { saveAt } = pos;
   const saveEnd = useCallback(async () => (lastId ? saveAt(lastId) : undefined), [lastId, saveAt]);
   // Only a sitting that starts at the note's start times the note (not one opened at a card, or come back to part-way).
-  const [timed] = useState(() => !opened && beginsAtStart(ids, state.furthestBlockId));
+  const [timed] = useState(() => !opening.opened && beginsAtStart(ids, opening.furthest));
   const { finish, onFinish } = useFinish(slug, !!state.completedAt, saveEnd, timed);
   const { scrollTo } = pos;
   const keepReading = useCallback(
@@ -126,17 +125,15 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
 
   const markOf = useMemo(() => new Map(marks.map((m) => [m.blockId, m.mark] as const)), [marks]);
   const at = Math.max(0, ids.indexOf(pos.current ?? ''));
-  const progress = ids.length > 1 ? at / (ids.length - 1) : 0;
-  const left = minutesLeft(sections, at, ids.length, topicMinutes(topic, segment));
-  const sectionAt = sectionIndexAt(sections, at);
+  const head = useReaderHead({ topic, ids, sections, total: topicMinutes(topic, segment), at, reading: pos.reading, markOf });
 
-  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    pos.onScroll(e);
+  const onScroll = (to: ReaderScroll) => {
+    const hers = pos.onScroll(to);
     m.moved();
-    const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
-    listen.onScroll({ y: contentOffset.y, view: layoutMeasurement.height, content: contentSize.height });
-    pen.scrolled?.({ y: contentOffset.y, height: layoutMeasurement.height });
+    listen.onScroll(to);
+    pen.scrolled?.({ y: to.y, height: to.view });
     selection.reread();
+    return hers;
   };
 
   // Opening or closing the side panel moves the column and re-wraps it: the question's block is held where it is on
@@ -172,7 +169,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
   const pen = useReaderPen({ slug, version: topic.version.number, blocks, ink: ink.source, say: picked.say, lasso: { ask: rx.asking.onAsk, selection: selection.store, all: mine.all, list: mine.list } });
-  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), state: finish, before: !!state.completedAt }, covered: !!rx.foot, minutesLeft: left, listenNow: listenNow === 'play' });
+  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), state: finish, before: !!state.completedAt }, covered: !!rx.foot, minutesLeft: head.left, listenNow: listenNow === 'play' });
   // At the limit the note ends after the block the doctor was in (or the furthest reached), never mid-block; while
   // Listen holds the page, it stays as it was when Listen began, never before what the voice said (R1-162 U2, U2b).
   const upTo = useHeldPage(m.readable, listen.holds, listen.shownTo);
@@ -238,17 +235,13 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       scrollRef={pos.scrollRef}
       onScroll={onScroll}
       onViewHeight={(h) => (pos.onViewHeight(h), pen.scrolled?.({ height: h }))}
-      header={
-        <>
-          <ReaderTopBar title={topic.topic.title} minutesLeft={left} backAt={m.limit ? backAtLabel(m.meter?.resetsAt ?? null) : null} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} listen={listen.bar} />
-          {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
-        </>
-      }
-      strip={<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} place={{ blocks, reading: current, listening: listen.on, wholeSection: m.meter?.listenStop === 'section' }} offline={offline} contentWidth={layout.contentWidth} />}
+      {...head.draw({ backAt: m.limit ? backAtLabel(m.meter?.resetsAt ?? null) : null, listen: listen.bar, onClose, onTheme: () => setThemeOpen(true), goTo: scrollTo, marks: { count: marksCount, onOpen: () => myMarks.open() } })}
+      keepBar={m.limit}
+      sheetColors={{ surface: t.sheet, scrim: t.scrim, handle: t.control, close: t.secondary }}
+      strip={<>{m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} place={{ blocks, reading: current, listening: listen.on, wholeSection: m.meter?.listenStop === 'section' }} offline={offline} /></>}
       top={pen.top} topRoom={pen.topRoom} log={logCode}
       scrim={t.scrim}
       ink={t.ink}
-      sections={(close) => <SectionList sections={sections} current={sectionAt} misses={sectionMisses(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ count: marksCount, onOpen: () => { close(); myMarks.open(); } }} />}
       listHidden={listHidden} onListHidden={(hidden) => { if (current) keepInView(current); setListHidden(hidden); }}
       panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
       panelKind={rxBeside ? 'rx' : undefined}
@@ -290,6 +283,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </LessonRuns>
+      {opening.stopped ? <StoppedHere at={pos.stoppedAt} heading={opening.onHeading} /> : null}
       <ReaderEnd cut={cut} upTo={upTo} resetsAt={m.meter?.resetsAt ?? null} due={m.day?.due ?? null} onPlans={m.openPlans} finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} away={listen.endShown} />
       </View>
       </NoteContexts></View>

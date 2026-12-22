@@ -1,11 +1,16 @@
 import { color } from '@skillrx/tokens';
-import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { Platform, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent, type ViewStyle } from 'react-native';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
+import { Animated, Platform, ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ContentsDrawer, ReaderContents, type ReaderContentsValue } from './ContentsDrawer';
+import { ReaderContents } from './ContentsDrawer';
+import { ReaderBar } from './ReaderBar';
+import { READER_LINE, readerBarHeight } from './readerBar';
 import { READER_PILL, readerPillBottom, topShift } from './readerLayout';
+import type { SheetColors } from './Sheet';
 import { SideSlot, type ReaderLog } from './SideSlot';
-import { ReaderListHidden, ReaderPanelOpen, useReaderLayout } from './useLayout';
+import { ReaderListHidden, ReaderPanelOpen, useFontScale, useReaderLayout } from './useLayout';
+import { useContents, type CloseContents } from './useContents';
+import { useReaderBar } from './useReaderBar';
 
 /** The most of the column's height a docked card takes: the note keeps the rest. */
 const DOCK_SHARE = '62%';
@@ -17,10 +22,23 @@ const DOCK_SHARE = '62%';
  */
 const NO_BROWSER_ANCHOR = Platform.OS === 'web' ? ({ overflowAnchor: 'none' } as unknown as ViewStyle) : null;
 
+/** On the web, what the keyboard moves to is brought clear of the bar and the strip that lie over the note's top. */
+const underBar = (lead: number) => (Platform.OS === 'web' ? ({ scrollPaddingTop: lead } as unknown as ViewStyle) : null);
+
 /** What the reader needs of its scroll view: to scroll to a place in the note, and to say how tall it is on screen now. */
 export interface Scroller {
   scrollTo(options: { x?: number; y?: number; animated?: boolean }): void;
   measureInWindow?(callback: (x: number, y: number, width: number, height: number) => void): void;
+}
+
+/**
+ * A scroll of the note, measured from under the bar: `y` is what stands at the bar's foot, `view` the height below it,
+ * `content` the note's. So a place in the note is the same number with the bar there or away.
+ */
+export interface ReaderScroll {
+  y: number;
+  view: number;
+  content: number;
 }
 
 export interface ReaderScreenProps {
@@ -28,11 +46,15 @@ export interface ReaderScreenProps {
   children: ReactNode;
   /** The page colour of the reading theme (a `readerTheme` token). */
   background: string;
-  /** Pinned above the note: the reader's top bar. */
-  header?: ReactNode;
+  /** The reader's top bar, over the note: it goes as she reads down and returns on a scroll up or a tap (`useReaderBar`). */
+  bar?: ReactNode;
+  /** The thin section line at the bar's foot: it stays at the top of the page while the bar is away. */
+  line?: ReactNode;
+  /** The bar does not go (the daily limit). It never goes while the list or a panel stands beside the note, either. */
+  keepBar?: boolean;
   /**
-   * Pinned above the column only, between the side panels (the meter's pill, the offline strip): the section list and
-   * the panel keep their place when it comes and goes (round 4, R4-06).
+   * Pinned under the bar, over the column only, between the side panels (the meter's pill, the offline strip): the
+   * section list and the panel keep their place when it comes and goes (round 4, R4-06). It stays while the bar is away.
    */
   strip?: ReactNode;
   /**
@@ -50,10 +72,12 @@ export interface ReaderScreenProps {
   log?: ReaderLog;
   /**
    * The section list, left of the column where the window has room (width from the seam). While an open panel needs
-   * its room it gives way, and Contents opens it as a drawer over the note, from the left; given as a function, it is
-   * told how to close that drawer (a pick).
+   * its room it gives way, and Contents opens it as a drawer over the note, from the left; on a phone Contents opens it
+   * as the bottom sheet. Given as a function, it is told how to close either (a pick).
    */
-  sections?: ReactNode | ((close: () => void) => ReactNode);
+  sections?: ReactNode | ((close: CloseContents) => ReactNode);
+  /** The colours of a phone's Contents sheet (the reading theme's). */
+  sheetColors?: SheetColors;
   /**
    * The doctor has put the list away with the top bar's Contents button (kept on the device by the screen), and how
    * the button changes that. Without `onListHidden` the button only ever opens the drawer.
@@ -98,7 +122,8 @@ export interface ReaderScreenProps {
   /** The reading theme's ink, for the drawer's title and ✕. */
   ink?: string;
   scrollRef?: RefObject<Scroller | null>;
-  onScroll?: (e: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  /** The note scrolled. Answers false when the reader itself moved it (her place put back): the bar then stays as it is. */
+  onScroll?: (at: ReaderScroll) => boolean | void;
   /** The height of the view the note scrolls in (between the bar and whatever is docked under the note), as it is laid out. */
   onViewHeight?: (height: number) => void;
 }
@@ -118,37 +143,56 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, strip, top, topRoom, log, sections, listHidden = false, onListHidden, panel, dock, foot, pill, cover, overlay, surface, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
-  const { gutter, contentWidth, markLane, sectionsWidth, panelWidth, contents: button, rxWidth } = useReaderLayout();
-  const line = edge ? { borderColor: edge } : null;
+function ReaderFrame({ children, background, bar, line, keepBar = false, strip, top, topRoom, log, sections, sheetColors, listHidden = false, onListHidden, panel, dock, foot, pill, cover, overlay, surface, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
+  const { gutter, contentWidth, markLane, sectionsWidth, panelWidth, rxWidth, layoutClass } = useReaderLayout();
+  const side = edge ? { borderColor: edge } : null;
   const insets = useSafeAreaInsets();
   // Something is docked under the note: the pill stands clear of it, not of the screen's edge.
   const docked = !!foot || (!!dock && rxWidth > 0);
-  // The bar's one Contents button (board ReaderLayout, rule 4). Where the list can stand beside the column it shows it
-  // and puts it away; elsewhere (a tablet held upright, ADR-0013; or while an open panel has the list's room, rule 3)
-  // it opens the list as a drawer, from the left while a panel has the right.
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const drawer = button === 'drawer' && !!sections;
-  const toggle = button === 'toggle' && !!sections && !!onListHidden;
-  useEffect(() => {
-    if (!drawer) setDrawerOpen(false);
-  }, [drawer]);
-  const anchor = useRef<ComponentRef<typeof View>>(null);
-  const contents = useMemo<ReaderContentsValue | null>(
-    () => (drawer ? { kind: 'drawer', open: () => setDrawerOpen(true), expanded: drawerOpen, anchor } : toggle ? { kind: 'toggle', open: () => onListHidden?.(!listHidden), expanded: !listHidden, anchor } : null),
-    [drawer, drawerOpen, toggle, listHidden, onListHidden],
-  );
+  const { value: contents, list, open: drawerOpen, over } = useContents({ sections, listHidden, onListHidden });
+  // Beside a list or a panel the bar stays: its buttons are theirs, and the list would be left under an empty strip.
+  const beside = (!!list && sectionsWidth > 0) || (!!panel && panelWidth > 0);
+  const barHeight = readerBarHeight(layoutClass === 'phone', useFontScale());
+  const head = useReaderBar(barHeight, keepBar || beside || drawerOpen);
+  // Under the bar, over the note: the strip and the docked top. The note starts below them all, so none of it is hidden
+  // where it opens; and every place the reader works with is measured from there (`ReaderScroll`).
+  const [stripHeight, setStripHeight] = useState(0);
+  const [topHeight, setTopHeight] = useState<number | null>(null);
+  const lead = barHeight + READER_LINE + stripHeight + (topHeight ?? 0);
+  const leadNow = useRef(lead);
+  leadNow.current = lead;
   const scroller = useRef<Scroller | null>(null);
   const scrolled = useRef(0);
   const topAt = useRef<{ height: number | null; shifted: number }>({ height: null, shifted: 0 });
   // The docked top came, changed or went: the note scrolls by as much of it as `topRoom` allows, and back as it goes.
-  const onTopLayout = (h: number) => {
+  // With the note already laid out under it, so the two cancel in one frame.
+  const room = useRef(topRoom);
+  room.current = topRoom;
+  useLayoutEffect(() => {
+    if (topHeight === null) return;
     const was = topAt.current;
-    const r = topShift(was.height, h, scrolled.current, h > (was.height ?? 0) ? (topRoom?.() ?? 0) : 0, was.shifted);
-    topAt.current = { height: h, shifted: r.shifted };
+    const r = topShift(was.height, topHeight, scrolled.current, topHeight > (was.height ?? 0) ? (room.current?.() ?? 0) : 0, was.shifted);
+    topAt.current = { height: topHeight, shifted: r.shifted };
     if (r.y !== null) scroller.current?.scrollTo({ y: r.y, animated: false });
-  };
-  const list = typeof sections === 'function' ? sections(() => setDrawerOpen(false)) : sections;
+  }, [topHeight]);
+  const [viewHeight, setViewHeight] = useState(0);
+  const heightSaid = useRef(onViewHeight);
+  heightSaid.current = onViewHeight;
+  useEffect(() => {
+    if (viewHeight > 0) heightSaid.current?.(viewHeight - lead);
+  }, [viewHeight, lead]);
+  const setScroller = useCallback(
+    (r: ComponentRef<typeof ScrollView> | null) => {
+      const at = r as Scroller | null;
+      const under: Scroller | null = at && {
+        scrollTo: (o) => at.scrollTo(o),
+        measureInWindow: (cb) => at.measureInWindow?.((x, y, w, h) => cb(x, y + leadNow.current, w, h - leadNow.current)),
+      };
+      scroller.current = under;
+      if (scrollRef) scrollRef.current = under;
+    },
+    [scrollRef],
+  );
   const page = (
     <View style={[styles.page, pill ? styles.clearOfPill : null, { paddingLeft: gutter + markLane, paddingRight: gutter }]}>
       <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
@@ -159,43 +203,51 @@ function ReaderFrame({ children, background, header, strip, top, topRoom, log, s
       <SafeAreaView style={[styles.root, { backgroundColor: background }]} edges={['top', 'bottom', 'left', 'right']}>
         {/* While the drawer is open a screen reader stays in it: TalkBack does not honour a modal view (review r2 N2). */}
         <View style={styles.fill} importantForAccessibility={drawerOpen ? 'no-hide-descendants' : 'auto'}>
-          {header}
+          {/* First, so the keyboard and a screen reader meet it before the note; drawn over the note. */}
+          <ReaderBar height={barHeight} slide={head.slide} hidden={head.hidden} background={background} line={line} focus={head.focus}>
+            {bar}
+          </ReaderBar>
           <View style={styles.row}>
             {/* The list and the panel open and close in one movement with the note between them (rule 3). No wall
-                stands between the list and the note (rule 4). */}
-            <SideSlot side="left" width={list ? sectionsWidth : 0} log={log}>
+                stands between the list and the note (rule 4). They start under the bar, which stays while they stand. */}
+            <SideSlot side="left" width={list ? sectionsWidth : 0} style={{ paddingTop: barHeight + READER_LINE }} log={log}>
               {sectionsWidth > 0 ? list : null}
             </SideSlot>
             <View style={styles.fill}>
-              {strip}
-              <View style={[styles.top, { paddingLeft: markLane }]} onLayout={(e) => onTopLayout(e.nativeEvent.layout.height)}>
-                {top}
-              </View>
               <View style={styles.fill}>
+                <Animated.View pointerEvents="box-none" style={[styles.strip, { top: barHeight + READER_LINE, transform: [{ translateY: head.slide }] }]}>
+                  <View style={{ backgroundColor: background }} onLayout={(e) => setStripHeight(e.nativeEvent.layout.height)}>
+                    {strip}
+                  </View>
+                  <View style={[styles.top, { paddingLeft: markLane }]} onLayout={(e) => setTopHeight(e.nativeEvent.layout.height)}>
+                    {top}
+                  </View>
+                </Animated.View>
                 <ScrollView
-                  ref={(r) => {
-                    scroller.current = r;
-                    if (scrollRef) scrollRef.current = r;
-                  }}
-                  style={[styles.fill, NO_BROWSER_ANCHOR]}
+                  ref={setScroller}
+                  style={[styles.fill, NO_BROWSER_ANCHOR, underBar(lead)]}
                   onScroll={(e) => {
-                    scrolled.current = e.nativeEvent.contentOffset.y;
-                    onScroll?.(e);
+                    const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+                    scrolled.current = contentOffset.y;
+                    const hers = onScroll?.({ y: contentOffset.y, view: layoutMeasurement.height - lead, content: contentSize.height - lead });
+                    head.scrolled({ y: contentOffset.y, max: contentSize.height - layoutMeasurement.height, own: hers === false });
                   }}
-                  onLayout={onViewHeight ? (e) => onViewHeight(e.nativeEvent.layout.height) : undefined}
+                  onLayout={(e) => setViewHeight(e.nativeEvent.layout.height)}
                   scrollEventThrottle={64}
                   keyboardShouldPersistTaps="handled"
-                  contentContainerStyle={styles.scroll}
+                  contentContainerStyle={[styles.scroll, { paddingTop: lead }]}
                 >
-                  {surface ? surface(page) : page}
+                  <View style={styles.scroll} {...head.tap}>
+                    {surface ? surface(page) : page}
+                  </View>
                 </ScrollView>
                 {cover ? (
-                  <View pointerEvents="none" style={[styles.cover, { backgroundColor: background, paddingLeft: gutter + markLane, paddingRight: gutter }]}>
+                  <View pointerEvents="none" style={[styles.cover, { backgroundColor: background, paddingTop: lead, paddingLeft: gutter + markLane, paddingRight: gutter }]}>
                     <View style={{ width: contentWidth, alignSelf: 'center' }}>{cover}</View>
                   </View>
                 ) : null}
                 {pill ? (
-                  <View pointerEvents="box-none" style={[styles.pill, { paddingLeft: markLane, bottom: readerPillBottom(docked, insets.bottom) }]}>
+                  <View pointerEvents="box-none" style={[styles.pill, { top: lead, paddingLeft: markLane, bottom: readerPillBottom(docked, insets.bottom) }]}>
                     {pill}
                   </View>
                 ) : null}
@@ -208,17 +260,12 @@ function ReaderFrame({ children, background, header, strip, top, topRoom, log, s
               {foot}
             </View>
             {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
-            <SideSlot side="right" width={panel ? panelWidth : 0} style={[styles.panel, line]} log={log}>
+            <SideSlot side="right" width={panel ? panelWidth : 0} style={[styles.panel, side, { paddingTop: barHeight + READER_LINE }]} log={log}>
               {panelWidth > 0 ? panel : null}
             </SideSlot>
           </View>
         </View>
-        {/* Kept while the button's kind changes under an open drawer (a window widened): it closes and hands the keyboard back. */}
-        {sections ? (
-          <ContentsDrawer open={drawer && drawerOpen} onClose={() => setDrawerOpen(false)} background={background} scrim={scrim ?? color.scrim} edge={edge} ink={ink} anchor={anchor} side={panel && panelWidth > 0 ? 'left' : 'right'}>
-            {list}
-          </ContentsDrawer>
-        ) : null}
+        {over({ background, scrim: scrim ?? color.scrim, edge, ink, sheetColors, side: panel && panelWidth > 0 ? 'left' : 'right' })}
         {overlay}
       </SafeAreaView>
     </ReaderContents.Provider>
@@ -234,8 +281,10 @@ const styles = StyleSheet.create({
   page: { flexGrow: 1, paddingBottom: 48 },
   // With a pill over the foot, the note's last control can be scrolled clear of it.
   clearOfPill: { paddingBottom: READER_PILL.noteEnd },
-  // Over the whole of the note's view, ending where the pill rests: what is in it sits at its foot.
-  pill: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'flex-end' },
+  // Over the note's view from under the bar, ending where the pill rests: what is in it sits at its foot.
+  pill: { position: 'absolute', left: 0, right: 0, alignItems: 'center', justifyContent: 'flex-end' },
+  // Before the note in the tree, as it is read; over it on the page.
+  strip: { position: 'absolute', left: 0, right: 0, zIndex: 1 },
   top: { alignItems: 'center' },
   cover: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden' },
   dock: { maxHeight: DOCK_SHARE, alignItems: 'center', paddingBottom: 24 },

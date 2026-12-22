@@ -12,7 +12,7 @@ import { inkOffHint } from './inkRows';
  */
 export function ShowMyInk({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
   const t = useReaderTheme();
-  const phone = useReaderLayout().contents === 'none';
+  const phone = useReaderLayout().contents === 'sheet';
   const toggle = () => onChange(!on);
   return (
     <Pressable

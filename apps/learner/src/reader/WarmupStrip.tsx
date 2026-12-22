@@ -8,6 +8,7 @@ import { ConfidenceButtons } from './ConfidenceButtons';
 import { ChoiceList } from './ChoiceList';
 import { SendProblem } from './SendProblem';
 import { useReaderTheme } from './theme';
+import { WarmupRow } from './WarmupRow';
 import type { Answer } from './useAnswers';
 import { QuestionStem } from './QuestionStem';
 
@@ -20,14 +21,15 @@ interface Props {
 }
 
 /**
- * The optional warm-up at the top of a topic (board "Warm-up", canon 07 part 4): up to three questions, "optional · or
- * just scroll". It never blocks, hides or reorders the note, and shows no verdict: results appear only as margin marks
+ * The optional warm-up at the top of a topic (boards "Warm-up", ReaderPhoneOpen; canon 07 part 4): up to three
+ * questions, offered in one row (`WarmupRow`) and asked here once she takes it. It never blocks, hides or reorders the note, and shows no verdict: results appear only as margin marks
  * beside the blocks that teach them. A topic whose warm-up was done on an earlier visit shows none.
  */
 export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
   const t = useReaderTheme();
   const [picked, setPicked] = useState<OptionKey | null>(null);
   const settled = (q: Question) => answers[q.id]?.status === 'done' || answers[q.id]?.status === 'sending';
+  const [taken, setTaken] = useState(false);
   const doneAtOpen = useRef(questions.every(settled));
   // On a phone the card runs from margin to margin, into the mark lane, and its words stay on the note's line (board ReaderLayout, rule 1).
   const lane = useReaderLayout().markLane;
@@ -42,6 +44,7 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
         <Text style={[styles.hint, { color: t.muted }]}>Your answers are marked in the margin as you read.</Text>
       </View>
     );
+  if (!taken) return <WarmupRow count={questions.filter((q) => !settled(q)).length} onOpen={() => setTaken(true)} />;
   const q = questions[at]!;
   const a = answers[q.id];
   const choose = (c: Confidence) => {
@@ -52,7 +55,7 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
   return (
     <View style={[styles.card, edge, { backgroundColor: t.surface, borderColor: t.border }]} accessibilityLabel="Warm-up, optional">
       <View style={styles.head}>
-        <Text style={[styles.title, { color: t.tealText }]}>{questions.length > 1 ? `Warm-up · ${at + 1} of ${questions.length}` : 'Warm-up'}</Text>
+        <Text style={[styles.title, { color: t.tealText }]}>{questions.length > 1 ? `Warm-up, ${at + 1} of ${questions.length}` : 'Warm-up'}</Text>
         <View style={styles.flex} />
         <Text style={[styles.hint, { color: t.muted }]}>Optional</Text>
       </View>

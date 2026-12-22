@@ -47,7 +47,7 @@ export function opensLine(resetsAt: string | null): string {
   return at ? `Opens at ${at}` : 'Opens when your free time resets';
 }
 
-/** The note's top bar at the limit (rule 9): "Back at 4 am" in the time slot. */
+/** The note's top bar at the limit (rule 9): "Back at 4 am" in place of the minutes. */
 export function backAtLabel(resetsAt: string | null): string {
   const at = resetClock(resetsAt);
   return at ? `Back at ${at}` : 'Back later';
@@ -168,13 +168,4 @@ export function nextReadIn(resetsAt: string, now: number, tries: number): number
  */
 export function stopButtons(due: number | null): { recall: boolean; plans: true } | null {
   return due === null ? null : { recall: due > 0, plans: true };
-}
-
-/** The top bar's time slot: "14 min left" in 76 (A21); at the limit "Back at 4 am" with a clock in one fixed width (L5). */
-export const TIME_SLOT = 76;
-export const BACK_SLOT = 112;
-export function barSlot(o: { listening: boolean; paused: boolean; backAt: string | null; minutesLeft: number }): { text: string; clock: boolean; width: number; lit: boolean } {
-  if (o.listening) return { text: o.paused ? 'Paused' : 'Listening', clock: false, width: TIME_SLOT, lit: true };
-  if (o.backAt) return { text: o.backAt, clock: true, width: BACK_SLOT, lit: false };
-  return { text: `${o.minutesLeft} min left`, clock: false, width: TIME_SLOT, lit: false };
 }

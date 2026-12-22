@@ -32,14 +32,10 @@ export const OFFLINE_COPY = offlineCopyFor(DEVICE_REPORTS_NETWORK);
 export const OFFLINE_TITLE = OFFLINE_COPY.title;
 
 /**
- * Offline while reading (board: "You're offline. Today's topic and cards are saved on this device."). The open note is
- * held in memory, not yet stored for a cold start (R1-04: reading the last note offline is not built), so it says the
- * note stays open rather than that it is saved.
+ * The reader's offline line with nothing waiting (board StateReaderOffline). The open note is held in memory, not yet
+ * stored for a cold start (R1-04: reading the last note offline is not built), so it does not say the note is saved.
  */
-export const OFFLINE_READING = {
-  title: OFFLINE_TITLE,
-  body: "This note stays open. Your answers sync when you’re back; explanations need a connection.",
-} as const;
+export const OFFLINE_NOTE = 'You can keep reading this note.';
 
 /**
  * Offline on Today with a plan already on screen: one status line over it, not a card (round 2, A54). "Offline" only
@@ -69,5 +65,5 @@ export const STALE_LIBRARY = { line: 'Couldn’t refresh. Showing your last list
 /** A quiet refresh of the Path failed with a plan on screen: the plan is the last one loaded, and says so. */
 export const STALE_PATH = { line: 'Couldn’t refresh. Showing your last plan.', action: 'Try again' } as const;
 
-/** "3 answers waiting to sync" (board "States", Offline · reading). */
-export const waitingLabel = (n: number): string => `${n} ${n === 1 ? 'answer' : 'answers'} waiting to sync`;
+/** "3 answers waiting to send" (board StateReaderOffline). */
+export const waitingLabel = (n: number): string => `${n} ${n === 1 ? 'answer' : 'answers'} waiting to send`;

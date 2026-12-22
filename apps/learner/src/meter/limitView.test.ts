@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BACK_SLOT, TIME_SLOT, backAtLabel, backLine, barSlot, buySoonLine, chipLabel, everyMetered, heldAtLimit, libraryLimitOf, limitDayOf, limitLead, nextReadIn, opensLine, recallLabel, reopenLine, resetClock, sheetLook, stopButtons, stopLine, untilReset, usedLine } from './limitView';
+import { backAtLabel, backLine, buySoonLine, chipLabel, everyMetered, heldAtLimit, libraryLimitOf, limitDayOf, limitLead, nextReadIn, opensLine, recallLabel, reopenLine, resetClock, sheetLook, stopButtons, stopLine, untilReset, usedLine } from './limitView';
 
 const four = new Date(2026, 11, 17, 4, 0).toISOString();
 const half = new Date(2026, 11, 17, 6, 30).toISOString();
@@ -163,13 +163,5 @@ describe('the stop block and the top bar at the limit (rules 9 and 11)', () => {
     expect(stopButtons(null)).toBeNull();
     expect(stopButtons(8)).toEqual({ recall: true, plans: true });
     expect(stopButtons(0)).toEqual({ recall: false, plans: true });
-  });
-  it('the top bar’s slot: the minutes in 76, Back at in one fixed width with a clock, Listening over both', () => {
-    expect(barSlot({ listening: false, paused: false, backAt: null, minutesLeft: 14 })).toEqual({ text: '14 min left', clock: false, width: TIME_SLOT, lit: false });
-    const back = barSlot({ listening: false, paused: false, backAt: backAtLabel(four), minutesLeft: 14 });
-    expect(back).toEqual({ text: backAtLabel(four), clock: true, width: BACK_SLOT, lit: false });
-    // Its width never follows its words.
-    expect(barSlot({ listening: false, paused: false, backAt: backAtLabel(half), minutesLeft: 3 }).width).toBe(back.width);
-    expect(barSlot({ listening: true, paused: true, backAt: 'Back at 4 am', minutesLeft: 14 })).toEqual({ text: 'Paused', clock: false, width: TIME_SLOT, lit: true });
   });
 });
