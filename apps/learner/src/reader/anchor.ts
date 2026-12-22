@@ -17,6 +17,8 @@ export interface PlaceAnchor {
   height: number | null;
   /** The column's width when the anchor was taken; null when it was not known. */
   width: number | null;
+  /** The block itself is held even where it goes to the margin: what a panel was opened from, back in its place as the panel closes. */
+  itself?: boolean;
 }
 
 /**
@@ -53,13 +55,13 @@ export function anchorOfBlock(ids: readonly string[], heights: ReadonlyMap<strin
  * keeps the same share of it above the view's top (never past its foot), so the words she was reading stay at the top;
  * a block that only grew or shrank at its foot (the width unchanged or unknown) keeps the distance, so its first lines
  * stay put (review M2); a block below the view's top keeps its distance. A block that has gone to the margin leaves the
- * text: what followed it stays where it stood.
+ * text: what followed it stays where it stood, or the block itself (`itself`) where the panel now closing opened on it.
  */
 export function anchoredY(anchor: PlaceAnchor, ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, width: number | null = null): number | undefined {
   const top = blockTop(ids, heights, anchor.id);
   if (top === undefined) return undefined;
   const now = heights.get(anchor.id);
-  if (now === 0 && anchor.height) return Math.max(0, base + blockFoot(ids, heights, anchor.id)! + anchor.into - anchor.height);
+  if (now === 0 && anchor.height && !anchor.itself) return Math.max(0, base + blockFoot(ids, heights, anchor.id)! + anchor.into - anchor.height);
   const rewrapped = anchor.width !== null && width !== null && width !== anchor.width;
   let into = anchor.into;
   if (rewrapped && into > 0 && anchor.height && now !== undefined && now !== anchor.height) {

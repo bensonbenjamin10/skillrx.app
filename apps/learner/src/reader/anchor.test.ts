@@ -31,6 +31,13 @@ describe('her place held through a window change (R1-175)', () => {
     expect(anchoredY(anchorAtTop(ids, heights, 100, 450)!, ids, new Map(heights).set('b', 0), 100)).toBe(150);
   });
 
+  it('Ask Rx opened from a mnemonic in the margin and closed: the page is where it was', () => {
+    const margin = new Map(heights).set('b', 0);
+    // Beside a, 50 under the view's top; into the text as the panel opens, and back out.
+    const open = anchoredY(anchorOfBlock(ids, margin, 100, 50, 'b')!, ids, heights, 100)!;
+    expect(anchoredY({ ...anchorOfBlock(ids, heights, 100, open, 'b')!, itself: true }, ids, margin, 100)).toBe(50);
+  });
+
   it('the tablet turned: the head above the column grew (the trust line came into the note), the same words stay at the top', () => {
     const a = anchorAtTop(ids, heights, 100, 300)!;
     // The trust line adds 44 above the column; no block re-wraps (one measure both ways).

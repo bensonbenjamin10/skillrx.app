@@ -1380,8 +1380,9 @@ opens the drawer. The trust line is drawn in the note only where no list is besi
 
 **What the margin holds** (`reader/beside.ts` `besideBlocks`, `useBeside`, `Beside`): a mnemonic, level with the block
 it follows; the further explanation of a question she has answered (`QuestionMore`), level with its verdict; pen notes;
-and Ask Rx or My marks take its place while open. A question and the pearl before it always stay in the text. A block
-with her ink on it stays in the text too (`inkedBeside`). With no margin a mnemonic is in the text and the explanation
+and Ask Rx or My marks take its place while open. A question and the pearl before it always stay in the text. A mnemonic
+with her ink on it stays in the text, and where her pen's note has the margin beside a question the explanation stays
+behind its link (`takenBeside`); what she writes while something stands in the margin never moves it. With no margin a mnemonic is in the text and the explanation
 opens as the sheet; there is no explanation panel any more. A screen reader meets a thing in the margin after the block
 it stands beside.
 
@@ -1636,7 +1637,7 @@ thing before its parts, part, cell, range). Flow: a doctor with kept marks opens
 list → taps a row → the note opens at that place; or taps "Remove" → the mark leaves the list and the note at once →
 "Removed from My marks." with Undo for 6 seconds → Undo puts it back, or the toast goes and
 `DELETE /v1/learning/highlights/:id` is sent. **Where it opens:** beside the note where Ask Rx is a side panel (a
-tablet on its side, the web; it takes Ask Rx's place and the explanation's, and each keeps its state), a drawer from
+tablet on its side, the web; it takes Ask Rx's place, and each keeps its state), a drawer from
 the right, 420 wide, on a tablet held upright, a tall sheet on a phone. **Doors:** "My marks" with its count at the foot of the
 section list, the Contents drawer and a phone's Contents sheet (which closes first), the yellow tab of a kept whole thing in the note (a 44 px button named for what it is on:
 "Kept from Rx: Row, Inflammatory. Opens in My marks"; the row it opens is edged for 2.4 seconds), and the link

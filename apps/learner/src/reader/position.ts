@@ -57,13 +57,14 @@ export function blockAtLine(ids: readonly string[], heights: ReadonlyMap<string,
 /**
  * The first block whose top is in the reading area at scroll offset `scrollY` (`view` tall): where Listen starts (PR 194
  * review U2), not the block cut at the top edge, whose start the doctor has scrolled past. When no block's top is in
- * view (one long block fills the screen), the block on the reading line.
+ * view (one long block fills the screen), the block on the reading line. Never one in the margin (no height of its own):
+ * that stands where the block before it starts.
  */
 export function firstBlockInView(ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, scrollY: number, view: number): string | undefined {
   let y = base;
   for (const id of ids) {
-    if (y >= scrollY - 1) return view > 0 && y > scrollY + view ? blockAtLine(ids, heights, base, scrollY) : id;
     const h = heights.get(id);
+    if (y >= scrollY - 1 && h !== 0) return view > 0 && y > scrollY + view ? blockAtLine(ids, heights, base, scrollY) : id;
     if (h === undefined) break;
     y += h;
   }

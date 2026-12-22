@@ -1,6 +1,6 @@
 import type { Block } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { besideBlocks, inkedBeside } from './beside';
+import { besideBlocks, inkedBeside, takenBeside } from './beside';
 
 const b = (type: Block['type'], id: string) => ({ type, id }) as Block;
 const none = new Set<string>();
@@ -26,5 +26,11 @@ describe('what stands in the margin (ADR-0035 §5)', () => {
     expect(hosts(blocks, inkedBeside([{ block: 'm' }], blocks))).toEqual([]);
     // A note in the left margin, or ink on the paragraph's words, is in nothing's way.
     expect(hosts(blocks, inkedBeside([{ block: 'p', side: 'left' }, { block: 'p' }, { block: 'q', side: 'right' }], blocks))).toEqual([['p', 'm', false]]);
+  });
+  it('a place her pen has taken stays hers; a note written beside what already stands there moves nothing', () => {
+    const was = new Set(['p']);
+    expect([...takenBeside(was, new Set(['q']), () => false)]).toEqual(['p', 'q']);
+    expect(takenBeside(was, new Set(['q']), (id) => id === 'q')).toBe(was);
+    expect(takenBeside(was, new Set(), () => false)).toBe(was);
   });
 });

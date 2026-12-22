@@ -1,4 +1,5 @@
 import type { Confidence, OptionKey, Question } from '@skillrx/contracts';
+import type { ReactNode } from 'react';
 import { QuestionCard } from './QuestionCard';
 import { QuestionMore } from './QuestionMore';
 import { answerKey, type Answer } from './useAnswers';
@@ -27,13 +28,14 @@ interface Args {
  * whether the doctor met it in the warm-up (missed there, it comes back here, canon 07 part 4).
  */
 export function noteQuestion({ questions, answers, misses, onAnswer, onRetry, onExplain, onTaught, onAsk, inked, revealed, fromRx }: Args) {
-  return (qid: string) => {
+  return (qid: string, ring?: ReactNode) => {
     const q = questions.get(qid);
     if (!q) return null;
     const warm = answers[answerKey('warmup', qid)];
     return (
       <QuestionCard
         question={q}
+        ring={ring}
         answer={answers[answerKey('note', qid)]}
         misses={misses[qid] ?? 0}
         backFromWarmup={warm?.status === 'done' && warm.correct === false}

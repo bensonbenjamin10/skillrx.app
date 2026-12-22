@@ -33,6 +33,8 @@ interface Props {
   held?: boolean;
   /** What stands in the margin beside the answered question (`QuestionMore`); absent where her pen has that margin. */
   more?: (answer: Answer & { status: 'done' }) => ReactNode;
+  /** Rx's ring round the question: round its band, never what stands beside it. */
+  ring?: ReactNode;
 }
 
 /**
@@ -40,7 +42,7 @@ interface Props {
  * reason show under the options. Nothing opens over the note: the rest stands in the margin where there is one, and
  * behind a link where there is not (a phone, a question in a case's box).
  */
-export function QuestionCard({ question: q, answer, misses, backFromWarmup, seenInWarmup = false, onAnswer, onRetry, onExplain, locked = false, held = false, more }: Props) {
+export function QuestionCard({ question: q, answer, misses, backFromWarmup, seenInWarmup = false, onAnswer, onRetry, onExplain, locked = false, held = false, more, ring }: Props) {
   const t = useReaderTheme();
   const grow = useGrown();
   const [picked, setPicked] = useState<OptionKey | null>(null);
@@ -81,6 +83,7 @@ export function QuestionCard({ question: q, answer, misses, backFromWarmup, seen
       <QuestionBand label={label} stem={q.stem} options={q.options} stateOf={(k) => (kept ? checkOption('wrong', k, answer, null, q.correct) : optionState(k, answer, picked, q.correct))} onPick={open ? setPicked : undefined}>
         {foot}
       </QuestionBand>
+      {ring}
     </Beside>
   );
 }

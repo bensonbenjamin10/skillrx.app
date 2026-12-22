@@ -75,7 +75,7 @@ function readerBar(width: number, columnLeft: number, contentWidth: number): { b
 
 export const READER_ASIDES = {
   /** The section list's width. */
-  sections: { tablet: 220, desktop: 280 },
+  sections: 280,
   /** Ask Rx beside the note: its panel's width as drawn, the least it is given (narrower, it opens as the sheet), and the docked card's width. */
   rx: 440,
   rxMin: 336,
@@ -152,7 +152,7 @@ export function readerLayoutFor(width: number, panelOpen = false, height = 0, we
   const panelWidth = upright || beside < READER_ASIDES.rxMin ? 0 : Math.min(READER_ASIDES.rx, beside);
   const open = panelOpen ? panelWidth : 0;
   // The list stands beside the note only where the margin fits too: the words' own margin comes before it.
-  const list = READER_ASIDES.sections[layoutClass];
+  const list = READER_ASIDES.sections;
   const fits = (room: number) => !upright && marginIn(room - list, cap, true) !== null;
   const sectionsWidth = fits(width - open) && !listHidden ? list : 0;
   const room = width - open - sectionsWidth;

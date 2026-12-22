@@ -81,7 +81,7 @@ export function usePosition(
   /** The scroll view's visible height, from its last scroll (0 until the doctor scrolls). */
   const view = useRef(0);
   /**
-   * Her place held on the screen while the column reflows (the explanation panel opening or closing moves the column and
+   * Her place held on the screen while the column reflows (a panel opening or closing moves the column and
    * re-wraps its lines, review M4; the window turned or resized, R1-175): a block and how far the view's top is into it
    * (`anchor.ts`), and until when to hold it.
    */
@@ -182,13 +182,13 @@ export function usePosition(
    * Holds block `id` where it is on the screen through the reflow that is about to happen (call it before opening or
    * closing the side panel), so the doctor's line does not jump: the question they answered stays in view, in place.
    */
-  const keepInView = useCallback((id: string) => {
+  const keepInView = useCallback((id: string, itself = false) => {
     const a = base.current === null ? null : anchorOfBlock(blockIds, heights.current, base.current, y.current, id, width.current);
     if (!a) return;
     // The saved place is not put back over it: the doctor is working here now.
     target.current = null;
     setStoppedAt(null);
-    anchor.current = { ...a, until: Date.now() + HOLD_PANEL_MS, applied: false };
+    anchor.current = { ...a, itself, until: Date.now() + HOLD_PANEL_MS, applied: false };
   }, [blockIds]);
 
   /**

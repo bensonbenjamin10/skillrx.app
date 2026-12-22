@@ -31,8 +31,19 @@ export function besideBlocks(blocks: readonly Block[], inked: ReadonlySet<string
   return out;
 }
 
-/** The blocks whose place in the margin is taken by her pen: a note in the right margin, or ink on the block itself where that is a mnemonic. */
+/** The blocks where her pen has written beside the words or on what goes there: a note in the right margin, or ink on the block itself where that is a mnemonic. */
 export function inkedBeside(lines: readonly Pick<InkLine, 'block' | 'side'>[], blocks: readonly Block[]): Set<string> {
   const mnemonics = new Set(blocks.flatMap((b) => (b.type === 'mnemonic' ? [b.id] : [])));
   return new Set(lines.flatMap((l) => (l.side === 'right' || mnemonics.has(l.block) ? [l.block] : [])));
+}
+
+/**
+ * The blocks whose place in the margin is her pen's, from what was taken before (`was`) and where she has ink now. Once
+ * taken it stays so for the visit, and a mnemonic she wrote on stays in the text. A note she writes in the margin while
+ * something already stands there (`standing`) takes nothing, so nothing moves from beside her pen. `was` itself where
+ * nothing is new. Pure.
+ */
+export function takenBeside(was: ReadonlySet<string>, inked: ReadonlySet<string>, standing: (id: string) => boolean): ReadonlySet<string> {
+  const added = [...inked].filter((id) => !was.has(id) && !standing(id));
+  return added.length ? new Set([...was, ...added]) : was;
 }

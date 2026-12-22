@@ -15,6 +15,8 @@ describe('reading position', () => {
     expect(firstBlockInView(ids, heights, 0, 200, 600)).toBe('c');
     expect(firstBlockInView(ids, heights, 0, 0, 600)).toBe('a');
     expect(firstBlockInView(ids, heights, 0, 108, 600)).toBe('b');
+    // A mnemonic in the margin (no height) is never where it starts: its place on the screen is the block's before it.
+    expect(firstBlockInView(ids, new Map(heights).set('b', 0), 0, 108, 600)).not.toBe('b');
     // One long block fills the view (d from 500, view 300 tall at 520): no top in view, the block on the reading line.
     expect(firstBlockInView(ids, heights, 0, 520, 300)).toBe('d');
   });

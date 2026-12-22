@@ -3,7 +3,7 @@ import { readerTheme } from '@skillrx/tokens';
 import { ReaderScreen, useReaderLayout, type ReaderScroll } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
-import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { View } from 'react-native';
 import type { BesideBlock } from './beside';
 import { BlockView } from './BlockView';
@@ -15,6 +15,7 @@ import { Explanation } from './Explanation';
 import { ExplanationSheet } from './ExplanationSheet';
 import { askingBlock, blockNoun, missedAt, openBlocks, pageLabel, plain, questionIndex, reachedShown, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { useSelectionActions } from './pill/useSelectionActions';
+import { focusNoteIfLost } from './rx/domSelection';
 import { NOTE_MARK } from './rx/select';
 import { useHighlights } from './rx/useHighlights';
 import { useNoteSelection } from './rx/useNoteSelection';
@@ -185,7 +186,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   // The frame as ReaderScreen will draw it, panel open or not: the trust line and what stands in the margin follow it (M3).
   const panel = myMarks.panel ?? rx.panel;
   const layout = useReaderLayout(!!panel, listHidden);
-  const { beside, inMargin, inked } = useBeside(shown, ink.source?.lines ?? null, ink.shown, layout.asideWidth > 0);
+  const { beside, inMargin, inked } = useBeside({ shown, blocks, source: pen.source, room: layout.asideWidth > 0, answered: (qid) => answers[answerKey('note', qid)]?.status === 'done' });
   const question = noteQuestion({
     questions, answers, misses, revealed: listen.revealed, fromRx,
     onAnswer: (qid, chosen, c) => void answer('note', qid, chosen, c),
@@ -196,6 +197,14 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     inked: (qid) => inked.has(askingBlock(blocks, qid) ?? ''),
   });
 
+  // The window made room for a margin while the sheet was open: the same words stand there now, and the link they were
+  // opened from is gone, so the note takes the keyboard.
+  const inPlace = !!explaining && layout.asideWidth > 0 && blocks.some((b) => b.type === 'question' && b.questionId === explaining && !inked.has(b.id));
+  useEffect(() => {
+    if (!inPlace) return;
+    setExplaining(null);
+    setTimeout(focusNoteIfLost, 400);
+  }, [inPlace]);
   const explained = explaining ? questions.get(explaining) : undefined;
   const explainedAnswer = explaining ? answers[answerKey('note', explaining)] : undefined;
   const teaches = explained && taughtAt(explained);
@@ -214,8 +223,8 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const [paneled, setPaneled] = useState(!!panel);
   useLayoutEffect(() => {
     if (paneled === !!panel) return;
-    const by = heldFor.current && nearView(heldFor.current) ? heldFor.current : current;
-    if (!panel && by) keepInView(by);
+    const from = heldFor.current && nearView(heldFor.current) ? heldFor.current : null;
+    if (!panel && (from ?? current)) keepInView((from ?? current)!, !!from);
     setPaneled(!!panel);
   }, [paneled, panel, current, keepInView, nearView]);
 

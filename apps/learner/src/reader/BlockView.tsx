@@ -38,7 +38,7 @@ interface Props {
   pageRef: string | null;
   mark: BlockMark['mark'] | undefined;
   /** Renders one of the topic's questions as a quick check (a question block, a case step). */
-  question: (questionId: string) => ReactNode;
+  question: (questionId: string, ring?: ReactNode) => ReactNode;
   /** The block's height, its spacing included (heights stay current on the web; positions do not). */
   onLayout: (id: string, height: number) => void;
   /** The type of the block after it in the text: how far off that one stands (`spaceUnder`). */
@@ -83,12 +83,13 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout, next, a
         {/* Its own view, so Rx's ring is drawn round the block itself, clear of the space under it. */}
         <Beside aside={aside?.view} holds={aside?.holds}>
           <LitBlock id={b.id}>{render(b, pageRef, question, inMargin)}</LitBlock>
-          <RxBlockRing block={b} />
+          {b.type === 'question' ? null : <RxBlockRing block={b} />}
           {inkHere ? <InkLayer block={b.id} space="px" /> : null}
         </Beside>
         <RxLaneNumbers numbers={rx.numbers} />
         {PEN_ON && !inMargin ? <InkCards block={b.id} /> : null}
         {inMargin ? null : <SectionNoteCard notes={notes?.after.get(b.id)} spaced />}
+        {aside && PEN_ON ? <InkCards block={aside.id} /> : null}
         {aside ? <SectionNoteCard notes={notes?.after.get(aside.id)} spaced /> : null}
         {/* Her margin notes beside the block, over its whole view: its row in the column (R1-174). No `overflow: 'hidden'`
             on this view or any view above it up to the ScrollView: the notes and their tabs stand outside it, in the margin
@@ -99,7 +100,7 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout, next, a
   );
 }
 
-function render(b: Block, pageRef: string | null, question: (id: string) => ReactNode, inMargin: boolean): ReactNode {
+function render(b: Block, pageRef: string | null, question: Props['question'], inMargin: boolean): ReactNode {
   switch (b.type) {
     case 'heading':
       return <Heading block={b} pageRef={pageRef} />;
@@ -120,7 +121,7 @@ function render(b: Block, pageRef: string | null, question: (id: string) => Reac
     case 'algorithm':
       return <AlgorithmView block={b} pageRef={pageRef} />;
     case 'question':
-      return question(b.questionId);
+      return question(b.questionId, <RxBlockRing block={b} />);
     case 'image':
       return <ImageView block={b} pageRef={pageRef} />;
     case 'labelled-image':
