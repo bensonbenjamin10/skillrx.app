@@ -1,0 +1,2035 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hdrphys-qa-emergencies",
+    "title": "HDR brachytherapy physics: applicator commissioning, daily and source-exchange QA, and the stuck-source emergency",
+    "book": "perez-brady-8e",
+    "chapter": 23,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "HDR daily QA",
+      "Applicator commissioning",
+      "Source position check",
+      "Timer linearity check",
+      "HDR emergency procedure",
+      "AAPM MPPG 13.a"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1740,
+      "to": 1792
+    },
+    "guidelines": [
+      "AAPM TG-59: HDR brachytherapy treatment delivery (Kubo, Med Phys 1998)",
+      "AAPM TG-56: code of practice for brachytherapy physics (Nath, Med Phys 1997)",
+      "AAPM MPPG 13.a: HDR brachytherapy, part A (JACMP 2023)",
+      "GEC-ESTRO recommendations (III): applicator commissioning and reconstruction (Hellebust, Radiother Oncol 2010)",
+      "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-hpq-ruler",
+    "q-hpq-stuck"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hpq-team",
+      "level": 1,
+      "text": "Who does what on an HDR day",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-roles",
+      "content": [
+        {
+          "text": "AAPM "
+        },
+        {
+          "text": "TG-59",
+          "bold": true
+        },
+        {
+          "text": " sets out the HDR team. The "
+        },
+        {
+          "text": "radiation oncologist",
+          "bold": true
+        },
+        {
+          "text": " inserts the applicator, writes the prescription and approves the plan. The "
+        },
+        {
+          "text": "nurse",
+          "bold": true
+        },
+        {
+          "text": " looks after the patient's comfort and condition. "
+        },
+        {
+          "text": "Therapists",
+          "bold": true
+        },
+        {
+          "text": " image for localisation, often run the daily checks and deliver the treatment. A "
+        },
+        {
+          "text": "dosimetrist or physicist",
+          "bold": true
+        },
+        {
+          "text": " reconstructs the applicator and optimises the plan. A "
+        },
+        {
+          "text": "physicist who did not make the plan",
+          "bold": true
+        },
+        {
+          "text": " checks it and owns the source calibration. US rules require the oncologist and the physicist to be "
+        },
+        {
+          "text": "present during delivery",
+          "bold": true
+        },
+        {
+          "text": ", ready to enter the room if the source does not retract. Who does each job varies by department; what matters is that everybody knows who does it. The newer AAPM practice guideline "
+        },
+        {
+          "text": "MPPG 13.a",
+          "bold": true
+        },
+        {
+          "text": " (2023) restates these roles as a minimum standard."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-independent",
+      "content": [
+        {
+          "text": "The checker must not be the planner.",
+          "bold": true
+        },
+        {
+          "text": " A physicist watching over a dosimetrist's shoulder as the plan is made catches few errors, because the watcher follows the same reasoning. In a department with one physicist, the dosimetrist should make the plan so that the physicist can check it independently."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hpq-before",
+      "style": "number",
+      "items": [
+        {
+          "id": "b-hpq-before-i1",
+          "text": [
+            {
+              "text": "Right patient, right plan, right prescription and fraction number."
+            }
+          ]
+        },
+        {
+          "id": "b-hpq-before-i2",
+          "text": [
+            {
+              "text": "The source strength and calibration date on the console agree with the plan."
+            }
+          ]
+        },
+        {
+          "id": "b-hpq-before-i3",
+          "text": [
+            {
+              "text": "Each transfer tube runs from the right port to the right channel. Gynaecological sets have "
+            },
+            {
+              "text": "keyed connectors",
+              "bold": true
+            },
+            {
+              "text": "; interstitial needles do not, so check them against a written map."
+            }
+          ]
+        },
+        {
+          "id": "b-hpq-before-i4",
+          "text": [
+            {
+              "text": "Needles and catheters are back where they were on the planning images: buttons snug, depth marks at the skin, and needle depth confirmed before each fraction of a multi-fraction implant."
+            }
+          ]
+        },
+        {
+          "id": "b-hpq-before-i5",
+          "text": [
+            {
+              "text": "During delivery, watch the patient on video and the source progress on the console."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-after",
+      "content": [
+        {
+          "text": "After every treatment the operator confirms that the source is home in four ways: the console says the treatment ended; the "
+        },
+        {
+          "text": "room monitor",
+          "bold": true
+        },
+        {
+          "text": " reads background; a "
+        },
+        {
+          "text": "handheld survey meter",
+          "bold": true
+        },
+        {
+          "text": " at the patient reads background; and the same meter at the unit reads normal. Only then is the applicator removed and the patient allowed to leave. Why the console alone is never enough is in \"HDR afterloading: quality assurance, radiation protection and emergencies\"."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hpq-team-pearl",
+      "content": [
+        {
+          "text": "Plan by one person, check by another; survey the patient after every fraction.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpq-onephys",
+      "questionId": "q-hpq-onephys"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpq-survey4",
+      "questionId": "q-hpq-survey4"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpq-daily",
+      "level": 1,
+      "text": "Daily QA in the order it is done",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-daily-intro",
+      "content": [
+        {
+          "text": "Daily checks prove the system is "
+        },
+        {
+          "text": "working safely and doing what it was told",
+          "bold": true
+        },
+        {
+          "text": " before the first patient, usually in "
+        },
+        {
+          "text": "under 15 minutes",
+          "bold": true
+        },
+        {
+          "text": ". They run as a sequence: each step assumes the last one passed, and any failure goes to the physicist before treatment. A convenient set-up is a needle or catheter placed in a well chamber, connected to one channel, with a single dwell of about 20 seconds programmed."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hpq-daily-table",
+      "caption": "Daily safety checks for an HDR unit, in sequence (after AAPM TG-59 and MPPG 13.a)",
+      "rowHeaders": true,
+      "columns": [
+        "Check",
+        "How",
+        "Passes when"
+      ],
+      "rows": [
+        {
+          "id": "r-hpq-d-av",
+          "cells": [
+            [
+              {
+                "text": "Video and intercom"
+              }
+            ],
+            [
+              {
+                "text": "Look and talk"
+              }
+            ],
+            [
+              {
+                "text": "Patient can be seen and heard"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpq-d-meter",
+          "cells": [
+            [
+              {
+                "text": "Survey meter"
+              }
+            ],
+            [
+              {
+                "text": "Hold it in a fixed spot, for example touching the unit"
+              }
+            ],
+            [
+              {
+                "text": "Reading matches the expected value"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpq-d-lock",
+          "cells": [
+            [
+              {
+                "text": "Unlocked transfer tube"
+              }
+            ],
+            [
+              {
+                "text": "Attach a tube but leave its lock open; try to start"
+              }
+            ],
+            [
+              {
+                "text": "Unit refuses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpq-d-noapp",
+          "cells": [
+            [
+              {
+                "text": "No applicator on the tube"
+              }
+            ],
+            [
+              {
+                "text": "Lock the tube with nothing on its far end; try to start"
+              }
+            ],
+            [
+              {
+                "text": "Check cable detects it; unit refuses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpq-d-door",
+          "cells": [
+            [
+              {
+                "text": "Door open at start"
+              }
+            ],
+            [
+              {
+                "text": "Connect the well-chamber needle; leave the door open; try to start"
+              }
+            ],
+            [
+              {
+                "text": "Unit refuses and names the door"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpq-d-lights",
+          "cells": [
+            [
+              {
+                "text": "Source-out indicators"
+              }
+            ],
+            [
+              {
+                "text": "Close the door; start"
+              }
+            ],
+            [
+              {
+                "text": "Console light, room-monitor light and the unit's own detector all show source out"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpq-d-doorint",
+          "cells": [
+            [
+              {
+                "text": "Door opened during a run"
+              }
+            ],
+            [
+              {
+                "text": "Open the door with the source out"
+              }
+            ],
+            [
+              {
+                "text": "Source retracts within seconds"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpq-d-estop",
+          "cells": [
+            [
+              {
+                "text": "Emergency off"
+              }
+            ],
+            [
+              {
+                "text": "Restart; press emergency off"
+              }
+            ],
+            [
+              {
+                "text": "Source retracts at once; unit needs a reset"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpq-d-int",
+          "cells": [
+            [
+              {
+                "text": "Interrupt"
+              }
+            ],
+            [
+              {
+                "text": "Restart; press interrupt"
+              }
+            ],
+            [
+              {
+                "text": "Source retracts at once"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpq-d-timer",
+          "cells": [
+            [
+              {
+                "text": "Timer end"
+              }
+            ],
+            [
+              {
+                "text": "Restart; let the run finish"
+              }
+            ],
+            [
+              {
+                "text": "Source retracts at the set time"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-position",
+      "content": [
+        {
+          "text": "Source position",
+          "bold": true
+        },
+        {
+          "text": " is the core dosimetric check. The unit can place the source reproducibly to better than a millimetre; the usual tolerance, and the US regulatory requirement, is "
+        },
+        {
+          "text": "within 1 mm",
+          "bold": true
+        },
+        {
+          "text": ". Three methods are used. A "
+        },
+        {
+          "text": "ruler with a camera",
+          "bold": true
+        },
+        {
+          "text": ": send the active source to a programmed distance, read where the tip of the capsule sits on the scale, and subtract the known tip-to-centre distance. Use the "
+        },
+        {
+          "text": "active source, not the check cable",
+          "bold": true
+        },
+        {
+          "text": ", because on some units the check cable stops at a different point. A "
+        },
+        {
+          "text": "well-chamber insert",
+          "bold": true
+        },
+        {
+          "text": " with lead and plastic bands (the method published by DeWerd's group): at the edge of a band the reading changes by about "
+        },
+        {
+          "text": "3.5% per millimetre",
+          "bold": true
+        },
+        {
+          "text": ", and the ratio of the edge reading to the plateau reading cancels decay, timer and air-density effects, so it takes under a minute without entering the room. A "
+        },
+        {
+          "text": "film autoradiograph",
+          "bold": true
+        },
+        {
+          "text": " with a marker radiograph is slower and less precise for daily use but ideal for commissioning."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-timer-daily",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "dose consistency",
+          "bold": true
+        },
+        {
+          "text": ", take a well-chamber reading for a fixed set time and compare it with the baseline from the source calibration, "
+        },
+        {
+          "text": "corrected for decay",
+          "bold": true
+        },
+        {
+          "text": ": expected reading = baseline × e^(−0.693 t / 73.8) for iridium-192, with t in days. It should agree within "
+        },
+        {
+          "text": "1%",
+          "bold": true
+        },
+        {
+          "text": ". A difference means a timer change, a change in transit time, or "
+        },
+        {
+          "text": "anomalous decay",
+          "bold": true
+        },
+        {
+          "text": " (sources with a radioactive contaminant have been delivered), and the cause is then tracked down. A timer that runs slightly fast or slow against a clock does no harm; what matters is that it is "
+        },
+        {
+          "text": "linear and consistent",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-agree",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "source strength",
+          "bold": true
+        },
+        {
+          "text": " for the day must match, within about "
+        },
+        {
+          "text": "0.5%",
+          "bold": true
+        },
+        {
+          "text": ", in four places: the treatment console, the planning system, the independent check software and the paper or electronic decay table. All four must use the "
+        },
+        {
+          "text": "same half-life",
+          "bold": true
+        },
+        {
+          "text": " and the right date and time. The "
+        },
+        {
+          "text": "date format",
+          "bold": true
+        },
+        {
+          "text": " must be the one each computer expects."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpq-date-trap",
+      "title": "Where people go wrong: 03/04 is two different days",
+      "content": [
+        {
+          "text": "One computer reads 03/04 as 3 April, another as 4 March. For an iridium source a month of decay error is about "
+        },
+        {
+          "text": "25% in source strength, and so in every dwell time",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Use the ISO format (2026-04-03) wherever the software allows, and compare the strength shown on every system, not just the date.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpq-ruler",
+      "questionId": "q-hpq-ruler"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpq-decay",
+      "questionId": "q-hpq-decay"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpq-lock",
+      "questionId": "q-hpq-lock"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpq-commission",
+      "level": 1,
+      "text": "At a source exchange, and when an applicator is new",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-exchange",
+      "content": [
+        {
+          "text": "Each "
+        },
+        {
+          "text": "new source",
+          "bold": true
+        },
+        {
+          "text": " adds checks to the daily set. "
+        },
+        {
+          "text": "Calibrate",
+          "bold": true
+        },
+        {
+          "text": " it in a well chamber calibrated for that source model and compare with the certificate (method and action levels in \"Brachytherapy sources, source strength and calibration\"; the standard uncertainty of a well-chamber calibration is about 2%). "
+        },
+        {
+          "text": "Enter the strength",
+          "bold": true
+        },
+        {
+          "text": " in the planning system and the console, watching the units: a system that defaults to a different quantity is a classic error. Test the "
+        },
+        {
+          "text": "unit's battery",
+          "bold": true
+        },
+        {
+          "text": ": start a run, cut the mains breaker, confirm the source retracts and the record is saved, restore power and confirm the treatment resumes where it stopped. Test the "
+        },
+        {
+          "text": "room monitor's battery",
+          "bold": true
+        },
+        {
+          "text": " by unplugging it and repeating its check. Then check "
+        },
+        {
+          "text": "timer linearity",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-linearity",
+      "content": [
+        {
+          "text": "Timer linearity uses several well-chamber readings at increasing set times. The "
+        },
+        {
+          "text": "free-running reading rate",
+          "bold": true
+        },
+        {
+          "text": " between two settings is R′ = (R₂ − R₁) ÷ (t₂ − t₁); the extra signal collected while the source travels in and out is the same for both readings, so it "
+        },
+        {
+          "text": "cancels",
+          "bold": true
+        },
+        {
+          "text": ". About five readings give four rates, which should agree within "
+        },
+        {
+          "text": "0.5%",
+          "bold": true
+        },
+        {
+          "text": ". The leftover signal gives an "
+        },
+        {
+          "text": "effective transit time",
+          "bold": true
+        },
+        {
+          "text": ". Worked example: 10 s gives 10.12 nC, 20 s gives 20.10 nC and 40 s gives 40.06 nC. R′ = (20.10 − 10.12) ÷ 10 = "
+        },
+        {
+          "text": "0.998 nC/s",
+          "bold": true
+        },
+        {
+          "text": ", and (40.06 − 20.10) ÷ 20 = 0.998 nC/s, so the timer is linear. Effective transit time = (10.12 − 0.998 × 10) ÷ 0.998 ≈ "
+        },
+        {
+          "text": "0.14 s",
+          "bold": true
+        },
+        {
+          "text": ". Its absolute size matters less than that it "
+        },
+        {
+          "text": "stays the same",
+          "bold": true
+        },
+        {
+          "text": " from source to source."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-applicator",
+      "content": [
+        {
+          "text": "An applicator must be "
+        },
+        {
+          "text": "commissioned before its first patient",
+          "bold": true
+        },
+        {
+          "text": " (AAPM TG-56; GEC-ESTRO recommendations on applicator commissioning and reconstruction, Hellebust 2010; MPPG 13.a). Inspect it for cracks and loose parts. Measure its "
+        },
+        {
+          "text": "physical length",
+          "bold": true
+        },
+        {
+          "text": " and confirm the unit reaches the intended first dwell with the transfer tube that goes with it. Find where the source actually stops inside each channel with a "
+        },
+        {
+          "text": "film autoradiograph",
+          "bold": true
+        },
+        {
+          "text": " and a radiograph of the "
+        },
+        {
+          "text": "marker wires",
+          "bold": true
+        },
+        {
+          "text": ", or with CT: the result is the "
+        },
+        {
+          "text": "offset",
+          "bold": true
+        },
+        {
+          "text": " between the applicator tip or marker and the first dwell position, and the true "
+        },
+        {
+          "text": "source path",
+          "bold": true
+        },
+        {
+          "text": " in curved channels. Check how the applicator shows on "
+        },
+        {
+          "text": "CT and MRI",
+          "bold": true
+        },
+        {
+          "text": ": plastic applicators are visible on both, titanium causes MRI artefacts, and MRI needs markers that give signal. Build or verify the "
+        },
+        {
+          "text": "applicator library",
+          "bold": true
+        },
+        {
+          "text": " in the planning system against these measurements. Applicators fit only their own maker's system. Repeat the checks periodically and after any damage."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hpq-ovoid-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "e85ac9c59d4e858464263e727575232de0ac5cb193eccf8de7140e11da76bbdf",
+        "width": 600,
+        "height": 719
+      },
+      "alt": "Four grey film images of a pair of curved ovoid applicators seen end-on, 22 mm ovoids on the left and 26 mm on the right. Along each curved channel, green squares mark the vendor's library dwell positions and blue and orange squares or crosses mark positions measured on the film. Small dots mark holes around the rim. The lower two panels show clusters of repeated measurements at a few positions.",
+      "caption": "Commissioning curved ovoid channels on radiochromic film: each measured dwell position (blue, orange) is compared with the library position (green) that the planning system will use. The lower panels show repeated measurements at a few positions, as a periodic QA check would.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Measured versus vendor library dwell positions in 22 mm and 26 mm lunar ovoids on radiochromic film (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13722779/",
+        "licence": "cc-by-4.0",
+        "credit": "Figure: J Appl Clin Med Phys 2026;27(11):e70887, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-mm",
+      "content": [
+        {
+          "text": "Why chase a millimetre? Close to an applicator the dose falls steeply, so a systematic error in where the source stops, or in how the applicator is reconstructed, moves dose straight into the organs. Tanderup and colleagues (2008), whose analysis underpins the GEC-ESTRO commissioning and reconstruction recommendations, found that each "
+        },
+        {
+          "text": "1 mm",
+          "bold": true
+        },
+        {
+          "text": " systematic shift of a tandem-ring applicator in the anterior-posterior direction changes bladder and rectum "
+        },
+        {
+          "text": "D2cm³ by about 5 to 6%",
+          "bold": true
+        },
+        {
+          "text": "; shifts in other directions change dose-volume parameters by under 4% per mm. Errors that small are invisible on the plan and add up over every fraction."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpq-ring-trap",
+      "title": "Where people go wrong: trusting the nominal path in a ring",
+      "content": [
+        {
+          "text": "In a "
+        },
+        {
+          "text": "ring or ovoid",
+          "bold": true
+        },
+        {
+          "text": ", the cable runs against the outer wall of the curved channel, so the source stops a few millimetres from where a simple geometric model of the channel puts it, and the first dwell is not at the nominal tip. "
+        },
+        {
+          "text": "Measure the real dwell positions of every curved applicator and use those in the library",
+          "bold": true
+        },
+        {
+          "text": ", not the drawing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpq-linear",
+      "questionId": "q-hpq-linear"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpq-ring",
+      "questionId": "q-hpq-ring"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpq-units",
+      "questionId": "q-hpq-units"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpq-emergency",
+      "level": 1,
+      "text": "When the source will not come home",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-emerg-intro",
+      "content": [
+        {
+          "text": "The retraction chain has several links: the "
+        },
+        {
+          "text": "interrupt",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "emergency-off",
+          "bold": true
+        },
+        {
+          "text": " buttons on the console, more "
+        },
+        {
+          "text": "emergency-off switches",
+          "bold": true
+        },
+        {
+          "text": " in the room and on the unit, a "
+        },
+        {
+          "text": "hand crank",
+          "bold": true
+        },
+        {
+          "text": " that winds the cable back, and finally "
+        },
+        {
+          "text": "manual removal",
+          "bold": true
+        },
+        {
+          "text": ". The basic steps and the dose limits are in \"HDR afterloading: quality assurance, radiation protection and emergencies\". This section covers the decisions that are easy to get wrong under pressure."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hpq-emerg-alg",
+      "title": "Source fails to retract: decisions in order",
+      "nodes": [
+        {
+          "id": "n-hpq-monitor",
+          "text": "After interrupt or emergency-off at the console, does the room monitor still show radiation?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Enter with a survey meter, survey the patient and the unit, then remove the applicator."
+            },
+            {
+              "label": "Yes",
+              "to": "n-hpq-inroom"
+            }
+          ]
+        },
+        {
+          "id": "n-hpq-inroom",
+          "text": "Enter with a survey meter. Press an in-room emergency-off, then turn the hand crank. Does the meter fall to background at the patient?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Source is in the safe. Survey, record times, call the vendor; the unit stays out of use."
+            },
+            {
+              "label": "No",
+              "to": "n-hpq-where"
+            }
+          ]
+        },
+        {
+          "id": "n-hpq-where",
+          "text": "Where is the source?",
+          "branches": [
+            {
+              "label": "In the applicator inside the patient",
+              "outcome": "Pull the whole applicator out still attached to its transfer tube, holding it away from the source end, and put it in the emergency container. Then take the patient out, survey the patient and note every time for the dose estimate."
+            },
+            {
+              "label": "Clearly caught in the transfer tube outside the patient",
+              "outcome": "Disconnect the applicator from the tube and take the patient out of the room, then survey the patient."
+            },
+            {
+              "label": "The unit has fallen on someone and cannot be moved; the source is near the person, not inside anyone",
+              "outcome": "Cut the braided cable well behind the capsule, never through the capsule, and lift the source end into the container with long forceps. Then free and survey the person."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-why-whole",
+      "content": [
+        {
+          "text": "Why pull the applicator out "
+        },
+        {
+          "text": "with the tube still on",
+          "bold": true
+        },
+        {
+          "text": "? A capsule that has cracked or parted from its cable can be left behind in the applicator. Take the tube off and that loose source can slip out, into the vagina or another cavity or onto the floor, with nothing around it; lift the applicator out whole and it stays inside. Disconnecting is kept for the case where the source is plainly in the tube, outside the patient, and unhooking is quicker than removing the applicator."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-cut",
+      "content": [
+        {
+          "text": "Cutting the cable is a last resort for a source that is "
+        },
+        {
+          "text": "outside the patient",
+          "bold": true
+        },
+        {
+          "text": ", for example when the unit has fallen and cannot be moved. Cut the "
+        },
+        {
+          "text": "braided cable",
+          "bold": true
+        },
+        {
+          "text": ", never the smooth capsule. If the radioactive core is set inside the cable itself, make sure several centimetres of cable lie between the cutter and the tip. "
+        },
+        {
+          "text": "Never cut the cable while the source is still in an applicator inside the patient.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpq-staffdose",
+      "content": [
+        {
+          "text": "The arithmetic explains the priorities. A 40,000 U iridium source gives "
+        },
+        {
+          "text": "40 mGy per hour at 1 m in air",
+          "bold": true
+        },
+        {
+          "text": ", about "
+        },
+        {
+          "text": "0.7 mGy per minute",
+          "bold": true
+        },
+        {
+          "text": ". Two minutes of work at about 1 m costs a rescuer roughly 1.3 mGy; at half a metre, four times that, still well inside an annual limit. Hands are the exception: at 10 cm the rate is about 70 mGy per minute, so grip the applicator away from the source end and use the long forceps for anything near it. The patient's tissue at 1 cm is getting about "
+        },
+        {
+          "text": "7 Gy per minute",
+          "bold": true
+        },
+        {
+          "text": ". So "
+        },
+        {
+          "text": "speed protects the patient, and distance (long forceps) protects the staff",
+          "bold": true
+        },
+        {
+          "text": ": go in at once, with a survey meter, and keep your body away from the applicator."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hpq-kit",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "b-hpq-kit-i1",
+          "text": [
+            {
+              "text": "In the room, always",
+              "bold": true
+            },
+            {
+              "text": ": an emergency container big enough to take a whole applicator, long-handled forceps, a cable cutter and a working survey meter."
+            }
+          ]
+        },
+        {
+          "id": "b-hpq-kit-i2",
+          "text": [
+            {
+              "text": "At the console",
+              "bold": true
+            },
+            {
+              "text": ": the written emergency procedure, posted, with the names and phone numbers of the people on call."
+            }
+          ]
+        },
+        {
+          "id": "b-hpq-kit-i3",
+          "text": [
+            {
+              "text": "Two trained people",
+              "bold": true
+            },
+            {
+              "text": ", the radiation oncologist and the physicist, available during every treatment."
+            }
+          ]
+        },
+        {
+          "id": "b-hpq-kit-i4",
+          "text": [
+            {
+              "text": "Drills",
+              "bold": true
+            },
+            {
+              "text": ": rehearse with the check cable, time each step, and log the drill."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hpq-india",
+      "content": [
+        {
+          "text": "AERB treats a stuck or detached HDR source as a "
+        },
+        {
+          "text": "radiation emergency",
+          "bold": true
+        },
+        {
+          "text": ". The centre's licence rests on a written "
+        },
+        {
+          "text": "emergency preparedness plan",
+          "bold": true
+        },
+        {
+          "text": ", a designated "
+        },
+        {
+          "text": "Radiological Safety Officer",
+          "bold": true
+        },
+        {
+          "text": " who leads the response, emergency tools and a shielded container in the treatment room, and periodic drills. After any such event the centre secures the room, estimates doses to the patient and staff, keeps the unit out of use until the supplier has inspected it, and "
+        },
+        {
+          "text": "reports the event to AERB",
+          "bold": true
+        },
+        {
+          "text": " promptly."
+        }
+      ],
+      "sources": [
+        "AERB Safety Code: Radiation Therapy Sources, Equipment and Installations (AERB/RF-MED/SC-1, Rev. 1)",
+        "Atomic Energy (Radiation Protection) Rules, 2004"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpq-disc-trap",
+      "title": "Where people go wrong: disconnecting first",
+      "content": [
+        {
+          "text": "Disconnecting the transfer tube looks quick and tidy. If the capsule has come off the cable, it can leave a loose source in the patient or on the floor. "
+        },
+        {
+          "text": "Unless the source is clearly in the tube, remove the applicator whole, tube attached, into the container.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpq-stuck",
+      "questionId": "q-hpq-stuck"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpq-cutq",
+      "questionId": "q-hpq-cutq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpq-dose",
+      "questionId": "q-hpq-dose"
+    },
+    {
+      "type": "summary",
+      "id": "b-hpq-summary",
+      "points": [
+        {
+          "id": "p-hpq-roles",
+          "text": [
+            {
+              "text": "TG-59 roles; the plan checker is never the planner; oncologist and physicist present during delivery."
+            }
+          ]
+        },
+        {
+          "id": "p-hpq-after",
+          "text": [
+            {
+              "text": "Four signs the source is home: console, room monitor, survey at patient, survey at unit."
+            }
+          ]
+        },
+        {
+          "id": "p-hpq-daily",
+          "text": [
+            {
+              "text": "Daily sequence: video, survey meter, unlocked tube, no applicator, door, lights, door interrupt, emergency off, interrupt, timer; under 15 minutes."
+            }
+          ]
+        },
+        {
+          "id": "p-hpq-pos",
+          "text": [
+            {
+              "text": "Position within 1 mm by ruler and camera (active source), well-chamber insert, or film."
+            }
+          ]
+        },
+        {
+          "id": "p-hpq-cons",
+          "text": [
+            {
+              "text": "Daily reading within 1% of the decay-projected baseline; strength in all four systems within 0.5%."
+            }
+          ]
+        },
+        {
+          "id": "p-hpq-new",
+          "text": [
+            {
+              "text": "New source: calibrate, enter in the right units, test unit and monitor batteries, timer linearity within 0.5%."
+            }
+          ]
+        },
+        {
+          "id": "p-hpq-app",
+          "text": [
+            {
+              "text": "Commission every applicator: length, offset, real path in curved channels, CT/MRI visibility, library."
+            }
+          ]
+        },
+        {
+          "id": "p-hpq-emerg",
+          "text": [
+            {
+              "text": "Stuck source: console, in-room stop, crank, then remove the applicator whole into the container; cut cable only outside the patient."
+            }
+          ]
+        },
+        {
+          "id": "p-hpq-dose",
+          "text": [
+            {
+              "text": "Patient at 1 cm about 7 Gy/min; rescuer at 1 m about 0.7 mGy/min."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hpq-onephys",
+      "stem": "A department has one physicist and one dosimetrist for its HDR service. Who should make the treatment plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The physicist, because the plan is complex"
+        },
+        {
+          "key": "B",
+          "text": "The dosimetrist, so the physicist can check the plan independently"
+        },
+        {
+          "key": "C",
+          "text": "The physicist, with the dosimetrist watching for errors"
+        },
+        {
+          "key": "D",
+          "text": "Either, as long as the oncologist signs"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Complexity tempts us to give the plan to the most expert person, but then no one is left to check it independently.",
+          "C": "Watching someone plan feels like checking, but studies show supervision during planning catches few errors.",
+          "D": "The oncologist's approval is clinical, not an independent physics check."
+        },
+        "whyRight": "An independent check needs **someone who did not make the plan**. With one physicist, the dosimetrist plans and the physicist checks.",
+        "memoryCues": [
+          "Planner ≠ checker."
+        ],
+        "allOptions": {
+          "A": "Leaves no independent check.",
+          "B": "Correct.",
+          "C": "Supervision is weak.",
+          "D": "Not a physics check."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-59 (Kubo, Med Phys 1998)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "qa",
+        "workflow"
+      ],
+      "teaches": [
+        "b-hpq-independent"
+      ]
+    },
+    {
+      "id": "q-hpq-survey4",
+      "stem": "After an HDR fraction the console reports the treatment complete. What else must be done before the applicator is removed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing; the console confirms retraction"
+        },
+        {
+          "key": "B",
+          "text": "Check the room monitor and survey the patient and the unit with a handheld meter"
+        },
+        {
+          "key": "C",
+          "text": "Run the check cable once more"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the daily QA"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The console is designed to know, which makes it feel enough, but it can report the source home when it is not.",
+          "C": "The check cable tests a path before a run; it says nothing about where the active source is now.",
+          "D": "Daily QA is not a test of this treatment's end."
+        },
+        "whyRight": "Retraction is confirmed independently: the **room monitor** at background and a **handheld survey** at the patient and at the unit. Only then is the applicator removed.",
+        "memoryCues": [
+          "Console says it; meters prove it."
+        ],
+        "allOptions": {
+          "A": "Not independent.",
+          "B": "Correct.",
+          "C": "Wrong test.",
+          "D": "Wrong test."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-59 (Kubo, Med Phys 1998)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "safety"
+      ],
+      "teaches": [
+        "b-hpq-after"
+      ]
+    },
+    {
+      "id": "q-hpq-ruler",
+      "stem": "On the daily ruler check, the source is programmed to 1500.0 mm. The camera shows the capsule tip at 1501.9 mm; the maker gives a tip-to-source-centre distance of 1.1 mm. What is the position error?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.9 mm too far: fail"
+        },
+        {
+          "key": "B",
+          "text": "0.8 mm too far: within the 1 mm tolerance"
+        },
+        {
+          "key": "C",
+          "text": "3.0 mm too far: fail"
+        },
+        {
+          "key": "D",
+          "text": "1.1 mm short: fail"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This forgets that the ruler shows the tip, not the centre of the active core.",
+          "C": "This adds the offset instead of subtracting it.",
+          "D": "This uses the offset as the error."
+        },
+        "whyRight": "Source centre = tip − tip-to-centre distance = 1501.9 − 1.1 = **1500.8 mm**, which is **0.8 mm** beyond the programmed position: within 1 mm.",
+        "memoryCues": [
+          "Ruler reads the tip; subtract to reach the centre."
+        ],
+        "allOptions": {
+          "A": "Forgot the offset.",
+          "B": "Correct.",
+          "C": "Added the offset.",
+          "D": "Misread."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          },
+          {
+            "source": "AAPM MPPG 13.a (JACMP 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "qa",
+        "calculation"
+      ],
+      "teaches": [
+        "b-hpq-position"
+      ]
+    },
+    {
+      "id": "q-hpq-decay",
+      "stem": "Twenty days after calibration, the daily well-chamber reading for a fixed time is 3% below the decay-corrected baseline. What is the right response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accept: within normal variation"
+        },
+        {
+          "key": "B",
+          "text": "Hold treatment and investigate timer, transit time or anomalous source decay"
+        },
+        {
+          "key": "C",
+          "text": "Shorten the source half-life in the planning system to match"
+        },
+        {
+          "key": "D",
+          "text": "Recalibrate the well chamber"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A few per cent sounds small, but the action level is 1%.",
+          "C": "Changing the half-life hides the problem instead of finding it.",
+          "D": "The chamber may be at fault, but jumping to recalibration skips the other causes."
+        },
+        "whyRight": "The reading should be within **1%** of the decay-projected value. A 3% shortfall points to a **timer or transit change** or **anomalous decay**, and the physicist investigates before treating.",
+        "memoryCues": [
+          "1% is the daily action level."
+        ],
+        "allOptions": {
+          "A": "Beyond action level.",
+          "B": "Correct.",
+          "C": "Hides the error.",
+          "D": "Premature."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "qa"
+      ],
+      "teaches": [
+        "b-hpq-timer-daily"
+      ]
+    },
+    {
+      "id": "q-hpq-lock",
+      "stem": "In the daily checks, a transfer tube is attached but its locking ring left open, and a run is started. What should happen, and why does it matter?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The source runs normally; the lock is cosmetic"
+        },
+        {
+          "key": "B",
+          "text": "The unit refuses; an unlocked tube can be shoved out of its port by the advancing cable, so the source misses the applicator"
+        },
+        {
+          "key": "C",
+          "text": "The source runs at half speed"
+        },
+        {
+          "key": "D",
+          "text": "The door interlock trips"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The lock looks like a small part, but it is the only thing holding the tube in the port.",
+          "C": "Speed is not altered by the lock.",
+          "D": "The door is a separate interlock."
+        },
+        "whyRight": "An unlocked tube can be **pushed out** of the indexer by the advancing cable, so the source never reaches the applicator while the console records a delivered dwell. The unit must **refuse to start**.",
+        "memoryCues": [
+          "Unlocked tube: no run."
+        ],
+        "allOptions": {
+          "A": "Dangerous.",
+          "B": "Correct.",
+          "C": "Not a feature.",
+          "D": "Different interlock."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          },
+          {
+            "source": "AAPM TG-59 (Kubo, Med Phys 1998)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "qa",
+        "safety"
+      ],
+      "teaches": [
+        "b-hpq-daily-table"
+      ]
+    },
+    {
+      "id": "q-hpq-linear",
+      "stem": "At a source change, well-chamber readings are 15 s: 15.20 nC and 30 s: 30.14 nC. What are the free-running rate and the effective transit time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.013 nC/s; 0 s"
+        },
+        {
+          "key": "B",
+          "text": "0.996 nC/s; about 0.26 s"
+        },
+        {
+          "key": "C",
+          "text": "1.008 nC/s; about 0.13 s"
+        },
+        {
+          "key": "D",
+          "text": "0.996 nC/s; about 0.13 s"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This divides one reading by its time, which includes transit signal.",
+          "C": "This averages the two readings over the two times without subtracting.",
+          "D": "The rate is right but the transit time is halved."
+        },
+        "whyRight": "R′ = (30.14 − 15.20) ÷ (30 − 15) = 14.94 ÷ 15 = **0.996 nC/s**. Effective transit time = (15.20 − 0.996 × 15) ÷ 0.996 = (15.20 − 14.94) ÷ 0.996 ≈ **0.26 s**.",
+        "memoryCues": [
+          "Subtract readings: transit cancels.",
+          "Leftover signal ÷ rate = transit time."
+        ],
+        "allOptions": {
+          "A": "Includes transit.",
+          "B": "Correct.",
+          "C": "Not a difference.",
+          "D": "Transit miscalculated."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "qa",
+        "calculation"
+      ],
+      "teaches": [
+        "b-hpq-linearity"
+      ]
+    },
+    {
+      "id": "q-hpq-ring",
+      "stem": "A centre starts using a new ring applicator. The planning system's library shows dwell positions along the ring's nominal centre line. What must be done before the first patient?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing; vendor libraries are exact"
+        },
+        {
+          "key": "B",
+          "text": "Measure the real dwell positions (film autoradiograph with markers, or CT) and confirm or correct the library"
+        },
+        {
+          "key": "C",
+          "text": "Check only the ring's diameter with a ruler"
+        },
+        {
+          "key": "D",
+          "text": "Use a larger step size to reduce errors"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Vendor libraries are a good start, which is why they are trusted, but the cable path in a curved channel can differ from the drawing by millimetres.",
+          "C": "Diameter is one part; where the source stops is the dosimetric question.",
+          "D": "Step size changes the number of dwells, not their accuracy."
+        },
+        "whyRight": "In curved channels the cable hugs the **outer wall**, so real dwell positions differ from a geometric model. **Commission** each ring with an autoradiograph or CT and use the measured positions.",
+        "memoryCues": [
+          "Curved channel: measure, do not assume."
+        ],
+        "allOptions": {
+          "A": "Not exact.",
+          "B": "Correct.",
+          "C": "Incomplete.",
+          "D": "Irrelevant."
+        },
+        "references": [
+          {
+            "source": "Hellebust TP et al. GEC-ESTRO recommendations (III), Radiother Oncol 2010"
+          },
+          {
+            "source": "AAPM TG-56 (Nath, Med Phys 1997)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "commissioning",
+        "applicators"
+      ],
+      "teaches": [
+        "b-hpq-applicator"
+      ]
+    },
+    {
+      "id": "q-hpq-units",
+      "stem": "A new iridium source arrives with a certificate in air kerma strength. Which entry error at the planning system would most likely give a large systematic dose error?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Entering the strength in the unit the software is not set to expect (for example activity in Ci instead of U)"
+        },
+        {
+          "key": "B",
+          "text": "Entering the time of calibration to the nearest minute"
+        },
+        {
+          "key": "C",
+          "text": "Rounding the strength to three significant figures"
+        },
+        {
+          "key": "D",
+          "text": "Entering the strength in U"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Minutes of decay are trivial for iridium.",
+          "C": "Three figures is about 0.1% precision.",
+          "D": "U is the correct unit for S_K."
+        },
+        "whyRight": "If the system defaults to a different quantity, every dwell time is scaled by the wrong factor and **every plan is wrong**. **Check the units on entry** and compare the displayed strength with the measured value.",
+        "memoryCues": [
+          "Units first, numbers second."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Trivial.",
+          "C": "Trivial.",
+          "D": "Correct unit."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          },
+          {
+            "source": "AAPM TG-56 (Nath, Med Phys 1997)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "qa",
+        "errors"
+      ],
+      "teaches": [
+        "b-hpq-exchange"
+      ]
+    },
+    {
+      "id": "q-hpq-stuck",
+      "stem": "During a tandem and ring treatment the console stop fails and the in-room emergency stop and hand crank do not retract the source. The survey meter shows it is in the applicator. What is the next action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Disconnect the transfer tubes and wheel the patient out"
+        },
+        {
+          "key": "B",
+          "text": "Remove the applicator whole, tubes still attached, and place it in the emergency container"
+        },
+        {
+          "key": "C",
+          "text": "Cut the cable at the unit"
+        },
+        {
+          "key": "D",
+          "text": "Leave the room and call the vendor"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Disconnecting seems fastest, but if the capsule has separated, the source could stay loose in the patient.",
+          "C": "Cutting the cable is never done with the source inside the patient.",
+          "D": "Calling for help is right later, but every minute gives the patient's tissues several Gy."
+        },
+        "whyRight": "With the source in the applicator inside the patient, **remove the whole applicator with the tubes attached** and put it in the container; then take the patient out and survey.",
+        "memoryCues": [
+          "Source in patient: out whole, into the pig."
+        ],
+        "allOptions": {
+          "A": "Risks a loose source.",
+          "B": "Correct.",
+          "C": "Never with source in patient.",
+          "D": "Too slow."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          },
+          {
+            "source": "AAPM TG-59 (Kubo, Med Phys 1998)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "emergency"
+      ],
+      "teaches": [
+        "b-hpq-emerg-alg",
+        "b-hpq-why-whole"
+      ]
+    },
+    {
+      "id": "q-hpq-cutq",
+      "stem": "When may the source cable be cut, and where?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Whenever the crank fails, through the capsule"
+        },
+        {
+          "key": "B",
+          "text": "Only when the source is outside any patient and cannot be moved otherwise, through the braided cable behind the capsule"
+        },
+        {
+          "key": "C",
+          "text": "Only by the vendor engineer"
+        },
+        {
+          "key": "D",
+          "text": "At the indexer, so the source falls into the safe"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cutting through the capsule would release radioactive material.",
+          "C": "The vendor is called, but an emergency cannot wait for them.",
+          "D": "Cutting at the indexer does not return the source anywhere."
+        },
+        "whyRight": "Cutting is a **last resort** for a source **outside the patient** (for example a fallen unit). Cut the **braided cable**, never the capsule; with a source set inside the cable, see several centimetres of cable first.",
+        "memoryCues": [
+          "Never cut with the source in the patient.",
+          "Cable, not capsule."
+        ],
+        "allOptions": {
+          "A": "Wrong place and wrong time.",
+          "B": "Correct.",
+          "C": "Too slow.",
+          "D": "Meaningless."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "emergency"
+      ],
+      "teaches": [
+        "b-hpq-cut"
+      ]
+    },
+    {
+      "id": "q-hpq-dose",
+      "stem": "A physicist works 90 seconds at about 1 m from a stuck 40,000 U iridium source. Roughly what air kerma does she receive?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 1 mGy"
+        },
+        {
+          "key": "B",
+          "text": "About 10 mGy"
+        },
+        {
+          "key": "C",
+          "text": "About 100 mGy"
+        },
+        {
+          "key": "D",
+          "text": "About 1 Gy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This overestimates by ten times, perhaps by using 1 m as 30 cm.",
+          "C": "This treats the rate at 1 m as if it were in cGy.",
+          "D": "This confuses the patient's dose near the source with the rescuer's."
+        },
+        "whyRight": "40,000 U = 40,000 µGy m² h⁻¹, so at 1 m the rate is **40 mGy per hour**, about 0.67 mGy per minute; 1.5 minutes gives **about 1 mGy**.",
+        "memoryCues": [
+          "S_K in U equals µGy per hour at 1 m."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Ten times high.",
+          "C": "Hundred times high.",
+          "D": "Patient-scale dose."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          },
+          {
+            "source": "AAPM TG-43U1 (Rivard, Med Phys 2004)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "emergency",
+        "calculation"
+      ],
+      "teaches": [
+        "b-hpq-staffdose"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hpq-roles",
+      "front": "Who must be present during HDR delivery (TG-59, US rules)?",
+      "back": "The radiation oncologist and the physicist, ready to enter if the source does not retract.",
+      "sourceBlockId": "b-hpq-roles",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-indep",
+      "front": "One physicist, one dosimetrist: who plans?",
+      "back": "The dosimetrist, so the physicist can check independently.",
+      "sourceBlockId": "b-hpq-independent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-four",
+      "front": "Four confirmations that the source is home?",
+      "back": "Console end, room monitor at background, survey at the patient, survey at the unit.",
+      "sourceBlockId": "b-hpq-after",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-noint",
+      "front": "Which HDR connections have no interlock?",
+      "back": "Interstitial needles and catheters; gynaecological sets have keyed connectors.",
+      "sourceBlockId": "b-hpq-before",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-daily",
+      "front": "Name the daily interlock tests in order.",
+      "back": "Unlocked tube, no applicator, door open, source-out lights, door interrupt, emergency off, interrupt, timer end.",
+      "sourceBlockId": "b-hpq-daily-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-pos",
+      "front": "Source position tolerance and three methods?",
+      "back": "Within 1 mm; ruler and camera (active source), well-chamber insert, film autoradiograph.",
+      "sourceBlockId": "b-hpq-position",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-check",
+      "front": "Why use the active source, not the check cable, for the ruler check?",
+      "back": "On some units the check cable stops at a different distance.",
+      "sourceBlockId": "b-hpq-position",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-1pc",
+      "front": "Daily well-chamber reading action level?",
+      "back": "Within 1% of the decay-corrected baseline.",
+      "sourceBlockId": "b-hpq-timer-daily",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-agree",
+      "front": "Where must the day's source strength agree, and how closely?",
+      "back": "Console, planning system, independent check, decay table; within about 0.5%, same half-life and date format.",
+      "sourceBlockId": "b-hpq-agree",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-lin",
+      "front": "Free-running reading rate formula?",
+      "back": "R′ = (R₂ − R₁) ÷ (t₂ − t₁); transit signal cancels; rates agree within 0.5%.",
+      "sourceBlockId": "b-hpq-linearity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-batt",
+      "front": "How is the unit battery tested?",
+      "back": "Start a run, cut mains: source retracts, record saved; restore power: treatment resumes.",
+      "sourceBlockId": "b-hpq-exchange",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-app",
+      "front": "Applicator commissioning checks?",
+      "back": "Integrity, length, offset and true dwell path (film or CT), CT/MRI visibility, library verification.",
+      "sourceBlockId": "b-hpq-applicator",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-mm",
+      "front": "Effect of a 1 mm AP applicator shift on OAR D2cm³ ?",
+      "back": "About 5 to 6% per mm (Tanderup 2008); under 4% per mm in other directions.",
+      "sourceBlockId": "b-hpq-mm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-stuck",
+      "front": "Source stuck in the applicator in the patient: action?",
+      "back": "Remove the whole applicator with tubes attached into the emergency container.",
+      "sourceBlockId": "b-hpq-emerg-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-cut",
+      "front": "Rules for cutting the cable?",
+      "back": "Only with the source outside any patient; cut braided cable, never the capsule.",
+      "sourceBlockId": "b-hpq-cut",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-staff",
+      "front": "Rescuer dose rate at 1 m from 40,000 U Ir-192?",
+      "back": "About 40 mGy per hour, 0.7 mGy per minute.",
+      "sourceBlockId": "b-hpq-staffdose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-kit",
+      "front": "Emergency kit kept in the HDR room?",
+      "back": "Container for a whole applicator, long forceps, cable cutter, survey meter.",
+      "sourceBlockId": "b-hpq-kit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpq-india",
+      "front": "AERB requirements for a stuck-source event?",
+      "back": "Emergency plan, RSO, tools and container in room, drills, unit out of use, report to AERB.",
+      "sourceBlockId": "b-hpq-india",
+      "kind": "manual"
+    }
+  ]
+}

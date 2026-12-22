@@ -1,0 +1,1734 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "brachyphys-implant-systems",
+  "title": "Brachytherapy dose systems and dose specification: Manchester, Paris and the ICRU reports",
+  "book": "perez-brady-8e",
+  "chapter": 21,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 33
+   },
+   {
+    "segment": "practice",
+    "minutes": 17
+   }
+  ],
+  "aliases": [
+   "Paterson-Parker system",
+   "Paris system",
+   "Quimby system",
+   "Manchester system",
+   "Point A and point B",
+   "ICRU 58",
+   "ICRU 38 reference points",
+   "Total reference air kerma",
+   "Mean central dose"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1528,
+   "to": 1653
+  },
+  "guidelines": [
+   "ICRU Report 38 (1985)",
+   "ICRU Report 58 (1997)",
+   "ICRU Report 89 (2013)",
+   "AAPM TG-137 (Nath 2009)",
+   "ABS prostate brachytherapy consensus (2012)",
+   "IBS-GEC ESTRO-ABS CT contouring recommendations (2021)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-bis-paris",
+  "q-bis-pointa"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-bis-manchester",
+   "level": 1,
+   "text": "What a dose system is, and the Manchester and Quimby rules",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-bis-parts",
+   "content": [
+    {
+     "text": "A classical implant system is a package of three parts that only work together. "
+    },
+    {
+     "text": "Distribution rules",
+     "bold": true
+    },
+    {
+     "text": " say where to put the sources and how strong each should be. A "
+    },
+    {
+     "text": "dose specification criterion",
+     "bold": true
+    },
+    {
+     "text": " defines what \"the dose\" means for that implant: a modal dose, a minimum dose or a fraction of a reference dose. "
+    },
+    {
+     "text": "Calculation aids",
+     "bold": true
+    },
+    {
+     "text": " (tables, nomograms, later computer plans) convert source strength and time into that dose. The systems differ mainly in the second part, so the same implant can be \"60 Gy\" in one system and something else in another. Taking the tables of one system and the rules of another is how dose errors were made in the past."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-manch",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Manchester (Paterson-Parker) system",
+     "bold": true
+    },
+    {
+     "text": ", worked out in the 1930s by a radiation oncologist (Ralston Paterson) and a physicist (Herbert Parker), aimed for a "
+    },
+    {
+     "text": "uniform dose, within about plus or minus 10%",
+     "bold": true
+    },
+    {
+     "text": ", over the treated plane or volume. Because a uniformly loaded implant is hotter in the middle, Manchester put "
+    },
+    {
+     "text": "more activity at the periphery",
+     "bold": true
+    },
+    {
+     "text": " and less in the centre, with needles about 1 cm apart and crossing needles across the ends. For a "
+    },
+    {
+     "text": "planar implant",
+     "bold": true
+    },
+    {
+     "text": " the dose is stated in a plane 0.5 cm from the needle plane, so one plane treats a slab about 1 cm thick; up to about 2.5 cm thick two parallel planes are used (with a midplane cold spot of 10 to 30%), and thicker targets need a volume implant. The "
+    },
+    {
+     "text": "stated dose",
+     "bold": true
+    },
+    {
+     "text": " is close to the most common (modal) dose and about 10% above the true minimum. Its tables, converted to modern units, are still used to sanity-check computer plans."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bis-manch-table",
+   "caption": "Manchester distribution rules (Paterson and Parker): how activity is shared out",
+   "rowHeaders": true,
+   "columns": [
+    "Implant",
+    "Rule"
+   ],
+   "rows": [
+    {
+     "id": "r-bis-pl-small",
+     "cells": [
+      [
+       {
+        "text": "Planar, area under 25 cm²"
+       }
+      ],
+      [
+       {
+        "text": "Two thirds of the activity on the periphery, one third in the centre"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-pl-mid",
+     "cells": [
+      [
+       {
+        "text": "Planar, 25 to 100 cm²"
+       }
+      ],
+      [
+       {
+        "text": "Half on the periphery, half in the centre"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-pl-large",
+     "cells": [
+      [
+       {
+        "text": "Planar, over 100 cm²"
+       }
+      ],
+      [
+       {
+        "text": "One third on the periphery, two thirds in the centre"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-cyl",
+     "cells": [
+      [
+       {
+        "text": "Volume, cylinder"
+       }
+      ],
+      [
+       {
+        "text": "Belt : core : each end = 4 : 2 : 1 : 1 (half the activity in the belt)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-sph",
+     "cells": [
+      [
+       {
+        "text": "Volume, sphere"
+       }
+      ],
+      [
+       {
+        "text": "Shell : core = 6 : 2 (three quarters in the shell)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-cube",
+     "cells": [
+      [
+       {
+        "text": "Volume, cube"
+       }
+      ],
+      [
+       {
+        "text": "One eighth of the activity on each of the six faces, two eighths in the core"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-uncrossed",
+     "cells": [
+      [
+       {
+        "text": "Uncrossed end"
+       }
+      ],
+      [
+       {
+        "text": "Treated length shrinks: about 10% per uncrossed end for a plane, 7.5% for a volume"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bis-manch-pearl",
+   "content": [
+    {
+     "text": "Manchester: non-uniform activity to get a uniform dose.",
+     "bold": true
+    },
+    {
+     "text": " Load the edges more, cross the ends, and expect the stated dose to sit about 10% above the minimum."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-quimby",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Quimby system",
+     "bold": true
+    },
+    {
+     "text": " (Edith Quimby, New York, 1920s to 1940s) did the opposite: needles of "
+    },
+    {
+     "text": "equal strength at equal spacing",
+     "bold": true
+    },
+    {
+     "text": ", accepting a dose that is "
+    },
+    {
+     "text": "highest in the centre",
+     "bold": true
+    },
+    {
+     "text": ". For planar work its stated dose was the maximum in the treatment plane, so a Quimby plan delivered 30 to 40% less radiation per stated gray than a Manchester plan of the same size; for volumes it named a minimum dose, apparently at a point a few millimetres outside the implant. The two halves of the system are inconsistent and the derivation of its volume table is unclear, which is why physicists advise against using Quimby tables today. Its legacy is the uniform-loading habit and the Memorial nomograms for early seed implants."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bis-mix-trap",
+   "title": "Borrowing one system's table for another system's implant",
+   "content": [
+    {
+     "text": "A centre that loads needles uniformly (Quimby style) but reads the dose from a Manchester table will misstate the dose, because Manchester assumes peripheral loading and a modal dose. The same error appears today when a dwell-time pattern from one applicator or centre is copied to another. Use a system as a whole, or calculate the actual implant."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bis-q-manch",
+   "questionId": "q-bis-manch"
+  },
+  {
+   "type": "heading",
+   "id": "h-bis-paris",
+   "level": 1,
+   "text": "The Paris system, dose specification and modern optimisation",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-bis-paris",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Paris system",
+     "bold": true
+    },
+    {
+     "text": " was built in the 1960s (Pierquin, Chassagne, Dutreix and Marinello) for afterloaded "
+    },
+    {
+     "text": "iridium-192 wires",
+     "bold": true
+    },
+    {
+     "text": ", and it is still the reference for interstitial implants of the lip, tongue, breast, penis and anal canal in many countries. Its rules: sources are "
+    },
+    {
+     "text": "straight, parallel and equidistant",
+     "bold": true
+    },
+    {
+     "text": "; all have the "
+    },
+    {
+     "text": "same linear activity",
+     "bold": true
+    },
+    {
+     "text": "; their centres lie in one "
+    },
+    {
+     "text": "central plane",
+     "bold": true
+    },
+    {
+     "text": " at right angles to them. Single-plane implants are allowed, or two planes with sources arranged in "
+    },
+    {
+     "text": "squares or equilateral triangles",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "spacing grows with the size of the target",
+     "bold": true
+    },
+    {
+     "text": " (wider spacing for longer, thicker volumes), and targets up to about 2.5 cm thick can be covered. There are no crossing needles; instead the wires are made longer than the target, by roughly 15 to 20% at each end, and loops or hairpins in the oral cavity act like crossed ends."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-basal",
+   "content": [
+    {
+     "text": "Paris defines dose from the low-gradient points between sources. In the central plane, the "
+    },
+    {
+     "text": "basal dose",
+     "bold": true
+    },
+    {
+     "text": " is the mean of the minimum doses midway between adjacent sources (for a single plane) or at the centre of each triangle or square. The "
+    },
+    {
+     "text": "reference dose",
+     "bold": true
+    },
+    {
+     "text": ", the one prescribed, is "
+    },
+    {
+     "text": "85% of the basal dose",
+     "bold": true
+    },
+    {
+     "text": ", and if the rules were followed its isodose surrounds the target. The region at "
+    },
+    {
+     "text": "twice the reference dose",
+     "bold": true
+    },
+    {
+     "text": " (the hyperdose sleeve) around each source should stay under about 8 to 10 mm across. Unlike Manchester, Paris calculates the dose for the implant actually achieved in the patient, not the ideal one intended."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bis-compare",
+   "caption": "The three classical interstitial systems side by side",
+   "rowHeaders": true,
+   "columns": [
+    "Feature",
+    "Manchester",
+    "Quimby",
+    "Paris"
+   ],
+   "rows": [
+    {
+     "id": "r-bis-c-act",
+     "cells": [
+      [
+       {
+        "text": "Source strength"
+       }
+      ],
+      [
+       {
+        "text": "Varies: more on the periphery"
+       }
+      ],
+      [
+       {
+        "text": "Uniform"
+       }
+      ],
+      [
+       {
+        "text": "Uniform, same linear activity in every line"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-c-space",
+     "cells": [
+      [
+       {
+        "text": "Spacing"
+       }
+      ],
+      [
+       {
+        "text": "Fixed, about 1 cm"
+       }
+      ],
+      [
+       {
+        "text": "Uniform"
+       }
+      ],
+      [
+       {
+        "text": "Uniform within an implant, chosen from target size"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-c-dose",
+     "cells": [
+      [
+       {
+        "text": "Dose specified as"
+       }
+      ],
+      [
+       {
+        "text": "Stated (modal) dose, about 10% above the minimum"
+       }
+      ],
+      [
+       {
+        "text": "Planar: maximum; volume: a minimum"
+       }
+      ],
+      [
+       {
+        "text": "Reference dose = 85% of basal dose"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-c-ends",
+     "cells": [
+      [
+       {
+        "text": "Ends"
+       }
+      ],
+      [
+       {
+        "text": "Crossing needles"
+       }
+      ],
+      [
+       {
+        "text": "Crossed ends advised"
+       }
+      ],
+      [
+       {
+        "text": "No crossing; lines longer than the target"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-c-era",
+     "cells": [
+      [
+       {
+        "text": "Built for"
+       }
+      ],
+      [
+       {
+        "text": "Radium needles, 1930s"
+       }
+      ],
+      [
+       {
+        "text": "Radium needles, 1920s to 1940s"
+       }
+      ],
+      [
+       {
+        "text": "Iridium-192 wires, 1960s"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bis-paris-pearl",
+   "content": [
+    {
+     "text": "Paris: reference dose = 85% of the basal dose.",
+     "bold": true
+    },
+    {
+     "text": " Same strength, equal spacing, parallel lines, one central plane."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-icru58",
+   "content": [
+    {
+     "text": "For reporting, "
+    },
+    {
+     "text": "ICRU Report 58 (1997)",
+     "bold": true
+    },
+    {
+     "text": " generalised the basal dose into the "
+    },
+    {
+     "text": "mean central dose (MCD)",
+     "bold": true
+    },
+    {
+     "text": ": the average of the local minimum doses between sources in the central plane. Because it sits where the dose changes slowly, it is reproducible. ICRU 58 asks for the MCD with the prescribed dose, the minimum target dose, the size of the high-dose regions (150% of MCD) and low-dose regions (under 90% of the prescription), uniformity figures and the total reference air kerma. The MCD also links the old systems: in a Manchester volume implant the minimum peripheral dose is about 80% of the MCD and the stated dose about 89%; in Paris the reference is 85%."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-spec",
+   "content": [
+    {
+     "text": "The choice of what to call \"the dose\" matters because every candidate has a weakness. The "
+    },
+    {
+     "text": "minimum target dose",
+     "bold": true
+    },
+    {
+     "text": " is what should control the tumour and is what the ABS recommends prescribing, but it sits on the steepest part of the gradient, so a millimetre of source or contour shift changes it a lot. The "
+    },
+    {
+     "text": "minimum implant dose",
+     "bold": true
+    },
+    {
+     "text": ", defined relative to the outer sources, was the film-era standard but says nothing about the tumour unless the sources sat at known distances from it. The "
+    },
+    {
+     "text": "MCD",
+     "bold": true
+    },
+    {
+     "text": " is stable but has no fixed relation to the minimum dose outside the Paris and Manchester rules. Volume measures from the "
+    },
+    {
+     "text": "DVH",
+     "bold": true
+    },
+    {
+     "text": " solved much of this once targets could be drawn: coverage (V100), hot volume (V150, V200) and the minimum doses to fractions of the target (D90, D98)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-opt",
+   "content": [
+    {
+     "text": "A single "
+    },
+    {
+     "text": "stepping source",
+     "bold": true
+    },
+    {
+     "text": " changes the game: each dwell position can have its own time. "
+    },
+    {
+     "text": "Geometric optimisation",
+     "bold": true
+    },
+    {
+     "text": " lengthens the dwell times near catheter ends, so the active length no longer has to exceed the target by a third or a half; in Paris-style breast implants the active-to-target length ratio fell from about 1.33 to 1.5 down to about 1.1 to 1.25. "
+    },
+    {
+     "text": "Anatomy-based inverse planning",
+     "bold": true
+    },
+    {
+     "text": " (the simulated annealing method of Lessard and Pouliot, and later HIPO) sets dose objectives on the contoured target, urethra and rectum and lets the computer choose dwell times; in prostate HDR it cut the target V150 (roughly 29% against 50%) and lowered urethral dose. What optimisation cannot do is move a catheter: needle placement is still guided by the old rules on spacing, margins and peripheral loading."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bis-opt-trap",
+   "title": "Optimisation can hide a poor implant",
+   "content": [
+    {
+     "text": "An optimiser will make almost any catheter pattern reach V100 on paper by piling dwell time into a few positions. The result can be a plan with large hot spots around those catheters and a fragile coverage that collapses if a catheter shifts by a few millimetres. Look at the catheter geometry, the dwell-time spread, V150 and V200, not only the coverage figure."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bis-q-paris",
+   "questionId": "q-bis-paris"
+  },
+  {
+   "type": "question",
+   "id": "b-bis-q-opt",
+   "questionId": "q-bis-opt"
+  },
+  {
+   "type": "heading",
+   "id": "h-bis-permanent",
+   "level": 1,
+   "text": "Permanent implants: from nomograms to D90",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-bis-perm",
+   "content": [
+    {
+     "text": "In a temporary implant the time can be adjusted; in a "
+    },
+    {
+     "text": "permanent implant",
+     "bold": true
+    },
+    {
+     "text": " the dose is fixed the moment the seeds are in, because total dose is the initial dose rate multiplied by the mean life (1.44 × half-life). Manchester-type tables cannot plan low-energy seeds, since tissue attenuation makes the dose fall faster with implant size than for radium. The best-known manual aid was the "
+    },
+    {
+     "text": "Memorial dimension-averaging nomogram",
+     "bold": true
+    },
+    {
+     "text": " for retropubic iodine-125 implants: the mean of three prostate dimensions gave the total activity, seed number and spacing. It prescribed to the "
+    },
+    {
+     "text": "matched peripheral dose (MPD)",
+     "bold": true
+    },
+    {
+     "text": ", the isodose whose volume equals an ellipsoid with the measured dimensions. Prostates are not ellipsoids, so the MPD overstated the real minimum: one CT study found MPD to be about twice the D99, with only 69 to 89% of the gland receiving it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-trus",
+   "content": [
+    {
+     "text": "Modern implants are "
+    },
+    {
+     "text": "transperineal and guided by transrectal ultrasound",
+     "bold": true
+    },
+    {
+     "text": ": a volume study for the preplan (or planning done in theatre), needles placed under live imaging, and in some programmes the plan re-run during the procedure to correct for seeds already placed. Most use "
+    },
+    {
+     "text": "modified peripheral loading",
+     "bold": true
+    },
+    {
+     "text": ", with about three quarters of the activity near the edge of the planning volume, to keep the urethra cooler. Monotherapy prescriptions to the minimum peripheral dose are "
+    },
+    {
+     "text": "145 Gy for iodine-125, 125 Gy for palladium-103 and 115 Gy for caesium-131",
+     "bold": true
+    },
+    {
+     "text": ". Clinical selection, technique and toxicity are in \"Prostate brachytherapy monotherapy: LDR seeds, TG-137 dosimetry, HDR and toxicity\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-postimplant",
+   "content": [
+    {
+     "text": "Postimplant CT dosimetry",
+     "bold": true
+    },
+    {
+     "text": " (AAPM TG-137) is the quality check for every seed implant. The "
+    },
+    {
+     "text": "D100",
+     "bold": true
+    },
+    {
+     "text": " (minimum dose to the whole gland) is unstable: tiny random seed shifts lower it by 15% or more, and in one series it averaged only about two thirds of the prescription. The "
+    },
+    {
+     "text": "D90",
+     "bold": true
+    },
+    {
+     "text": " (minimum dose to the hottest 90%) is robust: even with 6 mm seed displacement the ideal plan's minimum dose still covered 90% of the gland. D90 is also the metric tied to outcome: Potters and colleagues found biochemical control fell when D90 was under "
+    },
+    {
+     "text": "90% of the prescription",
+     "bold": true
+    },
+    {
+     "text": ", while D100 and V100 showed no clear threshold. Report D90, V100 and V150 for the prostate, and the urethral and rectal doses."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bis-d90-pearl",
+   "content": [
+    {
+     "text": "For seeds, judge the implant by D90, not D100.",
+     "bold": true
+    },
+    {
+     "text": " The minimum dose sits in the steepest gradient; the D90 survives small seed shifts and predicts control."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bis-q-d90",
+   "questionId": "q-bis-d90"
+  },
+  {
+   "type": "heading",
+   "id": "h-bis-icbt",
+   "level": 1,
+   "text": "Intracavitary systems: point A, TRAK and the ICRU reports",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-bis-manch-ic",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Manchester intracavitary system",
+     "bold": true
+    },
+    {
+     "text": " (Tod and Meredith, 1938) used a rubber tandem and two ovoids of 2, 2.5 and 3 cm diameter, with radium loadings chosen so that the "
+    },
+    {
+     "text": "dose rate at point A was the same whatever the applicator size",
+     "bold": true
+    },
+    {
+     "text": " (about 0.5 Gy per hour) and the vaginal sources contributed a limited share. "
+    },
+    {
+     "text": "Point A",
+     "bold": true
+    },
+    {
+     "text": " was placed 2 cm above the lateral fornix and 2 cm lateral to the uterine canal, where the uterine artery crosses the ureter, the paracervical tissue believed to limit treatment; "
+    },
+    {
+     "text": "point B",
+     "bold": true
+    },
+    {
+     "text": ", 5 cm from the midline at the same level, stood for the obturator nodes. Because the dose rate at point A was fixed, "
+    },
+    {
+     "text": "point A dose was simply proportional to time",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "Fletcher-Suit",
+     "bold": true
+    },
+    {
+     "text": " applicator kept the Manchester sizes and loadings, added afterloading (Suit) and "
+    },
+    {
+     "text": "tungsten shields",
+     "bold": true
+    },
+    {
+     "text": " in the colpostats facing the bladder and rectum; with the tandem and both colpostats included, the shields cut midline rectal and bladder doses by roughly a fifth to a third compared with calculations that ignore them."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-pointa-revised",
+   "content": [
+    {
+     "text": "Many centres moved point A to 2 cm above the "
+    },
+    {
+     "text": "cervical os",
+     "bold": true
+    },
+    {
+     "text": " (the tandem flange or a marker seed) rather than above the vaginal fornix. That sounds minor, but the distance from flange to ovoids varies with every insertion, so the vaginal share of the revised point A dose varies, and its dose rate differs widely from patient to patient and runs higher than the classic value (Potish and Gerbi). Prescribing to a revised point A therefore changes treatment times for reasons unrelated to the tumour. "
+    },
+    {
+     "text": "ICRU Report 89",
+     "bold": true
+    },
+    {
+     "text": " ties point A to the applicator at the level of the vaginal fornices (the top of the ovoids or ring) rather than to the flange, close to the Manchester intent, and the ABS 2012 tandem-and-ovoid rule does the same. Know which definition your centre uses before comparing doses. The modern use of point A, alongside volume dosimetry, is in \"Cervical cancer: image-guided adaptive brachytherapy\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-size",
+   "content": [
+    {
+     "text": "The same physics explains the applicator rules. "
+    },
+    {
+     "text": "Bigger ovoids",
+     "bold": true
+    },
+    {
+     "text": " move the sources further from the mucosa: going from 2 to 3 cm lowers the vaginal surface dose by about a third relative to the dose 2 cm away, so use the largest ovoids that fit. A "
+    },
+    {
+     "text": "longer tandem",
+     "bold": true
+    },
+    {
+     "text": " adds dose to distant points such as point B more than to the uterine surface. A "
+    },
+    {
+     "text": "ring",
+     "bold": true
+    },
+    {
+     "text": " brings its dwell positions to about 7 mm from the mucosa against 10 to 15 mm for ovoids, so less activity must go in the ring, and its lateral reach is narrower. Raising the tandem-to-vaginal loading ratio above the Manchester balance narrows the pear-shaped isodose and raises the rectal dose. Any change of applicator or loading habit should be compared plan against plan before it reaches patients, because the clinical experience behind your doses was built on the old shape."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-fletcher",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "MD Anderson (Fletcher) system",
+     "bold": true
+    },
+    {
+     "text": " did not prescribe to point A at all. It set, for each combination of external beam dose and applicator, both a "
+    },
+    {
+     "text": "maximum milligram-hour figure",
+     "bold": true
+    },
+    {
+     "text": " and a "
+    },
+    {
+     "text": "maximum time",
+     "bold": true
+    },
+    {
+     "text": ", and stopped at whichever came first. Small applications reached the time limit first, protecting the tissue in contact with the sources; large ones reached the milligram-hour limit first, which ensured enough dose at depth. Point A doses still came out within about 12% for each scheme. The lesson: point A guards the tumour edge, the surface dose guards the mucosa, and TRAK guards the volume."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-trak",
+   "content": [
+    {
+     "text": "Why should a sum of source strength × time (TRAK) predict anything? Eisbruch and colleagues studied 204 cervix insertions and found that applications with the "
+    },
+    {
+     "text": "same TRAK",
+     "bold": true
+    },
+    {
+     "text": " had "
+    },
+    {
+     "text": "nearly the same DVH",
+     "bold": true
+    },
+    {
+     "text": " over the clinically relevant doses, whatever the geometry. Seen from a few centimetres away an intracavitary insertion behaves like one point source, so the volume inside an isodose of dose D grows as "
+    },
+    {
+     "text": "(TRAK ÷ D)^1.5",
+     "bold": true
+    },
+    {
+     "text": ". So a fixed TRAK fixes, in effect, how big each high-dose isodose will be, whatever the applicator: it caps the volume of tissue taken to a high dose."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bis-icru-table",
+   "caption": "ICRU 38 and ICRU 89 for gynaecological brachytherapy: what each asks you to report",
+   "rowHeaders": true,
+   "columns": [
+    "Item",
+    "ICRU 38 (1985)",
+    "ICRU 89 (2013, published 2016)"
+   ],
+   "rows": [
+    {
+     "id": "r-bis-i-trak",
+     "cells": [
+      [
+       {
+        "text": "Source output"
+       }
+      ],
+      [
+       {
+        "text": "TRAK"
+       }
+      ],
+      [
+       {
+        "text": "TRAK"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-i-target",
+     "cells": [
+      [
+       {
+        "text": "Target"
+       }
+      ],
+      [
+       {
+        "text": "Reference volume inside the 60 Gy isodose (EBRT plus brachytherapy): height, width, thickness"
+       }
+      ],
+      [
+       {
+        "text": "GTV, CTV-HR, CTV-IR with D90 and D98 (D98 for GTV-res and CTV-IR)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-i-points",
+     "cells": [
+      [
+       {
+        "text": "Points"
+       }
+      ],
+      [
+       {
+        "text": "Bladder point (back of a 7 cm³ Foley balloon), rectal point (5 mm behind the posterior vaginal wall), lymphatic trapezoid, pelvic wall points"
+       }
+      ],
+      [
+       {
+        "text": "Point A kept for comparison; recto-vaginal point; vaginal points; ICRU 38 bladder and rectal points for film-based plans"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-i-oar",
+     "cells": [
+      [
+       {
+        "text": "Organs at risk"
+       }
+      ],
+      [
+       {
+        "text": "Point doses only"
+       }
+      ],
+      [
+       {
+        "text": "D2cm³ (and D0.1cm³) for bladder, rectum, sigmoid and bowel"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bis-i-bio",
+     "cells": [
+      [
+       {
+        "text": "Biology"
+       }
+      ],
+      [
+       {
+        "text": "Not addressed"
+       }
+      ],
+      [
+       {
+        "text": "EQD2 using the linear-quadratic model, tumour α/β 10, organs α/β 3"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bis-igbt",
+   "content": [
+    {
+     "text": "Film-based points misled. Early CT and MRI studies showed that "
+    },
+    {
+     "text": "2D reference points overstated the minimum cervix dose and understated the maximum bladder and rectal doses by factors of about 1.5 to 2.3",
+     "bold": true
+    },
+    {
+     "text": ", varying widely between patients. MRI-based planning from Vienna, then Aarhus (better local control and less severe late morbidity than each centre's earlier film-based series) and the multicentre "
+    },
+    {
+     "text": "EMBRACE I",
+     "bold": true
+    },
+    {
+     "text": " study (5-year local control 92%) made image-guided adaptive brachytherapy the standard. The volumes, DVH aims and EMBRACE II limits are taught in \"Cervical cancer: image-guided adaptive brachytherapy\"."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-bis-india",
+   "content": [
+    {
+     "text": "Most Indian centres plan cervix brachytherapy on "
+    },
+    {
+     "text": "CT",
+     "bold": true
+    },
+    {
+     "text": " because MRI with the applicator in place is often unavailable or unaffordable for every fraction. The "
+    },
+    {
+     "text": "Indian Brachytherapy Society",
+     "bold": true
+    },
+    {
+     "text": " co-wrote the IBS, GEC-ESTRO and ABS recommendations for "
+    },
+    {
+     "text": "CT-based contouring",
+     "bold": true
+    },
+    {
+     "text": " (Mahantshetty, Radiother Oncol 2021), which tell you how to draw the CTV-HR on CT using the clinical drawing and a pre-brachytherapy MRI. Where even CT is not available at every insertion, a film-based point A plan with ICRU 38 bladder and rectal points remains a safe fallback, provided the applicator geometry is checked each time."
+    }
+   ],
+   "sources": [
+    "Mahantshetty U et al. IBS-GEC ESTRO-ABS CT contouring recommendations, Radiother Oncol 2021",
+    "ICRU Report 89 (2013)"
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bis-icbt-pearl",
+   "content": [
+    {
+     "text": "Point A guards the tumour edge, surface dose guards the mucosa, TRAK guards the volume, and time ties them together.",
+     "bold": true
+    },
+    {
+     "text": " In a Manchester-type system point A dose is proportional to time, not to TRAK."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bis-q-pointa",
+   "questionId": "q-bis-pointa"
+  },
+  {
+   "type": "question",
+   "id": "b-bis-q-trak",
+   "questionId": "q-bis-trak"
+  },
+  {
+   "type": "question",
+   "id": "b-bis-q-ring",
+   "questionId": "q-bis-ring"
+  },
+  {
+   "type": "summary",
+   "id": "b-bis-summary",
+   "points": [
+    {
+     "id": "p-bis-1",
+     "text": [
+      {
+       "text": "A dose system is distribution rules plus a dose definition plus calculation aids; never mix the parts of different systems."
+      }
+     ]
+    },
+    {
+     "id": "p-bis-2",
+     "text": [
+      {
+       "text": "Manchester loads the periphery for a uniform dose within ±10%; Quimby loads uniformly and accepts a hot centre; Paris uses equal parallel lines and prescribes 85% of the basal dose."
+      }
+     ]
+    },
+    {
+     "id": "p-bis-3",
+     "text": [
+      {
+       "text": "ICRU 58 reports interstitial implants by the mean central dose with minimum target dose and high- and low-dose volumes."
+      }
+     ]
+    },
+    {
+     "id": "p-bis-4",
+     "text": [
+      {
+       "text": "Stepping-source optimisation shortens the needed active length and inverse planning reduces hot spots, but cannot fix catheter placement."
+      }
+     ]
+    },
+    {
+     "id": "p-bis-5",
+     "text": [
+      {
+       "text": "For permanent seeds, D90 is robust and predicts control; D100 and the old MPD are unreliable."
+      }
+     ]
+    },
+    {
+     "id": "p-bis-6",
+     "text": [
+      {
+       "text": "Classic point A dose is proportional to time; TRAK predicts the volume treated to a high dose; ICRU 89 moved reporting to CTV-HR D90 and organ D2cm³."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-bis-manch",
+   "stem": "Under the Manchester planar rules, how should the activity be shared for a single-plane implant over a 60 cm² area?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Two thirds on the periphery, one third in the centre"
+    },
+    {
+     "key": "B",
+     "text": "Half on the periphery, half in the centre"
+    },
+    {
+     "key": "C",
+     "text": "One third on the periphery, two thirds in the centre"
+    },
+    {
+     "key": "D",
+     "text": "Equal strength needles at equal spacing"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Two thirds on the edge is right for small planes, under 25 cm², where the edge needles must work hardest.",
+     "C": "This is the rule for large planes over 100 cm², where the centre would otherwise be cold.",
+     "D": "Uniform loading is the Quimby approach, not Manchester."
+    },
+    "whyRight": "Manchester planar rules depend on area: **under 25 cm², two thirds peripheral; 25 to 100 cm², half and half; over 100 cm², one third peripheral**. A 60 cm² plane falls in the middle band.",
+    "memoryCues": [
+     "Small plane: edges heavy. Big plane: centre heavy. In between: half and half."
+    ],
+    "allOptions": {
+     "A": "Under 25 cm².",
+     "B": "Correct, 25 to 100 cm².",
+     "C": "Over 100 cm².",
+     "D": "Quimby."
+    },
+    "references": [
+     {
+      "source": "Paterson R, Parker HM. Br J Radiol 1938"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "implant systems"
+   ],
+   "teaches": [
+    "b-bis-manch-table"
+   ]
+  },
+  {
+   "id": "q-bis-paris",
+   "stem": "A tongue implant follows the Paris system. The basal dose rate calculated in the central plane is 70 cGy per hour. What reference dose rate is used to set the treatment time?",
+   "options": [
+    {
+     "key": "A",
+     "text": "70 cGy per hour"
+    },
+    {
+     "key": "B",
+     "text": "63 cGy per hour"
+    },
+    {
+     "key": "C",
+     "text": "About 60 cGy per hour"
+    },
+    {
+     "key": "D",
+     "text": "56 cGy per hour"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Prescribing at the basal dose rate feels natural, but the basal points are between sources inside the implant, and the target edge gets less.",
+     "B": "This uses 90%, the figure some people remember from Manchester's stated-to-minimum relation, not the Paris rule.",
+     "D": "This uses 80%, close to the Manchester minimum relative to MCD, not the Paris reference."
+    },
+    "whyRight": "In Paris the **reference dose is 85% of the basal dose**: 0.85 × 70 = **59.5 cGy per hour**. If the rules (equal, parallel, equidistant lines of the same linear activity) were followed, this isodose surrounds the target.",
+    "memoryCues": [
+     "Paris: 85% of basal."
+    ],
+    "allOptions": {
+     "A": "Basal, not reference.",
+     "B": "90%.",
+     "C": "Correct, 85%.",
+     "D": "80%."
+    },
+    "references": [
+     {
+      "source": "Pierquin B, Dutreix A et al. The Paris system"
+     },
+     {
+      "source": "ICRU Report 58 (1997)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "Paris system"
+   ],
+   "teaches": [
+    "b-bis-basal"
+   ]
+  },
+  {
+   "id": "q-bis-opt",
+   "stem": "A multicatheter breast implant is planned with an HDR stepping source and geometric optimisation instead of uniform dwell times. What change in implant design does this allow?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Catheters can be placed without regard to spacing"
+    },
+    {
+     "key": "B",
+     "text": "The catheters' active length can extend less beyond the target"
+    },
+    {
+     "key": "C",
+     "text": "The reference dose can be set at 100% of the basal dose"
+    },
+    {
+     "key": "D",
+     "text": "No crossing or extension is needed because anisotropy is removed"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Optimisation feels powerful, but it adjusts dwell times only; it cannot correct poor catheter spacing.",
+     "C": "Optimisation changes dwell times, not the Paris definition of the reference dose.",
+     "D": "Source anisotropy is a property of the source, not of planning; extension is reduced, not removed, for a different reason."
+    },
+    "whyRight": "Geometric optimisation puts **longer dwell times near catheter ends**, compensating for the dose fall-off there. Published breast experience shows the active-to-target length ratio can fall from about **1.33-1.5 to about 1.1-1.25**, so less tissue beyond the target is treated.",
+    "memoryCues": [
+     "Optimise the dwell times, shorten the overhang."
+    ],
+    "allOptions": {
+     "A": "Placement still matters.",
+     "B": "Correct.",
+     "C": "Paris reference remains 85%.",
+     "D": "Wrong reason."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "optimisation"
+   ],
+   "teaches": [
+    "b-bis-opt"
+   ]
+  },
+  {
+   "id": "q-bis-d90",
+   "stem": "On day-30 CT after an iodine-125 prostate implant, the D100 is 62% of the prescription and the D90 is 106%. How should you read this?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The implant is underdosed; plan supplementary external beam"
+    },
+    {
+     "key": "B",
+     "text": "The implant is adequate; D100 is unstable and D90 is the metric linked to control"
+    },
+    {
+     "key": "C",
+     "text": "The implant is too hot; reduce the next patient's seed strength"
+    },
+    {
+     "key": "D",
+     "text": "Recalculate with the matched peripheral dose, the more reliable metric"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "A minimum dose of 62% looks alarming, but D100 is pulled down by tiny seed shifts at the edge and averages well below the prescription even in good implants.",
+     "C": "A D90 just over 100% is the goal, not an overdose.",
+     "D": "The MPD overstates the real minimum dose and is a film-era measure."
+    },
+    "whyRight": "Postimplant **D100 is highly sensitive** to small seed displacements (it averaged about two thirds of the prescription in one series), whereas **D90 is robust and correlates with biochemical control** (failure rose when D90 fell below about 90% of the prescription). A D90 of 106% meets the TG-137 aim.",
+    "memoryCues": [
+     "Seeds: trust the D90."
+    ],
+    "allOptions": {
+     "A": "Misreads D100.",
+     "B": "Correct.",
+     "C": "Not hot.",
+     "D": "MPD is obsolete and overstates."
+    },
+    "references": [
+     {
+      "source": "Nath R et al. AAPM TG-137. Med Phys 2009"
+     },
+     {
+      "source": "Potters L et al. IJROBP 2001"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "prostate"
+   ],
+   "teaches": [
+    "b-bis-postimplant"
+   ]
+  },
+  {
+   "id": "q-bis-pointa",
+   "stem": "In a classic Manchester intracavitary system, a larger ovoid pair is used for one patient and a smaller pair for the next, each with the standard loading. To give both the same point A dose, what must be kept equal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The milligram-hours (TRAK)"
+    },
+    {
+     "key": "B",
+     "text": "The treatment time"
+    },
+    {
+     "key": "C",
+     "text": "The vaginal surface dose"
+    },
+    {
+     "key": "D",
+     "text": "The point B dose"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "TRAK sounds like \"the dose\" of the insertion, but larger ovoids carry more activity, so equal TRAK would give unequal point A doses.",
+     "C": "Surface dose falls with larger ovoids, so matching it would change point A.",
+     "D": "Point B depends mostly on distance and tandem length, not on the point A design."
+    },
+    "whyRight": "Manchester loadings were designed so that **point A dose rate is the same for every allowed applicator combination**. Point A dose is therefore **proportional to time**, not to TRAK. Equal time gives equal point A dose; TRAK then differs, and with it the volume treated.",
+    "memoryCues": [
+     "Manchester: point A rate fixed, so time sets point A dose."
+    ],
+    "allOptions": {
+     "A": "TRAK varies with applicator size.",
+     "B": "Correct.",
+     "C": "Varies with ovoid size.",
+     "D": "Not the design constraint."
+    },
+    "references": [
+     {
+      "source": "Tod M, Meredith WJ. Br J Radiol 1938 and 1953"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "cervix"
+   ],
+   "teaches": [
+    "b-bis-manch-ic"
+   ]
+  },
+  {
+   "id": "q-bis-trak",
+   "stem": "Two cervix insertions with different applicator geometry deliver the same total reference air kerma, with the same external beam dose. What would you expect?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Identical point A doses"
+    },
+    {
+     "key": "B",
+     "text": "Nearly identical volumes of tissue enclosed by each high-dose isodose"
+    },
+    {
+     "key": "C",
+     "text": "Identical rectal point doses"
+    },
+    {
+     "key": "D",
+     "text": "No relation at all, since TRAK ignores geometry"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Point A depends on geometry and loading near the cervix; equal TRAK does not fix it.",
+     "C": "Rectal dose depends on where the rectum lies relative to the sources, which TRAK cannot know.",
+     "D": "TRAK ignores geometry close to the applicator, but at a distance the insertion acts like a point source."
+    },
+    "whyRight": "Eisbruch and colleagues showed that insertions with the **same TRAK have nearly the same DVH** over the clinically relevant doses: from a distance the insertion behaves like one point source, so isodose volume scales as (TRAK ÷ D)^1.5. TRAK therefore **controls the volume treated to a high dose**, which is why ICRU asks for it to be reported.",
+    "memoryCues": [
+     "TRAK = volume; point A = edge; time = point A in Manchester."
+    ],
+    "allOptions": {
+     "A": "Not fixed by TRAK.",
+     "B": "Correct.",
+     "C": "Depends on anatomy.",
+     "D": "TRAK predicts volume."
+    },
+    "references": [
+     {
+      "source": "Eisbruch A et al. IJROBP 1993"
+     },
+     {
+      "source": "ICRU Report 38 (1985) and Report 89 (2013)"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "physics",
+    "cervix"
+   ],
+   "teaches": [
+    "b-bis-trak"
+   ]
+  },
+  {
+   "id": "q-bis-ring",
+   "stem": "A centre switches from tandem and ovoids to tandem and ring and copies its old relative dwell weights. What is the main risk?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Under-dosage of the vaginal mucosa"
+    },
+    {
+     "key": "B",
+     "text": "Over-dosage of the vaginal mucosa and a narrower lateral reach"
+    },
+    {
+     "key": "C",
+     "text": "Higher point B dose"
+    },
+    {
+     "key": "D",
+     "text": "None, because TRAK is unchanged"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "A ring sits close to the fornices, so the mucosa gets more, not less.",
+     "C": "Lateral reach is narrower with a ring, so point B tends to fall rather than rise.",
+     "D": "Equal TRAK keeps the high-dose volume similar but says nothing about the mucosa a few millimetres from the sources."
+    },
+    "whyRight": "Ring dwell positions sit about **7 mm from the mucosa** (cap included) against **10 to 15 mm** for ovoids, so by inverse square the vaginal surface dose rises unless **less activity is loaded in the ring**. The ring's pear is also **narrower laterally**. Compare plans before changing applicators.",
+    "memoryCues": [
+     "Ring: closer to mucosa, load it less, watch lateral coverage."
+    ],
+    "allOptions": {
+     "A": "Wrong direction.",
+     "B": "Correct.",
+     "C": "Wrong direction.",
+     "D": "TRAK does not protect the mucosa."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "physics",
+    "applicators"
+   ],
+   "teaches": [
+    "b-bis-size"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-bis-parts",
+   "front": "Three parts of a classical dose system?",
+   "back": "Distribution rules, dose specification criterion, calculation aids (tables).",
+   "sourceBlockId": "b-bis-parts",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-manch-aim",
+   "front": "Manchester interstitial aim and stated dose?",
+   "back": "Uniform dose within ±10% by peripheral loading; stated (modal) dose about 10% above the minimum.",
+   "sourceBlockId": "b-bis-manch",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-planar",
+   "front": "Manchester planar loading by area?",
+   "back": "Under 25 cm²: 2/3 periphery; 25-100: 1/2; over 100: 1/3 periphery.",
+   "sourceBlockId": "b-bis-manch-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-cyl",
+   "front": "Manchester cylinder loading?",
+   "back": "Belt : core : end : end = 4 : 2 : 1 : 1.",
+   "sourceBlockId": "b-bis-manch-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-quimby",
+   "front": "Quimby system in one line?",
+   "back": "Equal strength, equal spacing; hot centre; planar dose stated as the maximum.",
+   "sourceBlockId": "b-bis-quimby",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-paris-rules",
+   "front": "Paris system distribution rules?",
+   "back": "Straight, parallel, equidistant lines of equal linear activity; centres in one central plane; squares or triangles for two planes.",
+   "sourceBlockId": "b-bis-paris",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-paris-ref",
+   "front": "Paris reference dose?",
+   "back": "85% of the basal dose (mean of minimum doses between sources in the central plane).",
+   "sourceBlockId": "b-bis-basal",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-mcd",
+   "front": "What is the ICRU 58 mean central dose?",
+   "back": "Average of local minimum doses between sources in the central plane; generalises the Paris basal dose.",
+   "sourceBlockId": "b-bis-icru58",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-opt",
+   "front": "Effect of geometric optimisation on active length?",
+   "back": "Active-to-target length ratio falls from about 1.33-1.5 to about 1.1-1.25.",
+   "sourceBlockId": "b-bis-opt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-mpd",
+   "front": "What was the matched peripheral dose?",
+   "back": "Isodose enclosing a volume equal to the ellipsoid of the measured prostate; overstates the true minimum.",
+   "sourceBlockId": "b-bis-perm",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-seeds-rx",
+   "front": "Seed monotherapy prescriptions?",
+   "back": "I-125 145 Gy, Pd-103 125 Gy, Cs-131 115 Gy.",
+   "sourceBlockId": "b-bis-trus",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-d90",
+   "front": "Why D90 rather than D100 after seed implants?",
+   "back": "D100 swings with tiny seed shifts; D90 is robust and predicts biochemical control (threshold near 90% of prescription).",
+   "sourceBlockId": "b-bis-postimplant",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-pointa",
+   "front": "Classic point A and point B?",
+   "back": "A: 2 cm above the lateral fornix and 2 cm lateral to the canal; B: 5 cm from midline at the level of A.",
+   "sourceBlockId": "b-bis-manch-ic",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-revised",
+   "front": "Problem with a revised (flange-based) point A?",
+   "back": "Flange-to-ovoid distance varies, so dose rate and treatment time vary between patients for geometric reasons.",
+   "sourceBlockId": "b-bis-pointa-revised",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-ovoid",
+   "front": "Effect of 3 cm vs 2 cm ovoids on vaginal surface dose?",
+   "back": "About a third lower relative to dose at 2 cm depth; use the largest ovoids that fit.",
+   "sourceBlockId": "b-bis-size",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-trak-vol",
+   "front": "Physical meaning of TRAK for intracavitary insertions?",
+   "back": "Equal TRAK gives nearly equal DVH; isodose volume ∝ (TRAK/D)^1.5.",
+   "sourceBlockId": "b-bis-trak",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bis-icru38-pts",
+   "front": "ICRU 38 bladder and rectal points?",
+   "back": "Bladder: back of a 7 cm³ Foley balloon; rectum: 5 mm behind the posterior vaginal wall.",
+   "sourceBlockId": "b-bis-icru-table",
+   "kind": "manual"
+  }
+ ]
+}

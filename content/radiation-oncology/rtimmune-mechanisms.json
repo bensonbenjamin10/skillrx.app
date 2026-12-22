@@ -1,0 +1,2823 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "rtimmune-mechanisms",
+    "title": "Radiation and the immune system: in situ vaccination, immunogenic cell death, cGAS-STING and the abscopal effect",
+    "book": "perez-brady-8e",
+    "chapter": 26,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 33
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Abscopal effect",
+      "cGAS-STING and radiation",
+      "Immunogenic cell death",
+      "In situ vaccination",
+      "Radiation immunology",
+      "Cold and hot tumours"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1869,
+      "to": 1941
+    },
+    "guidelines": [
+      "Perez & Brady 8e, chapter 26 (2025)",
+      "Galluzzi L et al. ICD consensus guidelines (J Immunother Cancer 2020)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-rim-cross",
+    "q-rim-abscopal"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rim-basics",
+      "level": 1,
+      "text": "Immune basics a radiation oncologist needs",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-rim-why",
+      "content": [
+        {
+          "text": "Radiation kills cancer cells by damaging DNA, but it does not work alone. In mice that lack T cells or dendritic cells, the same dose controls far fewer tumours: Lee and colleagues (Blood 2009) found that a single 20 Gy dose eradicated melanoma grafts only when "
+        },
+        {
+          "text": "CD8+ T cells",
+          "bold": true
+        },
+        {
+          "text": " were present. In patients, weakened immunity goes with poorer results after radiation. So the immune response is "
+        },
+        {
+          "text": "part of how radiation controls a tumour",
+          "bold": true
+        },
+        {
+          "text": ", not an optional extra, and anything that harms it (a large field, lymphopenia, long steroid courses) may cost some tumour control."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rim-innate",
+      "content": [
+        {
+          "text": "Immunity works in two layers. "
+        },
+        {
+          "text": "Innate immunity",
+          "bold": true
+        },
+        {
+          "text": " is inherited and fixed: cells read molecular patterns through "
+        },
+        {
+          "text": "pattern recognition receptors",
+          "bold": true
+        },
+        {
+          "text": ". Patterns that come from microbes are "
+        },
+        {
+          "text": "PAMPs",
+          "bold": true
+        },
+        {
+          "text": " (bacterial lipopolysaccharide, for example); patterns that come from our own stressed or dying cells are "
+        },
+        {
+          "text": "DAMPs",
+          "bold": true
+        },
+        {
+          "text": " (HMGB1, ATP, DNA in the wrong place). Radiation makes DAMPs, which is how a sterile physical injury can be read as danger. "
+        },
+        {
+          "text": "Adaptive immunity",
+          "bold": true
+        },
+        {
+          "text": " is learned: B cells make antibodies, and T cells recognise short peptides held in "
+        },
+        {
+          "text": "MHC",
+          "bold": true
+        },
+        {
+          "text": " molecules. Every T cell carries a different receptor, and those that react strongly with self are deleted in the thymus. A mutated protein in a cancer cell was never part of that deletion, so a T cell can treat it as foreign: this "
+        },
+        {
+          "text": "neoantigen",
+          "bold": true
+        },
+        {
+          "text": " is the main target of anticancer immunity. Normal proteins made at the wrong time, place or amount (CEA, MAGE) are "
+        },
+        {
+          "text": "tumour-associated antigens",
+          "bold": true
+        },
+        {
+          "text": ", weaker targets because tolerance to self blunts the response."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rim-sensors",
+      "caption": "Innate sensors that radiation can switch on",
+      "rowHeaders": true,
+      "columns": [
+        "Sensor (location)",
+        "What it detects",
+        "Adaptor",
+        "What it produces"
+      ],
+      "rows": [
+        {
+          "id": "r-sen-tlr4",
+          "cells": [
+            [
+              {
+                "text": "TLR4",
+                "bold": true
+              },
+              {
+                "text": " (cell surface)"
+              }
+            ],
+            [
+              {
+                "text": "Bacterial LPS; "
+              },
+              {
+                "text": "HMGB1",
+                "bold": true
+              },
+              {
+                "text": " from dying cells"
+              }
+            ],
+            [
+              {
+                "text": "MyD88, TRIF"
+              }
+            ],
+            [
+              {
+                "text": "NF-κB cytokines; DC maturation and antigen processing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sen-tlr3",
+          "cells": [
+            [
+              {
+                "text": "TLR3",
+                "bold": true
+              },
+              {
+                "text": " (endosome)"
+              }
+            ],
+            [
+              {
+                "text": "Double-stranded RNA (synthetic: poly(I:C))"
+              }
+            ],
+            [
+              {
+                "text": "TRIF"
+              }
+            ],
+            [
+              {
+                "text": "Type I interferon"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sen-tlr9",
+          "cells": [
+            [
+              {
+                "text": "TLR9",
+                "bold": true
+              },
+              {
+                "text": " (endosome)"
+              }
+            ],
+            [
+              {
+                "text": "Unmethylated CpG DNA (synthetic CpG oligonucleotides)"
+              }
+            ],
+            [
+              {
+                "text": "MyD88"
+              }
+            ],
+            [
+              {
+                "text": "Interferon and activation of B cells and DCs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sen-cgas",
+          "cells": [
+            [
+              {
+                "text": "cGAS",
+                "bold": true
+              },
+              {
+                "text": " (cytoplasm)"
+              }
+            ],
+            [
+              {
+                "text": "Double-stranded DNA in the cytoplasm"
+              }
+            ],
+            [
+              {
+                "text": "cGAMP, then "
+              },
+              {
+                "text": "STING",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Type I interferon via TBK1 and IRF3; NF-κB"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sen-rig",
+          "cells": [
+            [
+              {
+                "text": "RIG-I, MDA5",
+                "bold": true
+              },
+              {
+                "text": " (cytoplasm)"
+              }
+            ],
+            [
+              {
+                "text": "Cytoplasmic RNA"
+              }
+            ],
+            [
+              {
+                "text": "MAVS"
+              }
+            ],
+            [
+              {
+                "text": "Type I interferon"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sen-nlrp3",
+          "cells": [
+            [
+              {
+                "text": "Inflammasome",
+                "bold": true
+              },
+              {
+                "text": " (NLRP3 and others)"
+              }
+            ],
+            [
+              {
+                "text": "Crystals such as uric acid, lysosome damage, extracellular ATP"
+              }
+            ],
+            [
+              {
+                "text": "ASC, caspase-1"
+              }
+            ],
+            [
+              {
+                "text": "Mature IL-1β and IL-18"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rim-signals",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "dendritic cell (DC)",
+          "bold": true
+        },
+        {
+          "text": " joins the two layers. It picks up antigen in the tissue, carries it to the "
+        },
+        {
+          "text": "draining lymph node",
+          "bold": true
+        },
+        {
+          "text": " (one of the few places naive T cells meet antigen) and presents it. A naive T cell needs three signals: "
+        },
+        {
+          "text": "signal 1",
+          "bold": true
+        },
+        {
+          "text": ", its receptor binding peptide in MHC; "
+        },
+        {
+          "text": "signal 2",
+          "bold": true
+        },
+        {
+          "text": ", co-stimulation from CD80 or CD86 on the DC binding CD28 on the T cell; and "
+        },
+        {
+          "text": "signal 3",
+          "bold": true
+        },
+        {
+          "text": ", cytokines (IL-12, type I interferon) that steer what the T cell becomes. Signal 1 without signal 2 leaves the T cell unresponsive (anergic). One DC subset, the "
+        },
+        {
+          "text": "conventional type 1 DC (cDC1)",
+          "bold": true
+        },
+        {
+          "text": ", can "
+        },
+        {
+          "text": "cross-present",
+          "bold": true
+        },
+        {
+          "text": ": it loads peptides from swallowed dead cells onto "
+        },
+        {
+          "text": "MHC class I",
+          "bold": true
+        },
+        {
+          "text": " and so primes "
+        },
+        {
+          "text": "CD8+ killer T cells",
+          "bold": true
+        },
+        {
+          "text": ". These leave the node, home to tissue and kill any cell showing the same peptide on MHC class I. The cytokine setting matters: in TGF-β, CD4 cells become suppressive "
+        },
+        {
+          "text": "regulatory T cells (Tregs)",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-rim-signals-mn",
+      "mnemonic": "Peptide, Partner, Push",
+      "expansion": [
+        {
+          "text": "Signal 1 is the "
+        },
+        {
+          "text": "peptide",
+          "bold": true
+        },
+        {
+          "text": " in MHC; signal 2 is the co-stimulatory "
+        },
+        {
+          "text": "partner",
+          "bold": true
+        },
+        {
+          "text": " (CD80/86 to CD28); signal 3 is the cytokine "
+        },
+        {
+          "text": "push",
+          "bold": true
+        },
+        {
+          "text": " (IL-12, interferon). Missing signal 2 makes anergy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rim-q-cross",
+      "questionId": "q-rim-cross"
+    },
+    {
+      "type": "heading",
+      "id": "h-rim-escape",
+      "level": 1,
+      "text": "How tumours escape: cold and hot tumours",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-rim-surveillance",
+      "content": [
+        {
+          "text": "Immune surveillance",
+          "bold": true
+        },
+        {
+          "text": " is the idea that the immune system removes many early cancers before they are ever seen. Cancer is more common in people on transplant immunosuppression and in advanced HIV, which supports it. The modern version is "
+        },
+        {
+          "text": "immunoediting",
+          "bold": true
+        },
+        {
+          "text": " (Schreiber, Science 2011): elimination, then equilibrium, then escape. A tumour large enough to treat has, by definition, already "
+        },
+        {
+          "text": "escaped",
+          "bold": true
+        },
+        {
+          "text": ", by losing its most visible antigens or by building a suppressive neighbourhood."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rim-hotcold",
+      "content": [
+        {
+          "text": "A useful shorthand sorts tumours by where the T cells are. "
+        },
+        {
+          "text": "Cold",
+          "bold": true
+        },
+        {
+          "text": " tumours have few T cells inside, either because none were primed or because they are "
+        },
+        {
+          "text": "excluded",
+          "bold": true
+        },
+        {
+          "text": " at the edge by stroma and vessels. "
+        },
+        {
+          "text": "Hot",
+          "bold": true
+        },
+        {
+          "text": " (T-cell inflamed) tumours have T cells inside, but those cells are held back by local suppression, often with PD-L1; these respond best to PD-1 blockade. Much of the rationale for adding radiation to immunotherapy is the hope that radiation can "
+        },
+        {
+          "text": "turn a cold tumour hot",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rim-escape-table",
+      "caption": "How tumours escape immune attack, and what might reverse each route",
+      "rowHeaders": true,
+      "columns": [
+        "Route",
+        "Examples",
+        "What might reverse it"
+      ],
+      "rows": [
+        {
+          "id": "r-esc-antigen",
+          "cells": [
+            [
+              {
+                "text": "Low antigenicity",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Loss of strongly immunogenic clones; MHC class I down; faulty antigen processing"
+              }
+            ],
+            [
+              {
+                "text": "Radiation raises MHC class I and the peptide pool; epigenetic drugs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-esc-exclusion",
+          "cells": [
+            [
+              {
+                "text": "T-cell exclusion",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Loss of CXCR3 ligands (CXCL9, CXCL10); VEGF making vessels non-adhesive; dense stroma"
+              }
+            ],
+            [
+              {
+                "text": "Radiation (adhesion molecules, chemokines, vessel changes); anti-VEGF"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-esc-cells",
+          "cells": [
+            [
+              {
+                "text": "Suppressive cells",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "MDSCs (arginase, iNOS, TGF-β); M2 macrophages (IL-10); Tregs (IL-10, TGF-β, CTLA-4)"
+              }
+            ],
+            [
+              {
+                "text": "CSF1R, CXCR4 or CCR2 blockade; Treg depletion (mostly preclinical)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-esc-checkpoint",
+          "cells": [
+            [
+              {
+                "text": "Inhibitory checkpoints",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "PD-L1 on tumour and myeloid cells; LAG-3, TIM-3, TIGIT on T cells"
+              }
+            ],
+            [
+              {
+                "text": "Anti-PD-1, anti-PD-L1, anti-LAG-3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-esc-priming",
+          "cells": [
+            [
+              {
+                "text": "Poor priming",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Immature DCs with little co-stimulation"
+              }
+            ],
+            [
+              {
+                "text": "Innate agonists, CD40 agonists, Flt3 ligand"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-esc-metab",
+          "cells": [
+            [
+              {
+                "text": "Hostile metabolism",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hypoxia, acidity, nutrient theft; IDO and arginase use up tryptophan and arginine"
+              }
+            ],
+            [
+              {
+                "text": "IDO inhibitors (epacadostat failed with pembrolizumab in melanoma, ECHO-301)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rim-ici",
+      "content": [
+        {
+          "text": "Checkpoint inhibitors release brakes that normally stop immune responses running out of control. "
+        },
+        {
+          "text": "CTLA-4",
+          "bold": true
+        },
+        {
+          "text": " appears early in T-cell activation and outcompetes CD28 for CD80 and CD86, so it damps "
+        },
+        {
+          "text": "priming",
+          "bold": true
+        },
+        {
+          "text": ", mainly in lymph nodes; Tregs carry a great deal of it, and in mice anti-CTLA-4 antibodies remove Tregs from tumours through their Fc portion. "
+        },
+        {
+          "text": "PD-1",
+          "bold": true
+        },
+        {
+          "text": " appears on activated and chronically stimulated T cells and acts in the "
+        },
+        {
+          "text": "effector phase",
+          "bold": true
+        },
+        {
+          "text": " in tissue. Its ligand "
+        },
+        {
+          "text": "PD-L1",
+          "bold": true
+        },
+        {
+          "text": " is switched on by "
+        },
+        {
+          "text": "interferon-γ",
+          "bold": true
+        },
+        {
+          "text": ", so a tumour under T-cell attack raises PD-L1 to protect itself ("
+        },
+        {
+          "text": "adaptive resistance",
+          "bold": true
+        },
+        {
+          "text": "); chronic PD-1 signalling leaves T cells "
+        },
+        {
+          "text": "exhausted",
+          "bold": true
+        },
+        {
+          "text": ". Approved drugs: anti-CTLA-4 "
+        },
+        {
+          "text": "ipilimumab, tremelimumab",
+          "bold": true
+        },
+        {
+          "text": "; anti-PD-1 "
+        },
+        {
+          "text": "pembrolizumab, nivolumab, cemiplimab, dostarlimab",
+          "bold": true
+        },
+        {
+          "text": "; anti-PD-L1 "
+        },
+        {
+          "text": "atezolizumab, durvalumab, avelumab",
+          "bold": true
+        },
+        {
+          "text": "; anti-LAG-3 "
+        },
+        {
+          "text": "relatlimab",
+          "bold": true
+        },
+        {
+          "text": " (with nivolumab in melanoma). Agonist antibodies to co-stimulatory receptors (OX40, 4-1BB, GITR) worked in mice but have so far failed in patients."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rim-ici-pearl",
+      "content": [
+        {
+          "text": "CTLA-4 acts early, in the node; PD-1 acts late, in the tumour.",
+          "bold": true
+        },
+        {
+          "text": " That is why mouse studies suggest different timing with radiation for each drug (see 'Radiation immune suppression and the dose, field and timing questions: lymphopenia, fractionation and sequencing')."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rim-q-cold",
+      "questionId": "q-rim-cold"
+    },
+    {
+      "type": "text",
+      "id": "b-rim-other-io",
+      "content": [
+        {
+          "text": "Other immunotherapies a radiation oncologist will meet: "
+        },
+        {
+          "text": "CAR-T cells",
+          "bold": true
+        },
+        {
+          "text": " (an antibody-based receptor on the patient's T cells; works where a whole cell lineage can be removed, such as CD19 in B-cell lymphoma, and radiation is used as a bridge), "
+        },
+        {
+          "text": "tumour-infiltrating lymphocyte therapy",
+          "bold": true
+        },
+        {
+          "text": " (lifileucel, approved by the FDA for melanoma in 2024, newer than the 8e text), "
+        },
+        {
+          "text": "vaccines",
+          "bold": true
+        },
+        {
+          "text": " (sipuleucel-T for castration-resistant prostate cancer, with a modest benefit), "
+        },
+        {
+          "text": "oncolytic viruses",
+          "bold": true
+        },
+        {
+          "text": " (talimogene laherparepvec in melanoma) and intravesical "
+        },
+        {
+          "text": "BCG",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "cytokines",
+          "bold": true
+        },
+        {
+          "text": " (high-dose IL-2 for melanoma and kidney cancer; interferon-α, limited by toxicity). "
+        },
+        {
+          "text": "STING agonists",
+          "bold": true
+        },
+        {
+          "text": " were dramatic in mice and worked with radiation there, but have shown little activity in patients."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rim-q-pdl1",
+      "questionId": "q-rim-pdl1"
+    },
+    {
+      "type": "heading",
+      "id": "h-rim-vaccine",
+      "level": 1,
+      "text": "Radiation as an in situ vaccine",
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-rim-insitu",
+      "content": [
+        {
+          "text": "In situ vaccination",
+          "bold": true
+        },
+        {
+          "text": " is the idea that the irradiated tumour becomes its own vaccine. Radiation supplies the "
+        },
+        {
+          "text": "antigen",
+          "bold": true
+        },
+        {
+          "text": " (dying tumour cells, with all their neoantigens) and the "
+        },
+        {
+          "text": "adjuvant",
+          "bold": true
+        },
+        {
+          "text": " (danger signals); the patient's DCs and T cells do the rest, and nobody needs to know which antigens the tumour carries. It counts as a true vaccine effect only when the T cells it makes are numerous and capable enough to control tumour "
+        },
+        {
+          "text": "outside the field",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rim-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-st-door",
+          "text": [
+            {
+              "text": "Open the door:",
+              "bold": true
+            },
+            {
+              "text": " radiation changes vessels and stroma (adhesion molecules, chemokines) so immune cells can get in."
+            }
+          ]
+        },
+        {
+          "id": "i-st-alarm",
+          "text": [
+            {
+              "text": "Raise the alarm:",
+              "bold": true
+            },
+            {
+              "text": " DNA damage leaks DNA into the cytoplasm; cGAS-STING makes type I interferon."
+            }
+          ]
+        },
+        {
+          "id": "i-st-die",
+          "text": [
+            {
+              "text": "Die noisily:",
+              "bold": true
+            },
+            {
+              "text": " immunogenic cell death releases DAMPs together with tumour antigen."
+            }
+          ]
+        },
+        {
+          "id": "i-st-carry",
+          "text": [
+            {
+              "text": "Carry the message:",
+              "bold": true
+            },
+            {
+              "text": " DCs swallow the antigen, mature, travel to the draining node and cross-present it to CD8+ T cells."
+            }
+          ]
+        },
+        {
+          "id": "i-st-attack",
+          "text": [
+            {
+              "text": "Attack:",
+              "bold": true
+            },
+            {
+              "text": " primed T cells multiply, enter the blood and kill tumour in the field and, sometimes, beyond it."
+            }
+          ]
+        },
+        {
+          "id": "i-st-brake",
+          "text": [
+            {
+              "text": "Brake:",
+              "bold": true
+            },
+            {
+              "text": " persistent signals switch on suppression (PD-L1, Tregs, MDSCs, M2 macrophages, TGF-β) and the stroma closes again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rim-icd",
+      "content": [
+        {
+          "text": "Immunogenic cell death (ICD)",
+          "bold": true
+        },
+        {
+          "text": " is cell death the immune system notices. Ordinary apoptosis is quiet and tends to induce tolerance. Work from the Zitvogel and Kroemer groups (Obeid, Nat Med 2007; Apetoh, Nat Med 2007) showed that radiation, like anthracyclines and oxaliplatin, makes dying cells give off a fixed set of signals. Before death, "
+        },
+        {
+          "text": "calreticulin",
+          "bold": true
+        },
+        {
+          "text": " moves from the endoplasmic reticulum to the cell surface, where it is an "
+        },
+        {
+          "text": "'eat me'",
+          "bold": true
+        },
+        {
+          "text": " signal to DCs through CD91. Released "
+        },
+        {
+          "text": "ATP",
+          "bold": true
+        },
+        {
+          "text": " is a "
+        },
+        {
+          "text": "'find me'",
+          "bold": true
+        },
+        {
+          "text": " signal that draws DCs in and, through P2X7 and the inflammasome, drives IL-1β. "
+        },
+        {
+          "text": "HMGB1",
+          "bold": true
+        },
+        {
+          "text": ", a nuclear protein, binds "
+        },
+        {
+          "text": "TLR4",
+          "bold": true
+        },
+        {
+          "text": " on DCs and protects the swallowed antigen so that it is cross-presented instead of destroyed. Tumours fight back with "
+        },
+        {
+          "text": "CD47",
+          "bold": true
+        },
+        {
+          "text": ", a 'don't eat me' signal."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rim-icd-image",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "48906b7389ee0b0bd4a3946ba3fa045c005ea2157e02e9b2c6ace6b3ed44991a",
+        "width": 767,
+        "height": 582
+      },
+      "alt": "Diagram of radiation-induced immunogenic cell death: a dying tumour cell signals to a dendritic cell, which activates CD8+ T cells, and a cold tumour becomes hot.",
+      "longDescription": [
+        {
+          "text": "Top row: a 'cold' tumour beside a blood vessel; type I interferon and the chemokines CXCL9, CXCL10 and CXCL16 recruit immune cells, giving a 'hot' tumour, and an enlarged vessel wall shows ICAM1, VCAM1, E selectin and P selectin raised. Middle: an irradiated tumour cell undergoing immunogenic cell death (listed processes include DNA damage response, autophagy, mitotic catastrophe, senescence, apoptosis, necroptosis and necrosis) shows calreticulin, HMGB1, ATP and HSP70, with TREX1 and CD47 marked and arrows up for MHC-I, CD80/86, Fas, ICAM1, PD-L1 and type I IFN. Calreticulin, HMGB1 and ATP reach a dendritic cell through CD91, TLR4 and P2X7; inside it, cytoplasmic DNA activates cGAS, cGAMP, STING, TBK and IRF3 to make type I interferon. Bottom: the mature dendritic cell presents antigen on MHC-I to a CD8+ T cell, which becomes a cytotoxic T cell releasing TNF-alpha and IFN-gamma, closing the loop as a tumour-specific immune response. A key identifies tumour cells, T cells, dendritic cells, macrophages, NK cells, fibroblasts and endothelial cells."
+        }
+      ],
+      "caption": "Radiation's in situ vaccine in one picture: dying tumour cells expose calreticulin and release HMGB1 and ATP to dendritic cells, cytoplasmic DNA switches on cGAS-STING and type I interferon, and the matured dendritic cell primes CD8+ T cells. Chemokines and vessel adhesion molecules turn a cold tumour hot. TREX1 (which clears the DNA) and CD47 work against the process.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Radiotherapy-induced immunogenic cell death and the cGAS-STING pathway (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9753984/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Front Immunol 2022;13:1074477, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-rim-icd-table",
+      "caption": "The signals of immunogenic cell death",
+      "rowHeaders": true,
+      "columns": [
+        "Signal",
+        "How it appears",
+        "Receptor",
+        "Effect"
+      ],
+      "rows": [
+        {
+          "id": "r-icd-crt",
+          "cells": [
+            [
+              {
+                "text": "Calreticulin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Moves to the surface before death"
+              }
+            ],
+            [
+              {
+                "text": "CD91 (LRP1) on DCs"
+              }
+            ],
+            [
+              {
+                "text": "'Eat me': the dying cell is engulfed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-icd-atp",
+          "cells": [
+            [
+              {
+                "text": "ATP",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Secreted by the dying cell"
+              }
+            ],
+            [
+              {
+                "text": "P2Y2, P2X7"
+              }
+            ],
+            [
+              {
+                "text": "'Find me': draws DCs; P2X7 drives IL-1β via the inflammasome"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-icd-hmgb1",
+          "cells": [
+            [
+              {
+                "text": "HMGB1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Released late from the nucleus"
+              }
+            ],
+            [
+              {
+                "text": "TLR4"
+              }
+            ],
+            [
+              {
+                "text": "Antigen is processed and cross-presented, not destroyed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-icd-hsp",
+          "cells": [
+            [
+              {
+                "text": "Heat shock proteins",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "On the surface or released"
+              }
+            ],
+            [
+              {
+                "text": "CD91 and others"
+              }
+            ],
+            [
+              {
+                "text": "Antigen transfer and DC activation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-icd-ifn",
+          "cells": [
+            [
+              {
+                "text": "Type I interferon",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Made after cGAS-STING sensing"
+              }
+            ],
+            [
+              {
+                "text": "Interferon receptor on DCs"
+              }
+            ],
+            [
+              {
+                "text": "DC activation and cross-priming of CD8+ T cells"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-icd-cd47",
+          "cells": [
+            [
+              {
+                "text": "CD47",
+                "bold": true
+              },
+              {
+                "text": " (counter-signal)"
+              }
+            ],
+            [
+              {
+                "text": "On the tumour surface"
+              }
+            ],
+            [
+              {
+                "text": "SIRPα on macrophages"
+              }
+            ],
+            [
+              {
+                "text": "'Don't eat me': blocks engulfment"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rim-cgas",
+      "content": [
+        {
+          "text": "cGAS-STING",
+          "bold": true
+        },
+        {
+          "text": " is the best-studied link from radiation's DNA damage to immunity. After radiation, broken chromosome pieces are left out of the main nucleus when the cell divides and are wrapped in "
+        },
+        {
+          "text": "micronuclei",
+          "bold": true
+        },
+        {
+          "text": "; their fragile envelopes rupture and expose DNA to the cytoplasm (Harding, Nature 2017). The enzyme "
+        },
+        {
+          "text": "cGAS",
+          "bold": true
+        },
+        {
+          "text": " binds this double-stranded DNA and makes "
+        },
+        {
+          "text": "cGAMP",
+          "bold": true
+        },
+        {
+          "text": ", which activates "
+        },
+        {
+          "text": "STING",
+          "bold": true
+        },
+        {
+          "text": " on the endoplasmic reticulum. STING recruits "
+        },
+        {
+          "text": "TBK1",
+          "bold": true
+        },
+        {
+          "text": ", which activates "
+        },
+        {
+          "text": "IRF3",
+          "bold": true
+        },
+        {
+          "text": "; with NF-κB this switches on "
+        },
+        {
+          "text": "interferon-β",
+          "bold": true
+        },
+        {
+          "text": ". In mice, type I interferon acting on DCs, through STING, was needed for an ablative dose to prime CD8+ T cells (Deng, Immunity 2014). Tumour DNA can also reach DCs inside small vesicles (exosomes)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rim-q-icd",
+      "questionId": "q-rim-icd"
+    },
+    {
+      "type": "text",
+      "id": "b-rim-trex1",
+      "content": [
+        {
+          "text": "The pathway has a "
+        },
+        {
+          "text": "dose ceiling",
+          "bold": true
+        },
+        {
+          "text": ". Vanpouille-Box and colleagues (Nat Commun 2017) found that a large single dose (above roughly 12 to 18 Gy, depending on the cell line) induced the exonuclease "
+        },
+        {
+          "text": "TREX1",
+          "bold": true
+        },
+        {
+          "text": ", which digests cytoplasmic DNA before cGAS can sense it; 8 Gy x 3 avoided this and, with anti-CTLA-4, produced out-of-field responses. Chronic STING signalling has a downside too: it can recruit suppressive myeloid cells, and many tumours silence cGAS or STING. The fuller dose debate is in 'SBRT radiobiology and site evidence: the high-dose LQ debate, vascular and immune effects, and liver, pancreas, prostate and kidney data'."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rim-mitosis-pearl",
+      "content": [
+        {
+          "text": "The interferon signal needs time.",
+          "bold": true
+        },
+        {
+          "text": " Micronuclei form only after the damaged cell passes through mitosis, so cGAS-STING signalling after radiation builds over days, not minutes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rim-q-trex1",
+      "questionId": "q-rim-trex1"
+    },
+    {
+      "type": "text",
+      "id": "b-rim-surviving",
+      "content": [
+        {
+          "text": "Radiation also changes the tumour cells it does "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " kill, making them easier targets. It raises "
+        },
+        {
+          "text": "MHC class I",
+          "bold": true
+        },
+        {
+          "text": " and enlarges the pool of peptides on offer, partly through mTOR-driven protein turnover (Reits, J Exp Med 2006) and through the transcription factor NLRC5. It raises the death receptor "
+        },
+        {
+          "text": "Fas (CD95)",
+          "bold": true
+        },
+        {
+          "text": " and TRAIL receptors, so T cells carrying Fas ligand kill more easily, and the "
+        },
+        {
+          "text": "NKG2D ligands",
+          "bold": true
+        },
+        {
+          "text": " (MICA, MICB, ULBPs), which mark the cell for antigen-independent killing by NK cells and CD8+ T cells. That NK route matters when a tumour has lost MHC class I. Adhesion molecules (ICAM-1, LFA-3) and co-stimulatory ligands (OX40L, 4-1BBL) rise too. So does "
+        },
+        {
+          "text": "PD-L1",
+          "bold": true
+        },
+        {
+          "text": ". In practice radiation probably relies on immune clearance of the clonogens it leaves behind."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rim-traffic",
+      "content": [
+        {
+          "text": "Getting the cells in. Radiation raises "
+        },
+        {
+          "text": "adhesion molecules",
+          "bold": true
+        },
+        {
+          "text": " on tumour vessels (VCAM-1, ICAM-1, selectins) and makes the tumour release "
+        },
+        {
+          "text": "chemokines",
+          "bold": true
+        },
+        {
+          "text": ": CXCL9 and CXCL10, which attract CXCR3+ T cells, and CXCL16, which drew activated CXCR6+ CD8+ T cells into irradiated breast tumours in mice (Matsumura, J Immunol 2008) and was needed for radiation plus checkpoint blockade to work there. Low doses can reprogramme macrophages into an iNOS-making type that normalises vessels and lets transferred T cells in (Klug, Cancer Cell 2013). In patients, biopsies after preoperative radiation for soft tissue sarcoma show more T cells, B cells and NK cells, and resected oral and kidney cancers show more dividing (Ki-67+) CD8+ T cells. T-cell receptor sequencing shows radiation both expands old clones and adds new ones."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rim-q-nk",
+      "questionId": "q-rim-nk"
+    },
+    {
+      "type": "heading",
+      "id": "h-rim-abscopal",
+      "level": 1,
+      "text": "The abscopal effect",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-rim-abs-def",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "abscopal effect",
+          "bold": true
+        },
+        {
+          "text": " is shrinkage of tumour "
+        },
+        {
+          "text": "outside the radiation field",
+          "bold": true
+        },
+        {
+          "text": " after local radiation. Mole named it in 1953, from the Latin 'ab' (away from) and 'scopus' (target). It is "
+        },
+        {
+          "text": "immune-mediated",
+          "bold": true
+        },
+        {
+          "text": ": in mice, Demaria (IJROBP 2004) saw growth delay of a second, unirradiated tumour only when DCs were expanded with Flt3 ligand and only in mice with T cells. With radiation alone it is "
+        },
+        {
+          "text": "rare",
+          "bold": true
+        },
+        {
+          "text": ": a systematic review (Abuodeh, Curr Probl Cancer 2016) found only 46 reported cases between 1969 and 2014, in tumours such as kidney cancer, melanoma, lymphoma and liver cancer; the median dose was about 31 Gy and the distant response was noticed at a median of about 2 months."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rim-abs-ici",
+      "content": [
+        {
+          "text": "Checkpoint inhibitors revived interest. Postow (NEJM 2012) described a melanoma patient on ipilimumab whose distant disease regressed after palliative radiation, with antibodies to the tumour antigen NY-ESO-1 rising; Golden (Cancer Immunol Res 2013) reported a similar response in lung adenocarcinoma. Prospective studies followed. Radiation with GM-CSF produced out-of-field responses in 11 of 41 patients (27%) (Golden, Lancet Oncol 2015). Ipilimumab with radiation in chemotherapy-refractory NSCLC gave systemic responses in about 18%, and responders showed rising interferon-β and early expansion of T-cell clones (Formenti, Nat Med 2018). In mice, Dewan (Clin Cancer Res 2009) found that "
+        },
+        {
+          "text": "8 Gy x 3 or 6 Gy x 5 with anti-CTLA-4",
+          "bold": true
+        },
+        {
+          "text": " controlled the unirradiated tumour while "
+        },
+        {
+          "text": "20 Gy x 1 did not",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rim-abs-lymphoma",
+      "content": [
+        {
+          "text": "The most convincing human evidence of true synergy comes from lymphoma. Levy and colleagues gave "
+        },
+        {
+          "text": "low-dose radiation (2 Gy x 2) to one lesion plus an injected TLR9 agonist (CpG)",
+          "bold": true
+        },
+        {
+          "text": " in indolent B-cell lymphoma and mycosis fungoides: roughly one patient in five had responses at distant, untreated sites, some lasting years. Neither CpG nor 4 Gy alone is expected to do that. Adding Flt3 ligand (to expand DCs) and a TLR3 agonist (poly-ICLC) to low-dose radiation gave durable distant remissions in some patients (Hammerich, Nat Med 2019)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rim-abs-trap",
+      "title": "Where people go wrong: calling every distant response abscopal",
+      "content": [
+        {
+          "text": "A distant lesion that shrinks while the patient is also on a checkpoint inhibitor may simply be responding to the drug, late. Only a randomised comparison of the drug with and without radiation shows that radiation added anything. Pseudoprogression and delayed drug responses confuse single cases further. Outside a trial, "
+        },
+        {
+          "text": "do not irradiate one lesion in the hope of shrinking the rest",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rim-abs-pearl",
+      "content": [
+        {
+          "text": "Abscopal: away from the target, through T cells, rare with radiation alone",
+          "bold": true
+        },
+        {
+          "text": ", more frequent with immune drugs, and still not something to plan treatment around."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rim-q-abscopal",
+      "questionId": "q-rim-abscopal"
+    },
+    {
+      "type": "india",
+      "id": "b-rim-india",
+      "content": [
+        {
+          "text": "The cancers that fill Indian radiotherapy departments sit at both ends of the immune spectrum. "
+        },
+        {
+          "text": "Cervical cancer",
+          "bold": true
+        },
+        {
+          "text": " is driven by HPV, whose E6 and E7 proteins are viral, truly foreign antigens; KEYNOTE-A18 showed that pembrolizumab added to chemoradiation helps in high-risk disease. "
+        },
+        {
+          "text": "Tobacco-related head and neck and lung cancers",
+          "bold": true
+        },
+        {
+          "text": " carry many mutations and so many potential neoantigens. Yet most Indian patients receive "
+        },
+        {
+          "text": "conventionally fractionated, large-field chemoradiation with elective nodes",
+          "bold": true
+        },
+        {
+          "text": ", the setting that kills the most circulating lymphocytes, and few can afford a checkpoint inhibitor. The immune effects radiation produces by itself, and the lymphocytes a plan spares, matter all the more here."
+        }
+      ],
+      "sources": [
+        "ICMR-NCDIR National Cancer Registry Programme Report 2020",
+        "Lorusso D et al. (KEYNOTE-A18) Lancet 2024"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rim-q-cpg",
+      "questionId": "q-rim-cpg"
+    },
+    {
+      "type": "summary",
+      "id": "b-rim-summary",
+      "points": [
+        {
+          "id": "p-rim-1",
+          "text": [
+            {
+              "text": "Radiation's tumour control partly depends on CD8+ T cells and DCs (Lee 2009); immunity is part of the mechanism."
+            }
+          ]
+        },
+        {
+          "id": "p-rim-2",
+          "text": [
+            {
+              "text": "Innate sensors read PAMPs and DAMPs; cGAS senses cytoplasmic DNA and signals through STING to type I interferon."
+            }
+          ]
+        },
+        {
+          "id": "p-rim-3",
+          "text": [
+            {
+              "text": "Naive T cells need peptide-MHC, CD80/86-CD28 and cytokines; cDC1s cross-present on MHC I to prime CD8+ T cells."
+            }
+          ]
+        },
+        {
+          "id": "p-rim-4",
+          "text": [
+            {
+              "text": "Cold tumours lack T cells (not primed or excluded); hot tumours have suppressed T cells and respond better to PD-1 blockade."
+            }
+          ]
+        },
+        {
+          "id": "p-rim-5",
+          "text": [
+            {
+              "text": "CTLA-4 brakes priming in the node; PD-1 brakes effectors in the tumour; interferon-γ raises PD-L1 (adaptive resistance)."
+            }
+          ]
+        },
+        {
+          "id": "p-rim-6",
+          "text": [
+            {
+              "text": "ICD signals: calreticulin (eat me, CD91), ATP (find me, P2X7), HMGB1 (TLR4); CD47 says don't eat me."
+            }
+          ]
+        },
+        {
+          "id": "p-rim-7",
+          "text": [
+            {
+              "text": "cGAS-STING after radiation needs micronuclei (mitosis); single doses above about 12 to 18 Gy induce TREX1 and switch it off."
+            }
+          ]
+        },
+        {
+          "id": "p-rim-8",
+          "text": [
+            {
+              "text": "Survivors show more MHC I, Fas, NKG2D ligands and PD-L1; NK killing matters when MHC I is lost."
+            }
+          ]
+        },
+        {
+          "id": "p-rim-9",
+          "text": [
+            {
+              "text": "Abscopal effects are immune-mediated and rare alone (46 cases 1969 to 2014); 8 Gy x 3 with anti-CTLA-4 beat 20 Gy x 1 in mice."
+            }
+          ]
+        },
+        {
+          "id": "p-rim-10",
+          "text": [
+            {
+              "text": "Best human synergy evidence: low-dose RT with intratumoral CpG in indolent lymphoma (about 20% distant responses)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rim-cross",
+      "stem": "After an ablative dose to a tumour, which cell links the dying tumour cells to the priming of CD8+ killer T cells against tumour antigens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Regulatory T cell"
+        },
+        {
+          "key": "B",
+          "text": "Conventional type 1 dendritic cell cross-presenting on MHC class I"
+        },
+        {
+          "key": "C",
+          "text": "M2 macrophage"
+        },
+        {
+          "key": "D",
+          "text": "Natural killer cell"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Tregs sit in the same places and respond to radiation, but they suppress priming rather than drive it."
+            }
+          ],
+          "C": [
+            {
+              "text": "Macrophages do swallow dead cells, but the M2 type makes IL-10 and dampens the response; it is not the priming cell."
+            }
+          ],
+          "D": [
+            {
+              "text": "NK cells do kill irradiated tumour cells, but they act without antigen presentation and do not prime T cells."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Engulfed antigen is normally shown on MHC class II to CD4 cells. "
+          },
+          {
+            "text": "cDC1s can cross-present",
+            "bold": true
+          },
+          {
+            "text": " it on "
+          },
+          {
+            "text": "MHC class I",
+            "bold": true
+          },
+          {
+            "text": ", carry it to the draining node and give the three signals that prime "
+          },
+          {
+            "text": "CD8+ T cells",
+            "bold": true
+          },
+          {
+            "text": ". Type I interferon from cGAS-STING is what licenses them after radiation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cross-presentation: swallowed antigen on MHC I."
+            }
+          ],
+          [
+            {
+              "text": "Peptide, Partner, Push."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Suppresses priming."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Suppressive, not the priming cell."
+            }
+          ],
+          "D": [
+            {
+              "text": "Antigen-independent killer, not a primer."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Deng L et al. Immunity 2014"
+          },
+          {
+            "source": "Lee Y et al. Blood 2009"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "mechanism",
+        "immunology"
+      ],
+      "teaches": [
+        "b-rim-signals"
+      ]
+    },
+    {
+      "id": "q-rim-cold",
+      "stem": "Which tumour is the clearest target for the hope that adding radiation will make a PD-1 inhibitor work?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A T-cell-inflamed, PD-L1-high tumour that has already responded completely to the drug"
+        },
+        {
+          "key": "B",
+          "text": "An immune-excluded tumour with T cells held at its edge by stroma and non-adhesive vessels"
+        },
+        {
+          "key": "C",
+          "text": "Any tumour in a patient on dexamethasone 16 mg a day"
+        },
+        {
+          "key": "D",
+          "text": "A tumour whose control depends only on antibodies made by B cells"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Hot, PD-L1-high tumours are the ones most likely to respond, but one that has already responded completely gains nothing from more help."
+            }
+          ],
+          "C": [
+            {
+              "text": "Steroids are common around radiation, but high doses blunt T-cell responses and work against the combination."
+            }
+          ],
+          "D": [
+            {
+              "text": "Radiation does affect B cells, but PD-1 blockade acts on T cells; this is not the rationale."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Radiation raises vessel adhesion molecules and chemokines (CXCL9, CXCL10, CXCL16) and remodels stroma, so it is expected to help most where T cells are "
+          },
+          {
+            "text": "kept out",
+            "bold": true
+          },
+          {
+            "text": ": the cold or "
+          },
+          {
+            "text": "excluded",
+            "bold": true
+          },
+          {
+            "text": " tumour that PD-1 blockade alone cannot reach."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Radiation's hope: cold to hot."
+            }
+          ],
+          [
+            {
+              "text": "Excluded tumours need the door opened."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Already responding."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Steroids blunt immunity."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong effector."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Chen DS, Mellman I. Nature 2017"
+          },
+          {
+            "source": "Weichselbaum RR et al. Nat Rev Clin Oncol 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mechanism",
+        "immunotherapy"
+      ],
+      "teaches": [
+        "b-rim-hotcold",
+        "b-rim-escape-table"
+      ]
+    },
+    {
+      "id": "q-rim-pdl1",
+      "stem": "A biopsy taken in the second week of radiation shows more CD8+ T cells and higher tumour PD-L1 than the baseline biopsy. What best explains the PD-L1 rise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radiation has mutated the PD-L1 gene"
+        },
+        {
+          "key": "B",
+          "text": "Interferon-γ from infiltrating T cells has switched PD-L1 on (adaptive resistance)"
+        },
+        {
+          "key": "C",
+          "text": "Regulatory T cells secrete PD-L1 into the tumour"
+        },
+        {
+          "key": "D",
+          "text": "The tumour is radioresistant and radiation should stop"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Radiation does damage DNA, but PD-L1 changes this fast and this uniformly reflect signalling, not mutation."
+            }
+          ],
+          "C": [
+            {
+              "text": "Tregs are suppressive and do carry checkpoint molecules (CTLA-4), but PD-L1 is expressed on cells, not secreted by Tregs into the tumour."
+            }
+          ],
+          "D": [
+            {
+              "text": "Higher PD-L1 sounds like a bad sign, but here it is a response to immune attack and says nothing about radiosensitivity."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "PD-L1 is "
+          },
+          {
+            "text": "induced by interferon-γ",
+            "bold": true
+          },
+          {
+            "text": ". When T cells enter an irradiated tumour and make interferon, tumour and myeloid cells raise PD-L1 to protect themselves: "
+          },
+          {
+            "text": "adaptive resistance",
+            "bold": true
+          },
+          {
+            "text": ". It is one reason PD-(L)1 blockade is the usual partner for radiation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "T cells arrive, interferon rises, PD-L1 follows."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not a mutation."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not how PD-L1 works."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a radioresistance marker."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Dovedi SJ et al. Cancer Res 2014"
+          },
+          {
+            "source": "Benci JL et al. Cell 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mechanism",
+        "immunotherapy"
+      ],
+      "teaches": [
+        "b-rim-ici"
+      ]
+    },
+    {
+      "id": "q-rim-icd",
+      "stem": "Which change on a dying irradiated tumour cell acts as the 'eat me' signal to dendritic cells?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Release of HMGB1"
+        },
+        {
+          "key": "B",
+          "text": "Calreticulin moving to the cell surface"
+        },
+        {
+          "key": "C",
+          "text": "Release of ATP"
+        },
+        {
+          "key": "D",
+          "text": "More CD47 on the surface"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "HMGB1 is a true ICD signal, but it acts through TLR4 to protect antigen for cross-presentation, not as the engulfment cue."
+            }
+          ],
+          "C": [
+            {
+              "text": "ATP is also an ICD signal, but it is the 'find me' cue that draws DCs in."
+            }
+          ],
+          "D": [
+            {
+              "text": "CD47 is a surface signal about engulfment, but it says the opposite: don't eat me."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Surface calreticulin",
+            "bold": true
+          },
+          {
+            "text": ", exposed before the cell dies, binds "
+          },
+          {
+            "text": "CD91",
+            "bold": true
+          },
+          {
+            "text": " on DCs and triggers engulfment. ATP is find me; HMGB1 (TLR4) helps cross-presentation; CD47 blocks engulfment."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Calreticulin = eat me; ATP = find me; HMGB1 = process me; CD47 = don't eat me."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Process me (TLR4)."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Find me."
+            }
+          ],
+          "D": [
+            {
+              "text": "Don't eat me."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Obeid M et al. Nat Med 2007"
+          },
+          {
+            "source": "Apetoh L et al. Nat Med 2007"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "mechanism"
+      ],
+      "teaches": [
+        "b-rim-icd",
+        "b-rim-icd-table"
+      ]
+    },
+    {
+      "id": "q-rim-trex1",
+      "stem": "In mice given anti-CTLA-4, 8 Gy x 3 to one tumour shrank a second, unirradiated tumour but 20 Gy x 1 did not. What is the leading explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The large single dose induced TREX1, which cleared cytoplasmic DNA before cGAS could sense it"
+        },
+        {
+          "key": "B",
+          "text": "20 Gy killed every dendritic cell in the body"
+        },
+        {
+          "key": "C",
+          "text": "A single fraction does not cause double-strand breaks"
+        },
+        {
+          "key": "D",
+          "text": "20 Gy in one fraction has a lower BED than 8 Gy x 3"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Large doses do kill immune cells in the field, but one small field cannot remove DCs from the whole body, and the effect was traced to tumour DNA sensing."
+            }
+          ],
+          "C": [
+            {
+              "text": "Fractionation is about repair between doses, but every fraction of radiation makes double-strand breaks."
+            }
+          ],
+          "D": [
+            {
+              "text": "Comparing schedules by BED is habit, but 20 Gy x 1 has a higher BED than 8 Gy x 3 for any usual α/β."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Vanpouille-Box (Nat Commun 2017) showed single doses above roughly "
+          },
+          {
+            "text": "12 to 18 Gy induce TREX1",
+            "bold": true
+          },
+          {
+            "text": ", an exonuclease that digests cytoplasmic DNA, so "
+          },
+          {
+            "text": "cGAS-STING and type I interferon stay off",
+            "bold": true
+          },
+          {
+            "text": ". 8 Gy x 3 avoided TREX1 and, with anti-CTLA-4, gave abscopal control (Dewan 2009)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Too big a dose: TREX1 eats the alarm."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not plausible."
+            }
+          ],
+          "C": [
+            {
+              "text": "Untrue."
+            }
+          ],
+          "D": [
+            {
+              "text": "BED is higher, not lower."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Dewan MZ et al. Clin Cancer Res 2009"
+          },
+          {
+            "source": "Vanpouille-Box C et al. Nat Commun 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mechanism",
+        "fractionation"
+      ],
+      "teaches": [
+        "b-rim-trex1"
+      ]
+    },
+    {
+      "id": "q-rim-nk",
+      "stem": "A tumour has lost MHC class I. Which effect of radiation could still lead to immune killing of the surviving cells?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raised NKG2D ligands (MICA, MICB) recognised by NK cells"
+        },
+        {
+          "key": "B",
+          "text": "More cross-presentation of tumour antigen to CD8+ T cells"
+        },
+        {
+          "key": "C",
+          "text": "More PD-L1 on tumour cells"
+        },
+        {
+          "key": "D",
+          "text": "An influx of regulatory T cells"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Cross-presentation does prime CD8+ T cells, but those T cells still need MHC class I on the tumour cell to kill it."
+            }
+          ],
+          "C": [
+            {
+              "text": "PD-L1 does rise after radiation, but it protects tumour cells from T cells rather than marking them."
+            }
+          ],
+          "D": [
+            {
+              "text": "Tregs do increase after radiation, but they suppress killing."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "NK cells kill cells that show "
+          },
+          {
+            "text": "stress ligands",
+            "bold": true
+          },
+          {
+            "text": " and lack MHC class I. Radiation raises "
+          },
+          {
+            "text": "NKG2D ligands",
+            "bold": true
+          },
+          {
+            "text": " through the DNA damage response (ATM, p53), so it can mark MHC-negative tumour cells for "
+          },
+          {
+            "text": "antigen-independent",
+            "bold": true
+          },
+          {
+            "text": " killing."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "No MHC? NK cells still see stress ligands."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Killing still needs tumour MHC I."
+            }
+          ],
+          "C": [
+            {
+              "text": "Protective, not marking."
+            }
+          ],
+          "D": [
+            {
+              "text": "Suppressive."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Gasser S et al. Nature 2005"
+          },
+          {
+            "source": "Weichselbaum RR et al. Nat Rev Clin Oncol 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mechanism"
+      ],
+      "teaches": [
+        "b-rim-surviving"
+      ]
+    },
+    {
+      "id": "q-rim-abscopal",
+      "stem": "A man with metastatic melanoma progressing slowly on ipilimumab gets 24 Gy in 3 fractions to a painful nodal mass. Eight weeks later his untreated lung metastases have shrunk. Which statement is most accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "This proves radiation caused the lung response"
+        },
+        {
+          "key": "B",
+          "text": "An immune-mediated abscopal response is plausible, but a delayed response to the drug could explain it"
+        },
+        {
+          "key": "C",
+          "text": "Abscopal responses are common with radiation alone, so all lesions should now be irradiated to boost it"
+        },
+        {
+          "key": "D",
+          "text": "It is a bystander effect from scattered dose to the lungs"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The timing fits Postow's famous case, but in one patient on a checkpoint inhibitor the drug alone could have done it; only randomised trials separate the two."
+            }
+          ],
+          "C": [
+            {
+              "text": "The case reports are memorable, but radiation alone gave only 46 reported abscopal cases over 45 years."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bystander signals are real, but they act over short distances inside the irradiated tissue, not in distant organs."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This picture matches the abscopal reports with ipilimumab (Postow, NEJM 2012), and moderate fractions suit the mechanism, but "
+          },
+          {
+            "text": "a single case cannot separate an abscopal effect from a late drug response",
+            "bold": true
+          },
+          {
+            "text": ". Do not change treatment to chase it outside a trial."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Abscopal is far, immune and rare."
+            }
+          ],
+          [
+            {
+              "text": "One case is not proof; randomise."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Overclaims."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Rare alone; not a plan."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bystander is local."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Postow MA et al. NEJM 2012"
+          },
+          {
+            "source": "Abuodeh Y et al. Curr Probl Cancer 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "abscopal"
+      ],
+      "teaches": [
+        "b-rim-abs-ici",
+        "b-rim-abs-trap"
+      ]
+    },
+    {
+      "id": "q-rim-cpg",
+      "stem": "Which study design gives the strongest human evidence that radiation and an immune agent act in synergy rather than simply adding their effects?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adding a PD-L1 inhibitor after chemoradiation improves survival compared with placebo"
+        },
+        {
+          "key": "B",
+          "text": "Low-dose radiation with an injected TLR9 agonist produces regressions at distant untreated sites, when neither agent does so alone"
+        },
+        {
+          "key": "C",
+          "text": "A retrospective analysis finds longer survival on pembrolizumab in patients who had any prior radiation"
+        },
+        {
+          "key": "D",
+          "text": "A case report of a distant response after palliative radiation in a patient on ipilimumab"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "PACIFIC-type results change practice, but the drug may simply control micrometastases on its own; that is additive."
+            }
+          ],
+          "C": [
+            {
+              "text": "Such analyses (KEYNOTE-001) are suggestive, but unrandomised and open to selection bias."
+            }
+          ],
+          "D": [
+            {
+              "text": "Case reports started the field, but a single case cannot separate radiation's effect from the drug's."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In Levy's lymphoma trials, "
+          },
+          {
+            "text": "2 Gy x 2 plus intratumoral CpG",
+            "bold": true
+          },
+          {
+            "text": " gave distant responses in about "
+          },
+          {
+            "text": "one in five",
+            "bold": true
+          },
+          {
+            "text": " patients, though CpG has little single-agent activity and 4 Gy alone rarely causes abscopal effects. Distant benefit beyond either part is the signature of "
+          },
+          {
+            "text": "synergy",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Synergy = more than either alone at a distant site."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Could be additive."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Retrospective, biased."
+            }
+          ],
+          "D": [
+            {
+              "text": "Anecdote."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Brody JD et al. J Clin Oncol 2010"
+          },
+          {
+            "source": "Hammerich L et al. Nat Med 2019"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "abscopal",
+        "trials"
+      ],
+      "teaches": [
+        "b-rim-abs-lymphoma"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rim-cd8",
+      "front": [
+        {
+          "text": "What did Lee (Blood 2009) show about ablative radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A single 20 Gy dose cured mouse melanoma only when CD8+ T cells were present."
+        }
+      ],
+      "sourceBlockId": "b-rim-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-damp",
+      "front": [
+        {
+          "text": "PAMPs versus DAMPs?"
+        }
+      ],
+      "back": [
+        {
+          "text": "PAMPs: microbial patterns (LPS, CpG DNA). DAMPs: signals from stressed or dying self cells (HMGB1, ATP, cytoplasmic DNA); radiation makes DAMPs."
+        }
+      ],
+      "sourceBlockId": "b-rim-innate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-neo",
+      "front": [
+        {
+          "text": "Why can T cells see a neoantigen?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It comes from a mutated protein that was never present when self-reactive T cells were deleted in the thymus."
+        }
+      ],
+      "sourceBlockId": "b-rim-innate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-cgas-sensor",
+      "front": [
+        {
+          "text": "cGAS: what does it sense and how does it signal?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Double-stranded DNA in the cytoplasm; makes cGAMP, which activates STING, then TBK1 and IRF3: type I interferon."
+        }
+      ],
+      "sourceBlockId": "b-rim-sensors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-3sig",
+      "front": [
+        {
+          "text": "The three signals for naive T-cell priming?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1: peptide in MHC to the TCR. 2: CD80/86 to CD28. 3: cytokines (IL-12, type I interferon)."
+        }
+      ],
+      "sourceBlockId": "b-rim-signals",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-hotcold",
+      "front": [
+        {
+          "text": "Cold versus hot tumour?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cold: few T cells inside (not primed or excluded). Hot: T cells inside but suppressed (often PD-L1); responds better to PD-1 blockade."
+        }
+      ],
+      "sourceBlockId": "b-rim-hotcold",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-ctla4",
+      "front": [
+        {
+          "text": "Where and when does CTLA-4 act?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Early, at priming in lymph nodes: it outcompetes CD28 for CD80/86; high on Tregs."
+        }
+      ],
+      "sourceBlockId": "b-rim-ici",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-pd1",
+      "front": [
+        {
+          "text": "Where and when does PD-1 act?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Late, in the effector phase in tissue; PD-L1 is induced by interferon-γ (adaptive resistance); chronic signalling exhausts T cells."
+        }
+      ],
+      "sourceBlockId": "b-rim-ici",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-ctla-pd1",
+      "front": [
+        {
+          "text": "CTLA-4 versus PD-1 in one line?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CTLA-4 acts early, in the node; PD-1 acts late, in the tumour."
+        }
+      ],
+      "sourceBlockId": "b-rim-ici-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-rim-ido",
+      "front": [
+        {
+          "text": "Did IDO inhibition work clinically?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No: epacadostat with pembrolizumab failed in melanoma (ECHO-301)."
+        }
+      ],
+      "sourceBlockId": "b-rim-escape-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-insitu",
+      "front": [
+        {
+          "text": "What is in situ vaccination?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The irradiated tumour acts as its own vaccine: radiation supplies antigen and danger signals; DCs and T cells generate systemic immunity."
+        }
+      ],
+      "sourceBlockId": "b-rim-insitu",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-icd-sig",
+      "front": [
+        {
+          "text": "The three core signals of immunogenic cell death?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Calreticulin (eat me, CD91), ATP (find me, P2X7/P2Y2), HMGB1 (TLR4, cross-presentation)."
+        }
+      ],
+      "sourceBlockId": "b-rim-icd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-micronuclei",
+      "front": [
+        {
+          "text": "Where does the cytoplasmic DNA come from after radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Micronuclei formed at mitosis rupture and expose DNA to cGAS (Harding 2017)."
+        }
+      ],
+      "sourceBlockId": "b-rim-cgas",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-trex1",
+      "front": [
+        {
+          "text": "What switches cGAS-STING off after large single doses?"
+        }
+      ],
+      "back": [
+        {
+          "text": "TREX1, an exonuclease induced above roughly 12 to 18 Gy per fraction, digests cytoplasmic DNA."
+        }
+      ],
+      "sourceBlockId": "b-rim-trex1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-survivors",
+      "front": [
+        {
+          "text": "How does radiation sensitise surviving tumour cells to immune killing?"
+        }
+      ],
+      "back": [
+        {
+          "text": "More MHC I and peptides, Fas and TRAIL receptors, NKG2D ligands, adhesion and co-stimulatory molecules (but also PD-L1)."
+        }
+      ],
+      "sourceBlockId": "b-rim-surviving",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-abs-def",
+      "front": [
+        {
+          "text": "Abscopal effect: definition and origin of the term?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Regression of tumour outside the radiation field; named by Mole in 1953 ('away from the target'); immune-mediated."
+        }
+      ],
+      "sourceBlockId": "b-rim-abs-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-abs-rare",
+      "front": [
+        {
+          "text": "How rare is the abscopal effect with radiation alone?"
+        }
+      ],
+      "back": [
+        {
+          "text": "46 reported cases from 1969 to 2014 in one systematic review (Abuodeh 2016)."
+        }
+      ],
+      "sourceBlockId": "b-rim-abs-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-dewan",
+      "front": [
+        {
+          "text": "Dewan 2009: which schedule gave abscopal control with anti-CTLA-4?"
+        }
+      ],
+      "back": [
+        {
+          "text": "8 Gy x 3 or 6 Gy x 5 did; 20 Gy x 1 did not."
+        }
+      ],
+      "sourceBlockId": "b-rim-abs-ici",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-formenti",
+      "front": [
+        {
+          "text": "Formenti 2018 (ipilimumab plus RT in NSCLC): response and marker?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 18% systemic response; responders had rising interferon-β and early T-cell clone expansion."
+        }
+      ],
+      "sourceBlockId": "b-rim-abs-ici",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rim-cpg",
+      "front": [
+        {
+          "text": "Best human evidence of RT-immune synergy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Levy: 2 Gy x 2 plus intratumoral CpG in indolent lymphoma gave distant responses in about 20%."
+        }
+      ],
+      "sourceBlockId": "b-rim-abs-lymphoma",
+      "kind": "manual"
+    }
+  ]
+}

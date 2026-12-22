@@ -1,0 +1,1906 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hdrphys-planning-optimisation",
+    "title": "HDR brachytherapy planning: optimisation methods, plan metrics and the pre-treatment plan check",
+    "book": "perez-brady-8e",
+    "chapter": 23,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Brachytherapy inverse planning",
+      "Geometric optimisation",
+      "IPSA optimisation",
+      "HIPO optimisation",
+      "Graphical optimisation",
+      "Dose homogeneity index",
+      "Conformal index COIN"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1740,
+      "to": 1792
+    },
+    "guidelines": [
+      "AAPM TG-59 (Kubo, Med Phys 1998)",
+      "AAPM TG-186: model-based dose calculation (Beaulieu, Med Phys 2012)",
+      "ICRU Report 58 (1997)",
+      "ICRU Report 89 (2016)",
+      "GEC-ESTRO recommendations for cervix IGABT (Haie-Meder 2005, Pötter 2006)",
+      "GEC-ESTRO/ACROP prostate HDR recommendations (Hoskin 2013)",
+      "US NRC 10 CFR 35.3045"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-hpo-coin",
+    "q-hpo-geo"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hpo-wait",
+      "level": 1,
+      "text": "Planning while the patient waits",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-order",
+      "content": [
+        {
+          "text": "Most HDR plans follow the insertion: place the applicator, image it, plan, treat. A few are made "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the insertion, for a standard surface applicator or a vaginal cylinder, from a library plan. Some are "
+        },
+        {
+          "text": "interactive",
+          "bold": true
+        },
+        {
+          "text": ": in ultrasound-guided prostate work the dose from the needles already placed guides where the next needles go."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-three",
+      "content": [
+        {
+          "text": "HDR planning differs from LDR in three ways. "
+        },
+        {
+          "text": "Time pressure",
+          "bold": true
+        },
+        {
+          "text": ": for cervix and prostate the patient often waits in the treatment position, perhaps under anaesthesia, so a slow plan costs comfort, anaesthetic time and accuracy, because the longer the wait the more the patient and applicator move. "
+        },
+        {
+          "text": "What is varied",
+          "bold": true
+        },
+        {
+          "text": ": a temporary LDR implant may hold sources of several strengths, all removed at one time; an HDR implant has a single strength and a separate time for every dwell. In each case dose comes from "
+        },
+        {
+          "text": "source strength × time at each position",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Direction",
+          "bold": true
+        },
+        {
+          "text": ": LDR usually starts from the sources and calculates the dose; HDR usually starts from the dose wanted and works back to dwell times, which is "
+        },
+        {
+          "text": "inverse planning",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-recon",
+      "content": [
+        {
+          "text": "Before any optimisation the applicator or catheters are "
+        },
+        {
+          "text": "reconstructed",
+          "bold": true
+        },
+        {
+          "text": " on CT or MRI: each channel is traced, its tip identified, and the "
+        },
+        {
+          "text": "first dwell position",
+          "bold": true
+        },
+        {
+          "text": " placed using the commissioned offset. Library applicators are dropped onto the images and matched. Catheters are numbered to match the transfer-tube map. A wrong tip or a swapped catheter makes a perfect-looking plan that treats the wrong place; commissioning of offsets is in \"HDR brachytherapy physics: applicator commissioning, daily and source-exchange QA, and the stuck-source emergency\"."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hpo-wait-pearl",
+      "content": [
+        {
+          "text": "Speed comes from standardisation",
+          "bold": true
+        },
+        {
+          "text": ": a fixed procedure and a class-solution starting plan for each implant type, refined for the patient."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpo-inverse",
+      "questionId": "q-hpo-inverse"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpo-methods",
+      "level": 1,
+      "text": "Optimisation methods, and how each can mislead",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-what",
+      "content": [
+        {
+          "text": "In brachytherapy, "
+        },
+        {
+          "text": "optimisation",
+          "bold": true
+        },
+        {
+          "text": " means choosing the dwell times (and which dwell positions are active) to meet the target and organ goals as well as possible. Many methods only find times that put a set dose at set points; others shape the whole distribution and limit organ doses. Most programs score a candidate plan with an "
+        },
+        {
+          "text": "objective function",
+          "bold": true
+        },
+        {
+          "text": ", a penalty that grows as the plan gets worse, and search for the set of times with the lowest penalty. "
+        },
+        {
+          "text": "Hard constraints",
+          "bold": true
+        },
+        {
+          "text": " can reject a plan outright, for example if the target minimum falls below 90% of the prescription."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-of",
+      "content": [
+        {
+          "text": "A simple objective shows the idea. Add a penalty whenever the target's minimum dose falls below 95% of the prescription, plus, for each organ, a penalty for any part of its mean dose above an allowed level. "
+        },
+        {
+          "text": "Square",
+          "bold": true
+        },
+        {
+          "text": " each shortfall or excess, so small misses cost little and large ones cost a lot, and give each term a "
+        },
+        {
+          "text": "weight",
+          "bold": true
+        },
+        {
+          "text": " that says how much it matters. Zero means every goal is met. Real objectives are more elaborate, but every method lives or dies by how well its objective describes what the clinician actually wants."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hpo-table",
+      "caption": "HDR optimisation methods compared",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "How it sets dwell times",
+        "Strength",
+        "Pitfall"
+      ],
+      "rows": [
+        {
+          "id": "r-hpo-geo-d",
+          "cells": [
+            [
+              {
+                "text": "Geometric, distance"
+              }
+            ],
+            [
+              {
+                "text": "Weights each dwell inversely to the dose it already gets from all other dwells (point-source inverse square; radial dose and anisotropy ignored, small errors for Ir-192 within 5 cm)"
+              }
+            ],
+            [
+              {
+                "text": "Instant; needs no contours"
+              }
+            ],
+            [
+              {
+                "text": "Isodoses follow the catheters at a fixed distance; assumes the catheters fill the target"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpo-geo-v",
+          "cells": [
+            [
+              {
+                "text": "Geometric, volume"
+              }
+            ],
+            [
+              {
+                "text": "As above, but ignores dwells in the same catheter"
+              }
+            ],
+            [
+              {
+                "text": "Spreads dose through the implanted volume"
+              }
+            ],
+            [
+              {
+                "text": "Same assumption that the implant matches the target"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpo-point",
+          "cells": [
+            [
+              {
+                "text": "Point (analytic)"
+              }
+            ],
+            [
+              {
+                "text": "Solves dose at chosen points = Σ (dose per second from each dwell × its time), usually by least squares, with a term that limits differences between neighbouring dwells and one for total time"
+              }
+            ],
+            [
+              {
+                "text": "Exact dose where points are"
+              }
+            ],
+            [
+              {
+                "text": "Negative times; all time dumped in one dwell; untreated gaps between points; unstable if points sit in steep gradients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpo-ipsa",
+          "cells": [
+            [
+              {
+                "text": "Stochastic: simulated annealing (IPSA, Lessard and Pouliot 2001)"
+              }
+            ],
+            [
+              {
+                "text": "Random changes are kept if the penalty falls; occasional large jumps escape local minima; stops at a good-enough plan"
+              }
+            ],
+            [
+              {
+                "text": "Anatomy-based goals on contours; widely used for prostate and cervix"
+              }
+            ],
+            [
+              {
+                "text": "High modulation unless the dwell-time deviation is restrained; different runs can give different times"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpo-hipo",
+          "cells": [
+            [
+              {
+                "text": "Hybrid inverse planning (HIPO, Karabis, Giannouli and Baltas 2005)"
+              }
+            ],
+            [
+              {
+                "text": "A deterministic gradient-based method sets dwell times against dose-volume objectives on the contours; a stochastic (simulated annealing) search can choose where catheters should go; a dwell-time gradient restriction smooths neighbouring times"
+              }
+            ],
+            [
+              {
+                "text": "Fast and reproducible; can help plan catheter positions"
+              }
+            ],
+            [
+              {
+                "text": "Still depends on the objective; modulation needs limiting"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpo-graph",
+          "cells": [
+            [
+              {
+                "text": "Graphical"
+              }
+            ],
+            [
+              {
+                "text": "The planner drags isodose lines or scales dwells, needles or the whole plan by hand"
+              }
+            ],
+            [
+              {
+                "text": "Fine-tunes what objectives cannot say"
+              }
+            ],
+            [
+              {
+                "text": "Changes on one slice alter others; easily inflates the high-dose volume"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpo-mco",
+          "cells": [
+            [
+              {
+                "text": "Multicriteria (MCO)"
+              }
+            ],
+            [
+              {
+                "text": "Builds a set of Pareto-optimal plans, each best for one trade-off, and lets the planner move along it"
+              }
+            ],
+            [
+              {
+                "text": "Shows the cost of each goal at once"
+              }
+            ],
+            [
+              {
+                "text": "Research-only when the 8e was written; check whether your planning system now offers it"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-pitfall",
+      "content": [
+        {
+          "text": "A classic failure of point optimisation: two dose points placed equidistant from the surrounding needles, as in the old basal-dose method, and the same dose asked at both. With little restraint on how much neighbouring times may differ, the solution can put "
+        },
+        {
+          "text": "almost all the time in a single dwell",
+          "bold": true
+        },
+        {
+          "text": " in the middle needle, because that satisfies both points exactly. The plan meets its arithmetic and fails the patient. The cures are to "
+        },
+        {
+          "text": "restrain dwell-time variation",
+          "bold": true
+        },
+        {
+          "text": ", add points around the "
+        },
+        {
+          "text": "periphery",
+          "bold": true
+        },
+        {
+          "text": ", or start from a geometric solution and refine it on points."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-local",
+      "content": [
+        {
+          "text": "Stochastic methods face the opposite problem: the "
+        },
+        {
+          "text": "local minimum",
+          "bold": true
+        },
+        {
+          "text": ", a plan that any small change makes worse while a very different plan would be better. Simulated annealing allows occasional "
+        },
+        {
+          "text": "large jumps",
+          "bold": true
+        },
+        {
+          "text": " to test other regions and returns if they are worse. Close to the best plan the penalty is almost flat: single dwell times can wander a long way for hardly any change in score, so programs stop at a plan that is good enough instead of hunting the exact optimum; two runs may therefore give "
+        },
+        {
+          "text": "different dwell times with nearly the same dose",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-modulation",
+      "content": [
+        {
+          "text": "Modulation versus robustness.",
+          "bold": true
+        },
+        {
+          "text": " Steeply varying dwell times assume the geometry will be exactly as imaged. In flexible implants, such as a scalp flap, a breast, or catheters that may shift between fractions, a highly modulated plan may not be what is delivered. Keep modulation modest when the geometry is uncertain. When dwells are twice as close along a catheter as the catheters are to each other (say 0.5 cm against 1 cm), hand edits work best "
+        },
+        {
+          "text": "along a catheter",
+          "bold": true
+        },
+        {
+          "text": ", changing one catheter at a time, rather than across several catheters in one plane."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpo-graph-trap",
+      "title": "Where people go wrong: dragging the 100% line outwards",
+      "content": [
+        {
+          "text": "Pulling the prescription isodose out to cover a corner also pulls the "
+        },
+        {
+          "text": "150% and 200% surfaces",
+          "bold": true
+        },
+        {
+          "text": " out, sometimes into a large volume. "
+        },
+        {
+          "text": "Always display the 150% (and 200%) isodose while editing",
+          "bold": true
+        },
+        {
+          "text": ", and re-check the high-dose volumes afterwards."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpo-neg",
+      "questionId": "q-hpo-neg"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpo-geo",
+      "questionId": "q-hpo-geo"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpo-anneal",
+      "questionId": "q-hpo-anneal"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpo-metrics",
+      "level": 1,
+      "text": "Judging the plan in numbers",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-hpo-metric-table",
+      "caption": "Plan quality metrics for HDR (V_x: fraction or volume receiving at least x% of the prescription; D_x: dose to the hottest x%)",
+      "rowHeaders": true,
+      "columns": [
+        "Metric",
+        "Definition",
+        "What a better plan looks like"
+      ],
+      "rows": [
+        {
+          "id": "r-hpo-v100",
+          "cells": [
+            [
+              {
+                "text": "Coverage: V100, D90"
+              }
+            ],
+            [
+              {
+                "text": "Fraction of the target receiving the prescription; minimum dose to the hottest 90% of the target"
+              }
+            ],
+            [
+              {
+                "text": "V100 close to 100%; D90 at or above the prescription (aims vary by site)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpo-hdv",
+          "cells": [
+            [
+              {
+                "text": "High-dose volume: V150, V200"
+              }
+            ],
+            [
+              {
+                "text": "Volume receiving 1.5 or 2 times the prescription"
+              }
+            ],
+            [
+              {
+                "text": "Smaller; site protocols set limits"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpo-dnr",
+          "cells": [
+            [
+              {
+                "text": "Dose nonuniformity ratio (DNR)"
+              }
+            ],
+            [
+              {
+                "text": "V150 ÷ V100"
+              }
+            ],
+            [
+              {
+                "text": "Lower"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpo-dhi",
+          "cells": [
+            [
+              {
+                "text": "Dose homogeneity index (DHI)"
+              }
+            ],
+            [
+              {
+                "text": "(V100 − V150) ÷ V100"
+              }
+            ],
+            [
+              {
+                "text": "Higher"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpo-coin",
+          "cells": [
+            [
+              {
+                "text": "Conformal index (COIN, Baltas 1998)"
+              }
+            ],
+            [
+              {
+                "text": "(target V100 ÷ target volume) × (target V100 ÷ total V100)"
+              }
+            ],
+            [
+              {
+                "text": "Closer to 1: target covered and little dose outside it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpo-oar",
+          "cells": [
+            [
+              {
+                "text": "Organ doses"
+              }
+            ],
+            [
+              {
+                "text": "Minimum dose to the hottest 2 cm³ and 0.1 cm³ (D2cm³, D0.1cm³); urethra D10 or D0.1cm³ for prostate"
+              }
+            ],
+            [
+              {
+                "text": "Below the site's limits (ICRU 89, GEC-ESTRO, EMBRACE II, ABS)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-dhi-note",
+      "content": [
+        {
+          "text": "The 8e text writes the homogeneity measure as a difference of volumes; the form used in trials and planning systems "
+        },
+        {
+          "text": "normalises it by V100",
+          "bold": true
+        },
+        {
+          "text": ", as in the table, so that implants of different size can be compared. NSABP B-39/RTOG 0413 asked its interstitial implants for a "
+        },
+        {
+          "text": "DHI of at least 0.75",
+          "bold": true
+        },
+        {
+          "text": "; the GEC-ESTRO partial-breast trial set its limit as a DNR below 0.35 instead."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-msd",
+      "content": [
+        {
+          "text": "A useful old concept is the "
+        },
+        {
+          "text": "maximum significant dose",
+          "bold": true
+        },
+        {
+          "text": ": the highest isodose surface that encloses "
+        },
+        {
+          "text": "more than one catheter track",
+          "bold": true
+        },
+        {
+          "text": ". Very high doses within a few millimetres of a single track are tolerated because the volume is tiny; once a high isodose joins two tracks, the volume becomes biologically significant. A long-standing rule of thumb keeps it "
+        },
+        {
+          "text": "below about 150%",
+          "bold": true
+        },
+        {
+          "text": " of the prescription, and lower, about "
+        },
+        {
+          "text": "125%",
+          "bold": true
+        },
+        {
+          "text": ", for very large implants (above about 30 cm³). ICRU 58 (1997) formalised interstitial reporting with the mean central dose and high- and low-dose volumes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-look",
+      "content": [
+        {
+          "text": "No index, nor all of them together, describes a dose distribution fully. "
+        },
+        {
+          "text": "Look at the isodoses slice by slice",
+          "bold": true
+        },
+        {
+          "text": ", especially where the target meets an organ, and read the DVHs for the organs. Tolerance numbers and EQD2 summing are in the site notes and in \"Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models\"."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hpo-metric-pearl",
+      "content": [
+        {
+          "text": "Coverage (V100, D90), hot volume (V150, V200), conformity (COIN), organs (D2cm³): then look at the pictures.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpo-coin",
+      "questionId": "q-hpo-coin"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpo-dhi",
+      "questionId": "q-hpo-dhi"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpo-check",
+      "level": 1,
+      "text": "The independent check before the button is pressed",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-why",
+      "content": [
+        {
+          "text": "There are only minutes between plan approval and treatment, and an optimised plan with hundreds of dwells cannot be checked with an old hand calculation. Yet the check matters: the US regulator treats a total dose "
+        },
+        {
+          "text": "20% or more",
+          "bold": true
+        },
+        {
+          "text": " different from the prescription (or a single fraction 50% or more different) as a reportable "
+        },
+        {
+          "text": "medical event",
+          "bold": true
+        },
+        {
+          "text": ". The check must be "
+        },
+        {
+          "text": "fast, independent and likely to catch a large error",
+          "bold": true
+        },
+        {
+          "text": ". The errors it hunts are known: wrong source strength or date, wrong prescription or normalisation, wrong tip offset or catheter reconstruction, swapped channels, and a plan that differs from what reached the console."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hpo-checks",
+      "style": "number",
+      "items": [
+        {
+          "id": "b-hpo-checks-i1",
+          "text": [
+            {
+              "text": "Independent dose calculation",
+              "bold": true
+            },
+            {
+              "text": ": export the dwell positions and times and recompute dose at chosen points with TG-43 in separate software."
+            }
+          ]
+        },
+        {
+          "id": "b-hpo-checks-i2",
+          "text": [
+            {
+              "text": "Volume-based check",
+              "bold": true
+            },
+            {
+              "text": ": the total reference air kerma per unit prescribed dose (S_K × total dwell time ÷ prescription) rises predictably with the volume enclosed by the prescription isodose; compare the plan with the department's own curve for that implant type (an approach published by Das and colleagues)."
+            }
+          ]
+        },
+        {
+          "id": "b-hpo-checks-i3",
+          "text": [
+            {
+              "text": "Standard applicators",
+              "bold": true
+            },
+            {
+              "text": ": for a vaginal cylinder of known diameter and length, compare S_K × time with a table built at commissioning."
+            }
+          ]
+        },
+        {
+          "id": "b-hpo-checks-i4",
+          "text": [
+            {
+              "text": "Transfer check",
+              "bold": true
+            },
+            {
+              "text": ": the dwell positions, times, channel lengths and total time on the console match the approved plan."
+            }
+          ]
+        },
+        {
+          "id": "b-hpo-checks-i5",
+          "text": [
+            {
+              "text": "Second person",
+              "bold": true
+            },
+            {
+              "text": ": patient, prescription, fraction number and source strength read aloud against the plan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-tg186",
+      "content": [
+        {
+          "text": "The planning calculation itself has limits. "
+        },
+        {
+          "text": "TG-43 assumes water all round",
+          "bold": true
+        },
+        {
+          "text": ". Near the skin or lung in breast brachytherapy, missing backscatter makes TG-43 "
+        },
+        {
+          "text": "overestimate",
+          "bold": true
+        },
+        {
+          "text": " the dose at the surface; with tungsten-shielded applicators it ignores the shield entirely. "
+        },
+        {
+          "text": "Model-based dose calculation",
+          "bold": true
+        },
+        {
+          "text": " (AAPM "
+        },
+        {
+          "text": "TG-186",
+          "bold": true
+        },
+        {
+          "text": ", 2012) handles tissue and applicator materials; where it is used, TG-43 doses are still reported alongside so that results stay comparable with the clinical evidence. Details are in \"The TG-43 dose formalism, dose-rate classes and implant systems\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hpo-india",
+      "content": [
+        {
+          "text": "Many busy Indian departments treat cervix brachytherapy with "
+        },
+        {
+          "text": "standard library plans",
+          "bold": true
+        },
+        {
+          "text": " adapted to each insertion, and some still plan on orthogonal radiographs with point A where CT or MRI time is short. The independent check then becomes simple and quick: compare the plan's "
+        },
+        {
+          "text": "total reference air kerma",
+          "bold": true
+        },
+        {
+          "text": " and point A dose with the department's standard for that applicator and size, and confirm the source strength on the day. ICRU 89 asks centres to report point A dose and total reference air kerma alongside volume doses, which makes these checks comparable between centres."
+        }
+      ],
+      "sources": [
+        "ICRU Report 89 (2013, published 2016)",
+        "Viswanathan AN et al. International brachytherapy practice patterns: a GCIG survey. Int J Radiat Oncol Biol Phys 2012",
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpo-norm-trap",
+      "title": "Where people go wrong: the normalisation point",
+      "content": [
+        {
+          "text": "After optimisation the plan is scaled so the prescription dose lands where intended. "
+        },
+        {
+          "text": "Normalising to the wrong point or isodose",
+          "bold": true
+        },
+        {
+          "text": " scales every dwell time and passes every check that only compares the plan with itself. "
+        },
+        {
+          "text": "The check must compare against something independent",
+          "bold": true
+        },
+        {
+          "text": ": a curve, a table or a separate calculation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpo-trak",
+      "questionId": "q-hpo-trak"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpo-tg186",
+      "questionId": "q-hpo-tg186"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpo-sites",
+      "level": 1,
+      "text": "Site physics: cervix, prostate and breast",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-cervix",
+      "content": [
+        {
+          "text": "Cervix",
+          "bold": true
+        },
+        {
+          "text": " shows why accuracy matters more in HDR than in LDR. An HDR tandem and ring moves only a few millimetres during a fraction if the patient is not moved, while LDR applicators were found to shift by about 2 cm over a day; image-based precision is only worth having when the geometry holds still. HDR's unforgiving radiobiology also means the dose must be known well. Imaging divides the work: "
+        },
+        {
+          "text": "ultrasound",
+          "bold": true
+        },
+        {
+          "text": " guides the tandem (avoiding perforation when the os is obliterated), "
+        },
+        {
+          "text": "fluoroscopy",
+          "bold": true
+        },
+        {
+          "text": " checks geometry and assembly, "
+        },
+        {
+          "text": "MRI",
+          "bold": true
+        },
+        {
+          "text": " defines the target (GEC-ESTRO high-risk CTV) and "
+        },
+        {
+          "text": "CT",
+          "bold": true
+        },
+        {
+          "text": " shows bladder and rectum well when MRI is not available. The old "
+        },
+        {
+          "text": "ICRU 38 bladder point",
+          "bold": true
+        },
+        {
+          "text": " usually underestimates the bladder maximum, which lies higher; the rectal point is closer but also low. Volume doses (D2cm³) replaced them. Shaping uses lower tandem loading and a flatter distribution to spare the bowel above, plus "
+        },
+        {
+          "text": "packing or a rectal retractor",
+          "bold": true
+        },
+        {
+          "text": ". Prescriptions, EQD2 aims (EMBRACE II) and organ limits are in \"Cervical cancer: image-guided adaptive brachytherapy\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-prostate",
+      "content": [
+        {
+          "text": "Prostate",
+          "bold": true
+        },
+        {
+          "text": ": the low α/β of prostate cancer (about 1.5 Gy, perhaps lower) turns HDR's large fractions into an advantage. Needles go in under ultrasound (CT or MRI in some centres), some near the urethra and the rest around the periphery at about 1 to 1.5 cm spacing; the dose is fairly forgiving of exact needle position. Physics hazards are practical. Needles carry "
+        },
+        {
+          "text": "no numbering",
+          "bold": true
+        },
+        {
+          "text": ", so the map between needles and plan must be made with care. The "
+        },
+        {
+          "text": "first dwell",
+          "bold": true
+        },
+        {
+          "text": " is fixed from a radiograph with markers, or the unit finds the needle end; otherwise "
+        },
+        {
+          "text": "all needles must be the same length",
+          "bold": true
+        },
+        {
+          "text": ". When several fractions share one implant, needles tend to slide "
+        },
+        {
+          "text": "outward (caudally)",
+          "bold": true
+        },
+        {
+          "text": " between fractions, by several millimetres or more; "
+        },
+        {
+          "text": "re-image and push them back",
+          "bold": true
+        },
+        {
+          "text": " before each fraction, using skin marks as a quick guide. Dose aims and urethral and rectal limits are in \"Prostate brachytherapy monotherapy: LDR seeds, TG-137 dosimetry, HDR and toxicity\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpo-breast",
+      "content": [
+        {
+          "text": "Breast",
+          "bold": true
+        },
+        {
+          "text": " partial-breast HDR uses either a "
+        },
+        {
+          "text": "multicatheter interstitial implant",
+          "bold": true
+        },
+        {
+          "text": " (placed by prone stereotactic, supine ultrasound or CT-template methods, under local anaesthesia) or a "
+        },
+        {
+          "text": "cavity applicator",
+          "bold": true
+        },
+        {
+          "text": " in the lumpectomy cavity: a single- or multi-lumen balloon, a strut-based device, or a double balloon whose inner and outer volumes can be adjusted. Multi-lumen devices allow some shaping, far less than an interstitial implant. Before every fraction, image the applicator for "
+        },
+        {
+          "text": "balloon integrity and size, conformance to the cavity, skin spacing, and rotation",
+          "bold": true
+        },
+        {
+          "text": " of multi-lumen devices. Clinical selection and schedules are in \"Breast radiation: the axilla, regional nodal irradiation and partial-breast irradiation\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpo-bladder-trap",
+      "title": "Where people go wrong: trusting the ICRU bladder point",
+      "content": [
+        {
+          "text": "The ICRU 38 bladder point sits at the balloon of the catheter, but the hottest part of the bladder is usually "
+        },
+        {
+          "text": "cranial",
+          "bold": true
+        },
+        {
+          "text": " to it and can receive several times that dose. "
+        },
+        {
+          "text": "Use D2cm³ from CT or MRI",
+          "bold": true
+        },
+        {
+          "text": "; if planning on radiographs, remember the point is a floor, not a ceiling."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpo-cxmove",
+      "questionId": "q-hpo-cxmove"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpo-needle",
+      "questionId": "q-hpo-needle"
+    },
+    {
+      "type": "summary",
+      "id": "b-hpo-summary",
+      "points": [
+        {
+          "id": "p-hpo-wait",
+          "text": [
+            {
+              "text": "HDR planning is fast because the patient waits: standard procedures and class solutions."
+            }
+          ]
+        },
+        {
+          "id": "p-hpo-inverse",
+          "text": [
+            {
+              "text": "HDR works backwards from the wanted dose to dwell times (inverse planning)."
+            }
+          ]
+        },
+        {
+          "id": "p-hpo-geo",
+          "text": [
+            {
+              "text": "Geometric optimisation is instant but assumes the catheters fill the target; volume spreads, distance hugs."
+            }
+          ]
+        },
+        {
+          "id": "p-hpo-point",
+          "text": [
+            {
+              "text": "Point optimisation: restrain neighbouring time differences, add peripheral points, avoid steep gradients."
+            }
+          ]
+        },
+        {
+          "id": "p-hpo-stoch",
+          "text": [
+            {
+              "text": "IPSA (simulated annealing) and HIPO (gradient-based, Karabis and Baltas 2005) use contour-based goals; restrain modulation for robustness."
+            }
+          ]
+        },
+        {
+          "id": "p-hpo-graph",
+          "text": [
+            {
+              "text": "Graphical edits inflate V150: display the 150% line."
+            }
+          ]
+        },
+        {
+          "id": "p-hpo-metrics",
+          "text": [
+            {
+              "text": "V100, D90, V150, V200, DNR, DHI (V100 − V150) ÷ V100, COIN; MSD under about 150%."
+            }
+          ]
+        },
+        {
+          "id": "p-hpo-check",
+          "text": [
+            {
+              "text": "Check independently: TG-43 recalculation, TRAK-versus-volume curve, cylinder table, console transfer."
+            }
+          ]
+        },
+        {
+          "id": "p-hpo-event",
+          "text": [
+            {
+              "text": "US medical event: total dose off by 20% or more."
+            }
+          ]
+        },
+        {
+          "id": "p-hpo-site",
+          "text": [
+            {
+              "text": "Cervix: D2cm³ over ICRU points; prostate: map needles, correct caudal drift; breast: image balloon and rotation each fraction."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hpo-inverse",
+      "stem": "What chiefly distinguishes routine HDR planning from temporary LDR planning?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HDR dose calculation does not use source strength"
+        },
+        {
+          "key": "B",
+          "text": "HDR starts from the wanted dose and solves for many dwell times of one source"
+        },
+        {
+          "key": "C",
+          "text": "HDR plans are always made before the insertion"
+        },
+        {
+          "key": "D",
+          "text": "HDR ignores the patient's anatomy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Dwell times are prominent in HDR, so strength can seem secondary, but dose still comes from strength × time.",
+          "C": "Pre-planning exists for standard applicators, but most HDR plans follow the insertion.",
+          "D": "HDR planning is usually image-based and anatomy-driven."
+        },
+        "whyRight": "LDR typically sets source strengths and calculates dose for one duration. HDR uses **one source strength** and **solves backwards** for many dwell times: inverse planning.",
+        "memoryCues": [
+          "One source, many times, worked backwards."
+        ],
+        "allOptions": {
+          "A": "Strength × time.",
+          "B": "Correct.",
+          "C": "Mostly after insertion.",
+          "D": "Image-based."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "planning"
+      ],
+      "teaches": [
+        "b-hpo-three"
+      ]
+    },
+    {
+      "id": "q-hpo-neg",
+      "stem": "Why does point optimisation usually include a term that limits differences between neighbouring dwell times?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To shorten the total treatment time"
+        },
+        {
+          "key": "B",
+          "text": "To prevent negative or wildly uneven dwell times that no unit can deliver or that dump dose in one spot"
+        },
+        {
+          "key": "C",
+          "text": "To make the plan match TG-43"
+        },
+        {
+          "key": "D",
+          "text": "To reduce transit dose"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A total-time term does that; this term is about smoothness.",
+          "C": "TG-43 is the dose model, not an optimisation constraint.",
+          "D": "Transit dose is barely affected."
+        },
+        "whyRight": "Solving exactly for point doses can give **negative times** and solutions that place nearly all time in one dwell. Restraining neighbouring differences keeps times **positive and smooth**.",
+        "memoryCues": [
+          "Smooth times, sane plans."
+        ],
+        "allOptions": {
+          "A": "Different term.",
+          "B": "Correct.",
+          "C": "Unrelated.",
+          "D": "Unrelated."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "optimisation"
+      ],
+      "teaches": [
+        "b-hpo-table",
+        "b-hpo-pitfall"
+      ]
+    },
+    {
+      "id": "q-hpo-geo",
+      "stem": "Geometric optimisation gives a smooth, fast plan for an interstitial implant. What assumption must be true for that plan to treat the target well?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The catheters and their active dwells cover the target volume"
+        },
+        {
+          "key": "B",
+          "text": "The target has been contoured on MRI"
+        },
+        {
+          "key": "C",
+          "text": "The source is cobalt-60"
+        },
+        {
+          "key": "D",
+          "text": "The organs at risk are far away"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Contours help other methods; geometric optimisation does not use them.",
+          "C": "It works with either nuclide.",
+          "D": "Distant organs help any plan, but this is not the method's assumption."
+        },
+        "whyRight": "Geometric optimisation equalises dose **around the dwells themselves**. It knows nothing of the target; it only works if the **implant geometry matches the target**.",
+        "memoryCues": [
+          "Geometry knows catheters, not tumours."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not used.",
+          "C": "Irrelevant.",
+          "D": "Not the assumption."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          },
+          {
+            "source": "Edmundson GK (geometric optimisation) 1990"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "optimisation"
+      ],
+      "teaches": [
+        "b-hpo-table"
+      ]
+    },
+    {
+      "id": "q-hpo-anneal",
+      "stem": "Why does simulated annealing occasionally accept large random jumps in dwell times?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To reduce computing time"
+        },
+        {
+          "key": "B",
+          "text": "To escape a local minimum and test very different plans"
+        },
+        {
+          "key": "C",
+          "text": "To keep dwell times positive"
+        },
+        {
+          "key": "D",
+          "text": "To make plans identical between runs"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Large jumps cost time rather than save it.",
+          "C": "Positivity is enforced in other ways.",
+          "D": "Randomness does the opposite: runs can differ."
+        },
+        "whyRight": "Small steps can trap the search in a **local minimum**. Occasional **large jumps** explore other regions; worse regions are abandoned.",
+        "memoryCues": [
+          "Jump out of the local hollow."
+        ],
+        "allOptions": {
+          "A": "Opposite.",
+          "B": "Correct.",
+          "C": "Different mechanism.",
+          "D": "Opposite."
+        },
+        "references": [
+          {
+            "source": "Lessard E, Pouliot J. Med Phys 2001 (IPSA)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "optimisation"
+      ],
+      "teaches": [
+        "b-hpo-local"
+      ]
+    },
+    {
+      "id": "q-hpo-coin",
+      "stem": "A target of 40 cm³ has 38 cm³ inside the prescription isodose; the prescription isodose encloses 50 cm³ in total. What is COIN?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.95"
+        },
+        {
+          "key": "B",
+          "text": "0.76"
+        },
+        {
+          "key": "C",
+          "text": "0.72"
+        },
+        {
+          "key": "D",
+          "text": "1.25"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That is the coverage term alone (38 ÷ 40).",
+          "B": "That is the spill term alone (38 ÷ 50).",
+          "D": "That is the total prescription volume over the target, upside down."
+        },
+        "whyRight": "COIN = (38 ÷ 40) × (38 ÷ 50) = 0.95 × 0.76 = **0.72**. It penalises both under-coverage and dose spilling outside the target.",
+        "memoryCues": [
+          "COIN = coverage × spill."
+        ],
+        "allOptions": {
+          "A": "Coverage only.",
+          "B": "Spill only.",
+          "C": "Correct.",
+          "D": "Inverted ratio."
+        },
+        "references": [
+          {
+            "source": "Baltas D et al. Int J Radiat Oncol Biol Phys 1998"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "metrics",
+        "calculation"
+      ],
+      "teaches": [
+        "b-hpo-metric-table"
+      ]
+    },
+    {
+      "id": "q-hpo-dhi",
+      "stem": "An interstitial breast plan has V100 = 60 cm³ and V150 = 18 cm³ of the target. What are the DHI and DNR?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DHI 0.70; DNR 0.30"
+        },
+        {
+          "key": "B",
+          "text": "DHI 0.30; DNR 0.70"
+        },
+        {
+          "key": "C",
+          "text": "DHI 42; DNR 3.3"
+        },
+        {
+          "key": "D",
+          "text": "DHI 0.70; DNR 3.3"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The two indices are swapped.",
+          "C": "This leaves the DHI as an absolute volume and inverts DNR.",
+          "D": "DHI is right but DNR is inverted."
+        },
+        "whyRight": "DHI = (V100 − V150) ÷ V100 = 42 ÷ 60 = **0.70**; DNR = V150 ÷ V100 = 18 ÷ 60 = **0.30**. This plan is a little below a DHI aim of about 0.75.",
+        "memoryCues": [
+          "DHI high is good; DNR low is good; together they sum to 1."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Swapped.",
+          "C": "Unnormalised.",
+          "D": "DNR inverted."
+        },
+        "references": [
+          {
+            "source": "Wu A et al. Med Phys 1988"
+          },
+          {
+            "source": "NSABP B-39/RTOG 0413 protocol"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "metrics",
+        "calculation"
+      ],
+      "teaches": [
+        "b-hpo-metric-table",
+        "b-hpo-dhi-note"
+      ]
+    },
+    {
+      "id": "q-hpo-trak",
+      "stem": "A vaginal cylinder plan's S_K × total time per gray prescribed is 30% above the department's curve for that diameter and length. The planning system shows no warnings. What is the right action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat: the curve is only a guide"
+        },
+        {
+          "key": "B",
+          "text": "Hold treatment and find the cause: prescription point, normalisation, length, diameter or source strength"
+        },
+        {
+          "key": "C",
+          "text": "Scale the dwell times down by 30%"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the plan with a different optimiser"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Curves are approximate, but 30% is beyond any reasonable spread and above the medical-event threshold.",
+          "C": "Scaling hides the error without finding it, and may create a new one.",
+          "D": "Re-optimising does not explain the discrepancy."
+        },
+        "whyRight": "A volume- or table-based check exists to catch exactly this. A **30% difference** means something in the plan is wrong; **stop and find it** before treating.",
+        "memoryCues": [
+          "A failed check is a question to answer, not a number to fix."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Correct.",
+          "C": "Hides the error.",
+          "D": "Does not explain."
+        },
+        "references": [
+          {
+            "source": "Das RK et al. (volume-based HDR plan check)"
+          },
+          {
+            "source": "US NRC 10 CFR 35.3045 (medical event)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "qa",
+        "planning"
+      ],
+      "teaches": [
+        "b-hpo-checks",
+        "b-hpo-why"
+      ]
+    },
+    {
+      "id": "q-hpo-tg186",
+      "stem": "For a balloon partial-breast plan close to the skin, how does a TG-43 calculation compare with a model-based (TG-186) calculation at the skin?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TG-43 underestimates the skin dose"
+        },
+        {
+          "key": "B",
+          "text": "TG-43 overestimates it, because it assumes full scatter from water that is not there"
+        },
+        {
+          "key": "C",
+          "text": "They are identical for iridium-192"
+        },
+        {
+          "key": "D",
+          "text": "TG-43 cannot calculate skin dose at all"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Missing tissue intuitively seems to mean missing protection, but it means missing scatter, which lowers the true dose.",
+          "C": "They agree in large water-like volumes, not at an air boundary.",
+          "D": "TG-43 calculates a value; it is just biased there."
+        },
+        "whyRight": "TG-43 places the source in an infinite water phantom. At the skin there is **air beyond**, so less backscatter reaches the surface and the true dose is **lower** than TG-43 predicts.",
+        "memoryCues": [
+          "No tissue beyond, no scatter back."
+        ],
+        "allOptions": {
+          "A": "Wrong direction.",
+          "B": "Correct.",
+          "C": "Not at boundaries.",
+          "D": "It calculates, with bias."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-186 (Beaulieu, Med Phys 2012)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "dose calculation"
+      ],
+      "teaches": [
+        "b-hpo-tg186"
+      ]
+    },
+    {
+      "id": "q-hpo-cxmove",
+      "stem": "Why does image-based volumetric planning add more for HDR cervix brachytherapy than it did for LDR?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HDR sources are smaller, so images are sharper"
+        },
+        {
+          "key": "B",
+          "text": "The HDR applicator moves only millimetres during treatment, while LDR applicators shifted by centimetres over a day"
+        },
+        {
+          "key": "C",
+          "text": "LDR applicators are not visible on CT"
+        },
+        {
+          "key": "D",
+          "text": "HDR doses are lower"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A thinner tandem is true but does not make imaging more useful.",
+          "C": "Metal LDR applicators do show, with artefacts.",
+          "D": "HDR doses per fraction are higher, not lower."
+        },
+        "whyRight": "Precise images help only if the geometry **stays as imaged**. HDR fractions last minutes with fixed applicators; LDR applicators moved by **about 2 cm** over the treatment day, blurring any precision.",
+        "memoryCues": [
+          "Precision needs stillness."
+        ],
+        "allOptions": {
+          "A": "Not the reason.",
+          "B": "Correct.",
+          "C": "Not true.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cervix",
+        "imaging"
+      ],
+      "teaches": [
+        "b-hpo-cervix"
+      ]
+    },
+    {
+      "id": "q-hpo-needle",
+      "stem": "Before the second fraction of a two-fraction HDR prostate implant, CT shows the needles have moved 8 mm caudally since planning. What is the right action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat as planned; 8 mm is within the margin"
+        },
+        {
+          "key": "B",
+          "text": "Push the needles back to their planned depth under imaging (or re-plan), then treat"
+        },
+        {
+          "key": "C",
+          "text": "Increase all dwell times by 10%"
+        },
+        {
+          "key": "D",
+          "text": "Remove the implant and switch to external beam"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Margins in HDR prostate are tight and the base of the gland would be underdosed.",
+          "C": "More time does not move dose to where the needles no longer reach.",
+          "D": "Displacement is common and correctable."
+        },
+        "whyRight": "Caudal needle drift between fractions is **common**. **Restore the depth** under ultrasound or fluoroscopy, or re-image and re-plan, so the dwells cover the base again.",
+        "memoryCues": [
+          "Needles slide out: push back or re-plan."
+        ],
+        "allOptions": {
+          "A": "Underdoses the base.",
+          "B": "Correct.",
+          "C": "Wrong fix.",
+          "D": "Unnecessary."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          },
+          {
+            "source": "GEC-ESTRO/ACROP prostate HDR recommendations (Hoskin, Radiother Oncol 2013)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prostate"
+      ],
+      "teaches": [
+        "b-hpo-prostate"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hpo-3diff",
+      "front": "Three ways HDR planning differs from LDR?",
+      "back": "Time pressure with patient waiting; one strength and many dwell times; inverse direction (dose to times).",
+      "sourceBlockId": "b-hpo-three",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-recon",
+      "front": "What happens before optimisation?",
+      "back": "Reconstruct each channel, identify the tip, place the first dwell by the commissioned offset, number catheters.",
+      "sourceBlockId": "b-hpo-recon",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-geo",
+      "front": "Distance versus volume geometric optimisation?",
+      "back": "Distance counts all other dwells (isodoses hug catheters); volume ignores same-catheter dwells (dose spread through the volume).",
+      "sourceBlockId": "b-hpo-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-point",
+      "front": "Three pitfalls of point optimisation?",
+      "back": "Negative times, all time in one dwell, untreated regions between points.",
+      "sourceBlockId": "b-hpo-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-ipsa",
+      "front": "IPSA and HIPO in one line each?",
+      "back": "IPSA: simulated annealing on contour goals. HIPO (Karabis, Baltas 2005): gradient-based dwell times on dose-volume goals, with a simulated-annealing catheter search.",
+      "sourceBlockId": "b-hpo-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-local",
+      "front": "Why can two annealing runs give different dwell times?",
+      "back": "Near the optimum the penalty is flat and the search stops at a good-enough plan.",
+      "sourceBlockId": "b-hpo-local",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-mod",
+      "front": "When should modulation be kept modest?",
+      "back": "When the geometry may change: flexible implants, catheters that shift.",
+      "sourceBlockId": "b-hpo-modulation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-dnr",
+      "front": "DNR and DHI formulas?",
+      "back": "DNR = V150 ÷ V100 (lower better); DHI = (V100 − V150) ÷ V100 (higher better).",
+      "sourceBlockId": "b-hpo-metric-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-coin",
+      "front": "COIN formula?",
+      "back": "(target V100 ÷ target volume) × (target V100 ÷ total V100).",
+      "sourceBlockId": "b-hpo-metric-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-msd",
+      "front": "Maximum significant dose?",
+      "back": "Highest isodose enclosing more than one catheter track; keep under about 150%, about 125% for large implants.",
+      "sourceBlockId": "b-hpo-msd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-event",
+      "front": "US medical event threshold for brachytherapy dose?",
+      "back": "Total dose 20% or more from the prescription (or one fraction 50% or more).",
+      "sourceBlockId": "b-hpo-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-checks",
+      "front": "Quick independent HDR plan checks?",
+      "back": "TG-43 recalculation, TRAK-versus-volume curve, cylinder table, console transfer check, second person.",
+      "sourceBlockId": "b-hpo-checks",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-tg186",
+      "front": "Where does TG-43 mislead?",
+      "back": "Near skin or lung (overestimates, missing scatter) and with shielded applicators; use TG-186 model-based calculation.",
+      "sourceBlockId": "b-hpo-tg186",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-bladder",
+      "front": "ICRU 38 bladder point versus true maximum?",
+      "back": "The point usually underestimates; the maximum lies higher. Use D2cm³.",
+      "sourceBlockId": "b-hpo-cervix",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-move",
+      "front": "HDR versus LDR cervix applicator movement?",
+      "back": "HDR: a few mm during a fraction; LDR: about 2 cm over a day.",
+      "sourceBlockId": "b-hpo-cervix",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-needle",
+      "front": "Prostate HDR needles between fractions?",
+      "back": "Slide caudally; re-image and push back (or re-plan) before each fraction.",
+      "sourceBlockId": "b-hpo-prostate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpo-breast",
+      "front": "What to image before each balloon APBI fraction?",
+      "back": "Balloon integrity and size, cavity conformance, skin spacing, rotation of multi-lumen devices.",
+      "sourceBlockId": "b-hpo-breast",
+      "kind": "manual"
+    }
+  ]
+}
