@@ -1,0 +1,3052 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "eyert-uveal-melanoma",
+    "title": "Uveal melanoma: COMS, plaque brachytherapy, protons and stereotactic radiation",
+    "book": "perez-brady-8e",
+    "chapter": 44,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "Choroidal melanoma",
+      "COMS trial",
+      "Eye plaque brachytherapy",
+      "Ocular proton therapy",
+      "Ruthenium plaque",
+      "Tebentafusp"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2763,
+      "to": 2808
+    },
+    "guidelines": [
+      "ABS-OOC consensus: plaque brachytherapy for uveal melanoma (2014)",
+      "AAPM TG-129 (2012)",
+      "NCCN Guidelines: Uveal Melanoma (current version)",
+      "AJCC Cancer Staging Manual, 8th edition",
+      "PTCOG ocular survey (Hrbacek 2016)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-um-coms",
+    "q-um-iso"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-um-bio",
+      "level": 1,
+      "text": "Biology, diagnosis and what decides survival",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-um-epi",
+      "content": [
+        {
+          "text": "Uveal melanoma is the commonest primary cancer inside the adult eye, but it is still rare: about "
+        },
+        {
+          "text": "5 per million per year",
+          "bold": true
+        },
+        {
+          "text": " in white populations and far less in Asian and African people. Risk rises with "
+        },
+        {
+          "text": "fair skin, light irises, ocular melanocytosis",
+          "bold": true
+        },
+        {
+          "text": " and a germline "
+        },
+        {
+          "text": "BAP1",
+          "bold": true
+        },
+        {
+          "text": " mutation. Most arise in the "
+        },
+        {
+          "text": "choroid",
+          "bold": true
+        },
+        {
+          "text": "; ciliary body and iris tumours are less common, and true iris melanomas behave better. It is a different disease from skin melanoma: the driver mutations are in "
+        },
+        {
+          "text": "GNAQ or GNA11",
+          "bold": true
+        },
+        {
+          "text": ", not BRAF, and because the uvea has no lymphatics it spreads "
+        },
+        {
+          "text": "through the blood, above all to the liver",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-um-dx",
+      "content": [
+        {
+          "text": "The diagnosis is made "
+        },
+        {
+          "text": "clinically, without biopsy",
+          "bold": true
+        },
+        {
+          "text": ", in most patients: indirect ophthalmoscopy, B-scan ultrasound (a dome or "
+        },
+        {
+          "text": "collar-stud (mushroom) shape",
+          "bold": true
+        },
+        {
+          "text": " once the tumour breaks through Bruch membrane, low-to-medium internal reflectivity), OCT for subretinal fluid and autofluorescence for orange pigment. The two numbers that drive every treatment choice are the "
+        },
+        {
+          "text": "apical height (thickness)",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "largest basal diameter (LBD)",
+          "bold": true
+        },
+        {
+          "text": ", both from ultrasound. Distance from the "
+        },
+        {
+          "text": "optic disc and fovea",
+          "bold": true
+        },
+        {
+          "text": " decides how much vision can be kept. Staging looks for liver disease (MRI or ultrasound with liver tests); metastases are found at diagnosis in only a few per cent."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-um-nevus-mn",
+      "mnemonic": "TFSOM-DIM: small pigmented lesion, nevus or melanoma?",
+      "expansion": [
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "hickness over 2 mm, "
+        },
+        {
+          "text": "F",
+          "bold": true
+        },
+        {
+          "text": "luid under the retina, "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "ymptoms (vision loss), "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "range pigment, "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "elanoma hollowness on ultrasound, "
+        },
+        {
+          "text": "DIM",
+          "bold": true
+        },
+        {
+          "text": ": diameter over 5 mm. The more of these a lesion has, the more likely it is a small melanoma rather than a nevus (Shields, 2019). A lesion with none is watched; growth is the trigger to treat."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-um-size",
+      "caption": "COMS size groups (the language most trials and referrals still use)",
+      "rowHeaders": true,
+      "columns": [
+        "COMS group",
+        "Apical height",
+        "Basal diameter",
+        "What COMS did"
+      ],
+      "rows": [
+        {
+          "id": "r-um-size-1",
+          "cells": [
+            [
+              {
+                "text": "Small"
+              }
+            ],
+            [
+              {
+                "text": "About 1 to 2.5 mm (up to 3 mm in the observation study)"
+              }
+            ],
+            [
+              {
+                "text": "5 to 16 mm"
+              }
+            ],
+            [
+              {
+                "text": "Observed (non-randomised study); growth predicted later treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-size-2",
+          "cells": [
+            [
+              {
+                "text": "Medium"
+              }
+            ],
+            [
+              {
+                "text": "2.5 to 10 mm"
+              }
+            ],
+            [
+              {
+                "text": "16 mm or less"
+              }
+            ],
+            [
+              {
+                "text": "Randomised: I-125 plaque versus enucleation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-size-3",
+          "cells": [
+            [
+              {
+                "text": "Large"
+              }
+            ],
+            [
+              {
+                "text": "Over 10 mm"
+              }
+            ],
+            [
+              {
+                "text": "Over 16 mm (or either limit exceeded)"
+              }
+            ],
+            [
+              {
+                "text": "Randomised: enucleation with or without 20 Gy pre-enucleation radiation"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-um-ajcc",
+      "content": [
+        {
+          "text": "For formal staging use "
+        },
+        {
+          "text": "AJCC 8th edition",
+          "bold": true
+        },
+        {
+          "text": ". Choroidal and ciliary body tumours get a "
+        },
+        {
+          "text": "size category 1 to 4",
+          "bold": true
+        },
+        {
+          "text": " from a grid of thickness against LBD, which becomes T1 to T4. A letter is then added for spread: "
+        },
+        {
+          "text": "a",
+          "bold": true
+        },
+        {
+          "text": " none, "
+        },
+        {
+          "text": "b",
+          "bold": true
+        },
+        {
+          "text": " ciliary body involvement, "
+        },
+        {
+          "text": "c",
+          "bold": true
+        },
+        {
+          "text": " extraocular extension up to 5 mm, "
+        },
+        {
+          "text": "d",
+          "bold": true
+        },
+        {
+          "text": " both, and "
+        },
+        {
+          "text": "T4e",
+          "bold": true
+        },
+        {
+          "text": " for any tumour with "
+        },
+        {
+          "text": "extraocular extension over 5 mm",
+          "bold": true
+        },
+        {
+          "text": ". Iris melanomas have their own T categories. Stage rises with T category, and any nodal (N1, very rare, via conjunctival spread) or distant (M1, graded by the size of the largest liver lesion) disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-um-genetics",
+      "caption": "Markers that sort metastatic risk (tested on a fine-needle biopsy or the enucleated eye)",
+      "rowHeaders": true,
+      "columns": [
+        "Marker",
+        "Low-risk pattern",
+        "High-risk pattern",
+        "Practical meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-um-genetics-1",
+          "cells": [
+            [
+              {
+                "text": "Gene expression profile (DecisionDx-UM)"
+              }
+            ],
+            [
+              {
+                "text": "Class 1A (about 2% metastasis at 5 years); class 1B (about 21%)"
+              }
+            ],
+            [
+              {
+                "text": "Class 2 (about 72% at 5 years)"
+              }
+            ],
+            [
+              {
+                "text": "Sets the intensity of liver surveillance and trial eligibility"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-genetics-2",
+          "cells": [
+            [
+              {
+                "text": "Chromosome 3"
+              }
+            ],
+            [
+              {
+                "text": "Disomy"
+              }
+            ],
+            [
+              {
+                "text": "Monosomy 3"
+              }
+            ],
+            [
+              {
+                "text": "Strongest single cytogenetic predictor of death"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-genetics-3",
+          "cells": [
+            [
+              {
+                "text": "Chromosome 8q and 6p"
+              }
+            ],
+            [
+              {
+                "text": "6p gain without other change"
+              }
+            ],
+            [
+              {
+                "text": "8q gain, especially with monosomy 3"
+              }
+            ],
+            [
+              {
+                "text": "8q gain alone gives intermediate risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-genetics-4",
+          "cells": [
+            [
+              {
+                "text": "BAP1, SF3B1, EIF1AX"
+              }
+            ],
+            [
+              {
+                "text": "EIF1AX mutation (low risk)"
+              }
+            ],
+            [
+              {
+                "text": "BAP1 loss (early metastasis); SF3B1 (late metastasis)"
+              }
+            ],
+            [
+              {
+                "text": "Germline BAP1 testing if young, bilateral or family history of mesothelioma, renal or skin cancers"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-um-mets",
+      "content": [
+        {
+          "text": "Most deaths come from "
+        },
+        {
+          "text": "micrometastases present before the eye is treated",
+          "bold": true
+        },
+        {
+          "text": ". About a quarter of patients develop metastases within 10 years, more with thicker tumours, and late relapse continues beyond 10 years. The liver is involved in about 90%, and once metastases appear median survival has been about "
+        },
+        {
+          "text": "1 year",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Tebentafusp",
+          "bold": true
+        },
+        {
+          "text": ", a bispecific protein that links gp100 on the melanoma (presented by HLA-A*02:01) to CD3 on T cells, was the first drug to prolong survival (IMCgp100-202, Nathan, NEJM 2021: hazard ratio about 0.51; 3-year survival about 27% vs 18%), but only for "
+        },
+        {
+          "text": "HLA-A*02:01-positive",
+          "bold": true
+        },
+        {
+          "text": " patients. Surveillance is liver imaging every 3 to 12 months, set by the risk class (NCCN)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-um-pearl-surv",
+      "content": [
+        {
+          "text": "The eye is treated for the eye; survival is decided by biology.",
+          "bold": true
+        },
+        {
+          "text": " Whether the tumour is removed with the eye, a plaque or protons does not change the risk of death, so the choice of local therapy is about local control, vision and keeping the eye."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-um-gep",
+      "questionId": "q-um-gep"
+    },
+    {
+      "type": "heading",
+      "id": "h-um-choice",
+      "level": 1,
+      "text": "Choosing local therapy: COMS and the alternatives",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-um-goals",
+      "content": [
+        {
+          "text": "The aims, in order: "
+        },
+        {
+          "text": "control the tumour, keep the eye, keep useful vision",
+          "bold": true
+        },
+        {
+          "text": ", with acceptable appearance. The choice depends on height, LBD, position (disc, fovea, ciliary body, iris), extraocular extension, the other eye's vision, general health and access to a plaque or proton centre. In a patient who already has metastases, the goal is a comfortable eye for the time left."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-um-enuc",
+      "content": [
+        {
+          "text": "Enucleation",
+          "bold": true
+        },
+        {
+          "text": " is still needed when the eye cannot be saved usefully: a very large tumour (as a rough guide "
+        },
+        {
+          "text": "thickness over 12 mm or LBD over 20 mm",
+          "bold": true
+        },
+        {
+          "text": "), "
+        },
+        {
+          "text": "optic nerve invasion",
+          "bold": true
+        },
+        {
+          "text": ", wide ciliary body or angle involvement (more than about a third), "
+        },
+        {
+          "text": "gross extraocular extension",
+          "bold": true
+        },
+        {
+          "text": ", a "
+        },
+        {
+          "text": "blind painful eye",
+          "bold": true
+        },
+        {
+          "text": " (neovascular glaucoma) or no light perception, and patient choice. It has never been shown to improve survival over eye-conserving treatment, and the old fear that enucleation itself spreads tumour (the Zimmerman hypothesis) was one reason COMS was run."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-um-coms-med",
+      "content": [
+        {
+          "text": "The COMS medium tumour trial",
+          "bold": true
+        },
+        {
+          "text": " (1986 to 1998) randomised "
+        },
+        {
+          "text": "1,317",
+          "bold": true
+        },
+        {
+          "text": " patients with choroidal melanoma 2.5 to 10 mm high and up to 16 mm wide (not touching the disc) to "
+        },
+        {
+          "text": "enucleation or an I-125 plaque",
+          "bold": true
+        },
+        {
+          "text": " prescribed to the apex. All-cause mortality was the same at 5 years (about 19% vs 18%) and at 12 years ("
+        },
+        {
+          "text": "about 43% after I-125 vs 41% after enucleation",
+          "bold": true
+        },
+        {
+          "text": ", Report 28, 2006). Older age (over 60) and a larger LBD (over 11 mm) predicted death; the treatment did not. Treatment failure needing enucleation after a plaque was about "
+        },
+        {
+          "text": "1 in 8 by 5 years",
+          "bold": true
+        },
+        {
+          "text": ". This trial made eye-conserving brachytherapy the standard for medium tumours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-um-coms-large",
+      "content": [
+        {
+          "text": "The COMS large tumour trial",
+          "bold": true
+        },
+        {
+          "text": " randomised about "
+        },
+        {
+          "text": "1,000",
+          "bold": true
+        },
+        {
+          "text": " patients with large tumours to enucleation alone or "
+        },
+        {
+          "text": "20 Gy in 5 fractions of external radiation",
+          "bold": true
+        },
+        {
+          "text": " to the orbit just before enucleation, to sterilise cells that surgery might spill. Survival was "
+        },
+        {
+          "text": "no different",
+          "bold": true
+        },
+        {
+          "text": " at 5 and 10 years, so pre-enucleation radiation was abandoned. The "
+        },
+        {
+          "text": "small tumour study",
+          "bold": true
+        },
+        {
+          "text": " was observational: about a third of small lesions grew, and growth was predicted by thickness, orange pigment, absence of drusen and pigment epithelial changes, and closeness to the disc."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-um-coms",
+      "questionId": "q-um-coms"
+    },
+    {
+      "type": "table",
+      "id": "b-um-other",
+      "caption": "Local treatments other than radiation",
+      "rowHeaders": true,
+      "columns": [
+        "Treatment",
+        "How it works",
+        "Where it fits",
+        "Weakness"
+      ],
+      "rows": [
+        {
+          "id": "r-um-other-1",
+          "cells": [
+            [
+              {
+                "text": "Observation"
+              }
+            ],
+            [
+              {
+                "text": "Photographs and ultrasound every few months"
+              }
+            ],
+            [
+              {
+                "text": "Indeterminate small lesions; growth triggers treatment"
+              }
+            ],
+            [
+              {
+                "text": "Delay may let a small melanoma grow"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-other-2",
+          "cells": [
+            [
+              {
+                "text": "Transpupillary thermotherapy (TTT)"
+              }
+            ],
+            [
+              {
+                "text": "Infrared diode laser heats the tumour a few degrees"
+              }
+            ],
+            [
+              {
+                "text": "Small, flat, pigmented tumours away from the fovea; sometimes with a plaque (sandwich therapy)"
+              }
+            ],
+            [
+              {
+                "text": "Local recurrence about 1 in 4 to 1 in 3 at 5 years when used alone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-other-3",
+          "cells": [
+            [
+              {
+                "text": "Endoresection"
+              }
+            ],
+            [
+              {
+                "text": "Vitrectomy and removal of the tumour from inside the eye"
+              }
+            ],
+            [
+              {
+                "text": "Selected posterior tumours, often after radiation for toxic tumour syndrome"
+              }
+            ],
+            [
+              {
+                "text": "Fear of seeding; about 10% local recurrence"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-other-4",
+          "cells": [
+            [
+              {
+                "text": "Transscleral resection (exoresection)"
+              }
+            ],
+            [
+              {
+                "text": "Tumour removed through a scleral flap under deep hypotensive anaesthesia"
+              }
+            ],
+            [
+              {
+                "text": "Thick ciliary or anterior choroidal tumours in a motivated patient"
+              }
+            ],
+            [
+              {
+                "text": "Recurrence about 30% alone, about 10% with an adjuvant plaque"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-other-5",
+          "cells": [
+            [
+              {
+                "text": "Enucleation"
+              }
+            ],
+            [
+              {
+                "text": "Removal of the globe with an orbital implant"
+              }
+            ],
+            [
+              {
+                "text": "Large tumours, optic nerve invasion, painful blind eye"
+              }
+            ],
+            [
+              {
+                "text": "Loss of the eye; no survival gain"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-um-trap-survival",
+      "title": "Where people go wrong: offering enucleation to 'be safe'",
+      "content": [
+        {
+          "text": "For a medium tumour, removing the eye feels more certain, but COMS showed "
+        },
+        {
+          "text": "identical survival",
+          "bold": true
+        },
+        {
+          "text": " with an I-125 plaque. Enucleation gives up the eye and any useful vision for no survival gain. Keep it for the situations where the eye cannot be saved."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-um-alg",
+      "title": "Choosing primary treatment for a choroidal or ciliary body melanoma",
+      "nodes": [
+        {
+          "id": "n-um-1",
+          "text": "Gross extraocular extension over 5 mm, optic nerve invasion, blind painful eye or no light perception?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Enucleation (orbital radiation or exenteration for large extraocular disease)."
+            },
+            {
+              "label": "No",
+              "to": "n-um-2"
+            }
+          ]
+        },
+        {
+          "id": "n-um-2",
+          "text": "Tumour size?",
+          "branches": [
+            {
+              "label": "Small, indeterminate, no risk factors",
+              "outcome": "Observe with photographs and ultrasound; treat on growth."
+            },
+            {
+              "label": "Small with risk factors, medium, or large but within plaque limits",
+              "to": "n-um-3"
+            },
+            {
+              "label": "Very large (about over 12 mm high or 20 mm wide)",
+              "outcome": "Enucleation; protons can sometimes keep the eye in selected large tumours."
+            }
+          ]
+        },
+        {
+          "id": "n-um-3",
+          "text": "Where is it?",
+          "branches": [
+            {
+              "label": "Touching or close to the disc (peripapillary or juxtapapillary)",
+              "outcome": "Proton therapy, or a notched plaque; stereotactic radiation where neither is available."
+            },
+            {
+              "label": "Elsewhere, height under about 10 mm",
+              "outcome": "Plaque brachytherapy: Ru-106 if under about 5 to 6 mm high; I-125 or Pd-103 if thicker."
+            },
+            {
+              "label": "Iris or ciliary body",
+              "outcome": "Plaque (often a whole-anterior-segment design) or protons; local resection for selected small iris tumours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-um-enuc",
+      "questionId": "q-um-enuc"
+    },
+    {
+      "type": "heading",
+      "id": "h-um-plaque",
+      "level": 1,
+      "text": "Plaque brachytherapy: isotopes, dose and technique",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-um-iso",
+      "caption": "Isotopes used for eye plaques",
+      "rowHeaders": true,
+      "columns": [
+        "Isotope",
+        "Emission and half-life",
+        "Suits",
+        "Practical points"
+      ],
+      "rows": [
+        {
+          "id": "r-um-iso-1",
+          "cells": [
+            [
+              {
+                "text": "Iodine-125"
+              }
+            ],
+            [
+              {
+                "text": "Low-energy photons (about 28 keV); 59.4 days"
+              }
+            ],
+            [
+              {
+                "text": "Most tumours up to about 10 mm high"
+              }
+            ],
+            [
+              {
+                "text": "COMS standard; seeds glued into a Silastic carrier inside a gold shell that shields the orbit"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-iso-2",
+          "cells": [
+            [
+              {
+                "text": "Palladium-103"
+              }
+            ],
+            [
+              {
+                "text": "Lower-energy photons (about 21 keV); 17 days"
+              }
+            ],
+            [
+              {
+                "text": "Same range as I-125"
+              }
+            ],
+            [
+              {
+                "text": "Steeper fall-off: slightly less dose to distant structures for the same apex dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-iso-3",
+          "cells": [
+            [
+              {
+                "text": "Ruthenium-106"
+              }
+            ],
+            [
+              {
+                "text": "Beta particles (up to 3.5 MeV); about 1 year"
+              }
+            ],
+            [
+              {
+                "text": "Tumours up to about 5 to 6 mm high"
+              }
+            ],
+            [
+              {
+                "text": "Thin (about 1 mm) plaque, very little dose beyond the eye; one plaque is reused for many months"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-iso-4",
+          "cells": [
+            [
+              {
+                "text": "Strontium-90"
+              }
+            ],
+            [
+              {
+                "text": "Beta particles; 28.8 years"
+              }
+            ],
+            [
+              {
+                "text": "Very thin lesions; pterygium (historical)"
+              }
+            ],
+            [
+              {
+                "text": "Range only a few mm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-iso-5",
+          "cells": [
+            [
+              {
+                "text": "Cobalt-60"
+              }
+            ],
+            [
+              {
+                "text": "High-energy photons"
+              }
+            ],
+            [
+              {
+                "text": "Historical"
+              }
+            ],
+            [
+              {
+                "text": "Heavy shielding needed; no longer used"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-um-dose",
+      "content": [
+        {
+          "text": "Dose (ABS-OOC consensus, 2014).",
+          "bold": true
+        },
+        {
+          "text": " Prescribe to the "
+        },
+        {
+          "text": "tumour apex",
+          "bold": true
+        },
+        {
+          "text": ", with the prescription isodose covering the whole base plus a "
+        },
+        {
+          "text": "2 to 3 mm free margin",
+          "bold": true
+        },
+        {
+          "text": ". Apex doses of "
+        },
+        {
+          "text": "70 to 100 Gy",
+          "bold": true
+        },
+        {
+          "text": " are used, most often about "
+        },
+        {
+          "text": "80 to 85 Gy",
+          "bold": true
+        },
+        {
+          "text": ", delivered continuously over about "
+        },
+        {
+          "text": "3 to 7 days",
+          "bold": true
+        },
+        {
+          "text": ", with an I-125 dose rate of at least "
+        },
+        {
+          "text": "0.60 Gy per hour",
+          "bold": true
+        },
+        {
+          "text": ". COMS prescribed "
+        },
+        {
+          "text": "85 Gy to the apex or to 5 mm, whichever was deeper",
+          "bold": true
+        },
+        {
+          "text": " (100 Gy before the 1996 change to TG-43 dosimetry). AAPM "
+        },
+        {
+          "text": "TG-129 (2012)",
+          "bold": true
+        },
+        {
+          "text": " sets the dosimetry and QA and asks that the dose-lowering effect of the gold backing and Silastic carrier be recognised. Some series find equal control with apex doses near 70 Gy and fewer complications, so the lower end is increasingly used."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-um-proc",
+      "content": [
+        {
+          "text": "The procedure.",
+          "bold": true
+        },
+        {
+          "text": " Under local or general anaesthesia the tumour edges are found by "
+        },
+        {
+          "text": "transillumination",
+          "bold": true
+        },
+        {
+          "text": " or indirect ophthalmoscopy and marked on the sclera; a dummy plaque is placed, an extraocular muscle is detached if it is in the way, and the active plaque is sutured on. "
+        },
+        {
+          "text": "Intraoperative ultrasound",
+          "bold": true
+        },
+        {
+          "text": " checks that the plaque sits flat under the whole tumour, because a "
+        },
+        {
+          "text": "tilted or displaced plaque is a leading cause of local failure",
+          "bold": true
+        },
+        {
+          "text": ". The plaque is removed in a second procedure when the planned time is reached. "
+        },
+        {
+          "text": "Notched or slotted plaques",
+          "bold": true
+        },
+        {
+          "text": " wrap around the optic nerve for tumours at the disc, with control of about 90% but poor final vision in most. Large iris and ciliary tumours can be covered with curved anterior-segment plaques."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-um-pearl-margin",
+      "content": [
+        {
+          "text": "Most plaque failures are geographic misses, not radioresistance.",
+          "bold": true
+        },
+        {
+          "text": " Cover the whole base with a 2 to 3 mm margin, and confirm the position with ultrasound in the theatre."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-um-plaque-img",
+      "kind": "photo",
+      "asset": {
+        "sha256": "7d430a48eb8474ae36c1a2df389b63c5575f802299a8688779fde55261054847",
+        "width": 675,
+        "height": 537
+      },
+      "alt": "Four wide-field fundus photographs. Top row: a choroidal mass marked with an asterisk before treatment and a smaller flatter lesion after ruthenium-106 plaque therapy. Bottom row: a large grey choroidal mass with new vessels on the optic disc (yellow arrows) and retinal detachment (white arrows), and the same eye a year after an iodine-125 plaque with a smaller tumour.",
+      "caption": "Choroidal melanoma before (left) and after (right) plaque brachytherapy. Top: a ruthenium-106 plaque, with clear shrinkage at 30 months. Bottom: an iodine-125 plaque with intravitreal bevacizumab, with regression of disc new vessels and a smaller tumour at 1 year. Regression after brachytherapy is slow and the scar can stay raised.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Choroidal melanoma before and after plaque brachytherapy (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13161277/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Eye (Lond) 2026;40(7):1050-6, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-um-vision",
+      "content": [
+        {
+          "text": "Vision after a plaque",
+          "bold": true
+        },
+        {
+          "text": " falls with time. In a large series of over 1,000 eyes starting at 20/100 or better, about a third had poor vision (20/200 or worse) by 5 years and about two-thirds by 10 years. Vision is worse with "
+        },
+        {
+          "text": "thicker tumours (over 8 mm), tumours within 5 mm of the fovea or disc",
+          "bold": true
+        },
+        {
+          "text": ", older age, diabetes or hypertension, and subretinal fluid at the start. The ABS lists as poor candidates for a plaque: "
+        },
+        {
+          "text": "extraocular extension over 5 mm",
+          "bold": true
+        },
+        {
+          "text": ", a base too large for available plaques, a blind painful eye, and an eye without light perception."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-um-iso",
+      "questionId": "q-um-iso"
+    },
+    {
+      "type": "india",
+      "id": "b-um-india",
+      "content": [
+        {
+          "text": "Eye plaques in India are made possible by indigenous sources: "
+        },
+        {
+          "text": "BRIT/BARC supplies I-125 seeds",
+          "bold": true
+        },
+        {
+          "text": " (the Occu-Prosta seed), and their dosimetry and planning for ocular plaques were worked up in Indian centres. Ru-106 plaques are imported and held by a few tertiary eye and cancer centres. Ocular proton therapy needs a dedicated eye set-up, so most Indian patients who need eye-conserving radiation receive a plaque, and those who present with very large or painful eyes still undergo enucleation. Refer early: a medium tumour that waits months may outgrow the plaque option."
+        }
+      ],
+      "sources": [
+        "Chaudhari S et al. J Med Phys 2008;33(1):14-18",
+        "BRIT (Board of Radiation and Isotope Technology) I-125 ocular seeds",
+        "ABS-OOC uveal melanoma consensus 2014"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-um-dose",
+      "questionId": "q-um-dose"
+    },
+    {
+      "type": "heading",
+      "id": "h-um-ext",
+      "level": 1,
+      "text": "Protons, stereotactic radiation and late effects",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-um-proton",
+      "content": [
+        {
+          "text": "Proton therapy",
+          "bold": true
+        },
+        {
+          "text": " puts a uniform high dose in the tumour with a very sharp edge, which suits tumours "
+        },
+        {
+          "text": "at or near the optic disc",
+          "bold": true
+        },
+        {
+          "text": ", large tumours and irregular shapes. "
+        },
+        {
+          "text": "Tantalum clips",
+          "bold": true
+        },
+        {
+          "text": " are sutured to the sclera around the tumour base to localise it; the patient fixes gaze on a light while a dedicated low-energy eye beamline (or a gantry with gaze fixation) treats, with a geometric eye model in planning software (EyePlan and successors). A "
+        },
+        {
+          "text": "2 to 3 mm margin",
+          "bold": true
+        },
+        {
+          "text": " is added. Typical schedules: "
+        },
+        {
+          "text": "60 Gy (RBE) in 4 fractions",
+          "bold": true
+        },
+        {
+          "text": " (the most common in a PTCOG survey) and "
+        },
+        {
+          "text": "70 Gy (RBE) in 5 fractions",
+          "bold": true
+        },
+        {
+          "text": " (Massachusetts General Hospital), with 50 to 56 Gy (RBE) in 4 to 5 fractions also used. A randomised MGH trial (Gragoudas, 2000) found "
+        },
+        {
+          "text": "50 Gy (RBE) controlled tumours as well as 70 Gy (RBE)",
+          "bold": true
+        },
+        {
+          "text": " near the disc or macula, so lower doses are used there. Brachytherapy spares the fovea better only for large nasal tumours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-um-proton-out",
+      "content": [
+        {
+          "text": "Results.",
+          "bold": true
+        },
+        {
+          "text": " Local control after protons is about "
+        },
+        {
+          "text": "95% at 5 years",
+          "bold": true
+        },
+        {
+          "text": ". In about 570 peripapillary and juxtapapillary tumours treated at MGH, local recurrence was about "
+        },
+        {
+          "text": "3% at 5 years and 6% at 10 years",
+          "bold": true
+        },
+        {
+          "text": ", and about 1 in 6 eyes were removed by 10 years. The price is posterior-segment damage: by 10 years about "
+        },
+        {
+          "text": "two-thirds had maculopathy or papillopathy",
+          "bold": true
+        },
+        {
+          "text": ", and most eyes that started with good vision lost reading vision, though half could still count fingers. Anterior tumours cause rubeosis and "
+        },
+        {
+          "text": "neovascular glaucoma",
+          "bold": true
+        },
+        {
+          "text": " in roughly 1 in 7 at 5 years."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-um-proton-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "2291376c4167a28617253e4cbc16d452de1153ba48de02e226fc15a542b12f36",
+        "width": 750,
+        "height": 844
+      },
+      "alt": "Six panels: a fundus photograph and an autofluorescence image of a small choroidal lesion near the disc (white arrows) with bright areas of pigment change (red arrows), a B-scan ultrasound showing a small raised lesion, an OCT scan with subretinal fluid under the retina (asterisk), and after treatment a fundus photograph of the same lesion and an OCT with the fluid gone.",
+      "caption": "A small choroidal melanoma before and 10 months after proton therapy. Before: the lesion on fundus photography, autofluorescence and ultrasound, with subretinal fluid on OCT (asterisk). After: the fluid has resolved (bottom right). Resolving fluid is an early sign of response; shrinkage comes later.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Small choroidal melanoma before and after proton beam therapy (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13161277/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Eye (Lond) 2026;40(7):1050-6, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-um-srs",
+      "caption": "Photon stereotactic options when protons or plaques are not available",
+      "rowHeaders": true,
+      "columns": [
+        "Approach",
+        "Typical dose",
+        "Control",
+        "Main problem"
+      ],
+      "rows": [
+        {
+          "id": "r-um-srs-1",
+          "cells": [
+            [
+              {
+                "text": "Gamma Knife radiosurgery (single fraction, eye fixed by retrobulbar block or sutures)"
+              }
+            ],
+            [
+              {
+                "text": "About 35 to 50 Gy to the 50% isodose (lower doses in later series)"
+              }
+            ],
+            [
+              {
+                "text": "About 90 to 98% locally"
+              }
+            ],
+            [
+              {
+                "text": "Vision loss common: exudative retinopathy, neovascular glaucoma, vitreous haemorrhage"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-srs-2",
+          "cells": [
+            [
+              {
+                "text": "Fractionated LINAC stereotactic RT (or CyberKnife)"
+              }
+            ],
+            [
+              {
+                "text": "For example 50 Gy in 5 fractions of 10 Gy; 60 to 70 Gy in 5 in other series"
+              }
+            ],
+            [
+              {
+                "text": "About 95% locally"
+              }
+            ],
+            [
+              {
+                "text": "Secondary enucleation (often for neovascular glaucoma) in 10 to 15%; optic neuropathy if the nerve is close"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-um-srs-note",
+      "content": [
+        {
+          "text": "In a retrospective comparison of single-fraction radiosurgery (35 Gy to the 50% line) with protons (58.4 Gy (RBE) in 4), local control was similar but "
+        },
+        {
+          "text": "more eyes lost vision after radiosurgery",
+          "bold": true
+        },
+        {
+          "text": ". Fractionation spares normal eye tissue better than one large dose, which is why most photon centres now fractionate, keeping the optic nerve and lens dose per fraction low."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-um-tox",
+      "caption": "Late effects after eye-conserving radiation",
+      "rowHeaders": true,
+      "columns": [
+        "Effect",
+        "When",
+        "Risk factors",
+        "Management"
+      ],
+      "rows": [
+        {
+          "id": "r-um-tox-1",
+          "cells": [
+            [
+              {
+                "text": "Radiation maculopathy"
+              }
+            ],
+            [
+              {
+                "text": "Months to about 3 years"
+              }
+            ],
+            [
+              {
+                "text": "Tumour within 5 mm of the fovea, high macular dose, diabetes"
+              }
+            ],
+            [
+              {
+                "text": "Intravitreal anti-VEGF (also used preventively), intravitreal steroid, laser"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-tox-2",
+          "cells": [
+            [
+              {
+                "text": "Radiation papillopathy and optic neuropathy"
+              }
+            ],
+            [
+              {
+                "text": "Months to years"
+              }
+            ],
+            [
+              {
+                "text": "Tumour near the disc, high nerve dose"
+              }
+            ],
+            [
+              {
+                "text": "No reliable treatment; anti-VEGF or steroids tried"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-tox-3",
+          "cells": [
+            [
+              {
+                "text": "Neovascular glaucoma"
+              }
+            ],
+            [
+              {
+                "text": "1 to 3 years"
+              }
+            ],
+            [
+              {
+                "text": "Large or anterior tumours, retinal ischaemia, retinal detachment"
+              }
+            ],
+            [
+              {
+                "text": "Anti-VEGF, pressure-lowering, cyclophotocoagulation; enucleation for a blind painful eye"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-tox-4",
+          "cells": [
+            [
+              {
+                "text": "Cataract"
+              }
+            ],
+            [
+              {
+                "text": "Within a few years"
+              }
+            ],
+            [
+              {
+                "text": "Anterior tumours, lens dose"
+              }
+            ],
+            [
+              {
+                "text": "Cataract surgery, with good results"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-tox-5",
+          "cells": [
+            [
+              {
+                "text": "Toxic tumour syndrome and exudative detachment"
+              }
+            ],
+            [
+              {
+                "text": "Months"
+              }
+            ],
+            [
+              {
+                "text": "Large tumours"
+              }
+            ],
+            [
+              {
+                "text": "Steroids, anti-VEGF, endoresection of the dead tumour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-tox-6",
+          "cells": [
+            [
+              {
+                "text": "Scleral necrosis, dry eye, diplopia"
+              }
+            ],
+            [
+              {
+                "text": "Variable"
+              }
+            ],
+            [
+              {
+                "text": "Very high scleral dose; muscle detached for a plaque"
+              }
+            ],
+            [
+              {
+                "text": "Grafts; lubricants; strabismus surgery"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-um-trap-dose",
+      "title": "Where people go wrong: forgetting the dose per fraction",
+      "content": [
+        {
+          "text": "60 Gy (RBE) in 4 or 70 Gy (RBE) in 5 sounds like an ordinary radical dose, but at 14 to 15 Gy per fraction its EQD2 is several times higher. Any part of the retina, disc or lens inside the high-dose region will be damaged. Plans are judged by how much of the "
+        },
+        {
+          "text": "disc, macula, lens and ciliary body",
+          "bold": true
+        },
+        {
+          "text": " sits in the 50% and 90% isodose lines, not by the prescription alone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-um-proton",
+      "questionId": "q-um-proton"
+    },
+    {
+      "type": "question",
+      "id": "b-q-um-tox",
+      "questionId": "q-um-tox"
+    },
+    {
+      "type": "question",
+      "id": "b-q-um-srs",
+      "questionId": "q-um-srs"
+    },
+    {
+      "type": "summary",
+      "id": "b-um-summary",
+      "points": [
+        {
+          "id": "p-um-summary-1",
+          "text": [
+            {
+              "text": "Uveal melanoma: GNAQ/GNA11, blood-borne spread to the liver; diagnosis clinical with ultrasound (height and LBD)."
+            }
+          ]
+        },
+        {
+          "id": "p-um-summary-2",
+          "text": [
+            {
+              "text": "Prognosis: GEP class 2, monosomy 3, 8q gain and BAP1 loss predict metastasis; class 1A about 2%, class 2 about 72% at 5 years."
+            }
+          ]
+        },
+        {
+          "id": "p-um-summary-3",
+          "text": [
+            {
+              "text": "Tebentafusp prolongs survival in metastatic disease, only for HLA-A*02:01 carriers."
+            }
+          ]
+        },
+        {
+          "id": "p-um-summary-4",
+          "text": [
+            {
+              "text": "COMS medium: I-125 plaque = enucleation for survival (12-year mortality about 43% vs 41%)."
+            }
+          ]
+        },
+        {
+          "id": "p-um-summary-5",
+          "text": [
+            {
+              "text": "COMS large: 20 Gy in 5 before enucleation gave no survival gain."
+            }
+          ]
+        },
+        {
+          "id": "p-um-summary-6",
+          "text": [
+            {
+              "text": "Enucleate for very large tumours, optic nerve invasion, extraocular extension over 5 mm, blind painful eye."
+            }
+          ]
+        },
+        {
+          "id": "p-um-summary-7",
+          "text": [
+            {
+              "text": "Plaque: apex 70 to 100 Gy (usually 80 to 85), base plus 2 to 3 mm, I-125 at 0.60 Gy/h or more (ABS 2014); COMS 85 Gy to apex or 5 mm."
+            }
+          ]
+        },
+        {
+          "id": "p-um-summary-8",
+          "text": [
+            {
+              "text": "Ru-106 (beta) for tumours up to about 5 to 6 mm; I-125 or Pd-103 up to about 10 mm."
+            }
+          ]
+        },
+        {
+          "id": "p-um-summary-9",
+          "text": [
+            {
+              "text": "Protons: 60 Gy (RBE) in 4 or 70 in 5; 50 Gy (RBE) as good as 70 near disc or fovea; best for peripapillary tumours."
+            }
+          ]
+        },
+        {
+          "id": "p-um-summary-10",
+          "text": [
+            {
+              "text": "Late effects: maculopathy, papillopathy, neovascular glaucoma, cataract; anti-VEGF is the main tool."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-um-gep",
+      "stem": [
+        {
+          "text": "A 58-year-old has a 7 mm thick choroidal melanoma treated with an I-125 plaque. Fine-needle biopsy shows a class 2 gene expression profile with monosomy 3. What does this result change?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Nothing; the plaque has already controlled the tumour"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It calls for more frequent liver surveillance and discussion of trials, because metastatic risk is high"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It calls for enucleation, because a plaque is not enough for class 2 tumours"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It calls for adjuvant ipilimumab and nivolumab"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Local control and survival are separate problems: a class 2 tumour can be perfectly controlled in the eye and still kill through liver metastases."
+            }
+          ],
+          "C": [
+            {
+              "text": "Enucleation does not improve survival over a plaque (COMS); the risk lies in micrometastases already present."
+            }
+          ],
+          "D": [
+            {
+              "text": "No adjuvant systemic therapy has proven survival benefit in uveal melanoma, and checkpoint inhibitors work poorly in this disease."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Class 2 (with monosomy 3) carries about a "
+          },
+          {
+            "text": "72% 5-year risk of metastasis",
+            "bold": true
+          },
+          {
+            "text": ". It does not change local treatment, but it sets "
+          },
+          {
+            "text": "more intensive liver surveillance",
+            "bold": true
+          },
+          {
+            "text": " (imaging every 3 to 6 months) and makes the patient a candidate for adjuvant trials."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Biology decides survival; the eye treatment decides the eye."
+            }
+          ],
+          [
+            {
+              "text": "Class 2, monosomy 3: watch the liver."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Ignores the metastatic risk."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No survival gain from enucleation."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a proven adjuvant."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Onken MD et al. Ophthalmology 2012 (GEP class 1A, 1B, 2)"
+          },
+          {
+            "source": "NCCN Guidelines: Uveal Melanoma (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prognosis",
+        "genetics"
+      ],
+      "teaches": [
+        "b-um-genetics",
+        "b-um-mets"
+      ]
+    },
+    {
+      "id": "q-um-coms",
+      "stem": [
+        {
+          "text": "What did the COMS medium tumour trial show when I-125 plaque brachytherapy was compared with enucleation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Enucleation improved melanoma-specific survival by about 10%"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Brachytherapy improved overall survival by keeping the eye"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No difference in all-cause mortality up to 12 years"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Pre-enucleation radiation reduced metastasis"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Many expect surgery to win because it removes every tumour cell, but mortality was the same in both arms."
+            }
+          ],
+          "B": [
+            {
+              "text": "Keeping the eye is a quality-of-life gain, not a survival gain; survival was equal."
+            }
+          ],
+          "D": [
+            {
+              "text": "Pre-enucleation radiation was the large tumour trial, and it did not help."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In 1,317 patients with medium choroidal melanoma, all-cause mortality at 12 years was about "
+          },
+          {
+            "text": "43% after I-125 and 41% after enucleation",
+            "bold": true
+          },
+          {
+            "text": ", with no significant difference. Eye-conserving brachytherapy became the standard."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "COMS medium: plaque = enucleation."
+            }
+          ],
+          [
+            {
+              "text": "COMS large: 20 Gy in 5 before surgery = nothing."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No difference."
+            }
+          ],
+          "B": [
+            {
+              "text": "No difference."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Large trial, negative."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "COMS Group. Report 28, Arch Ophthalmol 2006"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "trials",
+        "COMS"
+      ],
+      "teaches": [
+        "b-um-coms-med"
+      ]
+    },
+    {
+      "id": "q-um-enuc",
+      "stem": [
+        {
+          "text": "Which of these patients with choroidal melanoma is best treated by enucleation rather than eye-conserving radiation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A 4 mm thick tumour 6 mm from the fovea"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "An 8 mm thick tumour touching the optic disc"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A tumour with 7 mm of extraocular extension on ultrasound and MRI"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A 2.5 mm thick tumour with orange pigment and subretinal fluid"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "This is the classic medium tumour that a plaque treats well."
+            }
+          ],
+          "B": [
+            {
+              "text": "Touching the disc makes a plaque hard, but protons (or a notched plaque) are designed for exactly this."
+            }
+          ],
+          "D": [
+            {
+              "text": "Risk factors suggest a small melanoma that should be treated, usually with a plaque, not removed."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Extraocular extension over 5 mm",
+            "bold": true
+          },
+          {
+            "text": " (T4e) is outside what a plaque can cover and is a listed exclusion in the ABS consensus; enucleation, with orbital treatment as needed, is preferred."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Over 5 mm outside the eye: plaques stop there."
+            }
+          ],
+          [
+            {
+              "text": "Disc tumour: think protons."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Plaque."
+            }
+          ],
+          "B": [
+            {
+              "text": "Protons or notched plaque."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Treat with a plaque or TTT; not enucleation."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Simpson ER et al. (ABS-OOC) Brachytherapy 2014;13:1-14"
+          },
+          {
+            "source": "NCCN Guidelines: Uveal Melanoma (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "treatment choice"
+      ],
+      "teaches": [
+        "b-um-enuc",
+        "b-um-vision"
+      ]
+    },
+    {
+      "id": "q-um-iso",
+      "stem": [
+        {
+          "text": "A 3.5 mm thick choroidal melanoma lies 8 mm from the fovea. Which isotope would most centres choose, and why?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Ruthenium-106, because its beta particles cover a thin tumour and spare tissue beyond it"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cobalt-60, because its high energy covers any thickness"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Strontium-90, because its long half-life allows reuse"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Iodine-125 is the only isotope approved for choroidal melanoma"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "High energy sounds thorough, but cobalt plaques need heavy shielding and spray dose through the orbit; they are historical."
+            }
+          ],
+          "C": [
+            {
+              "text": "Strontium-90's range is only a few millimetres, too short for 3.5 mm plus margin at depth."
+            }
+          ],
+          "D": [
+            {
+              "text": "I-125 is common and was used in COMS, but Ru-106 and Pd-103 are equally accepted."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Ru-106",
+            "bold": true
+          },
+          {
+            "text": " emits beta particles whose dose falls off within a few millimetres, ideal for tumours up to about "
+          },
+          {
+            "text": "5 to 6 mm",
+            "bold": true
+          },
+          {
+            "text": " high and giving very little dose to the rest of the eye and orbit. Thicker tumours need "
+          },
+          {
+            "text": "I-125 or Pd-103",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Ru for thin, I for thick."
+            }
+          ],
+          [
+            {
+              "text": "Beta: short range; low-energy gamma: up to 10 mm."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Historical."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too short a range."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not true."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Simpson ER et al. (ABS-OOC) Brachytherapy 2014;13:1-14"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "brachytherapy",
+        "physics"
+      ],
+      "teaches": [
+        "b-um-iso"
+      ]
+    },
+    {
+      "id": "q-um-dose",
+      "stem": [
+        {
+          "text": "You are writing a prescription for an I-125 COMS-type plaque for a 6 mm thick choroidal melanoma with a 12 mm base. Which prescription follows the ABS 2014 consensus?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "85 Gy to the tumour apex, base covered with a 2 to 3 mm margin, at 0.6 Gy/h or more"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "85 Gy to the sclera at the base of the tumour"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "40 Gy to the apex over 3 days"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "60 Gy (RBE) in 4 fractions to the tumour with 2 mm margin"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The scleral dose is always far higher than the apex dose; prescribing there underdoses the apex badly."
+            }
+          ],
+          "C": [
+            {
+              "text": "40 to 50 Gy is a retinoblastoma apex dose, not melanoma."
+            }
+          ],
+          "D": [
+            {
+              "text": "This is a proton schedule, not a plaque prescription."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ABS-OOC: prescribe to the "
+          },
+          {
+            "text": "apex",
+            "bold": true
+          },
+          {
+            "text": " (or 5 mm in COMS for thinner tumours), "
+          },
+          {
+            "text": "70 to 100 Gy",
+            "bold": true
+          },
+          {
+            "text": ", commonly about "
+          },
+          {
+            "text": "85 Gy",
+            "bold": true
+          },
+          {
+            "text": ", cover the base plus "
+          },
+          {
+            "text": "2 to 3 mm",
+            "bold": true
+          },
+          {
+            "text": ", and keep the I-125 dose rate at least "
+          },
+          {
+            "text": "0.60 Gy/h",
+            "bold": true
+          },
+          {
+            "text": ", giving a 3 to 7 day implant."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Apex, not base."
+            }
+          ],
+          [
+            {
+              "text": "Base plus 2 to 3 mm."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong point."
+            }
+          ],
+          "C": [
+            {
+              "text": "Retinoblastoma range."
+            }
+          ],
+          "D": [
+            {
+              "text": "Proton schedule."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Simpson ER et al. (ABS-OOC) Brachytherapy 2014;13:1-14"
+          },
+          {
+            "source": "Chiu-Tsao ST et al. (AAPM TG-129) Med Phys 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brachytherapy",
+        "dose"
+      ],
+      "teaches": [
+        "b-um-dose",
+        "b-um-proc"
+      ]
+    },
+    {
+      "id": "q-um-proton",
+      "stem": [
+        {
+          "text": "A 5 mm thick choroidal melanoma abuts the temporal edge of the optic disc. Which treatment best keeps the eye with high local control?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A standard round I-125 plaque centred on the tumour"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Proton therapy, for example 50 to 70 Gy (RBE) in 4 to 5 fractions with tantalum clips"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Transpupillary thermotherapy alone"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Whole-eye 3D conformal radiation, 50 Gy in 25 fractions"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A round plaque cannot sit flat against the disc, so the margin next to the nerve is underdosed (geographic miss)."
+            }
+          ],
+          "C": [
+            {
+              "text": "TTT alone has high recurrence and suits only small flat tumours away from the disc and fovea."
+            }
+          ],
+          "D": [
+            {
+              "text": "Conventionally fractionated photons at this dose do not control melanoma reliably and irradiate the whole eye."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Peripapillary tumours",
+            "bold": true
+          },
+          {
+            "text": " are the strongest indication for "
+          },
+          {
+            "text": "protons",
+            "bold": true
+          },
+          {
+            "text": ": the sharp edge and uniform dose cover the tumour next to the nerve, with local control above 90% (MGH). A notched plaque is the brachytherapy alternative."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "At the disc: protons (or a notched plaque)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Miss at the disc edge."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong tumour."
+            }
+          ],
+          "D": [
+            {
+              "text": "Inadequate and toxic."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Gragoudas ES et al. Arch Ophthalmol 2000"
+          },
+          {
+            "source": "Lane AM et al. (MGH peripapillary series)"
+          },
+          {
+            "source": "NCCN Guidelines: Uveal Melanoma (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "protons"
+      ],
+      "teaches": [
+        "b-um-proton",
+        "b-um-proton-out"
+      ]
+    },
+    {
+      "id": "q-um-tox",
+      "stem": [
+        {
+          "text": "Eighteen months after an I-125 plaque for a tumour 3 mm from the fovea, a patient's vision falls and OCT shows cystoid macular oedema with microaneurysms. What is the usual first treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Enucleation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Intravitreal anti-VEGF injections"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Re-treatment with a second plaque"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Oral corticosteroids for 6 weeks"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The eye is not blind or painful, and this is a treatable complication, not tumour."
+            }
+          ],
+          "C": [
+            {
+              "text": "This is radiation damage, not recurrence; more radiation makes it worse."
+            }
+          ],
+          "D": [
+            {
+              "text": "Systemic steroids do little for a radiation microangiopathy; local intravitreal steroid is the alternative."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "radiation maculopathy",
+            "bold": true
+          },
+          {
+            "text": ". Intravitreal "
+          },
+          {
+            "text": "anti-VEGF",
+            "bold": true
+          },
+          {
+            "text": " (bevacizumab, ranibizumab, aflibercept) is the usual first step, with intravitreal steroid as an alternative; some centres give anti-VEGF preventively after treating tumours near the fovea."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Macula oedema after a plaque: anti-VEGF."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not indicated."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong diagnosis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not effective."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Shields CL et al. Retina 2005 (intravitreal triamcinolone)"
+          },
+          {
+            "source": "Finger PT et al. Eur J Ophthalmol 2016 (anti-VEGF for radiation maculopathy)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "toxicity"
+      ],
+      "teaches": [
+        "b-um-tox"
+      ]
+    },
+    {
+      "id": "q-um-srs",
+      "stem": [
+        {
+          "text": "Why do most photon centres that treat uveal melanoma stereotactically now fractionate rather than give one large dose?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Melanoma has a low alpha/beta ratio and needs small fractions"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Fractionation lowers late damage to the retina, nerve and anterior segment for similar local control"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Single-fraction radiosurgery cannot reach the posterior pole"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Fractionation avoids the need to immobilise the eye"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Melanoma's low alpha/beta actually favours large fractions; the reason for fractionating is normal tissue."
+            }
+          ],
+          "C": [
+            {
+              "text": "Gamma Knife reaches any part of the eye."
+            }
+          ],
+          "D": [
+            {
+              "text": "The eye must be fixed (gaze fixation or immobilisation) for every fraction."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Single-fraction series show good tumour control but frequent "
+          },
+          {
+            "text": "vision loss and neovascular glaucoma",
+            "bold": true
+          },
+          {
+            "text": "; spreading the dose over a few fractions (for example 50 Gy in 5) protects "
+          },
+          {
+            "text": "normal eye tissue",
+            "bold": true
+          },
+          {
+            "text": " while control stays about 95%."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Fractionate for the eye, not for the tumour."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Reversed reasoning."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not true."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not true."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Dieckmann K et al. Radiother Oncol 2003 (fractionated stereotactic RT)"
+          },
+          {
+            "source": "Muller K et al. Int J Radiat Oncol Biol Phys 2012 (fractionated SRT, 102 patients)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "stereotactic"
+      ],
+      "teaches": [
+        "b-um-srs",
+        "b-um-srs-note"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-um-spread",
+      "front": [
+        {
+          "text": "How does uveal melanoma spread, and where to?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Through the blood (no uveal lymphatics), to the liver in about 90%."
+        }
+      ],
+      "sourceBlockId": "b-um-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-coms-sizes",
+      "front": [
+        {
+          "text": "COMS medium tumour size?"
+        }
+      ],
+      "back": [
+        {
+          "text": "2.5 to 10 mm high and up to 16 mm basal diameter."
+        }
+      ],
+      "sourceBlockId": "b-um-size",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-t4e",
+      "front": [
+        {
+          "text": "AJCC 8th T4e means?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Extraocular extension over 5 mm."
+        }
+      ],
+      "sourceBlockId": "b-um-ajcc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-gep",
+      "front": [
+        {
+          "text": "5-year metastasis risk by GEP class 1A, 1B and 2?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 2%, 21% and 72%."
+        }
+      ],
+      "sourceBlockId": "b-um-genetics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-teben",
+      "front": [
+        {
+          "text": "Tebentafusp: who benefits?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Metastatic uveal melanoma in HLA-A*02:01-positive patients (OS HR about 0.51)."
+        }
+      ],
+      "sourceBlockId": "b-um-mets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-coms-med",
+      "front": [
+        {
+          "text": "COMS medium trial result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "I-125 plaque equal to enucleation for survival (12-year all-cause mortality about 43% vs 41%)."
+        }
+      ],
+      "sourceBlockId": "b-um-coms-med",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-coms-large",
+      "front": [
+        {
+          "text": "COMS large trial: what was tested and the result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "20 Gy in 5 fractions before enucleation: no survival benefit."
+        }
+      ],
+      "sourceBlockId": "b-um-coms-large",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-enuc",
+      "front": [
+        {
+          "text": "Indications for enucleation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Very large tumour, optic nerve invasion, gross extraocular extension, wide angle or ciliary involvement, blind painful eye, patient choice."
+        }
+      ],
+      "sourceBlockId": "b-um-enuc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-tttt",
+      "front": [
+        {
+          "text": "Local recurrence with TTT alone?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 1 in 4 to 1 in 3 at 5 years; small flat tumours only."
+        }
+      ],
+      "sourceBlockId": "b-um-other",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-iso",
+      "front": [
+        {
+          "text": "Ru-106 versus I-125: tumour height each suits?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Ru-106 up to about 5 to 6 mm; I-125 up to about 10 mm."
+        }
+      ],
+      "sourceBlockId": "b-um-iso",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-abs",
+      "front": [
+        {
+          "text": "ABS 2014 plaque prescription?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Apex 70 to 100 Gy (usually 80 to 85), base plus 2 to 3 mm, I-125 at 0.60 Gy/h or more, 3 to 7 days."
+        }
+      ],
+      "sourceBlockId": "b-um-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-coms-dose",
+      "front": [
+        {
+          "text": "COMS I-125 prescription point and dose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "85 Gy to the apex or 5 mm, whichever is deeper."
+        }
+      ],
+      "sourceBlockId": "b-um-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-us",
+      "front": [
+        {
+          "text": "Why use intraoperative ultrasound for plaques?"
+        }
+      ],
+      "back": [
+        {
+          "text": "To confirm the plaque covers the base; tilt or displacement causes local failure."
+        }
+      ],
+      "sourceBlockId": "b-um-proc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-abs-excl",
+      "front": [
+        {
+          "text": "ABS exclusions for plaque brachytherapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Extraocular extension over 5 mm, base larger than the plaque, blind painful eye, no light perception."
+        }
+      ],
+      "sourceBlockId": "b-um-vision",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-proton-dose",
+      "front": [
+        {
+          "text": "Common proton schedules for uveal melanoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "60 Gy (RBE) in 4 fractions; 70 Gy (RBE) in 5 (MGH); 50 Gy (RBE) in 5 near disc or fovea."
+        }
+      ],
+      "sourceBlockId": "b-um-proton",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-gragoudas",
+      "front": [
+        {
+          "text": "Gragoudas 2000 randomised trial?"
+        }
+      ],
+      "back": [
+        {
+          "text": "50 Gy (RBE) as effective as 70 Gy (RBE) for tumours near the disc or macula."
+        }
+      ],
+      "sourceBlockId": "b-um-proton",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-pp",
+      "front": [
+        {
+          "text": "10-year maculopathy or papillopathy after protons for peripapillary tumours?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About two-thirds."
+        }
+      ],
+      "sourceBlockId": "b-um-proton-out",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-maculo",
+      "front": [
+        {
+          "text": "First-line treatment of radiation maculopathy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Intravitreal anti-VEGF."
+        }
+      ],
+      "sourceBlockId": "b-um-tox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-um-srs",
+      "front": [
+        {
+          "text": "Typical fractionated stereotactic schedule for uveal melanoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 50 Gy in 5 fractions; control about 95%, enucleation for neovascular glaucoma in 10 to 15%."
+        }
+      ],
+      "sourceBlockId": "b-um-srs",
+      "kind": "manual"
+    }
+  ]
+}
