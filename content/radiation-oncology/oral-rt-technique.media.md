@@ -19,7 +19,7 @@ The chapter-wide Coverage map is in oral-staging-neck.media.md (one map for all 
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|
 | oral-interstitial-bt-plan | https://pmc-oa-opendata.s3.amazonaws.com/PMC11794165.1/gr1.jpg | Postoperative interstitial brachytherapy plan for early oral cavity carcinoma: catheters, isodose lines and 3D view (Figure 1) | Figure: Clin Transl Radiat Oncol 2025;51:100922, CC BY 4.0, via PMC | 034fc2ee7ed213a6b432e0b580e95d0f6e991a2792766df6eba00e21c6424b58 |
-| mandible-orn-photo-opg | https://pmc-oa-opendata.s3.amazonaws.com/PMC13569415.1/41415_2026_9953_Fig2_HTML.webp | Osteoradionecrosis of the mandible: clinical photograph and panoramic radiograph (Figure 2) | Photograph and radiograph: Br Dent J 2026;241(5):306-12, CC BY 4.0, via PMC | b96fe147c003f814ebcb4dc15dd61ac7c6a8c7660e3896bfcd03b5f35e4d27a3 |
+| mandible-orn-photo-opg | https://pmc-oa-opendata.s3.amazonaws.com/PMC13569415.1/41415_2026_9953_Fig2_HTML.webp | Osteoradionecrosis of the mandible: clinical photograph and panoramic radiograph (Figure 2) | Photo and radiograph: Br Dent J 2026;241(5):306-12, CC BY 4.0, via PMC | b96fe147c003f814ebcb4dc15dd61ac7c6a8c7660e3896bfcd03b5f35e4d27a3 |
 
 ## Drafting notes (builder, 21 Dec 2026)
 
