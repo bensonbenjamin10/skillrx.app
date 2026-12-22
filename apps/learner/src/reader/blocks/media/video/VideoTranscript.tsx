@@ -8,12 +8,12 @@ import type { TranscriptState } from './useTranscript';
  * transcript in place, in the note's column, and closes it again. A YouTube video opens the same panel from its meta
  * line, so it shows only the panel (`link` false).
  */
-export function VideoTranscript({ state, toggle, inset, link = true }: { state: TranscriptState; toggle: () => void; inset: number; link?: boolean }) {
+export function VideoTranscript({ state, toggle, link = true }: { state: TranscriptState; toggle: () => void; link?: boolean }) {
   const t = useReaderTheme();
   const open = state.status === 'open' || state.status === 'loading';
   // The button shows under our own videos always; under a YouTube video (opened from its meta line) once it is in use.
   return (
-    <View style={{ paddingHorizontal: inset }}>
+    <View>
       {link || state.status !== 'closed' ? (
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={toggle} style={styles.link}>
           <Text style={[styles.linkText, { color: t.tealText }]}>{open ? 'Hide the transcript' : 'Read the transcript'}</Text>

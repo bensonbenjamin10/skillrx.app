@@ -919,7 +919,7 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   Done; a pen landing on a waiting finger takes over). While something draws, the touch is held: the page does not
   move and other pointers do nothing until it lifts. With the tools closed a pen cannot select text (selection is a
   finger's). The pen's surface is the whole of the note's scroll content (`ReaderScreen`'s `surface`: the column, its
-  gutters, the mark lane and the room below the note), so a stroke may start in a margin and goes to the nearest text
+  gutters and the room below the note), so a stroke may start in a margin and goes to the nearest text
   block. A hovering pen shows a dot where it will land. The live line is painted by one see-through Skia canvas over
   the reader (`LiveInk.native.tsx`), made when a pen first comes near or the tools open and kept until Done; it stays a
   few frames after the lift until the block's layer has drawn the stroke. On lift the stroke is smoothed and simplified
@@ -1314,9 +1314,8 @@ in, so it never cuts what was said or jumps; the limit card is the only end then
 step aside, their room kept). While Listen is on or its limit card stands, the
 plans never open by themselves: a limit or a 402 (a listen-place save, a position save, an answer) ends Listen on its
 limit card ("…stopped at the end of this section", or "…of this paragraph" under the default block rule), which offers
-See plans. An answer given while listening never opens the reading explanation; the bar says the verdict with its
-takeaway ("Right. <first memory cue>" / "Not quite: it's B. <why it's right>"), and "See why" on the card opens it as when
-reading. Show answer closes that question for answering in this visit. The bar reads "Listening" with a pause control
+See plans. An answer given while listening shows its verdict and reason in the note as any answer does; the bar says the verdict with its
+takeaway ("Right. <first memory cue>" / "Not quite: it's B. <why it's right>"). Show answer closes that question for answering in this visit. The bar reads "Listening" with a pause control
 while Rx speaks (a phrase, a stem, a verdict); pause stops Rx and the voice then waits for play. Nothing is saved before
 the first sentence has played; in the last free minutes the place is saved at every block. "Resume listening" shows
 "<section> · N min left" (the reader head's figure, one source) at the note's top and, when the note opens further down, over the foot. Listen's end card
@@ -1325,38 +1324,39 @@ below the reading line is the page's, so "Back to the reading line" does not fla
 closed. "N minutes listened" is counted on the device per note across visits (reset when Listen starts from the top);
 "N of M checks right" counts the note's answers to the checks the voice asks, including answers given before Listen.
 
-**A box on a phone** (R1-78; board ReaderLayout, rules 1 and 2; `apps/learner/src/reader/blocks/boxEdge.ts`). On a
-phone the note's words run from 34 to 370 (at 390 wide): 14 px on the left is the lane where the margin tick and dot
-stand. Anything with an edge runs from margin to margin, 20 to 370, into that lane, and only words start on the note's
-line: a pearl or a mnemonic on its rule, a trap, India, a summary, a case, an algorithm, a quick check, the lesson at
-rest and running, a table's frame and its row cards (the table's title line is words), the warm-up card, the line and
-the button at the note's end and at the limit. Pictures and videos already did (`usePictureWidth`). `BlockView` moves
-the block (`edgeShift`); each box sets its own side padding to the lane less its border (`useBoxPad`), so its words
-stand at 34 and a box's lines are 322 wide (a pearl or a mnemonic has no right edge: on its rule its lines run to the
-note's right edge, 336 wide); a grid table gives its first column the one pixel its cell padding lacks
-(`firstColumnShort`), and chooses cards or a grid against the wider frame. What is drawn inside another box (a quick
-check in a case's step) fills no lane and keeps its own padding (`InsideBox`).
-A table drawn outside the reader (Search's opened result, Library › Saved's pane: `SectionWords`) is given the width it has (`TableView` `room`): no lane, no wider frame, so it fits there or scrolls sideways with the reader's fade and "Swipe for more"; cards or a grid are still chosen by the window's class (R1-148).
-A box fills the lane, so its margin mark is drawn inside it, at the right end of its label line (`BoxLabel`,
-`markInBox`: pearl, trap, India, mnemonic, summary, case, algorithm); beside plain text, a list or a table's title the
-mark stays in the lane. Rx's ring follows the box (3 px outside its edge, the number on the box's left edge; on a
-phone a pearl or a mnemonic on its rule takes the same 3 px ring, so the number is never nearer than 8 px to the
-screen's edge; a list keeps its 6 px). On a
-tablet and the web nothing changes: there is no lane, the gutter holds the marks, and a box keeps the column's width
-and its own padding. Known: a table with no title line and a quick check keep their mark in the lane, where it meets
-the frame's edge (no note has a marked one today; the design thread has the rule for when one does); the
-looks of the boxes (a trap's rule, India's tint) stay as built (the board drew plain cards only to show edges and
-words: design pass); on Android a touch in the 20 to 34 strip of a moved block lands outside the column's own view
-(not checked on a device; pictures have moved the same way since they were built).
+**The words and what stands beside them on a phone** (R1-267; ADR-0035; it replaces the mark lane of R1-78). The note's
+words run from gutter to gutter, 20 to 370 at 390 wide. The margin tick and dot and Rx's numbers stand in the gutter at
+every size (`besideWords`: 21 to 24 left of the words where the gutter has the room, else in its middle). A box is as
+wide as the words and has its own padding. Two things run past the words, edge to edge on a phone: a question's band
+and a table's rows. What is drawn inside another box (a quick check in a case's step) stays in it (`InsideBox`).
+A pearl stands between two rules and a mnemonic under its label, with no box; a trap and India keep theirs.
+
+**A question is answered in place** (R1-267; ADR-0035 §7; boards ReaderPhonePick, ReaderPhoneAnswered,
+ReaderSideAnswered; `QuestionBand`, `QuestionCard`, `QuestionVerdict`). A tinted band with the options as ruled rows,
+the same for the warm-up. A pick tints its row and asks "How sure are you?" under the options, with Guessing and Sure.
+The server's verdict takes their place: "Not quite. It's B.", why B is right, and one link to the rest ("Why A felt right,
+and more"; after a right answer "The clue and the other options"). Nothing opens by itself. The link opens the
+explanation's tabs as the sheet, or beside the note where there is a panel, on what she has not read yet. After two
+misses "Still confused?" stands beside the link and its short lesson opens in the band. As the verdict comes the keyboard
+and the screen reader go to it, and the page does not scroll. A right row wears a tick, a wrong pick says "Your answer"
+in amber; a screen reader hears both in the option's name (`optionSaid`).
+
+**A table on a phone** (R1-267; board ReaderPhoneTable; `TableRows`). A table whose first column names its rows, with
+three or more columns or words wider than the column, is a row per thing, edge to edge between lines: its name, then its
+other columns under it. One line over the rows says what they are ("What you see, then mechanism", `rowsHeading`). Where a
+row could then be misread, each value carries its column's name instead: more than two of them, a blank one, or columns
+named for the things compared (measles beside rubella). A table of independent columns stays a grid.
+A table drawn outside the reader (Search's opened result, Library › Saved's pane: `SectionWords`) is given the width it
+has (`TableView` `room`): no wider frame, so it fits there or scrolls sideways with the reader's fade and "Swipe for
+more"; rows or a grid are still chosen by the window's class (R1-148).
 
 **Rx's number stands beside the note** (R1-79; board ReaderLayout rule 2, and the design thread's ruling of 14 Dec
 2026 that makes it one rule at every size; `rx/lane.ts`, `rx/useLane.ts`, `RxMarkStart`, `rx/useMarkLines.ts`,
 `RxLaneNumbers`). No number is drawn inside a line of the note. Each block measures where its marks' first lines are
-against its own top, each time it is laid out. Beside plain text and a list, and beside a box on a tablet and the web,
-the number is 16 across in the mark lane, 21 left of the words, level with the first marked line; where the reader's
-own tick or dot has that place it steps down under the number (`markDrop`). On a phone a box fills the lane, so the
-number is 18 across in 2 px of the page's colour, centred on the box's left edge, as on a ring, and under the numbers
-of the box's own ring when Rx marks the box whole as well (`ringFoot`). Two numbers on one line: the second goes under
+against its own top, each time it is laid out. At every size and beside every
+block the number is 16 across in the gutter (`besideWords`), level with the first marked line; where the reader's
+own tick or dot has that place it steps down under the number (`markDrop`), and it starts under the
+numbers of a box's own ring when Rx marks the box whole as well (`ringFoot`). Two numbers on one line: the second goes under
 the first; numbers never overlap each other or the reader's mark. A tap on a number makes it the step Rx shows, and a
 screen reader hears it with the words it marks ("Rx's mark 2, “salmon rash”: show this step"). A mark begins at its
 first word: a range that opens on a space is cut there (`cutSpans`). **How the line is found differs by platform.** On
@@ -1391,7 +1391,7 @@ is only for a panel opening or closing: a window resized or turned is a cut (`us
 sheet there is gone at once), and so is every change where the doctor has asked for less motion (`useReducedMotion`,
 one hook now for the Rx mark, the pill and the frame); a cut is made before the frame is painted. While a slot slides
 away it takes no touch and no key (`inert` on the web) and a screen reader skips it; if the keyboard was in it, it
-goes back to what opened the panel ("See why"), and where that is gone the note takes it as before. When one panel
+goes back to what opened the panel ("Why A felt right, and more"), and where that is gone the note takes it as before. When one panel
 takes another's place (an explanation and Ask Rx) the new one fills the slot while it narrows, and is uncovered as it
 widens. The trust line is drawn in the note only where the
 window has no list beside the note at all (`listBeside`), so it does not come and go with a panel. Known: a table wider than the column still changes width when a panel opens (`wideWidth` is the room
@@ -1438,14 +1438,15 @@ still has its Finish topic, which finishes and leaves.
 under the button on tablet and web. Text size has five stops (0.88 to 1.25; the middle is 18/28 on a phone, 20/32 on
 tablet and web), over the device's own text size, kept on the device. `Rich` grows every run of the note; a plain `Text`
 of the note uses `useGrown`, and anything measured by the words' size uses `useNoteScale`. Her line stays where it is as
-the size changes. Ink written at one size shows in a card at another, as with the device's size (`INK_LAYOUT` 2; My marks
+the size changes. Ink written at one size shows in a card at another, as with the device's size (`INK_LAYOUT`; My marks
 draws older ink at the sizes it was written over). "Match this device's dark mode" is on until she picks a page. My marks
 is in the contents, no longer here.
 
 **The Contents list and its one button** (R1-82, redrawn by R1-266; boards ReaderPhoneContents, ReaderWeb; D-50;
 `SectionList.tsx`, `SectionRow.tsx`, `ContentsDoor.tsx`, `packages/ui/src/useContents.tsx`). Each section by name, with a
 teal tick once read, "2 min left" in teal where she is, or its minutes, and in amber "1 check missed" for a quick check
-she answered wrongly there (`sectionMisses`). The row she is in is kept in view as she reads on and whenever the list is
+she answered wrongly there (`missedAt`, `sectionMisses`: each check once, where it is asked, by her first answer, as the
+note's end counts them). The row she is in is kept in view as she reads on and whenever the list is
 laid out again. The rows scroll; at the foot are "Checks you missed" (it goes to the next one after her place, then
 round again), "My marks" and "Sources", each with its count. Sources opens in place: who reviewed the note and when, the
 book with its chapter, then each guideline, at most half the list's height. The trust line under the note's title is
@@ -1689,7 +1690,7 @@ highlights still show. Remove deletes at once with Undo, which sends her words o
 them on (so a note "from an earlier version" comes back as one) with the next step, back in its old place; a note whose
 delete is on its way is left out of any listing, and a Remove on a note whose Undo is on its way waits for it. 409
 `CONFLICT` or 404 reloads the list. In the note each note is a card ("Your note", grey left rule) after its section's last shown block, or at the
-head's foot when the note opens with a heading; on a phone the card runs into the mark lane as a boxed block does, and
+head's foot when the note opens with a heading; on a phone the card is as wide as the words, and
 its words cannot be selected. Editing a note is not on the boards and not built.
 **Not built** (each comes with its own feature, and has no row or control here yet): handwriting ("Your ink", the
 "Show my ink" switch), "Watch later" in My marks (its server part is R1-25 P6, below), the doctor's own
@@ -1886,10 +1887,9 @@ keyboard and the screen reader are put on it, and a verdict out of sight is scro
 The line the doctor asked about stays lit in the note until a question is sent. "Ask next" is not shown after a
 check (the server sends none for one). Undoing the action closes a check that was never answered (no control undoes
 it yet, R1-49). A pick refused at the free limit puts back the answer the server graded before, in the note's card
-too. **Known:** the note's own card for the same question shows the latest answer as it always does, so after a
-wrong pick in a check it marks the right option and offers "See why" before the doctor taps "Why?" (left as it is,
-design's call 13 Dec: a check is asked beside the open note, whose own lines give the answer anyway; a closed-book
-check would mean covering the note, and a board); a pick made while another pick of the same question is still on its
+too. After a wrong pick in a check the note's own card marks that
+pick only, says "You answered this in Check me." and offers "See the answer", so "Try again" is still worth something
+beside the open note (R1-267; `fromRx`; a note opened again shows it as any answer). **Known:** a pick made while another pick of the same question is still on its
 way is not sent, and the card stays open for a second tap; more than 30 practice answers in ten minutes are refused
 by the server (429) and the app keeps such a pick as waiting (as for any question, older than this item); the row
 arrives with the opening questions, so the sheet grows by one row when there is a check; options carry their

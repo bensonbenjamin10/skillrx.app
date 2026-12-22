@@ -30,7 +30,7 @@ export function MarginRules({ pen }: { pen: PenWiring }) {
   if (!strips.length) return null;
   const ys = ruleYs(top, height);
   return (
-    <View pointerEvents="none" style={[styles.window, { top, height, paddingLeft: layout.gutter + layout.markLane, paddingRight: layout.gutter }]}>
+    <View pointerEvents="none" style={[styles.window, { top, height, paddingHorizontal: layout.gutter }]}>
       <View style={[styles.column, { width: layout.contentWidth }]}>
         {strips.map((s) =>
           ys.map((y) => <View key={`${s.side}${y + top}`} style={[styles.rule, { left: s.left, width: s.width, top: y, backgroundColor: t.border }]} />),

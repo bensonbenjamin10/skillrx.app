@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CELL_CHROME, EM_PER_CHAR, longestWord, MIN_COLUMN, tableAsCards, tableColumns } from './tableColumns';
+import { CELL_CHROME, EM_PER_CHAR, longestWord, MIN_COLUMN, tableAsRows, tableColumns } from './tableColumns';
 
 const cell = (text: string) => [{ text }];
 
@@ -45,9 +45,9 @@ describe('a table sized by its words (round 3, A15)', () => {
   });
 });
 
-describe('row cards only for a table whose first column names its rows (round 4, R4-01)', () => {
-  const t = (extra: Partial<Parameters<typeof tableAsCards>[0]>) => tableAsCards({ rowHeaders: true, columns: 3, natural: 300, contentWidth: 336, phone: true, cardsFrom: 3, ...extra });
-  it('a phone draws row cards for a row-headed table of three columns, or two that do not fit', () => {
+describe('rows of lines only for a table whose first column names its rows (round 4, R4-01)', () => {
+  const t = (extra: Partial<Parameters<typeof tableAsRows>[0]>) => tableAsRows({ rowHeaders: true, columns: 3, natural: 300, contentWidth: 336, phone: true, rowsFrom: 3, ...extra });
+  it('a phone draws rows of lines for a row-headed table of three columns, or two that do not fit', () => {
     expect(t({})).toBe(true);
     expect(t({ columns: 2, natural: 400, contentWidth: 266 })).toBe(true);
     expect(t({ columns: 2, natural: 240 })).toBe(false);

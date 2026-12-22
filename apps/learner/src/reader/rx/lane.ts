@@ -1,15 +1,19 @@
 /**
- * Rx's numbers on marked words stand beside the note, never inside a line (board ReaderLayout, rule 2; the design
- * thread's ruling of 14 Dec 2026 makes it one rule at every size). Beside plain text, and beside a box on a tablet or
- * the web, the number is in the mark lane on the first marked line. On a phone a box fills the lane, so there the
- * number is centred on the box's left edge. This file is the arithmetic: where each number goes, and how far the
- * reader's own tick or dot steps down when a number takes its place.
+ * Rx's numbers on marked words stand beside the note, never inside a line (board ReaderLayout, rule 2): in the gutter,
+ * level with the first marked line, at every size and beside every kind of block. This file is the arithmetic: where
+ * each number goes, and how far the reader's own tick or dot steps down when a number takes its place.
  */
 
-/** A number in the lane is 16 across. */
+/** A number beside the words is 16 across. */
 export const LANE_NUMBER = 16;
-/** A number on a box's edge is 18 across with 2 px of the page's colour all round it, as on a ring. */
-export const EDGE_NUMBER = 22;
+/** A number on a ring is 18 across with 2 px of the page's colour all round it. */
+const RING_NUMBER = 22;
+
+/**
+ * How far left of the words a mark `size` wide starts: `room` where the gutter has it (a tablet, the web), else in the
+ * middle of the gutter (a phone's 20). Pure.
+ */
+export const besideWords = (gutter: number, size: number, room: number): number => (gutter > room ? -room : -(gutter + size) / 2);
 /** Two numbers on one line: the second goes under the first, this far clear of it. */
 const BETWEEN = 2;
 /** The reader's own mark stands between these, from the block's top (`MarginMark`: a tick at 4, a dot at 10). */
@@ -56,13 +60,12 @@ export function markDrop(numbers: readonly LaneNumber[], size: number): number {
 export const sameNumbers = (a: readonly LaneNumber[], b: readonly LaneNumber[]): boolean => a.length === b.length && a.every((m, i) => m.n === b[i]!.n && m.top === b[i]!.top && m.words === b[i]!.words);
 
 /**
- * On a phone a box's ring carries its own numbers on the box's left edge, where a word mark's number goes too: the
- * foot of the ring's numbers, from the block's top, so the word marks start under them. `ring`: the ring's shape
+ * A box's ring carries its own numbers on the box's left edge, close to where a word mark's number goes: the foot of the ring's numbers, from the block's top, so the word marks start under them. `ring`: the ring's shape
  * (`ringOfBlock`); `count`: how many numbers it carries. A ring whose number is in its corner is clear of the words.
  */
 export function ringFoot(ring: { box: { top: number }; numberY: number } | null, count: number, corner: number): number {
   if (!ring || count === 0 || ring.numberY <= corner) return -Infinity;
-  return ring.box.top + ring.numberY + EDGE_NUMBER / 2 + (count - 1) * EDGE_NUMBER + BETWEEN;
+  return ring.box.top + ring.numberY + RING_NUMBER / 2 + (count - 1) * RING_NUMBER + BETWEEN;
 }
 
 /**

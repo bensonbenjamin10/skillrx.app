@@ -19,14 +19,14 @@ type ImageBlock = Extract<Block, { type: 'image' }>;
  * ring goes round the picture alone, never a tint over it (board RxBlockStates).
  */
 export function ImageView({ block, pageRef }: { block: ImageBlock; pageRef: string | null }) {
-  const { width, shift, inset, maxHeight } = usePictureWidth();
+  const { width, maxHeight } = usePictureWidth();
   const [zoomed, setZoomed] = useState(false);
   const rings = useRings(block.id);
   const alt = block.longDescription ? `${block.alt}. ${plain(block.longDescription)}` : block.alt;
   return (
-    <View style={[styles.figure, { marginLeft: shift }]}>
+    <View style={styles.figure}>
       <PictureFrame asset={block.asset} alt={alt} width={width} maxHeight={maxHeight} onZoom={block.zoom ? () => setZoomed(true) : undefined} around={<><RxRing marks={rings} shape={ringOfBox(radius.lg)} /><PictureInk block={block.id} /></>} />
-      <MediaCaption caption={block.caption} credit={block.source.credit} pageRef={pageRef} inset={inset} />
+      <MediaCaption caption={block.caption} credit={block.source.credit} pageRef={pageRef} />
       {block.zoom ? (
         <ZoomViewer open={zoomed} onClose={() => setZoomed(false)} asset={block.asset} title={block.alt} alt={alt} caption={block.caption} credit={block.source.credit} />
       ) : null}

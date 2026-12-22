@@ -15,7 +15,7 @@ const FADE_MS = 200;
  */
 export function StoppedHere({ at, heading }: { at: number | null; heading: boolean }) {
   const t = useReaderTheme();
-  const { gutter, markLane, contentWidth, wideWidth } = useReaderLayout();
+  const { gutter, contentWidth, wideWidth } = useReaderLayout();
   // Past the column as far as the widest thing in it (a table), so nothing of what came before shows beside the words.
   const past = Math.max(gutter, Math.ceil((wideWidth - contentWidth) / 2));
   const still = useReducedMotion();
@@ -36,7 +36,7 @@ export function StoppedHere({ at, heading }: { at: number | null; heading: boole
   }, [at, still, fade]);
   if (last.current === null || gone) return null;
   return (
-    <Animated.View pointerEvents="none" style={[styles.box, { top: last.current, left: -past - markLane, right: -past, paddingLeft: past + markLane, paddingBottom: heading ? 0 : 5, backgroundColor: t.page, opacity: fade }]}>
+    <Animated.View pointerEvents="none" style={[styles.box, { top: last.current, left: -past, right: -past, paddingLeft: past, paddingBottom: heading ? 0 : 5, backgroundColor: t.page, opacity: fade }]}>
       <Text style={[styles.text, { color: t.tealText }]}>You stopped here</Text>
     </Animated.View>
   );

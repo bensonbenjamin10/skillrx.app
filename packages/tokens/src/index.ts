@@ -67,7 +67,7 @@ const paper = {
   ink: '#0F1B2D', // headings, option text
   body: '#1D2939', // note prose
   secondary: '#344054',
-  muted: '#5F677A', // labels, hints and page refs: AA on page, surface, panel and the quick-check card
+  muted: '#5F677A', // labels, hints and page refs: AA on page, surface, panel and the quick check
   bar: '#F1ECE5', // the line under the top bar, panel edges
   track: '#E6DFD6', // progress track, unanswered warm-up dots
   ring: '#8A8275', // a section still ahead on the list's rail: a mark that carries meaning, 3:1 on the page
@@ -76,9 +76,10 @@ const paper = {
   teal: '#0B7A6B',
   tealText: '#075E52',
   tealTint: '#E7F3F1', // a chosen option, the current section
-  tealLine: '#9FD3CA', // concept underline, the quick-check outline
+  tealLine: '#9FD3CA', // concept underline
   selection: '#CDEBE5', // text the doctor is selecting for Ask Rx (the web's ::selection)
-  check: '#F3FAF8', // the quick-check card
+  tealRule: '#BFDFD9', // the lines between a quick check's options
+  pick: '#CFE9E4', // the option picked, and the right one
   amber: '#B45309',
   amberText: '#9A4508',
   amberTint: '#FFF7ED',
@@ -139,7 +140,8 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     tealTint: '#18302C',
     tealLine: '#2F5A53',
     selection: '#2F5A53',
-    check: '#1A2725',
+    tealRule: '#2F5A53',
+    pick: '#25483F',
     amber: '#E3A55E',
     amberText: '#E3A55E',
     amberTint: '#2E2418',
@@ -256,6 +258,9 @@ export const type = {
   /** The open note's prose at the middle text size (boards ReaderPhone, ReaderSide): on a phone, then on tablet and web. */
   read: { size: 18, line: 28 },
   readWide: { size: 20, line: 32 },
+  /** A pearl or a mnemonic in the open note, and a question there on tablet and web (boards ReaderPhone, ReaderSideAnswered). */
+  aside: { size: 17, line: 25 },
+  asideWide: { size: 18, line: 27 },
   /** The note face outside the open note: recall, an explanation, a saved passage. */
   note: { size: 17, line: 27 },
   noteLarge: { size: 18, line: 29 },

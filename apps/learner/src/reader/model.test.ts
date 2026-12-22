@@ -1,7 +1,7 @@
 import type { Question, TopicRead } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { tabBody, tabsFor } from './explanationTabs';
-import { barWords, blockFor, lineOf, minutesHere, minutesLeft, newAttemptId, nextMissed, openBlocks, pageLabel, placeShown, reachedShown, sectionMisses, sectionsOf, visibleBlocks } from './model';
+import { barWords, blockFor, lineOf, minutesHere, minutesLeft, missedAt, newAttemptId, nextMissed, openBlocks, pageLabel, placeShown, reachedShown, sectionMisses, sectionsOf, visibleBlocks } from './model';
 import { optionState } from './options';
 import { readerFailureCopy } from './failure';
 
@@ -61,9 +61,9 @@ describe('the reader model', () => {
     const blocks = visibleBlocks(topic, 'pg');
     const ids = blocks.map((b) => b.id);
     const sections = sectionsOf(blocks);
-    expect(sectionMisses(sections, ids, new Map())).toEqual([0, 0]);
-    expect(sectionMisses(sections, ids, new Map([['b1', 'missed'], ['b2', 'missed'], ['h2', 'knew']] as const))).toEqual([2, 0]);
-    expect(sectionMisses(sections, ids, new Map([['b1', 'knew'], ['h2', 'missed']] as const))).toEqual([0, 1]);
+    expect(sectionMisses(sections, ids, [])).toEqual([0, 0]);
+    expect(sectionMisses(sections, ids, ['b1', 'b2'])).toEqual([2, 0]);
+    expect(sectionMisses(sections, ids, ['h2'])).toEqual([0, 1]);
   });
   it('answer ids are uuids', () => {
     expect(newAttemptId()).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
@@ -164,11 +164,19 @@ describe('the reader’s bar and its line (R1-266)', () => {
   it('is one piece in a note with no sections', () => {
     expect(lineOf([], 5, 11, 8)).toEqual([{ minutes: 8, read: 0.5 }]);
   });
+  it('counts a missed check once, where it is asked, however many blocks teach it', () => {
+    const asks = [
+      { id: 'a', type: 'question', questionId: 'q1' },
+      { id: 'b', type: 'case', steps: [{ questionId: 'q2' }, { questionId: 'q3' }] },
+    ] as never;
+    const said = (questionId: string, correct: boolean) => ({ questionId, status: 'done', correct });
+    expect(missedAt(asks, [said('q3', false), said('q2', false), said('q1', false)])).toEqual(['a', 'b', 'b']);
+    expect(missedAt(asks, [said('q1', true), said('hidden', false), { questionId: 'q2', status: 'sending' }])).toEqual([]);
+  });
   it('goes to the next check she missed, then round again', () => {
-    const marks = new Map([['b', 'missed'], ['c', 'knew'], ['d', 'missed']] as const);
     const ids = ['a', 'b', 'c', 'd'];
-    expect([0, 1, 3].map((at) => nextMissed(ids, marks, at))).toEqual(['b', 'd', 'b']);
-    expect(nextMissed(ids, new Map(), 0)).toBeNull();
+    expect([0, 1, 3].map((at) => nextMissed(ids, ['b', 'd'], at))).toEqual(['b', 'd', 'b']);
+    expect(nextMissed(ids, [], 0)).toBeNull();
   });
 });
 

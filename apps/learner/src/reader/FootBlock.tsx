@@ -10,10 +10,10 @@ import { FOOT_CLEAR } from './noteEnd';
  * keeps under itself for a floating pill is inside it.
  */
 export function FootBlock({ tint, label, minHeight, children }: { tint: string; label: string; minHeight?: number; children: ReactNode }) {
-  const { layoutClass, gutter, markLane } = useReaderLayout();
+  const { layoutClass, gutter } = useReaderLayout();
   const phone = layoutClass === 'phone';
   return (
-    <View accessibilityLabel={label} role="region" style={[styles.block, { backgroundColor: tint, minHeight }, phone ? { marginLeft: -gutter - markLane, marginRight: -gutter, paddingHorizontal: gutter, paddingBottom: FOOT_CLEAR, marginBottom: -READER_PILL.noteEnd } : styles.panel]}>
+    <View accessibilityLabel={label} role="region" style={[styles.block, { backgroundColor: tint, minHeight }, phone ? { marginHorizontal: -gutter, paddingHorizontal: gutter, paddingBottom: FOOT_CLEAR, marginBottom: -READER_PILL.noteEnd } : styles.panel]}>
       {children}
     </View>
   );

@@ -1,9 +1,7 @@
 import type { Block, BlockMark } from '@skillrx/contracts';
-import { useReaderLayout } from '@skillrx/ui';
 import { useRef, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AlgorithmView } from './blocks/AlgorithmView';
-import { edgeShift, markInBox } from './blocks/boxEdge';
 import { Callout } from './blocks/Callout';
 import { LitBlock } from './concepts/LitBlock';
 import { PEN_ON } from './ink/flag';
@@ -23,7 +21,7 @@ import { ImageView } from './blocks/media/ImageView';
 import { LabelledImageView } from './blocks/media/LabelledImageView';
 import { VideoView } from './blocks/media/video/VideoView';
 import { Prose } from './blocks/Prose';
-import { EDGE_NUMBER, LANE_NUMBER, markDrop, ringFoot } from './rx/lane';
+import { LANE_NUMBER, markDrop, ringFoot } from './rx/lane';
 import { TAB } from './rx/noteMarks';
 import { BLOCK_SPACE, RING_LINE, ringOfBlock } from './rx/ring';
 import { RxBlockRing } from './rx/RxBlockRing';
@@ -46,23 +44,17 @@ interface Props {
 
 /**
  * One block of the note, in reading order, with its margin mark. Every block type in the content schema renders here.
- * On a phone a block with an edge runs into the mark lane, margin to margin, and a box that opens with a label line
- * carries its mark in that line (board ReaderLayout, rules 1 and 2; `boxEdge`). The numbers of Rx's marks on the
- * block's words stand beside it (`useLane`): in the lane, with the reader's own mark under a number that has its place,
- * or on the left edge of a box that fills the lane, under the numbers of the box's own ring.
+ * The numbers of Rx's marks on the block's words stand beside it (`useLane`), under the numbers of the block's own ring,
+ * and the reader's own mark steps down under a number that has its place.
  */
 export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props) {
   // Rx's number stands where the margin mark is: the mark steps aside while the block's ring is lit.
   const ringed = useRingLit(b.id);
-  const lane = useReaderLayout().markLane;
-  const shift = edgeShift(b.type, lane);
-  const inBox = markInBox(b.type, lane);
   const ref = useRef<ViewNode | null>(null);
-  const size = shift ? EDGE_NUMBER : LANE_NUMBER;
-  // On a box's edge the numbers of its ring come first, and the word marks' numbers under them.
+  // The numbers of a box's ring come first, and the word marks' numbers under them.
   const ring = useRings(b.id).filter((m) => m.n !== TAB).length;
   const scale = useNoteScale();
-  const rx = useLane(ref, size, shift && ring ? ringFoot(ringOfBlock(b.type, scale, true), ring, RING_LINE) : -Infinity);
+  const rx = useLane(ref, LANE_NUMBER, ringFoot(ringOfBlock(b.type, scale), ring, RING_LINE));
   // Her typed notes stand at the end of their section, inside the block measured, so the note's positions count them (R1-158).
   const notes = useNotePlaces();
   // Her handwriting (R1-166), pen on only: over the words where it was written at this frame (the layer is the block's
@@ -79,14 +71,14 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props
           rx.measure();
         }}
       >
-        <MarginMark mark={ringed || inBox ? undefined : mark} drop={shift ? 0 : markDrop(rx.numbers, size)} />
+        <MarginMark mark={ringed ? undefined : mark} drop={markDrop(rx.numbers, LANE_NUMBER)} />
         {/* Its own view, so Rx's ring is drawn round the block itself, clear of the space under it. */}
-        <View style={shift ? { marginLeft: -shift } : null}>
-          <LitBlock id={b.id}>{render(b, pageRef, question, inBox ? mark : undefined)}</LitBlock>
+        <View>
+          <LitBlock id={b.id}>{render(b, pageRef, question)}</LitBlock>
           <RxBlockRing block={b} />
           {inkHere ? <InkLayer block={b.id} space="px" /> : null}
         </View>
-        <RxLaneNumbers numbers={rx.numbers} edge={shift} />
+        <RxLaneNumbers numbers={rx.numbers} />
         {PEN_ON ? <InkCards block={b.id} /> : null}
         <SectionNoteCard notes={notes?.after.get(b.id)} spaced />
         {/* Her margin notes beside the block, over its whole view: its row in the column (R1-174). No `overflow: 'hidden'`
@@ -98,7 +90,7 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props
   );
 }
 
-function render(b: Block, pageRef: string | null, question: (id: string) => ReactNode, mark: BlockMark['mark'] | undefined): ReactNode {
+function render(b: Block, pageRef: string | null, question: (id: string) => ReactNode): ReactNode {
   switch (b.type) {
     case 'heading':
       return <Heading block={b} pageRef={pageRef} />;
@@ -108,16 +100,16 @@ function render(b: Block, pageRef: string | null, question: (id: string) => Reac
     case 'trap':
     case 'india':
     case 'mnemonic':
-      return <Callout block={b} pageRef={pageRef} mark={mark} />;
+      return <Callout block={b} pageRef={pageRef} />;
     case 'table':
       return <TableView block={b} pageRef={pageRef} />;
     case 'list':
     case 'summary':
-      return <ListView block={b} pageRef={pageRef} mark={mark} />;
+      return <ListView block={b} pageRef={pageRef} />;
     case 'case':
-      return <CaseView block={b} pageRef={pageRef} question={question} mark={mark} />;
+      return <CaseView block={b} pageRef={pageRef} question={question} />;
     case 'algorithm':
-      return <AlgorithmView block={b} pageRef={pageRef} mark={mark} />;
+      return <AlgorithmView block={b} pageRef={pageRef} />;
     case 'question':
       return question(b.questionId);
     case 'image':

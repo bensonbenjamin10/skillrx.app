@@ -35,9 +35,15 @@ export const sectionIndexAt = (sections: readonly Section[], blockIndex: number)
   return at;
 };
 
+/** Where she missed a check, in the note's order: the block that asks it, once per check, so the contents and the note's end count the same checks. */
+export function missedAt(blocks: readonly Block[], answers: readonly { questionId: string; status: string; correct?: boolean }[]): string[] {
+  const wrong = answers.flatMap((a) => (a.status === 'done' && a.correct === false ? (askingBlock(blocks, a.questionId) ?? []) : []));
+  return wrong.sort((a, b) => blocks.findIndex((x) => x.id === a) - blocks.findIndex((x) => x.id === b));
+}
+
 /** How many quick checks the doctor missed in each section (the section list says "1 check missed" in amber). */
-export const sectionMisses = (sections: readonly Section[], ids: readonly string[], markOf: ReadonlyMap<string, 'knew' | 'missed' | undefined>): number[] =>
-  sections.map((s, i) => ids.slice(s.start, sections[i + 1]?.start ?? ids.length).filter((id) => markOf.get(id) === 'missed').length);
+export const sectionMisses = (sections: readonly Section[], ids: readonly string[], missed: readonly string[]): number[] =>
+  sections.map((s, i) => missed.filter((id) => ids.indexOf(id) >= s.start && ids.indexOf(id) < (sections[i + 1]?.start ?? ids.length)).length);
 
 /**
  * "About N min left", one number wherever the reader shows it, and the Library too (`shareAhead`, ADR-0035 §6): the topic's minutes for this doctor (the same estimate
@@ -100,11 +106,8 @@ export function barWords(o: { title: string; sections: readonly Section[]; line:
   return { title: o.sections[i]!.title, sub: last ? `${o.left} min left` : `${here} min here, ${o.left} in the note` };
 }
 
-/** The next block after `at` she missed a check on, starting again from the note's top; null when she missed none. */
-export function nextMissed(ids: readonly string[], markOf: ReadonlyMap<string, 'knew' | 'missed' | undefined>, at: number): string | null {
-  const missed = ids.filter((id) => markOf.get(id) === 'missed');
-  return missed.find((id) => ids.indexOf(id) > at) ?? missed[0] ?? null;
-}
+/** The next check she missed after `at`, starting again from the note's top; null when she missed none. `missed`: {@link missedAt}. */
+export const nextMissed = (ids: readonly string[], missed: readonly string[], at: number): string | null => missed.find((id) => ids.indexOf(id) > at) ?? missed[0] ?? null;
 
 /** A rich text's words, for places that show it plain (a subtitle, an accessibility label). */
 export const plain = (spans: readonly Span[]): string => spans.map((s) => s.text).join('');
