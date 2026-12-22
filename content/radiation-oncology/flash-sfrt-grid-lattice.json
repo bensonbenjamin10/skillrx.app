@@ -1,0 +1,3645 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "flash-sfrt-grid-lattice",
+    "title": "FLASH and spatially fractionated radiotherapy: the FLASH effect, FAST-01, GRID and lattice",
+    "book": "perez-brady-8e",
+    "chapter": 18,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 38
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "FLASH radiotherapy",
+      "Ultra-high dose rate radiotherapy",
+      "FLASH effect",
+      "GRID therapy",
+      "Lattice radiotherapy",
+      "Spatially fractionated radiation therapy",
+      "SFRT",
+      "Microbeam and minibeam radiotherapy",
+      "FAST-01 trial",
+      "Peak-to-valley dose ratio"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1430,
+      "to": 1445
+    },
+    "guidelines": [
+      "Perez and Brady 8e, chapter 18",
+      "RSS GRID/Lattice, Microbeam and FLASH working group physics white papers (Radiat Res 2020)",
+      "International consensus on SFRT trial design (Mayr, Adv Radiat Oncol 2021)",
+      "Recommendations for multi-institutional SFRT trials (Li, IJROBP 2024)",
+      "FAST-01 (Mascia, JAMA Oncol 2023) and FAST-02 (Radiother Oncol 2026)",
+      "CTCAE v5"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-fl-define",
+    "q-fl-grid-dose"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-fl-frame",
+      "level": 1,
+      "text": "Changing the rules of dose: time and space",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-fl-why",
+      "content": [
+        {
+          "text": "Conventional radiotherapy asks one question: how much dose, in how many fractions, spread "
+        },
+        {
+          "text": "evenly",
+          "bold": true
+        },
+        {
+          "text": " over the target. This chapter is about two ideas that break that habit. "
+        },
+        {
+          "text": "FLASH",
+          "bold": true
+        },
+        {
+          "text": " radiotherapy changes "
+        },
+        {
+          "text": "time",
+          "bold": true
+        },
+        {
+          "text": ": the whole dose arrives in well under a second, at an ultra-high dose rate (UHDR, roughly "
+        },
+        {
+          "text": "40 Gy/s or more",
+          "bold": true
+        },
+        {
+          "text": " against about 0.03 to 0.4 Gy/s from a clinical linac). "
+        },
+        {
+          "text": "Spatially fractionated radiotherapy (SFRT)",
+          "bold": true
+        },
+        {
+          "text": " changes "
+        },
+        {
+          "text": "space",
+          "bold": true
+        },
+        {
+          "text": ": the dose inside the tumour is deliberately uneven, with small "
+        },
+        {
+          "text": "peaks",
+          "bold": true
+        },
+        {
+          "text": " of very high dose separated by "
+        },
+        {
+          "text": "valleys",
+          "bold": true
+        },
+        {
+          "text": " of low dose. Both use doses per fraction well above conventional practice, and both claim the same prize: "
+        },
+        {
+          "text": "more normal tissue sparing for the same tumour effect",
+          "bold": true
+        },
+        {
+          "text": ", a wider therapeutic ratio."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-history",
+      "content": [
+        {
+          "text": "Both ideas are old. "
+        },
+        {
+          "text": "Alban Köhler",
+          "bold": true
+        },
+        {
+          "text": " (1909) laid a perforated metal screen on the skin so that orthovoltage beams hit the skin in islands, letting the spared skin between them heal the burned spots: the first GRID. Megavoltage beams spared skin anyway, so GRID faded until "
+        },
+        {
+          "text": "Mohiuddin",
+          "bold": true
+        },
+        {
+          "text": " revived it in the late 1980s for bulky tumours, using a megavoltage GRID block. The dose rate story began with "
+        },
+        {
+          "text": "Dewey and Boag (1959)",
+          "bold": true
+        },
+        {
+          "text": ", who saw bacteria survive better under very fast pulses, and "
+        },
+        {
+          "text": "Hornsey and Alper (1966)",
+          "bold": true
+        },
+        {
+          "text": ", who saw less gut death in mice at very high dose rates. It lay dormant until "
+        },
+        {
+          "text": "Favaudon and Vozenin (2014)",
+          "bold": true
+        },
+        {
+          "text": " showed in mice that a single lung dose given at 40 Gy/s or more caused "
+        },
+        {
+          "text": "no lung fibrosis",
+          "bold": true
+        },
+        {
+          "text": " while controlling tumours as well as the same dose given slowly. They named it the "
+        },
+        {
+          "text": "FLASH effect",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fl-family",
+      "caption": "The four unconventional techniques side by side (sizes are typical, not fixed)",
+      "rowHeaders": true,
+      "columns": [
+        "Technique",
+        "What the dose looks like",
+        "Typical delivery",
+        "Where it stands (2026)"
+      ],
+      "rows": [
+        {
+          "id": "r-fam-grid",
+          "cells": [
+            [
+              {
+                "text": "GRID",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A 2D array of parallel pencil beams about 1 cm wide, giving columns of high dose through the tumour"
+              }
+            ],
+            [
+              {
+                "text": "Megavoltage linac with a GRID block, a commercial GRID collimator or an MLC pattern (proton pencil-beam GRID also exists); one fraction of 15 to 20 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Clinical, mostly palliative and before conventional RT; single-centre series only"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fam-lattice",
+          "cells": [
+            [
+              {
+                "text": "Lattice (LRT)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A 3D set of high-dose spheres (vertices) about 1 to 1.5 cm across, placed inside the GTV and kept away from organs at risk"
+              }
+            ],
+            [
+              {
+                "text": "Inverse-planned VMAT, tomotherapy or protons with IGRT; one to five fractions"
+              }
+            ],
+            [
+              {
+                "text": "Clinical, growing fast; phase I and consensus papers; randomised trials started"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fam-mini",
+          "cells": [
+            [
+              {
+                "text": "Minibeam",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Parallel beams about 0.5 to 1 mm wide"
+              }
+            ],
+            [
+              {
+                "text": "Orthovoltage photons, protons or heavier ions"
+              }
+            ],
+            [
+              {
+                "text": "Preclinical; first clinical steps under way"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fam-micro",
+          "cells": [
+            [
+              {
+                "text": "Microbeam (MRT)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Beams tens of micrometres wide, a few hundred micrometres apart, with peaks of hundreds of gray"
+              }
+            ],
+            [
+              {
+                "text": "Synchrotron X-rays, also at ultra-high dose rate"
+              }
+            ],
+            [
+              {
+                "text": "Preclinical (veterinary and animal work)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fam-flash",
+          "cells": [
+            [
+              {
+                "text": "FLASH",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "An ordinary (uniform or conformal) dose given in a fraction of a second"
+              }
+            ],
+            [
+              {
+                "text": "Modified electron linacs, protons in transmission mode; very high energy electrons in development"
+              }
+            ],
+            [
+              {
+                "text": "Early clinical: one case report, two small proton feasibility trials, electron trials recruiting"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-pvdr",
+      "content": [
+        {
+          "text": "SFRT has its own vocabulary. The "
+        },
+        {
+          "text": "peak dose",
+          "bold": true
+        },
+        {
+          "text": " is the dose at the centre of a beamlet or vertex; the "
+        },
+        {
+          "text": "valley dose",
+          "bold": true
+        },
+        {
+          "text": " is the dose midway between them; their ratio is the "
+        },
+        {
+          "text": "peak-to-valley dose ratio (PVDR)",
+          "bold": true
+        },
+        {
+          "text": ". Because measuring true peaks and valleys in a patient plan is awkward, the Radiosurgery Society physics working group suggested using "
+        },
+        {
+          "text": "D10 and D90 of the GTV",
+          "bold": true
+        },
+        {
+          "text": " as stand-ins for peak and valley dose. Animal work in microbeams and minibeams suggests the "
+        },
+        {
+          "text": "valley dose",
+          "bold": true
+        },
+        {
+          "text": " decides normal tissue sparing more than the peak. Clinical GRID and lattice plans have "
+        },
+        {
+          "text": "far lower PVDRs",
+          "bold": true
+        },
+        {
+          "text": " than the preclinical beams, so results from one cannot be read across to the other; every SFRT report should state its peak, valley and PVDR."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fl-pearl-spare",
+      "content": [
+        {
+          "text": "Both FLASH and SFRT are bets on normal tissue, not on the tumour.",
+          "bold": true
+        },
+        {
+          "text": " FLASH aims for the same tumour kill with less normal tissue damage; SFRT accepts an uneven, underdosed tumour in exchange for tolerable peak doses in a mass too large to treat uniformly, and is nearly always followed by a conventional course."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fl-q-pvdr",
+      "questionId": "q-fl-pvdr"
+    },
+    {
+      "type": "heading",
+      "id": "h-fl-effect",
+      "level": 1,
+      "text": "The FLASH effect: beam conditions, evidence and hypotheses",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-fl-define",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "FLASH effect",
+          "bold": true
+        },
+        {
+          "text": " is the sparing of normal tissue seen when a dose is given at ultra-high dose rate, while the "
+        },
+        {
+          "text": "tumour response stays about the same",
+          "bold": true
+        },
+        {
+          "text": " as with the same dose given conventionally. It is a biological result, not a machine setting: a beam can be ultra-high dose rate and still show no sparing. Conditions that have produced it in animals are:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fl-conditions",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-fl-rate",
+          "text": [
+            {
+              "text": "Mean dose rate",
+              "bold": true
+            },
+            {
+              "text": " of about "
+            },
+            {
+              "text": "40 Gy/s or more",
+              "bold": true
+            },
+            {
+              "text": " (some organs, such as brain and gut, needed 100 Gy/s or more)."
+            }
+          ]
+        },
+        {
+          "id": "i-fl-time",
+          "text": [
+            {
+              "text": "The whole dose given in a "
+            },
+            {
+              "text": "very short time",
+              "bold": true
+            },
+            {
+              "text": ", a few hundred milliseconds or less."
+            }
+          ]
+        },
+        {
+          "id": "i-fl-dose",
+          "text": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "large single dose",
+              "bold": true
+            },
+            {
+              "text": ", usually about "
+            },
+            {
+              "text": "10 Gy or more",
+              "bold": true
+            },
+            {
+              "text": "; small doses show little or no sparing."
+            }
+          ]
+        },
+        {
+          "id": "i-fl-pulse",
+          "text": [
+            {
+              "text": "For pulsed electron beams, a "
+            },
+            {
+              "text": "very high dose per pulse",
+              "bold": true
+            },
+            {
+              "text": " and instantaneous dose rate inside each pulse (of the order of 10^5 to 10^6 Gy/s); how much these matter is still argued."
+            }
+          ]
+        },
+        {
+          "id": "i-fl-o2",
+          "text": [
+            {
+              "text": "Normal (physiological) oxygen levels",
+              "bold": true
+            },
+            {
+              "text": " in the tissue: the effect fades or disappears when tissue is made well oxygenated, for example with 100% oxygen during anaesthesia (Iturri 2023)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fl-preclin",
+      "caption": "Animal studies that shaped FLASH thinking",
+      "rowHeaders": true,
+      "columns": [
+        "Study",
+        "Model and dose",
+        "What it showed"
+      ],
+      "rows": [
+        {
+          "id": "r-pc-fav",
+          "cells": [
+            [
+              {
+                "text": "Favaudon 2014",
+                "bold": true
+              },
+              {
+                "text": " (Sci Transl Med)"
+              }
+            ],
+            [
+              {
+                "text": "Mouse thorax, 4.5 MeV electrons, single doses in pulses of 500 ms or less at 40 Gy/s or more, versus 0.03 Gy/s or less"
+              }
+            ],
+            [
+              {
+                "text": "15 Gy at conventional dose rate caused lung fibrosis; FLASH doses below 20 Gy caused none for more than 36 weeks; tumour growth repression equal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pc-mg",
+          "cells": [
+            [
+              {
+                "text": "Montay-Gruel 2017 and 2019",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mouse whole brain, 10 Gy single dose"
+              }
+            ],
+            [
+              {
+                "text": "Memory and learning preserved only at very high dose rates (about 100 Gy/s or more); less reactive oxygen species with FLASH"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pc-gbm",
+          "cells": [
+            [
+              {
+                "text": "Montay-Gruel 2021",
+                "bold": true
+              },
+              {
+                "text": " (Clin Cancer Res)"
+              }
+            ],
+            [
+              {
+                "text": "Mouse glioblastoma, hypofractionated FLASH"
+              }
+            ],
+            [
+              {
+                "text": "Tumour control equal to conventional with less neurocognitive harm: the first fractionated FLASH tumour data"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pc-pig",
+          "cells": [
+            [
+              {
+                "text": "Vozenin 2019",
+                "bold": true
+              },
+              {
+                "text": " (Clin Cancer Res)"
+              }
+            ],
+            [
+              {
+                "text": "Mini-pig skin; 6 cats with nasal planum carcinoma in a single-dose escalation (25 to 41 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "Skin sparing in pigs (at least 20% dose-equivalent); progression-free survival 84% at 16 months in cats"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pc-cat",
+          "cells": [
+            [
+              {
+                "text": "Rohrer Bley 2022",
+                "bold": true
+              },
+              {
+                "text": " (Clin Cancer Res)"
+              }
+            ],
+            [
+              {
+                "text": "Cats with early nasal planum carcinoma randomised to one 30 Gy FLASH fraction or 10 × 4.8 Gy conventional; mini-pig skin given 31 Gy FLASH"
+              }
+            ],
+            [
+              {
+                "text": "Maxillary "
+              },
+              {
+                "text": "bone necrosis",
+                "bold": true
+              },
+              {
+                "text": " at 9 to 15 months in 3 of 7 FLASH cats against 0 of 9 conventional, so the trial stopped early; volume-dependent late skin necrosis in pigs: the effect has "
+              },
+              {
+                "text": "dose and volume limits",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pc-dog",
+          "cells": [
+            [
+              {
+                "text": "Børresen 2023",
+                "bold": true
+              },
+              {
+                "text": " (Front Oncol)"
+              }
+            ],
+            [
+              {
+                "text": "11 dogs with oral cancers, one electron FLASH fraction of 30 Gy or more"
+              }
+            ],
+            [
+              {
+                "text": "8 of 11 complete responses, but "
+              },
+              {
+                "text": "osteoradionecrosis",
+                "bold": true
+              },
+              {
+                "text": " in 4 of 6 dogs with bone in the field"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-hypotheses",
+      "content": [
+        {
+          "text": "No single mechanism explains FLASH, and the 8e authors are careful to call them hypotheses. The main ones are:"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fl-q-define",
+      "questionId": "q-fl-define"
+    },
+    {
+      "type": "table",
+      "id": "b-fl-mech",
+      "caption": "Hypotheses for the FLASH effect and the main objection to each",
+      "rowHeaders": true,
+      "columns": [
+        "Hypothesis",
+        "The idea",
+        "The difficulty"
+      ],
+      "rows": [
+        {
+          "id": "r-m-o2",
+          "cells": [
+            [
+              {
+                "text": "Transient oxygen depletion",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The beam uses up dissolved oxygen faster than blood can replace it, so the end of the pulse hits briefly hypoxic, radioresistant normal tissue; tumours are already hypoxic, so gain nothing"
+              }
+            ],
+            [
+              {
+                "text": "Measured oxygen use in tissue is small, too small at clinical doses to give full protection"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-rad",
+          "cells": [
+            [
+              {
+                "text": "Radical-radical recombination",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "So many radicals are made at once that they react with each other and vanish before they can damage DNA or lipids"
+              }
+            ],
+            [
+              {
+                "text": "Hard to measure in living tissue; does not explain why tumours are not spared"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-redox",
+          "cells": [
+            [
+              {
+                "text": "Different redox handling",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Normal cells clear peroxides and labile iron better than tumour cells, so they recover from the radical burst; tumour cells do not"
+              }
+            ],
+            [
+              {
+                "text": "Plausible but tissue-specific; still being tested"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-immune",
+          "cells": [
+            [
+              {
+                "text": "Immune sparing",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A sub-second exposure irradiates only a tiny fraction of the circulating blood, so fewer lymphocytes are killed"
+              }
+            ],
+            [
+              {
+                "text": "Some studies show equal immune activation at both dose rates"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-vasc",
+          "cells": [
+            [
+              {
+                "text": "Vascular sparing",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Normal vessels are spared and repaired after FLASH; tumour vessels are damaged and not repaired"
+              }
+            ],
+            [
+              {
+                "text": "Model-dependent findings"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fl-trap-o2",
+      "title": "Where people go wrong: treating oxygen depletion as proven",
+      "content": [
+        {
+          "text": "Oxygen depletion is the most quoted mechanism, but it is a hypothesis. The observation that "
+        },
+        {
+          "text": "extra oxygen abolishes FLASH sparing",
+          "bold": true
+        },
+        {
+          "text": " fits it; the small measured oxygen consumption does not. In an exam, say that the mechanism is "
+        },
+        {
+          "text": "unknown",
+          "bold": true
+        },
+        {
+          "text": ", list the hypotheses, and note the oxygen dependence as the firmest observation. One study even found more damage with UHDR in well-oxygenated tissue."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fl-beams",
+      "caption": "Ways to deliver FLASH dose rates",
+      "rowHeaders": true,
+      "columns": [
+        "Beam",
+        "How",
+        "Reach and limits"
+      ],
+      "rows": [
+        {
+          "id": "r-b-e",
+          "cells": [
+            [
+              {
+                "text": "Low-energy electrons",
+                "bold": true
+              },
+              {
+                "text": " (about 4 to 20 MeV)"
+              }
+            ],
+            [
+              {
+                "text": "Dedicated or modified linacs (for example the Oriatron eRT6 and FLASH-capable Mobetron)"
+              }
+            ],
+            [
+              {
+                "text": "Only a few centimetres deep: skin, superficial and intraoperative targets. Most animal data come from these"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b-vhee",
+          "cells": [
+            [
+              {
+                "text": "Very high energy electrons",
+                "bold": true
+              },
+              {
+                "text": " (VHEE, about 50 to 250 MeV)"
+              }
+            ],
+            [
+              {
+                "text": "Compact accelerators under development (CHUV with CERN)"
+              }
+            ],
+            [
+              {
+                "text": "Could reach deep tumours; not yet in patients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b-p",
+          "cells": [
+            [
+              {
+                "text": "Protons in transmission mode",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A cyclotron at full energy shoots the beam through the patient so the Bragg peak falls beyond the body"
+              }
+            ],
+            [
+              {
+                "text": "Deep-seated targets, but "
+              },
+              {
+                "text": "gives up the Bragg peak's distal sparing",
+                "bold": true
+              },
+              {
+                "text": "; Bragg-peak FLASH with ridge filters is being studied"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b-x",
+          "cells": [
+            [
+              {
+                "text": "Photons",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Linac output is far too low; synchrotrons and new sources are experimental"
+              }
+            ],
+            [
+              {
+                "text": "Not clinical"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fl-q-limits",
+      "questionId": "q-fl-limits"
+    },
+    {
+      "type": "text",
+      "id": "b-fl-dosim",
+      "content": [
+        {
+          "text": "Dosimetry is a real obstacle. "
+        },
+        {
+          "text": "Ionisation chambers under-read",
+          "bold": true
+        },
+        {
+          "text": " at very high dose per pulse because ions recombine before they are collected, so FLASH beams are checked with dose-rate-independent detectors such as "
+        },
+        {
+          "text": "alanine, radiochromic film and thermoluminescent dosimeters",
+          "bold": true
+        },
+        {
+          "text": ", and monitored with beam current transformers. Because so many beam parameters may matter, Vozenin and colleagues argued that "
+        },
+        {
+          "text": "every irradiation at UHDR is not FLASH",
+          "bold": true
+        },
+        {
+          "text": " and that each study must report mean dose rate, dose per pulse, pulse width and frequency, total time and dose, and must show sparing in a living model."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fl-q-beam",
+      "questionId": "q-fl-transmission"
+    },
+    {
+      "type": "text",
+      "id": "b-fl-open",
+      "content": [
+        {
+          "text": "Open questions the 8e text lists, still unresolved in 2026: "
+        },
+        {
+          "text": "tumour control data are much thinner",
+          "bold": true
+        },
+        {
+          "text": " than normal tissue data; almost all studies use "
+        },
+        {
+          "text": "one fraction",
+          "bold": true
+        },
+        {
+          "text": ", so whether sparing survives "
+        },
+        {
+          "text": "fractionation",
+          "bold": true
+        },
+        {
+          "text": " (and what interval between fractions keeps it) is unknown; nothing is known about FLASH in "
+        },
+        {
+          "text": "re-irradiation",
+          "bold": true
+        },
+        {
+          "text": "; and the role of "
+        },
+        {
+          "text": "LET",
+          "bold": true
+        },
+        {
+          "text": ", field size and volume needs work. Conventional fractionation already spares normal tissue through repair and repopulation, so FLASH must beat a fractionated standard, not just a single conventional dose."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-fl-human",
+      "level": 1,
+      "text": "FLASH in patients: the first case, FAST-01 and FAST-02",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-fl-first",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "first patient",
+          "bold": true
+        },
+        {
+          "text": " was treated in Lausanne (Bourhis, Radiother Oncol 2019): a 75-year-old with a drug-resistant "
+        },
+        {
+          "text": "CD30-positive cutaneous T-cell lymphoma",
+          "bold": true
+        },
+        {
+          "text": ", a 3.5 cm skin lesion treated with "
+        },
+        {
+          "text": "15 Gy in about 90 milliseconds",
+          "bold": true
+        },
+        {
+          "text": " from a 5.6 MeV electron beam. At the 3-week peak of reaction the skin showed only grade 1 epithelitis and transient grade 1 oedema, and the tumour response was rapid and complete at 5 months. His more than 110 earlier conventional skin treatments had often been poorly tolerated. A single case proves feasibility, not benefit."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fl-trials",
+      "caption": "Human FLASH studies",
+      "rowHeaders": true,
+      "columns": [
+        "Study",
+        "Patients and beam",
+        "Dose",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-h-bourhis",
+          "cells": [
+            [
+              {
+                "text": "First patient",
+                "bold": true
+              },
+              {
+                "text": " (Bourhis 2019)"
+              }
+            ],
+            [
+              {
+                "text": "One cutaneous lymphoma; 5.6 MeV electrons"
+              }
+            ],
+            [
+              {
+                "text": "15 Gy in one fraction, about 90 ms"
+              }
+            ],
+            [
+              {
+                "text": "Complete response; mild transient skin reaction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-fast01",
+          "cells": [
+            [
+              {
+                "text": "FAST-01",
+                "bold": true
+              },
+              {
+                "text": " (Mascia, JAMA Oncol 2023), Cincinnati"
+              }
+            ],
+            [
+              {
+                "text": "10 patients treated (11 consented), 12 painful "
+              },
+              {
+                "text": "bone metastases in the limbs",
+                "bold": true
+              },
+              {
+                "text": "; protons in transmission mode at 40 Gy/s or more"
+              }
+            ],
+            [
+              {
+                "text": "8 Gy single fraction",
+                "bold": true
+              },
+              {
+                "text": ", the standard palliative dose"
+              }
+            ],
+            [
+              {
+                "text": "Workflow feasible at every site; pain relief at "
+              },
+              {
+                "text": "8 of 12 sites",
+                "bold": true
+              },
+              {
+                "text": " (6 complete); adverse events mild and like conventional RT, transient pain flare at 4 of 12 sites; 8 patients reached the 3-month review. About 16 minutes on the table per site; beam-on under a second"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-fast02",
+          "cells": [
+            [
+              {
+                "text": "FAST-02",
+                "bold": true
+              },
+              {
+                "text": " (Daugherty, Radiother Oncol 2026), Cincinnati"
+              }
+            ],
+            [
+              {
+                "text": "12 enrolled, 10 treated; one painful non-vertebral bone metastasis per patient in the "
+              },
+              {
+                "text": "chest",
+                "bold": true
+              },
+              {
+                "text": " (rib or scapula), closer to heart and lung; protons at 40 Gy/s or more"
+              }
+            ],
+            [
+              {
+                "text": "8 Gy single fraction"
+              }
+            ],
+            [
+              {
+                "text": "Complete pain response in 6, partial in 3, stable in 1 (3-month pain available for 8); no grade 2 or higher related adverse events at median 189 days; pain flare in 3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-e",
+          "cells": [
+            [
+              {
+                "text": "Electron trials",
+                "bold": true
+              },
+              {
+                "text": " (Lausanne)"
+              }
+            ],
+            [
+              {
+                "text": "Skin cancers and skin metastases of melanoma; FLASH versus conventional electrons"
+              }
+            ],
+            [
+              {
+                "text": "Single fractions"
+              }
+            ],
+            [
+              {
+                "text": "Recruiting or reporting; designed to look for sparing, not just feasibility"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-fast-read",
+      "content": [
+        {
+          "text": "Read FAST-01 for what it was: a "
+        },
+        {
+          "text": "feasibility",
+          "bold": true
+        },
+        {
+          "text": " trial. It chose a disease where 8 Gy in one fraction is already standard, kept the dose "
+        },
+        {
+          "text": "well below tolerance",
+          "bold": true
+        },
+        {
+          "text": ", and so "
+        },
+        {
+          "text": "could not show normal tissue sparing",
+          "bold": true
+        },
+        {
+          "text": ": pain relief matched what 8 Gy achieves with photons (see the note 'Palliative radiation for painful bone metastases: 8 Gy versus multiple fractions, pain flare and retreatment'). Its value is proving that a clinical proton system can deliver FLASH safely and that dose rate can be controlled and recorded in a patient."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-fast02-new",
+      "content": [
+        {
+          "text": "The 8e text predates FAST-02.",
+          "bold": true
+        },
+        {
+          "text": " The book mentions only the limb trial and planned electron studies. FAST-02 (Daugherty, Radiother Oncol 2026) moved proton FLASH to rib and scapula metastases, closer to the heart and lungs, with no grade 2 or higher related toxicity. It is still single-arm, ten patients and 8 Gy; there is "
+        },
+        {
+          "text": "no randomised evidence",
+          "bold": true
+        },
+        {
+          "text": " that FLASH spares normal tissue in humans."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fl-pearl-cat",
+      "content": [
+        {
+          "text": "Why the cautious first targets?",
+          "bold": true
+        },
+        {
+          "text": " The cat and dog studies showed late bone and skin necrosis after very high single FLASH doses to large volumes. So human trials started with "
+        },
+        {
+          "text": "moderate total doses, small or superficial targets and palliative intent",
+          "bold": true
+        },
+        {
+          "text": ", and the plan is to add fractionation and larger doses step by step."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fl-q-fast",
+      "questionId": "q-fl-fast01"
+    },
+    {
+      "type": "heading",
+      "id": "h-fl-sfrt-bio",
+      "level": 1,
+      "text": "Spatially fractionated radiotherapy: how it might work",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-fl-sfrt-why",
+      "content": [
+        {
+          "text": "SFRT is for a specific problem: a "
+        },
+        {
+          "text": "bulky tumour",
+          "bold": true
+        },
+        {
+          "text": " (often 6 cm or more, sometimes over 15 cm), commonly "
+        },
+        {
+          "text": "hypoxic, poorly perfused and refractory",
+          "bold": true
+        },
+        {
+          "text": ", sitting next to normal tissue that cannot take an ablative dose across the whole mass. SBRT tries to give a uniform ablative dose and fails because the volume is too large. SFRT gives "
+        },
+        {
+          "text": "ablative doses only in islands",
+          "bold": true
+        },
+        {
+          "text": " inside the gross tumour, keeps the tumour edge and surrounding organs at low dose, and then usually hands over to a "
+        },
+        {
+          "text": "conventional course",
+          "bold": true
+        },
+        {
+          "text": ". Tumours shrink faster and more than the low average dose predicts, which is why mechanisms beyond direct cell kill are invoked."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fl-sfrt-mech",
+      "caption": "Proposed mechanisms of SFRT",
+      "rowHeaders": true,
+      "columns": [
+        "Mechanism",
+        "What is proposed"
+      ],
+      "rows": [
+        {
+          "id": "r-sm-direct",
+          "cells": [
+            [
+              {
+                "text": "Direct kill in the peaks",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ablative doses kill cells in the peaks outright and debulk the mass"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sm-bystander",
+          "cells": [
+            [
+              {
+                "text": "Bystander effect",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Short range: irradiated cells signal to unirradiated neighbours in the same tissue (cytokines, gap junctions, vesicles), killing tumour cells in the valleys; in normal tissue it may instead help repair. Hypoxia changes the signal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sm-vasc",
+          "cells": [
+            [
+              {
+                "text": "Vascular effects",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Normal capillaries hit by narrow beams repair within "
+              },
+              {
+                "text": "hours to days",
+                "bold": true
+              },
+              {
+                "text": "; tumour vessels hit by high peaks often stay "
+              },
+              {
+                "text": "permanently dysfunctional",
+                "bold": true
+              },
+              {
+                "text": ". The net result may be debulking and, later, "
+              },
+              {
+                "text": "better oxygenation",
+                "bold": true
+              },
+              {
+                "text": " for the conventional course"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sm-immune",
+          "cells": [
+            [
+              {
+                "text": "Immune activation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Peaks release tumour antigens; spared valleys keep vessels and immune cells alive so dendritic cells can present them and prime T cells. Animal work suggests stronger local and distant (abscopal) effects than uniform dosing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sm-abscopal",
+          "cells": [
+            [
+              {
+                "text": "Abscopal effect",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Long range: changes in the irradiated tumour affect distant, unirradiated disease through the whole organism, likely via immune signalling"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-immune-zones",
+      "content": [
+        {
+          "text": "Think of one SFRT plan as "
+        },
+        {
+          "text": "three dose zones",
+          "bold": true
+        },
+        {
+          "text": " acting on immunity: the "
+        },
+        {
+          "text": "peaks",
+          "bold": true
+        },
+        {
+          "text": " make immunogenic cell death and new antigens; "
+        },
+        {
+          "text": "intermediate",
+          "bold": true
+        },
+        {
+          "text": " doses may kill the lymphocytes sitting in the tumour; the "
+        },
+        {
+          "text": "valleys",
+          "bold": true
+        },
+        {
+          "text": " may modulate the microenvironment in favour of immunity. Some groups therefore keep the valley dose "
+        },
+        {
+          "text": "below about 1 to 2 Gy",
+          "bold": true
+        },
+        {
+          "text": ", the range thought to kill lymphocytes widely; one mouse study capped the valley at 1.5 Gy for this reason. The rule is unproven: minibeam and microbeam studies with much higher valley doses still show immune activation. Classic radiobiology does not pause between the peaks either: "
+        },
+        {
+          "text": "tumour cells in the valleys keep repopulating",
+          "bold": true
+        },
+        {
+          "text": ", which is one reason a conventional course follows."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fl-q-bio",
+      "questionId": "q-fl-bystander"
+    },
+    {
+      "type": "text",
+      "id": "b-fl-timing",
+      "content": [
+        {
+          "text": "Timing is an open question. Before immunotherapy, the usual practice was to start the conventional course "
+        },
+        {
+          "text": "within a few days",
+          "bold": true
+        },
+        {
+          "text": " of the GRID or lattice fraction, to limit repopulation. Immune priming may need longer gaps, and high-dose fractions given after priming might suppress the response. "
+        },
+        {
+          "text": "PULSAR",
+          "bold": true
+        },
+        {
+          "text": " (personalised ultrafractionated stereotactic adaptive radiotherapy, from UT Southwestern) deliberately spaces ablative pulses "
+        },
+        {
+          "text": "weeks apart",
+          "bold": true
+        },
+        {
+          "text": " to allow immune and anatomical adaptation between them. Yet some animal work has shown durable tumour cure with only 48 hours between fractions. The best interval for SFRT is not known."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fl-trap-bystander",
+      "title": "Where people go wrong: mixing up bystander and abscopal",
+      "content": [
+        {
+          "text": "Bystander",
+          "bold": true
+        },
+        {
+          "text": " is short range, within the irradiated tissue, between neighbouring cells. "
+        },
+        {
+          "text": "Abscopal",
+          "bold": true
+        },
+        {
+          "text": " is long range, at a distant unirradiated site, through the whole body. Older teaching called the bystander effect harmful and the abscopal effect helpful; in SFRT both may help the tumour response, and the bystander signal may even protect normal tissue."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-fl-sfrt-clinic",
+      "level": 1,
+      "text": "GRID and lattice in the clinic: technique, dose and evidence",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-fl-grid-tech",
+      "content": [
+        {
+          "text": "GRID technique.",
+          "bold": true
+        },
+        {
+          "text": " The beam passes through a GRID: once a custom Cerrobend block, now usually a "
+        },
+        {
+          "text": "commercial GRID collimator",
+          "bold": true
+        },
+        {
+          "text": " or an "
+        },
+        {
+          "text": "MLC-shaped pattern",
+          "bold": true
+        },
+        {
+          "text": " of open squares on a modern linac, with a field or two covering the mass. MLC GRID lets the open beamlets be shaped to the tumour and closed over organs at risk, and responses with MLC and block GRID were similar. A 2023 practice survey found MLC and fixed collimators used about equally, and "
+        },
+        {
+          "text": "about half of all SFRT now delivered as lattice",
+          "bold": true
+        },
+        {
+          "text": ". The common GRID dose is "
+        },
+        {
+          "text": "one fraction of 15 Gy or 18 Gy",
+          "bold": true
+        },
+        {
+          "text": " (to the peak); 20 Gy or several GRID fractions are unusual. Rapid MLC planning allows "
+        },
+        {
+          "text": "simulation, planning and treatment on the same day",
+          "bold": true
+        },
+        {
+          "text": ", which suits sick palliative patients."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fl-grid-evid",
+      "caption": "GRID: the series every resident should know",
+      "rowHeaders": true,
+      "columns": [
+        "Series",
+        "Patients and dose",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-g-moh90",
+          "cells": [
+            [
+              {
+                "text": "Mohiuddin 1990",
+                "bold": true
+              },
+              {
+                "text": " (Cancer), first megavoltage GRID"
+              }
+            ],
+            [
+              {
+                "text": "22 patients, bulky tumours 6 to 25 cm, 10 to 15 Gy in one GRID fraction"
+              }
+            ],
+            [
+              {
+                "text": "Palliation in "
+              },
+              {
+                "text": "21 of 22",
+                "bold": true
+              },
+              {
+                "text": " (91%) with little toxicity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g-moh99",
+          "cells": [
+            [
+              {
+                "text": "Mohiuddin larger palliative series",
+                "bold": true
+              },
+              {
+                "text": " (61 and 71 patients)"
+              }
+            ],
+            [
+              {
+                "text": "Mixed sites (gut, lung, head and neck, sarcoma); GRID with or without conventional RT"
+              }
+            ],
+            [
+              {
+                "text": "Response in about "
+              },
+              {
+                "text": "three quarters to nine tenths",
+                "bold": true
+              },
+              {
+                "text": "; GRID above 15 Gy responded better (100% vs 79%); "
+              },
+              {
+                "text": "durable control needed at least 40 Gy of conventional RT added",
+                "bold": true
+              },
+              {
+                "text": ". One carotid blowout after rapid regression"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g-hn",
+          "cells": [
+            [
+              {
+                "text": "Head and neck",
+                "bold": true
+              },
+              {
+                "text": ", bulky nodes (Penagaricano 2010; Edwards 2015; small Mohiuddin cohort)"
+              }
+            ],
+            [
+              {
+                "text": "15 to 20 Gy GRID, then 60 to 70 Gy chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "High response: pathological complete response in about 80% of those resected or biopsied (Penagaricano); local control about 80%. One fatal carotid blowout after neck dissection"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g-sarc",
+          "cells": [
+            [
+              {
+                "text": "Sarcoma, preoperative",
+                "bold": true
+              },
+              {
+                "text": " (Snider 2020, Maryland)"
+              }
+            ],
+            [
+              {
+                "text": "Bulky sarcomas, median 14 cm; 15 Gy GRID, then 45 to 50.4 Gy, then resection"
+              }
+            ],
+            [
+              {
+                "text": "Pathological complete response in "
+              },
+              {
+                "text": "6 of 17 high-grade soft tissue sarcomas",
+                "bold": true
+              },
+              {
+                "text": " (about one third) and "
+              },
+              {
+                "text": "4 of 8 extremity tumours",
+                "bold": true
+              },
+              {
+                "text": "; local control 85%; major wound complications about one third, similar to standard preoperative RT"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-lattice-tech",
+      "content": [
+        {
+          "text": "Lattice technique.",
+          "bold": true
+        },
+        {
+          "text": " Lattice puts the peaks in 3D. The planner places "
+        },
+        {
+          "text": "vertices",
+          "bold": true
+        },
+        {
+          "text": " (spheres commonly "
+        },
+        {
+          "text": "1 to 1.5 cm",
+          "bold": true
+        },
+        {
+          "text": ", within published ranges of about 0.5 to 3 cm) inside the GTV, "
+        },
+        {
+          "text": "2 to 5 cm apart",
+          "bold": true
+        },
+        {
+          "text": " centre to centre (Wu 2020), clear of the GTV edge and of organs at risk, then uses "
+        },
+        {
+          "text": "VMAT or tomotherapy with IGRT",
+          "bold": true
+        },
+        {
+          "text": " to give each vertex a high dose while capping the tumour periphery and normal tissue. Vertices can be shifted away from bowel or other sensitive structures, which a fixed GRID pattern cannot do. Because bulky tumours shrink quickly, plans may need "
+        },
+        {
+          "text": "adaptive replanning",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fl-q-grid",
+      "questionId": "q-fl-grid-dose"
+    },
+    {
+      "type": "text",
+      "id": "b-fl-lattice-evid",
+      "content": [
+        {
+          "text": "Lattice evidence.",
+          "bold": true
+        },
+        {
+          "text": " In "
+        },
+        {
+          "text": "far-advanced cervical cancer",
+          "bold": true
+        },
+        {
+          "text": " (Amendola 2020; 10 women, tumours over 7 cm or with distorted anatomy so that brachytherapy was not feasible), "
+        },
+        {
+          "text": "24 Gy in 3 lattice fractions",
+          "bold": true
+        },
+        {
+          "text": " to the vertices with only about 9 Gy in 3 at the tumour edge, with weekly cisplatin, was followed by pelvic chemoradiation to about 40 to 45 Gy (median 44.3 Gy) "
+        },
+        {
+          "text": "without brachytherapy",
+          "bold": true
+        },
+        {
+          "text": ". Pelvic control was 100% at a median of 16 months and 2-year disease-specific survival about 53%, with no grade 3 or higher toxicity; 3 of 5 later hysterectomies showed no residual tumour. In "
+        },
+        {
+          "text": "bulky NSCLC",
+          "bold": true
+        },
+        {
+          "text": " (Amendola 2019; 10 patients, 5 to 14 cm), a single 18 Gy lattice fraction with the tumour edge held to 3 Gy, then 45 to 59.4 Gy, shrank tumours by about half on average with no serious toxicity. The "
+        },
+        {
+          "text": "LITE SABR M1",
+          "bold": true
+        },
+        {
+          "text": " phase I trial (Duriseti 2022; 20 patients, tumours over 4.5 cm, median 11 cm) gave "
+        },
+        {
+          "text": "66.7 Gy in 5 fractions to 1.5 cm vertices",
+          "bold": true
+        },
+        {
+          "text": " spaced about 4 cm apart while the whole tumour received 20 Gy in 5. It met its safety endpoint: no likely treatment-related grade 3 or higher toxicity in 90 days, with one possibly related grade 4 event."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-fl-lattice-image",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "a2198f3559f0ec706d80ca9c1ee863b871e35151b71d6f952fe74e4f6e512530",
+        "width": 1600,
+        "height": 1100
+      },
+      "alt": "Left: axial, coronal and sagittal CT of a large abdominal mass planned two ways, with colour dose wash; small green circles (lattice spheres) sit inside the mass ringed by the highest doses, the rest of the mass in lower-dose colours. Right: two dose-volume histograms, 0 to 25 Gy; the sphere curve stays at full volume until about 20 Gy, the PTV and GTV curves fall near 7 to 11 Gy, and tissue outside falls steeply from the left.",
+      "longDescription": [
+        {
+          "text": "The left half shows one patient with a very large abdominal sarcoma planned twice for lattice radiotherapy. The gross tumour (red outline) fills much of one side of the abdomen. Inside it, a set of small spheres (green circles) is spread out in a regular pattern on axial, coronal and sagittal views. The colour wash shows dose: each sphere is wrapped in the highest dose colours, and the space between spheres and the tumour edge is in low and intermediate colours. The legend runs from 5 Gy to about 23 Gy. The right half shows the average dose-volume histograms across 22 patients. The sphere volume receives about 21 Gy (the prescription, a dashed vertical line). The whole PTV and GTV receive much less: their curves fall at about 10 to 11 Gy with VMAT and about 7 to 9 Gy with tomotherapy. Tissue outside the target mostly receives under 5 Gy. In short: high dose in islands, a low and fairly uniform dose in the rest of the tumour, and little dose outside it."
+        }
+      ],
+      "caption": "A lattice plan for a bulky abdominal sarcoma: high-dose spheres (prescribed 21 Gy in 3 fractions) sit inside the tumour, the rest of the tumour receives much less, and the dose-volume histograms show the gap between sphere dose and tumour dose that defines the peak-to-valley contrast.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Lattice radiotherapy dose distribution and mean DVHs for bulky tumours, VMAT and helical tomotherapy (Figure 6)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13747859/",
+        "licence": "cc-by-4.0",
+        "credit": "Figure: Front Oncol 2026;16:1986573, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-fl-practice",
+      "caption": "Practical outline of an SFRT course (single-centre practice, not a guideline)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "GRID",
+        "Lattice"
+      ],
+      "rows": [
+        {
+          "id": "r-p-select",
+          "cells": [
+            [
+              {
+                "text": "Who",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bulky (about 6 cm or more), symptomatic or refractory tumour; palliative or before definitive RT"
+              }
+            ],
+            [
+              {
+                "text": "Same, especially where bowel or other organs lie close and the peaks must be steered"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p-dose",
+          "cells": [
+            [
+              {
+                "text": "SFRT dose",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "15 or 18 Gy in one fraction to the peaks"
+              }
+            ],
+            [
+              {
+                "text": "Vertices about 8 to 20 Gy per fraction in 1 to 5 fractions (e.g. 8 Gy x 3, 18 Gy x 1, 13.3 Gy x 5); tumour edge capped at a few gray"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p-follow",
+          "cells": [
+            [
+              {
+                "text": "Then",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Conventional RT of at least 40 to 50 Gy (with chemotherapy where standard) for durable control"
+              }
+            ],
+            [
+              {
+                "text": "Same; started within days in most series"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p-report",
+          "cells": [
+            [
+              {
+                "text": "Record",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Peak, valley, PVDR (or D10, D90), beamlet size and spacing"
+              }
+            ],
+            [
+              {
+                "text": "Vertex size, spacing, number; vertex and GTV dose; D10 and D90"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-tox",
+      "content": [
+        {
+          "text": "Toxicity",
+          "bold": true
+        },
+        {
+          "text": " in the series is low, which is the most consistent clinical finding: normal tissue tolerates high peak doses when they are narrow and separated. Events to remember are "
+        },
+        {
+          "text": "skin ulceration",
+          "bold": true
+        },
+        {
+          "text": " when the skin is involved by tumour, and "
+        },
+        {
+          "text": "carotid blowout",
+          "bold": true
+        },
+        {
+          "text": " after very rapid regression of a neck mass wrapped around the artery. Grade toxicity with "
+        },
+        {
+          "text": "CTCAE v5",
+          "bold": true
+        },
+        {
+          "text": ". Wound complications after preoperative GRID for sarcoma were no higher than with standard preoperative RT (see 'Soft tissue sarcoma: preoperative versus postoperative radiation, dose, hypofractionation and myxoid liposarcoma')."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fl-q-lattice",
+      "questionId": "q-fl-lattice"
+    },
+    {
+      "type": "text",
+      "id": "b-fl-evidence-level",
+      "content": [
+        {
+          "text": "Level of evidence.",
+          "bold": true
+        },
+        {
+          "text": " Everything above comes from "
+        },
+        {
+          "text": "single-institution, mostly retrospective series",
+          "bold": true
+        },
+        {
+          "text": " and one phase I trial. The 8e text notes there were no multicentre or randomised trials; consensus papers since then define how trials should be built (Mayr 2021, international consensus on SFRT trial design; Amendola 2022 for gynaecological cancers; Li 2024 recommendations for multicentre SFRT trials; Radiosurgery Society physics white papers for GRID and lattice, 2020). "
+        },
+        {
+          "text": "Newer than the book:",
+          "bold": true
+        },
+        {
+          "text": " randomised trials of lattice against conventional palliative RT for large tumours were registered in 2025 and 2026; results are awaited. No NCCN or ESTRO guideline recommends SFRT as standard care."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fl-pearl-40",
+      "content": [
+        {
+          "text": "SFRT is a boost, not a course.",
+          "bold": true
+        },
+        {
+          "text": " From Mohiuddin's first series onward, lasting control came only when "
+        },
+        {
+          "text": "at least 40 Gy of conventional RT",
+          "bold": true
+        },
+        {
+          "text": " followed the GRID fraction. GRID alone is for short-term palliation."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-fl-india",
+      "content": [
+        {
+          "text": "Bulky presentations are everyday work in Indian radiotherapy departments: large neck nodes, IVA cervical cancers where brachytherapy cannot be placed, and huge sarcomas. "
+        },
+        {
+          "text": "MLC-based GRID needs only a modern linac and a planning system",
+          "bold": true
+        },
+        {
+          "text": ", can be simulated and delivered the same day, and costs little more than a palliative fraction, so it is within reach of most Indian centres; lattice needs VMAT or tomotherapy and IGRT, which many Indian centres now have. Both should be used "
+        },
+        {
+          "text": "within a protocol",
+          "bold": true
+        },
+        {
+          "text": ", with peak, valley and PVDR recorded and the conventional course planned from the start, because the evidence is still single-centre. "
+        },
+        {
+          "text": "No clinical FLASH service has been reported in India",
+          "bold": true
+        },
+        {
+          "text": " (December 2026): the proton centres (Apollo Proton Cancer Centre, Chennai, and the Tata Memorial Centre proton facility at ACTREC, Navi Mumbai) treat at conventional dose rates, and any FLASH-capable unit would need AERB approval and licensing like any new radiotherapy equipment."
+        }
+      ],
+      "sources": [
+        "Mayr NA et al. Adv Radiat Oncol 2023 (SFRT practice survey)",
+        "Li H et al. Int J Radiat Oncol Biol Phys 2024 (SFRT trial recommendations)",
+        "AERB Safety Code: Radiation Therapy Sources, Equipment and Installations (AERB/RF-MED/SC-1, Rev. 1)",
+        "Tata Memorial Centre ACTREC: first patients treated with proton therapy (August 2023)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-fl-summary",
+      "points": [
+        {
+          "id": "p-fl-two",
+          "text": [
+            {
+              "text": "FLASH changes time (40 Gy/s or more, under a second); SFRT changes space (peaks and valleys). Both aim to spare normal tissue."
+            }
+          ]
+        },
+        {
+          "id": "p-fl-cond",
+          "text": [
+            {
+              "text": "FLASH sparing needs high mean dose rate, short total time, a large single dose and physiological oxygen; extra oxygen abolishes it."
+            }
+          ]
+        },
+        {
+          "id": "p-fl-mech",
+          "text": [
+            {
+              "text": "FLASH mechanism unknown: oxygen depletion, radical recombination, redox differences, immune and vascular sparing are hypotheses."
+            }
+          ]
+        },
+        {
+          "id": "p-fl-animal",
+          "text": [
+            {
+              "text": "Favaudon 2014: no lung fibrosis, same tumour control. Cats and dogs: late bone and skin necrosis at very high single doses."
+            }
+          ]
+        },
+        {
+          "id": "p-fl-beam",
+          "text": [
+            {
+              "text": "Clinical FLASH beams: low-energy electrons (superficial) and transmission protons (no Bragg peak); VHEE in development. Ion chambers under-read."
+            }
+          ]
+        },
+        {
+          "id": "p-fl-human",
+          "text": [
+            {
+              "text": "First patient 2019 (cutaneous lymphoma, 15 Gy in 90 ms). FAST-01 (limbs) and FAST-02 (chest, 2026): 8 Gy proton FLASH feasible; sparing unproven."
+            }
+          ]
+        },
+        {
+          "id": "p-fl-pvdr",
+          "text": [
+            {
+              "text": "SFRT: report peak, valley and PVDR (or D10, D90); valley dose likely drives normal tissue sparing."
+            }
+          ]
+        },
+        {
+          "id": "p-fl-grid",
+          "text": [
+            {
+              "text": "GRID: 15 or 18 Gy single fraction via block, collimator or MLC; then at least 40 Gy conventional RT for durable control."
+            }
+          ]
+        },
+        {
+          "id": "p-fl-lattice",
+          "text": [
+            {
+              "text": "Lattice: 1 to 1.5 cm vertices inside the GTV, VMAT and IGRT; cervix 24 Gy in 3 then chemoradiation; LITE SABR 66.7 Gy in 5 to vertices."
+            }
+          ]
+        },
+        {
+          "id": "p-fl-ev",
+          "text": [
+            {
+              "text": "SFRT evidence is single-centre with low toxicity; randomised trials have only just started; not guideline standard."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-fl-pvdr",
+      "stem": [
+        {
+          "text": "A physicist reviewing a lattice plan reports D10 of the GTV as 19 Gy and D90 as 4 Gy. What do these two numbers stand for?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Peak and valley dose; their ratio approximates the PVDR"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Maximum and minimum dose to the nearest organ at risk"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The prescription dose and the dose to the PTV margin"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Mean dose rate in the peak and in the valley"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "D-values do describe DVH points, but these are taken from the tumour, not an organ at risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "It sounds like a coverage check, but lattice prescriptions are to the vertices; D10 and D90 summarise the heterogeneity inside the GTV."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dose rate belongs to FLASH; D10 and D90 are dose-volume points, not rates."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In SFRT, true peak and valley doses are hard to read from a 3D plan, so the Radiosurgery Society physics group suggested "
+          },
+          {
+            "text": "D10 of the GTV as the peak",
+            "bold": true
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "D90 as the valley",
+            "bold": true
+          },
+          {
+            "text": ". Their ratio (here about 4.75) approximates the "
+          },
+          {
+            "text": "peak-to-valley dose ratio",
+            "bold": true
+          },
+          {
+            "text": ", which every SFRT report should give."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "D10 peak, D90 valley."
+            }
+          ],
+          [
+            {
+              "text": "Always report PVDR."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Organ-at-risk dose is reported separately."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not a coverage metric."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dose rate is a FLASH parameter."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Zhang H et al. Radiat Res 2020 (RSS GRID physics white paper)"
+          },
+          {
+            "source": "Wu X et al. Radiat Res 2020 (lattice implementation)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "sfrt"
+      ],
+      "teaches": [
+        "b-fl-pvdr"
+      ]
+    },
+    {
+      "id": "q-fl-define",
+      "stem": [
+        {
+          "text": "Mice receive a single 15 Gy dose to the thorax. Which finding would best show a FLASH effect?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Less lung fibrosis at 40 Gy/s than at 0.03 Gy/s, with equal tumour growth delay"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Less lung fibrosis and less tumour response at 40 Gy/s"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Equal fibrosis at both dose rates, with better tumour control at 40 Gy/s"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Less fibrosis at 40 Gy/s when the mice breathe 100% oxygen"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Less damage everywhere is just a less effective beam; FLASH is defined by sparing normal tissue while keeping the tumour effect."
+            }
+          ],
+          "C": [
+            {
+              "text": "Better tumour control would be welcome, but FLASH is a normal tissue sparing effect; tumour response is usually equal, not greater."
+            }
+          ],
+          "D": [
+            {
+              "text": "Oxygen is central to FLASH, but extra oxygen tends to abolish the sparing, not create it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The FLASH effect is "
+          },
+          {
+            "text": "normal tissue sparing at ultra-high dose rate with an unchanged tumour response",
+            "bold": true
+          },
+          {
+            "text": ", the pattern Favaudon showed in 2014: 15 Gy at a conventional dose rate caused lung fibrosis, FLASH doses below 20 Gy at 40 Gy/s or more caused none, and tumour growth was repressed equally."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "FLASH: spare normal, keep tumour."
+            }
+          ],
+          [
+            {
+              "text": "Oxygen added, FLASH lost."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Loses the tumour effect."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the defining feature."
+            }
+          ],
+          "D": [
+            {
+              "text": "Hyperoxia abolishes sparing."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Favaudon V et al. Sci Transl Med 2014"
+          },
+          {
+            "source": "Iturri L et al. Commun Med 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "flash"
+      ],
+      "teaches": [
+        "b-fl-define",
+        "b-fl-conditions",
+        "b-fl-preclin"
+      ]
+    },
+    {
+      "id": "q-fl-limits",
+      "stem": [
+        {
+          "text": "A team plans a first-in-dog study of single-fraction electron FLASH, 35 Gy to a large oral tumour, expecting little late toxicity because 'FLASH spares normal tissue'. What does the veterinary evidence suggest?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Sparing has dose and volume limits; late bone and skin necrosis occurred at high single doses to large volumes"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "FLASH sparing grows with dose, so higher doses are safer"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Late effects cannot occur because the oxygen is depleted"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Late toxicity is the same as with any palliative schedule"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Sparing does need a large dose to appear, which makes 'more is safer' tempting, but cat and dog studies found late necrosis at the highest doses."
+            }
+          ],
+          "C": [
+            {
+              "text": "Oxygen depletion is a hypothesis, not a guarantee; it does not prevent late effects."
+            }
+          ],
+          "D": [
+            {
+              "text": "A 35 Gy single dose is far beyond palliative schedules; the late risks were serious."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Rohrer Bley 2022 (cats with nasal planum carcinoma and mini-pig skin) and Børresen 2023 (dogs with oral tumours) found "
+          },
+          {
+            "text": "late bone necrosis and skin necrosis",
+            "bold": true
+          },
+          {
+            "text": " after very high single FLASH doses to large volumes. FLASH sparing has "
+          },
+          {
+            "text": "dose and volume limits",
+            "bold": true
+          },
+          {
+            "text": ", so human trials began with moderate doses and small targets."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cats and dogs: necrosis at high single doses."
+            }
+          ],
+          [
+            {
+              "text": "Start low, small, superficial."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Opposite of the veterinary data."
+            }
+          ],
+          "C": [
+            {
+              "text": "Mechanism unproven."
+            }
+          ],
+          "D": [
+            {
+              "text": "Underestimates the risk."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Rohrer Bley C et al. Clin Cancer Res 2022"
+          },
+          {
+            "source": "Børresen B et al. Front Oncol 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "flash",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-fl-preclin",
+        "b-fl-trap-o2"
+      ]
+    },
+    {
+      "id": "q-fl-fast01",
+      "stem": [
+        {
+          "text": "What was the main conclusion of FAST-01?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Proton FLASH at 8 Gy for limb bone metastases was feasible, with pain relief similar to conventional 8 Gy and mild side effects"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "FLASH reduced skin toxicity compared with photon 8 Gy in a randomised comparison"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "FLASH electrons controlled skin lymphoma with no skin reaction"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "FLASH allowed 20 Gy single fractions to bone metastases safely"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "FAST-01 is often quoted as the FLASH trial, but it had one arm and no comparison, so it could not show reduced toxicity."
+            }
+          ],
+          "C": [
+            {
+              "text": "That describes the 2019 Lausanne first patient, treated with electrons, not FAST-01."
+            }
+          ],
+          "D": [
+            {
+              "text": "FAST-01 used the standard palliative 8 Gy, deliberately below tolerance."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "FAST-01 (Mascia, JAMA Oncol 2023) treated "
+          },
+          {
+            "text": "10 patients, 12 limb bone metastases",
+            "bold": true
+          },
+          {
+            "text": " with "
+          },
+          {
+            "text": "8 Gy single-fraction proton FLASH",
+            "bold": true
+          },
+          {
+            "text": " in transmission mode at 40 Gy/s or more. Delivery was "
+          },
+          {
+            "text": "feasible",
+            "bold": true
+          },
+          {
+            "text": ", pain responded at 8 of 12 sites (similar to standard 8 Gy) and side effects were mild. It was a "
+          },
+          {
+            "text": "feasibility study, not a test of sparing",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "FAST-01: protons, limbs, 8 Gy, feasible."
+            }
+          ],
+          [
+            {
+              "text": "Single arm: no sparing claim."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not randomised."
+            }
+          ],
+          "C": [
+            {
+              "text": "Bourhis 2019 case."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dose was 8 Gy."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mascia AE et al. JAMA Oncol 2023 (FAST-01)"
+          },
+          {
+            "source": "Bourhis J et al. Radiother Oncol 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "trials",
+        "flash"
+      ],
+      "teaches": [
+        "b-fl-trials",
+        "b-fl-fast-read"
+      ]
+    },
+    {
+      "id": "q-fl-transmission",
+      "stem": [
+        {
+          "text": "Why does proton FLASH in FAST-01 and FAST-02 use transmission (shoot-through) beams?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A cyclotron reaches FLASH dose rates most easily at full energy with no energy degrading, so the Bragg peak falls beyond the patient"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Transmission beams have higher LET, which strengthens the FLASH effect"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The Bragg peak destroys the FLASH effect by depleting oxygen"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Transmission beams avoid the need for any dosimetry"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "LET is a live question in FLASH, but the plateau of a transmission beam has low LET, not high."
+            }
+          ],
+          "C": [
+            {
+              "text": "Oxygen depletion is a proposed FLASH mechanism, not a reason to avoid the Bragg peak."
+            }
+          ],
+          "D": [
+            {
+              "text": "FLASH dosimetry is harder, not unnecessary; ion chambers under-read at UHDR."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Degrading and spreading the beam to place a Bragg peak in the target cuts the current and the dose rate. Running the cyclotron at "
+          },
+          {
+            "text": "full energy and shooting through",
+            "bold": true
+          },
+          {
+            "text": " the patient keeps the dose rate high, at the price of losing the "
+          },
+          {
+            "text": "distal sparing",
+            "bold": true
+          },
+          {
+            "text": " of the Bragg peak. Bragg-peak FLASH using ridge filters is being developed."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Shoot-through: speed bought with the Bragg peak."
+            }
+          ],
+          [
+            {
+              "text": "Electrons: shallow; protons: through."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Plateau LET is low."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the reason."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dosimetry remains essential."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mascia AE et al. JAMA Oncol 2023 (FAST-01)"
+          },
+          {
+            "source": "Vozenin MC et al. Radiat Res 2020"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "physics",
+        "flash"
+      ],
+      "teaches": [
+        "b-fl-beams"
+      ]
+    },
+    {
+      "id": "q-fl-bystander",
+      "stem": [
+        {
+          "text": "A tumour treated with GRID shrinks in regions that received only valley dose. A distant unirradiated lung metastasis also shrinks. Which pairing of terms is right?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Valley shrinkage: bystander effect; distant shrinkage: abscopal effect"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Valley shrinkage: abscopal effect; distant shrinkage: bystander effect"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Both are bystander effects"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Both are explained by scatter dose"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Both terms describe effects outside the beam, so they are easy to swap; distance is the difference."
+            }
+          ],
+          "C": [
+            {
+              "text": "Bystander signals act between nearby cells in the same tissue, not across the body."
+            }
+          ],
+          "D": [
+            {
+              "text": "Scatter adds some valley dose, but cannot explain shrinkage of an unirradiated distant lesion."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "bystander effect",
+            "bold": true
+          },
+          {
+            "text": " is short range: irradiated cells signal to neighbours in the same tissue. The "
+          },
+          {
+            "text": "abscopal effect",
+            "bold": true
+          },
+          {
+            "text": " is long range: a distant, unirradiated site responds, most likely through immune signalling. SFRT may use both."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Bystander: next door. Abscopal: across town."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Reversed."
+            }
+          ],
+          "C": [
+            {
+              "text": "Distant effect is abscopal."
+            }
+          ],
+          "D": [
+            {
+              "text": "Scatter cannot reach the lung metastasis."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Griffin RJ et al. Br J Radiol 2020"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 18"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "sfrt"
+      ],
+      "teaches": [
+        "b-fl-sfrt-mech"
+      ]
+    },
+    {
+      "id": "q-fl-grid-dose",
+      "stem": [
+        {
+          "text": "A 60-year-old has a 14 cm painful, bleeding soft tissue mass in the thigh from metastatic disease, ECOG 2. GRID therapy is planned. Which plan matches the evidence for lasting local control?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "15 to 18 Gy GRID in one fraction, then at least 40 Gy of conventional RT"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "15 Gy GRID in one fraction alone, repeated if the mass regrows"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Three GRID fractions of 20 Gy each with no further RT"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Conventional RT alone, because GRID adds toxicity"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "GRID alone does relieve symptoms quickly, but Mohiuddin's series found durable control only when conventional RT followed."
+            }
+          ],
+          "C": [
+            {
+              "text": "More GRID sounds stronger, but multiple 20 Gy GRID fractions are uncommon and untested; the evidence supports one fraction plus conventional RT."
+            }
+          ],
+          "D": [
+            {
+              "text": "Toxicity is the usual worry, yet the GRID series consistently report low toxicity."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The standard pattern is "
+          },
+          {
+            "text": "one GRID fraction of 15 or 18 Gy",
+            "bold": true
+          },
+          {
+            "text": " to the peaks followed by "
+          },
+          {
+            "text": "conventional RT of at least 40 Gy",
+            "bold": true
+          },
+          {
+            "text": ": Mohiuddin's series showed better response above 15 Gy and that durable control needed the added conventional course. GRID alone suits only short-term palliation in very poor-prognosis patients."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "GRID 15 to 18, then 40 plus."
+            }
+          ],
+          [
+            {
+              "text": "SFRT is a boost, not a course."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Short-lived control."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not supported."
+            }
+          ],
+          "D": [
+            {
+              "text": "GRID toxicity is low."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mohiuddin M et al. Cancer 1990"
+          },
+          {
+            "source": "Mayr NA et al. Adv Radiat Oncol 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "treatment",
+        "sfrt"
+      ],
+      "teaches": [
+        "b-fl-grid-evid",
+        "b-fl-grid-tech"
+      ]
+    },
+    {
+      "id": "q-fl-lattice",
+      "stem": [
+        {
+          "text": "Why might a lattice plan be preferred to GRID for an 11 cm pelvic mass lying against small bowel?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Lattice vertices can be placed in 3D away from the bowel, while a GRID pattern is largely fixed"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Lattice gives a uniform ablative dose to the whole tumour"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Lattice does not need image guidance"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Lattice is delivered at FLASH dose rates"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Lattice uses inverse planning like SBRT, but its aim is deliberate heterogeneity, not uniform ablation."
+            }
+          ],
+          "C": [
+            {
+              "text": "The opposite: lattice relies on IGRT because the peaks must land inside the tumour."
+            }
+          ],
+          "D": [
+            {
+              "text": "Some microbeam work combines SFRT with UHDR, but clinical lattice uses ordinary dose rates."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Lattice places "
+          },
+          {
+            "text": "high-dose spheres inside the GTV",
+            "bold": true
+          },
+          {
+            "text": " with VMAT or tomotherapy, so the planner can keep vertices "
+          },
+          {
+            "text": "a safe distance from bowel",
+            "bold": true
+          },
+          {
+            "text": " and cap the tumour edge. Collimator GRID has a fixed pattern of beamlets through the whole field."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Lattice: peaks you can steer."
+            }
+          ],
+          [
+            {
+              "text": "VMAT plus IGRT."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "That is SBRT's aim."
+            }
+          ],
+          "C": [
+            {
+              "text": "IGRT is required."
+            }
+          ],
+          "D": [
+            {
+              "text": "Conventional dose rates."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Wu X et al. Radiat Res 2020"
+          },
+          {
+            "source": "Amendola BE et al. Radiat Res 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique",
+        "sfrt"
+      ],
+      "teaches": [
+        "b-fl-lattice-tech",
+        "b-fl-practice"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-fl-uhdr",
+      "front": [
+        {
+          "text": "Dose rate that defines ultra-high dose rate (FLASH) radiotherapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 40 Gy/s or more mean dose rate, whole dose in well under a second (clinical linac: about 0.03 to 0.4 Gy/s)."
+        }
+      ],
+      "sourceBlockId": "b-fl-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-kohler",
+      "front": [
+        {
+          "text": "Who introduced GRID therapy, and why?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Alban Köhler, 1909: a perforated screen on the skin so spared skin islands could heal the orthovoltage burns."
+        }
+      ],
+      "sourceBlockId": "b-fl-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-hornsey",
+      "front": [
+        {
+          "text": "Early observations of a dose rate sparing effect?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dewey and Boag 1959 (bacteria); Hornsey and Alper 1966 (mouse gut)."
+        }
+      ],
+      "sourceBlockId": "b-fl-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-pvdr",
+      "front": [
+        {
+          "text": "What is the PVDR, and what stands in for peak and valley in a plan?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Peak dose divided by valley dose; D10 and D90 of the GTV (RSS physics working group)."
+        }
+      ],
+      "sourceBlockId": "b-fl-pvdr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-valley",
+      "front": [
+        {
+          "text": "Which SFRT dose probably decides normal tissue sparing?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The valley dose."
+        }
+      ],
+      "sourceBlockId": "b-fl-pvdr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-def",
+      "front": [
+        {
+          "text": "Define the FLASH effect."
+        }
+      ],
+      "back": [
+        {
+          "text": "Normal tissue sparing at ultra-high dose rate with an unchanged tumour response."
+        }
+      ],
+      "sourceBlockId": "b-fl-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-cond",
+      "front": [
+        {
+          "text": "Four conditions that favour the FLASH effect?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mean dose rate 40 Gy/s or more; total time very short; large single dose (about 10 Gy or more); physiological (not raised) oxygen."
+        }
+      ],
+      "sourceBlockId": "b-fl-conditions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-fav",
+      "front": [
+        {
+          "text": "Favaudon 2014 result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mouse lung: 15 Gy conventional caused fibrosis; FLASH (40 Gy/s or more) below 20 Gy caused none; same tumour growth repression."
+        }
+      ],
+      "sourceBlockId": "b-fl-preclin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-hyp",
+      "front": [
+        {
+          "text": "Five hypotheses for the FLASH effect?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Transient oxygen depletion, radical-radical recombination, redox (peroxide, iron) differences, immune sparing, vascular sparing."
+        }
+      ],
+      "sourceBlockId": "b-fl-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-chamber",
+      "front": [
+        {
+          "text": "Why do ion chambers fail in FLASH beams?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Ion recombination at very high dose per pulse makes them under-read; use alanine, film, TLD."
+        }
+      ],
+      "sourceBlockId": "b-fl-dosim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-proton",
+      "front": [
+        {
+          "text": "Cost of transmission-mode proton FLASH?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Bragg peak falls beyond the patient: no distal sparing."
+        }
+      ],
+      "sourceBlockId": "b-fl-beams",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-first",
+      "front": [
+        {
+          "text": "First human FLASH treatment?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Lausanne 2019: cutaneous T-cell lymphoma, 15 Gy in about 90 ms with 5.6 MeV electrons; complete response, mild skin reaction."
+        }
+      ],
+      "sourceBlockId": "b-fl-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-fast01",
+      "front": [
+        {
+          "text": "FAST-01 design and result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "10 patients, 12 limb bone metastases, 8 Gy proton FLASH; feasible, pain relief at 8 of 12 sites, mild toxicity."
+        }
+      ],
+      "sourceBlockId": "b-fl-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-fast02",
+      "front": [
+        {
+          "text": "FAST-02 (2026)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Proton FLASH 8 Gy to one rib or scapula metastasis in each of 10 patients: complete pain response 6, partial 3; no grade 2 or higher related toxicity."
+        }
+      ],
+      "sourceBlockId": "b-fl-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-bystabs",
+      "front": [
+        {
+          "text": "Bystander versus abscopal?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Bystander: short range, neighbouring cells in the irradiated tissue. Abscopal: distant unirradiated site, systemic."
+        }
+      ],
+      "sourceBlockId": "b-fl-sfrt-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-valley-lymph",
+      "front": [
+        {
+          "text": "Valley dose some groups keep to protect lymphocytes?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Below about 1 to 2 Gy (unproven)."
+        }
+      ],
+      "sourceBlockId": "b-fl-immune-zones",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-pulsar",
+      "front": [
+        {
+          "text": "What is PULSAR?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Personalised ultrafractionated stereotactic adaptive RT: ablative pulses spaced weeks apart for immune and anatomical adaptation."
+        }
+      ],
+      "sourceBlockId": "b-fl-timing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-griddose",
+      "front": [
+        {
+          "text": "Commonest GRID dose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "One fraction of 15 or 18 Gy to the peaks, then conventional RT."
+        }
+      ],
+      "sourceBlockId": "b-fl-grid-tech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-moh",
+      "front": [
+        {
+          "text": "Mohiuddin 1990 GRID result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "22 bulky tumours, 10 to 15 Gy single GRID: palliation in 21 of 22."
+        }
+      ],
+      "sourceBlockId": "b-fl-grid-evid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-snider",
+      "front": [
+        {
+          "text": "Snider 2020 GRID sarcoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "15 Gy GRID then 45 to 50.4 Gy preop: pCR in about a third of high-grade STS, half of extremity tumours; LC 85%."
+        }
+      ],
+      "sourceBlockId": "b-fl-grid-evid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-vertex",
+      "front": [
+        {
+          "text": "Lattice vertex size and spacing?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Spheres about 1 to 1.5 cm, commonly 2 to 5 cm apart, inside the GTV away from organs at risk."
+        }
+      ],
+      "sourceBlockId": "b-fl-lattice-tech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-cx",
+      "front": [
+        {
+          "text": "Lattice in far-advanced cervix (Amendola 2020)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "24 Gy in 3 to vertices with cisplatin, then about 40 to 45 Gy CRT, no brachytherapy: pelvic control 100% at 16 months."
+        }
+      ],
+      "sourceBlockId": "b-fl-lattice-evid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-lite",
+      "front": [
+        {
+          "text": "LITE SABR M1 dose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "66.7 Gy in 5 to 1.5 cm vertices, 20 Gy in 5 to the whole tumour; phase I, met its 90-day safety endpoint."
+        }
+      ],
+      "sourceBlockId": "b-fl-lattice-evid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-40",
+      "front": [
+        {
+          "text": "What must follow GRID for durable control?"
+        }
+      ],
+      "back": [
+        {
+          "text": "At least 40 Gy of conventional RT."
+        }
+      ],
+      "sourceBlockId": "b-fl-pearl-40",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1660 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "tbi-technique-tmi",
+    "title": "TBI technique and TMI/TMLI: extended-distance set-up, dosimetry, lung shielding, dose rate, boosts and marrow-targeted IMRT",
+    "book": "perez-brady-8e",
+    "chapter": 15,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "TBI dosimetry",
+      "Lung blocks in TBI",
+      "TBI dose rate",
+      "Total marrow and lymphoid irradiation",
+      "VMAT TBI"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1295,
+      "to": 1346
+    },
+    "guidelines": [
+      "AAPM Report 17 (TG-29): physical aspects of total and half body photon irradiation",
+      "AAPM TG-51 calibration protocol",
+      "ILROG TBI guidelines (Wong, IJROBP 2018)",
+      "ESTRO-ACROP and SIOPE recommendations for myeloablative TBI in children (Radiother Oncol 2022)",
+      "ACR-ASTRO practice parameter for total body irradiation",
+      "Wong JYC et al. TMI and TMLI review, Lancet Oncol 2020"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-tt-lungrelapse",
+    "q-tt-doserate"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tt-setup",
+      "level": 1,
+      "text": "Set-up: extended distance, patient position and dose uniformity",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-tt-aims",
+      "content": [
+        {
+          "text": "Classic TBI aims at a "
+        },
+        {
+          "text": "uniform dose through the whole body",
+          "bold": true
+        },
+        {
+          "text": ", because the targets are everywhere: host stem cells in marrow niches, circulating and tissue leukaemia cells, and host immune cells. Uniform means within "
+        },
+        {
+          "text": "plus or minus 10% of the prescription",
+          "bold": true
+        },
+        {
+          "text": " (AAPM TG-29), and plus or minus 5% is usually achievable. Precision matters more than in most palliative work: in TBI and hemibody series a "
+        },
+        {
+          "text": "5% change in lung dose shifted pneumonitis incidence by about 20%",
+          "bold": true
+        },
+        {
+          "text": ", and pneumonitis can kill. Once a course has begun, fractions cannot simply be postponed, because the chemotherapy and graft timetable is fixed. So "
+        },
+        {
+          "text": "a programme needs a fully commissioned back-up machine",
+          "bold": true
+        },
+        {
+          "text": ", in the same department or nearby, before it treats its first patient."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tt-ssd",
+      "content": [
+        {
+          "text": "A standard linear accelerator field is at most about 40 x 40 cm at 100 cm. To cover a whole adult, TBI moves the patient to an "
+        },
+        {
+          "text": "extended distance of about 2 to 6 m",
+          "bold": true
+        },
+        {
+          "text": ". In a room long enough for 4 to 5 m, one square field at full collimator opening, with the patient along its diagonal, covers a typical adult. In shorter rooms, the body is covered by abutting fields, by moving the couch under the beam, or by sweeping the beam across a still patient. A single large field is now the most common approach: it avoids junction dosimetry, and it avoids the worry that blood cells circulating through sequential fields get less dose. Dedicated twin-source cobalt units, which treat both sides at once, survive in a few centres."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tt-positions",
+      "caption": "TBI patient positions (our comparison)",
+      "rowHeaders": true,
+      "columns": [
+        "Position and beams",
+        "Advantages",
+        "Drawbacks"
+      ],
+      "rows": [
+        {
+          "id": "r-tt-pos-1",
+          "cells": [
+            [
+              {
+                "text": "Standing or sitting with a support frame, AP/PA"
+              }
+            ],
+            [
+              {
+                "text": "AP/PA thickness is smaller than lateral, so dose is more uniform; lung blocks are easy to place"
+              }
+            ],
+            [
+              {
+                "text": "Tiring; orthostatic hypotension in sick patients; reproducibility of a standing patient"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tt-pos-2",
+          "cells": [
+            [
+              {
+                "text": "Lying on the floor or a low couch under a vertical beam, AP then PA"
+              }
+            ],
+            [
+              {
+                "text": "Comfortable; AP/PA uniformity"
+              }
+            ],
+            [
+              {
+                "text": "Needs a room and couch arrangement for a vertical beam at distance"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tt-pos-3",
+          "cells": [
+            [
+              {
+                "text": "Lateral decubitus, horizontal beam, AP/PA"
+              }
+            ],
+            [
+              {
+                "text": "Lying down with AP/PA geometry; blocks on a tray in front of the chest"
+              }
+            ],
+            [
+              {
+                "text": "Turning between fields; positioning lung blocks for each fraction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tt-pos-4",
+          "cells": [
+            [
+              {
+                "text": "Supine with bilateral (lateral) horizontal beams"
+              }
+            ],
+            [
+              {
+                "text": "Most comfortable and reproducible; arms help shield lungs; good for small children or with higher energy"
+              }
+            ],
+            [
+              {
+                "text": "Larger lateral separation gives less uniform dose in adults; needs compensators; the arm may not cover the lung in children"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tt-setup-img",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "d181b081a0aa10d19f5a452095fc765db91401128a8647126eabbcbe3ab96eee",
+        "width": 720,
+        "height": 280
+      },
+      "alt": "Two line drawings. Left: a patient lying on a dedicated couch in a lateral TBI set-up, with an absorber block at the head end, a dark lung shield over the chest inside a thermoplastic-type shell, and a pillow under the bent knees. Right: a linear accelerator turned to a horizontal beam, the patient on a couch at a source-to-surface distance of 400 cm, and an imaging panel 5 cm behind the couch.",
+      "caption": "One extended-distance TBI arrangement: the patient lies on a dedicated couch with a lung shield held in a marked shell, about 4 m from a horizontal beam; an imager behind the couch can check dose in transit.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Patient set-up and linac arrangement for extended-distance TBI (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577935/",
+        "licence": "cc-by-4.0",
+        "credit": "Figure: J Appl Clin Med Phys 2026;27(9):e70790, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      },
+      "longDescription": "Panel (a), patient set-up: a cross-section of a patient lying on a dedicated couch, seen from the foot end of the beam. A square absorber sits at the head end. Over the chest is a dark, irregular lung shield inside a shell that marks where the shield goes; a note explains the shell marks the shield position and is removed during treatment. A triangular pillow supports the bent knees. Panel (b), arrangement: on the left a linear accelerator rotated 90 degrees so its beam points horizontally; on the right the patient (a RANDO phantom in the study) lies on the dedicated couch, with a flat TBI imager standing behind it. Labelled distances: source to axis 350 cm, source to surface 400 cm, and a 5 cm gap between the couch and the imager."
+    },
+    {
+      "type": "question",
+      "id": "b-q-tt-position",
+      "questionId": "q-tt-position"
+    },
+    {
+      "type": "heading",
+      "id": "h-tt-dosim",
+      "level": 1,
+      "text": "Dosimetry, dose rate, prescription and quality assurance",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-tt-calib",
+      "content": [
+        {
+          "text": "Standard beam data do not apply at 4 m with a huge field and scatter from walls and floor, so a qualified physicist commissions TBI for its own geometry. "
+        },
+        {
+          "text": "AAPM Report 17 (TG-29)",
+          "bold": true
+        },
+        {
+          "text": " remains the reference for large-field dosimetry. Calibration should be traceable to "
+        },
+        {
+          "text": "TG-51",
+          "bold": true
+        },
+        {
+          "text": ": calibrate the machine at standard distance, then measure a correction factor that relates output at the TBI reference point (in a patient-sized phantom under treatment conditions) to the TG-51 reference. Measure depth dose and off-axis profiles at the treatment distance, including the field corners. Verify independently (TLD or OSLD calibrated on another linac) and check the planning model on an anthropomorphic phantom."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tt-spoiler",
+      "content": [
+        {
+          "text": "Megavoltage beams spare the skin, but in TBI the skin and the tissue just under it must be treated (leukaemia cutis, superficial lymphatics). A "
+        },
+        {
+          "text": "beam spoiler",
+          "bold": true
+        },
+        {
+          "text": ", a sheet of acrylic close to the patient, generates scattered electrons that raise the surface dose to "
+        },
+        {
+          "text": "over 90% of the prescription",
+          "bold": true
+        },
+        {
+          "text": "; bolus does the same locally. The spoiler also changes the build-up region, so its effect must be measured at commissioning. Calibrating at a depth of "
+        },
+        {
+          "text": "5 cm or more",
+          "bold": true
+        },
+        {
+          "text": " keeps spoiler electrons from distorting the calibration."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tt-doserate",
+      "content": [
+        {
+          "text": "Many protocols cap the "
+        },
+        {
+          "text": "midplane dose rate at about 5 to 20 cGy/min",
+          "bold": true
+        },
+        {
+          "text": " (0.05 to 0.20 Gy/min). A linac's nominal rate is set at standard distance, and the inverse-square law lowers it at 4 m; the physicist picks a machine setting, and if needed a custom "
+        },
+        {
+          "text": "attenuator",
+          "bold": true
+        },
+        {
+          "text": " in the beam, so the patient's dose rate stays under the protocol limit. Low dose rate was critical for single-fraction TBI, where higher rates clearly raised pneumonitis. "
+        },
+        {
+          "text": "With fractionation, the case is weaker",
+          "bold": true
+        },
+        {
+          "text": ": some non-randomised series link higher instantaneous rates to lung toxicity, others find total lung dose matters more. Low rates make each fraction long, often "
+        },
+        {
+          "text": "30 to 40 minutes",
+          "bold": true
+        },
+        {
+          "text": ", so comfort and a reproducible position matter."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tt-spoiler",
+      "questionId": "q-tt-spoiler"
+    },
+    {
+      "type": "text",
+      "id": "b-tt-planning",
+      "content": [
+        {
+          "text": "Most planning systems are commissioned for distances near 100 cm, so many centres calculate TBI monitor units with an in-house program or by hand from measured data; newer systems can be modelled for extended distance. Patient geometry comes from body thickness measured at chosen points or, better, a "
+        },
+        {
+          "text": "whole-body CT",
+          "bold": true
+        },
+        {
+          "text": " (essential for IMRT techniques). Dose varies across the body for four reasons: "
+        },
+        {
+          "text": "attenuation along the beam",
+          "bold": true
+        },
+        {
+          "text": " (worse with thick patients and low energy), "
+        },
+        {
+          "text": "changing contour",
+          "bold": true
+        },
+        {
+          "text": " from head to feet, "
+        },
+        {
+          "text": "tissue density",
+          "bold": true
+        },
+        {
+          "text": " (lungs), and "
+        },
+        {
+          "text": "off-axis falloff",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Missing-tissue compensators",
+          "bold": true
+        },
+        {
+          "text": ", stacks of thin brass plates on the tray, even out thickness along the head-to-foot axis; because they sit near the source, a small slip is magnified at 4 m (a head-and-neck compensator mounted too low under-doses the shoulders). Without correction for lung density, "
+        },
+        {
+          "text": "AP/PA dose in the chest can exceed the prescription by about 10% to 24%",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tt-prescribe",
+      "content": [
+        {
+          "text": "Because techniques differ, two centres can prescribe the same number and deliver different doses. A useful prescription states: the "
+        },
+        {
+          "text": "reference point",
+          "bold": true
+        },
+        {
+          "text": " (TG-29's example is the "
+        },
+        {
+          "text": "midplane at the umbilicus",
+          "bold": true
+        },
+        {
+          "text": "), the total dose, number of fractions, fractions per day and the minimum interval (6 hours or more), the "
+        },
+        {
+          "text": "acceptable range",
+          "bold": true
+        },
+        {
+          "text": " at any point in the body (TG-29's example allows minus 5% to plus 10%), the "
+        },
+        {
+          "text": "lung dose limit",
+          "bold": true
+        },
+        {
+          "text": " (TG-29's example caps lung at 85% of prescription), and the dose rate. Report what was achieved: measured doses at key points, and with CT planning, DVHs for the target and organs."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tt-qa",
+      "content": [
+        {
+          "text": "Quality assurance has three layers. Periodic checks of TBI calibration and beam characteristics. An "
+        },
+        {
+          "text": "independent physics check",
+          "bold": true
+        },
+        {
+          "text": " of each plan and any custom compensator. And "
+        },
+        {
+          "text": "in vivo dosimetry on the first fraction for every patient",
+          "bold": true
+        },
+        {
+          "text": ", with diodes (several sites at once, near real time), TLD or OSLD calibrated in the TBI beam; beam-on time and compensators are then adjusted for the remaining fractions, since weight loss and set-up change the dose."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tt-doserate",
+      "questionId": "q-tt-doserate"
+    },
+    {
+      "type": "heading",
+      "id": "h-tt-lung",
+      "level": 1,
+      "text": "Shielding lungs and other organs, and boosting sanctuary sites",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-tt-lungshield",
+      "content": [
+        {
+          "text": "Lung is the dose-limiting organ, and shielding it lowers pneumonitis, all else being equal; it matters most when lung function is already poor. But "
+        },
+        {
+          "text": "over-shielding costs relapse",
+          "bold": true
+        },
+        {
+          "text": ". At the Institut Gustave Roussy (Girinsky, IJROBP 1994), 85 patients given 10 Gy in one fraction were randomised to lung doses of "
+        },
+        {
+          "text": "6 Gy or 8 Gy",
+          "bold": true
+        },
+        {
+          "text": ": relapse was higher with 6 Gy. Shielding also shields the ribs, sternum and mediastinum, where marrow and leukaemia live."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tt-shield-methods",
+      "caption": "Ways to reduce lung dose in conventional TBI (our comparison)",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "How",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-tt-sh-1",
+          "cells": [
+            [
+              {
+                "text": "Partial-transmission lung blocks (AP/PA)"
+              }
+            ],
+            [
+              {
+                "text": "Custom Cerrobend or lead blocks on a tray near the patient; transmission chosen to hit the lung target (from about 50% to 85% in different programmes); positions checked by portal imaging every fraction"
+              }
+            ],
+            [
+              {
+                "text": "Reproducing block position each fraction; edges that under-dose chest wall or leave lung unshielded"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tt-sh-2",
+          "cells": [
+            [
+              {
+                "text": "Electron boost to the chest wall under the blocks"
+              }
+            ],
+            [
+              {
+                "text": "Electrons restore dose to ribs and sternum shielded by the blocks"
+              }
+            ],
+            [
+              {
+                "text": "Photon-electron overlap, breast contour, unwanted dose to underlying lung; not every centre does it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tt-sh-3",
+          "cells": [
+            [
+              {
+                "text": "Brass compensators (lateral beams)"
+              }
+            ],
+            [
+              {
+                "text": "Thickness estimated from the chest film, confirmed on port films"
+              }
+            ],
+            [
+              {
+                "text": "Also lowers dose to mediastinum and chest wall"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tt-sh-4",
+          "cells": [
+            [
+              {
+                "text": "Arms (lateral beams)"
+              }
+            ],
+            [
+              {
+                "text": "Arms placed along the chest wall act as tissue shields"
+              }
+            ],
+            [
+              {
+                "text": "Imprecise; in children the arm may not cover the lung"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tt-sh-5",
+          "cells": [
+            [
+              {
+                "text": "IMRT or VMAT TBI"
+              }
+            ],
+            [
+              {
+                "text": "Lung, kidney and lens are organs with dose constraints in an inverse plan"
+              }
+            ],
+            [
+              {
+                "text": "Long planning and treatment; junctions; QA burden"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tt-lungrelapse",
+      "questionId": "q-tt-lungrelapse"
+    },
+    {
+      "type": "text",
+      "id": "b-tt-lungtargets",
+      "content": [
+        {
+          "text": "What lung dose to aim for? The 8e chapter gives principles rather than a number; newer guidance gives numbers. "
+        },
+        {
+          "text": "ILROG (2018)",
+          "bold": true
+        },
+        {
+          "text": " notes most centres keep the "
+        },
+        {
+          "text": "median lung dose about 8 to 10 Gy",
+          "bold": true
+        },
+        {
+          "text": " with fractionated 12 to 13.2 Gy TBI. The "
+        },
+        {
+          "text": "ESTRO-ACROP and SIOPE paediatric recommendations (2022)",
+          "bold": true
+        },
+        {
+          "text": " suggest considering a "
+        },
+        {
+          "text": "mean lung dose under 8 Gy",
+          "bold": true
+        },
+        {
+          "text": ", a "
+        },
+        {
+          "text": "mean kidney dose of 10 Gy or less",
+          "bold": true
+        },
+        {
+          "text": " and lens under 12 Gy where the target allows. FORUM capped lungs at 10 Gy. A recent analysis of conventional TBI found better overall survival when mean lung dose was "
+        },
+        {
+          "text": "8 Gy or less",
+          "bold": true
+        },
+        {
+          "text": ". When TBI is given for non-malignant disease (aplastic anaemia, immune deficiency), where suppression rather than kill is the goal, "
+        },
+        {
+          "text": "gonads and lenses can be shielded",
+          "bold": true
+        },
+        {
+          "text": " too; in leukaemia, "
+        },
+        {
+          "text": "lens shielding is not advised",
+          "bold": true
+        },
+        {
+          "text": " because leukaemia can relapse behind the eye."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tt-lens-trap",
+      "title": "Where people go wrong: shielding the eyes in leukaemia TBI",
+      "content": [
+        {
+          "text": "Lens shielding prevents cataract, and cataract is common after TBI, so it feels kind. But the block also shields the orbit, and "
+        },
+        {
+          "text": "retro-orbital leukaemia relapse",
+          "bold": true
+        },
+        {
+          "text": " has followed it. Cataract can be operated on; orbital relapse after transplant is often fatal. Shield lenses only in "
+        },
+        {
+          "text": "non-malignant",
+          "bold": true
+        },
+        {
+          "text": " indications."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tt-boosts",
+      "content": [
+        {
+          "text": "TBI reaches "
+        },
+        {
+          "text": "sanctuary sites",
+          "bold": true
+        },
+        {
+          "text": ", and the heaviest disease can be boosted. "
+        },
+        {
+          "text": "CNS",
+          "bold": true
+        },
+        {
+          "text": ": in ALL due for allogeneic transplant, prophylactic cranial radiation can be deferred and combined with TBI, bringing the cumulative cranial dose to about "
+        },
+        {
+          "text": "18 Gy",
+          "bold": true
+        },
+        {
+          "text": "; overt CNS disease may need more to brain (and spine), using lateral fields at "
+        },
+        {
+          "text": "1.5 to 2 Gy per fraction",
+          "bold": true
+        },
+        {
+          "text": ", with care after earlier cranial radiation. "
+        },
+        {
+          "text": "Testes",
+          "bold": true
+        },
+        {
+          "text": ": in boys and men with ALL, a boost of "
+        },
+        {
+          "text": "4 Gy (one or two fractions)",
+          "bold": true
+        },
+        {
+          "text": " with en face electrons or a photon field brings the testes to about 16 Gy cumulative; not every centre gives it, and the paediatric ESTRO-ACROP and SIOPE recommendations keep it for very high-risk boys. Plan every boost before TBI starts."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tt-lens",
+      "questionId": "q-tt-lens"
+    },
+    {
+      "type": "heading",
+      "id": "h-tt-tmi",
+      "level": 1,
+      "text": "TMI, TMLI and IMRT-based TBI",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-tt-tmi-def",
+      "content": [
+        {
+          "text": "Total marrow irradiation (TMI)",
+          "bold": true
+        },
+        {
+          "text": " uses large-field IMRT (helical tomotherapy or multi-isocentre VMAT) to treat the "
+        },
+        {
+          "text": "bones and marrow",
+          "bold": true
+        },
+        {
+          "text": " as the target and spare everything else. "
+        },
+        {
+          "text": "Total marrow and lymphoid irradiation (TMLI)",
+          "bold": true
+        },
+        {
+          "text": " adds the "
+        },
+        {
+          "text": "major lymph node chains and spleen",
+          "bold": true
+        },
+        {
+          "text": ", for the extra immune suppression an allogeneic graft needs; some protocols also give liver and brain about "
+        },
+        {
+          "text": "12 Gy",
+          "bold": true
+        },
+        {
+          "text": " while bone, nodes and spleen are escalated to "
+        },
+        {
+          "text": "20 Gy",
+          "bold": true
+        },
+        {
+          "text": ". Proposed in 2002, TMI raised four questions before the first patient: could the machines deliver it accurately, could dose be escalated safely, would the "
+        },
+        {
+          "text": "much higher dose rate (about 70 to 200 cGy/min, against under 20 to 30 cGy/min for TBI)",
+          "bold": true
+        },
+        {
+          "text": " add toxicity, and would sparing organs and circulating blood raise relapse? Early trials therefore enrolled patients with "
+        },
+        {
+          "text": "relapsed or refractory leukaemia",
+          "bold": true
+        },
+        {
+          "text": ", who had less than 20% survival and no standard transplant option."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tt-tmi-trials",
+      "caption": "Key TMI and TMLI results (mostly City of Hope; phase I and II, no randomised comparison with TBI)",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Regimen",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-tt-tm-1",
+          "cells": [
+            [
+              {
+                "text": "Relapsed or refractory acute leukaemia, age 60 or under (phase I, Stein, BBMT 2017; then phase II at 20 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "TMLI escalated 12 to 20 Gy in 1.5 to 2 Gy twice-daily fractions, with cyclophosphamide and etoposide"
+              }
+            ],
+            [
+              {
+                "text": "20 Gy recommended; phase II at 20 Gy: 2-year non-relapse mortality about 9%, overall survival about 48%, relapse-free survival about 33%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tt-tm-2",
+          "cells": [
+            [
+              {
+                "text": "Older or comorbid patients (reduced intensity)"
+              }
+            ],
+            [
+              {
+                "text": "TMLI 12 Gy added to fludarabine-melphalan"
+              }
+            ],
+            [
+              {
+                "text": "5-year overall survival about 42% and event-free survival about 41% at median follow-up 7.4 years"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tt-tm-3",
+          "cells": [
+            [
+              {
+                "text": "Haploidentical donors (Al Malki 2022, phase I)"
+              }
+            ],
+            [
+              {
+                "text": "TMLI up to 20 Gy with fludarabine, cyclophosphamide and post-transplant cyclophosphamide"
+              }
+            ],
+            [
+              {
+                "text": "20 Gy recommended; 2-year overall survival about 64%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tt-tm-4",
+          "cells": [
+            [
+              {
+                "text": "Acute leukaemia in remission (replacing TBI)"
+              }
+            ],
+            [
+              {
+                "text": "TMLI 20 Gy with post-transplant cyclophosphamide; TMLI 12 Gy with cyclophosphamide or etoposide (Haraldsson 2021)"
+              }
+            ],
+            [
+              {
+                "text": "2-year overall survival about 87% and relapse-free survival about 83%; GVHD-free relapse-free survival better than historical TBI controls at the same centres"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tt-tm-5",
+          "cells": [
+            [
+              {
+                "text": "Myeloma, tandem autologous (Somlo, Giebel)"
+              }
+            ],
+            [
+              {
+                "text": "TMI 10 to 18 Gy with melphalan"
+              }
+            ],
+            [
+              {
+                "text": "Recommended dose about 16 Gy in one series; feasible with melphalan"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tt-vmat-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "d1774de8a6c017a23e1fc66593e763168d045f36bc4b1f77f76ad757f22024c5",
+        "width": 676,
+        "height": 598
+      },
+      "alt": "Four CT images with dose colour washes from a VMAT total body irradiation plan. Top row: axial slices through the upper chest; the body is covered in green and yellow while both lungs appear blue (left) or uncoloured (right). Bottom row: coronal whole-body images; the colour wash covers the body from head to feet, the lungs are blue or uncoloured, and both kidneys are outlined.",
+      "caption": "VMAT TBI for 12 Gy: the 8 Gy wash (left) covers the whole body, while the 95% wash (about 11.4 Gy, right) leaves the lungs out. Inverse planning lowers lung dose without physical blocks.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Coronal and axial dose distributions of a VMAT TBI plan (Figures 2 to 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13401526/",
+        "licence": "cc-by-4.0",
+        "credit": "Figure: Clin Transl Oncol 2026;28(8):3527-38, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      },
+      "longDescription": "The figure has four panels from one treatment plan. In the upper left axial slice the colour wash starts at 8 Gy: the chest wall, mediastinum and arms are green to yellow (about 11 to 13 Gy) and both lungs are blue (about 8 to 10 Gy). In the upper right slice only doses of 95% of 12 Gy and above are coloured; the lungs are dark, meaning they receive less than 11.4 Gy. The lower panels are coronal views of the same plan with the same two thresholds; the body from skull to feet is covered, the lungs are cooler, and the kidneys are outlined as structures."
+    },
+    {
+      "type": "question",
+      "id": "b-q-tt-tmlidef",
+      "questionId": "q-tt-tmlidef"
+    },
+    {
+      "type": "text",
+      "id": "b-tt-tmi-tox",
+      "content": [
+        {
+          "text": "Have the early fears come true? So far, "
+        },
+        {
+          "text": "not in the series reported",
+          "bold": true
+        },
+        {
+          "text": ". Shinde and colleagues found cumulative pneumonitis of about "
+        },
+        {
+          "text": "0.7%",
+          "bold": true
+        },
+        {
+          "text": ", no nephropathy, cataract about "
+        },
+        {
+          "text": "7%",
+          "bold": true
+        },
+        {
+          "text": " and hypothyroidism about "
+        },
+        {
+          "text": "6%",
+          "bold": true
+        },
+        {
+          "text": " after TMI or TMLI up to about 19 Gy; a mean lung dose of "
+        },
+        {
+          "text": "8 Gy or less",
+          "bold": true
+        },
+        {
+          "text": " was linked to less lung infection and pneumonitis. Extramedullary relapse did not rise compared with TBI, engraftment did not suffer, and the dose-rate concern is eased by laboratory and clinical data showing "
+        },
+        {
+          "text": "dose-rate effects mainly below about 30 cGy/min and becoming negligible above about 50 cGy/min",
+          "bold": true
+        },
+        {
+          "text": ". ILROG (2018) is more cautious, noting that techniques delivering several Gy per minute might add organ toxicity. "
+        },
+        {
+          "text": "IMRT can also deliver ordinary TBI",
+          "bold": true
+        },
+        {
+          "text": " (12 Gy to the whole body with lung and kidney constraints): it removes the uncertainty of placing transmission blocks, but like conventional TBI it cannot escalate dose. All of this rests on phase I and II data; "
+        },
+        {
+          "text": "no randomised trial against TBI has reported",
+          "bold": true
+        },
+        {
+          "text": " (as of late 2026). Randomised phase II trials have begun, for example TMLI against TBI, both 12 Gy with cyclophosphamide, before haploidentical transplant for adult ALL (NCT06564545, not yet reporting)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tt-tmi-more",
+      "content": [
+        {
+          "text": "Other TMI settings worth knowing.",
+          "bold": true
+        },
+        {
+          "text": " Shorter schedules with larger fractions (3 Gy to 15 to 18 Gy, or 4 to 5 Gy to 8 to 10 Gy) have been tested; TMI added to fludarabine-busulfan in older patients reached a recommended dose of about 6 to 9 Gy; 9 to 12 Gy TMI with reduced-intensity drugs has been used for relapse after a first allograft; and TMLI has been combined with radiolabelled antibodies. In haploidentical grafts, TMLI has also been paired with regulatory T-cell-enriched grafts in place of drug GVHD prophylaxis. For "
+        },
+        {
+          "text": "IMRT-delivered TBI",
+          "bold": true
+        },
+        {
+          "text": ", published protocols typically ask for about 12 Gy to the body PTV with a mean lung dose under about 8 Gy, a mean kidney dose under about 8 to 10 Gy, and the lens as low as the target allows; helical tomotherapy series report pneumonitis in well under 5% at those lung doses."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tt-india",
+      "content": [
+        {
+          "text": "Most Indian TBI is still delivered at extended distance on a linear accelerator, and the bunker length decides the set-up: a short room means a lateral couch technique or abutting fields, and the physics team must commission whatever geometry the room allows. Image-guided TMLI has been done in India: "
+        },
+        {
+          "text": "Apollo Proton Cancer Centre, Chennai",
+          "bold": true
+        },
+        {
+          "text": " reported helical tomotherapy TMLI 12 Gy in six twice-daily fractions in five adults, with about "
+        },
+        {
+          "text": "9 hours in the treatment room",
+          "bold": true
+        },
+        {
+          "text": " and over 60 staff-hours per patient. That resource cost, not the planning skill, is the main barrier in busy Indian departments; VMAT-based TBI on a conventional linac is a cheaper route to lung sparing without blocks."
+        }
+      ],
+      "sources": [
+        "Chilukuri S et al. Radiat Oncol J 2020 (Apollo Proton Cancer Centre)",
+        "AAPM Report 17 (TG-29)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tt-tmi-evidence",
+      "questionId": "q-tt-tmi-evidence"
+    },
+    {
+      "type": "summary",
+      "id": "b-tt-summary",
+      "points": [
+        {
+          "id": "p-tt-1",
+          "text": [
+            {
+              "text": "Extended distance 2 to 6 m; one big field is commonest; AP/PA more uniform, lateral more comfortable."
+            }
+          ]
+        },
+        {
+          "id": "p-tt-2",
+          "text": [
+            {
+              "text": "Uniformity plus or minus 10% (5% achievable); a 5% lung-dose error shifts pneumonitis about 20%."
+            }
+          ]
+        },
+        {
+          "id": "p-tt-3",
+          "text": [
+            {
+              "text": "TG-29 physics, TG-51-traceable calibration, spoiler for skin, dose rate about 5 to 20 cGy/min, in vivo dosimetry on day 1."
+            }
+          ]
+        },
+        {
+          "id": "p-tt-4",
+          "text": [
+            {
+              "text": "Prescribe to midplane at umbilicus with limits; state lung dose and rate; keep a back-up machine."
+            }
+          ]
+        },
+        {
+          "id": "p-tt-5",
+          "text": [
+            {
+              "text": "Lung median 8 to 10 Gy (ILROG), mean under 8 Gy in children; lung 6 Gy raised relapse; no lens shielding in leukaemia."
+            }
+          ]
+        },
+        {
+          "id": "p-tt-6",
+          "text": [
+            {
+              "text": "Boosts: CNS to about 18 Gy, testes 4 Gy in selected ALL."
+            }
+          ]
+        },
+        {
+          "id": "p-tt-7",
+          "text": [
+            {
+              "text": "TMI/TMLI: marrow (plus nodes, spleen) to 12 to 20 Gy with low organ toxicity; phase II only."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tt-position",
+      "stem": "A centre is choosing between AP/PA and bilateral (lateral) opposed fields for adult TBI. What is the main dosimetric advantage of AP/PA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It gives a higher dose rate at midplane"
+        },
+        {
+          "key": "B",
+          "text": "The body is thinner front to back than side to side, so dose along the beam is more uniform"
+        },
+        {
+          "key": "C",
+          "text": "It needs no lung shielding because the arms cover the lungs"
+        },
+        {
+          "key": "D",
+          "text": "It allows a single fraction without pneumonitis risk"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Dose rate depends on distance, machine output and attenuators, not on the beam direction.",
+          "C": "Arm shielding of the lungs belongs to the lateral technique, not AP/PA.",
+          "D": "No beam arrangement makes single-fraction TBI safe for the lungs; that is a fractionation and lung-dose question."
+        },
+        "whyRight": "Adults are thinner in the **anteroposterior direction**, so opposed AP/PA beams give **less variation along the beam path** than lateral beams, especially with higher photon energy. Lateral set-ups are comfortable and suit small children, but need compensators and rely on the arms or brass to reduce lung dose.",
+        "memoryCues": [
+          "Thin direction, even dose: AP/PA.",
+          "Lateral: comfort, arms, compensators."
+        ],
+        "allOptions": {
+          "A": "Wrong: distance decides dose rate.",
+          "B": "Correct.",
+          "C": "Wrong: describes the lateral technique.",
+          "D": "Wrong: unrelated."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 15"
+          },
+          {
+            "source": "AAPM Report 17 (TG-29)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "technique"
+      ],
+      "teaches": [
+        "b-tt-positions"
+      ]
+    },
+    {
+      "id": "q-tt-spoiler",
+      "stem": "A boy with ALL and leukaemia cutis is planned for 12 Gy TBI with 6 MV photons at 4 m. What is the purpose of the acrylic screen placed just in front of him?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To attenuate the beam so the dose rate stays below 15 cGy/min"
+        },
+        {
+          "key": "B",
+          "text": "To raise the skin dose towards the prescription by generating scattered electrons"
+        },
+        {
+          "key": "C",
+          "text": "To shield the lungs during each fraction"
+        },
+        {
+          "key": "D",
+          "text": "To flatten the beam profile at the corners of the field"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An attenuator in the beam can lower dose rate, and a screen does attenuate a little, but that is not why it sits next to the patient.",
+          "C": "Lung shielding uses metal partial-transmission blocks or compensators, not a uniform acrylic sheet.",
+          "D": "Off-axis uniformity is handled by geometry and compensators; the screen covers the whole field equally."
+        },
+        "whyRight": "The **beam spoiler** produces scattered electrons that deposit dose near the surface, raising **skin dose to more than 90%** of the prescription, which matters when leukaemia sits in the skin. Its effect on the build-up region must be measured at commissioning.",
+        "memoryCues": [
+          "Spoiler: electrons for the skin.",
+          "Blocks for the lungs, attenuators for dose rate."
+        ],
+        "allOptions": {
+          "A": "Wrong: that is an attenuator.",
+          "B": "Correct.",
+          "C": "Wrong: lung blocks do that.",
+          "D": "Wrong: not its role."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 15"
+          },
+          {
+            "source": "AAPM Report 17 (TG-29)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics"
+      ],
+      "teaches": [
+        "b-tt-spoiler"
+      ]
+    },
+    {
+      "id": "q-tt-doserate",
+      "stem": "Your linac delivers 600 MU/min at 100 cm. The TBI protocol caps the midplane dose rate at 15 cGy/min and the patient is at 4 m. After setting the lowest nominal rate, the calculated midplane rate is still 18 cGy/min. What is the right step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accept it: dose rate does not matter with fractionation"
+        },
+        {
+          "key": "B",
+          "text": "Place a custom attenuator in the beam (or move the patient further) to bring the rate under the limit"
+        },
+        {
+          "key": "C",
+          "text": "Shorten each fraction by giving three fractions a day instead of two"
+        },
+        {
+          "key": "D",
+          "text": "Remove the beam spoiler to reduce the dose rate"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The dose-rate effect is smaller with fractionation, but the protocol limit is still a protocol requirement and the evidence is mixed.",
+          "C": "Fraction size and number do not change the instantaneous dose rate.",
+          "D": "The spoiler is there for skin dose; removing it under-doses the surface and changes the rate only slightly."
+        },
+        "whyRight": "Midplane dose rate depends on **distance (inverse square)** and the **nominal rate**. When the lowest setting is still too high, add a **custom attenuator** or increase distance. Keep the spoiler for skin dose, and state the rate in the prescription.",
+        "memoryCues": [
+          "Too fast at 4 m: attenuate or step back.",
+          "Inverse square sets the TBI dose rate."
+        ],
+        "allOptions": {
+          "A": "Wrong: follow the protocol.",
+          "B": "Correct.",
+          "C": "Wrong: no effect on rate.",
+          "D": "Wrong: compromises skin dose."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 15"
+          },
+          {
+            "source": "AAPM Report 17 (TG-29)"
+          },
+          {
+            "source": "ESTRO-ACROP and SIOPE paediatric TBI recommendations 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "dose rate"
+      ],
+      "teaches": [
+        "b-tt-doserate"
+      ]
+    },
+    {
+      "id": "q-tt-lungrelapse",
+      "stem": "To lower pneumonitis risk in single-fraction 10 Gy TBI, a centre randomised patients to lung doses of 6 Gy or 8 Gy. What did it find with 6 Gy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No change in pneumonitis or relapse"
+        },
+        {
+          "key": "B",
+          "text": "Less pneumonitis with no cost"
+        },
+        {
+          "key": "C",
+          "text": "More leukaemia relapse"
+        },
+        {
+          "key": "D",
+          "text": "More graft failure but less relapse"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The trial did show a difference, so 'no change' misremembers it.",
+          "B": "Shielding does lower pneumonitis, which makes 'no cost' feel natural; but the cost appeared as relapse.",
+          "D": "Lower dose to the lungs could plausibly impair engraftment, but the reported effect was on relapse."
+        },
+        "whyRight": "In the Institut Gustave Roussy trial (Girinsky, IJROBP 1994), reducing lung dose to **6 Gy** rather than 8 Gy was followed by **more relapse**. Over-shielding protects lungs at the cost of leukaemia control in shielded tissue (lung, ribs, mediastinum), which is why centres aim for a lung dose of roughly 8 to 10 Gy with fractionated TBI rather than as low as possible.",
+        "memoryCues": [
+          "Shield the lung, not the leukaemia.",
+          "6 Gy lungs: more relapse."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Wrong: relapse rose.",
+          "C": "Correct.",
+          "D": "Wrong: relapse rose."
+        },
+        "references": [
+          {
+            "source": "Girinsky T et al. IJROBP 1994;30:821"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 15"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lung",
+        "trials"
+      ],
+      "teaches": [
+        "b-tt-lungshield"
+      ]
+    },
+    {
+      "id": "q-tt-lens",
+      "stem": "A 9-year-old with severe aplastic anaemia and a 7-year-old with high-risk ALL are both booked for TBI-containing conditioning. In which child is lens shielding reasonable?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both, because cataract is the commonest late effect of TBI"
+        },
+        {
+          "key": "B",
+          "text": "Neither, because shielding makes the dose non-uniform"
+        },
+        {
+          "key": "C",
+          "text": "Only the child with aplastic anaemia"
+        },
+        {
+          "key": "D",
+          "text": "Only the child with ALL, because the higher TBI dose makes cataract more likely"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cataract is indeed common after TBI, which makes shielding feel kind for everyone; in leukaemia the orbit must be treated.",
+          "B": "Uniformity is a goal for the targets, but deliberate shielding of non-target organs is accepted when there is nothing to treat there.",
+          "D": "The higher dose does raise cataract risk, but in ALL the cost of shielding is retro-orbital relapse."
+        },
+        "whyRight": "In **non-malignant** disease TBI is for immune suppression, so the lenses (and gonads) can be shielded. In **leukaemia**, lens shielding risks **retro-orbital relapse**; cataract can be treated surgically.",
+        "memoryCues": [
+          "Shield lenses only when there is no leukaemia to miss."
+        ],
+        "allOptions": {
+          "A": "Wrong: not in leukaemia.",
+          "B": "Wrong: shielding is acceptable in non-malignant disease.",
+          "C": "Correct.",
+          "D": "Wrong: risks orbital relapse."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 15"
+          },
+          {
+            "source": "ILROG TBI guidelines (Wong, IJROBP 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "toxicity",
+        "technique"
+      ],
+      "teaches": [
+        "b-tt-lungtargets",
+        "b-tt-lens-trap"
+      ]
+    },
+    {
+      "id": "q-tt-tmlidef",
+      "stem": "What does TMLI add to TMI?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The lungs and kidneys as targets at a reduced dose"
+        },
+        {
+          "key": "B",
+          "text": "The major lymph node chains and the spleen as targets"
+        },
+        {
+          "key": "C",
+          "text": "A cranial boost to 24 Gy for every patient"
+        },
+        {
+          "key": "D",
+          "text": "Whole-skin coverage with electrons"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lungs and kidneys appear in TMI plans, but as organs at risk to be spared, not targets.",
+          "C": "Brain is included at about 12 Gy in some protocols, which makes a CNS boost feel part of the definition, but it is not universal.",
+          "D": "Skin coverage is total skin electron therapy, a different technique for mycosis fungoides."
+        },
+        "whyRight": "**TMI** targets bone and marrow. **TMLI** adds **lymph node chains and spleen**, for the extra host immune suppression an allogeneic graft needs; some protocols also give liver and brain about 12 Gy while escalating marrow and nodes to 20 Gy.",
+        "memoryCues": [
+          "M for marrow, L for lymph nodes and spleen."
+        ],
+        "allOptions": {
+          "A": "Wrong: those are organs at risk.",
+          "B": "Correct.",
+          "C": "Wrong: not standard.",
+          "D": "Wrong: that is TSET."
+        },
+        "references": [
+          {
+            "source": "Wong JYC et al. Lancet Oncol 2020"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 15"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "TMI"
+      ],
+      "teaches": [
+        "b-tt-tmi-def"
+      ]
+    },
+    {
+      "id": "q-tt-tmi-evidence",
+      "stem": "A transplant physician asks whether TMLI should now replace TBI for all adults with ALL in remission. What is the most accurate reply?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes: a randomised trial showed TMLI 20 Gy superior to TBI 12 Gy"
+        },
+        {
+          "key": "B",
+          "text": "No: TMLI raised extramedullary relapse because organs and blood were under-dosed"
+        },
+        {
+          "key": "C",
+          "text": "Not yet: phase I and II results are promising, with low organ toxicity, but there is no randomised comparison with TBI"
+        },
+        {
+          "key": "D",
+          "text": "No: the high dose rate of TMLI caused fatal pneumonitis in early studies"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The single-arm results are striking enough to feel like proof, but they were compared with historical controls, not randomised.",
+          "B": "This was the early worry, and it is logical, but series have not shown more extramedullary relapse.",
+          "D": "Dose rate was the other early worry; reported pneumonitis has been very low (about 0.7% in one large series)."
+        },
+        "whyRight": "TMLI is supported by **phase I and II** data (mostly City of Hope) showing feasible escalation to 20 Gy, low organ toxicity and no rise in extramedullary relapse, with results better than **historical** TBI controls. **No randomised trial** against TBI has reported, so it remains a technique for trials and experienced centres; FORUM-era TBI remains the evidence-based standard in ALL.",
+        "memoryCues": [
+          "TMLI: promising, single-arm, not yet proven."
+        ],
+        "allOptions": {
+          "A": "Wrong: no such trial.",
+          "B": "Wrong: not seen.",
+          "C": "Correct.",
+          "D": "Wrong: pneumonitis was low."
+        },
+        "references": [
+          {
+            "source": "Wong JYC et al. Lancet Oncol 2020"
+          },
+          {
+            "source": "Stein A et al. Biol Blood Marrow Transplant 2017"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 15"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "TMI",
+        "evidence"
+      ],
+      "teaches": [
+        "b-tt-tmi-tox",
+        "b-tt-tmi-trials"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tt-uniform",
+      "front": "Dose uniformity standard for TBI?",
+      "back": "Within plus or minus 10% of prescription (TG-29); plus or minus 5% usually achievable.",
+      "sourceBlockId": "b-tt-aims",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-lung5",
+      "front": "Why does lung dose precision matter so much in TBI?",
+      "back": "About a 5% change in lung dose shifted pneumonitis incidence by about 20%.",
+      "sourceBlockId": "b-tt-aims",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-backup",
+      "front": "One non-negotiable for starting a TBI service?",
+      "back": "A commissioned back-up TBI machine, because fractions cannot wait once conditioning starts.",
+      "sourceBlockId": "b-tt-aims",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-ssd",
+      "front": "Usual TBI treatment distance and why?",
+      "back": "About 2 to 6 m (often 4 to 5 m): a 40 x 40 cm field grows large enough to cover the whole patient.",
+      "sourceBlockId": "b-tt-ssd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-tg29",
+      "front": "Reference report for TBI physics?",
+      "back": "AAPM Report 17 (TG-29); calibrate traceable to TG-51 via a TBI-geometry correction factor.",
+      "sourceBlockId": "b-tt-calib",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-spoiler",
+      "front": "What does a beam spoiler do in TBI?",
+      "back": "Scattered electrons raise skin dose above 90% of prescription; calibrate at 5 cm or deeper.",
+      "sourceBlockId": "b-tt-spoiler",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-rate",
+      "front": "Usual TBI dose-rate cap at midplane?",
+      "back": "About 5 to 20 cGy/min; achieved by distance, nominal rate and attenuators.",
+      "sourceBlockId": "b-tt-doserate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-presc",
+      "front": "TG-29 example prescription point and limits?",
+      "back": "Midplane at the umbilicus; all points within minus 5% to plus 10%; lungs no more than 85% of prescription.",
+      "sourceBlockId": "b-tt-prescribe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-invivo",
+      "front": "When is in vivo dosimetry done in TBI?",
+      "back": "On the first fraction for every patient (diodes, TLD or OSLD), then adjust beam-on time or compensators.",
+      "sourceBlockId": "b-tt-qa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-girinsky",
+      "front": "Lung 6 Gy vs 8 Gy with 10 Gy single TBI (Girinsky 1994)?",
+      "back": "More relapse with 6 Gy: over-shielding costs leukaemia control.",
+      "sourceBlockId": "b-tt-lungshield",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-mld",
+      "front": "Modern lung dose targets in TBI?",
+      "back": "ILROG: median lung about 8 to 10 Gy. Children (ESTRO-ACROP/SIOPE): mean under 8 Gy; kidney 10 Gy or less.",
+      "sourceBlockId": "b-tt-lungtargets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-lens",
+      "front": "Shield the lens in leukaemia TBI?",
+      "back": "No: risk of retro-orbital relapse. Shield lenses and gonads only in non-malignant disease.",
+      "sourceBlockId": "b-tt-lungtargets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-boost",
+      "front": "Typical CNS and testicular boosts with TBI?",
+      "back": "CNS to about 18 Gy cumulative (1.5 to 2 Gy fractions); testes 4 Gy in 1 or 2 fractions to about 16 Gy.",
+      "sourceBlockId": "b-tt-boosts",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-tmi",
+      "front": "TMI vs TMLI targets?",
+      "back": "TMI: bone and marrow. TMLI: adds lymph node chains and spleen (sometimes liver and brain at 12 Gy).",
+      "sourceBlockId": "b-tt-tmi-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-tmirate",
+      "front": "TMI dose rate compared with TBI?",
+      "back": "About 70 to 200 cGy/min vs under 20 to 30 cGy/min; dose-rate effects mostly below about 30 cGy/min.",
+      "sourceBlockId": "b-tt-tmi-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-coh",
+      "front": "TMLI 20 Gy phase II in relapsed or refractory leukaemia?",
+      "back": "2-year non-relapse mortality about 9%, OS about 48%, RFS about 33%.",
+      "sourceBlockId": "b-tt-tmi-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-shinde",
+      "front": "Organ toxicity after TMI/TMLI (Shinde)?",
+      "back": "Pneumonitis about 0.7%, nephropathy 0%, cataract about 7%, hypothyroidism about 6%; MLD 8 Gy or less helps.",
+      "sourceBlockId": "b-tt-tmi-tox",
+      "kind": "manual"
+    }
+  ]
+}

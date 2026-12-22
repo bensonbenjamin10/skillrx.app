@@ -1,0 +1,1840 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "particle-physics-rbe",
+    "title": "Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty",
+    "book": "perez-brady-8e",
+    "chapter": 20,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Bragg peak",
+      "Spread-out Bragg peak",
+      "Proton RBE 1.1",
+      "Gy(RBE)",
+      "Range uncertainty in proton therapy",
+      "Robust optimisation proton planning",
+      "Linear energy transfer particle beams"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1475,
+      "to": 1527
+    },
+    "guidelines": [
+      "ICRU Report 78: Prescribing, recording and reporting proton-beam therapy (2007)",
+      "ICRU Report 93: Prescribing, recording and reporting light ion beam therapy (2016)",
+      "AAPM TG-256: Relative biological effectiveness in proton therapy (Paganetti et al., Med Phys 2019)",
+      "Paganetti H. Range uncertainties in proton therapy and the role of Monte Carlo simulations (Phys Med Biol 2012)",
+      "NCI workshop on proton therapy for children: brainstem guidance (Haas-Kogan et al., IJROBP 2018)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-pp-integral",
+    "q-pp-rbe"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pp-why",
+      "level": 1,
+      "text": "Why particles: the therapeutic ratio and integral dose",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pp-ratio",
+      "content": [
+        {
+          "text": "Every radiation decision trades tumour control against harm to normal tissue. Dose, fractionation, overall time, drugs and patient factors all shift that balance, but the single biggest lever is the "
+        },
+        {
+          "text": "dose distribution",
+          "bold": true
+        },
+        {
+          "text": ": how much dose the target gets compared with everything else. A photon beam is most intense near the skin, passes through the target and keeps going out the far side, so "
+        },
+        {
+          "text": "most of the energy of a photon plan lands outside the target",
+          "bold": true
+        },
+        {
+          "text": ". Charged particles behave differently: they have a finite range set by their energy, so a beam can be made to stop at the far edge of the tumour. The core argument for particles is therefore not a new biology but "
+        },
+        {
+          "text": "less dose to tissue that does not need it",
+          "bold": true
+        },
+        {
+          "text": ": lower entrance dose and no exit dose (protons) or almost none (heavier ions)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pp-redistribute",
+      "content": [
+        {
+          "text": "IMRT, VMAT and stereotactic techniques improve the high-dose region, but they do it by "
+        },
+        {
+          "text": "spreading the unwanted dose",
+          "bold": true
+        },
+        {
+          "text": " over more beams and more tissue. Total energy left in the patient (the "
+        },
+        {
+          "text": "integral dose",
+          "bold": true
+        },
+        {
+          "text": ") does not fall; it is moved into a wider low-dose bath. A proton plan typically leaves "
+        },
+        {
+          "text": "half or less of the integral dose",
+          "bold": true
+        },
+        {
+          "text": " of the best photon plan. Lower integral dose can be spent three ways: "
+        },
+        {
+          "text": "fewer complications",
+          "bold": true
+        },
+        {
+          "text": " at the same tumour dose, "
+        },
+        {
+          "text": "dose escalation",
+          "bold": true
+        },
+        {
+          "text": " for better control, or "
+        },
+        {
+          "text": "hypofractionation",
+          "bold": true
+        },
+        {
+          "text": " for convenience and cost."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pp-move-pearl",
+      "content": [
+        {
+          "text": "IMRT moves the low dose; protons remove it.",
+          "bold": true
+        },
+        {
+          "text": " When the harm you fear comes from a large volume getting a small dose (a child's brain, the whole-body bath of craniospinal radiation, lymphocytes in circulating blood, the heart in mediastinal lymphoma), protons have the most to offer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pp-lowdose",
+      "content": [
+        {
+          "text": "Why low dose matters even though conventional dose limits focus on high-dose points: "
+        },
+        {
+          "text": "second cancers",
+          "bold": true
+        },
+        {
+          "text": " need years to appear; "
+        },
+        {
+          "text": "neurocognitive decline",
+          "bold": true
+        },
+        {
+          "text": " in children needs formal testing to detect and has no clear dose threshold; "
+        },
+        {
+          "text": "lymphopenia",
+          "bold": true
+        },
+        {
+          "text": " rises with the volume of blood-rich tissue irradiated, and severe lymphopenia predicts worse survival in glioblastoma, lung and oesophageal cancer; "
+        },
+        {
+          "text": "cardiac events",
+          "bold": true
+        },
+        {
+          "text": " rise with mean heart dose. Short follow-up and crude toxicity scoring therefore "
+        },
+        {
+          "text": "underestimate",
+          "bold": true
+        },
+        {
+          "text": " what the photon low-dose bath costs."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pp-neutrons",
+      "content": [
+        {
+          "text": "Early proton systems scattered the beam through brass and lead, producing "
+        },
+        {
+          "text": "secondary neutrons",
+          "bold": true
+        },
+        {
+          "text": " that reach the whole body; Hall warned in 2006 that this could cancel the second-cancer advantage. Modern "
+        },
+        {
+          "text": "pencil-beam scanning",
+          "bold": true
+        },
+        {
+          "text": " makes far fewer neutrons, and clinical data point the other way: a Harvard cohort matched to SEER photon patients (Chung 2013) and a National Cancer Database analysis (Xiang 2020) both found "
+        },
+        {
+          "text": "fewer second cancers after protons",
+          "bold": true
+        },
+        {
+          "text": " than after photons. Neutron contamination is now judged a smaller late-effect concern than the extra integral dose of photon plans."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pp-beams-table",
+      "caption": "The beams compared: what each does physically and biologically",
+      "rowHeaders": true,
+      "columns": [
+        "Beam",
+        "Depth-dose shape",
+        "LET (keV/µm, clinical range)",
+        "RBE used clinically",
+        "Oxygen effect"
+      ],
+      "rows": [
+        {
+          "id": "r-pp-ph",
+          "cells": [
+            [
+              {
+                "text": "Photons (MV x-rays)"
+              }
+            ],
+            [
+              {
+                "text": "Build-up then slow fall; exit dose"
+              }
+            ],
+            [
+              {
+                "text": "Low (about 0.2-2)"
+              }
+            ],
+            [
+              {
+                "text": "1 (reference)"
+              }
+            ],
+            [
+              {
+                "text": "Full (OER about 2.5-3)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pp-p",
+          "cells": [
+            [
+              {
+                "text": "Protons"
+              }
+            ],
+            [
+              {
+                "text": "Low plateau, Bragg peak, "
+              },
+              {
+                "text": "no dose beyond the range",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 2-10, rising at the end of range"
+              }
+            ],
+            [
+              {
+                "text": "1.1",
+                "bold": true
+              },
+              {
+                "text": " (fixed)"
+              }
+            ],
+            [
+              {
+                "text": "Essentially as for photons"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pp-he",
+          "cells": [
+            [
+              {
+                "text": "Helium ions"
+              }
+            ],
+            [
+              {
+                "text": "Sharper peak than protons, very small tail"
+              }
+            ],
+            [
+              {
+                "text": "About 4-40"
+              }
+            ],
+            [
+              {
+                "text": "About 1.3 or more; model-based"
+              }
+            ],
+            [
+              {
+                "text": "Slightly less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pp-c",
+          "cells": [
+            [
+              {
+                "text": "Carbon ions"
+              }
+            ],
+            [
+              {
+                "text": "Sharpest peak, "
+              },
+              {
+                "text": "fragmentation tail",
+                "bold": true
+              },
+              {
+                "text": " beyond it"
+              }
+            ],
+            [
+              {
+                "text": "Above 100 in the peak"
+              }
+            ],
+            [
+              {
+                "text": "About 2-3 or more; "
+              },
+              {
+                "text": "model-based",
+                "bold": true
+              },
+              {
+                "text": " (LEM or MKM)"
+              }
+            ],
+            [
+              {
+                "text": "Reduced",
+                "bold": true
+              },
+              {
+                "text": " in the peak"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pp-n",
+          "cells": [
+            [
+              {
+                "text": "Fast neutrons"
+              }
+            ],
+            [
+              {
+                "text": "No Bragg peak",
+                "bold": true
+              },
+              {
+                "text": "; attenuate like photons"
+              }
+            ],
+            [
+              {
+                "text": "About 20-100 along the whole path"
+              }
+            ],
+            [
+              {
+                "text": "About 3 (varies by tissue and fraction size)"
+              }
+            ],
+            [
+              {
+                "text": "Reduced"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pp-q-integral",
+      "questionId": "q-pp-integral"
+    },
+    {
+      "type": "heading",
+      "id": "h-pp-bragg",
+      "level": 1,
+      "text": "The Bragg peak and how a target is covered",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pp-bragg",
+      "content": [
+        {
+          "text": "A proton or ion loses energy mainly by many small collisions with atomic electrons, changing direction very little. The energy lost per unit path (the "
+        },
+        {
+          "text": "stopping power",
+          "bold": true
+        },
+        {
+          "text": ") rises as the particle slows, roughly with the inverse square of its velocity (the "
+        },
+        {
+          "text": "Bethe-Bloch",
+          "bold": true
+        },
+        {
+          "text": " relation). So dose stays low and flat over most of the path and then climbs steeply in the last few millimetres before the particle stops: the "
+        },
+        {
+          "text": "Bragg peak",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Range is set by energy",
+          "bold": true
+        },
+        {
+          "text": ": a beam of about "
+        },
+        {
+          "text": "230 MeV",
+          "bold": true
+        },
+        {
+          "text": " reaches roughly 30 cm in water, enough for any deep target, and clinical protons at that energy travel at about 60% of the speed of light. Beyond the peak a proton beam deposits essentially nothing. Carbon and heavier ions break up in nuclear collisions, and the lighter fragments travel past the peak to leave a small "
+        },
+        {
+          "text": "fragmentation tail",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pp-sobp",
+      "content": [
+        {
+          "text": "A single (pristine) Bragg peak is only millimetres wide, far thinner than a tumour. Stacking peaks of stepwise lower energy, each given the right weight, builds a "
+        },
+        {
+          "text": "spread-out Bragg peak (SOBP)",
+          "bold": true
+        },
+        {
+          "text": " with a flat top as wide as the target is deep. The price is entrance dose: every shallower peak adds its own plateau, so "
+        },
+        {
+          "text": "the wider the SOBP, the higher the entrance dose",
+          "bold": true
+        },
+        {
+          "text": " relative to the target. The fall-off at the far end stays steep (a few millimetres from 80% to 20%), while the "
+        },
+        {
+          "text": "lateral penumbra widens with depth",
+          "bold": true
+        },
+        {
+          "text": " as protons scatter, so at depth a proton field edge can be no sharper than a photon edge."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pp-sobp-image",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "29cd8bc61eab076e1c960379196438007ce668972bb0712d10687b2713fa1980",
+        "width": 748,
+        "height": 466
+      },
+      "alt": "Graph of dose against depth. Green curves show several proton Bragg peaks of increasing depth and height, each with a low flat plateau and a sharp peak. A red curve, their sum, rises from a moderate entrance dose to a flat high plateau and then drops steeply to zero. An orange dashed x-ray curve peaks near the surface and falls slowly with depth without reaching zero.",
+      "longDescription": "Horizontal axis: depth; vertical axis: dose. Seven green pristine Bragg curves start at different low plateau heights and peak at progressively greater depths; the deepest is tallest. Their weighted sum, drawn in red, starts at a moderate entrance level, rises to a flat high plateau that spans the band of peaks, and falls almost vertically to zero just beyond the deepest peak. An orange dashed x-ray curve rises to a maximum close to the surface, then declines steadily with depth and is still well above zero beyond the end of the red plateau.",
+      "caption": "How a spread-out Bragg peak is built: weighted pristine peaks (green) add up to a flat high-dose region (red) that ends abruptly, unlike an x-ray beam (orange dashed), which peaks near the surface and continues past the target. Note how the summed curve carries a higher entrance dose than any single peak.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Pristine Bragg peaks summed into a spread-out Bragg peak, compared with an x-ray depth-dose curve (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12985106/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Cancers (Basel) 2026;18(5):885, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-pp-edge-trap",
+      "title": "Where people go wrong: trusting the distal edge",
+      "content": [
+        {
+          "text": "The steepest edge of a proton beam is the "
+        },
+        {
+          "text": "distal fall-off",
+          "bold": true
+        },
+        {
+          "text": ", and it is also the "
+        },
+        {
+          "text": "least certain",
+          "bold": true
+        },
+        {
+          "text": " one: its position depends on the stopping power of every tissue upstream, and the biological effect is highest there. Never let a single beam stop just in front of the brainstem, optic chiasm or spinal cord. Put the critical organ "
+        },
+        {
+          "text": "beside",
+          "bold": true
+        },
+        {
+          "text": " the beam, where the lateral edge is predictable, or share the edge among several beams."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pp-q-sobp",
+      "questionId": "q-pp-sobp"
+    },
+    {
+      "type": "heading",
+      "id": "h-pp-rbe",
+      "level": 1,
+      "text": "LET and RBE: what Gy(RBE) means",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-pp-let",
+      "content": [
+        {
+          "text": "Linear energy transfer (LET)",
+          "bold": true
+        },
+        {
+          "text": " is the energy given up per micrometre of track. As a particle slows, its ionisations crowd closer together, so LET climbs through the Bragg peak and is "
+        },
+        {
+          "text": "highest at the distal edge, just past the peak",
+          "bold": true
+        },
+        {
+          "text": ". Clinical protons span only about 2 to 10 keV/µm, helium about 4 to 40, and carbon well over 100 in its peak. Sparse, low-LET radiation usually needs two separate tracks to break both DNA strands close together; a single high-LET track can cause "
+        },
+        {
+          "text": "clustered, complex double-strand breaks",
+          "bold": true
+        },
+        {
+          "text": " that repair poorly. That is why, dose for dose, high-LET radiation kills more cells."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pp-rbe",
+      "content": [
+        {
+          "text": "Relative biological effectiveness (RBE)",
+          "bold": true
+        },
+        {
+          "text": " is the photon dose divided by the particle dose that gives the same effect. Particle prescriptions are written in "
+        },
+        {
+          "text": "Gy(RBE)",
+          "bold": true
+        },
+        {
+          "text": ": physical dose multiplied by an RBE factor (ICRU 78; older reports used \"CGE\" or \"GyE\"). For protons, every clinic applies a "
+        },
+        {
+          "text": "fixed RBE of 1.1",
+          "bold": true
+        },
+        {
+          "text": ", an average taken mostly from the middle of the SOBP in animal and cell studies. The true proton RBE is "
+        },
+        {
+          "text": "not constant",
+          "bold": true
+        },
+        {
+          "text": ": it rises with LET towards the end of range, with lower dose per fraction, and in tissues with a low α/β. Models give values from about "
+        },
+        {
+          "text": "1.3 to above 2",
+          "bold": true
+        },
+        {
+          "text": " in the distal peak, which acts like an extra 1 to 2 mm of "
+        },
+        {
+          "text": "biological range",
+          "bold": true
+        },
+        {
+          "text": " beyond the physical one. AAPM TG-256 (2019) advised keeping 1.1 for prescribing but taking the distal rise into account when choosing beams near critical organs."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pp-rbe-table",
+      "caption": "What pushes proton RBE above 1.1, and what to do about it",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "Direction",
+        "Clinical consequence"
+      ],
+      "rows": [
+        {
+          "id": "r-rbe-let",
+          "cells": [
+            [
+              {
+                "text": "Higher LET (end of range, distal edge)"
+              }
+            ],
+            [
+              {
+                "text": "RBE rises steeply"
+              }
+            ],
+            [
+              {
+                "text": "Do not end beams in a critical organ; use several beam angles; review LET maps"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rbe-dpf",
+          "cells": [
+            [
+              {
+                "text": "Lower dose per fraction"
+              }
+            ],
+            [
+              {
+                "text": "RBE rises"
+              }
+            ],
+            [
+              {
+                "text": "Normal tissues at the edge of a field (getting small doses) may be hit harder than calculated"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rbe-ab",
+          "cells": [
+            [
+              {
+                "text": "Low α/β tissue (brain, cord, late-responding tissue; prostate)"
+              }
+            ],
+            [
+              {
+                "text": "RBE rises"
+              }
+            ],
+            [
+              {
+                "text": "Late CNS effects are the main worry; prostate may gain if high LET is placed inside it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rbe-end",
+          "cells": [
+            [
+              {
+                "text": "Endpoint and cell type"
+              }
+            ],
+            [
+              {
+                "text": "Varies"
+              }
+            ],
+            [
+              {
+                "text": "Single RBE values from cell lines do not transfer directly to patients"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pp-brainstem-trap",
+      "title": "Where people go wrong: forgetting the end of range in a child's posterior fossa",
+      "content": [
+        {
+          "text": "Brainstem injury",
+          "bold": true
+        },
+        {
+          "text": " after proton therapy for posterior fossa tumours in children drew attention to the distal RBE rise. The NCI workshop report (Haas-Kogan 2018) pooled 671 children from the three largest US centres: symptomatic brainstem toxicity was about "
+        },
+        {
+          "text": "2.4%",
+          "bold": true
+        },
+        {
+          "text": ", and at one centre grade 2 or worse toxicity fell from about 13% to none after its planning rules were tightened. The centres' goals converge: brainstem "
+        },
+        {
+          "text": "D50% below about 52.4 Gy(RBE)",
+          "bold": true
+        },
+        {
+          "text": " and a "
+        },
+        {
+          "text": "small-volume maximum (0.1 cm³) below about 56.6 to 58 Gy(RBE)",
+          "bold": true
+        },
+        {
+          "text": ", with "
+        },
+        {
+          "text": "no beam ending in the brainstem",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "three or more beams",
+          "bold": true
+        },
+        {
+          "text": " so no single distal edge dominates."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pp-letopt",
+      "content": [
+        {
+          "text": "LET can now be shown on the planning system as its own map, and "
+        },
+        {
+          "text": "LET-guided optimisation",
+          "bold": true
+        },
+        {
+          "text": " is available in at least one commercial system. The aim is a plan with the same physical dose but with high-LET regions moved "
+        },
+        {
+          "text": "into the target",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "out of organs at risk",
+          "bold": true
+        },
+        {
+          "text": ". In prostate plans, for example, opposed lateral beams have traditionally ended their peaks in the margin beyond the gland; ending them inside the prostate instead could raise the effective dose to a tumour with a low α/β. These ideas are promising but "
+        },
+        {
+          "text": "not yet tested in trials",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pp-carbon-rbe",
+      "content": [
+        {
+          "text": "For carbon ions the RBE is larger (about 2 to 3 or more) and varies much more, so it cannot be a single number: it is calculated voxel by voxel by a model. Two models are in use: the "
+        },
+        {
+          "text": "Local Effect Model (LEM)",
+          "bold": true
+        },
+        {
+          "text": ", from GSI and used at the German and some European centres, and the "
+        },
+        {
+          "text": "Microdosimetric Kinetic Model (MKM)",
+          "bold": true
+        },
+        {
+          "text": ", from NIRS and used in Japan. The two give "
+        },
+        {
+          "text": "different biological doses for the same physical plan",
+          "bold": true
+        },
+        {
+          "text": ". In the Heidelberg randomised IPI trial of protons versus carbon for prostate cancer, biochemical control was "
+        },
+        {
+          "text": "worse with carbon",
+          "bold": true
+        },
+        {
+          "text": ", and the investigators concluded that LEM I with α/β of 2 Gy had "
+        },
+        {
+          "text": "overestimated the carbon RBE",
+          "bold": true
+        },
+        {
+          "text": ", so the tumour was underdosed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pp-oer",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "oxygen enhancement ratio (OER)",
+          "bold": true
+        },
+        {
+          "text": " is the dose needed under hypoxia divided by the dose needed with oxygen for the same kill. For photons and protons it is about "
+        },
+        {
+          "text": "2.5 to 3",
+          "bold": true
+        },
+        {
+          "text": ", so hypoxic cells are a real source of failure. The OER starts to fall once LET passes about 60 keV/µm and approaches 1 at about 200 keV/µm (Hall and Giaccia), because direct, clustered damage needs no oxygen to be fixed; the 8e chapter places the clinically useful reduction at LETs above 200 to 300 keV/µm. Carbon ions reach these LETs only in and just beyond the Bragg peak, which is the basis for using them in "
+        },
+        {
+          "text": "hypoxic, radioresistant tumours",
+          "bold": true
+        },
+        {
+          "text": " (pancreas, cervix, sarcomas, mucosal melanoma). Protons give "
+        },
+        {
+          "text": "no meaningful hypoxia advantage",
+          "bold": true
+        },
+        {
+          "text": ". See \"Fractionation radiobiology: the five Rs and the linear-quadratic model\" for the oxygen effect itself."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pp-q-rbe",
+      "questionId": "q-pp-rbe"
+    },
+    {
+      "type": "question",
+      "id": "b-pp-q-distal",
+      "questionId": "q-pp-distal"
+    },
+    {
+      "type": "heading",
+      "id": "h-pp-range",
+      "level": 1,
+      "text": "Range uncertainty and robust planning",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-pp-range-src",
+      "content": [
+        {
+          "text": "A photon plan is forgiving: if the density along the path is a little wrong, the dose shifts a little. A proton plan is not: an error in "
+        },
+        {
+          "text": "water-equivalent depth",
+          "bold": true
+        },
+        {
+          "text": " moves the whole distal edge. The main sources are: the "
+        },
+        {
+          "text": "conversion of CT numbers to stopping power",
+          "bold": true
+        },
+        {
+          "text": " (the largest single source; a calibration curve maps Hounsfield units to stopping-power ratio, and tissues with the same HU can stop protons differently); "
+        },
+        {
+          "text": "CT artefacts",
+          "bold": true
+        },
+        {
+          "text": ", especially from metal; "
+        },
+        {
+          "text": "anatomy changes",
+          "bold": true
+        },
+        {
+          "text": " during treatment (weight loss, tumour shrinkage, fluid in sinuses, bowel gas, a growing cyst); "
+        },
+        {
+          "text": "set-up error and organ motion",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "dose calculation",
+          "bold": true
+        },
+        {
+          "text": " near interfaces of bone, air and soft tissue, where analytic algorithms err; and the "
+        },
+        {
+          "text": "biological range extension",
+          "bold": true
+        },
+        {
+          "text": " described above."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pp-margin-table",
+      "caption": "Margins: a photon PTV versus proton beam-specific margins",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Photon planning",
+        "Proton planning"
+      ],
+      "rows": [
+        {
+          "id": "r-m-what",
+          "cells": [
+            [
+              {
+                "text": "What the margin covers"
+              }
+            ],
+            [
+              {
+                "text": "Set-up error and motion, the same for every beam"
+              }
+            ],
+            [
+              {
+                "text": "Set-up error and motion "
+              },
+              {
+                "text": "laterally",
+                "bold": true
+              },
+              {
+                "text": ", plus "
+              },
+              {
+                "text": "range error along each beam",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-shape",
+          "cells": [
+            [
+              {
+                "text": "Shape"
+              }
+            ],
+            [
+              {
+                "text": "One PTV for the plan"
+              }
+            ],
+            [
+              {
+                "text": "A different margin for each beam",
+                "bold": true
+              },
+              {
+                "text": " (ICRU 78): wider distally and proximally"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-size",
+          "cells": [
+            [
+              {
+                "text": "Typical range margin"
+              }
+            ],
+            [
+              {
+                "text": "Not applicable"
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "3.5% of the range plus 1 to 3 mm",
+                "bold": true
+              },
+              {
+                "text": " (centre-specific; for example 3.5% + 1 mm at MGH)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-ipt",
+          "cells": [
+            [
+              {
+                "text": "With IMPT"
+              }
+            ],
+            [
+              {
+                "text": "PTV is optimised"
+              }
+            ],
+            [
+              {
+                "text": "The CTV is optimised "
+              },
+              {
+                "text": "robustly",
+                "bold": true
+              },
+              {
+                "text": " against error scenarios; a PTV may be kept only for reporting"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-eval",
+          "cells": [
+            [
+              {
+                "text": "How the plan is checked"
+              }
+            ],
+            [
+              {
+                "text": "Nominal DVH"
+              }
+            ],
+            [
+              {
+                "text": "DVH bands",
+                "bold": true
+              },
+              {
+                "text": " across perturbed scenarios (for example ±3.5% range and 3 mm shifts); the worst case must pass"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pp-ptv",
+      "content": [
+        {
+          "text": "Why the PTV concept breaks down: a PTV assumes the dose cloud stays the same shape when the patient shifts. For protons the dose cloud "
+        },
+        {
+          "text": "changes shape",
+          "bold": true
+        },
+        {
+          "text": " whenever different tissue lies upstream, so a geometric expansion around the CTV no longer guarantees coverage. With pencil-beam scanning, centres therefore use "
+        },
+        {
+          "text": "robust optimisation",
+          "bold": true
+        },
+        {
+          "text": ": the optimiser plans on the CTV while considering many error scenarios at once (shifts in each direction combined with range over- and undershoots, sometimes thousands), and the result is judged on how tightly the scenario DVHs cluster. Graphics processors have cut this from days to minutes or hours."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pp-robust-trap",
+      "title": "Where people go wrong: approving the nominal plan",
+      "content": [
+        {
+          "text": "A beautiful nominal DVH means little for a proton plan. Ask for the "
+        },
+        {
+          "text": "robustness evaluation",
+          "bold": true
+        },
+        {
+          "text": " and look at the worst scenario for target coverage and for each serial organ. Then keep checking during treatment: weekly or more frequent "
+        },
+        {
+          "text": "verification CTs",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "replanning",
+          "bold": true
+        },
+        {
+          "text": " when anatomy changes. In one adult craniopharyngioma series, three of the five local recurrences occurred in the few patients whose cysts changed enough to need replanning, a reason for routine re-imaging of cystic tumours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pp-reduce",
+      "content": [
+        {
+          "text": "How the uncertainty is being shrunk: "
+        },
+        {
+          "text": "dual-energy CT",
+          "bold": true
+        },
+        {
+          "text": " (and photon-counting CT) estimates stopping power more directly than a single-energy calibration and allows smaller range margins; "
+        },
+        {
+          "text": "Monte Carlo dose calculation",
+          "bold": true
+        },
+        {
+          "text": ", now built into commercial planning systems, removes most interface errors; "
+        },
+        {
+          "text": "in-room cone-beam CT",
+          "bold": true
+        },
+        {
+          "text": " on proton gantries enables image guidance and online or offline adaptation; and "
+        },
+        {
+          "text": "in-vivo range verification",
+          "bold": true
+        },
+        {
+          "text": " (prompt-gamma imaging, PET imaging of activation products, proton radiography) aims to measure where the beam actually stopped."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pp-beam-pearl",
+      "content": [
+        {
+          "text": "Choose proton beam angles for what they pass through, not only where they point.",
+          "bold": true
+        },
+        {
+          "text": " Avoid paths through changing tissue (bowel gas, sinuses that may fill, a breast that swells), through metal or dense implants, and beams that stop in front of a serial organ. Prefer angles where the organ at risk sits beside the field, and use more than one beam so no single range error dominates."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pp-india",
+      "content": [
+        {
+          "text": "Both Indian proton centres treat with "
+        },
+        {
+          "text": "pencil-beam scanning",
+          "bold": true
+        },
+        {
+          "text": " (IBA systems: the Apollo Proton Cancer Centre in Chennai since January 2019 and Tata Memorial Centre's three-gantry centre at ACTREC, Navi Mumbai, since August 2023), so the planning skills a resident needs are "
+        },
+        {
+          "text": "robust IMPT optimisation and scenario review",
+          "bold": true
+        },
+        {
+          "text": ", not passive-scatter aperture design. Practical referral point: the planning CT must be done on the "
+        },
+        {
+          "text": "proton centre's own calibrated scanner",
+          "bold": true
+        },
+        {
+          "text": ", and metal fixation placed by the referring surgeon (titanium rods, dental work) adds range uncertainty, so talk to the proton team "
+        },
+        {
+          "text": "before surgery",
+          "bold": true
+        },
+        {
+          "text": " where a referral is likely."
+        }
+      ],
+      "sources": [
+        "ITN Online: Southern Asia's first proton therapy center begins treatments (January 2019)",
+        "ACTREC, Tata Memorial Centre: first patients treated with proton therapy (August 2023)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pp-q-ptv",
+      "questionId": "q-pp-ptv"
+    },
+    {
+      "type": "question",
+      "id": "b-pp-q-margin",
+      "questionId": "q-pp-margin"
+    },
+    {
+      "type": "summary",
+      "id": "b-pp-summary",
+      "points": [
+        {
+          "id": "p-pp1",
+          "text": [
+            {
+              "text": "Particles stop: lower entrance dose, no exit dose (protons). The gain is "
+            },
+            {
+              "text": "lower integral dose",
+              "bold": true
+            },
+            {
+              "text": ", about half that of photons."
+            }
+          ]
+        },
+        {
+          "id": "p-pp2",
+          "text": [
+            {
+              "text": "IMRT redistributes low dose; protons remove it. Biggest gains where low dose to large volumes matters (children, CSI, mediastinum)."
+            }
+          ]
+        },
+        {
+          "id": "p-pp3",
+          "text": [
+            {
+              "text": "SOBP = weighted pristine peaks; wider SOBP, higher entrance dose; sharp distal edge, lateral penumbra widens with depth."
+            }
+          ]
+        },
+        {
+          "id": "p-pp4",
+          "text": [
+            {
+              "text": "Proton RBE fixed at "
+            },
+            {
+              "text": "1.1",
+              "bold": true
+            },
+            {
+              "text": " (Gy(RBE) = Gy × 1.1); true RBE rises at the distal edge, low dose per fraction and low α/β."
+            }
+          ]
+        },
+        {
+          "id": "p-pp5",
+          "text": [
+            {
+              "text": "Carbon RBE is model-based (LEM in Europe, MKM in Japan); IPI trial: LEM I overestimated it in prostate."
+            }
+          ]
+        },
+        {
+          "id": "p-pp6",
+          "text": [
+            {
+              "text": "Low OER only at very high LET: carbon peak, not protons."
+            }
+          ]
+        },
+        {
+          "id": "p-pp7",
+          "text": [
+            {
+              "text": "Range margin about 3.5% + 1-3 mm per beam; robust optimisation on the CTV; judge the worst scenario; re-image and adapt."
+            }
+          ]
+        },
+        {
+          "id": "p-pp8",
+          "text": [
+            {
+              "text": "Never end a beam in a serial organ; children: brainstem D50% under about 52.4 Gy(RBE), three or more beams."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pp-integral",
+      "stem": "A paediatric radiation oncologist compares a VMAT plan and a pencil-beam proton plan for a 6-year-old with a suprasellar tumour. Both cover the target equally. Which difference is the main reason to prefer protons?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Protons give a higher biological dose to the tumour because their RBE is 1.1"
+        },
+        {
+          "key": "B",
+          "text": "The proton plan deposits much less total energy in non-target brain and body"
+        },
+        {
+          "key": "C",
+          "text": "Protons are less affected by tumour hypoxia"
+        },
+        {
+          "key": "D",
+          "text": "The proton plan has a sharper lateral penumbra at every depth"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "1.1 is a 10% correction already built into the prescription in Gy(RBE); the tumour gets the same biologically weighted dose with either plan.",
+          "C": "High-LET carbon ions reduce the oxygen effect; protons are low-LET and behave like photons in hypoxic tissue.",
+          "D": "The proton edge that is sharp is the distal fall-off. Laterally, a proton beam widens with depth and can be no sharper than a photon beam at depth."
+        },
+        "whyRight": "The case for protons in a child is the **integral dose**: no exit dose and a lower entrance dose mean far less low-dose exposure of the developing brain, cochleae, hippocampi and body. That is what is expected to reduce neurocognitive loss, endocrine damage and second cancers. Tumour control is not expected to change.",
+        "memoryCues": [
+          "Protons win on what they do not irradiate.",
+          "Same tumour dose, less body dose."
+        ],
+        "allOptions": {
+          "A": "RBE 1.1 is already in Gy(RBE).",
+          "B": "Correct.",
+          "C": "True of carbon, not protons.",
+          "D": "Distal edge is sharp; lateral is not, at depth."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          },
+          {
+            "source": "ICRU Report 78 (2007)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "paediatrics"
+      ],
+      "teaches": [
+        "b-pp-ratio",
+        "b-pp-redistribute"
+      ]
+    },
+    {
+      "id": "q-pp-sobp",
+      "stem": "A planner widens the spread-out Bragg peak of a single proton field from 4 cm to 10 cm to cover a thicker tumour at the same depth. What happens to the dose upstream of the target?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It falls, because the energy is spread over a wider region"
+        },
+        {
+          "key": "B",
+          "text": "It rises, because each added shallower peak brings its own entrance plateau"
+        },
+        {
+          "key": "C",
+          "text": "It is unchanged, because the entrance dose depends only on the deepest energy"
+        },
+        {
+          "key": "D",
+          "text": "It falls to zero once the SOBP reaches 10 cm"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Spreading feels like dilution, but the extra pristine peaks are delivered on top of each other, and their plateaus add up in front of the target.",
+          "C": "The deepest peak sets the range, but every shallower peak also passes through the entrance region.",
+          "D": "There is always an entrance dose for a charged particle beam; only the exit dose is absent."
+        },
+        "whyRight": "An SOBP is a weighted sum of pristine peaks of decreasing energy. Each shallower peak also deposits plateau dose in the tissue it crosses, so **entrance dose relative to the target rises as the SOBP widens**. Thick targets close to the skin therefore lose some of the proton advantage, and several beam angles are used to keep skin and entrance tissue doses down.",
+        "memoryCues": [
+          "Wider SOBP, heavier entrance.",
+          "No exit dose, but always an entrance dose."
+        ],
+        "allOptions": {
+          "A": "Plateaus add, not dilute.",
+          "B": "Correct.",
+          "C": "Shallower peaks also cross the entrance.",
+          "D": "Entrance dose never vanishes."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          },
+          {
+            "source": "ICRU Report 78 (2007)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "planning"
+      ],
+      "teaches": [
+        "b-pp-sobp"
+      ]
+    },
+    {
+      "id": "q-pp-rbe",
+      "stem": "A proton plan prescribes 54 Gy(RBE) in 30 fractions. What physical dose in gray does the target receive?",
+      "options": [
+        {
+          "key": "A",
+          "text": "54 Gy"
+        },
+        {
+          "key": "B",
+          "text": "About 49 Gy"
+        },
+        {
+          "key": "C",
+          "text": "About 59 Gy"
+        },
+        {
+          "key": "D",
+          "text": "It depends on the LET model used for that patient"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Gy(RBE) is a weighted dose; the physical dose is smaller because each gray of protons is treated as worth 1.1 gray of photons.",
+          "C": "Multiplying by 1.1 converts physical dose into Gy(RBE), not the other way round.",
+          "D": "Variable-RBE models exist for research and carbon planning, but clinical proton prescriptions use a fixed factor of 1.1."
+        },
+        "whyRight": "Gy(RBE) = physical dose × RBE. With the fixed proton RBE of **1.1**, 54 Gy(RBE) means **54 / 1.1, about 49 Gy** of physical dose. Machine output, QA and physics measurements are in physical gray; prescriptions and dose limits are in Gy(RBE).",
+        "memoryCues": [
+          "Physical × 1.1 = Gy(RBE).",
+          "Divide by 1.1 to get back to gray."
+        ],
+        "allOptions": {
+          "A": "That is the weighted dose.",
+          "B": "Correct: 54 / 1.1.",
+          "C": "Wrong direction.",
+          "D": "Fixed 1.1 for protons in practice."
+        },
+        "references": [
+          {
+            "source": "ICRU Report 78 (2007)"
+          },
+          {
+            "source": "AAPM TG-256 (Med Phys 2019)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "calculation"
+      ],
+      "teaches": [
+        "b-pp-rbe"
+      ]
+    },
+    {
+      "id": "q-pp-distal",
+      "stem": "A 4-year-old with a posterior fossa ependymoma has a proton plan in which one posterior beam stops just inside the brainstem. The physical dose there meets the limits. Why might the physicist still ask for a new beam arrangement?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The physical dose in the distal edge is uncertain, but the biological effect there is lower than calculated"
+        },
+        {
+          "key": "B",
+          "text": "The LET, and so the true RBE, is highest at the end of range, adding effective dose and about 1-2 mm of biological range in the brainstem"
+        },
+        {
+          "key": "C",
+          "text": "Secondary neutrons concentrate at the end of each beam"
+        },
+        {
+          "key": "D",
+          "text": "Ending a beam inside an organ makes the plan more robust to set-up error"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The uncertainty is real, but the biological effect at the distal edge is higher, not lower, than the fixed 1.1 assumes.",
+          "C": "Neutrons are produced along the beam line and in the patient and spread widely; they do not gather at the peak.",
+          "D": "Robustness falls, not rises, when a single distal edge lies in a critical organ, because a small range error moves the peak deeper."
+        },
+        "whyRight": "Proton **RBE rises with LET at the end of range**, so a beam that stops inside the brainstem gives it more biologically effective dose than the plan shows, and pushes the effective range 1 to 2 mm further. Add **range uncertainty** on top and the brainstem is doubly exposed. Paediatric proton centres (NCI workshop, 2018) ask for several beams, no beam ending in the brainstem, and strict brainstem dose goals.",
+        "memoryCues": [
+          "End of range = highest LET = highest RBE.",
+          "Organ beside the beam, not beyond it."
+        ],
+        "allOptions": {
+          "A": "Effect is higher, not lower.",
+          "B": "Correct.",
+          "C": "Neutrons do not cluster at the peak.",
+          "D": "Less robust, not more."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-256 (Med Phys 2019)"
+          },
+          {
+            "source": "Haas-Kogan D et al. IJROBP 2018"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "paediatrics",
+        "planning"
+      ],
+      "teaches": [
+        "b-pp-rbe",
+        "b-pp-rbe-table"
+      ]
+    },
+    {
+      "id": "q-pp-ptv",
+      "stem": "Why is a single uniform PTV expansion, as used for IMRT, not enough to make a proton plan safe?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Because protons have no lateral penumbra"
+        },
+        {
+          "key": "B",
+          "text": "Because a shift in position or tissue density changes the depth the protons reach, so the dose distribution itself changes shape"
+        },
+        {
+          "key": "C",
+          "text": "Because protons need no margin for set-up error"
+        },
+        {
+          "key": "D",
+          "text": "Because ICRU 78 forbids reporting a PTV for proton plans"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Protons do have a lateral penumbra, and it widens with depth.",
+          "C": "Set-up error affects protons laterally just as it affects photons; protons need range margins in addition.",
+          "D": "ICRU 78 allows a PTV for reporting; it recommends beam-specific margins for planning."
+        },
+        "whyRight": "For photons, shifting the patient barely changes the dose cloud, so a geometric PTV works. For protons, a shift or density change alters the **water-equivalent path**, moving the distal and proximal edges. Margins are therefore **specific to each beam** (lateral set-up margin plus range margin along the beam), or the plan is **robustly optimised** on the CTV across error scenarios.",
+        "memoryCues": [
+          "Photon dose cloud is rigid; proton dose cloud is soft.",
+          "Margin per beam, or robust optimisation."
+        ],
+        "allOptions": {
+          "A": "Lateral penumbra exists.",
+          "B": "Correct.",
+          "C": "Set-up margins are still needed.",
+          "D": "A PTV may be reported."
+        },
+        "references": [
+          {
+            "source": "ICRU Report 78 (2007)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "planning",
+        "physics"
+      ],
+      "teaches": [
+        "b-pp-margin-table",
+        "b-pp-ptv"
+      ]
+    },
+    {
+      "id": "q-pp-margin",
+      "stem": "A proton beam must reach a target whose distal edge lies at a water-equivalent depth of 20 cm. Using a range margin of 3.5% plus 1 mm, how far beyond the distal CTV edge should the beam range be set?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 mm"
+        },
+        {
+          "key": "B",
+          "text": "3.5 mm"
+        },
+        {
+          "key": "C",
+          "text": "8 mm"
+        },
+        {
+          "key": "D",
+          "text": "20 mm"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "1 mm is only the fixed part; the percentage part scales with depth.",
+          "B": "3.5 is the percentage, not a distance in millimetres.",
+          "D": "That would be 10% of the depth and would waste the distal fall-off on healthy tissue."
+        },
+        "whyRight": "The margin is **3.5% of the range plus a fixed amount**: 3.5% of 200 mm is 7 mm, plus 1 mm gives **8 mm** beyond the distal CTV edge. Deep targets need larger range margins, which is one reason the proton advantage shrinks for deep targets in heterogeneous tissue.",
+        "memoryCues": [
+          "Percentage of depth plus a few millimetres.",
+          "Deeper target, bigger range margin."
+        ],
+        "allOptions": {
+          "A": "Fixed part only.",
+          "B": "Mistakes % for mm.",
+          "C": "Correct: 7 + 1 mm.",
+          "D": "Far too large."
+        },
+        "references": [
+          {
+            "source": "Paganetti H. Phys Med Biol 2012"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "calculation",
+        "planning"
+      ],
+      "teaches": [
+        "b-pp-margin-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pp-core",
+      "front": "Core physical advantage of protons over photons?",
+      "back": "No exit dose and lower entrance dose, so roughly half the integral dose.",
+      "sourceBlockId": "b-pp-ratio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-imrt",
+      "front": "What does IMRT do to the low-dose bath compared with 3D-CRT?",
+      "back": "Spreads it over more tissue (redistributes it); integral dose does not fall.",
+      "sourceBlockId": "b-pp-redistribute",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-use",
+      "front": "Three ways to spend a lower integral dose?",
+      "back": "Fewer complications, dose escalation, hypofractionation.",
+      "sourceBlockId": "b-pp-redistribute",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-second",
+      "front": "Do modern clinical data show more or fewer second cancers after protons than photons?",
+      "back": "Fewer (Chung 2013 Harvard vs SEER; Xiang 2020 NCDB).",
+      "sourceBlockId": "b-pp-neutrons",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-bethe",
+      "front": "Why does dose peak at the end of a proton track?",
+      "back": "Stopping power rises as velocity falls (about 1/v², Bethe-Bloch).",
+      "sourceBlockId": "b-pp-bragg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-tail",
+      "front": "What lies beyond the Bragg peak of a carbon beam?",
+      "back": "A small fragmentation tail from lighter nuclear fragments.",
+      "sourceBlockId": "b-pp-bragg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-sobp-entrance",
+      "front": "Effect of widening the SOBP on entrance dose?",
+      "back": "Entrance dose rises relative to the target.",
+      "sourceBlockId": "b-pp-sobp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-rbe11",
+      "front": "Clinical proton RBE?",
+      "back": "A fixed 1.1 (Gy(RBE) = physical Gy × 1.1).",
+      "sourceBlockId": "b-pp-rbe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-rbe-up",
+      "front": "Three factors raising proton RBE above 1.1?",
+      "back": "High LET (end of range), low dose per fraction, low α/β tissue.",
+      "sourceBlockId": "b-pp-rbe-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-ipi",
+      "front": "Carbon RBE models, and the IPI trial lesson?",
+      "back": "LEM (Europe) and MKM (Japan) give different doses; in IPI (prostate) LEM I with α/β 2 Gy overestimated carbon RBE, so control was lower.",
+      "sourceBlockId": "b-pp-carbon-rbe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-oer",
+      "front": "Which beam reduces the oxygen effect: protons or carbon?",
+      "back": "Carbon, in its high-LET Bragg peak; protons behave like photons.",
+      "sourceBlockId": "b-pp-oer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-hu",
+      "front": "Largest single source of proton range uncertainty?",
+      "back": "Converting CT Hounsfield units to stopping-power ratio.",
+      "sourceBlockId": "b-pp-range-src",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-margin",
+      "front": "Typical proton range margin?",
+      "back": "About 3.5% of range plus 1-3 mm, set per beam.",
+      "sourceBlockId": "b-pp-margin-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-robust",
+      "front": "How is a pencil-beam proton plan checked for safety?",
+      "back": "Robustness evaluation: DVH bands over range and set-up error scenarios; worst case must pass.",
+      "sourceBlockId": "b-pp-ptv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-dect",
+      "front": "Imaging that reduces range uncertainty?",
+      "back": "Dual-energy CT stopping-power estimation (plus Monte Carlo dose and in-vivo range checks).",
+      "sourceBlockId": "b-pp-reduce",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pp-brainstem",
+      "front": "Proton brainstem goals in children (NCI workshop 2018)?",
+      "back": "D50% below about 52.4 Gy(RBE), 0.1 cm³ maximum below about 56.6-58 Gy(RBE); three or more beams, none ending in the brainstem.",
+      "sourceBlockId": "b-pp-brainstem-trap",
+      "kind": "manual"
+    }
+  ]
+}
