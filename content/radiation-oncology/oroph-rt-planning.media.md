@@ -83,7 +83,7 @@ Topics: T1 = oroph-hpv-anatomy-staging, T2 = oroph-surgery-vs-rt, T3 = oroph-rt-
 ## Verify
 
 1. Gregoire 2018 CTV-P: CTV-P1 = GTV + 5 mm, CTV-P2 = GTV + 10 mm (chapter: 5 and 10 mm). Dose assigned to CTV-P1 varies (full or intermediate); the table puts CTV-P2 at the intermediate dose. Reviewer: check the consensus wording.
-2. Biau 2019 nodal rules (Ib with level II, retrostyloid with level II, RP with high level II, supraclavicular with IV/Vb). Whether lateral RP nodes belong in the elective cN0 oropharyngeal volume for all primaries ("most primaries" in block).
+2. Biau 2019 nodal rules (Ib with level II, retrostyloid with bulky or upper level II, RP with high level II, supraclavicular with IV/Vb). Whether lateral RP nodes belong in the elective cN0 oropharyngeal volume for all primaries ("most primaries" in block).
 3. Ipsilateral series: O'Sullivan IJROBP 2001 (PMH) and Chronowski IJROBP 2012 (MDACC) are the builder's attribution of the chapter's refs 141-142; numbers T1 0%, T2 1-2%, T3 3-10%; BOT plus soft palate 13%, T3 10%, midline soft palate 16.5%.
 4. ASTRO OPC guideline (Sher, Pract Radiat Oncol 2017) wording for ipsilateral RT (T1-2 N0-1 lateralised tonsil: recommended; N2a-b: may be considered).
 5. Parotid mean 26 Gy or less (RTOG/NRG); QUANTEC 20/25 Gy; SMG 39 Gy (Murdoch-Kinch 2008); larynx mean under about 44 Gy (QUANTEC aspiration); cochlea 45 Gy.

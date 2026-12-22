@@ -37,7 +37,7 @@ Licence checked in PMC13050688.1.json: license_code "CC BY". 757 x 447 px (long 
 11. Takahashi 2017: median OS 11.6 vs 13.7 months.
 12. PCI exclusions (pT1-2aN0 resected, poor PS, cognitive impairment, age over about 70 caution) per NCCN.
 13. RTOG 0933 hippocampal limits (max 16 Gy, D100% 9 Gy).
-14. PREMER, NVALT-16 and NRG CC003 results as summarised.
+14. PREMER, NVALT-16 and NRG CC003 results as summarised. CC003 updated to the final report (JCO 2025;43:3516, doi 10.1200/JCO-25-00221) in the 22 Dec consistency pass: primary end point 25.5 vs 30.0%, P = .28; any-test failure HR 0.78; 12-month intracranial relapse 14.7 vs 14.8%; OS HR 0.88.
 15. CREST: 495 patients, 1-year OS 33% vs 28%, 2-year OS 13% vs 3%.
 16. ASTRO 2018 palliative schedules and concurrent chemotherapy for ECOG 0-2, life expectancy over 3 months.
 

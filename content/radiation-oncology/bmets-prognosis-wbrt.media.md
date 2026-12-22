@@ -87,5 +87,5 @@ Verify list, outcome:
 7: RTOG 0614 554 accrued, 508 eligible (Brown Neuro Oncol 2013, PMC3779047); CC001 HR 0.74 (chapter).
 8: memantine schedule confirmed (PMC3779047): 5 mg daily, 5 mg bid, 10+5 mg, then 10 mg bid weeks 4-24; 5 mg bid if CrCl under 30.
 9: HA-WBRT limits confirmed (Radiat Oncol 2014;9:139 table 2): hippocampus D100% 9 Gy (10 acceptable), Dmax 16 Gy (17), PTV D2% 37.5 Gy (40), D98% 25 Gy, optic 37.5 Gy.
-CC003: primary end point 25.5 vs 30.0%, P = .28; any-test failure HR 0.78; 12-month intracranial relapse 14.7 vs 14.8% (JCO 2025, doi 10.1200/JCO-25-00221). Note: lungrt-sclc-pci says CC003 "found no clear cognitive gain"; that is true for the primary end point only. Flagged to the lungrt owner, not edited here.
+CC003: primary end point 25.5 vs 30.0%, P = .28; any-test failure HR 0.78; 12-month intracranial relapse 14.7 vs 14.8% (JCO 2025, doi 10.1200/JCO-25-00221). lungrt-sclc-pci now states the final report the same way (consistency pass, 22 Dec 2026).
 Still from memory, not re-checked: 3 (lung-molGPA about 47 months), 10 (ASTRO 2022 4-month survival threshold), 12, 13.
