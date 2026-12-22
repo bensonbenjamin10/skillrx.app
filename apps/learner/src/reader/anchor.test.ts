@@ -88,6 +88,7 @@ describe('her place held through a window change (R1-175)', () => {
     const long = ['a', 'b', 'c', 'd', 'e', 'f'];
     const h = new Map(long.map((id) => [id, 400] as const));
     expect(long.filter((id) => nearView(long, h, 0, 1000, 400, id))).toEqual(['b', 'c', 'd', 'e']);
+    expect(long.filter((id) => nearView(long, h, 0, 1000, 150, id, 0))).toEqual(['c']);
     expect(nearView(long, h, 0, 1000, 0, 'a')).toBe(true);
     expect(nearView(long, new Map(), 0, 1000, 400, 'f')).toBe(true);
   });

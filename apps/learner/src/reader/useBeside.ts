@@ -36,7 +36,7 @@ export function useBeside({ shown, blocks, source, room, answered }: Args) {
   const taken = useRef<ReadonlySet<string>>(new Set());
   const before = useRef(NONE);
   const loaded = useRef(false);
-  const arriving = !loaded.current && !!source?.lines;
+  const arriving = !loaded.current && !!source?.loaded;
   if (arriving) loaded.current = true;
   const questions = useMemo(() => new Map(blocks.flatMap((b) => (b.type === 'question' ? [[b.id, b.questionId] as const] : []))), [blocks]);
   const standing = (id: string) => room && !arriving && (before.current.has(id) || (questions.has(id) && answered(questions.get(id)!)));

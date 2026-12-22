@@ -308,7 +308,7 @@ export function usePosition(
   }, [blockIds, setMoved]);
 
   /** Whether a block is on screen or within a screen of it now: her ink is drawn there first when the window changes. */
-  const nearViewNow = useCallback((id: string) => nearView(blockIds, heights.current, base.current ?? 0, y.current, view.current, id), [blockIds]);
+  const nearViewNow = useCallback((id: string, around?: number) => nearView(blockIds, heights.current, base.current ?? 0, y.current, view.current, id, around), [blockIds]);
 
   /** The first block whose top is in the reading area now (Listen's door). */
   const firstInView = useCallback(() => firstBlockInView(blockIds, heights.current, base.current ?? 0, y.current, view.current) ?? null, [blockIds]);

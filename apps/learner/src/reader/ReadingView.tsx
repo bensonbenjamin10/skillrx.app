@@ -3,7 +3,7 @@ import { readerTheme } from '@skillrx/tokens';
 import { ReaderScreen, useReaderLayout, type ReaderScroll } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { View } from 'react-native';
 import type { BesideBlock } from './beside';
 import { BlockView } from './BlockView';
@@ -15,7 +15,6 @@ import { Explanation } from './Explanation';
 import { ExplanationSheet } from './ExplanationSheet';
 import { askingBlock, blockNoun, missedAt, openBlocks, pageLabel, plain, questionIndex, reachedShown, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { useSelectionActions } from './pill/useSelectionActions';
-import { focusNoteIfLost } from './rx/domSelection';
 import { NOTE_MARK } from './rx/select';
 import { useHighlights } from './rx/useHighlights';
 import { useNoteSelection } from './rx/useNoteSelection';
@@ -42,6 +41,7 @@ import { useListenInReader } from './listen/useListenInReader';
 import { useHeldPage } from './listen/useHeldPage';
 import { usePosition } from './usePosition';
 import { useBeside } from './useBeside';
+import { useSheetToMargin } from './useSheetToMargin';
 import { useOpening } from './useOpening';
 import { useReaderActions } from './useReaderActions';
 import { useReaderHead } from './useReaderHead';
@@ -197,14 +197,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     inked: (qid) => inked.has(askingBlock(blocks, qid) ?? ''),
   });
 
-  // The window made room for a margin while the sheet was open: the same words stand there now, and the link they were
-  // opened from is gone, so the note takes the keyboard.
-  const inPlace = !!explaining && layout.asideWidth > 0 && blocks.some((b) => b.type === 'question' && b.questionId === explaining && !inked.has(b.id));
-  useEffect(() => {
-    if (!inPlace) return;
-    setExplaining(null);
-    setTimeout(focusNoteIfLost, 400);
-  }, [inPlace]);
+  useSheetToMargin(explaining, layout.asideWidth > 0, blocks, inked, setExplaining);
   const explained = explaining ? questions.get(explaining) : undefined;
   const explainedAnswer = explaining ? answers[answerKey('note', explaining)] : undefined;
   const teaches = explained && taughtAt(explained);
@@ -219,11 +212,11 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     ) : null;
   useLayoutEffect(() => columnWidth(layout.contentWidth), [columnWidth, layout.contentWidth]);
   // A panel closed: the margin is back, and what stood in the text goes to it. Taken before any block says its new height;
-  // held by the block the panel opened on while that is near, so opening and closing leave the page as it was.
+  // held by the block the panel opened on while that is on screen, so opening and closing leave the page as it was.
   const [paneled, setPaneled] = useState(!!panel);
   useLayoutEffect(() => {
     if (paneled === !!panel) return;
-    const from = heldFor.current && nearView(heldFor.current) ? heldFor.current : null;
+    const from = heldFor.current && nearView(heldFor.current, 0) ? heldFor.current : null;
     if (!panel && (from ?? current)) keepInView((from ?? current)!, !!from);
     setPaneled(!!panel);
   }, [paneled, panel, current, keepInView, nearView]);

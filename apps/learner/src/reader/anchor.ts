@@ -71,13 +71,13 @@ export function anchoredY(anchor: PlaceAnchor, ids: readonly string[], heights: 
 }
 
 /**
- * Whether block `id` is on screen or within a screen of it (scrolled to `y`, the view `view` tall): what is drawn first
+ * Whether block `id` is on screen or within a screen of it (scrolled to `y`, the view `view` tall; `around`: screens either side, 0 for on screen only): what is drawn first
  * when the window changes. True while it, a block above it or the view is not measured: unknown is drawn at once.
  */
-export function nearView(ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, y: number, view: number, id: string): boolean {
+export function nearView(ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, y: number, view: number, id: string, around = 1): boolean {
   const top = blockTop(ids, heights, id);
   const h = heights.get(id);
   if (top === undefined || h === undefined || view <= 0) return true;
   const from = base + top;
-  return from + h >= y - view && from <= y + view * 2;
+  return from + h >= y - view * around && from <= y + view * (1 + around);
 }
