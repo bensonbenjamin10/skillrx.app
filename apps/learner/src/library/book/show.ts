@@ -1,117 +1,98 @@
-import type { LibraryCounts, LibraryNoteRow, NoteState } from '@skillrx/contracts';
+import { isShortNote, type LibraryCounts, type LibraryNoteRow, type NoteState } from '@skillrx/contracts';
 
 /**
- * Show: All · To read · Read, plus High yield (boards LibHome*, LibPart*, rule 6). To read includes notes begun. High
- * yield combines with either. The same choice on Home (the parts re-count) and in a part (rows that do not match hide;
- * runs of chapters with no note hide under a filter; sections with nothing join one line). Every count is the server's.
+ * Show: All, To read or Read, and High yield and Up to 15 min, which combine with each other and with any of the three
+ * (ADR-0035 §3; boards Main, LibraryPhoneShort, PartPhoneShort). To read includes notes begun. The same choice on Home
+ * (the parts re-count, and those with none hide) and in a part (rows that do not match hide). Every count is the server's.
  */
 export type ShowPick = 'all' | 'toRead' | 'read';
 export interface Show {
   pick: ShowPick;
   hy: boolean;
+  /** "Up to 15 min": by the time left in a note begun, else by its length (`isShortNote`). */
+  short: boolean;
 }
-export const SHOW_ALL: Show = { pick: 'all', hy: false };
-export const filtered = (s: Show): boolean => s.pick !== 'all' || s.hy;
+export const SHOW_ALL: Show = { pick: 'all', hy: false, short: false };
+export const filtered = (s: Show): boolean => s.pick !== 'all' || s.hy || s.short;
 
 const isRead = (state: NoteState) => state === 'read';
 
 /** Whether a note's row shows under this choice. */
-export function shows(s: Show, row: { state: NoteState; highYield: boolean }): boolean {
-  if (s.hy && !row.highYield) return false;
+export function shows(s: Show, row: { state: NoteState; highYield: boolean; minutes: number; minutesLeft: number | null }): boolean {
+  if ((s.hy && !row.highYield) || (s.short && !isShortNote(row))) return false;
   return s.pick === 'all' ? true : s.pick === 'read' ? isRead(row.state) : !isRead(row.state);
+}
+
+/** The notes the two filters leave, and how many of them are read. */
+function within(c: LibraryCounts, s: Pick<Show, 'hy' | 'short'>): { notes: number; read: number } {
+  if (s.hy && s.short) return { notes: c.shortHighYield, read: c.shortHighYieldRead };
+  if (s.short) return { notes: c.short, read: c.shortRead };
+  return s.hy ? { notes: c.highYield, read: c.highYieldRead } : { notes: c.notes, read: c.read };
 }
 
 /** How many notes a count holds under this choice. */
 export function countOf(c: LibraryCounts, s: Show): number {
-  const notes = s.hy ? c.highYield : c.notes;
-  const read = s.hy ? c.highYieldRead : c.read;
+  const { notes, read } = within(c, s);
   return s.pick === 'all' ? notes : s.pick === 'read' ? read : notes - read;
-}
-
-/** The chip's count (tablet and web; a phone shows none so the four fit). */
-export function chipCounts(c: LibraryCounts): { all: number; toRead: number; read: number; highYield: number } {
-  return { all: c.notes, toRead: c.notes - c.read, read: c.read, highYield: c.highYield };
 }
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-/** A part row's line on Home (boards LibHomePhone, LibHomeHighYieldPhone, LibStates "A part row's kinds"). */
-export function partLine(c: LibraryCounts, s: Show): string {
-  if (c.notes === 0) return `${plural(c.chapters, 'chapter')} · notes on the way`;
-  if (!filtered(s)) return `${c.read} of ${plural(c.notes, 'note')} read`;
-  const what = s.hy ? 'high-yield ' : '';
-  const n = countOf(c, s);
-  const head = s.pick === 'read' ? `${n} ${what}read` : `${n} ${what}to read`;
-  // The part's own progress follows, in the filter's terms (High yield: of its high-yield notes).
-  const of = s.hy ? `${c.highYieldRead} of ${c.highYield} read` : `${c.read} of ${c.notes} read`;
-  return s.pick === 'all' ? `${c.highYield} high-yield · ${of}` : `${head} · ${of}`;
+/** A part row's count (board Main): "2 of 118" once a note is read (`begun`), else how many there are; under a filter how many it leaves. */
+export function partTally(c: LibraryCounts, s: Show): { text: string; begun: boolean } {
+  if (filtered(s)) return { text: `${countOf(c, s)}`, begun: false };
+  return c.read > 0 ? { text: `${c.read} of ${c.notes}`, begun: true } : { text: c.notes > 0 ? `${c.notes}` : 'On the way', begun: false };
 }
 
-/** The bar under a part row: none until a note is read (rule 2). */
-export const partBar = (c: LibraryCounts, s: Show): number | null => {
-  const notes = s.hy ? c.highYield : c.notes;
-  const read = s.hy ? c.highYieldRead : c.read;
-  return read > 0 && notes > 0 ? read / notes : null;
-};
-
-/** The eyebrow over Home's parts ("HARRISON'S 21E · 20 PARTS", "10 PARTS WITH HIGH YIELD TO READ"). */
-export function homeEyebrow(book: string, parts: number, matching: number, s: Show): string {
-  if (!filtered(s)) return `${book} · ${plural(parts, 'part')}`;
-  const what = s.hy ? (s.pick === 'all' ? 'high yield' : s.pick === 'read' ? 'high yield read' : 'high yield to read') : s.pick === 'read' ? 'notes read' : 'notes to read';
-  return `${plural(matching, 'part')} with ${what}`;
+/** A part row's count in words, for a screen reader. */
+export function partSpoken(c: LibraryCounts, s: Show): string {
+  if (c.notes === 0) return 'notes on the way';
+  return filtered(s) ? `${plural(countOf(c, s), 'note')} ${showWords(s)}` : `${c.read} of ${plural(c.notes, 'note')} read`;
 }
 
-/** The line at the eyebrow's right ("41 of 214 read", "39 to read"). */
-export function homeTally(c: LibraryCounts, s: Show): string {
-  if (!filtered(s)) return `${c.read} of ${c.notes} read`;
-  const n = countOf(c, s);
-  return s.pick === 'read' ? `${n} read` : s.pick === 'toRead' ? `${n} to read` : `${n} high yield`;
-}
+/** A choice in words: "to read, high yield, up to 15 minutes". */
+export const showWords = (s: Show): string => [s.pick === 'toRead' ? 'to read' : s.pick === 'read' ? 'read' : null, s.hy ? 'high yield' : null, s.short ? 'up to 15 minutes' : null].filter(Boolean).join(', ');
 
-/** The chip shown in a part's compact head while a filter is on ("High yield · to read"). */
-export function showLabel(s: Show): string {
-  const pick = s.pick === 'toRead' ? 'to read' : s.pick === 'read' ? 'read' : '';
-  if (s.hy) return pick ? `High yield · ${pick}` : 'High yield';
-  return pick ? pick.charAt(0).toUpperCase() + pick.slice(1) : 'All';
-}
+/** The line over Home's parts while a filter is on: "106 notes, 14 parts" (board LibraryPhoneShort). */
+export const homeLine = (c: LibraryCounts, parts: number, s: Show): string => `${plural(countOf(c, s), 'note')}, ${plural(parts, 'part')}`;
 
-/** "Sections 3 and 4 · none to read" for a run of sections a filter empties. */
-export function emptySections(numbers: number[], s: Show): string {
-  const none = s.pick === 'read' ? 'none read' : s.pick === 'toRead' ? 'none to read' : 'no high yield';
-  if (numbers.length === 1) return `Section ${numbers[0]} · ${none}`;
-  const last = numbers[numbers.length - 1];
-  // Four or more in a row read as a range (design pass L6); up to three stay listed.
-  const first = numbers[0] ?? 0;
-  const run = numbers.length >= 4 && numbers.every((n, i) => n === first + i);
-  const list = run ? `${first} to ${last}` : numbers.length === 2 ? `${numbers[0]} and ${last}` : `${numbers.slice(0, -1).join(', ')} and ${last}`;
-  return `Sections ${list} · ${none}`;
+/** Under a part's name: "Part 5, 2 of 118 read" (board PartPhone); `bare` leaves its number out, where the parts stand beside it. */
+export const partLine = (n: number, c: LibraryCounts, bare = false): string => [!bare && n > 0 ? `Part ${n}` : null, c.notes > 0 ? `${c.read} of ${c.notes} read` : 'notes on the way'].filter(Boolean).join(', ').replace(/^n/, 'N');
+
+/**
+ * Our note titles say the topic, then after a colon what it covers ("Osteomyelitis: haematogenous, vertebral and
+ * diabetic foot"). A row leads with the topic and sets the rest under it in a quieter line (board PartPhone).
+ */
+export function titleParts(title: string): { name: string; about: string | null } {
+  const at = title.indexOf(': ');
+  if (at < 1) return { name: title, about: null };
+  const rest = title.slice(at + 2).trim();
+  return { name: title.slice(0, at), about: rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : null };
 }
 
 /**
- * A note row's meta line in its three runs (rule 1: ONE line, "Ch 128 · 11 min · 4 checks", the state's word first when
- * it has one; "Today" and "Continue" are drawn teal). `short`: a phone row beside its High yield tag drops "left", so the
- * line never ends in an ellipsis (design pass F2). `chip`: a phone row at the daily limit, whose clock chip takes the
- * checks' room ("Ch 405 · 14 min", R1-179 design pass L1).
+ * A note's row in its parts (boards PartPhone, PartPhoneShort). `under`: where she stopped, how her checks went, or what
+ * the note covers. `time`: what is left of a note begun, else its length; none for one read, which carries a tick.
  */
-export function noteMetaRuns(n: LibraryNoteRow, short = false, chip = false): { ch: string; word: 'Today' | 'Continue' | 'Read' | null; rest: string } {
-  const ch = `Ch ${n.chapter.number}`;
-  const left = short ? '' : ' left';
-  // `chip`: a phone row with the limit's clock chip (R1-179 design pass L1) drops the checks, so the line stays whole.
-  if (n.state === 'read') return { ch, word: 'Read', rest: n.checksAnswered > 0 && !chip ? `${n.checksRight} of ${n.checksAnswered} right` : '' };
-  if (n.state === 'today') return { ch, word: 'Today', rest: `${n.minutesLeft ?? n.minutes} min${n.minutesLeft ? left : ''}` };
-  if (n.state === 'continue') return { ch, word: 'Continue', rest: `${n.minutesLeft ?? n.minutes} min${left}` };
-  return { ch, word: null, rest: n.checks > 0 && !chip ? `${n.minutes} min · ${plural(n.checks, 'check')}` : `${n.minutes} min` };
+export interface RowWords {
+  name: string;
+  under: string | null;
+  time: string | null;
+  today: boolean;
+}
+export function rowWords(n: LibraryNoteRow): RowWords {
+  const { name, about } = titleParts(n.title);
+  if (n.state === 'read') return { name, under: n.checksAnswered > 0 ? `Read, ${n.checksRight} of ${plural(n.checksAnswered, 'check')} right` : 'Read', time: null, today: false };
+  const time = n.minutesLeft !== null ? `${n.minutesLeft} min left` : `${n.minutes} min`;
+  const under = n.stoppedAt ? `You stopped at: ${n.stoppedAt}` : about;
+  return { name, under, time, today: n.state === 'today' };
 }
 
-/** The meta line as one string (what a screen reader hears, and the tests). */
-export function noteMeta(n: LibraryNoteRow, short = false, chip = false): string {
-  const r = noteMetaRuns(n, short, chip);
-  return [r.ch, r.word, r.rest].filter(Boolean).join(' · ');
-}
-
-/** What a screen reader hears for a note row: its title, the meta line said as words, and High yield when tagged. */
-export function noteLabel(n: LibraryNoteRow, tagged: boolean): string {
-  return `${n.title}. ${noteMeta(n).replace(/^Ch /, 'Chapter ').replace(/ · /g, ', ')}${tagged ? ', high yield' : ''}.`;
+/** What a screen reader hears for a note row: all of its title, where she stands, its time and the book's chapter. */
+export function noteLabel(n: LibraryNoteRow): string {
+  const w = rowWords(n);
+  const stand = n.state === 'read' || n.stoppedAt ? w.under : null;
+  return `${[n.title.replace(/[.?!]$/, ''), w.today ? 'Today' : null, stand, w.time].filter(Boolean).join('. ')}. Chapter ${n.chapter.number}.`;
 }
 
 const pagesOf = (p: { from: number; to: number | null }): string => (p.to === p.from ? `p ${p.from}` : p.to === null ? `pp ${p.from}–` : `pp ${p.from}–${p.to}`);
@@ -129,21 +110,3 @@ export function nearestLine(chapter: number, n: { chapter: number; minutes: numb
 
 /** A part's printed name; part 0 is the chapters that sit in no part. */
 export const partTitle = (p: { title: string | null }): string => p.title ?? 'Other chapters';
-
-/** "12 of 64 notes read · notes for 52 of 117 chapters"; a part with no notes: "2 chapters · notes on the way". */
-export function partHeadLine(c: LibraryCounts): string {
-  if (c.notes === 0) return `${plural(c.chapters, 'chapter')} · notes on the way`;
-  const all = c.chaptersWithNotes === c.chapters ? `notes for all ${plural(c.chapters, 'chapter')}` : `notes for ${c.chaptersWithNotes} of ${plural(c.chapters, 'chapter')}`;
-  return `${c.read} of ${plural(c.notes, 'note')} read · ${all}`;
-}
-
-/** The Continue card's line on Home: "7 min left · Part 9 · Ch 310". */
-export function continueText(n: LibraryNoteRow): string {
-  const where = [n.part > 0 ? `Part ${n.part}` : null, `Ch ${n.chapter.number}`].filter(Boolean).join(' · ');
-  return n.minutesLeft !== null ? `${n.minutesLeft} min left · ${where}` : where;
-}
-
-/** "Parts 1, 3 and 18 · none to read": Home's parts a filter empties, joined into one line (rule 6). */
-export function emptyParts(numbers: number[], s: Show): string {
-  return emptySections(numbers, s).replace(/^Sections? /, numbers.length === 1 ? 'Part ' : 'Parts ');
-}

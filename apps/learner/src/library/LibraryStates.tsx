@@ -1,40 +1,28 @@
-import type { Library } from '@skillrx/contracts';
-import { space } from '@skillrx/tokens';
-import { BONES, Skeleton, StatePanel } from '@skillrx/ui';
 import { type LoadFailure, noAnswerCopy } from '../states/failure';
+import { LibraryMessage } from './LibraryMessage';
+import type { HomePage } from './useHomePage';
 import { comingCopy } from './view';
 
-interface Props {
-  failure: LoadFailure | null;
-  onRetry: () => void;
-  /** Loaded, but nothing is published for the doctor's subject yet. */
-  coming?: Pick<Library, 'subject' | 'elsewhere'>;
-  /** Opens the subject that has notes meanwhile. */
-  onElsewhere?: () => void;
+/** What a load that failed says (board StateLibraryError), with the server's reference when it sent one (worth quoting to support). */
+export function failureWords(failure: LoadFailure, what: string): { title: string; body: string; action: string; quiet: boolean } {
+  const none = noAnswerCopy(failure);
+  if (none) return { title: none.title, body: none.body, action: none.action, quiet: true };
+  const ref = failure.kind === 'other' && failure.ref ? ` (Ref ${failure.ref})` : '';
+  return { title: `Couldn’t load ${what}`, body: `Something went wrong, on our side or with the connection. Your place in each note is safe.${ref}`, action: 'Try again', quiet: false };
 }
 
 /**
- * The Library before its list is in (board "Path and Library, states"): the shapes of the Continue card and the list
- * while loading, never a spinner; offline or a failure with Try again (the doctor's place in each note is on the
- * server, and the words say it is safe); and a subject whose notes are still being written, with the subject that has
- * some to open meanwhile. Inside a subject opened meanwhile, the way back to the doctor's own is in the page's head, in
- * every state.
+ * The Library with no list: a failure with Try again (her place in each note is on the server, and the words say it is
+ * safe), or a subject whose notes are still being written, with the subject that has some to open meanwhile.
  */
-export function LibraryStates({ failure, onRetry, coming, onElsewhere }: Props) {
+export function LibraryStates({ page }: { page: Pick<HomePage, 'load' | 'coming' | 'retry' | 'setSubject'> }) {
+  const { load, coming } = page;
   if (coming) {
     const c = comingCopy(coming);
-    return <StatePanel announce="status" title={c.title} body={c.body} actions={c.action && onElsewhere ? [{ label: c.action, onPress: onElsewhere, kind: 'secondary' }] : []} />;
+    const to = coming.elsewhere;
+    return <LibraryMessage announce="status" title={c.title} body={c.body} action={c.action && to ? { label: c.action, onPress: () => page.setSubject({ id: to.id, name: to.name }) } : undefined} />;
   }
-  if (!failure) return <Skeleton bones={BONES.library} label="Loading the library" gap={space.lg} />;
-  const none = noAnswerCopy(failure);
-  if (none) return <StatePanel announce="status" title={none.title} body={none.body} actions={[{ label: none.action, onPress: onRetry }]} />;
-  // The board's words, with the server's reference when it sent one (worth quoting to support).
-  const ref = failure.kind === 'other' && failure.ref ? ` (Ref ${failure.ref})` : '';
-  return (
-    <StatePanel
-      title="Couldn’t load the library"
-      body={`Something went wrong, on our side or with the connection. Your place in each note is safe.${ref}`}
-      actions={[{ label: 'Try again', onPress: onRetry }]}
-    />
-  );
+  if (load.state !== 'failed') return null;
+  const w = failureWords(load.failure, 'the Library');
+  return <LibraryMessage announce={w.quiet ? 'status' : 'alert'} title={w.title} body={w.body} action={{ label: w.action, onPress: page.retry }} />;
 }

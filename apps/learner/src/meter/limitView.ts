@@ -41,10 +41,10 @@ export function reopenLine(resetsAt: string | null): string {
 /** The note row's chip (rule 2): the reset time alone ("4 am"); null leaves the row's chevron. */
 export const chipLabel = (l: LibraryLimit | null): string | null => (l ? (resetClock(l.resetsAt) ?? 'Later') : null);
 
-/** The preview's line where Open was (rule 4): "Opens at 4 am. Today’s 15 free minutes are used." */
-export function previewLine(l: LibraryLimit): string {
-  const at = resetClock(l.resetsAt);
-  return `${at ? `Opens at ${at}` : 'Opens when your free time resets'}. ${usedLine(l.minutes)}.`;
+/** The open note's line where Resume was (rule 4): "Opens at 4 am". */
+export function opensLine(resetsAt: string | null): string {
+  const at = resetClock(resetsAt);
+  return at ? `Opens at ${at}` : 'Opens when your free time resets';
 }
 
 /** The note's top bar at the limit (rule 9): "Back at 4 am" in the time slot. */

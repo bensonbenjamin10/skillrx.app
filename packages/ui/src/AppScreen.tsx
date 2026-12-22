@@ -1,11 +1,12 @@
 import { color, space } from '@skillrx/tokens';
-import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { Keyboard, Platform, RefreshControl, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { useCallback, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
+import { Platform, RefreshControl, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { AppNav } from './layout';
 import { PageFocus } from './pageFocus';
 import { SkipLink } from './SkipLink';
 import { APP_PANEL_WIDTH } from './panel';
+import { useKeyboardUp } from './useKeyboardUp';
 import { useAppLayout, useBesidePanel } from './useLayout';
 
 export interface AppScreenProps {
@@ -38,6 +39,11 @@ export interface AppScreenProps {
   panel?: ReactNode;
   /** The scroller that holds `children` (a page that jumps to a place in its list: the Library's sections). */
   scrollRef?: RefObject<ComponentRef<typeof ScrollView> | null>;
+  /**
+   * Edge to edge on a white page (the Library in one pane, ADR-0035 §1): no gutter, no top padding and no width of its
+   * own. The page's rows bring their own gutter, so a rule or a tinted block runs the window's width.
+   */
+  edge?: boolean;
   /** That scroller's scrolling, every frame or so (a head that turns compact past a line, never sized from it). */
   onScroll?: (e: NativeSyntheticEvent<NativeScrollEvent>) => void;
 }
@@ -66,22 +72,7 @@ const pinned: object = { position: 'sticky', bottom: 0, zIndex: 1 };
 const quiet: object = { outlineStyle: 'none' };
 /** The page fades out over its last few points above the held island, never cut through a line (boards *WebIslandShort). */
 const FADE = 12;
-const fade: object = { position: 'absolute', left: 0, right: 0, top: -FADE, height: FADE, backgroundImage: `linear-gradient(to bottom, transparent, ${color.frame})` };
-
-/** Whether the on-screen keyboard is up (phone and tablet apps; never on the web, where the browser handles it). */
-function useKeyboardUp(): boolean {
-  const [up, setUp] = useState(false);
-  useEffect(() => {
-    if (web) return;
-    const shown = Keyboard.addListener('keyboardDidShow', () => setUp(true));
-    const hidden = Keyboard.addListener('keyboardDidHide', () => setUp(false));
-    return () => {
-      shown.remove();
-      hidden.remove();
-    };
-  }, []);
-  return up;
-}
+const fade = (ground: string): object => ({ position: 'absolute', left: 0, right: 0, top: -FADE, height: FADE, backgroundImage: `linear-gradient(to bottom, transparent, ${ground})` });
 
 /**
  * The signed-in app's screens (Today, Path, Library): safe area, navigation, gutters and the main column's width are
@@ -98,14 +89,15 @@ function useKeyboardUp(): boolean {
  * is not held: it ends the page and scrolls with it (`navPinned`). Focus sent to the page ("Skip to content", a tab
  * opened) lands inside the scroller, so the keys that scroll keep working.
  */
-export function AppScreen({ children, header, aside, asideFills, nav, refreshing, onRefresh, overlay, panel, scrollRef, onScroll }: AppScreenProps) {
+export function AppScreen({ children, header, aside, asideFills, nav, refreshing, onRefresh, overlay, panel, scrollRef, onScroll, edge }: AppScreenProps) {
   const l = useAppLayout(panel ? APP_PANEL_WIDTH : 0);
   // The web page beside an open panel keeps its left edge and its island where they were (board PlanWebIsland).
   const beside = useBesidePanel();
   const placed = web && !!panel;
   const keyboard = useKeyboardUp();
-  const top = placed ? beside.top : l.top;
-  const pad = { paddingHorizontal: l.gutter, paddingTop: top };
+  const top = edge ? 0 : placed ? beside.top : l.top;
+  const pad = edge ? null : { paddingHorizontal: l.gutter, paddingTop: top };
+  const ground = edge ? color.surface : color.frame;
   // The web's island: the scroller's last block, first in its source (a column drawn from the foot up).
   const inScroll = web && l.nav === 'island';
   const page = useRef<ComponentRef<typeof View>>(null);
@@ -179,8 +171,8 @@ export function AppScreen({ children, header, aside, asideFills, nav, refreshing
       >
         {/* Always this slot, filled or not, so the page under it is never mounted again when the window changes shape. */}
         {inScroll ? (
-          <View style={[l.navPinned ? pinned : null, placed ? { paddingLeft: 2 * beside.islandShift, backgroundColor: color.frame } : null]} onLayout={(e) => setStrip(e.nativeEvent.layout.height)}>
-            {l.navPinned ? <View pointerEvents="none" style={fade} /> : null}
+          <View style={[l.navPinned ? pinned : null, { backgroundColor: ground }, placed ? { paddingLeft: 2 * beside.islandShift } : null]} onLayout={(e) => setStrip(e.nativeEvent.layout.height)}>
+            {l.navPinned ? <View pointerEvents="none" style={fade(ground)} /> : null}
             {nav('island')}
           </View>
         ) : null}
@@ -189,7 +181,7 @@ export function AppScreen({ children, header, aside, asideFills, nav, refreshing
           ref={page}
           role={web ? 'main' : undefined}
           tabIndex={web ? -1 : undefined}
-          style={[styles.page, header ? styles.headed : null, placed ? { alignSelf: 'flex-start', marginLeft: beside.left, width: beside.width } : { width: l.contentWidth }, web ? quiet : null, inScroll ? styles.ended : null]}
+          style={[styles.page, header ? styles.headed : null, placed ? { alignSelf: 'flex-start', marginLeft: beside.left, width: beside.width } : edge ? styles.edge : { width: l.contentWidth }, web ? quiet : null, inScroll ? styles.ended : null]}
         >
           {web && header ? <View onLayout={(e) => setHead(e.nativeEvent.layout.height)}>{header}</View> : header}
           {/* One tree on one column and on two, so a browser window resized across them keeps the page as it is. On
@@ -213,13 +205,13 @@ export function AppScreen({ children, header, aside, asideFills, nav, refreshing
     <PageFocus.Provider value={focusPage}>
       {web ? (
         // Drawn from the foot up, so the navigation is first in the source and still under the page.
-        <SafeAreaView style={[styles.root, styles.footUp]} edges={['top', 'left', 'right']}>
+        <SafeAreaView style={[styles.root, styles.footUp, { backgroundColor: ground }]} edges={['top', 'left', 'right']}>
           <SkipLink onPress={focusPage} />
           {foot}
           {main}
         </SafeAreaView>
       ) : (
-        <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
+        <SafeAreaView style={[styles.root, { backgroundColor: ground }]} edges={['top', 'left', 'right']}>
           {main}
           {foot}
         </SafeAreaView>
@@ -254,6 +246,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   scroll: { flexGrow: 1, paddingBottom: PAGE_END },
   page: { alignSelf: 'center' },
+  edge: { alignSelf: 'stretch' },
   // The page's head sits a step above its content.
   headed: { gap: space.xl },
   panes: { flex: 1, flexDirection: 'row', gap: space.xxl },

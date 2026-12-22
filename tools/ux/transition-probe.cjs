@@ -134,13 +134,26 @@ function probe() {
   await keysScroll('keys-click', () => p.getByRole('heading', { level: 1 }).last().click());
   await p.setViewportSize({ width: W, height: H });
   await p.waitForTimeout(300);
-  // Two columns: the pane's button opens the chosen note; one column: a row does.
-  const pane = p.getByRole('button', { name: /^(Start the topic|Continue reading|Read again): / });
-  const row = p.getByRole('button', { name: /Chapter \d+\./ });
-  if ((await pane.count()) + (await row.count()) > 0) {
-    await step('open-note', async () => ((await pane.count()) ? pane.first().click() : row.first().click()));
+  // Beside the open note (R1-265) its button opens it; beside the parts a note's row does. On a phone (R1-264) the
+  // Library lists the parts: a part opens on its own page, and its row opens the note.
+  const pane = p.getByRole('button', { name: /^(Read|Resume|Read again): / });
+  const row = p.getByRole('button', { name: /Chapter \d+\.$/ });
+  const part = p.getByRole('button', { name: /^Part \d+, .* notes? read/ });
+  const seen = async (l) => (await l.filter({ visible: true }).count()) > 0;
+  const press = (l) => l.filter({ visible: true }).first().click();
+  let back = '/library';
+  if (!(await seen(pane)) && !(await seen(row)) && (await seen(part))) {
+    await step('open-part', () => press(part));
+    back = new URL(p.url()).pathname;
+  }
+  if ((await seen(pane)) || (await seen(row))) {
+    await step('open-note', async () => press((await seen(pane)) ? pane : row));
     await step('note-back', () => p.goBack());
-    at('/library', 'note-back');
+    at(back, 'note-back');
+    if (back !== '/library') {
+      await step('part-back', () => p.goBack());
+      at('/library', 'part-back');
+    }
   } else console.log('open-note'.padEnd(12), '(no notes listed for this doctor: skipped)');
   // The Path (R1-37): Library → Path → a note of this week → Back → Today.
   await step('path', () => tab('Path').click());

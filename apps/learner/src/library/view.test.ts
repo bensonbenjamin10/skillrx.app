@@ -1,6 +1,6 @@
 import type { Library, LibraryNote } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { BACK_TO_OWN, chapterLine, comingCopy, continueLine, firstPreview, headerLine, meanwhileLine, partCount, partOf, previewOf, rowLabel, statusLine } from './view';
+import { BACK_TO_OWN, comingCopy, meanwhileLine, reviewedLine, statusLine } from './view';
 
 const note = (over: Partial<LibraryNote> = {}): LibraryNote => ({
   slug: 'infective-endocarditis',
@@ -35,23 +35,9 @@ const library = (over: Partial<Library> = {}): Library => ({
 });
 
 describe('the Library’s words', () => {
-  it('names the book as the doctor’s own textbook, and another subject’s without "your"', () => {
-    expect(headerLine(library())).toBe('Harrison’s 21e · your Medicine textbook · 3 notes');
-    expect(headerLine(library({ own: false, notes: 1 }))).toBe('Harrison’s 21e · Medicine · 1 note');
-  });
-
-  it('on a phone the header is the book and the count alone, so it stays one line', () => {
-    expect(headerLine(library(), true)).toBe('Harrison’s 21e · 3 notes');
-    expect(headerLine(library({ own: false, notes: 1 }), true)).toBe('Harrison’s 21e · 1 note');
-  });
-
   it('in a subject opened meanwhile, says so beside the way back', () => {
     expect(meanwhileLine(library({ own: false }).subject.name)).toBe('You’re in Medicine while your own subject’s notes are written.');
     expect(BACK_TO_OWN).toBe('Back to your subject');
-  });
-
-  it('counts a part’s read notes', () => {
-    expect(partCount(library().parts[0]!)).toBe('1 of 2 read');
   });
 
   it('says where the doctor stands in each note', () => {
@@ -68,43 +54,10 @@ describe('the Library’s words', () => {
     expect(statusLine(note({ checks: 1 }))).toEqual({ lead: null, rest: 'About 12 min · 1 check' });
   });
 
-  it('writes the chapter and its pages, one page or a range', () => {
-    expect(chapterLine(note())).toBe('Ch 128 · pp 1027–1040');
-    expect(chapterLine(note({ chapter: { number: 20, title: 'FUO', pages: { from: 134 } } }))).toBe('Ch 20 · p 134');
-  });
-
-  it('reads a row to a screen reader in one sentence', () => {
-    expect(rowLabel(note({ state: 'today' }))).toBe('Infective endocarditis. Today, about 12 min, 6 checks. Chapter 128.');
-  });
-
-  it('writes the Continue card’s line', () => {
-    const l = library();
-    expect(continueLine(l.parts[1]!.notes[0]!, l)).toBe('7 min left · Harrison’s 21e, ch 310');
-  });
-
-  it('opens the preview on today’s topic, else the note to continue, else the first unread, else the first', () => {
-    expect(firstPreview(library())).toBe('infective-endocarditis');
-    const noToday = library();
-    noToday.parts[0]!.notes[1] = note({ state: 'new' });
-    expect(firstPreview(noToday)).toBe('acute-kidney-injury');
-    expect(firstPreview(library({ continue: null, parts: [{ title: null, read: 1, notes: [note({ state: 'read' })] }] }))).toBe('infective-endocarditis');
-    expect(firstPreview(library({ parts: [] }))).toBeNull();
-  });
-
-  it('writes the preview pane: the part and chapter, the time, the reviewer in India time, and the action', () => {
-    const l = library();
-    expect(partOf(l, 'infective-endocarditis')).toBe('Infectious diseases');
-    expect(partOf(l, 'acute-kidney-injury')).toBeNull();
-    expect(previewOf(note({ state: 'today' }), 'Infectious diseases')).toEqual({
-      kicker: 'Infectious diseases · Ch 128 · pp 1027–1040',
-      meta: 'Note · about 12 min · 6 checks',
-      reviewed: 'Reviewed by Benson Benjamin, MD · 12 Dec 2026',
-      rx: 'Today’s topic in your path, so reading it counts for today.',
-      action: 'Start the topic',
-    });
-    expect(previewOf(note({ planWeek: 3 }), null).meta).toBe('Note · about 12 min · 6 checks');
-    expect(previewOf(note({ state: 'continue', minutesLeft: 7 }), null)).toMatchObject({ kicker: 'Ch 128 · pp 1027–1040', meta: 'Note · 7 min left', rx: null, action: 'Continue reading' });
-    expect(previewOf(note({ state: 'read', checksAnswered: 6, checksRight: 6, reviewedBy: '' }), null)).toMatchObject({ meta: 'Note · read · 6 of 6 checks right', reviewed: null, action: 'Read again' });
+  it('names the reviewer and the day in India time, and says nothing for a note with none', () => {
+    expect(reviewedLine(note())).toBe('Reviewed by Benson Benjamin, MD · 12 Dec 2026');
+    expect(reviewedLine(note({ reviewedAt: null }))).toBe('Reviewed by Benson Benjamin, MD');
+    expect(reviewedLine(note({ reviewedBy: '' }))).toBeNull();
   });
 
   it('says notes are on the way, and offers the subject that has some', () => {

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { LimitDay } from '../../meter/limitView';
 import { gateMove, seedState, type LimitState } from '../limit/limitState';
 import type { FindRow } from './findView';
-import { homeWay, rowWay, type Way } from './noteWays';
+import { rowWay, type Way } from './noteWays';
 
 const now = Date.parse('2026-12-16T20:00:00Z');
 const limit = { state: 'limit', allowanceSeconds: 900, remainingSeconds: 0, resetsAt: '2026-12-16T22:30:00Z' } as Meter;
@@ -48,23 +48,13 @@ describe('Find’s rows: a note reaches the reader only through the gate (R1-179
   });
 });
 
-describe('Library Home outside Find: Continue reading, the pane, today’s note (R1-179 follow-up)', () => {
-  it('Continue reading is the note, through the gate, on every width', () => {
-    expect(homeWay('dka', null, false)).toEqual({ to: 'note', slug: 'dka' });
-    expect(homeWay('dka', null, true)).toEqual({ to: 'note', slug: 'dka' });
-  });
-  it('the pane’s note with a known part is chosen in its part; with none, it goes through the gate', () => {
-    expect(homeWay('dka', 5, true)).toEqual({ to: 'choose', slug: 'dka', part: 5 });
-    expect(homeWay('dka', 5, false)).toEqual({ to: 'note', slug: 'dka' });
-  });
-  it('a narrative: at the limit, Continue reading opens the sheet and never the note; held taps wait for the answer', () => {
-    // First frame, nothing known: the tap is held (no note loads, nothing flashes).
-    expect(tap(seedState(null, null), homeWay('dka', null, false))).toBe('hold');
+describe('a held tap (R1-179 follow-up)', () => {
+  it('a narrative: held until the meter and Today have answered, then the sheet; past the reset, the note', () => {
+    const resume: Way = { to: 'note', slug: 'dka' };
+    expect(tap(seedState(null, null), resume)).toBe('hold');
     // A meter at the limit without Today's count is still not known: held.
-    expect(tap(seedState(limit, null), homeWay('dka', null, false))).toBe('hold');
-    // Both answered: the limit sheet, with the count known.
-    expect(tap(seedState(limit, day), homeWay('dka', null, false))).toBe('limit');
-    // Just past the reset the note opens and the reader asks the server.
+    expect(tap(seedState(limit, null), resume)).toBe('hold');
+    expect(tap(seedState(limit, day), resume)).toBe('limit');
     expect(gateMove(atLimit, 'dka', Date.parse('2026-12-16T22:30:30Z'))).toBe('open');
   });
 });

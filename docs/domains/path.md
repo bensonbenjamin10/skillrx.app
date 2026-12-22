@@ -1045,23 +1045,34 @@ from stored columns the same facts take under 5 ms (measured). That is the next 
 while a subject has a handful of notes. The contents are large only because every note here has twelve other names;
 the app fetches them once for each `contentsHash`.
 
-### The Library at full-book scale, the screens (R1-144, `apps/learner/src/library/book/`)
+### The Library's screens (R1-144; redrawn by ADR-0035, R1-264 and R1-265; `apps/learner/src/library/`)
 
-- **Home** (`/library`) lists the book's numbered parts with "n of m notes read" and a 4 px bar once one is read, the
-  Continue card, the Show chips (All, To read, Read, and High yield as a switch; counts on tablet and web), and Find.
-  Under a filter the parts re-count and the parts with none join one line. The filter is the URL
-  (`?show=to-read&hy=1`) and comes with the doctor into a part. On two columns the pane is "Where you stand".
-- **A part** (`/library/part/5`) is its own page on a phone and an upright tablet, and the left column on two columns
-  (with "‹ All parts" and the part's overview in the pane, or the chosen note's preview: `?note=slug`, replacing the
-  history entry; ✕ or Esc goes back to the overview). Sections head their notes; a chapter with two or more notes
-  heads them once; chapters with no note are one quiet run ("List them") whose chapters each open a chapter card with
-  the nearest note (`?at=12` opens at section 12). Sections is a drawer from the right with "You're here", Today and
-  the part switcher; past the part's head a compact head holds the tools and the filter (two fixed states, switched
-  at a line). `AppScreen` takes `scrollRef` and `onScroll` for the jump and the compact head.
+- **Panes.** `useLibraryLayout` (`packages/ui/src/libraryLayout.ts`) is the one place that says how many panes a window
+  has: one on a phone, two on an upright tablet, three on its side and on the web. One pane is `AppScreen` with `edge`
+  (rows run to the screen's edges); two and three are `PaneScreen` (each pane scrolls apart, its head stays, the island
+  floats over them all).
+- **One pane.** Home (`LibraryPhone`): Find and Saved, the note to go on with (`leadOf`: the one left open, else today's
+  on a first visit), the filter, then the parts with "2 of 118" once one is begun, else how many notes. Scrolled, the
+  note folds to a Resume bar held with the filter. A part (`/library/part/5`, `PartPhone`) is its own page; past its
+  name the bar takes the name and stays with the filter.
+- **Two and three panes** (`LibraryPanes`, both addresses): the parts, then the open part's notes. Upright, the note to go
+  on with leads over both and a row opens its note. With three, the third pane is a note, open where the doctor stopped
+  (`OpenPage`): a row shows its note there, pressed again it opens. It is a look (six blocks) and sends no reading time.
+  On `/library` the part and the note are `?part=` and `?note=`; on `/library/part/N` the part is the address. Without
+  them it starts at the part of the note to go on with, with that note lit. Changing them replaces the address in place.
+- **The filter** is All, To read or Read, with High yield and Up to 15 min (`isShortNote`) which combine with each and
+  with each other. It is the URL (`?show=to-read&hy=1&short=1`), re-counts the parts, and on one pane hides those left
+  with none; a filter with nothing in it says why and offers the one way back (`empty.ts`).
+- **A part's list** (`part.ts`): sections head their notes; chapters with no note are one quiet run ("List them") whose
+  chapters each open a chapter card with the nearest note. A row leads with the topic, the rest of the title under it
+  (`titleParts`), or where she stopped, or her checks. Sections is a drawer on one pane, a card beside the parts, with
+  "You're here", Today and the part switcher; `?at=12` opens at section 12. A part opens again where it was left.
+- **At the daily limit** the rows carry the time notes open again, a part has the panel over its filter, and the open
+  page keeps its name and sections and never the text.
 - **Find** runs `findInLibrary` on the device over the contents, kept per subject for the run and fetched again only
   when Home's `contentsHash` moves; the states are read when the page opens. Groups of three with "Show all" when
   words reach several parts; Enter opens the first result. "Inside the notes" is the first three hits of Search
-  (`POST /v1/search`, scope notes, 350 ms after the last key; offline says it needs a connection). Inside a part the
+  (`POST /v1/search`, scope notes, 350 ms after the last key; offline says it needs a connection). On one pane a part's
   magnifier finds in that part, with "Search all of Harrison's" handing the words to Home (`?q=`). "See all" and
   "Ask Rx about …" hand the words to the Search results screen once it is built (src/search, next).
 - Every number is the server's; the app only filters and groups what it was sent.

@@ -77,5 +77,8 @@ export function useTabLoad<T>(key: string, read: (client: SkillRxClient) => Prom
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
   // Back online: a failed load tries again, and a page on screen is refreshed quietly.
   useWhenBackOnline(() => (load.state === 'ready' ? setAttempt((n) => n + 1) : retry()), load.state !== 'loading');
-  return { load, retry, refresh, reload, refreshing, stale: load.state === 'ready' && !!load.stale };
+  // The first frame of a new `key` is drawn before the effect above runs: it never shows the last key's page.
+  const last = shown.current === key ? null : lastLoad<T>(key, who);
+  const now: TabLoad<T> = shown.current === key ? load : last ? { state: 'ready', data: last } : { state: 'loading' };
+  return { load: now, retry, refresh, reload, refreshing, stale: now.state === 'ready' && !!now.stale };
 }

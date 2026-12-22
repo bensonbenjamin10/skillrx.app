@@ -1,35 +1,26 @@
-import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, type ComponentRef } from 'react';
 import { Platform, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView, type View } from 'react-native';
 
 type Node = ComponentRef<typeof View>;
 type Box = { getBoundingClientRect(): { top: number } };
-/** Past this the part's head has scrolled away and the compact head shows (two fixed states, never sized from the scroll). */
-const COMPACT_AT = 200;
-/** The compact head's height, with its filter row while a filter is on: a jumped-to section starts under it. */
-export const COMPACT_HEAD = 60;
-export const COMPACT_HEAD_FILTERED = 108;
-/** A head just jumped to sits under the compact head with its own top padding: within this it still counts as here. */
+/** A head just jumped to sits under the held head with its own top padding: within this it still counts as here. */
 const NEAR = 40;
 
 /** Where the doctor was in each part this run of the app (rule 7): the section at the top of the view, or 0 for the part's top. */
 const places = new Map<string, number>();
 
 /**
- * Where the doctor is in a part's list (rules 2, 3 and 7): the compact head past the part's own head, the section whose
- * head has scrolled under the top (it is held there: sticky), "You're here" for Sections, and a jump that puts a
- * section's head at the top, under the compact head. Every platform scrolls its own scroller to the head's measured
- * place; nothing outside the list moves. The section at the top is kept per part (`place`) for this run of the app.
+ * Where the doctor is in a part's list (rules 3 and 7): the section whose head has scrolled under the top, "You're here"
+ * for Sections, and a jump that puts a section's head at the top, `under` points down where a head is held over the
+ * list. Every platform scrolls its own scroller to the head's measured place; nothing outside the list moves. The
+ * section at the top is kept per part (`place`) for this run of the app.
  */
-export function usePartJump(filteredHead: boolean, place: string) {
-  // One column and two hold the same compact head over the list (design pass F1): a section's head goes under it.
-  const under = filteredHead ? COMPACT_HEAD_FILTERED : COMPACT_HEAD;
+export function usePartJump(under: number, place: string) {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const heads = useRef(new Map<number, Node>());
   /** Each head's top in the scroller's content, measured when the list's layout changes. */
   const tops = useRef<Array<{ n: number; top: number }>>([]);
   const y = useRef(0);
-  const [compact, setCompact] = useState(false);
-  const [stuck, setStuck] = useState<number | null>(null);
   const keyRef = useRef(place);
   keyRef.current = place;
 
@@ -53,8 +44,7 @@ export function usePartJump(filteredHead: boolean, place: string) {
   };
 
   const follow = useCallback(() => {
-    const n = at(y.current, 0);
-    setStuck((s) => (s === n ? s : n));
+    if (!tops.current.length) return;
     places.set(keyRef.current, at(y.current, NEAR) ?? 0);
   }, [under]);
 
@@ -79,8 +69,6 @@ export function usePartJump(filteredHead: boolean, place: string) {
   const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
       y.current = e.nativeEvent.contentOffset.y;
-      const next = y.current > COMPACT_AT;
-      setCompact((c) => (c === next ? c : next));
       follow();
     },
     [follow],
@@ -104,14 +92,24 @@ export function usePartJump(filteredHead: boolean, place: string) {
     [under],
   );
 
-  /** The section whose head is the last above the top of the view (under the compact head), or the part's first. */
+  /** The section whose head is the last above the top of the view (under what is held there), or the part's first. */
   const here = useCallback(async (): Promise<number | null> => {
     await measure();
     return at(y.current, NEAR) ?? tops.current[0]?.n ?? null;
   }, [measure, under]);
 
+  // Another part in the same list: it starts at its own top, and the last part's heads say nothing about it.
+  const listed = useRef(place);
+  useLayoutEffect(() => {
+    if (listed.current === place) return;
+    listed.current = place;
+    tops.current = [];
+    y.current = 0;
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [place]);
+
   const toTop = useCallback(() => scroll.current?.scrollTo({ y: 0, animated: false }), []);
-  return { scroll, onScroll, onListLayout, compact, stuck, under, headRef, jump, here, toTop };
+  return { scroll, onScroll, onListLayout, headRef, jump, here, toTop };
 }
 
 /** The section the doctor left this part at, this run of the app (0 or nothing: its top). */

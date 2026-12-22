@@ -237,6 +237,10 @@ export const type = {
   display: { size: 30, line: 36 },
   /** Every full-screen step's page title (sign-in, onboarding, first win, reminder; round 2, A10). */
   pageTitle: { size: 28, line: 34 },
+  /** The open note's title beside the Library's list (board LibrarySide). */
+  openTitle: { size: 38, line: 44 },
+  /** The part's name over its notes, where the parts stand beside it (boards LibraryUpright, LibrarySide). */
+  paneTitle: { size: 24, line: 30 },
   title: { size: 22, line: 28 },
   /** A sheet's name in the display face on a phone (the concept peek, board LinkPeekPhone). */
   headline: { size: 20, line: 26 },
