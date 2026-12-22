@@ -63,3 +63,12 @@ None.
 9. De Bernardi JCO 2001 (76 children) and Kraal PBC 2017: similar neurological recovery across chemo, surgery, RT; more deformity with laminectomy/RT.
 10. COG LTFU v6 screening items: HbA1c or fasting glucose after abdominal RT; colorectal screening threshold and age not stated in note on purpose.
 11. Palliative schedules: "single or few fractions"; no dose numbers given (practice varies, Rao 2017).
+
+## Reviewer checks (independent reviewer, 22 Dec 2026)
+
+- FIXED: cord compression RT dose. COG schedules (as summarised in the Handbook of Evidence-Based Radiation Oncology, secondary source; COG protocol text not readable here) give 9 Gy in 5 x 1.8 Gy under 3 years of age and 21.6 Gy in 12 x 1.8 Gy at 3 years or older. Note said only "about 9 Gy"; b-nm-cord, b-nm-emerg-tab, c-nm-cordrt and summary now carry the age split.
+- Pepper syndrome / symptomatic hepatomegaly 4.5 Gy in 3 x 1.5 Gy: confirmed (same handbook; ANBL1531 per PMC12413235 table 3).
+- MIBG activity: 12 mCi/kg = 444 MBq/kg and 18 mCi/kg = 666 MBq/kg (arithmetic checked); about 444 MBq/kg is the usual marrow limit without rescue, above it stem cell support (Ann Nucl Med 2025 review). UK 4 Gy whole-body over two activities kept (Gaze 2013), not independently re-checked.
+- ANBL1531 status: arms A (standard), B (MIBG in induction), C (MIBG then single BuMel, closed for toxicity), D (non-avid), E (lorlatinib, ALK-altered); 706 enrolled. Only a 2026 ototoxicity analysis (JCO Oncol Adv 2026;3:e2600018) is published; no efficacy result found as of 22 Dec 2026. Note now says "not yet published as of December 2026". Recheck before staging.
+- q-nm-n2011 distractor C no longer names VERITAS (its topotecan arm detail not verified).
+- Acute-effects skin sentence reworded (close to the book's).

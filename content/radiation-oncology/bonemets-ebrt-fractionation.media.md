@@ -31,3 +31,14 @@ Coverage map for the whole chapter is in bonemets-evaluation-fracture.media.md. 
 13. International consensus endpoints (Chow 2012 update) and 2-month primary assessment.
 14. Chow three-variable model (JCO 2008) factors.
 15. MASCC/ESMO 2016 risk categories for RT-induced emesis (upper abdomen moderate, HBI high).
+
+## Review (independent reviewer, 22 Dec 2026)
+
+- Dutch control arm confirmed as 24 Gy in 6 (Meeuse, Cancer 2010 abstract: "6 x 4 Gy"); book Table 103.4 misprint noted in b-bmx-dutch-detail stays.
+- Verify 7 resolved: Meeuse 2010 analysed 274 patients who died within 12 weeks; 45% responded, no difference between arms. The 8e text says "the majority" respond with under 3 months to live; the note now gives the trial figure (b-bmx-sched r-bmx-s-end; q-bmx-choose distractor D).
+- Fixed (neuropathic pain): the note said "most guidelines prefer 20 Gy in 5". RCR Radiotherapy dose fractionation 4th edition (bone metastases chapter) recommends 8 Gy in 1 for neuropathic pain (grade A); ASTRO 2024 lists 8/1, 20/5, 24/6 and 30/10 without separating neuropathic pain. b-bmx-neuropathic, r-bmx-s-neuro, q-bmx-neuro (stem, options, explanations) and c-bmx-trop rewritten; ids kept.
+- Verify 10 (ASTRO and dexamethasone): the 2024 ASTRO abstract makes no flare-prophylaxis recommendation; summaries (Healio, Jul 2024) describe it as a trade-off for shared decision (steroid harms, immunotherapy). b-bmx-sc23 now says option, decided with the patient. Exact 2017 wording not re-read (ASTRO site unreachable here).
+- Verify 15: hemibody "high emetic risk" softened. MASCC/ESMO 2016 lists TBI as high and upper abdomen and craniospinal as moderate; older versions put HBI with the moderate group. b-bmx-nausea reworded.
+- Added: ASTRO 2024 conventional reirradiation schedules (non-spine 8/1, 20/5, 24/6; spine also 20/8) in b-bmx-retreat-dose.
+- Wording: RTOG 74-02 "25 Gy in 5 did worst" changed to "among the least effective" (49% complete, tied with 15 Gy in 5).
+- Confirmed against the chapter: Verify 1, 2, 3, 11 (SC.20 425 per arm; consistent with mscc-spine-sbrt-noms), 12 (16 to 28% complete on reirradiation).

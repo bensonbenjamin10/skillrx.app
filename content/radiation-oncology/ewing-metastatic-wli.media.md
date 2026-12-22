@@ -40,3 +40,12 @@ The full chapter map is in ewing-local-control.media.md. This topic teaches:
 14. Breast screening threshold (chest RT 10 Gy or more; yearly MRI and mammography from 25 or 8 years after RT): COG LTFU guideline from memory; check current version threshold.
 15. About 10% significant pulmonary dysfunction after WLI (chapter).
 16. Originality: WLI table, bone-RT table and follow-up table are our own layouts. No chapter sentence reused.
+
+## Reviewer checks (22 Dec 2026, independent reviewer)
+
+- Verify 2 (COG WLI by age) CONFIRMED from the AEWS1221 protocol (clinicaltrials.gov NCT02306161, sections 17.7.2.3 to 17.7.2.5): 15 Gy at 1.5 Gy for patients over 6, 12 Gy under 6; heterogeneity correction required; IMRT not allowed for whole-lung RT; PTV = motion + 0.5 to 1 cm. Matches rms-rt-dose-timing (15 Gy, 12 Gy under 6). Wilms (12 Gy in 8) is a different disease rule and is not a conflict. Note, summary, question distractors and card updated ("under about 6" -> "under 6").
+- AEWS1221 metastatic bone sites (section 17.7.2.6): 55.8 Gy gross, 50.4 Gy microscopic residual, for lesions over 5 cm; SBRT 40 Gy in 5 (35 Gy in 5 to CTV + 2 mm). Bone-RT table row corrected (it had said 45 to 55.8 Gy "same as the primary").
+- Verify 7 (Haeusler) CONFIRMED and attribution CORRECTED (PubMed 19924786, Cancer 2010;116:443-50): 120 EE99 patients with primary disseminated multifocal disease; 3-year EFS 39% (primary and metastases treated) vs 17% (one) vs 14% (none); by local therapy of the primary 47% (surgery + RT), 25% surgery, 23% RT, 13% none. The chapter credits the 39/17 figure to its reference 60 (Paulussen 1998), which looks like a citation slip; both sets of figures are Haeusler's. b-ewm-allsites and c-ewm-allsites rewritten.
+- q-ewm-breast: whyRight said "she qualifies now" for a 23-year-old whose screening starts at 25; corrected.
+- b-ewm-india: removed an unsourced claim that Indian centres follow the European dose rule.
+- Originality: relapse, growth and fracture blocks were close paraphrases of chapter sentences; rewritten in new structure and wording.

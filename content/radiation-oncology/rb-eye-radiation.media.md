@@ -50,3 +50,15 @@ Left out: the 1940s proton history and Wilson (history only); the NCT trial list
 13. AIIMS stage III trial: VEC vs five-drug, 4-year survival about 63% vs 25% (taken from Chawla and Singh's review, IJO 2017; original trial report not read; check).
 14. Kaliki 2025: 3,435 children, 21% of extraocular cases had adjuvant EBRT; trimodal therapy lower hazard of death than uni- or bimodal (abstract checked).
 15. Protons available at few Indian centres: general statement, no centre named.
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Chapter 98 re-read from the licensed 8e text; coverage map checked (complete).
+
+Confirmed or fixed, with sources:
+- Verify 1, ABS 2014 (ABS-OOTF, Brachytherapy 2014;13(1):1-14, full text on americanbrachytherapy.org): for retinoblastoma the typical low-energy plaque dose is **40 to 50 Gy to the apex over 3 to 5 days** (not 40 to 45 as drafted); eligible tumours under 15 mm base and 10 mm or less thick; vitreous seeds must be absent or within 2 mm of the tumour; juxtapapillary site, anterior segment disease and ICRB D/E listed against a plaque. No retinoblastoma-specific margin or dose rate in ABS; the 1 to 2 mm margin and 0.35 to 0.65 Gy/h are the 8e chapter's. Fixed in `b-rbx-plaque-dose`, summary point 4, `q-rbx-plaque`, `c-rbx-plaque-dose`; ABS juxtapapillary caution added to `b-rbx-plaque-design` beside the chapter's notched plaque.
+- Consistency with eyert-uveal-melanoma: melanoma uses a 2 to 3 mm base margin and 70 to 100 Gy apex; retinoblastoma 1 to 2 mm and about 40 Gy. Both now stated side by side in `b-rbx-plaque-design` and `b-rbx-plaque-dose`. (Not changed, other agent's file: the uveal note calls the ABS group "ABS-OOC"; the guideline names itself ABS-OOTF.)
+- Verify 6, Honavar 2002 (Arch Ophthalmol 120(7):923-931, abstract read): attribution correct. A retrospective, nonrandomised Wills Eye (Philadelphia) series, authors include Shields; 80 unilateral sporadic eyes after primary enucleation; metastasis 4% (2/46) with adjuvant therapy vs 24% (8/34) without, P = 0.02; benefit significant for massive choroidal and retrolaminar optic nerve invasion.
+- Verify 13, AIIMS stage III: primary paper is Chawla B et al., Ophthalmology 2016;123(9):1933-1939 (abstract read). 54 children randomised 27/27 to VEC or carboplatin-etoposide alternating with cyclophosphamide-idarubicin-vincristine, within neoadjuvant chemo, enucleation, orbital EBRT and adjuvant chemo. 4-year survival 63% vs 25%, P = 0.05 (a trend in a small study); 1-year 81% vs 79%; CNS relapse the main cause of death; more grade 4 neutropenia and two septic deaths on the five-drug arm. India block now cites the primary paper and the P value; "became the AIIMS standard" replaced with the authors' recommendation.
+- Verify 3, Lucas 2018: abstract read (50 patients, 56 I-125 plaques; prior focal therapy did not shorten time to failure or enucleation). Block wording kept.
+- Originality: `b-rbx-plaque-proc`, `b-rbx-lasteye`, `b-rbx-plaque-design`, `b-rbx-plaque-tox` and `b-rbx-trilateral` followed the book's sentence order closely; rewritten in our own structure.

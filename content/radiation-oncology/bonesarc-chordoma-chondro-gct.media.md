@@ -39,3 +39,13 @@ The full chapter coverage map for both topics is in bonesarc-osteosarcoma-rt.med
 ## Drafting notes (builder, 22 Dec 2026)
 
 Licensed Perez 8e chapter 95 read once from Drive and its copy deleted. Own words, own tables and algorithm; Table 95.2 and Figure 95.3 not reproduced.
+
+## Reviewer check (independent reviewer, 22 Dec 2026)
+
+- Verify 6 sacral roots: the pattern (bilateral S3 kept: most continent; bilateral S2 kept, S3s lost: about half; both S2 lost: nearly all lose voluntary control) matches Todd, Clin Orthop 2002 (as cited in Li/CORR 2016, PMC5289164, whose own table shows the same S3 > S2 gradient). Exact Todd percentages not re-read (fetch budget ran out), so the note keeps proportions in words and now names the source.
+- Verify 10 SACRO: **updated.** ASTRO 2025 abstract: 170 enrolled 2017-2024, 128 evaluable (67 RT, mostly carbon; 61 surgery), nobody chose randomisation; 3-year DFS 71% RT vs 69% surgery, no significant difference; arms unbalanced (S1-S3 tumours 87% vs 34%); OS, LC and QoL to follow. b-bsc-ch-role rewritten.
+- Verify 13 GCT RT: the Bhatia Rare Cancer Network paper is **Rare Tumors 2011;3(4):e48**, not IJROBP (corrected in block and reference). 58 patients; 45 to 56 Gy range and about 85% 5-year control kept; transformation figures kept as general statements (orthovoltage era about one in ten, megavoltage a few per cent or less).
+- Verify 15 bone lymphoma: the ILROG extranodal guideline is **Yahalom, IJROBP 2015;92:11-31**, not Blood 2021 (that Blood paper is the COVID-19 guidance). Doses aligned with nhlrt-dlbcl-consolidation: 30 to 36 Gy after complete metabolic response; about 40 Gy (36 to 50 Gy) for residual PET-positive disease.
+- Consistency with skullbase-chordoma: chordoma dose floor now stated as the Chordoma Global Consensus at least 74 Gy (RBE) in conventional fractions; carbon 70.4 Gy (RBE)/16 marked as a Japanese (RBE model) schedule not comparable with the European 66 to 67.6 Gy (RBE) range; chondroid outcome advantage softened (skullbase-chordoma: no proven difference); dedifferentiated "rare, well under 5%".
+- Originality: chordoma notochord-rest sentence and chondrosarcoma curettage sentence were close to the chapter; rewritten. Table 95.2 not reproduced (own table, corrected histology).
+- Pictures: S3 file re-downloaded, sha256 matches, CC BY, content matches caption; "adult" removed from alt text.

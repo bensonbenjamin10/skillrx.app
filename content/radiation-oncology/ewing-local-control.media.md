@@ -72,3 +72,16 @@ Licence checked on the S3 json (license_code "CC BY"), 22 Dec 2026. Sizes 716 x 
 15. Holding doxorubicin and dactinomycin during RT: protocol practice (AEWS1221 amendment mentions avoiding doxorubicin shortly after RT).
 16. DuBois SG et al. Cancer 2015 (COG local control strategies) used as a reference in q-ewl-aews1031: citation from memory.
 17. Originality: workup, risk, postoperative-rule and dose tables are our own layouts (COG vs Europe columns), not the book's Tables 96.1 or 96.4. No chapter sentence reused.
+
+## Reviewer checks (22 Dec 2026, independent reviewer; chapter 96 read once from Drive)
+
+- Coverage map checked against the chapter headings: complete. Added: preoperative RT for a poor early response (under half shrinkage), AEWS1031 preop rules (surgery within 2 weeks, not for planned R2), COG hemithorax dose.
+- Verify 1 (Ahmed 2025) CONFIRMED: Ahmed SK, Binitie O, Krailo M et al., IJROBP online 22 Nov 2025 (doi 10.1016/j.ijrobp.2025.11.010); 588 patients; 5-year local failure 6% overall, 5% / 8.4% / 5.6%, P = .47 (OncLive 24 Feb 2026).
+- Verify 2 (Euro-EWING 2012) CONFIRMED: Brennan, Lancet 2022;400:1513-21 (PubMed 36522207): 640 patients, 3-year EFS 61% VIDE vs 67% VDC/IE, HR 0.71. OS 74% vs 82% is from the full paper / ASCO Post (not in the abstract).
+- Verify 7 (AEWS1031 preop) CONFIRMED from the AEWS1031 protocol (clinicaltrials.gov NCT01231906, section 17.7.2.1): preop 36 Gy at 1.8 Gy; postop boost 14.4 Gy for microscopic and 19.8 Gy for gross residual; surgery within 2 weeks of RT; not when R2 is a likely outcome. Note and card updated.
+- Verify 8 (Laskar) CONFIRMED (PubMed 35568246): 95 patients (47/48), 63% pelvic, median 9.7 cm, 5-year LC 49.4% vs 76.4% (P = .02), DFS 31.8% vs 46.7% (P = .22), OS 45.4% vs 58.8% (P = .08), MSTS 29 both arms.
+- Verify 9 (Foulon) CONFIRMED and CORRECTED (PubMed 27176931; Eur J Cancer 2016;61:128-36): the analysis included only good responders (<10% viable) in EE99-R1, 599 patients, 24% PORT (median 45 Gy), sHR 0.43, P = .02, 8-year LR 11.9%. The note had said "even in good responders" and "any viable tumour"; rewritten. The abstract's subgroup wording ("larger than 200 ml ... and 100% necrosis") conflicts with the chapter ("less than 100% necrosis"), so the note names only the 200 mL subgroup.
+- Verify 10 (lung nodule definition) CORRECTED: EE2012 protocol v5.0 section 8.2.8: one nodule >1 cm or more than one >0.5 cm = metastases; solitary 0.5-1 cm or multiple 0.3-0.5 cm doubtful (biopsy). COG AEWS1031 and AEWS1221 (protocol text): solitary >=0.5 cm or multiple >=0.3 cm unless biopsy negative. The note now gives both; q-ewl-lungct and c-ewl-lungct updated.
+- Hemithorax: AEWS1221 protocol section 17.7.2.3: 15 Gy (12 Gy under 6) at 1.5 Gy with heterogeneity correction. Added to b-ewl-rib and c-ewl-rib.
+- q-ewl-spine stem changed: BuMel eligibility for an unresected tumour is by volume (200 mL or more), not by necrosis on a biopsy.
+- Originality: no chapter sentence reused; b-ewl-volumes POG 8346 sentence reworded further.

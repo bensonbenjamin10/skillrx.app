@@ -64,3 +64,9 @@ None.
 8. COG ANBL0531 (Twist JCO 2019) reduced intermediate-risk therapy: cited without numbers.
 9. Over-18-month L2 unfavourable histology receives about 21 Gy in SIOPEN intermediate protocols (exact SIOPEN dose not checked).
 10. Ultra-high-risk and nomogram (Moreno 2021: about 58% vs 30% 3-year OS), from the chapter.
+
+## Reviewer checks (independent reviewer, 22 Dec 2026)
+
+- FIXED: COG version 2 (Irwin JCO 2021, via ASCO Post summary) puts all INRGSS L1 in low risk; MYCN amplification makes L2, M and MS high risk. Removed "except completely resected L1" wording in b-ns-risk, b-ns-biology, c-ns-hr, c-ns-mycn; added that SIOPEN calls MYCN-amplified L1 intermediate (chapter) and that older-child L2 with favourable histology is COG intermediate.
+- SIOPEN intermediate (LINES) primary-site dose: 21 Gy in 14 x 1.5 Gy (PMC12413235 table 3); b-ns-int and q-ns-risk now give it.
+- Curie (10 x 0-3 = 30) and SIOPEN (12 x 0-6 = 72) scores, MS definition, IDRF canal threshold: match the chapter and Monclair/Brisse.

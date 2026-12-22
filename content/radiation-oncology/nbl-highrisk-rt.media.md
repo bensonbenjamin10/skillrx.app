@@ -39,17 +39,19 @@ Added beyond the chapter (resident need): IDRF list (Brisse 2011), INRG MS defin
 
 ## Media per level-1 section
 
-0 pictures placed.
+1 picture placed (added by the reviewer, 22 Dec 2026).
 
 - `h-nh-pathway`: none. The steps table carries it.
 - `h-nh-dose`: none. Trial table carries it.
 - `h-nh-volumes`: none placed. Wanted: a CC BY axial CT contour of a post-induction adrenal neuroblastoma GTV/CTV/PTV around the great vessels, 640 px or more.
-- `h-nh-tech`: none placed. Wanted: a CC BY photon arc vs pencil-beam proton dose-wash comparison (PMC4228401 Fig 2 is only 600 px wide; rejected).
+- `h-nh-tech`: b-nh-lowdose-img, photon arc vs proton 5 Gy and 10 Gy dose wash (Acta Oncol 2025, PMC12305685 Fig 1, 709 x 399, CC BY 4.0; looked at: axial CT only, no face or brand).
 - `h-nh-mets`: none. Text only.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file | Title | Credit | sha256 |
+|---|---|---|---|---|
+| nbl-photon-proton-lowdose | https://pmc-oa-opendata.s3.amazonaws.com/PMC12305685.1/AO-64-43865-g001.jpg | Photon versus proton plans for abdominal neuroblastoma: 5 Gy and 10 Gy dose wash (Figure 1) | Plan: Acta Oncol 2025;64:43865, CC BY 4.0, via PMC | d417938a8fbdecb05c9735024af2d338ac3efa1b1edfc3b5fc33c24a65dae310 |
 
 ## Verify
 
@@ -64,3 +66,14 @@ None.
 9. CTV 5-10 mm, PTV about 5 mm, spleen mean under 10 Gy, cord about 30 Gy after busulfan: from the 8e chapter (COG protocol margins not re-checked).
 10. COG metastatic site RT rule (end-induction avid sites, five or more not mandated) from chapter; check whether ANBL1531 changed it.
 11. "Local control after gross total resection about 90% or better": general from series, not a single trial.
+
+## Reviewer checks (independent reviewer, 22 Dec 2026)
+
+Chapter 92 re-read from Drive; Coverage map checked against every sub-heading, no gaps found that a resident needs beyond those added below.
+
+- ANBL0532 boost (Liu JCO 2020): confirmed via ASCO Post summary: residual subgroup 5-year local progression 16.3% (n=74, boost) vs 10.6% (n=47, A3973), P=.41; EFS 50.9% vs 48.9%, OS 68.1% vs 56.9%, all not significant. Whole cohorts 11.2% vs 7.1%. Note correct.
+- ANBL1531: 21.6 Gy in 12 to primary, no boost; metastatic sites 21.6 Gy (Rep Pract Oncol Radiother 2025 protocol review, PMC12413235). Confirmed.
+- HR-NBL2 RT randomisation (ClinicalTrials.gov NCT04221035; PMC12413235 table 3): only macroscopic residual after HDC and surgery; 21.6 Gy to pre-operative volume vs 21.6 Gy + 14.4 Gy sequential boost in 8 fractions (36 Gy in 20); no residual = 21.6 Gy unrandomised. Added arm detail to b-nh-boostdebate and c-nh-hrnbl2.
+- HR-NBL1 21 Gy in 14 fractions: confirmed (PMC12413235 table 3; also SIOPEN LINES uses 21 Gy in 14). MSK hyperfractionation 1.5 Gy twice daily to 21 Gy confirmed (same review).
+- FIXED: HR-NBL1.5 compared rapid COJEC with MSKCC N5, not "GPOH-type N7" (Garaventa JCO 2021: 3-year EFS 44% vs 47%, NS; COJEC less toxic). b-nh-steps row 1 rewritten.
+- b-nh-std reworded (sentence was close to the book's).

@@ -28,3 +28,22 @@ Coverage map for the whole chapter: see rms-biology-risk-groups.media.md. This t
 11. Perineal nodal rate about 50% and Casey IJROBP 2014 failure patterns.
 12. Extremity in-transit nodes (La IJROBP 2011); 3-year OS 70%, FFS 55% (8e).
 13. Life-threatening late events about 9% (8e); COG LTFU guidelines version 6 (2023).
+
+## Review (22 Dec 2026, independent reviewer)
+
+Verify items confirmed or corrected:
+- 1 CONFIRMED: Ermoian RP et al. Pediatr Blood Cancer 2017;64(9): ARST0331 45 Gy at week 13; local recurrence 0/15
+  with CR vs 6/38 with less than CR. Reference label corrected (ARST0331 only).
+- 3 CORRECTED: Spalding AC et al. IJROBP 2013;87(3):512-516: IRS-IV treated all high-risk PM at day 0; D9803 kept day 0
+  for intracranial extension only and gave week 12 for nerve palsy or skull-base erosion; 5-year LF 19% vs 19%.
+  ARST1431 and FaR-RMS start about week 13 (Schoot 2025). "COG week 4" for PM removed.
+- 4 CORRECTED: Merks JH et al. Ann Oncol 2014;25(1):231-236 (not Eur J Cancer): 1105 patients; factors age <3 or >10,
+  signs of meningeal involvement, unfavourable site, size; 10-year OS 80.9% (0-1) vs 51.1% (3-4).
+- 5 CORRECTED: Raney RB et al. Med Pediatr Oncol 2002;38(1):22-32 (not Cancer 2002).
+- 7 CORRECTED: Chargari C et al. IJROBP 2017;98:352-359: 100 children (1991-2015), median age 28 months, LDR or PDR,
+  5-year DFS 84%, OS 91%, 5 secondary cystectomies. PDR dose 60 Gy in 0.42 Gy hourly pulses (Chargari Radiother Oncol
+  2017;124:285; Le Reun IJROBP 2025;121:658, 75 patients, 5-year OS 97%). Long-term urological complications 26%
+  (Akkary R et al. Pediatr Blood Cancer 2022;69(8):e29532). "Martelli J Urol 2009" could not be confirmed and was
+  replaced.
+- 9 CORRECTED: Walterhouse DO et al. Pediatr Blood Cancer 2011;57(1):76-83 (not JCO 2011).
+- 2, 6, 8, 10, 11, 12, 13: match the 8e text or standard limits; unchanged.

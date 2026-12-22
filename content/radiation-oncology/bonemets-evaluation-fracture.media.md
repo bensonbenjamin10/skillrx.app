@@ -55,3 +55,12 @@ Licence checked from PMC8870648.1.json: license_code "CC BY" (Soares do Brito et
 10. Vassiliou 2007 bone density rise at 10 months (chapter: 73%); left as "substantially".
 11. NDPS Amendment Act 2014 and Recognised Medical Institutions (India).
 12. Scheduled analgesia controls pain in about three quarters (chapter: 70 to 76%).
+
+## Review (independent reviewer, 22 Dec 2026)
+
+- Coverage map checked against the chapter (read once from Drive, copy deleted): every heading is taught or left out with a reason. Also left out: distal femur and supracondylar humerus fixation details, the Aredia P18/P19 numbers (summarised, not itemised), the Ra-223 open-label combination study (folded into the PEACE III discussion).
+- Fixed: Rosen 2003 (b-bmf-bisphos). The 4 mg arm did not significantly lower the proportion with a skeletal event (38% vs 44%, p = 0.127); it delayed the first event (230 vs 163 days). The note had implied both were significant.
+- Fixed: picture b-bmf-img-nail caption and alt now say "broken drill fragment" (the source caption), and the radiation sentence is advice, not a claim about this patient. Both pictures re-downloaded, sha256 and sizes match, licence "CC BY" in PMC8870648.1.json, captions match the source figure legends; no faces or brands (panel B has a black redaction box).
+- Added: RCR 2024 also accepts 8 Gy in 1 after fixation; ASTRO 2024 wording on postoperative RT is "recommended" for non-spine metastases that needed surgery (abstract, Pract Radiat Oncol 2024).
+- Confirmed: Verify 1, 3, 5, 6 against the chapter; 2 (Mirels 8 about 15%, 9 about 33%) against the chapter.
+- Still uncertain: Verify 4 strength wording (abstract says "recommended", no grade seen), 8 to 12 not re-checked beyond the chapter.

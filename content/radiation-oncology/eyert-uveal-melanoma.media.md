@@ -67,7 +67,7 @@ Both from a paediatric series (Nevrov et al., Eye 2026); the eyes look the same 
 
 ## Verify
 
-1. ABS-OOC 2014 (Simpson, Brachytherapy 2014): apex 70 to 100 Gy, I-125 minimum 0.60 Gy/h, 2 to 3 mm free margin, exclusions (extraocular extension over 5 mm, blind painful eye, NLP). Checked against the ABS consensus PDF (22 Dec 2026); "3 to 7 days" reconciles ABS "typically 5 to 7 days" with 3-day Ru-106 implants.
+1. ABS-OOTF 2014 (Simpson, Brachytherapy 2014): apex 70 to 100 Gy, I-125 minimum 0.60 Gy/h, 2 to 3 mm free margin, exclusions (extraocular extension over 5 mm, blind painful eye, NLP). Checked against the ABS consensus PDF (22 Dec 2026); "3 to 7 days" reconciles ABS "typically 5 to 7 days" with 3-day Ru-106 implants.
 2. COMS prescription: 85 Gy to apex or 5 mm, whichever greater; 100 Gy before TG-43 (IROC Houston note, checked 22 Dec 2026). COMS dose rate range left out.
 3. COMS medium: 1,317 patients; 5-year mortality about 19% vs 18% (Report 18, 2001); 12-year 43% vs 41% (Report 28). Salvage enucleation about 12.5% at 5 years (chapter).
 4. COMS large: about 1,000 patients, 20 Gy in 5 pre-enucleation, no survival difference (Report 24, 2004). Numbers left out.

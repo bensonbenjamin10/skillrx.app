@@ -61,3 +61,17 @@ Licence: PMC S3 json `license_code` "CC BY"; XML licence link creativecommons.or
 14. Abramson and Frank 1998 (age under 12 months and in-field tumours): from knowledge; check.
 15. Rushlow 2013: 29/1,068 (2.7%) RB1+/+, 15 MYCN-amplified, median 4.5 months: abstract checked (block says "about 3%").
 16. AAOOP 2018 screening schedule: described qualitatively only.
+
+## Review (independent reviewer, 22 Dec 2026)
+
+Chapter 98 re-read from the licensed 8e text; coverage map checked against its sub-headings (no gaps at resident level; metachronous contralateral tumours now named in `b-rbe-pearl-germ`; AJCC pT2b added to `b-rbe-pt`).
+
+Confirmed or fixed, with sources:
+- Verify 3, ICRB: group B wording fixed to Shields' table (over 3 mm, or within 3 mm of the foveola or 1.5 mm of the disc, or tumour-associated subretinal fluid no more than 3 mm from the margin); group D = subretinal or vitreous seeds more than 3 mm from the tumour. Sources: Ancona-Lezama, Dalvin, Shields 2020 review (PMC7774148, Table 1); Fabian 2018 Community Eye Health (PMC5998397). The ICRB has no 3 to 6 mm or over 6 mm fluid bands in these tables; the builder's note about "fluid cut-offs we left out" is withdrawn.
+- Verify 4, IIRC D/E: confirmed against the IIRC table in PMC5998397 and PMC7802086; D now says retinal detachment over one quadrant.
+- Verify 5, AJCC 8th: the 5 mm subretinal-fluid limit applies to all of cT1 (book Table 98.1 footnote), not only cT1a; table row fixed.
+- Verify 6, IRSS IVb3: confirmed as "leptomeningeal and CSF disease" (Chantada 2006, as tabulated in PMC5998397); wording now includes CSF. The 8e table lists only IVb1 and IVb2.
+- Verify 14, Abramson and Frank 1998 (Ophthalmology 105(4):573-580, abstract read on Europe PMC): 816 bilateral survivors (New York); EBRT before 12 months raised in-field tumours (skull, facial bones, head soft tissue); after 12 months no different from no EBRT; no difference out of field. Block now says this.
+- Differential diagnosis: "up to a third" replaced with the chapter's clinical misdiagnosis range (16 to 53%), in our words.
+- Originality: no copied sentences or tables found; the AJCC and ICRB tables are our own condensed versions.
+- Picture `b-rbe-mri-img`: re-downloaded from S3, sha256 and 694 x 381 match, licence CC BY (PMC S3 json), real MRI, no face or brand. The side markers (L on the axial, R on the coronal) put the mass in the right globe, while the drafted caption said left eye; the caption no longer names a side, size or seeding focus (not checkable from the image).

@@ -15,9 +15,9 @@ Topics: T1 = rms-biology-risk-groups, T2 = rms-rt-dose-timing, T3 = rms-sites-br
 | Pathologic classification (embryonal, botryoid, spindle, alveolar, undifferentiated, pleomorphic, fusion status) | T1 h-rm1-path (b-rm1-histo, b-rm1-ihc, b-rm1-fusion, b-rm1-spindle-trap) |
 | Prognostic factors and therapeutic considerations (late relapse) | T1 b-rm1-mets, T3 b-rm3-follow (late relapse) |
 | Orbit | T3 h-rm3-orbit |
-| Head and neck: parameningeal | T3 b-rm3-pm, b-rm3-pm-history, b-rm3-pm-timing, b-rm3-pm-oar |
+| Head and neck: parameningeal | T3 b-rm3-pm (delayed skull-base resection added in review), b-rm3-pm-history, b-rm3-pm-timing, b-rm3-pm-oar |
 | Head and neck: nonparameningeal | T3 b-rm3-nonpm |
-| Pelvis; bladder and prostate (IRS-II, III, IV, CWS-96, pooled analysis) | T3 h-rm3-bp |
+| Pelvis; bladder and prostate (IRS-II, III, IV, CWS-96, pooled analysis) | T3 h-rm3-bp (continence after conservative surgery: T3 b-rm3-brachy) |
 | Paratesticular | T3 b-rm3-ptest; T1 q-rm1-ptnodes |
 | Gynecologic | T3 b-rm3-gyn |
 | Other pelvic sites (perineal, perianal) | T3 b-rm3-perineal |
@@ -30,7 +30,7 @@ Topics: T1 = rms-biology-risk-groups, T2 = rms-rt-dose-timing, T3 = rms-sites-br
 | Radiation therapy (volumes, IMRT, protons, immobilisation, doses, HFX, group I alveolar, brachytherapy, timing, drug interactions) | T2 h-rm2-dose, h-rm2-volumes, b-rm2-group1; brachytherapy T3 b-rm3-brachy, b-rm3-gyn |
 | Retrieval therapy | T2 b-rm2-relapse |
 | Sequelae: acute effects | T3 b-rm3-acute |
-| Sequelae: late effects | T3 b-rm3-latefx, b-rm3-follow |
+| Sequelae: late effects (incl. ejaculatory failure after RPLND) | T3 b-rm3-latefx, b-rm3-follow, b-rm3-ptest |
 | Future directions (fusion targeting, mutations, ctDNA, ARST1431, current COG questions) | T1 b-rm1-mutations, b-rm1-irs (ARST1431); T2 b-rm2-dose-ev, b-rm2-epssg-rt (FaR-RMS); ctDNA and drug-target research left out (no current decision) |
 | References | left out |
 
@@ -61,3 +61,26 @@ Added beyond the 8e text (task focus): COG risk table (histology and fusion eras
 11. Shern JCO 2021: TP53 and MYOD1 mutations as poor-risk markers; current COG use of them for risk escalation.
 12. The 8e text says spindle cell RMS is a superior-prognosis embryonal subtype; WHO 2020 separates spindle cell/sclerosing RMS (MYOD1-mutant aggressive). Newer source used (b-rm1-spindle-trap).
 13. The 8e text cites "ARST0031" for vaginal local failure; the trial is ARST0331 (T3 uses ARST0331).
+
+## Review (22 Dec 2026, independent reviewer, chapter re-read from Drive)
+
+Coverage map checked against the 8e chapter sub-heading by sub-heading: complete. Added in review: delayed skull-base
+resection (T3 b-rm3-pm), ejaculatory failure after RPLND (T3 b-rm3-ptest). No sentence, table or caption found copied;
+the vaginal survival sentence (T3 b-rm3-gyn) and the orbital keratitis item (T3 b-rm3-acute) were reworded further.
+
+Verify items confirmed or corrected (T1):
+- 1, 9: match the 8e text (IRS-IV FFS 86/80/68/25%; group II 86% vs group I 83%; paratesticular 14/47% and 4/13%).
+- 2 CORRECTED: current COG low risk is narrower than the 1431-era table. ARST2032 (NCT05304585): very low = fusion
+  negative stage 1 group I; low = stage 1 group II, stage 1 group III orbit, stage 2 group I-II; TP53/MYOD1 mutants
+  intensified. ARST1431 (Lancet Oncol 2024;25(7):912) moved stage 1 group III non-orbit to intermediate and took
+  fusion-negative metastatic 10 or under. Table, algorithm fixed. Stage 3 group I-II placement in the newest COG
+  protocols left as "check the protocol" (not confirmed). Hibbitts Cancer Med 2019;8(14):6437 confirmed.
+- 4 CORRECTED: the A-G table was the FaR-RMS table labelled as RMS 2005. Now labelled FaR-RMS (FaR-RMS protocol
+  v2.0c, 21 Mar 2024, table 3): fusion status replaces histology; favourable age = over 1 and under 10; bladder-prostate
+  and biliary now favourable sites; former subgroup D upstaged to high risk; H = metastatic, very high risk. Pearl that
+  said "bladder-prostate unfavourable in EpSSG" corrected.
+- 5 CORRECTED: Oberlin factors are age <1 or >=10, extremity/other site, bone or marrow, >=3 sites; 3-year EFS 44%
+  (0-1) vs 14% (>=2) (as quoted in the FaR-RMS protocol). "About half cured" replaced.
+- 6: ARST0531 EFS 63 vs 59% kept; ARST0531 row now records higher local failure than D9803 with week-4 RT (Casey,
+  Cancer 2019;125(18):3242). ARST1431 row: temsirolimus 3-year EFS 66.8 vs 64.8% (no gain), RT weeks 13-18.
+- 3, 7, 8, 11, 12, 13: not changed (consistent with sources at hand).

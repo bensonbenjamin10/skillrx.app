@@ -28,3 +28,14 @@ Coverage map for the whole chapter is in bonemets-evaluation-fracture.media.md. 
 12. VISION: 831 patients; OS 15.3 vs 11.3 months.
 13. Radium-223 count thresholds before first injection (ANC 1.5, platelets 100).
 14. India: BRIT supply of Sm-153 EDTMP and Lu-177 EDTMP; AERB regulation of radionuclide therapy.
+
+## Review (independent reviewer, 22 Dec 2026)
+
+- Fixed (IAEA hemibody trial, Salazar IJROBP 2001, abstract read): arms were 15 Gy/5 fractions/5 days, 8 Gy/2 fractions/1 day and 12 Gy/4 fractions/2 days; pain relief 91% within 3 to 8 days; the one-day 8 Gy in 2 arm was significantly worse, and 12 Gy in 4 over 2 days matched 5 days except in prostate cancer. The note had said schedules "over 1 to 5 days were effective". b-bmw-hbi-evidence rewritten; new card c-bmw-iaea.
+- Confirmed RTOG 78-10 (Salazar, Cancer 1986 abstract): 6 Gy upper, 8 Gy lower or mid; 73% relief, 20% complete, about 50% of responders within 48 h and 80% within a week. Mid-body dose in b-bmw-hbi-fields changed from "about 7 to 8 Gy" to 8 Gy. RTOG 82-06 (Poulter 1992): local 30 Gy in 10 plus 8 Gy HBI; new disease in the hemibody at 1 year 50% vs 68%, retreatment 60% vs 76%.
+- Borders (Verify 8): no guideline fixes them. Pal et al., South Asian J Cancer 2014 (PMC3961864, cobalt-60, AP/PA extended SSD): upper from the angles of the mandible to the umbilicus, lower from the umbilicus to just below the knee. Table now says borders vary by centre; the Indian series is cited in b-bmw-india-hbi.
+- Fixed (Gillespie JCO 2024; definition from the Ann Palliat Med 2024 commentary, numbers from the abstract): high-risk = over 2 cm; hip, shoulder or SI joint; one third to two thirds of long-bone cortical thickness; junctional spine or posterior elements. SRE 1/62 (1.6%) vs 14/49 (29%) lesions; admissions 0 vs 4; OS HR 0.49. Schedules 8/1, 20/5, 30/10 or SBRT 27/3.
+- PEACE III (ESMO 2024, ASCO Post report): rPFS 19.4 vs 16.4 months, HR 0.69; interim OS 42.3 vs 35.0 months, HR 0.69; bone protection made mandatory after ERA 223 with a "dramatic" fall in fractures (no numbers given, so "disappeared" changed to "fell sharply"). Patient number not stated in the note (report gave 426; check the paper).
+- Hemibody emetic risk wording aligned with bonemets-ebrt-fractionation (b-bmw-hbi-care, q-bmw-hbi2).
+- Originality: b-bmw-sbrt-early (Pittsburgh series) was close to the chapter's sentence; rewritten.
+- Consistency: hemibody doses and interval match myel-palliative-rt (6 Gy upper, 8 Gy lower, 4 to 6 weeks); RTOG 0631, SC.24, SC.20, SC.23 figures match mscc-spine-sbrt-noms.

@@ -60,3 +60,14 @@ Topics: T1 = bonesarc-osteosarcoma-rt, T2 = bonesarc-chordoma-chondro-gct. Chapt
 ## Drafting notes (builder, 22 Dec 2026)
 
 Licensed Perez 8e chapter 95 read once from Drive and its copy deleted from /tmp/claude-tool-results. Own words, own tables and algorithm; Tables 95.1 and 95.2 and Figures 95.1 to 95.3 not reproduced.
+
+## Reviewer check (independent reviewer, 22 Dec 2026)
+
+Chapter 95 read once from Drive and its copy deleted. Coverage map checked against the chapter: complete. Pictures re-downloaded from S3: sha256 match, CC BY (PMC13309404 json), content matches captions; patient age removed from the alt text (not visible).
+
+- Verify 1 POG-8651: **corrected.** Goorin JCO 2003 abstract: 106 enrolled, 100 analysed (45 chemotherapy first, 55 surgery first); 5-year EFS 61% chemotherapy first vs 69% surgery first, 65% overall (P = .8); limb salvage 50% vs 55%. The 8e text (and the earlier note) gave 65% vs 61%, which is the overall figure, not the surgery-first arm. b-bso-pog and q-bso-pog fixed.
+- Verify 6 Ciernik: confirmed from the Cancer 2011 abstract: 55 patients, **mean 68.4 Gy (RBE)**, 5-year LC 72%, DFS 65%, OS 67%. Table row made exact.
+- Verify 8 OGS-12: confirmed: Bajpai J et al, Eur J Cancer 2017;85:49-58 (non-metastatic extremity osteosarcoma, non-high-dose methotrexate, dose-dense). Source line completed.
+- Verify 10: chapter (COG) gives no part of an excluded physis above 30 Gy and no part of an excluded vertebral body above 20 Gy; both now in b-bso-physis.
+- Originality: b-bso-rr, the two GTV definitions in b-bso-dose and the lung nodule rule in b-bso-workup were close to the chapter's wording; rewritten.
+- Still from memory, not rechecked this pass: Verify 2, 9 and 11 (web fetch budget ran out).

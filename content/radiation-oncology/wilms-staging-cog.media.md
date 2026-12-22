@@ -72,3 +72,11 @@ Topics: T1 = wilms-staging-cog, T2 = wilms-radiation-late-effects. Built from th
 11. COG preoperative-chemotherapy exceptions (bilateral, IVC thrombus above hepatic veins): from COG practice, not stated in the chapter.
 12. India block: SIOP PODC guideline (Israels 2013); ICMR Wilms tumour consensus document (exists? title and year not confirmed); InPOG; AIIMS and TMC series having lower survival due to stage and abandonment (general statement, no specific numbers).
 13. Book vs newer: the 8e text describes AREN2231 as opening in 2024; check current status. COG LTFU version: chapter cites version 5.0; notes use version 6 (2023).
+
+## Reviewer check (independent reviewer, 22 Dec 2026)
+
+Chapter 91 read once from Drive (copy deleted). Coverage map checked sub-heading by sub-heading against the chapter: nothing missing. Originality: no sentence, table or caption copied; i-wt-siop-trials1 reworded further from the book's sentence.
+
+- Item 9, WT2001 (Pritchard-Jones, Lancet 2015, PubMed 26164096 abstract): 583 randomised; 2-year EFS **92.6% vs 88.2%** (difference 4.4%, inside the 10% margin); 5-year OS **96.5% vs 95.8%**. The draft's "OS 96 vs 95" rounded wrongly; now exact in i-wt-siop-trials5, q-wt-dox and c-wt-wt2001.
+- Item 12, ICMR: the document exists: Prasad M, Vora T, Agarwala S et al. Management of Wilms tumor: ICMR consensus document. Indian J Pediatr 2017;84(6):437-445. It prefers preoperative chemotherapy (4 weeks VA; 6 weeks VAD if metastatic), CECT chest/abdomen/pelvis at diagnosis and re-evaluation, radical nephroureterectomy with node sampling at week 5 (week 7 if metastatic), RT mainly for stage III-IV. India block rewritten around it with the full citation. The unsourced "AIIMS and TMC series report lower survival" claim no longer names centres.
+- AREN0533, AREN0532, AREN0534, AREN0321 numbers in b-wt-0532/0533/0534/0321 match Dome et al. JNCCN 2021 (PMC8805512) and the chapter. AREN0321 stage III diffuse anaplasia flank dose: 19.8 Gy (Dome calls it 20 Gy).
