@@ -12,7 +12,7 @@ interface Props {
   canRedo: boolean;
   onUndo: () => void;
   onRedo: () => void;
-  /** A phone's bar (PenPhone): docked under the note in two rows, saying how it works. Else one row over the column (PenTablet). */
+  /** A phone's bar (PenPhone): docked under the note in two rows, saying how it works. Else a tablet's: one row in the reader's own bar (ReaderSidePen). */
   compact: boolean;
 }
 
@@ -25,19 +25,23 @@ const TOOLS: readonly { tool: PenTool; label: string }[] = [
 const COLOUR_NAMES: Record<PenColour, string> = { ink: 'Ink', red: 'Red', blue: 'Blue' };
 
 /**
- * The pen's bar (boards PenTablet, PenPortrait, PenPhone, PenStates): pen, highlighter, eraser and lasso; the pen's three
- * colours; Undo and Redo; Done. On a tablet one row over the top of the column; on a phone docked under the note,
+ * The pen's bar (boards ReaderSidePen, PenPhone, PenStates; ADR-0035 §5): pen, highlighter, eraser and lasso; the pen's
+ * three colours; Undo and Redo; Done. On a tablet they stand in the reader's own bar, on the page, in the place of its
+ * buttons, so nothing floats over the note; on a phone they are docked under it,
  * with how it works ("A pen writes, a finger scrolls"). The pen's side button and eraser end never reach the app, so
  * every tool is here. The lasso (R1-169) circles ink or marks to act on (boards PenLasso*).
  */
 export function PenToolbar({ mode, act, canUndo, canRedo, onUndo, onRedo, compact }: Props) {
   const t = useReaderTheme();
+  // On the page (a tablet's bar) or on the phone's dark dock.
+  const c = compact ? { on: t.onFloat, onGlyph: t.float, glyph: t.onFloat, pressed: t.floatPressed, rule: t.floatLit } : { on: t.tealTint, onGlyph: t.tealText, glyph: t.ink, pressed: t.panel, rule: t.border };
+  const shape = compact ? null : styles.round;
   // The tools are one choice of four: a screen reader hears "Pen, selected, 1 of 4" (L7).
   const toolMap = TOOLS.map(({ tool, label }) => {
     const on = mode.tool === tool;
     return (
-      <Pressable key={tool} accessibilityRole="radio" accessibilityLabel={label} accessibilityState={{ checked: on }} onPress={() => act({ kind: 'tool', tool })} style={({ pressed }) => [styles.tool, on ? { backgroundColor: t.onFloat } : pressed ? { backgroundColor: t.floatPressed } : null]}>
-        <PenGlyph kind={tool} colour={on ? t.float : t.onFloat} />
+      <Pressable key={tool} accessibilityRole="radio" accessibilityLabel={label} accessibilityState={{ checked: on }} onPress={() => act({ kind: 'tool', tool })} style={({ pressed }) => [styles.tool, shape, on ? { backgroundColor: c.on } : pressed ? { backgroundColor: c.pressed } : null]}>
+        <PenGlyph kind={tool} colour={on ? c.onGlyph : c.glyph} />
       </Pressable>
     );
   });
@@ -46,32 +50,35 @@ export function PenToolbar({ mode, act, canUndo, canRedo, onUndo, onRedo, compac
       {toolMap}
     </View>
   );
-  const colours = PEN_COLOURS.map((c) => {
+  const colours = PEN_COLOURS.map((ink) => {
     // The pen's colour keeps its ring with the highlighter or the eraser in hand (PenStates, L6).
-    const on = mode.colour === c;
+    const on = mode.colour === ink;
     return (
-      <Pressable key={c} accessibilityRole="button" accessibilityLabel={COLOUR_NAMES[c]} accessibilityState={{ selected: on }} onPress={() => act({ kind: 'colour', colour: c })} style={styles.swatchHit}>
-        <View style={[styles.ring, { borderColor: on ? t.onFloat : 'transparent' }]}>
-          <View style={[styles.swatch, { backgroundColor: inkColour(t, c), borderColor: t.onFloat }]} />
-        </View>
+      <Pressable key={ink} accessibilityRole="button" accessibilityLabel={COLOUR_NAMES[ink]} accessibilityState={{ selected: on }} onPress={() => act({ kind: 'colour', colour: ink })} style={[styles.swatchHit, compact || !on ? null : [styles.round, { backgroundColor: c.on }]]}>
+        {compact ? (
+          <View style={[styles.ring, { borderColor: on ? t.onFloat : 'transparent' }]}>
+            <View style={[styles.swatch, { backgroundColor: inkColour(t, ink), borderColor: t.onFloat }]} />
+          </View>
+        ) : (
+          <View style={[styles.dot, { backgroundColor: inkColour(t, ink) }]} />
+        )}
       </Pressable>
     );
   });
   const step = (kind: Extract<GlyphKind, 'undo' | 'redo'>, can: boolean, onPress: () => void) => (
-    <Pressable key={kind} accessibilityRole="button" accessibilityLabel={kind === 'undo' ? 'Undo' : 'Redo'} accessibilityState={{ disabled: !can }} disabled={!can} onPress={onPress} style={({ pressed }) => [styles.tool, pressed && { backgroundColor: t.floatPressed }, !can && styles.off]}>
-      <PenGlyph kind={kind} colour={t.onFloat} />
+    <Pressable key={kind} accessibilityRole="button" accessibilityLabel={kind === 'undo' ? 'Undo' : 'Redo'} accessibilityState={{ disabled: !can }} disabled={!can} onPress={onPress} style={({ pressed }) => [styles.tool, shape, pressed && { backgroundColor: c.pressed }, !can && styles.off]}>
+      <PenGlyph kind={kind} colour={c.glyph} />
     </Pressable>
   );
-  const rule = <View style={[styles.rule, { backgroundColor: t.floatLit }]} />;
+  const rule = <View style={[styles.rule, { backgroundColor: c.rule }]} />;
   const done = (
-    <Pressable accessibilityRole="button" accessibilityHint="Puts the pen away" onPress={() => act({ kind: 'done' })} style={({ pressed }) => [styles.done, { backgroundColor: t.onFloat }, pressed && styles.pressed]}>
-      <Text style={[styles.doneText, { color: t.float }]}>Done</Text>
+    <Pressable accessibilityRole="button" accessibilityHint="Puts the pen away" onPress={() => act({ kind: 'done' })} style={({ pressed }) => [compact ? [styles.done, { backgroundColor: t.onFloat }] : styles.donePlain, pressed && styles.pressed]}>
+      <Text style={[styles.doneText, compact ? { color: t.float } : [styles.donePlainText, { color: t.tealText }]]}>Done</Text>
     </Pressable>
   );
-  const bar = { backgroundColor: t.float, shadowColor: t.floatShadow };
   if (compact)
     return (
-      <View accessibilityRole="toolbar" accessibilityLabel="Pen tools" style={[styles.compact, bar]}>
+      <View accessibilityRole="toolbar" accessibilityLabel="Pen tools" style={[styles.compact, { backgroundColor: t.float }]}>
         <View style={styles.row}>
           {tools}
           <View style={styles.grow} />
@@ -87,14 +94,13 @@ export function PenToolbar({ mode, act, canUndo, canRedo, onUndo, onRedo, compac
       </View>
     );
   return (
-    <View accessibilityRole="toolbar" accessibilityLabel="Pen tools" accessibilityHint={penHint(mode)} style={[styles.wide, bar]}>
+    <View accessibilityRole="toolbar" accessibilityLabel="Pen tools" accessibilityHint={penHint(mode)} style={styles.wide}>
       {tools}
       {rule}
       {colours}
       {rule}
       {step('undo', canUndo, onUndo)}
       {step('redo', canRedo, onRedo)}
-      <View style={styles.grow} />
       {done}
     </View>
   );
@@ -102,7 +108,7 @@ export function PenToolbar({ mode, act, canUndo, canRedo, onUndo, onRedo, compac
 
 const SWATCH = space.xxl;
 const styles = StyleSheet.create({
-  wide: { flexDirection: 'row', alignItems: 'center', gap: 2, padding: 6, borderRadius: radius.lg, shadowOpacity: 1, shadowRadius: 20, shadowOffset: { width: 0, height: 6 }, elevation: 10 },
+  wide: { flexDirection: 'row', alignItems: 'center' },
   compact: { paddingHorizontal: space.md, paddingTop: space.sm, paddingBottom: 10, gap: space.xs, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   group: { flexDirection: 'row', alignItems: 'center', gap: 2 },
@@ -115,6 +121,10 @@ const styles = StyleSheet.create({
   hint: { flex: 1, opacity: 0.75, marginLeft: space.sm, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   done: { minHeight: touchTarget, paddingHorizontal: 18, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   doneText: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
+  round: { borderRadius: radius.pill },
+  dot: { width: 20, height: 20, borderRadius: radius.pill },
+  donePlain: { minHeight: touchTarget, marginLeft: space.sm, paddingHorizontal: space.sm, justifyContent: 'center' },
+  donePlainText: { fontSize: type.body.size, lineHeight: type.body.line },
   off: { opacity: 0.4 },
   pressed: { opacity: 0.8 },
 });

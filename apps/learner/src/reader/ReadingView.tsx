@@ -129,7 +129,6 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     m.moved();
     listen.onScroll(to);
     if (hers && !listen.on && !cut) ending.scrolled();
-    pen.scrolled?.({ y: to.y, height: to.view });
     selection.reread();
     return hers;
   };
@@ -235,12 +234,12 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       edge={t.bar}
       scrollRef={pos.scrollRef}
       onScroll={onScroll}
-      onViewHeight={(h) => (pos.onViewHeight(h), pen.scrolled?.({ height: h }))}
-      {...head.draw({ backAt: m.limit ? backAtLabel(m.meter?.resetsAt ?? null) : null, listen: listen.bar, onClose: () => void ending.out(onClose), onTheme: () => setThemeOpen(true), goTo: scrollTo, marks: { count: marksCount, onOpen: () => myMarks.open() } })}
-      keepBar={m.limit}
+      onViewHeight={pos.onViewHeight}
+      {...head.draw({ backAt: m.limit ? backAtLabel(m.meter?.resetsAt ?? null) : null, listen: listen.bar, pen: pen.bar, onClose: () => void ending.out(onClose), onTheme: () => setThemeOpen(true), goTo: scrollTo, marks: { count: marksCount, onOpen: () => myMarks.open() } })}
+      keepBar={m.limit || !!pen.bar?.tools}
       sheetColors={{ surface: t.sheet, scrim: t.scrim, handle: t.control, close: t.secondary }}
       strip={<>{m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} place={{ blocks, reading: current, listening: listen.on, wholeSection: m.meter?.listenStop === 'section' }} offline={offline} /></>}
-      top={pen.top} topRoom={pen.topRoom} log={logCode}
+      log={logCode}
       scrim={t.scrim}
       ink={t.ink}
       listHidden={listHidden} onListHidden={(hidden) => { if (current) keepInView(current); setListHidden(hidden); }}

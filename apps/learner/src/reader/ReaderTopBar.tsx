@@ -1,8 +1,9 @@
 import { font, touchTarget, type } from '@skillrx/tokens';
 import { READER_BAR, useFontScale, useReaderContents, useReaderLayout, useReaderMoved, type ReaderContentsValue } from '@skillrx/ui';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { BackChevron } from '../library/book/BackChevron';
+import { PenGlyph } from './ink/pen/PenGlyph';
 import { HeadphonesIcon } from './listen/HeadphonesIcon';
 import { useReaderTheme } from './theme';
 
@@ -10,6 +11,8 @@ const WEB = Platform.OS === 'web';
 const STACK_PAD = { left: 2, right: 6 } as const;
 /** The widest a character of the second line runs, on average (Inter at 13). */
 const SUB_CHAR = 6.4;
+/** How wide the pen's tools are in the bar (`PenToolbar`): nine buttons of 44, two rules of 17, and Done. */
+const PEN_TOOLS = 504;
 
 interface Props {
   /** Where she is (`barWords`): the note's name as it opens, the section's once she reads. */
@@ -27,6 +30,8 @@ interface Props {
    * call or a check holds the voice). Absent: no button.
    */
   listen?: { on: boolean; paused: boolean; onPress: () => void };
+  /** A tablet's pen (board ReaderSide): its button, or while it is out its tools, in the place of every button but back. Absent: no button. */
+  pen?: { open: () => void; tools: ReactNode };
 }
 
 /**
@@ -43,9 +48,10 @@ function contentsState(c: ReaderContentsValue) {
  * size: back, where she is and the minutes ahead, then Listen, Contents and Aa. On a phone the minutes stand under the
  * name; on tablet and web both are on one line that starts at the reading column (from the layout seam). `ReaderScreen`
  * takes it away as she reads down and draws the section line at its foot. Listen starts from the block in view; while
- * listening it is lit and the second line reads "Listening" (or "Paused").
+ * listening it is lit and the second line reads "Listening" (or "Paused"). On a tablet the pen's button comes first, and
+ * its tools take the buttons' place while it is out (board ReaderSidePen).
  */
-export function ReaderTopBar({ title, sub, short, backAt, onClose, onTheme, listen }: Props) {
+export function ReaderTopBar({ title, sub, short, backAt, onClose, onTheme, listen, pen }: Props) {
   const t = useReaderTheme();
   const { layoutClass, barLeft, barWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
@@ -59,15 +65,16 @@ export function ReaderTopBar({ title, sub, short, backAt, onClose, onTheme, list
   const scale = useFontScale();
   const tight = phone && room > 0 && sub.length * SUB_CHAR * scale > room;
   const line = voice ?? backAt ?? (tight ? short : sub);
-  const column = phone ? styles.stack : [styles.column, { left, width }];
-  return (
-    <View style={[styles.bar, phone ? styles.barPhone : styles.barWide]} accessibilityLabel={`${title}, ${line}`}>
-      <BackChevron onPress={onClose} label="Back" tint={t.ink} />
-      <Animated.View style={column} onLayout={phone ? (e) => setRoom(e.nativeEvent.layout.width - STACK_PAD.left - STACK_PAD.right) : undefined}>
-        <Text numberOfLines={1} style={[styles.title, { color: t.ink }]}>{title}</Text>
-        <Text numberOfLines={1} style={[phone ? styles.sub : styles.beside, { color: voice ? t.tealText : t.muted }, voice ? styles.lively : null]}>{line}</Text>
-      </Animated.View>
-      {phone ? null : <View style={styles.flex} />}
+  const tools = pen?.tools;
+  // With the tools in the bar the name has what is left of it: they never run into each other.
+  const column = phone ? styles.stack : [styles.column, tools ? { left, right: PEN_TOOLS + READER_BAR.pad } : { left, width }];
+  const buttons = (
+    <>
+      {pen ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Pen" accessibilityHint="Write on the note" onPress={pen.open} style={styles.icon}>
+          <PenGlyph kind="pen" colour={t.ink} />
+        </Pressable>
+      ) : null}
       {listen ? (
         <Pressable accessibilityRole="button" accessibilityLabel={listen.on ? 'Stop listening' : 'Listen from this section'} {...(WEB ? { 'aria-pressed': listen.on } : { accessibilityState: { selected: listen.on } })} onPress={listen.onPress} style={styles.icon}>
           <View style={[styles.lit, listen.on ? { backgroundColor: t.tealTint } : null]}>
@@ -89,6 +96,17 @@ export function ReaderTopBar({ title, sub, short, backAt, onClose, onTheme, list
       <Pressable accessibilityRole="button" accessibilityLabel="Text and theme" onPress={onTheme} style={styles.icon}>
         <Text style={[styles.aa, { color: t.ink }]}>Aa</Text>
       </Pressable>
+    </>
+  );
+  return (
+    <View style={[styles.bar, phone ? styles.barPhone : styles.barWide]} accessibilityLabel={`${title}, ${line}`}>
+      <BackChevron onPress={onClose} label="Back" tint={t.ink} />
+      <Animated.View style={column} onLayout={phone ? (e) => setRoom(e.nativeEvent.layout.width - STACK_PAD.left - STACK_PAD.right) : undefined}>
+        <Text numberOfLines={1} style={[styles.title, { color: t.ink }]}>{title}</Text>
+        {tools ? null : <Text numberOfLines={1} style={[phone ? styles.sub : styles.beside, { color: voice ? t.tealText : t.muted }, voice ? styles.lively : null]}>{line}</Text>}
+      </Animated.View>
+      {phone ? null : <View style={styles.flex} />}
+      {tools ?? buttons}
     </View>
   );
 }

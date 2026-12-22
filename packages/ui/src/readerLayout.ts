@@ -126,23 +126,6 @@ export function readerMoveStep(was: { to: number; panel: string }, now: { to: nu
 export const readerMoveRests = (step: 'move' | 'arrive' | 'set', moving: boolean): boolean => step === 'set' && !moving;
 
 /**
- * How the note's view meets the docked top (the pen's bar) as it comes, changes height or goes (R1-176 review H1).
- * `room`: how much of the view's top may go under it as it comes, so the words below stay where they are (R1-167 L7):
- * opened by a pen on the note, the room above her pen; opened by a button, 0 (the note is pushed down, nothing goes
- * under). `shifted`: how far the note has been scrolled for it so far. As it goes, that scroll is undone, so the note
- * ends where it was. `y`: where the note scrolls to (null: it stays); never above the top. Pure.
- */
-export function topShift(was: number | null, height: number, scrolled: number, room: number, shifted: number): { y: number | null; shifted: number } {
-  if (was === null || height === was) return { y: null, shifted };
-  const d = height - was;
-  const by = d > 0 ? Math.min(d, Math.max(0, room - shifted)) : -Math.min(-d, shifted);
-  if (!by) return { y: null, shifted };
-  const y = Math.max(0, scrolled + by);
-  // Never more than the top's height: with it gone, nothing is left shifted (she may have scrolled up meanwhile).
-  return { y, shifted: Math.min(height, Math.max(0, shifted + (y - scrolled))) };
-}
-
-/**
  * A note's table (rounds 2 and 3, A15): its columns are sized by their words in the reader (no word is broken
  * mid-word); on a phone a table of `rowsFrom` columns or more, or one whose words need more than the column, is drawn
  * as a row of lines per thing instead. `past`: how far its rows run past the words beside a margin.
