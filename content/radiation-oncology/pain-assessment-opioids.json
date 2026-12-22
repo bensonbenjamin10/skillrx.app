@@ -1,0 +1,3066 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pain-assessment-opioids",
+    "title": "Cancer pain: assessment, the WHO approach and opioids (titration, conversion, rotation, side effects)",
+    "book": "perez-brady-8e",
+    "chapter": 105,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 38
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "WHO analgesic ladder",
+      "Opioid conversion",
+      "Opioid rotation",
+      "Breakthrough pain",
+      "Fentanyl patch conversion",
+      "NDPS Act morphine"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 6558,
+      "to": 6580
+    },
+    "guidelines": [
+      "NCCN Guidelines: Adult Cancer Pain (current version)",
+      "ESMO clinical practice guideline: management of cancer pain in adults (Fallon et al., Ann Oncol 2018)",
+      "WHO guidelines for the pharmacological and radiotherapeutic management of cancer pain in adults and adolescents (2018)",
+      "ASCO guideline: use of opioids for adults with pain from cancer or cancer treatment (Paice et al., J Clin Oncol 2023)",
+      "NDPS (Amendment) Act 2014 and Rules 2015, Government of India"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-pa-bandieri",
+    "q-pa-rotation"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pa-assess",
+      "level": 1,
+      "text": "Assessing cancer pain",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pa-burden",
+      "content": [
+        {
+          "text": "Pain is the symptom radiation oncologists are asked about most. "
+        },
+        {
+          "text": "More than half of patients coming for radiotherapy have pain",
+          "bold": true
+        },
+        {
+          "text": ", and surveys of both patients and doctors find it is often undertreated. The radiation oncologist is therefore a "
+        },
+        {
+          "text": "generalist palliative care provider",
+          "bold": true
+        },
+        {
+          "text": ": expected to assess pain, start and adjust analgesics, and know when to call the palliative medicine or anaesthesia pain team. Early, planned involvement of palliative care improves quality of life (Temel, NEJM 2010, metastatic lung cancer), and ASCO (2017 update) asks for palliative care to be part of standard oncology care from the time of diagnosis of advanced disease."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-total",
+      "content": [
+        {
+          "text": "Cicely Saunders, who founded the modern hospice movement in the 1960s, described "
+        },
+        {
+          "text": "total pain",
+          "bold": true
+        },
+        {
+          "text": ": what the patient reports as pain is shaped by "
+        },
+        {
+          "text": "physical, psychological, social and spiritual",
+          "bold": true
+        },
+        {
+          "text": " distress together. Fear about money, worry about who will look after the children or a sense that life has lost meaning all turn up the volume of a bone metastasis. Drugs and radiation treat the physical part; listening, counselling, social work and spiritual care treat the rest. A pain score that will not come down despite rising doses should prompt a question about the other three domains, not only another dose increase."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pa-types",
+      "caption": "Kinds of cancer pain and what each usually responds to",
+      "rowHeaders": true,
+      "columns": [
+        "Kind",
+        "How it feels and where",
+        "Typical cancer examples",
+        "Drugs that usually help"
+      ],
+      "rows": [
+        {
+          "id": "r-ty-somatic",
+          "cells": [
+            [
+              {
+                "text": "Nociceptive, somatic"
+              }
+            ],
+            [
+              {
+                "text": "Aching, gnawing, well localised; worse with movement or weight bearing"
+              }
+            ],
+            [
+              {
+                "text": "Bone metastasis, chest wall or skin infiltration"
+              }
+            ],
+            [
+              {
+                "text": "Paracetamol, NSAID, opioid; radiation to the lesion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ty-visceral",
+          "cells": [
+            [
+              {
+                "text": "Nociceptive, visceral"
+              }
+            ],
+            [
+              {
+                "text": "Deep, poorly localised, cramping or pressure; may be referred to the skin"
+              }
+            ],
+            [
+              {
+                "text": "Liver capsule stretch, bowel obstruction, pancreatic cancer"
+              }
+            ],
+            [
+              {
+                "text": "Opioid; steroid for capsular pain; antispasmodic for colic; coeliac plexus block"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ty-neuro",
+          "cells": [
+            [
+              {
+                "text": "Neuropathic"
+              }
+            ],
+            [
+              {
+                "text": "Burning, shooting, electric; tingling or numbness; allodynia; follows a nerve, root or plexus"
+              }
+            ],
+            [
+              {
+                "text": "Brachial or lumbosacral plexus invasion, root compression, chemotherapy neuropathy, radiation plexopathy"
+              }
+            ],
+            [
+              {
+                "text": "Opioid plus an adjuvant (gabapentinoid, antidepressant); steroid while radiation works"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ty-mixed",
+          "cells": [
+            [
+              {
+                "text": "Mixed"
+              }
+            ],
+            [
+              {
+                "text": "Features of both"
+              }
+            ],
+            [
+              {
+                "text": "A vertebral metastasis (local back pain) pressing on its exiting root (band-like pain in the dermatome)"
+              }
+            ],
+            [
+              {
+                "text": "Treat both parts"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-mech",
+      "content": [
+        {
+          "text": "Why tumours hurt: cancer cells and the immune cells they attract release "
+        },
+        {
+          "text": "mediators such as nerve growth factor, endothelin and bradykinin",
+          "bold": true
+        },
+        {
+          "text": " that sensitise and fire nearby nociceptors. Tumours also hurt mechanically, by destroying bone, compressing a root or cord, or stretching a capsule. Treatment adds its own pain. "
+        },
+        {
+          "text": "Acute radiation reactions",
+          "bold": true
+        },
+        {
+          "text": " (mucositis, dermatitis, proctitis) need fast escalation of analgesia and then a planned "
+        },
+        {
+          "text": "step-down",
+          "bold": true
+        },
+        {
+          "text": " as the reaction heals. "
+        },
+        {
+          "text": "Late radiation injury",
+          "bold": true
+        },
+        {
+          "text": " (fibrosis, plexopathy, chronic proctitis) is usually permanent, so it needs a long-term plan built around non-opioid and neuropathic strategies."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-type",
+      "questionId": "q-pa-type"
+    },
+    {
+      "type": "table",
+      "id": "b-pa-history",
+      "caption": "A pain history in eight questions (our own checklist; NCCN and ESMO cover the same ground)",
+      "rowHeaders": true,
+      "columns": [
+        "Ask about",
+        "What it tells you"
+      ],
+      "rows": [
+        {
+          "id": "r-hx-site",
+          "cells": [
+            [
+              {
+                "text": "Where it is and where it spreads"
+              }
+            ],
+            [
+              {
+                "text": "The lesion to image or irradiate; a dermatome or plexus pattern suggests nerve involvement"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hx-time",
+          "cells": [
+            [
+              {
+                "text": "When it began and how it has changed"
+              }
+            ],
+            [
+              {
+                "text": "New or rapidly worsening pain needs a new work-up, not just a higher dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hx-score",
+          "cells": [
+            [
+              {
+                "text": "Intensity on a 0 to 10 scale: now, worst and average over 24 hours"
+              }
+            ],
+            [
+              {
+                "text": "Sets the starting step and measures response"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hx-words",
+          "cells": [
+            [
+              {
+                "text": "The words the patient uses (aching, burning, stabbing)"
+              }
+            ],
+            [
+              {
+                "text": "Separates nociceptive from neuropathic pain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hx-worse",
+          "cells": [
+            [
+              {
+                "text": "What brings it on: movement, lying flat, eating, time of day"
+              }
+            ],
+            [
+              {
+                "text": "Identifies incident pain and predictable triggers such as lying on the couch"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hx-better",
+          "cells": [
+            [
+              {
+                "text": "What eases it, including every analgesic taken, the dose and how often"
+              }
+            ],
+            [
+              {
+                "text": "The base for any conversion; shows end-of-dose failure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hx-function",
+          "cells": [
+            [
+              {
+                "text": "What it stops the patient doing: walking, sleep, work, caring for family"
+              }
+            ],
+            [
+              {
+                "text": "The real goal of treatment, in the patient’s own terms"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hx-person",
+          "cells": [
+            [
+              {
+                "text": "Mood, fears, family, faith, past alcohol or drug use"
+              }
+            ],
+            [
+              {
+                "text": "Total pain; risk of opioid misuse"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-tools",
+      "content": [
+        {
+          "text": "Screen every patient at every visit",
+          "bold": true
+        },
+        {
+          "text": " with a 0 to 10 numerical rating scale. By convention "
+        },
+        {
+          "text": "1 to 3 is mild, 4 to 6 moderate and 7 to 10 severe",
+          "bold": true
+        },
+        {
+          "text": ". For a full assessment, the "
+        },
+        {
+          "text": "Brief Pain Inventory",
+          "bold": true
+        },
+        {
+          "text": " adds how pain interferes with life, and the "
+        },
+        {
+          "text": "Edmonton Symptom Assessment System",
+          "bold": true
+        },
+        {
+          "text": " places pain beside other symptoms. "
+        },
+        {
+          "text": "DN4",
+          "bold": true
+        },
+        {
+          "text": " (a score of 4 or more out of 10) helps to label pain as neuropathic. The "
+        },
+        {
+          "text": "Edmonton Classification System for Cancer Pain",
+          "bold": true
+        },
+        {
+          "text": " lists the features that predict pain will be harder to control: a "
+        },
+        {
+          "text": "neuropathic",
+          "bold": true
+        },
+        {
+          "text": " component, "
+        },
+        {
+          "text": "incident",
+          "bold": true
+        },
+        {
+          "text": " pain, "
+        },
+        {
+          "text": "psychological distress",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "addictive behaviour",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "cognitive impairment",
+          "bold": true
+        },
+        {
+          "text": ". Patients who cannot speak or are confused need observational tools and a carer’s report."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pa-redflag",
+      "title": "Where people go wrong: raising the dose for a new pain",
+      "content": [
+        {
+          "text": "A new or changed pain in a patient with cancer is a "
+        },
+        {
+          "text": "new diagnosis until proved otherwise",
+          "bold": true
+        },
+        {
+          "text": ". Back pain that is worse lying down, band-like root pain, or any leg weakness or sphincter change needs an "
+        },
+        {
+          "text": "MRI of the whole spine",
+          "bold": true
+        },
+        {
+          "text": " the same day to look for cord or cauda equina compression, with dexamethasone started on suspicion. Escalating opioids alone loses the window in which walking can be saved. See “Metastatic spinal cord compression: recognition, steroids, surgery and radiation dose”. Equally, treat the cause whenever possible: "
+        },
+        {
+          "text": "radiation for a painful metastasis",
+          "bold": true
+        },
+        {
+          "text": " often does more than any drug."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-risk",
+      "content": [
+        {
+          "text": "Before starting long-term opioids, ask about "
+        },
+        {
+          "text": "risk of misuse",
+          "bold": true
+        },
+        {
+          "text": ": a personal or family history of alcohol or drug misuse, psychiatric illness (depression, anxiety, post-traumatic stress), past legal problems, and younger age (under about 45). Screening tools such as the Opioid Risk Tool help. A positive screen is "
+        },
+        {
+          "text": "not a reason to withhold opioids",
+          "bold": true
+        },
+        {
+          "text": " from a patient in cancer pain; it means closer follow-up, smaller supplies, one prescriber, and early involvement of palliative medicine or addiction services. Every patient should be told how to store opioids out of children’s reach and how to dispose of leftovers. In the United States, prescribers also check the state prescription monitoring database; India has no equivalent register, so the prescription record and a single prescriber carry that job."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-mscc",
+      "questionId": "q-pa-mscc"
+    },
+    {
+      "type": "heading",
+      "id": "h-pa-who",
+      "level": 1,
+      "text": "The WHO approach and non-opioid analgesics",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pa-ladder",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "WHO analgesic ladder",
+          "bold": true
+        },
+        {
+          "text": " (1986) gave the world a simple three steps: a "
+        },
+        {
+          "text": "non-opioid",
+          "bold": true
+        },
+        {
+          "text": " for mild pain, add a "
+        },
+        {
+          "text": "weak opioid",
+          "bold": true
+        },
+        {
+          "text": " for moderate pain, and replace it with a "
+        },
+        {
+          "text": "strong opioid",
+          "bold": true
+        },
+        {
+          "text": " for severe pain, with adjuvants at any step. Validation series found that most patients (roughly 70% to 90%) reach acceptable relief with oral drugs given this way. The "
+        },
+        {
+          "text": "2018 WHO guideline",
+          "bold": true
+        },
+        {
+          "text": " keeps the ideas but treats the ladder as a "
+        },
+        {
+          "text": "teaching guide, not a rule",
+          "bold": true
+        },
+        {
+          "text": " to be climbed one rung at a time: a patient in moderate or severe pain can start a strong opioid at a low dose straight away. A randomised trial supports this: "
+        },
+        {
+          "text": "Bandieri (J Clin Oncol 2016)",
+          "bold": true
+        },
+        {
+          "text": " gave 240 patients with moderate cancer pain either low-dose oral morphine or a weak opioid; "
+        },
+        {
+          "text": "pain fell by 20% or more in 88% with morphine against 58% with weak opioids",
+          "bold": true
+        },
+        {
+          "text": ", with similar side effects."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-principles",
+      "content": [
+        {
+          "text": "The way analgesics are given matters as much as which one. "
+        },
+        {
+          "text": "By mouth",
+          "bold": true
+        },
+        {
+          "text": " whenever the patient can swallow. "
+        },
+        {
+          "text": "By the clock",
+          "bold": true
+        },
+        {
+          "text": ": regular doses that keep pain away, not doses chased after it returns. "
+        },
+        {
+          "text": "For the individual",
+          "bold": true
+        },
+        {
+          "text": ": there is no standard dose of a strong opioid; the right dose is the one that relieves pain with tolerable side effects. "
+        },
+        {
+          "text": "With a rescue dose",
+          "bold": true
+        },
+        {
+          "text": " for pain that breaks through. "
+        },
+        {
+          "text": "With attention to detail",
+          "bold": true
+        },
+        {
+          "text": ": written schedules, a laxative started on day one, and a planned review. And "
+        },
+        {
+          "text": "reassess",
+          "bold": true
+        },
+        {
+          "text": ": at each visit, record the score, the rescues used and the side effects."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pa-steps",
+      "caption": "The steps as used today (WHO 2018, NCCN, ESMO)",
+      "rowHeaders": true,
+      "columns": [
+        "Pain",
+        "Usual choice",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-st-mild",
+          "cells": [
+            [
+              {
+                "text": "Mild (1 to 3)"
+              }
+            ],
+            [
+              {
+                "text": "Paracetamol or an NSAID, with an adjuvant if indicated"
+              }
+            ],
+            [
+              {
+                "text": "NSAIDs help bone and soft tissue inflammation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st-mod",
+          "cells": [
+            [
+              {
+                "text": "Moderate (4 to 6)"
+              }
+            ],
+            [
+              {
+                "text": "Low-dose strong opioid (e.g., oral morphine) or a weak opioid, plus the step 1 drug"
+              }
+            ],
+            [
+              {
+                "text": "WHO 2018 and ESMO accept starting a low-dose strong opioid here"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st-sev",
+          "cells": [
+            [
+              {
+                "text": "Severe (7 to 10)"
+              }
+            ],
+            [
+              {
+                "text": "Strong opioid titrated quickly, plus non-opioid and adjuvant"
+              }
+            ],
+            [
+              {
+                "text": "Consider parenteral titration if pain is a crisis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st-refr",
+          "cells": [
+            [
+              {
+                "text": "Refractory despite good titration, or side effects that limit the dose"
+              }
+            ],
+            [
+              {
+                "text": "Specialist referral: interventional procedures, spinal drug delivery, ketamine or methadone"
+              }
+            ],
+            [
+              {
+                "text": "Often called a fourth step"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-bandieri",
+      "questionId": "q-pa-bandieri"
+    },
+    {
+      "type": "table",
+      "id": "b-pa-nonopioid",
+      "caption": "Non-opioid analgesics for adults: usual doses and what limits them",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Usual adult dose",
+        "Main limits"
+      ],
+      "rows": [
+        {
+          "id": "r-no-para",
+          "cells": [
+            [
+              {
+                "text": "Paracetamol"
+              }
+            ],
+            [
+              {
+                "text": "500 mg to 1 g every 6 hours; at most 4 g a day (3 g or less with liver disease, heavy alcohol use, low weight or frailty)"
+              }
+            ],
+            [
+              {
+                "text": "Liver toxicity in overdose; count the paracetamol hidden in combination tablets"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no-ibu",
+          "cells": [
+            [
+              {
+                "text": "Ibuprofen"
+              }
+            ],
+            [
+              {
+                "text": "200 to 400 mg three times a day, up to 2.4 g a day"
+              }
+            ],
+            [
+              {
+                "text": "Gastric bleeding, kidney injury, fluid retention"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no-napro",
+          "cells": [
+            [
+              {
+                "text": "Naproxen"
+              }
+            ],
+            [
+              {
+                "text": "250 to 500 mg twice a day"
+              }
+            ],
+            [
+              {
+                "text": "As ibuprofen; longer acting"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no-diclo",
+          "cells": [
+            [
+              {
+                "text": "Diclofenac"
+              }
+            ],
+            [
+              {
+                "text": "50 mg two or three times a day, up to 150 mg a day"
+              }
+            ],
+            [
+              {
+                "text": "Higher cardiovascular risk than naproxen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no-celecox",
+          "cells": [
+            [
+              {
+                "text": "Celecoxib (COX-2 selective)"
+              }
+            ],
+            [
+              {
+                "text": "100 to 200 mg twice a day"
+              }
+            ],
+            [
+              {
+                "text": "Less gastric harm; same kidney and heart cautions; spares platelets"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no-ketor",
+          "cells": [
+            [
+              {
+                "text": "Ketorolac (injection)"
+              }
+            ],
+            [
+              {
+                "text": "15 to 30 mg IV or IM, a few doses"
+              }
+            ],
+            [
+              {
+                "text": "Short courses only; kidney and bleeding risk"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-nsaid-care",
+      "content": [
+        {
+          "text": "In oncology the usual NSAID cautions bite harder. Avoid or think twice when the patient has "
+        },
+        {
+          "text": "thrombocytopenia",
+          "bold": true
+        },
+        {
+          "text": " from chemotherapy or marrow disease, is having "
+        },
+        {
+          "text": "cisplatin",
+          "bold": true
+        },
+        {
+          "text": " or is dehydrated (kidney injury), has a "
+        },
+        {
+          "text": "peptic ulcer",
+          "bold": true
+        },
+        {
+          "text": " history, is on "
+        },
+        {
+          "text": "steroids or anticoagulants",
+          "bold": true
+        },
+        {
+          "text": ", or has heart failure. Use a proton pump inhibitor when an NSAID is given with a steroid. Keep courses short and review the kidney function."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-weak",
+      "content": [
+        {
+          "text": "Weak opioids",
+          "bold": true
+        },
+        {
+          "text": " have a dose ceiling: past it, side effects rise without more relief. "
+        },
+        {
+          "text": "Codeine",
+          "bold": true
+        },
+        {
+          "text": " is a prodrug turned into morphine by "
+        },
+        {
+          "text": "CYP2D6",
+          "bold": true
+        },
+        {
+          "text": ", so poor metabolisers get little effect and ultra-rapid metabolisers can be poisoned. "
+        },
+        {
+          "text": "Tramadol",
+          "bold": true
+        },
+        {
+          "text": " (50 to 100 mg up to every 6 hours, at most 400 mg a day; less in the elderly and in kidney disease) also blocks serotonin and noradrenaline reuptake: it lowers the "
+        },
+        {
+          "text": "seizure threshold",
+          "bold": true
+        },
+        {
+          "text": " and can cause "
+        },
+        {
+          "text": "serotonin syndrome",
+          "bold": true
+        },
+        {
+          "text": " with SSRIs, SNRIs or linezolid. "
+        },
+        {
+          "text": "Tapentadol",
+          "bold": true
+        },
+        {
+          "text": ", widely prescribed in India, combines mu-opioid action with noradrenaline reuptake inhibition. Two weak opioids together, or a weak with a strong opioid, add harm without benefit."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pa-step2-trap",
+      "title": "Where people go wrong: climbing slowly through step 2",
+      "content": [
+        {
+          "text": "Keeping a patient in moderate or severe pain on tramadol or codeine for weeks “because the ladder says so” leaves them in pain and adds the serotonergic and seizure risks of tramadol. Current WHO and ESMO advice allows a "
+        },
+        {
+          "text": "low dose of oral morphine",
+          "bold": true
+        },
+        {
+          "text": " from the start; it is cheap, titratable and, in Bandieri’s trial, worked better."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-tramadol",
+      "questionId": "q-pa-tramadol"
+    },
+    {
+      "type": "heading",
+      "id": "h-pa-strong",
+      "level": 1,
+      "text": "Starting and titrating a strong opioid, and breakthrough pain",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-pa-start",
+      "content": [
+        {
+          "text": "Morphine by mouth",
+          "bold": true
+        },
+        {
+          "text": " is the reference strong opioid: cheap, on every essential list, and the one all conversion tables start from. In an opioid-naive adult, start "
+        },
+        {
+          "text": "immediate-release oral morphine 5 to 10 mg every 4 hours",
+          "bold": true
+        },
+        {
+          "text": " (2.5 to 5 mg if old, frail or with mild kidney impairment), with the "
+        },
+        {
+          "text": "same dose as a rescue",
+          "bold": true
+        },
+        {
+          "text": " up to hourly if needed. After "
+        },
+        {
+          "text": "24 to 48 hours",
+          "bold": true
+        },
+        {
+          "text": ", add up everything taken (regular plus rescue) and give that total as "
+        },
+        {
+          "text": "sustained-release morphine in two 12-hourly doses",
+          "bold": true
+        },
+        {
+          "text": ". Keep a rescue of "
+        },
+        {
+          "text": "10% to 20% of the total daily dose",
+          "bold": true
+        },
+        {
+          "text": " (about one sixth is a common rule) as immediate-release morphine. Raise the daily dose by "
+        },
+        {
+          "text": "25% to 50% for moderate pain and 50% to 100% for severe pain",
+          "bold": true
+        },
+        {
+          "text": " (NCCN) until relief or limiting side effects. Oral morphine peaks at about 60 minutes and IV morphine at about 15 minutes: if pain is unchanged at the peak, the dose can be repeated or increased."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pa-start-pearl",
+      "content": [
+        {
+          "text": "A long-acting opioid for the background, a short-acting one for the peaks.",
+          "bold": true
+        },
+        {
+          "text": " Rescues used today become part of tomorrow’s regular dose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-btp",
+      "content": [
+        {
+          "text": "Breakthrough pain",
+          "bold": true
+        },
+        {
+          "text": " is a short flare of pain on a background that is otherwise controlled. It comes in three kinds. "
+        },
+        {
+          "text": "Incident pain",
+          "bold": true
+        },
+        {
+          "text": " has a trigger: a movement the patient chooses (walking, getting onto the treatment couch) or one they cannot control (coughing, bowel spasm). "
+        },
+        {
+          "text": "Spontaneous pain",
+          "bold": true
+        },
+        {
+          "text": " arrives with no trigger. "
+        },
+        {
+          "text": "End-of-dose failure",
+          "bold": true
+        },
+        {
+          "text": " returns before the next regular dose is due and is fixed by "
+        },
+        {
+          "text": "raising or shortening the regular dose, not by more rescues",
+          "bold": true
+        },
+        {
+          "text": ". For predictable incident pain, give the rescue "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the trigger: oral immediate-release morphine about 30 to 60 minutes ahead. Episodes that peak within minutes and last under half an hour suit "
+        },
+        {
+          "text": "transmucosal fentanyl",
+          "bold": true
+        },
+        {
+          "text": " (buccal or nasal), which works in 5 to 15 minutes; its dose is "
+        },
+        {
+          "text": "titrated on its own, starting low, and is not a fixed fraction of the background dose",
+          "bold": true
+        },
+        {
+          "text": " (ESMO)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pa-organ",
+      "caption": "Choosing a strong opioid when the kidneys or liver fail",
+      "rowHeaders": true,
+      "columns": [
+        "Opioid",
+        "Kidney failure",
+        "Liver failure"
+      ],
+      "rows": [
+        {
+          "id": "r-or-morph",
+          "cells": [
+            [
+              {
+                "text": "Morphine"
+              }
+            ],
+            [
+              {
+                "text": "Avoid",
+                "bold": true
+              },
+              {
+                "text": " when eGFR is below about 30: M3G and M6G accumulate and cause drowsiness, myoclonus and delirium"
+              }
+            ],
+            [
+              {
+                "text": "Lower dose, longer interval"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-or-oxy",
+          "cells": [
+            [
+              {
+                "text": "Oxycodone"
+              }
+            ],
+            [
+              {
+                "text": "Use with caution, lower doses"
+              }
+            ],
+            [
+              {
+                "text": "Lower dose; avoid in severe failure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-or-hydro",
+          "cells": [
+            [
+              {
+                "text": "Hydromorphone"
+              }
+            ],
+            [
+              {
+                "text": "Usable with lower doses and close watch"
+              }
+            ],
+            [
+              {
+                "text": "Lower dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-or-fent",
+          "cells": [
+            [
+              {
+                "text": "Fentanyl, buprenorphine"
+              }
+            ],
+            [
+              {
+                "text": "Preferred",
+                "bold": true
+              },
+              {
+                "text": ": no active renal metabolites"
+              }
+            ],
+            [
+              {
+                "text": "Usable with care; fentanyl clearance falls in severe disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-or-meth",
+          "cells": [
+            [
+              {
+                "text": "Methadone"
+              }
+            ],
+            [
+              {
+                "text": "Usable (mostly faecal excretion); specialist only"
+              }
+            ],
+            [
+              {
+                "text": "Caution"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-or-weak",
+          "cells": [
+            [
+              {
+                "text": "Codeine, tramadol"
+              }
+            ],
+            [
+              {
+                "text": "Avoid in severe failure"
+              }
+            ],
+            [
+              {
+                "text": "Avoid: unpredictable activation"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-rescue",
+      "questionId": "q-pa-rescue"
+    },
+    {
+      "type": "trap",
+      "id": "b-pa-rescue-trap",
+      "title": "Where people go wrong: living on rescues",
+      "content": [
+        {
+          "text": "A patient taking "
+        },
+        {
+          "text": "three or four rescues or more every day",
+          "bold": true
+        },
+        {
+          "text": " has an inadequate background dose. Add the rescues into the regular dose and recalculate the rescue size. Conversely, do not raise the background dose to cover pain that comes only on movement; that sedates the patient for the other 23 hours. Treat incident pain with pre-emptive rescues, radiation to the culprit lesion, or a procedure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-renal",
+      "questionId": "q-pa-renal"
+    },
+    {
+      "type": "heading",
+      "id": "h-pa-convert",
+      "level": 1,
+      "text": "Conversion, rotation and routes",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-pa-equi",
+      "caption": "Approximate equivalence to oral morphine (for planning a switch, then cut and titrate)",
+      "rowHeaders": true,
+      "columns": [
+        "Drug and route",
+        "About equal to oral morphine 30 mg",
+        "Ratio to oral morphine"
+      ],
+      "rows": [
+        {
+          "id": "r-eq-ivm",
+          "cells": [
+            [
+              {
+                "text": "Morphine IV or SC"
+              }
+            ],
+            [
+              {
+                "text": "10 to 15 mg"
+              }
+            ],
+            [
+              {
+                "text": "Oral to parenteral 2:1 to 3:1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eq-oxy",
+          "cells": [
+            [
+              {
+                "text": "Oxycodone, oral"
+              }
+            ],
+            [
+              {
+                "text": "20 mg"
+              }
+            ],
+            [
+              {
+                "text": "Oxycodone is about 1.5 times as potent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eq-hm",
+          "cells": [
+            [
+              {
+                "text": "Hydromorphone, oral"
+              }
+            ],
+            [
+              {
+                "text": "6 to 7.5 mg"
+              }
+            ],
+            [
+              {
+                "text": "About 4 to 5 times as potent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eq-tap",
+          "cells": [
+            [
+              {
+                "text": "Tapentadol, oral"
+              }
+            ],
+            [
+              {
+                "text": "About 75 mg"
+              }
+            ],
+            [
+              {
+                "text": "About 2.5 mg tapentadol per mg morphine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eq-tram",
+          "cells": [
+            [
+              {
+                "text": "Tramadol or codeine, oral"
+              }
+            ],
+            [
+              {
+                "text": "150 to 300 mg"
+              }
+            ],
+            [
+              {
+                "text": "About one fifth to one tenth as potent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eq-fent",
+          "cells": [
+            [
+              {
+                "text": "Fentanyl, transdermal"
+              }
+            ],
+            [
+              {
+                "text": "Oral morphine about "
+              },
+              {
+                "text": "60 mg a day ≈ 25 micrograms per hour",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 100:1 (ESMO); NCCN uses about 50 mg a day for 25 micrograms per hour. Patch strength is in micrograms per hour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eq-meth",
+          "cells": [
+            [
+              {
+                "text": "Methadone, oral"
+              }
+            ],
+            [
+              {
+                "text": "No fixed figure"
+              }
+            ],
+            [
+              {
+                "text": "The ratio widens as the previous morphine dose rises; specialist only"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-book-diff",
+      "content": [
+        {
+          "text": "The 8e text uses older fixed ratios.",
+          "bold": true
+        },
+        {
+          "text": " Its conversion table gives methadone a single fixed equivalence to morphine and lists the fentanyl patch per day. Current guidance (NCCN, ESMO 2018, ASCO 2023) says "
+        },
+        {
+          "text": "methadone has no fixed ratio",
+          "bold": true
+        },
+        {
+          "text": ": its long and variable half-life and NMDA action make it far more potent than expected at higher previous morphine doses, so conversions use dose-banded ratios, are done slowly by experienced clinicians, and need an "
+        },
+        {
+          "text": "ECG for the QTc",
+          "bold": true
+        },
+        {
+          "text": ". Fentanyl patch strengths are "
+        },
+        {
+          "text": "micrograms per hour",
+          "bold": true
+        },
+        {
+          "text": ". Every table is approximate: patients differ, so convert, reduce, then titrate to effect."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-rotate",
+      "content": [
+        {
+          "text": "Opioid rotation",
+          "bold": true
+        },
+        {
+          "text": " means switching to a different opioid. Reasons: side effects that block titration (sedation, myoclonus, delirium, nausea, itch), "
+        },
+        {
+          "text": "opioid-induced neurotoxicity",
+          "bold": true
+        },
+        {
+          "text": ", poor relief despite rising doses, "
+        },
+        {
+          "text": "kidney failure",
+          "bold": true
+        },
+        {
+          "text": ", or a change of route (cannot swallow). The steps: (1) add up the "
+        },
+        {
+          "text": "24-hour total",
+          "bold": true
+        },
+        {
+          "text": " of the current opioid, rescues included; (2) convert it with an equianalgesic table; (3) "
+        },
+        {
+          "text": "reduce by 25% to 50%",
+          "bold": true
+        },
+        {
+          "text": " because cross-tolerance between opioids is incomplete (a smaller cut if pain is severe, a larger one if the patient is old, frail or drowsy); (4) divide into the new drug’s dosing interval; (5) set a new rescue of 10% to 20%; (6) review within 24 hours. Changing only the "
+        },
+        {
+          "text": "route of the same drug",
+          "bold": true
+        },
+        {
+          "text": " needs no cross-tolerance cut, only the route conversion. Many fentanyl patch conversion charts already build in a margin, so check the chart you use."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-routes",
+      "content": [
+        {
+          "text": "Routes.",
+          "bold": true
+        },
+        {
+          "text": " Oral first. When swallowing fails or vomiting persists, use "
+        },
+        {
+          "text": "subcutaneous",
+          "bold": true
+        },
+        {
+          "text": " morphine (half to one third of the oral dose), as intermittent doses through a butterfly or as a "
+        },
+        {
+          "text": "continuous infusion in a syringe driver",
+          "bold": true
+        },
+        {
+          "text": "; this is the standard route in the last days of life. "
+        },
+        {
+          "text": "IV",
+          "bold": true
+        },
+        {
+          "text": " titration, with small boluses repeated every 10 to 15 minutes until pain eases, suits a pain crisis in hospital; the total that worked becomes the basis for an infusion or a return to oral dosing. "
+        },
+        {
+          "text": "Transdermal fentanyl",
+          "bold": true
+        },
+        {
+          "text": " suits stable pain in patients who cannot swallow, such as those with severe "
+        },
+        {
+          "text": "mucositis",
+          "bold": true
+        },
+        {
+          "text": ", but it is "
+        },
+        {
+          "text": "not for opioid-naive patients or unstable pain",
+          "bold": true
+        },
+        {
+          "text": ": it takes "
+        },
+        {
+          "text": "12 to 24 hours",
+          "bold": true
+        },
+        {
+          "text": " to reach effect, leaves a skin depot that keeps working for about a day after removal, and absorbs faster with "
+        },
+        {
+          "text": "fever, heating pads or hot baths",
+          "bold": true
+        },
+        {
+          "text": ". Absorption is less predictable in cachexia. "
+        },
+        {
+          "text": "Spinal (epidural or intrathecal)",
+          "bold": true
+        },
+        {
+          "text": " delivery is covered with procedures."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pa-patch-trap",
+      "title": "Where people go wrong: the patch for acute pain",
+      "content": [
+        {
+          "text": "Starting a fentanyl patch in someone in a pain crisis, or in someone who has never had opioids, gives nothing for 12 to 24 hours and then a dose that cannot be quickly reduced. Titrate with immediate-release morphine first, then convert the stable dose to a patch. And when a patch is removed because of toxicity, expect the effect to last most of a day."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-pa-lesson",
+      "title": "Rotating from morphine to a fentanyl patch in kidney failure",
+      "minutes": 6,
+      "reason": "A rotation is a chain of arithmetic and judgement (cause, 24-hour total, drug, cut, timing) where one slip doubles or halves the dose; working one patient through it teaches more than a table.",
+      "intro": "Work out why one patient is twitching, then switch her opioid safely.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "58-year-old",
+          "bold": true
+        },
+        {
+          "text": " woman with lung cancer and painful pelvic bone metastases takes "
+        },
+        {
+          "text": "sustained-release morphine 60 mg every 12 hours",
+          "bold": true
+        },
+        {
+          "text": " and four rescues of "
+        },
+        {
+          "text": "10 mg immediate-release morphine",
+          "bold": true
+        },
+        {
+          "text": " a day. Her pain is 3 out of 10. Over two days she has become "
+        },
+        {
+          "text": "drowsy, confused at night and has jerking of her hands",
+          "bold": true
+        },
+        {
+          "text": ". Her creatinine has risen and her "
+        },
+        {
+          "text": "eGFR is now 25",
+          "bold": true
+        },
+        {
+          "text": "; she is vomiting and struggles to swallow tablets."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-cause",
+          "prompt": "What is the most likely cause of her drowsiness and jerks?",
+          "hint": "Her pain is controlled and her kidneys are failing.",
+          "why": [
+            {
+              "text": "Good pain control with "
+            },
+            {
+              "text": "drowsiness, delirium and myoclonus",
+              "bold": true
+            },
+            {
+              "text": " in "
+            },
+            {
+              "text": "kidney failure",
+              "bold": true
+            },
+            {
+              "text": " is "
+            },
+            {
+              "text": "opioid-induced neurotoxicity",
+              "bold": true
+            },
+            {
+              "text": ": the morphine metabolites M3G and M6G are cleared by the kidney and accumulate."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-c-oin",
+              "text": "Opioid-induced neurotoxicity from accumulating morphine metabolites",
+              "right": true
+            },
+            {
+              "id": "op-c-under",
+              "text": "Uncontrolled pain causing agitation",
+              "why": "Her pain score is 3; this is not a pain crisis."
+            },
+            {
+              "id": "op-c-brain",
+              "text": "Brain metastases, so the opioid is irrelevant",
+              "why": "Possible in lung cancer, but the timing with kidney failure and myoclonus points to the opioid first; image if she does not improve."
+            },
+            {
+              "id": "op-c-withdraw",
+              "text": "Opioid withdrawal",
+              "why": "She is taking more opioid than ever, not less."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-total",
+          "prompt": "What is her total oral morphine in 24 hours?",
+          "hint": "Regular plus rescue.",
+          "why": [
+            {
+              "text": "Rotation always starts from the true 24-hour use, "
+            },
+            {
+              "text": "including rescues",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "answer": [
+            {
+              "text": "60 + 60 = 120 mg",
+              "bold": true
+            },
+            {
+              "text": " sustained-release plus "
+            },
+            {
+              "text": "4 × 10 = 40 mg",
+              "bold": true
+            },
+            {
+              "text": " rescue: "
+            },
+            {
+              "text": "160 mg oral morphine a day",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-drug",
+          "prompt": "Which opioid should she move to?",
+          "hint": "Kidneys, and she cannot swallow reliably.",
+          "why": [
+            {
+              "text": "Transdermal fentanyl",
+              "bold": true
+            },
+            {
+              "text": " has no active renal metabolites and does not need swallowing. Her pain is stable, which a patch needs. Buprenorphine patch is a reasonable alternative."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-d-fent",
+              "text": "Transdermal fentanyl",
+              "right": true
+            },
+            {
+              "id": "op-d-oxy",
+              "text": "Sustained-release oral oxycodone",
+              "why": "Better than morphine in kidney failure, but she is vomiting and struggling to swallow."
+            },
+            {
+              "id": "op-d-codeine",
+              "text": "Codeine",
+              "why": "A weak opioid that is turned into morphine; same metabolite problem and far too weak."
+            },
+            {
+              "id": "op-d-meth",
+              "text": "Methadone by mouth",
+              "why": "Renal-safe, but needs swallowing, a QTc check and specialist conversion; not the first choice here."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-dose",
+          "prompt": "What patch strength would you start?",
+          "hint": "Oral morphine about 60 mg a day matches 25 micrograms per hour; then cut 25% to 50%.",
+          "why": [
+            {
+              "text": "Convert, then cut for incomplete cross-tolerance, and cut towards the larger end because she is toxic. Titrate up later if pain returns."
+            }
+          ],
+          "answer": [
+            {
+              "text": "160 mg a day ÷ 2.4 ≈ "
+            },
+            {
+              "text": "67 micrograms per hour",
+              "bold": true
+            },
+            {
+              "text": ". Cut by 25% to 50%: "
+            },
+            {
+              "text": "about 35 to 50 micrograms per hour",
+              "bold": true
+            },
+            {
+              "text": ". (NCCN’s 50 mg a day figure gives 80, cut to 40 to 60.) Because she is drowsy, start at the low end: "
+            },
+            {
+              "text": "37 micrograms per hour (a 25 plus a 12 patch)",
+              "bold": true
+            },
+            {
+              "text": ". Rescue: a small subcutaneous dose of a renal-safer opioid, such as fentanyl, with caution; she cannot rely on tablets. Give an antiemetic. Hydrate and look for the cause of the kidney failure."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-time",
+          "prompt": "When should the first patch go on?",
+          "hint": "A patch takes 12 to 24 hours to reach effect.",
+          "why": [
+            {
+              "text": "Apply the patch "
+            },
+            {
+              "text": "with the last 12-hourly sustained-release dose",
+              "bold": true
+            },
+            {
+              "text": ", so the falling morphine level covers the patch’s slow rise. Coming off 4-hourly immediate-release, keep giving it for about 12 hours after the patch goes on. Here, with toxicity, many would simply omit the last morphine dose and rely on rescues."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-t-last",
+              "text": "With the last 12-hourly sustained-release morphine dose",
+              "right": true
+            },
+            {
+              "id": "op-t-24",
+              "text": "24 hours after stopping morphine",
+              "why": "Leaves her with a day of little opioid and a pain crisis."
+            },
+            {
+              "id": "op-t-both",
+              "text": "Start the patch and continue the morphine for three days",
+              "why": "Overlaps two full doses and worsens her toxicity."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Drowsiness, delirium and myoclonus with controlled pain in kidney failure is opioid-induced neurotoxicity from morphine metabolites. Add up 24 hours of morphine including rescues (here 160 mg), choose an opioid without active renal metabolites that does not need swallowing (transdermal fentanyl), convert (about 60 mg oral morphine a day to 25 micrograms per hour, so about 67), cut 25% to 50% (about 35 to 50) and, because she is toxic, start at 37 micrograms per hour. Apply it with the last 12-hourly morphine dose, give a cautious renal-safer rescue, hydrate and treat the kidney failure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-rotation",
+      "questionId": "q-pa-rotation"
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-patch",
+      "questionId": "q-pa-patch"
+    },
+    {
+      "type": "heading",
+      "id": "h-pa-safety",
+      "level": 1,
+      "text": "Opioid side effects, safety and morphine access in India",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-pa-se",
+      "caption": "Opioid side effects: who gets tolerant, and what to do",
+      "rowHeaders": true,
+      "columns": [
+        "Side effect",
+        "Tolerance?",
+        "Management"
+      ],
+      "rows": [
+        {
+          "id": "r-se-const",
+          "cells": [
+            [
+              {
+                "text": "Constipation"
+              }
+            ],
+            [
+              {
+                "text": "No",
+                "bold": true
+              },
+              {
+                "text": ": lasts as long as the opioid"
+              }
+            ],
+            [
+              {
+                "text": "Start a "
+              },
+              {
+                "text": "stimulant laxative (senna or bisacodyl) with a softener or osmotic agent",
+                "bold": true
+              },
+              {
+                "text": " on day one; fluids. If refractory, after excluding obstruction, a peripherally acting opioid antagonist (methylnaltrexone, naldemedine, naloxegol). Bulk fibre alone is unhelpful in frail patients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-se-nausea",
+          "cells": [
+            [
+              {
+                "text": "Nausea and vomiting"
+              }
+            ],
+            [
+              {
+                "text": "Usually settles in about a week"
+              }
+            ],
+            [
+              {
+                "text": "Metoclopramide or haloperidol; ondansetron works but adds constipation; look for other causes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-se-sed",
+          "cells": [
+            [
+              {
+                "text": "Drowsiness, slowed thinking"
+              }
+            ],
+            [
+              {
+                "text": "Usually settles over days"
+              }
+            ],
+            [
+              {
+                "text": "Check for other causes (calcium, sepsis, brain metastases, other sedatives); reduce the dose if pain allows, add an adjuvant to spare opioid, or rotate"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-se-oin",
+          "cells": [
+            [
+              {
+                "text": "Neurotoxicity: myoclonus, hallucinations, delirium, hyperalgesia, rarely seizures"
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ],
+            [
+              {
+                "text": "Hydrate, reduce or "
+              },
+              {
+                "text": "rotate",
+                "bold": true
+              },
+              {
+                "text": "; check kidney function; avoid adding more of the same opioid"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-se-resp",
+          "cells": [
+            [
+              {
+                "text": "Respiratory depression"
+              }
+            ],
+            [
+              {
+                "text": "Develops quickly with steady dosing"
+              }
+            ],
+            [
+              {
+                "text": "Rare when titrated to pain; "
+              },
+              {
+                "text": "sedation comes first",
+                "bold": true
+              },
+              {
+                "text": ". Stop the opioid; diluted naloxone if breathing is compromised"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-se-itch",
+          "cells": [
+            [
+              {
+                "text": "Itching, sweating, dry mouth, urinary retention"
+              }
+            ],
+            [
+              {
+                "text": "Variable"
+              }
+            ],
+            [
+              {
+                "text": "Rotate for persistent itch; mouth care; catheter for retention"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-se-long",
+          "cells": [
+            [
+              {
+                "text": "Long-term use: low testosterone, bone loss, immune effects"
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ],
+            [
+              {
+                "text": "Matters for cancer survivors on years of opioids; review need regularly"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-terms",
+      "content": [
+        {
+          "text": "Four terms are often confused. "
+        },
+        {
+          "text": "Tolerance",
+          "bold": true
+        },
+        {
+          "text": ": the same dose does less over time; in cancer, a rising need usually means progressing disease, not tolerance. "
+        },
+        {
+          "text": "Physical dependence",
+          "bold": true
+        },
+        {
+          "text": ": withdrawal if the drug is stopped suddenly or reversed; expected after a few weeks, and managed by tapering. "
+        },
+        {
+          "text": "Addiction (opioid use disorder)",
+          "bold": true
+        },
+        {
+          "text": ": craving, loss of control and use despite harm; uncommon in cancer patients without risk factors, but real. "
+        },
+        {
+          "text": "Opioid-induced hyperalgesia",
+          "bold": true
+        },
+        {
+          "text": ": pain that spreads and worsens as the dose rises; the answer is to reduce or rotate, not to escalate. Patients should not drive when starting or changing a dose or when drowsy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-constip",
+      "questionId": "q-pa-constip"
+    },
+    {
+      "type": "trap",
+      "id": "b-pa-naloxone",
+      "title": "Where people go wrong: the full naloxone bolus",
+      "content": [
+        {
+          "text": "A drowsy patient on opioids who is breathing adequately needs observation and a lower dose, not naloxone. If breathing is truly depressed, "
+        },
+        {
+          "text": "dilute 0.4 mg of naloxone to 10 mL",
+          "bold": true
+        },
+        {
+          "text": " and give "
+        },
+        {
+          "text": "1 to 2 mL (40 to 80 micrograms) every 30 to 60 seconds",
+          "bold": true
+        },
+        {
+          "text": " (NCCN), titrating to breathing, not to full wakefulness; if there is no response after about 1 mg in total, look for another cause. A full 0.4 mg bolus in a patient on long-term opioids brings on "
+        },
+        {
+          "text": "acute withdrawal and an agonising pain crisis",
+          "bold": true
+        },
+        {
+          "text": ". Naloxone acts for only about 15 to 90 minutes, less than most opioids, so watch for re-sedation and repeat or infuse as needed."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pa-india-ndps",
+      "content": [
+        {
+          "text": "India has long had one of the lowest uses of medical morphine in the world. The "
+        },
+        {
+          "text": "Narcotic Drugs and Psychotropic Substances (NDPS) Act, 1985",
+          "bold": true
+        },
+        {
+          "text": " made hospitals hold several licences from different departments, with severe penalties for clerical errors, so many pharmacies stopped stocking morphine and medical use fell steeply in the following decade. The "
+        },
+        {
+          "text": "NDPS (Amendment) Act, 2014",
+          "bold": true
+        },
+        {
+          "text": " created a category of "
+        },
+        {
+          "text": "Essential Narcotic Drugs",
+          "bold": true
+        },
+        {
+          "text": ", regulated uniformly by the central government, and the 2015 rules named six: "
+        },
+        {
+          "text": "morphine, fentanyl, methadone, oxycodone, codeine and hydrocodone",
+          "bold": true
+        },
+        {
+          "text": ". A hospital now needs one recognition as a "
+        },
+        {
+          "text": "Recognised Medical Institution (RMI)",
+          "bold": true
+        },
+        {
+          "text": " from the State Drug Controller to stock and dispense them. Access is still uneven: many districts have no RMI, and oral morphine is often available only in palliative care centres. "
+        },
+        {
+          "text": "Immediate-release oral morphine is cheap and on the National List of Essential Medicines",
+          "bold": true
+        },
+        {
+          "text": ". Kerala’s community palliative care network and its 2008 state policy, Pallium India’s advocacy and the "
+        },
+        {
+          "text": "National Programme for Palliative Care (2012)",
+          "bold": true
+        },
+        {
+          "text": " show what works. In clinic, patients and families often fear that morphine means “the last stage” or addiction; a few minutes of explanation improves adherence more than any dose change. Tramadol was declared a psychotropic substance under the NDPS Act in April 2018 (it is not one of the essential narcotic drugs); tapentadol is widely prescribed."
+        }
+      ],
+      "sources": [
+        "NDPS Act 1985 and NDPS (Amendment) Act 2014, Government of India",
+        "NDPS (Amendment) Rules 2015: essential narcotic drugs and recognised medical institutions",
+        "National List of Essential Medicines 2022 (morphine)",
+        "National Programme for Palliative Care 2012, Ministry of Health and Family Welfare",
+        "Rajagopal MR. Indian J Palliat Care (writings on morphine access in India)",
+        "Kerala Pain and Palliative Care Policy 2008"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-pa-summary",
+      "points": [
+        {
+          "id": "p-assess",
+          "text": [
+            {
+              "text": "Screen every visit with a 0 to 10 scale; full history for new pain; think total pain."
+            }
+          ]
+        },
+        {
+          "id": "p-new",
+          "text": [
+            {
+              "text": "New pain is a new diagnosis: back pain plus neurology means MRI of the whole spine today."
+            }
+          ]
+        },
+        {
+          "id": "p-who",
+          "text": [
+            {
+              "text": "WHO 2018: the ladder is a guide; low-dose morphine can start at moderate pain (Bandieri 2016)."
+            }
+          ]
+        },
+        {
+          "id": "p-start",
+          "text": [
+            {
+              "text": "Opioid-naive: immediate-release morphine 5 to 10 mg 4-hourly, then sustained-release 12-hourly; rescue 10% to 20%."
+            }
+          ]
+        },
+        {
+          "id": "p-btp",
+          "text": [
+            {
+              "text": "Breakthrough: pre-empt incident pain; fix end-of-dose failure by raising the background."
+            }
+          ]
+        },
+        {
+          "id": "p-renal",
+          "text": [
+            {
+              "text": "eGFR under 30: avoid morphine and codeine; use fentanyl or buprenorphine."
+            }
+          ]
+        },
+        {
+          "id": "p-rotate",
+          "text": [
+            {
+              "text": "Rotation: 24-hour total, convert, cut 25% to 50%, new rescue, review in 24 hours. Methadone has no fixed ratio."
+            }
+          ]
+        },
+        {
+          "id": "p-patch",
+          "text": [
+            {
+              "text": "Patch: only for stable pain in opioid-tolerant patients; slow on, slow off; heat speeds absorption."
+            }
+          ]
+        },
+        {
+          "id": "p-se",
+          "text": [
+            {
+              "text": "Laxative from day one; neurotoxicity means rotate; diluted naloxone only for depressed breathing."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: NDPS 2014 amendment and RMIs opened access to essential narcotic drugs; oral morphine is cheap."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-ndps",
+      "questionId": "q-pa-ndps"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pa-type",
+      "stem": "A 62-year-old man with lung cancer has a destructive metastasis in the T10 vertebral body. He describes a deep midline ache, worse on sitting up, and a burning band that wraps around to the front of his abdomen at the same level. How is his pain best classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Somatic nociceptive pain only"
+        },
+        {
+          "key": "B",
+          "text": "Visceral nociceptive pain"
+        },
+        {
+          "key": "C",
+          "text": "Mixed nociceptive and neuropathic pain"
+        },
+        {
+          "key": "D",
+          "text": "Neuropathic pain only"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The midline ache is somatic bone pain, but the burning band in a dermatome is a second, different pain from the root.",
+          "B": "Pain felt at the front of the abdomen sounds visceral, but it follows the T10 dermatome and burns: that is a root, not a viscus.",
+          "D": "The burning band is neuropathic, but the movement-related midline ache is bone pain and needs its own treatment."
+        },
+        "whyRight": "The ache from the vertebra is **somatic nociceptive** pain; the burning band in the T10 dermatome is **neuropathic** pain from the exiting root. Naming both matters because each responds to different drugs, and the band is a warning sign of epidural or root compression that needs an MRI.",
+        "memoryCues": [
+          "Bone ache plus dermatomal burning: mixed pain.",
+          "A band around the trunk is a root until proved otherwise."
+        ],
+        "allOptions": {
+          "A": "Misses the root pain.",
+          "B": "The front-of-abdomen pain is dermatomal, not visceral.",
+          "C": "Correct.",
+          "D": "Misses the bone pain."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Adult Cancer Pain (current version)"
+          },
+          {
+            "source": "ESMO clinical practice guideline: management of cancer pain in adults (Fallon et al., Ann Oncol 2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "assessment"
+      ],
+      "teaches": [
+        "b-pa-types"
+      ]
+    },
+    {
+      "id": "q-pa-mscc",
+      "stem": "A woman with breast cancer and known bone metastases has had controlled pain on sustained-release morphine for months. Over 5 days she has new mid-back pain, worse lying flat at night, and her legs feel heavy on the stairs. Her pain score is 8. What should happen first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase sustained-release morphine by 50% and review in a week"
+        },
+        {
+          "key": "B",
+          "text": "Dexamethasone and an MRI of the whole spine today"
+        },
+        {
+          "key": "C",
+          "text": "Plain X-ray of the thoracic spine"
+        },
+        {
+          "key": "D",
+          "text": "Refer to the pain clinic for an epidural"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Her score is 8, and a 50% increase is the right size of step, but a new pain with leg heaviness is a neurological emergency first.",
+          "C": "An X-ray is quick, but it misses epidural disease and cannot exclude compression.",
+          "D": "An epidural might relieve the pain, but it would mask an evolving cord compression and delay its treatment."
+        },
+        "whyRight": "New back pain worse lying down with **leg heaviness** suggests **metastatic spinal cord compression**. Start **dexamethasone** and get an **MRI of the whole spine** the same day; radiation or surgery follows the findings. Pain relief is given alongside, never instead of, the work-up.",
+        "memoryCues": [
+          "New pain = new diagnosis.",
+          "Back pain + legs heavy = MRI whole spine today."
+        ],
+        "allOptions": {
+          "A": "Treats the score, not the cause.",
+          "B": "Correct.",
+          "C": "Insensitive for epidural disease.",
+          "D": "Masks the emergency."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Adult Cancer Pain (current version)"
+          },
+          {
+            "source": "NICE guideline NG234: spinal metastases and metastatic spinal cord compression (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "assessment",
+        "emergency"
+      ],
+      "teaches": [
+        "b-pa-redflag"
+      ]
+    },
+    {
+      "id": "q-pa-bandieri",
+      "stem": "A 55-year-old man with prostate cancer and rib metastases rates his pain 5 out of 10 despite regular paracetamol. He has never had an opioid. Which plan is best supported by current evidence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Codeine with paracetamol first; morphine only if that fails"
+        },
+        {
+          "key": "B",
+          "text": "Low-dose oral morphine, by the clock, with a rescue dose and a laxative"
+        },
+        {
+          "key": "C",
+          "text": "Fentanyl patch 25 micrograms per hour"
+        },
+        {
+          "key": "D",
+          "text": "Add a second NSAID to the paracetamol"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the classic three-step climb, but WHO 2018 no longer requires step 2, and low-dose morphine relieved moderate pain better in a randomised trial.",
+          "C": "A patch is convenient, but it is unsafe in an opioid-naive patient and cannot be titrated quickly.",
+          "D": "More non-opioid sounds gentle, but two NSAIDs together add toxicity, not relief, and he already needs an opioid."
+        },
+        "whyRight": "For **moderate** pain, WHO 2018 and ESMO allow a **low-dose strong opioid** from the outset. **Bandieri (JCO 2016)** showed a 20% or greater fall in pain in 88% with low-dose morphine against 58% with weak opioids, with similar tolerability. Give it regularly, with a rescue dose, a laxative, and review.",
+        "memoryCues": [
+          "Moderate pain: low-dose morphine is allowed straight away.",
+          "Patches never for opioid-naive patients."
+        ],
+        "allOptions": {
+          "A": "Acceptable in the old ladder; less effective.",
+          "B": "Correct.",
+          "C": "Unsafe in opioid-naive patients.",
+          "D": "Never two NSAIDs."
+        },
+        "references": [
+          {
+            "source": "Bandieri E et al. J Clin Oncol 2016"
+          },
+          {
+            "source": "WHO guidelines for the pharmacological and radiotherapeutic management of cancer pain in adults and adolescents (2018)"
+          },
+          {
+            "source": "ESMO clinical practice guideline: management of cancer pain in adults (Fallon et al., Ann Oncol 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "who-ladder",
+        "opioids"
+      ],
+      "teaches": [
+        "b-pa-ladder"
+      ]
+    },
+    {
+      "id": "q-pa-tramadol",
+      "stem": "A 48-year-old woman on sertraline for depression is started on tramadol 100 mg four times a day for pain from a pelvic recurrence. Two days later she is agitated, sweating and tremulous, with brisk reflexes and clonus at the ankles. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Opioid withdrawal"
+        },
+        {
+          "key": "B",
+          "text": "Serotonin syndrome from tramadol with sertraline"
+        },
+        {
+          "key": "C",
+          "text": "Opioid-induced neurotoxicity from morphine metabolites"
+        },
+        {
+          "key": "D",
+          "text": "Hypercalcaemia from bone metastases"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Sweating and agitation fit withdrawal, but she has just started an opioid, and withdrawal does not cause clonus.",
+          "C": "Myoclonus is part of opioid neurotoxicity, but she is not on morphine and the triad of agitation, autonomic signs and clonus points elsewhere.",
+          "D": "Hypercalcaemia causes confusion in cancer, but not clonus and hyperreflexia."
+        },
+        "whyRight": "Tramadol inhibits **serotonin reuptake**. With an SSRI such as sertraline it can cause **serotonin syndrome**: agitation, sweating, tremor, hyperreflexia and **inducible clonus**. Stop tramadol, give supportive care, and switch to an opioid without serotonergic action, such as morphine.",
+        "memoryCues": [
+          "Tramadol + SSRI: think serotonin syndrome.",
+          "Clonus is the clue."
+        ],
+        "allOptions": {
+          "A": "Wrong timing; no clonus.",
+          "B": "Correct.",
+          "C": "Not on morphine; wrong pattern.",
+          "D": "No clonus in hypercalcaemia."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Adult Cancer Pain (current version)"
+          },
+          {
+            "source": "Boyer EW, Shannon M. The serotonin syndrome. N Engl J Med 2005"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "opioids",
+        "safety"
+      ],
+      "teaches": [
+        "b-pa-weak"
+      ]
+    },
+    {
+      "id": "q-pa-rescue",
+      "stem": "A man with myeloma takes sustained-release morphine 30 mg twice a day. In the last 24 hours he also took four rescue doses of 10 mg immediate-release morphine for pain through the day. His pain is otherwise steady and side effects are mild. What is the best new regimen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sustained-release morphine 50 mg twice a day, rescue 10 to 20 mg"
+        },
+        {
+          "key": "B",
+          "text": "Sustained-release morphine 30 mg twice a day; allow up to eight rescues"
+        },
+        {
+          "key": "C",
+          "text": "Switch to a fentanyl patch 12 micrograms per hour"
+        },
+        {
+          "key": "D",
+          "text": "Sustained-release morphine 100 mg twice a day, rescue 30 mg"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "More rescues keeps the background unchanged, which feels cautious, but frequent rescues mean the regular dose is too low.",
+          "C": "Rotating sounds like a fix, but he has no side effects that need rotation, and 12 micrograms an hour is far below his current use.",
+          "D": "A big jump sounds decisive, but it more than doubles his actual use and risks sedation."
+        },
+        "whyRight": "Add up 24 hours: **60 mg regular + 40 mg rescue = 100 mg**. Give it as **50 mg sustained-release twice a day**, with a rescue of **10% to 20%** of the total (10 to 20 mg immediate-release). Rescues taken today build tomorrow’s background.",
+        "memoryCues": [
+          "Rescues today become regular tomorrow.",
+          "Rescue = 10% to 20% of the daily total."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Leaves the background too low.",
+          "C": "No indication; under-dosed.",
+          "D": "Overshoots his use."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Adult Cancer Pain (current version)"
+          },
+          {
+            "source": "ESMO clinical practice guideline: management of cancer pain in adults (Fallon et al., Ann Oncol 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "opioids",
+        "titration"
+      ],
+      "teaches": [
+        "b-pa-start"
+      ]
+    },
+    {
+      "id": "q-pa-renal",
+      "stem": "A 70-year-old woman with bladder cancer and bilateral hydronephrosis (eGFR 22) is on regular oral morphine. She has become drowsy and has twitching jerks of her arms. Her pain is controlled. What is the best change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase morphine and add clonazepam for the jerks"
+        },
+        {
+          "key": "B",
+          "text": "Switch to oral codeine"
+        },
+        {
+          "key": "C",
+          "text": "Rotate to a transdermal fentanyl or buprenorphine at a reduced equivalent dose, and treat the obstruction"
+        },
+        {
+          "key": "D",
+          "text": "Give naloxone 0.4 mg IV as a bolus"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Clonazepam can stop jerks, but the cause is accumulating morphine metabolites, and more morphine makes them worse.",
+          "B": "Codeine sounds milder, but it is turned into morphine and its metabolites build up the same way.",
+          "D": "Naloxone reverses opioids, but she is breathing and only drowsy; a full bolus would bring back severe pain and withdrawal."
+        },
+        "whyRight": "Drowsiness and myoclonus with good pain control in **kidney failure** is **opioid-induced neurotoxicity** from **M3G and M6G** accumulation. **Rotate** to an opioid without active renal metabolites, such as **fentanyl or buprenorphine**, with a 25% to 50% dose reduction, hydrate, and relieve the obstruction (nephrostomy or stents) where that fits her goals.",
+        "memoryCues": [
+          "Kidneys fail: morphine metabolites pile up.",
+          "Myoclonus on morphine: rotate."
+        ],
+        "allOptions": {
+          "A": "Feeds the toxicity.",
+          "B": "Same metabolites.",
+          "C": "Correct.",
+          "D": "Not indicated; precipitates a pain crisis."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Adult Cancer Pain (current version)"
+          },
+          {
+            "source": "ESMO clinical practice guideline: management of cancer pain in adults (Fallon et al., Ann Oncol 2018)"
+          },
+          {
+            "source": "King S et al. Palliat Med 2011 (opioids in renal impairment, EPCRC review)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "opioids",
+        "renal"
+      ],
+      "teaches": [
+        "b-pa-organ"
+      ]
+    },
+    {
+      "id": "q-pa-rotation",
+      "stem": "A man takes oral morphine 120 mg a day in total (regular plus rescues). He has troublesome hallucinations and itching, with pain controlled. You decide to rotate to oral oxycodone. What total daily oxycodone dose should you start?",
+      "options": [
+        {
+          "key": "A",
+          "text": "180 mg"
+        },
+        {
+          "key": "B",
+          "text": "120 mg"
+        },
+        {
+          "key": "C",
+          "text": "About 40 to 60 mg"
+        },
+        {
+          "key": "D",
+          "text": "20 mg"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Multiplying by 1.5 feels natural because the ratio is 1.5, but oxycodone is the stronger drug, so the dose goes down, not up.",
+          "B": "Milligram for milligram is simple, but oxycodone is about 1.5 times as potent as morphine.",
+          "D": "Starting very low feels safe, but this is a cut of over 80% and will leave him in pain."
+        },
+        "whyRight": "120 mg oral morphine ÷ 1.5 = **80 mg oxycodone**. Then **reduce by 25% to 50%** for incomplete cross-tolerance: **about 40 to 60 mg a day**, in two 12-hourly doses, with a rescue of 10% to 20% and review in 24 hours.",
+        "memoryCues": [
+          "Stronger drug, smaller number.",
+          "Convert, then cut 25% to 50%."
+        ],
+        "allOptions": {
+          "A": "Wrong direction.",
+          "B": "Ignores potency.",
+          "C": "Correct.",
+          "D": "Excessive cut."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Adult Cancer Pain (current version)"
+          },
+          {
+            "source": "ESMO clinical practice guideline: management of cancer pain in adults (Fallon et al., Ann Oncol 2018)"
+          },
+          {
+            "source": "ASCO guideline: use of opioids for adults with pain from cancer or cancer treatment (Paice et al., J Clin Oncol 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "opioids",
+        "conversion"
+      ],
+      "teaches": [
+        "b-pa-equi",
+        "b-pa-rotate"
+      ]
+    },
+    {
+      "id": "q-pa-patch",
+      "stem": "A 45-year-old man with oral cancer has severe mucositis in week 5 of chemoradiation and cannot swallow tablets. He has been on oral liquid morphine 10 mg every 4 hours for a week with good control. Which statement about moving him to a fentanyl patch is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The patch gives relief within an hour of application"
+        },
+        {
+          "key": "B",
+          "text": "His stable dose makes him suitable, and the patch takes 12 to 24 hours to reach effect"
+        },
+        {
+          "key": "C",
+          "text": "Fever from mucositis lowers fentanyl absorption, so the dose should be raised"
+        },
+        {
+          "key": "D",
+          "text": "After removal, the effect ends within an hour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fentanyl itself acts fast IV, but through skin it takes 12 to 24 hours to reach a steady level.",
+          "C": "Fever matters, but heat raises absorption and can cause toxicity, not under-dosing.",
+          "D": "It feels like removing the patch ends the drug, but a skin depot keeps releasing fentanyl for about a day."
+        },
+        "whyRight": "He is on a **stable** oral morphine dose (60 mg a day, about 25 micrograms per hour), so a patch is appropriate for someone who cannot swallow. Expect **12 to 24 hours** to effect: keep giving liquid morphine for about 12 hours after applying it. Heat and fever **increase** absorption, and the effect lingers for about a day after removal.",
+        "memoryCues": [
+          "Patch: slow on, slow off.",
+          "Heat speeds absorption."
+        ],
+        "allOptions": {
+          "A": "Too fast.",
+          "B": "Correct.",
+          "C": "Wrong direction.",
+          "D": "Skin depot persists."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Adult Cancer Pain (current version)"
+          },
+          {
+            "source": "ESMO clinical practice guideline: management of cancer pain in adults (Fallon et al., Ann Oncol 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "opioids",
+        "routes"
+      ],
+      "teaches": [
+        "b-pa-routes"
+      ]
+    },
+    {
+      "id": "q-pa-constip",
+      "stem": "A man starting regular oral morphine for bone pain asks which side effect will not wear off with time. Which is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nausea"
+        },
+        {
+          "key": "B",
+          "text": "Drowsiness"
+        },
+        {
+          "key": "C",
+          "text": "Constipation"
+        },
+        {
+          "key": "D",
+          "text": "Respiratory depression"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Nausea is common in the first days, which makes it feel permanent, but tolerance usually develops within about a week.",
+          "B": "Drowsiness is often the first thing patients notice, but it usually fades over a few days at a stable dose.",
+          "D": "It is the feared effect, but tolerance to it develops quickly with regular dosing."
+        },
+        "whyRight": "Tolerance develops to nausea, sedation and respiratory depression, but **not to constipation** (or to miosis). Every patient on a regular opioid needs a **laxative started on day one** and continued for as long as the opioid.",
+        "memoryCues": [
+          "Constipation never leaves: laxative from day one."
+        ],
+        "allOptions": {
+          "A": "Tolerance in about a week.",
+          "B": "Tolerance over days.",
+          "C": "Correct.",
+          "D": "Tolerance develops quickly."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Adult Cancer Pain (current version)"
+          },
+          {
+            "source": "ESMO clinical practice guideline: management of cancer pain in adults (Fallon et al., Ann Oncol 2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "opioids",
+        "side-effects"
+      ],
+      "teaches": [
+        "b-pa-se"
+      ]
+    },
+    {
+      "id": "q-pa-ndps",
+      "stem": "Under India’s NDPS (Amendment) Act 2014 and its 2015 rules, what does a hospital need in order to stock and dispense oral morphine for its patients?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Separate licences from the excise, drug control and health departments, renewed each year"
+        },
+        {
+          "key": "B",
+          "text": "Recognition as a Recognised Medical Institution by the State Drug Controller"
+        },
+        {
+          "key": "C",
+          "text": "Nothing beyond an ordinary pharmacy drug licence"
+        },
+        {
+          "key": "D",
+          "text": "Permission from the Narcotics Control Bureau for each patient"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This was the burden under the original 1985 rules, which is why many hospitals stopped stocking morphine.",
+          "C": "Morphine is easier to obtain than before, but it remains a narcotic under special control.",
+          "D": "Strict control of narcotics makes per-patient permission sound plausible, but no such step exists for medical use."
+        },
+        "whyRight": "The 2014 amendment created **Essential Narcotic Drugs** (morphine, fentanyl, methadone, oxycodone, codeine, hydrocodone) under uniform central rules. A hospital becomes a **Recognised Medical Institution (RMI)** through the **State Drug Controller**, a single window that replaced the multiple licences of the 1985 regime.",
+        "memoryCues": [
+          "2014: essential narcotic drugs, one window, RMI."
+        ],
+        "allOptions": {
+          "A": "The old 1985 regime.",
+          "B": "Correct.",
+          "C": "Still a controlled drug.",
+          "D": "Not required."
+        },
+        "references": [
+          {
+            "source": "NDPS (Amendment) Act 2014, Government of India"
+          },
+          {
+            "source": "NDPS (Amendment) Rules 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "india",
+        "access"
+      ],
+      "teaches": [
+        "b-pa-india-ndps"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pa-total",
+      "front": "What are the four domains of \"total pain\"?",
+      "back": "Physical, psychological, social and spiritual (Cicely Saunders).",
+      "sourceBlockId": "b-pa-total",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-nrs",
+      "front": "Numerical rating scale bands for mild, moderate and severe pain?",
+      "back": "Mild 1 to 3, moderate 4 to 6, severe 7 to 10.",
+      "sourceBlockId": "b-pa-tools",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-ecs",
+      "front": "Five features that predict harder-to-control cancer pain (Edmonton classification)?",
+      "back": "Neuropathic pain, incident pain, psychological distress, addictive behaviour, cognitive impairment.",
+      "sourceBlockId": "b-pa-tools",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-newpain",
+      "front": "Cancer patient, new back pain worse lying flat: first step?",
+      "back": "Dexamethasone and same-day MRI of the whole spine for cord compression; analgesia alongside.",
+      "sourceBlockId": "b-pa-redflag",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-bandieri",
+      "front": "Bandieri 2016: low-dose morphine vs weak opioid for moderate cancer pain?",
+      "back": "Pain fell by 20% or more in 88% vs 58%; similar side effects. Strong opioid can be started at step 2.",
+      "sourceBlockId": "b-pa-ladder",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-principles",
+      "front": "The giving principles of WHO cancer analgesia?",
+      "back": "By mouth, by the clock, for the individual, with a rescue dose, with attention to detail; reassess.",
+      "sourceBlockId": "b-pa-principles",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-para",
+      "front": "Maximum daily paracetamol, and when to lower it?",
+      "back": "4 g a day; 3 g or less with liver disease, heavy alcohol use, low weight or frailty.",
+      "sourceBlockId": "b-pa-nonopioid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-codeine",
+      "front": "Why is codeine unreliable?",
+      "back": "Prodrug needing CYP2D6: poor metabolisers get no effect, ultra-rapid metabolisers can be poisoned.",
+      "sourceBlockId": "b-pa-weak",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-tramadol",
+      "front": "Two dangers of tramadol beyond opioid effects?",
+      "back": "Seizures (lower threshold) and serotonin syndrome with SSRIs, SNRIs or linezolid. Max 400 mg a day.",
+      "sourceBlockId": "b-pa-weak",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-start",
+      "front": "Starting dose of oral morphine in an opioid-naive adult?",
+      "back": "Immediate-release 5 to 10 mg every 4 hours (2.5 to 5 mg if frail), same dose as rescue.",
+      "sourceBlockId": "b-pa-start",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-rescue",
+      "front": "Size of a rescue dose?",
+      "back": "10% to 20% of the total daily opioid (about one sixth), as immediate-release.",
+      "sourceBlockId": "b-pa-start",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-titrate",
+      "front": "How much to raise the daily opioid dose?",
+      "back": "By 25% to 50% for moderate pain, 50% to 100% for severe pain (NCCN).",
+      "sourceBlockId": "b-pa-start",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-eodf",
+      "front": "How is end-of-dose failure treated?",
+      "back": "Raise the regular dose or shorten its interval; not more rescues.",
+      "sourceBlockId": "b-pa-btp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-renalop",
+      "front": "Preferred strong opioids when eGFR is under 30?",
+      "back": "Fentanyl or buprenorphine (no active renal metabolites). Avoid morphine and codeine.",
+      "sourceBlockId": "b-pa-organ",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-oxyratio",
+      "front": "Oral morphine to oral oxycodone ratio?",
+      "back": "About 1.5:1 (morphine 30 mg ≈ oxycodone 20 mg).",
+      "sourceBlockId": "b-pa-equi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-fentratio",
+      "front": "Fentanyl patch 25 micrograms per hour equals about how much oral morphine a day?",
+      "back": "About 60 mg a day by the ESMO 100:1 ratio; NCCN uses about 50 mg a day. The patch maker’s table is more conservative still.",
+      "sourceBlockId": "b-pa-equi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-meth",
+      "front": "Why is there no fixed methadone conversion ratio?",
+      "back": "Long, variable half-life and NMDA action: it is relatively more potent the higher the previous morphine dose. Specialist conversion, ECG for QTc.",
+      "sourceBlockId": "b-pa-book-diff",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-cross",
+      "front": "Dose cut when rotating to a different opioid, and why?",
+      "back": "25% to 50%, for incomplete cross-tolerance. No cut when only the route of the same drug changes.",
+      "sourceBlockId": "b-pa-rotate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-patch",
+      "front": "Three cautions with fentanyl patches?",
+      "back": "Not for opioid-naive or unstable pain; 12 to 24 hours on and about a day off; heat and fever raise absorption.",
+      "sourceBlockId": "b-pa-routes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-notol",
+      "front": "Which opioid side effect shows no tolerance?",
+      "back": "Constipation (and miosis). Laxative from day one: stimulant plus softener or osmotic.",
+      "sourceBlockId": "b-pa-se",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-oin",
+      "front": "Signs of opioid-induced neurotoxicity, and the fix?",
+      "back": "Myoclonus, hallucinations, delirium, hyperalgesia. Hydrate, reduce or rotate; check kidneys.",
+      "sourceBlockId": "b-pa-se",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-naloxone",
+      "front": "How to give naloxone to a patient on long-term opioids with depressed breathing?",
+      "back": "Dilute 0.4 mg to 10 mL (40 micrograms per mL); give 1 to 2 mL every 30 to 60 seconds until breathing improves; watch for re-sedation.",
+      "sourceBlockId": "b-pa-naloxone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-ndps",
+      "front": "What did the NDPS Amendment Act 2014 change for morphine?",
+      "back": "Created essential narcotic drugs under uniform central rules; hospitals stock them as Recognised Medical Institutions via the State Drug Controller.",
+      "sourceBlockId": "b-pa-india-ndps",
+      "kind": "manual"
+    }
+  ]
+}
