@@ -1,0 +1,2619 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "precis-genomic-classifiers",
+    "title": "Precision radiation oncology: radiation as a drug, prognostic and predictive biomarkers, Decipher, Oncotype and RSI-GARD",
+    "book": "perez-brady-8e",
+    "chapter": 5,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 38
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Genomic classifiers in radiotherapy",
+      "Decipher genomic classifier",
+      "Genomic-adjusted radiation dose",
+      "GARD",
+      "Radiosensitivity index",
+      "Predictive biomarkers for radiotherapy",
+      "POLAR signature",
+      "Multi-fraction adaptive response"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 546,
+      "to": 600
+    },
+    "guidelines": [
+      "Perez & Brady 8e, chapter 5 (2025)",
+      "NCCN Guidelines: Prostate Cancer (current version)",
+      "NCCN Guidelines: Breast Cancer (current version)",
+      "Simon RM, Paik S, Hayes DF. Levels of evidence for tumour markers, JNCI 2009",
+      "FDA-NIH BEST (Biomarkers, EndpointS, and other Tools) glossary"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-pgc-predictive",
+    "q-pgc-decipher"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pgc-drug",
+      "level": 1,
+      "text": "Radiation as a drug, and what a biomarker has to prove",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-what",
+      "content": [
+        {
+          "text": "In oncology, "
+        },
+        {
+          "text": "precision",
+          "bold": true
+        },
+        {
+          "text": " means choosing treatment for this patient rather than for the average patient, using a biomarker, the site and extent of the tumour, the patient's inherited genes, or several of these together. Until recently that choice was made once, before treatment began. The 8e chapter widens the idea. It treats "
+        },
+        {
+          "text": "radiation itself as a drug",
+          "bold": true
+        },
+        {
+          "text": " whose delivery we steer with physics (where the dose goes, how much, in how many fractions) and whose effects run through molecular stress pathways. It also asks us to steer the "
+        },
+        {
+          "text": "path during the course",
+          "bold": true
+        },
+        {
+          "text": ", not only to choose the first step: adaptive planning, response monitoring and changing course when biology says so."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-stress",
+      "content": [
+        {
+          "text": "Cancer cells depend on their driver oncogenes, but they also depend on stress-coping systems that normal cells use far less. Luo, Solimini and Elledge (Cell 2009) called this "
+        },
+        {
+          "text": "non-oncogene addiction",
+          "bold": true
+        },
+        {
+          "text": " and added it to the hallmarks of Hanahan and Weinberg. The stresses are "
+        },
+        {
+          "text": "DNA damage, oxidative, proteotoxic, mitotic and metabolic stress, and escape from the immune system",
+          "bold": true
+        },
+        {
+          "text": ". Radiation pushes on every one of them. That is the sense of "
+        },
+        {
+          "text": "focused biology",
+          "bold": true
+        },
+        {
+          "text": ": a dose aimed at one place switches on pathways in that place, and a drug can then exploit the switched-on state."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-mfar",
+      "content": [
+        {
+          "text": "How we fractionate changes which pathways switch on. Tsai and colleagues (2007) gave breast, prostate and glioma cell lines either "
+        },
+        {
+          "text": "one 10 Gy dose or 2 Gy x 5",
+          "bold": true
+        },
+        {
+          "text": " and read the RNA: the patterns differed, with "
+        },
+        {
+          "text": "interferon and immune-response genes rising after the fractionated course",
+          "bold": true
+        },
+        {
+          "text": ", and tumours grown in mice behaved differently from cells in a dish. Aryankalayil and colleagues compared 10 Gy once, 2 Gy x 5 and "
+        },
+        {
+          "text": "1 Gy x 10",
+          "bold": true
+        },
+        {
+          "text": " in prostate cancer cells; the ten small fractions changed the most genes. From this body of work the chapter describes a "
+        },
+        {
+          "text": "multi-fraction adaptive response",
+          "bold": true
+        },
+        {
+          "text": ". Gene expression shifts after about "
+        },
+        {
+          "text": "six or seven 1 Gy fractions",
+          "bold": true
+        },
+        {
+          "text": ", led by immune pathways. Even ten fractions of 0.5 Gy leave a molecular trace. Endothelial cells respond in a similar way. And in a proof of principle, AKT-mTOR inhibitors became effective only "
+        },
+        {
+          "text": "after",
+          "bold": true
+        },
+        {
+          "text": " several fractions had been given."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pgc-mfar-pearl",
+      "content": [
+        {
+          "text": "The cells left after a week of radiation are not the cells you started with.",
+          "bold": true
+        },
+        {
+          "text": " A course of one to five fractions may never reach the induced state a drug needs. When a trial adds a targeted drug to radiation, the number of fractions and the day the drug starts are part of the design, not details. For the classical fractionation model behind this, see 'Fractionation radiobiology: the five Rs and the linear-quadratic model'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pgc-q-mfar",
+      "questionId": "q-pgc-mfar"
+    },
+    {
+      "type": "table",
+      "id": "b-pgc-kinds",
+      "caption": "Kinds of biomarker (FDA-NIH BEST terms) with radiation oncology examples",
+      "rowHeaders": true,
+      "columns": [
+        "Kind",
+        "The question it answers",
+        "Example in radiation oncology"
+      ],
+      "rows": [
+        {
+          "id": "r-bk-prog",
+          "cells": [
+            [
+              {
+                "text": "Prognostic",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "How will this disease behave, whatever we do?"
+              }
+            ],
+            [
+              {
+                "text": "Decipher score; Oncotype DX DCIS Score; Gleason grade group"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bk-pred",
+          "cells": [
+            [
+              {
+                "text": "Predictive",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Who gains from this particular treatment?"
+              }
+            ],
+            [
+              {
+                "text": "POLE-mutant endometrial cancer (little gain from adjuvant radiation); dMMR rectal cancer and PD-1 blockade; claimed for DCISionRT and POLAR"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bk-mon",
+          "cells": [
+            [
+              {
+                "text": "Monitoring and response",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Is treatment working, is disease left behind?"
+              }
+            ],
+            [
+              {
+                "text": "HPV circulating tumour DNA clearance during chemoradiation; PSA after radiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bk-safe",
+          "cells": [
+            [
+              {
+                "text": "Safety (susceptibility)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Who will be harmed by it?"
+              }
+            ],
+            [
+              {
+                "text": "Biallelic ATM loss (ataxia telangiectasia); DPYD variants before capecitabine or 5-FU chemoradiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bk-pd",
+          "cells": [
+            [
+              {
+                "text": "Pharmacodynamic",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Did the treatment hit its target?"
+              }
+            ],
+            [
+              {
+                "text": "Residual gamma-H2AX foci; a fall in tracer uptake on hypoxia PET"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-interaction",
+      "content": [
+        {
+          "text": "A marker is "
+        },
+        {
+          "text": "predictive",
+          "bold": true
+        },
+        {
+          "text": " only when the treatment effect differs by marker level. The proof is a "
+        },
+        {
+          "text": "marker-by-treatment interaction in a randomised comparison",
+          "bold": true
+        },
+        {
+          "text": ": patients with and without the treatment, tested in both marker groups. A score that sorts high-risk from low-risk patients, with no randomised contrast, tells you risk and nothing more. Simon, Paik and Hayes (JNCI 2009) graded the evidence: "
+        },
+        {
+          "text": "Level IA",
+          "bold": true
+        },
+        {
+          "text": " comes from a prospective trial designed to test the marker; "
+        },
+        {
+          "text": "Level IB",
+          "bold": true
+        },
+        {
+          "text": " from a prospective-retrospective study of archived tissue from a completed randomised trial, confirmed in at least one more such trial. Most radiation classifiers today sit at "
+        },
+        {
+          "text": "IB or below",
+          "bold": true
+        },
+        {
+          "text": ". Before a test changes practice it needs "
+        },
+        {
+          "text": "analytical validity",
+          "bold": true
+        },
+        {
+          "text": " (it measures reliably), "
+        },
+        {
+          "text": "clinical validity",
+          "bold": true
+        },
+        {
+          "text": " (it separates outcomes) and "
+        },
+        {
+          "text": "clinical utility",
+          "bold": true
+        },
+        {
+          "text": " (using it improves what happens to patients)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pgc-trap",
+      "title": "Where people go wrong: reading a high risk score as a reason radiation will help",
+      "content": [
+        {
+          "text": "When radiation cuts recurrence by the same proportion in everyone, the "
+        },
+        {
+          "text": "absolute",
+          "bold": true
+        },
+        {
+          "text": " gain is larger wherever baseline risk is higher. That looks like 'the high-score group benefits more' but it is not prediction; it is arithmetic. A predictive marker changes the "
+        },
+        {
+          "text": "relative",
+          "bold": true
+        },
+        {
+          "text": " effect. So a prognostic score can still help choose (the absolute gain in a low-risk group may be too small to matter to the patient), but it cannot say that radiation does nothing in that group."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pgc-q-pred",
+      "questionId": "q-pgc-predictive"
+    },
+    {
+      "type": "heading",
+      "id": "h-pgc-prostate",
+      "level": 1,
+      "text": "Prostate: Decipher, PAM50 and AI pathology",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-dec",
+      "content": [
+        {
+          "text": "Decipher",
+          "bold": true
+        },
+        {
+          "text": " measures the expression of "
+        },
+        {
+          "text": "22 RNA markers",
+          "bold": true
+        },
+        {
+          "text": " on a whole-transcriptome microarray run on formalin-fixed tissue from a biopsy or a prostatectomy. It reports a "
+        },
+        {
+          "text": "score from 0 to 1",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "low under 0.45, intermediate 0.45 to 0.60, high above 0.60",
+          "bold": true
+        },
+        {
+          "text": ". Across post-prostatectomy and biopsy cohorts it predicts "
+        },
+        {
+          "text": "metastasis and prostate cancer death independently of PSA, grade and stage",
+          "bold": true
+        },
+        {
+          "text": "; a meta-analysis of post-prostatectomy cohorts (Spratt, JCO 2017) confirmed this. NCCN lists tissue-based classifiers such as Decipher as options to refine risk where the result would change management. For how they fit the risk groups, see 'Intermediate- and high-risk prostate cancer: risk groups, PSMA staging and definitive radiation' and 'Low-risk prostate cancer: anatomy, workup, risk groups and active surveillance'."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-dec-rt",
+      "content": [
+        {
+          "text": "The strongest evidence comes from "
+        },
+        {
+          "text": "tissue banked in randomised radiation trials",
+          "bold": true
+        },
+        {
+          "text": ". In NRG/RTOG 9601 (salvage radiation with or without two years of bicalutamide; 352 men with usable tissue), the Decipher score stayed prognostic for distant metastasis, prostate cancer death and overall survival after adjusting for PSA and pathology. The "
+        },
+        {
+          "text": "absolute gain from bicalutamide was larger at higher scores",
+          "bold": true
+        },
+        {
+          "text": ", and men with low scores salvaged at a PSA under 0.7 ng/mL gained little, but the "
+        },
+        {
+          "text": "score-by-treatment interaction was not significant",
+          "bold": true
+        },
+        {
+          "text": " (Feng, JAMA Oncol 2021). In definitive radiation, biopsy scores were independently prognostic in pooled tissue from three high-risk trials (RTOG 9202, 9413 and 9902; Nguyen, IJROBP 2023) and in intermediate-risk men treated with radiation alone in RTOG 0126 (10-year metastasis about 4% with a low score and 16% with a high score; Spratt, IJROBP 2023). These are prognostic findings with hints of prediction; they are now being tested prospectively. After surgery, see 'Radiation after prostatectomy: adjuvant, early salvage, hormones and target volume'."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pgc-trials",
+      "caption": "NRG trials that assign treatment by a genomic classifier",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Who",
+        "Lower-risk genomic stratum",
+        "Higher-risk genomic stratum"
+      ],
+      "rows": [
+        {
+          "id": "r-tr-gu009",
+          "cells": [
+            [
+              {
+                "text": "NRG-GU009 (PREDICT-RT)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "High-risk, definitive radiation with ADT"
+              }
+            ],
+            [
+              {
+                "text": "De-intensify",
+                "bold": true
+              },
+              {
+                "text": ": 12 versus 24 months of ADT"
+              }
+            ],
+            [
+              {
+                "text": "Intensify",
+                "bold": true
+              },
+              {
+                "text": ": 24 months of ADT with or without apalutamide"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-gu010",
+          "cells": [
+            [
+              {
+                "text": "NRG-GU010 (GUIDANCE)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Unfavourable intermediate risk, definitive radiation"
+              }
+            ],
+            [
+              {
+                "text": "De-intensify",
+                "bold": true
+              },
+              {
+                "text": ": radiation alone versus radiation with 6 months of ADT"
+              }
+            ],
+            [
+              {
+                "text": "Intensify",
+                "bold": true
+              },
+              {
+                "text": ": radiation with 6 months of ADT, with or without darolutamide"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-gu006",
+          "cells": [
+            [
+              {
+                "text": "NRG-GU006 (BALANCE)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Rising PSA after prostatectomy, salvage radiation"
+              }
+            ],
+            [
+              {
+                "text": "Salvage radiation with placebo or 6 months of apalutamide, stratified by "
+              },
+              {
+                "text": "PAM50 luminal B versus non-luminal B",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Phase II, 295 men (ASTRO 2025): luminal B gained (5-year biochemical PFS 72% vs 54%); non-luminal B did not (70% vs 71%)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-pam50",
+      "content": [
+        {
+          "text": "Two other tools matter. "
+        },
+        {
+          "text": "PAM50",
+          "bold": true
+        },
+        {
+          "text": " sorts prostate cancers into luminal A, luminal B and basal subtypes; in post-prostatectomy cohorts, "
+        },
+        {
+          "text": "luminal B tumours appeared to gain most from adding ADT",
+          "bold": true
+        },
+        {
+          "text": " to radiation (Zhao, JAMA Oncol 2017). BALANCE (NRG-GU006) tested this prospectively and, as first reported at ASTRO 2025, apalutamide with salvage radiation improved biochemical progression-free survival and metastasis-free survival in luminal B tumours but not in the others: the first randomised support for a radiation-related predictive subtype, still phase II and awaiting full publication. The "
+        },
+        {
+          "text": "ArteraAI multimodal model",
+          "bold": true
+        },
+        {
+          "text": " reads digitised H&E slides with clinical data; in RTOG 9408 tissue it predicted which intermediate-risk men gained from short-term ADT (a significant interaction; Spratt, NEJM Evidence 2023), and NCCN lists it as an option for that decision. Its "
+        },
+        {
+          "text": "predictive",
+          "bold": true
+        },
+        {
+          "text": " claim rests on randomised-trial tissue rather than on prognosis alone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pgc-q-gu010",
+      "questionId": "q-pgc-gu010"
+    },
+    {
+      "type": "pearl",
+      "id": "b-pgc-pros-pearl",
+      "content": [
+        {
+          "text": "Order a classifier only when the answer could change the plan.",
+          "bold": true
+        },
+        {
+          "text": " Good uses: an unfavourable intermediate-risk man weighing radiation without ADT; a man with adverse pathology after prostatectomy choosing adjuvant radiation or close PSA follow-up. Poor uses: very high-risk disease, where long ADT with radiation is given anyway, or a man who has already decided."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pgc-q-dec",
+      "questionId": "q-pgc-decipher"
+    },
+    {
+      "type": "heading",
+      "id": "h-pgc-breast",
+      "level": 1,
+      "text": "Breast: Oncotype in DCIS and invasive cancer, and radiation-specific signatures",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-dcis",
+      "content": [
+        {
+          "text": "For DCIS, two tests are in use, and both are taught in detail in 'DCIS after breast conservation: omitting radiation, risk scores and assays, the boost and endocrine therapy'. In brief: the "
+        },
+        {
+          "text": "Oncotype DX DCIS Score",
+          "bold": true
+        },
+        {
+          "text": " (12 of the 21 invasive-score genes) estimates the 10-year ipsilateral risk after "
+        },
+        {
+          "text": "excision alone",
+          "bold": true
+        },
+        {
+          "text": ", so it is "
+        },
+        {
+          "text": "prognostic",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "DCISionRT",
+          "bold": true
+        },
+        {
+          "text": " (seven proteins plus age, size, margin and palpability) is offered as "
+        },
+        {
+          "text": "predictive",
+          "bold": true
+        },
+        {
+          "text": " of radiation benefit, from secondary analyses of cohorts that include the randomised SweDCIS trial. "
+        },
+        {
+          "text": "Neither has been tested in a prospective trial that omits radiation by score.",
+          "bold": true
+        },
+        {
+          "text": " Use them to inform a discussion, not to replace one."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-rs",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "21-gene Recurrence Score",
+          "bold": true
+        },
+        {
+          "text": " for invasive cancer was built to choose chemotherapy (TAILORx, RxPONDER), but it also tracks "
+        },
+        {
+          "text": "locoregional recurrence",
+          "bold": true
+        },
+        {
+          "text": ". In node-negative, ER-positive women from NSABP B-14 and B-20 (Mamounas, JCO 2010), 10-year locoregional recurrence among those given tamoxifen rose from about "
+        },
+        {
+          "text": "4% with a low score to 7% intermediate and 16% high",
+          "bold": true
+        },
+        {
+          "text": ". That led to trials of omitting radiation where the score is low. "
+        },
+        {
+          "text": "DEBRA (NRG-BR007)",
+          "bold": true
+        },
+        {
+          "text": " randomises women aged 50 to 70 with stage I, HR-positive, HER2-negative cancer and a score of "
+        },
+        {
+          "text": "18 or less",
+          "bold": true
+        },
+        {
+          "text": " to breast radiation or none after lumpectomy, all with endocrine therapy. "
+        },
+        {
+          "text": "MA.39 (Tailor RT)",
+          "bold": true
+        },
+        {
+          "text": " takes women with "
+        },
+        {
+          "text": "1 to 3 positive nodes",
+          "bold": true
+        },
+        {
+          "text": " and a score of 18 or less: after breast conservation all receive whole-breast radiation and the randomisation is regional nodal radiation or none; after mastectomy it is chest wall and nodal radiation or none. For node-positive women, see also 'Locally advanced breast cancer: staging, multimodality care and the evidence for postmastectomy radiation'."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pgc-btable",
+      "caption": "Trials that use tumour biology to omit breast radiation",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Who",
+        "Biomarker",
+        "Design and message"
+      ],
+      "rows": [
+        {
+          "id": "r-bt-lumina",
+          "cells": [
+            [
+              {
+                "text": "LUMINA",
+                "bold": true
+              },
+              {
+                "text": " (Whelan, NEJM 2023)"
+              }
+            ],
+            [
+              {
+                "text": "55 or over, T1 N0, grade 1-2"
+              }
+            ],
+            [
+              {
+                "text": "IHC luminal A (Ki-67 13.25% or less)"
+              }
+            ],
+            [
+              {
+                "text": "Single arm, endocrine therapy alone: 5-year local recurrence 2.3%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bt-precision",
+          "cells": [
+            [
+              {
+                "text": "PRECISION",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "50 to 75, T1 N0, HR-positive HER2-negative"
+              }
+            ],
+            [
+              {
+                "text": "PAM50 low risk of recurrence"
+              }
+            ],
+            [
+              {
+                "text": "Single arm, no radiation: low 5-year local recurrence reported"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bt-idea",
+          "cells": [
+            [
+              {
+                "text": "IDEA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Postmenopausal 50 to 69, stage I"
+              }
+            ],
+            [
+              {
+                "text": "Recurrence Score 18 or less"
+              }
+            ],
+            [
+              {
+                "text": "Single arm, endocrine therapy alone: low 5-year recurrence in a small cohort"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bt-expert",
+          "cells": [
+            [
+              {
+                "text": "EXPERT",
+                "bold": true
+              },
+              {
+                "text": " (ANZ 1601)"
+              }
+            ],
+            [
+              {
+                "text": "50 or over, T1 N0, luminal"
+              }
+            ],
+            [
+              {
+                "text": "PAM50 low risk"
+              }
+            ],
+            [
+              {
+                "text": "Randomised, radiation versus none; results awaited"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bt-debra",
+          "cells": [
+            [
+              {
+                "text": "DEBRA",
+                "bold": true
+              },
+              {
+                "text": " (NRG-BR007)"
+              }
+            ],
+            [
+              {
+                "text": "50 to 70, stage I"
+              }
+            ],
+            [
+              {
+                "text": "Recurrence Score 18 or less"
+              }
+            ],
+            [
+              {
+                "text": "Randomised, radiation versus none; results awaited"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bt-ma39",
+          "cells": [
+            [
+              {
+                "text": "MA.39",
+                "bold": true
+              },
+              {
+                "text": " (Tailor RT)"
+              }
+            ],
+            [
+              {
+                "text": "1 to 3 positive nodes"
+              }
+            ],
+            [
+              {
+                "text": "Recurrence Score 18 or less"
+              }
+            ],
+            [
+              {
+                "text": "Randomised: regional nodal radiation (whole breast still given after conservation) or chest wall and nodal radiation after mastectomy, versus none; results awaited"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pgc-q-rs",
+      "questionId": "q-pgc-rs"
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-rtsig",
+      "content": [
+        {
+          "text": "Most breast scores were built to predict recurrence, not radiation benefit. A newer group is trained on "
+        },
+        {
+          "text": "randomised radiation trials",
+          "bold": true
+        },
+        {
+          "text": " to find who gains. "
+        },
+        {
+          "text": "POLAR",
+          "bold": true
+        },
+        {
+          "text": " (Profile for the Omission of Local Adjuvant Radiotherapy, 16 genes; Sjöström, JCO 2023) was tested in pooled tissue from three trials of breast-conserving surgery with or without radiation (SweBCG91-RT, the Scottish conservation trial and the Princess Margaret trial). Women with a "
+        },
+        {
+          "text": "high POLAR score gained clearly from radiation",
+          "bold": true
+        },
+        {
+          "text": "; those with a "
+        },
+        {
+          "text": "low score had a low risk and no clear gain",
+          "bold": true
+        },
+        {
+          "text": ", and the interaction was significant. "
+        },
+        {
+          "text": "ARTIC",
+          "bold": true
+        },
+        {
+          "text": " (the same Swedish group) looks the other way, for women who relapse despite radiation and might need more. These are Level IB-type data awaiting prospective use. For age-based omission (CALGB 9343, PRIME II), see 'Early breast cancer: breast conservation, local recurrence risk and when radiation can be omitted'."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pgc-bpearl",
+      "content": [
+        {
+          "text": "Talk in absolute numbers.",
+          "bold": true
+        },
+        {
+          "text": " If a woman's 10-year risk of a breast recurrence without radiation is 6%, a two-thirds relative cut leaves about 2%: a gain of 4 in 100. Omission trials also assume she "
+        },
+        {
+          "text": "takes endocrine therapy for five years",
+          "bold": true
+        },
+        {
+          "text": "; many stop it for side effects, and then the risk of skipping radiation is higher than the trial showed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pgc-q-polar",
+      "questionId": "q-pgc-polar"
+    },
+    {
+      "type": "india",
+      "id": "b-pgc-india",
+      "content": [
+        {
+          "text": "Genomic tests are "
+        },
+        {
+          "text": "costly in India",
+          "bold": true
+        },
+        {
+          "text": " and some are run only abroad, so most Indian decisions about breast and prostate radiation rest on stage, grade, margins, receptor status and age. Indian-made assays now exist: "
+        },
+        {
+          "text": "CanAssist Breast",
+          "bold": true
+        },
+        {
+          "text": ", developed in Bengaluru, uses five immunohistochemical markers with tumour size, grade and node status to estimate distant recurrence in HR-positive disease, at a lower cost than imported gene tests. It was built to guide "
+        },
+        {
+          "text": "chemotherapy",
+          "bold": true
+        },
+        {
+          "text": ", and no Indian or overseas test has been validated to decide "
+        },
+        {
+          "text": "radiation omission",
+          "bold": true
+        },
+        {
+          "text": " in Indian women, who are younger at diagnosis and have larger tumours than in the Western trials. Indian guidance (ICMR consensus, Tata Memorial Centre guidelines) keeps radiation after breast conservation as the default."
+        }
+      ],
+      "sources": [
+        "ICMR Consensus Document for Management of Breast Cancer (2016)",
+        "Tata Memorial Centre evidence-based management guidelines: breast cancer",
+        "Ramkumar C et al. CanAssist Breast, Biomark Insights 2018"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pgc-rsi",
+      "level": 1,
+      "text": "RSI and GARD: putting tumour radiosensitivity into the dose",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-rsi",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "radiosensitivity index (RSI)",
+          "bold": true
+        },
+        {
+          "text": " was built at the Moffitt Cancer Center (Eschrich and Torres-Roca, IJROBP 2009). It is a "
+        },
+        {
+          "text": "rank-based linear model of 10 genes",
+          "bold": true
+        },
+        {
+          "text": " (AR, c-Jun, STAT1, PKC-beta, RelA, c-Abl, SUMO1, CDK1, HDAC1 and IRF1) trained against the "
+        },
+        {
+          "text": "surviving fraction at 2 Gy (SF2)",
+          "bold": true
+        },
+        {
+          "text": " of the NCI-60 cancer cell lines. Its output is an estimated SF2 between 0 and 1: "
+        },
+        {
+          "text": "a low RSI means a radiosensitive tumour, a high RSI a radioresistant one",
+          "bold": true
+        },
+        {
+          "text": ". In retrospective cohorts of irradiated breast, rectal, oesophageal, head and neck, pancreatic and brain tumours, a low RSI went with better outcomes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-gard",
+      "content": [
+        {
+          "text": "GARD",
+          "bold": true
+        },
+        {
+          "text": ", the genomic-adjusted radiation dose (Scott, Lancet Oncol 2017), turns RSI into a dose. Take RSI as the patient's SF2, fix "
+        },
+        {
+          "text": "beta at 0.05 per Gy squared",
+          "bold": true
+        },
+        {
+          "text": ", solve the linear-quadratic model for the patient's "
+        },
+        {
+          "text": "alpha",
+          "bold": true
+        },
+        {
+          "text": ", then compute the biological effect of the actual prescription: "
+        },
+        {
+          "text": "GARD = n x d x (alpha + beta x d)",
+          "bold": true
+        },
+        {
+          "text": ". A higher GARD means more predicted cell kill. Across 8,271 tumours of 20 types, GARD for the same standard dose "
+        },
+        {
+          "text": "varied widely within each tumour type",
+          "bold": true
+        },
+        {
+          "text": ". In a pooled analysis of 1,615 patients from 11 cohorts and 7 tumour types (Scott, Lancet Oncol 2021), "
+        },
+        {
+          "text": "higher GARD went with lower recurrence and death in irradiated patients but not in unirradiated ones",
+          "bold": true
+        },
+        {
+          "text": ", while physical dose alone did not; that is a predictive pattern."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pgc-gard-calc",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-gc-1",
+          "text": [
+            {
+              "text": "Patient A, RSI 0.45, 30 x 2 Gy.",
+              "bold": true
+            },
+            {
+              "text": " Minus the natural log of 0.45 is 0.80."
+            }
+          ]
+        },
+        {
+          "id": "i-gc-2",
+          "text": [
+            {
+              "text": "Subtract beta x d squared (0.05 x 4 = 0.20): 0.60. Divide by d (2 Gy): "
+            },
+            {
+              "text": "alpha = 0.30 per Gy",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-gc-3",
+          "text": [
+            {
+              "text": "GARD = 30 x 2 x (0.30 + 0.05 x 2) = 60 x 0.40 = "
+            },
+            {
+              "text": "24",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-gc-4",
+          "text": [
+            {
+              "text": "Patient B, RSI 0.60, same plan.",
+              "bold": true
+            },
+            {
+              "text": " Minus ln 0.60 = 0.51; minus 0.20 = 0.31; alpha = 0.155. GARD = 60 x 0.255 = "
+            },
+            {
+              "text": "about 15",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-gc-5",
+          "text": [
+            {
+              "text": "To give patient B a GARD of 24 at 2 Gy per fraction would need 24 / (2 x 0.255) = "
+            },
+            {
+              "text": "about 47 fractions (94 Gy)",
+              "bold": true
+            },
+            {
+              "text": ": beyond normal-tissue limits. A resistant tumour may need a different strategy (a sensitiser, another modality), not just more dose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-gard-limits",
+      "content": [
+        {
+          "text": "Treat GARD as a "
+        },
+        {
+          "text": "hypothesis about dose, not a prescription",
+          "bold": true
+        },
+        {
+          "text": ". It rests on one sample from one part of a tumour, on a fixed beta, and on the linear-quadratic model without repopulation, hypoxia or immune effects. Its evidence is retrospective. No randomised trial has yet shown that setting dose by GARD (lowering it where GARD is high, raising it where it is low) improves outcomes, and no guideline uses it. For the model it borrows, see 'Fractionation radiobiology: the five Rs and the linear-quadratic model'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pgc-q-gard",
+      "questionId": "q-pgc-gard"
+    },
+    {
+      "type": "text",
+      "id": "b-pgc-hypoxsig",
+      "content": [
+        {
+          "text": "Some signatures choose a "
+        },
+        {
+          "text": "drug to give with radiation",
+          "bold": true
+        },
+        {
+          "text": " rather than a dose. The best example is hypoxia. In DAHANCA 5, nimorazole with radiation improved locoregional control in head and neck cancer; a "
+        },
+        {
+          "text": "15-gene hypoxia classifier",
+          "bold": true
+        },
+        {
+          "text": " (Toustrup, Radiother Oncol 2012) found the gain confined to tumours scored "
+        },
+        {
+          "text": "'more hypoxic'",
+          "bold": true
+        },
+        {
+          "text": ", with no gain in the 'less hypoxic' ones. Later trials of nimorazole in other populations were negative (taught in 'Precision radiation oncology: the tumour microenvironment, hypoxia, ctDNA and biomarker-driven de-escalation'), which shows why a classifier needs testing in the setting where it will be used."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pgc-gard-trap",
+      "title": "Where people go wrong: treating a genomic dose as a licence to cut dose",
+      "content": [
+        {
+          "text": "A favourable RSI or a high GARD is not a reason to lower a guideline dose outside a trial. The same holds for every score in this note: "
+        },
+        {
+          "text": "they inform discussion, the guideline sets the dose",
+          "bold": true
+        },
+        {
+          "text": ", and changes to dose or to the use of radiation belong in trials until prospective evidence arrives."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pgc-q-rsi",
+      "questionId": "q-pgc-rsi"
+    },
+    {
+      "type": "summary",
+      "id": "b-pgc-summary",
+      "points": [
+        {
+          "id": "p-pgc-1",
+          "text": [
+            {
+              "text": "Precision in radiation oncology: radiation is a drug steered by physics, acting through stress pathways (non-oncogene addiction), and the path can be changed during the course."
+            }
+          ]
+        },
+        {
+          "id": "p-pgc-2",
+          "text": [
+            {
+              "text": "Multi-fraction adaptive response: about six or seven 1 Gy fractions turn on immune genes; some drugs work only after fractions."
+            }
+          ]
+        },
+        {
+          "id": "p-pgc-3",
+          "text": [
+            {
+              "text": "Prognostic markers give risk; predictive markers give benefit and need a marker-by-treatment interaction in randomised tissue (Simon Level IB or IA)."
+            }
+          ]
+        },
+        {
+          "id": "p-pgc-4",
+          "text": [
+            {
+              "text": "Decipher: 22 RNAs, 0 to 1, high above 0.60; prognostic in radiation trial tissue (RTOG 9601 salvage; RTOG 9202/9413/9902 and 0126 definitive); the 9601 interaction with bicalutamide was not significant."
+            }
+          ]
+        },
+        {
+          "id": "p-pgc-5",
+          "text": [
+            {
+              "text": "NRG-GU009 and GU010 use Decipher to de-intensify or intensify ADT; BALANCE (GU006, phase II) found apalutamide helped luminal B tumours only; ArteraAI predicted short-term ADT benefit in RTOG 9408."
+            }
+          ]
+        },
+        {
+          "id": "p-pgc-6",
+          "text": [
+            {
+              "text": "Oncotype DCIS is prognostic; DCISionRT claims prediction; neither tested in a prospective omission trial."
+            }
+          ]
+        },
+        {
+          "id": "p-pgc-7",
+          "text": [
+            {
+              "text": "Recurrence Score tracks locoregional recurrence; DEBRA and MA.39 test omission at 18 or less; POLAR was built on randomised RT trials."
+            }
+          ]
+        },
+        {
+          "id": "p-pgc-8",
+          "text": [
+            {
+              "text": "RSI: 10 genes, estimated SF2; GARD = n d (alpha + beta d) with beta 0.05; higher GARD, lower recurrence (pooled 1,615 patients)."
+            }
+          ]
+        },
+        {
+          "id": "p-pgc-9",
+          "text": [
+            {
+              "text": "Toustrup's 15-gene hypoxia classifier picked who gained from nimorazole in DAHANCA 5."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pgc-mfar",
+      "stem": "Laboratory work summarised in Perez 8e compared single and multi-fraction schedules in prostate cancer cells. Which observation defines the 'multi-fraction adaptive response'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A single 10 Gy dose induces more immune-response genes than any fractionated schedule"
+        },
+        {
+          "key": "B",
+          "text": "Expression changes reach a turning point after about six or seven 1 Gy fractions, and some drugs work only after the fractions"
+        },
+        {
+          "key": "C",
+          "text": "Cells irradiated with 0.5 Gy fractions show no change in gene expression"
+        },
+        {
+          "key": "D",
+          "text": "Fractionation makes tumour cell lines more different from one another"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Large single doses do cause strong changes, so it seems natural that they would induce the most. In these experiments the fractionated courses, not the single dose, raised the interferon and immune genes."
+            }
+          ],
+          "C": [
+            {
+              "text": "Doses this small sound too low to matter, but even ten fractions of 0.5 Gy changed expression."
+            }
+          ],
+          "D": [
+            {
+              "text": "Fractionation does change expression, so a guess that lines diverge is reasonable. The hypothesis tested was the reverse, and after fractionated courses the lines' expression patterns converged a little."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Multiple small fractions produce a "
+          },
+          {
+            "text": "different molecular state",
+            "bold": true
+          },
+          {
+            "text": " from a single dose. After about "
+          },
+          {
+            "text": "six or seven 1 Gy fractions",
+            "bold": true
+          },
+          {
+            "text": " the pattern turns, with immune-response pathways prominent, and "
+          },
+          {
+            "text": "AKT-mTOR inhibitors were effective only after several fractions",
+            "bold": true
+          },
+          {
+            "text": ". Radiation can therefore create drug sensitivity, and schedules of three to five fractions may miss the window."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Turning point at six or seven small fractions."
+            }
+          ],
+          [
+            {
+              "text": "Radiation can make a drug work."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Opposite: fractionated courses raised immune genes."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Even 0.5 Gy x 10 changed expression."
+            }
+          ],
+          "D": [
+            {
+              "text": "Fractionation made the lines converge, not diverge."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 5 (2025)"
+          },
+          {
+            "source": "Tsai MH et al. Cancer Res 2007"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "precision"
+      ],
+      "teaches": [
+        "b-pgc-mfar"
+      ]
+    },
+    {
+      "id": "q-pgc-predictive",
+      "stem": "A new tissue score sorts men treated with prostate radiation into groups with 5% and 25% metastasis at 10 years. What evidence would show that the score is predictive of benefit from adding ADT, rather than only prognostic?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The score stays significant after adjusting for PSA, grade and stage in a radiation cohort"
+        },
+        {
+          "key": "B",
+          "text": "A significant score-by-treatment interaction in tissue from a randomised trial of radiation with or without ADT"
+        },
+        {
+          "key": "C",
+          "text": "The high-score group has a larger absolute reduction in metastasis with ADT in a single-arm series"
+        },
+        {
+          "key": "D",
+          "text": "The score correlates closely with Gleason grade group"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Independence from clinical factors is what makes a prognostic marker useful, so it feels like the final proof. It still only describes risk; it does not show a different effect of ADT."
+            }
+          ],
+          "C": [
+            {
+              "text": "A bigger absolute gain in the high-risk group sounds like prediction. With a constant relative effect, absolute gains always grow with baseline risk, and a single-arm series has no control group anyway."
+            }
+          ],
+          "D": [
+            {
+              "text": "Agreement with grade is reassuring that the score measures aggressive biology. That is construct validity, not prediction."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Prediction means the "
+          },
+          {
+            "text": "treatment effect differs by marker level",
+            "bold": true
+          },
+          {
+            "text": ", which needs both arms of a "
+          },
+          {
+            "text": "randomised comparison",
+            "bold": true
+          },
+          {
+            "text": " and a "
+          },
+          {
+            "text": "marker-by-treatment interaction",
+            "bold": true
+          },
+          {
+            "text": ". Archived tissue from completed trials, confirmed in a second trial, gives Simon-Paik-Hayes "
+          },
+          {
+            "text": "Level IB",
+            "bold": true
+          },
+          {
+            "text": " evidence."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Predictive needs both arms and an interaction."
+            }
+          ],
+          [
+            {
+              "text": "Prognostic: risk. Predictive: benefit."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Independent prognostic value."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Absolute gain rises with risk anyway."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correlation with grade."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Simon RM, Paik S, Hayes DF. JNCI 2009"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "biomarkers",
+        "evidence"
+      ],
+      "teaches": [
+        "b-pgc-interaction"
+      ]
+    },
+    {
+      "id": "q-pgc-gu010",
+      "stem": "In NRG-GU010, a man with unfavourable intermediate-risk prostate cancer has a low Decipher score. What question does the trial ask for him?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Whether adding darolutamide to radiation and 6 months of ADT improves metastasis-free survival"
+        },
+        {
+          "key": "B",
+          "text": "Whether radiation alone is non-inferior to radiation with 6 months of ADT"
+        },
+        {
+          "key": "C",
+          "text": "Whether active surveillance is safe instead of radiation"
+        },
+        {
+          "key": "D",
+          "text": "Whether 24 months of ADT is better than 6 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Darolutamide is part of GU010, so it is an easy pick. It is the intensification question for men with a higher genomic score."
+            }
+          ],
+          "C": [
+            {
+              "text": "A low genomic score does suggest indolent behaviour, and surveillance is used for low-risk disease. GU010 treats unfavourable intermediate-risk men with radiation in every arm."
+            }
+          ],
+          "D": [
+            {
+              "text": "ADT duration is a classic radiation question, and GU009 does test it. GU009 is for high-risk men, comparing 12 with 24 months."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "GU010 uses the genomic score to split men. With a "
+          },
+          {
+            "text": "lower score",
+            "bold": true
+          },
+          {
+            "text": " it asks whether ADT can be "
+          },
+          {
+            "text": "dropped",
+            "bold": true
+          },
+          {
+            "text": " (radiation alone versus radiation with 6 months of ADT). With a "
+          },
+          {
+            "text": "higher score",
+            "bold": true
+          },
+          {
+            "text": " it asks whether adding "
+          },
+          {
+            "text": "darolutamide",
+            "bold": true
+          },
+          {
+            "text": " helps. One trial tests de-escalation and escalation at once."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "GU010: low score drops ADT; high score adds darolutamide."
+            }
+          ],
+          [
+            {
+              "text": "GU009: high-risk, 12 vs 24 months; or add apalutamide."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Higher-score stratum."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not part of GU010."
+            }
+          ],
+          "D": [
+            {
+              "text": "That is GU009 territory (12 vs 24 months, high risk)."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NRG-GU010 (GUIDANCE) protocol"
+          },
+          {
+            "source": "NCCN Guidelines: Prostate Cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prostate",
+        "de-escalation"
+      ],
+      "teaches": [
+        "b-pgc-trials"
+      ]
+    },
+    {
+      "id": "q-pgc-decipher",
+      "stem": "Which statement about the Decipher genomic classifier is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It counts mutations in 22 DNA repair genes from a blood sample"
+        },
+        {
+          "key": "B",
+          "text": "It measures expression of 22 RNA markers in tumour tissue and gives a score from 0 to 1, high above 0.60"
+        },
+        {
+          "key": "C",
+          "text": "It is valid only on prostatectomy specimens, not on biopsies"
+        },
+        {
+          "key": "D",
+          "text": "A low score shows that radiation will not benefit the patient"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Germline repair genes (BRCA2, ATM) are tested in prostate cancer, so a gene count sounds plausible. Decipher reads RNA expression in tumour tissue, not DNA in blood."
+            }
+          ],
+          "C": [
+            {
+              "text": "It was first developed on prostatectomy tissue, which makes this tempting. It is now validated on biopsies too, including those from NRG radiation trials."
+            }
+          ],
+          "D": [
+            {
+              "text": "A low score means lower risk, which can feel like 'radiation is not needed'. It is a prognostic score and says nothing about whether radiation works."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Decipher: "
+          },
+          {
+            "text": "22 RNA markers",
+            "bold": true
+          },
+          {
+            "text": ", whole-transcriptome array on fixed tissue (biopsy or prostatectomy), "
+          },
+          {
+            "text": "score 0 to 1",
+            "bold": true
+          },
+          {
+            "text": ", high "
+          },
+          {
+            "text": "above 0.60",
+            "bold": true
+          },
+          {
+            "text": ". It is chiefly "
+          },
+          {
+            "text": "prognostic",
+            "bold": true
+          },
+          {
+            "text": " for metastasis and prostate cancer death, independent of clinical factors."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Decipher: 22 RNAs, 0 to 1, high over 0.6."
+            }
+          ],
+          [
+            {
+              "text": "Risk, not benefit."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong analyte and sample."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Biopsy versions are validated."
+            }
+          ],
+          "D": [
+            {
+              "text": "Prognostic, not predictive of radiation benefit."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Spratt DE et al. J Clin Oncol 2017"
+          },
+          {
+            "source": "NCCN Guidelines: Prostate Cancer"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "prostate",
+        "genomics"
+      ],
+      "teaches": [
+        "b-pgc-dec"
+      ]
+    },
+    {
+      "id": "q-pgc-rs",
+      "stem": "A 62-year-old has a 1.4 cm grade 1, ER-positive, HER2-negative, node-negative cancer after lumpectomy, with a Recurrence Score of 12. She asks whether the score means she can skip radiation. Which answer is most accurate today?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes: a score of 18 or less is a validated reason to omit radiation in all guidelines"
+        },
+        {
+          "key": "B",
+          "text": "The score tracks local recurrence, and randomised trials (DEBRA) are testing omission at 18 or less; outside a trial, age and clinical features still decide"
+        },
+        {
+          "key": "C",
+          "text": "No: the Recurrence Score has no relation to local recurrence"
+        },
+        {
+          "key": "D",
+          "text": "The score shows radiation will not reduce her risk, so it is unnecessary"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Single-arm cohorts (IDEA) and the trial cut-off of 18 make this sound settled. DEBRA, the randomised test, has not reported, so the score is not yet a validated reason by itself."
+            }
+          ],
+          "C": [
+            {
+              "text": "The score was built for chemotherapy decisions, so it is easy to think it ignores local events. In NSABP B-14 and B-20 locoregional recurrence rose clearly with the score."
+            }
+          ],
+          "D": [
+            {
+              "text": "A low score means low risk, which feels like 'no benefit'. It is prognostic; radiation still lowers the small risk that remains."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The Recurrence Score is "
+          },
+          {
+            "text": "prognostic for locoregional recurrence",
+            "bold": true
+          },
+          {
+            "text": " (about 4%, 7% and 16% at 10 years by group in tamoxifen-treated NSABP women). "
+          },
+          {
+            "text": "DEBRA",
+            "bold": true
+          },
+          {
+            "text": " randomises women with a score of "
+          },
+          {
+            "text": "18 or less",
+            "bold": true
+          },
+          {
+            "text": " to radiation or none. Until it reports, omission for a woman like this rests on established clinical criteria (age, size, grade, endocrine therapy) and her preference."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "RS low: lower local risk, not proof of no benefit."
+            }
+          ],
+          [
+            {
+              "text": "DEBRA asks; it has not answered."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not yet validated for omission."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "It does track locoregional recurrence."
+            }
+          ],
+          "D": [
+            {
+              "text": "Prognostic, not predictive."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mamounas EP et al. J Clin Oncol 2010"
+          },
+          {
+            "source": "NRG-BR007 (DEBRA) protocol"
+          },
+          {
+            "source": "NCCN Guidelines: Breast Cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast",
+        "de-escalation"
+      ],
+      "teaches": [
+        "b-pgc-rs"
+      ]
+    },
+    {
+      "id": "q-pgc-polar",
+      "stem": "What distinguishes the POLAR signature from the Oncotype DCIS Score?",
+      "options": [
+        {
+          "key": "A",
+          "text": "POLAR was trained and tested on tissue from randomised trials of radiation versus no radiation, to find who gains from radiation"
+        },
+        {
+          "key": "B",
+          "text": "POLAR is a blood test of circulating tumour DNA"
+        },
+        {
+          "key": "C",
+          "text": "POLAR is used only for DCIS"
+        },
+        {
+          "key": "D",
+          "text": "POLAR measures germline variants that predict radiation toxicity"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Liquid biopsies are the other new tool in this field, so the mix-up is easy. POLAR is a 16-gene expression signature on tumour tissue."
+            }
+          ],
+          "C": [
+            {
+              "text": "Both tests come up in the same discussions of omitting breast radiation. POLAR was developed in invasive cancer treated by breast conservation."
+            }
+          ],
+          "D": [
+            {
+              "text": "Radiogenomics of toxicity uses germline variants, which sounds similar. POLAR reads tumour gene expression to predict tumour benefit, not toxicity."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "POLAR was built and tested on "
+          },
+          {
+            "text": "randomised trials of breast-conserving surgery with or without radiation",
+            "bold": true
+          },
+          {
+            "text": " (SweBCG91-RT, Scottish, Princess Margaret). High scorers gained; low scorers had low risk and no clear gain, with a significant interaction. That is a "
+          },
+          {
+            "text": "predictive",
+            "bold": true
+          },
+          {
+            "text": " design. Oncotype DCIS estimates risk after excision alone, a "
+          },
+          {
+            "text": "prognostic",
+            "bold": true
+          },
+          {
+            "text": " design."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "POLAR: built on randomised RT trials."
+            }
+          ],
+          [
+            {
+              "text": "Oncotype DCIS: risk without RT."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Tissue gene expression, not ctDNA."
+            }
+          ],
+          "C": [
+            {
+              "text": "Invasive cancer."
+            }
+          ],
+          "D": [
+            {
+              "text": "Tumour benefit, not toxicity."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Sjöström M et al. J Clin Oncol 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast",
+        "genomics"
+      ],
+      "teaches": [
+        "b-pgc-rtsig"
+      ]
+    },
+    {
+      "id": "q-pgc-gard",
+      "stem": "A tumour has an RSI of 0.45. Using beta = 0.05 Gy^-2 and treatment of 30 fractions of 2 Gy, what is its GARD? (minus ln 0.45 = 0.80)",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 12"
+        },
+        {
+          "key": "B",
+          "text": "About 24"
+        },
+        {
+          "key": "C",
+          "text": "About 36"
+        },
+        {
+          "key": "D",
+          "text": "About 60"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Forgetting to add the beta term (using n x d x alpha alone) gives 18, and halving errors land near 12. The full formula is n x d x (alpha + beta x d)."
+            }
+          ],
+          "C": [
+            {
+              "text": "Leaving out the subtraction of beta x d squared when solving for alpha gives alpha 0.40 and a GARD of 30, which pulls towards this option. Beta has to be removed first."
+            }
+          ],
+          "D": [
+            {
+              "text": "60 Gy is the physical dose, so it is a natural pick. GARD is a biological effect in log cell kill units, not Gy."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Solve for alpha: (0.80 minus 0.05 x 4) / 2 = "
+          },
+          {
+            "text": "0.30 per Gy",
+            "bold": true
+          },
+          {
+            "text": ". Then GARD = 30 x 2 x (0.30 + 0.10) = 60 x 0.40 = "
+          },
+          {
+            "text": "24",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Alpha first, then n d (alpha + beta d)."
+            }
+          ],
+          [
+            {
+              "text": "Beta fixed at 0.05."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Missing a term."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Beta not subtracted when solving alpha."
+            }
+          ],
+          "D": [
+            {
+              "text": "Physical dose, not GARD."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Scott JG et al. Lancet Oncol 2017"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "radiobiology",
+        "calculation"
+      ],
+      "teaches": [
+        "b-pgc-gard",
+        "b-pgc-gard-calc"
+      ]
+    },
+    {
+      "id": "q-pgc-rsi",
+      "stem": "Which statement about the radiosensitivity index (RSI) is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A high RSI indicates a radiosensitive tumour"
+        },
+        {
+          "key": "B",
+          "text": "It is a 10-gene expression model trained on the surviving fraction at 2 Gy of cancer cell lines"
+        },
+        {
+          "key": "C",
+          "text": "It is measured from germline DNA in blood"
+        },
+        {
+          "key": "D",
+          "text": "It has been validated in randomised trials of GARD-guided dose"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "'Index' sounds like 'more is more sensitive'. RSI estimates surviving fraction, so a high value means more cells survive: resistant."
+            }
+          ],
+          "C": [
+            {
+              "text": "Germline tests are used for toxicity prediction, which makes this easy to confuse. RSI reads tumour tissue expression."
+            }
+          ],
+          "D": [
+            {
+              "text": "GARD studies are large and widely quoted, so this can feel true. They are retrospective; no randomised GARD-guided dosing trial has reported."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "RSI: "
+          },
+          {
+            "text": "10 genes",
+            "bold": true
+          },
+          {
+            "text": ", a rank-based model trained against "
+          },
+          {
+            "text": "SF2 of the NCI-60 lines",
+            "bold": true
+          },
+          {
+            "text": "; its output is an estimated SF2, so "
+          },
+          {
+            "text": "low RSI = radiosensitive",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "RSI estimates SF2: high means survives."
+            }
+          ],
+          [
+            {
+              "text": "10 genes, NCI-60."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Reversed."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Tumour tissue, not germline."
+            }
+          ],
+          "D": [
+            {
+              "text": "Retrospective evidence only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Eschrich SA et al. IJROBP 2009"
+          },
+          {
+            "source": "Scott JG et al. Lancet Oncol 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "genomics"
+      ],
+      "teaches": [
+        "b-pgc-rsi"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pgc-stress",
+      "front": [
+        {
+          "text": "Non-oncogene addiction: which stresses does radiation push on?"
+        }
+      ],
+      "back": [
+        {
+          "text": "DNA damage, oxidative, proteotoxic, mitotic and metabolic stress, and immune evasion (Luo 2009)."
+        }
+      ],
+      "sourceBlockId": "b-pgc-stress",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-mfar",
+      "front": [
+        {
+          "text": "Multi-fraction adaptive response: where is the turning point?"
+        }
+      ],
+      "back": [
+        {
+          "text": "After about six or seven 1 Gy fractions; immune genes prominent; some drugs (AKT-mTOR inhibitors) work only after the fractions."
+        }
+      ],
+      "sourceBlockId": "b-pgc-mfar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-pred",
+      "front": [
+        {
+          "text": "What proves a biomarker is predictive?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A marker-by-treatment interaction in a randomised comparison (treated and untreated, both marker groups)."
+        }
+      ],
+      "sourceBlockId": "b-pgc-interaction",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-simon",
+      "front": [
+        {
+          "text": "Simon-Paik-Hayes Level IB evidence?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Prospective-retrospective use of archived tissue from a completed randomised trial, confirmed in at least one more such trial."
+        }
+      ],
+      "sourceBlockId": "b-pgc-interaction",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-dec",
+      "front": [
+        {
+          "text": "Decipher: what does it measure and what are the cut-offs?"
+        }
+      ],
+      "back": [
+        {
+          "text": "22 RNA markers on tissue (biopsy or prostatectomy); score 0 to 1; low under 0.45, intermediate 0.45-0.60, high above 0.60."
+        }
+      ],
+      "sourceBlockId": "b-pgc-dec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-gu009",
+      "front": [
+        {
+          "text": "NRG-GU009 (PREDICT-RT) design?"
+        }
+      ],
+      "back": [
+        {
+          "text": "High-risk men on radiation with ADT: lower genomic score, 12 vs 24 months ADT; higher score, 24 months ADT with or without apalutamide."
+        }
+      ],
+      "sourceBlockId": "b-pgc-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-gu010",
+      "front": [
+        {
+          "text": "NRG-GU010 (GUIDANCE) design?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Unfavourable intermediate risk: lower score, radiation alone vs radiation with 6 months ADT; higher score, radiation with ADT with or without darolutamide."
+        }
+      ],
+      "sourceBlockId": "b-pgc-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-mmai",
+      "front": [
+        {
+          "text": "Which prostate tool has a predictive claim from randomised-trial tissue for short-term ADT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The ArteraAI multimodal AI model (digital H&E plus clinical data), RTOG 9408 (Spratt, NEJM Evidence 2023)."
+        }
+      ],
+      "sourceBlockId": "b-pgc-pam50",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-dcis",
+      "front": [
+        {
+          "text": "Oncotype DCIS Score versus DCISionRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Oncotype DCIS: 12 genes, risk after excision alone (prognostic). DCISionRT: 7 proteins plus 4 clinical factors, claimed predictive of RT benefit. Neither tested in a prospective omission trial."
+        }
+      ],
+      "sourceBlockId": "b-pgc-dcis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-rslrr",
+      "front": [
+        {
+          "text": "Recurrence Score and locoregional recurrence (NSABP B-14/B-20, tamoxifen)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 4% low, 7% intermediate, 16% high at 10 years (Mamounas 2010)."
+        }
+      ],
+      "sourceBlockId": "b-pgc-rs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-debra",
+      "front": [
+        {
+          "text": "DEBRA (NRG-BR007)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Stage I, HR+ HER2-, age 50-70, Recurrence Score 18 or less: randomised to breast radiation or none after lumpectomy, with endocrine therapy."
+        }
+      ],
+      "sourceBlockId": "b-pgc-rs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-ma39",
+      "front": [
+        {
+          "text": "MA.39 (Tailor RT)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1-3 positive nodes, Recurrence Score 18 or less: randomised to regional nodal (or chest wall) radiation or none."
+        }
+      ],
+      "sourceBlockId": "b-pgc-rs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-polar",
+      "front": [
+        {
+          "text": "POLAR signature?"
+        }
+      ],
+      "back": [
+        {
+          "text": "16 genes, tested in three randomised RT-omission trials: high score gained from RT, low score did not clearly (Sjöström, JCO 2023)."
+        }
+      ],
+      "sourceBlockId": "b-pgc-rtsig",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-rsi",
+      "front": [
+        {
+          "text": "RSI: how many genes, trained on what, and which direction is sensitive?"
+        }
+      ],
+      "back": [
+        {
+          "text": "10 genes; trained on SF2 of NCI-60 cell lines; low RSI = radiosensitive."
+        }
+      ],
+      "sourceBlockId": "b-pgc-rsi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-gard",
+      "front": [
+        {
+          "text": "GARD formula?"
+        }
+      ],
+      "back": [
+        {
+          "text": "GARD = n x d x (alpha + beta x d), with alpha solved from RSI as SF2 and beta fixed at 0.05 per Gy squared."
+        }
+      ],
+      "sourceBlockId": "b-pgc-gard",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-gard21",
+      "front": [
+        {
+          "text": "Pooled GARD analysis (Scott 2021)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1,615 patients, 7 tumour types: higher GARD, lower recurrence and death with RT, not without RT; physical dose alone not associated."
+        }
+      ],
+      "sourceBlockId": "b-pgc-gard",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-hyp",
+      "front": [
+        {
+          "text": "Which classifier selected who gained from nimorazole in DAHANCA 5?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Toustrup's 15-gene hypoxia classifier: gain confined to 'more hypoxic' tumours."
+        }
+      ],
+      "sourceBlockId": "b-pgc-hypoxsig",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgc-gu006",
+      "front": [
+        {
+          "text": "NRG-GU006 (BALANCE) result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Phase II, 295 men, salvage RT with or without 6 months of apalutamide: luminal B (PAM50) gained (5-year bPFS 72% vs 54%, better MFS); non-luminal B did not (ASTRO 2025)."
+        }
+      ],
+      "sourceBlockId": "b-pgc-pam50",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,2771 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "onc-img-modalities-pet",
+  "title": "Imaging for radiation oncology: CT, MRI, ultrasound, PET and response criteria",
+  "book": "perez-brady-8e",
+  "chapter": 30,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 42
+   },
+   {
+    "segment": "practice",
+    "minutes": 22
+   }
+  ],
+  "aliases": [
+   "Hounsfield units",
+   "MRI sequences for radiotherapy",
+   "PET-CT in radiation oncology",
+   "PERCIST",
+   "Deauville score",
+   "RECIST 1.1",
+   "SUV and metabolic tumour volume",
+   "Endoscopic ultrasound staging",
+   "PET-NECK trial",
+   "Imaging for target delineation"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 2034,
+   "to": 2111
+  },
+  "guidelines": [
+   "Lugano classification (Cheson, JCO 2014)",
+   "PERCIST 1.0 (Wahl, J Nucl Med 2009)",
+   "RECIST 1.1 (Eisenhauer, Eur J Cancer 2009)",
+   "ACR-NKF consensus on IV iodinated contrast (Radiology 2020)",
+   "ACR Manual on Contrast Media (current)",
+   "EANM FDG PET/CT procedure guideline 2.0 (2015)",
+   "AAPM TG-284: MRI in radiotherapy simulation (2021)",
+   "ICS/NCCP(I) lung cancer guidelines (Lung India 2020)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-oi1-adc",
+  "q-oi1-deauville"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-oi1-ct",
+   "level": 1,
+   "text": "CT: Hounsfield units, contrast and the planning scan",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-ct-why",
+   "content": [
+    {
+     "text": "Every radiation plan starts from a CT, so a radiation oncologist must read CT as both a picture and a "
+    },
+    {
+     "text": "map of electron density",
+     "bold": true
+    },
+    {
+     "text": ". A multidetector scanner spins an x-ray tube and many rows of detectors around the patient while the couch moves, so the data come out as a helix of very thin slices (often well under 1 mm). Because the voxels are close to cubic (isotropic), the same data can be re-sliced in coronal, sagittal or oblique planes without losing sharpness. Plain radiographs, by contrast, flatten everything onto one plane: they find a lesion only when it differs sharply in density from its surroundings (a mass in aerated lung, a lytic hole in bone) and say little about depth."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi1-hu",
+   "caption": "Approximate CT numbers (Hounsfield units) worth knowing at the planning console",
+   "rowHeaders": true,
+   "columns": [
+    "Material",
+    "Typical HU",
+    "Why it matters in planning"
+   ],
+   "rows": [
+    {
+     "id": "r-oi1-hu-1",
+     "cells": [
+      [
+       {
+        "text": "Air"
+       }
+      ],
+      [
+       {
+        "text": "-1000",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Bowel gas, lung; air cavities near a target cause build-up problems"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-hu-2",
+     "cells": [
+      [
+       {
+        "text": "Lung (aerated)"
+       }
+      ],
+      [
+       {
+        "text": "About -700 to -900"
+       }
+      ],
+      [
+       {
+        "text": "Low density widens the penumbra; dose algorithms must model it"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-hu-3",
+     "cells": [
+      [
+       {
+        "text": "Fat"
+       }
+      ],
+      [
+       {
+        "text": "About -100 (range -50 to -120)"
+       }
+      ],
+      [
+       {
+        "text": "Mesorectal and nodal fat planes are what you contour along"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-hu-4",
+     "cells": [
+      [
+       {
+        "text": "Water"
+       }
+      ],
+      [
+       {
+        "text": "0",
+        "bold": true
+       },
+       {
+        "text": " (by definition)"
+       }
+      ],
+      [
+       {
+        "text": "The reference point of the scale"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-hu-5",
+     "cells": [
+      [
+       {
+        "text": "Blood, muscle, soft tissue"
+       }
+      ],
+      [
+       {
+        "text": "About +30 to +60"
+       }
+      ],
+      [
+       {
+        "text": "Most tumours sit here, which is why soft-tissue contrast on CT is limited"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-hu-6",
+     "cells": [
+      [
+       {
+        "text": "Iodinated contrast in vessels or bladder"
+       }
+      ],
+      [
+       {
+        "text": "Often +150 to +400"
+       }
+      ],
+      [
+       {
+        "text": "Can be overridden to a tissue value before dose calculation"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-hu-7",
+     "cells": [
+      [
+       {
+        "text": "Bone"
+       }
+      ],
+      [
+       {
+        "text": "Over +300",
+        "bold": true
+       },
+       {
+        "text": ", cortex over +1000"
+       }
+      ],
+      [
+       {
+        "text": "High density; metal implants run off the top of the scale"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-hu-calib",
+   "content": [
+    {
+     "text": "The planning system turns each HU into "
+    },
+    {
+     "text": "relative electron density",
+     "bold": true
+    },
+    {
+     "text": " (or mass density) through a "
+    },
+    {
+     "text": "CT-to-density calibration curve",
+     "bold": true
+    },
+    {
+     "text": " measured for that scanner with a phantom. A different scanner, tube voltage or reconstruction setting can shift the curve, so the planning CT must be acquired with the protocol that was commissioned. Dual-energy and the newer "
+    },
+    {
+     "text": "photon-counting CT",
+     "bold": true
+    },
+    {
+     "text": " split the x-ray spectrum into energy bins; they reduce noise and dose and can give more accurate stopping-power estimates for proton planning."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-contrast",
+   "content": [
+    {
+     "text": "Contrast.",
+     "bold": true
+    },
+    {
+     "text": " Intravenous iodine shows vessels, separates nodes from vessels, and is needed to find liver, adrenal and brain metastases; the timing (arterial, portal venous, delayed) changes how a lesion looks. Oral or rectal contrast marks bowel. Lung nodules need no contrast because aerated lung already gives contrast, though contrast helps at the hila. Because contrast raises the HU, it slightly changes the calculated dose: the usual fix is to "
+    },
+    {
+     "text": "override the HU of the contrast-filled structure",
+     "bold": true
+    },
+    {
+     "text": " (bladder, bowel) to water or a tissue value, or to plan on a non-contrast scan registered to the contrast scan."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-metal",
+   "content": [
+    {
+     "text": "Metal and high-Z materials",
+     "bold": true
+    },
+    {
+     "text": " (dental fillings, hip prostheses, spinal rods, seeds) cause streaks that hide anatomy and corrupt HU. Remedies are metal artefact reduction reconstruction, contouring the artefact and assigning it a sensible density, choosing beam angles that do not pass through the prosthesis, and fusing an MRI for contouring."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-oi1-contrast-trap",
+   "title": "Where people go wrong: contrast rules that are out of date",
+   "content": [
+    {
+     "text": "The 8e text quotes a conservative cut-off for intravenous iodine (GFR under 60 or creatinine over 2). The "
+    },
+    {
+     "text": "2020 ACR-National Kidney Foundation consensus",
+     "bold": true
+    },
+    {
+     "text": " is more permissive: the risk of contrast-associated kidney injury is negligible at an "
+    },
+    {
+     "text": "eGFR of 45 or more",
+     "bold": true
+    },
+    {
+     "text": ", preventive hydration is advised mainly for "
+    },
+    {
+     "text": "eGFR under 30",
+     "bold": true
+    },
+    {
+     "text": " (not on dialysis), and between 30 and 44 the decision is individual. A "
+    },
+    {
+     "text": "shellfish or iodine 'allergy' is not a contraindication",
+     "bold": true
+    },
+    {
+     "text": ". A previous mild reaction (hives, itch) can be handled with steroid and antihistamine premedication; a previous anaphylaxis or laryngeal oedema means choosing another test."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi1-override",
+   "questionId": "q-oi1-override"
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-4dct",
+   "content": [
+    {
+     "text": "Moving targets.",
+     "bold": true
+    },
+    {
+     "text": " A single free-breathing CT freezes a lung or liver tumour at one random point in its cycle. A "
+    },
+    {
+     "text": "four-dimensional CT",
+     "bold": true
+    },
+    {
+     "text": " sorts images into breathing phases so the full excursion can be drawn as an internal target volume (ITV), or a phase window chosen for gating; breath-hold CT is the alternative. Repeated CT adds imaging dose, which matters most in children and young adults. Motion methods are covered in 'SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients'."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi1-contrast",
+   "questionId": "q-oi1-contrast"
+  },
+  {
+   "type": "heading",
+   "id": "h-oi1-mri",
+   "level": 1,
+   "text": "MRI: sequences, functional imaging and safety",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-mri-basis",
+   "content": [
+    {
+     "text": "MRI uses no ionising radiation. In a strong field (usually "
+    },
+    {
+     "text": "1.5 or 3 tesla",
+     "bold": true
+    },
+    {
+     "text": ") hydrogen nuclei line up; a radiofrequency pulse tips them, and as they relax back they emit a signal. Tissues differ in proton density and in two relaxation times, "
+    },
+    {
+     "text": "T1",
+     "bold": true
+    },
+    {
+     "text": " (recovery along the field) and "
+    },
+    {
+     "text": "T2",
+     "bold": true
+    },
+    {
+     "text": " (loss of phase coherence), and those differences give MRI its soft-tissue contrast. Two scanner settings pick which property dominates: the "
+    },
+    {
+     "text": "repetition time (TR)",
+     "bold": true
+    },
+    {
+     "text": " between pulses and the "
+    },
+    {
+     "text": "echo time (TE)",
+     "bold": true
+    },
+    {
+     "text": " at which the signal is read. Short TR and short TE give "
+    },
+    {
+     "text": "T1 weighting",
+     "bold": true
+    },
+    {
+     "text": "; long TR and long TE give "
+    },
+    {
+     "text": "T2 weighting",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi1-mri-signal",
+   "caption": "Reading T1, T2 and FLAIR at a glance (conventional spin echo)",
+   "rowHeaders": true,
+   "columns": [
+    "Tissue",
+    "T1",
+    "T2",
+    "FLAIR"
+   ],
+   "rows": [
+    {
+     "id": "r-oi1-mri-signal-1",
+     "cells": [
+      [
+       {
+        "text": "Free fluid (CSF, simple cyst)"
+       }
+      ],
+      [
+       {
+        "text": "Dark"
+       }
+      ],
+      [
+       {
+        "text": "Bright"
+       }
+      ],
+      [
+       {
+        "text": "Dark",
+        "bold": true
+       },
+       {
+        "text": " (fluid signal nulled)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-mri-signal-2",
+     "cells": [
+      [
+       {
+        "text": "Fat"
+       }
+      ],
+      [
+       {
+        "text": "Bright"
+       }
+      ],
+      [
+       {
+        "text": "Dark on true spin echo; bright on fast spin echo"
+       }
+      ],
+      [
+       {
+        "text": "Bright"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-mri-signal-3",
+     "cells": [
+      [
+       {
+        "text": "Oedema and most tumours"
+       }
+      ],
+      [
+       {
+        "text": "Dark to grey"
+       }
+      ],
+      [
+       {
+        "text": "Bright"
+       }
+      ],
+      [
+       {
+        "text": "Bright",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-mri-signal-4",
+     "cells": [
+      [
+       {
+        "text": "Gadolinium-enhancing tissue"
+       }
+      ],
+      [
+       {
+        "text": "Bright",
+        "bold": true
+       },
+       {
+        "text": " after contrast"
+       }
+      ],
+      [
+       {
+        "text": "Little change"
+       }
+      ],
+      [
+       {
+        "text": "Little change"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-mri-signal-5",
+     "cells": [
+      [
+       {
+        "text": "Cortical bone, air, calcification"
+       }
+      ],
+      [
+       {
+        "text": "Dark"
+       }
+      ],
+      [
+       {
+        "text": "Dark"
+       }
+      ],
+      [
+       {
+        "text": "Dark"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "mnemonic",
+   "id": "b-oi1-mn-t2",
+   "mnemonic": "World War 2: water is white on T2",
+   "expansion": [
+    {
+     "text": "On "
+    },
+    {
+     "text": "T2",
+     "bold": true
+    },
+    {
+     "text": " images water is white: CSF, oedema, cysts and most tumours are bright. On "
+    },
+    {
+     "text": "T1",
+     "bold": true
+    },
+    {
+     "text": " fat is bright and fluid is dark, which makes T1 the anatomy sequence."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-sequences",
+   "content": [
+    {
+     "text": "Sequences you will meet in planning.",
+     "bold": true
+    },
+    {
+     "text": " "
+    },
+    {
+     "text": "Fast (turbo) spin echo",
+     "bold": true
+    },
+    {
+     "text": " is the workhorse T2 sequence; fat stays bright on it, so a "
+    },
+    {
+     "text": "fat-suppressed",
+     "bold": true
+    },
+    {
+     "text": " version is used where fat would hide disease. "
+    },
+    {
+     "text": "Inversion recovery",
+     "bold": true
+    },
+    {
+     "text": " adds an inversion time: "
+    },
+    {
+     "text": "STIR",
+     "bold": true
+    },
+    {
+     "text": " cancels fat (bone marrow oedema, brachial plexus), and "
+    },
+    {
+     "text": "FLAIR",
+     "bold": true
+    },
+    {
+     "text": " cancels free water, so periventricular disease and the infiltrative edge of a glioma stand out. "
+    },
+    {
+     "text": "Gradient echo",
+     "bold": true
+    },
+    {
+     "text": " sequences are fast enough for breath-hold and cine imaging and show blood products and calcium as dark blooming (susceptibility-weighted imaging). Vendors give these sequences different trade names; the physics is the same."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-gad",
+   "content": [
+    {
+     "text": "Gadolinium",
+     "bold": true
+    },
+    {
+     "text": " shortens T1, so enhancing tissue turns bright. Like iodine, it stays in the vessels unless the blood-brain barrier or capillaries leak, which is why enhancement marks tumour, inflammation or radiation injury. The old worry was "
+    },
+    {
+     "text": "nephrogenic systemic fibrosis",
+     "bold": true
+    },
+    {
+     "text": " in severe kidney failure (eGFR under 30). Since the move to "
+    },
+    {
+     "text": "macrocyclic (ACR group II) agents",
+     "bold": true
+    },
+    {
+     "text": " the risk is very low, and ACR guidance now allows them in reduced kidney function when the scan is needed. Small amounts of gadolinium are retained in the brain after repeated doses, mainly with older linear agents; no harm has been shown."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-func",
+   "content": [
+    {
+     "text": "Functional MRI.",
+     "bold": true
+    },
+    {
+     "text": " "
+    },
+    {
+     "text": "Diffusion-weighted imaging (DWI)",
+     "bold": true
+    },
+    {
+     "text": " measures how freely water moves; densely cellular tumour restricts it, so the lesion is bright on high b-value DWI and "
+    },
+    {
+     "text": "dark on the apparent diffusion coefficient (ADC) map",
+     "bold": true
+    },
+    {
+     "text": ". DWI helps find small liver and nodal deposits, separates residual rectal tumour from fibrosis, and is the dominant sequence for peripheral-zone prostate cancer. A rising ADC during chemoradiation suggests cell kill. "
+    },
+    {
+     "text": "Dynamic contrast-enhanced MRI",
+     "bold": true
+    },
+    {
+     "text": " follows contrast arrival over time and yields "
+    },
+    {
+     "text": "Ktrans",
+     "bold": true
+    },
+    {
+     "text": ", a measure of capillary leakiness; it correlates with stage and response in several tumours but its values are scanner- and tumour-specific. "
+    },
+    {
+     "text": "MR spectroscopy",
+     "bold": true
+    },
+    {
+     "text": " in the brain reads metabolite peaks: tumour raises "
+    },
+    {
+     "text": "choline",
+     "bold": true
+    },
+    {
+     "text": " (membrane turnover) and lowers "
+    },
+    {
+     "text": "N-acetylaspartate",
+     "bold": true
+    },
+    {
+     "text": " (neurons), and necrosis adds "
+    },
+    {
+     "text": "lactate and lipid",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-artefact",
+   "content": [
+    {
+     "text": "Artefacts and safety.",
+     "bold": true
+    },
+    {
+     "text": " MRI is slow, so breathing, bowel and swallowing blur it. "
+    },
+    {
+     "text": "Chemical shift",
+     "bold": true
+    },
+    {
+     "text": " artefact leaves a dark or bright band at fat-water borders. "
+    },
+    {
+     "text": "Susceptibility",
+     "bold": true
+    },
+    {
+     "text": " artefact from metal (clips, prostheses, fiducials, dental work) causes signal voids and warping; some fiducials and spacers are chosen because they show well without too much void. Every patient is screened for implants: a device must be MR-safe or MR-conditional for that field strength, and pacemakers need a defined protocol."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi1-adc",
+   "questionId": "q-oi1-adc"
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-mrsim",
+   "content": [
+    {
+     "text": "MRI for planning is not the same as diagnostic MRI.",
+     "bold": true
+    },
+    {
+     "text": " For contouring, the patient lies "
+    },
+    {
+     "text": "in the treatment position",
+     "bold": true
+    },
+    {
+     "text": " on a flat couch top with the immobilisation devices, coils are held on bridges so they do not deform the body, and sequences are chosen for "
+    },
+    {
+     "text": "geometric accuracy",
+     "bold": true
+    },
+    {
+     "text": " (3D acquisition, distortion correction) over cosmetic image quality. Gradient non-linearity and patient-induced susceptibility bend the image most at the edges of a large field of view, so MR-simulation programmes measure distortion with a phantom; AAPM TG-284 describes how. MRI is then "
+    },
+    {
+     "text": "registered to the planning CT",
+     "bold": true
+    },
+    {
+     "text": ", and the registration must be checked locally around the target, because rigid fusion of a moving organ (prostate, cervix) to bony anatomy can be several millimetres off."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-oi1-us",
+   "level": 1,
+   "text": "Ultrasound and endoscopic ultrasound",
+   "minutes": 4
+  },
+  {
+   "type": "table",
+   "id": "b-oi1-eus",
+   "caption": "Endoscopic ultrasound of the oesophageal wall: five bands and what each means for T stage",
+   "rowHeaders": true,
+   "columns": [
+    "EUS band (inside out)",
+    "Echo pattern",
+    "Wall layer",
+    "Tumour confined here is"
+   ],
+   "rows": [
+    {
+     "id": "r-oi1-eus-1",
+     "cells": [
+      [
+       {
+        "text": "1"
+       }
+      ],
+      [
+       {
+        "text": "Bright"
+       }
+      ],
+      [
+       {
+        "text": "Surface mucosa"
+       }
+      ],
+      [
+       {
+        "text": "T1a"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-eus-2",
+     "cells": [
+      [
+       {
+        "text": "2"
+       }
+      ],
+      [
+       {
+        "text": "Dark"
+       }
+      ],
+      [
+       {
+        "text": "Deep mucosa (with muscularis mucosae)"
+       }
+      ],
+      [
+       {
+        "text": "T1a"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-eus-3",
+     "cells": [
+      [
+       {
+        "text": "3"
+       }
+      ],
+      [
+       {
+        "text": "Bright"
+       }
+      ],
+      [
+       {
+        "text": "Submucosa"
+       }
+      ],
+      [
+       {
+        "text": "T1b"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-eus-4",
+     "cells": [
+      [
+       {
+        "text": "4"
+       }
+      ],
+      [
+       {
+        "text": "Dark"
+       }
+      ],
+      [
+       {
+        "text": "Muscularis propria"
+       }
+      ],
+      [
+       {
+        "text": "T2"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-eus-5",
+     "cells": [
+      [
+       {
+        "text": "5"
+       }
+      ],
+      [
+       {
+        "text": "Bright"
+       }
+      ],
+      [
+       {
+        "text": "Adventitia (no serosa in most of the oesophagus)"
+       }
+      ],
+      [
+       {
+        "text": "T3 if through the muscle into it"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-eus-nodes",
+   "content": [
+    {
+     "text": "EUS",
+     "bold": true
+    },
+    {
+     "text": " is the most accurate test for "
+    },
+    {
+     "text": "depth of wall invasion",
+     "bold": true
+    },
+    {
+     "text": " in oesophageal and rectal cancer, better for T than for N. A node is suspicious when it is "
+    },
+    {
+     "text": "round, over 10 mm in short axis, sharply edged and dark (hypoechoic)",
+     "bold": true
+    },
+    {
+     "text": "; with all four, most are malignant, but benign and malignant nodes overlap, so "
+    },
+    {
+     "text": "EUS-guided fine-needle aspiration",
+     "bold": true
+    },
+    {
+     "text": " is used when the result would change the plan. Stage assigned by EUS carries the prefix "
+    },
+    {
+     "text": "u",
+     "bold": true
+    },
+    {
+     "text": " (for example uT3N1). EUS cannot pass a tight stricture, and bulky or high rectal tumours are better staged by MRI."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-us",
+   "content": [
+    {
+     "text": "Ultrasound sends sound pulses into tissue and builds a real-time image from the echoes. "
+    },
+    {
+     "text": "Higher frequencies (about 5 to 12 MHz)",
+     "bold": true
+    },
+    {
+     "text": " resolve fine detail but penetrate only a few centimetres (breast, thyroid, neck nodes, groin); "
+    },
+    {
+     "text": "lower frequencies (about 1 to 5 MHz)",
+     "bold": true
+    },
+    {
+     "text": " reach the abdomen and pelvis with less detail. Bone and gas block sound and cast shadows, while fluid transmits it well, which is why a full bladder is a window for pelvic scanning. Doppler shows flow. Ultrasound is operator dependent, but it is cheap, portable and radiation-free, and in radiation oncology it guides "
+    },
+    {
+     "text": "tandem insertion in cervical brachytherapy",
+     "bold": true
+    },
+    {
+     "text": " (reducing uterine perforation), "
+    },
+    {
+     "text": "prostate brachytherapy",
+     "bold": true
+    },
+    {
+     "text": ", and node biopsies."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi1-eus",
+   "questionId": "q-oi1-eus"
+  },
+  {
+   "type": "heading",
+   "id": "h-oi1-pet",
+   "level": 1,
+   "text": "PET, bone scan and imaging for target delineation",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-fdg",
+   "content": [
+    {
+     "text": "FDG",
+     "bold": true
+    },
+    {
+     "text": " is a glucose analogue labelled with fluorine-18 (half-life about 110 minutes). Cancer cells take it up through glucose transporters and phosphorylate it, after which it is trapped. Uptake is "
+    },
+    {
+     "text": "not specific",
+     "bold": true
+    },
+    {
+     "text": ": brain, heart, gut, tonsils, salivary glands, brown fat and active muscle take it up normally, inflammation and infection (including "
+    },
+    {
+     "text": "tuberculosis and other granulomas",
+     "bold": true
+    },
+    {
+     "text": ") take it up avidly, and the tracer is excreted in urine, so kidney, ureter and bladder tumours are hard to see. "
+    },
+    {
+     "text": "Preparation:",
+     "bold": true
+    },
+    {
+     "text": " fast 4 to 6 hours, check blood glucose (high glucose competes with FDG; EANM guidance asks for under about 11 mmol/L, roughly 200 mg/dL, and lower is better), rest quietly during the "
+    },
+    {
+     "text": "uptake period of about 60 minutes",
+     "bold": true
+    },
+    {
+     "text": ", then image with a low-dose CT for attenuation correction and localisation."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-suv",
+   "content": [
+    {
+     "text": "The standardised uptake value (SUV)",
+     "bold": true
+    },
+    {
+     "text": " divides tissue activity by injected activity per body weight. Many malignant lesions exceed an SUVmax of about 2.5, but that number is a rough guide, not a cut-off: SUV changes with uptake time, glucose, body habitus, scanner, reconstruction and lesion size (small lesions are under-read by the "
+    },
+    {
+     "text": "partial-volume effect",
+     "bold": true
+    },
+    {
+     "text": "). Comparing SUVs between scans is valid only when the same scanner and protocol are used. Volume measures add prognostic information: "
+    },
+    {
+     "text": "metabolic tumour volume (MTV)",
+     "bold": true
+    },
+    {
+     "text": " counts voxels above a threshold, and "
+    },
+    {
+     "text": "total lesion glycolysis (TLG)",
+     "bold": true
+    },
+    {
+     "text": " is MTV multiplied by mean SUV; a high baseline MTV predicts worse outcome in head and neck and lung cancer."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi1-tracers",
+   "caption": "Tracers beyond FDG that change radiation decisions",
+   "rowHeaders": true,
+   "columns": [
+    "Tracer",
+    "Target",
+    "Where it is used"
+   ],
+   "rows": [
+    {
+     "id": "r-oi1-tracers-1",
+     "cells": [
+      [
+       {
+        "text": "68Ga- or 18F-PSMA",
+        "bold": true
+       },
+       {
+        "text": " (for example 68Ga-PSMA-11, 18F-DCFPyL)"
+       }
+      ],
+      [
+       {
+        "text": "Prostate-specific membrane antigen"
+       }
+      ],
+      [
+       {
+        "text": "High-risk staging and biochemical recurrence of prostate cancer; outperforms conventional imaging (proPSMA)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-tracers-2",
+     "cells": [
+      [
+       {
+        "text": "18F-fluciclovine"
+       }
+      ],
+      [
+       {
+        "text": "Amino acid transport"
+       }
+      ],
+      [
+       {
+        "text": "Recurrent prostate cancer; guided salvage RT in EMPIRE-1"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-tracers-3",
+     "cells": [
+      [
+       {
+        "text": "68Ga-DOTATATE / DOTATOC",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Somatostatin receptor"
+       }
+      ],
+      [
+       {
+        "text": "Neuroendocrine tumours, meningioma contouring; selects for 177Lu-DOTATATE"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-tracers-4",
+     "cells": [
+      [
+       {
+        "text": "18F-FET, 11C-methionine"
+       }
+      ],
+      [
+       {
+        "text": "Amino acid transport"
+       }
+      ],
+      [
+       {
+        "text": "Glioma extent and recurrence versus necrosis (RANO/PET guidance)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-tracers-5",
+     "cells": [
+      [
+       {
+        "text": "18F-FMISO, 18F-FAZA, Cu-ATSM"
+       }
+      ],
+      [
+       {
+        "text": "Hypoxia"
+       }
+      ],
+      [
+       {
+        "text": "Research: hypoxic subvolume boosting"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-tracers-6",
+     "cells": [
+      [
+       {
+        "text": "18F-sodium fluoride"
+       }
+      ],
+      [
+       {
+        "text": "Bone turnover"
+       }
+      ],
+      [
+       {
+        "text": "Sensitive bone imaging (PET-CT)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-bone",
+   "content": [
+    {
+     "text": "Bone scintigraphy",
+     "bold": true
+    },
+    {
+     "text": " with technetium-99m MDP shows new bone formation anywhere in the skeleton. It is sensitive for "
+    },
+    {
+     "text": "sclerotic (blastic) metastases",
+     "bold": true
+    },
+    {
+     "text": " (prostate, many breast cancers) but can miss "
+    },
+    {
+     "text": "purely lytic, fast-growing disease",
+     "bold": true
+    },
+    {
+     "text": " (myeloma, renal, thyroid, some lung cancers), which may even look cold. It is non-specific: fractures, arthritis and healing bone also light up, and SPECT-CT improves localisation. Two traps follow treatment: a "
+    },
+    {
+     "text": "flare",
+     "bold": true
+    },
+    {
+     "text": " (more uptake as lesions heal in the first months, mistaken for progression) and rapidly destructive disease mistaken for stability. Under "
+    },
+    {
+     "text": "RECIST 1.1",
+     "bold": true
+    },
+    {
+     "text": " a bone lesion counts as measurable only if it has a "
+    },
+    {
+     "text": "soft-tissue component of 10 mm or more",
+     "bold": true
+    },
+    {
+     "text": " seen on CT or MRI."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-oi1-anal-modalities",
+   "kind": "scan",
+   "asset": {
+    "sha256": "ab8f635fc72c9afe42b01a9dd37038f2d2671dc59c408b265227fdb44c4e5885",
+    "width": 743,
+    "height": 725
+   },
+   "alt": "Four sagittal pelvic images of the same patient, labelled A to D, each with a white arrow at the anal canal. A, plain CT: the anal tumour is grey and blends with nearby soft tissue. B, PET-CT: the tumour is an intense red-orange focus below a larger bright area in the bladder. C, T2 MRI: the tumour and the layers of the anal canal and rectum are clearly separated from surrounding fat. D, a split view joining the CT and MRI.",
+   "caption": "One anal cancer seen four ways. CT (A) shows anatomy and density for dose calculation but hardly separates tumour from muscle. FDG PET-CT (B) shows where tumour is active; note the bladder, bright with excreted tracer. T2 MRI (C) shows the tumour's edges and wall layers best. Registering MRI to the planning CT (D) puts that soft-tissue detail on the scan the dose is calculated on.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Anal cancer on CT, FDG PET-CT, MRI and fused CT-MRI (Figure 2)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10252061/",
+    "licence": "cc-by-4.0",
+    "credit": "Scan: Cancers (Basel) 2023;15(11):2967, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-pet-gtv",
+   "content": [
+    {
+     "text": "PET in contouring.",
+     "bold": true
+    },
+    {
+     "text": " PET helps draw the GTV where CT cannot separate tumour from "
+    },
+    {
+     "text": "collapsed lung",
+     "bold": true
+    },
+    {
+     "text": ", finds small FDG-avid nodes that CT calls normal, and for FDG-avid lymphoma the "
+    },
+    {
+     "text": "baseline PET defines the involved sites",
+     "bold": true
+    },
+    {
+     "text": " for ISRT (CT alone suffices for the few lymphomas that take up little FDG, such as small lymphocytic lymphoma). Rules that make it safe: acquire the planning PET "
+    },
+    {
+     "text": "in the treatment position",
+     "bold": true
+    },
+    {
+     "text": " on a flat couch with the immobilisation devices, register it to the planning CT, and window it sensibly. Automatic thresholds (such as 40% or 50% of SUVmax) give very different volumes for small, large or moving lesions, so most guidelines prefer a "
+    },
+    {
+     "text": "visual or gradient-based edge checked by the clinician against CT and MRI",
+     "bold": true
+    },
+    {
+     "text": ". PET does not show microscopic spread, so the "
+    },
+    {
+     "text": "CTV margin is not reduced",
+     "bold": true
+    },
+    {
+     "text": " because a PET edge looks sharp."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-oi1-pet-trap",
+   "title": "Where people go wrong: letting a negative PET drop a node level",
+   "content": [
+    {
+     "text": "A negative FDG PET-CT does not clear the neck, the mediastinum or the pelvis of "
+    },
+    {
+     "text": "microscopic disease",
+     "bold": true
+    },
+    {
+     "text": ": nodes under about 5 to 10 mm and low-volume deposits are below its resolution. Elective nodal irradiation or dissection decisions still follow the "
+    },
+    {
+     "text": "risk from the primary tumour",
+     "bold": true
+    },
+    {
+     "text": ", not the PET alone. The reverse also holds: an FDG-avid node in a region where tuberculosis is common may be granulomatous, so "
+    },
+    {
+     "text": "biopsy it (EBUS or EUS-FNA) when the result changes the field or the stage",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-oi1-india",
+   "content": [
+    {
+     "text": "PET-CT in Indian practice.",
+     "bold": true
+    },
+    {
+     "text": " Two features shape how FDG PET is read here. First, "
+    },
+    {
+     "text": "tuberculosis and other granulomatous disease",
+     "bold": true
+    },
+    {
+     "text": " are common, so FDG-avid mediastinal and abdominal nodes are often benign; the joint Indian Chest Society and NCCP(I) lung cancer guidelines advise tissue confirmation (EBUS-TBNA) of PET-positive nodes before they change treatment. Second, PET-CT is concentrated in cities and costs a real share of a family's budget, so order it where it changes management (stage III lung, high-risk head and neck, cervix with suspicious nodes, lymphoma, prostate with PSMA) rather than as routine surveillance. PET-CT and nuclear medicine facilities are licensed and inspected by "
+    },
+    {
+     "text": "AERB",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ],
+   "sources": [
+    "ICS/NCCP(I) joint lung cancer guidelines, Lung India 2020",
+    "TMC evidence-based management guidelines",
+    "AERB safety code for nuclear medicine facilities"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi1-pet-node",
+   "questionId": "q-oi1-pet-node"
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-radiomics",
+   "content": [
+    {
+     "text": "Radiomics",
+     "bold": true
+    },
+    {
+     "text": " extracts many quantitative features (shape, intensity, texture) from CT, MRI or PET and looks for patterns linked to outcome or biology. It is promising for heterogeneity and hypoxia, but it is prone to "
+    },
+    {
+     "text": "false discoveries from multiple testing",
+     "bold": true
+    },
+    {
+     "text": " and to scanner and protocol effects. A radiomic signature should be validated in an independent data set before it influences a plan."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-oi1-response",
+   "level": 1,
+   "text": "Reading response: RECIST, PERCIST, Deauville and post-treatment PET",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-recist",
+   "content": [
+    {
+     "text": "RECIST 1.1",
+     "bold": true
+    },
+    {
+     "text": " (2009) measures size on CT or MRI. Choose up to "
+    },
+    {
+     "text": "5 target lesions (at most 2 per organ)",
+     "bold": true
+    },
+    {
+     "text": "; a lesion is measurable if its longest diameter is "
+    },
+    {
+     "text": "10 mm or more",
+     "bold": true
+    },
+    {
+     "text": ", and a node if its "
+    },
+    {
+     "text": "short axis is 15 mm or more",
+     "bold": true
+    },
+    {
+     "text": " (nodes of 10 to 14 mm are followed as non-target; under 10 mm is normal). Add the diameters. "
+    },
+    {
+     "text": "Complete response",
+     "bold": true
+    },
+    {
+     "text": ": all lesions gone and every node under 10 mm. "
+    },
+    {
+     "text": "Partial response",
+     "bold": true
+    },
+    {
+     "text": ": sum down "
+    },
+    {
+     "text": "30% or more",
+     "bold": true
+    },
+    {
+     "text": " from baseline. "
+    },
+    {
+     "text": "Progression",
+     "bold": true
+    },
+    {
+     "text": ": sum up "
+    },
+    {
+     "text": "20% or more from the smallest sum (nadir) and at least 5 mm in absolute terms",
+     "bold": true
+    },
+    {
+     "text": ", or a new lesion. Anything between is stable disease. RECIST suits drugs that shrink tumours; it under-reads response after radiation, where a scar may persist, and after immunotherapy, where iRECIST allows a confirmatory scan for pseudoprogression."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi1-percist",
+   "caption": "PERCIST 1.0 in one table (Wahl, J Nucl Med 2009)",
+   "rowHeaders": true,
+   "columns": [
+    "Item",
+    "Rule"
+   ],
+   "rows": [
+    {
+     "id": "r-oi1-percist-1",
+     "cells": [
+      [
+       {
+        "text": "What is measured"
+       }
+      ],
+      [
+       {
+        "text": "SULpeak",
+        "bold": true
+       },
+       {
+        "text": ": SUV normalised to lean body mass, averaged in a 1 cm³ sphere (about 1.2 cm across) at the hottest part of the tumour"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-percist-2",
+     "cells": [
+      [
+       {
+        "text": "Minimum to count"
+       }
+      ],
+      [
+       {
+        "text": "Baseline SULpeak at least "
+       },
+       {
+        "text": "1.5 times the liver mean + 2 standard deviations",
+        "bold": true
+       },
+       {
+        "text": " (liver sampled with a 3 cm region in the right lobe)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-percist-3",
+     "cells": [
+      [
+       {
+        "text": "Complete metabolic response"
+       }
+      ],
+      [
+       {
+        "text": "Uptake in the target falls "
+       },
+       {
+        "text": "below the mean liver activity",
+        "bold": true
+       },
+       {
+        "text": " and cannot be told apart from the surrounding blood-pool background"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-percist-4",
+     "cells": [
+      [
+       {
+        "text": "Partial metabolic response"
+       }
+      ],
+      [
+       {
+        "text": "SULpeak falls by "
+       },
+       {
+        "text": "30% or more",
+        "bold": true
+       },
+       {
+        "text": " and by at least "
+       },
+       {
+        "text": "0.8 SUL units",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-percist-5",
+     "cells": [
+      [
+       {
+        "text": "Progressive metabolic disease"
+       }
+      ],
+      [
+       {
+        "text": "SULpeak rises by "
+       },
+       {
+        "text": "30% or more",
+        "bold": true
+       },
+       {
+        "text": " and by at least 0.8 units, or a "
+       },
+       {
+        "text": "new FDG-avid lesion",
+        "bold": true
+       },
+       {
+        "text": " appears"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-percist-6",
+     "cells": [
+      [
+       {
+        "text": "Stable metabolic disease"
+       }
+      ],
+      [
+       {
+        "text": "None of the above"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-percist-7",
+     "cells": [
+      [
+       {
+        "text": "Timing"
+       }
+      ],
+      [
+       {
+        "text": "Same scanner and protocol; at least about 10 days after a chemotherapy cycle and "
+       },
+       {
+        "text": "8 to 12 weeks after external-beam radiation",
+        "bold": true
+       },
+       {
+        "text": " (the interval PERCIST cites), when inflammation has settled"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-percist-why",
+   "content": [
+    {
+     "text": "PERCIST exists because SUV-based response had been reported in many ways (the older "
+    },
+    {
+     "text": "EORTC 1999 PET criteria",
+     "bold": true
+    },
+    {
+     "text": " used thresholds of about 15 to 25% after one cycle). It standardises "
+    },
+    {
+     "text": "one measured hottest lesion",
+     "bold": true
+    },
+    {
+     "text": ", the "
+    },
+    {
+     "text": "lean-body-mass correction",
+     "bold": true
+    },
+    {
+     "text": " and the "
+    },
+    {
+     "text": "liver reference",
+     "bold": true
+    },
+    {
+     "text": ", which makes trials comparable. It is used mainly in solid tumours; lymphoma uses the visual Deauville scale instead."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi1-deauville",
+   "caption": "The Deauville five-point scale (Lugano 2014) for FDG-avid lymphoma",
+   "rowHeaders": true,
+   "columns": [
+    "Score",
+    "Uptake at the worst residual site",
+    "Usual reading at end of treatment"
+   ],
+   "rows": [
+    {
+     "id": "r-oi1-deauville-1",
+     "cells": [
+      [
+       {
+        "text": "1"
+       }
+      ],
+      [
+       {
+        "text": "No uptake above background"
+       }
+      ],
+      [
+       {
+        "text": "Complete metabolic response"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-deauville-2",
+     "cells": [
+      [
+       {
+        "text": "2"
+       }
+      ],
+      [
+       {
+        "text": "At or below the "
+       },
+       {
+        "text": "mediastinal blood pool",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Complete metabolic response"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-deauville-3",
+     "cells": [
+      [
+       {
+        "text": "3"
+       }
+      ],
+      [
+       {
+        "text": "Above mediastinum, "
+       },
+       {
+        "text": "at or below liver",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Complete metabolic response (in most settings)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-deauville-4",
+     "cells": [
+      [
+       {
+        "text": "4"
+       }
+      ],
+      [
+       {
+        "text": "Moderately above liver"
+       }
+      ],
+      [
+       {
+        "text": "Partial response if lower than baseline; no response or progression if not"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi1-deauville-5",
+     "cells": [
+      [
+       {
+        "text": "5"
+       }
+      ],
+      [
+       {
+        "text": "Markedly above liver (often taken as 2 to 3 times liver SUVmax) or a "
+       },
+       {
+        "text": "new lesion",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Partial response, no response or progression, by comparison with baseline"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-oi1-deauville-img",
+   "kind": "scan",
+   "asset": {
+    "sha256": "417b24d383de0137e93b07c08509e13c377a95f44cd1612d17cb9f66a4bbbeeb",
+    "width": 750,
+    "height": 598
+   },
+   "alt": "Two whole-body PET maximum intensity projections in grey scale, A before and B after treatment, with a large black arrow between them. In A many dark FDG-avid nodes crowd the neck, the abdomen and both groins, with spots in bone and bowel; coloured arrows point to the neck, spleen, bowel and groin. In B the same areas look like the surrounding background, while brain, kidneys and bladder stay dark from normal uptake and excreted tracer.",
+   "caption": "Diffuse large B-cell lymphoma before (A) and after six cycles of R-CHOP (B). The neck, bowel, spleen and groin disease have returned to background uptake; the authors scored it Deauville 2, a complete metabolic response. The dark brain, kidneys and bladder in B are normal FDG uptake and excretion, not disease.",
+   "source": {
+    "origin": "open-licence",
+    "title": "FDG PET maximum intensity projections of diffuse large B-cell lymphoma before and after R-CHOP (Figure 1)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12428191/",
+    "licence": "cc-by-4.0",
+    "credit": "Scan: Cureus 2025;17(8):e89983, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "trap",
+   "id": "b-oi1-ds3-trap",
+   "title": "Where people go wrong: \"PET negative\" means different things",
+   "content": [
+    {
+     "text": "At the "
+    },
+    {
+     "text": "end of treatment",
+     "bold": true
+    },
+    {
+     "text": ", Deauville 1 to 3 is usually called a complete metabolic response. At an "
+    },
+    {
+     "text": "interim",
+     "bold": true
+    },
+    {
+     "text": " scan, several trials called only "
+    },
+    {
+     "text": "Deauville 1 to 2 negative",
+     "bold": true
+    },
+    {
+     "text": " (RAPID, H10, HD16), so a Deauville 3 patient falls outside their no-radiation arms. And a negative PET does not mean no disease is left: in "
+    },
+    {
+     "text": "RAPID",
+     "bold": true
+    },
+    {
+     "text": " consolidation radiation still lowered relapse after a negative PET. See 'Hodgkin lymphoma: staging, risk groups and early-stage treatment'."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi1-deauville",
+   "questionId": "q-oi1-deauville"
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-hn-pet",
+   "content": [
+    {
+     "text": "Head and neck after chemoradiation.",
+     "bold": true
+    },
+    {
+     "text": " A PET-CT about "
+    },
+    {
+     "text": "12 weeks",
+     "bold": true
+    },
+    {
+     "text": " after treatment has a very high "
+    },
+    {
+     "text": "negative predictive value",
+     "bold": true
+    },
+    {
+     "text": " for residual nodal disease. In "
+    },
+    {
+     "text": "PET-NECK",
+     "bold": true
+    },
+    {
+     "text": " (Mehanna, NEJM 2016; 564 patients with N2 to N3 disease) PET-CT surveillance, with neck dissection only for incomplete or equivocal response, gave "
+    },
+    {
+     "text": "overall survival no worse than planned neck dissection",
+     "bold": true
+    },
+    {
+     "text": " (about 85% versus 82% at 2 years) and avoided most dissections. Scans taken earlier than about 10 to 12 weeks give false positives from inflammation. Reporting schemes such as the "
+    },
+    {
+     "text": "Hopkins criteria",
+     "bold": true
+    },
+    {
+     "text": " (post-treatment) and "
+    },
+    {
+     "text": "NI-RADS",
+     "bold": true
+    },
+    {
+     "text": " (surveillance) make the result actionable."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-cx-pet",
+   "content": [
+    {
+     "text": "Cervix and other sites.",
+     "bold": true
+    },
+    {
+     "text": " In cervical cancer the baseline SUVmax and nodal level on PET predict outcome, and a PET about "
+    },
+    {
+     "text": "3 months after chemoradiation",
+     "bold": true
+    },
+    {
+     "text": " sorts patients sharply: in the Washington University series 3-year progression-free survival was about "
+    },
+    {
+     "text": "78% with complete metabolic response, 33% with partial response and 0% with progression",
+     "bold": true
+    },
+    {
+     "text": " (Schwarz, JAMA 2007). In oesophageal cancer an early metabolic response to induction chemotherapy has been used to adapt therapy (MUNICON; CALGB 80803), and PET helps but does not reliably replace endoscopic biopsy for deciding on surgery after chemoradiation."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi1-percist",
+   "questionId": "q-oi1-percist"
+  },
+  {
+   "type": "algorithm",
+   "id": "b-oi1-resp-alg",
+   "title": "Which response yardstick for which question?",
+   "nodes": [
+    {
+     "id": "n-r1",
+     "text": "What are you assessing?",
+     "branches": [
+      {
+       "label": "Solid tumour on systemic therapy, size-based",
+       "outcome": "RECIST 1.1 (iRECIST with immunotherapy)."
+      },
+      {
+       "label": "Solid tumour, metabolic response",
+       "outcome": "PERCIST 1.0: SULpeak, 30% and 0.8 units, same scanner and protocol."
+      },
+      {
+       "label": "FDG-avid lymphoma",
+       "outcome": "Deauville 5-point scale under Lugano 2014; know the trial's interim cut-off."
+      },
+      {
+       "label": "Neck after head and neck chemoradiation",
+       "to": "n-r2"
+      },
+      {
+       "label": "Brain tumour after radiation",
+       "outcome": "RANO criteria with perfusion MRI or amino acid PET for necrosis versus progression."
+      }
+     ]
+    },
+    {
+     "id": "n-r2",
+     "text": "PET-CT at about 12 weeks: response?",
+     "branches": [
+      {
+       "label": "Complete",
+       "outcome": "Surveillance; no planned neck dissection (PET-NECK)."
+      },
+      {
+       "label": "Incomplete or equivocal",
+       "outcome": "Neck dissection or close repeat imaging with biopsy by team decision."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi1-brain-resp",
+   "content": [
+    {
+     "text": "Brain after radiation.",
+     "bold": true
+    },
+    {
+     "text": " Enhancing change in the first months after chemoradiation for glioblastoma is often "
+    },
+    {
+     "text": "pseudoprogression",
+     "bold": true
+    },
+    {
+     "text": ", and later enhancement after radiosurgery may be "
+    },
+    {
+     "text": "radiation necrosis",
+     "bold": true
+    },
+    {
+     "text": ". Conventional MRI cannot separate them reliably. Helpful tools are "
+    },
+    {
+     "text": "perfusion MRI",
+     "bold": true
+    },
+    {
+     "text": " (high relative cerebral blood volume favours tumour), "
+    },
+    {
+     "text": "spectroscopy",
+     "bold": true
+    },
+    {
+     "text": " (high choline favours tumour; lipid and lactate with low choline favour necrosis), "
+    },
+    {
+     "text": "amino acid PET",
+     "bold": true
+    },
+    {
+     "text": " (FET, methionine), and FDG imaged late (about 3 to 4 hours after injection) so that normal grey matter has washed out. See 'Radionecrosis after radiosurgery, fractionated and staged SRS, and radiosurgery for benign tumours and gliomas'."
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "id": "b-oi1-summary",
+   "points": [
+    {
+     "id": "p1",
+     "text": [
+      {
+       "text": "CT gives electron density through a scanner-specific HU calibration; override contrast and metal before calculating dose."
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "text": [
+      {
+       "text": "Iodine: real kidney risk mainly at eGFR under 30 (ACR-NKF 2020); shellfish allergy is irrelevant."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "text": [
+      {
+       "text": "MRI: T1 for anatomy, T2 for fluid and tumour, FLAIR nulls CSF, STIR nulls fat; restriction is bright DWI, dark ADC."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "text": [
+      {
+       "text": "Planning MRI is taken in treatment position with distortion checked, then registered to CT locally around the target."
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "text": [
+      {
+       "text": "EUS stages wall depth best; node suspicious if round, over 10 mm, sharp and hypoechoic; sample if it matters."
+      }
+     ]
+    },
+    {
+     "id": "p6",
+     "text": [
+      {
+       "text": "FDG is non-specific (TB, inflammation, urine); SUV depends on protocol; MTV and TLG add prognosis."
+      }
+     ]
+    },
+    {
+     "id": "p7",
+     "text": [
+      {
+       "text": "PET sharpens the GTV, never shrinks the CTV, and does not clear microscopic nodal disease."
+      }
+     ]
+    },
+    {
+     "id": "p8",
+     "text": [
+      {
+       "text": "RECIST 1.1: 30% down is PR, 20% and 5 mm up is PD; nodes measurable at 15 mm short axis."
+      }
+     ]
+    },
+    {
+     "id": "p9",
+     "text": [
+      {
+       "text": "PERCIST: SULpeak, 30% and 0.8 units; Deauville 1-3 is end-of-treatment CMR; know each trial's interim cut-off."
+      }
+     ]
+    },
+    {
+     "id": "p10",
+     "text": [
+      {
+       "text": "PET at 12 weeks after head and neck CRT replaces planned neck dissection (PET-NECK); cervix PET at 3 months predicts PFS."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-oi1-override",
+   "stem": "A prostate plan is calculated on a planning CT taken 2 minutes after intravenous contrast. The bladder is dense with excreted contrast (about +350 HU). What is the best way to handle this before final dose calculation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ignore it: the effect on dose is negligible at 6 MV"
+    },
+    {
+     "key": "B",
+     "text": "Override the bladder contents to a water-equivalent density, or calculate on a non-contrast scan"
+    },
+    {
+     "key": "C",
+     "text": "Repeat the CT with oral contrast instead"
+    },
+    {
+     "key": "D",
+     "text": "Contour the bladder smaller to keep it out of the beam"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "At megavoltage energies the error is small, which is why it feels safe, but a large dense bladder in the beam path still shifts dose and is easy to correct.",
+     "C": "Oral contrast marks bowel, not bladder; it would add, not remove, a dense structure.",
+     "D": "Changing a contour to hide a density problem falsifies the bladder dose-volume data used for toxicity limits."
+    },
+    "whyRight": "The planning system converts **HU to electron density**. Contrast-filled bladder looks denser than it will be at treatment, so its dose effect is wrong. Assign the contents a water-like value (a **density override**) or plan on a non-contrast series registered to the contrast series.",
+    "memoryCues": [
+     "Contrast is for seeing; override it for calculating."
+    ],
+    "allOptions": {
+     "A": "Small but real error; easy fix.",
+     "B": "Correct: override or plan on non-contrast CT.",
+     "C": "Wrong organ and adds density.",
+     "D": "Corrupts the bladder DVH."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     },
+     {
+      "source": "AAPM TG-66: CT simulator QA"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "planning",
+    "CT"
+   ],
+   "teaches": [
+    "b-oi1-hu-calib",
+    "b-oi1-contrast"
+   ]
+  },
+  {
+   "id": "q-oi1-contrast",
+   "stem": "A 66-year-old with stage III NSCLC needs a contrast-enhanced planning CT. His eGFR is 52 mL/min/1.73 m², he reports a shellfish allergy, and he had mild hives with contrast 2 years ago. What is the best plan?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Avoid iodinated contrast: the eGFR is under 60"
+    },
+    {
+     "key": "B",
+     "text": "Give contrast with steroid and antihistamine premedication; no special kidney precautions are needed"
+    },
+    {
+     "key": "C",
+     "text": "Avoid contrast because of the shellfish allergy"
+    },
+    {
+     "key": "D",
+     "text": "Give gadolinium instead and scan by CT"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Under 60 was the old rule and still appears in the 8e text, but current ACR-NKF guidance treats eGFR 45 or more as negligible risk.",
+     "C": "Shellfish allergy feels related to iodine but predicts contrast reactions no better than any other allergy.",
+     "D": "Gadolinium is an MRI agent; it gives poor CT contrast at safe doses and is not a substitute."
+    },
+    "whyRight": "At **eGFR 52** the risk of contrast-associated kidney injury is negligible (**ACR-NKF 2020**: concern mainly under 30). A **prior mild (hives) reaction** is managed with **premedication**; only a severe prior reaction pushes you to another test. Shellfish allergy is not a contraindication.",
+    "memoryCues": [
+     "eGFR 45+: give it.",
+     "Hives before: premedicate."
+    ],
+    "allOptions": {
+     "A": "Outdated threshold.",
+     "B": "Correct.",
+     "C": "Myth.",
+     "D": "Wrong agent for CT."
+    },
+    "references": [
+     {
+      "source": "ACR-NKF consensus, Radiology 2020"
+     },
+     {
+      "source": "ACR Manual on Contrast Media (current)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "CT",
+    "contrast"
+   ],
+   "teaches": [
+    "b-oi1-contrast-trap"
+   ]
+  },
+  {
+   "id": "q-oi1-adc",
+   "stem": "On a pelvic MRI after chemoradiation, a small area in the rectal wall is bright on high b-value diffusion images. What should the ADC map show if this is residual tumour?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Bright signal, because tumour is bright on DWI"
+    },
+    {
+     "key": "B",
+     "text": "Dark signal, because cellular tumour restricts water movement"
+    },
+    {
+     "key": "C",
+     "text": "No signal, because ADC is only valid in the brain"
+    },
+    {
+     "key": "D",
+     "text": "Bright signal, because fibrosis restricts diffusion"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "It is natural to expect the two maps to match, but ADC is calculated so that restricted diffusion is low (dark); a lesion bright on both is 'T2 shine-through'.",
+     "C": "DWI is widely used outside the brain: rectum, prostate, liver, nodes and cervix.",
+     "D": "Mature fibrosis is usually dark on high b-value DWI; true restriction shows as low ADC, not high."
+    },
+    "whyRight": "Cellular tumour packs cells tightly and **restricts diffusion**: it is **bright on high b-value DWI and dark on the ADC map**. Bright on both suggests T2 shine-through rather than true restriction. This pairing is how DWI helps tell residual rectal tumour from post-treatment fibrosis.",
+    "memoryCues": [
+     "Restriction: bright DWI, dark ADC."
+    ],
+    "allOptions": {
+     "A": "Confuses DWI with ADC.",
+     "B": "Correct.",
+     "C": "DWI is used body-wide.",
+     "D": "Fibrosis is not the bright-DWI, high-ADC pattern of tumour."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     },
+     {
+      "source": "ESGAR 2016 rectal MRI consensus (Beets-Tan, Eur Radiol 2018)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "MRI",
+    "DWI"
+   ],
+   "teaches": [
+    "b-oi1-func"
+   ]
+  },
+  {
+   "id": "q-oi1-eus",
+   "stem": "On EUS for a mid-oesophageal squamous cancer, the tumour breaks through the fourth (dark) band into the fifth (bright) band, and a 12 mm round, sharply marginated, hypoechoic node lies next to it. What is the stage by EUS and the best next step for the node?",
+   "options": [
+    {
+     "key": "A",
+     "text": "uT2N1; no further node work-up needed"
+    },
+    {
+     "key": "B",
+     "text": "uT3N1; consider EUS-guided FNA of the node if it would change the plan"
+    },
+    {
+     "key": "C",
+     "text": "uT1bN0; the node is reactive"
+    },
+    {
+     "key": "D",
+     "text": "uT4aN1; PET-CT replaces sampling"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Band 4 is the muscularis propria; going through it into band 5 is beyond T2.",
+     "C": "Band 3 (submucosa) would be T1b; this tumour is two bands deeper. All four node features make reactive change unlikely.",
+     "D": "T4a needs invasion of pleura, pericardium, azygos, diaphragm or peritoneum; adventitia alone is T3."
+    },
+    "whyRight": "Through the **muscularis propria (band 4) into adventitia (band 5)** is **uT3**. A node that is **round, over 10 mm, sharp and hypoechoic** is very likely malignant, but features overlap, so **EUS-FNA** is used when nodal status changes the field or the treatment.",
+    "memoryCues": [
+     "Band 4 = muscle = T2; through it = T3."
+    ],
+    "allOptions": {
+     "A": "Under-stages T.",
+     "B": "Correct.",
+     "C": "Under-stages both.",
+     "D": "Over-stages T."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     },
+     {
+      "source": "AJCC Cancer Staging Manual 8th ed: oesophagus"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "EUS",
+    "oesophagus"
+   ],
+   "teaches": [
+    "b-oi1-eus",
+    "b-oi1-eus-nodes"
+   ]
+  },
+  {
+   "id": "q-oi1-pet-node",
+   "stem": "A 58-year-old from Nagpur has a 4 cm right upper lobe adenocarcinoma. PET-CT shows an FDG-avid 12 mm subcarinal node (SUVmax 6) and no other disease. He is fit for surgery. What is the next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Treat as N2 disease with definitive chemoradiation"
+    },
+    {
+     "key": "B",
+     "text": "Proceed to lobectomy, because PET is often falsely positive"
+    },
+    {
+     "key": "C",
+     "text": "Sample the node by EBUS-TBNA before deciding"
+    },
+    {
+     "key": "D",
+     "text": "Repeat PET-CT in 6 weeks"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "An SUV of 6 looks convincing, but in a TB-endemic setting granulomatous nodes are often this avid, and labelling him N2 without tissue could deny him surgery.",
+     "B": "PET false positives are real, but so are true positives; operating without sampling risks unexpected N2 disease at thoracotomy.",
+     "D": "Waiting does not resolve the question and delays treatment; tissue does."
+    },
+    "whyRight": "PET-CT is the standard non-invasive staging test for the mediastinum (sensitivity and specificity both around 80 to 90%), but it **cannot replace tissue** when a node decides between surgery and chemoradiation. **EBUS-TBNA** (with EUS when needed, ASTER trial) is the first sampling step; mediastinoscopy follows a negative EBUS when suspicion is high. In India, tuberculosis makes FDG-avid benign nodes common.",
+    "memoryCues": [
+     "Avid node that changes the plan: get tissue.",
+     "TB lights up on FDG."
+    ],
+    "allOptions": {
+     "A": "Stage by tissue, not by SUV alone.",
+     "B": "Risks unsuspected N2.",
+     "C": "Correct: EBUS-TBNA.",
+     "D": "Delay without answer."
+    },
+    "references": [
+     {
+      "source": "Annema JT et al. (ASTER) JAMA 2010"
+     },
+     {
+      "source": "ICS/NCCP(I) lung cancer guidelines (Lung India 2020)"
+     },
+     {
+      "source": "NCCN Guidelines: Non-Small Cell Lung Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "PET",
+    "staging",
+    "lung"
+   ],
+   "teaches": [
+    "b-oi1-fdg",
+    "b-oi1-pet-trap"
+   ]
+  },
+  {
+   "id": "q-oi1-deauville",
+   "stem": "After 6 cycles of R-CHOP for bulky stage II diffuse large B-cell lymphoma, the residual mediastinal mass has uptake above the mediastinal blood pool but below the liver. How is this scored and read?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Deauville 2: complete metabolic response"
+    },
+    {
+     "key": "B",
+     "text": "Deauville 3: complete metabolic response at end of treatment"
+    },
+    {
+     "key": "C",
+     "text": "Deauville 4: partial response, biopsy needed"
+    },
+    {
+     "key": "D",
+     "text": "Deauville 3: progressive disease, because uptake is above the mediastinum"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Score 2 requires uptake at or below the mediastinal blood pool; this mass is above it.",
+     "C": "Score 4 needs uptake moderately above the liver; this is below the liver.",
+     "D": "Being above the mediastinum is still within the complete-response band at end of treatment; progression needs rising uptake or a new lesion."
+    },
+    "whyRight": "Uptake **above the mediastinum but at or below the liver** is **Deauville 3**, read as a **complete metabolic response at the end of treatment** under Lugano 2014. Whether to add consolidation radiation to a bulky site is a separate decision (see 'Diffuse large B-cell lymphoma: staging, PET response and consolidation radiation from FLYER to UNFOLDER').",
+    "memoryCues": [
+     "Mediastinum, then liver: 2 below the first, 3 below the second."
+    ],
+    "allOptions": {
+     "A": "Above the blood pool, so not 2.",
+     "B": "Correct.",
+     "C": "Below liver, so not 4.",
+     "D": "Not progression."
+    },
+    "references": [
+     {
+      "source": "Cheson BD et al. (Lugano) J Clin Oncol 2014"
+     },
+     {
+      "source": "Barrington SF et al. J Clin Oncol 2014"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "PET",
+    "lymphoma",
+    "response"
+   ],
+   "teaches": [
+    "b-oi1-deauville"
+   ]
+  },
+  {
+   "id": "q-oi1-percist",
+   "stem": "A lung tumour's SULpeak falls from 8.0 before treatment to 5.4 after. Using PERCIST 1.0, how is this classified (no new lesions, liver background unchanged)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Partial metabolic response"
+    },
+    {
+     "key": "B",
+     "text": "Stable metabolic disease"
+    },
+    {
+     "key": "C",
+     "text": "Complete metabolic response"
+    },
+    {
+     "key": "D",
+     "text": "Progressive metabolic disease"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A third of the uptake has gone, which can look modest, but it passes both PERCIST tests for partial response.",
+     "C": "Complete response needs uptake down to the liver level and lost in background; 5.4 is well above a typical liver.",
+     "D": "Progression needs a 30% rise or a new lesion; uptake fell."
+    },
+    "whyRight": "The fall is 2.6 units, or **32.5%**. PERCIST partial metabolic response needs **at least 30% and at least 0.8 SUL units**: both are met.",
+    "memoryCues": [
+     "PERCIST PMR: down 30% and down 0.8."
+    ],
+    "allOptions": {
+     "A": "Correct: 32.5% and 2.6 units.",
+     "B": "Too large a fall for stable.",
+     "C": "Not down to liver.",
+     "D": "Uptake fell."
+    },
+    "references": [
+     {
+      "source": "Wahl RL et al. J Nucl Med 2009;50 Suppl 1:122S-150S"
+     },
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "PET",
+    "response"
+   ],
+   "teaches": [
+    "b-oi1-percist"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-oi1-hu",
+   "front": "HU of air, water, fat and bone?",
+   "back": "Air -1000; water 0; fat about -100; bone over +300 (cortex over +1000).",
+   "sourceBlockId": "b-oi1-hu",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-calib",
+   "front": "How does a planning system get electron density from CT?",
+   "back": "From a scanner-specific CT-number-to-density calibration curve measured with a phantom.",
+   "sourceBlockId": "b-oi1-hu-calib",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-egfr",
+   "front": "Below what eGFR is IV iodinated contrast a real kidney concern (ACR-NKF 2020)?",
+   "back": "Under 30 (not on dialysis); negligible risk at 45 or more; 30 to 44 is individual.",
+   "sourceBlockId": "b-oi1-contrast-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-shellfish",
+   "front": "Is shellfish allergy a contraindication to iodinated contrast?",
+   "back": "No.",
+   "sourceBlockId": "b-oi1-contrast-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-t1t2",
+   "front": "Short TR and short TE give which weighting?",
+   "back": "T1 (fat bright, fluid dark). Long TR and long TE give T2 (fluid bright).",
+   "sourceBlockId": "b-oi1-mri-basis",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-flair",
+   "front": "What does FLAIR suppress, and what does STIR suppress?",
+   "back": "FLAIR nulls free fluid (CSF); STIR nulls fat.",
+   "sourceBlockId": "b-oi1-sequences",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-adc",
+   "front": "Restricted diffusion on DWI and ADC?",
+   "back": "Bright on high b-value DWI, dark on the ADC map.",
+   "sourceBlockId": "b-oi1-func",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-mrs",
+   "front": "MR spectroscopy pattern of a brain tumour?",
+   "back": "Choline up, NAA down; lactate and lipid if necrotic.",
+   "sourceBlockId": "b-oi1-func",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-mrsim",
+   "front": "Three ways planning MRI differs from diagnostic MRI?",
+   "back": "Treatment position and immobilisation on a flat couch; coil bridges; sequences chosen and checked for geometric accuracy.",
+   "sourceBlockId": "b-oi1-mrsim",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-eus-node",
+   "front": "Four EUS features of a malignant node?",
+   "back": "Round, short axis over 10 mm, sharp border, hypoechoic.",
+   "sourceBlockId": "b-oi1-eus-nodes",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-eus-t",
+   "front": "EUS band 4 (dark) corresponds to which layer and T stage?",
+   "back": "Muscularis propria; T2.",
+   "sourceBlockId": "b-oi1-eus",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-fdg-prep",
+   "front": "FDG PET preparation essentials?",
+   "back": "Fast 4-6 h, glucose controlled (EANM: under about 11 mmol/L), quiet uptake for about 60 min.",
+   "sourceBlockId": "b-oi1-fdg",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-tlg",
+   "front": "What is total lesion glycolysis?",
+   "back": "Metabolic tumour volume multiplied by mean SUV.",
+   "sourceBlockId": "b-oi1-suv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-bonescan",
+   "front": "Which metastases does a Tc-99m MDP bone scan miss?",
+   "back": "Purely lytic, fast-growing ones (myeloma, renal, thyroid).",
+   "sourceBlockId": "b-oi1-bone",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-pet-ctv",
+   "front": "Does a sharp PET edge allow a smaller CTV margin?",
+   "back": "No. PET shows gross disease only; the CTV covers microscopic spread.",
+   "sourceBlockId": "b-oi1-pet-gtv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-pet-pos",
+   "front": "FDG-avid node that would change the stage: what next?",
+   "back": "Tissue (EBUS or EUS-FNA), especially where TB is common.",
+   "sourceBlockId": "b-oi1-pet-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-recist-node",
+   "front": "RECIST 1.1: when is a node measurable, and when normal?",
+   "back": "Measurable if short axis 15 mm or more; normal under 10 mm.",
+   "sourceBlockId": "b-oi1-recist",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-recist-pd",
+   "front": "RECIST 1.1 progression?",
+   "back": "Sum up 20% or more from nadir and at least 5 mm, or a new lesion.",
+   "sourceBlockId": "b-oi1-recist",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-percist-pmr",
+   "front": "PERCIST partial metabolic response?",
+   "back": "SULpeak down 30% or more and at least 0.8 SUL units.",
+   "sourceBlockId": "b-oi1-percist",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-ds",
+   "front": "Deauville 3 means uptake where?",
+   "back": "Above the mediastinal blood pool, at or below the liver.",
+   "sourceBlockId": "b-oi1-deauville",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi1-petneck",
+   "front": "PET-NECK result?",
+   "back": "PET-CT at 12 weeks with dissection only for incomplete response was non-inferior to planned neck dissection and spared most dissections.",
+   "sourceBlockId": "b-oi1-hn-pet",
+   "kind": "manual"
+  }
+ ]
+}

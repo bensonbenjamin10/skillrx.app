@@ -1,0 +1,3769 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "modif-hypoxia-sensitisers",
+    "title": "Tumour hypoxia and its modification: oxygen delivery, nimorazole and nitroimidazoles, and hypoxic cytotoxins",
+    "book": "perez-brady-8e",
+    "chapter": 29,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 49
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      }
+    ],
+    "aliases": [
+      "Hypoxic radiosensitisers",
+      "Nimorazole",
+      "DAHANCA 5",
+      "Oxygen enhancement ratio",
+      "ARCON",
+      "Carbogen and nicotinamide",
+      "Tirapazamine",
+      "HeadSTART trial",
+      "Hypoxic cytotoxins",
+      "Nitroimidazoles",
+      "NIMRAD trial",
+      "Hypoxia PET FMISO"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2002,
+      "to": 2033
+    },
+    "guidelines": [
+      "Perez and Brady 8e, chapter 29",
+      "DAHANCA nimorazole guideline (version 3.0, January 2025)",
+      "Overgaard meta-analysis of hypoxic modification (Radiother Oncol 2011)",
+      "NCCN Guidelines: Head and Neck Cancers (current version)",
+      "Hall and Giaccia, Radiobiology for the Radiologist 8e"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-hx-oer",
+    "q-hx-dahanca5"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hx-ratio",
+      "level": 1,
+      "text": "The therapeutic ratio, the oxygen effect and measuring hypoxia",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-hx-tr",
+      "content": [
+        {
+          "text": "Every drug given to change how tissues respond to radiation is judged by one question: does it widen the gap between the chance of controlling the tumour ("
+        },
+        {
+          "text": "TCP",
+          "bold": true
+        },
+        {
+          "text": ") and the chance of a serious complication ("
+        },
+        {
+          "text": "NTCP",
+          "bold": true
+        },
+        {
+          "text": ")? Both rise as sigmoid curves with dose, and the horizontal distance between them is the "
+        },
+        {
+          "text": "therapeutic ratio",
+          "bold": true
+        },
+        {
+          "text": ". A "
+        },
+        {
+          "text": "sensitiser",
+          "bold": true
+        },
+        {
+          "text": " earns its place only if it moves the tumour curve to lower doses more than it moves the normal-tissue curve. A "
+        },
+        {
+          "text": "protector",
+          "bold": true
+        },
+        {
+          "text": " earns its place only if it moves the normal-tissue curve to higher doses without dragging the tumour curve with it. Two further costs count against any modifier: the drug's own toxicity (a protector that causes vomiting and hypotension may not be worth it), and the logistics of giving it with every fraction."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-oxygen",
+      "content": [
+        {
+          "text": "Radiation damages DNA mostly "
+        },
+        {
+          "text": "indirectly",
+          "bold": true
+        },
+        {
+          "text": ": it ionises water and the resulting free radicals react with DNA to leave radical sites on the molecule. What happens next is a race. "
+        },
+        {
+          "text": "Molecular oxygen",
+          "bold": true
+        },
+        {
+          "text": " reacts with the DNA radical and makes the damage permanent (the "
+        },
+        {
+          "text": "oxygen fixation",
+          "bold": true
+        },
+        {
+          "text": " idea); cellular "
+        },
+        {
+          "text": "thiols",
+          "bold": true
+        },
+        {
+          "text": " such as glutathione can instead donate hydrogen and restore the original structure. Without oxygen, more of the damage is chemically repaired. The result is the "
+        },
+        {
+          "text": "oxygen enhancement ratio (OER)",
+          "bold": true
+        },
+        {
+          "text": ": anoxic cells need about "
+        },
+        {
+          "text": "2.5 to 3 times",
+          "bold": true
+        },
+        {
+          "text": " the dose to reach the same kill at the high doses per fraction where it is usually measured (lower, nearer 2, at the 2 Gy range). Sensitivity changes steeply at very low oxygen tension: it is half way to fully oxic at roughly "
+        },
+        {
+          "text": "3 mm Hg (about 0.5% oxygen)",
+          "bold": true
+        },
+        {
+          "text": ", and cells above about "
+        },
+        {
+          "text": "10 to 20 mm Hg",
+          "bold": true
+        },
+        {
+          "text": " behave as fully oxic. So it takes very severe hypoxia, not just a poorly perfused tumour, to protect a cell from radiation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hx-types",
+      "caption": "Two kinds of tumour hypoxia and what each responds to",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Chronic (diffusion-limited)",
+        "Acute (perfusion-limited, cycling)"
+      ],
+      "rows": [
+        {
+          "id": "r-ty-cause",
+          "cells": [
+            [
+              {
+                "text": "Cause"
+              }
+            ],
+            [
+              {
+                "text": "Cells too far from a capillary: oxygen is used up before it diffuses there (classically beyond about 100 to 150 µm; often less in real tumours)"
+              }
+            ],
+            [
+              {
+                "text": "Abnormal tumour vessels close, clot or carry poorly oxygenated blood for minutes to hours, then reopen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ty-who",
+          "cells": [
+            [
+              {
+                "text": "Who described it"
+              }
+            ],
+            [
+              {
+                "text": "Thomlinson and Gray, 1955, from cords of lung cancer with necrotic centres"
+              }
+            ],
+            [
+              {
+                "text": "Brown, late 1970s; later shown with intravital imaging"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ty-fate",
+          "cells": [
+            [
+              {
+                "text": "Fate of the cells"
+              }
+            ],
+            [
+              {
+                "text": "Also short of glucose, acidic; may die or survive quiescent"
+              }
+            ],
+            [
+              {
+                "text": "Otherwise healthy cells that switch between oxic and hypoxic"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ty-fix",
+          "cells": [
+            [
+              {
+                "text": "What helps"
+              }
+            ],
+            [
+              {
+                "text": "Raising the oxygen carried or dissolved in blood: carbogen, hyperbaric oxygen, correcting anaemia"
+              }
+            ],
+            [
+              {
+                "text": "Keeping vessels open: nicotinamide; also reoxygenation between fractions"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-evidence",
+      "content": [
+        {
+          "text": "Clinical proof that hypoxia matters came from "
+        },
+        {
+          "text": "polarographic needle electrodes",
+          "bold": true
+        },
+        {
+          "text": " (the Eppendorf histograph) pushed through tumours before treatment. In head and neck cancer, a pooled international series of "
+        },
+        {
+          "text": "397 tumours (Nordsmark, 2005)",
+          "bold": true
+        },
+        {
+          "text": " found that the fraction of readings below 2.5 mm Hg predicted survival after primary radiation, independent of stage. In "
+        },
+        {
+          "text": "cervical cancer",
+          "bold": true
+        },
+        {
+          "text": " (Höckel, 1990s) low pO2 predicted recurrence after surgery as well as radiation, which shows that hypoxia is not only a radiation problem: through "
+        },
+        {
+          "text": "HIF-1",
+          "bold": true
+        },
+        {
+          "text": " signalling it selects cells that invade, spread and resist apoptosis. In "
+        },
+        {
+          "text": "soft tissue sarcoma",
+          "bold": true
+        },
+        {
+          "text": " hypoxia predicted distant metastasis. Hypoxia is therefore both a cause of "
+        },
+        {
+          "text": "local failure after radiation",
+          "bold": true
+        },
+        {
+          "text": " and a marker of "
+        },
+        {
+          "text": "aggressive biology",
+          "bold": true
+        },
+        {
+          "text": ". The HIF biology is taught in \"Tumour hypoxia, HIF signalling and angiogenesis: how the microenvironment resists radiation\"."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hx-measure",
+      "caption": "Ways to find hypoxic tumours (none yet routine outside trials)",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "What it measures",
+        "Practical note"
+      ],
+      "rows": [
+        {
+          "id": "r-hm-eppendorf",
+          "cells": [
+            [
+              {
+                "text": "Needle oxygen electrode"
+              }
+            ],
+            [
+              {
+                "text": "Direct pO2 readings along tracks; % of values under 2.5 or 5 mm Hg"
+              }
+            ],
+            [
+              {
+                "text": "Gold standard of the 1990s; invasive, only for reachable tumours; no longer made"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hm-pimo",
+          "cells": [
+            [
+              {
+                "text": "Injected markers (pimonidazole, EF5)"
+              }
+            ],
+            [
+              {
+                "text": "2-nitroimidazoles bound in hypoxic cells, stained in a biopsy"
+              }
+            ],
+            [
+              {
+                "text": "Needs the drug before biopsy; sampling error"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hm-endog",
+          "cells": [
+            [
+              {
+                "text": "Endogenous markers"
+              }
+            ],
+            [
+              {
+                "text": "HIF-1α, carbonic anhydrase IX, GLUT1, osteopontin in tissue or blood"
+              }
+            ],
+            [
+              {
+                "text": "Cheap; also switched on by non-hypoxic signals"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hm-pet",
+          "cells": [
+            [
+              {
+                "text": "Hypoxia PET"
+              }
+            ],
+            [
+              {
+                "text": "18F-FMISO, 18F-FAZA, 18F-HX4 uptake; hypoxic subvolume on PET-CT"
+              }
+            ],
+            [
+              {
+                "text": "Non-invasive and repeatable; low contrast; used for dose painting trials"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hm-genes",
+          "cells": [
+            [
+              {
+                "text": "Gene signatures"
+              }
+            ],
+            [
+              {
+                "text": "Danish 15-gene classifier (Toustrup); UK 26-gene signature (NIMRAD)"
+              }
+            ],
+            [
+              {
+                "text": "Work on the diagnostic biopsy; the best tool so far for choosing who gets a hypoxia drug"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hx-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "d0cc1cf50f030383991ede3d18668f85b775ff480868c3d91e23ecd43ed45a91",
+        "width": 703,
+        "height": 261
+      },
+      "alt": "Three fused FMISO PET-CT views (coronal, axial, sagittal) of a head and neck cancer. A magenta outline marks the radiotherapy boost volume, blue lines mark the primary tumour and a nodal volume, and small yellow outlined areas inside the tumour mark the hypoxic subvolume, where FMISO uptake is brightest on a 0 to 2 colour scale.",
+      "caption": "FMISO PET-CT before chemoradiation: the hypoxic subvolume (yellow) is a small part of the tumour inside the boost volume (magenta). This is what hypoxia imaging adds: where in the tumour, and how much.",
+      "source": {
+        "origin": "open-licence",
+        "title": "FMISO PET-CT of a head and neck cancer with hypoxic subvolume, tumour and boost contours (Figure A1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8303992/",
+        "licence": "cc-by-4.0",
+        "credit": "Figure: Cancers (Basel) 2021;13(14):3449, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx-oer",
+      "questionId": "q-hx-oer"
+    },
+    {
+      "type": "pearl",
+      "id": "b-hx-pearl-hb",
+      "content": [
+        {
+          "text": "Correct anaemia, but do not use erythropoietin.",
+          "bold": true
+        },
+        {
+          "text": " Low haemoglobin predicts worse control in head and neck and cervical cancer. Transfusion is reasonable, but trials of erythropoiesis-stimulating agents with radiation (epoetin beta, Henke 2003; darbepoetin, DAHANCA 10) gave "
+        },
+        {
+          "text": "worse",
+          "bold": true
+        },
+        {
+          "text": " locoregional control, so they are not used to oxygenate tumours. Anaemia is covered in \"Fractionation radiobiology: the five Rs and the linear-quadratic model\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx-acute",
+      "questionId": "q-hx-acute"
+    },
+    {
+      "type": "heading",
+      "id": "h-hx-o2",
+      "level": 1,
+      "text": "Raising oxygen delivery: hyperbaric oxygen, carbogen with nicotinamide, and efaproxiral",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hx-delivery",
+      "content": [
+        {
+          "text": "Almost all the oxygen in blood rides on "
+        },
+        {
+          "text": "haemoglobin",
+          "bold": true
+        },
+        {
+          "text": ", which is over 90% saturated once arterial pO2 passes about 70 mm Hg. Breathing more oxygen at normal pressure therefore adds little: the haemoglobin is already nearly full and oxygen dissolves poorly in plasma. Two routes get round this. "
+        },
+        {
+          "text": "Hyperbaric oxygen",
+          "bold": true
+        },
+        {
+          "text": " forces far more oxygen into plasma. "
+        },
+        {
+          "text": "Carbogen",
+          "bold": true
+        },
+        {
+          "text": " adds carbon dioxide so the vessels do not constrict and the dissociation curve shifts right (the "
+        },
+        {
+          "text": "Bohr effect",
+          "bold": true
+        },
+        {
+          "text": "), so haemoglobin gives up more oxygen in the tumour."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-hbo",
+      "content": [
+        {
+          "text": "Hyperbaric oxygen (HBO)",
+          "bold": true
+        },
+        {
+          "text": " was tested with radiation from the 1950s to the 1970s. Medical Research Council trials in "
+        },
+        {
+          "text": "head and neck",
+          "bold": true
+        },
+        {
+          "text": " (Henk) and "
+        },
+        {
+          "text": "cervix",
+          "bold": true
+        },
+        {
+          "text": " (Watson) showed better locoregional control and survival; trials in brain, lung, bladder and skin did not. HBO never became routine because each treatment needed a pressure chamber, which forced "
+        },
+        {
+          "text": "a few large fractions",
+          "bold": true
+        },
+        {
+          "text": ", and brought risks such as seizures, barotrauma and fire. In the Overgaard meta-analysis (below) HBO trials contributed much of the overall benefit. Today HBO in radiation oncology is used to "
+        },
+        {
+          "text": "treat late radiation injury",
+          "bold": true
+        },
+        {
+          "text": " (see \"Radioprotectors and mitigators: amifostine, superoxide dismutase mimetics, palifermin and drugs for radiation injury\"), not to sensitise tumours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-carbogen",
+      "content": [
+        {
+          "text": "Carbogen",
+          "bold": true
+        },
+        {
+          "text": " is oxygen with a small fraction of carbon dioxide (95%/5% in the older head and neck work, 98%/2% in the UK bladder trial), breathed through a mask for a few minutes before and during the fraction; it targets "
+        },
+        {
+          "text": "chronic",
+          "bold": true
+        },
+        {
+          "text": " hypoxia. "
+        },
+        {
+          "text": "Nicotinamide",
+          "bold": true
+        },
+        {
+          "text": ", the amide of vitamin B3, keeps tumour vessels from closing and so targets "
+        },
+        {
+          "text": "acute",
+          "bold": true
+        },
+        {
+          "text": " hypoxia; it is taken by mouth about "
+        },
+        {
+          "text": "1 to 1.5 hours before",
+          "bold": true
+        },
+        {
+          "text": " radiation at about "
+        },
+        {
+          "text": "60 to 80 mg/kg",
+          "bold": true
+        },
+        {
+          "text": ". Nausea and vomiting are its main problem: in the Dutch phase II work about "
+        },
+        {
+          "text": "10%",
+          "bold": true
+        },
+        {
+          "text": " stopped it at the lower dose and about "
+        },
+        {
+          "text": "31%",
+          "bold": true
+        },
+        {
+          "text": " at the higher dose. A University of Florida trial of hyperfractionated radiation with or without carbogen planned 675 patients but enrolled only "
+        },
+        {
+          "text": "101 in 5 years",
+          "bold": true
+        },
+        {
+          "text": " and showed nothing, a reminder that gas breathing is hard to deliver across a department."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-arcon",
+      "content": [
+        {
+          "text": "ARCON",
+          "bold": true
+        },
+        {
+          "text": " combined both ideas with "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "ccelerated "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "adiation to counter repopulation: accelerated radiotherapy, "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "arbogen "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "xygen and "
+        },
+        {
+          "text": "N",
+          "bold": true
+        },
+        {
+          "text": "icotinamide. After a 215-patient phase II study (Kaanders 2002), the Dutch phase III trial ("
+        },
+        {
+          "text": "Janssens, JCO 2012",
+          "bold": true
+        },
+        {
+          "text": ") randomised "
+        },
+        {
+          "text": "345 patients with cT2 to cT4 laryngeal cancer",
+          "bold": true
+        },
+        {
+          "text": " to accelerated radiation with or without carbogen and nicotinamide. "
+        },
+        {
+          "text": "Local control was the same",
+          "bold": true
+        },
+        {
+          "text": ", but "
+        },
+        {
+          "text": "5-year regional control was better with ARCON (93% vs 86%)",
+          "bold": true
+        },
+        {
+          "text": ", and the gain was concentrated in tumours that were "
+        },
+        {
+          "text": "hypoxic on pimonidazole staining",
+          "bold": true
+        },
+        {
+          "text": ". In bladder cancer the same pair (BCON) improved survival; see \"Bladder chemoradiation: sensitisers, BCON, 55 Gy versus 64 Gy, target volumes and adaptive radiation\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-efap",
+      "content": [
+        {
+          "text": "Efaproxiral (RSR13)",
+          "bold": true
+        },
+        {
+          "text": " is an allosteric modifier that binds haemoglobin and shifts the dissociation curve to the right, so more oxygen is released in tissue. A phase III trial of whole-brain radiation with oxygen breathing, with or without daily efaproxiral, in "
+        },
+        {
+          "text": "538 patients with brain metastases",
+          "bold": true
+        },
+        {
+          "text": " (Suh, JCO 2006) showed "
+        },
+        {
+          "text": "no survival gain",
+          "bold": true
+        },
+        {
+          "text": " overall; an apparent benefit in women with breast cancer who reached adequate red-cell drug levels was then tested in the "
+        },
+        {
+          "text": "ENRICH",
+          "bold": true
+        },
+        {
+          "text": " trial (368 patients, 30 Gy in 10 fractions) and "
+        },
+        {
+          "text": "was not confirmed",
+          "bold": true
+        },
+        {
+          "text": ". The drug is not used."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx-arcon",
+      "questionId": "q-hx-arcon"
+    },
+    {
+      "type": "trap",
+      "id": "b-hx-trap-o2",
+      "title": "Where people go wrong: \"just give the patient oxygen\"",
+      "content": [
+        {
+          "text": "Plain oxygen by mask at normal pressure barely raises tumour oxygen because haemoglobin is already nearly saturated, and it does nothing for "
+        },
+        {
+          "text": "acute",
+          "bold": true
+        },
+        {
+          "text": " hypoxia, which is caused by vessels shutting. That is why the regimens that worked paired a gas (carbogen or HBO, for chronic hypoxia) with something else (nicotinamide for acute hypoxia, or the pressure of HBO), and why benefit showed up mainly in "
+        },
+        {
+          "text": "tumours that were hypoxic to start with",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hx-nitro",
+      "level": 1,
+      "text": "Hypoxic cell sensitisers: the nitroimidazoles and nimorazole",
+      "minutes": 13
+    },
+    {
+      "type": "text",
+      "id": "b-hx-nitro-mech",
+      "content": [
+        {
+          "text": "Electron-affinic",
+          "bold": true
+        },
+        {
+          "text": " drugs imitate oxygen: they react with the DNA radical left by radiation and fix the damage in cells that have no oxygen to do it. Because tumour cells do not burn them up the way they consume oxygen, they "
+        },
+        {
+          "text": "diffuse further into hypoxic regions",
+          "bold": true
+        },
+        {
+          "text": ", and in well-oxygenated cells they add nothing, which is the source of selectivity. They must be "
+        },
+        {
+          "text": "in the tumour at the moment of each fraction",
+          "bold": true
+        },
+        {
+          "text": ", so they are given shortly before every treatment. The "
+        },
+        {
+          "text": "2-nitroimidazoles",
+          "bold": true
+        },
+        {
+          "text": " (misonidazole, etanidazole) are more electron-affinic and more potent, but the dose that sensitises is close to the dose that causes "
+        },
+        {
+          "text": "peripheral neuropathy",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "5-nitroimidazoles",
+          "bold": true
+        },
+        {
+          "text": " (metronidazole, "
+        },
+        {
+          "text": "nimorazole",
+          "bold": true
+        },
+        {
+          "text": ") are weaker per gram but far better tolerated, so they can be given "
+        },
+        {
+          "text": "with every fraction",
+          "bold": true
+        },
+        {
+          "text": " at a useful dose."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hx-nitro-table",
+      "caption": "The nitroimidazole trials in head and neck cancer",
+      "rowHeaders": true,
+      "columns": [
+        "Drug and class",
+        "Key randomised trial",
+        "Result",
+        "Limiting toxicity"
+      ],
+      "rows": [
+        {
+          "id": "r-nt-miso",
+          "cells": [
+            [
+              {
+                "text": "Misonidazole",
+                "bold": true
+              },
+              {
+                "text": " (2-nitro, the prototype)"
+              }
+            ],
+            [
+              {
+                "text": "DAHANCA 2 (626 patients, split-course RT); EORTC 22811 (523 patients, three fractions a day)"
+              }
+            ],
+            [
+              {
+                "text": "No overall gain in local control in either"
+              }
+            ],
+            [
+              {
+                "text": "Peripheral neuropathy (serious in about a quarter in DAHANCA 2); total dose capped at about 11 to 12 g/m²"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nt-etan",
+          "cells": [
+            [
+              {
+                "text": "Etanidazole",
+                "bold": true
+              },
+              {
+                "text": " (2-nitro, less fat-soluble)"
+              }
+            ],
+            [
+              {
+                "text": "RTOG 85-27 (521 patients); a European trial (374 patients)"
+              }
+            ],
+            [
+              {
+                "text": "2-year local control 40% in both RTOG arms; Europe: more neurotoxicity, no gain"
+              }
+            ],
+            [
+              {
+                "text": "Neuropathy less than misonidazole but still present"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nt-nimo",
+          "cells": [
+            [
+              {
+                "text": "Nimorazole",
+                "bold": true
+              },
+              {
+                "text": " (5-nitro, a metronidazole relative)"
+              }
+            ],
+            [
+              {
+                "text": "DAHANCA 5 (422 randomised, 414 analysed)"
+              }
+            ],
+            [
+              {
+                "text": "5-year locoregional control "
+              },
+              {
+                "text": "49% vs 33%",
+                "bold": true
+              },
+              {
+                "text": "; overall survival not significantly better"
+              }
+            ],
+            [
+              {
+                "text": "Nausea and vomiting; given with every fraction"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-dahanca5",
+      "content": [
+        {
+          "text": "DAHANCA 5 (Overgaard, Radiother Oncol 1998)",
+          "bold": true
+        },
+        {
+          "text": " was double-blind and placebo-controlled. From 1986 to 1990 it randomised patients with "
+        },
+        {
+          "text": "supraglottic larynx and pharynx",
+          "bold": true
+        },
+        {
+          "text": " carcinoma having conventional radiation, "
+        },
+        {
+          "text": "62 to 68 Gy in 2 Gy fractions, five a week",
+          "bold": true
+        },
+        {
+          "text": ", to "
+        },
+        {
+          "text": "nimorazole 1.2 g/m²",
+          "bold": true
+        },
+        {
+          "text": " or placebo before each fraction. With a median follow-up of over 9 years, "
+        },
+        {
+          "text": "5-year locoregional control was 49% vs 33% (p = 0.002)",
+          "bold": true
+        },
+        {
+          "text": " and cancer-related deaths were fewer. "
+        },
+        {
+          "text": "Overall survival",
+          "bold": true
+        },
+        {
+          "text": " moved the same way ("
+        },
+        {
+          "text": "26% vs 16% at 10 years",
+          "bold": true
+        },
+        {
+          "text": ") but was "
+        },
+        {
+          "text": "not significant",
+          "bold": true
+        },
+        {
+          "text": ", a pattern also seen with misonidazole in DAHANCA 2: hypoxic modification mainly buys locoregional control in a population with many competing deaths. Since then nimorazole has been given with primary radiation or chemoradiation for head and neck squamous cancer "
+        },
+        {
+          "text": "throughout Denmark",
+          "bold": true
+        },
+        {
+          "text": ", later with six fractions a week (DAHANCA 6 and 7) and with weekly cisplatin (DAHANCA 18 phase II, 227 patients, 5-year locoregional control 80%)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-select",
+      "content": [
+        {
+          "text": "Not every tumour benefits. Re-analysis of DAHANCA 5 biopsies with the "
+        },
+        {
+          "text": "15-gene hypoxia classifier (Toustrup, Radiother Oncol 2012)",
+          "bold": true
+        },
+        {
+          "text": " found that nimorazole helped only the tumours classed "
+        },
+        {
+          "text": "\"more hypoxic\"",
+          "bold": true
+        },
+        {
+          "text": " (roughly a third); \"less hypoxic\" tumours gained nothing. "
+        },
+        {
+          "text": "HPV-positive (p16-positive)",
+          "bold": true
+        },
+        {
+          "text": " tumours also showed "
+        },
+        {
+          "text": "no benefit",
+          "bold": true
+        },
+        {
+          "text": " from nimorazole (Lassen, 2010), in keeping with their better response to radiation whatever their oxygen status. So the patient most likely to gain is one with an "
+        },
+        {
+          "text": "HPV-negative, hypoxic",
+          "bold": true
+        },
+        {
+          "text": " tumour. The Danish guideline adds a caveat: registry data on more than 15,000 Danish patients showed benefit whatever the HPV status, so in Denmark the 15-gene profile, not HPV, decides who may skip the drug. The overall evidence for hypoxic modification is summarised by the "
+        },
+        {
+          "text": "Overgaard meta-analysis (Radiother Oncol 2011)",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "32 randomised trials, 4805 patients",
+          "bold": true
+        },
+        {
+          "text": " with head and neck cancer treated by radiation alone; hypoxic modification (oxygen, carbogen, HBO or sensitisers) improved "
+        },
+        {
+          "text": "locoregional control (odds ratio 0.71)",
+          "bold": true
+        },
+        {
+          "text": ", with similar gains in disease-specific survival."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx-dahanca5",
+      "questionId": "q-hx-dahanca5"
+    },
+    {
+      "type": "table",
+      "id": "b-hx-later",
+      "caption": "Nimorazole trials after DAHANCA 5",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Who and what",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-lt-iaea",
+          "cells": [
+            [
+              {
+                "text": "IAEA-HypoX",
+                "bold": true
+              },
+              {
+                "text": " (Hassan Metwally, Radiother Oncol 2015)"
+              }
+            ],
+            [
+              {
+                "text": "Accelerated RT (66 to 70 Gy, six fractions a week) with or without nimorazole; centres in Egypt, Pakistan, Estonia and Slovenia"
+              }
+            ],
+            [
+              {
+                "text": "Planned 600; "
+              },
+              {
+                "text": "104 randomised",
+                "bold": true
+              },
+              {
+                "text": ", 82 analysable; 18-month locoregional failure "
+              },
+              {
+                "text": "33% vs 51% (p = 0.10)",
+                "bold": true
+              },
+              {
+                "text": "; closed for poor accrual"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lt-nimrad",
+          "cells": [
+            [
+              {
+                "text": "NIMRAD",
+                "bold": true
+              },
+              {
+                "text": " (Thomson, IJROBP 2024)"
+              }
+            ],
+            [
+              {
+                "text": "UK, "
+              },
+              {
+                "text": "338",
+                "bold": true
+              },
+              {
+                "text": " patients unfit for concurrent cisplatin or cetuximab (median age 73); IMRT 65 Gy in 30 fractions with nimorazole 1.2 g/m² or placebo"
+              }
+            ],
+            [
+              {
+                "text": "No gain",
+                "bold": true
+              },
+              {
+                "text": " in locoregional control (whole trial HR 0.76, 95% CI 0.48 to 1.21) or survival, overall or in the hypoxic group defined by a "
+              },
+              {
+                "text": "26-gene signature",
+                "bold": true
+              },
+              {
+                "text": "; more nausea"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lt-eortc",
+          "cells": [
+            [
+              {
+                "text": "EORTC 1219 / DAHANCA 29",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Accelerated radiation with cisplatin, with or without nimorazole, in HPV-negative tumours (planned 640)"
+              }
+            ],
+            [
+              {
+                "text": "Closed early with "
+              },
+              {
+                "text": "194",
+                "bold": true
+              },
+              {
+                "text": " patients; 3-year locoregional control favoured nimorazole but not significantly (HR 0.62, 95% CI 0.35 to 1.11); abstract only (2025)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lt-d30",
+          "cells": [
+            [
+              {
+                "text": "DAHANCA 30",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Non-inferiority trial: tumours with a "
+              },
+              {
+                "text": "less hypoxic",
+                "bold": true
+              },
+              {
+                "text": " 15-gene profile randomised to (chemo)radiation with or without nimorazole (about 1120 patients)"
+              }
+            ],
+            [
+              {
+                "text": "Preliminary: 3-year locoregional failure about 15% and 17% in the two arms (HR 0.91, 95% CI 0.67 to 1.24), so leaving it out did not worsen control (2025 Danish guideline; final report awaited)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-newer",
+      "content": [
+        {
+          "text": "The 8e text predates the full NIMRAD report and the newest Danish data.",
+          "bold": true
+        },
+        {
+          "text": " Two points now matter. First, "
+        },
+        {
+          "text": "NIMRAD was negative even in its hypoxic subgroup",
+          "bold": true
+        },
+        {
+          "text": " (139 patients; locoregional HR 0.72, 95% CI 0.36 to 1.44), in older patients treated with modern IMRT and often with incomplete drug intake. Second, the "
+        },
+        {
+          "text": "2025 Danish (DAHANCA) nimorazole guideline",
+          "bold": true
+        },
+        {
+          "text": " still recommends nimorazole with curative radiation or chemoradiation for squamous cancers of the larynx (except stage I glottic), pharynx, oral cavity and sinonasal tract, cites a pooled analysis of the four randomised nimorazole trials (DAHANCA 5, IAEA-HypoX, NIMRAD, DAHANCA 29; 1030 patients) with a "
+        },
+        {
+          "text": "locoregional control HR of 0.70 (95% CI 0.57 to 0.86)",
+          "bold": true
+        },
+        {
+          "text": ", a disease-specific survival HR of 0.79 and no overall survival gain (HR 0.95), and allows nimorazole to be "
+        },
+        {
+          "text": "left out when the 15-gene profile shows a less hypoxic tumour",
+          "bold": true
+        },
+        {
+          "text": ". Outside Denmark (NCCN, ESMO, UK practice) nimorazole is "
+        },
+        {
+          "text": "not part of standard treatment",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hx-nimo-how",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nm-dose",
+          "text": [
+            {
+              "text": "Dose",
+              "bold": true
+            },
+            {
+              "text": ": about "
+            },
+            {
+              "text": "1.2 g/m²",
+              "bold": true
+            },
+            {
+              "text": " by mouth before the first fraction of the day (in Denmark 1.5, 2.0 or 2.5 g by body surface band); before a second daily fraction a flat 1 g. The course total is about 36 g/m² and should not pass 40 g/m² or 75 g (Danish guideline 2025)."
+            }
+          ]
+        },
+        {
+          "id": "i-nm-time",
+          "text": [
+            {
+              "text": "Timing",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "90 minutes (give or take 30) before",
+              "bold": true
+            },
+            {
+              "text": " the fraction, so the plasma peak (median about 60 minutes after the dose; half-life about 3.4 hours) coincides with treatment. A small meal is allowed."
+            }
+          ]
+        },
+        {
+          "id": "i-nm-tox",
+          "text": [
+            {
+              "text": "Side effects",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "nausea and vomiting",
+              "bold": true
+            },
+            {
+              "text": " are the main problem (treat with antiemetics before reducing the dose); transient flushing; "
+            },
+            {
+              "text": "skin rash",
+              "bold": true
+            },
+            {
+              "text": " in about 8% (stop the drug); paraesthesia (pause or stop, remembering cisplatin as a cause); central nervous symptoms (stop)."
+            },
+            {
+              "text": " Only about 60% of patients complete the full planned course, mostly because of nausea."
+            }
+          ]
+        },
+        {
+          "id": "i-nm-ci",
+          "text": [
+            {
+              "text": "Contraindications",
+              "bold": true
+            },
+            {
+              "text": ": liver dysfunction, pregnancy and breastfeeding. Consider pausing "
+            },
+            {
+              "text": "disulfiram",
+              "bold": true
+            },
+            {
+              "text": " during treatment (acute confusion is described with metronidazole); alcohol itself is not a contraindication. Interactions are assumed to be those of metronidazole (warfarin, phenytoin, cimetidine)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hx-pearl-nimo",
+      "content": [
+        {
+          "text": "Nimorazole in one line:",
+          "bold": true
+        },
+        {
+          "text": " an oral, cheap 5-nitroimidazole taken about 90 minutes before each fraction that raised "
+        },
+        {
+          "text": "locoregional control by 16 percentage points in DAHANCA 5",
+          "bold": true
+        },
+        {
+          "text": " without a significant survival gain, helps "
+        },
+        {
+          "text": "hypoxic tumours (best shown in HPV-negative disease)",
+          "bold": true
+        },
+        {
+          "text": " tumours, and is standard "
+        },
+        {
+          "text": "only in Denmark",
+          "bold": true
+        },
+        {
+          "text": " after NIMRAD failed to confirm it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx-select",
+      "questionId": "q-hx-select"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx-nimrad",
+      "questionId": "q-hx-nimrad"
+    },
+    {
+      "type": "trap",
+      "id": "b-hx-trap-names",
+      "title": "Where people go wrong: nimorazole and nimotuzumab",
+      "content": [
+        {
+          "text": "The names look alike and both appear in Indian head and neck practice discussions. "
+        },
+        {
+          "text": "Nimorazole",
+          "bold": true
+        },
+        {
+          "text": " is a small oral "
+        },
+        {
+          "text": "nitroimidazole",
+          "bold": true
+        },
+        {
+          "text": " hypoxic sensitiser (DAHANCA 5). "
+        },
+        {
+          "text": "Nimotuzumab",
+          "bold": true
+        },
+        {
+          "text": " is an intravenous "
+        },
+        {
+          "text": "anti-EGFR monoclonal antibody",
+          "bold": true
+        },
+        {
+          "text": "; the Tata Memorial phase III trial added it to weekly cisplatin chemoradiation. They have nothing in common in mechanism, toxicity or evidence."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hx-cytotox",
+      "level": 1,
+      "text": "Hypoxic cytotoxins: mitomycin, porfiromycin and tirapazamine",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hx-cyto-concept",
+      "content": [
+        {
+          "text": "A second strategy is to "
+        },
+        {
+          "text": "kill hypoxic cells with a drug",
+          "bold": true
+        },
+        {
+          "text": " rather than make them radiosensitive. "
+        },
+        {
+          "text": "Bioreductive prodrugs",
+          "bold": true
+        },
+        {
+          "text": " are activated by reductase enzymes; in oxic cells oxygen reverses the first reduction step (a \"futile cycle\"), while in hypoxic cells the reduction goes on to a toxic species. Such a drug is "
+        },
+        {
+          "text": "complementary",
+          "bold": true
+        },
+        {
+          "text": " to radiation: radiation kills the oxic cells, the drug kills the hypoxic ones. Because the drug is itself the killer, it works whether it is given "
+        },
+        {
+          "text": "before or after",
+          "bold": true
+        },
+        {
+          "text": " the fraction, unlike an oxygen-mimetic sensitiser. Its value depends on how "
+        },
+        {
+          "text": "selective",
+          "bold": true
+        },
+        {
+          "text": " it is (the ratio of aerobic to hypoxic doses for equal kill), how many effective doses can be given during a course, and whether the tumour "
+        },
+        {
+          "text": "is hypoxic at all",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-mmc",
+      "content": [
+        {
+          "text": "Mitomycin C",
+          "bold": true
+        },
+        {
+          "text": " is an alkylating agent that is activated more in hypoxia, though its selectivity is modest. It is a standard partner of radiation and 5-FU in "
+        },
+        {
+          "text": "anal cancer",
+          "bold": true
+        },
+        {
+          "text": " (and of 5-FU in BC2001 for bladder). In head and neck cancer the "
+        },
+        {
+          "text": "Yale trials",
+          "bold": true
+        },
+        {
+          "text": " (Haffty, 195 patients, mostly pre- or postoperative radiation to about 68 Gy) found that mitomycin on the first and last weeks of radiation raised "
+        },
+        {
+          "text": "locoregional recurrence-free survival from 54% to 76%",
+          "bold": true
+        },
+        {
+          "text": ", without a significant survival gain. The "
+        },
+        {
+          "text": "Vienna V-CHART trial",
+          "bold": true
+        },
+        {
+          "text": " (Dobrowsky, 239 patients, mostly T3 to T4 and node-positive) gave 55.3 Gy in 17 days (a 2.5 Gy first fraction, then 1.65 Gy twice daily) with or without a single "
+        },
+        {
+          "text": "mitomycin 20 mg/m²",
+          "bold": true
+        },
+        {
+          "text": " dose on day 5: "
+        },
+        {
+          "text": "3-year locoregional control 48% with mitomycin vs 32% without and 31% for conventional 70 Gy",
+          "bold": true
+        },
+        {
+          "text": ", with survival 41%, 31% and 24%. Confluent mucositis was 90% in both accelerated arms. "
+        },
+        {
+          "text": "Porfiromycin",
+          "bold": true
+        },
+        {
+          "text": ", a more hypoxia-selective relative, did "
+        },
+        {
+          "text": "worse than mitomycin",
+          "bold": true
+        },
+        {
+          "text": " in a Yale phase III trial (5-year local relapse-free survival 72.7% vs 91.6%), a reminder that mitomycin also kills oxic cells. These regimens are now rarely used in head and neck cancer, where cisplatin is standard."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-tpz",
+      "content": [
+        {
+          "text": "Tirapazamine",
+          "bold": true
+        },
+        {
+          "text": " (a benzotriazine di-N-oxide) is the purest hypoxic cytotoxin to reach phase III. In hypoxia a one-electron reduction makes a radical that breaks DNA, mostly as "
+        },
+        {
+          "text": "double-strand breaks",
+          "bold": true
+        },
+        {
+          "text": "; it needs "
+        },
+        {
+          "text": "about 25 to 200 times more drug",
+          "bold": true
+        },
+        {
+          "text": " to kill aerobic cells to the same degree. It also adds to cisplatin's effect. In the Trans-Tasman "
+        },
+        {
+          "text": "TROG 98.02",
+          "bold": true
+        },
+        {
+          "text": " randomised phase II trial (Rischin, JCO 2005), chemoradiation with cisplatin and tirapazamine gave "
+        },
+        {
+          "text": "3-year failure-free locoregional control of 84% vs 66%",
+          "bold": true
+        },
+        {
+          "text": " with cisplatin and 5-FU (p = 0.07). In its "
+        },
+        {
+          "text": "FMISO PET substudy",
+          "bold": true
+        },
+        {
+          "text": " (45 patients), "
+        },
+        {
+          "text": "hypoxic",
+          "bold": true
+        },
+        {
+          "text": " tumours treated without tirapazamine failed locally in "
+        },
+        {
+          "text": "8 of 13",
+          "bold": true
+        },
+        {
+          "text": ", against "
+        },
+        {
+          "text": "1 of 19",
+          "bold": true
+        },
+        {
+          "text": " with tirapazamine; non-hypoxic tumours did well either way. That is exactly what a hypoxia-targeted drug should do."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-headstart",
+      "content": [
+        {
+          "text": "Then came "
+        },
+        {
+          "text": "HeadSTART (TROG 02.02; Rischin, JCO 2010)",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "861 patients",
+          "bold": true
+        },
+        {
+          "text": ", 70 Gy with cisplatin, with or without tirapazamine. "
+        },
+        {
+          "text": "2-year overall survival was 65.7% vs 66.2%",
+          "bold": true
+        },
+        {
+          "text": ": no difference in survival, failure-free survival, locoregional failure or quality of life. Two lessons. Patients were "
+        },
+        {
+          "text": "not selected for hypoxia",
+          "bold": true
+        },
+        {
+          "text": ", and many (including HPV-positive oropharynx) probably had little to target. And central review found that "
+        },
+        {
+          "text": "about 12% of patients had major radiation planning deficiencies",
+          "bold": true
+        },
+        {
+          "text": ", and these patients did much worse (Peters, JCO 2010): poor radiotherapy quality can swamp a drug effect, which is why trials now enforce radiotherapy quality assurance. A further phase III trial closed early because of excess early deaths with the combination, and a cervix trial of cisplatin chemoradiation with tirapazamine (GOG 219) also showed no gain."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx-tpz",
+      "questionId": "q-hx-tpz"
+    },
+    {
+      "type": "text",
+      "id": "b-hx-newpro",
+      "content": [
+        {
+          "text": "Later hypoxia-activated prodrugs met the same fate. "
+        },
+        {
+          "text": "Evofosfamide (TH-302)",
+          "bold": true
+        },
+        {
+          "text": ", a 2-nitroimidazole linked to a mustard, failed in phase III trials in pancreatic cancer and soft tissue sarcoma (with chemotherapy, not radiation). The current view is that a hypoxia drug should be tested only in tumours "
+        },
+        {
+          "text": "shown to be hypoxic",
+          "bold": true
+        },
+        {
+          "text": " (PET or gene signature), and that the same imaging can guide "
+        },
+        {
+          "text": "dose painting",
+          "bold": true
+        },
+        {
+          "text": ": a radiation boost to the FMISO-avid subvolume, which remains a research approach."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hx-pearl-select",
+      "content": [
+        {
+          "text": "Hypoxia drugs keep passing phase II and failing phase III.",
+          "bold": true
+        },
+        {
+          "text": " The usual reason is dilution: unselected patients, HPV-positive tumours that respond anyway, and variable radiotherapy quality. Trials that measured hypoxia (ARCON with pimonidazole, the tirapazamine FMISO substudy, DAHANCA 5 with the 15-gene classifier) found the benefit where the hypoxia was."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx-headstart",
+      "questionId": "q-hx-headstart"
+    },
+    {
+      "type": "heading",
+      "id": "h-hx-other",
+      "level": 1,
+      "text": "Other sensitisers in the chapter: drugs, antibodies, DNA repair inhibitors, nanoparticles, and India",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-hx-other-table",
+      "caption": "How other agents sensitise tumours to radiation, and where they stand",
+      "rowHeaders": true,
+      "columns": [
+        "Agent",
+        "How it sensitises",
+        "Where it stands"
+      ],
+      "rows": [
+        {
+          "id": "r-ot-cis",
+          "cells": [
+            [
+              {
+                "text": "Cisplatin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Platinum adducts block repair of radiation damage; cell-cycle effects"
+              }
+            ],
+            [
+              {
+                "text": "Standard concurrent drug in head and neck, cervix, lung and other sites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ot-tax",
+          "cells": [
+            [
+              {
+                "text": "Taxanes",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hold cells in G2/M, the most radiosensitive phase"
+              }
+            ],
+            [
+              {
+                "text": "Used with radiation in lung, oesophagus, head and neck"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ot-fu",
+          "cells": [
+            [
+              {
+                "text": "5-FU and capecitabine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Slow repair of double-strand breaks; remove S-phase resistance"
+              }
+            ],
+            [
+              {
+                "text": "Standard in rectal, anal, pancreatic and oesophageal chemoradiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ot-triap",
+          "cells": [
+            [
+              {
+                "text": "Triapine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ribonucleotide reductase inhibitor: starves repair of DNA building blocks"
+              }
+            ],
+            [
+              {
+                "text": "Promising in cervix phase II; tested in phase III (NRG-GY006); not standard"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ot-egfr",
+          "cells": [
+            [
+              {
+                "text": "Cetuximab, nimotuzumab",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Block EGFR survival signalling and repair"
+              }
+            ],
+            [
+              {
+                "text": "Cetuximab inferior to cisplatin; nimotuzumab added to weekly cisplatin in an Indian phase III trial"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ot-iap",
+          "cells": [
+            [
+              {
+                "text": "IAP inhibitors (SMAC mimetics)",
+                "bold": true
+              },
+              {
+                "text": ": birinapant, xevinapant"
+              }
+            ],
+            [
+              {
+                "text": "Release the brake on apoptosis"
+              }
+            ],
+            [
+              {
+                "text": "Xevinapant "
+              },
+              {
+                "text": "worse",
+                "bold": true
+              },
+              {
+                "text": " than placebo with chemoradiation in phase III (2025)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ot-ddr",
+          "cells": [
+            [
+              {
+                "text": "ATR and ATM inhibitors",
+                "bold": true
+              },
+              {
+                "text": " (berzosertib, elimusertib)"
+              }
+            ],
+            [
+              {
+                "text": "Stop the damage checkpoint so cells divide with unrepaired DNA"
+              }
+            ],
+            [
+              {
+                "text": "Phase I with radiation; dose finding"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ot-np",
+          "cells": [
+            [
+              {
+                "text": "Hafnium oxide nanoparticles (NBTXR3)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "High atomic number (Z = 72) injected into the tumour raises local energy absorption"
+              }
+            ],
+            [
+              {
+                "text": "Doubled pathological complete response in preoperative sarcoma RT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ot-ht",
+          "cells": [
+            [
+              {
+                "text": "Hyperthermia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Reoxygenation, repair inhibition, kills hypoxic acidic cells"
+              }
+            ],
+            [
+              {
+                "text": "See \"Hyperthermia with radiation and chemotherapy: biology, CEM43 thermal dose, devices and the randomised trials\""
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-cetux",
+      "content": [
+        {
+          "text": "Cetuximab",
+          "bold": true
+        },
+        {
+          "text": " proved that a targeted drug could improve radiation: in the "
+        },
+        {
+          "text": "Bonner trial",
+          "bold": true
+        },
+        {
+          "text": " (mostly accelerated radiation; oral cavity excluded) "
+        },
+        {
+          "text": "2-year locoregional control was 56% vs 48%",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "5-year overall survival 45.6% vs 36.4%",
+          "bold": true
+        },
+        {
+          "text": ". It did not survive comparison with cisplatin. In HPV-positive oropharynx, "
+        },
+        {
+          "text": "RTOG 1016",
+          "bold": true
+        },
+        {
+          "text": " (5-year overall survival 77.9% with cetuximab vs 84.5% with cisplatin) and "
+        },
+        {
+          "text": "De-ESCALaTE",
+          "bold": true
+        },
+        {
+          "text": " both found cetuximab "
+        },
+        {
+          "text": "inferior",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "RTOG 0522",
+          "bold": true
+        },
+        {
+          "text": " found no gain from adding cetuximab to cisplatin chemoradiation, with more toxicity. The details are in \"Locally advanced head and neck cancer: postoperative chemoradiation and choosing cisplatin, cetuximab or induction\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx-xevi",
+      "content": [
+        {
+          "text": "Newer than the 8e text:",
+          "bold": true
+        },
+        {
+          "text": " the chapter describes IAP antagonists and nanoparticles as promising. Since then, "
+        },
+        {
+          "text": "TrilynX (Bourhis, JCO 2025)",
+          "bold": true
+        },
+        {
+          "text": " randomised "
+        },
+        {
+          "text": "730 patients",
+          "bold": true
+        },
+        {
+          "text": " to cisplatin chemoradiation with "
+        },
+        {
+          "text": "xevinapant",
+          "bold": true
+        },
+        {
+          "text": " or placebo and was stopped: event-free survival (HR 1.33) and "
+        },
+        {
+          "text": "overall survival (HR 1.39) were worse",
+          "bold": true
+        },
+        {
+          "text": " with xevinapant. For "
+        },
+        {
+          "text": "NBTXR3",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "Act.In.Sarc",
+          "bold": true
+        },
+        {
+          "text": " trial (Bonvalot, Lancet Oncol 2019; "
+        },
+        {
+          "text": "180 patients",
+          "bold": true
+        },
+        {
+          "text": ", 50 Gy in 25 fractions before surgery for limb or trunk sarcoma) showed "
+        },
+        {
+          "text": "pathological complete response 16% vs 8%",
+          "bold": true
+        },
+        {
+          "text": ", with similar wound complications (about 9% in each arm); a phase III trial in older, cisplatin-ineligible head and neck patients (NANORAY-312) is under way. The physics point: at megavoltage energies the extra dose from a high-Z material comes from the low-energy part of the spectrum and secondary electrons near the particles, so the effect is local and depends on how much material stays in the tumour."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hx-india",
+      "content": [
+        {
+          "text": "There is no published Indian randomised trial of nimorazole",
+          "bold": true
+        },
+        {
+          "text": " that we could find (search of Europe PMC and trial registries, December 2026), and the drug is not part of Indian guidelines. The trial built for low- and middle-income settings, "
+        },
+        {
+          "text": "IAEA-HypoX",
+          "bold": true
+        },
+        {
+          "text": ", recruited in "
+        },
+        {
+          "text": "Egypt, Pakistan, Estonia and Slovenia",
+          "bold": true
+        },
+        {
+          "text": ", reached only 104 of 600 patients and had incomplete data; its authors concluded that multinational drug-with-radiation trials in such settings meet problems that are hard to control. The clinical case for testing it in India is real: most Indian head and neck cancers are "
+        },
+        {
+          "text": "HPV-negative oral cavity, oropharynx and hypopharynx",
+          "bold": true
+        },
+        {
+          "text": " tumours, "
+        },
+        {
+          "text": "anaemia",
+          "bold": true
+        },
+        {
+          "text": " is common, and many patients are "
+        },
+        {
+          "text": "unfit for cisplatin",
+          "bold": true
+        },
+        {
+          "text": " and get radiation alone, the group nimorazole was meant for. But NIMRAD, in exactly such an unfit group, was negative, so it should not be used outside a trial. Indian hypoxia work so far: "
+        },
+        {
+          "text": "Tata Memorial Centre",
+          "bold": true
+        },
+        {
+          "text": " correlated "
+        },
+        {
+          "text": "FMISO PET",
+          "bold": true
+        },
+        {
+          "text": " with tissue markers (HIF-1α, CA-IX, GLUT1) in head and neck cancer (2021); the TMC "
+        },
+        {
+          "text": "nimotuzumab",
+          "bold": true
+        },
+        {
+          "text": " phase III trial (536 patients, weekly cisplatin 30 mg/m² with or without nimotuzumab) is the main Indian randomised sensitiser trial; and a 2026 network meta-analysis from Bengaluru (RADIANCE-NMA, 44 trials) found platinum-based chemoradiation, including weekly cisplatin, the most effective radiosensitising approach, with no survival gain from cetuximab or added immunotherapy. In daily practice, "
+        },
+        {
+          "text": "correct anaemia before and during radiation",
+          "bold": true
+        },
+        {
+          "text": " and keep overall treatment time short."
+        }
+      ],
+      "sources": [
+        "Hassan Metwally MA et al. Radiother Oncol 2015;116:15-20 (IAEA-HypoX)",
+        "Thomson DJ et al. Int J Radiat Oncol Biol Phys 2024;119:771-782 (NIMRAD)",
+        "Tata Memorial Centre FMISO PET biomarker study, 2021 (PMC8488888)",
+        "Patil VM et al. J Clin Oncol 2019;37:1671-1678 (TMC nimotuzumab phase III, 536 patients)",
+        "RADIANCE-NMA, EClinicalMedicine 2026;101:104263"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx-xevi",
+      "questionId": "q-hx-xevi"
+    },
+    {
+      "type": "summary",
+      "id": "b-hx-summary",
+      "points": [
+        {
+          "id": "p-hx-tr",
+          "text": [
+            {
+              "text": "A modifier is worth giving only if it widens the gap between tumour control and complication curves, net of its own toxicity."
+            }
+          ]
+        },
+        {
+          "id": "p-hx-oer",
+          "text": [
+            {
+              "text": "Oxygen fixes radiation damage; anoxic cells need about 2.5 to 3 times the dose. Half-maximal sensitivity at about 3 mm Hg."
+            }
+          ]
+        },
+        {
+          "id": "p-hx-types",
+          "text": [
+            {
+              "text": "Chronic hypoxia is diffusion-limited (carbogen, HBO); acute hypoxia is perfusion-limited (nicotinamide)."
+            }
+          ]
+        },
+        {
+          "id": "p-hx-measure",
+          "text": [
+            {
+              "text": "Hypoxia is found by electrodes, pimonidazole, PET (FMISO, FAZA) or gene signatures (Danish 15-gene, UK 26-gene)."
+            }
+          ]
+        },
+        {
+          "id": "p-hx-arcon",
+          "text": [
+            {
+              "text": "ARCON (laryngeal, 345 patients): local control same; 5-year regional control 93% vs 86%, gain in hypoxic tumours."
+            }
+          ]
+        },
+        {
+          "id": "p-hx-d5",
+          "text": [
+            {
+              "text": "DAHANCA 5: nimorazole 1.2 g/m² before each fraction; 5-year locoregional control 49% vs 33%; overall survival not significant."
+            }
+          ]
+        },
+        {
+          "id": "p-hx-sel",
+          "text": [
+            {
+              "text": "Nimorazole helps hypoxic, HPV-negative tumours; standard only in Denmark; NIMRAD (unfit patients, IMRT) negative."
+            }
+          ]
+        },
+        {
+          "id": "p-hx-meta",
+          "text": [
+            {
+              "text": "Overgaard meta-analysis: 32 trials, 4805 patients; hypoxic modification improves locoregional control (OR 0.71)."
+            }
+          ]
+        },
+        {
+          "id": "p-hx-tpz",
+          "text": [
+            {
+              "text": "Tirapazamine: hypoxic cytotoxin; phase II and FMISO substudy promising; HeadSTART (861) negative, 12% major RT deviations."
+            }
+          ]
+        },
+        {
+          "id": "p-hx-mmc",
+          "text": [
+            {
+              "text": "Mitomycin C with radiation (Yale, V-CHART) improved locoregional control; porfiromycin was worse than mitomycin."
+            }
+          ]
+        },
+        {
+          "id": "p-hx-new",
+          "text": [
+            {
+              "text": "Since the 8e: xevinapant harmed (TrilynX 2025); NBTXR3 doubled sarcoma pCR (16% vs 8%)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hx-oer",
+      "stem": [
+        {
+          "text": "Cells irradiated in nitrogen need 7.5 Gy to reach the same surviving fraction that 2.5 Gy gives in air. What does this show, and at about what oxygen tension is half of the full oxygen effect already present?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "An OER of 3; about 3 mm Hg (0.5% oxygen)"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "An OER of 3; about 40 mm Hg, normal venous blood"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "An OER of 0.33; about 3 mm Hg"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "An OER of 3; only at 760 mm Hg (pure oxygen)"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Venous pO2 feels like the natural cut-off, but cells are already almost fully sensitive at 10 to 20 mm Hg."
+            }
+          ],
+          "C": [
+            {
+              "text": "The OER is written as hypoxic dose over oxic dose, so it is above 1."
+            }
+          ],
+          "D": [
+            {
+              "text": "More oxygen than air adds almost nothing; the curve is steep only at very low tensions."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "OER",
+            "bold": true
+          },
+          {
+            "text": " is the dose under hypoxia divided by the dose in air for the same effect: 7.5 / 2.5 = "
+          },
+          {
+            "text": "3",
+            "bold": true
+          },
+          {
+            "text": ". Sensitivity rises steeply at very low oxygen: it is half way to fully oxic at about "
+          },
+          {
+            "text": "3 mm Hg (0.5%)",
+            "bold": true
+          },
+          {
+            "text": ", so only severely hypoxic cells are truly protected."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "OER = hypoxic dose / oxic dose, about 3."
+            }
+          ],
+          [
+            {
+              "text": "Half the oxygen effect by 3 mm Hg."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Too high; cells are near fully sensitive well below venous pO2."
+            }
+          ],
+          "C": [
+            {
+              "text": "Ratio inverted."
+            }
+          ],
+          "D": [
+            {
+              "text": "Air is already enough."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th edition"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 29"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "hypoxia"
+      ],
+      "teaches": [
+        "b-hx-oxygen"
+      ]
+    },
+    {
+      "id": "q-hx-acute",
+      "stem": [
+        {
+          "text": "A tumour has cells that are hypoxic for 20 minutes because a vessel transiently shuts, then reoxygenate. Which agent in the ARCON and BCON regimens is aimed at this kind of hypoxia?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Carbogen"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Nicotinamide"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Hyperbaric oxygen"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Correcting anaemia by transfusion"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Carbogen is the best-known part of the regimen, but it raises blood oxygen delivery, which helps diffusion-limited (chronic) hypoxia."
+            }
+          ],
+          "C": [
+            {
+              "text": "HBO raises dissolved oxygen; that does not help when no blood is flowing."
+            }
+          ],
+          "D": [
+            {
+              "text": "More haemoglobin helps only where blood flows."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Transient vessel closure causes "
+          },
+          {
+            "text": "acute (perfusion-limited) hypoxia",
+            "bold": true
+          },
+          {
+            "text": ". "
+          },
+          {
+            "text": "Nicotinamide",
+            "bold": true
+          },
+          {
+            "text": ", a vitamin B3 amide, reduces these flow fluctuations. "
+          },
+          {
+            "text": "Carbogen",
+            "bold": true
+          },
+          {
+            "text": " and HBO increase oxygen delivered by flowing blood and so target "
+          },
+          {
+            "text": "chronic (diffusion-limited)",
+            "bold": true
+          },
+          {
+            "text": " hypoxia; ARCON and BCON pair the two."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Carbogen: chronic. Nicotinamide: acute."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Chronic hypoxia."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Chronic hypoxia; no flow, no benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "Needs flow."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez and Brady 8e, chapter 29"
+          },
+          {
+            "source": "Janssens GO et al. J Clin Oncol 2012;30:1777-83"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "hypoxia"
+      ],
+      "teaches": [
+        "b-hx-types"
+      ]
+    },
+    {
+      "id": "q-hx-arcon",
+      "stem": [
+        {
+          "text": "In the Dutch phase III ARCON trial in cT2 to cT4 laryngeal cancer, what did adding carbogen and nicotinamide to accelerated radiation achieve?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Better local control and overall survival in all patients"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "No change in local control, better regional control, mainly in hypoxic tumours"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No benefit in any end point; trial stopped for toxicity"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Better laryngectomy-free survival only in HPV-positive tumours"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Hypoxic modification trials often show a locoregional gain, so a sweeping benefit sounds right, but local control was the same and survival did not differ."
+            }
+          ],
+          "C": [
+            {
+              "text": "Nicotinamide caused nausea, but the trial completed and showed a regional benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "HPV is an oropharynx marker; this was a laryngeal trial."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Janssens (JCO 2012)",
+            "bold": true
+          },
+          {
+            "text": ": 345 patients; local control was unchanged, "
+          },
+          {
+            "text": "5-year regional control 93% vs 86%",
+            "bold": true
+          },
+          {
+            "text": ", and the gain was concentrated in tumours "
+          },
+          {
+            "text": "hypoxic on pimonidazole staining",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "ARCON: regional, not local; hypoxic tumours."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Overstated."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not stopped; one end point improved."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong site and marker."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Janssens GO et al. J Clin Oncol 2012;30:1777-83"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "hypoxia"
+      ],
+      "teaches": [
+        "b-hx-arcon"
+      ]
+    },
+    {
+      "id": "q-hx-dahanca5",
+      "stem": [
+        {
+          "text": "In DAHANCA 5, nimorazole or placebo was given with conventional radiation for supraglottic and pharyngeal cancer. What was the main result?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5-year locoregional control 49% vs 33%, without a significant overall survival gain"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Overall survival improved by 15 percentage points at 5 years"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No benefit, but severe neuropathy in a quarter of patients"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Locoregional control improved only in HPV-positive tumours"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "A large locoregional gain makes a survival gain feel inevitable, but overall survival was not significantly better (26% vs 16% at 10 years)."
+            }
+          ],
+          "C": [
+            {
+              "text": "That describes misonidazole in DAHANCA 2."
+            }
+          ],
+          "D": [
+            {
+              "text": "Later analysis found no benefit in p16-positive tumours."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "DAHANCA 5",
+            "bold": true
+          },
+          {
+            "text": " (414 analysed): "
+          },
+          {
+            "text": "5-year locoregional control 49% vs 33% (p = 0.002)",
+            "bold": true
+          },
+          {
+            "text": ", fewer cancer deaths, and an overall survival trend that was not significant. Nimorazole has been standard in Denmark since."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "DAHANCA 5: 49 vs 33."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Survival gain not significant."
+            }
+          ],
+          "C": [
+            {
+              "text": "Misonidazole result."
+            }
+          ],
+          "D": [
+            {
+              "text": "The reverse."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Overgaard J et al. Radiother Oncol 1998;46:135-146"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "trials",
+        "hypoxia"
+      ],
+      "teaches": [
+        "b-hx-dahanca5"
+      ]
+    },
+    {
+      "id": "q-hx-select",
+      "stem": [
+        {
+          "text": "Which patient with locally advanced head and neck cancer, treated with radiation in a hypoxia-modification trial, is most likely to benefit from nimorazole?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "p16-positive oropharynx cancer with a 'less hypoxic' 15-gene profile"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "p16-negative hypopharynx cancer with a 'more hypoxic' 15-gene profile"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Any patient with haemoglobin above 14 g/dL"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A patient after complete resection with negative margins"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "HPV-positive tumours are often bulky with necrotic nodes, which looks hypoxic, but they did not benefit, and a less hypoxic profile predicts no gain."
+            }
+          ],
+          "C": [
+            {
+              "text": "High haemoglobin predicts better control in general; it does not select for nimorazole benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "After complete resection there is no gross hypoxic tumour to sensitise."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In DAHANCA 5 re-analyses, benefit was limited to tumours that were "
+          },
+          {
+            "text": "'more hypoxic' on the 15-gene classifier",
+            "bold": true
+          },
+          {
+            "text": " and to "
+          },
+          {
+            "text": "p16-negative",
+            "bold": true
+          },
+          {
+            "text": " tumours. The Danish guideline now allows nimorazole to be "
+          },
+          {
+            "text": "left out for less hypoxic tumours",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Nimorazole: hypoxic and HPV-negative."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No benefit expected."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not a selector."
+            }
+          ],
+          "D": [
+            {
+              "text": "No macroscopic disease."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Toustrup K et al. Radiother Oncol 2012 (15-gene classifier in DAHANCA 5)"
+          },
+          {
+            "source": "Lassen P et al. Radiother Oncol 2010 (p16 and nimorazole)"
+          },
+          {
+            "source": "DAHANCA nimorazole guideline 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypoxia",
+        "biomarkers"
+      ],
+      "teaches": [
+        "b-hx-select",
+        "b-hx-newer"
+      ]
+    },
+    {
+      "id": "q-hx-nimrad",
+      "stem": [
+        {
+          "text": "Why has the UK NIMRAD trial weakened the case for nimorazole outside Denmark?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It found more locoregional failures with nimorazole"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It showed no gain with IMRT in patients unfit for chemotherapy, even in tumours hypoxic by gene signature"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It closed after 50 patients because of neuropathy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It used nimorazole only after radiation, so it tested the wrong schedule"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Negative trials are often remembered as harmful; NIMRAD showed no difference, not harm."
+            }
+          ],
+          "C": [
+            {
+              "text": "Nimorazole's problem is nausea, not neuropathy, and NIMRAD completed accrual (338 patients)."
+            }
+          ],
+          "D": [
+            {
+              "text": "Nimorazole was taken before each fraction, the correct timing."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "NIMRAD",
+            "bold": true
+          },
+          {
+            "text": " (338 patients, median age 73, IMRT 65 Gy in 30) found "
+          },
+          {
+            "text": "no gain in locoregional control or survival",
+            "bold": true
+          },
+          {
+            "text": ", overall or in the "
+          },
+          {
+            "text": "26-gene hypoxic subgroup",
+            "bold": true
+          },
+          {
+            "text": " (HR 0.72, not significant), with more nausea."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "NIMRAD: older, unfit, IMRT, negative."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No harm shown."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Completed; toxicity was nausea."
+            }
+          ],
+          "D": [
+            {
+              "text": "Given before each fraction."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Thomson DJ et al. Int J Radiat Oncol Biol Phys 2024;119:771-782"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "hypoxia"
+      ],
+      "teaches": [
+        "b-hx-later",
+        "b-hx-newer"
+      ]
+    },
+    {
+      "id": "q-hx-tpz",
+      "stem": [
+        {
+          "text": "Unlike nimorazole, tirapazamine improved tumour kill in animal studies whether it was given before or after the radiation fraction. Why?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It is a free radical scavenger"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It is itself toxic to hypoxic cells after bioreduction, so it need not be present at the instant of irradiation"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It has a very long half-life, so it is always present"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It works only on oxygenated cells"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Scavengers protect cells; that is how amifostine works, not tirapazamine."
+            }
+          ],
+          "C": [
+            {
+              "text": "Half-life is not the reason; the mechanism is direct hypoxic cytotoxicity."
+            }
+          ],
+          "D": [
+            {
+              "text": "Oxic cells are the ones radiation kills; tirapazamine targets the hypoxic ones."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Oxygen-mimetic sensitisers must be in the cell "
+          },
+          {
+            "text": "during",
+            "bold": true
+          },
+          {
+            "text": " the fraction to fix damage. "
+          },
+          {
+            "text": "Tirapazamine",
+            "bold": true
+          },
+          {
+            "text": " is a "
+          },
+          {
+            "text": "hypoxic cytotoxin",
+            "bold": true
+          },
+          {
+            "text": ": reduced in hypoxia to a DNA-breaking radical, it kills hypoxic cells "
+          },
+          {
+            "text": "on its own",
+            "bold": true
+          },
+          {
+            "text": ", so timing around the fraction matters little."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Sensitiser: be there at the moment. Cytotoxin: kills on its own."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Protector mechanism."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the mechanism."
+            }
+          ],
+          "D": [
+            {
+              "text": "Opposite."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez and Brady 8e, chapter 29"
+          },
+          {
+            "source": "Brown JM. Br J Cancer 1993 (tirapazamine)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "pharmacology"
+      ],
+      "teaches": [
+        "b-hx-cyto-concept",
+        "b-hx-tpz"
+      ]
+    },
+    {
+      "id": "q-hx-headstart",
+      "stem": [
+        {
+          "text": "HeadSTART (861 patients) found no benefit from adding tirapazamine to cisplatin chemoradiation. Which finding from this trial has changed how radiation trials are run?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Tirapazamine caused fatal neuropathy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "About 12% of patients had major radiotherapy planning deficiencies, with much worse outcomes"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "HPV-positive patients did worse with tirapazamine"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "FMISO PET was mandatory and failed to predict outcome"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Neuropathy is the 2-nitroimidazole toxicity."
+            }
+          ],
+          "C": [
+            {
+              "text": "Plausible given dilution by HPV-positive tumours, but this was not the headline finding."
+            }
+          ],
+          "D": [
+            {
+              "text": "FMISO PET was a substudy of the earlier phase II trial, where it did predict benefit."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The TROG review ("
+          },
+          {
+            "text": "Peters, JCO 2010",
+            "bold": true
+          },
+          {
+            "text": ") found major planning deficiencies in about "
+          },
+          {
+            "text": "12%",
+            "bold": true
+          },
+          {
+            "text": ", with markedly worse locoregional control and survival. Poor radiotherapy can hide or mimic a drug effect, so modern trials build in "
+          },
+          {
+            "text": "radiotherapy quality assurance",
+            "bold": true
+          },
+          {
+            "text": " (dummy runs, prospective case review)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "HeadSTART: the lesson was RT quality."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong drug class."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the main finding."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong trial."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Rischin D et al. J Clin Oncol 2010 (HeadSTART)"
+          },
+          {
+            "source": "Peters LJ et al. J Clin Oncol 2010;28:2996-3001"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "quality assurance"
+      ],
+      "teaches": [
+        "b-hx-headstart"
+      ]
+    },
+    {
+      "id": "q-hx-xevi",
+      "stem": [
+        {
+          "text": "A resident cites the 8e chapter's enthusiasm for IAP inhibitors (SMAC mimetics) as radiosensitisers in head and neck cancer. What does the phase III TrilynX trial (2025) show?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Xevinapant improved event-free survival and is now standard with cisplatin"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Xevinapant with cisplatin chemoradiation gave worse event-free and overall survival than placebo"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The trial was never started"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Xevinapant equalled cisplatin, so it is used in cisplatin-unfit patients"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "An earlier randomised phase II trial looked positive, which is why this sounds right; phase III reversed it."
+            }
+          ],
+          "C": [
+            {
+              "text": "730 patients were randomised."
+            }
+          ],
+          "D": [
+            {
+              "text": "It was added to cisplatin, not compared with it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "TrilynX",
+            "bold": true
+          },
+          {
+            "text": " (730 patients): event-free survival HR "
+          },
+          {
+            "text": "1.33",
+            "bold": true
+          },
+          {
+            "text": " and overall survival HR "
+          },
+          {
+            "text": "1.39",
+            "bold": true
+          },
+          {
+            "text": ", both "
+          },
+          {
+            "text": "worse",
+            "bold": true
+          },
+          {
+            "text": " with xevinapant. Positive phase II signals for radiation modifiers often fail in phase III."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "TrilynX: worse, not better."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Reversed in phase III."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "It ran."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong design."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Bourhis J et al. J Clin Oncol 2025;43:3209-3220"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "trials",
+        "targeted therapy"
+      ],
+      "teaches": [
+        "b-hx-xevi",
+        "b-hx-other-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hx-tr",
+      "front": [
+        {
+          "text": "What must a radiosensitiser do to improve the therapeutic ratio?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Shift the tumour control curve to lower doses more than it shifts the complication curve, net of its own toxicity."
+        }
+      ],
+      "sourceBlockId": "b-hx-tr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-oer",
+      "front": [
+        {
+          "text": "Oxygen enhancement ratio for low-LET radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 2.5 to 3 at high doses (lower near 2 Gy); half-maximal at about 3 mm Hg."
+        }
+      ],
+      "sourceBlockId": "b-hx-oxygen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-types",
+      "front": [
+        {
+          "text": "Chronic vs acute hypoxia: cause and remedy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Chronic: diffusion distance, helped by carbogen or HBO. Acute: transient vessel closure, helped by nicotinamide."
+        }
+      ],
+      "sourceBlockId": "b-hx-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-genes",
+      "front": [
+        {
+          "text": "Two gene signatures for tumour hypoxia in head and neck cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Danish 15-gene classifier (Toustrup, DAHANCA); UK 26-gene signature (NIMRAD)."
+        }
+      ],
+      "sourceBlockId": "b-hx-measure",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-esa",
+      "front": [
+        {
+          "text": "Do erythropoiesis-stimulating agents help radiation by correcting anaemia?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. Epoetin and darbepoetin trials gave worse locoregional control."
+        }
+      ],
+      "sourceBlockId": "b-hx-pearl-hb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-arcon",
+      "front": [
+        {
+          "text": "ARCON phase III result in laryngeal cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Local control same; 5-year regional control 93% vs 86%; benefit in hypoxic tumours."
+        }
+      ],
+      "sourceBlockId": "b-hx-arcon",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-efap",
+      "front": [
+        {
+          "text": "Efaproxiral with whole-brain RT: result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No survival gain (538 patients); breast subgroup signal not confirmed in ENRICH."
+        }
+      ],
+      "sourceBlockId": "b-hx-efap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-nitro",
+      "front": [
+        {
+          "text": "Dose-limiting toxicity of 2-nitroimidazoles vs nimorazole?"
+        }
+      ],
+      "back": [
+        {
+          "text": "2-nitro (misonidazole, etanidazole): peripheral neuropathy. Nimorazole: nausea and vomiting."
+        }
+      ],
+      "sourceBlockId": "b-hx-nitro-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-d5",
+      "front": [
+        {
+          "text": "DAHANCA 5 locoregional control at 5 years?"
+        }
+      ],
+      "back": [
+        {
+          "text": "49% with nimorazole vs 33% with placebo; overall survival not significant."
+        }
+      ],
+      "sourceBlockId": "b-hx-dahanca5",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-dose",
+      "front": [
+        {
+          "text": "Nimorazole dose and timing?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 1.2 g/m² by mouth, 90 minutes before each fraction."
+        }
+      ],
+      "sourceBlockId": "b-hx-nimo-how",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-meta",
+      "front": [
+        {
+          "text": "Overgaard 2011 meta-analysis of hypoxic modification in head and neck cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "32 trials, 4805 patients; locoregional control OR 0.71."
+        }
+      ],
+      "sourceBlockId": "b-hx-select",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-nimrad",
+      "front": [
+        {
+          "text": "NIMRAD result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "338 unfit patients, IMRT 65 Gy/30: no gain overall (HR 0.76) or in the 26-gene hypoxic group. Pooled with the three other nimorazole trials: locoregional HR 0.70, no survival gain."
+        }
+      ],
+      "sourceBlockId": "b-hx-later",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-tpz",
+      "front": [
+        {
+          "text": "Tirapazamine selectivity and mechanism?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Bioreduced in hypoxia to a DNA-breaking radical; 25 to 200 times more toxic to hypoxic cells."
+        }
+      ],
+      "sourceBlockId": "b-hx-tpz",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-headstart",
+      "front": [
+        {
+          "text": "HeadSTART result and lesson?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No survival gain (2-year OS 66%); about 12% had major RT deviations with much worse outcomes."
+        }
+      ],
+      "sourceBlockId": "b-hx-headstart",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-vchart",
+      "front": [
+        {
+          "text": "V-CHART with mitomycin: 3-year locoregional control?"
+        }
+      ],
+      "back": [
+        {
+          "text": "48% with mitomycin vs 32% V-CHART alone vs 31% conventional."
+        }
+      ],
+      "sourceBlockId": "b-hx-mmc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-nbtxr3",
+      "front": [
+        {
+          "text": "NBTXR3 in preoperative sarcoma RT (Act.In.Sarc)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pathological complete response 16% vs 8%."
+        }
+      ],
+      "sourceBlockId": "b-hx-xevi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx-trilynx",
+      "front": [
+        {
+          "text": "TrilynX (xevinapant plus cisplatin chemoradiation)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Worse event-free (HR 1.33) and overall survival (HR 1.39)."
+        }
+      ],
+      "sourceBlockId": "b-hx-xevi",
+      "kind": "manual"
+    }
+  ]
+}

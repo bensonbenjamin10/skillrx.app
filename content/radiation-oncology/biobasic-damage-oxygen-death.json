@@ -1,0 +1,1610 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "biobasic-damage-oxygen-death",
+  "title": "Radiation damage, the oxygen effect and cell death: LET, clustered DNA lesions, OER, the hypoxic fraction and how irradiated cells die",
+  "book": "perez-brady-8e",
+  "chapter": 3,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 32
+   },
+   {
+    "segment": "practice",
+    "minutes": 14
+   }
+  ],
+  "aliases": [
+   "Oxygen enhancement ratio",
+   "Oxygen fixation hypothesis",
+   "Direct and indirect action of radiation",
+   "Clustered DNA damage",
+   "Mitotic catastrophe",
+   "Hypoxic fraction"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 431,
+   "to": 490
+  },
+  "guidelines": [
+   "Perez and Brady's Principles and Practice of Radiation Oncology, 8th ed., chapter 3",
+   "Galluzzi L et al. Nomenclature Committee on Cell Death recommendations 2018 (Cell Death Differ 2018;25:486-541)",
+   "Global Adult Tobacco Survey 2 (GATS-2) India 2016-17"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-bb2-oer",
+  "q-bb2-mc"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-bb2-dna",
+   "level": 1,
+   "text": "How radiation damages DNA: direct and indirect action, LET and clustered lesions",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-action",
+   "content": [
+    {
+     "text": "Megavoltage photons hand their energy to fast electrons (mostly by Compton scattering), and the electrons do the damage. An electron can ionise DNA itself ("
+    },
+    {
+     "text": "direct action",
+     "bold": true
+    },
+    {
+     "text": ") or ionise the water around it, making short-lived free radicals, chiefly the "
+    },
+    {
+     "text": "hydroxyl radical",
+     "bold": true
+    },
+    {
+     "text": ", that reach DNA within a few nanometres ("
+    },
+    {
+     "text": "indirect action",
+     "bold": true
+    },
+    {
+     "text": "). For X-rays and gamma rays most of the damage, about two thirds or more, is indirect. That is why free-radical scavengers such as sulfhydryl compounds protect cells, and why the oxygen effect is large for photons: both act on the radical stage. For densely ionising particles direct action dominates."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-lesions",
+   "content": [
+    {
+     "text": "Per gray, each cell nucleus takes roughly "
+    },
+    {
+     "text": "1,000 single-strand breaks, 40 double-strand breaks (DSBs) and more than 1,000 damaged bases",
+     "bold": true
+    },
+    {
+     "text": " (Hall and Giaccia). Cells already repair tens of thousands of spontaneous lesions a day, so isolated damage is routine. What kills is the "
+    },
+    {
+     "text": "DSB",
+     "bold": true
+    },
+    {
+     "text": ", and above all the "
+    },
+    {
+     "text": "clustered lesion",
+     "bold": true
+    },
+    {
+     "text": ": two or more breaks or damaged bases within one or two turns of the helix. Clusters are hard to repair because the template on the opposite strand is damaged too. A substantial minority of photon damage is clustered; the share rises steeply with LET and approaches all of it for alpha particles, and such damage can persist for days."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bb2-repair",
+   "caption": "Lesions, the pathway that repairs them, and why it matters in the clinic",
+   "rowHeaders": true,
+   "columns": [
+    "Lesion",
+    "Main repair route",
+    "Clinical link"
+   ],
+   "rows": [
+    {
+     "id": "r-rp-base",
+     "cells": [
+      [
+       {
+        "text": "Damaged base (for example 8-oxoguanine)"
+       }
+      ],
+      [
+       {
+        "text": "Base excision repair"
+       }
+      ],
+      [
+       {
+        "text": "Rarely lethal on its own; part of clustered damage"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-ssb",
+     "cells": [
+      [
+       {
+        "text": "Single-strand break"
+       }
+      ],
+      [
+       {
+        "text": "Single-strand break repair, with PARP1 as the sensor"
+       }
+      ],
+      [
+       {
+        "text": "PARP inhibitors leave breaks unrepaired; under study as radiosensitisers"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-nhej",
+     "cells": [
+      [
+       {
+        "text": "DSB, any phase (dominant in G1)"
+       }
+      ],
+      [
+       {
+        "text": "Non-homologous end joining: Ku70/80, DNA-PKcs, ligase IV; fast and error-prone"
+       }
+      ],
+      [
+       {
+        "text": "DNA-PK inhibitors in trials; LIG4 syndrome causes extreme radiosensitivity"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-hr",
+     "cells": [
+      [
+       {
+        "text": "DSB in S and G2"
+       }
+      ],
+      [
+       {
+        "text": "Homologous recombination: BRCA1, BRCA2, RAD51, using the sister chromatid; slow and accurate"
+       }
+      ],
+      [
+       {
+        "text": "Explains late S resistance; BRCA-deficient tumours are more sensitive"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-alt",
+     "cells": [
+      [
+       {
+        "text": "DSB when canonical joining fails"
+       }
+      ],
+      [
+       {
+        "text": "Alternative (microhomology) end joining: PARP1, polymerase theta; most error-prone"
+       }
+      ],
+      [
+       {
+        "text": "Engaged more after complex high-LET damage"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-sensing",
+   "content": [
+    {
+     "text": "Damage is sensed before it is repaired. "
+    },
+    {
+     "text": "ATM",
+     "bold": true
+    },
+    {
+     "text": " responds to DSBs, "
+    },
+    {
+     "text": "ATR",
+     "bold": true
+    },
+    {
+     "text": " to single-stranded DNA at stalled replication forks, and "
+    },
+    {
+     "text": "DNA-PK",
+     "bold": true
+    },
+    {
+     "text": " to broken ends during end joining. ATM and ATR phosphorylate the histone H2AX within minutes; the resulting "
+    },
+    {
+     "text": "γ-H2AX foci",
+     "bold": true
+    },
+    {
+     "text": " spread over megabases around each break and can be counted under a microscope, one focus per DSB, which makes them a widely used marker of breaks and of their repair. The same kinases halt the cycle at the G1/S checkpoint (through p53 and p21) and at the G2/M checkpoint (through CHK1 and CHK2) to buy time for repair."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bb2-at-trap",
+   "title": "Where people go wrong: giving a standard dose to a patient with a DNA repair syndrome",
+   "content": [
+    {
+     "text": "Ataxia telangiectasia",
+     "bold": true
+    },
+    {
+     "text": " (ATM loss), Nijmegen breakage syndrome and LIG4 syndrome make normal tissues extremely radiosensitive; standard doses have caused severe and fatal reactions. Ask about the family history and the syndrome when a child or young adult with lymphoma or a brain tumour has telangiectasia, ataxia or immune deficiency, and plan with reduced doses and specialist advice."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb2-q-indirect",
+   "questionId": "q-bb2-indirect"
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-let",
+   "content": [
+    {
+     "text": "Linear energy transfer (LET)",
+     "bold": true
+    },
+    {
+     "text": " is the energy a particle deposits per micrometre of track. Secondary electrons from megavoltage photons sit at about 0.2 to 2 keV/µm; protons are low-LET for most of their path and rise only in the last millimetres; carbon ions reach tens to over 100 keV/µm, and alpha particles over 100. A low-LET dose of 1 Gy needs about a thousand tracks through a nucleus; a high-LET dose of 1 Gy only a handful, each one dense. "
+    },
+    {
+     "text": "Relative biological effectiveness (RBE)",
+     "bold": true
+    },
+    {
+     "text": " rises with LET to a peak near "
+    },
+    {
+     "text": "100 keV/µm",
+     "bold": true
+    },
+    {
+     "text": ", where the spacing of ionisations matches the width of the double helix, then falls because extra energy is wasted on cells already killed (overkill). RBE and its use in proton and carbon planning are covered in 'Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty'."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bb2-100-pearl",
+   "content": [
+    {
+     "text": "Near 100 keV/µm three things coincide:",
+     "bold": true
+    },
+    {
+     "text": " RBE peaks, the oxygen enhancement ratio falls close to 1, and the survival curve loses its shoulder. High-LET radiation cares less about oxygen, cell-cycle phase and fractionation."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb2-q-repair",
+   "questionId": "q-bb2-repair"
+  },
+  {
+   "type": "heading",
+   "id": "h-bb2-oxygen",
+   "level": 1,
+   "text": "The oxygen effect in numbers: fixation, OER and the K curve",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-fix",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "oxygen fixation hypothesis",
+     "bold": true
+    },
+    {
+     "text": " explains why oxygen matters. A radical left on DNA can go two ways. Oxygen reacts with it to form a peroxide, a chemically altered lesion that the cell cannot simply restore: the damage is "
+    },
+    {
+     "text": "fixed",
+     "bold": true
+    },
+    {
+     "text": ". Without oxygen, a hydrogen atom donated by a sulfhydryl compound such as glutathione can "
+    },
+    {
+     "text": "restore",
+     "bold": true
+    },
+    {
+     "text": " the DNA to its original form. Because the radicals live for well under a second, oxygen must be present "
+    },
+    {
+     "text": "during irradiation or within milliseconds of it",
+     "bold": true
+    },
+    {
+     "text": "; oxygen arriving later does not sensitise. This is a chemical effect on the radical stage, which is why it is greatest for indirect (photon) damage."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-oer",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "oxygen enhancement ratio (OER)",
+     "bold": true
+    },
+    {
+     "text": " is the dose needed in hypoxia divided by the dose needed in air for the same effect. For X-rays and gamma rays it is about "
+    },
+    {
+     "text": "2.5 to 3",
+     "bold": true
+    },
+    {
+     "text": " at high single doses; several studies find it somewhat smaller, perhaps about 2 to 2.5, at the low doses per fraction used clinically (Palcic and Skarsgard 1984), possibly because cells in the most sensitive cycle phases show less oxygen effect. It falls with rising LET: about 1.6 for fast neutrons and close to "
+    },
+    {
+     "text": "1",
+     "bold": true
+    },
+    {
+     "text": " for alpha particles. So a fully hypoxic cell needs two to three times the photon dose of an oxic one."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-k",
+   "content": [
+    {
+     "text": "Sensitivity does not need much oxygen. Plotted against oxygen tension, relative radiosensitivity rises very steeply from zero, is "
+    },
+    {
+     "text": "half-way to its maximum at about 3 mmHg",
+     "bold": true
+    },
+    {
+     "text": " (roughly 0.5% oxygen; often quoted as 3 to 4 mmHg), and is nearly complete by about 20 to 30 mmHg. Venous blood is about 40 mmHg and most normal tissues are above the steep part, so they are already fully sensitive: "
+    },
+    {
+     "text": "breathing more oxygen cannot sensitise normal tissue much, but it can change a hypoxic tumour cell",
+     "bold": true
+    },
+    {
+     "text": ". Only cells at very low tension, close to necrosis, are protected."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bb2-oer-table",
+   "caption": "How the oxygen effect varies",
+   "rowHeaders": true,
+   "columns": [
+    "Condition",
+    "OER",
+    "Comment"
+   ],
+   "rows": [
+    {
+     "id": "r-oer-xhigh",
+     "cells": [
+      [
+       {
+        "text": "X-rays or gamma rays, high single dose"
+       }
+      ],
+      [
+       {
+        "text": "About 2.5 to 3"
+       }
+      ],
+      [
+       {
+        "text": "The classic value, from survival curves at large doses"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oer-xlow",
+     "cells": [
+      [
+       {
+        "text": "X-rays, about 2 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Possibly about 2 to 2.5"
+       }
+      ],
+      [
+       {
+        "text": "Smaller at clinical fraction sizes in several studies"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oer-n",
+     "cells": [
+      [
+       {
+        "text": "Fast neutrons"
+       }
+      ],
+      [
+       {
+        "text": "About 1.6"
+       }
+      ],
+      [
+       {
+        "text": "One argument for neutrons in hypoxic tumours; not borne out clinically"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oer-c",
+     "cells": [
+      [
+       {
+        "text": "Carbon ions in the Bragg peak"
+       }
+      ],
+      [
+       {
+        "text": "Lower than photons, falling towards 1 as LET rises"
+       }
+      ],
+      [
+       {
+        "text": "Part of the rationale for carbon ions in hypoxic tumours"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oer-alpha",
+     "cells": [
+      [
+       {
+        "text": "Alpha particles"
+       }
+      ],
+      [
+       {
+        "text": "About 1"
+       }
+      ],
+      [
+       {
+        "text": "Dense tracks; damage does not depend on radicals"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bb2-k-pearl",
+   "content": [
+    {
+     "text": "Half the oxygen effect is reached at about 3 mmHg.",
+     "bold": true
+    },
+    {
+     "text": " Above about 20 to 30 mmHg nothing more is gained, which is why normal tissues are not sensitised by extra oxygen."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb2-q-oer",
+   "questionId": "q-bb2-oer"
+  },
+  {
+   "type": "question",
+   "id": "b-bb2-q-k",
+   "questionId": "q-bb2-k"
+  },
+  {
+   "type": "heading",
+   "id": "h-bb2-hypfrac",
+   "level": 1,
+   "text": "Hypoxic cells inside a tumour: the two-component survival curve and reoxygenation",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-biphasic",
+   "content": [
+    {
+     "text": "If a tumour holds a small hypoxic subpopulation, its survival curve after single doses is "
+    },
+    {
+     "text": "biphasic",
+     "bold": true
+    },
+    {
+     "text": ": a steep first part as oxic cells die, then a shallower tail with the slope of fully hypoxic cells once they are the only survivors left. Powers and Tolmach (1963) showed this in a mouse lymphosarcoma, in which about 1% of cells were hypoxic. Comparing tumours irradiated in air-breathing mice with tumours made fully hypoxic (by clamping or killing the animal) lets the "
+    },
+    {
+     "text": "hypoxic fraction",
+     "bold": true
+    },
+    {
+     "text": " be estimated. In experimental tumours it is commonly 10 to 20% (Moulder and Rockwell 1984), and it varies widely between tumours."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-diffusion",
+   "content": [
+    {
+     "text": "There are two kinds of tumour hypoxia. "
+    },
+    {
+     "text": "Chronic (diffusion-limited) hypoxia",
+     "bold": true
+    },
+    {
+     "text": ": Thomlinson and Gray (1955) saw cords of lung cancer with a living rim and a necrotic core, the living rim only about 100 to 180 µm thick, matching their calculated oxygen diffusion distance of about "
+    },
+    {
+     "text": "150 µm",
+     "bold": true
+    },
+    {
+     "text": " (later estimates with realistic oxygen consumption are nearer 70 µm, so about 70 to 150 µm is quoted). "
+    },
+    {
+     "text": "Acute (perfusion-limited) hypoxia",
+     "bold": true
+    },
+    {
+     "text": ": vessels close and reopen, so whole regions become hypoxic for minutes to hours (Brown 1979); this cycling hypoxia also favours aggressive, migratory cells. How tumours become hypoxic, HIF signalling, imaging and the drugs and trials against hypoxia are covered in 'Tumour hypoxia, HIF signalling and angiogenesis: how the microenvironment resists radiation'."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-worked",
+   "content": [
+    {
+     "text": "Worked example (a model, not a patient). A tumour of "
+    },
+    {
+     "text": "10^9 clonogens",
+     "bold": true
+    },
+    {
+     "text": " has "
+    },
+    {
+     "text": "1% hypoxic cells",
+     "bold": true
+    },
+    {
+     "text": ". Oxic cells have α = 0.3 Gy^-1 and β = 0.03 Gy^-2, giving SF2 = 0.49; with an OER of 2.5 the hypoxic cells have SF2 = 0.77. Give 30 fractions of 2 Gy. "
+    },
+    {
+     "text": "If the hypoxic cells never reoxygenate",
+     "bold": true
+    },
+    {
+     "text": ", oxic survivors are 10^9 × 0.99 × 0.49^30, about 0.4, but hypoxic survivors are 10^7 × 0.77^30, about "
+    },
+    {
+     "text": "4,200",
+     "bold": true
+    },
+    {
+     "text": ": control is essentially zero. "
+    },
+    {
+     "text": "If they reoxygenate fully between fractions",
+     "bold": true
+    },
+    {
+     "text": ", every cell sees the oxic SF2 and survivors are about 0.42: TCP about "
+    },
+    {
+     "text": "66%",
+     "bold": true
+    },
+    {
+     "text": ". One per cent of the cells decides the outcome unless reoxygenation rescues the course."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bb2-reox-pearl",
+   "content": [
+    {
+     "text": "Fractionation succeeds against hypoxia because tumours reoxygenate between fractions.",
+     "bold": true
+    },
+    {
+     "text": " A small hypoxic fraction that stayed hypoxic would make conventional cure impossible; clinical cures prove that most tumours reoxygenate."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-reox",
+   "content": [
+    {
+     "text": "Reoxygenation",
+     "bold": true
+    },
+    {
+     "text": " happens because oxic cells die and stop using oxygen, the tumour shrinks so diffusion distances fall, and closed vessels reopen. Its speed varies from tumour to tumour, from hours (acute hypoxia resolving) to days (shrinkage). Imaging studies in head and neck cancer suggest that hypoxia persisting into the second week of chemoradiation predicts poorer local control, so persistence, not baseline hypoxia alone, may be what matters. With only one to five large fractions there is little time to reoxygenate; that problem is discussed in 'Fractionation radiobiology: the five Rs and the linear-quadratic model' and 'SBRT radiobiology and site evidence: the high-dose LQ debate, vascular and immune effects, and liver, pancreas, prostate and kidney data'."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bb2-sens-trap",
+   "title": "Where people go wrong: expecting a radiosensitiser to help every tumour",
+   "content": [
+    {
+     "text": "Hypoxic modification only helps where "
+    },
+    {
+     "text": "hypoxic clonogens survive to the end of treatment",
+     "bold": true
+    },
+    {
+     "text": ". In tumours that reoxygenate well, or in those that are cured anyway (many HPV-positive oropharyngeal cancers), there is little to gain and some toxicity to pay. This is why newer trials select patients by a hypoxia marker (gene signature or PET) instead of treating everyone."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-bb2-india",
+   "content": [
+    {
+     "text": "Smoking is the hypoxic factor most often missed in Indian clinics. GATS-2 (2016-17) found that about "
+    },
+    {
+     "text": "28.6% of Indian adults",
+     "bold": true
+    },
+    {
+     "text": " used tobacco in some form, and smoked forms (bidi and cigarette) are common among men with head and neck and lung cancer. Smoke's carbon monoxide binds haemoglobin and cuts oxygen delivery to tumours. Browman and colleagues (1993) found that patients with head and neck cancer who kept smoking during radiotherapy had worse survival than those who stopped. Ask every patient, record it, and offer cessation help (the national quitline is 1800-11-2356) before the first fraction."
+    }
+   ],
+   "sources": [
+    "Global Adult Tobacco Survey 2, India 2016-17 (MoHFW and TISS)",
+    "Browman GP et al. N Engl J Med 1993;328:159-63",
+    "National Tobacco Quitline Services, MoHFW India"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb2-q-reox",
+   "questionId": "q-bb2-reox"
+  },
+  {
+   "type": "question",
+   "id": "b-bb2-q-sens",
+   "questionId": "q-bb2-sens"
+  },
+  {
+   "type": "heading",
+   "id": "h-bb2-death",
+   "level": 1,
+   "text": "How irradiated cells die, and the inflammation that follows",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-mc",
+   "content": [
+    {
+     "text": "Most irradiated solid-tumour cells die by "
+    },
+    {
+     "text": "mitotic catastrophe",
+     "bold": true
+    },
+    {
+     "text": ": with unrepaired or misrepaired breaks they try to divide, chromosomes fail to separate, and the cells form micronuclei and giant multinucleate forms before dying or arresting for good, sometimes after one or more divisions. Death is therefore "
+    },
+    {
+     "text": "tied to division",
+     "bold": true
+    },
+    {
+     "text": ", and a tumour shrinks over the weeks that its cells take to attempt mitosis. "
+    },
+    {
+     "text": "Apoptosis",
+     "bold": true
+    },
+    {
+     "text": " is the main route in a few cell types: lymphocytes (which die in interphase, within hours, even after small doses), many lymphomas, germ cells and some crypt cells. Its absence, for example with mutant p53 or high Bcl-2, does not by itself make a tumour radioresistant, because clonogenic death proceeds by other routes."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bb2-death-table",
+   "caption": "Modes of cell death after radiation",
+   "rowHeaders": true,
+   "columns": [
+    "Mode",
+    "Trigger and hallmark",
+    "Where it matters"
+   ],
+   "rows": [
+    {
+     "id": "r-d-mc",
+     "cells": [
+      [
+       {
+        "text": "Mitotic catastrophe"
+       }
+      ],
+      [
+       {
+        "text": "Faulty division after unrepaired DNA damage; micronuclei, multinucleate cells"
+       }
+      ],
+      [
+       {
+        "text": "The commonest route in solid tumours; explains delayed regression"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-apop",
+     "cells": [
+      [
+       {
+        "text": "Apoptosis"
+       }
+      ],
+      [
+       {
+        "text": "Intrinsic (Bax and Bak, cytochrome c, caspase-9) or death-receptor (caspase-8) pathways; shrunken cells, apoptotic bodies, little inflammation"
+       }
+      ],
+      [
+       {
+        "text": "Lymphocytes, lymphomas, seminoma; part of mucosal and gut crypt injury"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-sen",
+     "cells": [
+      [
+       {
+        "text": "Senescence"
+       }
+      ],
+      [
+       {
+        "text": "Permanent arrest (p53 and p21); large flat cells secreting inflammatory factors (SASP)"
+       }
+      ],
+      [
+       {
+        "text": "Counts as clonogenic death; chronic SASP may drive fibrosis and late tissue damage"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-nec",
+     "cells": [
+      [
+       {
+        "text": "Necrosis and necroptosis"
+       }
+      ],
+      [
+       {
+        "text": "Membrane rupture; necroptosis is regulated through RIPK1, RIPK3 and MLKL"
+       }
+      ],
+      [
+       {
+        "text": "Inflammatory and immunogenic; more after high doses and high LET"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-ferro",
+     "cells": [
+      [
+       {
+        "text": "Ferroptosis"
+       }
+      ],
+      [
+       {
+        "text": "Iron-dependent lipid peroxidation when glutathione and GPX4 defences fail"
+       }
+      ],
+      [
+       {
+        "text": "Contributes to tumour kill and to skin, lung and gut injury; drug target in research"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-other",
+     "cells": [
+      [
+       {
+        "text": "Autophagy, parthanatos and rarer forms"
+       }
+      ],
+      [
+       {
+        "text": "Self-digestion (protective or lethal); PARP1 overactivation draining NAD+ and ATP"
+       }
+      ],
+      [
+       {
+        "text": "Mostly laboratory findings so far"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bb2-delay-pearl",
+   "content": [
+    {
+     "text": "A tumour that is still visible at the end of radiation is not necessarily alive.",
+     "bold": true
+    },
+    {
+     "text": " Cells sterilised by radiation may linger until they try to divide; judge response at the proper time after treatment."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-sen",
+   "content": [
+    {
+     "text": "Senescence",
+     "bold": true
+    },
+    {
+     "text": " is double-edged. A senescent cell will never divide again, so for tumour control it is as good as dead, and its secretions (the senescence-associated secretory phenotype) call in immune cells. But persistent senescent cells in normal tissue keep up inflammation and are linked with fibrosis of lung, heart and vessels, and with bone damage. Drugs that clear senescent cells (senolytics) are being studied to keep the early benefit without the chronic harm."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb2-inflam",
+   "content": [
+    {
+     "text": "Dying cells signal to the immune system. Micronuclei rupture and expose DNA in the cytoplasm, which the "
+    },
+    {
+     "text": "cGAS-STING",
+     "bold": true
+    },
+    {
+     "text": " pathway senses, leading to type I interferon. Dying cells display calreticulin and release ATP and HMGB1 (immunogenic cell death), and surviving tumour cells raise MHC class I. Radiation can also recruit regulatory T cells and myeloid suppressor cells. Lymphocytes, especially B cells, are among the most radiosensitive cells in the body, while macrophages and dendritic cells are more resistant. The balance depends on dose and fractionation; the detail is in 'Radiation and the immune system: in situ vaccination, immunogenic cell death, cGAS-STING and the abscopal effect'."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bb2-apop-trap",
+   "title": "Where people go wrong: using an apoptosis assay to predict radiocurability",
+   "content": [
+    {
+     "text": "Short-term assays of apoptosis or of cell 'viability' (dye exclusion, metabolic activity) miss cells that are sterilised but still alive. For most solid tumours the clonogenic assay, not an apoptosis count, measures what radiation does."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb2-q-mc",
+   "questionId": "q-bb2-mc"
+  },
+  {
+   "type": "question",
+   "id": "b-bb2-q-lymph",
+   "questionId": "q-bb2-lymph"
+  },
+  {
+   "type": "summary",
+   "id": "b-bb2-summary",
+   "points": [
+    {
+     "id": "p-bb2-indirect",
+     "text": [
+      {
+       "text": "Photons: about two thirds or more of DNA damage is indirect, through hydroxyl radicals."
+      }
+     ]
+    },
+    {
+     "id": "p-bb2-lesions",
+     "text": [
+      {
+       "text": "Per gray per cell: about 1,000 SSBs, 40 DSBs; clustered lesions are what kill and they rise with LET."
+      }
+     ]
+    },
+    {
+     "id": "p-bb2-repair",
+     "text": [
+      {
+       "text": "NHEJ works in all phases (G1 mostly); HR needs a sister chromatid (S, G2): late S is resistant."
+      }
+     ]
+    },
+    {
+     "id": "p-bb2-let",
+     "text": [
+      {
+       "text": "RBE peaks near 100 keV/µm, where OER is about 1 and the shoulder disappears."
+      }
+     ]
+    },
+    {
+     "id": "p-bb2-fix",
+     "text": [
+      {
+       "text": "Oxygen fixes radical damage; it must be present during irradiation or within milliseconds."
+      }
+     ]
+    },
+    {
+     "id": "p-bb2-oer",
+     "text": [
+      {
+       "text": "OER for photons about 2.5 to 3 (perhaps 2 to 2.5 at 2 Gy); half-maximal at about 3 mmHg."
+      }
+     ]
+    },
+    {
+     "id": "p-bb2-hyp",
+     "text": [
+      {
+       "text": "Chronic hypoxia beyond about 70 to 150 µm from a vessel (Thomlinson and Gray); acute hypoxia from closing vessels (Brown)."
+      }
+     ]
+    },
+    {
+     "id": "p-bb2-model",
+     "text": [
+      {
+       "text": "Without reoxygenation, 1% hypoxic cells can make 60 Gy fail; reoxygenation between fractions rescues the course."
+      }
+     ]
+    },
+    {
+     "id": "p-bb2-death",
+     "text": [
+      {
+       "text": "Solid tumours die mainly by mitotic catastrophe, so regression is delayed; lymphocytes die by apoptosis within hours."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-bb2-indirect",
+   "stem": "A free-radical scavenger given before irradiation protects cells much more against X-rays than against alpha particles. Why?",
+   "options": [
+    {
+     "key": "A",
+     "text": "X-ray damage is mostly indirect, through radicals from water; alpha damage is mostly direct"
+    },
+    {
+     "key": "B",
+     "text": "Alpha particles do not ionise water"
+    },
+    {
+     "key": "C",
+     "text": "Scavengers repair double-strand breaks, which alpha particles do not cause"
+    },
+    {
+     "key": "D",
+     "text": "X-rays cause only single-strand breaks, which scavengers prevent"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Alpha particles ionise water densely; their damage simply does not depend on diffusing radicals in the same way.",
+     "C": "Scavengers act before damage forms by mopping up radicals; they do not repair breaks, and alpha particles cause many DSBs.",
+     "D": "X-rays cause DSBs too, about 40 per gray per cell; the difference lies in direct versus indirect action."
+    },
+    "whyRight": "For sparsely ionising photons about **two thirds or more** of DNA damage comes from **hydroxyl radicals** made in water (indirect action), so scavengers protect. Dense alpha tracks ionise DNA **directly** and make clustered damage that scavengers cannot prevent.",
+    "memoryCues": [
+     "Photons: indirect.",
+     "Alpha: direct."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "False premise.",
+     "C": "Wrong mechanism.",
+     "D": "X-rays also cause DSBs."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "direct and indirect action",
+    "LET"
+   ],
+   "teaches": [
+    "b-bb2-action"
+   ]
+  },
+  {
+   "id": "q-bb2-repair",
+   "stem": "Why are cells in late S phase more resistant to X-rays than cells in G1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A sister chromatid is available, so double-strand breaks can be repaired accurately by homologous recombination"
+    },
+    {
+     "key": "B",
+     "text": "DNA is more tightly packed in S phase, so fewer breaks form"
+    },
+    {
+     "key": "C",
+     "text": "p53 is switched off in S phase"
+    },
+    {
+     "key": "D",
+     "text": "Non-homologous end joining works only in S phase"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Breaks form at much the same rate; what changes is how well they are repaired.",
+     "C": "p53 status affects checkpoints and apoptosis, not the accuracy of break repair in late S.",
+     "D": "End joining works in all phases and dominates in G1."
+    },
+    "whyRight": "**Homologous recombination** uses the newly copied **sister chromatid** as a template and is available only in S and G2. In G1 cells must rely on error-prone **non-homologous end joining**. This is one reason late S is the most resistant phase.",
+    "memoryCues": [
+     "HR needs a sister: S and G2.",
+     "NHEJ: any phase, error-prone."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Damage formation is similar.",
+     "C": "Irrelevant here.",
+     "D": "Reversed."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "DNA repair",
+    "cell cycle"
+   ],
+   "teaches": [
+    "b-bb2-repair"
+   ]
+  },
+  {
+   "id": "q-bb2-oer",
+   "stem": "Cells are irradiated in nitrogen and an oxygen-saturated solution is injected 1 second after the dose. Compared with cells kept hypoxic throughout, their survival is",
+   "options": [
+    {
+     "key": "A",
+     "text": "the same, because oxygen must be present during irradiation or within milliseconds"
+    },
+    {
+     "key": "B",
+     "text": "the same as fully oxic cells, because oxygen fixes damage whenever it arrives"
+    },
+    {
+     "key": "C",
+     "text": "intermediate, half-way between hypoxic and oxic"
+    },
+    {
+     "key": "D",
+     "text": "higher, because late oxygen stimulates repair"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Fixation competes with chemical restoration of the radical; by 1 second the radicals are gone, restored or fixed.",
+     "C": "There is no partial benefit from oxygen arriving after the radicals have decayed.",
+     "D": "Late oxygen does not boost repair in this setting; it simply comes too late to matter."
+    },
+    "whyRight": "Radicals on DNA live far less than a second. Oxygen must be present **during irradiation or within milliseconds** to **fix** the damage; otherwise sulfhydryls restore it. Adding oxygen 1 second later gives the **hypoxic** survival.",
+    "memoryCues": [
+     "Oxygen must be there at the moment of damage."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Too late to fix.",
+     "C": "No partial effect.",
+     "D": "No such effect."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "oxygen effect"
+   ],
+   "teaches": [
+    "b-bb2-fix"
+   ]
+  },
+  {
+   "id": "q-bb2-k",
+   "stem": "Why does giving a patient pure oxygen to breathe not increase the radiosensitivity of most normal tissues?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Normal tissues are already above the oxygen tension at which nearly all of the oxygen effect is reached"
+    },
+    {
+     "key": "B",
+     "text": "Normal tissues have no sulfhydryl compounds"
+    },
+    {
+     "key": "C",
+     "text": "Oxygen affects only high-LET radiation"
+    },
+    {
+     "key": "D",
+     "text": "Haemoglobin is already fully saturated, so tissue oxygen cannot rise at all"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Normal cells contain glutathione and other thiols; this is not why they are unaffected.",
+     "C": "The oxygen effect is largest for low-LET photons, not high-LET radiation.",
+     "D": "Dissolved oxygen can rise; the point is that sensitivity has already plateaued at normal tissue tensions."
+    },
+    "whyRight": "Sensitivity is **half-maximal at about 3 mmHg** and nearly maximal by about **20 to 30 mmHg**. Most normal tissues sit above this, so they are already fully oxic for radiation purposes. Only very hypoxic tumour cells have room to gain.",
+    "memoryCues": [
+     "K about 3 mmHg; plateau by about 20 to 30."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "False.",
+     "C": "Reversed.",
+     "D": "Misses the point."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "oxygen effect",
+    "K curve"
+   ],
+   "teaches": [
+    "b-bb2-k"
+   ]
+  },
+  {
+   "id": "q-bb2-reox",
+   "stem": "In a model tumour of 10^9 clonogens with 1% hypoxic cells (OER 2.5), 60 Gy in 2 Gy fractions gives about 4,000 surviving hypoxic cells if they never reoxygenate. What explains why such a course can still cure real tumours?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Reoxygenation between fractions brings hypoxic cells back to oxic sensitivity"
+    },
+    {
+     "key": "B",
+     "text": "Hypoxic cells cannot divide, so they never regrow a tumour"
+    },
+    {
+     "key": "C",
+     "text": "The OER is 1 at 2 Gy per fraction"
+    },
+    {
+     "key": "D",
+     "text": "Hypoxic cells repair less, so they die anyway"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Hypoxic cells are viable and can regrow a tumour once reoxygenated after treatment.",
+     "C": "OER at 2 Gy may be lower than at high dose, but it is not 1.",
+     "D": "Hypoxic cells are protected, not more vulnerable, because damage is restored rather than fixed."
+    },
+    "whyRight": "Between fractions oxic cells die, oxygen consumption falls, tumours shrink and vessels reopen: **reoxygenation**. If hypoxic cells become oxic before the next fraction, every cell sees the oxic SF2 and the model's survivors fall from thousands to below one.",
+    "memoryCues": [
+     "Fractionation plus reoxygenation beats hypoxia."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "They are clonogenic.",
+     "C": "Not 1.",
+     "D": "Opposite."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "reoxygenation",
+    "hypoxic fraction"
+   ],
+   "teaches": [
+    "b-bb2-worked",
+    "b-bb2-reox"
+   ]
+  },
+  {
+   "id": "q-bb2-sens",
+   "stem": "Which patient is least likely to gain from adding a hypoxic radiosensitiser to radiotherapy?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A p16-positive oropharyngeal cancer that is expected to be cured with standard treatment"
+    },
+    {
+     "key": "B",
+     "text": "A p16-negative laryngeal cancer with a hypoxia-high gene signature"
+    },
+    {
+     "key": "C",
+     "text": "A bulky p16-negative hypopharyngeal cancer with persistent hypoxia on FMISO PET in week 2"
+    },
+    {
+     "key": "D",
+     "text": "An anaemic smoker with a p16-negative supraglottic cancer"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A hypoxia-high signature marks exactly the patients in whom trials have found benefit.",
+     "C": "Persistent hypoxia during treatment is the setting where surviving hypoxic clonogens are most likely.",
+     "D": "Anaemia and smoking both worsen tumour oxygenation and make hypoxic resistance more likely."
+    },
+    "whyRight": "Sensitisers help only where **hypoxic clonogens survive treatment**. Most p16-positive oropharyngeal cancers are cured by standard treatment, and in DAHANCA 5 the nimorazole benefit lay in p16-negative tumours. Select by biology.",
+    "memoryCues": [
+     "No surviving hypoxic clonogens, no gain."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Likely to gain.",
+     "C": "Likely to gain.",
+     "D": "Likely to gain."
+    },
+    "references": [
+     {
+      "source": "Lassen P et al. Radiother Oncol 2010;94:30-5"
+     },
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "hypoxia",
+    "radiosensitisers"
+   ],
+   "teaches": [
+    "b-bb2-sens-trap"
+   ]
+  },
+  {
+   "id": "q-bb2-mc",
+   "stem": "A large squamous cancer is still palpable on the last day of a 7-week course of chemoradiation. What is the main reason?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sterilised cells die mainly when they attempt mitosis, so clearance lags behind clonogenic kill"
+    },
+    {
+     "key": "B",
+     "text": "The tumour must be radioresistant"
+    },
+    {
+     "key": "C",
+     "text": "Squamous cells die by apoptosis, which takes months"
+    },
+    {
+     "key": "D",
+     "text": "Radiation kills only cells in S phase"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Persistence at the end of treatment does not show surviving clonogens; it often reflects sterilised cells not yet cleared.",
+     "C": "Apoptosis is quick (hours) and is not the main route in squamous cancers; mitotic catastrophe is.",
+     "D": "Cells in all phases are killed; late S is the most resistant, not the only target."
+    },
+    "whyRight": "Solid tumour cells die mostly by **mitotic catastrophe**, at or after attempted division, and dead cells take time to clear. A mass at the end of treatment is common and is assessed later (for example PET-CT at about 12 weeks in head and neck cancer).",
+    "memoryCues": [
+     "Death at division: regression lags."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not shown.",
+     "C": "Wrong mode and timing.",
+     "D": "False."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "Galluzzi L et al. Cell Death Differ 2018;25:486-541"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "cell death",
+    "mitotic catastrophe"
+   ],
+   "teaches": [
+    "b-bb2-mc"
+   ]
+  },
+  {
+   "id": "q-bb2-lymph",
+   "stem": "Which cell is killed by a small dose of radiation within hours, in interphase, by apoptosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Lymphocyte"
+    },
+    {
+     "key": "B",
+     "text": "Fibroblast"
+    },
+    {
+     "key": "C",
+     "text": "Hepatocyte"
+    },
+    {
+     "key": "D",
+     "text": "Neuron"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Fibroblasts die mainly by mitotic death or senescence and are relatively resistant.",
+     "C": "Hepatocytes rarely divide and express damage late (a flexible, late-responding tissue).",
+     "D": "Neurons do not divide and are not killed by small doses in this way."
+    },
+    "whyRight": "**Lymphocytes** undergo rapid **interphase apoptosis**, so a lymphocyte count can fall within a day of a small dose. This is also why lymphopenia develops during large-field and long courses.",
+    "memoryCues": [
+     "Lymphocytes: interphase death within hours."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Resistant, mitotic death.",
+     "C": "Late responder.",
+     "D": "Non-dividing."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "cell death",
+    "apoptosis"
+   ],
+   "teaches": [
+    "b-bb2-mc",
+    "b-bb2-death-table"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-bb2-indirect",
+   "front": "Share of photon DNA damage that is indirect?",
+   "back": "About two thirds or more, through hydroxyl radicals from water.",
+   "sourceBlockId": "b-bb2-action",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-lesions",
+   "front": "Lesions per gray per cell nucleus?",
+   "back": "About 1,000 SSBs, 40 DSBs and over 1,000 damaged bases.",
+   "sourceBlockId": "b-bb2-lesions",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-nhej-hr",
+   "front": "NHEJ versus HR?",
+   "back": "NHEJ: any phase, fast, error-prone (Ku, DNA-PKcs). HR: S and G2, accurate, uses the sister chromatid (BRCA, RAD51).",
+   "sourceBlockId": "b-bb2-repair",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-at",
+   "front": "Which syndromes cause extreme clinical radiosensitivity?",
+   "back": "Ataxia telangiectasia (ATM), Nijmegen breakage syndrome, LIG4 syndrome.",
+   "sourceBlockId": "b-bb2-at-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-rbe",
+   "front": "At what LET does RBE peak, and why does it fall after?",
+   "back": "Near 100 keV/µm; beyond it energy is wasted on cells already killed (overkill).",
+   "sourceBlockId": "b-bb2-let",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-fix",
+   "front": "State the oxygen fixation hypothesis.",
+   "back": "Oxygen reacts with DNA radicals to make permanent damage; without it sulfhydryls restore the DNA. Oxygen must be present within milliseconds.",
+   "sourceBlockId": "b-bb2-fix",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-oer",
+   "front": "OER values for X-rays, neutrons and alpha particles?",
+   "back": "About 2.5 to 3 (perhaps 2 to 2.5 at 2 Gy); about 1.6; about 1.",
+   "sourceBlockId": "b-bb2-oer",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-k",
+   "front": "At what oxygen tension is the oxygen effect half-maximal?",
+   "back": "About 3 mmHg (roughly 0.5% oxygen); nearly complete by 20 to 30 mmHg.",
+   "sourceBlockId": "b-bb2-k",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-biphasic",
+   "front": "What does a biphasic single-dose survival curve in a tumour show?",
+   "back": "A hypoxic subpopulation: the tail has the slope of hypoxic cells (Powers and Tolmach 1963).",
+   "sourceBlockId": "b-bb2-biphasic",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-150",
+   "front": "Thomlinson and Gray's diffusion distance?",
+   "back": "About 150 µm in their calculation (later estimates nearer 70 µm; quoted as 70 to 150 µm); beyond it cells become hypoxic, then necrotic (chronic hypoxia).",
+   "sourceBlockId": "b-bb2-diffusion",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-acute",
+   "front": "What causes acute (perfusion-limited) hypoxia?",
+   "back": "Tumour vessels closing and reopening, starving regions for minutes to hours (Brown 1979).",
+   "sourceBlockId": "b-bb2-diffusion",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-smoke",
+   "front": "Why stop smoking during radiotherapy?",
+   "back": "Carbon monoxide cuts oxygen delivery; continued smoking during head and neck RT gave worse survival (Browman 1993).",
+   "sourceBlockId": "b-bb2-india",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-mc",
+   "front": "Main death mode of irradiated solid tumour cells?",
+   "back": "Mitotic catastrophe at attempted division, so regression is delayed.",
+   "sourceBlockId": "b-bb2-mc",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-sen",
+   "front": "Is a senescent cell clonogenically dead?",
+   "back": "Yes, it never divides again; but its secretions (SASP) can drive chronic inflammation and fibrosis.",
+   "sourceBlockId": "b-bb2-sen",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb2-sting",
+   "front": "How does radiation-induced DNA damage trigger interferon?",
+   "back": "Micronuclei rupture; cytoplasmic DNA activates cGAS-STING, giving type I interferon.",
+   "sourceBlockId": "b-bb2-inflam",
+   "kind": "manual"
+  }
+ ]
+}

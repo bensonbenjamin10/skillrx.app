@@ -1,0 +1,1853 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ai-foundations-llm",
+    "title": "AI in radiation oncology: machine learning basics, the pathway map and language models",
+    "book": "perez-brady-8e",
+    "chapter": 32,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 31
+      },
+      {
+        "segment": "practice",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Machine learning radiotherapy",
+      "Deep learning basics",
+      "Foundation models",
+      "Synthetic CT",
+      "Large language models oncology",
+      "NLP radiation oncology"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2156,
+      "to": 2209
+    },
+    "guidelines": [
+      "ICMR Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare (2023)",
+      "AAPM TG-263: Standardizing nomenclatures in radiation oncology (Mayo, IJROBP 2018)",
+      "AI in radiotherapy: recommendations for implementation and QA (Vandewinckele, Radiother Oncol 2020)",
+      "Digital Personal Data Protection Act, 2023 (India)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-aif-overfit",
+    "q-aif-synthct"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-aif-terms",
+      "level": 1,
+      "text": "What AI means in a radiotherapy department",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-aif-narrow",
+      "content": [
+        {
+          "text": "Every AI tool in clinical radiotherapy today is "
+        },
+        {
+          "text": "narrow AI",
+          "bold": true
+        },
+        {
+          "text": ": a model trained to do one job, such as drawing the parotids on a planning CT or flagging a patient likely to need admission. It has no understanding outside that job and can fail silently when the input drifts from what it saw in training. "
+        },
+        {
+          "text": "General AI",
+          "bold": true
+        },
+        {
+          "text": ", a system that handles many unrelated tasks with human-like flexibility, does not exist in the clinic, and some researchers doubt it will. Treat every product as a narrow tool with a stated intended use."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-nest",
+      "content": [
+        {
+          "text": "The terms nest. "
+        },
+        {
+          "text": "Artificial intelligence",
+          "bold": true
+        },
+        {
+          "text": " is the umbrella for software that does tasks we used to think needed human judgement. "
+        },
+        {
+          "text": "Machine learning (ML)",
+          "bold": true
+        },
+        {
+          "text": " is the part of AI where the rules are learned from data instead of being written by hand. "
+        },
+        {
+          "text": "Deep learning (DL)",
+          "bold": true
+        },
+        {
+          "text": " is the part of ML that uses neural networks with many layers; it dominates image work because the network learns its own image features. "
+        },
+        {
+          "text": "Radiomics",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "NLP",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "large language models",
+          "bold": true
+        },
+        {
+          "text": " are applications built from these methods."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-history",
+      "content": [
+        {
+          "text": "Three things explain why AI arrived in radiotherapy in the last decade. Early "
+        },
+        {
+          "text": "computer-aided diagnosis",
+          "bold": true
+        },
+        {
+          "text": " (from the 1970s) was rule-based: experts wrote if-then rules, and the program broke on any case the rules did not foresee. "
+        },
+        {
+          "text": "Neural networks",
+          "bold": true
+        },
+        {
+          "text": " trained by back-propagation (LeNet, late 1980s to 1990s) learned their own features but needed more computing power than existed. In the 2010s "
+        },
+        {
+          "text": "graphics processing units (GPUs)",
+          "bold": true
+        },
+        {
+          "text": ", built for video games, supplied that power, and large digital datasets supplied the data. Convolutional networks then took over image analysis, and in 2017 the "
+        },
+        {
+          "text": "transformer",
+          "bold": true
+        },
+        {
+          "text": " architecture did the same for language."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-overfit",
+      "content": [
+        {
+          "text": "Two words decide whether a model is useful. A model "
+        },
+        {
+          "text": "overfits",
+          "bold": true
+        },
+        {
+          "text": " when it learns the noise and quirks of its training data, so it scores well on those patients and poorly on new ones. "
+        },
+        {
+          "text": "Generalisability",
+          "bold": true
+        },
+        {
+          "text": " is the opposite: performance that holds on patients, scanners and hospitals the model never saw. The more parameters a model has, the more data it needs to avoid overfitting. A "
+        },
+        {
+          "text": "black box",
+          "bold": true
+        },
+        {
+          "text": " is a model whose reasoning cannot be read directly; "
+        },
+        {
+          "text": "saliency maps",
+          "bold": true
+        },
+        {
+          "text": " and similar tools show which pixels drove an output, but they explain only part of a deep network."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aif-models",
+      "caption": "Model families a radiation oncologist meets, with a radiotherapy example of each (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Model family",
+        "How it works, in one line",
+        "Radiotherapy example"
+      ],
+      "rows": [
+        {
+          "id": "r-aif-models-1",
+          "cells": [
+            [
+              {
+                "text": "Logistic regression"
+              }
+            ],
+            [
+              {
+                "text": "Weighted sum of inputs turned into a probability"
+              }
+            ],
+            [
+              {
+                "text": "Classic NTCP and toxicity models"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-models-2",
+          "cells": [
+            [
+              {
+                "text": "Decision tree, random forest, gradient boosting (XGBoost)"
+              }
+            ],
+            [
+              {
+                "text": "Splits the data on one feature at a time; a forest averages many trees"
+              }
+            ],
+            [
+              {
+                "text": "Toxicity and outcome prediction from tabular clinical and dose data"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-models-3",
+          "cells": [
+            [
+              {
+                "text": "Support vector machine"
+              }
+            ],
+            [
+              {
+                "text": "Finds the boundary that best separates two classes"
+              }
+            ],
+            [
+              {
+                "text": "Older radiomics classifiers"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-models-4",
+          "cells": [
+            [
+              {
+                "text": "k-means, PCA, t-SNE (unsupervised)"
+              }
+            ],
+            [
+              {
+                "text": "Groups or compresses unlabelled data"
+              }
+            ],
+            [
+              {
+                "text": "Finding patient clusters; reducing hundreds of radiomic features"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-models-5",
+          "cells": [
+            [
+              {
+                "text": "Convolutional neural network (CNN), U-Net"
+              }
+            ],
+            [
+              {
+                "text": "Learns image filters layer by layer; U-Net outputs a mask the size of the image"
+              }
+            ],
+            [
+              {
+                "text": "Auto-contouring, synthetic CT, 3D dose prediction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-models-6",
+          "cells": [
+            [
+              {
+                "text": "Recurrent network"
+              }
+            ],
+            [
+              {
+                "text": "Reads a sequence step by step"
+              }
+            ],
+            [
+              {
+                "text": "Outcome from serial follow-up scans"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-models-7",
+          "cells": [
+            [
+              {
+                "text": "Transformer"
+              }
+            ],
+            [
+              {
+                "text": "Self-attention weighs every part of the input against every other part"
+              }
+            ],
+            [
+              {
+                "text": "Language models; newer image models"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-models-8",
+          "cells": [
+            [
+              {
+                "text": "Generative adversarial network (GAN), diffusion model"
+              }
+            ],
+            [
+              {
+                "text": "Generates new images that look like the training data"
+              }
+            ],
+            [
+              {
+                "text": "Synthetic CT from MRI or CBCT; data augmentation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-models-9",
+          "cells": [
+            [
+              {
+                "text": "Reinforcement learning"
+              }
+            ],
+            [
+              {
+                "text": "Learns actions by trial, reward and penalty"
+              }
+            ],
+            [
+              {
+                "text": "Tuning plan optimisation parameters; CT reconstruction settings"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aif-overfit",
+      "questionId": "q-aif-overfit"
+    },
+    {
+      "type": "heading",
+      "id": "h-aif-paradigms",
+      "level": 1,
+      "text": "How models learn: supervised to self-supervised, and foundation models",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-aif-paradigms",
+      "caption": "Learning paradigms (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Paradigm",
+        "What it learns from",
+        "Radiotherapy use",
+        "Main limit"
+      ],
+      "rows": [
+        {
+          "id": "r-aif-paradigms-1",
+          "cells": [
+            [
+              {
+                "text": "Supervised"
+              }
+            ],
+            [
+              {
+                "text": "Labelled examples (contours, outcomes)"
+              }
+            ],
+            [
+              {
+                "text": "Auto-contouring, toxicity prediction"
+              }
+            ],
+            [
+              {
+                "text": "Labels are costly and carry the labeller's habits and errors"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-paradigms-2",
+          "cells": [
+            [
+              {
+                "text": "Unsupervised"
+              }
+            ],
+            [
+              {
+                "text": "Unlabelled data; finds structure"
+              }
+            ],
+            [
+              {
+                "text": "Clustering patients, compressing radiomic features"
+              }
+            ],
+            [
+              {
+                "text": "Clusters may have no clinical meaning"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-paradigms-3",
+          "cells": [
+            [
+              {
+                "text": "Semi-supervised"
+              }
+            ],
+            [
+              {
+                "text": "A few labels plus many unlabelled cases"
+              }
+            ],
+            [
+              {
+                "text": "Labelling more scans from a small expert set"
+              }
+            ],
+            [
+              {
+                "text": "Early label errors spread"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-paradigms-4",
+          "cells": [
+            [
+              {
+                "text": "Self-supervised (incl. contrastive)"
+              }
+            ],
+            [
+              {
+                "text": "Labels made from the data itself, such as hidden patches or masked words"
+              }
+            ],
+            [
+              {
+                "text": "Pretraining image and language models"
+              }
+            ],
+            [
+              {
+                "text": "Needs very large data and compute"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-paradigms-5",
+          "cells": [
+            [
+              {
+                "text": "Reinforcement"
+              }
+            ],
+            [
+              {
+                "text": "Rewards and penalties for actions"
+              }
+            ],
+            [
+              {
+                "text": "Plan parameter tuning, adaptive dose decisions"
+              }
+            ],
+            [
+              {
+                "text": "Reward must capture what clinicians value"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-selfsup",
+      "content": [
+        {
+          "text": "Self-supervised learning",
+          "bold": true
+        },
+        {
+          "text": " is why the field moved so fast. The model sets itself a puzzle with no human labels, for example predicting a hidden part of a CT slice or a masked word in a sentence. Solving millions of such puzzles teaches it general features of the data type. "
+        },
+        {
+          "text": "Contrastive learning",
+          "bold": true
+        },
+        {
+          "text": " is one version: the model learns that two altered copies of the same scan belong together and that different scans do not. Representations learned this way are often "
+        },
+        {
+          "text": "more robust to small image changes",
+          "bold": true
+        },
+        {
+          "text": " than ones learned from labels alone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-foundation",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "foundation model",
+          "bold": true
+        },
+        {
+          "text": " is pretrained once, on a very large and broad dataset, without a specific task in mind, then "
+        },
+        {
+          "text": "fine-tuned",
+          "bold": true
+        },
+        {
+          "text": " with a small labelled set for each job. The same base can become a lung nodule classifier, a contour checker or a report summariser. "
+        },
+        {
+          "text": "Generalist medical AI",
+          "bold": true
+        },
+        {
+          "text": " goes further and handles many tasks and data types in one model. "
+        },
+        {
+          "text": "Multimodal models",
+          "bold": true
+        },
+        {
+          "text": " combine inputs such as CT, pathology slides, genomics and clinical notes. These designs promise better generalisation with less labelled data, but whether they truly generalise across hospitals is still being tested."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-generative",
+      "content": [
+        {
+          "text": "Generative AI",
+          "bold": true
+        },
+        {
+          "text": " produces new content: text, images or reports. In radiotherapy it can create synthetic training images (data augmentation), synthetic CT from MRI or CBCT, draft clinic letters and patient summaries. Everything it produces must be checked by a human, because a fluent output can be wrong."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aif-labels-pearl",
+      "content": [
+        {
+          "text": "A supervised model can only be as good as its labels.",
+          "bold": true
+        },
+        {
+          "text": " If the training contours came from one institution's habits, the model reproduces those habits, including the errors, and calls them ground truth."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aif-selfsup",
+      "questionId": "q-aif-selfsup"
+    },
+    {
+      "type": "heading",
+      "id": "h-aif-workflow",
+      "level": 1,
+      "text": "Where AI enters the radiotherapy pathway",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-aif-why-ro",
+      "content": [
+        {
+          "text": "Radiotherapy suits AI better than most specialties. Every patient generates "
+        },
+        {
+          "text": "digital, quantitative and image-rich data",
+          "bold": true
+        },
+        {
+          "text": " (planning CT, MRI, PET, DICOM-RT structures, dose grids, machine logs), and many steps are "
+        },
+        {
+          "text": "repetitive and protocol-driven",
+          "bold": true
+        },
+        {
+          "text": " (contouring, planning, chart checks). The catch is that most tools do "
+        },
+        {
+          "text": "one task",
+          "bold": true
+        },
+        {
+          "text": " and sit outside the main workflow, so integration, not accuracy alone, decides whether they save time."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aif-pathway",
+      "caption": "The radiotherapy pathway and what AI does at each step (our map; details of contouring and planning are in the next note)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "What AI can do",
+        "State in 2026"
+      ],
+      "rows": [
+        {
+          "id": "r-aif-pathway-1",
+          "cells": [
+            [
+              {
+                "text": "Consultation and decision"
+              }
+            ],
+            [
+              {
+                "text": "Summarise records; predict outcome or toxicity; image biomarkers (e.g. extranodal extension on CT); pathology-based risk tools"
+              }
+            ],
+            [
+              {
+                "text": "One pathology tool in guidelines (prostate); most research only"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-pathway-2",
+          "cells": [
+            [
+              {
+                "text": "Prescription"
+              }
+            ],
+            [
+              {
+                "text": "Predict achievable dose given anatomy; estimate tumour radiosensitivity"
+              }
+            ],
+            [
+              {
+                "text": "Research"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-pathway-3",
+          "cells": [
+            [
+              {
+                "text": "Simulation"
+              }
+            ],
+            [
+              {
+                "text": "Predict couch or gantry collisions from anatomy; better CT reconstruction; less noise and metal artefact"
+              }
+            ],
+            [
+              {
+                "text": "Reconstruction and artefact tools in commercial scanners"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-pathway-4",
+          "cells": [
+            [
+              {
+                "text": "Image processing"
+              }
+            ],
+            [
+              {
+                "text": "Synthetic CT from MRI (MR-only planning); deformable and multimodal registration; fast MRI from undersampled data on MR-linacs"
+              }
+            ],
+            [
+              {
+                "text": "Synthetic CT in clinical use for pelvis and brain; others growing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-pathway-5",
+          "cells": [
+            [
+              {
+                "text": "Contouring"
+              }
+            ],
+            [
+              {
+                "text": "Auto-contouring of OARs, increasingly of targets"
+              }
+            ],
+            [
+              {
+                "text": "Widely used for OARs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-pathway-6",
+          "cells": [
+            [
+              {
+                "text": "Planning"
+              }
+            ],
+            [
+              {
+                "text": "Knowledge-based planning; 3D dose prediction; automated optimisation"
+              }
+            ],
+            [
+              {
+                "text": "Knowledge-based planning in clinical use"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-pathway-7",
+          "cells": [
+            [
+              {
+                "text": "Peer review and QA"
+              }
+            ],
+            [
+              {
+                "text": "Flag outlier contours and plans; predict IMRT QA failure; machine QA trends"
+              }
+            ],
+            [
+              {
+                "text": "Early clinical use"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-pathway-8",
+          "cells": [
+            [
+              {
+                "text": "Delivery"
+              }
+            ],
+            [
+              {
+                "text": "Better CBCT images; respiratory motion prediction; scheduling and wait-time prediction"
+              }
+            ],
+            [
+              {
+                "text": "CBCT enhancement in online adaptive systems"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-pathway-9",
+          "cells": [
+            [
+              {
+                "text": "Adaptation"
+              }
+            ],
+            [
+              {
+                "text": "Decide who needs replanning and when; contour and replan quickly online"
+              }
+            ],
+            [
+              {
+                "text": "AI contouring is part of online adaptive platforms"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-pathway-10",
+          "cells": [
+            [
+              {
+                "text": "Follow-up"
+              }
+            ],
+            [
+              {
+                "text": "Automated response measurement; tell recurrence from fibrosis; predict toxicity and admissions"
+              }
+            ],
+            [
+              {
+                "text": "Research, one randomised trial"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-synthct",
+      "content": [
+        {
+          "text": "Synthetic CT",
+          "bold": true
+        },
+        {
+          "text": " is the clearest image-processing win. CT is needed because dose calculation uses "
+        },
+        {
+          "text": "electron density",
+          "bold": true
+        },
+        {
+          "text": ", which MRI does not give. A deep model trained on paired MRI and CT can generate a CT-like image from the MRI alone, with small dose differences in pelvis and brain. This allows "
+        },
+        {
+          "text": "MR-only planning",
+          "bold": true
+        },
+        {
+          "text": ", removes one registration step and its error, saves an appointment and avoids the CT dose. The same idea makes CT-like images from non-attenuation-corrected PET or from CBCT."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-registration",
+      "content": [
+        {
+          "text": "Image registration",
+          "bold": true
+        },
+        {
+          "text": " aligns diagnostic MRI or PET (often taken in a different position) with the planning CT. Classic algorithms are built for one modality pair, are thrown off by artefacts and often need manual correction. Learned registration can work across modality pairs and tolerates motion and metal artefacts better. Every registration still needs a visual check before contours are drawn on it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-mrlinac",
+      "content": [
+        {
+          "text": "On "
+        },
+        {
+          "text": "MR-linacs",
+          "bold": true
+        },
+        {
+          "text": ", field strengths run from about "
+        },
+        {
+          "text": "0.35 to 1.5 T",
+          "bold": true
+        },
+        {
+          "text": ", and images are undersampled to keep acquisition short. Deep models can rebuild high-quality images from undersampled data, close to what a stronger magnet would give. On conventional linacs, AI improves "
+        },
+        {
+          "text": "CBCT",
+          "bold": true
+        },
+        {
+          "text": " quality (less scatter, closer Hounsfield units), which matters for online adaptive planning on the day's CBCT."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-motion-art",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "motion",
+          "bold": true
+        },
+        {
+          "text": ", models trained on external surrogate signals (chest wall markers) predict where a breathing tumour will be a fraction of a second ahead, which helps tracking systems overcome their lag. For "
+        },
+        {
+          "text": "adaptive radiotherapy",
+          "bold": true
+        },
+        {
+          "text": ", the criteria for replanning are not standardised; models have been used to flag lung patients whose anatomy change raises pneumonitis risk and to predict head and neck volume change, with one study suggesting "
+        },
+        {
+          "text": "around the fourth week",
+          "bold": true
+        },
+        {
+          "text": " as the most useful point to adapt."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-ops",
+      "content": [
+        {
+          "text": "AI also runs the department. Wait times can be predicted from time of day, fraction number, past treatment duration and number of fields, and appointments can be ordered by site and immobilisation to cut room turnover. Real-time location systems track where each patient is during the visit."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aif-synthct",
+      "questionId": "q-aif-synthct"
+    },
+    {
+      "type": "question",
+      "id": "b-q-aif-art",
+      "questionId": "q-aif-art"
+    },
+    {
+      "type": "heading",
+      "id": "h-aif-nlp",
+      "level": 1,
+      "text": "Language models: NLP, large language models and how they fail",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-aif-nlp",
+      "content": [
+        {
+          "text": "Natural language processing (NLP)",
+          "bold": true
+        },
+        {
+          "text": " turns free text into data a computer can count. In radiotherapy it has been used to pull "
+        },
+        {
+          "text": "toxicity grades",
+          "bold": true
+        },
+        {
+          "text": " out of on-treatment visit notes, to fill cancer registries with treatment details, and to map messy structure names (\"Lt Parotid\", \"parotid_L\") to the "
+        },
+        {
+          "text": "AAPM TG-263",
+          "bold": true
+        },
+        {
+          "text": " standard names. Text-based tools struggle with our jargon, our inconsistent naming and the shortage of labelled radiotherapy text, and data sit in separate systems (EMR, treatment planning system, record-and-verify)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-nlp-results",
+      "content": [
+        {
+          "text": "Results so far are mixed in an instructive way. An open-source clinical text tool extracted "
+        },
+        {
+          "text": "symptoms that were present",
+          "bold": true
+        },
+        {
+          "text": " about as well as human raters, but did worse at recognising "
+        },
+        {
+          "text": "symptoms that were denied",
+          "bold": true
+        },
+        {
+          "text": ". Fine-tuned transformer models graded radiation "
+        },
+        {
+          "text": "oesophagitis",
+          "bold": true
+        },
+        {
+          "text": " well in lung cancer notes, then performed worse on oesophageal cancer notes, where the same words carry a different context. That second result is the "
+        },
+        {
+          "text": "domain-shift",
+          "bold": true
+        },
+        {
+          "text": " problem in one example."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-llm",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "large language model (LLM)",
+          "bold": true
+        },
+        {
+          "text": " is a transformer trained to predict the next word on a very large body of text, then tuned to follow instructions. Unlike earlier NLP models, it can do many tasks with "
+        },
+        {
+          "text": "no task-specific training",
+          "bold": true
+        },
+        {
+          "text": ", guided only by the "
+        },
+        {
+          "text": "prompt",
+          "bold": true
+        },
+        {
+          "text": ". Showing it a few worked examples ("
+        },
+        {
+          "text": "few-shot prompting",
+          "bold": true
+        },
+        {
+          "text": ") or asking it to reason step by step ("
+        },
+        {
+          "text": "chain-of-thought",
+          "bold": true
+        },
+        {
+          "text": ") often improves answers. Newer systems add "
+        },
+        {
+          "text": "retrieval",
+          "bold": true
+        },
+        {
+          "text": ": the model is given the relevant guideline or record text to answer from, which reduces but does not remove invented answers."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aif-llm-fail",
+      "caption": "How language models fail, and what to do about each (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Failure",
+        "What it looks like",
+        "Safeguard"
+      ],
+      "rows": [
+        {
+          "id": "r-aif-llm-fail-1",
+          "cells": [
+            [
+              {
+                "text": "Hallucination"
+              }
+            ],
+            [
+              {
+                "text": "A confident, fluent statement that is false: an invented trial, dose or reference"
+              }
+            ],
+            [
+              {
+                "text": "Check every clinical fact against the source; prefer tools that cite and retrieve"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-llm-fail-2",
+          "cells": [
+            [
+              {
+                "text": "Stale knowledge"
+              }
+            ],
+            [
+              {
+                "text": "A locked model trained before a guideline changed gives last year's standard"
+              }
+            ],
+            [
+              {
+                "text": "Know the training cut-off; give the current guideline in the prompt"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-llm-fail-3",
+          "cells": [
+            [
+              {
+                "text": "Domain shift"
+              }
+            ],
+            [
+              {
+                "text": "Works on the population it was tuned on, fails on another"
+              }
+            ],
+            [
+              {
+                "text": "Validate locally on your own notes and languages"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-llm-fail-4",
+          "cells": [
+            [
+              {
+                "text": "Bias"
+              }
+            ],
+            [
+              {
+                "text": "Training text under-represents some groups or repeats public misinformation"
+              }
+            ],
+            [
+              {
+                "text": "Audit performance by subgroup"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aif-llm-fail-5",
+          "cells": [
+            [
+              {
+                "text": "Privacy"
+              }
+            ],
+            [
+              {
+                "text": "Patient text sent to an outside service"
+              }
+            ],
+            [
+              {
+                "text": "Use approved, de-identified or on-premises deployments"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-llm-onc",
+      "content": [
+        {
+          "text": "Oncology-tuned language models exist: clinical models trained from scratch on hospital text (GatorTron), models tuned on clinical notes (ClinicalBERT) or oncology notes, and radiation-oncology prototypes that draft treatment approaches and diagnosis codes. NLP can also surface "
+        },
+        {
+          "text": "social determinants of health",
+          "bold": true
+        },
+        {
+          "text": " buried in notes, which helps study disparities and match patients to trials. Possible near-term roles: drafting the oncologic history, standardising names, checking plans against the prescription text, and patient-facing answers to minor toxicity questions under supervision."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aif-llm-book",
+      "content": [
+        {
+          "text": "The 8e text predates current models.",
+          "bold": true
+        },
+        {
+          "text": " It quotes a parameter count for a commercial chatbot and expands LLM as \"language learning model\". The term is "
+        },
+        {
+          "text": "large language model",
+          "bold": true
+        },
+        {
+          "text": ", and the sizes of commercial models are mostly not disclosed, so such numbers should not be learned. What matters for practice is that model versions change every few months, so any evaluation applies only to the version tested."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aif-llm-trap",
+      "title": "Where people go wrong: trusting a fluent answer",
+      "content": [
+        {
+          "text": "An LLM's tone does not change with its accuracy. It will give a wrong fractionation schedule with the same confidence as a right one, and may cite a trial that does not exist. "
+        },
+        {
+          "text": "Treat its output as a draft from an unsupervised junior",
+          "bold": true
+        },
+        {
+          "text": ": useful, fast, and checked line by line before it reaches a chart or a patient."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-aif-india-lang",
+      "content": [
+        {
+          "text": "Indian radiotherapy notes are often brief, handwritten or scanned, and patients speak many languages, so text tools trained on US records transfer poorly. The "
+        },
+        {
+          "text": "ICMR Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare (2023)",
+          "bold": true
+        },
+        {
+          "text": " ask for accountability, data privacy, fairness, validity of the tool and human oversight of AI outputs. Patient data used with outside AI services falls under the "
+        },
+        {
+          "text": "Digital Personal Data Protection Act, 2023",
+          "bold": true
+        },
+        {
+          "text": ": consent and purpose limits apply, so do not paste identifiable records into public chatbots."
+        }
+      ],
+      "sources": [
+        "ICMR Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare, 2023",
+        "Digital Personal Data Protection Act, 2023 (Government of India)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aif-hallucination",
+      "questionId": "q-aif-hallucination"
+    },
+    {
+      "type": "question",
+      "id": "b-q-aif-domain",
+      "questionId": "q-aif-domain"
+    },
+    {
+      "type": "summary",
+      "id": "b-aif-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "All clinical AI is narrow: one task, one intended use; DL is ML with deep neural networks."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Overfitting: great on training data, poor on new data; generalisability is what counts."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Self-supervised pretraining plus fine-tuning (foundation models) makes best use of scarce labels."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Synthetic CT gives MRI the electron density needed for dose: MR-only planning."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "AI touches every step: decision, simulation, registration, contouring, planning, QA, delivery, adaptation, follow-up."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "NLP maps structure names to TG-263 and extracts toxicity; domain shift breaks it across populations."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "LLMs hallucinate, go stale and leak data: check every fact, know the version, protect patient text."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "India: ICMR 2023 AI ethics guidelines and the DPDP Act 2023 govern AI use with patient data."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-aif-overfit",
+      "stem": "A radiomics model built on 80 patients from one hospital predicts local failure after lung SBRT with an AUC of 0.92 in cross-validation. In 120 patients from a second hospital the AUC is 0.58. What is the most likely explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The second hospital's patients had more advanced disease"
+        },
+        {
+          "key": "B",
+          "text": "The model overfitted the first hospital's data and does not generalise"
+        },
+        {
+          "key": "C",
+          "text": "Cross-validation overestimates AUC only when the dataset is large"
+        },
+        {
+          "key": "D",
+          "text": "An AUC of 0.58 is acceptable for an external dataset"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Case mix can lower performance, but a fall from 0.92 to near chance is the signature of a model that learned site-specific noise.",
+          "C": "It is the reverse: small datasets with many features are where internal estimates are most optimistic.",
+          "D": "An AUC of 0.5 is a coin toss; 0.58 adds almost nothing to clinical judgement."
+        },
+        "whyRight": "Many features, few patients and one centre is the classic recipe for **overfitting**. Internal cross-validation looked excellent because the model fitted the quirks of that scanner and that population. The collapse on **external** data shows it does not generalise.",
+        "memoryCues": [
+          "Few patients, many features, one centre: expect overfitting.",
+          "External drop is the test that matters."
+        ],
+        "allOptions": {
+          "A": "Possible contributor, not the main story.",
+          "B": "Correct.",
+          "C": "Small data inflates internal estimates.",
+          "D": "Near chance."
+        },
+        "references": [
+          {
+            "source": "Lambin P et al. Radiomics: the bridge between medical imaging and personalized medicine. Nat Rev Clin Oncol 2017"
+          },
+          {
+            "source": "Collins GS et al. TRIPOD+AI statement. BMJ 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "validation"
+      ],
+      "teaches": [
+        "b-aif-overfit"
+      ]
+    },
+    {
+      "id": "q-aif-selfsup",
+      "stem": "A group has 200,000 unlabelled head and neck CT scans and only 300 with expert OAR contours. Which approach makes the best use of this data for a new auto-contouring model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Train a supervised model on the 300 labelled scans and discard the rest"
+        },
+        {
+          "key": "B",
+          "text": "Pretrain on the unlabelled scans by self-supervised learning, then fine-tune on the 300 labelled scans"
+        },
+        {
+          "key": "C",
+          "text": "Cluster the unlabelled scans with k-means and use the clusters as contours"
+        },
+        {
+          "key": "D",
+          "text": "Use reinforcement learning, which needs no labels"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Supervised training is familiar, but it wastes the large unlabelled set that could teach general CT anatomy.",
+          "C": "Clustering finds groups of scans, not organ boundaries; it cannot produce contours.",
+          "D": "Reinforcement learning still needs a reward, and for contouring the reward would have to come from labelled examples."
+        },
+        "whyRight": "This is the foundation-model recipe: **self-supervised pretraining** on abundant unlabelled scans teaches general anatomy, then **fine-tuning** on a small labelled set adapts it to the task. It usually beats training on the labelled set alone.",
+        "memoryCues": [
+          "Lots unlabelled, few labelled: pretrain, then fine-tune."
+        ],
+        "allOptions": {
+          "A": "Wastes data.",
+          "B": "Correct.",
+          "C": "Wrong tool.",
+          "D": "Still needs labels for its reward."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          },
+          {
+            "source": "Moor M et al. Foundation models for generalist medical artificial intelligence. Nature 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "methods"
+      ],
+      "teaches": [
+        "b-aif-selfsup",
+        "b-aif-foundation"
+      ]
+    },
+    {
+      "id": "q-aif-synthct",
+      "stem": "A department wants to plan prostate radiotherapy on MRI alone. What problem does a deep-learning synthetic CT solve?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MRI shows the prostate apex poorly"
+        },
+        {
+          "key": "B",
+          "text": "MRI carries no electron density information for dose calculation"
+        },
+        {
+          "key": "C",
+          "text": "MRI cannot be registered to the CBCT used for daily set-up"
+        },
+        {
+          "key": "D",
+          "text": "MRI exposes the patient to ionising radiation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the opposite: MRI shows the apex better than CT, which is why MRI-based planning is attractive.",
+          "C": "Daily matching can be done against a synthetic CT or the MRI itself; registration is not the core barrier.",
+          "D": "MRI uses no ionising radiation; avoiding the planning CT's dose is one benefit of MR-only planning."
+        },
+        "whyRight": "Dose algorithms need **electron density**, which comes from CT Hounsfield units. MRI signal does not map to density, so a model that turns MRI into a **synthetic CT** gives the planning system the density it needs and allows **MR-only planning**.",
+        "memoryCues": [
+          "MRI for seeing, CT for density: synthetic CT bridges the two."
+        ],
+        "allOptions": {
+          "A": "MRI is better for the apex.",
+          "B": "Correct.",
+          "C": "Not the barrier.",
+          "D": "MRI has no ionising dose."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          },
+          {
+            "source": "Edmund JM, Nyholm T. A review of substitute CT generation for MRI-only radiation therapy. Radiat Oncol 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "imaging"
+      ],
+      "teaches": [
+        "b-aif-synthct"
+      ]
+    },
+    {
+      "id": "q-aif-art",
+      "stem": "In head and neck radiotherapy, what is the main clinical gap that AI tools for adaptive radiotherapy try to fill?",
+      "options": [
+        {
+          "key": "A",
+          "text": "There is no way to recontour on a mid-treatment scan"
+        },
+        {
+          "key": "B",
+          "text": "There are no agreed criteria for who needs a replan and when"
+        },
+        {
+          "key": "C",
+          "text": "Replanning always worsens parotid sparing"
+        },
+        {
+          "key": "D",
+          "text": "Adaptive radiotherapy is only possible on an MR-linac"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Recontouring is routine; it is slow, which is a separate problem AI also helps.",
+          "C": "Replanning usually protects the parotids as they shift medially into the high-dose region; it does not worsen sparing.",
+          "D": "Offline and CBCT-based online adaptation are done on conventional linacs."
+        },
+        "whyRight": "The decision to adapt is still a **subjective judgement** about whether anatomic change matters. Models that predict which patients' dose will drift, and the **best week to replan**, try to make that decision objective.",
+        "memoryCues": [
+          "ART's open question: who and when."
+        ],
+        "allOptions": {
+          "A": "Possible, just slow.",
+          "B": "Correct.",
+          "C": "Replanning usually helps.",
+          "D": "CBCT-based ART exists."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adaptive"
+      ],
+      "teaches": [
+        "b-aif-motion-art"
+      ]
+    },
+    {
+      "id": "q-aif-hallucination",
+      "stem": "A resident asks a general-purpose chatbot for the dose constraint for the cochlea in nasopharyngeal IMRT. It gives a number and cites a paper with authors, journal and year. What should the resident do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Use it, since a citation was given"
+        },
+        {
+          "key": "B",
+          "text": "Check the number against the named guideline or the paper itself before using it"
+        },
+        {
+          "key": "C",
+          "text": "Ask the chatbot again; if it repeats the answer it is correct"
+        },
+        {
+          "key": "D",
+          "text": "Avoid AI tools entirely for clinical questions"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A citation looks like verification, but LLMs can invent references with plausible authors and journals.",
+          "C": "A model can repeat the same hallucination; consistency is not accuracy.",
+          "D": "Refusing all AI wastes a useful drafting tool; the answer is checking, not avoiding."
+        },
+        "whyRight": "LLMs **hallucinate**: fluent, confident and sometimes false, including invented references. Every clinical number must be **checked against the primary source** before use.",
+        "memoryCues": [
+          "Fluent is not factual.",
+          "A citation from a chatbot is a lead, not a source."
+        ],
+        "allOptions": {
+          "A": "Citations can be invented.",
+          "B": "Correct.",
+          "C": "Repetition is not proof.",
+          "D": "Over-correction."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          },
+          {
+            "source": "ICMR Ethical Guidelines for AI in Biomedical Research and Healthcare, 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "llm"
+      ],
+      "teaches": [
+        "b-aif-llm-fail",
+        "b-aif-llm-trap"
+      ]
+    },
+    {
+      "id": "q-aif-domain",
+      "stem": "A language model fine-tuned on lung cancer notes grades radiation oesophagitis accurately. Used on oesophageal cancer notes, its accuracy falls. What is this called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hallucination"
+        },
+        {
+          "key": "B",
+          "text": "Domain shift"
+        },
+        {
+          "key": "C",
+          "text": "Data augmentation"
+        },
+        {
+          "key": "D",
+          "text": "Reinforcement"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Hallucination is inventing content; here the model misreads real content from a new population.",
+          "C": "Augmentation is a training technique to add variety, not a failure.",
+          "D": "Reinforcement learning is a training paradigm, unrelated to this failure."
+        },
+        "whyRight": "Performance learned on one population or context dropping on another is **domain shift**. In oesophageal cancer, dysphagia and oesophageal words come from the tumour as well as the radiation, so the lung-trained model misreads them.",
+        "memoryCues": [
+          "New population, new failure: domain shift."
+        ],
+        "allOptions": {
+          "A": "Different failure.",
+          "B": "Correct.",
+          "C": "A training method.",
+          "D": "A training method."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "llm"
+      ],
+      "teaches": [
+        "b-aif-nlp-results"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-aif-narrow",
+      "front": "What kind of AI are all current clinical radiotherapy tools?",
+      "back": "Narrow AI: one task, one intended use, no understanding outside it.",
+      "sourceBlockId": "b-aif-narrow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-nest",
+      "front": "How do AI, ML and DL relate?",
+      "back": "AI is the umbrella; ML learns rules from data; DL is ML with many-layered neural networks.",
+      "sourceBlockId": "b-aif-nest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-gpu",
+      "front": "What hardware made deep learning practical in the 2010s?",
+      "back": "Graphics processing units (GPUs).",
+      "sourceBlockId": "b-aif-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-unet",
+      "front": "Which network architecture underlies most auto-contouring tools?",
+      "back": "Convolutional networks, especially the U-Net (and nnU-Net).",
+      "sourceBlockId": "b-aif-models",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-overfit",
+      "front": "Define overfitting.",
+      "back": "The model learns noise in its training data: good there, poor on new patients.",
+      "sourceBlockId": "b-aif-overfit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-selfsup",
+      "front": "What is self-supervised learning?",
+      "back": "The model makes labels from the data itself (hidden patches, masked words) to learn general features without human labels.",
+      "sourceBlockId": "b-aif-selfsup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-foundation",
+      "front": "What is a foundation model?",
+      "back": "A model pretrained on huge broad data without a task, then fine-tuned with small labelled sets for each job.",
+      "sourceBlockId": "b-aif-foundation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-labels",
+      "front": "A supervised model's ceiling?",
+      "back": "The quality and habits of its labels.",
+      "sourceBlockId": "b-aif-labels-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-synthct",
+      "front": "Why is synthetic CT needed for MR-only planning?",
+      "back": "MRI has no electron density; dose calculation needs it.",
+      "sourceBlockId": "b-aif-synthct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-mrlinac",
+      "front": "MR-linac field strengths?",
+      "back": "About 0.35 to 1.5 T; AI rebuilds images from undersampled data.",
+      "sourceBlockId": "b-aif-mrlinac",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-art",
+      "front": "Open question in adaptive RT that AI targets?",
+      "back": "Who needs a replan and when (no standard criteria).",
+      "sourceBlockId": "b-aif-motion-art",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-tg263",
+      "front": "Which standard sets radiotherapy structure names?",
+      "back": "AAPM TG-263.",
+      "sourceBlockId": "b-aif-nlp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-hallu",
+      "front": "What is an LLM hallucination?",
+      "back": "A confident, fluent output that is false, such as an invented trial or reference.",
+      "sourceBlockId": "b-aif-llm-fail",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-shift",
+      "front": "Lung-trained oesophagitis model fails on oesophageal cancer notes: name?",
+      "back": "Domain shift.",
+      "sourceBlockId": "b-aif-nlp-results",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-icmr",
+      "front": "Indian guideline for AI in health research and care?",
+      "back": "ICMR Ethical Guidelines for Application of AI in Biomedical Research and Healthcare, 2023.",
+      "sourceBlockId": "b-aif-india-lang",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aif-cot",
+      "front": "Two prompting methods that often improve LLM answers?",
+      "back": "Few-shot examples and chain-of-thought (reason step by step).",
+      "sourceBlockId": "b-aif-llm",
+      "kind": "manual"
+    }
+  ]
+}

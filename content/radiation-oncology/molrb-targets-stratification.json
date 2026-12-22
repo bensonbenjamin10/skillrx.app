@@ -1,0 +1,2605 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "molrb-targets-stratification",
+    "title": "Molecular targets for radiosensitisation and molecular stratification: hallmarks, EGFR, stem cells, hypoxia and biomarkers",
+    "book": "perez-brady-8e",
+    "chapter": 2,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 19
+      }
+    ],
+    "aliases": [
+      "Hallmarks of cancer",
+      "EGFR radiosensitisation",
+      "Cancer stem cells",
+      "Nimorazole",
+      "MGMT methylation",
+      "Radiogenomics"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 370,
+      "to": 430
+    },
+    "guidelines": [
+      "NCCN Guidelines: Head and Neck Cancers (current version)",
+      "NCCN Guidelines: Central Nervous System Cancers (current version)",
+      "WHO Classification of Tumours of the Central Nervous System, 5th edition (2021)",
+      "National Cancer Grid (NCG) resource-stratified guidelines",
+      "Tata Memorial Centre evidence-based management guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T09:00:00Z"
+  },
+  "warmup": [
+    "q-mol3-egfr",
+    "q-mol3-csc"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mol3-hallmarks",
+      "level": 1,
+      "text": "The hallmarks of cancer: the map a radiation oncologist needs",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-why",
+      "content": [
+        {
+          "text": "Molecular oncology looks like an endless list of genes until you hang it on a frame. The frame radiation oncologists use is Hanahan and Weinberg's "
+        },
+        {
+          "text": "hallmarks of cancer",
+          "bold": true
+        },
+        {
+          "text": ": a small set of capabilities a cell must acquire to become and stay malignant, with two enabling characteristics that make the rest possible, and a group of newer candidates added in the 2022 revision. Every targeted drug you will meet aims at one hallmark, and the reason radiotherapy combines well with them is that radiation damage runs through the same wiring."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mol3-hallmark-table",
+      "caption": "The hallmarks, with the radiation link worth remembering",
+      "rowHeaders": true,
+      "columns": [
+        "Hallmark",
+        "What the cell gains",
+        "Where it touches radiotherapy"
+      ],
+      "rows": [
+        {
+          "id": "r-m3-prolif",
+          "cells": [
+            [
+              {
+                "text": "Sustaining proliferative signalling"
+              }
+            ],
+            [
+              {
+                "text": "Growth factor independence through receptor overexpression, activating mutations and autocrine loops"
+              }
+            ],
+            [
+              {
+                "text": "Radiation itself activates EGFR; this drives accelerated repopulation during a course"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-suppress",
+          "cells": [
+            [
+              {
+                "text": "Evading growth suppressors"
+              }
+            ],
+            [
+              {
+                "text": "Loss of TP53 and RB1 control of the restriction point and checkpoints"
+              }
+            ],
+            [
+              {
+                "text": "No G1 arrest, altered apoptosis, dependence on the G2 checkpoint"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-death",
+          "cells": [
+            [
+              {
+                "text": "Resisting cell death"
+              }
+            ],
+            [
+              {
+                "text": "Blocked apoptosis and other death programmes"
+              }
+            ],
+            [
+              {
+                "text": "Shifts killing towards mitotic catastrophe and senescence"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-immortal",
+          "cells": [
+            [
+              {
+                "text": "Enabling replicative immortality"
+              }
+            ],
+            [
+              {
+                "text": "Telomerase keeps telomeres from shortening"
+              }
+            ],
+            [
+              {
+                "text": "A small cancer stem cell pool with unlimited potential is the true target of cure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-angio",
+          "cells": [
+            [
+              {
+                "text": "Inducing or accessing vasculature"
+              }
+            ],
+            [
+              {
+                "text": "The angiogenic switch: VEGF, FGF and PDGF outweigh thrombospondin, angiostatin, endostatin; needed beyond about 1 mm, since oxygen reaches only 100 to 200 micrometres from a vessel"
+              }
+            ],
+            [
+              {
+                "text": "Chaotic vessels cause hypoxia; radiation raises VEGF, the rationale for antiangiogenic combinations"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-invade",
+          "cells": [
+            [
+              {
+                "text": "Activating invasion and metastasis"
+              }
+            ],
+            [
+              {
+                "text": "Epithelial-mesenchymal transition, matrix remodelling, pre-metastatic niches"
+              }
+            ],
+            [
+              {
+                "text": "Why local control alone does not cure, and why oligometastatic selection matters"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-metab",
+          "cells": [
+            [
+              {
+                "text": "Reprogramming metabolism"
+              }
+            ],
+            [
+              {
+                "text": "Aerobic glycolysis (the Warburg effect), glutamine and lactate as fuel"
+              }
+            ],
+            [
+              {
+                "text": "The basis of FDG-PET staging and response assessment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-immune",
+          "cells": [
+            [
+              {
+                "text": "Avoiding immune destruction"
+              }
+            ],
+            [
+              {
+                "text": "Antigen loss, inhibitory ligands such as PD-L1"
+              }
+            ],
+            [
+              {
+                "text": "The target of checkpoint blockade combined with radiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-genome",
+          "cells": [
+            [
+              {
+                "text": "Enabling: genome instability and mutation"
+              }
+            ],
+            [
+              {
+                "text": "Driver mutations, aneuploidy, chromothripsis"
+              }
+            ],
+            [
+              {
+                "text": "Generates heterogeneity and resistance, and radiation adds to it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-inflam",
+          "cells": [
+            [
+              {
+                "text": "Enabling: tumour-promoting inflammation"
+              }
+            ],
+            [
+              {
+                "text": "Immune infiltrate supplying growth and angiogenic factors and reactive oxygen species"
+              }
+            ],
+            [
+              {
+                "text": "Links the microenvironment to both response and late toxicity"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-newer",
+      "content": [
+        {
+          "text": "The 2022 revision adds candidates worth naming: "
+        },
+        {
+          "text": "unlocking phenotypic plasticity",
+          "bold": true
+        },
+        {
+          "text": " (dedifferentiation, blocked differentiation, transdifferentiation), "
+        },
+        {
+          "text": "non-mutational epigenetic reprogramming",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "polymorphic microbiomes",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "senescent cells",
+          "bold": true
+        },
+        {
+          "text": " as active promoters of progression. For us the plasticity hallmark matters most, because it means the stem-like population is a state a cell can enter, not a fixed subpopulation you can count once and target forever."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-genes",
+      "content": [
+        {
+          "text": "Three classes of cancer gene explain how the hallmarks are acquired. "
+        },
+        {
+          "text": "Oncogenes",
+          "bold": true
+        },
+        {
+          "text": " are activated by mutation, amplification, fusion or overexpression and gain function (RAS driving proliferation, PI3K/AKT driving survival). "
+        },
+        {
+          "text": "Tumour suppressor genes",
+          "bold": true
+        },
+        {
+          "text": " lose function (TP53, RB1, PTEN, APC), typically by mutation of one allele and loss of the other. "
+        },
+        {
+          "text": "DNA repair genes",
+          "bold": true
+        },
+        {
+          "text": " (ATM, BRCA1/2, mismatch repair, nucleotide excision repair) are the caretakers: losing them accelerates everything else. Mathematical modelling of age-incidence curves suggests roughly "
+        },
+        {
+          "text": "four to seven somatic alterations",
+          "bold": true
+        },
+        {
+          "text": " are needed to make a common cancer, and more than 700 driver genes are catalogued, with the Cancer Gene Census as the curated reference."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-syndromes",
+      "content": [
+        {
+          "text": "Inherited predisposition divides into strong and weak. Strong: the classic syndromes from germline caretaker and checkpoint gene loss, "
+        },
+        {
+          "text": "Li-Fraumeni (TP53)",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "xeroderma pigmentosum",
+          "bold": true
+        },
+        {
+          "text": " (nucleotide excision repair), "
+        },
+        {
+          "text": "ataxia telangiectasia (ATM)",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "Lynch syndrome",
+          "bold": true
+        },
+        {
+          "text": " (mismatch repair), "
+        },
+        {
+          "text": "hereditary breast and ovarian cancer (BRCA1/2)",
+          "bold": true
+        },
+        {
+          "text": ", familial diffuse gastric cancer (CDH1), and "
+        },
+        {
+          "text": "neurofibromatosis type 1",
+          "bold": true
+        },
+        {
+          "text": ", where loss of NF1 leaves RAS switched on. Weak: common low-penetrance variants with no family clustering. "
+        },
+        {
+          "text": "Chromothripsis",
+          "bold": true
+        },
+        {
+          "text": ", a single catastrophic shattering and misrejoining of a chromosome, is found on average in about a third of cancers across pan-cancer series and can create several hallmarks at one stroke."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol3-q-hallmark",
+      "questionId": "q-mol3-hallmark"
+    },
+    {
+      "type": "heading",
+      "id": "h-mol3-rtk",
+      "level": 1,
+      "text": "Receptor tyrosine kinases and the pathways beneath them",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-rtk",
+      "content": [
+        {
+          "text": "Receptor tyrosine kinases (RTKs)",
+          "bold": true
+        },
+        {
+          "text": " are transmembrane proteins with an outside ligand-binding domain and an inside kinase domain. A ligand brings two receptors together, they phosphorylate each other, and a cascade runs inward. The family includes "
+        },
+        {
+          "text": "EGFR/ErbB",
+          "bold": true
+        },
+        {
+          "text": ", PDGF receptors, VEGF receptors, fibroblast growth factor receptors and the ephrin receptors. They are attractive drug targets because they sit on the surface (reachable by antibodies), because they are frequently overexpressed, mutated or fused, and because the two main cascades beneath them, "
+        },
+        {
+          "text": "RAS-RAF-MEK-ERK",
+          "bold": true
+        },
+        {
+          "text": " for proliferation and "
+        },
+        {
+          "text": "PI3K-AKT-mTOR",
+          "bold": true
+        },
+        {
+          "text": " for survival, carry much of the radioresistance phenotype."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-egfr",
+      "content": [
+        {
+          "text": "EGFR",
+          "bold": true
+        },
+        {
+          "text": " repays close attention. Its family has four members (EGFR/ErbB1, HER2, HER3, HER4) and its ligands (EGF, TGF-alpha, amphiregulin) are abundant in lung, breast, head and neck cancer and glioma, where overexpression carries a worse prognosis. Two facts matter for radiotherapy. First, "
+        },
+        {
+          "text": "ionising radiation itself activates EGFR",
+          "bold": true
+        },
+        {
+          "text": ": a single clinical fraction of 1 to 2 Gy phosphorylates the receptor to a degree comparable with sub-nanomolar EGF, and the downstream kinases follow, with no ligand needed. Second, EGFR signalling through RAS-RAF-MAPK promotes proliferation, and EGFR overexpression is associated with "
+        },
+        {
+          "text": "accelerated repopulation",
+          "bold": true
+        },
+        {
+          "text": " during a fractionated course. Blocking it should therefore help."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-egfr-clinic",
+      "content": [
+        {
+          "text": "It helped less than expected. Since the Bonner trial (cetuximab with radiation against radiation alone, 2006), no anti-EGFR antibody or kinase inhibitor has beaten concurrent cisplatin, and when the two were compared head to head in unselected head and neck squamous carcinoma (ARTSCAN III, 2021) "
+        },
+        {
+          "text": "cetuximab with radiation gave worse locoregional control than cisplatin with radiation",
+          "bold": true
+        },
+        {
+          "text": "; RTOG 1016 and De-ESCALaTE found the same in HPV-positive disease. The lesson is stratification: EGFR amplification with expression profiling has predictive potential in preclinical work, and radiolabelled anti-EGFR antibodies and inhibitors that offset KRAS-driven resistance are being studied. The clinical detail of cetuximab against cisplatin is in \"Locally advanced head and neck cancer: postoperative chemoradiation and choosing cisplatin, cetuximab or induction\" and \"Locally advanced head and neck cancer: HPV-positive oropharynx, de-escalation, immunotherapy and toxicity\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mol3-trap-target",
+      "title": "Where people go wrong: \"the target is expressed, so the drug will work\"",
+      "content": [
+        {
+          "text": "Expression is not dependence. Many differentially expressed genes are passengers that came along with the malignant clone, not the drivers holding it up, and a receptor can be abundant while the tumour survives on a parallel route. Worse, radiation changes the target: a receptor may be upregulated, internalised or rewired during a course, so the right dose and schedule of a drug beside radiotherapy cannot be read off a biopsy taken before it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-ras",
+      "content": [
+        {
+          "text": "RAS",
+          "bold": true
+        },
+        {
+          "text": " proteins (HRAS, KRAS4A, KRAS4B, NRAS) are GTPases tethered to the inner leaflet of the membrane when active. "
+        },
+        {
+          "text": "KRAS is mutated in about a third of human cancers",
+          "bold": true
+        },
+        {
+          "text": ", with activating mutations in up to about 90% of pancreatic adenocarcinomas, roughly half of colorectal cancers and about 30% of lung adenocarcinomas. Membrane attachment needs farnesylation, which is why farnesyltransferase inhibitors were tried as radiosensitisers. Downstream, PI3K signalling runs through PDK1, AKT, protein kinase C and NF-kappa-B; "
+        },
+        {
+          "text": "PTEN",
+          "bold": true
+        },
+        {
+          "text": " is the brake on that pathway, and its loss, like AKT hyperactivity, is common. Inhibitors along the RAS-RAF-MEK-ERK axis have mostly been developed as single agents, so there is little clinical experience of giving them with radiation; mutation-specific KRAS G12C inhibitors have changed that landscape in lung cancer since the 8e text was written."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-pi3k",
+      "content": [
+        {
+          "text": "PI3K/AKT/mTOR",
+          "bold": true
+        },
+        {
+          "text": " inhibition is attractive because constitutive mTOR activity contributes directly to radioresistance, and dual PI3K/mTOR inhibitors have shown promise in non-small cell lung cancer with RAS mutations. The practical obstacle with all of these agents is overlapping normal tissue toxicity: mucositis, pneumonitis and skin reactions worsen when a survival pathway is blocked in healthy tissue that is also being irradiated."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-vegf",
+      "content": [
+        {
+          "text": "VEGF and its receptors",
+          "bold": true
+        },
+        {
+          "text": " (VEGFR-1/Flt-1, VEGFR-2/KDR, VEGFR-3/Flt-4, with neuropilins) drive tumour angiogenesis; outside wound healing and the menstrual cycle an adult makes few new vessels, which is what makes the target appealing. Irradiation "
+        },
+        {
+          "text": "upregulates VEGF and VEGFR",
+          "bold": true
+        },
+        {
+          "text": ", giving a direct rationale for combining anti-VEGF drugs with radiation; the other rationale is "
+        },
+        {
+          "text": "vascular normalisation",
+          "bold": true
+        },
+        {
+          "text": ", briefly improving perfusion and oxygenation. The phase III test so far has disappointed: in newly diagnosed glioblastoma, bevacizumab added to temozolomide chemoradiation (AVAglio and RTOG 0825, 2014) lengthened progression-free survival without improving overall survival, and elsewhere bevacizumab with radiation has been limited by bowel perforation, fistula and wound problems."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-integrin",
+      "content": [
+        {
+          "text": "Integrins",
+          "bold": true
+        },
+        {
+          "text": " are the cell adhesion receptors that link a cell to the extracellular matrix, and adhesion through them is one of the most reproducible causes of resistance in the laboratory: cells attached to fibronectin or laminin survive radiation and cytotoxic drugs better than the same cells in suspension, a phenomenon known as cell adhesion-mediated radioresistance, shown for beta1 integrins across lung, breast, pancreas, prostate, colon and brain tumour lines. Adhesion also lengthens radiation-induced G1 and G2 arrest with enhanced activation of CHK1, CHK2 and CDK1. Radiation upregulates several integrin subunits in fibroblasts, endothelium and tumour cells. Integrin antagonists have reached trials (cilengitide in glioblastoma is the cautionary example: a clear rationale, a negative phase III)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol3-q-egfr",
+      "questionId": "q-mol3-egfr"
+    },
+    {
+      "type": "question",
+      "id": "b-mol3-q-ras",
+      "questionId": "q-mol3-ras"
+    },
+    {
+      "type": "heading",
+      "id": "h-mol3-beyond",
+      "level": 1,
+      "text": "Targets beyond the tumour cell: stem cells, hypoxia, epigenetics, immunity",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-csc",
+      "content": [
+        {
+          "text": "Cancer stem cells (CSCs)",
+          "bold": true
+        },
+        {
+          "text": " are the subpopulation able to re-form the tumour, and in radiotherapy they are the only cells that have to be sterilised: a recurrence can grow from one survivor. They tend to be more resistant than bulk tumour cells, through better repair, better reactive oxygen species handling, quiescence and niche protection, which is one reason "
+        },
+        {
+          "text": "tumour shrinkage is a poor measure of success",
+          "bold": true
+        },
+        {
+          "text": ". Their markers (CD44, CD133, CD24, aldehyde dehydrogenase) are imperfect and vary by tumour, and plasticity means a non-stem cell can re-enter the state. Signalling axes shared with normal stem cells, "
+        },
+        {
+          "text": "Notch, Hedgehog and Wnt/beta-catenin",
+          "bold": true
+        },
+        {
+          "text": ", are the handles: early-phase trials of the Wnt pathway inhibitor ipafricept and the DLL4-Notch antibody demcizumab showed activity and toxicity but no established role, and none of these agents is standard with radiotherapy."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mol3-csc-pearl",
+      "content": [
+        {
+          "text": "Volume is a surrogate for stem cell number.",
+          "bold": true
+        },
+        {
+          "text": " That is why a large tumour needs more dose for the same control, and why CSC marker density adds information to volume rather than replacing it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-hypoxia",
+      "content": [
+        {
+          "text": "Hypoxia",
+          "bold": true
+        },
+        {
+          "text": " is the oldest molecular target in radiotherapy and still the most clinically proven. The nitroimidazole "
+        },
+        {
+          "text": "nimorazole",
+          "bold": true
+        },
+        {
+          "text": " given with radiation improved 5-year locoregional control in supraglottic and pharyngeal cancer from 33% to 49% in "
+        },
+        {
+          "text": "DAHANCA 5",
+          "bold": true
+        },
+        {
+          "text": " (Overgaard, 1998) and has been standard in Denmark since. Confirmation elsewhere has failed so far: "
+        },
+        {
+          "text": "NIMRAD",
+          "bold": true
+        },
+        {
+          "text": " (Thomson, IJROBP 2024), in older or less fit patients treated with IMRT alone, found no gain even in tumours scored as hypoxic, and biomarker-selected trials with chemoradiation are still running. The alternative approaches are hypoxia-activated prodrugs, raising oxygen delivery (carbogen with nicotinamide in ARCON), dose painting to a hypoxia PET signal, and simply avoiding anaemia. The biology of HIF-1 and the microenvironment is in \"Tumour hypoxia, HIF signalling and angiogenesis: how the microenvironment resists radiation\", and the trials in \"Tumour hypoxia and its modification: oxygen delivery, nimorazole and nitroimidazoles, and hypoxic cytotoxins\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-epigenetics",
+      "content": [
+        {
+          "text": "Epigenetic",
+          "bold": true
+        },
+        {
+          "text": " changes alter gene expression without changing the sequence: DNA methylation, histone modification, chromatin remodelling and non-coding RNA. Two have reached the clinic in radiation oncology. "
+        },
+        {
+          "text": "MGMT promoter methylation",
+          "bold": true
+        },
+        {
+          "text": " silences a repair enzyme and predicts benefit from temozolomide with radiotherapy in glioblastoma (see \"Glioblastoma: Stupp chemoradiation, short courses for older patients, TTFields and recurrence\"). "
+        },
+        {
+          "text": "IDH1 and IDH2 mutations",
+          "bold": true
+        },
+        {
+          "text": " produce an oncometabolite that causes widespread DNA and histone hypermethylation, now define the WHO classification of adult diffuse glioma, and are themselves druggable (vorasidenib in grade 2 IDH-mutant glioma, INDIGO 2023, a change since the 8e text). EZH2 and BET inhibitors are in trials, and the IDH1 R132 mutation is being tested as a vaccine neoantigen."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-immune",
+      "content": [
+        {
+          "text": "Immune checkpoints",
+          "bold": true
+        },
+        {
+          "text": " are the fourth non-cell-autonomous target. Radiation can reprogramme a cold microenvironment into a hot one, in part by releasing cytoplasmic DNA that activates "
+        },
+        {
+          "text": "cGAS-STING",
+          "bold": true
+        },
+        {
+          "text": " and type I interferon, and in part by raising neoantigen presentation; checkpoint blockade of PD-1/PD-L1 or CTLA-4 then has something to work with. Mutations and epigenomic change also generate "
+        },
+        {
+          "text": "neoantigens",
+          "bold": true
+        },
+        {
+          "text": ", short mutant peptides presented on MHC and seen as foreign, which are attractive targets precisely because normal cells do not carry them; virus-driven cancers offer ready-made shared antigens, and the IDH1 R132 mutation is being tested as a vaccine epitope. Engineered T-cell therapies (bispecific and CAR-T) work in haematological cancers and are being pushed towards solid tumours. Dose, fractionation, sequence and volume all appear to matter for the radiation side and none is settled. Mechanisms are set out in \"Radiation and the immune system: in situ vaccination, immunogenic cell death, cGAS-STING and the abscopal effect\" and the trials in \"Radiation with immunotherapy: PACIFIC, PEMBRO-RT, the negative trials and combined toxicity\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mol3-india",
+      "content": [
+        {
+          "text": "In India the gap between target and treatment is usually cost, and the answer is often a biosimilar. "
+        },
+        {
+          "text": "Biosimilar trastuzumab, bevacizumab, rituximab and cetuximab are all manufactured in India",
+          "bold": true
+        },
+        {
+          "text": " and cost a fraction of the originator, which has put several of these combinations within reach of public hospitals; the National Cancer Grid resource-stratified guidelines are explicit about which agents are worth buying at which resource level, and the message for radiation oncologists is consistent: "
+        },
+        {
+          "text": "spend first on completing radiotherapy on time with concurrent cisplatin",
+          "bold": true
+        },
+        {
+          "text": ", not on an expensive targeted agent without randomised benefit beside radiation. India's one positive randomised targeted radiosensitiser trial makes the same point: at Tata Memorial Centre, "
+        },
+        {
+          "text": "nimotuzumab was added to weekly cisplatin chemoradiation, not used in place of it",
+          "bold": true
+        },
+        {
+          "text": " (Patil, JCO 2019). There is no Indian trial of nimorazole and, after NIMRAD, no case for it outside a trial, so the practical hypoxia measures are correcting anaemia, avoiding gaps and keeping overall treatment time short. Tata Memorial Centre trials also show that cheap can beat expensive in head and neck cancer: "
+        },
+        {
+          "text": "oral metronomic methotrexate and celecoxib gave longer survival than intravenous cisplatin",
+          "bold": true
+        },
+        {
+          "text": " in palliative disease (Patil, Lancet Glob Health 2020), and adding "
+        },
+        {
+          "text": "low-dose nivolumab (20 mg every 3 weeks)",
+          "bold": true
+        },
+        {
+          "text": " to metronomic therapy raised 1-year survival from about 16% to 43% (Patil, JCO 2023). That is the right instinct to carry into every discussion of targeted radiosensitisers."
+        }
+      ],
+      "sources": [
+        "National Cancer Grid (NCG) resource-stratified guidelines",
+        "Tata Memorial Centre evidence-based management guidelines",
+        "ICMR consensus documents for management of cancers",
+        "Choosing Wisely India oncology recommendations",
+        "Patil VM et al. Nimotuzumab with weekly cisplatin chemoradiation, head and neck. J Clin Oncol 2019",
+        "Patil V et al. Metronomic chemotherapy vs IV cisplatin, head and neck. Lancet Glob Health 2020",
+        "Patil VM et al. Low-dose nivolumab in head and neck cancer. J Clin Oncol 2023"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-geneexp",
+      "content": [
+        {
+          "text": "Radiation also changes "
+        },
+        {
+          "text": "gene expression",
+          "bold": true
+        },
+        {
+          "text": ", and two of the induced genes matter clinically. Within hours the immediate early transcription factors (JUN, FOS, JUNB, EGR1) and "
+        },
+        {
+          "text": "NF-kappa-B",
+          "bold": true
+        },
+        {
+          "text": " are switched on; NF-kappa-B is antiapoptotic and mediates radioresistance, and its sustained activation is implicated in late radiation damage. "
+        },
+        {
+          "text": "TGF-beta",
+          "bold": true
+        },
+        {
+          "text": " is induced and, importantly, activated from a latent form stored in the matrix; it drives p21, p27, collagen and TIMP expression, and it is the central cytokine of "
+        },
+        {
+          "text": "radiation fibrosis",
+          "bold": true
+        },
+        {
+          "text": ", so TGF-beta blockade is a leading strategy for preventing late injury rather than for killing tumour. TNF-alpha is released early from bronchiolar epithelium and contributes to pneumonitis. A frustration of this field: the "
+        },
+        {
+          "text": "transcription factors",
+          "bold": true
+        },
+        {
+          "text": " themselves (c-Myc, YAP/TAZ, beta-catenin, NF-kappa-B) have no enzymatic pocket and are still largely undruggable, as are loss-of-function targets such as the tumour suppressors."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol3-q-csc",
+      "questionId": "q-mol3-csc"
+    },
+    {
+      "type": "question",
+      "id": "b-mol3-q-epi",
+      "questionId": "q-mol3-epi"
+    },
+    {
+      "type": "heading",
+      "id": "h-mol3-strat",
+      "level": 1,
+      "text": "Molecular stratification: what actually changes a prescription",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-strat-now",
+      "content": [
+        {
+          "text": "Classical staging is anatomical (TNM) and histopathological (WHO). Molecular stratification adds a third axis, but only a handful of markers currently change a radiation prescription. "
+        },
+        {
+          "text": "HPV/p16 status",
+          "bold": true
+        },
+        {
+          "text": " in oropharyngeal cancer, which changed the staging system itself and underpins the de-escalation trials. "
+        },
+        {
+          "text": "MGMT methylation",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "IDH mutation",
+          "bold": true
+        },
+        {
+          "text": " in glioma, which change systemic therapy and the classification that drives dose and volume. "
+        },
+        {
+          "text": "Receptor status",
+          "bold": true
+        },
+        {
+          "text": " in breast cancer and genomic recurrence scores, which decide systemic therapy and inform omission trials. Everything else in this section is prognostic or investigational."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-hn-strat",
+      "content": [
+        {
+          "text": "Head and neck cancer is the best worked example of research stratification. HPV-positive disease, especially after surgery, shows locoregional control approaching 100% in some postoperative series, which is why dose de-escalation was tested and, in selected postoperative patients, found safe. Among HPV-negative tumours, combining "
+        },
+        {
+          "text": "tumour volume",
+          "bold": true
+        },
+        {
+          "text": " (a surrogate for stem cell number), "
+        },
+        {
+          "text": "hypoxia",
+          "bold": true
+        },
+        {
+          "text": " (gene signature or methylome-based) and "
+        },
+        {
+          "text": "CSC marker expression",
+          "bold": true
+        },
+        {
+          "text": " separates patients with good locoregional control from those who fail, both after postoperative and after primary chemoradiation; the German DKTK Radiation Oncology Group has published several such biomarker panels. None has been adopted as a routine test, and no one has yet shown which combination should become the standard."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-dynamic",
+      "content": [
+        {
+          "text": "A deeper difficulty: "
+        },
+        {
+          "text": "biomarkers move during treatment",
+          "bold": true
+        },
+        {
+          "text": ". Hypoxic tumours that reoxygenate during a course do better than those with persistent hypoxia, so a single pre-treatment measurement can mislead. This is the argument for repeat imaging, re-biopsy or liquid biopsy during treatment. "
+        },
+        {
+          "text": "Circulating tumour cells",
+          "bold": true
+        },
+        {
+          "text": " are one such route; CellSearch (EpCAM-based) is the long-standing platform and EpCAM-positive counts carry prognostic weight in breast and prostate cancer, but there is still no agreed definition of a circulating tumour cell. Circulating tumour DNA has since moved faster than circulating cells, and in HPV-positive oropharyngeal cancer circulating tumour HPV DNA is now used in surveillance in some centres; it does not yet change a radiation prescription."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol3-radiogenomics",
+      "content": [
+        {
+          "text": "On the normal tissue side, "
+        },
+        {
+          "text": "radiogenomics",
+          "bold": true
+        },
+        {
+          "text": " studies germline variants behind the wide variation in late toxicity at the same dose. Genome-wide association meta-analyses in prostate cancer have linked single nucleotide polymorphisms with late urinary frequency and decreased stream, and multicentre breast studies have linked variants with induration and lymphoedema. Each effect is small, none is used clinically, and the honest clinical summary is unchanged: constrain the dose, record the phenotype, and treat a severe reaction as information about that patient rather than as bad luck."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mol3-strat-table",
+      "caption": "Markers in this chapter: what they do for you today",
+      "rowHeaders": true,
+      "columns": [
+        "Marker",
+        "Setting",
+        "Status in practice"
+      ],
+      "rows": [
+        {
+          "id": "r-m3-hpv",
+          "cells": [
+            [
+              {
+                "text": "HPV/p16"
+              }
+            ],
+            [
+              {
+                "text": "Oropharyngeal carcinoma"
+              }
+            ],
+            [
+              {
+                "text": "Changes staging and prognosis; basis of de-escalation trials; test routinely"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-mgmt",
+          "cells": [
+            [
+              {
+                "text": "MGMT promoter methylation"
+              }
+            ],
+            [
+              {
+                "text": "Glioblastoma"
+              }
+            ],
+            [
+              {
+                "text": "Predicts temozolomide benefit, especially in older patients; routinely tested"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-idh",
+          "cells": [
+            [
+              {
+                "text": "IDH1/IDH2 mutation"
+              }
+            ],
+            [
+              {
+                "text": "Adult diffuse glioma"
+              }
+            ],
+            [
+              {
+                "text": "Defines the WHO classification and now a drug target; routinely tested"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-hyp",
+          "cells": [
+            [
+              {
+                "text": "Hypoxia signature or hypoxia PET"
+              }
+            ],
+            [
+              {
+                "text": "Head and neck, others"
+              }
+            ],
+            [
+              {
+                "text": "Prognostic, used in trials of dose painting and modification; not routine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-csc",
+          "cells": [
+            [
+              {
+                "text": "CSC markers (CD44, CD133, ALDH)"
+              }
+            ],
+            [
+              {
+                "text": "Head and neck, others"
+              }
+            ],
+            [
+              {
+                "text": "Prognostic with volume in research panels; no routine assay"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-ctc",
+          "cells": [
+            [
+              {
+                "text": "Circulating tumour cells or DNA"
+              }
+            ],
+            [
+              {
+                "text": "Breast, prostate, HPV-positive oropharynx"
+              }
+            ],
+            [
+              {
+                "text": "Prognostic and used in surveillance research; does not change a radiation prescription"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3-snp",
+          "cells": [
+            [
+              {
+                "text": "Germline SNPs (radiogenomics)"
+              }
+            ],
+            [
+              {
+                "text": "Late toxicity prediction"
+              }
+            ],
+            [
+              {
+                "text": "Associations only; nothing validated for an individual patient"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mol3-strat-pearl",
+      "content": [
+        {
+          "text": "Ask of any molecular marker: "
+        },
+        {
+          "text": "does it change what I will do on Monday?",
+          "bold": true
+        },
+        {
+          "text": " HPV, MGMT and IDH do. Hypoxia signatures, stem cell markers and toxicity SNPs do not, however good the biology sounds."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol3-q-strat",
+      "questionId": "q-mol3-strat"
+    },
+    {
+      "type": "question",
+      "id": "b-mol3-q-dynamic",
+      "questionId": "q-mol3-dynamic"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-mol3-alg",
+      "title": "Judging a proposal to add a targeted drug to a radical radiotherapy course",
+      "nodes": [
+        {
+          "id": "n-m3-1",
+          "text": "Is there randomised evidence of benefit with radiotherapy in this disease?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Follow it, with the trial schedule and dose; check the comparator was adequate (radiation alone is not an adequate comparator where chemoradiation is standard)."
+            },
+            {
+              "label": "No",
+              "to": "n-m3-2"
+            }
+          ]
+        },
+        {
+          "id": "n-m3-2",
+          "text": "Is the patient in a trial of the combination?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Proceed on protocol with the protocol toxicity monitoring."
+            },
+            {
+              "label": "No",
+              "to": "n-m3-3"
+            }
+          ]
+        },
+        {
+          "id": "n-m3-3",
+          "text": "Is standard treatment deliverable (full dose, concurrent cisplatin if indicated, no gaps)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Give standard treatment. Do not add an unproven agent to a radical course outside a trial."
+            },
+            {
+              "label": "No, because of comorbidity or organ function",
+              "outcome": "Choose a validated alternative (altered fractionation, cetuximab where that is the licensed option, radiation alone), not an unproven targeted combination."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-mol3-sum",
+      "points": [
+        {
+          "id": "p-m3-hall",
+          "text": [
+            {
+              "text": "The hallmarks frame every target: proliferative signalling, evading suppressors, resisting death, immortality, vasculature, invasion, metabolism, immune evasion, with instability and inflammation enabling them."
+            }
+          ]
+        },
+        {
+          "id": "p-m3-genes",
+          "text": [
+            {
+              "text": "Three gene classes: oncogenes (gain), tumour suppressors (loss), DNA repair caretakers; four to seven alterations make a common cancer."
+            }
+          ]
+        },
+        {
+          "id": "p-m3-egfr",
+          "text": [
+            {
+              "text": "Radiation activates EGFR at 1 to 2 Gy and EGFR overexpression drives repopulation; yet cetuximab with radiation was worse than cisplatin with radiation in unselected head and neck cancer."
+            }
+          ]
+        },
+        {
+          "id": "p-m3-ras",
+          "text": [
+            {
+              "text": "KRAS is mutated in about a third of cancers (pancreas up to 90%, colorectum about 50%, lung about 30%); PTEN restrains PI3K/AKT."
+            }
+          ]
+        },
+        {
+          "id": "p-m3-vegf",
+          "text": [
+            {
+              "text": "Radiation upregulates VEGF and VEGFR; antiangiogenic combinations rest on normalisation, but bevacizumab with chemoradiation in glioblastoma improved only progression-free survival, and perforation and wound risks limit them."
+            }
+          ]
+        },
+        {
+          "id": "p-m3-integrin",
+          "text": [
+            {
+              "text": "Adhesion through beta1 integrins causes cell adhesion-mediated radioresistance; cilengitide shows a good rationale can still fail in phase III."
+            }
+          ]
+        },
+        {
+          "id": "p-m3-csc",
+          "text": [
+            {
+              "text": "Cancer stem cells are the cells that must be sterilised; volume is a surrogate for their number, and shrinkage is not sterilisation."
+            }
+          ]
+        },
+        {
+          "id": "p-m3-hypoxia",
+          "text": [
+            {
+              "text": "Nimorazole with radiation improved locoregional control in head and neck cancer (DAHANCA 5) and is standard only in Denmark; NIMRAD did not confirm it."
+            }
+          ]
+        },
+        {
+          "id": "p-m3-epi",
+          "text": [
+            {
+              "text": "MGMT methylation predicts temozolomide benefit; IDH mutation defines glioma classification and is now itself druggable."
+            }
+          ]
+        },
+        {
+          "id": "p-m3-strat",
+          "text": [
+            {
+              "text": "Only HPV/p16, MGMT and IDH routinely change practice; hypoxia signatures, CSC markers and toxicity SNPs do not."
+            }
+          ]
+        },
+        {
+          "id": "p-m3-dynamic",
+          "text": [
+            {
+              "text": "Biomarkers change during treatment: reoxygenation improves outcome, so one pre-treatment measurement can mislead."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mol3-hallmark",
+      "stem": [
+        {
+          "text": "Which pair of hallmark capabilities does the loss of TP53 and RB1 function most directly provide?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Inducing angiogenesis and reprogramming metabolism"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Evading growth suppressors and resisting cell death"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Activating invasion and avoiding immune destruction"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Enabling replicative immortality and polymorphic microbiomes"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The angiogenic switch is driven by the balance of VEGF, FGF and PDGF against thrombospondin and endostatin, and metabolic reprogramming by the Warburg shift; neither is the immediate consequence of losing these two suppressors."
+            }
+          ],
+          "C": [
+            {
+              "text": "Invasion and immune evasion are later acquisitions involving matrix remodelling, epithelial-mesenchymal transition and inhibitory ligands."
+            }
+          ],
+          "D": [
+            {
+              "text": "Immortality comes chiefly from telomerase, and the microbiome is an emerging hallmark unrelated to these genes."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "p53 and pRb",
+            "bold": true
+          },
+          {
+            "text": " are the gatekeepers of the restriction point and of the damage checkpoints. Losing them removes the brake on division ("
+          },
+          {
+            "text": "evading growth suppressors",
+            "bold": true
+          },
+          {
+            "text": ") and the route to damage-induced apoptosis and senescence ("
+          },
+          {
+            "text": "resisting cell death",
+            "bold": true
+          },
+          {
+            "text": "). For radiotherapy that means no G1 arrest, dependence on the G2 checkpoint and killing that shifts towards mitotic catastrophe."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "p53 and pRb: brakes off, death programme off."
+            }
+          ],
+          [
+            {
+              "text": "No G1 arrest means the G2 gate is all that is left."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Different drivers."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Later acquisitions."
+            }
+          ],
+          "D": [
+            {
+              "text": "Telomerase, and an unrelated emerging hallmark."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          },
+          {
+            "source": "Hanahan D. Hallmarks of cancer: new dimensions. Cancer Discov 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "cancer-biology"
+      ],
+      "teaches": [
+        "b-mol3-hallmark-table",
+        "b-mol3-genes"
+      ]
+    },
+    {
+      "id": "q-mol3-egfr",
+      "stem": [
+        {
+          "text": "A fit 55-year-old with HPV-negative locally advanced laryngeal cancer is to have definitive radiotherapy. A colleague proposes cetuximab rather than cisplatin because radiation activates EGFR and EGFR drives repopulation. What is the best response?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Agree: the biological rationale is strong and cetuximab is better tolerated"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Agree only if EGFR immunohistochemistry is strongly positive"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Use cisplatin: in direct comparison cetuximab with radiation gave worse locoregional control, and EGFR expression does not predict benefit"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Use neither; radiation alone is equivalent in HPV-negative disease"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The rationale is genuinely strong, which is exactly why the trials were done, and the trials did not support it in unselected patients."
+            }
+          ],
+          "B": [
+            {
+              "text": "EGFR expression by immunohistochemistry has repeatedly failed as a predictive biomarker; amplification with expression profiling is promising only preclinically."
+            }
+          ],
+          "D": [
+            {
+              "text": "Concurrent chemotherapy adds survival over radiation alone in fit patients with locally advanced disease."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Radiation does activate EGFR at "
+          },
+          {
+            "text": "1 to 2 Gy",
+            "bold": true
+          },
+          {
+            "text": ", and EGFR overexpression is linked to accelerated repopulation, but two decades of antibodies and tyrosine kinase inhibitors have not beaten cisplatin-based chemoradiation, and a "
+          },
+          {
+            "text": "direct comparison in unselected head and neck squamous carcinoma showed worse locoregional control with cetuximab",
+            "bold": true
+          },
+          {
+            "text": ". For a fit patient, concurrent cisplatin remains the choice; cetuximab is the option when cisplatin cannot be given."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Good biology, lost trial: cisplatin stays first."
+            }
+          ],
+          [
+            {
+              "text": "EGFR staining predicts nothing."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not supported by trials."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not a predictive biomarker."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Chemoradiation beats radiation alone."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "treatment",
+        "head-neck",
+        "targeted-therapy"
+      ],
+      "teaches": [
+        "b-mol3-egfr",
+        "b-mol3-egfr-clinic"
+      ]
+    },
+    {
+      "id": "q-mol3-ras",
+      "stem": [
+        {
+          "text": "In which tumour is an activating KRAS mutation most frequent?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Pancreatic adenocarcinoma, up to about 90%"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Colorectal cancer, about 20%"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Lung adenocarcinoma, about 60%"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Head and neck squamous carcinoma, about 50%"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Colorectal cancer is a common KRAS-mutant tumour, but the figure is around half, not a fifth."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lung adenocarcinoma carries KRAS mutations in roughly 30%, not 60%."
+            }
+          ],
+          "D": [
+            {
+              "text": "Head and neck squamous carcinoma is driven mainly by TP53 loss, CDKN2A loss and HPV, not by KRAS."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "KRAS is mutated in about one third of human cancers overall",
+            "bold": true
+          },
+          {
+            "text": ", with the highest frequency in "
+          },
+          {
+            "text": "pancreatic adenocarcinoma (up to about 90%)",
+            "bold": true
+          },
+          {
+            "text": ", around 50% in colorectal cancer and about 30% in lung adenocarcinoma. RAS needs farnesylation to reach the membrane, which is why farnesyltransferase inhibitors were tried as radiosensitisers, and mutation-specific G12C inhibitors have since changed practice in lung cancer."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Pancreas 90, colon 50, lung 30."
+            }
+          ],
+          [
+            {
+              "text": "RAS needs the membrane: farnesylation."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "About half."
+            }
+          ],
+          "C": [
+            {
+              "text": "About 30%."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a KRAS-driven disease."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cancer-biology",
+        "genetics"
+      ],
+      "teaches": [
+        "b-mol3-ras"
+      ]
+    },
+    {
+      "id": "q-mol3-csc",
+      "stem": [
+        {
+          "text": "Two head and neck tumours receive identical chemoradiation. One regresses completely by the end of treatment and recurs at 10 months; the other is still palpable at the end of treatment and never recurs. Which concept best explains this?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Differences in alpha/beta ratio"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cure depends on sterilising every cancer stem cell, and regression reflects the bulk population rather than that pool"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The second tumour was never malignant"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The first tumour reoxygenated and the second did not"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Fraction sensitivity influences the dose needed, but it does not explain a complete response that relapses beside a residual mass that is cured."
+            }
+          ],
+          "C": [
+            {
+              "text": "Residual masses after chemoradiation are usually fibrosis and treated tumour, not a misdiagnosis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Reoxygenation improves control, so the explanation runs the wrong way: it would predict cure in the tumour that responded."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Cure requires the inactivation of every "
+          },
+          {
+            "text": "cancer stem cell",
+            "bold": true
+          },
+          {
+            "text": ", a small subpopulation that is often more resistant than the bulk. Shrinkage measures the bulk, so a complete clinical response can still leave a surviving clonogen, and a slowly resolving mass can be sterile. This is also why "
+          },
+          {
+            "text": "tumour volume",
+            "bold": true
+          },
+          {
+            "text": ", a surrogate for stem cell number, predicts local control, and why response is a poor endpoint for a radiotherapy trial."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Shrinkage is not sterilisation."
+            }
+          ],
+          [
+            {
+              "text": "One surviving stem cell is enough to recur."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Does not explain the pattern."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Residual mass is usually fibrosis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Would predict the opposite."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "cancer-stem-cells"
+      ],
+      "teaches": [
+        "b-mol3-csc",
+        "b-mol3-csc-pearl"
+      ]
+    },
+    {
+      "id": "q-mol3-epi",
+      "stem": [
+        {
+          "text": "Which epigenetic marker changes systemic treatment given with radiotherapy today?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "EZH2 overexpression in soft tissue sarcoma"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "MGMT promoter methylation in glioblastoma"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Global DNA hypomethylation in colorectal cancer"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "H3K9 demethylation in HPV-driven carcinoma"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "EZH2 inhibitors are in trials, including in epithelioid sarcoma, but EZH2 status does not direct therapy alongside radiotherapy."
+            }
+          ],
+          "C": [
+            {
+              "text": "Global hypomethylation is a real feature of many cancers and has no treatment-directing role."
+            }
+          ],
+          "D": [
+            {
+              "text": "H3K9 demethylation through KDM6A and KDM6B contributes to pRb inactivation in HPV-driven cancer, but it is mechanism, not a test."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "MGMT promoter methylation",
+            "bold": true
+          },
+          {
+            "text": " silences the repair enzyme that removes alkyl groups from O6-guanine, so a methylated tumour responds better to temozolomide given with and after radiotherapy. It is tested routinely and weighs particularly heavily in older patients, where an unmethylated tumour may be treated with hypofractionated radiotherapy alone. IDH mutation is the other routinely tested marker, now defining the WHO classification and itself a drug target."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Methylated MGMT means temozolomide works."
+            }
+          ],
+          [
+            {
+              "text": "MGMT and IDH are tested; the rest are research."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "In trials, not directing therapy."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No treatment-directing role."
+            }
+          ],
+          "D": [
+            {
+              "text": "Mechanism, not a test."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          },
+          {
+            "source": "NCCN Guidelines: Central Nervous System Cancers (current version)"
+          },
+          {
+            "source": "WHO Classification of Tumours of the Central Nervous System, 5th edition (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "treatment",
+        "cns",
+        "biomarkers"
+      ],
+      "teaches": [
+        "b-mol3-epigenetics"
+      ]
+    },
+    {
+      "id": "q-mol3-strat",
+      "stem": [
+        {
+          "text": "Which molecular finding currently changes the radiotherapy prescription itself rather than only the prognosis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A high hypoxia gene signature in head and neck cancer"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "HPV/p16 status in oropharyngeal carcinoma"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "CD44 and CD133 expression in a squamous carcinoma"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A germline single nucleotide polymorphism linked with late urinary toxicity"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Hypoxia signatures are prognostic and are being used to select patients in dose-painting and hypoxia-modification trials, but no signature currently sets a dose outside a trial."
+            }
+          ],
+          "C": [
+            {
+              "text": "Stem cell markers add prognostic information alongside volume in research panels; no assay is standardised for clinical use."
+            }
+          ],
+          "D": [
+            {
+              "text": "Radiogenomic associations exist for urinary and breast toxicity, but their effects are small and none is validated for an individual patient."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "HPV/p16 status",
+            "bold": true
+          },
+          {
+            "text": " changed the AJCC staging of oropharyngeal cancer, drives prognosis and is the basis of the de-escalation trials that have already reduced postoperative dose in selected patients. With MGMT methylation and IDH mutation in glioma it is one of the few molecular results that reaches the prescription; the rest of this chapter's stratification section is prognostic or investigational."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "HPV, MGMT, IDH: these three reach the prescription."
+            }
+          ],
+          [
+            {
+              "text": "Prognostic is not predictive."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Trial use only."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No standardised assay."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not validated individually."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          },
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "biomarkers",
+        "head-neck"
+      ],
+      "teaches": [
+        "b-mol3-strat-now",
+        "b-mol3-strat-table"
+      ]
+    },
+    {
+      "id": "q-mol3-dynamic",
+      "stem": [
+        {
+          "text": "Why is a single pre-treatment measurement of tumour hypoxia an imperfect guide to outcome?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Hypoxia PET tracers are not specific for hypoxia"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Tumours that reoxygenate during the course do better than those with persistent hypoxia, so the value changes during treatment"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Hypoxia has no effect on radiosensitivity at conventional fraction sizes"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Hypoxia is only relevant in sarcomas"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Tracer specificity is debated in detail, but it is not the reason a pre-treatment value misleads about outcome."
+            }
+          ],
+          "C": [
+            {
+              "text": "Hypoxia raises the dose needed by about two and a half to three times for the same kill with photons; it is highly relevant."
+            }
+          ],
+          "D": [
+            {
+              "text": "Hypoxia influences outcome across many sites, head and neck and cervix prominently."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Biomarkers are "
+          },
+          {
+            "text": "dynamic",
+            "bold": true
+          },
+          {
+            "text": ". Tumours that "
+          },
+          {
+            "text": "reoxygenate",
+            "bold": true
+          },
+          {
+            "text": " during a fractionated course achieve better local control than those with residual hypoxia, so a pre-treatment value cannot capture the behaviour that matters. This is the argument for repeat imaging, re-biopsy or liquid biopsy during treatment, and it applies to stem cell markers and expression signatures as much as to hypoxia."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Reoxygenation during the course is what counts."
+            }
+          ],
+          [
+            {
+              "text": "One measurement, moving target."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the main reason."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Hypoxia matters a great deal."
+            }
+          ],
+          "D": [
+            {
+              "text": "Many sites."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "biomarkers",
+        "hypoxia"
+      ],
+      "teaches": [
+        "b-mol3-hypoxia",
+        "b-mol3-dynamic"
+      ]
+    },
+    {
+      "id": "q-mol3-integrin",
+      "stem": [
+        {
+          "text": "Cells from a lung cancer line are irradiated in suspension and while adherent to fibronectin. The adherent cells survive better. What does this illustrate?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The oxygen effect"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cell adhesion-mediated radioresistance through beta1 integrins"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Redistribution within the cell cycle"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Low-dose hyper-radiosensitivity"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Both populations can be equally oxygenated in vitro; oxygenation is not what differs between adherent and suspended cells in this experiment."
+            }
+          ],
+          "C": [
+            {
+              "text": "Redistribution concerns the phase distribution of survivors between fractions, not an adhesion-dependent difference after a single dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "Hyper-radiosensitivity is a phenomenon of doses below about 0.5 Gy, not an adhesion effect."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Adhesion to extracellular matrix through "
+          },
+          {
+            "text": "beta1 integrins",
+            "bold": true
+          },
+          {
+            "text": " activates survival signalling, prolongs radiation-induced G1 and G2 arrest with enhanced CHK1, CHK2 and CDK1 activation, and confers resistance to radiation and cytotoxic drugs: "
+          },
+          {
+            "text": "cell adhesion-mediated radioresistance",
+            "bold": true
+          },
+          {
+            "text": ". It is highly reproducible across tumour types, and radiation itself upregulates integrin subunits. Integrin antagonists reached phase III in glioblastoma (cilengitide) and failed, a reminder that a reproducible mechanism is not a treatment."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Stuck to matrix, harder to kill."
+            }
+          ],
+          [
+            {
+              "text": "Reproducible mechanism, failed phase III."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the variable here."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Concerns phase distribution between fractions."
+            }
+          ],
+          "D": [
+            {
+              "text": "A sub-0.5 Gy phenomenon."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "radiobiology",
+        "microenvironment"
+      ],
+      "teaches": [
+        "b-mol3-integrin"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mol3-hall",
+      "front": [
+        {
+          "text": "Name the eight core hallmarks of cancer."
+        }
+      ],
+      "back": [
+        {
+          "text": "Sustained proliferative signalling, evading growth suppressors, resisting cell death, replicative immortality, inducing vasculature, invasion and metastasis, reprogrammed metabolism, avoiding immune destruction."
+        }
+      ],
+      "sourceBlockId": "b-mol3-hallmark-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-enable",
+      "front": [
+        {
+          "text": "The two enabling characteristics?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Genome instability and mutation, and tumour-promoting inflammation."
+        }
+      ],
+      "sourceBlockId": "b-mol3-hallmark-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-new",
+      "front": [
+        {
+          "text": "The 2022 additions to the hallmarks?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Unlocking phenotypic plasticity, non-mutational epigenetic reprogramming, polymorphic microbiomes, senescent cells."
+        }
+      ],
+      "sourceBlockId": "b-mol3-newer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-genes",
+      "front": [
+        {
+          "text": "The three classes of cancer gene?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Oncogenes (gain of function), tumour suppressors (loss of function), DNA repair caretaker genes."
+        }
+      ],
+      "sourceBlockId": "b-mol3-genes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-chromo",
+      "front": [
+        {
+          "text": "What is chromothripsis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A single catastrophic shattering and misrejoining of a chromosome, found on average in about a third of cancers, creating several hallmarks at once."
+        }
+      ],
+      "sourceBlockId": "b-mol3-syndromes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-egfr-rad",
+      "front": [
+        {
+          "text": "How does radiation interact with EGFR?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Doses of 1 to 2 Gy activate EGFR about as effectively as physiological EGF, and EGFR overexpression is linked to accelerated repopulation."
+        }
+      ],
+      "sourceBlockId": "b-mol3-egfr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-egfr-trial",
+      "front": [
+        {
+          "text": "What did the direct comparison of cetuximab and cisplatin with radiation show?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Worse locoregional control with cetuximab in unselected head and neck squamous carcinoma; cisplatin remains first choice for fit patients."
+        }
+      ],
+      "sourceBlockId": "b-mol3-egfr-clinic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-kras",
+      "front": [
+        {
+          "text": "KRAS mutation frequencies worth remembering?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About a third of all cancers; pancreas up to 90%, colorectum about 50%, lung adenocarcinoma about 30%."
+        }
+      ],
+      "sourceBlockId": "b-mol3-ras",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-vegf",
+      "front": [
+        {
+          "text": "Two rationales for combining antiangiogenic drugs with radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Radiation upregulates VEGF and VEGFR, and vascular normalisation briefly improves oxygenation. In phase III (bevacizumab with chemoradiation in glioblastoma) progression-free but not overall survival improved; perforation, fistula and wound risks."
+        }
+      ],
+      "sourceBlockId": "b-mol3-vegf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-integrin",
+      "front": [
+        {
+          "text": "What is cell adhesion-mediated radioresistance?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Adhesion to matrix through beta1 integrins activates survival signalling and prolongs checkpoint arrest, making cells more resistant to radiation and drugs."
+        }
+      ],
+      "sourceBlockId": "b-mol3-integrin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-csc",
+      "front": [
+        {
+          "text": "Why is tumour shrinkage a poor measure of radiotherapy success?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cure requires sterilising every cancer stem cell; shrinkage reflects the bulk population, which is often more sensitive."
+        }
+      ],
+      "sourceBlockId": "b-mol3-csc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-csc-path",
+      "front": [
+        {
+          "text": "Which signalling axes are shared by cancer stem cells and normal stem cells?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Notch, Hedgehog and Wnt/beta-catenin."
+        }
+      ],
+      "sourceBlockId": "b-mol3-csc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-volume",
+      "front": [
+        {
+          "text": "Why does tumour volume predict local control?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It is a surrogate for the number of cancer stem cells that must be sterilised."
+        }
+      ],
+      "sourceBlockId": "b-mol3-csc-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-nimo",
+      "front": [
+        {
+          "text": "Where does nimorazole stand?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A hypoxic cell sensitiser that improved locoregional control with radiation in DAHANCA 5 (49% vs 33% at 5 years); standard only in Denmark. NIMRAD (unfit patients, IMRT alone, 2024) was negative."
+        }
+      ],
+      "sourceBlockId": "b-mol3-hypoxia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-mgmt",
+      "front": [
+        {
+          "text": "Which two epigenetic or metabolic markers are routinely tested in glioma, and why?"
+        }
+      ],
+      "back": [
+        {
+          "text": "MGMT promoter methylation predicts temozolomide benefit with radiotherapy (decisive in older patients); IDH1/IDH2 mutation causes DNA and histone hypermethylation, defines the WHO classification and is now druggable."
+        }
+      ],
+      "sourceBlockId": "b-mol3-epigenetics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-strat3",
+      "front": [
+        {
+          "text": "Which molecular markers change radiotherapy practice today?"
+        }
+      ],
+      "back": [
+        {
+          "text": "HPV/p16 in oropharynx, MGMT methylation and IDH mutation in glioma. Hypoxia signatures, stem cell markers and toxicity SNPs do not."
+        }
+      ],
+      "sourceBlockId": "b-mol3-strat-now",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-dktk",
+      "front": [
+        {
+          "text": "What stratifies HPV-negative head and neck cancer in research panels?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumour volume, hypoxia (gene signature or methylome) and cancer stem cell marker expression; DKTK-ROG panels are the best known. None is routine."
+        }
+      ],
+      "sourceBlockId": "b-mol3-hn-strat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-ctc",
+      "front": [
+        {
+          "text": "Where do circulating tumour cells and DNA stand?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Prognostic (EpCAM-positive counts in breast and prostate, circulating HPV DNA in surveillance), with no agreed definition of a circulating tumour cell; they do not change a radiation prescription."
+        }
+      ],
+      "sourceBlockId": "b-mol3-dynamic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol3-radiogen",
+      "front": [
+        {
+          "text": "What is radiogenomics?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The study of germline variants behind variation in normal tissue toxicity; SNPs have been linked with late urinary and breast effects, but nothing is validated for an individual."
+        }
+      ],
+      "sourceBlockId": "b-mol3-radiogenomics",
+      "kind": "manual"
+    }
+  ]
+}
