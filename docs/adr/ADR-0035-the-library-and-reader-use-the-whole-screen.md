@@ -49,6 +49,12 @@ question's explanation opened over the page it was about.
 - The open page beside the notes shows the note's own opening lines. It is a preview of one screen, sends no reading
   time, and is not shown at the daily limit.
 
+- The margin comes before the section list (R1-268). A tablet on its side therefore opens with the contents closed, as
+  board ReaderSide draws it; the list is beside the note from 1308 wide on. The margin is
+  224 to 440 wide, from 1052. Ask Rx is a panel from 1072, else the docked card or the sheet.
+- The pen's bar over the page, the ruled lines in the margins and the hint under the bar are gone. On a tablet where no
+  pen has been seen, the bar's Pen button opens the tools for a finger.
+
 ## Alternatives considered
 
 - **Questions in the margin on tablets**: cleaner text, but a doctor can skip them. Not chosen.

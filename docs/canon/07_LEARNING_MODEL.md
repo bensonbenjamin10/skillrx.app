@@ -46,7 +46,7 @@ Rules every screen and service follows:
   the free daily meter, recall and reminders, so a sitting around dawn or past midnight is never split over two days
   (Benson, 13 Dec 2026, D-56; `DAY_START_HOUR` in `packages/contracts`).
 - **A question is answered in place** (ADR-0035 §7): the verdict and why the answer is right show under the options. The
-  rest of the explanation opens from there, as a bottom sheet (side panel on tablet and web) over the note. Tabs: why your pick felt right, why right, memory cue, all options, references. Every explanation and
+  rest of the explanation opens from there, in the margin beside the question where the window has one, else as a bottom sheet. Tabs: why your pick felt right, why right, memory cue, all options, references. Every explanation and
   block has **Report an error**.
 - **Peer % is by cohort** ("residents in your year"), shown only above a privacy threshold, never a leaderboard.
 - **Trust signals on every note:** source book and chapter, guideline sources (e.g. ICMR, NTEP), named clinical
