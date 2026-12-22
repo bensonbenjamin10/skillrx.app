@@ -1,6 +1,7 @@
 import type { TopicLearningState } from '@skillrx/contracts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useWhenBackOnline } from '../network/useOnline';
+import { leaveOnce } from './leaveOnce';
 import { countedAnswers, END_DWELL_MS, endStep, readToEnd } from './noteEnd';
 import { beginsAtStart } from './position';
 import type { Answer } from './useAnswers';
@@ -72,12 +73,15 @@ export function useNoteEnd({ slug, ids, state, opening, pos, minutes, answers }:
   const next = useNextNote(slug, now === 'done');
   const first = finish.state === 'done' && finish.result.firstFinish;
   /** Out of the note, once a finish on its way has said whether it was her first ever (a slow one is not waited for). */
-  const out = useCallback(async (otherwise: () => void) => {
-    const late = new Promise<null>((r) => setTimeout(() => r(null), LEAVE_WAIT_MS));
-    const sent = now === 'sending' ? await Promise.race([record(), late]) : null;
-    if (first || sent?.firstFinish) leaveNote(slug, true);
-    else otherwise();
-  }, [slug, first, now, record]);
+  const [leaving] = useState(leaveOnce);
+  useEffect(() => {
+    leaving.here();
+    return leaving.gone;
+  }, [leaving]);
+  const out = useCallback((otherwise: () => void) => {
+    const late = () => new Promise<null>((r) => setTimeout(() => r(null), LEAVE_WAIT_MS));
+    return leaving.go(now === 'sending' ? Promise.race([record(), late()]) : null, (sent) => (first || sent?.firstFinish ? leaveNote(slug, true) : otherwise()));
+  }, [slug, first, now, record, leaving]);
   const leave = useCallback(() => void out(() => leaveNote(slug, false)), [out, slug]);
   const checked = useMemo(() => countedAnswers(answers, state.attempts), [answers, state.attempts]);
   // A check answered after the finish (or one that was waiting for a connection): the server counts again.

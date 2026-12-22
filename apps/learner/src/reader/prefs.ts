@@ -165,12 +165,12 @@ export async function saveWarnedDay(day: string): Promise<void> {
   }
 }
 
-/** How long an unfinished note has been read on this device, across visits: its end finishes it by itself only after enough of it. */
-const readKey = (slug: string) => `skillrx.reader.read.v1.${slug.replace(/[^A-Za-z0-9._-]/g, '_')}`;
+/** How long a doctor has read an unfinished note on this device (a shared tablet keeps each one's own), across visits: its end finishes it by itself only after enough of it. */
+const readKey = (doctorId: string, slug: string) => `skillrx.reader.read.v1.${doctorId}.${slug}`.replace(/[^A-Za-z0-9._-]/g, '_');
 
-export async function loadReadSeconds(slug: string): Promise<number> {
+export async function loadReadSeconds(doctorId: string, slug: string): Promise<number> {
   try {
-    const n = Number((Platform.OS === 'web' ? globalThis.localStorage?.getItem(readKey(slug)) : await SecureStore.getItemAsync(readKey(slug))) ?? 0);
+    const n = Number((Platform.OS === 'web' ? globalThis.localStorage?.getItem(readKey(doctorId, slug)) : await SecureStore.getItemAsync(readKey(doctorId, slug))) ?? 0);
     return Number.isFinite(n) && n > 0 ? n : 0;
   } catch {
     return 0;
@@ -178,13 +178,13 @@ export async function loadReadSeconds(slug: string): Promise<number> {
 }
 
 /** Null once the note is finished: nothing more to count. */
-export async function saveReadSeconds(slug: string, seconds: number | null): Promise<void> {
+export async function saveReadSeconds(doctorId: string, slug: string, seconds: number | null): Promise<void> {
   try {
     if (Platform.OS === 'web') {
-      if (seconds === null) globalThis.localStorage?.removeItem(readKey(slug));
-      else globalThis.localStorage?.setItem(readKey(slug), String(seconds));
-    } else if (seconds === null) await SecureStore.deleteItemAsync(readKey(slug));
-    else await SecureStore.setItemAsync(readKey(slug), String(seconds));
+      if (seconds === null) globalThis.localStorage?.removeItem(readKey(doctorId, slug));
+      else globalThis.localStorage?.setItem(readKey(doctorId, slug), String(seconds));
+    } else if (seconds === null) await SecureStore.deleteItemAsync(readKey(doctorId, slug));
+    else await SecureStore.setItemAsync(readKey(doctorId, slug), String(seconds));
   } catch {
     // Not kept: this visit counts alone, and the end may ask.
   }
