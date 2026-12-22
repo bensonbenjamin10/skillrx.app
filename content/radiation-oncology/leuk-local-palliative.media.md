@@ -21,3 +21,10 @@ The chapter's Coverage map is in leuk-cns-all.media.md.
 7. CLL RT: 2 Gy x 2, ORR 85% in 14 patients (chapter); localised SLL 10-year FFR 80% (stage I) and 62% (stage II) with 40-44 Gy in an older series, current dose 24 to 30 Gy (chapter).
 8. Splenic RT fractions and totals (0.25-1 Gy, 4-10 Gy, rarely 20; EMH 0.1-0.5 Gy, 1-9 Gy) and the CLL weekly 1 Gy series with 44% count normalisation (chapter).
 9. JAK inhibitor line in b-lp-spleen-ind is from current myelofibrosis practice (NCCN MPN), not the 8e chapter.
+
+## Review (independent reviewer, 22 Dec 2026)
+1. Bakst IJROBP 2012 (abstract): 38 patients, 33 RT courses in 22, median 20 Gy (6-36), only 1 in-field progression, 95% symptom relief; authors recommend at least 20 Gy and propose 24 Gy in 12. The draft's "20 Gy or more gave better local control" was not a finding of the paper and was corrected (block, question, card). ILROG extramedullary leukaemia guideline (Bakst IJROBP 2018) added as source.
+2. Leydig: Sklar JCO 1990 (the 8e's source for "Leydig dysfunction very low") studied 12 Gy to the gonads, not 24 Gy; Leydig function was preserved up to 12 Gy. Brauner NEJM 1983: 10 of 12 boys had Leydig insufficiency after direct testicular RT (24 Gy) for ALL. COG LTFU v5 (2018) lists testicular dose >=12 Gy as a risk factor for testosterone deficiency (v6 text not reachable; check). Block now states the 8e figure and why the note departs from it.
+3. Prophylactic testicular RT trial is the MRC trial reported in BMJ 1978 (the 8e text says 1980); corrected.
+4. Testicular boost with TBI: ILROG 2018 says "at many centers"; ESTRO-ACROP/SIOPE 2022 reserve it for very high risk. The unverified "FORUM did not include a testicular boost" was removed.
+5. Historic CLL TBI per-fraction dose corrected to 0.03-0.12 Gy (8e); SLL 10-year FFR 80%/62% tied to 40-44 Gy.

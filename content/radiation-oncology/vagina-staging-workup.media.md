@@ -50,6 +50,8 @@ Topics: T1 = vagina-staging-workup, T2 = vagina-chemoradiation-ebrt, T3 = vagina
 | Prior pelvic radiation; salvage; neovagina; palliation | T3 `b-vb-recur` |
 | Follow-up | T3 `b-vb-fu` |
 
+Reviewer check (22 Dec 2026, a different agent, chapter read once from Drive): every sub-heading above found in the chapter and mapped; the left-out items are reasonable. No new blocks needed for coverage. Text checked for copying: no sentence, table or caption reproduced; the schedule table (b-vb-sched) is our own calculation in our own layout.
+
 Extras beyond the book: ESTRO/ESGO/SIOPe 2023 numbers (7 mm interstitial threshold, 75-85 Gy D90, nodal 55-60 Gy, treatment time 7-8 weeks, follow-up, no cytology after RT, local oestrogen), GEC-ESTRO ACROP 2020 target concept, RetroEMBRAVE 2021, Orton 2016 SEER, 2023 European VAIN consensus on 5-FU, AJCC 8th still current for vagina (no Version 9).
 
 ## Verify (topic 1)
@@ -57,8 +59,8 @@ Extras beyond the book: ESTRO/ESGO/SIOPe 2023 numbers (7 mm interstitial thresho
 1. FIGO vaginal staging still the 2009 version (no FIGO revision found; FIGO Cancer Report 2025 tabulates it with AJCC T categories). AJCC 8th is current for vagina; the ACS/FACS 2026 list shows no Version 9 (checked 22 Dec 2026).
 2. AJCC 8th T1a/T1b and T2a/T2b split at 2 cm; T3 includes lower-third involvement or hydronephrosis; N1 stage III (book text and FIGO 2025 update table agree).
 3. 5-year survival NCDB (Creasman 1998) 73/58/36%; SEER (Shah 2009) DSS 84/75/57%; SEER size HR 1.71. Book agrees.
-4. VAIN occult invasion up to 28% (Hoffman 1992; book). Progression 2% to 20%.
-5. 2023 European VAIN consensus (ESGO/ISSVD/EFC/ECSVD) advising against 5-FU: taken from the FIGO 2025 vaginal update (PMC12411808); check the consensus text itself.
+4. VAIN occult invasion up to 28% (Hoffman 1992, 32 upper vaginectomies; book table 79.1 agrees). The 2023 European consensus gives 2.6-30% across series; block now states both. Summary point said 'up to a quarter': corrected to 28%. Progression 2% to 20% (book).
+5. 2023 European VAIN consensus (Preti et al., J Low Genit Tract Dis 2023, PMC10026974): read by the reviewer 22 Dec 2026. Statement: trichloroacetic acid and 5-FU are historical options and should be discouraged (agreement 100%); imiquimod the best topical agent; excision the mainstay when invasion cannot be excluded; for VAIN after hysterectomy for CIN 3 surgery is preferred over laser or topicals; brachytherapy for poor surgical candidates, multifocal disease or failed prior treatment. Table row reworded to match.
 6. HDR VAIN toxicity above EQD2 about 70 Gy (Zolciak-Siwinska, as in the book).
 7. Frumovitz 2008: 14 women, half of upper-third tumours to a groin sentinel, 3 of 5 introital to pelvis, plan changed in about a third (book agrees).
 8. Melanoma 5-year survival 5% to 25% (ESTRO/ESGO/SIOPe) vs 5% to 30% (book); "3% to 5% of primaries" (book about 4%).

@@ -23,3 +23,10 @@ Coverage map: see myel-spectrum-staging-systemic.media.md. This topic teaches Ra
 12. BCMA CAR-T bridging RT series (25 patients); collect T cells before RT is our practical inference from the manufacture finding.
 13. BRIT supplies samarium-153 EDTMP in India: confirm current availability.
 14. Mirels score 9 or more for prophylactic fixation (Mirels 1989).
+
+## Reviewer check (22 Dec 2026, independent reviewer)
+- Verify 2 named from the 8e reference list: 312 patients Guerini, Cancers 2022; 130 patients Resende Salgado, Adv Radiat Oncol 2019; 82 patients Oertel, Cancers 2023. Added to b-pr-concurrent.
+- Verify 4 confirmed and named: 238 patients Rades, Radiol Oncol 2016; 172 patients Rades D, Hoskin PJ, Stalpers LJA et al., IJROBP 2006;64(5):1452-7 (61 short vs 111 long course; motor improvement 40% vs 76% at 12 months, p = 0.003); 162 patients Zijlstra, J Bone Joint Surg Am 2023. Card c-pr-rades06 added. Naming now matches mscc-emergency-management (Rades JCO 2005 style).
+- Verify 12: bridging RT series is Manjunath, Clin Cancer Res 2021; the 8e's "25 patients" does not match its own subgroup sizes (4 + 18 + 13), so the count was removed.
+- Verify 13 confirmed: BRIT product list (britatom.gov.in, therapeutic radiopharmaceuticals) includes [153Sm]-EDTMP (SAM-2) and [177Lu]-EDTMP (LUM-1, kit LUK-1) for bone pain palliation, labelled for metastases. India block and c-pr-sm updated; added the caveat that purely lytic myeloma lesions take up little bone-seeking tracer.
+- ILROG 2018 text confirmed: palliative 8-30 Gy (8 Gy x 1 preferred with poor prognosis); 30 Gy in 10-15 for cord compression or bulky mass; dexamethasone 4 mg qid. Consistent with mscc notes (16 mg a day; myeloma in the good-prognosis row; postoperative RT 2 weeks there, 8e 4-6 weeks here, both stated).

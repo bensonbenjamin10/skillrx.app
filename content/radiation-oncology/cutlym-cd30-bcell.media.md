@@ -27,3 +27,11 @@ One line per level-1 section. 0 pictures placed.
 8. SPTCL 5-year survival about 80%; BPDCN median survival 14 months: confirmed (chapter). Tagraxofusp FDA approval Dec 2018: from memory.
 9. Cutaneous NK/T: RT median 50 Gy, CR 95.4%: confirmed (chapter).
 10. Response-adapted 4 Gy then more for persistent PCBCL lesions: from memory of MD Anderson and other retrospective series; source not named in the note.
+
+## Reviewer (22 Dec 2026, a different agent)
+
+- 1 ILROG (Specht 2015) full text could not be opened. Secondary sources that quote it (Frontiers Oncol 2020 review of cutaneous B-cell RT; Polish PTD/PLRG guideline 2023): PCMZL/PCFCL 24-30 Gy, margin 1-1.5 cm (kept); **PCDLBCL-LT 36-40 Gy with a 1-2 cm margin, 40 Gy without systemic therapy**. The builder's 30-36 Gy after R-CHOP was corrected to 36-40 Gy (30-36 Gy kept only as some centres' practice after a complete response); RT alone corrected to about 40 Gy.
+- PC-ALCL: "ILROG and NCCN 24-30 Gy" was not supported. Million 2016 (ILROG series, 56 patients, 63 tumours, median 35 Gy, CR 95%, local control 98%) says no international standard dose exists and judges 30 Gy adequate; Melchers 2017 (Dutch, 91 patients) recommends 20 Gy in 8 fractions and 8 Gy in 2 fractions for multifocal or relapsed lesions. Note, table, pearl, question q-cb-alk and card now say 20-30 Gy.
+- 4 ICC 2022: confirmed "primary cutaneous marginal zone lymphoproliferative disorder"; WHO-HAEM5 keeps "primary cutaneous marginal zone lymphoma" (PMC9852132, PMC9883170). Full name now in b-cb-b-intro; card c-cb-icc added.
+- 5 Leg-type "median age about 70" and "10-15% elsewhere": not verified; replaced with the chapter's wording (elderly, mostly women; a minority elsewhere).
+- 8 Tagraxofusp FDA approval December 2018: kept as "approved after the 8e sources" (no date in the note).

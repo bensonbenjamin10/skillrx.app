@@ -1,2239 +1,2264 @@
 {
- "schemaVersion": 2,
- "topic": {
-  "slug": "cutlym-cd30-bcell",
-  "title": "Cutaneous CD30-positive, rare T and NK-cell, and B-cell lymphomas: local radiation from 2 x 2 Gy to 24-30 Gy, and leg-type DLBCL",
-  "book": "perez-brady-8e",
-  "chapter": 86,
-  "order": 2,
-  "highYield": false,
-  "segments": [
-   {
-    "segment": "resident",
-    "minutes": 27
-   },
-   {
-    "segment": "practice",
-    "minutes": 15
-   }
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cutlym-cd30-bcell",
+    "title": "Cutaneous CD30-positive, rare T and NK-cell, and B-cell lymphomas: local radiation from 2 x 2 Gy to 24-30 Gy, and leg-type DLBCL",
+    "book": "perez-brady-8e",
+    "chapter": 86,
+    "order": 2,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Primary cutaneous B-cell lymphoma radiotherapy",
+      "Primary cutaneous marginal zone lymphoma",
+      "Primary cutaneous follicle centre lymphoma",
+      "Cutaneous DLBCL leg type",
+      "Primary cutaneous anaplastic large cell lymphoma",
+      "Lymphomatoid papulosis",
+      "Blastic plasmacytoid dendritic cell neoplasm"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 5639,
+      "to": 5681
+    },
+    "guidelines": [
+      "NCCN Guidelines: Primary Cutaneous Lymphomas (current version)",
+      "ILROG guidelines for primary cutaneous lymphomas (Specht, IJROBP 2015)",
+      "EORTC/ISCL consensus recommendations for cutaneous B-cell lymphomas (Senff, Blood 2008)",
+      "EORTC/ISCL/USCLC consensus on CD30-positive lymphoproliferative disorders (Kempf, Blood 2011)",
+      "ISCL/EORTC TNM for non-MF/SS cutaneous lymphomas (Kim, Blood 2007)",
+      "WHO-EORTC classification of cutaneous lymphomas, 2018 update (Willemze, Blood 2019)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-cb-lyp",
+    "q-cb-dose"
   ],
-  "aliases": [
-   "Primary cutaneous B-cell lymphoma radiotherapy",
-   "Primary cutaneous marginal zone lymphoma",
-   "Primary cutaneous follicle centre lymphoma",
-   "Cutaneous DLBCL leg type",
-   "Primary cutaneous anaplastic large cell lymphoma",
-   "Lymphomatoid papulosis",
-   "Blastic plasmacytoid dendritic cell neoplasm"
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cb-stage",
+      "level": 1,
+      "text": "Cutaneous lymphomas other than MF: what they are and how they are staged",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cb-intro",
+      "content": [
+        {
+          "text": "Outside mycosis fungoides and Sézary syndrome (see 'Mycosis fungoides and Sézary syndrome: TNMB staging, local radiation (8 Gy and 24 Gy) and total skin electron beam therapy (12 Gy versus 36 Gy)'), primary cutaneous lymphomas fall into three practical groups for a radiation oncologist: the "
+        },
+        {
+          "text": "CD30-positive lymphoproliferative disorders",
+          "bold": true
+        },
+        {
+          "text": " (primary cutaneous anaplastic large cell lymphoma and lymphomatoid papulosis), a set of "
+        },
+        {
+          "text": "rare T and NK-cell lymphomas",
+          "bold": true
+        },
+        {
+          "text": " that range from indolent to very aggressive, and the "
+        },
+        {
+          "text": "primary cutaneous B-cell lymphomas",
+          "bold": true
+        },
+        {
+          "text": " (about a quarter of cutaneous lymphomas in the US). Most of the indolent ones are "
+        },
+        {
+          "text": "cured or controlled by local radiation at modest doses",
+          "bold": true
+        },
+        {
+          "text": ", and their skin relapses do not shorten life. The first job is to prove the disease is "
+        },
+        {
+          "text": "primary",
+          "bold": true
+        },
+        {
+          "text": ": a systemic lymphoma with skin deposits is staged and treated as nodal disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cb-tnm",
+      "caption": "ISCL/EORTC TNM for cutaneous lymphomas other than MF/SS (Kim, Blood 2007), in our words",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Definition"
+      ],
+      "rows": [
+        {
+          "id": "r-ct-t1",
+          "cells": [
+            [
+              {
+                "text": "T1"
+              }
+            ],
+            [
+              {
+                "text": "One lesion",
+                "bold": true
+              },
+              {
+                "text": ": T1a under 5 cm, T1b 5 cm or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ct-t2",
+          "cells": [
+            [
+              {
+                "text": "T2"
+              }
+            ],
+            [
+              {
+                "text": "Several lesions in one body region or two adjoining regions",
+                "bold": true
+              },
+              {
+                "text": ": T2a within a circle under 15 cm, T2b 15-30 cm, T2c over 30 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ct-t3",
+          "cells": [
+            [
+              {
+                "text": "T3"
+              }
+            ],
+            [
+              {
+                "text": "Generalized",
+                "bold": true
+              },
+              {
+                "text": ": T3a two non-adjoining regions, T3b three or more regions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ct-n",
+          "cells": [
+            [
+              {
+                "text": "N0-N3"
+              }
+            ],
+            [
+              {
+                "text": "N1 one peripheral node region draining current or past skin disease; N2 two or more peripheral regions, or any region not draining involved skin; N3 central (deep) nodes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ct-m",
+          "cells": [
+            [
+              {
+                "text": "M0-M1"
+              }
+            ],
+            [
+              {
+                "text": "M1 = disease outside skin and nodes"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cb-tnm-note",
+      "content": [
+        {
+          "text": "The T category is about "
+        },
+        {
+          "text": "extent and spread across body regions",
+          "bold": true
+        },
+        {
+          "text": ", not thickness, and it is descriptive: there are "
+        },
+        {
+          "text": "no stage groups",
+          "bold": true
+        },
+        {
+          "text": ". It tells you whether one radiation field can cover all disease (T1, T2a, often T2b), which is the key radiation decision."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cb-workup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-cw-exam",
+          "text": [
+            {
+              "text": "Full skin and node examination",
+              "bold": true
+            },
+            {
+              "text": " with photographs and a body map of every lesion."
+            }
+          ]
+        },
+        {
+          "id": "i-cw-path",
+          "text": [
+            {
+              "text": "Biopsy reviewed by a haematopathologist",
+              "bold": true
+            },
+            {
+              "text": " with CD20, CD79a, CD10, BCL2, BCL6, MUM1, FOXP1, CD30, ALK and TCR or immunoglobulin clonality as needed."
+            }
+          ]
+        },
+        {
+          "id": "i-cw-img",
+          "text": [
+            {
+              "text": "PET-CT",
+              "bold": true
+            },
+            {
+              "text": " (or CT) of neck, chest, abdomen and pelvis, and blood counts with LDH."
+            }
+          ]
+        },
+        {
+          "id": "i-cw-bm",
+          "text": [
+            {
+              "text": "Bone marrow biopsy",
+              "bold": true
+            },
+            {
+              "text": ": needed for leg-type DLBCL, strongly considered for follicle centre lymphoma (marrow involvement up to about 11% in some series), optional for marginal zone lymphoma."
+            }
+          ]
+        },
+        {
+          "id": "i-cw-flags",
+          "text": [
+            {
+              "text": "Red flags for secondary skin disease",
+              "bold": true
+            },
+            {
+              "text": ": t(14;18) or strong BCL2 in a follicle centre lymphoma (look for nodal follicular lymphoma); ALK or t(2;5) in an ALCL (systemic ALCL); EBV in an NK/T lesion (look in the nose)."
+            }
+          ]
+        },
+        {
+          "id": "i-cw-borrelia",
+          "text": [
+            {
+              "text": "Borrelia serology",
+              "bold": true
+            },
+            {
+              "text": " where B. afzelii is endemic (parts of Europe); not relevant in India or North America."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cb-trap",
+      "title": "Where people go wrong: treating skin deposits of a systemic lymphoma as a skin lymphoma",
+      "content": [
+        {
+          "text": "A follicular lymphoma in the skin with "
+        },
+        {
+          "text": "t(14;18) and strong BCL2",
+          "bold": true
+        },
+        {
+          "text": ", or an ALCL that is "
+        },
+        {
+          "text": "ALK positive",
+          "bold": true
+        },
+        {
+          "text": ", is usually systemic disease presenting in the skin. Radiating the skin lesion to 24 Gy and stopping would leave the real disease untreated. Stage fully with PET-CT and marrow before calling a lymphoma "
+        },
+        {
+          "text": "primary cutaneous",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-tnm",
+      "questionId": "q-cb-tnm"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-t1418",
+      "questionId": "q-cb-t1418"
+    },
+    {
+      "type": "heading",
+      "id": "h-cb-cd30",
+      "level": 1,
+      "text": "CD30-positive disorders and rare cutaneous T and NK-cell lymphomas",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-cb-pcalcl",
+      "content": [
+        {
+          "text": "Primary cutaneous anaplastic large cell lymphoma (PC-ALCL)",
+          "bold": true
+        },
+        {
+          "text": " presents with one or a few firm red-brown "
+        },
+        {
+          "text": "nodules or tumours",
+          "bold": true
+        },
+        {
+          "text": ", often ulcerated, in a single area; men outnumber women about 2-3 to 1. At least "
+        },
+        {
+          "text": "75% of the large tumour cells express CD30",
+          "bold": true
+        },
+        {
+          "text": ", and the tumour is usually "
+        },
+        {
+          "text": "ALK negative",
+          "bold": true
+        },
+        {
+          "text": " and EMA negative. About 20% have multifocal skin disease and about 10% have regional nodes. Outlook is excellent: "
+        },
+        {
+          "text": "5-year overall and 10-year disease-specific survival around 90%",
+          "bold": true
+        },
+        {
+          "text": "; extensive disease on one limb and spread beyond the skin are adverse. "
+        },
+        {
+          "text": "Local radiation or excision",
+          "bold": true
+        },
+        {
+          "text": " is first line for solitary or grouped lesions. No trial sets the dose. The 8e text notes complete response in every patient at 34-44 Gy in an older series and adequate control at about 20 Gy in newer ones. The ILROG multi-institutional series (Million, IJROBP 2016; 63 tumours, median 35 Gy) found complete response in 95% and local control in 98%, and judged "
+        },
+        {
+          "text": "30 Gy",
+          "bold": true
+        },
+        {
+          "text": " enough, with lower doses also working; the Dutch group (Melchers, IJROBP 2017) controlled 97% of localized lesions with "
+        },
+        {
+          "text": "20 Gy in 8 fractions",
+          "bold": true
+        },
+        {
+          "text": " and used "
+        },
+        {
+          "text": "8 Gy in 2 fractions",
+          "bold": true
+        },
+        {
+          "text": " for multifocal lesions or skin relapse. In practice, "
+        },
+        {
+          "text": "20-30 Gy",
+          "bold": true
+        },
+        {
+          "text": " cures a localized lesion. Multifocal skin disease is treated with "
+        },
+        {
+          "text": "low-dose methotrexate",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "brentuximab vedotin",
+          "bold": true
+        },
+        {
+          "text": " (included in ALCANZA). Regional nodes alone may be treated with brentuximab vedotin with or without local RT; "
+        },
+        {
+          "text": "CHOP is reserved for systemic ALCL",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cb-lyp",
+      "content": [
+        {
+          "text": "Lymphomatoid papulosis (LyP)",
+          "bold": true
+        },
+        {
+          "text": " gives crops of red-brown papules on the trunk and limbs that "
+        },
+        {
+          "text": "ulcerate and heal on their own within 3-12 weeks",
+          "bold": true
+        },
+        {
+          "text": ", often leaving small scars. Histology alone cannot separate it from PC-ALCL: the "
+        },
+        {
+          "text": "clinical history of spontaneous regression",
+          "bold": true
+        },
+        {
+          "text": " decides. Types A (large CD30+ cells among inflammatory cells) and C (sheets of CD30+ cells) make up about 90%; type B resembles MF; newer types (D, E and others) were added in the 2018 update. "
+        },
+        {
+          "text": "Survival is essentially 100%",
+          "bold": true
+        },
+        {
+          "text": ", but "
+        },
+        {
+          "text": "15-20% develop a second lymphoma",
+          "bold": true
+        },
+        {
+          "text": " (MF, PC-ALCL or Hodgkin lymphoma), so follow-up is lifelong. "
+        },
+        {
+          "text": "No radiation or chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " for the papules: observe, or use low-dose methotrexate or phototherapy when lesions are numerous or scar."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cb-cd30-table",
+      "caption": "Telling the CD30-positive diseases apart",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Lymphomatoid papulosis",
+        "PC-ALCL",
+        "Systemic ALCL with skin spread"
+      ],
+      "rows": [
+        {
+          "id": "r-c3-lesion",
+          "cells": [
+            [
+              {
+                "text": "Lesions"
+              }
+            ],
+            [
+              {
+                "text": "Crops of small papules that heal on their own"
+              }
+            ],
+            [
+              {
+                "text": "One or few nodules over 2 cm that persist (some partly regress)"
+              }
+            ],
+            [
+              {
+                "text": "Skin nodules plus nodes or organs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c3-alk",
+          "cells": [
+            [
+              {
+                "text": "ALK and t(2;5)"
+              }
+            ],
+            [
+              {
+                "text": "Negative"
+              }
+            ],
+            [
+              {
+                "text": "Usually negative"
+              }
+            ],
+            [
+              {
+                "text": "ALK-positive",
+                "bold": true
+              },
+              {
+                "text": " cases are systemic"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c3-rx",
+          "cells": [
+            [
+              {
+                "text": "Treatment"
+              }
+            ],
+            [
+              {
+                "text": "Observe; methotrexate or phototherapy if troublesome"
+              }
+            ],
+            [
+              {
+                "text": "Local RT 20-30 Gy",
+                "bold": true
+              },
+              {
+                "text": " or excision"
+              }
+            ],
+            [
+              {
+                "text": "Chemotherapy (BV-CHP or CHOP-type)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c3-out",
+          "cells": [
+            [
+              {
+                "text": "Outlook"
+              }
+            ],
+            [
+              {
+                "text": "About 100% survival; 15-20% second lymphoma"
+              }
+            ],
+            [
+              {
+                "text": "About 90% 10-year disease-specific survival"
+              }
+            ],
+            [
+              {
+                "text": "Depends on ALK and IPI"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cb-rare",
+      "caption": "Rare cutaneous T, NK and precursor neoplasms: where radiation fits",
+      "rowHeaders": true,
+      "columns": [
+        "Entity",
+        "Key features",
+        "Treatment and radiation"
+      ],
+      "rows": [
+        {
+          "id": "r-cr-nk",
+          "cells": [
+            [
+              {
+                "text": "Extranodal NK/T-cell lymphoma (cutaneous presentation)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CD56+, cytoplasmic CD3+, "
+              },
+              {
+                "text": "EBV (EBER) positive",
+                "bold": true
+              },
+              {
+                "text": "; skin of limbs and trunk; always examine the nose"
+              }
+            ],
+            [
+              {
+                "text": "Early disease: RT to a median of about 50 Gy (complete response about 95%) with "
+              },
+              {
+                "text": "asparaginase-based",
+                "bold": true
+              },
+              {
+                "text": " chemotherapy because relapses are common; see 'T-cell and NK/T-cell lymphomas: PTCL, ALCL, nasal NK/T-cell radiation dose and sequencing, and PTLD'"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cr-sptcl",
+          "cells": [
+            [
+              {
+                "text": "Subcutaneous panniculitis-like T-cell lymphoma (alpha-beta)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CD8+ cytotoxic cells rimming fat cells; nodules on legs and trunk; 5-year survival about 80%; watch for "
+              },
+              {
+                "text": "haemophagocytic syndrome",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Steroids or immunosuppression; local RT for a persistent nodule; chemotherapy if aggressive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cr-gd",
+          "cells": [
+            [
+              {
+                "text": "Primary cutaneous gamma-delta T-cell lymphoma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Deep plaques and ulcerating tumours on limbs; aggressive"
+              }
+            ],
+            [
+              {
+                "text": "Multi-agent chemotherapy and allogeneic transplant; RT for local control"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cr-cd8",
+          "cells": [
+            [
+              {
+                "text": "Aggressive epidermotropic CD8+ cytotoxic T-cell lymphoma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ulcerating papules and tumours; early spread"
+              }
+            ],
+            [
+              {
+                "text": "Systemic therapy and transplant"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cr-cd4",
+          "cells": [
+            [
+              {
+                "text": "CD4+ small or medium T-cell lymphoproliferative disorder",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Single plaque or nodule on face, neck or upper trunk; indolent"
+              }
+            ],
+            [
+              {
+                "text": "Excision or "
+              },
+              {
+                "text": "local RT",
+                "bold": true
+              },
+              {
+                "text": "; even intralesional steroid"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cr-atll",
+          "cells": [
+            [
+              {
+                "text": "Adult T-cell leukaemia/lymphoma (HTLV-1)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Papules, plaques, tumours; smouldering type may be skin only"
+              }
+            ],
+            [
+              {
+                "text": "Skin-directed therapy (including local RT) for smouldering disease; chemotherapy and mogamulizumab for acute types"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cr-bpdcn",
+          "cells": [
+            [
+              {
+                "text": "Blastic plasmacytoid dendritic cell neoplasm",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bruise-like plum-coloured nodules; "
+              },
+              {
+                "text": "CD4+, CD56+, CD123+, TCL1+",
+                "bold": true
+              },
+              {
+                "text": "; marrow and blood often involved; median survival about 14 months in older series"
+              }
+            ],
+            [
+              {
+                "text": "Systemic: "
+              },
+              {
+                "text": "tagraxofusp",
+                "bold": true
+              },
+              {
+                "text": " (CD123-directed, approved after the 8e sources) or leukaemia-type regimens, allogeneic transplant; RT only for palliation of skin or CNS"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cb-cd30-pearl",
+      "content": [
+        {
+          "text": "A CD30-positive skin lesion that comes and goes is LyP: do not irradiate it.",
+          "bold": true
+        },
+        {
+          "text": " A persistent CD30-positive nodule that does not regress is PC-ALCL: treat it locally with 20-30 Gy, never with CHOP."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-lyp",
+      "questionId": "q-cb-lyp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-alk",
+      "questionId": "q-cb-alk"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-nk",
+      "questionId": "q-cb-nk"
+    },
+    {
+      "type": "heading",
+      "id": "h-cb-bcell",
+      "level": 1,
+      "text": "Primary cutaneous B-cell lymphomas: three diseases, two behaviours",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cb-b-intro",
+      "content": [
+        {
+          "text": "In a large Dutch series, "
+        },
+        {
+          "text": "follicle centre lymphoma (PCFCL)",
+          "bold": true
+        },
+        {
+          "text": " made up about 57% of primary cutaneous B-cell lymphomas, "
+        },
+        {
+          "text": "marginal zone lymphoma (PCMZL)",
+          "bold": true
+        },
+        {
+          "text": " 24% and "
+        },
+        {
+          "text": "diffuse large B-cell lymphoma, leg type (PCDLBCL-LT)",
+          "bold": true
+        },
+        {
+          "text": " 19%. The first two are "
+        },
+        {
+          "text": "indolent",
+          "bold": true
+        },
+        {
+          "text": ", with survival close to that of the general population, and are treated with local measures. Leg-type DLBCL is "
+        },
+        {
+          "text": "aggressive",
+          "bold": true
+        },
+        {
+          "text": " and is treated like systemic DLBCL. The 2022 ICC renamed PCMZL a "
+        },
+        {
+          "text": "'primary cutaneous marginal zone lymphoproliferative disorder'",
+          "bold": true
+        },
+        {
+          "text": " to reflect its indolent course; the WHO 5th edition keeps 'primary cutaneous marginal zone lymphoma'."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cb-btable",
+      "caption": "Comparing the three main cutaneous B-cell lymphomas",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "PCMZL",
+        "PCFCL",
+        "PCDLBCL, leg type"
+      ],
+      "rows": [
+        {
+          "id": "r-cb-site",
+          "cells": [
+            [
+              {
+                "text": "Typical site"
+              }
+            ],
+            [
+              {
+                "text": "Trunk and arms; red papules, plaques, nodules, often several"
+              }
+            ],
+            [
+              {
+                "text": "Scalp, forehead, back",
+                "bold": true
+              },
+              {
+                "text": "; solitary or grouped plaques and tumours"
+              }
+            ],
+            [
+              {
+                "text": "Lower legs",
+                "bold": true
+              },
+              {
+                "text": " (a minority elsewhere); fast-growing purple tumours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cb-who",
+          "cells": [
+            [
+              {
+                "text": "Who"
+              }
+            ],
+            [
+              {
+                "text": "Young to middle-aged adults"
+              }
+            ],
+            [
+              {
+                "text": "Middle-aged adults"
+              }
+            ],
+            [
+              {
+                "text": "Elderly people, mostly women",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cb-ihc",
+          "cells": [
+            [
+              {
+                "text": "Markers"
+              }
+            ],
+            [
+              {
+                "text": "CD20+, CD79a+, CD5-, CD10-, BCL6-; plasma cells with light-chain restriction"
+              }
+            ],
+            [
+              {
+                "text": "CD20+, "
+              },
+              {
+                "text": "BCL6+",
+                "bold": true
+              },
+              {
+                "text": ", CD10 variable, BCL2 weak or negative, "
+              },
+              {
+                "text": "t(14;18) rare",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CD20+, "
+              },
+              {
+                "text": "BCL2 strong, MUM1+, FOXP1+",
+                "bold": true
+              },
+              {
+                "text": ", often "
+              },
+              {
+                "text": "MYD88 L265P",
+                "bold": true
+              },
+              {
+                "text": "; activated B-cell type"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cb-os",
+          "cells": [
+            [
+              {
+                "text": "5-year survival"
+              }
+            ],
+            [
+              {
+                "text": "About 99%"
+              }
+            ],
+            [
+              {
+                "text": "About 95%"
+              }
+            ],
+            [
+              {
+                "text": "About 50%",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cb-rel",
+          "cells": [
+            [
+              {
+                "text": "Relapse pattern"
+              }
+            ],
+            [
+              {
+                "text": "Skin relapse common (up to half); spread beyond skin rare"
+              }
+            ],
+            [
+              {
+                "text": "Skin relapse about a third; spread 5-10%"
+              }
+            ],
+            [
+              {
+                "text": "Skin and extracutaneous relapse common"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cb-clipi",
+      "content": [
+        {
+          "text": "For the indolent types the IELSG "
+        },
+        {
+          "text": "CLIPI",
+          "bold": true
+        },
+        {
+          "text": " (2011) scores "
+        },
+        {
+          "text": "raised LDH, nodular lesions and more than two skin sites",
+          "bold": true
+        },
+        {
+          "text": "; 0, 1 and 2-3 points give 5-year progression-free survival of about "
+        },
+        {
+          "text": "91%, 64% and 48%",
+          "bold": true
+        },
+        {
+          "text": ". It predicts relapse in the skin rather than death, and has not changed treatment choice. A PCFCL arising on the leg behaves less well than one on the scalp or trunk."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-legtype",
+      "questionId": "q-cb-legtype"
+    },
+    {
+      "type": "heading",
+      "id": "h-cb-brt",
+      "level": 1,
+      "text": "Radiation for cutaneous B-cell lymphomas: 24-30 Gy, 2 x 2 Gy and leg type",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-cb-indolent-rt",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "PCMZL and PCFCL",
+          "bold": true
+        },
+        {
+          "text": ", local radiation clears nearly every lesion. In the ISCL/EORTC literature review, "
+        },
+        {
+          "text": "complete response was 99%",
+          "bold": true
+        },
+        {
+          "text": " for both (132 PCMZL and 460 PCFCL patients), with later "
+        },
+        {
+          "text": "skin relapse in about 46% (PCMZL) and 30% (PCFCL)",
+          "bold": true
+        },
+        {
+          "text": " but spread beyond the skin in only about 2% of PCMZL. Relapses usually appear "
+        },
+        {
+          "text": "elsewhere in the skin",
+          "bold": true
+        },
+        {
+          "text": ", not in the field. "
+        },
+        {
+          "text": "Excision",
+          "bold": true
+        },
+        {
+          "text": " gives similar complete response (98-99%) and skin relapse (about 40%) and suits a single small lesion. Older series used 30-45 Gy; current "
+        },
+        {
+          "text": "NCCN and ILROG doses are 24-30 Gy",
+          "bold": true
+        },
+        {
+          "text": ", commonly "
+        },
+        {
+          "text": "24 Gy in 12 fractions",
+          "bold": true
+        },
+        {
+          "text": ". ILROG sets the CTV as the "
+        },
+        {
+          "text": "visible and palpable lesion (with imaging for deep tumours) plus about 1-1.5 cm",
+          "bold": true
+        },
+        {
+          "text": " of skin, with extra depth margin for nodules; scalp PCFCL often needs a wider margin because its edges are hard to see. Use "
+        },
+        {
+          "text": "electrons with bolus",
+          "bold": true
+        },
+        {
+          "text": " or kilovoltage photons; see 'Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma' for energy and bolus choice."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cb-4gy",
+      "content": [
+        {
+          "text": "Low dose works too.",
+          "bold": true
+        },
+        {
+          "text": " A Dutch series using "
+        },
+        {
+          "text": "2 x 2 Gy",
+          "bold": true
+        },
+        {
+          "text": " gave complete response in about "
+        },
+        {
+          "text": "72%",
+          "bold": true
+        },
+        {
+          "text": " of indolent cutaneous B-cell lesions, and the same schedule is the standard palliative dose for indolent nodal lymphoma (FoRT; see 'Follicular, marginal zone and mantle cell lymphoma: curative 24 Gy, FoRT 2 x 2 Gy, and gastric and orbital MALT'). Its uses: "
+        },
+        {
+          "text": "many scattered lesions",
+          "bold": true
+        },
+        {
+          "text": ", re-treatment of skin relapses, lesions near the eye or on large areas, and frail patients. Some centres now give 4 Gy first and add more only for a lesion that persists; this "
+        },
+        {
+          "text": "response-adapted",
+          "bold": true
+        },
+        {
+          "text": " approach comes from retrospective series, not trials. Low dose is "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " for leg-type DLBCL."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cb-dose",
+      "caption": "Radiation doses across the cutaneous lymphomas (ILROG 2015, NCCN current version and the named series)",
+      "rowHeaders": true,
+      "columns": [
+        "Disease and aim",
+        "Dose",
+        "Comment"
+      ],
+      "rows": [
+        {
+          "id": "r-cd-indol",
+          "cells": [
+            [
+              {
+                "text": "PCMZL or PCFCL",
+                "bold": true
+              },
+              {
+                "text": ", curative local"
+              }
+            ],
+            [
+              {
+                "text": "24-30 Gy",
+                "bold": true
+              },
+              {
+                "text": " (24 Gy in 12 fractions)"
+              }
+            ],
+            [
+              {
+                "text": "Lesion plus 1-1.5 cm; CR about 99%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cd-pal",
+          "cells": [
+            [
+              {
+                "text": "PCMZL or PCFCL, many lesions or palliation"
+              }
+            ],
+            [
+              {
+                "text": "4 Gy in 2 fractions",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CR about 70%; repeatable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cd-alcl",
+          "cells": [
+            [
+              {
+                "text": "PC-ALCL",
+                "bold": true
+              },
+              {
+                "text": ", curative local"
+              }
+            ],
+            [
+              {
+                "text": "20-30 Gy",
+                "bold": true
+              },
+              {
+                "text": " (Dutch: 20 Gy in 8 fractions)"
+              }
+            ],
+            [
+              {
+                "text": "8 Gy in 2 fractions for multifocal or relapsed lesions; excision is an alternative"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cd-lt-chemo",
+          "cells": [
+            [
+              {
+                "text": "PCDLBCL-LT",
+                "bold": true
+              },
+              {
+                "text": " after R-CHOP"
+              }
+            ],
+            [
+              {
+                "text": "36-40 Gy",
+                "bold": true
+              },
+              {
+                "text": " (ILROG; some centres give 30-36 Gy after a complete response, as in nodal DLBCL; the 8e text gives 24-36 Gy by response)"
+              }
+            ],
+            [
+              {
+                "text": "To all initially involved skin with a 1-2 cm margin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cd-lt-alone",
+          "cells": [
+            [
+              {
+                "text": "PCDLBCL-LT, unfit for chemotherapy"
+              }
+            ],
+            [
+              {
+                "text": "About 40 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "To every site; relapse likely"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cd-nk",
+          "cells": [
+            [
+              {
+                "text": "Cutaneous NK/T-cell lymphoma"
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "50 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "With asparaginase-based chemotherapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cd-mf",
+          "cells": [
+            [
+              {
+                "text": "MF: unilesional cure / lesion palliation"
+              }
+            ],
+            [
+              {
+                "text": "24-30 Gy / "
+              },
+              {
+                "text": "8 Gy x 1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "See the MF note"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cb-leg",
+      "content": [
+        {
+          "text": "Leg-type DLBCL",
+          "bold": true
+        },
+        {
+          "text": " is the exception among cutaneous B-cell lymphomas: it relapses in the skin and spreads beyond it often, and 5-year survival is only about "
+        },
+        {
+          "text": "50%",
+          "bold": true
+        },
+        {
+          "text": ". In the ISCL/EORTC review, radiation alone gave complete response in 88% but "
+        },
+        {
+          "text": "skin relapse in 58% and extracutaneous spread in 30%",
+          "bold": true
+        },
+        {
+          "text": "; rituximab alone gave complete response in only 38%; CHOP-type chemotherapy gave 81% complete response with 54% relapse. Standard treatment for a fit patient is therefore "
+        },
+        {
+          "text": "R-CHOP (6 cycles) with involved-site radiation",
+          "bold": true
+        },
+        {
+          "text": " to the skin disease; in very old patients, "
+        },
+        {
+          "text": "R-mini-CHOP",
+          "bold": true
+        },
+        {
+          "text": " with radiation. When chemotherapy is impossible, radiate "
+        },
+        {
+          "text": "all sites",
+          "bold": true
+        },
+        {
+          "text": " to a full dose and accept that relapse is likely; single-agent rituximab is palliative only."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cb-alg",
+      "title": "Primary cutaneous B-cell lymphoma: choosing treatment",
+      "nodes": [
+        {
+          "id": "n-cb-type",
+          "text": "Which subtype, after full staging?",
+          "branches": [
+            {
+              "label": "Leg-type DLBCL",
+              "outcome": "R-CHOP x6 with involved-site RT 36-40 Gy; if unfit, RT about 40 Gy to all sites, or rituximab for palliation."
+            },
+            {
+              "label": "Marginal zone or follicle centre lymphoma",
+              "to": "n-cb-extent"
+            }
+          ]
+        },
+        {
+          "id": "n-cb-extent",
+          "text": "How many lesions, and where?",
+          "branches": [
+            {
+              "label": "One small lesion",
+              "outcome": "Excision, or RT 24-30 Gy with a 1-1.5 cm margin."
+            },
+            {
+              "label": "Several lesions in one region (one field)",
+              "outcome": "RT 24-30 Gy to the region."
+            },
+            {
+              "label": "Many scattered lesions",
+              "outcome": "Observe and treat symptomatic lesions with 2 x 2 Gy; rituximab for widespread disease; intralesional steroid or rituximab for some."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cb-relapse-trap",
+      "title": "Where people go wrong: escalating after a skin relapse of an indolent B-cell lymphoma",
+      "content": [
+        {
+          "text": "New skin lesions after radiation for PCMZL or PCFCL are "
+        },
+        {
+          "text": "expected",
+          "bold": true
+        },
+        {
+          "text": " (a third to a half of patients) and "
+        },
+        {
+          "text": "do not shorten survival",
+          "bold": true
+        },
+        {
+          "text": ". Treat each new lesion locally again (24 Gy or 2 x 2 Gy) or observe it. Do not move to chemotherapy or wider fields because of skin relapse alone."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cb-india",
+      "content": [
+        {
+          "text": "Cutaneous B-cell lymphomas are "
+        },
+        {
+          "text": "uncommon in India",
+          "bold": true
+        },
+        {
+          "text": ": a South Indian series of 24 primary cutaneous lymphomas had only one B-cell case, and Borrelia-associated PCMZL, a European pattern, is not seen. A skin B-cell lymphoma in India therefore needs "
+        },
+        {
+          "text": "full staging",
+          "bold": true
+        },
+        {
+          "text": " to exclude systemic DLBCL or follicular lymphoma before it is labelled primary. For treatment, "
+        },
+        {
+          "text": "electrons with bolus",
+          "bold": true
+        },
+        {
+          "text": " on a linear accelerator, or kilovoltage or orthovoltage units where available, cover these lesions; on the scalp, an "
+        },
+        {
+          "text": "HDR surface mould",
+          "bold": true
+        },
+        {
+          "text": " spares the brain beneath curved skin. A "
+        },
+        {
+          "text": "2 x 2 Gy",
+          "bold": true
+        },
+        {
+          "text": " schedule suits patients travelling long distances and can be repeated for new lesions."
+        }
+      ],
+      "sources": [
+        "Shana B et al. Primary cutaneous lymphoma case series, South India. Indian J Cancer 2024;61(1):172-9",
+        "Tata Memorial Centre evidence-based management guidelines: lymphoma"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-cb-summary",
+      "points": [
+        {
+          "id": "p-cb-1",
+          "text": [
+            {
+              "text": "Non-MF cutaneous lymphomas use their own TNM: T1 one lesion, T2 one or two adjoining regions, T3 generalized; no stage groups."
+            }
+          ]
+        },
+        {
+          "id": "p-cb-2",
+          "text": [
+            {
+              "text": "Prove the lymphoma is primary: t(14;18)/strong BCL2 suggests nodal FL; ALK-positive ALCL is systemic."
+            }
+          ]
+        },
+        {
+          "id": "p-cb-3",
+          "text": [
+            {
+              "text": "PC-ALCL: persistent CD30+ nodule, ALK negative, local RT 20-30 Gy or excision; LyP regresses on its own and is not irradiated."
+            }
+          ]
+        },
+        {
+          "id": "p-cb-4",
+          "text": [
+            {
+              "text": "Cutaneous NK/T: EBV positive, RT about 50 Gy with asparaginase chemotherapy; BPDCN: CD4/CD56/CD123, systemic therapy."
+            }
+          ]
+        },
+        {
+          "id": "p-cb-5",
+          "text": [
+            {
+              "text": "PCMZL and PCFCL: RT 24-30 Gy, CR 99%; skin relapse common and harmless; 2 x 2 Gy for many lesions or palliation."
+            }
+          ]
+        },
+        {
+          "id": "p-cb-6",
+          "text": [
+            {
+              "text": "Leg-type DLBCL: elderly, mostly women, BCL2/MUM1/MYD88, 5-year survival about 50%; R-CHOP plus RT 36-40 Gy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-dose",
+      "questionId": "q-cb-dose"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-4gy",
+      "questionId": "q-cb-4gy"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-legrx",
+      "questionId": "q-cb-legrx"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cb-tnm",
+      "stem": "A man has three nodules of primary cutaneous marginal zone lymphoma on the left upper back and left shoulder, all within a circle of 20 cm. Staging is otherwise negative. What is his T category in the ISCL/EORTC system for non-MF cutaneous lymphomas?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T1b"
+        },
+        {
+          "key": "B",
+          "text": "T2a"
+        },
+        {
+          "key": "C",
+          "text": "T2b"
+        },
+        {
+          "key": "D",
+          "text": "T3a"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "T1 is a single lesion, whatever its size.",
+          "B": "T2a fits within a circle under 15 cm.",
+          "D": "T3a needs two non-adjoining body regions."
+        },
+        "whyRight": "Several lesions in one region or two adjoining regions are **T2**; a circle of **15-30 cm** makes it **T2b**.",
+        "memoryCues": [
+          "T2: a, b, c = under 15, 15-30, over 30 cm."
+        ],
+        "allOptions": {
+          "A": "Single lesion only.",
+          "B": "Under 15 cm.",
+          "C": "Correct.",
+          "D": "Non-adjoining regions."
+        },
+        "references": [
+          {
+            "source": "Kim YH et al. Blood 2007;110:479-84"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-cb-tnm"
+      ]
+    },
+    {
+      "id": "q-cb-t1418",
+      "stem": "A scalp biopsy shows a follicle centre lymphoma with strong BCL2 staining and t(14;18). What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Local RT 24 Gy as for primary cutaneous follicle centre lymphoma"
+        },
+        {
+          "key": "B",
+          "text": "Full staging with PET-CT and marrow to look for nodal follicular lymphoma"
+        },
+        {
+          "key": "C",
+          "text": "2 x 2 Gy and observe"
+        },
+        {
+          "key": "D",
+          "text": "Excision only"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Correct dose for PCFCL, but this lesion may be systemic disease.",
+          "C": "Palliative dose before the diagnosis is settled.",
+          "D": "Treats only the visible part of possibly systemic disease."
+        },
+        "whyRight": "t(14;18) and strong BCL2 are **uncommon in primary cutaneous FCL** and suggest **systemic follicular lymphoma** in the skin. Stage fully before local treatment.",
+        "memoryCues": [
+          "t(14;18) in skin: look for nodes."
+        ],
+        "allOptions": {
+          "A": "Premature.",
+          "B": "Correct.",
+          "C": "Premature.",
+          "D": "Incomplete."
+        },
+        "references": [
+          {
+            "source": "Willemze R et al. Blood 2019;133:1703-14"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "workup",
+        "pathology"
+      ],
+      "teaches": [
+        "b-cb-workup"
+      ]
+    },
+    {
+      "id": "q-cb-lyp",
+      "stem": "A 30-year-old has recurring crops of papules on the trunk that ulcerate and heal within 6 weeks. Biopsy shows large CD30-positive cells. What is the best management?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Local RT 24 Gy to each crop"
+        },
+        {
+          "key": "B",
+          "text": "CHOP chemotherapy"
+        },
+        {
+          "key": "C",
+          "text": "Observation, or low-dose methotrexate if lesions are many or scarring"
+        },
+        {
+          "key": "D",
+          "text": "Total skin electron beam therapy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The lesions heal on their own; radiation adds nothing.",
+          "B": "Chemotherapy is never indicated for LyP.",
+          "D": "TSEBT is for MF, not a self-healing papular disease."
+        },
+        "whyRight": "This is **lymphomatoid papulosis**: self-healing, survival about 100%. **Observe** (or use methotrexate or phototherapy) and follow for life, because 15-20% develop another lymphoma.",
+        "memoryCues": [
+          "Comes and goes: LyP, leave it."
+        ],
+        "allOptions": {
+          "A": "Unneeded.",
+          "B": "Harmful.",
+          "C": "Correct.",
+          "D": "Wrong disease."
+        },
+        "references": [
+          {
+            "source": "Kempf W et al. EORTC/ISCL/USCLC consensus on CD30+ LPD. Blood 2011;118:4024-35"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-cb-lyp",
+        "b-cb-cd30-table"
+      ]
+    },
+    {
+      "id": "q-cb-alk",
+      "stem": "A 3 cm persistent nodule on the thigh is an anaplastic large cell lymphoma, CD30 positive and ALK negative. PET-CT and marrow are clear. What is the treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CHOP for 6 cycles"
+        },
+        {
+          "key": "B",
+          "text": "Local RT 20-30 Gy (or excision)"
+        },
+        {
+          "key": "C",
+          "text": "Brentuximab vedotin for 16 cycles"
+        },
+        {
+          "key": "D",
+          "text": "Observation, as it will regress"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "CHOP is for systemic ALCL, not skin-limited PC-ALCL.",
+          "C": "Systemic BV is for multifocal or extensive skin disease.",
+          "D": "Some PC-ALCL regress partly, but a persistent nodule needs treatment."
+        },
+        "whyRight": "Solitary **PC-ALCL** is cured locally: **RT of about 20-30 Gy** controls more than 95% of lesions, or excision.",
+        "memoryCues": [
+          "Single PC-ALCL: local only."
+        ],
+        "allOptions": {
+          "A": "Overtreatment.",
+          "B": "Correct.",
+          "C": "For multifocal.",
+          "D": "Not for persistent nodule."
+        },
+        "references": [
+          {
+            "source": "Million L et al. ILROG multi-institutional experience. IJROBP 2016;95:1454-9"
+          },
+          {
+            "source": "Melchers RC et al. Dutch Cutaneous Lymphoma Group. IJROBP 2017;99:1279-85"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dose"
+      ],
+      "teaches": [
+        "b-cb-pcalcl"
+      ]
+    },
+    {
+      "id": "q-cb-nk",
+      "stem": "A skin nodule on the forearm shows CD56-positive, cytoplasmic CD3-positive cells that are EBER positive. What must be done before treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing more; treat as primary cutaneous ALCL"
+        },
+        {
+          "key": "B",
+          "text": "Examine and image the nasal cavity and nasopharynx"
+        },
+        {
+          "key": "C",
+          "text": "Start TSEBT"
+        },
+        {
+          "key": "D",
+          "text": "Test for Borrelia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The phenotype is NK/T, not ALCL.",
+          "C": "TSEBT is for MF.",
+          "D": "Borrelia is linked with European PCMZL."
+        },
+        "whyRight": "This is **extranodal NK/T-cell lymphoma**; skin lesions may accompany a **nasal primary**, so examine and image the nose and stage fully. Early disease gets RT about 50 Gy with asparaginase-based chemotherapy.",
+        "memoryCues": [
+          "EBV + CD56 in skin: look in the nose."
+        ],
+        "allOptions": {
+          "A": "Wrong entity.",
+          "B": "Correct.",
+          "C": "Wrong treatment.",
+          "D": "Irrelevant."
+        },
+        "references": [
+          {
+            "source": "Qi SN et al. ILROG NK/T guideline. IJROBP 2021;110:1064-81"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "workup"
+      ],
+      "teaches": [
+        "b-cb-rare",
+        "b-cb-workup"
+      ]
+    },
+    {
+      "id": "q-cb-legtype",
+      "stem": "Which feature best separates primary cutaneous DLBCL, leg type from primary cutaneous follicle centre lymphoma?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CD20 positivity"
+        },
+        {
+          "key": "B",
+          "text": "Strong BCL2 and MUM1 expression"
+        },
+        {
+          "key": "C",
+          "text": "Location on the scalp"
+        },
+        {
+          "key": "D",
+          "text": "Clonal immunoglobulin rearrangement"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Both are CD20 positive.",
+          "C": "Scalp and forehead are the typical PCFCL sites.",
+          "D": "Both are clonal B-cell lymphomas."
+        },
+        "whyRight": "Leg-type DLBCL is **BCL2 strong, MUM1 and FOXP1 positive** (activated B-cell type, often MYD88 mutated), while PCFCL is BCL6 positive with weak or absent BCL2.",
+        "memoryCues": [
+          "Leg type: BCL2, MUM1, MYD88."
+        ],
+        "allOptions": {
+          "A": "Shared.",
+          "B": "Correct.",
+          "C": "Favours PCFCL.",
+          "D": "Shared."
+        },
+        "references": [
+          {
+            "source": "Willemze R et al. Blood 2019;133:1703-14"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pathology"
+      ],
+      "teaches": [
+        "b-cb-btable"
+      ]
+    },
+    {
+      "id": "q-cb-dose",
+      "stem": "A single 2.5 cm plaque of primary cutaneous marginal zone lymphoma on the arm is to be treated with curative radiation. Which is most appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 Gy in 1 fraction"
+        },
+        {
+          "key": "B",
+          "text": "24 Gy in 12 fractions to the lesion plus 1-1.5 cm"
+        },
+        {
+          "key": "C",
+          "text": "45 Gy in 25 fractions"
+        },
+        {
+          "key": "D",
+          "text": "36 Gy total skin electrons"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "8 Gy is the MF palliative dose.",
+          "C": "Older series used up to 45 Gy but this adds toxicity without benefit.",
+          "D": "Total skin treatment is for MF."
+        },
+        "whyRight": "ILROG and NCCN recommend **24-30 Gy** for indolent cutaneous B-cell lymphoma, with **about 1-1.5 cm** margin; complete response is about 99%.",
+        "memoryCues": [
+          "Indolent cutaneous B: 24 Gy."
+        ],
+        "allOptions": {
+          "A": "MF palliative.",
+          "B": "Correct.",
+          "C": "Too high.",
+          "D": "Wrong technique."
+        },
+        "references": [
+          {
+            "source": "Specht L et al. IJROBP 2015;92:32-9"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dose"
+      ],
+      "teaches": [
+        "b-cb-indolent-rt",
+        "b-cb-dose"
+      ]
+    },
+    {
+      "id": "q-cb-4gy",
+      "stem": "A 78-year-old with primary cutaneous follicle centre lymphoma has eight scattered scalp and back lesions, three of them itchy. Which radiation approach fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "24 Gy to the whole scalp and back"
+        },
+        {
+          "key": "B",
+          "text": "2 x 2 Gy to the symptomatic lesions, repeated as needed"
+        },
+        {
+          "key": "C",
+          "text": "Total skin electrons 36 Gy"
+        },
+        {
+          "key": "D",
+          "text": "R-CHOP then radiation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Large fields add toxicity for an indolent disease that will relapse elsewhere anyway.",
+          "C": "TSEBT is not used for B-cell cutaneous lymphoma.",
+          "D": "Chemotherapy is for leg-type DLBCL, not indolent PCFCL."
+        },
+        "whyRight": "For scattered indolent lesions, treat **only symptomatic ones** with **2 x 2 Gy** (complete response about 70%), repeating as new lesions appear.",
+        "memoryCues": [
+          "Many indolent lesions: 2 x 2 Gy each."
+        ],
+        "allOptions": {
+          "A": "Overtreatment.",
+          "B": "Correct.",
+          "C": "Wrong disease.",
+          "D": "Wrong subtype."
+        },
+        "references": [
+          {
+            "source": "Neelis KJ et al. IJROBP 2009;74:154-8"
+          },
+          {
+            "source": "Senff NJ et al. EORTC/ISCL recommendations. Blood 2008;112:1600-9"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dose",
+        "palliation"
+      ],
+      "teaches": [
+        "b-cb-4gy",
+        "b-cb-alg"
+      ]
+    },
+    {
+      "id": "q-cb-legrx",
+      "stem": "A fit 72-year-old woman has primary cutaneous DLBCL, leg type, with two tumours on the left shin and no other disease. What is the standard approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Local RT 24 Gy alone"
+        },
+        {
+          "key": "B",
+          "text": "R-CHOP with involved-site RT to the skin disease"
+        },
+        {
+          "key": "C",
+          "text": "Single-agent rituximab"
+        },
+        {
+          "key": "D",
+          "text": "2 x 2 Gy and observe"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "RT alone gave 58% skin relapse and 30% extracutaneous spread.",
+          "C": "Rituximab alone gave only 38% complete response; palliative only.",
+          "D": "Low dose has no place in this aggressive lymphoma."
+        },
+        "whyRight": "Leg-type DLBCL behaves like systemic DLBCL: **R-CHOP plus involved-site radiation** (36-40 Gy in ILROG guidance) for fit patients.",
+        "memoryCues": [
+          "Leg type: treat as DLBCL."
+        ],
+        "allOptions": {
+          "A": "Inadequate.",
+          "B": "Correct.",
+          "C": "Palliative.",
+          "D": "Inadequate."
+        },
+        "references": [
+          {
+            "source": "Senff NJ et al. Blood 2008;112:1600-9"
+          },
+          {
+            "source": "Specht L et al. ILROG guidelines. IJROBP 2015;92:32-9"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "treatment"
+      ],
+      "teaches": [
+        "b-cb-leg",
+        "b-cb-dose"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cb-t1",
+      "front": "Non-MF cutaneous lymphoma T1?",
+      "back": "A single lesion: T1a under 5 cm, T1b 5 cm or more.",
+      "sourceBlockId": "b-cb-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-t2",
+      "front": "Non-MF cutaneous lymphoma T2?",
+      "back": "Lesions in one or two adjoining regions: T2a under 15 cm, T2b 15-30 cm, T2c over 30 cm.",
+      "sourceBlockId": "b-cb-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-t3",
+      "front": "Non-MF cutaneous lymphoma T3?",
+      "back": "Generalized: T3a two non-adjoining regions, T3b three or more.",
+      "sourceBlockId": "b-cb-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-bm",
+      "front": "Which cutaneous B-cell lymphoma needs a marrow biopsy?",
+      "back": "Leg-type DLBCL always; strongly consider for follicle centre lymphoma.",
+      "sourceBlockId": "b-cb-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-pcalcl",
+      "front": "PC-ALCL phenotype?",
+      "back": "CD30 on at least 75% of large cells, ALK and EMA usually negative.",
+      "sourceBlockId": "b-cb-pcalcl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-pcalcl-dose",
+      "front": "PC-ALCL radiation dose?",
+      "back": "20-30 Gy local (Dutch series: 20 Gy in 8 fractions; 8 Gy in 2 fractions for multifocal or relapsed lesions).",
+      "sourceBlockId": "b-cb-pcalcl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-lyp",
+      "front": "LyP outlook?",
+      "back": "Survival about 100%; 15-20% develop MF, PC-ALCL or Hodgkin lymphoma.",
+      "sourceBlockId": "b-cb-lyp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-bpdcn",
+      "front": "BPDCN markers?",
+      "back": "CD4, CD56, CD123, TCL1; no CD3.",
+      "sourceBlockId": "b-cb-rare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-sptcl",
+      "front": "SPTCL complication to watch for?",
+      "back": "Haemophagocytic syndrome.",
+      "sourceBlockId": "b-cb-rare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-dutch",
+      "front": "Shares of cutaneous B-cell lymphomas (Dutch series)?",
+      "back": "PCFCL 57%, PCMZL 24%, leg-type DLBCL 19%.",
+      "sourceBlockId": "b-cb-b-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-fcl-site",
+      "front": "Typical site of PCFCL?",
+      "back": "Scalp, forehead and back.",
+      "sourceBlockId": "b-cb-btable",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-lt",
+      "front": "Leg-type DLBCL profile?",
+      "back": "Elderly, mostly women, lower legs; BCL2, MUM1, FOXP1, MYD88 L265P; 5-year survival about 50%.",
+      "sourceBlockId": "b-cb-btable",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-dose",
+      "front": "Curative RT dose for PCMZL or PCFCL?",
+      "back": "24-30 Gy, lesion plus 1-1.5 cm; CR about 99%.",
+      "sourceBlockId": "b-cb-indolent-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-2x2",
+      "front": "Low-dose RT for indolent cutaneous B-cell lymphoma?",
+      "back": "2 x 2 Gy: complete response about 70%, repeatable.",
+      "sourceBlockId": "b-cb-4gy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-lt-rx",
+      "front": "Treatment of fit leg-type DLBCL?",
+      "back": "R-CHOP x6 plus involved-site RT 36-40 Gy (about 40 Gy if RT alone).",
+      "sourceBlockId": "b-cb-leg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-relapse",
+      "front": "Meaning of skin relapse in PCMZL?",
+      "back": "Common (about half) and does not shorten survival; retreat locally.",
+      "sourceBlockId": "b-cb-relapse-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cb-icc",
+      "front": "ICC 2022 name for primary cutaneous marginal zone lymphoma?",
+      "back": "Primary cutaneous marginal zone lymphoproliferative disorder (WHO 5th edition keeps \"lymphoma\").",
+      "sourceBlockId": "b-cb-b-intro",
+      "kind": "manual"
+    }
   ]
- },
- "source": {
-  "pages": {
-   "from": 5639,
-   "to": 5681
-  },
-  "guidelines": [
-   "NCCN Guidelines: Primary Cutaneous Lymphomas (current version)",
-   "ILROG guidelines for primary cutaneous lymphomas (Specht, IJROBP 2015)",
-   "EORTC/ISCL consensus recommendations for cutaneous B-cell lymphomas (Senff, Blood 2008)",
-   "EORTC/ISCL/USCLC consensus on CD30-positive lymphoproliferative disorders (Kempf, Blood 2011)",
-   "ISCL/EORTC TNM for non-MF/SS cutaneous lymphomas (Kim, Blood 2007)",
-   "WHO-EORTC classification of cutaneous lymphomas, 2018 update (Willemze, Blood 2019)"
-  ]
- },
- "drafting": {
-  "model": "claude-opus-5-5",
-  "draftedAt": "2026-12-22T12:00:00Z"
- },
- "warmup": [
-  "q-cb-lyp",
-  "q-cb-dose"
- ],
- "blocks": [
-  {
-   "type": "heading",
-   "id": "h-cb-stage",
-   "level": 1,
-   "text": "Cutaneous lymphomas other than MF: what they are and how they are staged",
-   "minutes": 5
-  },
-  {
-   "type": "text",
-   "id": "b-cb-intro",
-   "content": [
-    {
-     "text": "Outside mycosis fungoides and Sézary syndrome (see 'Mycosis fungoides and Sézary syndrome: TNMB staging, local radiation (8 Gy and 24 Gy) and total skin electron beam therapy (12 Gy versus 36 Gy)'), primary cutaneous lymphomas fall into three practical groups for a radiation oncologist: the "
-    },
-    {
-     "text": "CD30-positive lymphoproliferative disorders",
-     "bold": true
-    },
-    {
-     "text": " (primary cutaneous anaplastic large cell lymphoma and lymphomatoid papulosis), a set of "
-    },
-    {
-     "text": "rare T and NK-cell lymphomas",
-     "bold": true
-    },
-    {
-     "text": " that range from indolent to very aggressive, and the "
-    },
-    {
-     "text": "primary cutaneous B-cell lymphomas",
-     "bold": true
-    },
-    {
-     "text": " (about a quarter of cutaneous lymphomas in the US). Most of the indolent ones are "
-    },
-    {
-     "text": "cured or controlled by local radiation at modest doses",
-     "bold": true
-    },
-    {
-     "text": ", and their skin relapses do not shorten life. The first job is to prove the disease is "
-    },
-    {
-     "text": "primary",
-     "bold": true
-    },
-    {
-     "text": ": a systemic lymphoma with skin deposits is staged and treated as nodal disease."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-cb-tnm",
-   "caption": "ISCL/EORTC TNM for cutaneous lymphomas other than MF/SS (Kim, Blood 2007), in our words",
-   "rowHeaders": true,
-   "columns": [
-    "Category",
-    "Definition"
-   ],
-   "rows": [
-    {
-     "id": "r-ct-t1",
-     "cells": [
-      [
-       {
-        "text": "T1"
-       }
-      ],
-      [
-       {
-        "text": "One lesion",
-        "bold": true
-       },
-       {
-        "text": ": T1a under 5 cm, T1b 5 cm or more"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-ct-t2",
-     "cells": [
-      [
-       {
-        "text": "T2"
-       }
-      ],
-      [
-       {
-        "text": "Several lesions in one body region or two adjoining regions",
-        "bold": true
-       },
-       {
-        "text": ": T2a within a circle under 15 cm, T2b 15-30 cm, T2c over 30 cm"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-ct-t3",
-     "cells": [
-      [
-       {
-        "text": "T3"
-       }
-      ],
-      [
-       {
-        "text": "Generalized",
-        "bold": true
-       },
-       {
-        "text": ": T3a two non-adjoining regions, T3b three or more regions"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-ct-n",
-     "cells": [
-      [
-       {
-        "text": "N0-N3"
-       }
-      ],
-      [
-       {
-        "text": "N1 one peripheral node region draining current or past skin disease; N2 two or more peripheral regions, or any region not draining involved skin; N3 central (deep) nodes"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-ct-m",
-     "cells": [
-      [
-       {
-        "text": "M0-M1"
-       }
-      ],
-      [
-       {
-        "text": "M1 = disease outside skin and nodes"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-cb-tnm-note",
-   "content": [
-    {
-     "text": "The T category is about "
-    },
-    {
-     "text": "extent and spread across body regions",
-     "bold": true
-    },
-    {
-     "text": ", not thickness, and it is descriptive: there are "
-    },
-    {
-     "text": "no stage groups",
-     "bold": true
-    },
-    {
-     "text": ". It tells you whether one radiation field can cover all disease (T1, T2a, often T2b), which is the key radiation decision."
-    }
-   ]
-  },
-  {
-   "type": "list",
-   "id": "b-cb-workup",
-   "style": "bullet",
-   "items": [
-    {
-     "id": "i-cw-exam",
-     "text": [
-      {
-       "text": "Full skin and node examination",
-       "bold": true
-      },
-      {
-       "text": " with photographs and a body map of every lesion."
-      }
-     ]
-    },
-    {
-     "id": "i-cw-path",
-     "text": [
-      {
-       "text": "Biopsy reviewed by a haematopathologist",
-       "bold": true
-      },
-      {
-       "text": " with CD20, CD79a, CD10, BCL2, BCL6, MUM1, FOXP1, CD30, ALK and TCR or immunoglobulin clonality as needed."
-      }
-     ]
-    },
-    {
-     "id": "i-cw-img",
-     "text": [
-      {
-       "text": "PET-CT",
-       "bold": true
-      },
-      {
-       "text": " (or CT) of neck, chest, abdomen and pelvis, and blood counts with LDH."
-      }
-     ]
-    },
-    {
-     "id": "i-cw-bm",
-     "text": [
-      {
-       "text": "Bone marrow biopsy",
-       "bold": true
-      },
-      {
-       "text": ": needed for leg-type DLBCL, strongly considered for follicle centre lymphoma (marrow involvement up to about 11% in some series), optional for marginal zone lymphoma."
-      }
-     ]
-    },
-    {
-     "id": "i-cw-flags",
-     "text": [
-      {
-       "text": "Red flags for secondary skin disease",
-       "bold": true
-      },
-      {
-       "text": ": t(14;18) or strong BCL2 in a follicle centre lymphoma (look for nodal follicular lymphoma); ALK or t(2;5) in an ALCL (systemic ALCL); EBV in an NK/T lesion (look in the nose)."
-      }
-     ]
-    },
-    {
-     "id": "i-cw-borrelia",
-     "text": [
-      {
-       "text": "Borrelia serology",
-       "bold": true
-      },
-      {
-       "text": " where B. afzelii is endemic (parts of Europe); not relevant in India or North America."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-cb-trap",
-   "title": "Where people go wrong: treating skin deposits of a systemic lymphoma as a skin lymphoma",
-   "content": [
-    {
-     "text": "A follicular lymphoma in the skin with "
-    },
-    {
-     "text": "t(14;18) and strong BCL2",
-     "bold": true
-    },
-    {
-     "text": ", or an ALCL that is "
-    },
-    {
-     "text": "ALK positive",
-     "bold": true
-    },
-    {
-     "text": ", is usually systemic disease presenting in the skin. Radiating the skin lesion to 24 Gy and stopping would leave the real disease untreated. Stage fully with PET-CT and marrow before calling a lymphoma "
-    },
-    {
-     "text": "primary cutaneous",
-     "bold": true
-    },
-    {
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-q-cb-tnm",
-   "questionId": "q-cb-tnm"
-  },
-  {
-   "type": "question",
-   "id": "b-q-cb-t1418",
-   "questionId": "q-cb-t1418"
-  },
-  {
-   "type": "heading",
-   "id": "h-cb-cd30",
-   "level": 1,
-   "text": "CD30-positive disorders and rare cutaneous T and NK-cell lymphomas",
-   "minutes": 8
-  },
-  {
-   "type": "text",
-   "id": "b-cb-pcalcl",
-   "content": [
-    {
-     "text": "Primary cutaneous anaplastic large cell lymphoma (PC-ALCL)",
-     "bold": true
-    },
-    {
-     "text": " presents with one or a few firm red-brown "
-    },
-    {
-     "text": "nodules or tumours",
-     "bold": true
-    },
-    {
-     "text": ", often ulcerated, in a single area; men outnumber women about 2-3 to 1. At least "
-    },
-    {
-     "text": "75% of the large tumour cells express CD30",
-     "bold": true
-    },
-    {
-     "text": ", and the tumour is usually "
-    },
-    {
-     "text": "ALK negative",
-     "bold": true
-    },
-    {
-     "text": " and EMA negative. About 20% have multifocal skin disease and about 10% have regional nodes. Outlook is excellent: "
-    },
-    {
-     "text": "5-year overall and 10-year disease-specific survival around 90%",
-     "bold": true
-    },
-    {
-     "text": "; extensive disease on one limb and spread beyond the skin are adverse. "
-    },
-    {
-     "text": "Local radiation or excision",
-     "bold": true
-    },
-    {
-     "text": " is first line for solitary or grouped lesions. The 8e text notes complete response in all patients at 34-44 Gy in older series and adequate control with about 20 Gy in newer ones; ILROG and NCCN recommend "
-    },
-    {
-     "text": "24-30 Gy",
-     "bold": true
-    },
-    {
-     "text": " for curative local treatment (some centres use 20-24 Gy). Multifocal skin disease is treated with "
-    },
-    {
-     "text": "low-dose methotrexate",
-     "bold": true
-    },
-    {
-     "text": " or "
-    },
-    {
-     "text": "brentuximab vedotin",
-     "bold": true
-    },
-    {
-     "text": " (included in ALCANZA). Regional nodes alone may be treated with brentuximab vedotin with or without local RT; "
-    },
-    {
-     "text": "CHOP is reserved for systemic ALCL",
-     "bold": true
-    },
-    {
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-cb-lyp",
-   "content": [
-    {
-     "text": "Lymphomatoid papulosis (LyP)",
-     "bold": true
-    },
-    {
-     "text": " gives crops of red-brown papules on the trunk and limbs that "
-    },
-    {
-     "text": "ulcerate and heal on their own within 3-12 weeks",
-     "bold": true
-    },
-    {
-     "text": ", often leaving small scars. Histology alone cannot separate it from PC-ALCL: the "
-    },
-    {
-     "text": "clinical history of spontaneous regression",
-     "bold": true
-    },
-    {
-     "text": " decides. Types A (large CD30+ cells among inflammatory cells) and C (sheets of CD30+ cells) make up about 90%; type B resembles MF; newer types (D, E and others) were added in the 2018 update. "
-    },
-    {
-     "text": "Survival is essentially 100%",
-     "bold": true
-    },
-    {
-     "text": ", but "
-    },
-    {
-     "text": "15-20% develop a second lymphoma",
-     "bold": true
-    },
-    {
-     "text": " (MF, PC-ALCL or Hodgkin lymphoma), so follow-up is lifelong. "
-    },
-    {
-     "text": "No radiation or chemotherapy",
-     "bold": true
-    },
-    {
-     "text": " for the papules: observe, or use low-dose methotrexate or phototherapy when lesions are numerous or scar."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-cb-cd30-table",
-   "caption": "Telling the CD30-positive diseases apart",
-   "rowHeaders": true,
-   "columns": [
-    "Feature",
-    "Lymphomatoid papulosis",
-    "PC-ALCL",
-    "Systemic ALCL with skin spread"
-   ],
-   "rows": [
-    {
-     "id": "r-c3-lesion",
-     "cells": [
-      [
-       {
-        "text": "Lesions"
-       }
-      ],
-      [
-       {
-        "text": "Crops of small papules that heal on their own"
-       }
-      ],
-      [
-       {
-        "text": "One or few nodules over 2 cm that persist (some partly regress)"
-       }
-      ],
-      [
-       {
-        "text": "Skin nodules plus nodes or organs"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-c3-alk",
-     "cells": [
-      [
-       {
-        "text": "ALK and t(2;5)"
-       }
-      ],
-      [
-       {
-        "text": "Negative"
-       }
-      ],
-      [
-       {
-        "text": "Usually negative"
-       }
-      ],
-      [
-       {
-        "text": "ALK-positive",
-        "bold": true
-       },
-       {
-        "text": " cases are systemic"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-c3-rx",
-     "cells": [
-      [
-       {
-        "text": "Treatment"
-       }
-      ],
-      [
-       {
-        "text": "Observe; methotrexate or phototherapy if troublesome"
-       }
-      ],
-      [
-       {
-        "text": "Local RT 24-30 Gy",
-        "bold": true
-       },
-       {
-        "text": " or excision"
-       }
-      ],
-      [
-       {
-        "text": "Chemotherapy (BV-CHP or CHOP-type)"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-c3-out",
-     "cells": [
-      [
-       {
-        "text": "Outlook"
-       }
-      ],
-      [
-       {
-        "text": "About 100% survival; 15-20% second lymphoma"
-       }
-      ],
-      [
-       {
-        "text": "About 90% 10-year disease-specific survival"
-       }
-      ],
-      [
-       {
-        "text": "Depends on ALK and IPI"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-cb-rare",
-   "caption": "Rare cutaneous T, NK and precursor neoplasms: where radiation fits",
-   "rowHeaders": true,
-   "columns": [
-    "Entity",
-    "Key features",
-    "Treatment and radiation"
-   ],
-   "rows": [
-    {
-     "id": "r-cr-nk",
-     "cells": [
-      [
-       {
-        "text": "Extranodal NK/T-cell lymphoma (cutaneous presentation)",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "CD56+, cytoplasmic CD3+, "
-       },
-       {
-        "text": "EBV (EBER) positive",
-        "bold": true
-       },
-       {
-        "text": "; skin of limbs and trunk; always examine the nose"
-       }
-      ],
-      [
-       {
-        "text": "Early disease: RT to a median of about 50 Gy (complete response about 95%) with "
-       },
-       {
-        "text": "asparaginase-based",
-        "bold": true
-       },
-       {
-        "text": " chemotherapy because relapses are common; see 'T-cell and NK/T-cell lymphomas: PTCL, ALCL, nasal NK/T-cell radiation dose and sequencing, and PTLD'"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cr-sptcl",
-     "cells": [
-      [
-       {
-        "text": "Subcutaneous panniculitis-like T-cell lymphoma (alpha-beta)",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "CD8+ cytotoxic cells rimming fat cells; nodules on legs and trunk; 5-year survival about 80%; watch for "
-       },
-       {
-        "text": "haemophagocytic syndrome",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Steroids or immunosuppression; local RT for a persistent nodule; chemotherapy if aggressive"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cr-gd",
-     "cells": [
-      [
-       {
-        "text": "Primary cutaneous gamma-delta T-cell lymphoma",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Deep plaques and ulcerating tumours on limbs; aggressive"
-       }
-      ],
-      [
-       {
-        "text": "Multi-agent chemotherapy and allogeneic transplant; RT for local control"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cr-cd8",
-     "cells": [
-      [
-       {
-        "text": "Aggressive epidermotropic CD8+ cytotoxic T-cell lymphoma",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Ulcerating papules and tumours; early spread"
-       }
-      ],
-      [
-       {
-        "text": "Systemic therapy and transplant"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cr-cd4",
-     "cells": [
-      [
-       {
-        "text": "CD4+ small or medium T-cell lymphoproliferative disorder",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Single plaque or nodule on face, neck or upper trunk; indolent"
-       }
-      ],
-      [
-       {
-        "text": "Excision or "
-       },
-       {
-        "text": "local RT",
-        "bold": true
-       },
-       {
-        "text": "; even intralesional steroid"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cr-atll",
-     "cells": [
-      [
-       {
-        "text": "Adult T-cell leukaemia/lymphoma (HTLV-1)",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Papules, plaques, tumours; smouldering type may be skin only"
-       }
-      ],
-      [
-       {
-        "text": "Skin-directed therapy (including local RT) for smouldering disease; chemotherapy and mogamulizumab for acute types"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cr-bpdcn",
-     "cells": [
-      [
-       {
-        "text": "Blastic plasmacytoid dendritic cell neoplasm",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Bruise-like plum-coloured nodules; "
-       },
-       {
-        "text": "CD4+, CD56+, CD123+, TCL1+",
-        "bold": true
-       },
-       {
-        "text": "; marrow and blood often involved; median survival about 14 months in older series"
-       }
-      ],
-      [
-       {
-        "text": "Systemic: "
-       },
-       {
-        "text": "tagraxofusp",
-        "bold": true
-       },
-       {
-        "text": " (CD123-directed, approved after the 8e sources) or leukaemia-type regimens, allogeneic transplant; RT only for palliation of skin or CNS"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "pearl",
-   "id": "b-cb-cd30-pearl",
-   "content": [
-    {
-     "text": "A CD30-positive skin lesion that comes and goes is LyP: do not irradiate it.",
-     "bold": true
-    },
-    {
-     "text": " A persistent CD30-positive nodule that does not regress is PC-ALCL: treat it locally with 24-30 Gy, never with CHOP."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-q-cb-lyp",
-   "questionId": "q-cb-lyp"
-  },
-  {
-   "type": "question",
-   "id": "b-q-cb-alk",
-   "questionId": "q-cb-alk"
-  },
-  {
-   "type": "question",
-   "id": "b-q-cb-nk",
-   "questionId": "q-cb-nk"
-  },
-  {
-   "type": "heading",
-   "id": "h-cb-bcell",
-   "level": 1,
-   "text": "Primary cutaneous B-cell lymphomas: three diseases, two behaviours",
-   "minutes": 5
-  },
-  {
-   "type": "text",
-   "id": "b-cb-b-intro",
-   "content": [
-    {
-     "text": "In a large Dutch series, "
-    },
-    {
-     "text": "follicle centre lymphoma (PCFCL)",
-     "bold": true
-    },
-    {
-     "text": " made up about 57% of primary cutaneous B-cell lymphomas, "
-    },
-    {
-     "text": "marginal zone lymphoma (PCMZL)",
-     "bold": true
-    },
-    {
-     "text": " 24% and "
-    },
-    {
-     "text": "diffuse large B-cell lymphoma, leg type (PCDLBCL-LT)",
-     "bold": true
-    },
-    {
-     "text": " 19%. The first two are "
-    },
-    {
-     "text": "indolent",
-     "bold": true
-    },
-    {
-     "text": ", with survival close to that of the general population, and are treated with local measures. Leg-type DLBCL is "
-    },
-    {
-     "text": "aggressive",
-     "bold": true
-    },
-    {
-     "text": " and is treated like systemic DLBCL. The 2022 ICC renamed PCMZL a "
-    },
-    {
-     "text": "'lymphoproliferative disorder'",
-     "bold": true
-    },
-    {
-     "text": " to reflect its benign course; the WHO 5th edition keeps 'lymphoma'."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-cb-btable",
-   "caption": "Comparing the three main cutaneous B-cell lymphomas",
-   "rowHeaders": true,
-   "columns": [
-    "Feature",
-    "PCMZL",
-    "PCFCL",
-    "PCDLBCL, leg type"
-   ],
-   "rows": [
-    {
-     "id": "r-cb-site",
-     "cells": [
-      [
-       {
-        "text": "Typical site"
-       }
-      ],
-      [
-       {
-        "text": "Trunk and arms; red papules, plaques, nodules, often several"
-       }
-      ],
-      [
-       {
-        "text": "Scalp, forehead, back",
-        "bold": true
-       },
-       {
-        "text": "; solitary or grouped plaques and tumours"
-       }
-      ],
-      [
-       {
-        "text": "Lower legs",
-        "bold": true
-       },
-       {
-        "text": " (10-15% elsewhere); fast-growing purple tumours"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cb-who",
-     "cells": [
-      [
-       {
-        "text": "Who"
-       }
-      ],
-      [
-       {
-        "text": "Young to middle-aged adults"
-       }
-      ],
-      [
-       {
-        "text": "Middle-aged adults"
-       }
-      ],
-      [
-       {
-        "text": "Older women",
-        "bold": true
-       },
-       {
-        "text": " (median age about 70)"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cb-ihc",
-     "cells": [
-      [
-       {
-        "text": "Markers"
-       }
-      ],
-      [
-       {
-        "text": "CD20+, CD79a+, CD5-, CD10-, BCL6-; plasma cells with light-chain restriction"
-       }
-      ],
-      [
-       {
-        "text": "CD20+, "
-       },
-       {
-        "text": "BCL6+",
-        "bold": true
-       },
-       {
-        "text": ", CD10 variable, BCL2 weak or negative, "
-       },
-       {
-        "text": "t(14;18) rare",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "CD20+, "
-       },
-       {
-        "text": "BCL2 strong, MUM1+, FOXP1+",
-        "bold": true
-       },
-       {
-        "text": ", often "
-       },
-       {
-        "text": "MYD88 L265P",
-        "bold": true
-       },
-       {
-        "text": "; activated B-cell type"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cb-os",
-     "cells": [
-      [
-       {
-        "text": "5-year survival"
-       }
-      ],
-      [
-       {
-        "text": "About 99%"
-       }
-      ],
-      [
-       {
-        "text": "About 95%"
-       }
-      ],
-      [
-       {
-        "text": "About 50%",
-        "bold": true
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cb-rel",
-     "cells": [
-      [
-       {
-        "text": "Relapse pattern"
-       }
-      ],
-      [
-       {
-        "text": "Skin relapse common (up to half); spread beyond skin rare"
-       }
-      ],
-      [
-       {
-        "text": "Skin relapse about a third; spread 5-10%"
-       }
-      ],
-      [
-       {
-        "text": "Skin and extracutaneous relapse common"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-cb-clipi",
-   "content": [
-    {
-     "text": "For the indolent types the IELSG "
-    },
-    {
-     "text": "CLIPI",
-     "bold": true
-    },
-    {
-     "text": " (2011) scores "
-    },
-    {
-     "text": "raised LDH, nodular lesions and more than two skin sites",
-     "bold": true
-    },
-    {
-     "text": "; 0, 1 and 2-3 points give 5-year progression-free survival of about "
-    },
-    {
-     "text": "91%, 64% and 48%",
-     "bold": true
-    },
-    {
-     "text": ". It predicts relapse in the skin rather than death, and has not changed treatment choice. A PCFCL arising on the leg behaves less well than one on the scalp or trunk."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-q-cb-legtype",
-   "questionId": "q-cb-legtype"
-  },
-  {
-   "type": "heading",
-   "id": "h-cb-brt",
-   "level": 1,
-   "text": "Radiation for cutaneous B-cell lymphomas: 24-30 Gy, 2 x 2 Gy and leg type",
-   "minutes": 9
-  },
-  {
-   "type": "text",
-   "id": "b-cb-indolent-rt",
-   "content": [
-    {
-     "text": "For "
-    },
-    {
-     "text": "PCMZL and PCFCL",
-     "bold": true
-    },
-    {
-     "text": ", local radiation clears nearly every lesion. In the ISCL/EORTC literature review, "
-    },
-    {
-     "text": "complete response was 99%",
-     "bold": true
-    },
-    {
-     "text": " for both (132 PCMZL and 460 PCFCL patients), with later "
-    },
-    {
-     "text": "skin relapse in about 46% (PCMZL) and 30% (PCFCL)",
-     "bold": true
-    },
-    {
-     "text": " but spread beyond the skin in only about 2% of PCMZL. Relapses usually appear "
-    },
-    {
-     "text": "elsewhere in the skin",
-     "bold": true
-    },
-    {
-     "text": ", not in the field. "
-    },
-    {
-     "text": "Excision",
-     "bold": true
-    },
-    {
-     "text": " gives similar complete response (98-99%) and skin relapse (about 40%) and suits a single small lesion. Older series used 30-45 Gy; current "
-    },
-    {
-     "text": "NCCN and ILROG doses are 24-30 Gy",
-     "bold": true
-    },
-    {
-     "text": ", commonly "
-    },
-    {
-     "text": "24 Gy in 12 fractions",
-     "bold": true
-    },
-    {
-     "text": ". ILROG sets the CTV as the "
-    },
-    {
-     "text": "visible and palpable lesion (with imaging for deep tumours) plus about 1-1.5 cm",
-     "bold": true
-    },
-    {
-     "text": " of skin, with extra depth margin for nodules; scalp PCFCL often needs a wider margin because its edges are hard to see. Use "
-    },
-    {
-     "text": "electrons with bolus",
-     "bold": true
-    },
-    {
-     "text": " or kilovoltage photons; see 'Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma' for energy and bolus choice."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-cb-4gy",
-   "content": [
-    {
-     "text": "Low dose works too.",
-     "bold": true
-    },
-    {
-     "text": " A Dutch series using "
-    },
-    {
-     "text": "2 x 2 Gy",
-     "bold": true
-    },
-    {
-     "text": " gave complete response in about "
-    },
-    {
-     "text": "72%",
-     "bold": true
-    },
-    {
-     "text": " of indolent cutaneous B-cell lesions, and the same schedule is the standard palliative dose for indolent nodal lymphoma (FoRT; see 'Follicular, marginal zone and mantle cell lymphoma: curative 24 Gy, FoRT 2 x 2 Gy, and gastric and orbital MALT'). Its uses: "
-    },
-    {
-     "text": "many scattered lesions",
-     "bold": true
-    },
-    {
-     "text": ", re-treatment of skin relapses, lesions near the eye or on large areas, and frail patients. Some centres now give 4 Gy first and add more only for a lesion that persists; this "
-    },
-    {
-     "text": "response-adapted",
-     "bold": true
-    },
-    {
-     "text": " approach comes from retrospective series, not trials. Low dose is "
-    },
-    {
-     "text": "not",
-     "bold": true
-    },
-    {
-     "text": " for leg-type DLBCL."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-cb-dose",
-   "caption": "Radiation doses across the cutaneous lymphomas (ILROG 2015, NCCN current version)",
-   "rowHeaders": true,
-   "columns": [
-    "Disease and aim",
-    "Dose",
-    "Comment"
-   ],
-   "rows": [
-    {
-     "id": "r-cd-indol",
-     "cells": [
-      [
-       {
-        "text": "PCMZL or PCFCL",
-        "bold": true
-       },
-       {
-        "text": ", curative local"
-       }
-      ],
-      [
-       {
-        "text": "24-30 Gy",
-        "bold": true
-       },
-       {
-        "text": " (24 Gy in 12 fractions)"
-       }
-      ],
-      [
-       {
-        "text": "Lesion plus 1-1.5 cm; CR about 99%"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cd-pal",
-     "cells": [
-      [
-       {
-        "text": "PCMZL or PCFCL, many lesions or palliation"
-       }
-      ],
-      [
-       {
-        "text": "4 Gy in 2 fractions",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "CR about 70%; repeatable"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cd-alcl",
-     "cells": [
-      [
-       {
-        "text": "PC-ALCL",
-        "bold": true
-       },
-       {
-        "text": ", curative local"
-       }
-      ],
-      [
-       {
-        "text": "24-30 Gy",
-        "bold": true
-       },
-       {
-        "text": " (about 20 Gy may suffice)"
-       }
-      ],
-      [
-       {
-        "text": "Excision is an alternative"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cd-lt-chemo",
-     "cells": [
-      [
-       {
-        "text": "PCDLBCL-LT",
-        "bold": true
-       },
-       {
-        "text": " after R-CHOP"
-       }
-      ],
-      [
-       {
-        "text": "30-36 Gy",
-        "bold": true
-       },
-       {
-        "text": " (the 8e text gives 24-36 Gy by response)"
-       }
-      ],
-      [
-       {
-        "text": "To all initially involved skin"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cd-lt-alone",
-     "cells": [
-      [
-       {
-        "text": "PCDLBCL-LT, unfit for chemotherapy"
-       }
-      ],
-      [
-       {
-        "text": "36-40 Gy",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "To every site; relapse likely"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cd-nk",
-     "cells": [
-      [
-       {
-        "text": "Cutaneous NK/T-cell lymphoma"
-       }
-      ],
-      [
-       {
-        "text": "About "
-       },
-       {
-        "text": "50 Gy",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "With asparaginase-based chemotherapy"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cd-mf",
-     "cells": [
-      [
-       {
-        "text": "MF: unilesional cure / lesion palliation"
-       }
-      ],
-      [
-       {
-        "text": "24-30 Gy / "
-       },
-       {
-        "text": "8 Gy x 1",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "See the MF note"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-cb-leg",
-   "content": [
-    {
-     "text": "Leg-type DLBCL",
-     "bold": true
-    },
-    {
-     "text": " is the exception among cutaneous B-cell lymphomas: it relapses in the skin and spreads beyond it often, and 5-year survival is only about "
-    },
-    {
-     "text": "50%",
-     "bold": true
-    },
-    {
-     "text": ". In the ISCL/EORTC review, radiation alone gave complete response in 88% but "
-    },
-    {
-     "text": "skin relapse in 58% and extracutaneous spread in 30%",
-     "bold": true
-    },
-    {
-     "text": "; rituximab alone gave complete response in only 38%; CHOP-type chemotherapy gave 81% complete response with 54% relapse. Standard treatment for a fit patient is therefore "
-    },
-    {
-     "text": "R-CHOP (6 cycles) with involved-site radiation",
-     "bold": true
-    },
-    {
-     "text": " to the skin disease; in very old patients, "
-    },
-    {
-     "text": "R-mini-CHOP",
-     "bold": true
-    },
-    {
-     "text": " with radiation. When chemotherapy is impossible, radiate "
-    },
-    {
-     "text": "all sites",
-     "bold": true
-    },
-    {
-     "text": " to a full dose and accept that relapse is likely; single-agent rituximab is palliative only."
-    }
-   ]
-  },
-  {
-   "type": "algorithm",
-   "id": "b-cb-alg",
-   "title": "Primary cutaneous B-cell lymphoma: choosing treatment",
-   "nodes": [
-    {
-     "id": "n-cb-type",
-     "text": "Which subtype, after full staging?",
-     "branches": [
-      {
-       "label": "Leg-type DLBCL",
-       "outcome": "R-CHOP x6 with involved-site RT 30-36 Gy; if unfit, RT 36-40 Gy to all sites or rituximab for palliation."
-      },
-      {
-       "label": "Marginal zone or follicle centre lymphoma",
-       "to": "n-cb-extent"
-      }
-     ]
-    },
-    {
-     "id": "n-cb-extent",
-     "text": "How many lesions, and where?",
-     "branches": [
-      {
-       "label": "One small lesion",
-       "outcome": "Excision, or RT 24-30 Gy with a 1-1.5 cm margin."
-      },
-      {
-       "label": "Several lesions in one region (one field)",
-       "outcome": "RT 24-30 Gy to the region."
-      },
-      {
-       "label": "Many scattered lesions",
-       "outcome": "Observe and treat symptomatic lesions with 2 x 2 Gy; rituximab for widespread disease; intralesional steroid or rituximab for some."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-cb-relapse-trap",
-   "title": "Where people go wrong: escalating after a skin relapse of an indolent B-cell lymphoma",
-   "content": [
-    {
-     "text": "New skin lesions after radiation for PCMZL or PCFCL are "
-    },
-    {
-     "text": "expected",
-     "bold": true
-    },
-    {
-     "text": " (a third to a half of patients) and "
-    },
-    {
-     "text": "do not shorten survival",
-     "bold": true
-    },
-    {
-     "text": ". Treat each new lesion locally again (24 Gy or 2 x 2 Gy) or observe it. Do not move to chemotherapy or wider fields because of skin relapse alone."
-    }
-   ]
-  },
-  {
-   "type": "india",
-   "id": "b-cb-india",
-   "content": [
-    {
-     "text": "Cutaneous B-cell lymphomas are "
-    },
-    {
-     "text": "uncommon in India",
-     "bold": true
-    },
-    {
-     "text": ": a South Indian series of 24 primary cutaneous lymphomas had only one B-cell case, and Borrelia-associated PCMZL, a European pattern, is not seen. A skin B-cell lymphoma in India therefore needs "
-    },
-    {
-     "text": "full staging",
-     "bold": true
-    },
-    {
-     "text": " to exclude systemic DLBCL or follicular lymphoma before it is labelled primary. For treatment, "
-    },
-    {
-     "text": "electrons with bolus",
-     "bold": true
-    },
-    {
-     "text": " on a linear accelerator, or kilovoltage or orthovoltage units where available, cover these lesions; on the scalp, an "
-    },
-    {
-     "text": "HDR surface mould",
-     "bold": true
-    },
-    {
-     "text": " spares the brain beneath curved skin. A "
-    },
-    {
-     "text": "2 x 2 Gy",
-     "bold": true
-    },
-    {
-     "text": " schedule suits patients travelling long distances and can be repeated for new lesions."
-    }
-   ],
-   "sources": [
-    "Shana B et al. Primary cutaneous lymphoma case series, South India. Indian J Cancer 2024;61(1):172-9",
-    "Tata Memorial Centre evidence-based management guidelines: lymphoma"
-   ]
-  },
-  {
-   "type": "summary",
-   "id": "b-cb-summary",
-   "points": [
-    {
-     "id": "p-cb-1",
-     "text": [
-      {
-       "text": "Non-MF cutaneous lymphomas use their own TNM: T1 one lesion, T2 one or two adjoining regions, T3 generalized; no stage groups."
-      }
-     ]
-    },
-    {
-     "id": "p-cb-2",
-     "text": [
-      {
-       "text": "Prove the lymphoma is primary: t(14;18)/strong BCL2 suggests nodal FL; ALK-positive ALCL is systemic."
-      }
-     ]
-    },
-    {
-     "id": "p-cb-3",
-     "text": [
-      {
-       "text": "PC-ALCL: persistent CD30+ nodule, ALK negative, local RT 24-30 Gy or excision; LyP regresses on its own and is not irradiated."
-      }
-     ]
-    },
-    {
-     "id": "p-cb-4",
-     "text": [
-      {
-       "text": "Cutaneous NK/T: EBV positive, RT about 50 Gy with asparaginase chemotherapy; BPDCN: CD4/CD56/CD123, systemic therapy."
-      }
-     ]
-    },
-    {
-     "id": "p-cb-5",
-     "text": [
-      {
-       "text": "PCMZL and PCFCL: RT 24-30 Gy, CR 99%; skin relapse common and harmless; 2 x 2 Gy for many lesions or palliation."
-      }
-     ]
-    },
-    {
-     "id": "p-cb-6",
-     "text": [
-      {
-       "text": "Leg-type DLBCL: older women, BCL2/MUM1/MYD88, 5-year survival about 50%; R-CHOP plus RT 30-36 Gy."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-q-cb-dose",
-   "questionId": "q-cb-dose"
-  },
-  {
-   "type": "question",
-   "id": "b-q-cb-4gy",
-   "questionId": "q-cb-4gy"
-  },
-  {
-   "type": "question",
-   "id": "b-q-cb-legrx",
-   "questionId": "q-cb-legrx"
-  }
- ],
- "questions": [
-  {
-   "id": "q-cb-tnm",
-   "stem": "A man has three nodules of primary cutaneous marginal zone lymphoma on the left upper back and left shoulder, all within a circle of 20 cm. Staging is otherwise negative. What is his T category in the ISCL/EORTC system for non-MF cutaneous lymphomas?",
-   "options": [
-    {
-     "key": "A",
-     "text": "T1b"
-    },
-    {
-     "key": "B",
-     "text": "T2a"
-    },
-    {
-     "key": "C",
-     "text": "T2b"
-    },
-    {
-     "key": "D",
-     "text": "T3a"
-    }
-   ],
-   "correct": "C",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": "T1 is a single lesion, whatever its size.",
-     "B": "T2a fits within a circle under 15 cm.",
-     "D": "T3a needs two non-adjoining body regions."
-    },
-    "whyRight": "Several lesions in one region or two adjoining regions are **T2**; a circle of **15-30 cm** makes it **T2b**.",
-    "memoryCues": [
-     "T2: a, b, c = under 15, 15-30, over 30 cm."
-    ],
-    "allOptions": {
-     "A": "Single lesion only.",
-     "B": "Under 15 cm.",
-     "C": "Correct.",
-     "D": "Non-adjoining regions."
-    },
-    "references": [
-     {
-      "source": "Kim YH et al. Blood 2007;110:479-84"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "staging"
-   ],
-   "teaches": [
-    "b-cb-tnm"
-   ]
-  },
-  {
-   "id": "q-cb-t1418",
-   "stem": "A scalp biopsy shows a follicle centre lymphoma with strong BCL2 staining and t(14;18). What is the next step?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Local RT 24 Gy as for primary cutaneous follicle centre lymphoma"
-    },
-    {
-     "key": "B",
-     "text": "Full staging with PET-CT and marrow to look for nodal follicular lymphoma"
-    },
-    {
-     "key": "C",
-     "text": "2 x 2 Gy and observe"
-    },
-    {
-     "key": "D",
-     "text": "Excision only"
-    }
-   ],
-   "correct": "B",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": "Correct dose for PCFCL, but this lesion may be systemic disease.",
-     "C": "Palliative dose before the diagnosis is settled.",
-     "D": "Treats only the visible part of possibly systemic disease."
-    },
-    "whyRight": "t(14;18) and strong BCL2 are **uncommon in primary cutaneous FCL** and suggest **systemic follicular lymphoma** in the skin. Stage fully before local treatment.",
-    "memoryCues": [
-     "t(14;18) in skin: look for nodes."
-    ],
-    "allOptions": {
-     "A": "Premature.",
-     "B": "Correct.",
-     "C": "Premature.",
-     "D": "Incomplete."
-    },
-    "references": [
-     {
-      "source": "Willemze R et al. Blood 2019;133:1703-14"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "workup",
-    "pathology"
-   ],
-   "teaches": [
-    "b-cb-workup"
-   ]
-  },
-  {
-   "id": "q-cb-lyp",
-   "stem": "A 30-year-old has recurring crops of papules on the trunk that ulcerate and heal within 6 weeks. Biopsy shows large CD30-positive cells. What is the best management?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Local RT 24 Gy to each crop"
-    },
-    {
-     "key": "B",
-     "text": "CHOP chemotherapy"
-    },
-    {
-     "key": "C",
-     "text": "Observation, or low-dose methotrexate if lesions are many or scarring"
-    },
-    {
-     "key": "D",
-     "text": "Total skin electron beam therapy"
-    }
-   ],
-   "correct": "C",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": "The lesions heal on their own; radiation adds nothing.",
-     "B": "Chemotherapy is never indicated for LyP.",
-     "D": "TSEBT is for MF, not a self-healing papular disease."
-    },
-    "whyRight": "This is **lymphomatoid papulosis**: self-healing, survival about 100%. **Observe** (or use methotrexate or phototherapy) and follow for life, because 15-20% develop another lymphoma.",
-    "memoryCues": [
-     "Comes and goes: LyP, leave it."
-    ],
-    "allOptions": {
-     "A": "Unneeded.",
-     "B": "Harmful.",
-     "C": "Correct.",
-     "D": "Wrong disease."
-    },
-    "references": [
-     {
-      "source": "Kempf W et al. EORTC/ISCL/USCLC consensus on CD30+ LPD. Blood 2011;118:4024-35"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "diagnosis"
-   ],
-   "teaches": [
-    "b-cb-lyp",
-    "b-cb-cd30-table"
-   ]
-  },
-  {
-   "id": "q-cb-alk",
-   "stem": "A 3 cm persistent nodule on the thigh is an anaplastic large cell lymphoma, CD30 positive and ALK negative. PET-CT and marrow are clear. What is the treatment?",
-   "options": [
-    {
-     "key": "A",
-     "text": "CHOP for 6 cycles"
-    },
-    {
-     "key": "B",
-     "text": "Local RT 24-30 Gy (or excision)"
-    },
-    {
-     "key": "C",
-     "text": "Brentuximab vedotin for 16 cycles"
-    },
-    {
-     "key": "D",
-     "text": "Observation, as it will regress"
-    }
-   ],
-   "correct": "B",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": "CHOP is for systemic ALCL, not skin-limited PC-ALCL.",
-     "C": "Systemic BV is for multifocal or extensive skin disease.",
-     "D": "Some PC-ALCL regress partly, but a persistent nodule needs treatment."
-    },
-    "whyRight": "Solitary **PC-ALCL** is cured locally: **RT 24-30 Gy** (ILROG, NCCN) or excision.",
-    "memoryCues": [
-     "Single PC-ALCL: local only."
-    ],
-    "allOptions": {
-     "A": "Overtreatment.",
-     "B": "Correct.",
-     "C": "For multifocal.",
-     "D": "Not for persistent nodule."
-    },
-    "references": [
-     {
-      "source": "Specht L et al. IJROBP 2015;92:32-9"
-     },
-     {
-      "source": "NCCN Primary Cutaneous Lymphomas"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "dose"
-   ],
-   "teaches": [
-    "b-cb-pcalcl"
-   ]
-  },
-  {
-   "id": "q-cb-nk",
-   "stem": "A skin nodule on the forearm shows CD56-positive, cytoplasmic CD3-positive cells that are EBER positive. What must be done before treatment?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Nothing more; treat as primary cutaneous ALCL"
-    },
-    {
-     "key": "B",
-     "text": "Examine and image the nasal cavity and nasopharynx"
-    },
-    {
-     "key": "C",
-     "text": "Start TSEBT"
-    },
-    {
-     "key": "D",
-     "text": "Test for Borrelia"
-    }
-   ],
-   "correct": "B",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": "The phenotype is NK/T, not ALCL.",
-     "C": "TSEBT is for MF.",
-     "D": "Borrelia is linked with European PCMZL."
-    },
-    "whyRight": "This is **extranodal NK/T-cell lymphoma**; skin lesions may accompany a **nasal primary**, so examine and image the nose and stage fully. Early disease gets RT about 50 Gy with asparaginase-based chemotherapy.",
-    "memoryCues": [
-     "EBV + CD56 in skin: look in the nose."
-    ],
-    "allOptions": {
-     "A": "Wrong entity.",
-     "B": "Correct.",
-     "C": "Wrong treatment.",
-     "D": "Irrelevant."
-    },
-    "references": [
-     {
-      "source": "Qi SN et al. ILROG NK/T guideline. IJROBP 2021;110:1064-81"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "workup"
-   ],
-   "teaches": [
-    "b-cb-rare",
-    "b-cb-workup"
-   ]
-  },
-  {
-   "id": "q-cb-legtype",
-   "stem": "Which feature best separates primary cutaneous DLBCL, leg type from primary cutaneous follicle centre lymphoma?",
-   "options": [
-    {
-     "key": "A",
-     "text": "CD20 positivity"
-    },
-    {
-     "key": "B",
-     "text": "Strong BCL2 and MUM1 expression"
-    },
-    {
-     "key": "C",
-     "text": "Location on the scalp"
-    },
-    {
-     "key": "D",
-     "text": "Clonal immunoglobulin rearrangement"
-    }
-   ],
-   "correct": "B",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": "Both are CD20 positive.",
-     "C": "Scalp and forehead are the typical PCFCL sites.",
-     "D": "Both are clonal B-cell lymphomas."
-    },
-    "whyRight": "Leg-type DLBCL is **BCL2 strong, MUM1 and FOXP1 positive** (activated B-cell type, often MYD88 mutated), while PCFCL is BCL6 positive with weak or absent BCL2.",
-    "memoryCues": [
-     "Leg type: BCL2, MUM1, MYD88."
-    ],
-    "allOptions": {
-     "A": "Shared.",
-     "B": "Correct.",
-     "C": "Favours PCFCL.",
-     "D": "Shared."
-    },
-    "references": [
-     {
-      "source": "Willemze R et al. Blood 2019;133:1703-14"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "pathology"
-   ],
-   "teaches": [
-    "b-cb-btable"
-   ]
-  },
-  {
-   "id": "q-cb-dose",
-   "stem": "A single 2.5 cm plaque of primary cutaneous marginal zone lymphoma on the arm is to be treated with curative radiation. Which is most appropriate?",
-   "options": [
-    {
-     "key": "A",
-     "text": "8 Gy in 1 fraction"
-    },
-    {
-     "key": "B",
-     "text": "24 Gy in 12 fractions to the lesion plus 1-1.5 cm"
-    },
-    {
-     "key": "C",
-     "text": "45 Gy in 25 fractions"
-    },
-    {
-     "key": "D",
-     "text": "36 Gy total skin electrons"
-    }
-   ],
-   "correct": "B",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": "8 Gy is the MF palliative dose.",
-     "C": "Older series used up to 45 Gy but this adds toxicity without benefit.",
-     "D": "Total skin treatment is for MF."
-    },
-    "whyRight": "ILROG and NCCN recommend **24-30 Gy** for indolent cutaneous B-cell lymphoma, with **about 1-1.5 cm** margin; complete response is about 99%.",
-    "memoryCues": [
-     "Indolent cutaneous B: 24 Gy."
-    ],
-    "allOptions": {
-     "A": "MF palliative.",
-     "B": "Correct.",
-     "C": "Too high.",
-     "D": "Wrong technique."
-    },
-    "references": [
-     {
-      "source": "Specht L et al. IJROBP 2015;92:32-9"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "dose"
-   ],
-   "teaches": [
-    "b-cb-indolent-rt",
-    "b-cb-dose"
-   ]
-  },
-  {
-   "id": "q-cb-4gy",
-   "stem": "A 78-year-old with primary cutaneous follicle centre lymphoma has eight scattered scalp and back lesions, three of them itchy. Which radiation approach fits best?",
-   "options": [
-    {
-     "key": "A",
-     "text": "24 Gy to the whole scalp and back"
-    },
-    {
-     "key": "B",
-     "text": "2 x 2 Gy to the symptomatic lesions, repeated as needed"
-    },
-    {
-     "key": "C",
-     "text": "Total skin electrons 36 Gy"
-    },
-    {
-     "key": "D",
-     "text": "R-CHOP then radiation"
-    }
-   ],
-   "correct": "B",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": "Large fields add toxicity for an indolent disease that will relapse elsewhere anyway.",
-     "C": "TSEBT is not used for B-cell cutaneous lymphoma.",
-     "D": "Chemotherapy is for leg-type DLBCL, not indolent PCFCL."
-    },
-    "whyRight": "For scattered indolent lesions, treat **only symptomatic ones** with **2 x 2 Gy** (complete response about 70%), repeating as new lesions appear.",
-    "memoryCues": [
-     "Many indolent lesions: 2 x 2 Gy each."
-    ],
-    "allOptions": {
-     "A": "Overtreatment.",
-     "B": "Correct.",
-     "C": "Wrong disease.",
-     "D": "Wrong subtype."
-    },
-    "references": [
-     {
-      "source": "Neelis KJ et al. IJROBP 2009;74:154-8"
-     },
-     {
-      "source": "Senff NJ et al. EORTC/ISCL recommendations. Blood 2008;112:1600-9"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "dose",
-    "palliation"
-   ],
-   "teaches": [
-    "b-cb-4gy",
-    "b-cb-alg"
-   ]
-  },
-  {
-   "id": "q-cb-legrx",
-   "stem": "A fit 72-year-old woman has primary cutaneous DLBCL, leg type, with two tumours on the left shin and no other disease. What is the standard approach?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Local RT 24 Gy alone"
-    },
-    {
-     "key": "B",
-     "text": "R-CHOP with involved-site RT to the skin disease"
-    },
-    {
-     "key": "C",
-     "text": "Single-agent rituximab"
-    },
-    {
-     "key": "D",
-     "text": "2 x 2 Gy and observe"
-    }
-   ],
-   "correct": "B",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "A": "RT alone gave 58% skin relapse and 30% extracutaneous spread.",
-     "C": "Rituximab alone gave only 38% complete response; palliative only.",
-     "D": "Low dose has no place in this aggressive lymphoma."
-    },
-    "whyRight": "Leg-type DLBCL behaves like systemic DLBCL: **R-CHOP plus involved-site radiation** (about 30-36 Gy) for fit patients.",
-    "memoryCues": [
-     "Leg type: treat as DLBCL."
-    ],
-    "allOptions": {
-     "A": "Inadequate.",
-     "B": "Correct.",
-     "C": "Palliative.",
-     "D": "Inadequate."
-    },
-    "references": [
-     {
-      "source": "Senff NJ et al. Blood 2008;112:1600-9"
-     },
-     {
-      "source": "NCCN Primary Cutaneous Lymphomas"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "treatment"
-   ],
-   "teaches": [
-    "b-cb-leg",
-    "b-cb-dose"
-   ]
-  }
- ],
- "cards": [
-  {
-   "id": "c-cb-t1",
-   "front": "Non-MF cutaneous lymphoma T1?",
-   "back": "A single lesion: T1a under 5 cm, T1b 5 cm or more.",
-   "sourceBlockId": "b-cb-tnm",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-t2",
-   "front": "Non-MF cutaneous lymphoma T2?",
-   "back": "Lesions in one or two adjoining regions: T2a under 15 cm, T2b 15-30 cm, T2c over 30 cm.",
-   "sourceBlockId": "b-cb-tnm",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-t3",
-   "front": "Non-MF cutaneous lymphoma T3?",
-   "back": "Generalized: T3a two non-adjoining regions, T3b three or more.",
-   "sourceBlockId": "b-cb-tnm",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-bm",
-   "front": "Which cutaneous B-cell lymphoma needs a marrow biopsy?",
-   "back": "Leg-type DLBCL always; strongly consider for follicle centre lymphoma.",
-   "sourceBlockId": "b-cb-workup",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-pcalcl",
-   "front": "PC-ALCL phenotype?",
-   "back": "CD30 on at least 75% of large cells, ALK and EMA usually negative.",
-   "sourceBlockId": "b-cb-pcalcl",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-pcalcl-dose",
-   "front": "PC-ALCL radiation dose?",
-   "back": "24-30 Gy local (about 20 Gy may suffice).",
-   "sourceBlockId": "b-cb-pcalcl",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-lyp",
-   "front": "LyP outlook?",
-   "back": "Survival about 100%; 15-20% develop MF, PC-ALCL or Hodgkin lymphoma.",
-   "sourceBlockId": "b-cb-lyp",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-bpdcn",
-   "front": "BPDCN markers?",
-   "back": "CD4, CD56, CD123, TCL1; no CD3.",
-   "sourceBlockId": "b-cb-rare",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-sptcl",
-   "front": "SPTCL complication to watch for?",
-   "back": "Haemophagocytic syndrome.",
-   "sourceBlockId": "b-cb-rare",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-dutch",
-   "front": "Shares of cutaneous B-cell lymphomas (Dutch series)?",
-   "back": "PCFCL 57%, PCMZL 24%, leg-type DLBCL 19%.",
-   "sourceBlockId": "b-cb-b-intro",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-fcl-site",
-   "front": "Typical site of PCFCL?",
-   "back": "Scalp, forehead and back.",
-   "sourceBlockId": "b-cb-btable",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-lt",
-   "front": "Leg-type DLBCL profile?",
-   "back": "Older women, lower legs; BCL2, MUM1, FOXP1, MYD88 L265P; 5-year survival about 50%.",
-   "sourceBlockId": "b-cb-btable",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-dose",
-   "front": "Curative RT dose for PCMZL or PCFCL?",
-   "back": "24-30 Gy, lesion plus 1-1.5 cm; CR about 99%.",
-   "sourceBlockId": "b-cb-indolent-rt",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-2x2",
-   "front": "Low-dose RT for indolent cutaneous B-cell lymphoma?",
-   "back": "2 x 2 Gy: complete response about 70%, repeatable.",
-   "sourceBlockId": "b-cb-4gy",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-lt-rx",
-   "front": "Treatment of fit leg-type DLBCL?",
-   "back": "R-CHOP x6 plus involved-site RT about 30-36 Gy.",
-   "sourceBlockId": "b-cb-leg",
-   "kind": "manual"
-  },
-  {
-   "id": "c-cb-relapse",
-   "front": "Meaning of skin relapse in PCMZL?",
-   "back": "Common (about half) and does not shorten survival; retreat locally.",
-   "sourceBlockId": "b-cb-relapse-trap",
-   "kind": "manual"
-  }
- ]
 }

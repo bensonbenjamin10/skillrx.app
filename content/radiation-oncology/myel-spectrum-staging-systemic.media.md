@@ -36,3 +36,9 @@ Licensed Perez 8e ch 88 read once from Drive; own words and own tables throughou
 9. Myeloma IX: zoledronic acid survival benefit vs clodronate (Morgan, Lancet 2010).
 10. Indian median age mid-50s (TMC and other Indian cohorts); Indian-made CAR-T products (CD19 product approved 2023; any BCMA product status not checked). ICMR consensus document for multiple myeloma: confirm title and year.
 11. Daratumumab blood bank interference and DTT method (Chapuy, Transfusion 2015).
+
+## Reviewer check (22 Dec 2026, independent reviewer)
+Chapter 88 read once from Drive (copy deleted). Coverage map checked against the chapter's sub-headings: complete; nothing added. No sentences, tables or captions copied (series tables 88.5 and 88.6 not reproduced; our tables built from facts).
+- Verify 6 confirmed: R2-ISS points (ISS III 1.5, ISS II 1, del(17p) 1, high LDH 1, t(4;14) 1, 1q+ 0.5) and groups 0 / 0.5-1 / 1.5-2.5 / 3-5 (D'Agostino JCO 2022; ASCO Post summary). Group score ranges added to b-ps-iss and c-ps-r2iss.
+- Verify 7 fixed: IMS-IMWG 2025 (Avet-Loiseau, JCO 2025;43(24):2739-51): del(17p) CCF >= 20% and/or TP53 mutation; t(4;14)/t(14;16)/t(14;20) only with 1q+ and/or del(1p32); biallelic del(1p32) or monoallelic del(1p32) with 1q+; β2M >= 5.5 mg/L with creatinine < 1.2 mg/dL. b-ps-highrisk rewritten (the monoallelic-del(1p32)-with-1q+ criterion was missing); card c-ps-imwg25 added.
+- The 8e predates R2-ISS and IMWG 2025 (it lists the FISH panel and early relapse within 18 months); the note follows the newer sources.

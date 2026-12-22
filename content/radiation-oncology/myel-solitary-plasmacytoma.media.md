@@ -28,3 +28,13 @@ Both 750 px on the long side; licence_code "CC BY" in the PMC S3 JSON; looked at
 8. Aviles 1996 (Eur J Haematol): 53 patients; 12% vs 54% progression; median follow-up about 8.9 years (8e).
 9. Head and neck share of EMP (about 80%) and the 2:1 male ratio.
 10. Goda JS (TMC) as an ILROG 2018 author: confirm.
+
+## Reviewer check (22 Dec 2026, independent reviewer)
+- Verify 2: 72% (SBP) vs 36% (EMP) at 10 years matches the 8e series table and figure (Ozsahin 2006; 206 SBP, 52 EMP). The 8e prognosis paragraph prints 76% for bone; 72% kept. Ozsahin's own abstract gives 5-year MM probability 45% and no dose-response above 30 Gy.
+- Verify 3: Elsayad, Cancers 2020;12(3):676 confirmed as the 8e's ref (54 SBP from 2000-2019: 5-year MFS 69%, OS 95%).
+- Verify 4 fixed: Dingli, Blood 2006 (PMC1895544; 116 SBP): risk factors are abnormal FLC ratio at diagnosis and M-protein >= 5 g/L persisting 1-2 years after DIAGNOSIS (not after RT); 13/26/62% at 5 years for 0/1/2 factors. b-sp-dingli, c-sp-dingli and q-sp-progression option C corrected.
+- Verify 6 fixed: ILROG 2018 text: whole bone (e.g. the entire vertebral body) is acceptable in the CTV when bone involvement is uncertain and added morbidity is minimal; landmark fields with 1-2 normal vertebrae above and below are obsolete. b-sp-isrt reworded to match.
+- Verify 7 fixed: NCCN 40-50 Gy in 1.8-2 Gy fractions for osseous and extraosseous SP (ILROG notes older NCCN set a 40 Gy minimum regardless of size; a 2025 review reports NCCN v2.2025 allowing 35-40 Gy for < 5 cm: not checked against NCCN directly). b-sp-nccn reworded; "upper end for large or EMP" attribution to NCCN removed.
+- Verify 8 fixed: Avilés 1996 is Hematol Oncol 1996;14(3):111-7 (not Eur J Haematol); q-sp-aviles reference corrected.
+- Verify 10 confirmed: Goda JS is third author of ILROG 2018.
+- Coverage checked against the chapter: complete.

@@ -61,3 +61,18 @@ Licence: PMC9857550.1.json license_code "CC BY". Size 751 x 204 (JPEG). Looked a
 13. Extragonadal germ cell tumours (Bokemeyer, JCO 2002): retroperitoneal seminoma about 90% OS; retroperitoneal nonseminoma 62% 5-year; primary RT worse PFS; beta-hCG raised in 10-15% of seminomas.
 14. Adult Wilms tumour (Ali, Cancer 2012, SEER): 5-year OS 69% vs 88%; schwannoma about 4% of retroperitoneal tumours.
 15. India block: proton centres (Apollo Chennai; Tata Memorial ACTREC, Navi Mumbai) operating in 2026; renogram availability is a general statement.
+
+## Reviewer pass (22 Dec 2026, a different agent from the builder)
+
+Chapter 82 read once from Drive (copy deleted). Coverage map checked: complete. Originality: b-rp2-postop and the
+IOERT-versus-HDR-IORT comparison in b-rp2-iort followed the book's sentences too closely and were rewritten. Picture
+re-downloaded: sha256 matches, CC BY confirmed, 751 x 204; the article caption confirms red = GTV, yellow = CTV,
+blue = PTV, 50.4 Gy in 28, recurrent WDLPS. No faces or brands.
+
+Verify list, results:
+3. CONFIRMED. Surgery 4-8 weeks after RT is the STRASS protocol (Lancet Oncol 2020) and the GEIS 2023 recommendation; the 8e text's 3-8 weeks is noted in b-rp2-dose. (Limb sarcoma in stsrt- uses about 4-6 weeks; a different setting, not a contradiction.)
+4. CONFIRMED. Tzeng 2006 (Cancer 107:371-6; UAB authors): 16 patients, 45 Gy/25 with 57.5 Gy to the margin at risk; 2-year local control 80%. Patient count added.
+5. CORRECTED. DeLaney 2017: IMPT SIB to the high-risk margin at 60.2, 61.6 and 63.0 Gy(RBE) in 28 with 50.4 Gy(RBE) elsewhere, 11 patients; no DLT and no MTD; phase 2 opened at 63 Gy(RBE). "Settled on" replaced by "escalated up to"; the grade 3 retained-ureter hydronephrosis (ureter limit lowered to 50.4) added.
+7. CHANGED. IOERT after R0 is "about 10 Gy" in the chapter (Czito 2011); the table and card said 10-12.5 Gy and now say about 10 Gy.
+Also fixed: the RTOG upper-abdominal atlas (Jabbour 2014) is in Pract Radiat Oncol, not IJROBP.
+1, 2, 8, 12-14: the chapter confirms the Baldini volumes and limits, the Sindelar doses and toxicity, Nuyttens, Bokemeyer and the AWT SEER figures as written.

@@ -45,6 +45,8 @@ Topics: T1 = pedcns-medulloblastoma, T2 = pedcns-glioma-ependymoma, T3 = pedcns-
 | Pituitary adenomas | T3 b-pc-pituitary (cross-ref to pitrt-indications-nonfunctioning) |
 | References | left out |
 
+Reviewer check (22 Dec 2026, a different agent, chapter re-read from Drive): every sub-heading above is mapped. Added in review: pineoblastoma risk-adapted 23.4 Gy CSI (T1 b-pm-other), photon QUANTEC brainstem limits beside the COG proton limits (T2 b-pg-ep-bs), DIPG re-irradiation dose and PENTEC cumulative-dose data (T2 b-pg-dmg-fx), COG vs SIOP marker cut-offs (T3 b-pc-workup). Knowingly left out: electron spinal fields, myxopapillary 36 Gy to uninvolved canal (in the spinal cord note), choroid plexus RT timing after two chemotherapy cycles.
+
 ## Media per level-1 section
 
 0 pictures placed (none searched inside the chapter's picture cap; the run was resumed after a cut-off). None is essential.
@@ -72,3 +74,12 @@ Topics: T1 = pedcns-medulloblastoma, T2 = pedcns-glioma-ependymoma, T3 = pedcns-
 9. Jalali, JAMA Oncol 2017 (confirmed via abstract): 200 patients aged 3 to 25; SCRT better FSIQ slope and less new endocrine dysfunction at 5 years (31% vs 51%).
 10. Pituitary SRS doses (13 to 16 Gy NF, 16 to 25 Gy functioning; 21 Gy/3, 25 Gy/5) and fractionated 45 to 54 Gy are the 8e numbers; consistent with pitrt-indications-nonfunctioning.
 11. Somnolence syndrome after cranial RT: standard teaching, not in the 8e chapter.
+
+## Reviewer verification (22 Dec 2026, independent reviewer)
+
+- Marker cut-offs: COG ACNS1123 eligibility without histology: beta-hCG over 100 IU/L and/or AFP over 10 ng/mL (Fangusaro, JCO 2019, PMC6900864); ACNS0122 used hCG over 50 IU/L and AFP over 10 (Goldman, JCO 2015, PMC4507465). SIOP CNS GCT 96: AFP over 25 ng/mL or hCG over 50 IU/L (comparison table, Neuro-Oncology 2021, doi 10.1093/neuonc/noab242). NCI PDQ notes 50 IU/L in Europe vs 100 IU/L in North America. The builder's SIOP wording ("25 or more, 50 or more") changed to CNS GCT 96 wording; the 8e "100 IU/mL" flagged as a units slip.
+- ACNS0122: 5-year EFS 84% plus or minus 4%, OS 93% plus or minus 3% (102 eligible). Confirmed; OS added.
+- ACNS1123 NGGCT: 8 progressions among 66 reduced-RT patients, all involving the spine (6 spine alone, 2 local plus spine). Confirmed.
+- ACNS1123 germinoma: 18 Gy WVI arm 3-year PFS 94.5%; non-inferiority not formally met. Confirmed (NCI PDQ).
+- Craniopharyngioma cyst growth "up to a quarter" not confirmed against a primary source; changed to "a sizeable minority".
+- Originality: b-pc-acute and one phrase in b-pc-neuro followed the 8e sentence order closely; rewritten.

@@ -32,5 +32,6 @@ Where the book and newer sources differ (stated in the blocks):
 9. Jhingran 2012 vault motion: median 0.59 LR, 1.46 AP, 1.2 SI cm; bladder volume difference 247 mL (book agrees).
 10. Barraclough 2008: 21 cervical patients, external conformal boost, about half recurred (book: 48%, central in 16 of 21).
 11. Outcome ranges in b-vt-outcomes are rounded bands across the book's Table 79.5 series, not one series.
-12. RetroEMBRAVE (Westerveld, Cancers 2021, CC BY): 148 women, 5-year LC 83%, PC 79%, DFS 66%, OS 68%, 64% cisplatin.
+12. RetroEMBRAVE (Westerveld, Cancers 2021, CC BY): 148 women, 5-year LC 83%, PC 79%, DFS 66%, OS 68%, 64% cisplatin; nodal status the only independent DFS factor (HR 2.24). Confirmed against the paper by the reviewer 22 Dec 2026; '5-year' added to the table.
+14. Reviewer 22 Dec 2026: ESTRO/ESGO/SIOPe 2023 EBRT text re-read: 45-46 Gy at 1.8-2 Gy, weekly cisplatin 40 mg/m2, nodal total 55-60 Gy EQD2, lower-third inguinofemoral nodes, and a smaller field without common iliac nodes may be considered for selected T1-2 N0 tumours without LVSI (added to b-vt-ctv).
 13. EMBRACE II-style nodal SIB "55 Gy in 25" given as an example only.

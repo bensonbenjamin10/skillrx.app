@@ -65,3 +65,16 @@ One picture for the chapter sits in rps-preop-rt-technique (a preoperative VMAT 
 16. Callegaro, Br J Surg 2015: sensory impairment 76%; creatinine similar after nephrectomy.
 17. Follow-up schedule (every 3-6 months for 2-3 years, 6-monthly for 2 years, then yearly): 8e text and NCCN.
 18. India block: Tata Memorial evidence-based guideline for bone and soft tissue sarcoma; MDM2 FISH availability statement is general, not sourced to a study.
+
+## Reviewer pass (22 Dec 2026, a different agent from the builder)
+
+Chapter 82 read once from Drive (copy deleted). Coverage map checked against every sub-heading: complete; nothing a
+resident needs was missing. Originality: b-rp1-space's last anatomy sentence sat close to the book's wording and was
+rewritten; no copied tables or captions.
+
+Verify list, results:
+1. STRASS confirmed from the full Lancet Oncol 2020 text: 266 patients, 50.4 Gy/28, surgery planned 4-8 weeks after RT, median follow-up 43.1 months, 3-year ARFS 60.4% vs 58.7%, HR 1.01 (0.71-1.44), P = 0.95; grade 3-4 lymphopenia 54%/24% of RT patients.
+2. CORRECTED. LPS subgroup in the primary analysis: 3-year ARFS 64.7% vs 60.4%, HR 0.83 (0.54-1.29). The "about 10 points" (the 8e text's "10%") comes from sensitivity analysis 2: 75.7% vs 65.2%, HR 0.62 (0.38-1.02). b-rp1-lps, the STRASS table, summary point 7 and q-rp1-lps now say this. No peer-reviewed long-term STRASS update was found (Dec 2026 search); STREXIT is the later liposarcoma analysis.
+3. CORRECTED/CONFIRMED. STREXIT: Callegaro D et al., Ann Surg 2023;278(1):127-34 (online 2022). Pooled LPS ARFS HR 0.61 (0.42-0.89); WDLPS + G1-2 DDLPS HR 0.63 (0.40-0.97); none for G3 DDLPS or LMS; no OS or DMFS effect.
+4. CORRECTED. STRASS 2 (EORTC 1809-STBSG, NCT04031677, US arm ECOG-ACRIN EA7211): LMS of any grade over 5 cm; DDLPS grade 3, or grade 2 with FNCLCC score 5 and necrosis on imaging, or CINSARC-high (EA7211 summary, Apr 2023); 3 cycles, doxorubicin/ifosfamide (DDLPS) or doxorubicin/dacarbazine (LMS); primary endpoint DFS. Still recruiting in 2025 (CORDIS STREXIT2 report to Nov 2025); no results.
+5-18. Not re-searched beyond the chapter: the chapter text confirms items 8-12 and 14-17 as written (Lewis 103 vs 18 months; 49-70%; Stahl 92 vs 70; Nussbaum 0.70/0.78; Ma 0.88/1.54; Stoeckle RR 3.36; Catton 30 vs 103; Pisters; MacNeill 408, 23 months, 48%, 29%, 43% vs 11%; Serizawa; Callegaro 2015 76%). AJCC 8th retroperitoneum stage groups checked (N1 = IIIB).

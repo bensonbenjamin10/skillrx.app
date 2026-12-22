@@ -60,3 +60,15 @@ Extras beyond the book: WHO 2022 HPV-associated vs HPV-independent grouping; EAU
 9. HERCULES (pembrolizumab with platinum and 5-FU, LACOG 0218) phase II result; PERICLES (atezolizumab, 17% response) agrees with the book.
 10. Ornellas 1994: 62% vs 8% 5-year DFS (book agrees).
 11. Node count of about 15 per groin as a quality marker (Chipollini 2020; book agrees).
+
+## Reviewer check (22 Dec 2026, independent reviewer; chapter 75 re-read from Drive)
+
+Coverage map checked against the chapter: complete. Added the "about 9 pelvic nodes" adequacy point to `b-pn1-plnd` and the 87% pooled DSNB sensitivity (Fallara 2023) to `b-pn1-dsnb`.
+
+1. India incidence: CHANGED. "0.5 to 2 per 100,000, many times the Western rate" and the Barshi registry were not supported. Fu et al. (CI5, 2008-2012) give India's ASR as 1.4 per 100,000; the Olesen 2019 meta-analysis gives up to 3.32 per 100,000 in some Indian regions against 0.90 (Europe) and 0.91 (North America); GLOBOCAN 2020 gives India about 16,700 new cases, the largest count; Chennai shows a falling trend. `b-pn1-india` rewritten; Barshi removed.
+4. EAU-ASCO 2023 summary of recommendations (ASCO table): surgical staging for T1b or higher (strong); "in case of T1a G2, also discuss surveillance as an alternative" (weak); DSNB preferred (strong). Risk table, algorithm and card updated to this wording.
+5. EAU-ASCO PLND threshold is 3 or more nodes on one side or ENE (weak), not "pN2 or pN3" (pN2 also covers bilateral disease). Fixed in `b-pn1-plnd`, the algorithm, q-pn1-plnd, the card and the summary.
+- EAU-ASCO adjuvant therapy was inverted in the build: EAU-ASCO offers adjuvant RT with or without chemosensitisation for pN2-pN3 (weak) and asks for a balanced discussion of adjuvant chemotherapy. Fixed in `b-pn1-adj`, the algorithm, q-pn1-inpact (distractor A) and q-pn1-adjrt.
+7. Ager 2021 (BJU Int 128:451, pN3, 146 men, 45 Gy in 20 fractions, 56% locoregional control) is the book's ref 132; the note's unnamed "UK series of pN3 men" matches it.
+8. InPACT: design confirmed (ICR page: InPACT-neoadjuvant three arms; InPACT-pelvis PLND vs surveillance, with adjuvant chemoradiation if not given before). Status on the ICR trial page: "in follow-up", recruitment closed; no results published. Status row updated; "offer the trial / consider InPACT" removed.
+- Still open: DSNB false-negative "5 to 7%" (book cites under 5% for one centre) kept as a range; NCCN PLND and adjuvant wording not re-read against the current NCCN version (login wall).

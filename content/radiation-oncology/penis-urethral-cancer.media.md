@@ -21,3 +21,12 @@
 10. AJCC 8th urethra: N1 single node, N2 multiple; stage groups (book Table 75.4 agrees).
 11. Stein DM et al., BJU Int 2013: geographic stricture aetiology (India: more inflammatory and lichen sclerosus): confirm.
 12. EAU primary urethral carcinoma guideline: no routine prophylactic lymphadenectomy for cN0: confirm wording.
+
+## Reviewer check (22 Dec 2026, independent reviewer)
+
+1. Incidence: EAU primary urethral carcinoma guideline: under 1% of GU cancers; SEER 2004-2016 4.3 per million men; male to female about 2.9:1. Added.
+- Histology: CHANGED. The build said SCC is the commonest male type (MSKCC surgical series, as in the chapter). EAU guideline (SEER, 2,065 men): urothelial 78%, SCC 12%, adenocarcinoma 5%. `b-pn3-epi`, the summary and q-pn3-site (option C replaced) now give both.
+- Risk factors: EAU adds catheterisation, urethroplasty, previous EBRT or seed implants and lichen sclerosus: added.
+5. Kent et al., J Urol 2015;193(2):532-537 (Lahey Hospital; Zinman, Vanni) is confirmed as the chapter's ref 120. Abstract: 29 reviewed, 26 analysed; complete response 19 of 26 (79%); 42% of complete responders recurred (median 12.5 months); the 5 non-responders died despite salvage; 5-year OS 52%, DSS 68%, DFS 43%. The build's "29 men", "most survivors keeping their penis" and "non-responders went on to surgery" were corrected.
+12. EAU: "no clear evidence supporting prophylactic bilateral inguinal and/or pelvic LND"; regional LND for enlarged nodes; curative RT with radiosensitising chemotherapy for locally advanced SCC (weak); distal urethrectomy as alternative to amputation for distal tumours (weak). Note agrees.
+- Still open: urethral RT doses (no guideline number) and the Stein 2013 stricture-aetiology attribution not re-checked.

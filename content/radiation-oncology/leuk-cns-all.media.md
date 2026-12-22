@@ -57,3 +57,16 @@
 13. Somnolence syndrome incidence "up to 40% to 50%" (chapter); timing written as 4 to 8 weeks.
 14. SJCRH second cancers 4.2% at 15 years and 10.9% at 30 years (Hijiya JAMA 2007; chapter). BFM 90 secondary brain tumours 3.4% at 16 years (chapter).
 15. The 8e chapter places T-ALL CRT benefit in older children with WBC over 100,000; current COG practice (AALL1231) omits it for most; the note follows the newer practice and says so in b-lc-tall.
+
+## Review (independent reviewer, 22 Dec 2026)
+Chapter 87 read once from Drive (copy deleted). Coverage map checked against the chapter: complete. Added as "left out": radiation as a cause of leukaemia (atomic bomb, I-131) in the Introduction (no RT decision); Ph+ ALL ponatinib/hyper-CVAD and CAR T details (systemic).
+Fixes and checks (abstracts read via Europe PMC):
+1. Total XV (Pui NEJM 2009): 5-year EFS is 85.6% (OS 93.5%), not 86.6% as the 8e prints; isolated CNS relapse 2.7%, any 3.9%; CNS-3 n = 9, EFS 43%; IT 13-18 (low risk) and 16-25 (standard/high). Block and card corrected.
+2. Total XVI (Jeha JCO 2019): 598 patients, EFS 88.2%, any CNS relapse 1.5%, extra early IT doses; T-cell the only independent CNS-relapse risk. Confirmed.
+3. AALL0434: Capizzi vs HDMTX 5-year DFS 91.5% vs 85.3% (Winter JCO 2018) confirmed; the 8e's 87.4% vs 70% is wrong. Nelarabine: published 5-year DFS 88.2% vs 82.1%, CNS relapse 1.3% vs 6.9% (Dunsmore JCO 2020); the 4-year 88.9 vs 83.3 figures were replaced. AALL0434 prophylactic CRT was 12 Gy (18 Gy for CNS-3): COG row and q-lc-tall options corrected.
+4. AALL1231 (Teachey JCO 2022): 9.5% scheduled for CRT vs 90.8%; no EFS/OS difference in matched comparison. Confirmed. CRT dose on AALL1231 not seen in the abstract.
+5. Vora JCO 2016 confirmed (16,623; CNS-3 isolated CNS relapse 4% vs 17%, P = .02; events 32% vs 34%).
+6. POG 9412 (Barredo JCO 2006) added: 18 Gy cranial only for CR1 >= 18 months (4-year EFS 77.7%), CSI 24/15 for CR1 < 18 months (51.6%). The draft's "later COG trials drop spinal RT" was refined.
+7. Thecal sac MRI study is Blaaza et al., Neuroradiology 2023 (520 scans collected; 502 in the 8e summary). The question's "Scharf / Cleveland Clinic" citation was wrong and replaced.
+8. b-lc-cog-pearl reworded: the DFCI long-term result was not conditioned on excluding children under 2-3.
+Still uncertain: AIEOP-BFM 2009 and DFCI dose rows (from the 8e summary, not re-checked against protocols).

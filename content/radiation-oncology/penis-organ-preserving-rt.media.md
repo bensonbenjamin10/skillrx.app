@@ -27,3 +27,13 @@ Licence checked from PMC9776795.1.json: license_code "CC BY". Sizes 766 x 514 an
 7. Indian series: Sharma DN et al. (AIIMS, HDR, 14 men) and Chaudhary AJ et al. 1999 (LDR, 23 men): confirm authors, centres and journals.
 8. Sexual function after brachytherapy (Delaunay, Radiat Oncol 2014, PMC4349601): "most keep erections" wording.
 9. CTCAE v5 radiation dermatitis grade definitions.
+
+## Reviewer check (22 Dec 2026, independent reviewer)
+
+1. HDR limits: V125 < 40%, V150 < 20%, urethral V115 < 10% (and V90 < 95%), skin < 125%, 3.2 Gy x 12 and necrosis at 3.5-3.75 Gy agree with the chapter's account of Crook 2013 and with the ARRO penile case (ASTRO). The consensus full text was not reachable (paywall). Urethral V90 still left out as an odd metric.
+2. Needle spacing: CHANGED from "12 to 18 mm" (no source found) to "about 14 to 16 mm" (ARRO case: 14-16 mm preferred; Rep Pract Oncol Radiother review: median 15 mm). CTV margin about 1 cm kept (ARRO: 1 cm around GTV); "5 to 10 mm in several HDR series" added (Cancers 2022 PMC9776795; RPOR review).
+4. The brachytherapy vs penectomy meta-analysis quoted in PMC9776795 is Hasan et al. (2,178 men): 5-year local control 84% penectomy vs 74% brachytherapy, OS 76% vs 73%. The note's unnamed wording ("lower local control, similar survival") agrees; "Hu 2017" not confirmed and not named in the note.
+6. EAU-ASCO follow-up: "three-monthly for 2 years then less frequently" plus self-examination (strong). The "6-monthly to year 5" figure is not in the 2023 summary; reworded to "less often (commonly 6-monthly to year 5)".
+7. Sharma DN et al. is Brachytherapy 2014;13(5):481-487 (AIIMS), not J Contemp Brachytherapy: source corrected. Chaudhary 1999 Strahlenther Onkol confirmed from the chapter's reference list.
+- Mould schedule: the chapter's figure describes twice daily for 5 days; "about a week" changed to "about 5 days in one published design".
+- Originality: the selection bullet on sulcus extension was a close paraphrase of the chapter; rewritten. q-pn2-meatal option B reworded.

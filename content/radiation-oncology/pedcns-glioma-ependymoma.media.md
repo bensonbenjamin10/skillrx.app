@@ -45,6 +45,8 @@ Topics: T1 = pedcns-medulloblastoma, T2 = pedcns-glioma-ependymoma, T3 = pedcns-
 | Pituitary adenomas | T3 b-pc-pituitary (cross-ref to pitrt-indications-nonfunctioning) |
 | References | left out |
 
+Reviewer check (22 Dec 2026, a different agent, chapter re-read from Drive): every sub-heading above is mapped. Added in review: pineoblastoma risk-adapted 23.4 Gy CSI (T1 b-pm-other), photon QUANTEC brainstem limits beside the COG proton limits (T2 b-pg-ep-bs), DIPG re-irradiation dose and PENTEC cumulative-dose data (T2 b-pg-dmg-fx), COG vs SIOP marker cut-offs (T3 b-pc-workup). Knowingly left out: electron spinal fields, myxopapillary 36 Gy to uninvolved canal (in the spinal cord note), choroid plexus RT timing after two chemotherapy cycles.
+
 ## Media per level-1 section
 
 0 pictures placed (none searched inside the chapter's picture cap; the run was resumed after a cut-off). None is essential.
@@ -71,3 +73,11 @@ Topics: T1 = pedcns-medulloblastoma, T2 = pedcns-glioma-ependymoma, T3 = pedcns-
 8. ACNS0423 (Jakacki, Neuro-Oncol 2016) TMZ plus lomustine better EFS than ACNS0126 historical control; numbers left out.
 9. Infant-type hemispheric glioma fusions (ALK, ROS1, NTRK, MET) from WHO CNS5.
 10. India block: SIOP PODC guidance and availability of H3 K27M testing at TMC and AIIMS; check wording.
+
+## Reviewer verification (22 Dec 2026, independent reviewer)
+
+- Brainstem limits: proton goal D50% 52.4 and maximum D50% 54 Gy(RBE) confirmed by the PPCR compliance study (Washington University profile of the 2014 University of Florida/COG guidelines); D0.1 cm3 56.6/58 Gy(RBE) as in Haas-Kogan IJROBP 2018 and the 8e. Photon row added from QUANTEC (Mayo, IJROBP 2010): whole brainstem Dmax under 54 Gy, 1 to 10 cm3 up to 59 Gy, under 1 cm3 up to 64 Gy; same values as cns-classification-principles. The 8e photon goals (D50 61, D10 63 Gy, said to be ACNS0831) were not verified against the protocol and are left out. No PENTEC primary-course brainstem constraint exists; the PENTEC re-irradiation report (Ajithkumar, IJROBP 2024;119(2):655-668: 449 patients, brainstem necrosis 3.1%, median cumulative EQD2 112 Gy) is cited in the DIPG row.
+- DIPG re-irradiation: most series 20 Gy in 10 fractions (range 18 to 30 Gy, at least 10 fractions), at least 3 months after first RT (median interval about 7 months); SIOPE matched cohort (Janssens, Eur J Cancer 2017) median OS 13.7 vs 10.3 months, clinical improvement 77% (Frontiers Oncol 2022 re-analysis). Builder's "3 to 6 months" interval corrected to "at least 3 months".
+- High-grade glioma prognostic sentence rewritten: it implied MGMT-unmethylated tumours do better. Now uses the 8e factors (p53 overexpression, high MIB-1).
+- Zaghloul 2014, ACNS0221, ACNS0121, ACNS0831, dordaviprone, tovorafenib and Bouffet 2023 numbers checked against the builder's sources; consistent.
+- Brainstem photon and proton cards merged into one (c-pg-bs-proton) to keep the section within 5 cards.

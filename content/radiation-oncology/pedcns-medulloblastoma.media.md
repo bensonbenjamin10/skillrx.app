@@ -45,14 +45,24 @@ Topics: T1 = pedcns-medulloblastoma, T2 = pedcns-glioma-ependymoma, T3 = pedcns-
 | Pituitary adenomas | T3 b-pc-pituitary (cross-ref to pitrt-indications-nonfunctioning) |
 | References | left out |
 
+Reviewer check (22 Dec 2026, a different agent, chapter re-read from Drive): every sub-heading above is mapped. Added in review: pineoblastoma risk-adapted 23.4 Gy CSI (T1 b-pm-other), photon QUANTEC brainstem limits beside the COG proton limits (T2 b-pg-ep-bs), DIPG re-irradiation dose and PENTEC cumulative-dose data (T2 b-pg-dmg-fx), COG vs SIOP marker cut-offs (T3 b-pc-workup). Knowingly left out: electron spinal fields, myxopapillary 36 Gy to uninvolved canal (in the spinal cord note), choroid plexus RT timing after two chemotherapy cycles.
+
 ## Media per level-1 section
 
-0 pictures placed (none searched inside the chapter's picture cap; the run was resumed after a cut-off). None is essential.
+1 picture placed in review (22 Dec 2026).
 
 - `h-pm-biology`: none placed. Wanted: a CC BY sagittal T1 post-contrast MRI of a vermian medulloblastoma filling the fourth ventricle with hydrocephalus.
 - `h-pm-standard`: none placed. Wanted: a CC BY DVH or axial dose comparison of whole posterior fossa vs tumour-bed boost.
 - `h-pm-highrisk`: none. Tables carry it.
-- `h-pm-csi`: none placed. Wanted: a CC BY sagittal dose distribution of proton vs photon CSI (exit dose anterior to the spine).
+- `h-pm-csi`: 1 placed in review (b-pm-csi-image, after b-pm-technique): sagittal proton vs photon CSI dose wash (adult patient; no paediatric CC BY version at 640 px or more was found; Howell 2012 PMC3430590 figures are 600 px).
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| csi-proton-photon-sagittal | https://pmc-oa-opendata.s3.amazonaws.com/PMC10976906.1/vdae034_fig1.jpg | Proton versus photon craniospinal dose distribution, sagittal (Figure 1) | Scan: Neurooncol Adv 2024;6(1):vdae034, CC BY 4.0, via PMC | 000973294cbe44e9d2250777dcb74721ca15886001c6c35da569e2b92f84b612 |
+
+Licence checked on the S3 .json (license_code "CC BY"); 750 x 558 px; viewed: two sagittal CT dose washes, no identifiable face, no brand names.
 
 ## Drafting notes (builder, 22 Dec 2026)
 
@@ -72,3 +82,12 @@ Topics: T1 = pedcns-medulloblastoma, T2 = pedcns-glioma-ependymoma, T3 = pedcns-
 9. HIT-SKK (Rutkowski, NEJM 2005) 93% 5-year OS in completely resected M0 infants; HDCT about 70%.
 10. Cochlear mean dose aim about 35 Gy or less (COG protocol practice); check current protocol wording.
 11. India block: Apollo Proton Cancer Centre (Chennai) and TMC ACTREC proton unit operating; IHC surrogate panel (beta-catenin, GAB1, YAP1).
+
+## Reviewer verification (22 Dec 2026, independent reviewer)
+
+- ACNS0331 (Michalski, JCO 2021): age 3 to 7 randomised for dose; IFRT vs PFRT 5-year EFS 82.5% vs 80.5%; 18 vs 23.4 Gy 71.4% vs 82.9%. Confirmed; matches the 8e.
+- ACNS0332 (Leary, JAMA Oncol 2021): carboplatin benefit only in group 3 (5-year EFS about 73% vs 54%); isotretinoin no benefit. Confirmed.
+- SJMB12 WNT stratum W1 (M0, R0, classic, monosomy 6): 15 Gy CSI, 51 Gy primary-site boost with 0.5 cm CTV, reduced cyclophosphamide; 72 patients 2013-2022; 5-year PFS 90.4%, OS 98.6% (Robinson et al., ISPNO abstract MDB-92, Neuro-Oncology 2024, via Queensland Health repository). No full paper found; the note says results are an abstract. Builder's text ("lower boost", "results still being reported") made specific.
+- Pineoblastoma reduced CSI: 8e cites Liu, Acta Neuropathol 2020 (SJMB03/SJYC07); added in general terms only.
+- ACNS0333 4-year OS: Reddy 2020 reports 43%; the 8e gives 42%. Kept 43%.
+- Cochlear mean about 35 Gy: COG protocol practice; not re-checked against a protocol document.
