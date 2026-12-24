@@ -1,5 +1,7 @@
 # 19 Dec 2026, 02:06 IST — RevenueCat staging for SkillRx
 
+For the current procedure, see the [SkillRx billing and release runbook](../runbooks/billing-release.md).
+
 ## Configured
 
 - Created a separate RevenueCat project, SkillRx (29d26c68). Saved SkillRx (App Store), app ID app47c68fc751, and SkillRx (Play Store), app ID app4d5834f3e7. Both use app.skillrx. RevenueCat validated the approved Apple In-App Purchase key. Created the premium entitlement (entl73ce6947cf) and the current default offering, SkillRx plans (ofrngbc80a1fefa). Confirmed Restore transfers to the new App User ID, as specified in ADR-0007.
