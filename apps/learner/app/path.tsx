@@ -1,11 +1,7 @@
-import { SignedInOnly } from '../src/onboarding/SignedInOnly';
-import { PathScreen } from '../src/path/PathScreen';
+import { Redirect, useLocalSearchParams } from 'expo-router';
+import { keptQuery } from '../src/path/plan/start';
 
-/** The Path tab: the doctor's whole plan, week by week, as the server laid it (R1-37). */
+/** The Path tab's old address (ADR-0036): a saved link opens Today, with Plan with Rx's words kept. */
 export default function Path() {
-  return (
-    <SignedInOnly shell={{ kind: 'app', tab: 'path' }}>
-      <PathScreen />
-    </SignedInOnly>
-  );
+  return <Redirect href={{ pathname: '/today', params: keptQuery(useLocalSearchParams()) }} />;
 }

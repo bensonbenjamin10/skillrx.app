@@ -10,7 +10,7 @@ const web = Platform.OS === 'web';
 interface Props extends Omit<PressableProps, 'style' | 'children'> {
   /** The navigation's shape: a tab of the bar, or of the island. */
   kind: NavKind;
-  icon: 'today' | 'path' | 'library' | 'me' | 'search';
+  icon: 'today' | 'library' | 'me' | 'search';
   label: string;
   /** The tab the doctor is on (or Me, while its menu is open). */
   active: boolean;

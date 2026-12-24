@@ -3,6 +3,7 @@
 - **Status:** Accepted (Benson, 13 Dec 2026, Decision Log D-43: "choose the better design, but uniform UI gives better
   UX"; boards *WebIsland*, canvas version 1797108109-e669, after two rounds of separate design review)
 - **Superseded in part:** §2 and §3 for the Library and the reader by [ADR-0035](ADR-0035-the-library-and-reader-use-the-whole-screen.md), 23 Dec 2026.
+- **Superseded in part:** the Path tab and "g" then "p" by [ADR-0036](ADR-0036-the-week-lives-on-today-and-the-path-tab-goes.md), 24 Dec 2026.
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Supersedes:** ADR-0013 §1, the web's clause only ("the web keeps the left sidebar from 1,200 wide"), and its

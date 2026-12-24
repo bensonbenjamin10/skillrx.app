@@ -4,7 +4,7 @@ import { ChevronDown } from './ChevronDown';
 
 /**
  * The stage the path is planned for ("Resident ▾"), the one door to the switch of stage or goal (R1-10), in the header
- * of Today and of the Path.
+ * of Today.
  */
 export function StageChip({ segment, onPress }: { segment: string; onPress: () => void }) {
   return (

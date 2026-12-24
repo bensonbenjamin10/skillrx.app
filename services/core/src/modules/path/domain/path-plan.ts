@@ -48,6 +48,18 @@ export function span(days: number): string {
  */
 export const finishBy = (p: Plan, start: string): string | null => (p.finishDay === null ? null : addDays(start, p.finishDay));
 
+const before = (days: number): string => (days === 1 ? 'the day' : span(days));
+
+/** What the finish is ahead of: ", about 9 months before your exit exam", the day itself, or that it comes after. */
+export function examTail(finish: string, exam: { name: string; date: string }, today: string): string {
+  const name = examWord(exam.name);
+  if (finish < exam.date) return `, ${before(daysBetween(finish, exam.date))} before your ${name}`;
+  return finish === exam.date ? `, the day of your ${name}` : `, after your ${name} on ${dayFar(exam.date, today)}`;
+}
+
+/** "You are 5 topics behind the plan. ", or nothing while on pace. */
+export const gapWords = (behind: number): string => (behind > 0 ? `You are ${behind} ${behind === 1 ? 'topic' : 'topics'} behind the plan. ` : '');
+
 /**
  * Rx's one line on the pace: the daily time (or "With your new weeks", when a day laid at other minutes lies between
  * today and the finish), when the reading ends, and what that date is ahead of (the first mock while it is still ahead, else the
@@ -56,17 +68,8 @@ export const finishBy = (p: Plan, start: string): string | null => (p.finishDay 
  */
 export function paceLine(i: { dailyMinutes: number; total: number; finishBy: string | null; today: string; firstMock: string | null; exam: { name: string; date: string }; behind: number; weeks?: boolean }): string | null {
   if (!i.finishBy) return null;
-  const exam = examWord(i.exam.name);
-  const before = (days: number): string => (days === 1 ? 'the day' : span(days));
-  const tail =
-    i.firstMock && i.finishBy < i.firstMock
-      ? `, ${before(daysBetween(i.finishBy, i.firstMock))} before your first mock`
-      : i.finishBy < i.exam.date
-        ? `, ${before(daysBetween(i.finishBy, i.exam.date))} before your ${exam}`
-        : i.finishBy === i.exam.date
-          ? `, the day of your ${exam}`
-          : `, after your ${exam} on ${dayFar(i.exam.date, i.today)}`;
-  const gap = i.behind > 0 ? `You are ${i.behind} ${i.behind === 1 ? 'topic' : 'topics'} behind the plan. ` : '';
+  const tail = i.firstMock && i.finishBy < i.firstMock ? `, ${before(daysBetween(i.finishBy, i.firstMock))} before your first mock` : examTail(i.finishBy, i.exam, i.today);
+  const gap = gapWords(i.behind);
   const what = i.total === 1 ? 'your topic' : i.total === 2 ? 'both topics' : `all ${i.total}`;
   // With a day laid at other minutes between today and the finish, the daily time alone does not give the date.
   return `${gap}${i.weeks ? 'With your new weeks' : `At ${i.dailyMinutes} min a day`} you finish ${what} by ${dayFar(i.finishBy, i.today)}${tail}.`;

@@ -15,6 +15,7 @@ export { Button, type ButtonProps } from './Button';
 export { APP_BUTTON_COLORS, BUTTON_SIZE, type ButtonColors, type ButtonSize, type ButtonVariant } from './buttons';
 export { RxMark, type RxMarkProps } from './RxMark';
 export { RowChevron } from './RowChevron';
+export { useKeyboardUp } from './useKeyboardUp';
 export { AppScreen, type AppScreenProps } from './AppScreen';
 export { PaneScreen, type Pane, type PaneScreenProps } from './PaneScreen';
 export { usePageFocus } from './pageFocus';
