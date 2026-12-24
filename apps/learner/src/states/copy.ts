@@ -62,8 +62,8 @@ export const OFFLINE_LIBRARY = offlineLibraryFor(DEVICE_REPORTS_NETWORK);
 /** A quiet refresh of the Library failed with a list on screen: the list is the last one loaded, and says so. */
 export const STALE_LIBRARY = { line: 'Couldn’t refresh. Showing your last list.', action: 'Try again' } as const;
 
-/** A quiet refresh of the Path failed with a plan on screen: the plan is the last one loaded, and says so. */
-export const STALE_PATH = { line: 'Couldn’t refresh. Showing your last plan.', action: 'Try again' } as const;
+/** A quiet refresh of Today failed with a plan on screen: the plan is the last one loaded, and says so. */
+export const STALE_PLAN = { line: 'Couldn’t refresh. Showing your last plan.', action: 'Try again' } as const;
 
 /** "3 answers waiting to send" (board StateReaderOffline). */
 export const waitingLabel = (n: number): string => `${n} ${n === 1 ? 'answer' : 'answers'} waiting to send`;

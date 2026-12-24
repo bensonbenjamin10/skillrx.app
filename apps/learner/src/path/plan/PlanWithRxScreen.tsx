@@ -1,5 +1,5 @@
 import { ApiCallError } from '@skillrx/api-client';
-import type { WeeksPreview, WeeksSettingsBody, WeeksWritten } from '@skillrx/contracts';
+import type { WeeksSettingsBody, WeeksWritten } from '@skillrx/contracts';
 import { WEEKS_MAX_ENTRIES } from '@skillrx/contracts';
 import { color, font, type } from '@skillrx/tokens';
 import { Screen } from '@skillrx/ui';
@@ -26,21 +26,20 @@ import { QuestionRx } from './QuestionRx';
 import { SayPart } from './SayPart';
 import { useSay } from './useSay';
 
-const leave = () => (router.canGoBack() ? router.back() : router.replace('/path'));
+const leave = () => (router.canGoBack() ? router.back() : router.replace('/today'));
 const FIRST_WEEKS = 3;
 
-/** Plan with Rx on the Path, in the panel beside it or the sheet over it: how it closes, hands back an applied change, and shows its preview on the rail. */
+/** Plan with Rx on Today, in the panel beside it or the sheet over it: how it closes, and hands back an applied change. */
 export interface PlanPanelHost {
-  /** Beside the Path (a landscape tablet, the web) or in a sheet over it (an upright tablet). */
+  /** Beside Today (a landscape tablet, the web) or in a sheet over it (an upright tablet). */
   place: 'panel' | 'sheet';
   onClose: () => void;
   onApplied: (w: WeeksWritten) => void;
-  onPreview: (p: WeeksPreview | null) => void;
 }
 
 export type Applying = { state: 'idle' } | { state: 'busy' } | { state: 'failed'; text: string; cause: 'offline' | 'moved' | 'stale' | 'other' | 'plans' };
 
-/** The browser tab's name on a screen of its own; beside the Path the page keeps its own (review L). */
+/** The browser tab's name on a screen of its own; beside Today the page keeps its own (review L). */
 function ScreenTitle() {
   usePageTitle('Plan with Rx');
   return null;
@@ -53,7 +52,7 @@ function ScreenTitle() {
  * back to where she came from, which says "Your weeks are changed." with Undo.
  */
 export function PlanWithRxScreen({ start, panel }: { start: PlanStart; panel?: PlanPanelHost }) {
-  // Opened beside the Path or in the sheet over it, the flow takes the focus, named, so a keyboard and a screen reader
+  // Opened beside Today or in the sheet over it, the flow takes the focus, named, so a keyboard and a screen reader
   // land in it (review M3; P6 review M1: the web's modal only traps focus at the next focus event).
   const region = useRef<ComponentRef<typeof View>>(null);
   useEffect(() => {
@@ -103,7 +102,7 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
   const options = f.weeks?.options ?? null;
   const anchor = f.load.state === 'ready' ? f.load.anchor : null;
   const grid = useMemo(() => (options ? daysGrid(options, shownWeeks, anchor) : []), [options, shownWeeks, anchor]);
-  // Escape closes the panel beside the Path, as ✕ does (review L), unless the plans sheet is over it.
+  // Escape closes the panel beside Today, as ✕ does (review L), unless the plans sheet is over it.
   useEffect(() => {
     const doc = (globalThis as { document?: { addEventListener: (t: string, f: (e: { key: string }) => void) => void; removeEventListener: (t: string, f: (e: { key: string }) => void) => void } }).document;
     if (panel?.place !== 'panel' || Platform.OS !== 'web' || !doc || plans) return;
@@ -112,13 +111,6 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
     return () => doc.removeEventListener('keydown', onKey);
   }, [panel, plans]);
   const plansSheet = <PlansSheet open={plans} reason="browse" meter={null} onClose={() => setPlans(false)} subscribe={subscribe} />;
-  // Beside the Path, the preview that is on screen marks the weeks it would change on the rail (board PlanTablet).
-  const onRail = f.step === 'final' && f.preview.state === 'ready' && f.preview.fresh && f.preview.preview.changed ? f.preview.preview : null;
-  const onPreview = panel?.onPreview;
-  useEffect(() => {
-    onPreview?.(onRail);
-  }, [onPreview, onRail]);
-  useEffect(() => () => onPreview?.(null), [onPreview]);
 
   if (f.load.state !== 'ready' || !f.weeks || !options) {
     const state = f.load.state === 'ready' ? <Text style={styles.lede}>Your weeks start once your goal is set.</Text> : <StateView error={f.load.state === 'failed' ? f.load.message : null} onRetry={f.retry} />;
@@ -159,9 +151,9 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
         onClose={close}
         onGoal={() => {
           close();
-          // Your goal is the switch sheet on the Path (`?goal=1` opens it).
-          // One modal at a time: the sheet over the Path goes before Your goal comes (an iPad's modals).
-          setTimeout(() => router.navigate({ pathname: '/path', params: { goal: '1' } }), panel?.place === 'panel' ? 0 : Platform.OS === 'ios' ? 400 : 50);
+          // Your goal is the switch sheet on Today (`?goal=1` opens it).
+          // One modal at a time: the sheet over Today goes before Your goal comes (an iPad's modals).
+          setTimeout(() => router.navigate({ pathname: '/today', params: { goal: '1' } }), panel?.place === 'panel' ? 0 : Platform.OS === 'ios' ? 400 : 50);
         }}
       />
     );
@@ -172,7 +164,7 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
       setApplying({ state: 'busy' });
       try {
         const w = await client.path.putWeeks({ settings: p.settings, version: p.version });
-        // Beside the Path the page says it, with Undo; a screen of its own leaves it for the page it goes back to.
+        // Beside Today the page says it, with Undo; a screen of its own leaves it for the page it goes back to.
         if (panel) return panel.onApplied(w);
         leaveApplied(w);
         close();
@@ -222,7 +214,7 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
   }
 
   const n = stepNumber(f.step);
-  // Opened from the Path, question 1 goes back to what she types; question 2 reached by what she typed does too.
+  // Opened from Today, question 1 goes back to what she types; question 2 reached by what she typed does too.
   const toSay = start.kind === 'days' && (f.step === 'days' || (bySay && f.step === 'minutes'));
   const leaves = !toSay && (f.step === 'days' || (start.kind === 'first' && f.step === 'first'));
   const back = () => (toSay ? f.setStep('say') : leaves ? close() : f.setStep(f.step === 'first' ? 'minutes' : 'days'));

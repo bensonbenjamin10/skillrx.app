@@ -3,24 +3,22 @@ import { type AppLayout } from '@skillrx/ui';
 import { StyleSheet, View, type DimensionValue } from 'react-native';
 
 /**
- * Today while its plan loads (premium pass SH9): the shapes of the real page, in the page's own grid and at the cards'
- * real heights, so nothing jumps when it fills. The session keeps its ink; the week and the path are white cards at
- * level 1. Heights are the usual day's (a session with its topics, a week, a path with its next topic), measured on
- * the built app at 390, 834, 1194 and 1440 wide; the radii and gaps copy SessionCard, WeekCard, PathCard and
- * TodayScreen, so a change to those cards' padding must be measured again here. Not measured: an upright window too
- * narrow for the pair (the week uses its side-column height). A day off (no session) or nothing published (no path
- * card) still moves when it fills: the loader cannot know either in advance.
+ * Today while its plan loads (premium pass SH9; board StLoading): the shapes of the real page, in the page's own grid,
+ * so little jumps when it fills. The session keeps its ink; the week is a white card with its seven days and four rows.
+ * Heights are the usual day's, measured on the built app at 390, 834, 1194 and 1440 wide with a whole book on the path;
+ * the radii and gaps copy SessionCard, WeekCard and TodayScreen, so a change to those must be measured again here. A
+ * week holds as many rows as its days do, so its foot can still move; it is the page's last card but one line.
  */
 export const TODAY_LOADING = {
-  session: { phone: 341, wide: 379 },
-  week: { phone: 160, wide: 164 },
-  path: 252,
+  session: { phone: 389, wide: 339 },
+  week: { phone: 594, wide: 580 },
 } as const;
+const ROWS = 4;
 
-export function TodayLoading({ layout }: { layout: AppLayout }) {
+export function TodayLoading({ layout, beside = false }: { layout: AppLayout; beside?: boolean }) {
   const phone = layout.layoutClass === 'phone';
-  const two = layout.columns === 2;
-  const pair = layout.todayPair;
+  // Beside Plan with Rx the page is one column, as it is once it has loaded.
+  const two = layout.columns === 2 && !beside;
   const gap = phone ? styles.stackPhone : styles.stack;
   return (
     <View accessibilityRole="progressbar" accessibilityLabel="Loading today’s plan" accessibilityState={{ busy: true }} aria-busy style={gap}>
@@ -44,22 +42,27 @@ export function TodayLoading({ layout }: { layout: AppLayout }) {
           <Bone w="100%" h={52} r={radius.lg} tint={color.sessionChip} />
         </View>
         </View>
-        <View style={[two ? styles.side : undefined, pair ? styles.pair : gap]}>
-          <View style={[styles.card, pair ? styles.half : undefined, { height: pair ? TODAY_LOADING.path : phone ? TODAY_LOADING.week.phone : TODAY_LOADING.week.wide }]}>
-            <Bone w={110} h={18} />
+        <View style={two ? styles.side : undefined}>
+          <View style={[styles.card, { height: phone ? TODAY_LOADING.week.phone : TODAY_LOADING.week.wide }]}>
+            <View style={styles.cardHead}>
+              <Bone w={110} h={20} />
+              <Bone w={120} h={14} />
+            </View>
             <View style={styles.days}>
               {Array.from({ length: 7 }, (_, i) => (
                 <Bone key={i} w={28} h={28} r={radius.pill} />
               ))}
             </View>
-          </View>
-          <View style={[styles.card, pair ? styles.half : undefined, { height: TODAY_LOADING.path }]}>
-            <Bone w={110} h={18} />
-            <Bone w="100%" h={6} r={3} />
-            <Bone w="70%" h={14} />
-            <View style={styles.grow} />
-            <Bone w={120} h={12} />
-            <Bone w="85%" h={16} />
+            {Array.from({ length: ROWS }, (_, i) => (
+              <View key={i} style={styles.weekRow}>
+                <Bone w="62%" h={14} />
+                <Bone w="80%" h={12} />
+              </View>
+            ))}
+            <View style={styles.weekFoot}>
+              <Bone w="90%" h={14} />
+              <Bone w="60%" h={14} />
+            </View>
           </View>
         </View>
       </View>
@@ -80,12 +83,14 @@ const styles = StyleSheet.create({
   headText: { gap: space.sm },
   headTextPhone: { gap: space.lg },
   row: { flexDirection: 'row', gap: space.xxl, alignItems: 'flex-start' },
-  main: { flex: 3 },
-  side: { flex: 2 },
-  pair: { flexDirection: 'row', gap: space.xxl },
-  half: { flex: 1 },
+  main: { flex: 58 },
+  side: { flex: 42 },
   session: { borderRadius: 20, backgroundColor: color.ink, padding: space.xl, gap: 14 },
-  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, ...level.card, padding: space.xl, gap: space.lg },
-  days: { flexDirection: 'row', justifyContent: 'space-between', marginTop: space.md },
+  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, ...level.card, padding: 18, overflow: 'hidden' },
+  cardHead: { height: 28, marginBottom: space.md, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  // The days' names are not shaped: only their dots, where the dots will be.
+  days: { flexDirection: 'row', justifyContent: 'space-around', paddingTop: 24, marginBottom: space.lg },
+  weekRow: { height: 58, justifyContent: 'center', gap: space.sm, borderTopWidth: 1, borderTopColor: color.border },
+  weekFoot: { marginTop: 'auto', gap: space.sm, paddingBottom: space.xxxl },
   grow: { flex: 1 },
 });

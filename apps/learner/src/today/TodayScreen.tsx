@@ -1,5 +1,5 @@
 import { space } from '@skillrx/tokens';
-import { AppScreen, StatusStrip, Toast, useAppLayout } from '@skillrx/ui';
+import { APP_PANEL_WIDTH, AppScreen, StatusStrip, Toast, useAppLayout } from '@skillrx/ui';
 import { Redirect, router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -9,7 +9,6 @@ import { foldedListening, listeningLine, putListeningAway } from './listening';
 import { LISTEN_ON } from '../reader/listen/flag';
 import { sessionKicker } from './dayOff';
 import { SEGMENT_LABEL } from './labels';
-import { PathCard } from './PathCard';
 import { SessionCard } from './SessionCard';
 import { TodayHeader } from './TodayHeader';
 import { TodayStates } from './TodayStates';
@@ -17,12 +16,13 @@ import { useAppChrome } from './useAppChrome';
 import { useStartDraft } from '../start/draft';
 import { Waiting } from '../start/Waiting';
 import { WelcomeBack } from '../start/WelcomeBack';
+import { usePlanOnToday } from './usePlanOnToday';
 import { useToday } from './useToday';
 import { todayView } from './view';
 import { usePageTitle } from '../nav/usePageTitle';
 import { useOpenTab } from '../nav/useTabLink';
 import { useOnline } from '../network/useOnline';
-import { OFFLINE_TODAY } from '../states/copy';
+import { OFFLINE_TODAY, STALE_PLAN } from '../states/copy';
 import { TodayMeterLine } from '../meter/TodayMeterLine';
 import { useTodayMeter } from '../meter/useTodayMeter';
 import { headStartOffered, skipOffer } from '../meter/model';
@@ -39,15 +39,14 @@ const readAt = (slug: string) => router.push({ pathname: '/topic/[slug]', params
 /**
  * Spine step 10, Today (boards "Today", "Today, tablet", "Today, web"): the countdown, one ordered session planned by
  * the server with Rx's reason and one Start (recall first while cards are due, R1-07, with a quiet link past it to the
- * note while free reading is left, D-52), this week and the path (on every size). Phone stacks the cards over a tab bar; tablet
- * and web put the session beside the path when the window has room for two columns. The stage chip and Me → "Change
+ * note while free reading is left, D-52), and this week with the plan's one line (ADR-0036). Phone and upright tablet stack
+ * the cards; a tablet on its side and the web put the session beside the week. Plan with Rx opens over it. The stage chip and Me → "Change
  * my goal" open the switch (spine step 14); a saved switch reloads Today. A finished doctor whose goal can no longer be
  * planned is sent to the switch, not back into onboarding.
  */
 export function TodayScreen() {
-  const { load, retry, refresh, refreshing } = useToday();
+  const { load, retry, refresh, refreshing, stale } = useToday();
   const view = todayView(load, useOnline());
-  const layout = useAppLayout();
   const recall = useStartRecall();
   const openTab = useOpenTab();
   const meter = useTodayMeter();
@@ -76,9 +75,13 @@ export function TodayScreen() {
   const draft = useStartDraft();
   const welcomeBack = draft.awaitingChoice && !!draft.segment;
   const { nav, sheets, banner, openSwitch, openSwitchWith } = useAppChrome('today', name, ready ? refreshAll : retry, refreshAll);
+  const loaded = ready && load.state === 'ready' ? load.data.today : null;
+  const plan = usePlanOnToday({ week: loaded?.thisWeek ?? null, dailyMinutes: loaded?.dailyMinutes ?? 0, refresh: refreshAll, refreshing, openSwitch });
+  const layout = useAppLayout(plan.panel ? APP_PANEL_WIDTH : 0);
   const overlay = (
     <>
       <Toast text={flash} onDone={hideFlash} />
+      <Toast text={plan.toast.text} action={plan.toast.action} onDone={plan.toast.onDone} />
       {banner}
     </>
   );
@@ -93,10 +96,13 @@ export function TodayScreen() {
   if (view.kind === 'onboarding') return <Redirect href="/start" />;
   if (view.kind !== 'ready' || load.state !== 'ready' || !load.data.today)
     return (
-      <AppScreen nav={nav} overlay={overlay}>
-        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? openSwitch : undefined} layout={layout} />
+      <>
+        <AppScreen nav={nav} overlay={overlay} panel={plan.panel}>
+          <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? openSwitch : undefined} layout={layout} beside={!!plan.panel} />
+        </AppScreen>
+        {plan.sheet}
         {sheets}
-      </AppScreen>
+      </>
     );
 
   const { today, segment } = load.data;
@@ -130,14 +136,18 @@ export function TodayScreen() {
     />
   );
   const resume = listening && !folded ? <ListeningCard line={listening} onResume={() => listenOn(listening.slug)} onDismiss={() => (putListeningAway(listening.key), putAway((n) => n + 1))} /> : null;
-  const two = layout.columns === 2;
+  // Beside Plan with Rx the page is one column (board PlanSide).
+  const two = layout.columns === 2 && !plan.panel;
+  const strip = view.offline ? OFFLINE_TODAY : stale ? STALE_PLAN : null;
+  const meterLine = <TodayMeterLine meter={meter.meter} reload={meter.reload} />;
   return (
-    <AppScreen nav={nav} refreshing={refreshing} onRefresh={refreshAll} overlay={overlay}>
+    <>
+    <AppScreen nav={nav} refreshing={refreshing} onRefresh={refreshAll} overlay={overlay} panel={plan.panel}>
       <View style={lc === 'phone' ? styles.stackPhone : styles.stack}>
         {/* From tablet width the head is the one every tab shares, a step above the first card and a step under the
             offline strip, as on Path and Library. */}
         <View style={lc === 'phone' ? styles.stackPhone : styles.head}>
-          {view.offline ? <StatusStrip text={OFFLINE_TODAY.line} action={{ label: OFFLINE_TODAY.action, onPress: refreshAll }} /> : null}
+          {strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refreshAll }} /> : null}
           <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={openSwitch} />
         </View>
         {welcomeBack ? <WelcomeBack draft={draft} onUseNew={openSwitchWith} /> : null}
@@ -147,25 +157,19 @@ export function TodayScreen() {
           <View style={[two ? styles.main : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
             {main}
             {resume}
+            {/* Beside a tall week the free reading line stands under the session, never far below both (board TodaySide). */}
+            {two ? meterLine : null}
           </View>
-          {/* One grid at every width with two columns (round 2, A39): the week, then the path, beside the session. */}
-          {/* Upright on a tablet the two short cards sit side by side, as tall as each other (ADR-0033, board SH5). */}
-          <View style={[two ? styles.side : undefined, layout.todayPair ? styles.pair : lc === 'phone' ? styles.stackPhone : styles.stack]}>
-            <View style={layout.todayPair ? styles.half : undefined}>
-              <WeekCard today={today} layoutClass={lc} fill={layout.todayPair} />
-            </View>
-            {/* The same short card at every size (board TodayPhoneShortPath): the week's notes are on the Path. */}
-            {today.progress.topicsTotal ? (
-              <View style={layout.todayPair ? styles.half : undefined}>
-                <PathCard today={today} onOpen={() => openTab('path', '/path')} fill={layout.todayPair} />
-              </View>
-            ) : null}
+          <View style={two ? styles.side : undefined}>
+            <WeekCard today={today} layoutClass={lc} onOpen={open} onLibrary={() => openTab('library', '/library')} actions={plan.actions} />
           </View>
         </Waiting>
-        <TodayMeterLine meter={meter.meter} reload={meter.reload} />
+        {two ? null : meterLine}
       </View>
-      {sheets}
     </AppScreen>
+    {plan.sheet}
+    {sheets}
+    </>
   );
 }
 
@@ -175,8 +179,6 @@ const styles = StyleSheet.create({
   // The cards sit `xxl` apart; the first one sits `xl` under the head, where Path's and the Library's first card does.
   head: { gap: space.xl, marginBottom: space.xl - space.xxl },
   row: { flexDirection: 'row', gap: space.xxl, alignItems: 'flex-start' },
-  main: { flex: 3 },
-  side: { flex: 2 },
-  pair: { flexDirection: 'row', gap: space.xxl, alignItems: 'stretch' },
-  half: { flex: 1 },
+  main: { flex: 58, minWidth: 0 },
+  side: { flex: 42, minWidth: 0 },
 });

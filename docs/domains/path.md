@@ -328,15 +328,33 @@ at f1c76f6; delete both with the first change that is meant to move a plan witho
 `status`: `ready`, `doneToday`, `noTopics` (nothing published for the specialty: an honest empty state, no invented
 plan), `pathDone` or `dayOff` (a day the doctor set off; `readAhead` once a topic was finished on it). `session` is one topic at a time, and `session.minutes` is that topic's reading time at the
 doctor's pace (not the daily budget); `session.recall` is learning's recall step (`RecallService.forToday`, read only: the cards still to rate today, or that today's session would hold, and their minutes, which `session.minutes` then includes), or null when none are still to rate. Today's top-level `recall` is the same count plus `answered` (ratings given in today's recall session), whatever the session holds: Today shows recall done (a tick) when `cards` is 0 and `answered` is not, and a doctor with no topic left today still reaches due cards from it ("Do your N due cards"); null when nothing is due and nothing was rated today. Both are null while `RECALL_IN_TODAY` is off; it is **on by default** since the Recall screens exist (R1-07), and kept as a switch so recall can be taken off Today (`false`); `questions` is null until the question bank exists; `reason` is Rx's sentence (taster, high-yield for the doctor's exam, or book order). `progress`
-counts the path's topics done and its percent (every published topic; never a week's) and says the week of the plan (`week`, of `weeks` to the exam). It lists no topics: the week's list is the Path's (`GET /v1/path/plan`), and `topics`, `earlier`, `more` and `thisWeek` left the contract with the catch-up plan (R1-42; they had no reader in the app since R1-41). At every size Today's card (board TodayPhoneShortPath, R1-41) shows the path's count ("2 of 5 read"), the path's bar, "Week 2 of your plan · first mock Sun 3 Jan" ("Path complete" once the path is finished) and "See your whole path ›", which opens the Path tab, where the weeks are listed; with nothing published it is not drawn (design pass on PR 61, W2). That card reads `topicsDone`, `topicsTotal`, `percent`, `week` and `firstMock` only; `week` marks the days (Mon–Sun, doctor's time zone) with
+counts the path's topics done and its percent (every published topic; never a week's) and says the week of the plan (`week`, of `weeks` to the exam). The week's notes are in `thisWeek` ("This week on Today", below). `week` marks the days (Mon–Sun, doctor's time zone) with
 any reading, answer or finish (`ProgressService.activeDates`, cut into days in JS so a zone the database lacks cannot
 break Today) and the streak; `firstMock` comes from the preview rule below.
+
+**This week on Today (ADR-0036, R1-269; `domain/this-week.ts`).** The Path tab is gone; Today's card "This week" says what
+a doctor acts on. `Today.thisWeek`, from the same plan as the session:
+
+- `read` of `total`: the notes finished since Monday on this plan, of those and the ones laid from today to Sunday (the
+  session's own included). Monday to Sunday, as the seven days of `week`; not the plan's own weeks, which start on the
+  day the plan did. What an earlier plan read is not counted.
+- `today`: laid on today, without the session's note. `next`: the next day that holds something, however far. `rest`: the
+  days of this week after it. A day off holds nothing and is passed over.
+- `line`: "On pace. At 30 min a day you finish the book on 3 Sep 2027, about 9 months before your exit exam." Behind, it
+  opens "You are 5 topics behind the plan."; with a day set at other minutes before the finish it says "With your new
+  weeks" and no pace word; a finish after the exam is never "On pace". "The book" is said from 100 notes on the path
+  (`BOOK_FROM`); fewer are counted.
+- `weeksLine` and `weeksVersion`: the set days in words, and the version a Clear sends (sent whether or not a day is set).
+- Null while nothing is published. The app then draws the seven days alone.
+
+The app opens Plan with Rx over Today (`?plan=1`), and `/path` goes to Today with that query kept. `GET /v1/path/plan` is
+still read by Plan with Rx (its weeks) and by installed apps that have the tab.
 
 ## Your weeks (Plan with Rx, the settings: ADR-0018, R1-55)
 
 **The flow.** A doctor says what is coming up (the guided questions: which days, how long on those days, anything
 first) → the app shows what would move → **Apply** → Today, the Path and the Library are laid over the new settings
-→ the Path says "Your weeks: 15 min on Tue 15 to Thu 17 Dec" with Clear; Me lists the rows with Change and Clear;
+→ Today's week card says "Your weeks: 15 min on Tue 15 to Thu 17 Dec" with Clear; Me lists the rows with Change and Clear;
 Undo puts back what stood before. Rx only proposes (`POST /v1/path/weeks/say`); nothing changes until the doctor applies.
 
 `domain/weeks.ts` (the rules), `domain/weeks-view.ts` (the words), `service/weeks.service.ts`,

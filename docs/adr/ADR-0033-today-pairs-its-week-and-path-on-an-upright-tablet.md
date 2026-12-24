@@ -3,6 +3,7 @@
 - **Status:** Accepted (Benson, 20 Dec 2026, 8:32 pm IST: shell board SH5 of the premium pass, approved after a
   separate design review, a separate product review and a fresh review that passed)
 - **Superseded in part:** §3 for the Library by [ADR-0035](ADR-0035-the-library-and-reader-use-the-whole-screen.md), 23 Dec 2026.
+- **Superseded in part:** §1 and §2 (Today is one column upright again) by [ADR-0036](ADR-0036-the-week-lives-on-today-and-the-path-tab-goes.md), 24 Dec 2026.
 - **Date:** 2026-12-20
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Supersedes:** ADR-0013 §3 for Today alone ("Upright, every tab is one column"). Path, Library and Me keep one

@@ -50,11 +50,11 @@ describe('offline words', () => {
     expect(offlineTodayFor(false).line).toBe('Can’t reach SkillRx. Showing your last plan.');
   });
   it('the Library and the Path say the same in whole sentences, and a failed refresh names what is still shown', async () => {
-    const { offlineLibraryFor, STALE_LIBRARY, STALE_PATH } = await import('./copy');
+    const { offlineLibraryFor, STALE_LIBRARY, STALE_PLAN } = await import('./copy');
     expect(offlineLibraryFor(true).line).toBe('Offline. Showing your last list.');
     expect(offlineLibraryFor(false).line).toBe('Can’t reach SkillRx. Showing your last list.');
     expect(STALE_LIBRARY.line).toBe('Couldn’t refresh. Showing your last list.');
-    expect(STALE_PATH.line).toBe('Couldn’t refresh. Showing your last plan.');
+    expect(STALE_PLAN.line).toBe('Couldn’t refresh. Showing your last plan.');
   });
   it('onboarding words follow the same split', async () => {
     const { onboardingError, OFFLINE, UNREACHABLE } = await import('../onboarding/errors');

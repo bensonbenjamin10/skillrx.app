@@ -9,7 +9,7 @@ export type StartQuery = { from?: string; to?: string; first?: string };
 export const startOf = (q: StartQuery): PlanStart =>
   q.from && q.to && DATE.test(q.from) && DATE.test(q.to) ? { kind: 'row', from: q.from, to: q.to } : q.first ? { kind: 'first' } : { kind: 'days' };
 
-/** A start as the Path's address carries it beside the panel (`/path?plan=1&…`). */
+/** A start as Today's address carries it (`/today?plan=1&…`). */
 export const startParams = (s: PlanStart): Record<string, string> =>
   s.kind === 'row' ? { plan: '1', from: s.from, to: s.to } : s.kind === 'first' ? { plan: '1', first: '1' } : { plan: '1' };
 
