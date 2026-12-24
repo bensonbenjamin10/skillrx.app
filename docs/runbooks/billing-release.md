@@ -89,6 +89,10 @@ private store keys, and review sign-in values server-side or in the relevant pro
    with `received=true`. Core records `TEST` as `ignored`. A device purchase and a server-side
    entitlement check are the evidence that a real receipt grants access.
    [RevenueCat webhook setup and delivery](https://www.revenuecat.com/docs/integrations/webhooks)
+3. Check the upstream notification path in each store as well. Review the App Store Server Notifications and
+   Google Play Real-Time Developer Notifications settings for the intended RevenueCat app, and record what is
+   configured and which lifecycle deliveries you verified. That path is separate from RevenueCat’s webhook to core.
+   [RevenueCat store notification setup](https://www.revenuecat.com/docs/platform-resources/server-notifications)
 
 ## 3. Verify and build a staging candidate
 
@@ -125,9 +129,9 @@ private store keys, and review sign-in values server-side or in the relevant pro
 
 ## 4. Walk billing end to end
 
-1. Use the target build on a real device. Sign in to a dedicated **Free** SkillRx staging account. On Play,
-   use the configured license tester and verify the test payment method at checkout. On iOS, use the App
-   Store sandbox or TestFlight's sandbox billing. Keep the release evidence free of account details.
+1. Use a build pointing at staging on a real device. Sign in to a dedicated **Free** SkillRx staging account.
+   On Play, use the configured license tester and verify the test payment method at checkout. On iOS, use
+   the App Store sandbox or TestFlight's sandbox billing. Keep the release evidence free of account details.
    [Apple sandbox testing](https://developer.apple.com/help/app-store-connect/test-in-app-purchases/overview-of-testing-in-sandbox/)
 2. Open plans, confirm the localized Monthly and Yearly prices, and complete a sandbox purchase. Match the
    transaction to the RevenueCat customer and webhook delivery. Confirm the server reports the new store
@@ -137,9 +141,10 @@ private store keys, and review sign-in values server-side or in the relevant pro
    SkillRx staging account. Use **Restore purchases** and verify the RevenueCat transfer and resulting
    entitlement on the second account. Verify that the transfer removed the store entitlement from the first account.
    Record the empty-receipt and cancel cases separately if exercised.
-4. For web checkout, use the intended Razorpay mode and the `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`,
-   and `RAZORPAY_WEBHOOK_SECRET` in Railway `core`. Start from a Free account in learner web, confirm a test
-   payment on a one-time order, then verify the captured payment, webhook and new plan. The Razorpay endpoint is
+4. For staging web checkout, use Razorpay **Test Mode** for the checkout and its credentials in Railway.
+   The three settings are `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`,
+   and `RAZORPAY_WEBHOOK_SECRET` in `core`. Start from a Free account in learner web, confirm a test payment on a one-time order, then
+   verify the captured payment, webhook and new plan. The Razorpay endpoint is
    `POST /v1/billing/webhooks/razorpay` on the target API. Match its configured secret to core and verify capture
    plus the events in [ADR-0005](../adr/ADR-0005-payments.md). Reopen the web session and check the plan.
    [Razorpay webhook testing](https://razorpay.com/docs/webhooks/validate-test/)
@@ -152,7 +157,9 @@ private store keys, and review sign-in values server-side or in the relevant pro
 
 - Agree the production go/no-go with the release owner after staging passes. Confirm the production API
   origin, Railway `APP_ENV=production`, Neon database, domains, live credentials, and RevenueCat production
-  webhook destination. Core records sandbox RevenueCat events without applying them in production. Verify
+  webhook destination. Core records RevenueCat sandbox events as `sandbox` in production without granting a
+  plan. Run sandbox purchase and Restore with the staging build. Use production-bound TestFlight and Play test
+  artifacts for install, navigation, sign-in and configuration checks. Verify
   availability and launch prices against D-20. Confirm the Apple Paid Apps Agreement, banking and tax
   setup and the Play payments profile before enabling paid products. Record the previous deployable
   versions before promotion. [Apple agreements](https://developer.apple.com/help/app-store-connect/manage-agreements/sign-and-update-agreements/) ·
@@ -167,8 +174,12 @@ private store keys, and review sign-in values server-side or in the relevant pro
   [Expo store submission](https://docs.expo.dev/deploy/submit-to-app-stores/)
 - **iOS.** Upload the signed build to App Store Connect for `app.skillrx`, test it through TestFlight,
   and prepare the app version, privacy information, screenshots, review notes and approved review access.
-  Submit the first in-app purchases with a new app version. Select the owner's release method and confirm
-  review approval for the build and products before release.
+  Submit the first in-app purchases with a new app version and note any storefront restrictions in App Review Notes.
+  **First Apple review gate.** App Review uses sandbox purchases. Verify an approved review path that lets the
+  reviewer complete the purchase and see access open while preserving production entitlement isolation.
+  Escalate this release gate if the submitted build sends review sandbox purchases only to production core.
+  Select the owner's release method and confirm review approval for the build and products before release.
+  [Sandbox review setup](https://developer.apple.com/help/app-review/before-submitting-for-review/configure-in-app-purchases/) ·
   [Submit an In-App Purchase](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/)
 - **Android.** Upload the signed AAB with the approved Play upload key to the intended testing track for
   `app.skillrx`. Verify the Play-delivered build, billing, and the supported device set. Prepare the store
@@ -186,7 +197,8 @@ private store keys, and review sign-in values server-side or in the relevant pro
 | Symptom | First checks and recovery |
 | --- | --- |
 | **Checkout opens soon** or no native prices | Confirm the account is Free, the build contains the right platform SDK key, `storeAvailable` is true in the API, and the current offering has active products for the tester's store/region. |
-| Store success with no plan | Match the vendor event to the intended SkillRx user, product and environment. Check the RevenueCat delivery status, then the API logs and billing event outcome. Look for `no_doctor`, `unknown_product`, `sandbox`, or `stale`. Fix the routing, authentication or mapping before redelivery. Core deduplicates events by provider and event ID. |
+| Store success with a failed delivery | Match the vendor event to the intended SkillRx user, product and environment. Check delivery status and core’s `STORE_WEBHOOK` logs and billing outcome. If the intended core has yet to record the event, fix routing or authentication and retry delivery. Verify the resulting entitlement. |
+| Recorded event with no plan | For an outcome such as `no_doctor`, `unknown_product`, `sandbox`, or `stale`, core deduplicates a retry of the same event ID. Check the affected user, mapping and environment, then use an approved reconciliation path that preserves the billing audit record. For an intended staging test recorded by production, correct routing and run a fresh sandbox test against staging. |
 | Webhook returns 401 | Compare the destination environment's `REVENUECAT_WEBHOOK_SECRET` with the exact authorized header in RevenueCat. Deploy the service with the matching config, send a dashboard test, then retry a failed real delivery. |
 | Restore is unavailable or finds nothing | Check the receiving SkillRx account is Free, the original receipt is still active, the same store tester is signed in, and the transfer setting is correct. Check the `TRANSFER` delivery and its outcome on both accounts. |
 | Review sign-in code never arrives | Check whether this is the configured review account. Use its approved review code from the credential store. Ordinary staging accounts use the configured WhatsApp/SMS verification service. |
