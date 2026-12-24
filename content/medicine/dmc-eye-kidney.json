@@ -53,6 +53,38 @@
     "q-dmce-screen",
     "q-dmce-pillar"
   ],
+  "concepts": [
+    {
+      "slug": "diabetic-retinopathy",
+      "name": "Diabetic retinopathy",
+      "definition": [
+        {
+          "text": "Damage to the retinal vessels from diabetes. Severe non-proliferative disease is the 4-2-1 rule: haemorrhages in 4 quadrants, venous beading in 2 or IRMA in 1; half turn proliferative in a year."
+        }
+      ],
+      "block": "b-dmce-421-pearl"
+    },
+    {
+      "slug": "diabetic-kidney-disease",
+      "name": "Diabetic kidney disease",
+      "definition": [
+        {
+          "text": "CKD due to diabetes. Suspect another cause if type 1 has no retinopathy, albuminuria starts within 5 years of type 1, eGFR falls fast, or the urine shows red cells or casts."
+        }
+      ],
+      "block": "b-dmce-not-dkd"
+    },
+    {
+      "slug": "urine-albumin-creatinine-ratio",
+      "name": "Urine albumin-to-creatinine ratio",
+      "definition": [
+        {
+          "text": "Spot urine screen for kidney disease: A1 under 30 mg/g, A2 30 to 300, A3 over 300. Confirm with two of three samples over 3 to 6 months; a dipstick misses A2."
+        }
+      ],
+      "block": "b-dmce-uacr"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -87,7 +119,14 @@
           "bold": true
         },
         {
-          "text": ". Type 2 diabetes may have been present for years before it was found, so complications can be there at diagnosis."
+          "text": ". "
+        },
+        {
+          "text": "Type 2 diabetes",
+          "concept": "type-2-diabetes"
+        },
+        {
+          "text": " may have been present for years before it was found, so complications can be there at diagnosis."
         }
       ]
     },
@@ -144,7 +183,14 @@
       "id": "b-dmce-trials",
       "content": [
         {
-          "text": "Trials proved that glucose control prevents microvascular disease. In type 1 diabetes, "
+          "text": "Trials proved that glucose control prevents microvascular disease. In "
+        },
+        {
+          "text": "type 1 diabetes",
+          "concept": "type-1-diabetes"
+        },
+        {
+          "text": ", "
         },
         {
           "text": "DCCT",
@@ -668,7 +714,21 @@
           "bold": true
         },
         {
-          "text": ": early worsening. It is seen after starting intensive insulin, after bariatric surgery, in pregnancy and with semaglutide (SUSTAIN-6 had more retinopathy complications, mostly in people with existing retinopathy and a big HbA1c drop). The answer is "
+          "text": ": early worsening. It is seen after starting intensive insulin, after "
+        },
+        {
+          "text": "bariatric surgery",
+          "concept": "bariatric-surgery"
+        },
+        {
+          "text": ", in pregnancy and with "
+        },
+        {
+          "text": "semaglutide",
+          "concept": "glp-1-receptor-agonists"
+        },
+        {
+          "text": " (SUSTAIN-6 had more retinopathy complications, mostly in people with existing retinopathy and a big HbA1c drop). The answer is "
         },
         {
           "text": "not to keep glucose high",
@@ -740,7 +800,12 @@
           "text": ", a woman with pre-existing type 1 or type 2 diabetes is examined before conception or in the first trimester, then each trimester and for a year after delivery, because pregnancy can speed retinopathy. "
         },
         {
-          "text": "Gestational diabetes needs no eye screening",
+          "text": "Gestational diabetes",
+          "bold": true,
+          "concept": "gestational-diabetes"
+        },
+        {
+          "text": " needs no eye screening",
           "bold": true
         },
         {
@@ -1245,7 +1310,8 @@
           "cells": [
             [
               {
-                "text": "Finerenone"
+                "text": "Finerenone",
+                "concept": "finerenone"
               }
             ],
             [
@@ -1318,14 +1384,16 @@
         },
         {
           "text": "Papillary necrosis",
-          "bold": true
+          "bold": true,
+          "concept": "renal-papillary-necrosis"
         },
         {
           "text": ", "
         },
         {
           "text": "emphysematous pyelonephritis",
-          "bold": true
+          "bold": true,
+          "concept": "emphysematous-pyelonephritis"
         },
         {
           "text": " and contrast-associated AKI are commoner. As GFR falls, "
@@ -1609,6 +1677,9 @@
       "teaches": [
         "b-dmce-dr-table",
         "b-dmce-421-pearl"
+      ],
+      "concepts": [
+        "diabetic-retinopathy"
       ]
     },
     {
@@ -1831,6 +1902,9 @@
       ],
       "teaches": [
         "b-dmce-not-dkd"
+      ],
+      "concepts": [
+        "diabetic-kidney-disease"
       ]
     },
     {

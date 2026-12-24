@@ -46,6 +46,18 @@
     "q-npc-0099",
     "q-npc-gp"
   ],
+  "concepts": [
+    {
+      "slug": "ro-intergroup-0099",
+      "name": "Intergroup 0099 trial",
+      "definition": [
+        {
+          "text": "First trial to show a survival gain from chemoradiation in nasopharyngeal cancer: 70 Gy with cisplatin, then adjuvant cisplatin and 5-FU, gave 78% vs 47% survival at 3 years."
+        }
+      ],
+      "block": "b-npc-0099"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -59,7 +71,11 @@
       "id": "b-npc-rt-alone",
       "content": [
         {
-          "text": "NPC is highly radiosensitive, and "
+          "text": "NPC",
+          "concept": "ro-nasopharyngeal-carcinoma"
+        },
+        {
+          "text": " is highly radiosensitive, and "
         },
         {
           "text": "stage I (T1N0) disease is treated with radiation alone",
@@ -307,7 +323,8 @@
         },
         {
           "text": "Cetuximab",
-          "bold": true
+          "bold": true,
+          "concept": "ro-cetuximab-with-radiation"
         },
         {
           "text": " and "
@@ -317,7 +334,14 @@
           "bold": true
         },
         {
-          "text": " (EGFR is overexpressed in most NPC) and "
+          "text": " ("
+        },
+        {
+          "text": "EGFR",
+          "concept": "ro-egfr"
+        },
+        {
+          "text": " is overexpressed in most NPC) and "
         },
         {
           "text": "bevacizumab",
@@ -386,10 +410,22 @@
           "bold": true
         },
         {
-          "text": " patients (AJCC 7th stage II, that is T1-2N1 or T2N0, or stage III T3N0; all nodes under 3 cm, no level IV or VB nodes, no extranodal extension, "
+          "text": " patients (AJCC 7th stage II, that is T1-2N1 or T2N0, or stage III T3N0; all nodes under 3 cm, no level IV or VB nodes, no "
         },
         {
-          "text": "EBV DNA under 4,000 copies/mL",
+          "text": "extranodal extension",
+          "concept": "ro-extranodal-extension"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "EBV DNA",
+          "bold": true,
+          "concept": "ro-plasma-ebv-dna"
+        },
+        {
+          "text": " under 4,000 copies/mL",
           "bold": true
         },
         {
@@ -658,7 +694,14 @@
           "bold": true
         },
         {
-          "text": " (NCCN category 1; ASCO-CSCO 2021). TPF is the alternative with an OS gain; PF and PX are options. Note that "
+          "text": " (NCCN category 1; ASCO-CSCO 2021). "
+        },
+        {
+          "text": "TPF",
+          "concept": "ro-tpf-induction"
+        },
+        {
+          "text": " is the alternative with an OS gain; PF and PX are options. Note that "
         },
         {
           "text": "5-FU in the NPC TPF schedule is 600 mg/m²/day, lower than the 750 used in other head and neck TPF",
@@ -717,7 +760,14 @@
           "bold": true
         },
         {
-          "text": ", adjusted only near critical organs (see \"Nasopharyngeal carcinoma: IMRT target volumes, dose and organ limits\"). Give G-CSF support and dose-adjust for counts; gemcitabine causes thrombocytopenia, TPF neutropenia and diarrhoea. Check hearing and renal function before each cisplatin cycle."
+          "text": ", adjusted only near critical organs (see \"Nasopharyngeal carcinoma: IMRT target volumes, dose and organ limits\"). Give G-CSF support and dose-adjust for counts; "
+        },
+        {
+          "text": "gemcitabine",
+          "concept": "ro-gemcitabine-with-radiation"
+        },
+        {
+          "text": " causes thrombocytopenia, TPF neutropenia and diarrhoea. Check hearing and renal function before each cisplatin cycle."
         }
       ]
     },
@@ -758,7 +808,8 @@
         },
         {
           "text": "capecitabine",
-          "bold": true
+          "bold": true,
+          "concept": "ro-capecitabine-with-radiation"
         },
         {
           "text": " changed this. "
@@ -1079,6 +1130,9 @@
       "teaches": [
         "b-npc-0099",
         "b-npc-cc-trials"
+      ],
+      "concepts": [
+        "ro-intergroup-0099"
       ]
     },
     {

@@ -57,6 +57,48 @@
     "q-ktx-crossmatch",
     "q-ktx-rif"
   ],
+  "concepts": [
+    {
+      "slug": "kidney-transplant",
+      "name": "Kidney transplant",
+      "definition": [
+        {
+          "text": "Longer and better life than dialysis for most people with kidney failure; best from a living donor before dialysis starts. Refer 6 to 12 months before dialysis is expected."
+        }
+      ],
+      "block": "b-ktx-benefit"
+    },
+    {
+      "slug": "tacrolimus",
+      "name": "Tacrolimus",
+      "definition": [
+        {
+          "text": "Calcineurin inhibitor with a narrow window, followed by trough levels. Azoles, clarithromycin and diltiazem raise it; rifampicin and phenytoin lower it. Causes nephrotoxicity, tremor and diabetes."
+        }
+      ],
+      "block": "b-ktx-levels"
+    },
+    {
+      "slug": "donor-specific-antibodies",
+      "name": "Donor-specific antibodies",
+      "definition": [
+        {
+          "text": "Recipient antibodies against the donor's HLA, from pregnancy, transfusion or earlier transplants. A positive CDC crossmatch means hyperacute rejection, so no transplant without desensitisation."
+        }
+      ],
+      "block": "b-ktx-immunology"
+    },
+    {
+      "slug": "thota",
+      "name": "Transplantation of Human Organs and Tissues Act (THOTA)",
+      "definition": [
+        {
+          "text": "India's transplant law (1994, amended 2011). Near relatives donate after checks; unrelated donors need an Authorisation Committee. Four doctors certify brain-stem death. Organ sale is a crime."
+        }
+      ],
+      "block": "b-ktx-india-thota"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -166,7 +208,14 @@
           "bold": true
         },
         {
-          "text": ", after brain-stem death (DBD) or circulatory death (DCD). Living-donor kidneys work at once more often and last longer. A living donor is screened for kidney function, blood pressure, diabetes, stones, infection and psychological fitness (KDIGO 2017); the lifetime risk of kidney failure after donation is small, but higher than in matched healthy people who did not donate. Deceased-donor kidneys more often have "
+          "text": ", after "
+        },
+        {
+          "text": "brain-stem death",
+          "concept": "brain-death"
+        },
+        {
+          "text": " (DBD) or circulatory death (DCD). Living-donor kidneys work at once more often and last longer. A living donor is screened for kidney function, blood pressure, diabetes, stones, infection and psychological fitness (KDIGO 2017); the lifetime risk of kidney failure after donation is small, but higher than in matched healthy people who did not donate. Deceased-donor kidneys more often have "
         },
         {
           "text": "delayed graft function",
@@ -323,7 +372,16 @@
           "text": ", and a "
         },
         {
-          "text": "lymphocyte-depleting antibody (rabbit antithymocyte globulin)",
+          "text": "lymphocyte-depleting antibody (rabbit ",
+          "bold": true
+        },
+        {
+          "text": "antithymocyte globulin",
+          "bold": true,
+          "concept": "antithymocyte-globulin"
+        },
+        {
+          "text": ")",
           "bold": true
         },
         {
@@ -452,7 +510,16 @@
                 "text": "Marrow suppression (worse with low TPMT); "
               },
               {
-                "text": "with allopurinol or febuxostat, severe marrow toxicity",
+                "text": "with allopurinol or ",
+                "bold": true
+              },
+              {
+                "text": "febuxostat",
+                "bold": true,
+                "concept": "febuxostat"
+              },
+              {
+                "text": ", severe marrow toxicity",
                 "bold": true
               }
             ]
@@ -551,7 +618,14 @@
           "bold": true
         },
         {
-          "text": ": inhibitors raise its level (diltiazem, verapamil, azole antifungals, clarithromycin, erythromycin, protease inhibitors, grapefruit); inducers lower it (rifampicin, phenytoin, carbamazepine, phenobarbitone, St John's wort)."
+          "text": ": inhibitors raise its level (diltiazem, verapamil, azole antifungals, clarithromycin, erythromycin, protease inhibitors, grapefruit); inducers lower it (rifampicin, phenytoin, carbamazepine, phenobarbitone, "
+        },
+        {
+          "text": "St John's wort",
+          "concept": "st-johns-wort"
+        },
+        {
+          "text": ")."
         }
       ]
     },
@@ -1142,7 +1216,8 @@
       "content": [
         {
           "text": "BK polyomavirus",
-          "bold": true
+          "bold": true,
+          "concept": "bk-virus-nephropathy"
         },
         {
           "text": " lives quietly in the urothelium of most adults and reactivates under immunosuppression. In kidney recipients it causes "
@@ -1268,7 +1343,21 @@
           "bold": true
         },
         {
-          "text": " (primary FSGS can recur within days; atypical HUS, C3 glomerulopathy, IgA nephropathy and primary hyperoxaluria also recur)."
+          "text": " (primary FSGS can recur within days; atypical HUS, "
+        },
+        {
+          "text": "C3 glomerulopathy",
+          "concept": "c3-glomerulopathy"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "IgA nephropathy",
+          "concept": "iga-nephropathy"
+        },
+        {
+          "text": " and primary hyperoxaluria also recur)."
         }
       ]
     },
@@ -1304,7 +1393,12 @@
           "text": " is the commonest (switching to an mTOR inhibitor reduces new ones); "
         },
         {
-          "text": "post-transplant lymphoproliferative disorder (PTLD)",
+          "text": "post-transplant lymphoproliferative disorder",
+          "bold": true,
+          "concept": "ptld"
+        },
+        {
+          "text": " (PTLD)",
           "bold": true
         },
         {
@@ -1516,6 +1610,9 @@
       ],
       "teaches": [
         "b-ktx-immunology"
+      ],
+      "concepts": [
+        "donor-specific-antibodies"
       ]
     },
     {
@@ -1634,6 +1731,9 @@
       ],
       "teaches": [
         "b-ktx-india-thota"
+      ],
+      "concepts": [
+        "thota"
       ]
     },
     {
@@ -1753,6 +1853,9 @@
       "teaches": [
         "b-ktx-levels",
         "b-ktx-rif-trap"
+      ],
+      "concepts": [
+        "tacrolimus"
       ]
     },
     {

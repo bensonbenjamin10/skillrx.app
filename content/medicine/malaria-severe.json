@@ -51,6 +51,38 @@
     "q-msv-criteria",
     "q-msv-artesunate"
   ],
+  "concepts": [
+    {
+      "slug": "severe-malaria",
+      "name": "Severe malaria",
+      "definition": [
+        {
+          "text": "Malaria with any one WHO danger feature, such as GCS below 11, Hb below 7 g/dL, glucose below 40 mg/dL, creatinine above 3 mg/dL, shock or over 10% parasitaemia. One feature is enough."
+        }
+      ],
+      "block": "b-msv-criteria-table"
+    },
+    {
+      "slug": "cerebral-malaria",
+      "name": "Cerebral malaria",
+      "definition": [
+        {
+          "text": "Unrousable coma (GCS below 11, Blantyre below 3) with falciparum parasites, lasting over 30 minutes after a seizure, with other causes excluded. About 15 to 20% die even with good treatment."
+        }
+      ],
+      "block": "b-msv-cerebral"
+    },
+    {
+      "slug": "artesunate",
+      "name": "Artesunate (parenteral)",
+      "definition": [
+        {
+          "text": "First-line injection for severe malaria: 2.4 mg/kg IV or IM at 0, 12 and 24 hours, then daily; 3 mg/kg a dose under 20 kg. Give at least 24 hours. Saved more lives than quinine in two large trials."
+        }
+      ],
+      "block": "b-msv-artesunate"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -75,7 +107,8 @@
         },
         {
           "text": "P. vivax",
-          "italic": true
+          "italic": true,
+          "concept": "vivax-hypnozoite-relapse"
         },
         {
           "text": " and "
@@ -223,7 +256,18 @@
           "id": "r-shock",
           "cells": [
             "Shock",
-            "Systolic BP below 80 mmHg in adults (70 in children) with poor perfusion; compensated shock is capillary refill 3 s or more without hypotension"
+            [
+              {
+                "text": "Systolic BP below 80 mmHg in adults (70 in children) with poor perfusion; compensated shock is "
+              },
+              {
+                "text": "capillary refill",
+                "concept": "capillary-refill-time"
+              },
+              {
+                "text": " 3 s or more without hypotension"
+              }
+            ]
           ]
         },
         {
@@ -327,7 +371,14 @@
           "id": "i-g6pd",
           "text": [
             {
-              "text": "G6PD test before any primaquine is planned (vivax radical cure)."
+              "text": "G6PD test before any primaquine is planned ("
+            },
+            {
+              "text": "vivax radical cure",
+              "concept": "malaria-radical-cure"
+            },
+            {
+              "text": ")."
             }
           ]
         }
@@ -354,7 +405,14 @@
           "bold": true
         },
         {
-          "text": " is unrousable coma (GCS below 11, Blantyre below 3) in a patient with falciparum parasites, with other causes excluded, that persists for more than 30 minutes after a seizure. It is a diffuse, symmetrical encephalopathy: divergent gaze, extensor plantars, sometimes decerebrate or decorticate posturing, but focal signs and neck stiffness are unusual. "
+          "text": " is unrousable coma ("
+        },
+        {
+          "text": "GCS",
+          "concept": "glasgow-coma-scale"
+        },
+        {
+          "text": " below 11, Blantyre below 3) in a patient with falciparum parasites, with other causes excluded, that persists for more than 30 minutes after a seizure. It is a diffuse, symmetrical encephalopathy: divergent gaze, extensor plantars, sometimes decerebrate or decorticate posturing, but focal signs and neck stiffness are unusual. "
         },
         {
           "text": "Seizures",
@@ -508,7 +566,12 @@
         {
           "id": "r-blackwater",
           "cells": [
-            "Blackwater fever",
+            [
+              {
+                "text": "Blackwater fever",
+                "concept": "blackwater-fever"
+              }
+            ],
             "Massive intravascular haemolysis with dark urine; G6PD deficiency, quinine or primaquine",
             "Supportive; watch for AKI; stop the trigger"
           ]
@@ -678,7 +741,18 @@
           "cells": [
             "Quinine",
             "20 mg/kg salt in 5% dextrose over 4 hours, then 10 mg/kg over 4 hours every 8 hours",
-            "When no artemisinin is available; never an IV push; omit the loading dose if quinine or mefloquine was taken in the last 12 to 24 hours; watch glucose and QT; complete with doxycycline or clindamycin for 7 days"
+            [
+              {
+                "text": "When no artemisinin is available; never an IV push; omit the "
+              },
+              {
+                "text": "loading dose",
+                "concept": "loading-dose"
+              },
+              {
+                "text": " if quinine or mefloquine was taken in the last 12 to 24 hours; watch glucose and QT; complete with doxycycline or clindamycin for 7 days"
+              }
+            ]
           ]
         }
       ]
@@ -698,7 +772,16 @@
           "text": ": artesunate alone given for a few days leaves too many parasites behind, and the partner drug prevents recrudescence. In India the ACT follows the national map, "
         },
         {
-          "text": "artesunate plus sulfadoxine-pyrimethamine in most states and artemether-lumefantrine in the north-east",
+          "text": "artesunate plus sulfadoxine-pyrimethamine in most states and ",
+          "bold": true
+        },
+        {
+          "text": "artemether-lumefantrine",
+          "bold": true,
+          "concept": "artemisinin-combination-therapy"
+        },
+        {
+          "text": " in the north-east",
           "bold": true
         },
         {
@@ -767,7 +850,14 @@
               "bold": true
             },
             {
-              "text": " start dialysis or haemofiltration early for oliguria, fluid overload, acidosis or a rising potassium; haemofiltration outperformed peritoneal dialysis."
+              "text": " start dialysis or haemofiltration early for oliguria, fluid overload, acidosis or a rising potassium; haemofiltration outperformed "
+            },
+            {
+              "text": "peritoneal dialysis",
+              "concept": "peritoneal-dialysis"
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -1353,6 +1443,9 @@
       ],
       "teaches": [
         "b-msv-criteria-table"
+      ],
+      "concepts": [
+        "severe-malaria"
       ]
     },
     {
@@ -1466,6 +1559,9 @@
       ],
       "teaches": [
         "b-msv-cerebral"
+      ],
+      "concepts": [
+        "cerebral-malaria"
       ]
     },
     {
@@ -1638,6 +1734,9 @@
       "teaches": [
         "b-msv-artesunate",
         "b-msv-followon"
+      ],
+      "concepts": [
+        "artesunate"
       ]
     },
     {

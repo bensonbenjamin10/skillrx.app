@@ -51,6 +51,48 @@
     "q-hai-haptoglobin",
     "q-hai-g6pd-test"
   ],
+  "concepts": [
+    {
+      "slug": "haemolytic-anaemia",
+      "name": "Haemolytic anaemia",
+      "definition": [
+        {
+          "text": "Red cells destroyed early. Proof: reticulocytes, LDH and unconjugated bilirubin up, haptoglobin down. Then the direct antiglobulin test and the smear find the cause."
+        }
+      ],
+      "block": "b-hai-markers"
+    },
+    {
+      "slug": "g6pd-deficiency",
+      "name": "G6PD deficiency",
+      "definition": [
+        {
+          "text": "X-linked red cell enzyme defect: haemolysis 1 to 3 days after infection, primaquine, dapsone, rasburicase, nitrofurantoin or fava beans. The test can be falsely normal during an episode."
+        }
+      ],
+      "block": "b-hai-g6pd-triggers"
+    },
+    {
+      "slug": "direct-antiglobulin-test",
+      "name": "Direct antiglobulin (Coombs) test",
+      "definition": [
+        {
+          "text": "Asks whether the patient's own red cells carry IgG or complement (C3d). Positive: immune haemolysis. Negative: look at the smear for a mechanical, infective, membrane, enzyme or haemoglobin cause."
+        }
+      ],
+      "block": "b-hai-dat"
+    },
+    {
+      "slug": "hereditary-spherocytosis",
+      "name": "Hereditary spherocytosis",
+      "definition": [
+        {
+          "text": "Inherited membrane defect: anaemia, jaundice, splenomegaly, gallstones. Spherocytes, raised MCHC and a negative DAT; the EMA binding test confirms. Splenectomy stops haemolysis in severe disease."
+        }
+      ],
+      "block": "b-hai-hs-tests"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -150,7 +192,18 @@
           "cells": [
             "Typical causes",
             "Hereditary spherocytosis, warm autoimmune haemolysis, haemoglobin disorders",
-            "ABO-incompatible transfusion, PNH, G6PD crisis, malaria and blackwater fever, microangiopathy, Clostridium sepsis"
+            [
+              {
+                "text": "ABO-incompatible transfusion, PNH, G6PD crisis, malaria and "
+              },
+              {
+                "text": "blackwater fever",
+                "concept": "blackwater-fever"
+              },
+              {
+                "text": ", microangiopathy, Clostridium sepsis"
+              }
+            ]
           ]
         },
         {
@@ -211,7 +264,8 @@
           "text": [
             {
               "text": "Aplastic crisis",
-              "bold": true
+              "bold": true,
+              "concept": "aplastic-crisis"
             },
             {
               "text": ": "
@@ -350,7 +404,18 @@
           "cells": [
             "Unconjugated bilirubin",
             "Raised",
-            "Also high in **Gilbert syndrome**; normal does not exclude mild haemolysis"
+            [
+              {
+                "text": "Also high in **"
+              },
+              {
+                "text": "Gilbert syndrome",
+                "concept": "gilbert-syndrome"
+              },
+              {
+                "text": "**; normal does not exclude mild haemolysis"
+              }
+            ]
           ]
         },
         {
@@ -435,7 +500,15 @@
         {
           "id": "r-sm-target",
           "cells": [
-            "Target cells, sickle cells",
+            [
+              {
+                "text": "Target cells",
+                "concept": "target-cells"
+              },
+              {
+                "text": ", sickle cells"
+              }
+            ],
             "Haemoglobin disorders (Harrison's ch. 98); target cells also in liver disease"
           ]
         },
@@ -450,7 +523,15 @@
           "id": "r-sm-para",
           "cells": [
             "**Parasites** in red cells",
-            "Malaria, babesiosis"
+            [
+              {
+                "text": "Malaria, "
+              },
+              {
+                "text": "babesiosis",
+                "concept": "babesiosis"
+              }
+            ]
           ]
         }
       ]
@@ -1067,7 +1148,14 @@
           "bold": true
         },
         {
-          "text": " may read normal on a qualitative screen yet have enough deficient cells to haemolyse; a quantitative result is needed before primaquine or tafenoquine. Management of an episode: "
+          "text": " may read normal on a qualitative screen yet have enough deficient cells to haemolyse; a quantitative result is needed before primaquine or "
+        },
+        {
+          "text": "tafenoquine",
+          "concept": "malaria-radical-cure"
+        },
+        {
+          "text": ". Management of an episode: "
         },
         {
           "text": "stop the trigger, treat the infection, keep the urine flowing and transfuse if the anaemia is severe",
@@ -1114,7 +1202,14 @@
           "bold": true
         },
         {
-          "text": " with the artemisinin combination for P. falciparum to stop transmission. Primaquine is "
+          "text": " with the "
+        },
+        {
+          "text": "artemisinin",
+          "concept": "artemisinin-combination-therapy"
+        },
+        {
+          "text": " combination for P. falciparum to stop transmission. Primaquine is "
         },
         {
           "text": "not given in pregnancy or to infants under 1 year",
@@ -1242,7 +1337,8 @@
         },
         {
           "text": "lead poisoning",
-          "bold": true
+          "bold": true,
+          "concept": "lead-poisoning"
         },
         {
           "text": ", which inhibits the same enzyme. Hexokinase, glucose phosphate isomerase and triosephosphate isomerase deficiencies are rare; the last also damages nerves. An enzyme panel is the test when the DAT, smear, HPLC and EMA test are unrevealing."
@@ -1477,6 +1573,9 @@
       ],
       "teaches": [
         "b-hai-markers"
+      ],
+      "concepts": [
+        "haemolytic-anaemia"
       ]
     },
     {
@@ -1582,6 +1681,9 @@
       ],
       "teaches": [
         "b-hai-hs-tests"
+      ],
+      "concepts": [
+        "hereditary-spherocytosis"
       ]
     },
     {
@@ -1688,6 +1790,9 @@
       ],
       "teaches": [
         "b-hai-g6pd-triggers"
+      ],
+      "concepts": [
+        "g6pd-deficiency"
       ]
     },
     {

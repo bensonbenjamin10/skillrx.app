@@ -55,6 +55,18 @@
     "q-asa-severity",
     "q-asa-mg"
   ],
+  "concepts": [
+    {
+      "slug": "acute-severe-asthma",
+      "name": "Acute severe asthma",
+      "definition": [
+        {
+          "text": "PEF 33 to 50%, respiratory rate 25 or more, heart rate 110 or more, or cannot complete a sentence. Life-threatening: PEF under 33%, SpO2 under 92%, silent chest or a 'normal' PaCO2."
+        }
+      ],
+      "block": "b-asa-severity"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -570,11 +582,19 @@
           "bold": true
         },
         {
-          "text": "). Sudden hypotension or a high airway pressure means auto-PEEP or a "
+          "text": "). Sudden hypotension or a high airway pressure means "
+        },
+        {
+          "text": "auto-PEEP",
+          "concept": "auto-peep"
+        },
+        {
+          "text": " or a "
         },
         {
           "text": "tension pneumothorax",
-          "bold": true
+          "bold": true,
+          "concept": "tension-pneumothorax"
         },
         {
           "text": ": disconnect the circuit to let the trapped air out, and look for the pneumothorax."
@@ -1083,7 +1103,14 @@
               "bold": true
             },
             {
-              "text": ": watch the patient; check refills; FeNO falling with directly observed ICS suggests poor adherence was the problem."
+              "text": ": watch the patient; check refills; "
+            },
+            {
+              "text": "FeNO",
+              "concept": "feno"
+            },
+            {
+              "text": " falling with directly observed ICS suggests poor adherence was the problem."
             }
           ]
         },
@@ -1107,7 +1134,21 @@
               "bold": true
             },
             {
-              "text": ": smoking and vaping, biomass smoke, work, home allergens, beta-blockers, NSAIDs in AERD."
+              "text": ": smoking and vaping, "
+            },
+            {
+              "text": "biomass smoke",
+              "concept": "household-air-pollution"
+            },
+            {
+              "text": ", work, home allergens, beta-blockers, NSAIDs in "
+            },
+            {
+              "text": "AERD",
+              "concept": "aspirin-exacerbated-respiratory-disease"
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -1362,7 +1403,11 @@
           "cells": [
             [
               {
-                "text": "Omalizumab (anti-IgE)"
+                "text": "Omalizumab",
+                "concept": "omalizumab"
+              },
+              {
+                "text": " (anti-IgE)"
               }
             ],
             [
@@ -1379,7 +1424,11 @@
             ],
             [
               {
-                "text": "Dose from weight and total IgE, injected every 2 to 4 weeks. Also used in nasal polyps and chronic urticaria"
+                "text": "Dose from weight and total IgE, injected every 2 to 4 weeks. Also used in nasal polyps and "
+              },
+              {
+                "text": "chronic urticaria",
+                "concept": "chronic-spontaneous-urticaria"
               }
             ]
           ]
@@ -1513,7 +1562,14 @@
           "bold": true
         },
         {
-          "text": ", local eligibility rules, dosing interval, comorbidities (nasal polyps, atopic dermatitis) and cost. Give it a fair trial of "
+          "text": ", local eligibility rules, dosing interval, comorbidities (nasal polyps, "
+        },
+        {
+          "text": "atopic dermatitis",
+          "concept": "atopic-dermatitis"
+        },
+        {
+          "text": ") and cost. Give it a fair trial of "
         },
         {
           "text": "at least 4 months",
@@ -2299,6 +2355,9 @@
       "teaches": [
         "b-asa-severity",
         "b-asa-co2"
+      ],
+      "concepts": [
+        "acute-severe-asthma"
       ]
     },
     {

@@ -53,6 +53,48 @@
     "q-nhs-infect",
     "q-nhs-stage"
   ],
+  "concepts": [
+    {
+      "slug": "non-hodgkin-lymphoma",
+      "name": "Non-Hodgkin lymphoma",
+      "definition": [
+        {
+          "text": "Cancers of lymphocytes that grow mainly in nodes and other tissues; 85 to 90% are B-cell. Diffuse large B-cell lymphoma is the commonest. Diagnosis needs a tissue biopsy, not a needle aspirate."
+        }
+      ],
+      "block": "b-nhs-intro"
+    },
+    {
+      "slug": "b-symptoms",
+      "name": "B symptoms",
+      "definition": [
+        {
+          "text": "Fever above 38 °C, drenching night sweats, and weight loss of more than 10% in 6 months in a patient with lymphoma. In India tuberculosis can look the same, so get a biopsy."
+        }
+      ],
+      "block": "b-nhs-present"
+    },
+    {
+      "slug": "lugano-staging",
+      "name": "Lugano staging of lymphoma",
+      "definition": [
+        {
+          "text": "The 2014 update of Ann Arbor staging for lymphoma, using PET-CT for FDG-avid types. Stages I and II lie on one side of the diaphragm. The spleen counts as nodal tissue."
+        }
+      ],
+      "block": "b-nhs-staging"
+    },
+    {
+      "slug": "international-prognostic-index",
+      "name": "International Prognostic Index (IPI)",
+      "definition": [
+        {
+          "text": "Score for aggressive lymphoma, one point each: age over 60, ECOG 2 or more, raised LDH, more than one extranodal site, stage III or IV. Low risk is 0 to 1; high risk is 4 to 5."
+        }
+      ],
+      "block": "b-nhs-ipi-table"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -88,7 +130,8 @@
         },
         {
           "text": "follicular lymphoma",
-          "bold": true
+          "bold": true,
+          "concept": "follicular-lymphoma"
         },
         {
           "text": ". Incidence rises with age."
@@ -160,7 +203,18 @@
           "id": "r-cau-3",
           "cells": [
             "**HTLV-1**",
-            "**Adult T-cell leukaemia-lymphoma** (hypercalcaemia, skin lesions)"
+            [
+              {
+                "text": "**"
+              },
+              {
+                "text": "Adult T-cell leukaemia-lymphoma",
+                "concept": "adult-t-cell-leukaemia-lymphoma"
+              },
+              {
+                "text": "** (hypercalcaemia, skin lesions)"
+              }
+            ]
           ]
         },
         {
@@ -215,7 +269,18 @@
           "id": "r-beh-1",
           "cells": [
             "**Indolent**",
-            "**Follicular**, marginal zone (MALT, splenic, nodal), small lymphocytic, lymphoplasmacytic (Waldenström)",
+            [
+              {
+                "text": "**Follicular**, marginal zone (MALT, splenic, nodal), small lymphocytic, lymphoplasmacytic ("
+              },
+              {
+                "text": "Waldenström",
+                "concept": "waldenstrom-macroglobulinaemia"
+              },
+              {
+                "text": ")"
+              }
+            ],
             "Years; **usually not curable** with standard therapy when advanced, but long survival. Often watched until symptoms"
           ]
         },
@@ -289,10 +354,18 @@
         },
         {
           "text": "superior vena cava obstruction",
-          "bold": true
+          "bold": true,
+          "concept": "svc-obstruction"
         },
         {
-          "text": " from a mediastinal mass, "
+          "text": " from a "
+        },
+        {
+          "text": "mediastinal mass",
+          "concept": "mediastinal-mass"
+        },
+        {
+          "text": ", "
         },
         {
           "text": "spinal cord compression",
@@ -749,7 +822,14 @@
               "bold": true
             },
             {
-              "text": " before anthracyclines; pregnancy test and "
+              "text": " before "
+            },
+            {
+              "text": "anthracyclines",
+              "concept": "anthracycline-cardiotoxicity"
+            },
+            {
+              "text": "; pregnancy test and "
             },
             {
               "text": "fertility",
@@ -1112,7 +1192,12 @@
           "id": "r-osc-2",
           "cells": [
             "**MIPI**",
-            "Mantle cell lymphoma",
+            [
+              {
+                "text": "Mantle cell lymphoma",
+                "concept": "mantle-cell-lymphoma"
+              }
+            ],
             "Age, ECOG, LDH and white count; Ki-67 adds to it"
           ]
         },
@@ -1150,7 +1235,14 @@
           "bold": true
         },
         {
-          "text": " than in the West and a larger share of T-cell lymphomas. Patients are younger, and more present with advanced stage, bulky disease and poor performance status after long delays, often including empirical ATT. "
+          "text": " than in the West and a larger share of T-cell lymphomas. Patients are younger, and more present with advanced stage, bulky disease and poor "
+        },
+        {
+          "text": "performance status",
+          "concept": "ecog-performance-status"
+        },
+        {
+          "text": " after long delays, often including empirical ATT. "
         },
         {
           "text": "PET-CT",
@@ -1541,6 +1633,9 @@
       "teaches": [
         "b-nhs-ipi-table",
         "b-nhs-ipi-mnemonic"
+      ],
+      "concepts": [
+        "international-prognostic-index"
       ]
     },
     {

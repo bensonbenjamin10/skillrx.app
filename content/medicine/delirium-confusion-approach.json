@@ -50,6 +50,58 @@
     "q-del-subtype",
     "q-del-fourat"
   ],
+  "concepts": [
+    {
+      "slug": "delirium",
+      "name": "Delirium",
+      "definition": [
+        {
+          "text": "Acute, fluctuating disturbance of attention and awareness caused by illness, a drug or withdrawal. Screen with the 4AT, treat the cause, and avoid benzodiazepines except in withdrawal."
+        }
+      ],
+      "block": "b-del-def"
+    },
+    {
+      "slug": "4at",
+      "name": "4AT",
+      "definition": [
+        {
+          "text": "Two-minute bedside delirium test: alertness, AMT4, months backwards, and acute change or fluctuation. A score of 4 or more suggests delirium."
+        }
+      ],
+      "block": "b-del-fourat"
+    },
+    {
+      "slug": "cam-icu",
+      "name": "CAM-ICU",
+      "definition": [
+        {
+          "text": "Delirium test for ventilated patients who cannot speak. Positive with acute or fluctuating onset and inattention, plus disorganised thinking or altered consciousness."
+        }
+      ],
+      "block": "b-del-cam-mn"
+    },
+    {
+      "slug": "hypoactive-delirium",
+      "name": "Hypoactive delirium",
+      "definition": [
+        {
+          "text": "The quiet, drowsy, withdrawn form of delirium: commonest in older people, most often missed (taken for depression or tiredness), and the one with the worst prognosis."
+        }
+      ],
+      "block": "b-del-subtypes"
+    },
+    {
+      "slug": "abcdef-bundle",
+      "name": "ABCDEF bundle",
+      "definition": [
+        {
+          "text": "ICU bundle against delirium: treat pain, daily sedation breaks and breathing trials, light sedation without benzodiazepines, delirium monitoring, early mobility and family engagement."
+        }
+      ],
+      "block": "b-del-prevent-ev"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -315,7 +367,16 @@
           "text": "Delirium is not a harmless side-show. It is linked with "
         },
         {
-          "text": "higher mortality, longer stays, falls, pressure injury, institutional care and faster cognitive decline",
+          "text": "higher mortality, longer stays, falls, ",
+          "bold": true
+        },
+        {
+          "text": "pressure injury",
+          "bold": true,
+          "concept": "pressure-injury"
+        },
+        {
+          "text": ", institutional care and faster cognitive decline",
           "bold": true
         },
         {
@@ -326,7 +387,14 @@
           "bold": true
         },
         {
-          "text": " (age 65 or more, dementia, frailty, severe illness, hip fracture, poor vision or hearing) and "
+          "text": " (age 65 or more, dementia, "
+        },
+        {
+          "text": "frailty",
+          "concept": "frailty"
+        },
+        {
+          "text": ", severe illness, hip fracture, poor vision or hearing) and "
         },
         {
           "text": "insult",
@@ -528,7 +596,14 @@
           "bold": true
         },
         {
-          "text": " adapts this for ventilated patients who cannot speak: sedation is scored first on the RASS (only patients at RASS -3 or lighter can be assessed), and inattention is tested by squeezing the hand on each letter A in a spoken string of ten letters."
+          "text": " adapts this for ventilated patients who cannot speak: sedation is scored first on the "
+        },
+        {
+          "text": "RASS",
+          "concept": "rass"
+        },
+        {
+          "text": " (only patients at RASS -3 or lighter can be assessed), and inattention is tested by squeezing the hand on each letter A in a spoken string of ten letters."
         }
       ],
       "segments": [
@@ -838,7 +913,14 @@
               "bold": true
             },
             {
-              "text": " if fluctuating drowsiness with twitching suggests non-convulsive status; LP if meningitis or encephalitis is possible."
+              "text": " if fluctuating drowsiness with twitching suggests "
+            },
+            {
+              "text": "non-convulsive status",
+              "concept": "non-convulsive-status"
+            },
+            {
+              "text": "; LP if meningitis or encephalitis is possible."
             }
           ]
         }
@@ -854,7 +936,8 @@
         },
         {
           "text": "asymptomatic bacteriuria",
-          "bold": true
+          "bold": true,
+          "concept": "asymptomatic-bacteriuria"
         },
         {
           "text": "). Calling it the cause of delirium leads to needless antibiotics and stops the search for the real one, such as a new drug, retention, a subdural or hyponatraemia. Treat a UTI only with urinary or systemic signs of infection."
@@ -889,7 +972,8 @@
         },
         {
           "text": "hepatic encephalopathy",
-          "bold": true
+          "bold": true,
+          "concept": "hepatic-encephalopathy"
         },
         {
           "text": ", "
@@ -1070,8 +1154,18 @@
           "text": ", where they are the treatment, and delirium from seizures. In "
         },
         {
-          "text": "Parkinson's disease and Lewy body dementia",
+          "text": "Parkinson's disease",
+          "bold": true,
+          "concept": "parkinsons-disease"
+        },
+        {
+          "text": " and ",
           "bold": true
+        },
+        {
+          "text": "Lewy body dementia",
+          "bold": true,
+          "concept": "dementia-with-lewy-bodies"
         },
         {
           "text": ", avoid haloperidol: it can cause severe rigidity; see \"Dementia with Lewy bodies: fluctuation, hallucinations and the neuroleptic danger\"."
@@ -1244,6 +1338,9 @@
       "teaches": [
         "b-del-subtypes",
         "b-del-hypo-pearl"
+      ],
+      "concepts": [
+        "hypoactive-delirium"
       ]
     },
     {
@@ -1301,6 +1398,9 @@
       "teaches": [
         "b-del-fourat",
         "b-del-fourat-read"
+      ],
+      "concepts": [
+        "4at"
       ]
     },
     {
@@ -1358,6 +1458,9 @@
       "teaches": [
         "b-del-cam",
         "b-del-cam-mn"
+      ],
+      "concepts": [
+        "cam-icu"
       ]
     },
     {
@@ -1585,6 +1688,9 @@
       "teaches": [
         "b-del-prevent",
         "b-del-prevent-ev"
+      ],
+      "concepts": [
+        "abcdef-bundle"
       ]
     }
   ],

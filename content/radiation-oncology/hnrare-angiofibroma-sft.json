@@ -48,6 +48,28 @@
     "q-jna-biopsy",
     "q-jna-dose"
   ],
+  "concepts": [
+    {
+      "slug": "ro-juvenile-angiofibroma",
+      "name": "Juvenile nasopharyngeal angiofibroma (JNA)",
+      "definition": [
+        {
+          "text": "Benign but locally destructive vascular tumour of adolescent boys. CT shows the back wall of the maxillary sinus bowed forward (Holman-Miller sign). Do not biopsy a typical one: bleeding risk."
+        }
+      ],
+      "block": "b-jna-imaging"
+    },
+    {
+      "slug": "ro-solitary-fibrous-tumour",
+      "name": "Solitary fibrous tumour (haemangiopericytoma)",
+      "definition": [
+        {
+          "text": "Soft tissue tumour defined by the NAB2::STAT6 fusion and confirmed by strong nuclear STAT6 staining. Haemangiopericytoma is its old name. Usually a slow, painless mass in adults."
+        }
+      ],
+      "block": "b-sft-what"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -212,7 +234,14 @@
           "bold": true
         },
         {
-          "text": ": biopsy can cause torrential bleeding. Biopsy is justified only when the picture does not fit (female sex, older age, unusual site or behaviour), because sarcomas, including rhabdomyosarcoma, and other lesions can mimic it."
+          "text": ": biopsy can cause torrential bleeding. Biopsy is justified only when the picture does not fit (female sex, older age, unusual site or behaviour), because sarcomas, including "
+        },
+        {
+          "text": "rhabdomyosarcoma",
+          "concept": "ro-rhabdomyosarcoma"
+        },
+        {
+          "text": ", and other lesions can mimic it."
         }
       ]
     },
@@ -564,7 +593,8 @@
             [
               {
                 "text": "GTV",
-                "bold": true
+                "bold": true,
+                "concept": "ro-gross-tumour-volume"
               }
             ],
             [
@@ -753,7 +783,8 @@
         },
         {
           "text": "hypopituitarism",
-          "bold": true
+          "bold": true,
+          "concept": "ro-radiation-hypopituitarism"
         },
         {
           "text": ", impaired facial bone growth, "
@@ -770,7 +801,14 @@
           "bold": true
         },
         {
-          "text": " are rare but real: in the Princess Margaret series, 2 of 55 patients developed a cancer in the field 13 and 14 years later (a basal cell carcinoma and a thyroid cancer), and radiation-induced sarcomas and rare malignant change of JNA have been reported. Monitor growth and pituitary function in boys who have not finished puberty. "
+          "text": " are rare but real: in the Princess Margaret series, 2 of 55 patients developed a cancer in the field 13 and 14 years later (a basal cell carcinoma and a thyroid cancer), and "
+        },
+        {
+          "text": "radiation-induced sarcomas",
+          "concept": "ro-radiation-induced-sarcoma"
+        },
+        {
+          "text": " and rare malignant change of JNA have been reported. Monitor growth and pituitary function in boys who have not finished puberty. "
         },
         {
           "text": "Surgical",
@@ -854,7 +892,14 @@
           "bold": true
         },
         {
-          "text": " staining confirms it. WHO soft tissue (2020) uses the name SFT; WHO CNS 2021 also dropped \"haemangiopericytoma\" and grades CNS SFT 1 to 3. Older head and neck labels such as giant cell angiofibroma and orbital fibrous histiocytoma fall within the same spectrum. SFT forms about 3 to 5% of soft tissue sarcomas; roughly 15 to 30% arise in the head and neck, where the "
+          "text": " staining confirms it. WHO soft tissue (2020) uses the name SFT; WHO CNS 2021 also dropped \"haemangiopericytoma\" and grades CNS SFT 1 to 3. Older head and neck labels such as giant cell angiofibroma and orbital fibrous histiocytoma fall within the same spectrum. SFT forms about 3 to 5% of "
+        },
+        {
+          "text": "soft tissue sarcomas",
+          "concept": "ro-soft-tissue-sarcoma"
+        },
+        {
+          "text": "; roughly 15 to 30% arise in the head and neck, where the "
         },
         {
           "text": "nasal cavity and sinuses",
@@ -1115,7 +1160,21 @@
           "bold": true
         },
         {
-          "text": " Three tumours the chapter covers have their own notes: paragangliomas in \"Head and neck paraganglioma: genetics, workup, wait-and-scan, surgery or radiotherapy, and dose\", skull base chordoma in \"Skull base chordoma: anatomy, pathology, maximal surgery and high-dose proton or carbon ion radiotherapy\" (with \"Skull base chondrosarcoma and the dose limits of high-dose skull base radiotherapy: brainstem, optic apparatus, temporal lobe and cochlea\"), and esthesioneuroblastoma in \"Sinonasal cancer: surgery, postoperative radiation, the elective neck and esthesioneuroblastoma treatment\". One point belongs here: an "
+          "text": " Three tumours the chapter covers have their own notes: "
+        },
+        {
+          "text": "paragangliomas",
+          "concept": "ro-paraganglioma"
+        },
+        {
+          "text": " in \"Head and neck paraganglioma: genetics, workup, wait-and-scan, surgery or radiotherapy, and dose\", skull base chordoma in \"Skull base chordoma: anatomy, pathology, maximal surgery and high-dose proton or carbon ion radiotherapy\" (with \"Skull base chondrosarcoma and the dose limits of high-dose skull base radiotherapy: brainstem, optic apparatus, temporal lobe and cochlea\"), and "
+        },
+        {
+          "text": "esthesioneuroblastoma",
+          "concept": "ro-esthesioneuroblastoma"
+        },
+        {
+          "text": " in \"Sinonasal cancer: surgery, postoperative radiation, the elective neck and esthesioneuroblastoma treatment\". One point belongs here: an "
         },
         {
           "text": "endolymphatic sac tumour",
@@ -1356,6 +1415,9 @@
       ],
       "teaches": [
         "b-jna-imaging"
+      ],
+      "concepts": [
+        "ro-juvenile-angiofibroma"
       ]
     },
     {
@@ -1602,6 +1664,9 @@
       ],
       "teaches": [
         "b-jna-imaging"
+      ],
+      "concepts": [
+        "ro-juvenile-angiofibroma"
       ]
     },
     {
@@ -2087,6 +2152,9 @@
       ],
       "teaches": [
         "b-sft-what"
+      ],
+      "concepts": [
+        "ro-solitary-fibrous-tumour"
       ]
     },
     {

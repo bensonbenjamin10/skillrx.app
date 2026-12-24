@@ -46,6 +46,38 @@
     "q-brest-ff",
     "q-brest-boost"
   ],
+  "concepts": [
+    {
+      "slug": "ro-start-trials",
+      "name": "START trials",
+      "definition": [
+        {
+          "text": "UK trials that made 3 weeks standard for the breast. START B: 40 Gy in 15 fractions gave 10-year relapse of 4.3% vs 5.5% with 50 Gy in 25, and fewer late breast changes."
+        }
+      ],
+      "block": "b-wbi-start"
+    },
+    {
+      "slug": "ro-fast-forward",
+      "name": "FAST-Forward",
+      "definition": [
+        {
+          "text": "Trial of one-week breast radiation: 26 Gy in 5 daily fractions was non-inferior to 40 Gy in 15, at 5 and 10 years. 27 Gy in 5 caused more late breast effects."
+        }
+      ],
+      "block": "b-wbi-ff"
+    },
+    {
+      "slug": "ro-tumour-bed-boost",
+      "name": "Tumour-bed boost",
+      "definition": [
+        {
+          "text": "Extra dose to the lumpectomy bed, usually 10 Gy in 4 to 5 fractions. Recommended at 50 or under, at 51 to 70 with high grade, and for a positive margin."
+        }
+      ],
+      "block": "b-wbi-boost-who"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -487,7 +519,14 @@
           "bold": true
         },
         {
-          "text": ": two small phase I/II studies in inoperable, locally advanced cancer (HYPORT, 35 Gy in 10 fractions; HYPORT-B, 26 Gy in 5 fractions to the breast with a simultaneous boost to 32 Gy) showed no grade 3 toxicity and good symptom relief. The curative test is "
+          "text": ": two small phase I/II studies in inoperable, locally advanced cancer (HYPORT, 35 Gy in 10 fractions; HYPORT-B, 26 Gy in 5 fractions to the breast with a "
+        },
+        {
+          "text": "simultaneous boost",
+          "concept": "ro-simultaneous-integrated-boost"
+        },
+        {
+          "text": " to 32 Gy) showed no grade 3 toxicity and good symptom relief. The curative test is "
         },
         {
           "text": "HYPORT-Adjuvant",
@@ -522,7 +561,14 @@
           "bold": true
         },
         {
-          "text": ", not yet reported. So far: in the first 271 women, severe acute toxicity was rare (grade 3 dermatitis 1.1%, none with the SIB) and dosimetry standards were met; and in the 2026 quality-of-life report (2,173 women, 69% with nodes treated) global quality of life at 18 months was the same in both arms. With few machines for a large caseload, Indian centres moved quickly from 25 to 15 fractions, and many now use 5 for breast-only treatment."
+          "text": ", not yet reported. So far: in the first 271 women, severe acute toxicity was rare ("
+        },
+        {
+          "text": "grade 3 dermatitis",
+          "concept": "ro-radiation-dermatitis"
+        },
+        {
+          "text": " 1.1%, none with the SIB) and dosimetry standards were met; and in the 2026 quality-of-life report (2,173 women, 69% with nodes treated) global quality of life at 18 months was the same in both arms. With few machines for a large caseload, Indian centres moved quickly from 25 to 15 fractions, and many now use 5 for breast-only treatment."
         }
       ],
       "sources": [
@@ -578,7 +624,14 @@
           "bold": true
         },
         {
-          "text": " (hazard ratio about 0.65) "
+          "text": " ("
+        },
+        {
+          "text": "hazard ratio",
+          "concept": "ro-hazard-ratio"
+        },
+        {
+          "text": " about 0.65) "
         },
         {
           "text": "without a survival difference",
@@ -606,7 +659,14 @@
           "bold": true
         },
         {
-          "text": " (10 Gy electron boost) pointed the same way."
+          "text": " (10 Gy "
+        },
+        {
+          "text": "electron boost",
+          "concept": "ro-electron-boost"
+        },
+        {
+          "text": ") pointed the same way."
         }
       ]
     },
@@ -877,8 +937,13 @@
           "text": "Boost technique depends on depth. An "
         },
         {
-          "text": "en face electron field",
+          "text": "en face ",
           "bold": true
+        },
+        {
+          "text": "electron field",
+          "bold": true,
+          "concept": "ro-electron-beam"
         },
         {
           "text": " (energy chosen to cover the deepest clip, typically 9 to 16 MeV, with 2 to 3 cm around the cavity on the skin) suits a superficial bed; "
@@ -1022,7 +1087,14 @@
           "bold": true
         },
         {
-          "text": " compared with wedges, and in a UK trial of 306 women it reduced late changes in breast appearance. "
+          "text": " compared "
+        },
+        {
+          "text": "with wedges",
+          "concept": "ro-wedge-pair"
+        },
+        {
+          "text": ", and in a UK trial of 306 women it reduced late changes in breast appearance. "
         },
         {
           "text": "Bolus is not used",
@@ -1085,8 +1157,13 @@
           "text": " found that the rate of major coronary events after breast radiation rose by "
         },
         {
-          "text": "7.4% for every 1 Gy of mean heart dose",
+          "text": "7.4% for every 1 Gy of ",
           "bold": true
+        },
+        {
+          "text": "mean heart dose",
+          "bold": true,
+          "concept": "ro-mean-heart-dose"
         },
         {
           "text": ", with "
@@ -1110,7 +1187,14 @@
           "bold": true
         },
         {
-          "text": " for left-sided cancers; it is monitored by surface guidance or a respiratory signal. Alternatives are a heart block with a matching electron field, prone positioning, or partial-breast treatment."
+          "text": " for left-sided cancers; it is monitored by "
+        },
+        {
+          "text": "surface guidance",
+          "concept": "ro-surface-guidance"
+        },
+        {
+          "text": " or a respiratory signal. Alternatives are a heart block with a matching electron field, prone positioning, or partial-breast treatment."
         }
       ]
     },
@@ -1565,6 +1649,9 @@
       ],
       "teaches": [
         "b-wbi-ff"
+      ],
+      "concepts": [
+        "ro-fast-forward"
       ]
     },
     {
@@ -1724,6 +1811,9 @@
       "teaches": [
         "b-wbi-boost-who",
         "b-wbi-boost-table"
+      ],
+      "concepts": [
+        "ro-tumour-bed-boost"
       ]
     },
     {

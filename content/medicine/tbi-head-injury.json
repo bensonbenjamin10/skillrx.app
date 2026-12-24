@@ -58,6 +58,28 @@
     "q-tbi-gcs",
     "q-tbi-ccthr"
   ],
+  "concepts": [
+    {
+      "slug": "traumatic-brain-injury",
+      "name": "Traumatic brain injury",
+      "definition": [
+        {
+          "text": "Injury at impact, then secondary injury over hours to days, which treatment can prevent. One episode of hypoxia or low blood pressure after a severe injury roughly doubles the risk of death."
+        }
+      ],
+      "block": "b-tbi-primary"
+    },
+    {
+      "slug": "subdural-haematoma",
+      "name": "Subdural haematoma",
+      "definition": [
+        {
+          "text": "Bridging-vein bleed, crescent-shaped on CT and crossing sutures. The chronic form follows a forgotten minor fall weeks ago in an older person: confusion, headache, mild hemiparesis."
+        }
+      ],
+      "block": "b-tbi-lesions"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -92,7 +114,14 @@
           "bold": true
         },
         {
-          "text": ", raised intracranial pressure, fever, seizures, hypo- or hyperglycaemia and low sodium. Secondary injury is what treatment prevents, and "
+          "text": ", "
+        },
+        {
+          "text": "raised intracranial pressure",
+          "concept": "raised-intracranial-pressure"
+        },
+        {
+          "text": ", fever, seizures, hypo- or hyperglycaemia and low sodium. Secondary injury is what treatment prevents, and "
         },
         {
           "text": "one episode of hypoxia or of low blood pressure after a severe TBI roughly doubles the risk of death",
@@ -148,7 +177,16 @@
       "id": "b-tbi-gcs-pearl",
       "content": [
         {
-          "text": "Report the GCS as its three parts (E3 V4 M5 = 12), not just the total, and add the pupils.",
+          "text": "Report the ",
+          "bold": true
+        },
+        {
+          "text": "GCS",
+          "bold": true,
+          "concept": "glasgow-coma-scale"
+        },
+        {
+          "text": " as its three parts (E3 V4 M5 = 12), not just the total, and add the pupils.",
           "bold": true
         },
         {
@@ -346,14 +384,28 @@
       "title": "Where people go wrong: sending home the well-looking patient on a blood thinner",
       "content": [
         {
-          "text": "An older patient on warfarin, a DOAC or antiplatelets who bumped their head and looks fine falls outside the Canadian rule, and that tempts a discharge. "
+          "text": "An older patient on warfarin, a "
+        },
+        {
+          "text": "DOAC",
+          "concept": "doacs"
+        },
+        {
+          "text": " or antiplatelets who bumped their head and looks fine falls outside the Canadian rule, and that tempts a discharge. "
         },
         {
           "text": "Anticoagulated patients bleed late and silently.",
           "bold": true
         },
         {
-          "text": " NICE (NG232, 2023) advises considering a CT within 8 hours of injury for anyone on an anticoagulant, or on an antiplatelet other than aspirin alone, even with no other risk factor; check the INR, and reverse at once if there is a bleed."
+          "text": " NICE (NG232, 2023) advises considering a CT within 8 hours of injury for anyone on an anticoagulant, or on an antiplatelet other than aspirin alone, even with no other risk factor; check the "
+        },
+        {
+          "text": "INR",
+          "concept": "inr"
+        },
+        {
+          "text": ", and reverse at once if there is a bleed."
         }
       ]
     },
@@ -866,13 +918,26 @@
           "id": "r-seizure-prophylaxis",
           "cells": [
             "Seizure prophylaxis",
-            "Phenytoin (levetiracetam is used as an alternative) for 7 days lowers early seizures; it does not prevent late epilepsy"
+            [
+              {
+                "text": "Phenytoin",
+                "concept": "phenytoin"
+              },
+              {
+                "text": " (levetiracetam is used as an alternative) for 7 days lowers early seizures; it does not prevent late epilepsy"
+              }
+            ]
           ]
         },
         {
           "id": "r-hypothermia",
           "cells": [
-            "Hypothermia",
+            [
+              {
+                "text": "Hypothermia",
+                "concept": "hypothermia"
+              }
+            ],
             "Prophylactic hypothermia is not recommended"
           ]
         },
@@ -993,7 +1058,14 @@
           "bold": true
         },
         {
-          "text": ", and prognosis can be estimated with the IMPACT and CRASH models (age, motor score, pupils, CT findings, hypoxia, hypotension). Problems after discharge include post-traumatic epilepsy, hydrocephalus, pituitary failure (check cortisol and other axes if recovery stalls), depression, and cognitive and behavioural change. Early rehabilitation and support for the family matter as much as the acute care."
+          "text": ", and prognosis can be estimated with the IMPACT and CRASH models (age, motor score, pupils, CT findings, hypoxia, hypotension). Problems after discharge include post-traumatic "
+        },
+        {
+          "text": "epilepsy",
+          "concept": "epilepsy"
+        },
+        {
+          "text": ", hydrocephalus, pituitary failure (check cortisol and other axes if recovery stalls), depression, and cognitive and behavioural change. Early rehabilitation and support for the family matter as much as the acute care."
         }
       ],
       "segments": [
@@ -1167,6 +1239,9 @@
       "teaches": [
         "b-tbi-lesions",
         "b-tbi-edh-image"
+      ],
+      "concepts": [
+        "subdural-haematoma"
       ]
     },
     {
@@ -1551,6 +1626,9 @@
         "b-tbi-primary",
         "b-tbi-first",
         "b-tbi-btf"
+      ],
+      "concepts": [
+        "traumatic-brain-injury"
       ]
     }
   ],

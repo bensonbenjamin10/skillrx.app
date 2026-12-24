@@ -50,6 +50,28 @@
     "q-ppr-sys",
     "q-ppr-limits"
   ],
+  "concepts": [
+    {
+      "slug": "ro-robust-optimisation",
+      "name": "Robust optimisation",
+      "definition": [
+        {
+          "text": "Proton planning on the CTV across error scenarios (patient shifts, range over- and undershoot) instead of on a PTV. Gradients are softer, but the dose delivered is more certain."
+        }
+      ],
+      "block": "b-ppr-ro"
+    },
+    {
+      "slug": "ro-dual-energy-ct",
+      "name": "Dual-energy CT for proton planning",
+      "definition": [
+        {
+          "text": "CT that separates electron density from atomic number and so predicts how tissue stops protons more directly. One centre cut its brain range margin from about 3.5% + 2 mm to 1.7% + 2 mm."
+        }
+      ],
+      "block": "b-ppr-dect"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -277,7 +299,11 @@
             ],
             [
               {
-                "text": "Verification CTs, in-room imaging, adaptive replanning"
+                "text": "Verification CTs, in-room imaging, "
+              },
+              {
+                "text": "adaptive replanning",
+                "concept": "ro-adaptive-radiotherapy"
               }
             ]
           ]
@@ -486,7 +512,8 @@
         },
         {
           "text": "integral dose",
-          "bold": true
+          "bold": true,
+          "concept": "ro-integral-dose"
         },
         {
           "text": ", the quantity protons are meant to save. Where the extra dose falls in tolerant tissue (most brain plans) more beams are worth it; where it does not, a "
@@ -819,7 +846,14 @@
           "bold": true
         },
         {
-          "text": ". Rescanning works like adding fractions: the same layer or volume is painted several times at a fraction of the dose so that interplay errors average out. There is "
+          "text": ". Rescanning works like adding fractions: the same layer or volume is painted several times at a fraction of the dose so that "
+        },
+        {
+          "text": "interplay",
+          "concept": "ro-interplay-effect"
+        },
+        {
+          "text": " errors average out. There is "
         },
         {
           "text": "no consensus",
@@ -890,7 +924,14 @@
                 "bold": true
               },
               {
-                "text": " (uveal melanoma)"
+                "text": " ("
+              },
+              {
+                "text": "uveal melanoma",
+                "concept": "ro-uveal-melanoma"
+              },
+              {
+                "text": ")"
               }
             ],
             [
@@ -900,7 +941,14 @@
             ],
             [
               {
-                "text": "The most-treated proton site by patient numbers worldwide (per the 8e chapter): shallow, small fields, so small-field dosimetry and the lateral edge near the optic disc decide the plan"
+                "text": "The most-treated proton site by patient numbers worldwide (per the 8e chapter): shallow, small fields, so "
+              },
+              {
+                "text": "small-field dosimetry",
+                "concept": "ro-small-field-dosimetry"
+              },
+              {
+                "text": " and the lateral edge near the optic disc decide the plan"
               }
             ]
           ]
@@ -938,7 +986,14 @@
                 "bold": true
               },
               {
-                "text": " (chordoma, chondrosarcoma)"
+                "text": " ("
+              },
+              {
+                "text": "chordoma",
+                "concept": "ro-chordoma"
+              },
+              {
+                "text": ", chondrosarcoma)"
               }
             ],
             [
@@ -1354,7 +1409,8 @@
         },
         {
           "text": "pencil-beam scanning",
-          "bold": true
+          "bold": true,
+          "concept": "ro-pencil-beam-scanning"
         },
         {
           "text": " with "
@@ -1675,6 +1731,9 @@
       "teaches": [
         "b-ppr-ro",
         "b-ppr-robust-table"
+      ],
+      "concepts": [
+        "ro-robust-optimisation"
       ]
     },
     {

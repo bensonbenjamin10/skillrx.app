@@ -56,6 +56,48 @@
     "q-chbt-drug",
     "q-chbt-preg"
   ],
+  "concepts": [
+    {
+      "slug": "hbv-reactivation",
+      "name": "Hepatitis B reactivation",
+      "definition": [
+        {
+          "text": "Rise in HBV DNA, or return of HBsAg, set off by immunosuppression; can cause liver failure. Screen for HBsAg and anti-HBc before chemotherapy, rituximab, biologics, high-dose steroids or transplant."
+        }
+      ],
+      "block": "b-chbt-react"
+    },
+    {
+      "slug": "tenofovir",
+      "name": "Tenofovir",
+      "definition": [
+        {
+          "text": "Antiviral tablet for hepatitis B, also used in HIV regimens. Resistance is not proven in years of use. TDF can harm renal tubules and bone but is safe in pregnancy; TAF affects them less."
+        }
+      ],
+      "block": "b-chbt-na-table"
+    },
+    {
+      "slug": "entecavir",
+      "name": "Entecavir",
+      "definition": [
+        {
+          "text": "Antiviral tablet for hepatitis B: 0.5 mg daily on an empty stomach, 1 mg in decompensated cirrhosis. Resistance is rare if drug naive, but high after lamivudine resistance. Avoid in pregnancy."
+        }
+      ],
+      "block": "b-chbt-na-table"
+    },
+    {
+      "slug": "hepatitis-d",
+      "name": "Hepatitis D (delta)",
+      "definition": [
+        {
+          "text": "Defective RNA virus that uses HBsAg as its coat, so it infects only people with hepatitis B. Superinfection of a carrier usually becomes chronic; many reach cirrhosis within 5 to 10 years."
+        }
+      ],
+      "block": "b-chbt-hdv"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -76,14 +118,28 @@
           "bold": true
         },
         {
-          "text": " (NAs) block the viral reverse transcriptase: they are tablets, almost free of side effects, and suppress DNA in nearly everyone, but they must usually be taken for years or for life, because cccDNA waits in the nucleus. "
+          "text": " (NAs) block the viral reverse transcriptase: they are tablets, almost free of side effects, and suppress DNA in nearly everyone, but they must usually be taken for years or for life, because "
+        },
+        {
+          "text": "cccDNA",
+          "concept": "cccdna"
+        },
+        {
+          "text": " waits in the nucleus. "
         },
         {
           "text": "Peginterferon alfa",
           "bold": true
         },
         {
-          "text": " boosts the immune response for a fixed 48 weeks: it gives more HBeAg and HBsAg loss per course, but works in a minority, has many side effects and cannot be used in decompensated cirrhosis or pregnancy. Almost all patients today get an NA. WHO 2024 recommends "
+          "text": " boosts the immune response for a fixed 48 weeks: it gives more "
+        },
+        {
+          "text": "HBeAg",
+          "concept": "hbeag"
+        },
+        {
+          "text": " and HBsAg loss per course, but works in a minority, has many side effects and cannot be used in decompensated cirrhosis or pregnancy. Almost all patients today get an NA. WHO 2024 recommends "
         },
         {
           "text": "tenofovir (TDF) or entecavir",
@@ -275,7 +331,15 @@
         },
         {
           "id": "i-mo-fib",
-          "text": "APRI or stiffness yearly; HCC surveillance continues for those at risk."
+          "text": [
+            {
+              "text": "APRI",
+              "concept": "apri"
+            },
+            {
+              "text": " or stiffness yearly; HCC surveillance continues for those at risk."
+            }
+          ]
         }
       ]
     },
@@ -318,7 +382,21 @@
           "bold": true
         },
         {
-          "text": " (ascites, variceal bleeding, encephalopathy or jaundice) is treated with an NA at once, whatever the HBV DNA, using entecavir 1 mg or TDF (TAF or entecavir if the kidneys are poor), together with referral for transplant. Many patients recompensate over 6 to 12 months and come off the transplant list. Interferon is contraindicated: a flare can be fatal. A severe flare of chronic HBV that presents as acute-on-chronic liver failure is treated the same way, urgently."
+          "text": " (ascites, "
+        },
+        {
+          "text": "variceal bleeding",
+          "concept": "variceal-bleeding"
+        },
+        {
+          "text": ", encephalopathy or jaundice) is treated with an NA at once, whatever the HBV DNA, using entecavir 1 mg or TDF (TAF or entecavir if the kidneys are poor), together with referral for transplant. Many patients recompensate over 6 to 12 months and come off the transplant list. Interferon is contraindicated: a flare can be fatal. A severe flare of chronic HBV that presents as "
+        },
+        {
+          "text": "acute-on-chronic liver failure",
+          "concept": "acute-on-chronic-liver-failure"
+        },
+        {
+          "text": " is treated the same way, urgently."
         }
       ]
     },
@@ -370,7 +448,14 @@
           "bold": true
         },
         {
-          "text": ", hepatitis B immunoglobulin (HBIG) for babies of HBsAg-positive mothers where available, and "
+          "text": ", "
+        },
+        {
+          "text": "hepatitis B immunoglobulin",
+          "concept": "hbig"
+        },
+        {
+          "text": " (HBIG) for babies of HBsAg-positive mothers where available, and "
         },
         {
           "text": "tenofovir from the second trimester",
@@ -454,7 +539,14 @@
           "bold": true
         },
         {
-          "text": " since 2002 (nationwide by 2011), with a birth dose for institutional deliveries, but birth-dose coverage has lagged behind the later doses, partly because of home births and delays after delivery. NVHCP asks every delivery point to test mothers for HBsAg, give the birth dose before discharge, and give "
+          "text": " since 2002 (nationwide by 2011), with a birth dose for institutional deliveries, but birth-dose coverage has lagged behind the later doses, partly because of home births and delays after delivery. "
+        },
+        {
+          "text": "NVHCP",
+          "concept": "nvhcp"
+        },
+        {
+          "text": " asks every delivery point to test mothers for HBsAg, give the birth dose before discharge, and give "
         },
         {
           "text": "HBIG to babies of HBsAg-positive mothers",
@@ -686,7 +778,15 @@
           "id": "r-d-markers",
           "cells": [
             "Markers",
-            "IgM anti-HBc positive; anti-HDV and HDV RNA positive",
+            [
+              {
+                "text": "IgM anti-HBc",
+                "concept": "igm-anti-hbc"
+              },
+              {
+                "text": " positive; anti-HDV and HDV RNA positive"
+              }
+            ],
             "IgM anti-HBc negative (chronic HBV); anti-HDV and HDV RNA positive"
           ]
         },
@@ -865,6 +965,10 @@
       "teaches": [
         "b-chbt-na-table",
         "b-chbt-choice"
+      ],
+      "concepts": [
+        "tenofovir",
+        "entecavir"
       ]
     },
     {
@@ -1091,6 +1195,9 @@
       "teaches": [
         "b-chbt-hdv",
         "b-chbt-hdv-test"
+      ],
+      "concepts": [
+        "hepatitis-d"
       ]
     },
     {

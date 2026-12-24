@@ -46,6 +46,28 @@
     "q-oeso-siege",
     "q-oeso-trog"
   ],
+  "concepts": [
+    {
+      "slug": "ro-siege-trial",
+      "name": "SIEGE trial",
+      "definition": [
+        {
+          "text": "Single 12 Gy HDR brachytherapy against a stent for malignant dysphagia. Brachytherapy worked more slowly but gave better long-term swallowing and fewer complications (21% vs 33%)."
+        }
+      ],
+      "block": "b-oeso-bt-trials"
+    },
+    {
+      "slug": "ro-tracheo-oesophageal-fistula",
+      "name": "Tracheo-oesophageal fistula",
+      "definition": [
+        {
+          "text": "Abnormal opening between airway and oesophagus: coughing on swallowing, aspiration pneumonia. Stop oral intake, give antibiotics, seal with a covered stent, feed enterally. Avoid brachytherapy."
+        }
+      ],
+      "block": "b-oeso-tef"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -59,7 +81,14 @@
       "id": "b-oeso-pall-goals",
       "content": [
         {
-          "text": "Most patients with oesophageal cancer die of it, so "
+          "text": "Most patients with "
+        },
+        {
+          "text": "oesophageal cancer",
+          "concept": "ro-oesophageal-cancer-types"
+        },
+        {
+          "text": " die of it, so "
         },
         {
           "text": "swallowing",
@@ -108,7 +137,14 @@
           "bold": true
         },
         {
-          "text": ", which in fit patients with metastatic disease now includes immune checkpoint inhibitors chosen by PD-L1 and HER2 status (NCCN). The choice depends on "
+          "text": ", which in fit patients with metastatic disease now includes "
+        },
+        {
+          "text": "immune checkpoint inhibitors",
+          "concept": "ro-immune-checkpoint-inhibitors"
+        },
+        {
+          "text": " chosen by PD-L1 and HER2 status (NCCN). The choice depends on "
         },
         {
           "text": "how fast relief is needed and how long the patient is likely to live",
@@ -424,7 +460,14 @@
           "bold": true
         },
         {
-          "text": ", at the middle of the dwell positions. The active length is the "
+          "text": ", at the middle of the "
+        },
+        {
+          "text": "dwell positions",
+          "concept": "ro-dwell-time"
+        },
+        {
+          "text": ". The active length is the "
         },
         {
           "text": "visible tumour plus 1 to 2 cm",
@@ -523,8 +566,13 @@
           "text": " improved dysphagia relief, by an absolute 18% at 200 days. A Chinese trial of "
         },
         {
-          "text": "stents loaded with iodine-125 seeds",
+          "text": "stents loaded with ",
           "bold": true
+        },
+        {
+          "text": "iodine-125 seeds",
+          "bold": true,
+          "concept": "ro-permanent-seed-implant"
         },
         {
           "text": " (Zhu, Lancet Oncol 2014; 160 patients) improved median survival (177 vs 147 days) over plain stents."
@@ -581,7 +629,14 @@
             ],
             [
               {
-                "text": "HDR 10 Gy in 2 weekly 5 Gy fractions, or LDR 20 Gy; start 2 to 3 weeks after EBRT; no concurrent chemotherapy"
+                "text": "HDR 10 Gy in 2 weekly 5 Gy fractions, or "
+              },
+              {
+                "text": "LDR",
+                "concept": "ro-ldr-brachytherapy"
+              },
+              {
+                "text": " 20 Gy; start 2 to 3 weeks after EBRT; no concurrent chemotherapy"
               }
             ]
           ]
@@ -946,8 +1001,13 @@
       "id": "b-oeso-acute",
       "content": [
         {
-          "text": "Acute oesophagitis",
+          "text": "Acute ",
           "bold": true
+        },
+        {
+          "text": "oesophagitis",
+          "bold": true,
+          "concept": "ro-radiation-oesophagitis"
         },
         {
           "text": " affects most patients from the "
@@ -1031,7 +1091,14 @@
           "bold": true
         },
         {
-          "text": " appears 2 to 6 months after treatment and tracks lung V20 and mean lung dose. "
+          "text": " appears 2 to 6 months after treatment and tracks "
+        },
+        {
+          "text": "lung V20",
+          "concept": "ro-lung-v20"
+        },
+        {
+          "text": " and mean lung dose. "
         },
         {
           "text": "Pericardial effusion",
@@ -1045,7 +1112,14 @@
           "bold": true
         },
         {
-          "text": " follow later with higher heart doses. Fistula and perforation are rare but often fatal. In RTOG 85-01, late grade 3 or worse toxicity was similar with or without chemotherapy (about 29% vs 23%), but grade 4 was more frequent with chemoradiation. Older patients tolerate wide fields poorly."
+          "text": " follow later with higher heart doses. Fistula and perforation are rare but often fatal. In "
+        },
+        {
+          "text": "RTOG 85-01",
+          "concept": "ro-rtog-85-01"
+        },
+        {
+          "text": ", late grade 3 or worse toxicity was similar with or without chemotherapy (about 29% vs 23%), but grade 4 was more frequent with chemoradiation. Older patients tolerate wide fields poorly."
         }
       ]
     },
@@ -1455,6 +1529,9 @@
       ],
       "teaches": [
         "b-oeso-bt-trials"
+      ],
+      "concepts": [
+        "ro-siege-trial"
       ]
     },
     {
@@ -1823,6 +1900,9 @@
       ],
       "teaches": [
         "b-oeso-tef"
+      ],
+      "concepts": [
+        "ro-tracheo-oesophageal-fistula"
       ]
     },
     {

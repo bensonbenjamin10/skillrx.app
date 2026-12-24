@@ -49,6 +49,18 @@
     "q-ppd-kq",
     "q-ppd-rbe"
   ],
+  "concepts": [
+    {
+      "slug": "ro-range-shifter",
+      "name": "Range shifter (protons)",
+      "definition": [
+        {
+          "text": "Plastic plate in a proton nozzle that pulls the beam up to targets shallower than the lowest energy reaches. Spots widen with the air gap after it, so keep the snout close to the patient."
+        }
+      ],
+      "block": "b-ppd-nozzle-table"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -62,7 +74,21 @@
       "id": "b-ppd-scope",
       "content": [
         {
-          "text": "This note is the physicist's side of proton therapy: how a beam is described, measured, calibrated, delivered and checked. The Bragg peak itself, the SOBP, LET and the RBE of 1.1 are taught in \"Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty\"; accelerators, scattering versus scanning and IMPT planning are in \"Delivering particle therapy: accelerators, pencil-beam scanning and IMPT, carbon and helium ions, neutrons, BNCT and FLASH\". Here we pick up what those notes leave out: "
+          "text": "This note is the physicist's side of proton therapy: how a beam is described, measured, calibrated, delivered and checked. The Bragg peak itself, the "
+        },
+        {
+          "text": "SOBP",
+          "concept": "ro-spread-out-bragg-peak"
+        },
+        {
+          "text": ", LET and the RBE of 1.1 are taught in \"Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty\"; accelerators, scattering versus scanning and "
+        },
+        {
+          "text": "IMPT",
+          "concept": "ro-pencil-beam-scanning"
+        },
+        {
+          "text": " planning are in \"Delivering particle therapy: accelerators, pencil-beam scanning and IMPT, carbon and helium ions, neutrons, BNCT and FLASH\". Here we pick up what those notes leave out: "
         },
         {
           "text": "the numbers a physicist measures and the tests that keep them true",
@@ -351,7 +377,14 @@
           "bold": true
         },
         {
-          "text": ", and the output per monitor unit falls. Small fields (eye, radiosurgery, narrow skull base boosts) therefore need their own measurements and a dose engine that models scatter well."
+          "text": ", and the output per "
+        },
+        {
+          "text": "monitor unit",
+          "concept": "ro-monitor-unit"
+        },
+        {
+          "text": " falls. Small fields (eye, radiosurgery, narrow skull base boosts) therefore need their own measurements and a dose engine that models scatter well."
         }
       ]
     },
@@ -406,7 +439,14 @@
           "bold": true
         },
         {
-          "text": " measures the tiny temperature rise that dose produces and is the most direct method; national laboratories have built graphite and water calorimeters for proton beams, though TRS-398 Rev. 1 notes that no primary standard of absorbed dose to water in proton beams is yet available. In daily clinical work the "
+          "text": " measures the tiny temperature rise that dose produces and is the most direct method; national laboratories have built graphite and water calorimeters for proton beams, though "
+        },
+        {
+          "text": "TRS-398",
+          "concept": "ro-trs-398-tg-51"
+        },
+        {
+          "text": " Rev. 1 notes that no primary standard of absorbed dose to water in proton beams is yet available. In daily clinical work the "
         },
         {
           "text": "chamber is the instrument of record",
@@ -1131,7 +1171,21 @@
           "bold": true
         },
         {
-          "text": ". Layer switching takes from well under a second to about a second depending on the system. Time matters because longer deliveries give the patient more time to move, while some motion-management methods (repainting, gating, breath-hold) add time. High-current cyclotrons can reach the ultra-high dose rates of FLASH research with transmission beams."
+          "text": ". Layer switching takes from well under a second to about a second depending on the system. Time matters because longer deliveries give the patient more time to move, while some motion-management methods (repainting, "
+        },
+        {
+          "text": "gating",
+          "concept": "ro-respiratory-gating"
+        },
+        {
+          "text": ", breath-hold) add time. High-current cyclotrons can reach the ultra-high dose rates of "
+        },
+        {
+          "text": "FLASH",
+          "concept": "ro-flash"
+        },
+        {
+          "text": " research with transmission beams."
         }
       ]
     },
@@ -1282,7 +1336,14 @@
             ],
             [
               {
-                "text": "Absolute calibration by the code of practice; full depth-dose and spot-profile data against commissioning; field-size output; gantry-angle dependence; end-to-end test in a phantom"
+                "text": "Absolute calibration by the code of practice; full depth-dose and spot-profile data against commissioning; field-size output; gantry-angle dependence; "
+              },
+              {
+                "text": "end-to-end test",
+                "concept": "ro-end-to-end-test"
+              },
+              {
+                "text": " in a phantom"
               }
             ],
             [
@@ -1343,7 +1404,14 @@
           "bold": true
         },
         {
-          "text": " before the first treatment: a 2D array at two or three depths in water, compared with the planning system by gamma analysis (criteria such as 3%/3 mm or 2%/2 mm, centre-defined). Or "
+          "text": " before the first treatment: a 2D array at two or three depths in water, compared with the planning system by "
+        },
+        {
+          "text": "gamma analysis",
+          "concept": "ro-patient-specific-qa"
+        },
+        {
+          "text": " (criteria such as 3%/3 mm or 2%/2 mm, centre-defined). Or "
         },
         {
           "text": "calculate independently",
@@ -1837,6 +1905,9 @@
       ],
       "teaches": [
         "b-ppd-nozzle-table"
+      ],
+      "concepts": [
+        "ro-range-shifter"
       ]
     },
     {

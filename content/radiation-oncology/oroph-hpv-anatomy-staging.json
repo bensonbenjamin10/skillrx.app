@@ -45,6 +45,28 @@
     "q-oroph-p16",
     "q-oroph-stage"
   ],
+  "concepts": [
+    {
+      "slug": "ro-p16-immunohistochemistry",
+      "name": "p16 immunohistochemistry",
+      "definition": [
+        {
+          "text": "Working test for HPV-driven cancer. In the oropharynx, positive means at least 70% of tumour cells with moderate to strong nuclear and cytoplasmic staining; it chooses the staging system."
+        }
+      ],
+      "block": "b-oroph-testing"
+    },
+    {
+      "slug": "ro-hpv-positive-oropharyngeal-cancer",
+      "name": "HPV-positive oropharyngeal cancer",
+      "definition": [
+        {
+          "text": "Oropharyngeal cancer driven by HPV, over 90% HPV16, with a better prognosis. AJCC 8th edition gives p16-positive disease its own T, N and stage groups."
+        }
+      ],
+      "block": "b-oroph-stage-why"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -158,7 +180,12 @@
           "text": " and "
         },
         {
-          "text": "E7 inactivates the retinoblastoma protein (Rb)",
+          "text": "E7",
+          "bold": true,
+          "concept": "ro-hpv-e6-e7"
+        },
+        {
+          "text": " inactivates the retinoblastoma protein (Rb)",
           "bold": true
         },
         {
@@ -203,7 +230,14 @@
           "bold": true
         },
         {
-          "text": " as well when p16 is equivocal (50 to 70% of cells, or widespread but weak), when p16 and the histology do not fit, for a neck node from an unknown primary, for subsites other than the tonsil and base of tongue, in trials that de-escalate on HPV status, and "
+          "text": " as well when p16 is equivocal (50 to 70% of cells, or widespread but weak), when p16 and the histology do not fit, for a "
+        },
+        {
+          "text": "neck node from an unknown primary",
+          "concept": "ro-neck-unknown-primary"
+        },
+        {
+          "text": ", for subsites other than the tonsil and base of tongue, in trials that de-escalate on HPV status, and "
         },
         {
           "text": "in regions where HPV-driven cancer is uncommon",
@@ -307,7 +341,14 @@
           "bold": true
         },
         {
-          "text": ", and after adjustment for age, stage, smoking and treatment arm the hazard ratio for death was 0.42 (about 58% lower risk). The 8e chapter prints the HPV-negative figure as 54%; the published paper gives 57.1%. HPV status changes the forecast; on its own it does not yet change the standard treatment."
+          "text": ", and after adjustment for age, stage, smoking and treatment arm the "
+        },
+        {
+          "text": "hazard ratio",
+          "concept": "ro-hazard-ratio"
+        },
+        {
+          "text": " for death was 0.42 (about 58% lower risk). The 8e chapter prints the HPV-negative figure as 54%; the published paper gives 57.1%. HPV status changes the forecast; on its own it does not yet change the standard treatment."
         }
       ]
     },
@@ -500,7 +541,14 @@
                 "bold": true
               },
               {
-                "text": "; down to the vallecula, pre-epiglottic space and larynx; forward into the oral tongue"
+                "text": "; down to the vallecula, "
+              },
+              {
+                "text": "pre-epiglottic space",
+                "concept": "ro-paraglottic-pre-epiglottic-space"
+              },
+              {
+                "text": " and larynx; forward into the oral tongue"
               }
             ],
             [
@@ -596,8 +644,13 @@
           "text": ", followed in order by III and IV; isolated skip metastases are rare (about 0.3% in a classic surgical series, Candela 1990). Spread to level I or V is uncommon in the untreated neck without bulky level II disease. The "
         },
         {
-          "text": "lateral retropharyngeal nodes",
+          "text": "lateral ",
           "bold": true
+        },
+        {
+          "text": "retropharyngeal nodes",
+          "bold": true,
+          "concept": "ro-retropharyngeal-nodes"
         },
         {
           "text": " (Rouvière's) are at risk from posterior wall, soft palate and advanced tonsil tumours and in any heavily involved neck. Primaries near or across the "
@@ -735,7 +788,8 @@
         },
         {
           "text": "trismus",
-          "bold": true
+          "bold": true,
+          "concept": "ro-trismus"
         },
         {
           "text": " when the pterygoids are invaded, "
@@ -1349,7 +1403,14 @@
           "bold": true
         },
         {
-          "text": " disease, clinically overt ENE (skin invasion, deep muscle infiltration or fixation, or a cranial nerve, brachial plexus, sympathetic trunk or phrenic nerve palsy) makes "
+          "text": " disease, clinically overt ENE (skin invasion, deep muscle infiltration or fixation, or a cranial nerve, "
+        },
+        {
+          "text": "brachial plexus",
+          "concept": "ro-brachial-plexus-contouring"
+        },
+        {
+          "text": ", sympathetic trunk or phrenic nerve palsy) makes "
         },
         {
           "text": "cN3b",
@@ -1444,7 +1505,14 @@
           "bold": true
         },
         {
-          "text": " (RTOG 1016, NRG HN002, E3311) enrolled patients by "
+          "text": " ("
+        },
+        {
+          "text": "RTOG 1016",
+          "concept": "ro-cetuximab-replacing-cisplatin"
+        },
+        {
+          "text": ", NRG HN002, E3311) enrolled patients by "
         },
         {
           "text": "7th edition",
@@ -1634,6 +1702,9 @@
       ],
       "teaches": [
         "b-oroph-testing"
+      ],
+      "concepts": [
+        "ro-p16-immunohistochemistry"
       ]
     },
     {

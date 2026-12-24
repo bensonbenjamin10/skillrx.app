@@ -52,6 +52,58 @@
     "q-vca-size",
     "q-vca-gpa"
   ],
+  "concepts": [
+    {
+      "slug": "anca",
+      "name": "ANCA",
+      "definition": [
+        {
+          "text": "Antibodies to the neutrophil enzymes proteinase 3 (PR3) and myeloperoxidase (MPO) that drive small-vessel vasculitis. Test by PR3 and MPO immunoassay; c-ANCA and p-ANCA patterns are only a screen."
+        }
+      ],
+      "block": "b-vca-anca-path"
+    },
+    {
+      "slug": "anca-associated-vasculitis",
+      "name": "ANCA-associated vasculitis",
+      "definition": [
+        {
+          "text": "Small-vessel vasculitis: GPA, MPA and EGPA. For organ- or life-threatening GPA or MPA, induce with glucocorticoids plus rituximab or cyclophosphamide over 3 to 6 months, then maintain."
+        }
+      ],
+      "block": "b-vca-induce"
+    },
+    {
+      "slug": "granulomatosis-with-polyangiitis",
+      "name": "Granulomatosis with polyangiitis",
+      "definition": [
+        {
+          "text": "Vasculitis that usually starts in the upper airway: nasal crusting, bloody discharge, sinusitis, saddle nose. Lung nodules cavitate and the kidney can fail fast. PR3-ANCA is typical."
+        }
+      ],
+      "block": "b-vca-gpa"
+    },
+    {
+      "slug": "microscopic-polyangiitis",
+      "name": "Microscopic polyangiitis",
+      "definition": [
+        {
+          "text": "Vasculitis of kidney and lung in older adults, without granulomas: rapidly progressive GN, alveolar haemorrhage or an ILD that can come first. MPO-ANCA is the rule."
+        }
+      ],
+      "block": "b-vca-mpa"
+    },
+    {
+      "slug": "egpa",
+      "name": "Eosinophilic granulomatosis with polyangiitis",
+      "definition": [
+        {
+          "text": "Adult-onset asthma and nasal polyps, then eosinophilia, then vasculitis with mononeuritis multiplex and purpura. The heart is the main cause of death: do an ECG, troponin and echo."
+        }
+      ],
+      "block": "b-vca-egpa"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -122,7 +174,15 @@
           "id": "r-medium",
           "cells": [
             "Medium vessel",
-            "Polyarteritis nodosa; Kawasaki disease",
+            [
+              {
+                "text": "Polyarteritis nodosa; "
+              },
+              {
+                "text": "Kawasaki disease",
+                "concept": "kawasaki-disease"
+              }
+            ],
             "Mononeuritis multiplex, skin nodules and ulcers, renal and gut infarcts, microaneurysms; coronary aneurysms in Kawasaki"
           ]
         },
@@ -138,7 +198,22 @@
           "id": "r-ic",
           "cells": [
             "Small vessel, immune complex",
-            "Anti-GBM disease; cryoglobulinaemic vasculitis; IgA vasculitis; hypocomplementaemic urticarial vasculitis",
+            [
+              {
+                "text": "Anti-GBM disease; cryoglobulinaemic vasculitis; "
+              },
+              {
+                "text": "IgA vasculitis",
+                "concept": "iga-vasculitis"
+              },
+              {
+                "text": "; hypocomplementaemic "
+              },
+              {
+                "text": "urticarial vasculitis",
+                "concept": "urticarial-vasculitis"
+              }
+            ],
             "Palpable purpura, GN, often low complement or a named antibody"
           ]
         },
@@ -283,7 +358,14 @@
               "bold": true
             },
             {
-              "text": ": cholesterol emboli after an angiogram, atrial myxoma, antiphospholipid syndrome, thrombotic microangiopathy."
+              "text": ": cholesterol emboli after an angiogram, "
+            },
+            {
+              "text": "atrial myxoma",
+              "concept": "atrial-myxoma"
+            },
+            {
+              "text": ", antiphospholipid syndrome, thrombotic microangiopathy."
             }
           ]
         },
@@ -295,7 +377,21 @@
               "bold": true
             },
             {
-              "text": ": fibromuscular dysplasia, segmental arterial mediolysis, Ehlers-Danlos type IV; these give aneurysms or stenoses without inflammation."
+              "text": ": "
+            },
+            {
+              "text": "fibromuscular dysplasia",
+              "concept": "fibromuscular-dysplasia"
+            },
+            {
+              "text": ", segmental arterial mediolysis, "
+            },
+            {
+              "text": "Ehlers-Danlos",
+              "concept": "ehlers-danlos-syndrome"
+            },
+            {
+              "text": " type IV; these give aneurysms or stenoses without inflammation."
             }
           ]
         },
@@ -449,7 +545,15 @@
             "Nose, sinus, ear",
             "Crusting, bleeding, septal perforation, saddle nose, conductive deafness",
             "Rare",
-            "Nasal polyps, allergic rhinitis"
+            [
+              {
+                "text": "Nasal polyps, "
+              },
+              {
+                "text": "allergic rhinitis",
+                "concept": "allergic-rhinitis"
+              }
+            ]
           ]
         },
         {
@@ -623,7 +727,14 @@
           "bold": true
         },
         {
-          "text": ". Rituximab is preferred for relapsing disease, PR3-ANCA disease, and young patients who want to keep their fertility. Cyclophosphamide, or the two together, is often chosen when the creatinine is very high. For non-severe GPA or MPA, EULAR 2022 recommends glucocorticoids with rituximab; methotrexate or mycophenolate are the alternatives. The kidney side of the same disease, crescents and dialysis included, is in the note on rapidly progressive glomerulonephritis."
+          "text": ". Rituximab is preferred for relapsing disease, PR3-ANCA disease, and young patients who want to keep their fertility. Cyclophosphamide, or the two together, is often chosen when the creatinine is very high. For non-severe GPA or MPA, EULAR 2022 recommends glucocorticoids with rituximab; methotrexate or mycophenolate are the alternatives. The kidney side of the same disease, crescents and dialysis included, is in the note on "
+        },
+        {
+          "text": "rapidly progressive glomerulonephritis",
+          "concept": "rapidly-progressive-glomerulonephritis"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -1071,6 +1182,9 @@
       "teaches": [
         "b-vca-gpa",
         "b-vca-anca-table"
+      ],
+      "concepts": [
+        "granulomatosis-with-polyangiitis"
       ]
     },
     {
@@ -1128,6 +1242,9 @@
       ],
       "teaches": [
         "b-vca-egpa"
+      ],
+      "concepts": [
+        "egpa"
       ]
     },
     {
@@ -1186,6 +1303,9 @@
       ],
       "teaches": [
         "b-vca-induce"
+      ],
+      "concepts": [
+        "anca-associated-vasculitis"
       ]
     },
     {

@@ -51,6 +51,48 @@
   "q-bis-paris",
   "q-bis-pointa"
  ],
+ "concepts": [
+  {
+   "slug": "ro-point-a",
+   "name": "Point A",
+   "definition": [
+    {
+     "text": "Manchester reference point for cervix brachytherapy: 2 cm above the lateral fornix and 2 cm lateral to the uterine canal, where the uterine artery crosses the ureter."
+    }
+   ],
+   "block": "b-bis-manch-ic"
+  },
+  {
+   "slug": "ro-trak",
+   "name": "Total reference air kerma (TRAK)",
+   "definition": [
+    {
+     "text": "Sum of source strength times time. Cervix insertions with the same TRAK had nearly the same DVH whatever the geometry, so it fixes the volume of tissue taken to a high dose."
+    }
+   ],
+   "block": "b-bis-trak"
+  },
+  {
+   "slug": "ro-paris-system",
+   "name": "Paris system",
+   "definition": [
+    {
+     "text": "Rules for interstitial implants: straight, parallel, equidistant sources of equal linear activity with centres in one plane. The wires are made longer than the target."
+    }
+   ],
+   "block": "b-bis-paris"
+  },
+  {
+   "slug": "ro-permanent-seed-implant",
+   "name": "Permanent seed implant",
+   "definition": [
+    {
+     "text": "Low-energy seeds left in for good. The dose is fixed once they are in: initial dose rate times mean life (1.44 x half-life)."
+    }
+   ],
+   "block": "b-bis-perm"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -618,7 +660,21 @@
      "bold": true
     },
     {
-     "text": " solved much of this once targets could be drawn: coverage (V100), hot volume (V150, V200) and the minimum doses to fractions of the target (D90, D98)."
+     "text": " solved much of this once targets could be drawn: coverage (V100), hot volume ("
+    },
+    {
+     "text": "V150",
+     "concept": "ro-v150"
+    },
+    {
+     "text": ", V200) and the minimum doses to fractions of the target ("
+    },
+    {
+     "text": "D90",
+     "concept": "ro-d90"
+    },
+    {
+     "text": ", D98)."
     }
    ]
   },
@@ -641,7 +697,14 @@
      "bold": true
     },
     {
-     "text": " lengthens the dwell times near catheter ends, so the active length no longer has to exceed the target by a third or a half; in Paris-style breast implants the active-to-target length ratio fell from about 1.33 to 1.5 down to about 1.1 to 1.25. "
+     "text": " lengthens the "
+    },
+    {
+     "text": "dwell times",
+     "concept": "ro-dwell-time"
+    },
+    {
+     "text": " near catheter ends, so the active length no longer has to exceed the target by a third or a half; in Paris-style breast implants the active-to-target length ratio fell from about 1.33 to 1.5 down to about 1.1 to 1.25. "
     },
     {
      "text": "Anatomy-based inverse planning",
@@ -748,7 +811,14 @@
      "bold": true
     },
     {
-     "text": " (AAPM TG-137) is the quality check for every seed implant. The "
+     "text": " (AAPM "
+    },
+    {
+     "text": "TG-137",
+     "concept": "ro-aapm-tg-137"
+    },
+    {
+     "text": ") is the quality check for every seed implant. The "
     },
     {
      "text": "D100",
@@ -810,7 +880,14 @@
      "bold": true
     },
     {
-     "text": " (Tod and Meredith, 1938) used a rubber tandem and two ovoids of 2, 2.5 and 3 cm diameter, with radium loadings chosen so that the "
+     "text": " (Tod and Meredith, 1938) used a rubber "
+    },
+    {
+     "text": "tandem and two ovoids",
+     "concept": "ro-tandem-and-ovoids"
+    },
+    {
+     "text": " of 2, 2.5 and 3 cm diameter, with radium loadings chosen so that the "
     },
     {
      "text": "dose rate at point A was the same whatever the applicator size",
@@ -1098,10 +1175,18 @@
     },
     {
      "text": "EMBRACE I",
-     "bold": true
+     "bold": true,
+     "concept": "ro-embrace-i"
     },
     {
-     "text": " study (5-year local control 92%) made image-guided adaptive brachytherapy the standard. The volumes, DVH aims and EMBRACE II limits are taught in \"Cervical cancer: image-guided adaptive brachytherapy\"."
+     "text": " study (5-year local control 92%) made "
+    },
+    {
+     "text": "image-guided adaptive brachytherapy",
+     "concept": "ro-image-guided-adaptive-brachytherapy"
+    },
+    {
+     "text": " the standard. The volumes, DVH aims and EMBRACE II limits are taught in \"Cervical cancer: image-guided adaptive brachytherapy\"."
     }
    ]
   },
@@ -1498,6 +1583,9 @@
    ],
    "teaches": [
     "b-bis-manch-ic"
+   ],
+   "concepts": [
+    "ro-point-a"
    ]
   },
   {
@@ -1554,6 +1642,9 @@
    ],
    "teaches": [
     "b-bis-trak"
+   ],
+   "concepts": [
+    "ro-trak"
    ]
   },
   {

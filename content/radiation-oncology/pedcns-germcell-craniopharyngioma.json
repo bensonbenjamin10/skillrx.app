@@ -50,6 +50,38 @@
     "q-pc-markers",
     "q-pc-gh"
   ],
+  "concepts": [
+    {
+      "slug": "ro-craniopharyngioma",
+      "name": "Craniopharyngioma",
+      "definition": [
+        {
+          "text": "Benign tumour near the hypothalamus. Small tumours clear of the hypothalamus are resected; those involving it get limited surgery followed by radiation. Residual tumour usually grows in 2 to 3 years."
+        }
+      ],
+      "block": "b-pc-cranio-mgmt"
+    },
+    {
+      "slug": "ro-germinoma",
+      "name": "Intracranial germinoma",
+      "definition": [
+        {
+          "text": "Very radiosensitive germ cell tumour. Localised disease: carboplatin and etoposide, then whole-ventricular radiation to 18 or 24 Gy by response, with a boost to the primary to 30 or 36 Gy."
+        }
+      ],
+      "block": "b-pc-germ-std"
+    },
+    {
+      "slug": "ro-cog-ltfu-guidelines",
+      "name": "COG Long-Term Follow-Up Guidelines",
+      "definition": [
+        {
+          "text": "Children's Oncology Group guide (version 6, 2023) for lifelong follow-up of childhood cancer survivors. Record baseline endocrine and cognitive tests before brain radiotherapy starts."
+        }
+      ],
+      "block": "b-pc-follow"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -127,7 +159,14 @@
               "bold": true
             },
             {
-              "text": " in the very young (infant medulloblastoma, ependymoma under 1 year, ATRT in the youngest)."
+              "text": " in the very young (infant medulloblastoma, ependymoma under 1 year, "
+            },
+            {
+              "text": "ATRT",
+              "concept": "ro-atrt"
+            },
+            {
+              "text": " in the youngest)."
             }
           ]
         },
@@ -335,7 +374,16 @@
           "text": ", which led to stricter brainstem limits (see "
         },
         {
-          "text": "Paediatric gliomas and ependymoma: low-grade glioma, optic pathway and brainstem tumours, DIPG and ACNS0831",
+          "text": "Paediatric gliomas and ependymoma: low-grade glioma, optic pathway and brainstem tumours, ",
+          "bold": true
+        },
+        {
+          "text": "DIPG",
+          "bold": true,
+          "concept": "ro-diffuse-midline-glioma"
+        },
+        {
+          "text": " and ACNS0831",
           "bold": true
         },
         {
@@ -377,7 +425,8 @@
         },
         {
           "text": "somnolence syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "ro-somnolence-syndrome"
         },
         {
           "text": " (drowsiness, anorexia) that settles without treatment."
@@ -542,7 +591,8 @@
             [
               {
                 "text": "Primary hypothyroidism",
-                "bold": true
+                "bold": true,
+                "concept": "ro-radiation-hypothyroidism"
               }
             ],
             [
@@ -594,7 +644,16 @@
           "cells": [
             [
               {
-                "text": "Vasculopathy, moyamoya, stroke",
+                "text": "Vasculopathy, ",
+                "bold": true
+              },
+              {
+                "text": "moyamoya",
+                "bold": true,
+                "concept": "ro-moyamoya"
+              },
+              {
+                "text": ", stroke",
                 "bold": true
               }
             ],
@@ -638,8 +697,13 @@
                 "text": "Meningiomas and gliomas years later; higher in "
               },
               {
-                "text": "NF-1, Li-Fraumeni, Gorlin",
+                "text": "NF-1, Li-Fraumeni, ",
                 "bold": true
+              },
+              {
+                "text": "Gorlin",
+                "bold": true,
+                "concept": "ro-gorlin-syndrome"
               }
             ],
             [
@@ -1054,7 +1118,14 @@
           "bold": true
         },
         {
-          "text": ", because the differential is wide (Langerhans cell histiocytosis, glioma, pineal tumours). The 8e text prints the hCG cut-off as 100 IU/mL, a units slip for 100 IU/L (the same as mIU/mL); follow the definition of the protocol you treat under."
+          "text": ", because the differential is wide ("
+        },
+        {
+          "text": "Langerhans cell histiocytosis",
+          "concept": "ro-langerhans-cell-histiocytosis"
+        },
+        {
+          "text": ", glioma, pineal tumours). The 8e text prints the hCG cut-off as 100 IU/mL, a units slip for 100 IU/L (the same as mIU/mL); follow the definition of the protocol you treat under."
         }
       ]
     },
@@ -1813,7 +1884,14 @@
           "bold": true
         },
         {
-          "text": " (prolactinoma, GH, ACTH) and can be large and invasive. Prolactinomas and many GH adenomas are treated medically; surgery is transsphenoidal, even with a poorly aerated sphenoid. RT is for "
+          "text": " ("
+        },
+        {
+          "text": "prolactinoma",
+          "concept": "ro-prolactinoma"
+        },
+        {
+          "text": ", GH, ACTH) and can be large and invasive. Prolactinomas and many GH adenomas are treated medically; surgery is transsphenoidal, even with a poorly aerated sphenoid. RT is for "
         },
         {
           "text": "unresectable residual, recurrence or uncontrolled hormone excess",
@@ -2590,6 +2668,9 @@
       "teaches": [
         "b-pc-germ-trials",
         "b-pc-germ-std"
+      ],
+      "concepts": [
+        "ro-germinoma"
       ]
     },
     {
@@ -2835,6 +2916,9 @@
       "teaches": [
         "b-pc-cranio",
         "b-pc-cranio-mgmt"
+      ],
+      "concepts": [
+        "ro-craniopharyngioma"
       ]
     },
     {

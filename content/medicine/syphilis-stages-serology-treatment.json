@@ -54,6 +54,58 @@
     "q-syp-secondary",
     "q-syp-reverse"
   ],
+  "concepts": [
+    {
+      "slug": "syphilis",
+      "name": "Syphilis",
+      "definition": [
+        {
+          "text": "Infection with the spirochaete Treponema pallidum, spread by sex, across the placenta and rarely by transfusion. It reaches the blood within hours, then every organ. Incubation averages about 3 weeks."
+        }
+      ],
+      "block": "b-syp-organism"
+    },
+    {
+      "slug": "secondary-syphilis",
+      "name": "Secondary syphilis",
+      "definition": [
+        {
+          "text": "Spread of syphilis 4 to 10 weeks after infection: non-itchy copper-coloured rash that includes the palms and soles, lymphadenopathy, fever, condylomata lata and mucous patches."
+        }
+      ],
+      "block": "b-syp-secondary"
+    },
+    {
+      "slug": "neurosyphilis",
+      "name": "Neurosyphilis",
+      "definition": [
+        {
+          "text": "Syphilis of the nervous system, at any stage. Early: meningitis, cranial nerve palsies, strokes in young adults. Late: general paresis (dementia, delusions) and tabes dorsalis."
+        }
+      ],
+      "block": "b-syp-neuro-forms"
+    },
+    {
+      "slug": "syphilis-serology",
+      "name": "Syphilis serology (VDRL, RPR, TPHA)",
+      "definition": [
+        {
+          "text": "Non-treponemal titres (VDRL, RPR) rise with active disease and fall with treatment. Treponemal tests (TPHA, FTA-ABS) confirm syphilis but usually stay reactive for life."
+        }
+      ],
+      "block": "b-syp-tests-table"
+    },
+    {
+      "slug": "benzathine-penicillin",
+      "name": "Benzathine penicillin",
+      "definition": [
+        {
+          "text": "Slow-release depot penicillin given deep IM. In syphilis the 2.4 million unit dose is split between the buttocks and keeps levels that kill treponemes for about 2 to 3 weeks."
+        }
+      ],
+      "block": "b-syp-rx-notes"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -131,7 +183,12 @@
         {
           "id": "r-ulc-herpes",
           "cells": [
-            "Genital herpes",
+            [
+              {
+                "text": "Genital herpes",
+                "concept": "genital-herpes"
+              }
+            ],
             "Grouped vesicles that break into shallow erosions",
             "Painful, burning",
             "Tender, bilateral"
@@ -149,7 +206,12 @@
         {
           "id": "r-ulc-donovan",
           "cells": [
-            "Donovanosis",
+            [
+              {
+                "text": "Donovanosis",
+                "concept": "donovanosis"
+              }
+            ],
             "Beefy red, bleeds on touch, slowly spreading",
             "Painless",
             "Usually none (pseudobubo)"
@@ -226,7 +288,14 @@
           "bold": true
         },
         {
-          "text": " in a sexually active adult is secondary syphilis until a serology says otherwise. The other palm-and-sole rashes (spotted fevers, hand-foot-and-mouth disease, erythema multiforme, drug eruptions) have their own clues."
+          "text": " in a sexually active adult is secondary syphilis until a serology says otherwise. The other palm-and-sole rashes ("
+        },
+        {
+          "text": "spotted fevers",
+          "concept": "indian-tick-typhus"
+        },
+        {
+          "text": ", hand-foot-and-mouth disease, erythema multiforme, drug eruptions) have their own clues."
         }
       ]
     },
@@ -391,7 +460,25 @@
           "cells": [
             "False positives",
             "Pregnancy, SLE and antiphospholipid syndrome, HIV, injecting drug use, older age, acute febrile illness, leprosy, malaria",
-            "Fewer; Lyme disease, other treponemes (yaws, pinta)"
+            [
+              {
+                "text": "Fewer; "
+              },
+              {
+                "text": "Lyme disease",
+                "concept": "lyme-disease"
+              },
+              {
+                "text": ", other treponemes ("
+              },
+              {
+                "text": "yaws",
+                "concept": "yaws"
+              },
+              {
+                "text": ", pinta)"
+              }
+            ]
           ]
         },
         {
@@ -854,7 +941,8 @@
         },
         {
           "text": "Jarisch-Herxheimer reaction",
-          "bold": true
+          "bold": true,
+          "concept": "jarisch-herxheimer-reaction"
         },
         {
           "text": " is fever, chills, myalgia, headache and a flare of the rash within "
@@ -933,7 +1021,14 @@
           "bold": true
         },
         {
-          "text": " holds benzathine penicillin 2.4 million units with azithromycin 1 g (for chancroid), and "
+          "text": " holds benzathine penicillin 2.4 million units with azithromycin 1 g (for "
+        },
+        {
+          "text": "chancroid",
+          "concept": "chancroid"
+        },
+        {
+          "text": "), and "
         },
         {
           "text": "Kit 4 (blue)",
@@ -1065,7 +1160,18 @@
           "id": "r-ln-tabes",
           "cells": [
             "Tabes dorsalis",
-            "Lightning pains, sensory ataxia with a positive Romberg sign, loss of vibration and joint position sense, absent ankle jerks, neurogenic bladder, Charcot joints"
+            [
+              {
+                "text": "Lightning pains, sensory ataxia with a positive "
+              },
+              {
+                "text": "Romberg sign",
+                "concept": "romberg-test"
+              },
+              {
+                "text": ", loss of vibration and joint position sense, absent ankle jerks, neurogenic bladder, Charcot joints"
+              }
+            ]
           ]
         },
         {
@@ -1527,6 +1633,9 @@
       ],
       "teaches": [
         "b-syp-secondary"
+      ],
+      "concepts": [
+        "secondary-syphilis"
       ]
     },
     {
@@ -1747,6 +1856,9 @@
       "teaches": [
         "b-syp-neuro-forms",
         "b-syp-rx-table"
+      ],
+      "concepts": [
+        "neurosyphilis"
       ]
     },
     {

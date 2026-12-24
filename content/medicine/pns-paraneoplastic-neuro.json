@@ -53,6 +53,28 @@
     "q-pns-lems",
     "q-pns-ici"
   ],
+  "concepts": [
+    {
+      "slug": "sensory-neuronopathy",
+      "name": "Sensory neuronopathy (ganglionopathy)",
+      "definition": [
+        {
+          "text": "Asymmetric sensory loss that starts in the hands and robs position sense. In a smoker think anti-Hu and small cell lung cancer; other causes are Sjögren syndrome, cisplatin and pyridoxine excess."
+        }
+      ],
+      "block": "b-pns-neuronopathy"
+    },
+    {
+      "slug": "opsoclonus-myoclonus",
+      "name": "Opsoclonus-myoclonus",
+      "definition": [
+        {
+          "text": "Chaotic, multidirectional eye jerks with myoclonus and ataxia. In children look for neuroblastoma; in adults for breast cancer (Ri antibody) or small cell lung cancer."
+        }
+      ],
+      "block": "b-pns-syndromes"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -66,14 +88,28 @@
       "id": "b-pns-intro",
       "content": [
         {
-          "text": "A paraneoplastic neurological syndrome is the nervous system caught in the crossfire of an immune attack on a tumour that makes a neuronal protein. "
+          "text": "A "
+        },
+        {
+          "text": "paraneoplastic",
+          "concept": "paraneoplastic-syndrome"
+        },
+        {
+          "text": " neurological syndrome is the nervous system caught in the crossfire of an immune attack on a tumour that makes a neuronal protein. "
         },
         {
           "text": "In most patients the neurology comes first and the cancer is found later",
           "bold": true
         },
         {
-          "text": ", often small and still curable. This note covers the classic bedside patterns and the tumour search. The antibody, syndrome and tumour pairs and the PNS-Care score are set out in \"Paraneoplastic syndromes: hormones, blood and the neurological picture\"; NMDA receptor, LGI1 and the other surface-antibody encephalitides in \"Autoimmune encephalitis and acute encephalitis syndrome in India\"."
+          "text": ", often small and still curable. This note covers the classic bedside patterns and the tumour search. The antibody, syndrome and tumour pairs and the PNS-Care score are set out in \"Paraneoplastic syndromes: hormones, blood and the neurological picture\"; NMDA receptor, "
+        },
+        {
+          "text": "LGI1",
+          "concept": "lgi1-encephalitis"
+        },
+        {
+          "text": " and the other surface-antibody encephalitides in \"Autoimmune encephalitis and acute encephalitis syndrome in India\"."
         }
       ]
     },
@@ -438,7 +474,16 @@
       "id": "b-pns-neuronopathy",
       "content": [
         {
-          "text": "A sensory neuropathy that starts in the hands, is asymmetric and robs position sense is a neuronopathy (a ganglionopathy), not a length-dependent neuropathy.",
+          "text": "A sensory neuropathy that starts in the hands, is asymmetric and robs position sense is a neuronopathy (a ganglionopathy), not a ",
+          "bold": true
+        },
+        {
+          "text": "length-dependent neuropathy",
+          "bold": true,
+          "concept": "length-dependent-neuropathy"
+        },
+        {
+          "text": ".",
           "bold": true
         },
         {
@@ -452,7 +497,8 @@
       "content": [
         {
           "text": "Lambert-Eaton myasthenic syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "lambert-eaton-syndrome"
         },
         {
           "text": " differs from myasthenia gravis in where it starts and how it behaves. Weakness begins in the "
@@ -521,7 +567,14 @@
       "title": "Where people go wrong: calling Lambert-Eaton \"myasthenia\"",
       "content": [
         {
-          "text": "A smoker with leg weakness and a positive \"fatigue\" history is given pyridostigmine for myasthenia. The clues missed were "
+          "text": "A smoker with leg weakness and a positive \"fatigue\" history is given "
+        },
+        {
+          "text": "pyridostigmine",
+          "concept": "pyridostigmine"
+        },
+        {
+          "text": " for myasthenia. The clues missed were "
         },
         {
           "text": "absent reflexes that come back after effort, a dry mouth and little ptosis",
@@ -583,7 +636,11 @@
           "cells": [
             [
               {
-                "text": "Yo, or a woman with cerebellar ataxia"
+                "text": "Yo, or a woman with "
+              },
+              {
+                "text": "cerebellar ataxia",
+                "concept": "cerebellar-ataxia"
               }
             ],
             [
@@ -591,8 +648,13 @@
                 "text": "Mammography or breast MRI; "
               },
               {
-                "text": "pelvic ultrasound or MRI and CA-125",
+                "text": "pelvic ultrasound or MRI and ",
                 "bold": true
+              },
+              {
+                "text": "CA-125",
+                "bold": true,
+                "concept": "ca-125"
               }
             ]
           ]
@@ -712,8 +774,13 @@
           "text": "New ptosis and weakness on a checkpoint inhibitor is treated like ordinary myasthenia while the "
         },
         {
-          "text": "troponin and creatine kinase",
+          "text": "troponin and ",
           "bold": true
+        },
+        {
+          "text": "creatine kinase",
+          "bold": true,
+          "concept": "creatine-kinase"
         },
         {
           "text": " go unchecked. "
@@ -933,6 +1000,9 @@
       "teaches": [
         "b-pns-lems",
         "b-pns-syndromes"
+      ],
+      "concepts": [
+        "opsoclonus-myoclonus"
       ]
     },
     {
@@ -990,6 +1060,10 @@
       "teaches": [
         "b-pns-neuronopathy",
         "b-pns-syndromes"
+      ],
+      "concepts": [
+        "sensory-neuronopathy",
+        "opsoclonus-myoclonus"
       ]
     },
     {
@@ -1103,6 +1177,9 @@
       "teaches": [
         "b-pns-search",
         "b-pns-syndromes"
+      ],
+      "concepts": [
+        "opsoclonus-myoclonus"
       ]
     }
   ],

@@ -52,6 +52,38 @@
     "q-ms-sibo-folate",
     "q-ms-ileal-100"
   ],
+  "concepts": [
+    {
+      "slug": "tropical-sprue",
+      "name": "Tropical sprue",
+      "definition": [
+        {
+          "text": "Acquired malabsorption in people living in the tropics, often after an acute diarrhoea. Both folate and B12 fall. Treat with tetracycline and folic acid for 3 to 6 months, plus B12 if low."
+        }
+      ],
+      "block": "b-ms-sprue-what"
+    },
+    {
+      "slug": "sibo",
+      "name": "Small intestinal bacterial overgrowth (SIBO)",
+      "definition": [
+        {
+          "text": "Too many bacteria in the small bowel from stasis, poor motility or low acid. Clue: low B12 with normal or high folate. Glucose or lactulose breath test supports it; rifaximin treats."
+        }
+      ],
+      "block": "b-ms-sibo-dx"
+    },
+    {
+      "slug": "short-bowel-syndrome",
+      "name": "Short bowel syndrome",
+      "definition": [
+        {
+          "text": "Malabsorption after loss of small bowel, usually with less than about 200 cm left. The outlook depends on whether the colon, ileum and ileocaecal valve remain."
+        }
+      ],
+      "block": "b-ms-sbs-what"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -101,7 +133,8 @@
           "text": [
             {
               "text": "Megaloblastic anaemia",
-              "bold": true
+              "bold": true,
+              "concept": "megaloblastic-anaemia"
             },
             {
               "text": " from both folate and B12 deficiency: the jejunum fails for folate and the ileum for B12."
@@ -214,7 +247,21 @@
           "bold": true
         },
         {
-          "text": ", diabetic autonomic neuropathy or hypothyroidism; low acid from atrophic gastritis or long-term proton pump inhibitors; loss of the ileocaecal valve; and immunodeficiency. It is common in cirrhosis, chronic pancreatitis and tropical sprue."
+          "text": ", diabetic "
+        },
+        {
+          "text": "autonomic neuropathy",
+          "concept": "diabetic-autonomic-neuropathy"
+        },
+        {
+          "text": " or hypothyroidism; low acid from atrophic gastritis or long-term proton pump inhibitors; loss of the ileocaecal valve; and immunodeficiency. It is common in cirrhosis, "
+        },
+        {
+          "text": "chronic pancreatitis",
+          "concept": "chronic-pancreatitis"
+        },
+        {
+          "text": " and tropical sprue."
         }
       ]
     },
@@ -337,7 +384,14 @@
           "bold": true
         },
         {
-          "text": " is malabsorption after loss of small bowel, usually less than about 200 cm left, from resection for Crohn disease, mesenteric ischaemia, volvulus, trauma or radiation enteritis. When the gut cannot absorb enough to maintain health without parenteral support, the patient has "
+          "text": " is malabsorption after loss of small bowel, usually less than about 200 cm left, from resection for Crohn disease, "
+        },
+        {
+          "text": "mesenteric ischaemia",
+          "concept": "acute-mesenteric-ischaemia"
+        },
+        {
+          "text": ", volvulus, trauma or radiation enteritis. When the gut cannot absorb enough to maintain health without parenteral support, the patient has "
         },
         {
           "text": "intestinal failure",
@@ -509,7 +563,12 @@
           "text": " and no colon, the problem is a high output of water and sodium. Drinking water or tea makes it worse: hypotonic fluid draws sodium into the lumen. Restrict hypotonic drinks to about 1 L a day and drink an "
         },
         {
-          "text": "oral rehydration solution with at least 90 mmol/L of sodium",
+          "text": "oral rehydration solution",
+          "bold": true,
+          "concept": "oral-rehydration-solution"
+        },
+        {
+          "text": " with at least 90 mmol/L of sodium",
           "bold": true
         },
         {
@@ -550,7 +609,8 @@
       "content": [
         {
           "text": "Whipple's disease",
-          "bold": true
+          "bold": true,
+          "concept": "whipples-disease"
         },
         {
           "text": " is a chronic infection with the actinomycete "
@@ -678,7 +738,8 @@
           "cells": [
             [
               {
-                "text": "Abetalipoproteinaemia"
+                "text": "Abetalipoproteinaemia",
+                "concept": "abetalipoproteinaemia"
               }
             ],
             [
@@ -703,7 +764,11 @@
             ],
             [
               {
-                "text": "Bloating, sulphurous belching, travellers, IgA deficiency"
+                "text": "Bloating, sulphurous belching, travellers, "
+              },
+              {
+                "text": "IgA deficiency",
+                "concept": "iga-deficiency"
               }
             ],
             [
@@ -872,6 +937,9 @@
       "teaches": [
         "b-ms-sprue-what",
         "b-ms-sprue-features"
+      ],
+      "concepts": [
+        "tropical-sprue"
       ]
     },
     {
@@ -1037,6 +1105,9 @@
       ],
       "teaches": [
         "b-ms-sibo-dx"
+      ],
+      "concepts": [
+        "sibo"
       ]
     },
     {

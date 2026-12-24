@@ -52,6 +52,58 @@
   "q-bm-quartz",
   "q-bm-cc001"
  ],
+ "concepts": [
+  {
+   "slug": "ro-graded-prognostic-assessment",
+   "name": "Graded prognostic assessment (GPA)",
+   "definition": [
+    {
+     "text": "Brain metastasis score: age, KPS, number of lesions and extracranial disease, total 0 to 4. Median survival runs from about 2.6 to 11 months. Diagnosis-specific and molecular versions separate better."
+    }
+   ],
+   "block": "b-bm-rpa"
+  },
+  {
+   "slug": "ro-whole-brain-radiotherapy",
+   "name": "Whole-brain radiation (WBRT)",
+   "definition": [
+    {
+     "text": "For many metastases not suited to radiosurgery, miliary or leptomeningeal spread, or where SRS is not available. It relieves symptoms in most, but adds no survival to good local therapy."
+    }
+   ],
+   "block": "b-bm-wbrt-role"
+  },
+  {
+   "slug": "ro-hippocampal-avoidance",
+   "name": "Hippocampal-avoidance WBRT",
+   "definition": [
+    {
+     "text": "When WBRT is chosen, give HA-WBRT with memantine if no metastasis lies within 5 mm of either hippocampus and expected survival is 4 months or more. Not for leptomeningeal disease."
+    }
+   ],
+   "block": "b-bm-ha-pearl"
+  },
+  {
+   "slug": "ro-memantine",
+   "name": "Memantine with whole-brain RT",
+   "definition": [
+    {
+     "text": "Drug that slows cognitive decline from whole-brain radiation. Start by day 3, build up by 5 mg a week to 10 mg twice daily, for 24 weeks; 5 mg twice daily if creatinine clearance is below 30 mL/min."
+    }
+   ],
+   "block": "b-bm-memantine"
+  },
+  {
+   "slug": "ro-leptomeningeal-metastases",
+   "name": "Leptomeningeal metastases",
+   "definition": [
+    {
+     "text": "Tumour in the leptomeninges, mostly from breast, lung or melanoma; survival is usually 2 to 5 months. Contrast MRI of the whole neuraxis comes before lumbar puncture; a first CSF is often negative."
+    }
+   ],
+   "block": "b-bm-lmd"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -165,7 +217,14 @@
      "bold": true
     },
     {
-     "text": " and look for it; abscess, stroke, haemorrhage, a second primary tumour and, after treatment, radionecrosis stay on the list. An emergency plain CT rules out bleeding and hydrocephalus; the staging test is "
+     "text": " and look for it; abscess, stroke, haemorrhage, a second primary tumour and, after treatment, "
+    },
+    {
+     "text": "radionecrosis",
+     "concept": "ro-radionecrosis"
+    },
+    {
+     "text": " stay on the list. An emergency plain CT rules out bleeding and hydrocephalus; the staging test is "
     },
     {
      "text": "contrast-enhanced MRI with thin (1 to 1.5 mm) volumetric T1 slices",
@@ -823,7 +882,14 @@
      "bold": true
     },
     {
-     "text": " (about 46 versus 42 QALY days), inside the non-inferiority margin, and median survival was about "
+     "text": " (about 46 versus 42 "
+    },
+    {
+     "text": "QALY",
+     "concept": "ro-qaly"
+    },
+    {
+     "text": " days), inside the non-inferiority margin, and median survival was about "
     },
     {
      "text": "9 weeks in both arms",
@@ -906,11 +972,19 @@
      "bold": true
     },
     {
-     "text": ": check them on the DRR. Spare the lenses by placing the anterior edge behind them and using a half-beam block or a few degrees of gantry rotation to stop beam divergence into the opposite lens. Acute effects: fatigue, alopecia, scalp redness, nausea, serous otitis; "
+     "text": ": check them on the DRR. Spare the lenses by placing the anterior edge behind them and using a "
+    },
+    {
+     "text": "half-beam block",
+     "concept": "ro-half-beam-block"
+    },
+    {
+     "text": " or a few degrees of gantry rotation to stop beam divergence into the opposite lens. Acute effects: fatigue, alopecia, scalp redness, nausea, serous otitis; "
     },
     {
      "text": "somnolence syndrome",
-     "bold": true
+     "bold": true,
+     "concept": "ro-somnolence-syndrome"
     },
     {
      "text": " can appear 4 to 12 weeks later; late effects are leukoencephalopathy and memory decline."
@@ -1237,7 +1311,8 @@
     },
     {
      "text": "prophylactic cranial irradiation",
-     "bold": true
+     "bold": true,
+     "concept": "ro-prophylactic-cranial-irradiation"
     },
     {
      "text": " for small cell lung cancer has mixed results: PREMER (2021) found less memory decline, the Dutch NVALT-16 trial (NCT01780675, 2021) did not, and NRG CC003 (final report JCO 2025) missed its delayed-recall primary end point but lowered failure on any cognitive test (HR about 0.78) with no more brain relapse. Detail is in 'Small cell lung cancer: thoracic radiation, PCI and palliative lung radiation'."
@@ -1529,7 +1604,14 @@
      "bold": true
     },
     {
-     "text": "; a few raised response rates in small trials. Temozolomide belongs to glioblastoma, not to brain metastases. Give a radiosensitiser with WBRT only on a trial."
+     "text": "; a few raised response rates in small trials. Temozolomide belongs to "
+    },
+    {
+     "text": "glioblastoma",
+     "concept": "ro-glioblastoma"
+    },
+    {
+     "text": ", not to brain metastases. Give a radiosensitiser with WBRT only on a trial."
     }
    ]
   },
@@ -1538,7 +1620,12 @@
    "id": "b-bm-india",
    "content": [
     {
-     "text": "EGFR mutations are commoner in Indian lung adenocarcinoma than in Western series",
+     "text": "EGFR",
+     "bold": true,
+     "concept": "ro-egfr"
+    },
+    {
+     "text": " mutations are commoner in Indian lung adenocarcinoma than in Western series",
      "bold": true
     },
     {
@@ -1626,8 +1713,13 @@
      "text": " and need normal CSF flow; and intrathecal methotrexate or cytarabine through an Ommaya reservoir. A randomised phase II trial (Yang, 2022) found "
     },
     {
-     "text": "proton craniospinal irradiation",
+     "text": "proton ",
      "bold": true
+    },
+    {
+     "text": "craniospinal irradiation",
+     "bold": true,
+     "concept": "ro-craniospinal-irradiation"
     },
     {
      "text": " beat photon involved-field RT in NSCLC and breast cancer (CNS progression-free survival about 7.5 versus 2.3 months; survival about 10 versus 6 months); it is promising but not yet standard, and photon CSI is marrow-toxic in these patients."
@@ -1866,6 +1958,9 @@
    ],
    "teaches": [
     "b-bm-rpa"
+   ],
+   "concepts": [
+    "ro-graded-prognostic-assessment"
    ]
   },
   {
@@ -2642,6 +2737,9 @@
    "teaches": [
     "b-bm-ha-pearl",
     "b-bm-ha-tech"
+   ],
+   "concepts": [
+    "ro-hippocampal-avoidance"
    ]
   },
   {
@@ -2910,6 +3008,9 @@
    ],
    "teaches": [
     "b-bm-lmd"
+   ],
+   "concepts": [
+    "ro-leptomeningeal-metastases"
    ]
   }
  ],

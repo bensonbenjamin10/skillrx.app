@@ -50,6 +50,28 @@
     "q-cp-features",
     "q-cp-heart"
   ],
+  "concepts": [
+    {
+      "slug": "boerhaave-syndrome",
+      "name": "Boerhaave syndrome",
+      "definition": [
+        {
+          "text": "Full-thickness tear of the lower oesophagus after forceful vomiting: severe chest pain and subcutaneous emphysema. CT with oral water-soluble contrast confirms; give antibiotics and call surgeons."
+        }
+      ],
+      "block": "b-cp-boerhaave"
+    },
+    {
+      "slug": "myocardial-injury",
+      "name": "Myocardial injury",
+      "definition": [
+        {
+          "text": "What a raised troponin shows, whatever the cause: PE, myocarditis, sepsis, heart failure or CKD as well as infarction. Infarction needs a rise or fall and evidence of ischaemia."
+        }
+      ],
+      "block": "b-cp-troponin-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -73,7 +95,16 @@
           "text": ", then sort the rest calmly. Six are on that list: "
         },
         {
-          "text": "acute coronary syndrome, aortic dissection, pulmonary embolism, tension pneumothorax, cardiac tamponade and oesophageal rupture",
+          "text": "acute coronary syndrome, aortic dissection, pulmonary embolism, ",
+          "bold": true
+        },
+        {
+          "text": "tension pneumothorax",
+          "bold": true,
+          "concept": "tension-pneumothorax"
+        },
+        {
+          "text": ", cardiac tamponade and oesophageal rupture",
           "bold": true
         },
         {
@@ -320,7 +351,15 @@
           "id": "r-mind",
           "cells": [
             "Mind",
-            "Panic attack, anxiety",
+            [
+              {
+                "text": "Panic attack",
+                "concept": "panic-disorder"
+              },
+              {
+                "text": ", anxiety"
+              }
+            ],
             "Hyperventilation, tingling fingers and lips, fear; a diagnosis of exclusion in a first presentation"
           ]
         }
@@ -340,7 +379,12 @@
           "text": "Pain that eases with a sublingual nitrate feels cardiac, and pain that eases with an antacid gel feels oesophageal. Neither response sorts them. "
         },
         {
-          "text": "Oesophageal spasm eases with nitrates",
+          "text": "Oesophageal spasm",
+          "bold": true,
+          "concept": "oesophageal-spasm"
+        },
+        {
+          "text": " eases with nitrates",
           "bold": true
         },
         {
@@ -520,8 +564,13 @@
           "text": ", the "
         },
         {
-          "text": "JVP and pulsus paradoxus",
+          "text": "JVP and ",
           "bold": true
+        },
+        {
+          "text": "pulsus paradoxus",
+          "bold": true,
+          "concept": "pulsus-paradoxus"
         },
         {
           "text": " (tamponade), "
@@ -573,7 +622,14 @@
           "bold": true
         },
         {
-          "text": ". ST elevation, or an equivalent (posterior changes, Sgarbossa-positive LBBB, de Winter), goes straight to the reperfusion pathway (see the STEMI note). Repeat the ECG when the pain returns or changes, and at 15 to 30 minute intervals if the first is non-diagnostic but suspicion is high. Add "
+          "text": ". ST elevation, or an equivalent (posterior changes, Sgarbossa-positive "
+        },
+        {
+          "text": "LBBB",
+          "concept": "left-bundle-branch-block"
+        },
+        {
+          "text": ", de Winter), goes straight to the reperfusion pathway (see the STEMI note). Repeat the ECG when the pain returns or changes, and at 15 to 30 minute intervals if the first is non-diagnostic but suspicion is high. Add "
         },
         {
           "text": "V7 to V9",
@@ -624,7 +680,14 @@
           "bold": true
         },
         {
-          "text": " earlier. The cut-offs, and what to do in each zone, are in the NSTE-ACS note. Infarction means a "
+          "text": " earlier. The cut-offs, and what to do in each zone, are in the "
+        },
+        {
+          "text": "NSTE-ACS",
+          "concept": "nste-acs"
+        },
+        {
+          "text": " note. Infarction means a "
         },
         {
           "text": "rise or fall",
@@ -928,7 +991,14 @@
           "bold": true
         },
         {
-          "text": ": invasive angiography. Chronic stable chest pain follows the chronic coronary syndrome pathway."
+          "text": ": invasive angiography. Chronic stable chest pain follows the "
+        },
+        {
+          "text": "chronic coronary syndrome",
+          "concept": "chronic-coronary-syndrome"
+        },
+        {
+          "text": " pathway."
         }
       ]
     },
@@ -1007,7 +1077,14 @@
           "bold": true
         },
         {
-          "text": ": a likely cause (reflux, chest wall), the return advice (pain at rest lasting more than 15 minutes, pain with breathlessness or fainting), and, if intermediate risk, a booked test. In the 2021 guideline, shared decision-making with the patient is part of the plan."
+          "text": ": a likely cause (reflux, chest wall), the return advice (pain at rest lasting more than 15 minutes, pain with breathlessness or fainting), and, if intermediate risk, a booked test. In the 2021 guideline, "
+        },
+        {
+          "text": "shared decision-making",
+          "concept": "shared-decision-making"
+        },
+        {
+          "text": " with the patient is part of the plan."
         }
       ]
     },
@@ -1354,6 +1431,9 @@
       "teaches": [
         "b-cp-boerhaave",
         "b-cp-killers"
+      ],
+      "concepts": [
+        "boerhaave-syndrome"
       ]
     },
     {
@@ -1587,6 +1667,9 @@
       "teaches": [
         "b-cp-troponin-trap",
         "b-cp-troponin"
+      ],
+      "concepts": [
+        "myocardial-injury"
       ]
     },
     {

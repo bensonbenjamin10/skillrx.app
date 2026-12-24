@@ -46,6 +46,28 @@
     "q-pl3-stage",
     "q-pl3-ritux"
   ],
+  "concepts": [
+    {
+      "slug": "ro-burkitt-lymphoma",
+      "name": "Burkitt lymphoma",
+      "definition": [
+        {
+          "text": "High-grade B-cell lymphoma. In children, 2 to 6 months of intensive cyclophosphamide-based chemotherapy gives about 90% event-free survival even when advanced; cranial radiation is not used."
+        }
+      ],
+      "block": "b-pl3-burkitt"
+    },
+    {
+      "slug": "ro-lymphoblastic-lymphoma",
+      "name": "Lymphoblastic lymphoma",
+      "definition": [
+        {
+          "text": "Treated like acute lymphoblastic leukaemia: intensive chemotherapy, then about 2 years of maintenance, with methotrexate in place of CNS radiation. Localised disease is cured in 90% or more."
+        }
+      ],
+      "block": "b-pl3-ll-alcl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -103,7 +125,14 @@
           "bold": true
         },
         {
-          "text": " deficiency (HIV, immunosuppression after organ or marrow transplant, where EBV drives post-transplant lymphoproliferative disease). Take a family history and involve a geneticist when suspicious: "
+          "text": " deficiency (HIV, immunosuppression after organ or marrow transplant, where EBV drives "
+        },
+        {
+          "text": "post-transplant lymphoproliferative disease",
+          "concept": "ro-ptld"
+        },
+        {
+          "text": "). Take a family history and involve a geneticist when suspicious: "
         },
         {
           "text": "X-linked lymphoproliferative disease needs allogeneic transplant",
@@ -300,10 +329,26 @@
           "bold": true
         },
         {
-          "text": " (mostly T-LL, DLBCL or PMBCL). Because it grows over days rather than months, it causes "
+          "text": " (mostly T-LL, DLBCL or "
         },
         {
-          "text": "cough, wheeze, orthopnoea, facial and arm swelling (SVC obstruction)",
+          "text": "PMBCL",
+          "concept": "ro-primary-mediastinal-lymphoma"
+        },
+        {
+          "text": "). Because it grows over days rather than months, it causes "
+        },
+        {
+          "text": "cough, wheeze, orthopnoea, facial and arm swelling (",
+          "bold": true
+        },
+        {
+          "text": "SVC obstruction",
+          "bold": true,
+          "concept": "ro-svc-obstruction"
+        },
+        {
+          "text": ")",
           "bold": true
         },
         {
@@ -545,7 +590,14 @@
           "bold": true
         },
         {
-          "text": " (blasts in CSF, cranial nerve palsy, cord compression, intracerebral mass, parameningeal extension) or "
+          "text": " (blasts in CSF, cranial nerve palsy, "
+        },
+        {
+          "text": "cord compression",
+          "concept": "ro-metastatic-spinal-cord-compression"
+        },
+        {
+          "text": ", intracerebral mass, parameningeal extension) or "
         },
         {
           "text": "marrow with 25% or more blasts",
@@ -743,8 +795,13 @@
           "text": " improved EFS and OS in T-LL. Relapsed LL does poorly. "
         },
         {
-          "text": "Systemic ALCL",
+          "text": "Systemic ",
           "bold": true
+        },
+        {
+          "text": "ALCL",
+          "bold": true,
+          "concept": "ro-anaplastic-large-cell-lymphoma"
         },
         {
           "text": " gets short-pulse B-NHL-type chemotherapy (as in ALCL99), with long-term EFS of "
@@ -1049,7 +1106,14 @@
           "bold": true
         },
         {
-          "text": " to residual avid disease, for the R-CHOP-plus-radiation arm and for a biopsy-proven Deauville 4 or 5 residue at the end. Newer adult data (IELSG-37, 2024) show radiation can be omitted after a "
+          "text": " to residual avid disease, for the R-CHOP-plus-radiation arm and for a biopsy-proven "
+        },
+        {
+          "text": "Deauville",
+          "concept": "ro-deauville-score"
+        },
+        {
+          "text": " 4 or 5 residue at the end. Newer adult data (IELSG-37, 2024) show radiation can be omitted after a "
         },
         {
           "text": "complete metabolic response",
@@ -1076,7 +1140,14 @@
           "bold": true
         },
         {
-          "text": ", can add local control around the transplant. Bridging radiation before CAR-T is described for adults in the DLBCL note above."
+          "text": ", can add local control around the transplant. "
+        },
+        {
+          "text": "Bridging radiation before CAR-T",
+          "concept": "ro-car-t-bridging-radiation"
+        },
+        {
+          "text": " is described for adults in the DLBCL note above."
         }
       ]
     },
@@ -1658,6 +1729,10 @@
       "teaches": [
         "b-pl3-burkitt",
         "b-pl3-ll-alcl"
+      ],
+      "concepts": [
+        "ro-burkitt-lymphoma",
+        "ro-lymphoblastic-lymphoma"
       ]
     },
     {
@@ -1871,6 +1946,9 @@
       ],
       "teaches": [
         "b-pl3-ll-alcl"
+      ],
+      "concepts": [
+        "ro-lymphoblastic-lymphoma"
       ]
     }
   ],

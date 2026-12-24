@@ -46,6 +46,58 @@
     "q-brest-z0011",
     "q-brest-pbi"
   ],
+  "concepts": [
+    {
+      "slug": "ro-regional-nodal-irradiation",
+      "name": "Regional nodal irradiation (breast)",
+      "definition": [
+        {
+          "text": "Radiation to the breast's draining nodes, including the internal mammary chain. After conservation: four or more positive nodes, treat; one to three, strongly consider."
+        }
+      ],
+      "block": "b-np-who"
+    },
+    {
+      "slug": "ro-ma-20",
+      "name": "MA.20",
+      "definition": [
+        {
+          "text": "Trial adding regional nodal irradiation to whole-breast radiation, mostly for one to three positive nodes. Disease-free survival at 10 years was 82% vs 77%, without a significant survival gain."
+        }
+      ],
+      "block": "b-np-ma20"
+    },
+    {
+      "slug": "ro-eortc-22922",
+      "name": "EORTC 22922",
+      "definition": [
+        {
+          "text": "Trial of internal mammary and medial supraclavicular radiation in 4,004 women. At 15 years breast cancer mortality fell (about 16% vs 20%), but overall survival did not differ significantly."
+        }
+      ],
+      "block": "b-np-eortc"
+    },
+    {
+      "slug": "ro-amaros",
+      "name": "AMAROS",
+      "definition": [
+        {
+          "text": "Axillary radiation against dissection after a positive sentinel node. Axillary recurrence was very low with both at 10 years (1.8% vs 0.9%), and radiation about halved lymphoedema."
+        }
+      ],
+      "block": "b-np-amaros"
+    },
+    {
+      "slug": "ro-partial-breast-irradiation",
+      "name": "Partial-breast irradiation (PBI)",
+      "definition": [
+        {
+          "text": "Radiation to the tumour cavity plus a margin only. Suits women about 50 or over with a node-negative, ER-positive tumour of 2 cm or less and clear margins. Avoid it in BRCA carriers."
+        }
+      ],
+      "block": "b-np-pbi-who"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -186,7 +238,12 @@
           "text": ", not significantly different), with no difference in survival, and "
         },
         {
-          "text": "lymphoedema was about halved with radiation",
+          "text": "lymphoedema",
+          "bold": true,
+          "concept": "ro-lymphoedema"
+        },
+        {
+          "text": " was about halved with radiation",
           "bold": true
         },
         {
@@ -369,7 +426,14 @@
           "bold": true
         },
         {
-          "text": " (larger tumour, grade 3, extensive LVSI, extranodal extension, receptor-negative, young age): "
+          "text": " (larger tumour, grade 3, extensive "
+        },
+        {
+          "text": "LVSI",
+          "concept": "ro-lvsi-endometrial"
+        },
+        {
+          "text": ", extranodal extension, receptor-negative, young age): "
         },
         {
           "text": "full regional nodal irradiation",
@@ -484,7 +548,14 @@
           "bold": true
         },
         {
-          "text": " cohort (Thorsen, JCO 2016), which irradiated internal mammary nodes in right-sided but not left-sided node-positive cancers (to protect the heart), found "
+          "text": " cohort (Thorsen, JCO 2016), which irradiated "
+        },
+        {
+          "text": "internal mammary nodes",
+          "concept": "ro-internal-mammary-nodes"
+        },
+        {
+          "text": " in right-sided but not left-sided node-positive cancers (to protect the heart), found "
         },
         {
           "text": "better 8-year overall survival with IMN radiation (76% vs 72%)",
@@ -812,7 +883,14 @@
           "bold": true
         },
         {
-          "text": " is now widely used for breast and nodes together; the START trials included nodal fields in a minority, and the Danish "
+          "text": " is now widely used for breast and nodes together; the "
+        },
+        {
+          "text": "START trials",
+          "concept": "ro-start-trials"
+        },
+        {
+          "text": " included nodal fields in a minority, and the Danish "
         },
         {
           "text": "Skagen trial 1",
@@ -822,7 +900,12 @@
           "text": " compared 40 Gy/15 with 50 Gy/25 to the breast or chest wall and nodes, with arm lymphoedema as its main end point. A five-fraction nodal schedule (26 Gy/5) has been tested in the "
         },
         {
-          "text": "FAST-Forward nodal substudy",
+          "text": "FAST-Forward",
+          "bold": true,
+          "concept": "ro-fast-forward"
+        },
+        {
+          "text": " nodal substudy",
           "bold": true
         },
         {
@@ -987,7 +1070,8 @@
         },
         {
           "text": "multicatheter interstitial brachytherapy",
-          "bold": true
+          "bold": true,
+          "concept": "ro-multicatheter-brachytherapy"
         },
         {
           "text": ", "
@@ -1137,14 +1221,16 @@
         },
         {
           "text": "ELIOT",
-          "bold": true
+          "bold": true,
+          "concept": "ro-eliot"
         },
         {
           "text": " (21 Gy electrons once at surgery) and "
         },
         {
           "text": "TARGIT-A",
-          "bold": true
+          "bold": true,
+          "concept": "ro-targit-a"
         },
         {
           "text": " (20 Gy at the surface with 50 kV X-rays, with whole-breast radiation added for adverse pathology) both had "
@@ -1612,6 +1698,9 @@
       ],
       "teaches": [
         "b-np-amaros"
+      ],
+      "concepts": [
+        "ro-amaros"
       ]
     },
     {
@@ -1669,6 +1758,10 @@
       "teaches": [
         "b-np-ma20",
         "b-np-who"
+      ],
+      "concepts": [
+        "ro-regional-nodal-irradiation",
+        "ro-ma-20"
       ]
     },
     {
@@ -1722,6 +1815,9 @@
       ],
       "teaches": [
         "b-np-eortc"
+      ],
+      "concepts": [
+        "ro-eortc-22922"
       ]
     },
     {
@@ -1780,6 +1876,9 @@
       ],
       "teaches": [
         "b-np-pbi-who"
+      ],
+      "concepts": [
+        "ro-partial-breast-irradiation"
       ]
     },
     {

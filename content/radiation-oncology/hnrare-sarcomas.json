@@ -48,6 +48,28 @@
     "q-hns-death",
     "q-hns-dose"
   ],
+  "concepts": [
+    {
+      "slug": "ro-radiation-induced-sarcoma",
+      "name": "Radiation-induced sarcoma",
+      "definition": [
+        {
+          "text": "Sarcoma inside an old radiation field, after a gap of years (classically at least 3 to 5), with different histology from the first tumour and proven by biopsy. Surgery is the mainstay."
+        }
+      ],
+      "block": "b-hns-ris"
+    },
+    {
+      "slug": "ro-angiosarcoma",
+      "name": "Angiosarcoma",
+      "definition": [
+        {
+          "text": "Aggressive sarcoma of vessel-lining cells. On the older scalp or face it starts as a bruise-like patch and spreads unseen in the dermis: surgery where feasible, wide-field RT and paclitaxel."
+        }
+      ],
+      "block": "b-hns-angio"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -96,7 +118,21 @@
           "bold": true
         },
         {
-          "text": " (parapharyngeal space, neck, parotid region) and the bone sarcomas of the jaws and skull base (osteosarcoma, chondrosarcoma). Roughly a third arise in the scalp and face, a quarter in the orbit and sinuses, a quarter in the neck, and the rest in the upper aerodigestive tract. Diagnosis needs expert pathology with immunostains and often molecular tests (for example the SS18 fusion of synovial sarcoma)."
+          "text": " (parapharyngeal space, neck, parotid region) and the bone sarcomas of the jaws and skull base ("
+        },
+        {
+          "text": "osteosarcoma",
+          "concept": "ro-osteosarcoma"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "chondrosarcoma",
+          "concept": "ro-chondrosarcoma"
+        },
+        {
+          "text": "). Roughly a third arise in the scalp and face, a quarter in the orbit and sinuses, a quarter in the neck, and the rest in the upper aerodigestive tract. Diagnosis needs expert pathology with immunostains and often molecular tests (for example the SS18 fusion of synovial sarcoma)."
         }
       ]
     },
@@ -142,7 +178,14 @@
             ],
             [
               {
-                "text": "Children; orbit, parameningeal sites, nasopharynx"
+                "text": "Children; orbit, "
+              },
+              {
+                "text": "parameningeal sites",
+                "concept": "ro-parameningeal-rhabdomyosarcoma"
+              },
+              {
+                "text": ", nasopharynx"
               }
             ],
             [
@@ -746,7 +789,14 @@
           "bold": true
         },
         {
-          "text": " No head and neck sarcoma trial exists; practice borrows from limb sarcoma trials (adjuvant radiation improves local control after limb-sparing surgery; preoperative and postoperative radiation give similar control, with more wound complications preoperatively and more late fibrosis postoperatively, as in the Canadian SR2 trial) and adds head and neck series. In one series of 44 adults, adjuvant radiation raised local control from about 25% to 54% when margins were close (under 2 mm) or positive. Population databases (SEER, NCDB) show "
+          "text": " No head and neck sarcoma trial exists; practice borrows from limb sarcoma trials (adjuvant radiation improves local control after limb-sparing surgery; preoperative and postoperative radiation give similar control, with more wound complications preoperatively and more late fibrosis postoperatively, as in the Canadian "
+        },
+        {
+          "text": "SR2",
+          "concept": "ro-ncic-sr2"
+        },
+        {
+          "text": " trial) and adds head and neck series. In one series of 44 adults, adjuvant radiation raised local control from about 25% to 54% when margins were close (under 2 mm) or positive. Population databases (SEER, NCDB) show "
         },
         {
           "text": "no survival benefit overall but a benefit in high-grade tumours",
@@ -994,10 +1044,18 @@
         },
         {
           "text": "unplanned excision",
-          "bold": true
+          "bold": true,
+          "concept": "ro-unplanned-excision"
         },
         {
-          "text": " of a \"lump\" in a general surgical or dental setting, so the first job is often re-staging and re-excision of the bed. Refer to a centre with a sarcoma team; Tata Memorial Centre and the National Cancer Grid publish management guidance that follows the same principles. With the large number of oral cancer survivors treated with radiation, "
+          "text": " of a \"lump\" in a general surgical or dental setting, so the first job is often re-staging and re-excision of the bed. Refer to a centre with a sarcoma team; Tata Memorial Centre and the "
+        },
+        {
+          "text": "National Cancer Grid",
+          "concept": "ro-national-cancer-grid"
+        },
+        {
+          "text": " publish management guidance that follows the same principles. With the large number of oral cancer survivors treated with radiation, "
         },
         {
           "text": "radiation-induced sarcomas",
@@ -1108,7 +1166,14 @@
           "bold": true
         },
         {
-          "text": " and some poorly differentiated chordomas. For head and neck rhabdomyosarcoma, IMRT to about 50 Gy with chemotherapy gives local control of 95 to 100% in small series; see \"Rhabdomyosarcoma by site: orbit, parameningeal, bladder-prostate brachytherapy, other sites and late effects\"."
+          "text": " and some poorly differentiated "
+        },
+        {
+          "text": "chordomas",
+          "concept": "ro-chordoma"
+        },
+        {
+          "text": ". For head and neck rhabdomyosarcoma, IMRT to about 50 Gy with chemotherapy gives local control of 95 to 100% in small series; see \"Rhabdomyosarcoma by site: orbit, parameningeal, bladder-prostate brachytherapy, other sites and late effects\"."
         }
       ]
     },
@@ -1117,7 +1182,12 @@
       "id": "b-hns-emp",
       "content": [
         {
-          "text": "Extramedullary plasmacytoma (EMP)",
+          "text": "Extramedullary plasmacytoma",
+          "bold": true,
+          "concept": "ro-solitary-plasmacytoma"
+        },
+        {
+          "text": " (EMP)",
           "bold": true
         },
         {
@@ -1648,6 +1718,9 @@
       ],
       "teaches": [
         "b-hns-ris"
+      ],
+      "concepts": [
+        "ro-radiation-induced-sarcoma"
       ]
     },
     {

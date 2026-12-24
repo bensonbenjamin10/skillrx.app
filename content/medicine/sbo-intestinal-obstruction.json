@@ -53,6 +53,28 @@
     "q-sbo-closed",
     "q-sbo-sigmoid"
   ],
+  "concepts": [
+    {
+      "slug": "bowel-obstruction",
+      "name": "Intestinal obstruction",
+      "definition": [
+        {
+          "text": "Blocked bowel lumen. CT with IV contrast is the key test: it finds the transition point and cause, and shows danger such as poor wall enhancement. A closed loop needs surgery."
+        }
+      ],
+      "block": "b-sbo-ct"
+    },
+    {
+      "slug": "sigmoid-volvulus",
+      "name": "Sigmoid volvulus",
+      "definition": [
+        {
+          "text": "Twist of a long sigmoid loop on a narrow mesentery. Huge, asymmetrical distension with absolute constipation; X-ray shows a coffee-bean loop rising from the pelvis, CT the whirl sign."
+        }
+      ],
+      "block": "b-sbo-sigmoid"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -118,7 +140,14 @@
                 "bold": true
               },
               {
-                "text": " (inguinal, femoral, umbilical, incisional); Crohn's or tuberculous stricture; tumours; intussusception (with a lead point in adults); gallstone ileus; bezoars"
+                "text": " (inguinal, femoral, umbilical, incisional); "
+              },
+              {
+                "text": "Crohn's",
+                "concept": "crohns-disease"
+              },
+              {
+                "text": " or tuberculous stricture; tumours; intussusception (with a lead point in adults); gallstone ileus; bezoars"
               }
             ]
           ]
@@ -133,7 +162,11 @@
                 "bold": true
               },
               {
-                "text": " (commonest); volvulus of the sigmoid or caecum; diverticular stricture; faecal impaction"
+                "text": " (commonest); volvulus of the sigmoid or caecum; diverticular stricture; "
+              },
+              {
+                "text": "faecal impaction",
+                "concept": "faecal-impaction"
               }
             ]
           ]
@@ -233,8 +266,13 @@
           "text": "Persistent vomiting from a high block loses acid, chloride and potassium, giving "
         },
         {
-          "text": "hypokalaemic, hypochloraemic metabolic alkalosis",
+          "text": "hypokalaemic, hypochloraemic ",
           "bold": true
+        },
+        {
+          "text": "metabolic alkalosis",
+          "bold": true,
+          "concept": "metabolic-alkalosis"
         },
         {
           "text": ". Distal blocks and dead bowel push the picture towards dehydration with pre-renal kidney injury and, when the bowel is ischaemic, "
@@ -772,7 +810,11 @@
       "id": "b-sbo-lbo",
       "content": [
         {
-          "text": "Colorectal cancer causes most large bowel obstruction in adults; volvulus and diverticular stricture come next. When the "
+          "text": "Colorectal cancer",
+          "concept": "colorectal-cancer"
+        },
+        {
+          "text": " causes most large bowel obstruction in adults; volvulus and diverticular stricture come next. When the "
         },
         {
           "text": "ileocaecal valve is competent",
@@ -793,7 +835,14 @@
           "bold": true
         },
         {
-          "text": ", the widest part, stretches most and perforates first. A tender right iliac fossa in large bowel obstruction is a warning. Obstructing cancers are resected, or decompressed with a stent or stoma first (see the note on colorectal and anal cancer)."
+          "text": ", the widest part, stretches most and perforates first. A tender right iliac fossa in large bowel obstruction is a warning. Obstructing cancers are resected, or decompressed with a stent or stoma first (see the note on colorectal and "
+        },
+        {
+          "text": "anal cancer",
+          "concept": "anal-cancer"
+        },
+        {
+          "text": ")."
         }
       ]
     },
@@ -1323,6 +1372,9 @@
       ],
       "teaches": [
         "b-sbo-ct"
+      ],
+      "concepts": [
+        "bowel-obstruction"
       ]
     },
     {
@@ -1492,6 +1544,9 @@
       "teaches": [
         "b-sbo-sigmoid",
         "b-sbo-volv-rx"
+      ],
+      "concepts": [
+        "sigmoid-volvulus"
       ]
     },
     {

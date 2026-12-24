@@ -50,6 +50,38 @@
     "q-sm-classify",
     "q-sm-nal"
   ],
+  "concepts": [
+    {
+      "slug": "ro-image-guided-radiotherapy",
+      "name": "Image guidance (IGRT) and cone-beam CT",
+      "definition": [
+        {
+          "text": "Imaging the patient in the treatment room and shifting before the beam. Daily online correction removes most set-up error; matching error, later motion, deformation and delineation error remain."
+        }
+      ],
+      "block": "b-sm-online"
+    },
+    {
+      "slug": "ro-set-up-error",
+      "name": "Set-up error: systematic and random",
+      "definition": [
+        {
+          "text": "Difference between planned and actual position. A systematic error repeats every fraction and shifts the dose off the target; a random error varies from day to day and only blurs it."
+        }
+      ],
+      "block": "b-sm-kinds"
+    },
+    {
+      "slug": "ro-van-herk-margin",
+      "name": "Van Herk margin recipe",
+      "definition": [
+        {
+          "text": "PTV margin = 2.5 x systematic error + 0.7 x random error (standard deviations). Promises 90% of patients a minimum CTV dose of at least 95% of the prescription."
+        }
+      ],
+      "block": "b-sm-vanherk"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -63,7 +95,21 @@
       "id": "b-sm-volumes",
       "content": [
         {
-          "text": "The volumes themselves (GTV, CTV, ITV, PTV, PRV and the remaining volume at risk of ICRU 50, 62 and 83) are taught in ICRU volumes, margins and dose reporting: GTV to PTV, ICRU 83 and plan evaluation. This note starts where that one stops: "
+          "text": "The volumes themselves (GTV, CTV, "
+        },
+        {
+          "text": "ITV",
+          "concept": "ro-internal-target-volume"
+        },
+        {
+          "text": ", PTV, "
+        },
+        {
+          "text": "PRV",
+          "concept": "ro-planning-risk-volume"
+        },
+        {
+          "text": " and the remaining volume at risk of ICRU 50, 62 and 83) are taught in ICRU volumes, margins and dose reporting: GTV to PTV, ICRU 83 and plan evaluation. This note starts where that one stops: "
         },
         {
           "text": "where the errors come from, how a department measures them, what image guidance removes, and how the margin follows.",
@@ -327,7 +373,14 @@
           "bold": true
         },
         {
-          "text": " (the formula beside Stroom's variant and McKenzie's PRV recipe, and a worked prostate margin, are in ICRU volumes, margins and dose reporting). The two terms come from different reasoning. The 2.5 Σ term asks how far the CTV must be allowed to shift, in three dimensions, to keep 90% of patients' systematic displacements inside the margin. The 0.7 σ term asks how much the 95% isodose surface moves inwards when random errors blur a beam edge that already has a penumbra; for a penumbra width typical of megavoltage beams in tissue it works out close to 0.7 σ (the exact form is 1.64 × (√(σ² + σp²) − σp), where σp describes the penumbra). The recipe assumes many fractions, roughly normal errors and a CTV that keeps its shape."
+          "text": " (the formula beside Stroom's variant and McKenzie's PRV recipe, and a worked prostate margin, are in ICRU volumes, margins and dose reporting). The two terms come from different reasoning. The 2.5 Σ term asks how far the CTV must be allowed to shift, in three dimensions, to keep 90% of patients' systematic displacements inside the margin. The 0.7 σ term asks how much the 95% isodose surface moves inwards when random errors blur a beam edge that already has a "
+        },
+        {
+          "text": "penumbra",
+          "concept": "ro-penumbra"
+        },
+        {
+          "text": "; for a penumbra width typical of megavoltage beams in tissue it works out close to 0.7 σ (the exact form is 1.64 × (√(σ² + σp²) − σp), where σp describes the penumbra). The recipe assumes many fractions, roughly normal errors and a CTV that keeps its shape."
         }
       ]
     },
@@ -830,7 +883,8 @@
           "cells": [
             [
               {
-                "text": "Surface guidance"
+                "text": "Surface guidance",
+                "concept": "ro-surface-guidance"
               }
             ],
             [
@@ -918,7 +972,14 @@
           "bold": true
         },
         {
-          "text": " AAPM TG-142 checks daily that the imaging and treatment isocentres coincide, to within "
+          "text": " AAPM "
+        },
+        {
+          "text": "TG-142",
+          "concept": "ro-tg-142"
+        },
+        {
+          "text": " checks daily that the imaging and treatment isocentres coincide, to within "
         },
         {
           "text": "2 mm",
@@ -932,7 +993,14 @@
           "bold": true
         },
         {
-          "text": " for SRS and SBRT, plus monthly and annual image quality, scaling and couch-shift accuracy; TG-179 adds the specifics for CT-based IGRT. An imaging isocentre that is off by 2 mm corrects every patient by 2 mm in the wrong direction: a systematic error for everyone. The QA programme itself is in QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules."
+          "text": " for SRS and SBRT, plus monthly and annual image quality, scaling and couch-shift accuracy; TG-179 adds the specifics for CT-based IGRT. An imaging isocentre that is off by 2 mm corrects every patient by 2 mm in the wrong direction: a systematic error for everyone. The QA programme itself is in QA programmes in radiotherapy: TG-142 machine QA, "
+        },
+        {
+          "text": "TG-100",
+          "concept": "ro-tg-100-fmea"
+        },
+        {
+          "text": " FMEA, chart checks, peer review and AERB rules."
         }
       ]
     },
@@ -1119,14 +1187,28 @@
           "bold": true
         },
         {
-          "text": " (prostate, cervix, lung, SBRT, re-irradiation), and an "
+          "text": " (prostate, cervix, lung, SBRT, "
+        },
+        {
+          "text": "re-irradiation",
+          "concept": "ro-reirradiation-types"
+        },
+        {
+          "text": "), and an "
         },
         {
           "text": "offline NAL or eNAL protocol with weekly imaging",
           "bold": true
         },
         {
-          "text": " for bone-surrogate sites, with margins set from the centre's own audited Σ and σ. Telecobalt units without on-board imaging rely on portal films or electronic portal checks; their margins must be larger, and that should be written down rather than assumed. The IAEA guidance on introducing IGRT describes this staged approach for resource-limited settings."
+          "text": " for bone-surrogate sites, with margins set from the centre's own audited Σ and σ. "
+        },
+        {
+          "text": "Telecobalt",
+          "concept": "ro-cobalt-60-unit"
+        },
+        {
+          "text": " units without on-board imaging rely on portal films or electronic portal checks; their margins must be larger, and that should be written down rather than assumed. The IAEA guidance on introducing IGRT describes this staged approach for resource-limited settings."
         }
       ],
       "sources": [
@@ -1348,6 +1430,9 @@
       ],
       "teaches": [
         "b-sm-kinds"
+      ],
+      "concepts": [
+        "ro-set-up-error"
       ]
     },
     {
@@ -1464,6 +1549,9 @@
       ],
       "teaches": [
         "b-sm-vanherk"
+      ],
+      "concepts": [
+        "ro-van-herk-margin"
       ]
     },
     {
@@ -1590,6 +1678,9 @@
       "teaches": [
         "b-sm-vanherk",
         "b-sm-recipes"
+      ],
+      "concepts": [
+        "ro-van-herk-margin"
       ]
     },
     {
@@ -1958,6 +2049,9 @@
       ],
       "teaches": [
         "b-sm-online"
+      ],
+      "concepts": [
+        "ro-image-guided-radiotherapy"
       ]
     },
     {

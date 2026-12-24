@@ -51,6 +51,48 @@
     "q-sm-hj",
     "q-sm-pseudo"
   ],
+  "concepts": [
+    {
+      "slug": "schistocytes",
+      "name": "Schistocytes",
+      "definition": [
+        {
+          "text": "Red cell fragments; more than about 1% is significant. With falling platelets it is thrombotic microangiopathy until proved otherwise. If TTP is likely, start plasma exchange on suspicion."
+        }
+      ],
+      "block": "b-sm-schisto"
+    },
+    {
+      "slug": "howell-jolly-bodies",
+      "name": "Howell-Jolly bodies",
+      "definition": [
+        {
+          "text": "One small, round, dark purple dot near the edge of a red cell. It means no working spleen: splenectomy, sickle cell disease or coeliac disease."
+        }
+      ],
+      "block": "b-sm-incl"
+    },
+    {
+      "slug": "target-cells",
+      "name": "Target cells",
+      "definition": [
+        {
+          "text": "Red cells like a bullseye, with too much membrane for their haemoglobin. Microcytic target cells point to thalassaemia or HbE, macrocytic ones to liver disease; also seen after splenectomy."
+        }
+      ],
+      "block": "b-sm-sphere"
+    },
+    {
+      "slug": "basophilic-stippling",
+      "name": "Basophilic stippling",
+      "definition": [
+        {
+          "text": "Many fine blue dots across the red cell. Think of lead poisoning, thalassaemia or sideroblastic anaemia."
+        }
+      ],
+      "block": "b-sm-incl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -114,7 +156,16 @@
           "text": "A low platelet count in a well person with no bleeding may be "
         },
         {
-          "text": "EDTA-induced clumping (pseudothrombocytopenia)",
+          "text": "EDTA-induced clumping (",
+          "bold": true
+        },
+        {
+          "text": "pseudothrombocytopenia",
+          "bold": true,
+          "concept": "pseudothrombocytopenia"
+        },
+        {
+          "text": ")",
           "bold": true
         },
         {
@@ -156,7 +207,14 @@
                 "bold": true
               },
               {
-                "text": ", malignant hypertension, HELLP, a leaking or mechanical valve"
+                "text": ", malignant hypertension, "
+              },
+              {
+                "text": "HELLP",
+                "concept": "hellp-syndrome"
+              },
+              {
+                "text": ", a leaking or mechanical valve"
               }
             ]
           ]
@@ -371,7 +429,14 @@
           "bold": true
         },
         {
-          "text": ": positive means warm autoimmune haemolysis, negative with a family history means hereditary spherocytosis. A "
+          "text": ": positive means warm autoimmune haemolysis, negative with a family history means "
+        },
+        {
+          "text": "hereditary spherocytosis",
+          "concept": "hereditary-spherocytosis"
+        },
+        {
+          "text": ". A "
         },
         {
           "text": "target cell",
@@ -429,7 +494,8 @@
             [
               {
                 "text": "Lead poisoning",
-                "bold": true
+                "bold": true,
+                "concept": "lead-poisoning"
               },
               {
                 "text": ", thalassaemia, sideroblastic anaemia"
@@ -508,7 +574,14 @@
           "bold": true
         },
         {
-          "text": " The national malaria programme asks that every suspected case be confirmed by microscopy or a bivalent rapid test before treatment, and microscopy stays the way to count parasites and follow a severe case. Both P. falciparum and P. vivax circulate, mixed infections occur, and the RDT can miss low counts. The film also carries the inherited anaemias: target cells and microcytes prompt HPLC for thalassaemia trait and HbE (common in the north-east and east), and sickle cells in a patient from the tribal belts of central and western India prompt a solubility test or HPLC under the National Sickle Cell Anaemia Elimination Mission."
+          "text": " The national malaria programme asks that every suspected case be confirmed by microscopy or a bivalent rapid test before treatment, and microscopy stays the way to count parasites and follow a severe case. Both P. falciparum and P. vivax circulate, mixed infections occur, and the RDT can miss low counts. The film also carries the inherited anaemias: target cells and microcytes prompt HPLC for "
+        },
+        {
+          "text": "thalassaemia trait",
+          "concept": "beta-thalassaemia-trait"
+        },
+        {
+          "text": " and HbE (common in the north-east and east), and sickle cells in a patient from the tribal belts of central and western India prompt a solubility test or HPLC under the National Sickle Cell Anaemia Elimination Mission."
         }
       ],
       "sources": [
@@ -573,7 +646,8 @@
             [
               {
                 "text": "Auer rods",
-                "bold": true
+                "bold": true,
+                "concept": "auer-rods"
               },
               {
                 "text": ": pink needles in a blast"
@@ -627,7 +701,15 @@
         {
           "id": "r6",
           "cells": [
-            "Smudge cells with many small mature lymphocytes",
+            [
+              {
+                "text": "Smudge cells",
+                "concept": "smudge-cells"
+              },
+              {
+                "text": " with many small mature lymphocytes"
+              }
+            ],
             "CLL"
           ]
         },
@@ -649,7 +731,12 @@
           "text": "A febrile patient with bruising, gum bleeding and a low count may look septic, but blasts on the film with a low fibrinogen and a prolonged prothrombin time are "
         },
         {
-          "text": "acute promyelocytic leukaemia until proved otherwise",
+          "text": "acute promyelocytic leukaemia",
+          "bold": true,
+          "concept": "acute-promyelocytic-leukaemia"
+        },
+        {
+          "text": " until proved otherwise",
           "bold": true
         },
         {
@@ -823,6 +910,9 @@
       "teaches": [
         "b-sm-shapes",
         "b-sm-schisto"
+      ],
+      "concepts": [
+        "schistocytes"
       ]
     },
     {
@@ -877,6 +967,10 @@
       ],
       "teaches": [
         "b-sm-incl"
+      ],
+      "concepts": [
+        "howell-jolly-bodies",
+        "basophilic-stippling"
       ]
     },
     {

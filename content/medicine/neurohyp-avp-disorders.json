@@ -56,6 +56,58 @@
     "q-nh-first",
     "q-nh-copeptin"
   ],
+  "concepts": [
+    {
+      "slug": "diabetes-insipidus",
+      "name": "Diabetes insipidus",
+      "definition": [
+        {
+          "text": "Large volumes of dilute urine because vasopressin is lacking (central, now AVP deficiency) or the kidney ignores it (nephrogenic, now AVP resistance). Not related to diabetes mellitus."
+        }
+      ],
+      "block": "b-nh-rename"
+    },
+    {
+      "slug": "avp-deficiency",
+      "name": "AVP deficiency",
+      "definition": [
+        {
+          "text": "Too little vasopressin (formerly central diabetes insipidus). Urine stays dilute on water deprivation, then its osmolality rises by more than 50% after desmopressin."
+        }
+      ],
+      "block": "b-nh-wdt"
+    },
+    {
+      "slug": "avp-resistance",
+      "name": "AVP resistance",
+      "definition": [
+        {
+          "text": "The kidney does not respond to vasopressin (nephrogenic diabetes insipidus). In adults it is almost always acquired: lithium (the commonest), hypercalcaemia, hypokalaemia, relieved obstruction, CKD."
+        }
+      ],
+      "block": "b-nh-resist"
+    },
+    {
+      "slug": "primary-polydipsia",
+      "name": "Primary polydipsia",
+      "definition": [
+        {
+          "text": "Dilute polyuria from drinking too much. Serum sodium is low-normal, because water is drunk first; in AVP deficiency and resistance it is high-normal."
+        }
+      ],
+      "block": "b-nh-poly"
+    },
+    {
+      "slug": "copeptin",
+      "name": "Copeptin",
+      "definition": [
+        {
+          "text": "Stable stand-in for AVP. A baseline of 21.4 pmol/L or more means AVP resistance; after hypertonic saline, above 4.9 means primary polydipsia and 4.9 or less AVP deficiency."
+        }
+      ],
+      "block": "b-nh-copeptin"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -87,7 +139,14 @@
           "bold": true
         },
         {
-          "text": " above about 280 to 285 mOsm/kg; a 1 to 2% rise is enough. A large fall in blood volume or pressure (about 10% or more), nausea, pain and hypoglycaemia release it too. On "
+          "text": " above about 280 to 285 mOsm/kg; a 1 to 2% rise is enough. A large fall in blood volume or pressure (about 10% or more), nausea, pain and "
+        },
+        {
+          "text": "hypoglycaemia",
+          "concept": "hypoglycaemia"
+        },
+        {
+          "text": " release it too. On "
         },
         {
           "text": "V2 receptors",
@@ -118,7 +177,8 @@
       "content": [
         {
           "text": "Polyuria",
-          "bold": true
+          "bold": true,
+          "concept": "polyuria"
         },
         {
           "text": " in an adult is more than about 3 L of urine a day (or 50 mL/kg). The first question is whether the urine is dilute. If urine osmolality is "
@@ -295,7 +355,11 @@
             ],
             [
               {
-                "text": "Langerhans cell histiocytosis, sarcoidosis, IgG4 disease, tuberculosis, meningitis and encephalitis"
+                "text": "Langerhans cell histiocytosis",
+                "concept": "langerhans-cell-histiocytosis"
+              },
+              {
+                "text": ", sarcoidosis, IgG4 disease, tuberculosis, meningitis and encephalitis"
               }
             ]
           ]
@@ -310,7 +374,18 @@
             ],
             [
               {
-                "text": "Brain death, aneurysm, Sheehan syndrome (uncommon)"
+                "text": "Brain death",
+                "concept": "brain-death"
+              },
+              {
+                "text": ", aneurysm, "
+              },
+              {
+                "text": "Sheehan syndrome",
+                "concept": "sheehan-syndrome"
+              },
+              {
+                "text": " (uncommon)"
               }
             ]
           ]
@@ -732,7 +807,14 @@
           "bold": true
         },
         {
-          "text": " to stop nocturia, then add day doses as needed. Its main harm is "
+          "text": " to stop "
+        },
+        {
+          "text": "nocturia",
+          "concept": "nocturia"
+        },
+        {
+          "text": ", then add day doses as needed. Its main harm is "
         },
         {
           "text": "dilutional hyponatraemia",
@@ -852,7 +934,14 @@
           "bold": true
         },
         {
-          "text": " AVP deficiency: placental vasopressinase destroys AVP but not desmopressin, so desmopressin works; it resolves after delivery and is linked to pre-eclampsia and fatty liver of pregnancy."
+          "text": " AVP deficiency: placental vasopressinase destroys AVP but not desmopressin, so desmopressin works; it resolves after delivery and is linked to "
+        },
+        {
+          "text": "pre-eclampsia",
+          "concept": "pre-eclampsia"
+        },
+        {
+          "text": " and fatty liver of pregnancy."
         }
       ]
     },
@@ -865,7 +954,8 @@
         },
         {
           "text": "SIADH",
-          "bold": true
+          "bold": true,
+          "concept": "siadh"
         },
         {
           "text": ". Its causes, tests and treatment are in the hyponatraemia note (lytes-hyponatraemia). Two links to the pituitary matter here: the middle phase of the triphasic response, and "
@@ -1252,6 +1342,9 @@
       ],
       "teaches": [
         "b-nh-poly"
+      ],
+      "concepts": [
+        "primary-polydipsia"
       ]
     },
     {
@@ -1305,6 +1398,9 @@
       ],
       "teaches": [
         "b-nh-poly"
+      ],
+      "concepts": [
+        "primary-polydipsia"
       ]
     },
     {
@@ -1361,6 +1457,9 @@
       ],
       "teaches": [
         "b-nh-resist"
+      ],
+      "concepts": [
+        "avp-resistance"
       ]
     },
     {
@@ -1470,6 +1569,9 @@
       ],
       "teaches": [
         "b-nh-copeptin"
+      ],
+      "concepts": [
+        "copeptin"
       ]
     },
     {
@@ -1523,6 +1625,9 @@
       ],
       "teaches": [
         "b-nh-wdt"
+      ],
+      "concepts": [
+        "avp-deficiency"
       ]
     },
     {

@@ -47,6 +47,28 @@
     "q-br-meta",
     "q-br-bc2001"
   ],
+  "concepts": [
+    {
+      "slug": "ro-bc2001-trial",
+      "name": "BC2001 trial",
+      "definition": [
+        {
+          "text": "Bladder radiation with or without 5-FU and mitomycin C in 360 patients. Two-year locoregional disease-free survival rose from 54% to 67% without more late toxicity, and no cisplatin is needed."
+        }
+      ],
+      "block": "b-br-bc2001"
+    },
+    {
+      "slug": "ro-bcon-trial",
+      "name": "BCON trial",
+      "definition": [
+        {
+          "text": "Bladder radiation with or without carbogen and nicotinamide, which relieve tumour hypoxia. Three-year overall survival improved from 46% to 59%, most in tumours with necrosis or a hypoxia signature."
+        }
+      ],
+      "block": "b-br-bcon"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -131,7 +153,12 @@
           "text": " randomised 333 patients to radiation alone or radiation with "
         },
         {
-          "text": "carbogen and nicotinamide (CON)",
+          "text": "carbogen",
+          "bold": true,
+          "concept": "ro-arcon-carbogen-nicotinamide"
+        },
+        {
+          "text": " and nicotinamide (CON)",
           "bold": true
         },
         {
@@ -314,7 +341,14 @@
           "bold": true
         },
         {
-          "text": " built the selective model: maximal TURBT, induction chemoradiation to about 40 Gy, a "
+          "text": " built the selective model: maximal "
+        },
+        {
+          "text": "TURBT",
+          "concept": "ro-turbt"
+        },
+        {
+          "text": ", induction chemoradiation to about 40 Gy, a "
         },
         {
           "text": "response cystoscopy",
@@ -531,7 +565,16 @@
       "id": "b-br-nac",
       "content": [
         {
-          "text": "Neoadjuvant chemotherapy before TMT is optional, not standard.",
+          "text": "Neoadjuvant chemotherapy before ",
+          "bold": true
+        },
+        {
+          "text": "TMT",
+          "bold": true,
+          "concept": "ro-trimodality-therapy-bladder"
+        },
+        {
+          "text": " is optional, not standard.",
           "bold": true
         },
         {
@@ -888,7 +931,14 @@
           "bold": true
         },
         {
-          "text": " may be used for a tumour-boost phase, because it pushes the uninvolved wall away from the high-dose region. Intravenous contrast helps outline the pelvic vessels when nodes are treated; prone planning on a belly board to move bowel away is an institutional option, not a standard."
+          "text": " may be used for a tumour-boost phase, because it pushes the uninvolved wall away from the high-dose region. Intravenous contrast helps outline the pelvic vessels when nodes are treated; prone planning on a "
+        },
+        {
+          "text": "belly board",
+          "concept": "ro-belly-board"
+        },
+        {
+          "text": " to move bowel away is an institutional option, not a standard."
         }
       ]
     },
@@ -1100,7 +1150,11 @@
             ],
             [
               {
-                "text": "Bowel bag V45 under 195 cm³, or individual loops V15 under 120 cm³"
+                "text": "Bowel bag",
+                "concept": "ro-bowel-bag"
+              },
+              {
+                "text": " V45 under 195 cm³, or individual loops V15 under 120 cm³"
               }
             ],
             [
@@ -1169,7 +1223,8 @@
       "content": [
         {
           "text": "Plan-of-the-day",
-          "bold": true
+          "bold": true,
+          "concept": "ro-adaptive-radiotherapy"
         },
         {
           "text": " is the most widely used adaptive method. A "
@@ -1193,7 +1248,14 @@
           "bold": true
         },
         {
-          "text": " systems (cone-beam or MR-linac) now re-plan on the day's anatomy in minutes."
+          "text": " systems (cone-beam or "
+        },
+        {
+          "text": "MR-linac",
+          "concept": "ro-mr-linac"
+        },
+        {
+          "text": ") now re-plan on the day's anatomy in minutes."
         }
       ]
     },
@@ -1240,7 +1302,14 @@
           "bold": true
         },
         {
-          "text": " (70 Gy in 32, or 60 Gy in 20). Radiation-related grade 3 or worse late toxicity after the escalated boost was rare (1 of 58 with 20 fractions, 0 of 56 with 32), and only 3.8% of all patients needed salvage cystectomy, so "
+          "text": " (70 Gy in 32, or 60 Gy in 20). Radiation-related grade 3 or worse late toxicity after the escalated boost was rare (1 of 58 with 20 fractions, 0 of 56 with 32), and only 3.8% of all patients needed "
+        },
+        {
+          "text": "salvage cystectomy",
+          "concept": "ro-salvage-cystectomy"
+        },
+        {
+          "text": ", so "
         },
         {
           "text": "adaptive dose escalation is safe",
@@ -1467,6 +1536,9 @@
       "teaches": [
         "b-br-bc2001",
         "b-br-sens-table"
+      ],
+      "concepts": [
+        "ro-bc2001-trial"
       ]
     },
     {
@@ -1524,6 +1596,9 @@
       ],
       "teaches": [
         "b-br-bcon"
+      ],
+      "concepts": [
+        "ro-bcon-trial"
       ]
     },
     {

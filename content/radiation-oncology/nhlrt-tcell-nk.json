@@ -48,6 +48,38 @@
   "q-nt-chop",
   "q-nt-dose"
  ],
+ "concepts": [
+  {
+   "slug": "ro-nk-t-cell-lymphoma",
+   "name": "Extranodal NK/T-cell lymphoma",
+   "definition": [
+    {
+     "text": "EBV-driven lymphoma, often nasal. CHOP fails because the cells express P-glycoprotein, so use asparaginase regimens; radiation is the backbone of cure for localised disease."
+    }
+   ],
+   "block": "b-nt-nk-biology-rx"
+  },
+  {
+   "slug": "ro-anaplastic-large-cell-lymphoma",
+   "name": "Anaplastic large cell lymphoma (ALCL)",
+   "definition": [
+    {
+     "text": "Strongly CD30-positive T-cell lymphoma. The ALK-positive form affects young men and children, and about 70% survive long term; ALK-negative disease affects older adults and does worse."
+    }
+   ],
+   "block": "b-nt-alcl"
+  },
+  {
+   "slug": "ro-ptld",
+   "name": "Post-transplant lymphoproliferative disorder",
+   "definition": [
+    {
+     "text": "Lymphoid proliferation after organ transplant, driven by EBV in 50 to 80%. Treat in steps: reduce immunosuppression, then rituximab for CD20-positive disease, then R-CHOP."
+    }
+   ],
+   "block": "b-nt-ptld"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -216,8 +248,13 @@
      "text": " is recommended: small series show clearly better PFS and OS with combined modality than chemotherapy alone. "
     },
     {
-     "text": "Doses follow DLBCL",
+     "text": "Doses follow ",
      "bold": true
+    },
+    {
+     "text": "DLBCL",
+     "bold": true,
+     "concept": "ro-dlbcl"
     },
     {
      "text": ": about 30-36 Gy after complete response and up to about 50 Gy for a partial response (NCCN 30-50 Gy), to an involved-site volume."
@@ -357,7 +394,8 @@
     },
     {
      "text": "plasma EBV DNA",
-     "bold": true
+     "bold": true,
+     "concept": "ro-plasma-ebv-dna"
     },
     {
      "text": ", which tracks tumour load and response. Watch for "
@@ -535,7 +573,14 @@
      "bold": true
     },
     {
-     "text": ": 50 Gy concurrent with DeVIC (JCOG0211) and about 50 Gy after sequential asparaginase chemotherapy, which is what ILROG recommends for most combined-modality patients; the Korean CCRT-VIPD trial used 40-52.8 Gy with weekly cisplatin. Lower doses (40-45 Gy) with modern chemoradiation are being studied but are not standard. Palliation 20-36 Gy. All of these are far above the 30 Gy used for chemosensitive B-cell lymphomas."
+     "text": ": 50 Gy concurrent with DeVIC (JCOG0211) and about 50 Gy after sequential asparaginase chemotherapy, which is what ILROG recommends for most combined-modality patients; the Korean CCRT-VIPD trial used 40-52.8 Gy with "
+    },
+    {
+     "text": "weekly cisplatin",
+     "concept": "ro-concurrent-cisplatin"
+    },
+    {
+     "text": ". Lower doses (40-45 Gy) with modern chemoradiation are being studied but are not standard. Palliation 20-36 Gy. All of these are far above the 30 Gy used for chemosensitive B-cell lymphomas."
     }
    ]
   },
@@ -728,14 +773,28 @@
      "bold": true
     },
     {
-     "text": " Define the GTV from "
+     "text": " Define the "
+    },
+    {
+     "text": "GTV",
+     "concept": "ro-gross-tumour-volume"
+    },
+    {
+     "text": " from "
     },
     {
      "text": "MRI, PET-CT and endoscopy together",
      "bold": true
     },
     {
-     "text": ". The disease infiltrates submucosally well beyond what is visible, so the CTV is "
+     "text": ". The disease infiltrates submucosally well beyond what is visible, so the "
+    },
+    {
+     "text": "CTV",
+     "concept": "ro-clinical-target-volume"
+    },
+    {
+     "text": " is "
     },
     {
      "text": "wider than for B-cell lymphomas",
@@ -1006,7 +1065,12 @@
      "text": ", and for palliation. Apply "
     },
     {
-     "text": "involved-site volumes and the dose of the underlying histology",
+     "text": "involved-site volumes",
+     "bold": true,
+     "concept": "ro-involved-site-radiotherapy"
+    },
+    {
+     "text": " and the dose of the underlying histology",
      "bold": true
     },
     {
@@ -1126,6 +1190,9 @@
    ],
    "teaches": [
     "b-nt-alcl"
+   ],
+   "concepts": [
+    "ro-anaplastic-large-cell-lymphoma"
    ]
   },
   {
@@ -1178,6 +1245,9 @@
    ],
    "teaches": [
     "b-nt-alcl"
+   ],
+   "concepts": [
+    "ro-anaplastic-large-cell-lymphoma"
    ]
   },
   {
@@ -1285,6 +1355,9 @@
    ],
    "teaches": [
     "b-nt-nk-biology-rx"
+   ],
+   "concepts": [
+    "ro-nk-t-cell-lymphoma"
    ]
   },
   {
@@ -1516,6 +1589,9 @@
    ],
    "teaches": [
     "b-nt-ptld"
+   ],
+   "concepts": [
+    "ro-ptld"
    ]
   }
  ],

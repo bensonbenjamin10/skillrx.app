@@ -48,6 +48,38 @@
   "q-nd-deauville",
   "q-nd-flyer"
  ],
+ "concepts": [
+  {
+   "slug": "ro-dlbcl",
+   "name": "Diffuse large B-cell lymphoma (DLBCL)",
+   "definition": [
+    {
+     "text": "Aggressive B-cell lymphoma. Stage III to IV disease is treated with six cycles of R-CHOP, with about 60% long-term survival. It tends to relapse in its original, especially bulky, sites."
+    }
+   ],
+   "block": "b-nd-adv-intro"
+  },
+  {
+   "slug": "ro-primary-mediastinal-lymphoma",
+   "name": "Primary mediastinal B-cell lymphoma",
+   "definition": [
+    {
+     "text": "Thymic B-cell lymphoma of young women with an anterior mediastinal mass. In IELSG-37, radiation could be omitted after a complete metabolic response (Deauville 1 to 3)."
+    }
+   ],
+   "block": "b-nd-pmbcl"
+  },
+  {
+   "slug": "ro-car-t-bridging-radiation",
+   "name": "Bridging radiation before CAR-T",
+   "definition": [
+    {
+     "text": "Radiation to control lymphoma while CAR-T cells are made. Irradiate after apheresis where possible; about 36 to 40 Gy if all disease fits in a field, otherwise 20 to 30 Gy to bulky or dangerous sites."
+    }
+   ],
+   "block": "b-nd-bridge"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -100,14 +132,20 @@
     },
     {
      "text": "mantle cell lymphoma",
-     "bold": true
+     "bold": true,
+     "concept": "ro-mantle-cell-lymphoma"
     },
     {
      "text": ", and the "
     },
     {
-     "text": "T and NK/T-cell lymphomas",
+     "text": "T and ",
      "bold": true
+    },
+    {
+     "text": "NK/T-cell lymphomas",
+     "bold": true,
+     "concept": "ro-nk-t-cell-lymphoma"
     },
     {
      "text": ". This topic covers the large B-cell group; the indolent B-cell lymphomas and the T/NK lymphomas have their own topics. Risk factors worth knowing: HIV and solid organ transplantation (aggressive B-cell lymphomas), Sjögren syndrome (MZL), hepatitis C (MZL, DLBCL), "
@@ -504,7 +542,14 @@
      "bold": true
     },
     {
-     "text": " predicts better, and it is the scan that decides consolidation radiation. Residual Deauville 4-5 after chemotherapy alone carries a high progression risk, and series from Duke, Dana-Farber and British Columbia show that "
+     "text": " predicts better, and it is the scan that decides consolidation radiation. Residual "
+    },
+    {
+     "text": "Deauville",
+     "concept": "ro-deauville-score"
+    },
+    {
+     "text": " 4-5 after chemotherapy alone carries a high progression risk, and series from Duke, Dana-Farber and British Columbia show that "
     },
     {
      "text": "radiation to a PET-positive residual mass recovers much of that risk",
@@ -1231,7 +1276,12 @@
    "id": "b-nd-isrt",
    "content": [
     {
-     "text": "Involved-site radiation (ISRT)",
+     "text": "Involved-site radiation",
+     "bold": true,
+     "concept": "ro-involved-site-radiotherapy"
+    },
+    {
+     "text": " (ISRT)",
      "bold": true
     },
     {
@@ -1435,7 +1485,8 @@
       ],
       [
        {
-        "text": "4 Gy in 2 fractions"
+        "text": "4 Gy in 2 fractions",
+        "concept": "ro-low-dose-2x2-gy"
        }
       ],
       [
@@ -1571,7 +1622,14 @@
        "bold": true
       },
       {
-       "text": " suffices for many sites: an axillary CTV with AP/PA fields shaped off the lung, an inguinal node with an anterior field."
+       "text": " suffices for many sites: an axillary CTV with "
+      },
+      {
+       "text": "AP/PA",
+       "concept": "ro-parallel-opposed-fields"
+      },
+      {
+       "text": " fields shaped off the lung, an inguinal node with an anterior field."
       }
      ]
     },
@@ -1729,7 +1787,14 @@
      "bold": true
     },
     {
-     "text": ". Scrotal radiation cuts contralateral relapse to under 10%. Technique: one anterior or oblique photon or electron field with bolus covering the whole scrotum; shield the penis."
+     "text": ". Scrotal radiation cuts contralateral relapse to under 10%. Technique: one anterior or oblique photon or "
+    },
+    {
+     "text": "electron field",
+     "concept": "ro-electron-beam"
+    },
+    {
+     "text": " with bolus covering the whole scrotum; shield the penis."
     }
    ]
   },
@@ -1906,7 +1971,8 @@
     },
     {
      "text": "Ayushman Bharat PM-JAY",
-     "bold": true
+     "bold": true,
+     "concept": "ro-pm-jay"
     },
     {
      "text": ". "
@@ -2573,6 +2639,9 @@
    ],
    "teaches": [
     "b-nd-bridge"
+   ],
+   "concepts": [
+    "ro-car-t-bridging-radiation"
    ]
   },
   {
@@ -2626,6 +2695,9 @@
    ],
    "teaches": [
     "b-nd-pmbcl"
+   ],
+   "concepts": [
+    "ro-primary-mediastinal-lymphoma"
    ]
   }
  ],

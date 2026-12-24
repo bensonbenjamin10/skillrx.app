@@ -51,6 +51,48 @@
   "q-qa-gamma",
   "q-qa-online"
  ],
+ "concepts": [
+  {
+   "slug": "ro-adaptive-radiotherapy",
+   "name": "Adaptive radiotherapy",
+   "definition": [
+    {
+     "text": "Changing the plan during the course because anatomy has changed: offline (rescan and re-plan), plan of the day from a library, or online with the patient on the couch."
+    }
+   ],
+   "block": "b-qa-art-types"
+  },
+  {
+   "slug": "ro-patient-specific-qa",
+   "name": "Patient-specific QA and the gamma index",
+   "definition": [
+    {
+     "text": "Delivering the actual IMRT plan to a detector before treatment. AAPM TG-218 uses 3%/2 mm: aim for a gamma pass rate of at least 95%, and do not treat below 90% until the cause is found."
+    }
+   ],
+   "block": "b-qa-tg218"
+  },
+  {
+   "slug": "ro-record-and-verify",
+   "name": "Record-and-verify system",
+   "definition": [
+    {
+     "text": "Software that checks each fraction against the planned machine settings. False security: a wrong value entered on day one is faithfully verified every day after."
+    }
+   ],
+   "block": "b-qa-rv"
+  },
+  {
+   "slug": "ro-end-to-end-test",
+   "name": "End-to-end test",
+   "definition": [
+    {
+     "text": "A phantom with dosimeters inside is scanned, planned, checked and treated exactly like a patient. It is the strongest single test of the whole treatment chain."
+    }
+   ],
+   "block": "b-qa-e2e"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -64,14 +106,28 @@
    "id": "b-qa-shift",
    "content": [
     {
-     "text": "Conformal and IMRT treatment is a long chain of software, images and people, and QA has to follow the chain rather than test devices one at a time. Prescriptive tests (machine QA by AAPM TG-142) are still needed, but the field has moved towards "
+     "text": "Conformal and IMRT treatment is a long chain of software, images and people, and QA has to follow the chain rather than test devices one at a time. Prescriptive tests (machine QA by AAPM "
+    },
+    {
+     "text": "TG-142",
+     "concept": "ro-tg-142"
+    },
+    {
+     "text": ") are still needed, but the field has moved towards "
     },
     {
      "text": "process- and risk-based QA",
      "bold": true
     },
     {
-     "text": " (AAPM TG-100: process maps, FMEA and fault trees), safety culture, external audit and peer review. Those are covered in \"QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules\". This note goes deeper into what is special about "
+     "text": " (AAPM TG-100: process maps, FMEA and fault trees), "
+    },
+    {
+     "text": "safety culture",
+     "concept": "ro-safety-culture"
+    },
+    {
+     "text": ", external audit and peer review. Those are covered in \"QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules\". This note goes deeper into what is special about "
     },
     {
      "text": "modulated and adaptive",
@@ -108,7 +164,14 @@
      "bold": true
     },
     {
-     "text": ": document the commissioning results as the baseline and repeat key tests after every upgrade, change of beam model or new technique. Many departments run more than one system (for example a machine-specific one for tomotherapy or the MR-linac), which multiplies the work."
+     "text": ": document the commissioning results as the baseline and repeat key tests after every upgrade, change of beam model or new technique. Many departments run more than one system (for example a machine-specific one for "
+    },
+    {
+     "text": "tomotherapy",
+     "concept": "ro-tomotherapy"
+    },
+    {
+     "text": " or the MR-linac), which multiplies the work."
     }
    ]
   },
@@ -371,7 +434,14 @@
      "bold": true
     },
     {
-     "text": " of their results, and tighter criteria for SRS and SBRT. The older 3%/3 mm with field-by-field relative analysis passed nearly every plan, including some with real errors."
+     "text": " of their results, and tighter criteria for "
+    },
+    {
+     "text": "SRS",
+     "concept": "ro-stereotactic-radiosurgery"
+    },
+    {
+     "text": " and SBRT. The older 3%/3 mm with field-by-field relative analysis passed nearly every plan, including some with real errors."
     }
    ]
   },
@@ -596,7 +666,14 @@
    "id": "b-qa-review",
    "content": [
     {
-     "text": "In the Radiation Oncology Incident Learning System, roughly "
+     "text": "In the Radiation Oncology "
+    },
+    {
+     "text": "Incident Learning System",
+     "concept": "ro-incident-learning-system"
+    },
+    {
+     "text": ", roughly "
     },
     {
      "text": "a third of reported events arose in treatment planning and plan review",
@@ -688,7 +765,8 @@
     },
     {
      "text": "in vivo dosimetry",
-     "bold": true
+     "bold": true,
+     "concept": "ro-in-vivo-dosimetry"
     },
     {
      "text": " (diodes, TLD, OSLD or MOSFET on the skin), by "
@@ -839,7 +917,14 @@
       ],
       [
        {
-        "text": "Beam follows the target during delivery (gating, couch or MLC tracking)"
+        "text": "Beam follows the target during delivery ("
+       },
+       {
+        "text": "gating",
+        "concept": "ro-respiratory-gating"
+       },
+       {
+        "text": ", couch or MLC tracking)"
        }
       ],
       [
@@ -971,7 +1056,8 @@
     },
     {
      "text": "MIRAGE",
-     "bold": true
+     "bold": true,
+     "concept": "ro-mirage-trial"
     },
     {
      "text": " (Kishan, JAMA Oncol 2023), MR-guided prostate SBRT with "
@@ -1168,6 +1254,9 @@
    ],
    "teaches": [
     "b-qa-e2e"
+   ],
+   "concepts": [
+    "ro-end-to-end-test"
    ]
   },
   {
@@ -1274,6 +1363,9 @@
    "teaches": [
     "b-qa-tg218",
     "b-qa-218-table"
+   ],
+   "concepts": [
+    "ro-patient-specific-qa"
    ]
   },
   {
@@ -1385,6 +1477,9 @@
    ],
    "teaches": [
     "b-qa-rv"
+   ],
+   "concepts": [
+    "ro-record-and-verify"
    ]
   },
   {
@@ -1438,6 +1533,9 @@
    "teaches": [
     "b-qa-art-types",
     "b-qa-art-steps"
+   ],
+   "concepts": [
+    "ro-adaptive-radiotherapy"
    ]
   },
   {

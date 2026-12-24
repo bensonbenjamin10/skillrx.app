@@ -54,6 +54,88 @@
     "q-dmd-confirm",
     "q-dmd-mody"
   ],
+  "concepts": [
+    {
+      "slug": "hba1c",
+      "name": "HbA1c",
+      "definition": [
+        {
+          "text": "Average glucose over about 2 to 3 months. Reads falsely high in iron, B12 or folate deficiency and asplenia; falsely low in haemolysis, recent bleeding or transfusion, pregnancy and haemodialysis."
+        }
+      ],
+      "block": "b-dmd-hba1c"
+    },
+    {
+      "slug": "prediabetes",
+      "name": "Prediabetes",
+      "definition": [
+        {
+          "text": "Glucose above normal but below diabetes (ADA): fasting 100 to 125 mg/dL, 2-hour OGTT value 140 to 199 mg/dL, or HbA1c 5.7% to 6.4%."
+        }
+      ],
+      "block": "b-dmd-criteria"
+    },
+    {
+      "slug": "type-1-diabetes",
+      "name": "Type 1 diabetes",
+      "definition": [
+        {
+          "text": "Autoimmune loss of beta cells, marked by antibodies to GAD65, IA-2, insulin or ZnT8. More than half of new cases now start in adults, where it is often mislabelled type 2."
+        }
+      ],
+      "block": "b-dmd-t1-stages"
+    },
+    {
+      "slug": "type-2-diabetes",
+      "name": "Type 2 diabetes",
+      "definition": [
+        {
+          "text": "Progressive loss of beta-cell insulin secretion on a background of insulin resistance; about 90% of adult diabetes. Lean adults can get it too."
+        }
+      ],
+      "block": "b-dmd-classes"
+    },
+    {
+      "slug": "mody",
+      "name": "MODY (monogenic diabetes)",
+      "definition": [
+        {
+          "text": "Suspect it in antibody-negative diabetes with preserved C-peptide across generations. HNF1A patients can often move to a sulfonylurea; GCK patients may need no treatment."
+        }
+      ],
+      "block": "b-dmd-mody-trap"
+    },
+    {
+      "slug": "fibrocalculous-pancreatic-diabetes",
+      "name": "Fibrocalculous pancreatic diabetes",
+      "definition": [
+        {
+          "text": "Diabetes of tropical chronic pancreatitis: a young lean person with abdominal pain, steatorrhoea and large duct stones. Usually needs insulin, yet ketoacidosis is rare; pancreatic cancer risk is high."
+        }
+      ],
+      "block": "b-dmd-india-fcpd"
+    },
+    {
+      "slug": "c-peptide",
+      "name": "C-peptide",
+      "definition": [
+        {
+          "text": "Marker of the body's own insulin. More than 3 years after diagnosis, a random level below 200 pmol/L means type 1 diabetes; above 600 pmol/L makes type 2 or MODY likely."
+        }
+      ],
+      "block": "b-dmd-cpeptide-pearl"
+    },
+    {
+      "slug": "asian-indian-phenotype",
+      "name": "Asian Indian (thin-fat) phenotype",
+      "definition": [
+        {
+          "text": "More body and visceral fat and less muscle at the same BMI, so diabetes comes earlier. BMI 23 is overweight and 25 obese; waist 90 cm in men and 80 cm in women marks abdominal obesity."
+        }
+      ],
+      "block": "b-dmd-phenotype"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -74,7 +156,14 @@
           "bold": true
         },
         {
-          "text": ". The diagnostic cut-offs are not arbitrary. They sit where the risk of diabetic retinopathy starts to climb steeply, so a person above them carries the risk of the specific microvascular complications of diabetes. Below them, but above normal, lies prediabetes: a state of high risk for diabetes and for cardiovascular disease, not a disease of its own."
+          "text": ". The diagnostic cut-offs are not arbitrary. They sit where the risk of "
+        },
+        {
+          "text": "diabetic retinopathy",
+          "concept": "diabetic-retinopathy"
+        },
+        {
+          "text": " starts to climb steeply, so a person above them carries the risk of the specific microvascular complications of diabetes. Below them, but above normal, lies prediabetes: a state of high risk for diabetes and for cardiovascular disease, not a disease of its own."
         }
       ]
     },
@@ -251,7 +340,21 @@
           "bold": true
         },
         {
-          "text": ") with one more risk factor: a first-degree relative with diabetes, a high-risk ethnic group, cardiovascular disease, hypertension, HDL below 35 mg/dL or triglycerides above 250 mg/dL, polycystic ovary syndrome, physical inactivity, or acanthosis nigricans. Also screen people with prediabetes (yearly), women with past gestational diabetes (at least every 3 years for life), people with HIV, and those on drugs that raise glucose, such as glucocorticoids and atypical antipsychotics. A normal result is repeated at least every 3 years."
+          "text": ") with one more risk factor: a first-degree relative with diabetes, a high-risk ethnic group, cardiovascular disease, hypertension, HDL below 35 mg/dL or triglycerides above 250 mg/dL, polycystic ovary syndrome, physical inactivity, or "
+        },
+        {
+          "text": "acanthosis nigricans",
+          "concept": "acanthosis-nigricans"
+        },
+        {
+          "text": ". Also screen people with prediabetes (yearly), women with past "
+        },
+        {
+          "text": "gestational diabetes",
+          "concept": "gestational-diabetes"
+        },
+        {
+          "text": " (at least every 3 years for life), people with HIV, and those on drugs that raise glucose, such as glucocorticoids and atypical antipsychotics. A normal result is repeated at least every 3 years."
         }
       ]
     },
@@ -615,7 +718,14 @@
               "bold": true
             },
             {
-              "text": " Cushing syndrome, acromegaly, phaeochromocytoma, glucagonoma, somatostatinoma, hyperthyroidism, primary aldosteronism."
+              "text": " Cushing syndrome, acromegaly, phaeochromocytoma, glucagonoma, somatostatinoma, hyperthyroidism, "
+            },
+            {
+              "text": "primary aldosteronism",
+              "concept": "primary-aldosteronism"
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -639,7 +749,14 @@
               "bold": true
             },
             {
-              "text": " Down, Turner, Klinefelter, Prader-Willi, Wolfram (diabetes insipidus, diabetes mellitus, optic atrophy, deafness)."
+              "text": " Down, Turner, Klinefelter, Prader-Willi, Wolfram ("
+            },
+            {
+              "text": "diabetes insipidus",
+              "concept": "diabetes-insipidus"
+            },
+            {
+              "text": ", diabetes mellitus, optic atrophy, deafness)."
             }
           ]
         },
@@ -666,7 +783,14 @@
           "bold": true
         },
         {
-          "text": " is a form of tropical chronic pancreatitis described mostly from southern India (Kerala, Tamil Nadu), Bangladesh and parts of Africa. The picture: a "
+          "text": " is a form of "
+        },
+        {
+          "text": "tropical chronic pancreatitis",
+          "concept": "tropical-pancreatitis"
+        },
+        {
+          "text": " described mostly from southern India (Kerala, Tamil Nadu), Bangladesh and parts of Africa. The picture: a "
         },
         {
           "text": "young, lean person from a poor background, recurrent abdominal pain from childhood, steatorrhoea, and large calculi in the pancreatic ducts on a plain abdominal X-ray",
@@ -838,7 +962,21 @@
           "bold": true
         },
         {
-          "text": ", and think of Addison disease, pernicious anaemia and vitiligo."
+          "text": ", and think of "
+        },
+        {
+          "text": "Addison disease",
+          "concept": "addison-disease"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "pernicious anaemia",
+          "concept": "pernicious-anaemia"
+        },
+        {
+          "text": " and vitiligo."
         }
       ]
     },
@@ -1315,6 +1453,9 @@
       ],
       "teaches": [
         "b-dmd-hba1c"
+      ],
+      "concepts": [
+        "hba1c"
       ]
     },
     {
@@ -1536,6 +1677,9 @@
       ],
       "teaches": [
         "b-dmd-india-fcpd"
+      ],
+      "concepts": [
+        "fibrocalculous-pancreatic-diabetes"
       ]
     },
     {
@@ -1702,6 +1846,9 @@
       "teaches": [
         "b-dmd-screen",
         "b-dmd-phenotype"
+      ],
+      "concepts": [
+        "asian-indian-phenotype"
       ]
     }
   ],

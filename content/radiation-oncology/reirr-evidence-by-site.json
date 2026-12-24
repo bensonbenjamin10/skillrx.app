@@ -46,6 +46,28 @@
   "q-rs-gortec",
   "q-rs-1205"
  ],
+ "concepts": [
+  {
+   "slug": "ro-miri-classes",
+   "name": "MIRI classes for head and neck reirradiation",
+   "definition": [
+    {
+     "text": "Classes for IMRT reirradiation. I: over 2 years and resected, 2-year survival about 60%. II: about 40%. III: 2 years or less with a feeding tube or tracheostomy, under 20%."
+    }
+   ],
+   "block": "b-rs-miri"
+  },
+  {
+   "slug": "ro-rtog-1205",
+   "name": "RTOG 1205 trial",
+   "definition": [
+    {
+     "text": "Randomised trial in recurrent high-grade glioma: adding reirradiation, 35 Gy in 10 fractions, to bevacizumab improved progression-free but not overall survival (about 10 months in both arms)."
+    }
+   ],
+   "block": "b-rs-gbm"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -391,8 +413,13 @@
      "text": " is encased (see the CBOS index in the note 'Reirradiation: ESTRO-EORTC definitions, tissue recovery and cumulative EQD2'). For palliation, the "
     },
     {
-     "text": "RTOG quad shot",
+     "text": "RTOG ",
      "bold": true
+    },
+    {
+     "text": "quad shot",
+     "bold": true,
+     "concept": "ro-quad-shot"
     },
     {
      "text": " (3.7 Gy twice daily for 2 days, repeated every 3 to 4 weeks for up to three cycles) relieves symptoms with little toxicity."
@@ -536,7 +563,14 @@
      "bold": true
     },
     {
-     "text": " (about 10 months in both arms). Brainstem and optic PRV maxima were held to about 24 and 20 Gy. The EORTC "
+     "text": " (about 10 months in both arms). Brainstem and optic "
+    },
+    {
+     "text": "PRV",
+     "concept": "ro-planning-risk-volume"
+    },
+    {
+     "text": " maxima were held to about 24 and 20 Gy. The EORTC "
     },
     {
      "text": "LEGATO",
@@ -653,7 +687,8 @@
     },
     {
      "text": "RTOG 90-05",
-     "bold": true
+     "bold": true,
+     "concept": "ro-rtog-90-05"
     },
     {
      "text": " (Shaw, IJROBP 2000): in recurrent primary tumours and metastases after prior radiation, the maximum tolerated doses were "
@@ -663,7 +698,14 @@
      "bold": true
     },
     {
-     "text": " for lesions up to 2 cm, 2.1 to 3 cm and 3.1 to 4 cm; radionecrosis rose to about 11% at 2 years and was commoner with larger lesions. A "
+     "text": " for lesions up to 2 cm, 2.1 to 3 cm and 3.1 to 4 cm; "
+    },
+    {
+     "text": "radionecrosis",
+     "concept": "ro-radionecrosis"
+    },
+    {
+     "text": " rose to about 11% at 2 years and was commoner with larger lesions. A "
     },
     {
      "text": "second radiosurgery to the same metastasis",
@@ -741,7 +783,8 @@
     },
     {
      "text": "multicatheter interstitial brachytherapy",
-     "bold": true
+     "bold": true,
+     "concept": "ro-multicatheter-brachytherapy"
     },
     {
      "text": " (GEC-ESTRO pooled analysis of 217 women: local control about 93%, good or excellent cosmesis in about 85%). "
@@ -767,15 +810,25 @@
    "id": "b-rs-chestwall",
    "content": [
     {
-     "text": "Chest wall recurrence after mastectomy and postmastectomy radiation",
+     "text": "Chest wall recurrence after mastectomy and ",
      "bold": true
+    },
+    {
+     "text": "postmastectomy radiation",
+     "bold": true,
+     "concept": "ro-postmastectomy-radiation"
     },
     {
      "text": " is usually treated with excision where possible and then reirradiation, because uncontrolled chest wall disease is miserable. Two approaches: "
     },
     {
-     "text": "radiation with hyperthermia",
+     "text": "radiation with ",
      "bold": true
+    },
+    {
+     "text": "hyperthermia",
+     "bold": true,
+     "concept": "ro-hyperthermia"
     },
     {
      "text": ", typically 8 fractions of 4 Gy twice weekly with weekly hyperthermia (Linthorst: after excision, 5-year local control about 78%; for unresectable disease, complete response about 70% but 3-year local control about 40%; late grade 3 toxicity under about 12%), or "
@@ -1048,7 +1101,14 @@
      "bold": true
     },
     {
-     "text": " out of the field, use a full bladder or belly board, and combine with "
+     "text": " out of the field, use a full bladder or "
+    },
+    {
+     "text": "belly board",
+     "concept": "ro-belly-board"
+    },
+    {
+     "text": ", and combine with "
     },
     {
      "text": "IORT",
@@ -1404,6 +1464,9 @@
    ],
    "teaches": [
     "b-rs-miri"
+   ],
+   "concepts": [
+    "ro-miri-classes"
    ]
   },
   {
@@ -1456,6 +1519,9 @@
    ],
    "teaches": [
     "b-rs-gbm"
+   ],
+   "concepts": [
+    "ro-rtog-1205"
    ]
   },
   {

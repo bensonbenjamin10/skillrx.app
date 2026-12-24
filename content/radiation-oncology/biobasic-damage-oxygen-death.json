@@ -45,6 +45,38 @@
   "q-bb2-oer",
   "q-bb2-mc"
  ],
+ "concepts": [
+  {
+   "slug": "ro-oxygen-enhancement-ratio",
+   "name": "Oxygen enhancement ratio (OER)",
+   "definition": [
+    {
+     "text": "Dose needed in hypoxia divided by dose needed in air for the same effect. About 2.5 to 3 for x-rays at high single doses, falling with LET to close to 1 for alpha particles."
+    }
+   ],
+   "block": "b-bb2-oer"
+  },
+  {
+   "slug": "ro-linear-energy-transfer",
+   "name": "Linear energy transfer (LET)",
+   "definition": [
+    {
+     "text": "Energy a particle deposits per micrometre of track. Megavoltage photons are low-LET (0.2 to 2 keV/µm), carbon ions reach tens to over 100; RBE peaks near 100 keV/µm."
+    }
+   ],
+   "block": "b-bb2-let"
+  },
+  {
+   "slug": "ro-reoxygenation",
+   "name": "Reoxygenation",
+   "definition": [
+    {
+     "text": "Return of oxygen to hypoxic tumour cells during treatment, as oxic cells die, the tumour shrinks and closed vessels reopen. It takes hours to days, so one to five large fractions leave little time."
+    }
+   ],
+   "block": "b-bb2-reox"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -58,7 +90,14 @@
    "id": "b-bb2-action",
    "content": [
     {
-     "text": "Megavoltage photons hand their energy to fast electrons (mostly by Compton scattering), and the electrons do the damage. An electron can ionise DNA itself ("
+     "text": "Megavoltage photons hand their energy to fast electrons (mostly by "
+    },
+    {
+     "text": "Compton scattering",
+     "concept": "ro-compton-scattering"
+    },
+    {
+     "text": "), and the electrons do the damage. An electron can ionise DNA itself ("
     },
     {
      "text": "direct action",
@@ -174,7 +213,11 @@
       ],
       [
        {
-        "text": "Non-homologous end joining: Ku70/80, DNA-PKcs, ligase IV; fast and error-prone"
+        "text": "Non-homologous end joining",
+        "concept": "ro-non-homologous-end-joining"
+       },
+       {
+        "text": ": Ku70/80, DNA-PKcs, ligase IV; fast and error-prone"
        }
       ],
       [
@@ -194,7 +237,11 @@
       ],
       [
        {
-        "text": "Homologous recombination: BRCA1, BRCA2, RAD51, using the sister chromatid; slow and accurate"
+        "text": "Homologous recombination",
+        "concept": "ro-homologous-recombination"
+       },
+       {
+        "text": ": BRCA1, BRCA2, RAD51, using the sister chromatid; slow and accurate"
        }
       ],
       [
@@ -390,7 +437,14 @@
      "bold": true
     },
     {
-     "text": " at high single doses; several studies find it somewhat smaller, perhaps about 2 to 2.5, at the low doses per fraction used clinically (Palcic and Skarsgard 1984), possibly because cells in the most sensitive cycle phases show less oxygen effect. It falls with rising LET: about 1.6 for fast neutrons and close to "
+     "text": " at high single doses; several studies find it somewhat smaller, perhaps about 2 to 2.5, at the low doses per fraction used clinically (Palcic and Skarsgard 1984), possibly because cells in the most sensitive cycle phases show less oxygen effect. It falls with rising LET: about 1.6 for "
+    },
+    {
+     "text": "fast neutrons",
+     "concept": "ro-fast-neutron-therapy"
+    },
+    {
+     "text": " and close to "
     },
     {
      "text": "1",
@@ -660,7 +714,14 @@
      "bold": true
     },
     {
-     "text": ", every cell sees the oxic SF2 and survivors are about 0.42: TCP about "
+     "text": ", every cell sees the oxic SF2 and survivors are about 0.42: "
+    },
+    {
+     "text": "TCP",
+     "concept": "ro-tumour-control-probability"
+    },
+    {
+     "text": " about "
     },
     {
      "text": "66%",
@@ -761,7 +822,8 @@
     },
     {
      "text": "mitotic catastrophe",
-     "bold": true
+     "bold": true,
+     "concept": "ro-mitotic-catastrophe"
     },
     {
      "text": ": with unrepaired or misrepaired breaks they try to divide, chromosomes fail to separate, and the cells form micronuclei and giant multinucleate forms before dying or arresting for good, sometimes after one or more divisions. Death is therefore "
@@ -934,7 +996,8 @@
    "content": [
     {
      "text": "Senescence",
-     "bold": true
+     "bold": true,
+     "concept": "ro-senescence"
     },
     {
      "text": " is double-edged. A senescent cell will never divide again, so for tumour control it is as good as dead, and its secretions (the senescence-associated secretory phenotype) call in immune cells. But persistent senescent cells in normal tissue keep up inflammation and are linked with fibrosis of lung, heart and vessels, and with bone damage. Drugs that clear senescent cells (senolytics) are being studied to keep the early benefit without the chronic harm."
@@ -953,7 +1016,14 @@
      "bold": true
     },
     {
-     "text": " pathway senses, leading to type I interferon. Dying cells display calreticulin and release ATP and HMGB1 (immunogenic cell death), and surviving tumour cells raise MHC class I. Radiation can also recruit regulatory T cells and myeloid suppressor cells. Lymphocytes, especially B cells, are among the most radiosensitive cells in the body, while macrophages and dendritic cells are more resistant. The balance depends on dose and fractionation; the detail is in 'Radiation and the immune system: in situ vaccination, immunogenic cell death, cGAS-STING and the abscopal effect'."
+     "text": " pathway senses, leading to type I interferon. Dying cells display calreticulin and release ATP and HMGB1 ("
+    },
+    {
+     "text": "immunogenic cell death",
+     "concept": "ro-immunogenic-cell-death"
+    },
+    {
+     "text": "), and surviving tumour cells raise MHC class I. Radiation can also recruit regulatory T cells and myeloid suppressor cells. Lymphocytes, especially B cells, are among the most radiosensitive cells in the body, while macrophages and dendritic cells are more resistant. The balance depends on dose and fractionation; the detail is in 'Radiation and the immune system: in situ vaccination, immunogenic cell death, cGAS-STING and the abscopal effect'."
     }
    ]
   },
@@ -1328,6 +1398,9 @@
    "teaches": [
     "b-bb2-worked",
     "b-bb2-reox"
+   ],
+   "concepts": [
+    "ro-reoxygenation"
    ]
   },
   {

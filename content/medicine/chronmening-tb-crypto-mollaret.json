@@ -52,6 +52,28 @@
     "q-chm-define",
     "q-chm-tbm"
   ],
+  "concepts": [
+    {
+      "slug": "tb-meningitis",
+      "name": "TB meningitis",
+      "definition": [
+        {
+          "text": "Builds over 1 to 4 weeks: headache, fever, vomiting, then drowsiness, sixth nerve palsy, low sodium and hydrocephalus. A negative Xpert Ultra does not rule it out; repeat with a large volume."
+        }
+      ],
+      "block": "b-chm-tbm-dx"
+    },
+    {
+      "slug": "chronic-meningitis",
+      "name": "Chronic meningitis",
+      "definition": [
+        {
+          "text": "Meningeal inflammation with a raised CSF white count for 4 weeks or more: slow headache, confusion, cranial nerve palsies (the sixth most often), hydrocephalus, seizures or radicular pain."
+        }
+      ],
+      "block": "b-chm-define"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -159,7 +181,14 @@
                 "bold": true
               },
               {
-                "text": "; Angiostrongylus and Gnathostoma (eosinophilic); free-living amoebae"
+                "text": "; "
+              },
+              {
+                "text": "Angiostrongylus",
+                "concept": "eosinophilic-meningitis"
+              },
+              {
+                "text": " and Gnathostoma (eosinophilic); free-living amoebae"
               }
             ]
           ]
@@ -206,10 +235,18 @@
               },
               {
                 "text": "Behçet disease",
-                "bold": true
+                "bold": true,
+                "concept": "behcet-syndrome"
               },
               {
-                "text": ", vasculitis and lupus, IgG4-related disease, Vogt-Koyanagi-Harada, drugs"
+                "text": ", vasculitis and lupus, "
+              },
+              {
+                "text": "IgG4-related disease",
+                "concept": "igg4-related-disease"
+              },
+              {
+                "text": ", Vogt-Koyanagi-Harada, drugs"
               }
             ]
           ]
@@ -292,10 +329,18 @@
         },
         {
           "text": "cryptococcal antigen",
-          "bold": true
+          "bold": true,
+          "concept": "cryptococcal-antigen"
         },
         {
-          "text": "; VDRL; and "
+          "text": "; "
+        },
+        {
+          "text": "VDRL",
+          "concept": "syphilis-serology"
+        },
+        {
+          "text": "; and "
         },
         {
           "text": "cytology on at least 10 mL",
@@ -413,7 +458,14 @@
             ],
             [
               {
-                "text": "Nocardia, Actinomyces, Brucella, early TB, lupus, chemical meningitis"
+                "text": "Nocardia, "
+              },
+              {
+                "text": "Actinomyces",
+                "concept": "actinomycosis"
+              },
+              {
+                "text": ", Brucella, early TB, lupus, chemical meningitis"
               }
             ]
           ]
@@ -521,7 +573,16 @@
             ],
             [
               {
-                "text": "2 months of HRZE, then 10 months of HRE",
+                "text": "2 months of ",
+                "bold": true
+              },
+              {
+                "text": "HRZE",
+                "bold": true,
+                "concept": "standard-tb-regimen"
+              },
+              {
+                "text": ", then 10 months of HRE",
                 "bold": true
               },
               {
@@ -827,7 +888,8 @@
       "content": [
         {
           "text": "Cryptococcal meningitis",
-          "bold": true
+          "bold": true,
+          "concept": "cryptococcal-meningitis"
         },
         {
           "text": " is the other big chronic cause: weeks of headache in a person with HIV and a CD4 count under 100, very high opening pressure and few cells. "
@@ -982,6 +1044,9 @@
       ],
       "teaches": [
         "b-chm-define"
+      ],
+      "concepts": [
+        "chronic-meningitis"
       ]
     },
     {
@@ -1092,6 +1157,9 @@
       "teaches": [
         "b-chm-tbm-rx",
         "b-chm-tbm-dx"
+      ],
+      "concepts": [
+        "tb-meningitis"
       ]
     },
     {
@@ -1145,6 +1213,9 @@
       ],
       "teaches": [
         "b-chm-tbm-dx"
+      ],
+      "concepts": [
+        "tb-meningitis"
       ]
     },
     {

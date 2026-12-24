@@ -55,6 +55,38 @@
     "q-heat-exhaustion",
     "q-heat-cwi"
   ],
+  "concepts": [
+    {
+      "slug": "heat-stroke",
+      "name": "Heat stroke",
+      "definition": [
+        {
+          "text": "Overheating with brain dysfunction: any confusion, odd behaviour, unsteadiness, seizure or coma in a hot patient, even if a late temperature reads below 40°C. Cool at once."
+        }
+      ],
+      "block": "b-heat-cns-pearl"
+    },
+    {
+      "slug": "exertional-heat-stroke",
+      "name": "Exertional heat stroke",
+      "definition": [
+        {
+          "text": "Heat stroke in young, fit people within hours of exertion; often still sweating. Brings rhabdomyolysis, AKI, DIC and liver injury. Best cooling: cold-water immersion on site."
+        }
+      ],
+      "block": "b-heat-classic-ex"
+    },
+    {
+      "slug": "heat-exhaustion",
+      "name": "Heat exhaustion",
+      "definition": [
+        {
+          "text": "Fatigue, headache, nausea and dizziness in the heat with a normal mental state; core usually below 40°C. Rest in shade, cool, give fluids; recovers within hours. Confusion means heat stroke."
+        }
+      ],
+      "block": "b-heat-minor"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -134,7 +166,18 @@
           "id": "r4",
           "cells": [
             "**Drugs that impair sweating or thirst**",
-            "Anticholinergics, antihistamines, tricyclics, antipsychotics, phenothiazines"
+            [
+              {
+                "text": "Anticholinergics, antihistamines, "
+              },
+              {
+                "text": "tricyclics",
+                "concept": "tricyclic-antidepressants"
+              },
+              {
+                "text": ", antipsychotics, phenothiazines"
+              }
+            ]
           ]
         },
         {
@@ -262,7 +305,15 @@
         {
           "id": "r4",
           "cells": [
-            "Heat syncope",
+            [
+              {
+                "text": "Heat "
+              },
+              {
+                "text": "syncope",
+                "concept": "syncope"
+              }
+            ],
             "Fainting from pooled blood in dilated skin vessels after standing",
             "Lie flat, cool, oral fluids; check for another cause"
           ]
@@ -392,11 +443,19 @@
           "bold": true
         },
         {
-          "text": ", meningitis or encephalitis, sepsis, thyroid storm, "
+          "text": ", meningitis or encephalitis, sepsis, "
+        },
+        {
+          "text": "thyroid storm",
+          "concept": "thyroid-storm"
+        },
+        {
+          "text": ", "
         },
         {
           "text": "sympathomimetic poisoning",
-          "bold": true
+          "bold": true,
+          "concept": "sympathomimetic-toxidrome"
         },
         {
           "text": " with cocaine, amphetamines or MDMA, "
@@ -513,7 +572,14 @@
           "bold": true
         },
         {
-          "text": " to avoid overshooting into hypothermia. Shivering can be controlled with a benzodiazepine. "
+          "text": " to avoid overshooting into "
+        },
+        {
+          "text": "hypothermia",
+          "concept": "hypothermia"
+        },
+        {
+          "text": ". Shivering can be controlled with a benzodiazepine. "
         },
         {
           "text": "Antipyretics do not work",
@@ -564,7 +630,21 @@
           "bold": true
         },
         {
-          "text": " with transaminases that peak at 24 to 72 hours, hypoglycaemia, ARDS and myocardial injury. Give fluids guided by perfusion, not by formula: many patients need only 1 to 2 L, and overload is easy in the elderly. Repeat creatine kinase, potassium, creatinine, clotting and liver tests over the first 3 days."
+          "text": " with transaminases that peak at 24 to 72 hours, hypoglycaemia, ARDS and "
+        },
+        {
+          "text": "myocardial injury",
+          "concept": "myocardial-injury"
+        },
+        {
+          "text": ". Give fluids guided by perfusion, not by formula: many patients need only 1 to 2 L, and overload is easy in the elderly. Repeat "
+        },
+        {
+          "text": "creatine kinase",
+          "concept": "creatine-kinase"
+        },
+        {
+          "text": ", potassium, creatinine, clotting and liver tests over the first 3 days."
         }
       ]
     },
@@ -939,7 +1019,14 @@
           "bold": true
         },
         {
-          "text": ", ice and cold water stocks, ORS corners, and reporting of each suspected heat stroke case and death to the state NPCCHH nodal officer. The national programme's guidance asks hospitals to use "
+          "text": ", ice and cold water stocks, "
+        },
+        {
+          "text": "ORS",
+          "concept": "oral-rehydration-solution"
+        },
+        {
+          "text": " corners, and reporting of each suspected heat stroke case and death to the state NPCCHH nodal officer. The national programme's guidance asks hospitals to use "
         },
         {
           "text": "rapid cooling",
@@ -1128,6 +1215,10 @@
       "teaches": [
         "b-heat-minor",
         "b-heat-cns-pearl"
+      ],
+      "concepts": [
+        "heat-stroke",
+        "heat-exhaustion"
       ]
     },
     {
@@ -1185,6 +1276,9 @@
       "teaches": [
         "b-heat-classic-ex",
         "b-heat-trap"
+      ],
+      "concepts": [
+        "exertional-heat-stroke"
       ]
     },
     {

@@ -56,6 +56,48 @@
     "q-eff-light",
     "q-eff-tb"
   ],
+  "concepts": [
+    {
+      "slug": "pleural-effusion",
+      "name": "Pleural effusion",
+      "definition": [
+        {
+          "text": "Fluid in the pleural space. Transudates come from pressure imbalance (heart failure, cirrhosis, nephrotic syndrome); exudates from diseased pleura. TB is India's commonest cause of an exudate."
+        }
+      ],
+      "block": "b-eff-intro"
+    },
+    {
+      "slug": "lights-criteria",
+      "name": "Light's criteria",
+      "definition": [
+        {
+          "text": "Pleural fluid is an exudate if any one is met: fluid to serum protein ratio above 0.5, fluid to serum LDH ratio above 0.6, or fluid LDH above two-thirds of the upper limit of normal for serum."
+        }
+      ],
+      "block": "b-eff-light-list"
+    },
+    {
+      "slug": "tuberculous-pleurisy",
+      "name": "Tuberculous pleural effusion",
+      "definition": [
+        {
+          "text": "Lymphocytic exudate with ADA above 40 U/L supports TB pleurisy in India. Send NAAT and liquid culture as well. Low ADA in an older smoker is cancer until proved otherwise."
+        }
+      ],
+      "block": "b-eff-india-ada"
+    },
+    {
+      "slug": "malignant-pleural-effusion",
+      "name": "Malignant pleural effusion",
+      "definition": [
+        {
+          "text": "Often large and recurrent, mostly from lung or breast cancer or lymphoma. Cytology is positive in about 60% on the first sample. Control with talc pleurodesis or an indwelling pleural catheter."
+        }
+      ],
+      "block": "b-eff-malig"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -170,8 +212,13 @@
           "text": " A white hemithorax with the mediastinum central or pulled toward it means collapse behind a blocked bronchus or a fixed, encased mediastinum: "
         },
         {
-          "text": "think of lung cancer or mesothelioma",
+          "text": "think of lung cancer or ",
           "bold": true
+        },
+        {
+          "text": "mesothelioma",
+          "bold": true,
+          "concept": "mesothelioma"
         },
         {
           "text": "."
@@ -312,7 +359,12 @@
         {
           "id": "r-4",
           "cells": [
-            "Peritoneal dialysis",
+            [
+              {
+                "text": "Peritoneal dialysis",
+                "concept": "peritoneal-dialysis"
+              }
+            ],
             "Pulmonary embolism (can be either)"
           ]
         },
@@ -439,7 +491,15 @@
           "cells": [
             "Cells",
             "Eosinophils above 10%",
-            "Air or blood in the pleural space, drugs, parasites, benign asbestos effusion, EGPA"
+            [
+              {
+                "text": "Air or blood in the pleural space, drugs, parasites, benign asbestos effusion, "
+              },
+              {
+                "text": "EGPA",
+                "concept": "egpa"
+              }
+            ]
           ]
         },
         {
@@ -564,7 +624,14 @@
           "bold": true
         },
         {
-          "text": " is the workhorse test for TB pleurisy in India, and ICMR's INDEX-TB guidelines support it in a high-burden setting, where its positive predictive value is high. Send fluid for "
+          "text": " is the workhorse test for TB pleurisy in India, and ICMR's INDEX-TB guidelines support it in a high-burden setting, where its "
+        },
+        {
+          "text": "positive predictive value",
+          "concept": "positive-predictive-value"
+        },
+        {
+          "text": " is high. Send fluid for "
         },
         {
           "text": "NAAT and liquid culture",
@@ -690,7 +757,14 @@
           "bold": true
         },
         {
-          "text": " come mostly from lung and breast cancer, lymphoma and ovarian and gastric cancer, and from "
+          "text": " come mostly from lung and breast cancer, lymphoma and ovarian and "
+        },
+        {
+          "text": "gastric cancer",
+          "concept": "gastric-cancer"
+        },
+        {
+          "text": ", and from "
         },
         {
           "text": "mesothelioma",
@@ -779,7 +853,14 @@
           "bold": true
         },
         {
-          "text": ", LAM, TB or filariasis. Treat with a low-fat diet with medium-chain triglycerides, octreotide, and duct ligation or embolisation if it persists. Pseudochylothorax is a long-standing effusion (old TB, rheumatoid) rich in "
+          "text": ", LAM, TB or "
+        },
+        {
+          "text": "filariasis",
+          "concept": "lymphatic-filariasis"
+        },
+        {
+          "text": ". Treat with a low-fat diet with medium-chain triglycerides, octreotide, and duct ligation or embolisation if it persists. Pseudochylothorax is a long-standing effusion (old TB, rheumatoid) rich in "
         },
         {
           "text": "cholesterol (above 200 mg/dL) with cholesterol crystals",
@@ -834,7 +915,8 @@
         },
         {
           "text": "Oesophageal rupture",
-          "bold": true
+          "bold": true,
+          "concept": "boerhaave-syndrome"
         },
         {
           "text": " gives a left effusion with very low pH and salivary amylase. "
@@ -865,7 +947,14 @@
           "bold": true
         },
         {
-          "text": " is an ovarian fibroma with ascites and a right effusion that go after removal. Drugs (amiodarone, methotrexate, nitrofurantoin, dasatinib) and the post-cardiac injury syndrome cause exudates too."
+          "text": " is an ovarian fibroma with ascites and a right effusion that go after removal. Drugs (amiodarone, methotrexate, "
+        },
+        {
+          "text": "nitrofurantoin",
+          "concept": "nitrofurantoin"
+        },
+        {
+          "text": ", dasatinib) and the post-cardiac injury syndrome cause exudates too."
         }
       ]
     },
@@ -1268,6 +1357,9 @@
       "teaches": [
         "b-eff-light-list",
         "b-eff-light"
+      ],
+      "concepts": [
+        "lights-criteria"
       ]
     },
     {
@@ -1382,6 +1474,9 @@
       "teaches": [
         "b-eff-tb",
         "b-eff-india-ada"
+      ],
+      "concepts": [
+        "tuberculous-pleurisy"
       ]
     },
     {
@@ -1492,6 +1587,9 @@
       ],
       "teaches": [
         "b-eff-malig"
+      ],
+      "concepts": [
+        "malignant-pleural-effusion"
       ]
     },
     {

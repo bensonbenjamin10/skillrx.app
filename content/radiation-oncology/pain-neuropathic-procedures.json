@@ -47,6 +47,48 @@
     "q-pn-steroid",
     "q-pn-plexus"
   ],
+  "concepts": [
+    {
+      "slug": "ro-neuropathic-pain",
+      "name": "Neuropathic cancer pain",
+      "definition": [
+        {
+          "text": "Pain from damage to or pressure on nerves: burning, shooting or electric, with numbness or allodynia in a nerve territory. Responds less to opioids alone, so add an adjuvant analgesic."
+        }
+      ],
+      "block": "b-pn-recognise"
+    },
+    {
+      "slug": "ro-adjuvant-analgesics",
+      "name": "Gabapentin, pregabalin and other adjuvants",
+      "definition": [
+        {
+          "text": "Drugs for nerve pain. Gabapentin 100 to 300 mg at night, rising to 300 to 600 mg three times a day; pregabalin 75 mg twice a day. Reduce in renal disease; both add to opioid sedation."
+        }
+      ],
+      "block": "b-pn-adj"
+    },
+    {
+      "slug": "ro-coeliac-plexus-neurolysis",
+      "name": "Coeliac plexus neurolysis",
+      "definition": [
+        {
+          "text": "Alcohol block (percutaneous or EUS) for upper abdominal visceral pain. In pancreatic cancer it relieved pain better than drugs alone, with equal survival. Diarrhoea and hypotension are transient."
+        }
+      ],
+      "block": "b-pn-procs"
+    },
+    {
+      "slug": "ro-trismus",
+      "name": "Trismus",
+      "definition": [
+        {
+          "text": "Mouth opening of 35 mm or less. After radiation it comes from fibrosis of the masticatory muscles. Spare these muscles where the target allows and start jaw-stretching exercises early."
+        }
+      ],
+      "block": "b-pn-muscle"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -120,7 +162,8 @@
         },
         {
           "text": "radiation plexopathy",
-          "bold": true
+          "bold": true,
+          "concept": "ro-radiation-brachial-plexopathy"
         },
         {
           "text": "; and herpes zoster. Neuropathic pain responds less to opioids alone, so it is the main home of the "
@@ -402,7 +445,14 @@
             ],
             [
               {
-                "text": "Reduce skeletal events and some bone pain; jaw osteonecrosis; calcium (WHO 2018 recommends a bisphosphonate for bone pain)"
+                "text": "Reduce skeletal events and some bone pain; "
+              },
+              {
+                "text": "jaw osteonecrosis",
+                "concept": "ro-osteonecrosis-of-the-jaw"
+              },
+              {
+                "text": "; calcium (WHO 2018 recommends a bisphosphonate for bone pain)"
               }
             ]
           ]
@@ -471,7 +521,8 @@
         },
         {
           "text": "Methadone",
-          "bold": true
+          "bold": true,
+          "concept": "ro-methadone"
         },
         {
           "text": " is a "
@@ -791,7 +842,8 @@
               },
               {
                 "text": "mesothelioma",
-                "bold": true
+                "bold": true,
+                "concept": "ro-pleural-mesothelioma"
               },
               {
                 "text": " or chest wall disease"
@@ -810,7 +862,8 @@
             [
               {
                 "text": "Vertebral augmentation",
-                "bold": true
+                "bold": true,
+                "concept": "ro-vertebral-augmentation"
               },
               {
                 "text": " (kyphoplasty, vertebroplasty)"
@@ -1120,7 +1173,8 @@
         },
         {
           "text": "fentanyl patch",
-          "bold": true
+          "bold": true,
+          "concept": "ro-fentanyl-patch"
         },
         {
           "text": ". Some centres add a gabapentinoid for the neuropathic element. Plan to "
@@ -1173,7 +1227,8 @@
         },
         {
           "text": "argon plasma coagulation",
-          "bold": true
+          "bold": true,
+          "concept": "ro-argon-plasma-coagulation"
         },
         {
           "text": " or "
@@ -1447,7 +1502,14 @@
           "bold": true
         },
         {
-          "text": " to keep the shoulder moving and the hand useful, and a pain specialist for blocks or neuromodulation. Pentoxifylline with vitamin E has been tried for radiation fibrosis with limited evidence; hyperbaric oxygen did not help plexopathy in a randomised trial (Pritchard, Radiother Oncol 2001)."
+          "text": " to keep the shoulder moving and the hand useful, and a pain specialist for blocks or neuromodulation. "
+        },
+        {
+          "text": "Pentoxifylline",
+          "concept": "ro-pentoxifylline-vitamin-e"
+        },
+        {
+          "text": " with vitamin E has been tried for radiation fibrosis with limited evidence; hyperbaric oxygen did not help plexopathy in a randomised trial (Pritchard, Radiother Oncol 2001)."
         }
       ]
     },
@@ -1856,6 +1918,9 @@
       ],
       "teaches": [
         "b-pn-procs"
+      ],
+      "concepts": [
+        "ro-coeliac-plexus-neurolysis"
       ]
     },
     {
@@ -1911,6 +1976,9 @@
       ],
       "teaches": [
         "b-pn-procs"
+      ],
+      "concepts": [
+        "ro-coeliac-plexus-neurolysis"
       ]
     },
     {
@@ -2135,6 +2203,9 @@
       ],
       "teaches": [
         "b-pn-muscle"
+      ],
+      "concepts": [
+        "ro-trismus"
       ]
     }
   ],

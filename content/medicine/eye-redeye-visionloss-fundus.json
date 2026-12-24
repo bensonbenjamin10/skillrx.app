@@ -56,6 +56,58 @@
     "q-eye-angle",
     "q-eye-papill"
   ],
+  "concepts": [
+    {
+      "slug": "angle-closure-glaucoma",
+      "name": "Acute angle-closure glaucoma",
+      "definition": [
+        {
+          "text": "Severe eye pain, haloes and vomiting, with a red eye, hazy cornea and mid-dilated fixed pupil. Give IV acetazolamide and topical timolol, then pilocarpine; urgent laser iridotomy."
+        }
+      ],
+      "block": "b-eye-red-table"
+    },
+    {
+      "slug": "central-retinal-artery-occlusion",
+      "name": "Central retinal artery occlusion",
+      "definition": [
+        {
+          "text": "A stroke of the eye: sudden, painless, profound loss of vision with a pale retina and cherry-red spot. Send to a stroke service at once; over 50, look for giant cell arteritis."
+        }
+      ],
+      "block": "b-eye-crao-gca"
+    },
+    {
+      "slug": "papilloedema",
+      "name": "Papilloedema",
+      "definition": [
+        {
+          "text": "Swelling of both optic discs from raised intracranial pressure, with normal vision early. Image the brain and venous sinuses before any lumbar puncture."
+        }
+      ],
+      "block": "b-eye-fundus"
+    },
+    {
+      "slug": "roth-spots",
+      "name": "Roth spots",
+      "definition": [
+        {
+          "text": "Retinal haemorrhages with pale centres. Think of infective endocarditis; also leukaemia and severe anaemia."
+        }
+      ],
+      "block": "b-eye-fundus-clues"
+    },
+    {
+      "slug": "amaurosis-fugax",
+      "name": "Amaurosis fugax",
+      "definition": [
+        {
+          "text": "Loss of vision in one eye for minutes, like a curtain coming down. It is a TIA of the retina and needs the same urgent work-up as a stroke TIA."
+        }
+      ],
+      "block": "b-eye-loss-approach"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -155,7 +207,18 @@
               }
             ],
             "Ache, photophobia, ciliary flush, small irregular pupil",
-            "Ophthalmology; look for HLA-B27 disease, sarcoid, TB, Behçet"
+            [
+              {
+                "text": "Ophthalmology; look for "
+              },
+              {
+                "text": "HLA-B27",
+                "concept": "hla-b27"
+              },
+              {
+                "text": " disease, sarcoid, TB, Behçet"
+              }
+            ]
           ]
         },
         {
@@ -199,7 +262,15 @@
                 "bold": true
               }
             ],
-            "Deep boring pain, tender, violet hue; rheumatoid arthritis, ANCA vasculitis",
+            [
+              {
+                "text": "Deep boring pain, tender, violet hue; rheumatoid arthritis, "
+              },
+              {
+                "text": "ANCA vasculitis",
+                "concept": "anca-associated-vasculitis"
+              }
+            ],
             "Ophthalmology; treat the systemic disease"
           ]
         }
@@ -411,7 +482,8 @@
         },
         {
           "text": "giant cell arteritis",
-          "bold": true
+          "bold": true,
+          "concept": "giant-cell-arteritis"
         },
         {
           "text": " can blind the other eye within days. If GCA is likely, "
@@ -464,8 +536,13 @@
           "text": ", narrowing and nipping come first; "
         },
         {
-          "text": "flame haemorrhages, cotton wool spots and disc swelling mean a hypertensive emergency",
+          "text": "flame haemorrhages, cotton wool spots and disc swelling mean a ",
           "bold": true
+        },
+        {
+          "text": "hypertensive emergency",
+          "bold": true,
+          "concept": "hypertensive-emergency"
         },
         {
           "text": " (see \"Hypertension: measure it right, then find the damage\"). "
@@ -541,7 +618,8 @@
             [
               {
                 "text": "CMV retinitis",
-                "bold": true
+                "bold": true,
+                "concept": "cmv-retinitis"
               },
               {
                 "text": ", HIV with CD4 under 50"
@@ -694,7 +772,14 @@
           "bold": true
         },
         {
-          "text": ", and rarer metabolic causes (hypocalcaemia, myotonic dystrophy, galactosaemia, Wilson disease gives a sunflower cataract). Surgery replaces the lens with an implant: phacoemulsification, or "
+          "text": ", and rarer metabolic causes (hypocalcaemia, myotonic dystrophy, "
+        },
+        {
+          "text": "galactosaemia",
+          "concept": "galactosaemia"
+        },
+        {
+          "text": ", Wilson disease gives a sunflower cataract). Surgery replaces the lens with an implant: phacoemulsification, or "
         },
         {
           "text": "manual small-incision cataract surgery",
@@ -705,7 +790,8 @@
         },
         {
           "text": "Trachoma",
-          "bold": true
+          "bold": true,
+          "concept": "trachoma"
         },
         {
           "text": ", repeated chlamydial infection of the eyelids that scars them, turns the lashes in and blinds by scarring the cornea; it is controlled by the WHO SAFE strategy: Surgery for in-turned lashes, Antibiotics (single-dose azithromycin), Facial cleanliness and Environmental improvement."
@@ -724,7 +810,14 @@
           "bold": true
         },
         {
-          "text": " funds free cataract surgery, school eye screening and spectacles, diabetic retinopathy and glaucoma services, and eye banking. The "
+          "text": " funds free cataract surgery, school eye screening and spectacles, "
+        },
+        {
+          "text": "diabetic retinopathy",
+          "concept": "diabetic-retinopathy"
+        },
+        {
+          "text": " and glaucoma services, and eye banking. The "
         },
         {
           "text": "National Blindness and Visual Impairment Survey (2015 to 2019)",
@@ -896,6 +989,9 @@
       ],
       "teaches": [
         "b-eye-red-table"
+      ],
+      "concepts": [
+        "angle-closure-glaucoma"
       ]
     },
     {
@@ -1012,6 +1108,9 @@
       ],
       "teaches": [
         "b-eye-crao-gca"
+      ],
+      "concepts": [
+        "central-retinal-artery-occlusion"
       ]
     },
     {
@@ -1065,6 +1164,9 @@
       ],
       "teaches": [
         "b-eye-fundus"
+      ],
+      "concepts": [
+        "papilloedema"
       ]
     },
     {

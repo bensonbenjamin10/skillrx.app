@@ -52,6 +52,28 @@
     "q-ivn-crbsi",
     "q-ivn-contra"
   ],
+  "concepts": [
+    {
+      "slug": "kidney-biopsy",
+      "name": "Kidney biopsy",
+      "definition": [
+        {
+          "text": "Done when the answer changes treatment: adult nephrotic syndrome, nephritic syndrome or RPGN, unexplained AKI, lupus nephritis, a failing transplant. Not for small, scarred kidneys under about 9 cm."
+        }
+      ],
+      "block": "b-ivn-indic"
+    },
+    {
+      "slug": "central-vein-stenosis",
+      "name": "Central vein stenosis",
+      "definition": [
+        {
+          "text": "Swollen dialysis access arm with dilated veins over the chest and shoulder, usually from an old central catheter or pacemaker wire. Treat with venoplasty; avoid subclavian lines to prevent it."
+        }
+      ],
+      "block": "b-ivn-compl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -263,10 +285,22 @@
           "bold": true
         },
         {
-          "text": " usually has clot or a fibrin sheath: lock it with a thrombolytic (alteplase), or exchange it over a guidewire. Nephrologists also place "
+          "text": " usually has clot or a fibrin sheath: lock it with a thrombolytic ("
         },
         {
-          "text": "peritoneal dialysis catheters",
+          "text": "alteplase",
+          "concept": "fibrinolytic-drugs"
+        },
+        {
+          "text": "), or exchange it over a guidewire. Nephrologists also place "
+        },
+        {
+          "text": "peritoneal dialysis",
+          "bold": true,
+          "concept": "peritoneal-dialysis"
+        },
+        {
+          "text": " catheters",
           "bold": true
         },
         {
@@ -284,7 +318,8 @@
         },
         {
           "text": "catheter-related bloodstream infection",
-          "bold": true
+          "bold": true,
+          "concept": "crbsi"
         },
         {
           "text": " until proven otherwise. Take blood cultures from the catheter and a vein and give vancomycin with gram-negative cover. A lock and IV antibiotics can sometimes save the line with some organisms, but "
@@ -366,8 +401,13 @@
           "text": ", "
         },
         {
-          "text": "nephritic syndrome or rapidly progressive glomerulonephritis",
+          "text": "nephritic syndrome or ",
           "bold": true
+        },
+        {
+          "text": "rapidly progressive glomerulonephritis",
+          "bold": true,
+          "concept": "rapidly-progressive-glomerulonephritis"
         },
         {
           "text": ", AKI with an active sediment or no clear cause, "
@@ -391,7 +431,14 @@
           "bold": true
         },
         {
-          "text": " (under about 9 cm): the tissue will show only scars and the bleeding risk is higher. Other reasons to wait or choose a different route: a bleeding disorder, uncontrolled blood pressure, hydronephrosis, infection of the kidney, or a patient who cannot lie still. A single kidney is a relative caution, not a bar."
+          "text": " (under about 9 cm): the tissue will show only scars and the bleeding risk is higher. Other reasons to wait or choose a different route: a bleeding disorder, uncontrolled blood pressure, "
+        },
+        {
+          "text": "hydronephrosis",
+          "concept": "hydronephrosis"
+        },
+        {
+          "text": ", infection of the kidney, or a patient who cannot lie still. A single kidney is a relative caution, not a bar."
         }
       ]
     },
@@ -573,6 +620,9 @@
       ],
       "teaches": [
         "b-ivn-compl"
+      ],
+      "concepts": [
+        "central-vein-stenosis"
       ]
     },
     {
@@ -629,6 +679,9 @@
       ],
       "teaches": [
         "b-ivn-compl"
+      ],
+      "concepts": [
+        "central-vein-stenosis"
       ]
     },
     {
@@ -740,6 +793,9 @@
       ],
       "teaches": [
         "b-ivn-indic"
+      ],
+      "concepts": [
+        "kidney-biopsy"
       ]
     },
     {

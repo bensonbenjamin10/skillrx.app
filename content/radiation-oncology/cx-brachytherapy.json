@@ -48,6 +48,48 @@
     "q-cx-hrctv",
     "q-cx-eqd2"
   ],
+  "concepts": [
+    {
+      "slug": "ro-image-guided-adaptive-brachytherapy",
+      "name": "Image-guided adaptive brachytherapy",
+      "definition": [
+        {
+          "text": "Cervical brachytherapy prescribed to volumes on MRI with the applicator in place, not to points. The target is redrawn at each insertion as the tumour shrinks."
+        }
+      ],
+      "block": "b-cx-gec-volumes"
+    },
+    {
+      "slug": "ro-high-risk-ctv-cervix",
+      "name": "High-risk CTV (CTV-HR)",
+      "definition": [
+        {
+          "text": "Cervical brachytherapy target: residual tumour, the whole cervix and any residual pathological tissue. EMBRACE II aims for a D90 of 90 to 95 Gy EQD2, and at least 85 Gy."
+        }
+      ],
+      "block": "b-cx-embrace-table"
+    },
+    {
+      "slug": "ro-embrace-ii",
+      "name": "EMBRACE II",
+      "definition": [
+        {
+          "text": "Cervical brachytherapy protocol. Aims: CTV-HR D90 of 90 to 95 Gy, and D2cm³ under 80 Gy for bladder, 65 Gy for rectum and 70 Gy for sigmoid (EQD2, EBRT plus brachytherapy)."
+        }
+      ],
+      "block": "b-cx-embrace-table"
+    },
+    {
+      "slug": "ro-tandem-and-ovoids",
+      "name": "Tandem with ovoids or ring",
+      "definition": [
+        {
+          "text": "Intracavitary applicator for the cervix: a uterine tandem with vaginal ovoids, a ring or a cylinder. Add interstitial needles if residual disease extends into the parametrium or the geometry is poor."
+        }
+      ],
+      "block": "b-cx-applicators"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -72,7 +114,8 @@
         },
         {
           "text": "inverse square law",
-          "bold": true
+          "bold": true,
+          "concept": "ro-inverse-square-law"
         },
         {
           "text": ", before it reaches the bladder and rectum a few centimetres away. A full course of EBRT plus brachytherapy takes the tumour to "
@@ -133,7 +176,14 @@
           "bold": true
         },
         {
-          "text": " is 3 cm lateral to point A (5 cm from the midline) and stands in for the obturator nodes at the pelvic sidewall. "
+          "text": " is 3 cm lateral "
+        },
+        {
+          "text": "to point A",
+          "concept": "ro-point-a"
+        },
+        {
+          "text": " (5 cm from the midline) and stands in for the obturator nodes at the pelvic sidewall. "
         },
         {
           "text": "ICRU 38",
@@ -334,7 +384,8 @@
         },
         {
           "text": "interstitial template",
-          "bold": true
+          "bold": true,
+          "concept": "ro-interstitial-template-implant"
         },
         {
           "text": " implants (the Syed-Neblett template, or the MUPIT used in many Indian centres) treat distal vaginal disease, a narrow vagina, or bulky parametrial disease that a hybrid cannot reach."
@@ -387,7 +438,14 @@
           "bold": true
         },
         {
-          "text": " (about 3% of insertions in a large MD Anderson series, more often over age 60) and, after longer LDR or PDR implants, thromboembolism."
+          "text": " (about 3% of insertions in a large MD Anderson series, more often over age 60) and, after longer LDR or "
+        },
+        {
+          "text": "PDR",
+          "concept": "ro-pdr-brachytherapy"
+        },
+        {
+          "text": " implants, thromboembolism."
         }
       ]
     },
@@ -430,7 +488,14 @@
           "bold": true
         },
         {
-          "text": " (half-life 5.27 years, replaced about every five years). Their depth-dose patterns at the distances that matter in the cervix are close, and clinical results are comparable. Cobalt-60 HDR saves the cost and logistics of four source changes a year, which is why it suits many Indian centres; it needs heavier shielding."
+          "text": " (half-life 5.27 years, replaced about every five years). Their depth-dose patterns at the distances that matter in the cervix are close, and clinical results are comparable. "
+        },
+        {
+          "text": "Cobalt-60 HDR",
+          "concept": "ro-cobalt-60-hdr"
+        },
+        {
+          "text": " saves the cost and logistics of four source changes a year, which is why it suits many Indian centres; it needs heavier shielding."
         }
       ]
     },
@@ -613,7 +678,8 @@
         },
         {
           "text": "D2cm³",
-          "bold": true
+          "bold": true,
+          "concept": "ro-d2cc"
         },
         {
           "text": " is the minimum dose to the most exposed 2 cm³ of the organ wall (bladder, rectum, sigmoid, bowel), a measure that tracks late toxicity; D0.1cm³ marks hot spots. ICRU 89 asks for reporting of CTV-HR D90 and D98, GTV-res D98, CTV-IR D98, the OAR D2cm³ values, "
@@ -640,7 +706,12 @@
           "text": " vaginal points and the "
         },
         {
-          "text": "total reference air kerma (TRAK)",
+          "text": "total reference air kerma",
+          "bold": true,
+          "concept": "ro-trak"
+        },
+        {
+          "text": " (TRAK)",
           "bold": true
         },
         {
@@ -925,7 +996,12 @@
           "text": "The approach works. "
         },
         {
-          "text": "EMBRACE I (Pötter, Lancet Oncol 2021)",
+          "text": "EMBRACE I",
+          "bold": true,
+          "concept": "ro-embrace-i"
+        },
+        {
+          "text": " (Pötter, Lancet Oncol 2021)",
           "bold": true
         },
         {
@@ -1680,6 +1756,9 @@
       ],
       "teaches": [
         "b-cx-applicators"
+      ],
+      "concepts": [
+        "ro-tandem-and-ovoids"
       ]
     },
     {
@@ -1736,6 +1815,9 @@
       ],
       "teaches": [
         "b-cx-gec-volumes"
+      ],
+      "concepts": [
+        "ro-image-guided-adaptive-brachytherapy"
       ]
     },
     {
@@ -1901,6 +1983,10 @@
       "teaches": [
         "b-cx-embrace-table",
         "b-cx-oar-pearl"
+      ],
+      "concepts": [
+        "ro-high-risk-ctv-cervix",
+        "ro-embrace-ii"
       ]
     },
     {

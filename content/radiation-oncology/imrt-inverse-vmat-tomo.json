@@ -49,6 +49,48 @@
   "q-ip-dao",
   "q-ip-tomo"
  ],
+ "concepts": [
+  {
+   "slug": "ro-imrt",
+   "name": "Intensity-modulated radiotherapy (IMRT)",
+   "definition": [
+    {
+     "text": "Modulated beams, planned by computer from dose goals. It gains most when the target wraps round a sensitive organ or needs several dose levels; the cost is more low dose and more monitor units."
+    }
+   ],
+   "block": "b-ip-why-imrt"
+  },
+  {
+   "slug": "ro-vmat",
+   "name": "Volumetric modulated arc therapy (VMAT)",
+   "definition": [
+    {
+     "text": "IMRT given while the gantry turns, with leaf shape, dose rate and gantry speed all changing. An arc takes about 1 to 3 minutes; the price is a wider low-dose bath."
+    }
+   ],
+   "block": "b-ip-vmat"
+  },
+  {
+   "slug": "ro-tomotherapy",
+   "name": "Helical tomotherapy",
+   "definition": [
+    {
+     "text": "A 6 MV linac on a CT-style ring: a narrow fan beam rotates while the couch moves through. Long targets need no field junctions, so it suits craniospinal and total marrow treatment."
+    }
+   ],
+   "block": "b-ip-tomo"
+  },
+  {
+   "slug": "ro-simultaneous-integrated-boost",
+   "name": "Simultaneous integrated boost (SIB)",
+   "definition": [
+    {
+     "text": "Several dose levels delivered in one plan. It is one of the situations where IMRT gains most, along with targets that wrap round a sensitive organ."
+    }
+   ],
+   "block": "b-ip-why-imrt"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -137,7 +179,14 @@
        "bold": true
       },
       {
-       "text": ": independent physics check, patient-specific QA for modulated plans, transfer to record-and-verify, image-guided set-up, first-day and weekly checks."
+       "text": ": independent physics check, patient-specific QA for modulated plans, transfer to "
+      },
+      {
+       "text": "record-and-verify",
+       "concept": "ro-record-and-verify"
+      },
+      {
+       "text": ", image-guided set-up, first-day and weekly checks."
       }
      ]
     }
@@ -183,7 +232,14 @@
      "bold": true
     },
     {
-     "text": ", because Compton scattering dominates at megavoltage energies. An error of about 10% in electron density changes dose little, but a wrong curve, a large "
+     "text": ", because "
+    },
+    {
+     "text": "Compton scattering",
+     "concept": "ro-compton-scattering"
+    },
+    {
+     "text": " dominates at megavoltage energies. An error of about 10% in electron density changes dose little, but a wrong curve, a large "
     },
     {
      "text": "extended field-of-view",
@@ -227,7 +283,14 @@
      "bold": true
     },
     {
-     "text": " worsens away from the magnet centre and RF coils change immobilisation (carbon fibre and some devices are not MR-safe). MR-only planning makes a synthetic CT for dose; see \"Oncologic anatomy and imaging of the abdomen and pelvis, and MR-guided radiotherapy\"."
+     "text": " worsens away from the magnet centre and RF coils change immobilisation (carbon fibre and some devices are not MR-safe). "
+    },
+    {
+     "text": "MR-only planning",
+     "concept": "ro-synthetic-ct"
+    },
+    {
+     "text": " makes a synthetic CT for dose; see \"Oncologic anatomy and imaging of the abdomen and pelvis, and MR-guided radiotherapy\"."
     }
    ]
   },
@@ -439,7 +502,12 @@
      "text": ", where no goal can improve without another getting worse, and lets the oncologist slide between them (more parotid sparing for a little less coverage) in real time. "
     },
     {
-     "text": "Knowledge-based planning (KBP)",
+     "text": "Knowledge-based planning",
+     "bold": true,
+     "concept": "ro-knowledge-based-planning"
+    },
+    {
+     "text": " (KBP)",
      "bold": true
     },
     {
@@ -463,7 +531,8 @@
     },
     {
      "text": "Pencil-beam algorithms",
-     "bold": true
+     "bold": true,
+     "concept": "ro-dose-algorithms"
     },
     {
      "text": " with simple corrections "
@@ -1115,12 +1184,26 @@
      "cells": [
       [
        {
-        "text": "Anal canal, RTOG 0529 (Kachnic, IJROBP 2013)"
+        "text": "Anal canal, "
+       },
+       {
+        "text": "RTOG 0529",
+        "concept": "ro-rtog-0529"
+       },
+       {
+        "text": " (Kachnic, IJROBP 2013)"
        }
       ],
       [
        {
-        "text": "Dose-painted IMRT vs RTOG 98-11 history"
+        "text": "Dose-painted IMRT vs "
+       },
+       {
+        "text": "RTOG 98-11",
+        "concept": "ro-rtog-98-11"
+       },
+       {
+        "text": " history"
        }
       ],
       [
@@ -1135,7 +1218,14 @@
      "cells": [
       [
        {
-        "text": "Lung, RTOG 0617 secondary analysis (Chun, JCO 2017)"
+        "text": "Lung, "
+       },
+       {
+        "text": "RTOG 0617",
+        "concept": "ro-rtog-0617"
+       },
+       {
+        "text": " secondary analysis (Chun, JCO 2017)"
        }
       ],
       [
@@ -1641,6 +1731,9 @@
    ],
    "teaches": [
     "b-ip-tomo"
+   ],
+   "concepts": [
+    "ro-tomotherapy"
    ]
   },
   {
@@ -1693,6 +1786,9 @@
    ],
    "teaches": [
     "b-ip-vmat"
+   ],
+   "concepts": [
+    "ro-vmat"
    ]
   },
   {

@@ -47,6 +47,38 @@
     "q-npc-diplopia",
     "q-npc-9th"
   ],
+  "concepts": [
+    {
+      "slug": "ro-nasopharyngeal-carcinoma",
+      "name": "Nasopharyngeal carcinoma",
+      "definition": [
+        {
+          "text": "Cancer of the nasopharynx, endemic in southern China; almost every non-keratinising tumour carries clonal EBV. About 85 to 90% have nodes at diagnosis, often as a painless high neck lump."
+        }
+      ],
+      "block": "b-npc-cause"
+    },
+    {
+      "slug": "ro-plasma-ebv-dna",
+      "name": "Plasma EBV DNA",
+      "definition": [
+        {
+          "text": "Viral DNA fragments shed by dying tumour cells, raised in about 95% of non-keratinising nasopharyngeal cancers. Detectable levels after chemoradiation strongly predict relapse."
+        }
+      ],
+      "block": "b-npc-ebvdna"
+    },
+    {
+      "slug": "ro-fossa-of-rosenmuller",
+      "name": "Fossa of Rosenmüller",
+      "definition": [
+        {
+          "text": "Deep cleft behind the torus tubarius (pharyngeal recess) where most nasopharyngeal carcinomas begin. An early tumour can be invisible; one-sided glue ear in an adult is a clue."
+        }
+      ],
+      "block": "b-npc-box"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -253,7 +285,14 @@
           "bold": true
         },
         {
-          "text": " Lower nerves (IX to XII) are hit by a large lateral retropharyngeal node or deep parapharyngeal tumour near the jugular foramen."
+          "text": " Lower nerves (IX to XII) are hit by a large lateral "
+        },
+        {
+          "text": "retropharyngeal node",
+          "concept": "ro-retropharyngeal-nodes"
+        },
+        {
+          "text": " or deep parapharyngeal tumour near the jugular foramen."
         }
       ]
     },
@@ -622,7 +661,14 @@
           "bold": true
         },
         {
-          "text": "; the Intergroup 0099 population included about a quarter keratinising tumours, which is one reason its control arm did so badly."
+          "text": "; the "
+        },
+        {
+          "text": "Intergroup 0099",
+          "concept": "ro-intergroup-0099"
+        },
+        {
+          "text": " population included about a quarter keratinising tumours, which is one reason its control arm did so badly."
         }
       ]
     },
@@ -638,14 +684,28 @@
           "bold": true
         },
         {
-          "text": " (often p16-positive, sometimes keratinising). Small US series disagree on whether these do worse or the same as EBV-positive NPC; EBV-negative, HPV-negative tumours seem to do worst. A p16-positive tumour in the nasopharynx is "
+          "text": " (often "
+        },
+        {
+          "text": "p16-positive",
+          "concept": "ro-p16-immunohistochemistry"
+        },
+        {
+          "text": ", sometimes keratinising). Small US series disagree on whether these do worse or the same as EBV-positive NPC; EBV-negative, HPV-negative tumours seem to do worst. A p16-positive tumour in the nasopharynx is "
         },
         {
           "text": "still staged and treated as NPC",
           "bold": true
         },
         {
-          "text": ", not as HPV-positive oropharyngeal cancer, and plasma EBV DNA cannot be used to follow it."
+          "text": ", not as "
+        },
+        {
+          "text": "HPV-positive oropharyngeal cancer",
+          "concept": "ro-hpv-positive-oropharyngeal-cancer"
+        },
+        {
+          "text": ", and plasma EBV DNA cannot be used to follow it."
         }
       ]
     },
@@ -674,7 +734,14 @@
               "bold": true
             },
             {
-              "text": ": size, side and lowest level of every node; all twelve cranial nerves; ears (effusion), eyes, trismus; bone tenderness."
+              "text": ": size, side and lowest level of every node; all twelve cranial nerves; ears (effusion), eyes, "
+            },
+            {
+              "text": "trismus",
+              "concept": "ro-trismus"
+            },
+            {
+              "text": "; bone tenderness."
             }
           ]
         },
@@ -741,7 +808,14 @@
               "bold": true
             },
             {
-              "text": ": pure-tone audiometry (cisplatin and cochlear dose), dental assessment with extraction of doomed teeth, thyroid function, nutrition and weight."
+              "text": ": pure-tone audiometry (cisplatin and "
+            },
+            {
+              "text": "cochlear dose",
+              "concept": "ro-cochlear-hearing-loss"
+            },
+            {
+              "text": "), dental assessment with extraction of doomed teeth, thyroid function, nutrition and weight."
             }
           ]
         }
@@ -1250,7 +1324,16 @@
           "text": ", so they were merged into a new stage I and the groups moved down. "
         },
         {
-          "text": "Advanced extranodal extension on imaging",
+          "text": "Advanced ",
+          "bold": true
+        },
+        {
+          "text": "extranodal extension",
+          "bold": true,
+          "concept": "ro-extranodal-extension"
+        },
+        {
+          "text": " on imaging",
           "bold": true
         },
         {
@@ -1261,7 +1344,14 @@
           "bold": true
         },
         {
-          "text": ", so stage IV now means metastatic disease only, and oligometastatic patients can be told apart."
+          "text": ", so stage IV now means metastatic disease only, and "
+        },
+        {
+          "text": "oligometastatic",
+          "concept": "ro-oligometastatic-disease"
+        },
+        {
+          "text": " patients can be told apart."
         }
       ]
     },
@@ -1972,6 +2062,9 @@
       "teaches": [
         "b-npc-ebvdna",
         "b-npc-ebv-pearl"
+      ],
+      "concepts": [
+        "ro-plasma-ebv-dna"
       ]
     },
     {
@@ -2358,6 +2451,9 @@
       "teaches": [
         "b-npc-prog",
         "b-npc-ebvdna"
+      ],
+      "concepts": [
+        "ro-plasma-ebv-dna"
       ]
     }
   ],

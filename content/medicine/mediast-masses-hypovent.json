@@ -5,7 +5,9 @@
     "title": "Mediastinal masses by compartment, and hypoventilation: neuromuscular, chest wall and home NIV",
     "book": "harrisons-21e",
     "chapter": 295,
-    "alsoCovers": [296],
+    "alsoCovers": [
+      296
+    ],
     "order": 1,
     "highYield": true,
     "segments": [
@@ -55,6 +57,38 @@
     "q-med-ebus",
     "q-med-orthopnoea"
   ],
+  "concepts": [
+    {
+      "slug": "mediastinal-mass",
+      "name": "Mediastinal mass",
+      "definition": [
+        {
+          "text": "Sort by compartment. Anterior: thymoma, lymphoma, germ cell tumour, retrosternal thyroid. Middle: lymph nodes (TB, sarcoid, lymphoma) and cysts. Posterior: neurogenic tumours."
+        }
+      ],
+      "block": "b-med-table"
+    },
+    {
+      "slug": "hypoventilation",
+      "name": "Hypoventilation",
+      "definition": [
+        {
+          "text": "Too little air reaches the alveoli: PaCO2 above 45 mmHg. Causes: poor drive (opioids, brainstem stroke), a weak pump (nerve, muscle, chest wall, obesity), or lungs too stiff or obstructed."
+        }
+      ],
+      "block": "b-med-hypo"
+    },
+    {
+      "slug": "diaphragm-weakness",
+      "name": "Diaphragm weakness",
+      "definition": [
+        {
+          "text": "Sign: the abdomen moves inwards on breathing in. Orthopnoea, morning headache and daytime sleepiness are clues. A fall in FVC of more than about 20% on lying down supports it."
+        }
+      ],
+      "block": "b-med-nmd"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -93,7 +127,8 @@
         },
         {
           "text": "SVC obstruction",
-          "bold": true
+          "bold": true,
+          "concept": "svc-obstruction"
         },
         {
           "text": ", or a paraneoplastic picture such as myasthenia."
@@ -116,7 +151,18 @@
           "cells": [
             "Prevascular (anterior)",
             "**Thymoma, lymphoma, germ cell tumour (teratoma, seminoma, non-seminoma), retrosternal thyroid**",
-            "Myasthenia (thymoma); B symptoms (lymphoma); young man with raised AFP or beta-hCG (non-seminoma); fat and calcium on CT (teratoma)"
+            [
+              {
+                "text": "Myasthenia (thymoma); "
+              },
+              {
+                "text": "B symptoms",
+                "concept": "b-symptoms"
+              },
+              {
+                "text": " (lymphoma); young man with raised AFP or beta-hCG (non-seminoma); fat and calcium on CT (teratoma)"
+              }
+            ]
           ]
         },
         {
@@ -188,7 +234,8 @@
         },
         {
           "text": "EBUS-guided needle aspiration",
-          "bold": true
+          "bold": true,
+          "concept": "ebus-tbna"
         },
         {
           "text": ". A small, well-encapsulated mass that looks like a thymoma is usually "
@@ -290,7 +337,14 @@
           "bold": true
         },
         {
-          "text": " (pump: motor neuron disease, myopathies such as Duchenne, myasthenia, GBS, diaphragm palsy, post-polio, "
+          "text": " (pump: motor neuron disease, myopathies such as "
+        },
+        {
+          "text": "Duchenne",
+          "concept": "duchenne-muscular-dystrophy"
+        },
+        {
+          "text": ", myasthenia, GBS, diaphragm palsy, post-polio, "
         },
         {
           "text": "kyphoscoliosis",
@@ -304,7 +358,14 @@
           "bold": true
         },
         {
-          "text": " (severe COPD). In drive failure the A-a gradient is normal and the patient can breathe deeply on request."
+          "text": " (severe COPD). In drive failure the "
+        },
+        {
+          "text": "A-a gradient",
+          "concept": "a-a-gradient"
+        },
+        {
+          "text": " is normal and the patient can breathe deeply on request."
         }
       ]
     },
@@ -371,7 +432,16 @@
           "text": "The treatment of chronic hypoventilation is "
         },
         {
-          "text": "bilevel non-invasive ventilation (NIV) at night",
+          "text": "bilevel ",
+          "bold": true
+        },
+        {
+          "text": "non-invasive ventilation",
+          "bold": true,
+          "concept": "non-invasive-ventilation"
+        },
+        {
+          "text": " (NIV) at night",
           "bold": true
         },
         {
@@ -393,7 +463,8 @@
         },
         {
           "text": "Obesity hypoventilation syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "obesity-hypoventilation-syndrome"
         },
         {
           "text": " (BMI 30 or more, awake PaCO2 45 or more, no other cause) is covered in \"Obstructive sleep apnoea: screen, test and treat\"; acute NIV settings are in \"Mechanical ventilation: modes, settings, NIV and weaning\"."
@@ -429,7 +500,16 @@
           "text": " A bilevel machine with a backup rate is a large out-of-pocket purchase; many patients use a CPAP bought for snoring, which does not ventilate. Chest wall hypoventilation from "
         },
         {
-          "text": "old Pott's spine kyphosis and post-polio weakness",
+          "text": "old ",
+          "bold": true
+        },
+        {
+          "text": "Pott's spine",
+          "bold": true,
+          "concept": "spinal-tuberculosis"
+        },
+        {
+          "text": " kyphosis and post-polio weakness",
           "bold": true
         },
         {
@@ -577,6 +657,9 @@
       "teaches": [
         "b-med-workup",
         "b-med-table"
+      ],
+      "concepts": [
+        "mediastinal-mass"
       ]
     },
     {
@@ -688,6 +771,9 @@
       ],
       "teaches": [
         "b-med-nmd"
+      ],
+      "concepts": [
+        "diaphragm-weakness"
       ]
     },
     {

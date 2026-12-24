@@ -49,6 +49,58 @@
   "q-iv-itv",
   "q-iv-vanherk"
  ],
+ "concepts": [
+  {
+   "slug": "ro-gross-tumour-volume",
+   "name": "Gross tumour volume (GTV)",
+   "definition": [
+    {
+     "text": "Disease you can see, feel or image. It is drawn before the machine or technique is chosen; a tumour bed after complete resection has no GTV but still has a CTV."
+    }
+   ],
+   "block": "b-iv-gtv-ctv"
+  },
+  {
+   "slug": "ro-clinical-target-volume",
+   "name": "Clinical target volume (CTV)",
+   "definition": [
+    {
+     "text": "The GTV plus the subclinical spread you cannot image: microscopic extension around it and the routes the disease takes, such as nodes and perineural paths."
+    }
+   ],
+   "block": "b-iv-gtv-ctv"
+  },
+  {
+   "slug": "ro-planning-target-volume",
+   "name": "Planning target volume (PTV)",
+   "definition": [
+    {
+     "text": "Geometric envelope around the CTV so that it gets its dose despite organ motion, set-up error and machine tolerances. It is a planning tool, not tissue, and can include air, bone or an organ."
+    }
+   ],
+   "block": "b-iv-ptv"
+  },
+  {
+   "slug": "ro-internal-target-volume",
+   "name": "Internal target volume (ITV)",
+   "definition": [
+    {
+     "text": "The CTV plus a margin for its movement inside the patient, such as breathing or bladder filling. Worth drawing when motion is large, as in lung and liver."
+    }
+   ],
+   "block": "b-iv-itv-prv"
+  },
+  {
+   "slug": "ro-planning-risk-volume",
+   "name": "Planning organ-at-risk volume (PRV)",
+   "definition": [
+    {
+     "text": "Margin around an organ at risk for its own motion and set-up error, used mainly for serial organs. A 5 mm margin around the spinal cord is common."
+    }
+   ],
+   "block": "b-iv-itv-prv"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -143,7 +195,14 @@
      "bold": true
     },
     {
-     "text": " around the CTV so that the CTV gets its dose despite organ motion, set-up error and machine tolerances. It is a planning and reporting tool, not tissue: it can include air, bone or an organ at risk. Several PTVs at different doses are named by dose, for example "
+     "text": " around the CTV so that the CTV gets its dose despite organ motion, "
+    },
+    {
+     "text": "set-up error",
+     "concept": "ro-set-up-error"
+    },
+    {
+     "text": " and machine tolerances. It is a planning and reporting tool, not tissue: it can include air, bone or an organ at risk. Several PTVs at different doses are named by dose, for example "
     },
     {
      "text": "PTV70 and PTV56",
@@ -547,7 +606,12 @@
      "text": "The best known recipe is "
     },
     {
-     "text": "van Herk's: PTV margin = 2.5Σ + 0.7σ",
+     "text": "van Herk",
+     "bold": true,
+     "concept": "ro-van-herk-margin"
+    },
+    {
+     "text": "'s: PTV margin = 2.5Σ + 0.7σ",
      "bold": true
     },
     {
@@ -565,7 +629,14 @@
      "bold": true
     },
     {
-     "text": ", aims for 99% of the CTV volume to get 95% of the dose on average. For a serial organ at risk, McKenzie proposed a smaller PRV recipe, about "
+     "text": ", aims for 99% of the CTV volume to get 95% of the dose on average. For a "
+    },
+    {
+     "text": "serial organ",
+     "concept": "ro-serial-parallel-organs"
+    },
+    {
+     "text": " at risk, McKenzie proposed a smaller PRV recipe, about "
     },
     {
      "text": "1.3Σ ± 0.5σ",
@@ -646,7 +717,14 @@
      "bold": true
     },
     {
-     "text": ": abdominal compression, breath-hold, gating or tracking. Most centres still use the passive ITV approach. Details are in \"SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients\"."
+     "text": ": "
+    },
+    {
+     "text": "abdominal compression",
+     "concept": "ro-abdominal-compression"
+    },
+    {
+     "text": ", breath-hold, gating or tracking. Most centres still use the passive ITV approach. Details are in \"SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients\"."
     }
    ]
   },
@@ -1062,7 +1140,14 @@
      "bold": true
     },
     {
-     "text": " that predicts toxicity. Report the RVR too. If a biological metric (TCP, NTCP, EUD) is reported, state the "
+     "text": " that predicts toxicity. Report the RVR too. If a biological metric ("
+    },
+    {
+     "text": "TCP",
+     "concept": "ro-tumour-control-probability"
+    },
+    {
+     "text": ", NTCP, EUD) is reported, state the "
     },
     {
      "text": "model and its parameters",
@@ -1138,7 +1223,12 @@
      "text": ": 1 to 2 was per protocol in the RTOG radiosurgery guidelines (Shaw 1993). The "
     },
     {
-     "text": "Paddick conformity index = (target volume inside the prescription isodose)² / (target volume × prescription isodose volume)",
+     "text": "Paddick conformity index",
+     "bold": true,
+     "concept": "ro-gradient-index"
+    },
+    {
+     "text": " = (target volume inside the prescription isodose)² / (target volume × prescription isodose volume)",
      "bold": true
     },
     {
@@ -1156,7 +1246,14 @@
      "bold": true
     },
     {
-     "text": " in RTOG 0813 and 0915 lung SBRT, which set acceptable R50% by PTV size."
+     "text": " in "
+    },
+    {
+     "text": "RTOG 0813",
+     "concept": "ro-rtog-0813"
+    },
+    {
+     "text": " and 0915 lung SBRT, which set acceptable R50% by PTV size."
     }
    ]
   },
@@ -1517,7 +1614,14 @@
      "bold": true
     },
     {
-     "text": ": one cold sub-volume pulls the whole value down. This assumes the clonogens are evenly spread and equally sensitive, which is rarely true."
+     "text": ": one cold sub-volume pulls the whole value down. This assumes the "
+    },
+    {
+     "text": "clonogens",
+     "concept": "ro-clonogen"
+    },
+    {
+     "text": " are evenly spread and equally sensitive, which is rarely true."
     }
    ]
   },
@@ -1746,6 +1850,10 @@
    ],
    "teaches": [
     "b-iv-itv-prv"
+   ],
+   "concepts": [
+    "ro-internal-target-volume",
+    "ro-planning-risk-volume"
    ]
   },
   {

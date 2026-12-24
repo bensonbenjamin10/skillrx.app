@@ -57,6 +57,58 @@
     "q-oud-precip",
     "q-oud-signs"
   ],
+  "concepts": [
+    {
+      "slug": "opioid-use-disorder",
+      "name": "Opioid use disorder",
+      "definition": [
+        {
+          "text": "Two or more of 11 DSM-5-TR criteria in 12 months; 6 or more is severe. Tolerance and withdrawal do not count when opioids are taken as prescribed under supervision."
+        }
+      ],
+      "block": "b-oud-dsm"
+    },
+    {
+      "slug": "opioid-substitution-therapy",
+      "name": "Opioid substitution therapy",
+      "definition": [
+        {
+          "text": "Replaces short-acting opioids with a long-acting oral or sublingual one once a day. It roughly halves the risk of death and cuts HIV and hepatitis C transmission; continue for months to years."
+        }
+      ],
+      "block": "b-oud-ost-why"
+    },
+    {
+      "slug": "buprenorphine",
+      "name": "Buprenorphine",
+      "definition": [
+        {
+          "text": "Partial mu agonist that binds more tightly than heroin or methadone. Given too early it precipitates withdrawal: start once withdrawal is moderate, usually 12 or more hours after heroin."
+        }
+      ],
+      "block": "b-oud-induct"
+    },
+    {
+      "slug": "methadone",
+      "name": "Methadone",
+      "definition": [
+        {
+          "text": "Long-acting opioid used for substitution. Rifampicin speeds its clearance and brings on withdrawal within days: expect to raise the dose. It also lengthens the QT: check an ECG."
+        }
+      ],
+      "block": "b-oud-trap-rif"
+    },
+    {
+      "slug": "ndps-act",
+      "name": "NDPS Act 1985",
+      "definition": [
+        {
+          "text": "Indian law that makes possession and consumption of narcotic drugs an offence. Section 64A gives immunity to a person with addiction caught with a small quantity who volunteers for treatment."
+        }
+      ],
+      "block": "b-oud-india-law"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -116,14 +168,28 @@
           "bold": true
         },
         {
-          "text": ", skin abscesses and cellulitis, septic thrombophlebitis, and "
+          "text": ", skin abscesses and "
+        },
+        {
+          "text": "cellulitis",
+          "concept": "cellulitis"
+        },
+        {
+          "text": ", septic thrombophlebitis, and "
         },
         {
           "text": "right-sided endocarditis",
           "bold": true
         },
         {
-          "text": " with septic pulmonary emboli, most often from *Staphylococcus aureus*. Every patient with opioid use disorder should be offered HIV, HBV and HCV testing and hepatitis B vaccination. A urine screen helps but has blind spots: standard opiate immunoassays detect morphine, codeine and heroin's metabolites, but often "
+          "text": " with septic pulmonary emboli, most often from *Staphylococcus aureus*. Every patient with opioid use disorder should be offered HIV, HBV and HCV testing and "
+        },
+        {
+          "text": "hepatitis B vaccination",
+          "concept": "hepatitis-b-vaccine"
+        },
+        {
+          "text": ". A urine screen helps but has blind spots: standard opiate immunoassays detect morphine, codeine and heroin's metabolites, but often "
         },
         {
           "text": "miss synthetic opioids such as tramadol, methadone, buprenorphine and fentanyl",
@@ -196,7 +262,14 @@
           "bold": true
         },
         {
-          "text": ". The full overdose approach (airway, naloxone dosing and routes, observation, tramadol and methadone toxicity) is in "
+          "text": ". The full overdose approach (airway, "
+        },
+        {
+          "text": "naloxone",
+          "concept": "naloxone"
+        },
+        {
+          "text": " dosing and routes, observation, tramadol and methadone toxicity) is in "
         },
         {
           "text": "paracetamol, opioid and sedative overdose",
@@ -322,7 +395,14 @@
           "bold": true
         },
         {
-          "text": ", restlessness, insomnia and intense craving, with a raised pulse and blood pressure. Consciousness stays clear and seizures do not occur. The "
+          "text": ", restlessness, "
+        },
+        {
+          "text": "insomnia",
+          "concept": "insomnia"
+        },
+        {
+          "text": " and intense craving, with a raised pulse and blood pressure. Consciousness stays clear and seizures do not occur. The "
         },
         {
           "text": "COWS",
@@ -353,7 +433,14 @@
           "bold": true
         },
         {
-          "text": " in adults. A confused or fitting patient said to be in opioid withdrawal has something else: alcohol or benzodiazepine withdrawal, tramadol toxicity, hypoglycaemia, infection or a head injury. Opioid withdrawal can still kill indirectly, through dehydration in the frail, or in pregnancy, where it stresses the fetus."
+          "text": " in adults. A confused or fitting patient said to be in opioid withdrawal has something else: alcohol or benzodiazepine withdrawal, tramadol toxicity, "
+        },
+        {
+          "text": "hypoglycaemia",
+          "concept": "hypoglycaemia"
+        },
+        {
+          "text": ", infection or a head injury. Opioid withdrawal can still kill indirectly, through dehydration in the frail, or in pregnancy, where it stresses the fetus."
         }
       ]
     },
@@ -493,7 +580,15 @@
           "cells": [
             "Particular cautions",
             "Precipitated withdrawal if started too early",
-            "QT prolongation; many CYP interactions, especially rifampicin"
+            [
+              {
+                "text": "QT prolongation",
+                "concept": "corrected-qt"
+              },
+              {
+                "text": "; many CYP interactions, especially rifampicin"
+              }
+            ]
           ]
         }
       ]
@@ -530,7 +625,12 @@
           "text": "India treats a lot of tuberculosis in people who use opioids. "
         },
         {
-          "text": "Rifampicin strongly induces the enzymes that clear methadone",
+          "text": "Rifampicin",
+          "bold": true,
+          "concept": "rifampicin-enzyme-induction"
+        },
+        {
+          "text": " strongly induces the enzymes that clear methadone",
           "bold": true
         },
         {
@@ -588,7 +688,8 @@
         },
         {
           "text": "essential narcotic drugs",
-          "bold": true
+          "bold": true,
+          "concept": "essential-narcotic-drugs"
         },
         {
           "text": " (including morphine and methadone) under uniform central licensing, which eased access for pain relief and treatment. Buprenorphine is the main OST drug in India, given through "
@@ -1017,6 +1118,9 @@
       ],
       "teaches": [
         "b-oud-dsm"
+      ],
+      "concepts": [
+        "opioid-use-disorder"
       ]
     },
     {
@@ -1615,6 +1719,9 @@
       ],
       "teaches": [
         "b-oud-induct"
+      ],
+      "concepts": [
+        "buprenorphine"
       ]
     },
     {
@@ -1730,6 +1837,9 @@
       "teaches": [
         "b-oud-drugs",
         "b-oud-trap-rif"
+      ],
+      "concepts": [
+        "methadone"
       ]
     },
     {

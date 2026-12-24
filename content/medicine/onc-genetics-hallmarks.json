@@ -5,7 +5,9 @@
     "title": "Cancer genetics for the clinician: hallmarks, oncogenes, tumour suppressors and inherited cancer",
     "book": "harrisons-21e",
     "chapter": 71,
-    "alsoCovers": [72],
+    "alsoCovers": [
+      72
+    ],
     "order": 1,
     "highYield": true,
     "segments": [
@@ -54,6 +56,38 @@
   "warmup": [
     "q-oncgen-twohit",
     "q-oncgen-whotest"
+  ],
+  "concepts": [
+    {
+      "slug": "li-fraumeni-syndrome",
+      "name": "Li-Fraumeni syndrome",
+      "definition": [
+        {
+          "text": "Inherited TP53 cancer syndrome: sarcoma, early breast cancer, brain tumours, adrenocortical cancer and leukaemia. Childhood adrenocortical cancer is a clue; limit radiation."
+        }
+      ],
+      "block": "b-oncgen-syndrome-table"
+    },
+    {
+      "slug": "parp-inhibitors",
+      "name": "PARP inhibitors",
+      "definition": [
+        {
+          "text": "Drugs with names ending in -parib that exploit broken DNA repair in tumours that have lost BRCA (synthetic lethality). A BRCA variant makes a cancer eligible for them."
+        }
+      ],
+      "block": "b-oncgen-compare"
+    },
+    {
+      "slug": "von-hippel-lindau",
+      "name": "Von Hippel-Lindau disease",
+      "definition": [
+        {
+          "text": "Inherited VHL gene syndrome: clear cell renal cancer, haemangioblastoma and phaeochromocytoma. Carriers need imaging surveillance."
+        }
+      ],
+      "block": "b-oncgen-syndrome-table"
+    }
   ],
   "blocks": [
     {
@@ -132,7 +166,18 @@
           "cells": [
             "Resisting cell death",
             "BCL-2 overexpressed, as in t(14;18)",
-            "**Venetoclax**"
+            [
+              {
+                "text": "**"
+              },
+              {
+                "text": "Venetoclax",
+                "concept": "venetoclax"
+              },
+              {
+                "text": "**"
+              }
+            ]
           ]
         },
         {
@@ -244,7 +289,14 @@
           "bold": true
         },
         {
-          "text": ". Mismatch repair genes add a twist: when both copies are lost the tumour piles up mutations ("
+          "text": ". "
+        },
+        {
+          "text": "Mismatch repair",
+          "concept": "mismatch-repair-deficiency"
+        },
+        {
+          "text": " genes add a twist: when both copies are lost the tumour piles up mutations ("
         },
         {
           "text": "microsatellite instability",
@@ -317,7 +369,18 @@
           "id": "r6",
           "cells": [
             "How we drug it",
-            "Block the overactive protein (imatinib, osimertinib, trastuzumab)",
+            [
+              {
+                "text": "Block the overactive protein ("
+              },
+              {
+                "text": "imatinib",
+                "concept": "imatinib"
+              },
+              {
+                "text": ", osimertinib, trastuzumab)"
+              }
+            ],
             "Cannot restore it; exploit the loss (**synthetic lethality**: PARP inhibitors in BRCA)"
           ]
         }
@@ -397,7 +460,12 @@
         {
           "id": "r3",
           "cells": [
-            "Familial adenomatous polyposis",
+            [
+              {
+                "text": "Familial adenomatous polyposis",
+                "concept": "familial-adenomatous-polyposis"
+              }
+            ],
             "APC",
             "Hundreds of colonic polyps, cancer by the 40s if untreated; duodenum",
             "Prophylactic colectomy"
@@ -433,7 +501,12 @@
         {
           "id": "r7",
           "cells": [
-            "Hereditary diffuse gastric cancer",
+            [
+              {
+                "text": "Hereditary diffuse gastric cancer",
+                "concept": "hereditary-diffuse-gastric-cancer"
+              }
+            ],
             "CDH1",
             "Diffuse gastric, lobular breast",
             "Consider prophylactic gastrectomy"
@@ -459,7 +532,14 @@
           "bold": true
         },
         {
-          "text": ": every epithelial ovarian cancer, every pancreatic adenocarcinoma, metastatic or high-risk prostate cancer, and breast cancer at 50 or under, triple-negative at any age, or in a man. Every colorectal and endometrial cancer should have its tumour checked for mismatch repair deficiency."
+          "text": ": every epithelial ovarian cancer, every pancreatic adenocarcinoma, metastatic or high-risk prostate cancer, and breast cancer at 50 or under, triple-negative at any age, or in a man. Every colorectal and "
+        },
+        {
+          "text": "endometrial cancer",
+          "concept": "endometrial-cancer"
+        },
+        {
+          "text": " should have its tumour checked for mismatch repair deficiency."
         }
       ]
     },
@@ -535,7 +615,8 @@
         },
         {
           "text": "variant of uncertain significance",
-          "bold": true
+          "bold": true,
+          "concept": "variant-of-uncertain-significance"
         },
         {
           "text": " (VUS) and negative. A pathogenic result opens "
@@ -585,7 +666,14 @@
           "bold": true
         },
         {
-          "text": " cancer-prone conditions such as Fanconi anaemia appear more often. Ask the family history with a pedigree, and refer to a genetics clinic or the National Cancer Grid centre nearest the patient."
+          "text": " cancer-prone conditions such as "
+        },
+        {
+          "text": "Fanconi anaemia",
+          "concept": "fanconi-anaemia"
+        },
+        {
+          "text": " appear more often. Ask the family history with a pedigree, and refer to a genetics clinic or the National Cancer Grid centre nearest the patient."
         }
       ],
       "sources": [
@@ -765,6 +853,9 @@
       "teaches": [
         "b-oncgen-knudson",
         "b-oncgen-compare"
+      ],
+      "concepts": [
+        "parp-inhibitors"
       ]
     },
     {
@@ -821,6 +912,9 @@
       ],
       "teaches": [
         "b-oncgen-compare"
+      ],
+      "concepts": [
+        "parp-inhibitors"
       ]
     },
     {
@@ -878,6 +972,10 @@
       "teaches": [
         "b-oncgen-test-all-pearl",
         "b-oncgen-syndrome-table"
+      ],
+      "concepts": [
+        "li-fraumeni-syndrome",
+        "von-hippel-lindau"
       ]
     },
     {

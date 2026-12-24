@@ -52,6 +52,38 @@
     "q-iai-secondary",
     "q-iai-duration"
   ],
+  "concepts": [
+    {
+      "slug": "secondary-peritonitis",
+      "name": "Secondary peritonitis",
+      "definition": [
+        {
+          "text": "Peritonitis from a perforated or leaking gut: several organisms, ascitic glucose under 50 mg/dL, protein over 1 g/dL, high LDH. It needs a surgeon; spontaneous peritonitis needs antibiotics."
+        }
+      ],
+      "block": "b-iai-runyon"
+    },
+    {
+      "slug": "pyogenic-liver-abscess",
+      "name": "Pyogenic liver abscess",
+      "definition": [
+        {
+          "text": "Bacterial pus in the liver, most often from the biliary tree: fever, right upper pain, raised alkaline phosphatase. Drain and give antibiotics for 4 to 6 weeks. In India ask first if it is amoebic."
+        }
+      ],
+      "block": "b-iai-pla"
+    },
+    {
+      "slug": "psoas-abscess",
+      "name": "Psoas abscess",
+      "definition": [
+        {
+          "text": "Pus in the psoas sheath, which may point in the groin. In an Indian adult it is spinal TB until the spine is imaged: do an MRI and send pus for Xpert and culture."
+        }
+      ],
+      "block": "b-iai-psoas-india"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -81,7 +113,14 @@
                 "bold": true
               },
               {
-                "text": " (spontaneous bacterial peritonitis)"
+                "text": " ("
+              },
+              {
+                "text": "spontaneous bacterial peritonitis",
+                "concept": "spontaneous-bacterial-peritonitis"
+              },
+              {
+                "text": ")"
               }
             ],
             [
@@ -125,7 +164,18 @@
                 "bold": true
               },
               {
-                "text": " gut flora: E. coli, other enterobacteria, Bacteroides fragilis, streptococci, enterococci"
+                "text": " gut flora: E. coli, other enterobacteria, "
+              },
+              {
+                "text": "Bacteroides fragilis",
+                "concept": "bacteroides-fragilis"
+              },
+              {
+                "text": ", streptococci, "
+              },
+              {
+                "text": "enterococci",
+                "concept": "enterococci"
               }
             ],
             [
@@ -359,7 +409,14 @@
             ],
             [
               {
-                "text": "Piperacillin-tazobactam or a carbapenem, guided by local resistance; add vancomycin for MRSA risk and an echinocandin if Candida is likely"
+                "text": "Piperacillin-tazobactam or a carbapenem, guided by local resistance; add vancomycin for MRSA risk and an "
+              },
+              {
+                "text": "echinocandin",
+                "concept": "echinocandins"
+              },
+              {
+                "text": " if Candida is likely"
               }
             ]
           ]
@@ -406,7 +463,14 @@
           "bold": true
         },
         {
-          "text": ", and carbapenem-resistant Klebsiella is common in ICUs. So the ceftriaxone-and-metronidazole regimen fails more often here than in Western trials. ICMR guidance uses a beta-lactam with a beta-lactamase inhibitor (cefoperazone-sulbactam or piperacillin-tazobactam) for mild to moderate community-acquired infection and keeps "
+          "text": ", and "
+        },
+        {
+          "text": "carbapenem-resistant Klebsiella",
+          "concept": "carbapenem-resistant-enterobacterales"
+        },
+        {
+          "text": " is common in ICUs. So the ceftriaxone-and-metronidazole regimen fails more often here than in Western trials. ICMR guidance uses a beta-lactam with a beta-lactamase inhibitor (cefoperazone-sulbactam or piperacillin-tazobactam) for mild to moderate community-acquired infection and keeps "
         },
         {
           "text": "carbapenems for severe and healthcare-associated infection",
@@ -471,7 +535,14 @@
           "bold": true
         },
         {
-          "text": " (stones, strictures, stents, cancer), then from the portal vein (appendicitis, diverticulitis), the bloodstream or a neighbouring infection; many are cryptogenic. Fever and right upper quadrant pain are typical; the "
+          "text": " (stones, strictures, stents, cancer), then from the portal vein (appendicitis, "
+        },
+        {
+          "text": "diverticulitis",
+          "concept": "diverticulitis"
+        },
+        {
+          "text": "), the bloodstream or a neighbouring infection; many are cryptogenic. Fever and right upper quadrant pain are typical; the "
         },
         {
           "text": "alkaline phosphatase",
@@ -509,7 +580,14 @@
           "bold": true
         },
         {
-          "text": ". Ask every patient with Klebsiella liver abscess about vision and examine the fundi; endophthalmitis needs an ophthalmologist the same day. In a cryptogenic Klebsiella abscess, consider colonoscopy once recovered."
+          "text": ". Ask every patient with "
+        },
+        {
+          "text": "Klebsiella liver abscess",
+          "concept": "klebsiella-liver-abscess"
+        },
+        {
+          "text": " about vision and examine the fundi; endophthalmitis needs an ophthalmologist the same day. In a cryptogenic Klebsiella abscess, consider colonoscopy once recovered."
         }
       ]
     },
@@ -525,7 +603,14 @@
           "bold": true
         },
         {
-          "text": " Amoebic abscess makes up most liver abscesses in Indian series (81% of 1,630 adults at one Delhi liver unit), especially in men who drink alcohol. Pyogenic abscess is more likely in older patients with diabetes or biliary disease. Send "
+          "text": " "
+        },
+        {
+          "text": "Amoebic abscess",
+          "concept": "amoebic-liver-abscess"
+        },
+        {
+          "text": " makes up most liver abscesses in Indian series (81% of 1,630 adults at one Delhi liver unit), especially in men who drink alcohol. Pyogenic abscess is more likely in older patients with diabetes or biliary disease. Send "
         },
         {
           "text": "E. histolytica serology",
@@ -844,6 +929,9 @@
       "teaches": [
         "b-iai-types",
         "b-iai-runyon"
+      ],
+      "concepts": [
+        "secondary-peritonitis"
       ]
     },
     {
@@ -1013,6 +1101,9 @@
       "teaches": [
         "b-iai-kleb-trap",
         "b-iai-pla"
+      ],
+      "concepts": [
+        "pyogenic-liver-abscess"
       ]
     },
     {
@@ -1067,6 +1158,9 @@
       ],
       "teaches": [
         "b-iai-psoas-india"
+      ],
+      "concepts": [
+        "psoas-abscess"
       ]
     }
   ],

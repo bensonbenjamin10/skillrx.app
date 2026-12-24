@@ -55,6 +55,28 @@
     "q-cvd-border",
     "q-cvd-cvt-dx"
   ],
+  "concepts": [
+    {
+      "slug": "cerebral-venous-thrombosis",
+      "name": "Cerebral venous thrombosis",
+      "definition": [
+        {
+          "text": "Clot in a dural sinus or cerebral vein, mostly in young women: headache building over days, seizures, papilloedema. Risks: puerperium, oestrogen pills, dehydration, thrombophilia, ear infection."
+        }
+      ],
+      "block": "b-cvd-cvt"
+    },
+    {
+      "slug": "border-zone-infarct",
+      "name": "Border-zone (watershed) infarct",
+      "definition": [
+        {
+          "text": "Infarct where two arterial territories meet, from low pressure rather than a blocked artery: cardiac arrest, cardiac surgery, septic shock, or BP dropped hard with tight carotid stenosis."
+        }
+      ],
+      "block": "b-cvd-border"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -86,14 +108,16 @@
         },
         {
           "text": "Intracerebral haemorrhage",
-          "bold": true
+          "bold": true,
+          "concept": "intracerebral-haemorrhage"
         },
         {
           "text": " (an artery bursts into brain) is about one in eight in Western series but over a quarter worldwide, and a fifth to a third in Indian series. "
         },
         {
           "text": "Subarachnoid haemorrhage",
-          "bold": true
+          "bold": true,
+          "concept": "subarachnoid-haemorrhage"
         },
         {
           "text": " (usually an aneurysm bursts around the brain) is about one in twenty. "
@@ -201,8 +225,13 @@
           "text": ", not when one artery blocks: after a cardiac arrest, during cardiac surgery, in septic shock, or when BP is dropped hard in a patient with a "
         },
         {
-          "text": "tight carotid stenosis",
+          "text": "tight ",
           "bold": true
+        },
+        {
+          "text": "carotid stenosis",
+          "bold": true,
+          "concept": "carotid-endarterectomy"
         },
         {
           "text": ". Cortical border zones lie between ACA and MCA (a strip running front to back over the convexity) and between MCA and PCA (parieto-occipital). The "
@@ -367,7 +396,12 @@
           "text": "Sudden painless loss of vision in one eye is treated as an eye problem and booked for a routine review. A "
         },
         {
-          "text": "central retinal artery occlusion is an ischaemic stroke of the retina",
+          "text": "central retinal artery occlusion",
+          "bold": true,
+          "concept": "central-retinal-artery-occlusion"
+        },
+        {
+          "text": " is an ischaemic stroke of the retina",
           "bold": true
         },
         {
@@ -438,7 +472,21 @@
           "bold": true
         },
         {
-          "text": ", thrombophilia and antiphospholipid syndrome, ear and sinus infection, cancer, nephrotic syndrome, anaemia, Behcet disease and PNH. Thrombophilia testing is set out in \"Thrombosis and thrombophilia: why clots form and when to test\"."
+          "text": ", "
+        },
+        {
+          "text": "thrombophilia",
+          "concept": "inherited-thrombophilia"
+        },
+        {
+          "text": " and antiphospholipid syndrome, ear and sinus infection, cancer, nephrotic syndrome, anaemia, Behcet disease and "
+        },
+        {
+          "text": "PNH",
+          "concept": "paroxysmal-nocturnal-haemoglobinuria"
+        },
+        {
+          "text": ". Thrombophilia testing is set out in \"Thrombosis and thrombophilia: why clots form and when to test\"."
         }
       ]
     },
@@ -542,7 +590,16 @@
           "text": "Treat with "
         },
         {
-          "text": "anticoagulation straight away: LMWH (or unfractionated heparin) even when the scan shows haemorrhage",
+          "text": "anticoagulation straight away: LMWH (or ",
+          "bold": true
+        },
+        {
+          "text": "unfractionated heparin",
+          "bold": true,
+          "concept": "unfractionated-heparin"
+        },
+        {
+          "text": ") even when the scan shows haemorrhage",
           "bold": true
         },
         {
@@ -669,7 +726,18 @@
           "id": "r5",
           "cells": [
             "Digital subtraction angiography",
-            "The gold standard: aneurysms, AVMs, dural fistulas, vasculitis, and the route for thrombectomy and coiling",
+            [
+              {
+                "text": "The gold standard: aneurysms, AVMs, dural fistulas, vasculitis, and the route for "
+              },
+              {
+                "text": "thrombectomy",
+                "concept": "mechanical-thrombectomy"
+              },
+              {
+                "text": " and coiling"
+              }
+            ],
             "Invasive; small risk of stroke"
           ]
         },
@@ -812,6 +880,9 @@
       "teaches": [
         "b-cvd-border",
         "b-cvd-rare"
+      ],
+      "concepts": [
+        "border-zone-infarct"
       ]
     },
     {
@@ -922,6 +993,9 @@
       "teaches": [
         "b-cvd-cvt",
         "b-cvd-cvt-imaging"
+      ],
+      "concepts": [
+        "cerebral-venous-thrombosis"
       ]
     },
     {

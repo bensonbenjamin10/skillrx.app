@@ -50,6 +50,48 @@
     "q-tol-v12",
     "q-tol-cord-sbrt"
   ],
+  "concepts": [
+    {
+      "slug": "ro-brain-v12",
+      "name": "Brain V12 in radiosurgery",
+      "definition": [
+        {
+          "text": "Volume of brain plus target receiving 12 Gy or more in one fraction; it predicts necrosis. Symptomatic risk is about 10% at 5 cm³, 15% at 10 cm³ and 20% above 15 cm³."
+        }
+      ],
+      "block": "b-tol2-srs"
+    },
+    {
+      "slug": "ro-radiation-optic-neuropathy",
+      "name": "Radiation optic neuropathy",
+      "definition": [
+        {
+          "text": "Painless, usually permanent visual loss, typically 1 to 3 years after radiation. With 1.8 to 2 Gy fractions risk is about 2 to 3% or less under 55 Gy and climbs steeply above 60 Gy."
+        }
+      ],
+      "block": "b-tol2-optic"
+    },
+    {
+      "slug": "ro-radiation-myelopathy",
+      "name": "Radiation myelopathy",
+      "definition": [
+        {
+          "text": "Late cord injury with weakness, sensory loss or sphincter loss, rarely before 6 months. Risk in 2 Gy fractions: about 0.2% at 50 Gy, 6% at 60 Gy and 50% at about 69 Gy."
+        }
+      ],
+      "block": "b-tol2-cord-conv"
+    },
+    {
+      "slug": "ro-lhermitte-sign",
+      "name": "Lhermitte's sign",
+      "definition": [
+        {
+          "text": "An electric feeling down the spine on bending the neck, a few months after cord irradiation. It is transient demyelination, not radiation myelopathy."
+        }
+      ],
+      "block": "b-tol2-cord-ends"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -190,7 +232,8 @@
         },
         {
           "text": "RTOG 90-05",
-          "bold": true
+          "bold": true,
+          "concept": "ro-rtog-90-05"
         },
         {
           "text": ", a dose-escalation study in previously irradiated patients: the maximum tolerated marginal dose was "
@@ -289,7 +332,14 @@
           "bold": true
         },
         {
-          "text": " randomised 518 adults with brain metastases to whole-brain radiation with memantine, with or without "
+          "text": " randomised 518 adults with brain metastases to whole-brain radiation with "
+        },
+        {
+          "text": "memantine",
+          "concept": "ro-memantine"
+        },
+        {
+          "text": ", with or without "
         },
         {
           "text": "hippocampal avoidance",
@@ -860,7 +910,16 @@
           "text": " when it is part of the target's neighbourhood, and see "
         },
         {
-          "text": "Eye and orbit: lens, retina and optic nerve tolerance, thyroid eye disease and benign ocular radiation",
+          "text": "Eye and orbit: lens, retina and optic nerve tolerance, ",
+          "bold": true
+        },
+        {
+          "text": "thyroid eye disease",
+          "bold": true,
+          "concept": "ro-thyroid-eye-disease"
+        },
+        {
+          "text": " and benign ocular radiation",
           "bold": true
         },
         {
@@ -1079,7 +1138,14 @@
       "id": "b-tol2-bs-models",
       "content": [
         {
-          "text": "The Emami limits (50, 53 and 60 Gy for the whole, two-thirds and one-third of brainstem) and their LKB fit look too cautious: they predict a 12% risk from 54 Gy to the whole brainstem, which does not match experience. Brainstem metastases treated with 15 to 20 Gy SRS show few complications, partly because these patients live a short time; the single-fraction vestibular schwannoma data, with longer follow-up, are the safer guide."
+          "text": "The Emami limits (50, 53 and 60 Gy for the whole, two-thirds and one-third of brainstem) and their LKB fit look too cautious: they predict a 12% risk from 54 Gy to the whole brainstem, which does not match experience. Brainstem metastases treated with 15 to 20 Gy SRS show few complications, partly because these patients live a short time; the single-fraction "
+        },
+        {
+          "text": "vestibular schwannoma",
+          "concept": "ro-vestibular-schwannoma"
+        },
+        {
+          "text": " data, with longer follow-up, are the safer guide."
         }
       ]
     },
@@ -1449,7 +1515,14 @@
           "bold": true
         },
         {
-          "text": ", because a tiny change in the contour moves a point maximum a lot. Contour from MRI fused to CT and carry the partial-cord structure 5 to 6 mm beyond the target superiorly and inferiorly (RTOG 0631 did this and limited the cord to 10 Gy to 0.35 cm³ or 10% of the partial cord and 14 Gy maximum). QUANTEC's earlier SRS estimate was similar (a maximum of about 13 Gy in 1 or 20 Gy in 3 fractions for under 1% risk), whereas the Schultheiss model fitted to conventional data over-predicts single-fraction risk (about 14% at 13 Gy) compared with clinical series. For TG-101 versus HyTEC at 5 fractions (30 versus 25.3 Gy), state which you used; HyTEC is the more cautious and the better supported by outcomes."
+          "text": ", because a tiny change in the contour moves a point maximum a lot. Contour from MRI fused to CT and carry the partial-cord structure 5 to 6 mm beyond the target superiorly and inferiorly ("
+        },
+        {
+          "text": "RTOG 0631",
+          "concept": "ro-sc24-rtog-0631"
+        },
+        {
+          "text": " did this and limited the cord to 10 Gy to 0.35 cm³ or 10% of the partial cord and 14 Gy maximum). QUANTEC's earlier SRS estimate was similar (a maximum of about 13 Gy in 1 or 20 Gy in 3 fractions for under 1% risk), whereas the Schultheiss model fitted to conventional data over-predicts single-fraction risk (about 14% at 13 Gy) compared with clinical series. For TG-101 versus HyTEC at 5 fractions (30 versus 25.3 Gy), state which you used; HyTEC is the more cautious and the better supported by outcomes."
         }
       ]
     },
@@ -1621,7 +1694,25 @@
           "text": ", inside the SBRT limit, and the cumulative 61.5 Gy is under 70 Gy, so the plan must be built to keep the thecal sac at about that level while the target gets more. Details and other examples: "
         },
         {
-          "text": "Spinal metastases: SINS, NOMS, prognosis, spine SBRT and reirradiation",
+          "text": "Spinal metastases: ",
+          "bold": true
+        },
+        {
+          "text": "SINS",
+          "bold": true,
+          "concept": "ro-sins"
+        },
+        {
+          "text": ", ",
+          "bold": true
+        },
+        {
+          "text": "NOMS",
+          "bold": true,
+          "concept": "ro-noms"
+        },
+        {
+          "text": ", prognosis, spine SBRT and reirradiation",
           "bold": true
         },
         {
@@ -1862,6 +1953,9 @@
       "teaches": [
         "b-tol2-srs",
         "b-tol2-srs-size"
+      ],
+      "concepts": [
+        "ro-brain-v12"
       ]
     },
     {
@@ -2114,6 +2208,9 @@
       ],
       "teaches": [
         "b-tol2-optic"
+      ],
+      "concepts": [
+        "ro-radiation-optic-neuropathy"
       ]
     },
     {

@@ -47,6 +47,38 @@
     "q-bl-zlotta",
     "q-bl-select"
   ],
+  "concepts": [
+    {
+      "slug": "ro-trimodality-therapy-bladder",
+      "name": "Trimodality therapy (bladder)",
+      "definition": [
+        {
+          "text": "Bladder preservation for selected cT2-T4a N0 cancer: maximal TURBT, then radiation with a concurrent radiosensitiser, then cystoscopic surveillance, with salvage cystectomy kept for invasive relapse."
+        }
+      ],
+      "block": "b-bl-trimodality"
+    },
+    {
+      "slug": "ro-salvage-cystectomy",
+      "name": "Salvage cystectomy",
+      "definition": [
+        {
+          "text": "Bladder removal for invasive persistence or recurrence after trimodality therapy; about 10 to 15% need it. Late complications are commoner than after primary cystectomy, but survival is no worse."
+        }
+      ],
+      "block": "b-bl-salvage"
+    },
+    {
+      "slug": "ro-turbt",
+      "name": "TURBT (transurethral resection of bladder tumour)",
+      "definition": [
+        {
+          "text": "Endoscopic resection that stages and debulks bladder cancer; it must include detrusor muscle. Re-resect at 4 to 6 weeks if incomplete, if there was no muscle, or for high-grade T1."
+        }
+      ],
+      "block": "b-bl-workup"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -403,7 +435,21 @@
           "bold": true
         },
         {
-          "text": " (gemcitabine or mitomycin) and surveillance; intermediate-risk tumours get intravesical chemotherapy or BCG; high-risk tumours get "
+          "text": " ("
+        },
+        {
+          "text": "gemcitabine",
+          "concept": "ro-gemcitabine-with-radiation"
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "mitomycin",
+          "concept": "ro-mitomycin-c"
+        },
+        {
+          "text": ") and surveillance; intermediate-risk tumours get intravesical chemotherapy or BCG; high-risk tumours get "
         },
         {
           "text": "BCG induction then maintenance",
@@ -1239,14 +1285,28 @@
           "bold": true
         },
         {
-          "text": " predict better survival after TMT; and in BCON, "
+          "text": " predict better survival after TMT; and in "
+        },
+        {
+          "text": "BCON",
+          "concept": "ro-bcon-trial"
+        },
+        {
+          "text": ", "
         },
         {
           "text": "basal subtype and a 24-gene high-hypoxia signature",
           "bold": true
         },
         {
-          "text": " marked patients who gained most from hypoxia modification. Circulating tumour DNA is prognostic after neoadjuvant chemotherapy and cystectomy but is untested after TMT."
+          "text": " marked patients who gained most from hypoxia modification. "
+        },
+        {
+          "text": "Circulating tumour DNA",
+          "concept": "ro-circulating-tumour-dna"
+        },
+        {
+          "text": " is prognostic after neoadjuvant chemotherapy and cystectomy but is untested after TMT."
         }
       ]
     },
@@ -1358,14 +1418,28 @@
           "bold": true
         },
         {
-          "text": ": in BC2001, mean bladder capacity changed by less than 5 mL at a year. In a Massachusetts General Hospital survey (median 5.6 years), TMT survivors scored better than cystectomy survivors on general quality of life, bowel function, sexual function and body image. The two treatments cause different problems: "
+          "text": ": in "
+        },
+        {
+          "text": "BC2001",
+          "concept": "ro-bc2001-trial"
+        },
+        {
+          "text": ", mean bladder capacity changed by less than 5 mL at a year. In a Massachusetts General Hospital survey (median 5.6 years), TMT survivors scored better than cystectomy survivors on general quality of life, bowel function, sexual function and body image. The two treatments cause different problems: "
         },
         {
           "text": "sexual dysfunction and stoma care after surgery, bowel symptoms after radiation",
           "bold": true
         },
         {
-          "text": ". A decision model found TMT gave more quality-adjusted life years. Data in women are thin; in one small series women reported more diarrhoea than men."
+          "text": ". A decision model found TMT gave more "
+        },
+        {
+          "text": "quality-adjusted life years",
+          "concept": "ro-qaly"
+        },
+        {
+          "text": ". Data in women are thin; in one small series women reported more diarrhoea than men."
         }
       ]
     },
@@ -1689,6 +1763,9 @@
       ],
       "teaches": [
         "b-bl-salvage"
+      ],
+      "concepts": [
+        "ro-salvage-cystectomy"
       ]
     },
     {

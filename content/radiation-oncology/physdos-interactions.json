@@ -52,6 +52,48 @@
   "q-pi-bone",
   "q-pi-electron"
  ],
+ "concepts": [
+  {
+   "slug": "ro-half-value-layer",
+   "name": "Half-value layer (HVL)",
+   "definition": [
+    {
+     "text": "Thickness of a material that halves a narrow beam: HVL = 0.693/µ. It names the penetrating power of kilovoltage beams; the tenth-value layer is about 3.3 HVL."
+    }
+   ],
+   "block": "b-pi-hvl"
+  },
+  {
+   "slug": "ro-photoelectric-effect",
+   "name": "Photoelectric effect",
+   "definition": [
+    {
+     "text": "A photon is absorbed by a tightly bound electron, which is ejected. It rises roughly with Z cubed, so it gives kV images their contrast and orthovoltage its extra bone dose."
+    }
+   ],
+   "block": "b-pi-int-table"
+  },
+  {
+   "slug": "ro-compton-scattering",
+   "name": "Compton scattering",
+   "definition": [
+    {
+     "text": "A photon shares its energy with a loosely bound electron and scatters on. Almost independent of Z, it dominates all megavoltage therapy (about 30 keV to 24 MeV in water)."
+    }
+   ],
+   "block": "b-pi-int-table"
+  },
+  {
+   "slug": "ro-bremsstrahlung",
+   "name": "Bremsstrahlung",
+   "definition": [
+    {
+     "text": "X-rays made when a fast electron is braked near a nucleus. The spectrum is continuous up to the electron's energy, so a 6 MV beam has photons up to 6 MeV with a mean of about a third of that."
+    }
+   ],
+   "block": "b-pi-brems"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -290,7 +332,8 @@
        },
        {
         "text": "kerma",
-        "bold": true
+        "bold": true,
+        "concept": "ro-kerma"
        }
       ],
       [
@@ -331,7 +374,14 @@
       ],
       [
        {
-        "text": "J/kg (sievert, Sv)"
+        "text": "J/kg ("
+       },
+       {
+        "text": "sievert",
+        "concept": "ro-effective-dose"
+       },
+       {
+        "text": ", Sv)"
        }
       ],
       [
@@ -609,7 +659,14 @@
      "bold": true
     },
     {
-     "text": " supplies cobalt-60 made in BARC reactors as well as radiopharmaceuticals such as I-131. Every sealed source, from a teletherapy head to an HDR iridium pellet, is licensed by the "
+     "text": " supplies cobalt-60 made in BARC reactors as well as radiopharmaceuticals such as I-131. Every sealed source, from a "
+    },
+    {
+     "text": "teletherapy",
+     "concept": "ro-teletherapy"
+    },
+    {
+     "text": " head to an HDR iridium pellet, is licensed by the "
     },
     {
      "text": "Atomic Energy Regulatory Board (AERB)",
@@ -677,7 +734,14 @@
      "bold": true
     },
     {
-     "text": ", which is why targets are tungsten (Z = 74, melting point over 3,400 °C). At kilovoltage the photons leave in all directions, so tubes use a reflection target; at megavoltage they are thrown "
+     "text": ", which is why targets are tungsten (Z = 74, melting point over 3,400 °C). At "
+    },
+    {
+     "text": "kilovoltage",
+     "concept": "ro-orthovoltage"
+    },
+    {
+     "text": " the photons leave in all directions, so tubes use a reflection target; at megavoltage they are thrown "
     },
     {
      "text": "forward",
@@ -1116,7 +1180,14 @@
      "bold": true
     },
     {
-     "text": ". In lead (Z = 82) Compton dominates only over a narrow band around 0.5 to 5 MeV, which is why lead shields kV photons so well. In practice: diagnostic and kV CBCT beams interact by a mix of photoelectric and Compton; orthovoltage beams have a large photoelectric share in bone; Co-60 and 6 MV interact almost entirely by Compton; an 18 MV beam adds some pair production and photonuclear neutrons. Pair production can also occur in the field of an electron (triplet production, threshold 2.044 MeV), but it is a small share."
+     "text": ". In lead (Z = 82) Compton dominates only over a narrow band around 0.5 to 5 MeV, which is why lead shields kV photons so well. In practice: diagnostic and kV "
+    },
+    {
+     "text": "CBCT",
+     "concept": "ro-image-guided-radiotherapy"
+    },
+    {
+     "text": " beams interact by a mix of photoelectric and Compton; orthovoltage beams have a large photoelectric share in bone; Co-60 and 6 MV interact almost entirely by Compton; an 18 MV beam adds some pair production and photonuclear neutrons. Pair production can also occur in the field of an electron (triplet production, threshold 2.044 MeV), but it is a small share."
     }
    ]
   },
@@ -1226,7 +1297,16 @@
    "id": "b-pi-elec-pearl",
    "content": [
     {
-     "text": "Electron rules of thumb (in cm of water, E in MeV): therapeutic depth R90 ≈ E/3.2 (R80 ≈ E/2.8), practical range Rp ≈ E/2.",
+     "text": "Electron rules of thumb (in cm of water, E in MeV): therapeutic depth ",
+     "bold": true
+    },
+    {
+     "text": "R90",
+     "bold": true,
+     "concept": "ro-electron-range-rules"
+    },
+    {
+     "text": " ≈ E/3.2 (R80 ≈ E/2.8), practical range Rp ≈ E/2.",
      "bold": true
     },
     {
@@ -1256,7 +1336,12 @@
      "text": " near the end of the range, falling to almost nothing within millimetres beyond it. A single peak is too narrow for a tumour, so beams of several energies are stacked into a "
     },
     {
-     "text": "spread-out Bragg peak (SOBP)",
+     "text": "spread-out Bragg peak",
+     "bold": true,
+     "concept": "ro-spread-out-bragg-peak"
+    },
+    {
+     "text": " (SOBP)",
      "bold": true
     },
     {
@@ -1302,7 +1387,14 @@
      "bold": true
     },
     {
-     "text": ", which sends off a recoil proton; collisions and reactions with carbon, nitrogen and oxygen add alpha particles and heavy recoil nuclei. These secondary particles are densely ionising, so fast neutrons have a high and uncertain RBE and little oxygen effect; that, and severe late effects, ended fast-neutron therapy in all but a few centres. Today neutrons matter mostly as an unwanted by-product of photon beams above about 10 MV and of passively scattered proton beams, and, at thermal energies, in boron neutron capture therapy (\"Delivering particle therapy: accelerators, pencil-beam scanning and IMPT, carbon and helium ions, neutrons, BNCT and FLASH\")."
+     "text": ", which sends off a recoil proton; collisions and reactions with carbon, nitrogen and oxygen add alpha particles and heavy recoil nuclei. These secondary particles are densely ionising, so fast neutrons have a high and uncertain RBE and little oxygen effect; that, and severe late effects, ended fast-neutron therapy in all but a few centres. Today neutrons matter mostly as an unwanted by-product of photon beams above about 10 MV and of passively scattered proton beams, and, at thermal energies, in "
+    },
+    {
+     "text": "boron neutron capture therapy",
+     "concept": "ro-bnct"
+    },
+    {
+     "text": " (\"Delivering particle therapy: accelerators, pencil-beam scanning and IMPT, carbon and helium ions, neutrons, BNCT and FLASH\")."
     }
    ]
   },
@@ -1629,6 +1721,9 @@
    ],
    "teaches": [
     "b-pi-hvl"
+   ],
+   "concepts": [
+    "ro-half-value-layer"
    ]
   },
   {
@@ -1743,6 +1838,10 @@
     "b-pi-int-table",
     "b-pi-z3-pearl",
     "b-pi-relimp"
+   ],
+   "concepts": [
+    "ro-photoelectric-effect",
+    "ro-compton-scattering"
    ]
   },
   {
@@ -1857,6 +1956,10 @@
    "teaches": [
     "b-pi-int-table",
     "b-pi-neutrons"
+   ],
+   "concepts": [
+    "ro-photoelectric-effect",
+    "ro-compton-scattering"
    ]
   }
  ],

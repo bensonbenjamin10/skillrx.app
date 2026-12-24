@@ -47,6 +47,28 @@
     "q-tt-lungrelapse",
     "q-tt-doserate"
   ],
+  "concepts": [
+    {
+      "slug": "ro-total-body-irradiation",
+      "name": "Total body irradiation (TBI)",
+      "definition": [
+        {
+          "text": "Uniform dose to the whole body, within 10% of prescription, before a transplant. Precision matters: a 5% change in lung dose shifted pneumonitis incidence by about 20%."
+        }
+      ],
+      "block": "b-tt-aims"
+    },
+    {
+      "slug": "ro-tmi-tmli",
+      "name": "Total marrow irradiation (TMI, TMLI)",
+      "definition": [
+        {
+          "text": "Large-field IMRT that targets bones and marrow and spares the rest. TMLI adds the major lymph node chains and spleen for extra immune suppression before an allogeneic graft."
+        }
+      ],
+      "block": "b-tt-tmi-def"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -250,7 +272,8 @@
         },
         {
           "text": "TG-51",
-          "bold": true
+          "bold": true,
+          "concept": "ro-trs-398-tg-51"
         },
         {
           "text": ": calibrate the machine at standard distance, then measure a correction factor that relates output at the TBI reference point (in a patient-sized phantom under treatment conditions) to the TG-51 reference. Measure depth dose and off-axis profiles at the treatment distance, including the field corners. Verify independently (TLD or OSLD calibrated on another linac) and check the planning model on an anthropomorphic phantom."
@@ -299,7 +322,14 @@
           "bold": true
         },
         {
-          "text": " (0.05 to 0.20 Gy/min). A linac's nominal rate is set at standard distance, and the inverse-square law lowers it at 4 m; the physicist picks a machine setting, and if needed a custom "
+          "text": " (0.05 to 0.20 Gy/min). A linac's nominal rate is set at standard distance, and the "
+        },
+        {
+          "text": "inverse-square law",
+          "concept": "ro-inverse-square-law"
+        },
+        {
+          "text": " lowers it at 4 m; the physicist picks a machine setting, and if needed a custom "
         },
         {
           "text": "attenuator",
@@ -334,7 +364,14 @@
       "id": "b-tt-planning",
       "content": [
         {
-          "text": "Most planning systems are commissioned for distances near 100 cm, so many centres calculate TBI monitor units with an in-house program or by hand from measured data; newer systems can be modelled for extended distance. Patient geometry comes from body thickness measured at chosen points or, better, a "
+          "text": "Most planning systems are commissioned for distances near 100 cm, so many centres calculate TBI "
+        },
+        {
+          "text": "monitor units",
+          "concept": "ro-monitor-unit"
+        },
+        {
+          "text": " with an in-house program or by hand from measured data; newer systems can be modelled for extended distance. Patient geometry comes from body thickness measured at chosen points or, better, a "
         },
         {
           "text": "whole-body CT",
@@ -518,7 +555,11 @@
           "cells": [
             [
               {
-                "text": "Electron boost to the chest wall under the blocks"
+                "text": "Electron boost",
+                "concept": "ro-electron-boost"
+              },
+              {
+                "text": " to the chest wall under the blocks"
               }
             ],
             [
@@ -640,7 +681,14 @@
           "bold": true
         },
         {
-          "text": " and lens under 12 Gy where the target allows. FORUM capped lungs at 10 Gy. A recent analysis of conventional TBI found better overall survival when mean lung dose was "
+          "text": " and lens under 12 Gy where the target allows. "
+        },
+        {
+          "text": "FORUM",
+          "concept": "ro-forum-trial"
+        },
+        {
+          "text": " capped lungs at 10 Gy. A recent analysis of conventional TBI found better overall survival when mean lung dose was "
         },
         {
           "text": "8 Gy or less",
@@ -708,7 +756,14 @@
           "bold": true
         },
         {
-          "text": ": in ALL due for allogeneic transplant, prophylactic cranial radiation can be deferred and combined with TBI, bringing the cumulative cranial dose to about "
+          "text": ": in ALL due for allogeneic transplant, "
+        },
+        {
+          "text": "prophylactic cranial radiation",
+          "concept": "ro-cns-prophylaxis-all"
+        },
+        {
+          "text": " can be deferred and combined with TBI, bringing the cumulative cranial dose to about "
         },
         {
           "text": "18 Gy",
@@ -761,7 +816,14 @@
           "bold": true
         },
         {
-          "text": " uses large-field IMRT (helical tomotherapy or multi-isocentre VMAT) to treat the "
+          "text": " uses large-field IMRT ("
+        },
+        {
+          "text": "helical tomotherapy",
+          "concept": "ro-tomotherapy"
+        },
+        {
+          "text": " or multi-isocentre VMAT) to treat the "
         },
         {
           "text": "bones and marrow",
@@ -1027,7 +1089,14 @@
           "bold": true
         },
         {
-          "text": " Shorter schedules with larger fractions (3 Gy to 15 to 18 Gy, or 4 to 5 Gy to 8 to 10 Gy) have been tested; TMI added to fludarabine-busulfan in older patients reached a recommended dose of about 6 to 9 Gy; 9 to 12 Gy TMI with reduced-intensity drugs has been used for relapse after a first allograft; and TMLI has been combined with radiolabelled antibodies. In haploidentical grafts, TMLI has also been paired with regulatory T-cell-enriched grafts in place of drug GVHD prophylaxis. For "
+          "text": " Shorter schedules with larger fractions (3 Gy to 15 to 18 Gy, or 4 to 5 Gy to 8 to 10 Gy) have been tested; TMI added to fludarabine-busulfan in older patients reached a recommended dose of about 6 to 9 Gy; 9 to 12 Gy TMI with reduced-intensity drugs has been used for relapse after a first allograft; and TMLI has been combined with radiolabelled antibodies. In haploidentical grafts, TMLI has also been paired with regulatory T-cell-enriched grafts in place of drug "
+        },
+        {
+          "text": "GVHD",
+          "concept": "ro-gvhd"
+        },
+        {
+          "text": " prophylaxis. For "
         },
         {
           "text": "IMRT-delivered TBI",
@@ -1473,6 +1542,9 @@
       ],
       "teaches": [
         "b-tt-tmi-def"
+      ],
+      "concepts": [
+        "ro-tmi-tmli"
       ]
     },
     {

@@ -49,6 +49,28 @@
   "q-ts-hrabs",
   "q-ts-subgroup"
  ],
+ "concepts": [
+  {
+   "slug": "ro-hazard-ratio",
+   "name": "Hazard ratio (HR)",
+   "definition": [
+    {
+     "text": "Event rate at any moment in the new arm divided by that in the control arm. HR 0.75 means events occur at three quarters the control rate. The usual model assumes the ratio stays constant."
+    }
+   ],
+   "block": "b-ts-hazard"
+  },
+  {
+   "slug": "ro-trog-02-02",
+   "name": "TROG 02.02 (HeadSTART)",
+   "definition": [
+    {
+     "text": "Head and neck trial that showed plan quality matters: major deviations went with 2-year overall survival of about 50% against 70%, an effect larger than the drug being tested."
+    }
+   ],
+   "block": "b-ts-rtqa"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -970,7 +992,8 @@
     },
     {
      "text": "MACH-NC",
-     "bold": true
+     "bold": true,
+     "concept": "ro-mach-nc"
     },
     {
      "text": " for chemotherapy with head and neck radiation (about 6.5% absolute survival gain at 5 years with concurrent chemotherapy; see "
@@ -1034,7 +1057,8 @@
     },
     {
      "text": "Confounding by indication",
-     "bold": true
+     "bold": true,
+     "concept": "ro-confounding-by-indication"
     },
     {
      "text": ": fitter patients are chosen for radiation or surgery, and performance status and comorbidity are often missing. "
@@ -1211,7 +1235,11 @@
       ],
       [
        {
-        "text": "ITT for superiority; ITT and per-protocol for non-inferiority; how were crossover and missing data handled?"
+        "text": "ITT",
+        "concept": "ro-intention-to-treat"
+       },
+       {
+        "text": " for superiority; ITT and per-protocol for non-inferiority; how were crossover and missing data handled?"
        }
       ]
      ]
@@ -1241,7 +1269,11 @@
       ],
       [
        {
-        "text": "Acute and late toxicity with the scale named; patient-reported outcomes"
+        "text": "Acute and late toxicity with the scale named; "
+       },
+       {
+        "text": "patient-reported outcomes",
+        "concept": "ro-patient-reported-outcomes"
        }
       ]
      ]
@@ -1303,7 +1335,14 @@
      "bold": true
     },
     {
-     "text": " of them. Trial groups respond with credentialing, contouring atlases (an anorectal atlas built for RTOG 0529 reduced variation) and prospective central review of contours before treatment, which an atlas alone did not achieve in lung cancer (RTOG 1106)."
+     "text": " of them. Trial groups respond with credentialing, contouring atlases (an anorectal atlas built for "
+    },
+    {
+     "text": "RTOG 0529",
+     "concept": "ro-rtog-0529"
+    },
+    {
+     "text": " reduced variation) and prospective central review of contours before treatment, which an atlas alone did not achieve in lung cancer (RTOG 1106)."
     }
    ]
   },
@@ -2805,6 +2844,9 @@
    "teaches": [
     "b-ts-rtqa",
     "b-ts-qa-pearl"
+   ],
+   "concepts": [
+    "ro-trog-02-02"
    ]
   },
   {

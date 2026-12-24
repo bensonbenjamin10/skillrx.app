@@ -49,6 +49,28 @@
     "q-ed-rules",
     "q-ed-mu"
   ],
+  "concepts": [
+    {
+      "slug": "ro-electron-range-rules",
+      "name": "Electron beam depth rules (R90, Rp)",
+      "definition": [
+        {
+          "text": "For energy E in MeV: the 90% depth (R90) is about E/3.3 cm, the 80% depth E/2.8 cm and the practical range E/2 cm. A 12 MeV beam treats to about 3.6 to 3.8 cm and stops near 6 cm."
+        }
+      ],
+      "block": "b-ed-rules"
+    },
+    {
+      "slug": "ro-electron-beam",
+      "name": "Electron beam",
+      "definition": [
+        {
+          "text": "Beam with a finite range: fairly even dose from near the surface to a chosen depth, then a steep fall. It suits targets within about 5 to 6 cm of the skin; energy sets the depth."
+        }
+      ],
+      "block": "b-ed-why"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -76,7 +98,14 @@
           "bold": true
         },
         {
-          "text": ": skin and lip cancers, the scalp, the chest wall and internal mammary nodes, a tumour-bed boost, superficial nodes, and intraoperative fields. Depth is set by the "
+          "text": ": skin and lip cancers, the scalp, the chest wall and "
+        },
+        {
+          "text": "internal mammary nodes",
+          "concept": "ro-internal-mammary-nodes"
+        },
+        {
+          "text": ", a tumour-bed boost, superficial nodes, and intraoperative fields. Depth is set by the "
         },
         {
           "text": "energy",
@@ -99,7 +128,14 @@
       "id": "b-ed-parts",
       "content": [
         {
-          "text": "Read an electron percentage depth dose (PDD) curve from the surface down. The "
+          "text": "Read an electron "
+        },
+        {
+          "text": "percentage depth dose",
+          "concept": "ro-percentage-depth-dose"
+        },
+        {
+          "text": " (PDD) curve from the surface down. The "
         },
         {
           "text": "surface dose",
@@ -144,7 +180,12 @@
           "text": ", where the straight descending part, extended, meets the background. Beyond Rp lies a low "
         },
         {
-          "text": "bremsstrahlung tail",
+          "text": "bremsstrahlung",
+          "bold": true,
+          "concept": "ro-bremsstrahlung"
+        },
+        {
+          "text": " tail",
           "bold": true
         },
         {
@@ -431,7 +472,14 @@
           "bold": true
         },
         {
-          "text": " and well-designed applicators, and beams from different vendors now behave much alike. Routine QA (AAPM TG-142 and the 2023 MPPG 8.b) checks electron "
+          "text": " and well-designed applicators, and beams from different vendors now behave much alike. Routine QA (AAPM "
+        },
+        {
+          "text": "TG-142",
+          "concept": "ro-tg-142"
+        },
+        {
+          "text": " and the 2023 MPPG 8.b) checks electron "
         },
         {
           "text": "output constancy",
@@ -736,7 +784,14 @@
           "bold": true
         },
         {
-          "text": ", and solve skin-dose or small-field problems with bolus or skin collimation, not with blind energy increases."
+          "text": ", and solve skin-dose or small-field problems with bolus or "
+        },
+        {
+          "text": "skin collimation",
+          "concept": "ro-skin-collimation"
+        },
+        {
+          "text": ", not with blind energy increases."
         }
       ]
     },
@@ -1013,7 +1068,11 @@
       "id": "b-ed-mu",
       "content": [
         {
-          "text": "Monitor units for an electron field: "
+          "text": "Monitor units",
+          "concept": "ro-monitor-unit"
+        },
+        {
+          "text": " for an electron field: "
         },
         {
           "text": "MU = prescribed dose ÷ (prescription isodose fraction × output)",
@@ -1226,7 +1285,14 @@
           "bold": true
         },
         {
-          "text": " Electron beams are calibrated in water by the AAPM TG-51 protocol (with its 2024 electron addendum) or IAEA TRS-398 (revised 2024). Beam quality is specified by "
+          "text": " Electron beams are calibrated in water by the AAPM "
+        },
+        {
+          "text": "TG-51",
+          "concept": "ro-trs-398-tg-51"
+        },
+        {
+          "text": " protocol (with its 2024 electron addendum) or IAEA TRS-398 (revised 2024). Beam quality is specified by "
         },
         {
           "text": "R50",
@@ -1403,7 +1469,14 @@
           "bold": true
         },
         {
-          "text": ", so en face cobalt fields, HDR surface moulds or referral replace electrons in many districts. And where electron cut-outs are cast in-house, each new cut-out needs its "
+          "text": ", so en face cobalt fields, HDR "
+        },
+        {
+          "text": "surface moulds",
+          "concept": "ro-surface-mould"
+        },
+        {
+          "text": " or referral replace electrons in many districts. And where electron cut-outs are cast in-house, each new cut-out needs its "
         },
         {
           "text": "own output factor",
@@ -1565,6 +1638,9 @@
       ],
       "teaches": [
         "b-ed-rules"
+      ],
+      "concepts": [
+        "ro-electron-range-rules"
       ]
     },
     {

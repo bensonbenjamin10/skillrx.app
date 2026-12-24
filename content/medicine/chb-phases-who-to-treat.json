@@ -52,6 +52,58 @@
     "q-chb-phase",
     "q-chb-who"
   ],
+  "concepts": [
+    {
+      "slug": "anti-hbc",
+      "name": "Anti-HBc (hepatitis B core antibody)",
+      "definition": [
+        {
+          "text": "Core antibody: hepatitis B infection at some time, past or present. Alone, with HBsAg negative, it means resolved or occult infection, which can reactivate."
+        }
+      ],
+      "block": "b-chb-markers"
+    },
+    {
+      "slug": "chronic-hepatitis-b",
+      "name": "Chronic hepatitis B",
+      "definition": [
+        {
+          "text": "HBsAg positive for more than 6 months. WHO: treat if there is significant fibrosis or cirrhosis, HBV DNA above 2,000 IU/mL with raised ALT, or a risk feature such as HIV or immunosuppression."
+        }
+      ],
+      "block": "b-chb-who-list"
+    },
+    {
+      "slug": "apri",
+      "name": "APRI (fibrosis score)",
+      "definition": [
+        {
+          "text": "AST as a multiple of its upper limit, divided by the platelet count, times 100. WHO uses above 0.5 for significant fibrosis and above 2 for cirrhosis. It needs only a blood count and an AST."
+        }
+      ],
+      "block": "b-chb-apri-pearl"
+    },
+    {
+      "slug": "hbeag",
+      "name": "HBeAg",
+      "definition": [
+        {
+          "text": "Hepatitis B marker that usually means high-level replication. Losing it and gaining anti-HBe usually means lower replication, unless a precore or core promoter variant keeps it high."
+        }
+      ],
+      "block": "b-chb-markers"
+    },
+    {
+      "slug": "cccdna",
+      "name": "cccDNA (hepatitis B)",
+      "definition": [
+        {
+          "text": "Stable circular form of hepatitis B DNA in the hepatocyte nucleus. Current drugs do not touch it, so antivirals suppress HBV but rarely cure it, and it can reactivate years later."
+        }
+      ],
+      "block": "b-chb-cccdna"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -99,14 +151,20 @@
         },
         {
           "text": "transient elastography",
-          "bold": true
+          "bold": true,
+          "concept": "liver-elastography"
         },
         {
           "text": " (liver stiffness) or blood scores such as "
         },
         {
-          "text": "APRI and FIB-4",
+          "text": "APRI and ",
           "bold": true
+        },
+        {
+          "text": "FIB-4",
+          "bold": true,
+          "concept": "fib-4"
         },
         {
           "text": ". A biopsy is kept for doubt about the cause or the stage."
@@ -160,7 +218,15 @@
           "id": "r-hcv",
           "cells": [
             "Hepatitis C",
-            "Anti-HCV, then HCV RNA",
+            [
+              {
+                "text": "Anti-HCV, then "
+              },
+              {
+                "text": "HCV RNA",
+                "concept": "hcv-rna"
+              }
+            ],
             "Past transfusion, injections, dialysis, injecting drug use"
           ]
         },
@@ -651,7 +717,21 @@
               "bold": true
             },
             {
-              "text": ", whatever the DNA or ALT: coinfection with HIV, HDV or HCV; family history of liver cancer or cirrhosis; immunosuppression; comorbidity such as diabetes or metabolic dysfunction-associated steatotic liver disease (MASLD); extrahepatic manifestations such as glomerulonephritis or vasculitis."
+              "text": ", whatever the DNA or ALT: coinfection with HIV, "
+            },
+            {
+              "text": "HDV",
+              "concept": "hepatitis-d"
+            },
+            {
+              "text": " or HCV; family history of liver cancer or cirrhosis; immunosuppression; comorbidity such as diabetes or "
+            },
+            {
+              "text": "metabolic dysfunction-associated steatotic liver disease",
+              "concept": "masld"
+            },
+            {
+              "text": " (MASLD); extrahepatic manifestations such as glomerulonephritis or vasculitis."
             }
           ]
         },
@@ -807,7 +887,12 @@
           "text": ", the second-largest number in the world (WHO Global Hepatitis Report 2024: 2.98 crore in 2022), with an HBsAg prevalence of roughly 2 to 3%, higher in some tribal groups and in the North-East. Most do not know it. Under the "
         },
         {
-          "text": "National Viral Hepatitis Control Programme (NVHCP, launched July 2018)",
+          "text": "National Viral Hepatitis Control Programme",
+          "bold": true,
+          "concept": "nvhcp"
+        },
+        {
+          "text": " (NVHCP, launched July 2018)",
           "bold": true
         },
         {
@@ -939,14 +1024,16 @@
         },
         {
           "text": "polyarteritis nodosa",
-          "bold": true
+          "bold": true,
+          "concept": "polyarteritis-nodosa"
         },
         {
           "text": " (often within months of infection, with HBsAg-antibody complexes in vessel walls) and "
         },
         {
           "text": "membranous nephropathy",
-          "bold": true
+          "bold": true,
+          "concept": "membranous-nephropathy"
         },
         {
           "text": " (especially in children). Both are immune-complex diseases, and both are reasons to treat the HBV whatever the ALT."
@@ -1050,6 +1137,9 @@
       "teaches": [
         "b-chb-grade",
         "b-chb-apri-pearl"
+      ],
+      "concepts": [
+        "apri"
       ]
     },
     {
@@ -1218,6 +1308,9 @@
       ],
       "teaches": [
         "b-chb-who-list"
+      ],
+      "concepts": [
+        "chronic-hepatitis-b"
       ]
     },
     {
@@ -1273,6 +1366,9 @@
       "teaches": [
         "b-chb-who-list",
         "b-chb-algo"
+      ],
+      "concepts": [
+        "chronic-hepatitis-b"
       ]
     },
     {

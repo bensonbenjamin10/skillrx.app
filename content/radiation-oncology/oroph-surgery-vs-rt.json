@@ -46,6 +46,28 @@
     "q-oroph2-softpal",
     "q-oroph2-orator"
   ],
+  "concepts": [
+    {
+      "slug": "ro-transoral-robotic-surgery",
+      "name": "Transoral robotic surgery (TORS)",
+      "definition": [
+        {
+          "text": "Robot-assisted resection through the mouth for selected T1 to T2 tonsil and base of tongue cancers. A poor choice with trismus, a medialised carotid or mandible invasion."
+        }
+      ],
+      "block": "b-oroph2-tors"
+    },
+    {
+      "slug": "ro-transoral-laser-microsurgery",
+      "name": "Transoral laser microsurgery (TLM)",
+      "definition": [
+        {
+          "text": "Tumour is cut through under the microscope with a CO₂ laser and removed in pieces, judging margins as it goes. In the oropharynx about 5 to 10% bleed afterwards."
+        }
+      ],
+      "block": "b-oroph2-tlm"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -80,7 +102,14 @@
           "bold": true
         },
         {
-          "text": " (stage I to II, and in p16-positive disease the low-volume end of that) is treated with "
+          "text": " (stage I to II, and in "
+        },
+        {
+          "text": "p16-positive",
+          "concept": "ro-p16-immunohistochemistry"
+        },
+        {
+          "text": " disease the low-volume end of that) is treated with "
         },
         {
           "text": "one modality",
@@ -297,7 +326,14 @@
           "bold": true
         },
         {
-          "text": ": removing the palate lets food and air escape into the nose (velopharyngeal insufficiency) despite flaps or prostheses, and its midline position puts both necks and the retropharyngeal nodes at risk, which radiation covers easily. "
+          "text": ": removing the palate lets food and air escape into the nose (velopharyngeal insufficiency) despite flaps or prostheses, and its midline position puts both necks and the "
+        },
+        {
+          "text": "retropharyngeal nodes",
+          "concept": "ro-retropharyngeal-nodes"
+        },
+        {
+          "text": " at risk, which radiation covers easily. "
         },
         {
           "text": "Posterior wall tumours",
@@ -851,7 +887,16 @@
           "text": "After resection, the pathology decides. Features that raise the risk of locoregional recurrence are "
         },
         {
-          "text": "pT3 to T4, several positive nodes, perineural invasion, lymphovascular invasion, close margins, extranodal extension and a positive margin",
+          "text": "pT3 to T4, several positive nodes, ",
+          "bold": true
+        },
+        {
+          "text": "perineural invasion",
+          "bold": true,
+          "concept": "ro-perineural-invasion-skin"
+        },
+        {
+          "text": ", lymphovascular invasion, close margins, extranodal extension and a positive margin",
           "bold": true
         },
         {
@@ -889,7 +934,14 @@
           "bold": true
         },
         {
-          "text": " RTOG 9501 and EORTC 22931 each showed that cisplatin with postoperative radiation improves locoregional control (and survival in the EORTC trial); about 30% (EORTC) and 43% (RTOG) of their patients had oropharyngeal primaries, and the "
+          "text": " "
+        },
+        {
+          "text": "RTOG 9501",
+          "concept": "ro-postoperative-cisplatin-rt"
+        },
+        {
+          "text": " and EORTC 22931 each showed that cisplatin with postoperative radiation improves locoregional control (and survival in the EORTC trial); about 30% (EORTC) and 43% (RTOG) of their patients had oropharyngeal primaries, and the "
         },
         {
           "text": "pooled analysis",
@@ -917,7 +969,14 @@
           "bold": true
         },
         {
-          "text": " is a reasonable alternative after JCOG1008 showed it non-inferior with less toxicity. Cetuximab with docetaxel (RTOG 0234) is an option only for cisplatin-ineligible patients. Whether HPV-positive patients with "
+          "text": " is a reasonable alternative after "
+        },
+        {
+          "text": "JCOG1008",
+          "concept": "ro-jcog1008"
+        },
+        {
+          "text": " showed it non-inferior with less toxicity. Cetuximab with docetaxel (RTOG 0234) is an option only for cisplatin-ineligible patients. Whether HPV-positive patients with "
         },
         {
           "text": "minor ENE (1 mm or less)",
@@ -1279,7 +1338,8 @@
         },
         {
           "text": "MARCH meta-analysis",
-          "bold": true
+          "bold": true,
+          "concept": "ro-march"
         },
         {
           "text": ", hyperfractionation gave the largest survival gain of the altered schedules (about 8% at 5 years, against about 2% for acceleration); MARCH is covered in “Locally advanced head and neck cancer: the case for concurrent chemoradiation and the definitive prescription”."
@@ -1536,14 +1596,28 @@
           "bold": true
         },
         {
-          "text": " beats radiation alone (Bonner) but is "
+          "text": " beats radiation alone ("
+        },
+        {
+          "text": "Bonner",
+          "concept": "ro-bonner-trial"
+        },
+        {
+          "text": ") but is "
         },
         {
           "text": "inferior to cisplatin",
           "bold": true
         },
         {
-          "text": " in HPV-positive disease (RTOG 1016, De-ESCALaTE), and NRG HN004 found durvalumab no better than cetuximab. If no drug can be given, use "
+          "text": " in HPV-positive disease ("
+        },
+        {
+          "text": "RTOG 1016",
+          "concept": "ro-cetuximab-replacing-cisplatin"
+        },
+        {
+          "text": ", De-ESCALaTE), and NRG HN004 found durvalumab no better than cetuximab. If no drug can be given, use "
         },
         {
           "text": "altered fractionation",
@@ -1756,6 +1830,9 @@
       ],
       "teaches": [
         "b-oroph2-tors"
+      ],
+      "concepts": [
+        "ro-transoral-robotic-surgery"
       ]
     },
     {

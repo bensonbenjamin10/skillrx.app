@@ -55,6 +55,58 @@
     "q-cmpm-acs",
     "q-cmpm-diphtheria"
   ],
+  "concepts": [
+    {
+      "slug": "myocarditis",
+      "name": "Myocarditis",
+      "definition": [
+        {
+          "text": "Heart muscle inflammation that presents as infarct-like chest pain with normal coronaries, new heart failure, arrhythmia or shock within days. Troponin is raised and the ECG abnormal."
+        }
+      ],
+      "block": "b-cmpm-present"
+    },
+    {
+      "slug": "lake-louise-criteria",
+      "name": "Lake Louise criteria",
+      "definition": [
+        {
+          "text": "Cardiac MRI criteria for myocarditis (2018): one T2 sign of oedema plus one T1 sign of myocyte injury makes inflammation likely; one alone supports it. Scan within about 2 to 3 weeks."
+        }
+      ],
+      "block": "b-cmpm-cmr"
+    },
+    {
+      "slug": "endomyocardial-biopsy",
+      "name": "Endomyocardial biopsy",
+      "definition": [
+        {
+          "text": "Sample of heart muscle for histology. In myocarditis only it names the type: do it for fulminant disease, or new heart failure with ventricular arrhythmia or high-grade AV block. Can miss patches."
+        }
+      ],
+      "block": "b-cmpm-emb"
+    },
+    {
+      "slug": "ici-myocarditis",
+      "name": "Immune checkpoint inhibitor myocarditis",
+      "definition": [
+        {
+          "text": "Heart inflammation from cancer immunotherapy. It travels with myositis and myasthenia (triple M): ptosis, diplopia, weak neck or a high CK means check troponin, muscles and breathing."
+        }
+      ],
+      "block": "b-cmpm-ici-pearl"
+    },
+    {
+      "slug": "diphtheritic-myocarditis",
+      "name": "Diphtheritic myocarditis",
+      "definition": [
+        {
+          "text": "Toxin damage to the heart, usually in the second week of diphtheria as the throat improves. Watch for heart block and arrhythmia; antitoxin works only on toxin not yet bound."
+        }
+      ],
+      "block": "b-cmpm-diphtheria"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -105,7 +157,25 @@
           "id": "r-viral",
           "cells": [
             "Viruses",
-            "Parvovirus B19, HHV-6, enteroviruses (Coxsackie B), adenovirus, influenza, SARS-CoV-2, HIV, hepatitis C",
+            [
+              {
+                "text": "Parvovirus B19, "
+              },
+              {
+                "text": "HHV-6",
+                "concept": "hhv-6"
+              },
+              {
+                "text": ", enteroviruses (Coxsackie B), "
+              },
+              {
+                "text": "adenovirus",
+                "concept": "adenovirus"
+              },
+              {
+                "text": ", influenza, SARS-CoV-2, HIV, hepatitis C"
+              }
+            ],
             "A cold, diarrhoea or flu-like illness a week or two before"
           ]
         },
@@ -270,7 +340,14 @@
       "title": "Where people go wrong: a young man's ST elevation is always myocarditis",
       "content": [
         {
-          "text": "Myocarditis often mimics STEMI, and the reverse is also true: young Indians have coronary occlusions, and spontaneous coronary dissection affects young women. "
+          "text": "Myocarditis often mimics STEMI, and the reverse is also true: young Indians have coronary occlusions, and "
+        },
+        {
+          "text": "spontaneous coronary dissection",
+          "concept": "spontaneous-coronary-artery-dissection"
+        },
+        {
+          "text": " affects young women. "
         },
         {
           "text": "Exclude coronary disease first",
@@ -512,7 +589,18 @@
           "cells": [
             "Giant cell myocarditis",
             "Young or middle-aged adult; rapid heart failure, VT, AV block; may follow autoimmune disease or thymoma; untreated survival is short (months)",
-            "High-dose steroids with ciclosporin (often antithymocyte globulin); mechanical support; transplant"
+            [
+              {
+                "text": "High-dose steroids with ciclosporin (often "
+              },
+              {
+                "text": "antithymocyte globulin",
+                "concept": "antithymocyte-globulin"
+              },
+              {
+                "text": "); mechanical support; transplant"
+              }
+            ]
           ]
         },
         {
@@ -526,7 +614,12 @@
         {
           "id": "r-sarcoid",
           "cells": [
-            "Cardiac sarcoidosis",
+            [
+              {
+                "text": "Cardiac sarcoidosis",
+                "concept": "cardiac-sarcoidosis"
+              }
+            ],
             "AV block, VT, patchy LGE, FDG-PET uptake",
             "Corticosteroids with steroid-sparing drugs; pacemaker or ICD"
           ]
@@ -746,7 +839,8 @@
         },
         {
           "text": "scorpion sting",
-          "bold": true
+          "bold": true,
+          "concept": "scorpion-sting"
         },
         {
           "text": " in rural Maharashtra, Andhra Pradesh, Karnataka and Tamil Nadu. Each has a specific treatment: diphtheria antitoxin, doxycycline, careful fluids, prazosin. "
@@ -850,14 +944,28 @@
           "bold": true
         },
         {
-          "text": ": mitral regurgitation (with or without a mid-diastolic Carey Coombs murmur) and aortic regurgitation. "
+          "text": ": mitral regurgitation (with or without a mid-diastolic "
+        },
+        {
+          "text": "Carey Coombs murmur",
+          "concept": "carey-coombs-murmur"
+        },
+        {
+          "text": ") and aortic regurgitation. "
         },
         {
           "text": "Myocarditis or pericarditis without valvulitis is unlikely to be rheumatic.",
           "bold": true
         },
         {
-          "text": " The 2015 revised Jones criteria count "
+          "text": " The 2015 revised "
+        },
+        {
+          "text": "Jones criteria",
+          "concept": "jones-criteria"
+        },
+        {
+          "text": " count "
         },
         {
           "text": "echo-detected (subclinical) carditis",
@@ -1093,6 +1201,9 @@
       "teaches": [
         "b-cmpm-acs-trap",
         "b-cmpm-present"
+      ],
+      "concepts": [
+        "myocarditis"
       ]
     },
     {
@@ -1150,6 +1261,9 @@
       "teaches": [
         "b-cmpm-cmr",
         "b-cmpm-cmr-pearl"
+      ],
+      "concepts": [
+        "lake-louise-criteria"
       ]
     },
     {
@@ -1207,6 +1321,9 @@
       ],
       "teaches": [
         "b-cmpm-emb"
+      ],
+      "concepts": [
+        "endomyocardial-biopsy"
       ]
     },
     {
@@ -1323,6 +1440,9 @@
       "teaches": [
         "b-cmpm-ici",
         "b-cmpm-ici-pearl"
+      ],
+      "concepts": [
+        "ici-myocarditis"
       ]
     },
     {
@@ -1437,6 +1557,9 @@
       "teaches": [
         "b-cmpm-diphtheria",
         "b-cmpm-india"
+      ],
+      "concepts": [
+        "diphtheritic-myocarditis"
       ]
     },
     {

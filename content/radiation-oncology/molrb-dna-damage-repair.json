@@ -46,6 +46,58 @@
     "q-mol1-hr",
     "q-mol1-parp"
   ],
+  "concepts": [
+    {
+      "slug": "ro-homologous-recombination",
+      "name": "Homologous recombination",
+      "definition": [
+        {
+          "text": "Slow, nearly error-free repair of DNA double-strand breaks. It copies the sister chromatid, so it works only in late S and G2, and it needs BRCA1, BRCA2 and RAD51."
+        }
+      ],
+      "block": "b-mol1-hr"
+    },
+    {
+      "slug": "ro-non-homologous-end-joining",
+      "name": "Non-homologous end joining",
+      "definition": [
+        {
+          "text": "Fast, template-free repair of DNA double-strand breaks (Ku, DNA-PKcs, Artemis, ligase IV). It repairs about 80% of breaks outside S phase, works in every phase and is error-prone."
+        }
+      ],
+      "block": "b-mol1-nhej"
+    },
+    {
+      "slug": "ro-double-strand-break",
+      "name": "DNA double-strand break",
+      "definition": [
+        {
+          "text": "The DNA lesion that kills irradiated cells: with no intact template, misrepair gives lethal chromosome aberrations. One gray makes about 40 per cell, against about 1,000 single-strand breaks."
+        }
+      ],
+      "block": "b-mol1-yield"
+    },
+    {
+      "slug": "ro-ataxia-telangiectasia",
+      "name": "Ataxia telangiectasia",
+      "definition": [
+        {
+          "text": "Loss of both ATM copies; the classic radiosensitivity syndrome. Conventional doses can cause severe, sometimes fatal, normal tissue reactions, and there is a risk of lymphoid malignancy."
+        }
+      ],
+      "block": "b-mol1-syndromes"
+    },
+    {
+      "slug": "ro-parp-inhibitors",
+      "name": "PARP inhibitors",
+      "definition": [
+        {
+          "text": "Drugs such as olaparib that kill cells lacking homologous recombination by synthetic lethality. Used as systemic therapy; do not combine with radical radiotherapy outside a trial."
+        }
+      ],
+      "block": "b-mol1-parp"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -123,7 +175,14 @@
           "bold": true
         },
         {
-          "text": " The classic experiments separated the nucleus from the rest of the cell. Alpha particles with a range of a few micrometres, aimed at the cytoplasm alone, sterilise cells only at enormous doses; aimed at the nucleus, roughly a thousandth of that dose is enough. Short-range emitters tell the same story: an isotope carried into DNA (for example iodine-125 on a thymidine analogue) is lethal, while the same isotope held in the membrane is not. Every way we modify radiation response in the clinic (hypoxia, high LET, hyperthermia, radiosensitising drugs) can be traced back to a change in how many double-strand breaks are made or how well they are repaired."
+          "text": " The classic experiments separated the nucleus from the rest of the cell. Alpha particles with a range of a few micrometres, aimed at the cytoplasm alone, sterilise cells only at enormous doses; aimed at the nucleus, roughly a thousandth of that dose is enough. Short-range emitters tell the same story: an isotope carried into DNA (for example iodine-125 on a thymidine analogue) is lethal, while the same isotope held in the membrane is not. Every way we modify radiation response in the clinic (hypoxia, high LET, "
+        },
+        {
+          "text": "hyperthermia",
+          "concept": "ro-hyperthermia"
+        },
+        {
+          "text": ", radiosensitising drugs) can be traced back to a change in how many double-strand breaks are made or how well they are repaired."
         }
       ]
     },
@@ -248,7 +307,14 @@
           "bold": true
         },
         {
-          "text": " of the same number of ionisations matters as much as their number. High-LET radiation (carbon ions, neutrons, alpha particles) deposits energy in dense tracks, so breaks arrive in clusters that the cell struggles to repair. That is the molecular root of a higher relative biological effectiveness, a smaller shoulder on the survival curve and a lower oxygen enhancement ratio. For the physics of LET and RBE see the note \"Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty\"."
+          "text": " of the same number of ionisations matters as much as their number. High-LET radiation (carbon ions, neutrons, alpha particles) deposits energy in dense tracks, so breaks arrive in clusters that the cell struggles to repair. That is the molecular root of a higher relative biological effectiveness, a smaller shoulder on the survival curve and a lower "
+        },
+        {
+          "text": "oxygen enhancement ratio",
+          "concept": "ro-oxygen-enhancement-ratio"
+        },
+        {
+          "text": ". For the physics of LET and RBE see the note \"Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty\"."
         }
       ]
     },
@@ -271,7 +337,14 @@
           "bold": true
         },
         {
-          "text": ", including transmembrane receptors, are modified and activated directly, which is how a dose of 1 to 2 Gy can switch on growth factor signalling without any ligand. One proposed explanation of the FLASH effect is that ultra-high dose rates reduce lipid peroxidation; this is a hypothesis from model systems, not settled biology (see \"FLASH and spatially fractionated radiotherapy: the FLASH effect, FAST-01, GRID and lattice\")."
+          "text": ", including transmembrane receptors, are modified and activated directly, which is how a dose of 1 to 2 Gy can switch on growth factor signalling without any ligand. One proposed explanation of the "
+        },
+        {
+          "text": "FLASH effect",
+          "concept": "ro-flash"
+        },
+        {
+          "text": " is that ultra-high dose rates reduce lipid peroxidation; this is a hypothesis from model systems, not settled biology (see \"FLASH and spatially fractionated radiotherapy: the FLASH effect, FAST-01, GRID and lattice\")."
         }
       ]
     },
@@ -951,7 +1024,21 @@
           "bold": true
         },
         {
-          "text": " Early-phase studies have given mixed tolerance: acute mucosal, skin and oesophageal reactions limited the tolerable dose in some head and neck and lung schedules, one chest wall study of veliparib (TBCRC 024) reported a high rate of late grade 3 toxicity at 3 years although acute tolerance had been acceptable, while olaparib with breast radiotherapy (RADIOPARP) was well tolerated. In a randomised phase II trial in inflammatory breast cancer (IJROBP 2026), olaparib during chest wall and nodal radiotherapy raised grade 3 radiation dermatitis to about a quarter of patients, against about 1 in 20 without it. No randomised trial has shown a benefit from adding a PARP inhibitor during radical radiotherapy. Outside a trial, do not combine them."
+          "text": " Early-phase studies have given mixed tolerance: acute mucosal, skin and oesophageal reactions limited the tolerable dose in some head and neck and lung schedules, one chest wall study of veliparib (TBCRC 024) reported a high rate of late grade 3 toxicity at 3 years although acute tolerance had been acceptable, while olaparib with breast radiotherapy (RADIOPARP) was well tolerated. In a randomised phase II trial in "
+        },
+        {
+          "text": "inflammatory breast cancer",
+          "concept": "ro-inflammatory-breast-cancer"
+        },
+        {
+          "text": " (IJROBP 2026), olaparib during chest wall and nodal radiotherapy raised grade 3 "
+        },
+        {
+          "text": "radiation dermatitis",
+          "concept": "ro-radiation-dermatitis"
+        },
+        {
+          "text": " to about a quarter of patients, against about 1 in 20 without it. No randomised trial has shown a benefit from adding a PARP inhibitor during radical radiotherapy. Outside a trial, do not combine them."
         }
       ]
     },
@@ -1008,7 +1095,8 @@
         },
         {
           "text": "radiogenomics",
-          "bold": true
+          "bold": true,
+          "concept": "ro-radiogenomics"
         },
         {
           "text": "; genome-wide association work in prostate and breast cohorts has found single nucleotide polymorphisms linked with late urinary and breast toxicity, but none is used to set a dose. Treat the patient, not the genotype, and record the phenotype carefully when a reaction is unusual."
@@ -1333,6 +1421,9 @@
       "teaches": [
         "b-mol1-yield",
         "b-mol1-dsb-pearl"
+      ],
+      "concepts": [
+        "ro-double-strand-break"
       ]
     },
     {
@@ -1595,6 +1686,10 @@
         "b-mol1-nhej",
         "b-mol1-hr",
         "b-mol1-nhej-hr"
+      ],
+      "concepts": [
+        "ro-homologous-recombination",
+        "ro-non-homologous-end-joining"
       ]
     },
     {
@@ -1731,6 +1826,9 @@
       "teaches": [
         "b-mol1-nhej",
         "b-mol1-mn"
+      ],
+      "concepts": [
+        "ro-non-homologous-end-joining"
       ]
     },
     {
@@ -1860,6 +1958,9 @@
       ],
       "teaches": [
         "b-mol1-syndromes"
+      ],
+      "concepts": [
+        "ro-ataxia-telangiectasia"
       ]
     },
     {
@@ -1992,6 +2093,9 @@
       "teaches": [
         "b-mol1-brca",
         "b-mol1-parp"
+      ],
+      "concepts": [
+        "ro-parp-inhibitors"
       ]
     },
     {

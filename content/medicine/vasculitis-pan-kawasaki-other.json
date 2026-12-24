@@ -54,6 +54,48 @@
     "q-vpo-pan",
     "q-vpo-kd"
   ],
+  "concepts": [
+    {
+      "slug": "polyarteritis-nodosa",
+      "name": "Polyarteritis nodosa",
+      "definition": [
+        {
+          "text": "Necrotising vasculitis of medium and small muscular arteries that spares the smallest vessels, so there is no glomerulonephritis and no lung capillaritis. ANCA is negative."
+        }
+      ],
+      "block": "b-vpo-pan"
+    },
+    {
+      "slug": "kawasaki-disease",
+      "name": "Kawasaki disease",
+      "definition": [
+        {
+          "text": "Childhood vasculitis: fever for 5 days or more plus 4 of 5: red eyes without discharge, lip and mouth changes, rash, hand and foot changes, a neck node of 1.5 cm or more."
+        }
+      ],
+      "block": "b-vpo-kd-criteria"
+    },
+    {
+      "slug": "iga-vasculitis",
+      "name": "IgA vasculitis",
+      "definition": [
+        {
+          "text": "The commonest vasculitis of childhood (Henoch-Schönlein purpura): palpable purpura on legs and buttocks with a normal platelet count, joint pain, colicky abdominal pain and nephritis."
+        }
+      ],
+      "block": "b-vpo-iga"
+    },
+    {
+      "slug": "cryoglobulinaemia",
+      "name": "Cryoglobulinaemia",
+      "definition": [
+        {
+          "text": "Immunoglobulins that precipitate in the cold. Type I (myeloma, Waldenström) causes hyperviscosity; mixed types II and III cause vasculitis, most often from hepatitis C."
+        }
+      ],
+      "block": "b-vpo-cryo"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -185,8 +227,13 @@
           "text": "Red cell casts mean glomerulonephritis, and PAN does not inflame glomeruli. "
         },
         {
-          "text": "A patient labelled PAN who has an active sediment, lung haemorrhage or a positive ANCA has microscopic polyangiitis",
+          "text": "A patient labelled PAN who has an active sediment, lung haemorrhage or a positive ANCA has ",
           "bold": true
+        },
+        {
+          "text": "microscopic polyangiitis",
+          "bold": true,
+          "concept": "microscopic-polyangiitis"
         },
         {
           "text": ", which is treated and followed differently. The kidney in PAN shows infarcts and hypertension, not nephritis."
@@ -425,7 +472,14 @@
           "bold": true
         },
         {
-          "text": ", often seen early in infants, because BCG is given at birth to almost all Indian children. Fever with a rash in an Indian child also raises measles, dengue, scarlet fever, scrub typhus and, since 2020, "
+          "text": ", often seen early in infants, because BCG is given at birth to almost all Indian children. Fever with a rash in an Indian child also raises measles, dengue, "
+        },
+        {
+          "text": "scarlet fever",
+          "concept": "scarlet-fever"
+        },
+        {
+          "text": ", scrub typhus and, since 2020, "
         },
         {
           "text": "MIS-C",
@@ -525,7 +579,21 @@
           "bold": true
         },
         {
-          "text": ": check urine and blood pressure at each visit for 6 to 12 months, because nephritis can appear weeks after the rash. Steroids help severe abdominal pain but do not prevent nephritis. Heavy proteinuria, nephrotic syndrome or a falling GFR call for a kidney biopsy and treatment as for IgA nephropathy with crescents. "
+          "text": ": check urine and blood pressure at each visit for 6 to 12 months, because nephritis can appear weeks after the rash. Steroids help severe abdominal pain but do not prevent nephritis. Heavy proteinuria, nephrotic syndrome or a falling GFR call for a "
+        },
+        {
+          "text": "kidney biopsy",
+          "concept": "kidney-biopsy"
+        },
+        {
+          "text": " and treatment as for "
+        },
+        {
+          "text": "IgA nephropathy",
+          "concept": "iga-nephropathy"
+        },
+        {
+          "text": " with crescents. "
         },
         {
           "text": "Adults",
@@ -603,7 +671,12 @@
           "text": ", with peripheral neuropathy and a "
         },
         {
-          "text": "membranoproliferative GN",
+          "text": "membranoproliferative",
+          "bold": true,
+          "concept": "mpgn"
+        },
+        {
+          "text": " GN",
           "bold": true
         },
         {
@@ -878,7 +951,21 @@
               "bold": true
             },
             {
-              "text": ": headache, encephalopathy and multifocal strokes with an abnormal CSF; reversible cerebral vasoconstriction syndrome is the commoner mimic, with a thunderclap headache and normal CSF. Brain biopsy confirms."
+              "text": ": headache, encephalopathy and multifocal strokes with an abnormal CSF; "
+            },
+            {
+              "text": "reversible cerebral vasoconstriction syndrome",
+              "concept": "rcvs"
+            },
+            {
+              "text": " is the commoner mimic, with a "
+            },
+            {
+              "text": "thunderclap headache",
+              "concept": "thunderclap-headache"
+            },
+            {
+              "text": " and normal CSF. Brain biopsy confirms."
             }
           ]
         },
@@ -898,8 +985,13 @@
           "id": "i-huv",
           "text": [
             {
-              "text": "Hypocomplementaemic urticarial vasculitis",
+              "text": "Hypocomplementaemic ",
               "bold": true
+            },
+            {
+              "text": "urticarial vasculitis",
+              "bold": true,
+              "concept": "urticarial-vasculitis"
             },
             {
               "text": ": urticaria lasting over 24 hours that leaves bruising, with low complement and anti-C1q antibodies; overlaps with lupus."
@@ -1149,6 +1241,9 @@
       "teaches": [
         "b-vpo-kd-tx",
         "b-vpo-kd-criteria"
+      ],
+      "concepts": [
+        "kawasaki-disease"
       ]
     },
     {
@@ -1204,6 +1299,9 @@
       "teaches": [
         "b-vpo-kd-trap",
         "b-vpo-kd-criteria"
+      ],
+      "concepts": [
+        "kawasaki-disease"
       ]
     },
     {
@@ -1316,6 +1414,9 @@
       "teaches": [
         "b-vpo-cryo",
         "b-vpo-cryo-signs"
+      ],
+      "concepts": [
+        "cryoglobulinaemia"
       ]
     },
     {

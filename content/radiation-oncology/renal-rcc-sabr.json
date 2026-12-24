@@ -49,6 +49,28 @@
     "q-rk-myth",
     "q-rk-fastrack"
   ],
+  "concepts": [
+    {
+      "slug": "ro-fastrack-ii",
+      "name": "FASTRACK II",
+      "definition": [
+        {
+          "text": "Kidney SABR trial in 70 patients with primary renal cell carcinoma: 26 Gy in 1 fraction if 4 cm or less, 42 Gy in 3 if larger. Local control was 100% at 1 year; grade 3 toxicity 10%, none grade 4-5."
+        }
+      ],
+      "block": "b-rk-sabr-trials"
+    },
+    {
+      "slug": "ro-renal-cell-carcinoma",
+      "name": "Renal cell carcinoma",
+      "definition": [
+        {
+          "text": "The commonest adult kidney cancer. Called radioresistant because 2 Gy fractions did poorly, but it is dose-hungry: a single 24 Gy to metastases gave 88% local control at 3 years."
+        }
+      ],
+      "block": "b-rk-myth"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -113,7 +135,14 @@
           "bold": true
         },
         {
-          "text": " in adults; urothelial cancer of the renal pelvis makes up most of the rest. Median age at diagnosis is about 65, and men are affected more often. Risk rises with "
+          "text": " in adults; "
+        },
+        {
+          "text": "urothelial cancer of the renal pelvis",
+          "concept": "ro-upper-tract-urothelial-cancer"
+        },
+        {
+          "text": " makes up most of the rest. Median age at diagnosis is about 65, and men are affected more often. Risk rises with "
         },
         {
           "text": "smoking, obesity and hypertension",
@@ -231,7 +260,16 @@
           "cells": [
             [
               {
-                "text": "SDH-deficient RCC (SDHB and others)",
+                "text": "SDH-deficient RCC (",
+                "bold": true
+              },
+              {
+                "text": "SDHB",
+                "bold": true,
+                "concept": "ro-sdhb-paraganglioma"
+              },
+              {
+                "text": " and others)",
                 "bold": true
               }
             ],
@@ -263,7 +301,14 @@
             ],
             [
               {
-                "text": "Also uveal melanoma and mesothelioma risk"
+                "text": "Also "
+              },
+              {
+                "text": "uveal melanoma",
+                "concept": "ro-uveal-melanoma"
+              },
+              {
+                "text": " and mesothelioma risk"
               }
             ]
           ]
@@ -1044,7 +1089,16 @@
           "text": " to residual disease, using multiple beams or IMRT with motion management; SABR is now often preferred for a small recurrence. "
         },
         {
-          "text": "Intraoperative radiation (IORT)",
+          "text": "Intraoperative radiation (",
+          "bold": true
+        },
+        {
+          "text": "IORT",
+          "bold": true,
+          "concept": "ro-iort"
+        },
+        {
+          "text": ")",
           "bold": true
         },
         {
@@ -1206,10 +1260,18 @@
         },
         {
           "text": "abscopal responses",
-          "bold": true
+          "bold": true,
+          "concept": "ro-abscopal-effect"
         },
         {
-          "text": " reported after SABR for RCC and behind trials that combine SABR with checkpoint inhibitors. These mechanisms are still debated; the clinical dose response is not. For the arithmetic of BED and the LQ model, see the radiobiology notes 'BED, EQD2 and overall treatment time: calculations and treatment gaps' and 'Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology'."
+          "text": " reported after SABR for RCC and behind trials that combine SABR with "
+        },
+        {
+          "text": "checkpoint inhibitors",
+          "concept": "ro-immune-checkpoint-inhibitors"
+        },
+        {
+          "text": ". These mechanisms are still debated; the clinical dose response is not. For the arithmetic of BED and the LQ model, see the radiobiology notes 'BED, EQD2 and overall treatment time: calculations and treatment gaps' and 'Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology'."
         }
       ]
     },
@@ -1513,7 +1575,12 @@
           "text": " from the motion, or reduce motion with "
         },
         {
-          "text": "abdominal compression, breath-hold or gating",
+          "text": "abdominal compression",
+          "bold": true,
+          "concept": "ro-abdominal-compression"
+        },
+        {
+          "text": ", breath-hold or gating",
           "bold": true
         },
         {
@@ -1531,7 +1598,14 @@
           "bold": true
         },
         {
-          "text": ", spinal cord, liver, skin, ribs and the rest of the kidney; use the SBRT limits of AAPM TG-101 or the UK SABR Consortium. A kidney-function analysis found function loss in the treated kidney rose steeply with dose and levelled off at very high doses, so "
+          "text": ", spinal cord, liver, skin, ribs and the rest of the kidney; use the SBRT limits of AAPM "
+        },
+        {
+          "text": "TG-101",
+          "concept": "ro-tg-101"
+        },
+        {
+          "text": " or the UK SABR Consortium. A kidney-function analysis found function loss in the treated kidney rose steeply with dose and levelled off at very high doses, so "
         },
         {
           "text": "keep the high-dose region (above about 50% of prescription) off functioning kidney",
@@ -2020,6 +2094,9 @@
       ],
       "teaches": [
         "b-rk-myth"
+      ],
+      "concepts": [
+        "ro-renal-cell-carcinoma"
       ]
     },
     {
@@ -2077,6 +2154,9 @@
       "teaches": [
         "b-rk-sabr-trials",
         "b-rk-sabr-dose"
+      ],
+      "concepts": [
+        "ro-fastrack-ii"
       ]
     },
     {
@@ -2189,6 +2269,9 @@
       ],
       "teaches": [
         "b-rk-sabr-trials"
+      ],
+      "concepts": [
+        "ro-fastrack-ii"
       ]
     }
   ],

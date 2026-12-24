@@ -54,6 +54,28 @@
     "q-flu-shift",
     "q-flu-category"
   ],
+  "concepts": [
+    {
+      "slug": "influenza",
+      "name": "Influenza",
+      "definition": [
+        {
+          "text": "Abrupt fever, chills, headache and myalgia with dry cough, after 1 to 4 days of incubation. Fever lasts about 3 days; cough can last two weeks. Older adults may have only fever, confusion or a fall."
+        }
+      ],
+      "block": "b-flu-clinical"
+    },
+    {
+      "slug": "influenza-vaccine",
+      "name": "Influenza vaccine: contraindications",
+      "definition": [
+        {
+          "text": "Egg allergy is no longer a reason to withhold it; a previous severe allergic reaction to an influenza vaccine is. Avoid the live vaccine in pregnancy, immunosuppression and children on aspirin."
+        }
+      ],
+      "block": "b-flu-vacc-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -88,7 +110,14 @@
           "bold": true
         },
         {
-          "text": ", which cuts new virions free from the cell and is the target of oseltamivir. Influenza A is named by its HA and NA subtype, for example A(H1N1) or A(H3N2). Wild aquatic birds carry almost every subtype, and pigs can be infected by both bird and human strains."
+          "text": ", which cuts new virions free from the cell and is the target of "
+        },
+        {
+          "text": "oseltamivir",
+          "concept": "oseltamivir"
+        },
+        {
+          "text": ". Influenza A is named by its HA and NA subtype, for example A(H1N1) or A(H3N2). Wild aquatic birds carry almost every subtype, and pigs can be infected by both bird and human strains."
         }
       ]
     },
@@ -300,7 +329,18 @@
           "id": "r-bact",
           "cells": [
             "Secondary bacterial pneumonia",
-            "Improvement for a few days, then fever and productive cough return. S. pneumoniae, S. aureus (including MRSA) and H. influenzae"
+            [
+              {
+                "text": "Improvement for a few days, then fever and productive cough return. S. pneumoniae, S. aureus (including "
+              },
+              {
+                "text": "MRSA",
+                "concept": "mrsa"
+              },
+              {
+                "text": ") and H. influenzae"
+              }
+            ]
           ]
         },
         {
@@ -314,14 +354,36 @@
           "id": "r-heart",
           "cells": [
             "Heart",
-            "Myocarditis, pericarditis, and a higher risk of myocardial infarction in the week after infection"
+            [
+              {
+                "text": "Myocarditis, "
+              },
+              {
+                "text": "pericarditis",
+                "concept": "acute-pericarditis"
+              },
+              {
+                "text": ", and a higher risk of myocardial infarction in the week after infection"
+              }
+            ]
           ]
         },
         {
           "id": "r-cns",
           "cells": [
             "Nervous system",
-            "Encephalopathy, febrile seizures, Guillain-Barré syndrome; Reye syndrome with aspirin in children"
+            [
+              {
+                "text": "Encephalopathy, febrile seizures, Guillain-Barré syndrome; "
+              },
+              {
+                "text": "Reye syndrome",
+                "concept": "reye-syndrome"
+              },
+              {
+                "text": " with aspirin in children"
+              }
+            ]
           ]
         },
         {
@@ -1110,7 +1172,14 @@
           "bold": true
         },
         {
-          "text": ": any vaccine suited to the person's age can be given. The real contraindication is a previous severe allergic reaction to an influenza vaccine. Live attenuated vaccine is the one to avoid in pregnancy and immunosuppression, and in children on aspirin."
+          "text": ": any vaccine suited to the person's age can be given. The real contraindication is a previous severe allergic reaction to an influenza vaccine. "
+        },
+        {
+          "text": "Live attenuated vaccine",
+          "concept": "live-vaccines"
+        },
+        {
+          "text": " is the one to avoid in pregnancy and immunosuppression, and in children on aspirin."
         }
       ]
     },
@@ -1564,6 +1633,9 @@
       "teaches": [
         "b-flu-vacc-who",
         "b-flu-vacc-trap"
+      ],
+      "concepts": [
+        "influenza-vaccine"
       ]
     },
     {

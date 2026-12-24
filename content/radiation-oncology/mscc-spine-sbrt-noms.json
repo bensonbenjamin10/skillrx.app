@@ -49,6 +49,58 @@
     "q-sb-sins",
     "q-sb-sc24"
   ],
+  "concepts": [
+    {
+      "slug": "ro-sins",
+      "name": "Spinal Instability Neoplastic Score (SINS)",
+      "definition": [
+        {
+          "text": "Spinal stability score, 0 to 18: 0 to 6 stable, 7 to 12 potentially unstable, 13 to 18 unstable. A score of 7 or more should prompt a surgical opinion."
+        }
+      ],
+      "block": "b-sb-sins-read"
+    },
+    {
+      "slug": "ro-noms",
+      "name": "NOMS framework",
+      "definition": [
+        {
+          "text": "Plans treatment of a spinal metastasis from four questions: Neurological (ESCC grade), Oncological (radiosensitivity), Mechanical (stabilise any unstable spine) and Systemic (fitness, survival)."
+        }
+      ],
+      "block": "b-sb-noms"
+    },
+    {
+      "slug": "ro-spine-sbrt",
+      "name": "Spine SBRT",
+      "definition": [
+        {
+          "text": "High-dose, image-guided radiation to the vertebra. ASTRO 2024 conditionally prefers it (24 Gy in 2) for good performance status, no need for surgery and no neurological deficit; otherwise 8 Gy in 1."
+        }
+      ],
+      "block": "b-sb-astro"
+    },
+    {
+      "slug": "ro-sc24-rtog-0631",
+      "name": "SC.24 and RTOG 0631 trials",
+      "definition": [
+        {
+          "text": "Spine SBRT trials. SC.24: 24 Gy in 2 beat 20 Gy in 5 for complete pain response at 3 months (35% vs 14%). RTOG 0631: 16 or 18 Gy in 1 was no better than 8 Gy in 1."
+        }
+      ],
+      "block": "b-sb-trials"
+    },
+    {
+      "slug": "ro-vertebral-compression-fracture",
+      "name": "Vertebral compression fracture after SBRT",
+      "definition": [
+        {
+          "text": "Main late risk of spine SBRT: about 10 to 15% of treated segments, most within a year. Likelier with 20 Gy or more in one fraction, lytic lesions, existing fracture and a high SINS."
+        }
+      ],
+      "block": "b-sb-tox"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -357,7 +409,14 @@
           "bold": true
         },
         {
-          "text": " the ESCC grade on MRI plus myelopathy or radiculopathy. "
+          "text": " the "
+        },
+        {
+          "text": "ESCC grade",
+          "concept": "ro-escc-scale"
+        },
+        {
+          "text": " on MRI plus myelopathy or radiculopathy. "
         },
         {
           "text": "O, oncological:",
@@ -403,7 +462,14 @@
             ],
             [
               {
-                "text": "Lymphoma, myeloma, seminoma; breast, prostate, ovarian and neuroendocrine carcinoma"
+                "text": "Lymphoma, myeloma, "
+              },
+              {
+                "text": "seminoma",
+                "concept": "ro-seminoma"
+              },
+              {
+                "text": "; breast, prostate, ovarian and neuroendocrine carcinoma"
               }
             ]
           ]
@@ -815,7 +881,14 @@
           "bold": true
         },
         {
-          "text": " but not overall pain response or survival. A large meta-analysis of de novo spine SBRT prepared for the ESTRO guideline (Guninski, Radiother Oncol 2024; 69 studies, over 5,700 patients) reported overall pain response about 83%, 1-year local control about 94%, fracture about 9%, pain flare about 6% and almost no myelopathy, with wide variation between studies."
+          "text": " but not overall pain response or survival. A large meta-analysis of de novo spine SBRT prepared for the ESTRO guideline (Guninski, Radiother Oncol 2024; 69 studies, over 5,700 patients) reported overall pain response about 83%, 1-year local control about 94%, fracture about 9%, "
+        },
+        {
+          "text": "pain flare",
+          "concept": "ro-pain-flare"
+        },
+        {
+          "text": " about 6% and almost no myelopathy, with wide variation between studies."
         }
       ]
     },
@@ -916,7 +989,14 @@
               "bold": true
             },
             {
-              "text": " a full-body vacuum cushion or a thermoplastic mask for cervical and upper thoracic levels; comfort matters because treatments take longer."
+              "text": " a full-body "
+            },
+            {
+              "text": "vacuum cushion",
+              "concept": "ro-vacuum-bag"
+            },
+            {
+              "text": " or a thermoplastic mask for cervical and upper thoracic levels; comfort matters because treatments take longer."
             }
           ]
         },
@@ -1075,8 +1155,13 @@
           "cells": [
             [
               {
-                "text": "After separation surgery",
+                "text": "After ",
                 "bold": true
+              },
+              {
+                "text": "separation surgery",
+                "bold": true,
+                "concept": "ro-separation-surgery"
               }
             ],
             [
@@ -1253,7 +1338,14 @@
           "bold": true
         },
         {
-          "text": " on MRI, a neurological examination (ASIA impairment scale, MRC power, a 10-metre walk), performance status (KPS or ECOG), and patient-reported outcomes (a pain score such as the "
+          "text": " on MRI, a neurological examination (ASIA impairment scale, MRC power, a 10-metre walk), performance status (KPS or ECOG), and "
+        },
+        {
+          "text": "patient-reported outcomes",
+          "concept": "ro-patient-reported-outcomes"
+        },
+        {
+          "text": " (a pain score such as the "
         },
         {
           "text": "Brief Pain Inventory",
@@ -1309,7 +1401,14 @@
           "bold": true
         },
         {
-          "text": "; overall pain response at 2 months was 28% vs 32% by intention to treat, which met the non-inferiority margin, and 45% vs 51% among patients who could be assessed, which did not. Single fractions caused less loss of appetite and diarrhoea, so 8 Gy in 1 is a reasonable retreatment for most patients with short survival."
+          "text": "; overall pain response at 2 months was 28% vs 32% by "
+        },
+        {
+          "text": "intention to treat",
+          "concept": "ro-intention-to-treat"
+        },
+        {
+          "text": ", which met the non-inferiority margin, and 45% vs 51% among patients who could be assessed, which did not. Single fractions caused less loss of appetite and diarrhoea, so 8 Gy in 1 is a reasonable retreatment for most patients with short survival."
         }
       ]
     },
@@ -1439,7 +1538,14 @@
           "bold": true
         },
         {
-          "text": " to an uncomplicated painful vertebra remains the sensible standard. Reserve SBRT for patients who will benefit: good performance status, limited spinal disease, radioresistant histology (renal, thyroid, melanoma, sarcoma, hepatocellular), oligometastatic or oligoprogressive disease, and reirradiation in long survivors. Patients often move between centres and cities, so "
+          "text": " to an uncomplicated painful vertebra remains the sensible standard. Reserve SBRT for patients who will benefit: good performance status, limited spinal disease, radioresistant histology (renal, thyroid, melanoma, sarcoma, hepatocellular), oligometastatic or "
+        },
+        {
+          "text": "oligoprogressive",
+          "concept": "ro-oligoprogression"
+        },
+        {
+          "text": " disease, and reirradiation in long survivors. Patients often move between centres and cities, so "
         },
         {
           "text": "ask for the previous plan and DVH",
@@ -1578,6 +1684,9 @@
       "teaches": [
         "b-sb-sins",
         "b-sb-sins-read"
+      ],
+      "concepts": [
+        "ro-sins"
       ]
     },
     {
@@ -1739,6 +1848,9 @@
       ],
       "teaches": [
         "b-sb-trials"
+      ],
+      "concepts": [
+        "ro-sc24-rtog-0631"
       ]
     },
     {
@@ -1796,6 +1908,9 @@
       "teaches": [
         "b-sb-trials",
         "b-sb-why-differ"
+      ],
+      "concepts": [
+        "ro-sc24-rtog-0631"
       ]
     },
     {
@@ -1908,6 +2023,9 @@
       ],
       "teaches": [
         "b-sb-tox"
+      ],
+      "concepts": [
+        "ro-vertebral-compression-fracture"
       ]
     },
     {

@@ -53,6 +53,28 @@
     "q-sna-exit",
     "q-sna-pace"
   ],
+  "concepts": [
+    {
+      "slug": "sick-sinus-syndrome",
+      "name": "Sick sinus syndrome",
+      "definition": [
+        {
+          "text": "Symptomatic sinus node dysfunction, mostly from degenerative fibrosis with age. The same process often reaches the AV node and drives atrial fibrillation."
+        }
+      ],
+      "block": "b-sna-sss"
+    },
+    {
+      "slug": "chronotropic-incompetence",
+      "name": "Chronotropic incompetence",
+      "definition": [
+        {
+          "text": "Heart rate that fails to rise on exercise, commonly under about 80% of the expected heart rate reserve. It causes fatigue and breathlessness on effort with a normal resting ECG."
+        }
+      ],
+      "block": "b-sna-patterns"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -125,7 +147,15 @@
           "id": "r-drugs",
           "cells": [
             "Drugs",
-            "**Beta-blockers** (including eye drops), verapamil and diltiazem, digoxin, ivabradine, amiodarone and other antiarrhythmics, lithium, clonidine, donepezil"
+            [
+              {
+                "text": "**Beta-blockers** (including eye drops), verapamil and diltiazem, digoxin, ivabradine, amiodarone and other antiarrhythmics, lithium, clonidine, "
+              },
+              {
+                "text": "donepezil",
+                "concept": "cholinesterase-inhibitors"
+              }
+            ]
           ]
         },
         {
@@ -201,7 +231,8 @@
         },
         {
           "text": "Yellow oleander",
-          "bold": true
+          "bold": true,
+          "concept": "yellow-oleander-poisoning"
         },
         {
           "text": " seeds, a common self-poisoning in south India and Sri Lanka, act like digoxin and cause sinus bradycardia, sinoatrial block and AV block. "
@@ -278,7 +309,18 @@
           "id": "r-tb",
           "cells": [
             "Tachy-brady syndrome",
-            "Bursts of AF, flutter or atrial tachycardia that end in a **long pause** before the sinus node recovers",
+            [
+              {
+                "text": "Bursts of AF, flutter or "
+              },
+              {
+                "text": "atrial tachycardia",
+                "concept": "focal-atrial-tachycardia"
+              },
+              {
+                "text": " that end in a **long pause** before the sinus node recovers"
+              }
+            ],
             "Syncope often comes at the end of the fast run"
           ]
         }
@@ -339,7 +381,14 @@
           "bold": true
         },
         {
-          "text": " can show sinus rates in the 30s and 40s, first-degree AV block, Wenckebach and pauses of up to about 2 to 3 seconds. "
+          "text": " can show sinus rates in the 30s and 40s, "
+        },
+        {
+          "text": "first-degree AV block",
+          "concept": "second-degree-av-block"
+        },
+        {
+          "text": ", Wenckebach and pauses of up to about 2 to 3 seconds. "
         },
         {
           "text": "No symptoms and a normal rise with exercise means no disease.",
@@ -455,7 +504,8 @@
             },
             {
               "text": "implantable loop recorder",
-              "bold": true
+              "bold": true,
+              "concept": "implantable-loop-recorder"
             },
             {
               "text": " for rare syncope."
@@ -479,7 +529,8 @@
           "text": [
             {
               "text": "Electrophysiology study",
-              "bold": true
+              "bold": true,
+              "concept": "electrophysiology-study"
             },
             {
               "text": " only rarely: the sinus node recovery time is insensitive and seldom changes management."
@@ -586,7 +637,8 @@
         },
         {
           "text": "transcutaneous pacing",
-          "bold": true
+          "bold": true,
+          "concept": "transcutaneous-pacing"
         },
         {
           "text": ", then arrange temporary transvenous pacing if the cause will not quickly reverse. The acute algorithm is set out in the note on AV block."
@@ -662,7 +714,18 @@
           "id": "r-tb",
           "cells": [
             "Tachy-brady syndrome",
-            "Pace (ESC 2021 class I; ACC/AHA/HRS 2018 2a); or consider **AF ablation** first, which can remove the need (ESC 2021 IIa)"
+            [
+              {
+                "text": "Pace (ESC 2021 class I; ACC/AHA/HRS 2018 2a); or consider **"
+              },
+              {
+                "text": "AF ablation",
+                "concept": "pulmonary-vein-isolation"
+              },
+              {
+                "text": "** first, which can remove the need (ESC 2021 IIa)"
+              }
+            ]
           ]
         },
         {
@@ -931,6 +994,9 @@
       ],
       "teaches": [
         "b-sna-patterns"
+      ],
+      "concepts": [
+        "chronotropic-incompetence"
       ]
     },
     {

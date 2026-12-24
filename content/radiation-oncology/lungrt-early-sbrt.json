@@ -49,6 +49,48 @@
     "q-lsb-ebus",
     "q-lsb-central"
   ],
+  "concepts": [
+    {
+      "slug": "ro-central-lung-tumour",
+      "name": "Central and ultracentral lung tumours",
+      "definition": [
+        {
+          "text": "Central: within 2 cm of the proximal bronchial tree, or abutting mediastinal pleura or pericardium. Ultracentral: GTV or PTV touches the bronchial tree, trachea or oesophagus."
+        }
+      ],
+      "block": "b-lsb-location"
+    },
+    {
+      "slug": "ro-rtog-0236",
+      "name": "RTOG 0236",
+      "definition": [
+        {
+          "text": "Trial of SBRT in 55 inoperable patients with peripheral T1 to T2 lung cancer: 54 Gy in 3 fractions. Primary tumour control was about 98% and survival 56% at 3 years."
+        }
+      ],
+      "block": "b-lsb-early-trials"
+    },
+    {
+      "slug": "ro-rtog-0813",
+      "name": "RTOG 0813",
+      "definition": [
+        {
+          "text": "Dose-finding trial of five-fraction SBRT for central lung tumours, from 50 to 60 Gy. The maximum tolerated dose was 12 Gy x 5, with about 7% dose-limiting toxicity."
+        }
+      ],
+      "block": "b-lsb-0915-0813"
+    },
+    {
+      "slug": "ro-ebus-tbna",
+      "name": "Endobronchial ultrasound sampling (EBUS-TBNA)",
+      "definition": [
+        {
+          "text": "Needle sampling of mediastinal and hilar nodes: reaches stations 2, 4, 7 and 10. Needed before curative treatment for central tumours, tumours over 3 cm and PET-positive hila."
+        }
+      ],
+      "block": "b-lsb-mediastinum"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -185,7 +227,14 @@
           "bold": true
         },
         {
-          "text": " (EGFR, ALK, ROS1, BRAF, KRAS, MET, RET, NTRK, HER2) and "
+          "text": " ("
+        },
+        {
+          "text": "EGFR",
+          "concept": "ro-egfr"
+        },
+        {
+          "text": ", ALK, ROS1, BRAF, KRAS, MET, RET, NTRK, HER2) and "
         },
         {
           "text": "PD-L1",
@@ -320,7 +369,14 @@
             ],
             [
               {
-                "text": "Chest wall or parietal pleura (including superior sulcus), phrenic nerve, parietal pericardium; separate nodule in the same lobe"
+                "text": "Chest wall or parietal pleura (including "
+              },
+              {
+                "text": "superior sulcus",
+                "concept": "ro-pancoast-tumour"
+              },
+              {
+                "text": "), phrenic nerve, parietal pericardium; separate nodule in the same lobe"
               }
             ]
           ]
@@ -470,7 +526,14 @@
           "bold": true
         },
         {
-          "text": " (sublobar resection non-inferior for disease-free survival). Fitness is judged by predicted postoperative "
+          "text": " (sublobar resection "
+        },
+        {
+          "text": "non-inferior",
+          "concept": "ro-non-inferiority"
+        },
+        {
+          "text": " for disease-free survival). Fitness is judged by predicted postoperative "
         },
         {
           "text": "FEV1 and DLCO",
@@ -728,7 +791,8 @@
         },
         {
           "text": "ACOSOG Z4032",
-          "bold": true
+          "bold": true,
+          "concept": "ro-acosog-z4032"
         },
         {
           "text": " found that adding brachytherapy mesh at the staple line did not lower local recurrence. A "
@@ -1030,7 +1094,14 @@
           "bold": true
         },
         {
-          "text": " tumours from 50 to 60 Gy; the maximum tolerated dose was "
+          "text": " tumours from 50 to 60 Gy; the "
+        },
+        {
+          "text": "maximum tolerated dose",
+          "concept": "ro-maximum-tolerated-dose"
+        },
+        {
+          "text": " was "
         },
         {
           "text": "12 Gy x 5 (60 Gy)",
@@ -1301,7 +1372,14 @@
           "bold": true
         },
         {
-          "text": " between the moving tumour and a modulated beam adds only 1 to 2% dose error over a conventional course, but deserves a check with single-fraction SBRT and fast flattening-filter-free delivery. "
+          "text": " between the moving tumour and a modulated beam adds only 1 to 2% dose error over a conventional course, but deserves a check with single-fraction SBRT and fast "
+        },
+        {
+          "text": "flattening-filter-free",
+          "concept": "ro-flattening-filter-free"
+        },
+        {
+          "text": " delivery. "
         },
         {
           "text": "Adaptive replanning",
@@ -1495,7 +1573,14 @@
           "bold": true
         },
         {
-          "text": ", brachial plexopathy in apical tumours, and in central tumours "
+          "text": ", "
+        },
+        {
+          "text": "brachial plexopathy",
+          "concept": "ro-radiation-brachial-plexopathy"
+        },
+        {
+          "text": " in apical tumours, and in central tumours "
         },
         {
           "text": "bronchial stenosis, fistula and haemorrhage",
@@ -1526,7 +1611,14 @@
           "bold": true
         },
         {
-          "text": " and a high SUV on PET. Biopsy before calling it recurrence. Follow-up: CT every 3 to 6 months for 3 years, then yearly (NCCN)."
+          "text": " and a high "
+        },
+        {
+          "text": "SUV",
+          "concept": "ro-suv"
+        },
+        {
+          "text": " on PET. Biopsy before calling it recurrence. Follow-up: CT every 3 to 6 months for 3 years, then yearly (NCCN)."
         }
       ]
     },
@@ -1741,6 +1833,9 @@
       ],
       "teaches": [
         "b-lsb-mediastinum"
+      ],
+      "concepts": [
+        "ro-ebus-tbna"
       ]
     },
     {
@@ -1915,6 +2010,10 @@
         "b-lsb-location",
         "b-lsb-dose-table",
         "b-lsb-0915-0813"
+      ],
+      "concepts": [
+        "ro-central-lung-tumour",
+        "ro-rtog-0813"
       ]
     },
     {

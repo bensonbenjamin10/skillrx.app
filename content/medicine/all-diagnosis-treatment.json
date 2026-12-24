@@ -52,6 +52,28 @@
     "q-all-tdt",
     "q-all-ph"
   ],
+  "concepts": [
+    {
+      "slug": "acute-lymphoblastic-leukaemia",
+      "name": "Acute lymphoblastic leukaemia (ALL)",
+      "definition": [
+        {
+          "text": "Clonal disease of B or T lymphoid precursors and the commonest childhood cancer, peaking at 2 to 5 years. Blasts are TdT positive, MPO negative. Modern protocols cure about 90% of children."
+        }
+      ],
+      "block": "b-all-what"
+    },
+    {
+      "slug": "measurable-residual-disease",
+      "name": "Measurable residual disease (MRD)",
+      "definition": [
+        {
+          "text": "Cancer cells left after treatment that a microscope cannot see, found by flow cytometry, PCR or sequencing. In ALL it is the strongest predictor of relapse; 0.01% or more is positive."
+        }
+      ],
+      "block": "b-all-mrd"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -121,7 +143,12 @@
           "id": "i-mediastinum",
           "text": [
             {
-              "text": "Mediastinal mass:",
+              "text": "Mediastinal mass",
+              "bold": true,
+              "concept": "mediastinal-mass"
+            },
+            {
+              "text": ":",
               "bold": true
             },
             {
@@ -204,14 +231,28 @@
           "bold": true
         },
         {
-          "text": ", usually with 20% or more lymphoblasts in the marrow. Lymphoblasts are small to medium cells with scanty cytoplasm and no Auer rods; they are "
+          "text": ", usually with 20% or more lymphoblasts in the marrow. Lymphoblasts are small to medium cells with scanty cytoplasm and no "
+        },
+        {
+          "text": "Auer rods",
+          "concept": "auer-rods"
+        },
+        {
+          "text": "; they are "
         },
         {
           "text": "TdT positive and MPO negative",
           "bold": true
         },
         {
-          "text": ". B-ALL expresses CD19, CD22, CD79a and often CD10; T-ALL expresses cytoplasmic CD3 and CD7. Every patient also needs karyotype, FISH or PCR for BCR::ABL1 and KMT2A, a lumbar puncture for CSF blasts (timed with the first intrathecal dose, by an experienced operator, once platelets are adequate), and testicular examination in boys."
+          "text": ". B-ALL expresses CD19, CD22, CD79a and often CD10; T-ALL expresses cytoplasmic CD3 and CD7. Every patient also needs karyotype, FISH or PCR for "
+        },
+        {
+          "text": "BCR::ABL1",
+          "concept": "bcr-abl1-philadelphia-chromosome"
+        },
+        {
+          "text": " and KMT2A, a lumbar puncture for CSF blasts (timed with the first intrathecal dose, by an experienced operator, once platelets are adequate), and testicular examination in boys."
         }
       ]
     },
@@ -447,7 +488,14 @@
               "bold": true
             },
             {
-              "text": " kidney injury and mucositis; needs alkaline fluids, level monitoring and folinic acid rescue; glucarpidase if levels stay high."
+              "text": " kidney injury and mucositis; needs alkaline fluids, level monitoring and "
+            },
+            {
+              "text": "folinic acid",
+              "concept": "folinic-acid"
+            },
+            {
+              "text": " rescue; glucarpidase if levels stay high."
             }
           ]
         }
@@ -523,7 +571,14 @@
           "bold": true
         },
         {
-          "text": " changed that. Imatinib was first; dasatinib (which also enters the CSF) and ponatinib give deeper responses, and in PhALLCON ponatinib produced more MRD-negative remissions than imatinib. The TKI is paired with a steroid and reduced-intensity chemotherapy, which brings remission to over 90% even in older adults. Chemotherapy-free induction with a TKI and blinatumomab (as in D-ALBA) is now studied and used, and fewer patients in deep molecular remission need a transplant."
+          "text": " changed that. "
+        },
+        {
+          "text": "Imatinib",
+          "concept": "imatinib"
+        },
+        {
+          "text": " was first; dasatinib (which also enters the CSF) and ponatinib give deeper responses, and in PhALLCON ponatinib produced more MRD-negative remissions than imatinib. The TKI is paired with a steroid and reduced-intensity chemotherapy, which brings remission to over 90% even in older adults. Chemotherapy-free induction with a TKI and blinatumomab (as in D-ALBA) is now studied and used, and fewer patients in deep molecular remission need a transplant."
         }
       ]
     },
@@ -582,7 +637,15 @@
             "Inotuzumab ozogamicin",
             "Anti-CD22 antibody carrying calicheamicin",
             "Relapsed or refractory B-ALL (INO-VATE); bridge to transplant",
-            "Sinusoidal obstruction syndrome (veno-occlusive disease), worse with a transplant soon after"
+            [
+              {
+                "text": "Sinusoidal obstruction syndrome",
+                "concept": "sinusoidal-obstruction-syndrome"
+              },
+              {
+                "text": " (veno-occlusive disease), worse with a transplant soon after"
+              }
+            ]
           ]
         },
         {
@@ -601,7 +664,11 @@
       "id": "b-all-crs",
       "content": [
         {
-          "text": "Cytokine release syndrome after CAR-T or blinatumomab starts with "
+          "text": "Cytokine release syndrome",
+          "concept": "cytokine-release-syndrome"
+        },
+        {
+          "text": " after CAR-T or blinatumomab starts with "
         },
         {
           "text": "fever, then low blood pressure and hypoxia",
@@ -615,7 +682,14 @@
           "bold": true
         },
         {
-          "text": " (anti-IL-6) for grade 2 or more, with steroids if it does not settle. Neurotoxicity (ICANS) shows as word-finding difficulty, handwriting change, confusion and seizures, and is treated with steroids, not tocilizumab alone. Fever after these drugs is still treated as neutropenic sepsis until shown otherwise."
+          "text": " (anti-IL-6) for grade 2 or more, with steroids if it does not settle. Neurotoxicity ("
+        },
+        {
+          "text": "ICANS",
+          "concept": "icans"
+        },
+        {
+          "text": ") shows as word-finding difficulty, handwriting change, confusion and seizures, and is treated with steroids, not tocilizumab alone. Fever after these drugs is still treated as neutropenic sepsis until shown otherwise."
         }
       ]
     },
@@ -1103,6 +1177,9 @@
       "teaches": [
         "b-all-mrd",
         "b-all-immuno-table"
+      ],
+      "concepts": [
+        "measurable-residual-disease"
       ]
     },
     {

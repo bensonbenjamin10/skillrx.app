@@ -52,6 +52,48 @@
     "q-stc-rv",
     "q-stc-pmr"
   ],
+  "concepts": [
+    {
+      "slug": "right-ventricular-infarction",
+      "name": "Right ventricular infarction",
+      "definition": [
+        {
+          "text": "Comes with an inferior STEMI: hypotension, raised JVP and clear lungs. ST elevation of 1 mm or more in V4R is the best ECG sign. Reperfuse, then cautious IV fluid, and dobutamine if that fails."
+        }
+      ],
+      "block": "b-stc-rv"
+    },
+    {
+      "slug": "killip-class",
+      "name": "Killip class",
+      "definition": [
+        {
+          "text": "Bedside grade of heart failure after an infarct. I: clear lungs, no S3. II: crackles in the lower half of the lungs, S3 or raised JVP. III: frank pulmonary oedema. IV: cardiogenic shock."
+        }
+      ],
+      "block": "b-stc-killip"
+    },
+    {
+      "slug": "lv-thrombus",
+      "name": "Left ventricular thrombus",
+      "definition": [
+        {
+          "text": "Clot over an akinetic apex, mostly within two weeks of a large anterior infarct. Can embolise to brain or limbs. Echo finds most; cardiac MRI is more sensitive. Anticoagulate for about 3 to 6 months."
+        }
+      ],
+      "block": "b-stc-lvt"
+    },
+    {
+      "slug": "papillary-muscle-rupture",
+      "name": "Papillary muscle rupture",
+      "definition": [
+        {
+          "text": "Tear 2 to 7 days after an infarct: sudden pulmonary oedema and shock with a hyperdynamic LV. The mitral regurgitation murmur may be soft or absent. Echo shows a flail leaflet; needs emergency surgery."
+        }
+      ],
+      "block": "b-stc-mech-table"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -95,7 +137,14 @@
           "bold": true
         },
         {
-          "text": ", sometimes Kussmaul's sign. Record right-sided leads in every inferior STEMI: "
+          "text": ", sometimes "
+        },
+        {
+          "text": "Kussmaul's sign",
+          "concept": "kussmaul-sign"
+        },
+        {
+          "text": ". Record right-sided leads in every inferior STEMI: "
         },
         {
           "text": "ST elevation of 1 mm or more in V4R",
@@ -186,7 +235,12 @@
         {
           "id": "r-aivr",
           "cells": [
-            "Accelerated idioventricular rhythm",
+            [
+              {
+                "text": "Accelerated idioventricular rhythm",
+                "concept": "aivr"
+              }
+            ],
             "Often at reperfusion; a wide-complex rhythm at about 60 to 120 per minute",
             "Benign; a marker that the artery opened. Do not treat it with antiarrhythmics."
           ]
@@ -293,7 +347,14 @@
       "id": "b-stc-pacing",
       "content": [
         {
-          "text": "Temporary transvenous pacing is for bradycardia with hypotension or symptoms that atropine does not fix, and for complete or Mobitz II block in anterior STEMI. Transcutaneous pacing is the bridge. "
+          "text": "Temporary transvenous pacing is for bradycardia with hypotension or symptoms that atropine does not fix, and for complete or Mobitz II block in anterior STEMI. "
+        },
+        {
+          "text": "Transcutaneous pacing",
+          "concept": "transcutaneous-pacing"
+        },
+        {
+          "text": " is the bridge. "
         },
         {
           "text": "In inferior STEMI, reperfusion is the treatment for the block",
@@ -566,7 +627,18 @@
           "cells": [
             "Free wall rupture",
             "First 24 hours, or 3 to 5 days; up to 2 weeks",
-            "Sudden chest pain, then tamponade and electromechanical dissociation (PEA); often fatal at once",
+            [
+              {
+                "text": "Sudden chest pain, then tamponade and electromechanical dissociation ("
+              },
+              {
+                "text": "PEA",
+                "concept": "pulseless-electrical-activity"
+              },
+              {
+                "text": "); often fatal at once"
+              }
+            ],
             "Echo shows effusion with tamponade; pericardiocentesis to buy time, then emergency surgery"
           ]
         },
@@ -634,7 +706,14 @@
           "bold": true
         },
         {
-          "text": ". Flash pulmonary oedema with a hyperdynamic ventricle on echo is mitral regurgitation until shown otherwise. Do not let a quiet chest delay the echo."
+          "text": ". "
+        },
+        {
+          "text": "Flash pulmonary oedema",
+          "concept": "flash-pulmonary-oedema"
+        },
+        {
+          "text": " with a hyperdynamic ventricle on echo is mitral regurgitation until shown otherwise. Do not let a quiet chest delay the echo."
         }
       ]
     },
@@ -772,7 +851,14 @@
           "bold": true
         },
         {
-          "text": " is the default after STEMI: aspirin 75 to 100 mg daily for life, with a potent P2Y12 inhibitor after primary PCI, prasugrel 10 mg daily or ticagrelor 90 mg twice daily. Clopidogrel 75 mg is used after fibrinolysis, when the others are not available or affordable, or when bleeding risk is high. In high bleeding risk, DAPT can be shortened to 1 to 3 months, followed by a single antiplatelet. Give a proton pump inhibitor with DAPT to patients at risk of gastrointestinal bleeding."
+          "text": " is the default after STEMI: aspirin 75 to 100 mg daily for life, with a potent P2Y12 inhibitor after "
+        },
+        {
+          "text": "primary PCI",
+          "concept": "primary-pci"
+        },
+        {
+          "text": ", prasugrel 10 mg daily or ticagrelor 90 mg twice daily. Clopidogrel 75 mg is used after fibrinolysis, when the others are not available or affordable, or when bleeding risk is high. In high bleeding risk, DAPT can be shortened to 1 to 3 months, followed by a single antiplatelet. Give a proton pump inhibitor with DAPT to patients at risk of gastrointestinal bleeding."
         }
       ]
     },
@@ -951,7 +1037,21 @@
               "bold": true
             },
             {
-              "text": ", smoked or smokeless, with counselling and nicotine replacement or varenicline."
+              "text": ", smoked or smokeless, with counselling and "
+            },
+            {
+              "text": "nicotine replacement",
+              "concept": "nicotine-replacement"
+            },
+            {
+              "text": " or "
+            },
+            {
+              "text": "varenicline",
+              "concept": "varenicline"
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -1126,6 +1226,9 @@
       "teaches": [
         "b-stc-rv",
         "b-stc-rv-pearl"
+      ],
+      "concepts": [
+        "right-ventricular-infarction"
       ]
     },
     {
@@ -1416,6 +1519,9 @@
       "teaches": [
         "b-stc-mech-table",
         "b-stc-murmur-pearl"
+      ],
+      "concepts": [
+        "papillary-muscle-rupture"
       ]
     },
     {
@@ -1474,6 +1580,9 @@
       ],
       "teaches": [
         "b-stc-lvt"
+      ],
+      "concepts": [
+        "lv-thrombus"
       ]
     },
     {

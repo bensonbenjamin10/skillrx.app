@@ -50,6 +50,28 @@
     "q-hpo-coin",
     "q-hpo-geo"
   ],
+  "concepts": [
+    {
+      "slug": "ro-dwell-time",
+      "name": "Dwell times",
+      "definition": [
+        {
+          "text": "How long a stepping source stays at each position. Brachytherapy optimisation means choosing the dwell times and active positions that best meet the target and organ goals."
+        }
+      ],
+      "block": "b-hpo-what"
+    },
+    {
+      "slug": "ro-v150",
+      "name": "V150 and V200",
+      "definition": [
+        {
+          "text": "Volume receiving 1.5 or 2 times the prescription: the hot part of an implant, so smaller is better. Dose homogeneity index is (V100 minus V150) divided by V100."
+        }
+      ],
+      "block": "b-hpo-metric-table"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -70,7 +92,14 @@
           "bold": true
         },
         {
-          "text": " the insertion, for a standard surface applicator or a vaginal cylinder, from a library plan. Some are "
+          "text": " the insertion, for a standard surface applicator or a "
+        },
+        {
+          "text": "vaginal cylinder",
+          "concept": "ro-vaginal-cylinder"
+        },
+        {
+          "text": ", from a library plan. Some are "
         },
         {
           "text": "interactive",
@@ -755,7 +784,16 @@
       "id": "b-hpo-metric-pearl",
       "content": [
         {
-          "text": "Coverage (V100, D90), hot volume (V150, V200), conformity (COIN), organs (D2cm³): then look at the pictures.",
+          "text": "Coverage (V100, D90), hot volume (V150, V200), conformity (COIN), organs (",
+          "bold": true
+        },
+        {
+          "text": "D2cm³",
+          "bold": true,
+          "concept": "ro-d2cc"
+        },
+        {
+          "text": "): then look at the pictures.",
           "bold": true
         }
       ]
@@ -832,7 +870,14 @@
               "bold": true
             },
             {
-              "text": ": the total reference air kerma per unit prescribed dose (S_K × total dwell time ÷ prescription) rises predictably with the volume enclosed by the prescription isodose; compare the plan with the department's own curve for that implant type (an approach published by Das and colleagues)."
+              "text": ": the "
+            },
+            {
+              "text": "total reference air kerma",
+              "concept": "ro-trak"
+            },
+            {
+              "text": " per unit prescribed dose (S_K × total dwell time ÷ prescription) rises predictably with the volume enclosed by the prescription isodose; compare the plan with the department's own curve for that implant type (an approach published by Das and colleagues)."
             }
           ]
         },
@@ -897,7 +942,8 @@
         },
         {
           "text": "Model-based dose calculation",
-          "bold": true
+          "bold": true,
+          "concept": "ro-tg-186"
         },
         {
           "text": " (AAPM "
@@ -930,7 +976,14 @@
           "bold": true
         },
         {
-          "text": " and point A dose with the department's standard for that applicator and size, and confirm the source strength on the day. ICRU 89 asks centres to report point A dose and total reference air kerma alongside volume doses, which makes these checks comparable between centres."
+          "text": " and "
+        },
+        {
+          "text": "point A dose",
+          "concept": "ro-point-a"
+        },
+        {
+          "text": " with the department's standard for that applicator and size, and confirm the source strength on the day. ICRU 89 asks centres to report point A dose and total reference air kerma alongside volume doses, which makes these checks comparable between centres."
         }
       ],
       "sources": [
@@ -989,7 +1042,14 @@
           "bold": true
         },
         {
-          "text": " shows why accuracy matters more in HDR than in LDR. An HDR tandem and ring moves only a few millimetres during a fraction if the patient is not moved, while LDR applicators were found to shift by about 2 cm over a day; image-based precision is only worth having when the geometry holds still. HDR's unforgiving radiobiology also means the dose must be known well. Imaging divides the work: "
+          "text": " shows why accuracy matters more in HDR than in LDR. An HDR "
+        },
+        {
+          "text": "tandem and ring",
+          "concept": "ro-tandem-and-ovoids"
+        },
+        {
+          "text": " moves only a few millimetres during a fraction if the patient is not moved, while LDR applicators were found to shift by about 2 cm over a day; image-based precision is only worth having when the geometry holds still. HDR's unforgiving radiobiology also means the dose must be known well. Imaging divides the work: "
         },
         {
           "text": "ultrasound",
@@ -1031,7 +1091,14 @@
           "bold": true
         },
         {
-          "text": ". Prescriptions, EQD2 aims (EMBRACE II) and organ limits are in \"Cervical cancer: image-guided adaptive brachytherapy\"."
+          "text": ". Prescriptions, EQD2 aims ("
+        },
+        {
+          "text": "EMBRACE II",
+          "concept": "ro-embrace-ii"
+        },
+        {
+          "text": ") and organ limits are in \"Cervical cancer: image-guided adaptive brachytherapy\"."
         }
       ]
     },
@@ -1095,7 +1162,12 @@
           "text": " partial-breast HDR uses either a "
         },
         {
-          "text": "multicatheter interstitial implant",
+          "text": "multicatheter interstitial",
+          "bold": true,
+          "concept": "ro-multicatheter-brachytherapy"
+        },
+        {
+          "text": " implant",
           "bold": true
         },
         {
@@ -1505,6 +1577,9 @@
       ],
       "teaches": [
         "b-hpo-metric-table"
+      ],
+      "concepts": [
+        "ro-v150"
       ]
     },
     {
@@ -1562,6 +1637,9 @@
       "teaches": [
         "b-hpo-metric-table",
         "b-hpo-dhi-note"
+      ],
+      "concepts": [
+        "ro-v150"
       ]
     },
     {

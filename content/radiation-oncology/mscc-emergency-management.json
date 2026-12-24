@@ -48,6 +48,38 @@
     "q-ms-patchell",
     "q-ms-scorad"
   ],
+  "concepts": [
+    {
+      "slug": "ro-metastatic-spinal-cord-compression",
+      "name": "Metastatic spinal cord compression",
+      "definition": [
+        {
+          "text": "Tumour in the epidural space pressing on the cord. MRI the whole spine, within 24 hours if there are neurological symptoms or signs. A normal CT does not exclude it."
+        }
+      ],
+      "block": "b-ms-imaging"
+    },
+    {
+      "slug": "ro-escc-scale",
+      "name": "ESCC (Bilsky) scale",
+      "definition": [
+        {
+          "text": "Grades epidural tumour on axial T2 MRI: 0 bone only; 1a to 1c epidural without cord compression; 2 cord compressed with CSF still visible; 3 no CSF visible. Grades 2 and 3 are high grade."
+        }
+      ],
+      "block": "b-ms-escc"
+    },
+    {
+      "slug": "ro-separation-surgery",
+      "name": "Separation surgery",
+      "definition": [
+        {
+          "text": "Removes only enough epidural tumour to leave a gap of about 2 to 3 mm around the cord, stabilises with screws, and leaves the bulk of the tumour to postoperative SBRT."
+        }
+      ],
+      "block": "b-ms-separation"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -153,7 +185,14 @@
           "bold": true
         },
         {
-          "text": ", think of lung cancer, myeloma, non-Hodgkin lymphoma and cancer of unknown primary. "
+          "text": ", think of lung cancer, "
+        },
+        {
+          "text": "myeloma",
+          "concept": "ro-multiple-myeloma"
+        },
+        {
+          "text": ", non-Hodgkin lymphoma and cancer of unknown primary. "
         },
         {
           "text": "Back pain comes first",
@@ -677,7 +716,14 @@
               "bold": true
             },
             {
-              "text": " on the WHO ladder, with neuropathic agents for radicular pain."
+              "text": " on the "
+            },
+            {
+              "text": "WHO ladder",
+              "concept": "ro-who-analgesic-ladder"
+            },
+            {
+              "text": ", with neuropathic agents for radicular pain."
             }
           ]
         },
@@ -999,8 +1045,13 @@
           "text": ", stabilises with screws, and leaves the bulk of the tumour to "
         },
         {
-          "text": "postoperative SBRT",
+          "text": "postoperative ",
           "bold": true
+        },
+        {
+          "text": "SBRT",
+          "bold": true,
+          "concept": "ro-sbrt"
         },
         {
           "text": ". In a Memorial Sloan Kettering series of 186 patients (Laufer, J Neurosurg Spine 2013) this 'hybrid' approach gave 1-year local progression of only about 4% when the SBRT was high-dose hypofractionated (24 to 30 Gy in 3), about 9% after 24 Gy in 1, and over 20% after low-dose hypofractionated courses (18 to 36 Gy in 5 or 6). "
@@ -1023,7 +1074,8 @@
         },
         {
           "text": "Vertebral augmentation",
-          "bold": true
+          "bold": true,
+          "concept": "ro-vertebral-augmentation"
         },
         {
           "text": " (kyphoplasty or vertebroplasty) treats a painful pathological compression fracture without significant epidural tumour; the randomised "
@@ -1257,7 +1309,14 @@
           "bold": true
         },
         {
-          "text": " It is the largest trial and it narrowly missed its primary non-inferiority goal at 8 weeks, yet every other time point and survival were the same, and the absolute difference was small. Most guideline groups took it, with ICORG 05-03, as support for "
+          "text": " It is the largest trial and it narrowly missed its primary "
+        },
+        {
+          "text": "non-inferiority",
+          "concept": "ro-non-inferiority"
+        },
+        {
+          "text": " goal at 8 weeks, yet every other time point and survival were the same, and the absolute difference was small. Most guideline groups took it, with ICORG 05-03, as support for "
         },
         {
           "text": "single-fraction radiation in most patients with short expected survival",
@@ -1525,7 +1584,21 @@
           "bold": true
         },
         {
-          "text": " histology improve the odds; a deficit that appeared within a few days does worst. Prognostic scores (see the SINS and NOMS note) combine these with tumour type, visceral metastases and the interval from diagnosis to decide between short and long courses and whether surgery is worthwhile."
+          "text": " histology improve the odds; a deficit that appeared within a few days does worst. Prognostic scores (see the "
+        },
+        {
+          "text": "SINS",
+          "concept": "ro-sins"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "NOMS",
+          "concept": "ro-noms"
+        },
+        {
+          "text": " note) combine these with tumour type, visceral metastases and the interval from diagnosis to decide between short and long courses and whether surgery is worthwhile."
         }
       ]
     },
@@ -1603,7 +1676,8 @@
         },
         {
           "text": "neuroblastoma",
-          "bold": true
+          "bold": true,
+          "concept": "ro-neuroblastoma"
         },
         {
           "text": ", then Ewing sarcoma, lymphoma and others. "
@@ -1819,6 +1893,9 @@
       ],
       "teaches": [
         "b-ms-escc"
+      ],
+      "concepts": [
+        "ro-escc-scale"
       ]
     },
     {
@@ -1876,6 +1953,9 @@
       "teaches": [
         "b-ms-clinical",
         "b-ms-imaging"
+      ],
+      "concepts": [
+        "ro-metastatic-spinal-cord-compression"
       ]
     },
     {
@@ -2051,6 +2131,9 @@
       "teaches": [
         "b-ms-patchell-limits",
         "b-ms-separation"
+      ],
+      "concepts": [
+        "ro-separation-surgery"
       ]
     },
     {

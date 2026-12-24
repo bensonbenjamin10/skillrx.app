@@ -49,6 +49,48 @@
     "q-vu-figo",
     "q-vu-groinss2"
   ],
+  "concepts": [
+    {
+      "slug": "ro-vulvar-cancer",
+      "name": "Vulvar cancer",
+      "definition": [
+        {
+          "text": "Rare cancer of older women, mostly squamous. FIGO 2021: IA is 2 cm or less with invasion 1 mm or less; stage III means positive nodes or spread to upper urethra, upper vagina, bladder or rectum."
+        }
+      ],
+      "block": "b-vu-figo-table"
+    },
+    {
+      "slug": "ro-lichen-sclerosus",
+      "name": "Lichen sclerosus",
+      "definition": [
+        {
+          "text": "Skin disease that can lead to vulvar cancer and is a risk factor for penile cancer. In women the lifetime cancer risk is a few per cent, higher with age and dVIN, so vulvar review is lifelong."
+        }
+      ],
+      "block": "b-vu-ls"
+    },
+    {
+      "slug": "ro-groinss-v",
+      "name": "GROINSS-V trials",
+      "definition": [
+        {
+          "text": "Sentinel node studies in vulvar cancer under 4 cm. A negative node allows observation (2.3% groin recurrence); 50 Gy replaces dissection for micrometastasis (2 mm or less), not macrometastasis."
+        }
+      ],
+      "block": "b-vu-sln-trials"
+    },
+    {
+      "slug": "ro-gog-88",
+      "name": "GOG 88 trial",
+      "definition": [
+        {
+          "text": "Trial of groin radiation (50 Gy at 3 cm depth) against groin dissection in vulvar cancer. It closed early with more groin relapses after radiation: the nodes lie deeper than 3 cm. Contour them on CT."
+        }
+      ],
+      "block": "b-vu-gog88"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -301,7 +343,11 @@
             ],
             [
               {
-                "text": "Mucosal melanoma; staged and treated like cutaneous melanoma (AJCC melanoma staging); 5-year survival roughly a third; KIT more often mutated than BRAF"
+                "text": "Mucosal melanoma",
+                "concept": "ro-mucosal-melanoma"
+              },
+              {
+                "text": "; staged and treated like cutaneous melanoma (AJCC melanoma staging); 5-year survival roughly a third; KIT more often mutated than BRAF"
               }
             ],
             [
@@ -321,7 +367,14 @@
             ],
             [
               {
-                "text": "Deep mass under intact skin, often mistaken for a cyst or abscess in an older woman; adenoid cystic, adenocarcinoma or squamous"
+                "text": "Deep mass under intact skin, often mistaken for a cyst or abscess in an older woman; "
+              },
+              {
+                "text": "adenoid cystic",
+                "concept": "ro-adenoid-cystic-carcinoma"
+              },
+              {
+                "text": ", adenocarcinoma or squamous"
               }
             ],
             [
@@ -401,7 +454,14 @@
             ],
             [
               {
-                "text": "Leiomyosarcoma commonest; rhabdomyosarcoma in children"
+                "text": "Leiomyosarcoma commonest; "
+              },
+              {
+                "text": "rhabdomyosarcoma",
+                "concept": "ro-rhabdomyosarcoma"
+              },
+              {
+                "text": " in children"
               }
             ],
             [
@@ -643,7 +703,14 @@
           "bold": true
         },
         {
-          "text": " is staged IVB but is still treated with curative intent: an MD Anderson series reported about 43% 5-year survival with aggressive locoregional treatment (Thaker, Gynecol Oncol 2015). For local recurrence, the main risks are a "
+          "text": " is staged IVB but is still treated with "
+        },
+        {
+          "text": "curative intent",
+          "concept": "ro-curative-intent"
+        },
+        {
+          "text": ": an MD Anderson series reported about 43% 5-year survival with aggressive locoregional treatment (Thaker, Gynecol Oncol 2015). For local recurrence, the main risks are a "
         },
         {
           "text": "close or positive margin",
@@ -654,7 +721,8 @@
         },
         {
           "text": "LVSI",
-          "bold": true
+          "bold": true,
+          "concept": "ro-lvsi-endometrial"
         },
         {
           "text": ", deep invasion, tumour over 4 cm and an "
@@ -1187,7 +1255,14 @@
           "bold": true
         },
         {
-          "text": " cured early disease but broke down in about half of wounds and left many women with lymphoedema and sexual loss. Three changes made surgery tolerable: "
+          "text": " cured early disease but broke down in about half of wounds and left many women with "
+        },
+        {
+          "text": "lymphoedema",
+          "concept": "ro-lymphoedema"
+        },
+        {
+          "text": " and sexual loss. Three changes made surgery tolerable: "
         },
         {
           "text": "radical local (wide) excision",
@@ -1793,7 +1868,14 @@
           "bold": true
         },
         {
-          "text": " Electron or photon fields prescribed to 3 cm miss femoral nodes that sit at 5 to 8 cm in many women. CT-based contouring and IMRT fixed the geometry; GROINSS-V II then showed groin RT is enough for micrometastases."
+          "text": " Electron or photon fields prescribed to 3 cm miss femoral nodes that sit at 5 to 8 cm in many women. CT-based contouring and "
+        },
+        {
+          "text": "IMRT",
+          "concept": "ro-imrt"
+        },
+        {
+          "text": " fixed the geometry; GROINSS-V II then showed groin RT is enough for micrometastases."
         }
       ]
     },
@@ -1809,8 +1891,13 @@
           "text": " (ongoing) tests "
         },
         {
-          "text": "chemoradiation to 56 Gy with weekly cisplatin",
+          "text": "chemoradiation to 56 Gy with ",
           "bold": true
+        },
+        {
+          "text": "weekly cisplatin",
+          "bold": true,
+          "concept": "ro-concurrent-cisplatin"
         },
         {
           "text": " as a replacement for IFL in women with a sentinel macrometastasis, to see if a higher dose with a sensitiser can match surgery with less lymphoedema. Until it reports, IFL remains the standard for macrometastasis."
@@ -2066,6 +2153,9 @@
       "teaches": [
         "b-vu-figo-table",
         "b-vu-figo-trap"
+      ],
+      "concepts": [
+        "ro-vulvar-cancer"
       ]
     },
     {
@@ -2121,6 +2211,9 @@
       "teaches": [
         "b-vu-figo-intro",
         "b-vu-figo-table"
+      ],
+      "concepts": [
+        "ro-vulvar-cancer"
       ]
     },
     {
@@ -2245,6 +2338,9 @@
       "teaches": [
         "b-vu-sln-trials",
         "b-vu-sln-rules"
+      ],
+      "concepts": [
+        "ro-groinss-v"
       ]
     },
     {
@@ -2299,6 +2395,9 @@
       "teaches": [
         "b-vu-sln-trials",
         "b-vu-micro-trap"
+      ],
+      "concepts": [
+        "ro-groinss-v"
       ]
     },
     {
@@ -2356,6 +2455,9 @@
       ],
       "teaches": [
         "b-vu-gog88"
+      ],
+      "concepts": [
+        "ro-gog-88"
       ]
     }
   ],

@@ -54,6 +54,18 @@
     "q-aip-calib",
     "q-aip-shield"
   ],
+  "concepts": [
+    {
+      "slug": "ro-radiomics",
+      "name": "Radiomics",
+      "definition": [
+        {
+          "text": "Turning an image into hundreds of measured features (shape, first-order statistics, texture) inside a contour, then modelling them to predict outcome, toxicity or tumour genotype."
+        }
+      ],
+      "block": "b-aip-radiomics"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -228,14 +240,28 @@
           "bold": true
         },
         {
-          "text": ". A DVH throws away "
+          "text": ". A "
+        },
+        {
+          "text": "DVH",
+          "concept": "ro-dose-volume-histogram"
+        },
+        {
+          "text": " throws away "
         },
         {
           "text": "where",
           "bold": true
         },
         {
-          "text": " the dose falls inside an organ; dosiomic features keep spatial pattern. They improved prediction of rectal and urinary toxicity after prostate RT (most for rectal), pneumonitis after lung SBRT and xerostomia in head and neck cancer, and have been combined with PET and CT features to predict local failure. Compare classic DVH-based NTCP in \"Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models\"."
+          "text": " the dose falls inside an organ; dosiomic features keep spatial pattern. They improved prediction of rectal and urinary toxicity after prostate RT (most for rectal), pneumonitis after lung SBRT and xerostomia in head and neck cancer, and have been combined with PET and CT features to predict local failure. Compare classic DVH-based "
+        },
+        {
+          "text": "NTCP",
+          "concept": "ro-ntcp"
+        },
+        {
+          "text": " in \"Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models\"."
         }
       ]
     },
@@ -365,7 +391,14 @@
           "bold": true
         },
         {
-          "text": " version, built on other trials and locked before testing on RTOG 9408, found that only model-positive men (about a third) gained from short-term ADT with RT; model-negative men did not. A separate model for long-term ADT in high-risk men drew on further trials, including RTOG 0521 (the 8e lists 0521 with the others). "
+          "text": " version, built on other trials and locked before testing on RTOG 9408, found that only model-positive men (about a third) gained from short-term "
+        },
+        {
+          "text": "ADT",
+          "concept": "ro-androgen-deprivation-therapy"
+        },
+        {
+          "text": " with RT; model-negative men did not. A separate model for long-term ADT in high-risk men drew on further trials, including RTOG 0521 (the 8e lists 0521 with the others). "
         },
         {
           "text": "Update beyond the 8e:",
@@ -432,11 +465,19 @@
           "bold": true
         },
         {
-          "text": " RECIST measures size and misreads immunotherapy effects such as "
+          "text": " "
+        },
+        {
+          "text": "RECIST",
+          "concept": "ro-recist"
+        },
+        {
+          "text": " measures size and misreads immunotherapy effects such as "
         },
         {
           "text": "pseudoprogression",
-          "bold": true
+          "bold": true,
+          "concept": "ro-pseudoprogression"
         },
         {
           "text": " and post-radiation change. AI can follow tumours across serial scans: in one lung study, deep models on CT at about 1, 3 and 6 months after RT predicted survival and, in trimodality patients, pathological response, without manual contours. AI-measured tumour volume stratified risk better than manual RECIST, and models can pick early "
@@ -983,7 +1024,14 @@
           "bold": true
         },
         {
-          "text": ". Auto-contouring, planning decision support and outcome predictors used in care are all SaMD. In the US most reach the market by "
+          "text": ". "
+        },
+        {
+          "text": "Auto-contouring",
+          "concept": "ro-auto-contouring"
+        },
+        {
+          "text": ", planning decision support and outcome predictors used in care are all SaMD. In the US most reach the market by "
         },
         {
           "text": "510(k)",
@@ -1259,7 +1307,14 @@
           "bold": true
         },
         {
-          "text": " The case for AI is strong: patients per radiation oncologist and per linac are high, and a few centres hold most of the expertise. Standardised auto-contours and plans could lift quality in smaller centres, and AI-assisted peer review across networks could extend senior review. The obstacles are equally real: models trained on Western patients and scanners, advanced-stage tumours that distort anatomy, a mixed fleet including cobalt units and older CTs, records split across paper and incompatible systems, and cost. "
+          "text": " The case for AI is strong: patients per radiation oncologist and per linac are high, and a few centres hold most of the expertise. Standardised auto-contours and plans could lift quality in smaller centres, and AI-assisted peer review across networks could extend senior review. The obstacles are equally real: models trained on Western patients and scanners, advanced-stage tumours that distort anatomy, a mixed fleet including "
+        },
+        {
+          "text": "cobalt units",
+          "concept": "ro-cobalt-60-unit"
+        },
+        {
+          "text": " and older CTs, records split across paper and incompatible systems, and cost. "
         },
         {
           "text": "Validate locally, start with OARs, keep human review",

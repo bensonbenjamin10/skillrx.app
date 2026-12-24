@@ -56,6 +56,58 @@
   "q-pm-cobalt",
   "q-pm-tmr"
  ],
+ "concepts": [
+  {
+   "slug": "ro-cobalt-60-unit",
+   "name": "Cobalt-60 teletherapy unit",
+   "definition": [
+    {
+     "text": "Gamma-ray machine (mean 1.25 MeV, dmax 0.5 cm). Half-life is 5.27 years, so output falls about 1% a month. Simple and cheap to run, but with a wide penumbra."
+    }
+   ],
+   "block": "b-pm-cobalt"
+  },
+  {
+   "slug": "ro-penumbra",
+   "name": "Penumbra",
+   "definition": [
+    {
+     "text": "The blurred edge of a radiation field, from source size, transmission through the collimator edge and scatter in the patient. Wide on cobalt units, small on linacs."
+    }
+   ],
+   "block": "b-pm-penumbra"
+  },
+  {
+   "slug": "ro-orthovoltage",
+   "name": "Orthovoltage and kilovoltage x-rays",
+   "definition": [
+    {
+     "text": "X-ray beams of 150 to 500 kV (superficial: 50 to 150 kVp). Maximum dose is at the surface with quick fall-off, and bone absorbs more. Now used for skin and superficial bone."
+    }
+   ],
+   "block": "b-pm-kv"
+  },
+  {
+   "slug": "ro-flattening-filter-free",
+   "name": "Flattening-filter-free (FFF) beams",
+   "definition": [
+    {
+     "text": "Linac beams without the flattening filter: dose rate two to four times higher and less out-of-field dose, but a cone-shaped profile. They suit SBRT and small fields."
+    }
+   ],
+   "block": "b-pm-head"
+  },
+  {
+   "slug": "ro-mr-linac",
+   "name": "MR-linac",
+   "definition": [
+    {
+     "text": "Linac built with an MRI scanner (0.35 T or 1.5 T) for soft-tissue imaging during treatment and online replanning. The field bends secondary electrons, so dose calculation must include it."
+    }
+   ],
+   "block": "b-pm-platforms"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -103,7 +155,14 @@
       ],
       [
        {
-        "text": "Endocavitary (Papillon) treatment of selected small rectal cancers"
+        "text": "Endocavitary ("
+       },
+       {
+        "text": "Papillon",
+        "concept": "ro-contact-x-ray-brachytherapy"
+       },
+       {
+        "text": ") treatment of selected small rectal cancers"
        }
       ]
      ]
@@ -184,7 +243,14 @@
      "bold": true
     },
     {
-     "text": " with no buildup, fall off quickly with depth, and spread sideways, so isodoses bulge. Bone absorbs much more than soft tissue at these energies. They remain useful for skin cancer and are the basis of electronic brachytherapy and some intraoperative units. Technique (cones, lead, HVL choice, bolus) is in \"Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma\"."
+     "text": " with no buildup, fall off quickly with depth, and spread sideways, so isodoses bulge. Bone absorbs much more than soft tissue at these energies. They remain useful for skin cancer and are the basis of "
+    },
+    {
+     "text": "electronic brachytherapy",
+     "concept": "ro-electronic-brachytherapy"
+    },
+    {
+     "text": " and some intraoperative units. Technique (cones, lead, HVL choice, bolus) is in \"Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma\"."
     }
    ]
   },
@@ -293,7 +359,8 @@
     },
     {
      "text": "Bhabhatron",
-     "bold": true
+     "bold": true,
+     "concept": "ro-bhabhatron"
     },
     {
      "text": " teletherapy machine, developed by "
@@ -754,7 +821,8 @@
     },
     {
      "text": "electron return effect",
-     "bold": true
+     "bold": true,
+     "concept": "ro-electron-return-effect"
     },
     {
      "text": "), raising dose at tissue-air surfaces such as the skin of the exit side, the rectum next to gas or a lung cavity. Plans must be calculated with the field included (Monte Carlo), and gas or air changes between fractions are one reason to adapt online."
@@ -828,7 +896,14 @@
      "bold": true
     },
     {
-     "text": ": a CT scanner with a wide bore (80 to 90 cm instead of the diagnostic 70 cm, so breast boards and immobilisation fit), a flat couch top, movable external lasers for marking, and a DICOM link to virtual simulation (beam's-eye views and digitally reconstructed radiographs). 4D-CT, iterative reconstruction, metal-artefact reduction and dual-energy CT have come over from diagnostic radiology. PET/CT and MR simulators are spreading, but most centres borrow these scans from radiology; MR used for planning needs distortion checks (AAPM TG-284 covers MR simulation QA; CT simulator QA is AAPM TG-66)."
+     "text": ": a CT scanner with a wide bore (80 to 90 cm instead of the diagnostic 70 cm, so breast boards and immobilisation fit), a flat couch top, movable external lasers for marking, and a DICOM link to virtual simulation (beam's-eye views and digitally reconstructed radiographs). 4D-CT, iterative reconstruction, metal-artefact reduction and "
+    },
+    {
+     "text": "dual-energy CT",
+     "concept": "ro-dual-energy-ct"
+    },
+    {
+     "text": " have come over from diagnostic radiology. PET/CT and MR simulators are spreading, but most centres borrow these scans from radiology; MR used for planning needs distortion checks (AAPM TG-284 covers MR simulation QA; CT simulator QA is AAPM TG-66)."
     }
    ]
   },
@@ -854,7 +929,12 @@
    "id": "b-pm-pdd",
    "content": [
     {
-     "text": "Percentage depth dose (PDD)",
+     "text": "Percentage depth dose",
+     "bold": true,
+     "concept": "ro-percentage-depth-dose"
+    },
+    {
+     "text": " (PDD)",
      "bold": true
     },
     {
@@ -1216,8 +1296,13 @@
      "text": ": about 1.04 for Co-60 with a 10 × 10 cm field, but up to about 1.5 for orthovoltage beams with an HVL near 1 mm Cu, where scatter is large. Free-space dose needs an in-air reading with a buildup cap, impractical above about 3 MeV, so linacs use "
     },
     {
-     "text": "TPR and TMR",
+     "text": "TPR and ",
      "bold": true
+    },
+    {
+     "text": "TMR",
+     "bold": true,
+     "concept": "ro-tissue-maximum-ratio"
     },
     {
      "text": ", which refer to a dose measured in phantom. "
@@ -1390,7 +1475,14 @@
      "bold": true
     },
     {
-     "text": " (usually the 80% to 20% distance) are read from it. An in-air profile shows only the primary beam; an in-phantom profile adds scatter. Acceptance figures are typically flatness within about 3% and symmetry within about 2%, after which TG-142 checks constancy against the commissioned baseline."
+     "text": " (usually the 80% to 20% distance) are read from it. An in-air profile shows only the primary beam; an in-phantom profile adds scatter. Acceptance figures are typically flatness within about 3% and symmetry within about 2%, after which "
+    },
+    {
+     "text": "TG-142",
+     "concept": "ro-tg-142"
+    },
+    {
+     "text": " checks constancy against the commissioned baseline."
     }
    ]
   },
@@ -1792,6 +1884,9 @@
    ],
    "teaches": [
     "b-pm-penumbra"
+   ],
+   "concepts": [
+    "ro-penumbra"
    ]
   },
   {
@@ -1846,6 +1941,9 @@
    ],
    "teaches": [
     "b-pm-cobalt"
+   ],
+   "concepts": [
+    "ro-cobalt-60-unit"
    ]
   },
   {
@@ -1899,6 +1997,9 @@
    ],
    "teaches": [
     "b-pm-head"
+   ],
+   "concepts": [
+    "ro-flattening-filter-free"
    ]
   },
   {
@@ -1956,6 +2057,9 @@
    "teaches": [
     "b-pm-platforms",
     "b-pm-mr-trap"
+   ],
+   "concepts": [
+    "ro-mr-linac"
    ]
   },
   {
@@ -2009,6 +2113,9 @@
    ],
    "teaches": [
     "b-pm-platforms"
+   ],
+   "concepts": [
+    "ro-mr-linac"
    ]
   },
   {

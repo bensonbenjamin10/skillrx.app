@@ -51,6 +51,38 @@
     "q-amd-rif",
     "q-amd-lzd"
   ],
+  "concepts": [
+    {
+      "slug": "rifampicin-enzyme-induction",
+      "name": "Rifampicin: enzyme induction",
+      "definition": [
+        {
+          "text": "Rifampicin strongly induces CYP3A4, other liver enzymes and P-glycoprotein, so many co-drugs fail: contraceptive pills, warfarin, tacrolimus, azoles. The effect lasts about 2 weeks after stopping."
+        }
+      ],
+      "block": "b-amd-rif"
+    },
+    {
+      "slug": "isoniazid-toxicity",
+      "name": "Isoniazid: neuropathy and hepatitis",
+      "definition": [
+        {
+          "text": "Isoniazid is cleared by NAT2 acetylation; slow acetylators get more peripheral neuropathy and hepatitis. Pyridoxine prevents the neuropathy and treats the seizures of overdose, gram for gram."
+        }
+      ],
+      "block": "b-amd-inh"
+    },
+    {
+      "slug": "ethambutol-eye-toxicity",
+      "name": "Ethambutol eye toxicity",
+      "definition": [
+        {
+          "text": "Dose-related optic toxicity that starts with loss of red-green colour vision, worse in poor kidney function. Ask about vision at every visit; stopping at the first complaint usually reverses it."
+        }
+      ],
+      "block": "b-amd-emb"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -140,7 +172,14 @@
           "bold": true
         },
         {
-          "text": ", which shares the InhA target. A line probe assay reports both."
+          "text": ", which shares the InhA target. A "
+        },
+        {
+          "text": "line probe assay",
+          "concept": "line-probe-assay"
+        },
+        {
+          "text": " reports both."
         }
       ]
     },
@@ -168,7 +207,18 @@
           "cells": [
             "Rifampicin",
             "RNA polymerase beta subunit",
-            "rpoB, in an 81-base-pair hotspot that Xpert and Truenat read"
+            [
+              {
+                "text": "rpoB, in an 81-base-pair hotspot that Xpert and "
+              },
+              {
+                "text": "Truenat",
+                "concept": "tb-naat"
+              },
+              {
+                "text": " read"
+              }
+            ]
           ]
         },
         {
@@ -321,8 +371,13 @@
           "text": " fail (use an IUD or barrier method). "
         },
         {
-          "text": "Warfarin, sulfonylureas, tacrolimus, cyclosporine, azoles, methadone",
+          "text": "Warfarin, sulfonylureas, tacrolimus, cyclosporine, azoles, ",
           "bold": true
+        },
+        {
+          "text": "methadone",
+          "bold": true,
+          "concept": "methadone"
         },
         {
           "text": " and "
@@ -336,7 +391,8 @@
         },
         {
           "text": "Dolutegravir",
-          "bold": true
+          "bold": true,
+          "concept": "dolutegravir"
         },
         {
           "text": " must be given "
@@ -464,7 +520,8 @@
       "content": [
         {
           "text": "BPaLM",
-          "bold": true
+          "bold": true,
+          "concept": "bpalm-regimen"
         },
         {
           "text": " (bedaquiline, pretomanid, linezolid 600 mg daily and moxifloxacin, all oral, for "
@@ -474,7 +531,14 @@
           "bold": true
         },
         {
-          "text": ") is WHO's preferred regimen for MDR/RR-TB from age 14; without moxifloxacin ("
+          "text": ") is WHO's preferred regimen for "
+        },
+        {
+          "text": "MDR/RR-TB",
+          "concept": "drug-resistant-tb"
+        },
+        {
+          "text": " from age 14; without moxifloxacin ("
         },
         {
           "text": "BPaL",
@@ -552,7 +616,14 @@
           "bold": true
         },
         {
-          "text": " treat MAC (see 'Nontuberculous mycobacteria: MAC lung disease, M. abscessus and outbreaks after procedures')."
+          "text": " treat "
+        },
+        {
+          "text": "MAC",
+          "concept": "mycobacterium-avium-complex"
+        },
+        {
+          "text": " (see 'Nontuberculous mycobacteria: MAC lung disease, M. abscessus and outbreaks after procedures')."
         }
       ]
     },
@@ -589,7 +660,8 @@
         },
         {
           "text": "2HRZE/4HRE",
-          "bold": true
+          "bold": true,
+          "concept": "standard-tb-regimen"
         },
         {
           "text": " daily as weight-band fixed-dose combinations. "
@@ -893,6 +965,9 @@
       ],
       "teaches": [
         "b-amd-rif"
+      ],
+      "concepts": [
+        "rifampicin-enzyme-induction"
       ]
     },
     {

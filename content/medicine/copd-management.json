@@ -54,6 +54,28 @@
     "q-cpm-ics",
     "q-cpm-niv"
   ],
+  "concepts": [
+    {
+      "slug": "copd-exacerbation",
+      "name": "COPD exacerbation",
+      "definition": [
+        {
+          "text": "Flare of COPD over less than 14 days. Bronchodilators, prednisolone 40 mg for 5 days, oxygen to SpO2 88 to 92% with a gas within an hour, and antibiotics if sputum is purulent."
+        }
+      ],
+      "block": "b-cpm-exac-rx"
+    },
+    {
+      "slug": "long-term-oxygen-therapy",
+      "name": "Long-term oxygen therapy",
+      "definition": [
+        {
+          "text": "Home oxygen for at least 15 hours a day. For stable PaO2 of 55 mmHg or below, or 56 to 59 with pulmonary hypertension, oedema or polycythaemia. Confirm twice over 3 weeks on best treatment."
+        }
+      ],
+      "block": "b-cpm-ltot"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -334,7 +356,18 @@
         },
         {
           "id": "i-azithro",
-          "text": "Azithromycin: 250 mg daily or 500 mg three times a week for a year cuts exacerbations, less so in current smokers. Check hearing and QT first, and exclude active TB and non-tuberculous mycobacteria, since a macrolide alone breeds resistance."
+          "text": [
+            {
+              "text": "Azithromycin: 250 mg daily or 500 mg three times a week for a year cuts exacerbations, less so in current smokers. Check hearing and QT first, and exclude active TB and "
+            },
+            {
+              "text": "non-tuberculous mycobacteria",
+              "concept": "nontuberculous-mycobacteria"
+            },
+            {
+              "text": ", since a macrolide alone breeds resistance."
+            }
+          ]
         },
         {
           "id": "i-dupilumab",
@@ -350,7 +383,18 @@
         },
         {
           "id": "i-mucolytic",
-          "text": "Mucolytics such as N-acetylcysteine or carbocisteine at high doses reduce exacerbations in some patients not on an ICS."
+          "text": [
+            {
+              "text": "Mucolytics such as "
+            },
+            {
+              "text": "N-acetylcysteine",
+              "concept": "n-acetylcysteine"
+            },
+            {
+              "text": " or carbocisteine at high doses reduce exacerbations in some patients not on an ICS."
+            }
+          ]
         }
       ]
     },
@@ -390,7 +434,21 @@
           "bold": true
         },
         {
-          "text": ": it is the one measure shown to slow the decline in FEV1. Ask about tobacco at every visit, advise clearly, and offer help. Varenicline is the most effective drug; nicotine replacement (patch plus a short-acting form) and bupropion also work, and combining drugs with counselling works best. Remove exposure to biomass smoke and occupational dust as well."
+          "text": ": it is the one measure shown to slow the decline in FEV1. Ask about tobacco at every visit, advise clearly, and offer help. "
+        },
+        {
+          "text": "Varenicline",
+          "concept": "varenicline"
+        },
+        {
+          "text": " is the most effective drug; "
+        },
+        {
+          "text": "nicotine replacement",
+          "concept": "nicotine-replacement"
+        },
+        {
+          "text": " (patch plus a short-acting form) and bupropion also work, and combining drugs with counselling works best. Remove exposure to biomass smoke and occupational dust as well."
         }
       ]
     },
@@ -451,7 +509,18 @@
         },
         {
           "id": "i-tdap",
-          "text": "Tdap if not given in adolescence; zoster vaccine from age 50."
+          "text": [
+            {
+              "text": "Tdap if not given in adolescence; "
+            },
+            {
+              "text": "zoster vaccine",
+              "concept": "recombinant-zoster-vaccine"
+            },
+            {
+              "text": " from age 50."
+            }
+          ]
         }
       ]
     },
@@ -577,7 +646,21 @@
           "bold": true
         },
         {
-          "text": ", often with a fast breathing rate or pulse, usually from airway inflammation caused by infection, pollution or another insult. Viruses (rhinovirus, influenza, RSV) and bacteria (Haemophilus influenzae, Streptococcus pneumoniae, Moraxella catarrhalis) are the commonest triggers. Before calling it an exacerbation, exclude the mimics: "
+          "text": ", often with a fast breathing rate or pulse, usually from airway inflammation caused by infection, pollution or another insult. Viruses ("
+        },
+        {
+          "text": "rhinovirus",
+          "concept": "rhinovirus"
+        },
+        {
+          "text": ", influenza, RSV) and bacteria (Haemophilus influenzae, Streptococcus pneumoniae, "
+        },
+        {
+          "text": "Moraxella catarrhalis",
+          "concept": "moraxella-catarrhalis"
+        },
+        {
+          "text": ") are the commonest triggers. Before calling it an exacerbation, exclude the mimics: "
         },
         {
           "text": "pneumonia, pulmonary embolism, heart failure, pneumothorax, acute coronary syndrome and arrhythmia",
@@ -652,7 +735,15 @@
         },
         {
           "id": "i-clot",
-          "text": "Thromboprophylaxis for admitted patients; treat comorbidities such as heart failure and arrhythmia."
+          "text": [
+            {
+              "text": "Thromboprophylaxis",
+              "concept": "thromboprophylaxis"
+            },
+            {
+              "text": " for admitted patients; treat comorbidities such as heart failure and arrhythmia."
+            }
+          ]
         }
       ]
     },
@@ -1282,6 +1373,9 @@
       ],
       "teaches": [
         "b-cpm-ltot"
+      ],
+      "concepts": [
+        "long-term-oxygen-therapy"
       ]
     },
     {
@@ -1453,6 +1547,9 @@
       ],
       "teaches": [
         "b-cpm-exac-rx"
+      ],
+      "concepts": [
+        "copd-exacerbation"
       ]
     },
     {

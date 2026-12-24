@@ -52,6 +52,38 @@
     "q-rp-classes",
     "q-rp-brizel"
   ],
+  "concepts": [
+    {
+      "slug": "ro-amifostine",
+      "name": "Amifostine",
+      "definition": [
+        {
+          "text": "Radioprotector given IV at 200 mg/m² before each fraction. In head and neck radiation alone it cut late grade 2 or worse xerostomia at 1 year from 57% to 34%, but did not reduce mucositis."
+        }
+      ],
+      "block": "b-rp-brizel"
+    },
+    {
+      "slug": "ro-palifermin",
+      "name": "Palifermin",
+      "definition": [
+        {
+          "text": "Keratinocyte growth factor approved to reduce oral mucositis in autologous transplant with TBI: WHO grade 3 or 4 mucositis fell from 98% to 63%. Given for 3 days before and 3 days after."
+        }
+      ],
+      "block": "b-rp-palif-hsct"
+    },
+    {
+      "slug": "ro-sod-mimetics-avasopasem",
+      "name": "Avasopasem",
+      "definition": [
+        {
+          "text": "Infusion given before each fraction to prevent oral mucositis. In the ROMAN trial severe mucositis was 54% vs 64%; the FDA declined approval in 2023, so it is not available."
+        }
+      ],
+      "block": "b-rp-avaso"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -183,7 +215,21 @@
             ],
             [
               {
-                "text": "Hyperbaric oxygen for radiation cystitis; pentoxifylline with vitamin E for fibrosis; bevacizumab for brain necrosis"
+                "text": "Hyperbaric oxygen for "
+              },
+              {
+                "text": "radiation cystitis",
+                "concept": "ro-radiation-cystitis"
+              },
+              {
+                "text": "; "
+              },
+              {
+                "text": "pentoxifylline",
+                "concept": "ro-pentoxifylline-vitamin-e"
+              },
+              {
+                "text": " with vitamin E for fibrosis; bevacizumab for brain necrosis"
               }
             ]
           ]
@@ -789,10 +835,18 @@
         },
         {
           "text": "parotid-sparing IMRT",
-          "bold": true
+          "bold": true,
+          "concept": "ro-parsport"
         },
         {
-          "text": " halved grade 2 xerostomia in PARSPORT without a drug. Studies of amifostine with IMRT are small and inconclusive. Xerostomia management, pilocarpine and salivary gland transfer are covered in \"Radiation side effects: dermatitis, oral mucositis, xerostomia and swallowing\"."
+          "text": " halved grade 2 xerostomia in PARSPORT without a drug. Studies of amifostine with IMRT are small and inconclusive. Xerostomia management, "
+        },
+        {
+          "text": "pilocarpine",
+          "concept": "ro-pilocarpine"
+        },
+        {
+          "text": " and salivary gland transfer are covered in \"Radiation side effects: dermatitis, oral mucositis, xerostomia and swallowing\"."
         }
       ]
     },
@@ -921,7 +975,16 @@
           "text": "; 223 patients with oral cavity or oropharynx cancer, IMRT 60 to 72 Gy with cisplatin), the 90 mg dose "
         },
         {
-          "text": "cut the median duration of severe oral mucositis from 19 days to 1.5 days",
+          "text": "cut the median duration of severe ",
+          "bold": true
+        },
+        {
+          "text": "oral mucositis",
+          "bold": true,
+          "concept": "ro-oral-mucositis"
+        },
+        {
+          "text": " from 19 days to 1.5 days",
           "bold": true
         },
         {
@@ -997,7 +1060,14 @@
           "bold": true
         },
         {
-          "text": ". Randomised phase II trials in head and neck cancer and with temozolomide chemoradiation for high-grade glioma are the next step. It is "
+          "text": ". Randomised phase II trials in head and neck cancer and with "
+        },
+        {
+          "text": "temozolomide chemoradiation",
+          "concept": "ro-stupp-regimen"
+        },
+        {
+          "text": " for high-grade glioma are the next step. It is "
         },
         {
           "text": "experimental",
@@ -1542,8 +1612,13 @@
           "text": " For the "
         },
         {
-          "text": "haematopoietic acute radiation syndrome",
+          "text": "haematopoietic ",
           "bold": true
+        },
+        {
+          "text": "acute radiation syndrome",
+          "bold": true,
+          "concept": "ro-acute-radiation-syndrome"
         },
         {
           "text": ", the US FDA has approved "
@@ -1720,7 +1795,14 @@
           "bold": true
         },
         {
-          "text": ". Ask of any new protector: does it protect the tumour, does it help patient-reported outcomes, and can it be given with every fraction?"
+          "text": ". Ask of any new protector: does it protect the tumour, does it help "
+        },
+        {
+          "text": "patient-reported outcomes",
+          "concept": "ro-patient-reported-outcomes"
+        },
+        {
+          "text": ", and can it be given with every fraction?"
         }
       ]
     },
@@ -2090,6 +2172,9 @@
       ],
       "teaches": [
         "b-rp-brizel"
+      ],
+      "concepts": [
+        "ro-amifostine"
       ]
     },
     {
@@ -2477,6 +2562,9 @@
       ],
       "teaches": [
         "b-rp-avaso"
+      ],
+      "concepts": [
+        "ro-sod-mimetics-avasopasem"
       ]
     },
     {
@@ -2611,6 +2699,9 @@
       "teaches": [
         "b-rp-palif-hsct",
         "b-rp-palif-verdict"
+      ],
+      "concepts": [
+        "ro-palifermin"
       ]
     },
     {

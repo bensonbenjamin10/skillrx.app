@@ -50,6 +50,58 @@
     "q-rectal-german",
     "q-rectal-rapido"
   ],
+  "concepts": [
+    {
+      "slug": "ro-short-course-radiotherapy",
+      "name": "Short-course radiotherapy (rectum)",
+      "definition": [
+        {
+          "text": "Rectal schedule of 25 Gy in 5 fractions over one week. With surgery within a week (Swedish trial, before TME), local recurrence fell from 26% to 9% and survival rose from 30% to 38% at 13 years."
+        }
+      ],
+      "block": "b-rectal-swedish"
+    },
+    {
+      "slug": "ro-total-neoadjuvant-therapy",
+      "name": "Total neoadjuvant therapy (TNT)",
+      "definition": [
+        {
+          "text": "Rectal cancer strategy that moves all the systemic chemotherapy before surgery, alongside radiation. Compliance is higher, micrometastases are treated early and more tumours respond completely."
+        }
+      ],
+      "block": "b-rectal-tnt-why"
+    },
+    {
+      "slug": "ro-rapido-trial",
+      "name": "RAPIDO trial",
+      "definition": [
+        {
+          "text": "High-risk rectal cancer: 25 Gy in 5, chemotherapy, then TME, against chemoradiation. pCR doubled (28% vs 14%) with fewer distant metastases, but 5-year locoregional recurrence was higher (10% vs 6%)."
+        }
+      ],
+      "block": "b-rectal-rapido"
+    },
+    {
+      "slug": "ro-prospect-trial",
+      "name": "PROSPECT trial",
+      "definition": [
+        {
+          "text": "Upper or mid rectal cancer (cT2N1, cT3N0, cT3N1) with a clear CRM: FOLFOX with chemoradiation only if shrinkage was under 20% was non-inferior for 5-year DFS (80.8% vs 78.6%). About 9% needed CRT."
+        }
+      ],
+      "block": "b-rectal-prospect"
+    },
+    {
+      "slug": "ro-german-rectal-trial",
+      "name": "German rectal trial (CAO/ARO/AIO-94)",
+      "definition": [
+        {
+          "text": "Preoperative against postoperative chemoradiation for rectal cancer. Before surgery was better: local recurrence 6% vs 13% at 5 years, less toxicity and more sphincters saved, with the same survival."
+        }
+      ],
+      "block": "b-rectal-german-results"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -112,8 +164,13 @@
           "text": " (Folkesson, JCO 2005). The catch is that surgery was "
         },
         {
-          "text": "not TME",
+          "text": "not ",
           "bold": true
+        },
+        {
+          "text": "TME",
+          "bold": true,
+          "concept": "ro-total-mesorectal-excision"
         },
         {
           "text": ", so the control arm failed often, and the irradiated patients had more bowel frequency, incontinence and small-bowel obstruction later. The Stockholm I and II trials told the same story."
@@ -167,7 +224,14 @@
           "bold": true
         },
         {
-          "text": " in the whole trial. In a subgroup, stage III tumours with a clear CRM had better 10-year survival with radiation. The benefit was smallest for tumours "
+          "text": " in the whole trial. In a subgroup, stage III tumours with a "
+        },
+        {
+          "text": "clear CRM",
+          "concept": "ro-circumferential-resection-margin"
+        },
+        {
+          "text": " had better 10-year survival with radiation. The benefit was smallest for tumours "
         },
         {
           "text": "10 to 15 cm",
@@ -542,7 +606,14 @@
               "bold": true
             },
             {
-              "text": " in tumours the surgeon had judged to need APR: about "
+              "text": " in tumours the surgeon had judged to need "
+            },
+            {
+              "text": "APR",
+              "concept": "ro-abdominoperineal-resection"
+            },
+            {
+              "text": ": about "
             },
             {
               "text": "39% vs 19%",
@@ -706,7 +777,14 @@
           "bold": true
         },
         {
-          "text": ") with a modified infusional 5-FU and oxaliplatin schedule, so most guidelines leave oxaliplatin out of the radiation phase. Irinotecan, bevacizumab and cetuximab have no phase III support with radiation."
+          "text": ") with a modified infusional 5-FU and oxaliplatin schedule, so most guidelines leave oxaliplatin out of the radiation phase. Irinotecan, bevacizumab and "
+        },
+        {
+          "text": "cetuximab",
+          "concept": "ro-cetuximab-with-radiation"
+        },
+        {
+          "text": " have no phase III support with radiation."
         }
       ]
     },
@@ -1116,7 +1194,14 @@
           "bold": true
         },
         {
-          "text": " high-risk patients: cT4, N2, enlarged lateral nodes, EMVI or involved MRF) tested "
+          "text": " high-risk patients: cT4, N2, enlarged lateral nodes, "
+        },
+        {
+          "text": "EMVI",
+          "concept": "ro-emvi"
+        },
+        {
+          "text": " or involved MRF) tested "
         },
         {
           "text": "SCRT followed by 6 cycles of CAPOX (or 9 of FOLFOX4), then TME at 22 to 24 weeks",
@@ -1262,7 +1347,8 @@
         },
         {
           "text": "OPRA",
-          "bold": true
+          "bold": true,
+          "concept": "ro-watch-and-wait-rectal"
         },
         {
           "text": " (Garcia-Aguilar, JCO 2022) randomised 324 patients between induction and consolidation chemotherapy around CRT, offering watch and wait to responders: "
@@ -1282,8 +1368,13 @@
           "text": ", with equal DFS. So: "
         },
         {
-          "text": "put radiation first when the goal is organ preservation",
+          "text": "put radiation first when the goal is ",
           "bold": true
+        },
+        {
+          "text": "organ preservation",
+          "bold": true,
+          "concept": "ro-organ-preservation"
         },
         {
           "text": ", and use the longer gap before restaging."
@@ -1581,7 +1672,8 @@
         },
         {
           "text": "IORT",
-          "bold": true
+          "bold": true,
+          "concept": "ro-iort"
         },
         {
           "text": " where the margin is close."
@@ -2039,6 +2131,9 @@
       "teaches": [
         "b-rectal-german",
         "b-rectal-german-results"
+      ],
+      "concepts": [
+        "ro-german-rectal-trial"
       ]
     },
     {
@@ -2413,6 +2508,9 @@
       ],
       "teaches": [
         "b-rectal-rapido"
+      ],
+      "concepts": [
+        "ro-rapido-trial"
       ]
     },
     {
@@ -2675,6 +2773,9 @@
       ],
       "teaches": [
         "b-rectal-prospect"
+      ],
+      "concepts": [
+        "ro-prospect-trial"
       ]
     }
   ],

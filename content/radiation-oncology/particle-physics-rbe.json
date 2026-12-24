@@ -48,6 +48,48 @@
     "q-pp-integral",
     "q-pp-rbe"
   ],
+  "concepts": [
+    {
+      "slug": "ro-bragg-peak",
+      "name": "Bragg peak",
+      "definition": [
+        {
+          "text": "The steep rise in dose over the last few millimetres before a proton or ion stops. Beyond it protons deposit essentially nothing; carbon leaves a small fragmentation tail."
+        }
+      ],
+      "block": "b-pp-bragg"
+    },
+    {
+      "slug": "ro-spread-out-bragg-peak",
+      "name": "Spread-out Bragg peak (SOBP)",
+      "definition": [
+        {
+          "text": "Weighted Bragg peaks of stepwise lower energy stacked to give a flat top as wide as the target is deep. The wider the SOBP, the higher the entrance dose."
+        }
+      ],
+      "block": "b-pp-sobp"
+    },
+    {
+      "slug": "ro-rbe",
+      "name": "Relative biological effectiveness (RBE)",
+      "definition": [
+        {
+          "text": "Photon dose divided by the particle dose that gives the same effect. Protons use a fixed 1.1, though the true value rises towards the end of range. Gy(RBE) is physical dose times RBE."
+        }
+      ],
+      "block": "b-pp-rbe"
+    },
+    {
+      "slug": "ro-integral-dose",
+      "name": "Integral dose",
+      "definition": [
+        {
+          "text": "Total energy left in the patient. IMRT and VMAT spread it into a wider low-dose bath without lowering it; a proton plan typically leaves half or less of that of the best photon plan."
+        }
+      ],
+      "block": "b-pp-redistribute"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -210,7 +252,8 @@
         },
         {
           "text": "pencil-beam scanning",
-          "bold": true
+          "bold": true,
+          "concept": "ro-pencil-beam-scanning"
         },
         {
           "text": " makes far fewer neutrons, and clinical data point the other way: a Harvard cohort matched to SEER photon patients (Chung 2013) and a National Cancer Database analysis (Xiang 2020) both found "
@@ -388,7 +431,8 @@
           "cells": [
             [
               {
-                "text": "Fast neutrons"
+                "text": "Fast neutrons",
+                "concept": "ro-fast-neutron-therapy"
               }
             ],
             [
@@ -595,8 +639,13 @@
           "text": ". Clinical protons span only about 2 to 10 keV/µm, helium about 4 to 40, and carbon well over 100 in its peak. Sparse, low-LET radiation usually needs two separate tracks to break both DNA strands close together; a single high-LET track can cause "
         },
         {
-          "text": "clustered, complex double-strand breaks",
+          "text": "clustered, complex ",
           "bold": true
+        },
+        {
+          "text": "double-strand breaks",
+          "bold": true,
+          "concept": "ro-double-strand-break"
         },
         {
           "text": " that repair poorly. That is why, dose for dose, high-LET radiation kills more cells."
@@ -882,7 +931,12 @@
           "text": "The "
         },
         {
-          "text": "oxygen enhancement ratio (OER)",
+          "text": "oxygen enhancement ratio",
+          "bold": true,
+          "concept": "ro-oxygen-enhancement-ratio"
+        },
+        {
+          "text": " (OER)",
           "bold": true
         },
         {
@@ -900,7 +954,14 @@
           "bold": true
         },
         {
-          "text": " (pancreas, cervix, sarcomas, mucosal melanoma). Protons give "
+          "text": " (pancreas, cervix, sarcomas, "
+        },
+        {
+          "text": "mucosal melanoma",
+          "concept": "ro-mucosal-melanoma"
+        },
+        {
+          "text": "). Protons give "
         },
         {
           "text": "no meaningful hypoxia advantage",
@@ -1148,7 +1209,8 @@
         },
         {
           "text": "robust optimisation",
-          "bold": true
+          "bold": true,
+          "concept": "ro-robust-optimisation"
         },
         {
           "text": ": the optimiser plans on the CTV while considering many error scenarios at once (shifts in each direction combined with range over- and undershoots, sometimes thousands), and the result is judged on how tightly the scenario DVHs cluster. Graphics processors have cut this from days to minutes or hours."
@@ -1182,7 +1244,14 @@
           "bold": true
         },
         {
-          "text": " when anatomy changes. In one adult craniopharyngioma series, three of the five local recurrences occurred in the few patients whose cysts changed enough to need replanning, a reason for routine re-imaging of cystic tumours."
+          "text": " when anatomy changes. In one adult "
+        },
+        {
+          "text": "craniopharyngioma",
+          "concept": "ro-craniopharyngioma"
+        },
+        {
+          "text": " series, three of the five local recurrences occurred in the few patients whose cysts changed enough to need replanning, a reason for routine re-imaging of cystic tumours."
         }
       ]
     },
@@ -1195,7 +1264,8 @@
         },
         {
           "text": "dual-energy CT",
-          "bold": true
+          "bold": true,
+          "concept": "ro-dual-energy-ct"
         },
         {
           "text": " (and photon-counting CT) estimates stopping power more directly than a single-energy calibration and allows smaller range margins; "
@@ -1429,6 +1499,9 @@
       "teaches": [
         "b-pp-ratio",
         "b-pp-redistribute"
+      ],
+      "concepts": [
+        "ro-integral-dose"
       ]
     },
     {
@@ -1486,6 +1559,9 @@
       ],
       "teaches": [
         "b-pp-sobp"
+      ],
+      "concepts": [
+        "ro-spread-out-bragg-peak"
       ]
     },
     {
@@ -1543,6 +1619,9 @@
       ],
       "teaches": [
         "b-pp-rbe"
+      ],
+      "concepts": [
+        "ro-rbe"
       ]
     },
     {
@@ -1605,6 +1684,9 @@
       "teaches": [
         "b-pp-rbe",
         "b-pp-rbe-table"
+      ],
+      "concepts": [
+        "ro-rbe"
       ]
     },
     {

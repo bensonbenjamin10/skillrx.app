@@ -49,6 +49,28 @@
     "q-pgc-predictive",
     "q-pgc-decipher"
   ],
+  "concepts": [
+    {
+      "slug": "ro-decipher",
+      "name": "Decipher genomic classifier",
+      "definition": [
+        {
+          "text": "A 22-marker RNA test on prostate tissue that predicts metastasis and prostate cancer death. Score 0 to 1: low under 0.45, intermediate 0.45 to 0.60, high above 0.60."
+        }
+      ],
+      "block": "b-pgc-dec"
+    },
+    {
+      "slug": "ro-recurrence-score",
+      "name": "21-gene Recurrence Score (Oncotype DX)",
+      "definition": [
+        {
+          "text": "Test for invasive breast cancer built to choose chemotherapy; it also tracks locoregional recurrence. Trials of omitting radiation take a score of 18 or less."
+        }
+      ],
+      "block": "b-pgc-rs"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -213,7 +235,11 @@
             ],
             [
               {
-                "text": "Decipher score; Oncotype DX DCIS Score; Gleason grade group"
+                "text": "Decipher score; Oncotype DX DCIS Score; "
+              },
+              {
+                "text": "Gleason grade group",
+                "concept": "ro-gleason-grade-group"
               }
             ]
           ]
@@ -255,7 +281,11 @@
             ],
             [
               {
-                "text": "HPV circulating tumour DNA clearance during chemoradiation; PSA after radiation"
+                "text": "HPV circulating tumour DNA",
+                "concept": "ro-hpv-dna"
+              },
+              {
+                "text": " clearance during chemoradiation; PSA after radiation"
               }
             ]
           ]
@@ -276,7 +306,14 @@
             ],
             [
               {
-                "text": "Biallelic ATM loss (ataxia telangiectasia); DPYD variants before capecitabine or 5-FU chemoradiation"
+                "text": "Biallelic ATM loss (ataxia telangiectasia); "
+              },
+              {
+                "text": "DPYD",
+                "concept": "ro-dpyd"
+              },
+              {
+                "text": " variants before capecitabine or 5-FU chemoradiation"
               }
             ]
           ]
@@ -458,7 +495,14 @@
           "bold": true
         },
         {
-          "text": ". In NRG/RTOG 9601 (salvage radiation with or without two years of bicalutamide; 352 men with usable tissue), the Decipher score stayed prognostic for distant metastasis, prostate cancer death and overall survival after adjusting for PSA and pathology. The "
+          "text": ". In NRG/"
+        },
+        {
+          "text": "RTOG 9601",
+          "concept": "ro-rtog-9601"
+        },
+        {
+          "text": " (salvage radiation with or without two years of bicalutamide; 352 men with usable tissue), the Decipher score stayed prognostic for distant metastasis, prostate cancer death and overall survival after adjusting for PSA and pathology. The "
         },
         {
           "text": "absolute gain from bicalutamide was larger at higher scores",
@@ -664,7 +708,8 @@
         },
         {
           "text": "Oncotype DX DCIS Score",
-          "bold": true
+          "bold": true,
+          "concept": "ro-oncotype-dcis"
         },
         {
           "text": " (12 of the 21 invasive-score genes) estimates the 10-year ipsilateral risk after "
@@ -685,7 +730,8 @@
         },
         {
           "text": "DCISionRT",
-          "bold": true
+          "bold": true,
+          "concept": "ro-dcisionrt"
         },
         {
           "text": " (seven proteins plus age, size, margin and palpability) is offered as "
@@ -991,7 +1037,14 @@
           "bold": true
         },
         {
-          "text": " (the same Swedish group) looks the other way, for women who relapse despite radiation and might need more. These are Level IB-type data awaiting prospective use. For age-based omission (CALGB 9343, PRIME II), see 'Early breast cancer: breast conservation, local recurrence risk and when radiation can be omitted'."
+          "text": " (the same Swedish group) looks the other way, for women who relapse despite radiation and might need more. These are Level IB-type data awaiting prospective use. For age-based omission ("
+        },
+        {
+          "text": "CALGB 9343",
+          "concept": "ro-calgb-9343"
+        },
+        {
+          "text": ", PRIME II), see 'Early breast cancer: breast conservation, local recurrence risk and when radiation can be omitted'."
         }
       ]
     },
@@ -1270,7 +1323,14 @@
           "bold": true
         },
         {
-          "text": " rather than a dose. The best example is hypoxia. In DAHANCA 5, nimorazole with radiation improved locoregional control in head and neck cancer; a "
+          "text": " rather than a dose. The best example is hypoxia. In "
+        },
+        {
+          "text": "DAHANCA 5",
+          "concept": "ro-nimorazole"
+        },
+        {
+          "text": ", nimorazole with radiation improved locoregional control in head and neck cancer; a "
         },
         {
           "text": "15-gene hypoxia classifier",
@@ -1878,6 +1938,9 @@
       ],
       "teaches": [
         "b-pgc-dec"
+      ],
+      "concepts": [
+        "ro-decipher"
       ]
     },
     {
@@ -1999,6 +2062,9 @@
       ],
       "teaches": [
         "b-pgc-rs"
+      ],
+      "concepts": [
+        "ro-recurrence-score"
       ]
     },
     {

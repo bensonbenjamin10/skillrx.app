@@ -46,6 +46,48 @@
   "q-bb3-hier",
   "q-bb3-solve"
  ],
+ "concepts": [
+  {
+   "slug": "ro-bed-eqd2",
+   "name": "BED and EQD2",
+   "definition": [
+    {
+     "text": "Ways to compare schedules (n fractions of d). BED = total dose x (1 + d/(alpha/beta)); EQD2 = total dose x (d + alpha/beta)/(2 + alpha/beta), the equivalent dose in 2 Gy fractions."
+    }
+   ],
+   "block": "b-bb3-boost"
+  },
+  {
+   "slug": "ro-hyperfractionation",
+   "name": "Hyperfractionation",
+   "definition": [
+    {
+     "text": "Two smaller fractions a day instead of one. Two of 1.19 Gy give about 11% more tumour effect than 2 Gy daily for the same late effect, at the price of heavier acute reactions."
+    }
+   ],
+   "block": "b-bb3-hyperfx"
+  },
+  {
+   "slug": "ro-accelerated-repopulation",
+   "name": "Accelerated repopulation",
+   "definition": [
+    {
+     "text": "Surviving clonogens regrowing during treatment. It can hide behind a shrinking tumour, so imaging during the course cannot show that it has not started."
+    }
+   ],
+   "block": "b-bb3-repop"
+  },
+  {
+   "slug": "ro-dose-rate-effect",
+   "name": "Dose-rate effect",
+   "definition": [
+    {
+     "text": "As dose rate falls, more sublethal damage is repaired during delivery and late tissues are spared. Continuous low-dose-rate treatment behaves like a great many tiny fractions."
+    }
+   ],
+   "block": "b-bb3-doserate"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -191,7 +233,14 @@
       ],
       [
        {
-        "text": "Somnolence; Lhermitte sign from transient demyelination"
+        "text": "Somnolence; "
+       },
+       {
+        "text": "Lhermitte sign",
+        "concept": "ro-lhermitte-sign"
+       },
+       {
+        "text": " from transient demyelination"
        }
       ],
       [
@@ -381,7 +430,21 @@
    "id": "b-bb3-benign",
    "content": [
     {
-     "text": "The same tissue effects are used on purpose. Low doses stop fibroblast and osteoblast proliferation after surgery (keloid, heterotopic ossification), damp inflammation (osteoarthritis, plantar fasciitis) and, as stereotactic radioablation, alter cardiac conduction in refractory ventricular tachycardia (ENCORE-VT, Robinson 2019). See 'Radiation for benign disease: principles, cancer risk, low-dose RT for osteoarthritis and painful heel, and heterotopic ossification'."
+     "text": "The same tissue effects are used on purpose. Low doses stop fibroblast and osteoblast proliferation after surgery (keloid, "
+    },
+    {
+     "text": "heterotopic ossification",
+     "concept": "ro-heterotopic-ossification"
+    },
+    {
+     "text": "), damp inflammation (osteoarthritis, "
+    },
+    {
+     "text": "plantar fasciitis",
+     "concept": "ro-plantar-fasciitis"
+    },
+    {
+     "text": ") and, as stereotactic radioablation, alter cardiac conduction in refractory ventricular tachycardia (ENCORE-VT, Robinson 2019). See 'Radiation for benign disease: principles, cancer risk, low-dose RT for osteoarthritis and painful heel, and heterotopic ossification'."
     }
    ]
   },
@@ -459,7 +522,14 @@
      "bold": true
     },
     {
-     "text": " need gaps between fractions, but hours to a day are enough. The 2 Gy daily, five days a week pattern was a compromise from the era of large two-dimensional fields that irradiated much normal tissue. With conformal and image-guided treatment the volume of normal tissue at high dose is smaller, so larger fractions are often safe, and the best schedule depends on the tumour's α/β and repopulation rate. Surviving populations can also become more resistant during a course: stem-like cells and cells parked in resistant phases are enriched."
+     "text": " need gaps between fractions, but hours to a day are enough. The 2 Gy daily, five days a week pattern was a compromise from the era of large two-dimensional fields that irradiated much normal tissue. With conformal and image-guided treatment the volume of normal tissue at high dose is smaller, so larger fractions are often safe, and the best schedule depends on the tumour's α/β and repopulation rate. Surviving populations can also become more resistant during a course: "
+    },
+    {
+     "text": "stem-like cells",
+     "concept": "ro-cancer-stem-cells"
+    },
+    {
+     "text": " and cells parked in resistant phases are enriched."
     }
    ]
   },
@@ -505,7 +575,14 @@
      "bold": true
     },
     {
-     "text": " for the same late effect, at the price of heavier acute reactions. This is the logic behind RTOG 9003 and the MARCH meta-analysis (see 'Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology')."
+     "text": " for the same late effect, at the price of heavier acute reactions. This is the logic behind RTOG 9003 and the "
+    },
+    {
+     "text": "MARCH meta-analysis",
+     "concept": "ro-march"
+    },
+    {
+     "text": " (see 'Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology')."
     }
    ]
   },
@@ -557,8 +634,13 @@
      "text": "Many Indian departments still treat with "
     },
     {
-     "text": "cobalt-60 teletherapy",
+     "text": "cobalt-60 ",
      "bold": true
+    },
+    {
+     "text": "teletherapy",
+     "bold": true,
+     "concept": "ro-teletherapy"
     },
     {
      "text": ". The source decays with a half-life of "
@@ -1386,6 +1468,9 @@
    ],
    "teaches": [
     "b-bb3-hyperfx"
+   ],
+   "concepts": [
+    "ro-hyperfractionation"
    ]
   },
   {
@@ -1497,6 +1582,9 @@
    ],
    "teaches": [
     "b-bb3-repop"
+   ],
+   "concepts": [
+    "ro-accelerated-repopulation"
    ]
   },
   {
@@ -1609,6 +1697,9 @@
    ],
    "teaches": [
     "b-bb3-boost"
+   ],
+   "concepts": [
+    "ro-bed-eqd2"
    ]
   },
   {

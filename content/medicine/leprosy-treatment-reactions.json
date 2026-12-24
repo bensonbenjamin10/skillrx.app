@@ -54,6 +54,48 @@
     "q-ltr-pb",
     "q-ltr-t1"
   ],
+  "concepts": [
+    {
+      "slug": "leprosy-mdt",
+      "name": "Multidrug therapy for leprosy (MDT)",
+      "definition": [
+        {
+          "text": "Rifampicin, clofazimine and dapsone for every patient (WHO 2018): 6 months for paucibacillary and 12 months for multibacillary leprosy."
+        }
+      ],
+      "block": "b-ltr-mdt-why"
+    },
+    {
+      "slug": "erythema-nodosum-leprosum",
+      "name": "Erythema nodosum leprosum (type 2 reaction)",
+      "definition": [
+        {
+          "text": "Type 2 lepra reaction in LL and BL leprosy: crops of new, tender red nodules on normal-looking skin, with fever, joint pain, iridocyclitis, orchitis or neuritis. Often recurrent."
+        }
+      ],
+      "block": "b-ltr-reaction-table"
+    },
+    {
+      "slug": "type-1-lepra-reaction",
+      "name": "Type 1 (reversal) lepra reaction",
+      "definition": [
+        {
+          "text": "Flare of leprosy patches. Neuritis, a face lesion, ulceration or new nerve loss needs prednisolone, usually 40 mg a day, tapered over at least 12 weeks; test nerve function at every visit."
+        }
+      ],
+      "block": "b-ltr-t1-treatment"
+    },
+    {
+      "slug": "dapsone-hypersensitivity-syndrome",
+      "name": "Dapsone hypersensitivity syndrome",
+      "definition": [
+        {
+          "text": "Fever, rash, lymphadenopathy and hepatitis in the first 6 weeks of dapsone. Stop dapsone at once and for good and give steroids. The HLA-B 13:01 allele carries the risk."
+        }
+      ],
+      "block": "b-ltr-dhs-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -186,8 +228,30 @@
           "id": "r-dds-ae",
           "cells": [
             "Dapsone",
-            "Mild haemolysis and methaemoglobinaemia at standard doses",
-            "Severe haemolysis in G6PD deficiency; agranulocytosis; the dapsone hypersensitivity syndrome"
+            [
+              {
+                "text": "Mild haemolysis and "
+              },
+              {
+                "text": "methaemoglobinaemia",
+                "concept": "methaemoglobinaemia"
+              },
+              {
+                "text": " at standard doses"
+              }
+            ],
+            [
+              {
+                "text": "Severe haemolysis in G6PD deficiency; "
+              },
+              {
+                "text": "agranulocytosis",
+                "concept": "agranulocytosis"
+              },
+              {
+                "text": "; the dapsone hypersensitivity syndrome"
+              }
+            ]
           ]
         }
       ]
@@ -229,8 +293,13 @@
           "text": " for resistance in relapsed patients, testing rpoB (rifampicin), folP1 (dapsone) and gyrA (fluoroquinolones). For "
         },
         {
-          "text": "rifampicin-resistant leprosy",
+          "text": "rifampicin-resistant ",
           "bold": true
+        },
+        {
+          "text": "leprosy",
+          "bold": true,
+          "concept": "leprosy"
         },
         {
           "text": ", WHO 2018 advises at least two second-line drugs among "
@@ -555,7 +624,14 @@
           "bold": true
         },
         {
-          "text": ", about 40 to 60 mg a day, tapered faster than in type 1. ENL often recurs, and long steroid courses bring diabetes, infection and osteoporosis, so two steroid-sparing drugs are used: "
+          "text": ", about 40 to 60 mg a day, tapered faster than in type 1. ENL often recurs, and long steroid courses bring diabetes, infection and "
+        },
+        {
+          "text": "osteoporosis",
+          "concept": "osteoporosis"
+        },
+        {
+          "text": ", so two steroid-sparing drugs are used: "
         },
         {
           "text": "high-dose clofazimine",
@@ -569,7 +645,14 @@
           "bold": true
         },
         {
-          "text": " (100 to 400 mg a day, the most effective drug for recurrent ENL). Methotrexate is under study. Iridocyclitis needs topical steroid and a mydriatic the same day."
+          "text": " (100 to 400 mg a day, the most effective drug for recurrent ENL). "
+        },
+        {
+          "text": "Methotrexate",
+          "concept": "methotrexate"
+        },
+        {
+          "text": " is under study. Iridocyclitis needs topical steroid and a mydriatic the same day."
         }
       ]
     },
@@ -1241,7 +1324,8 @@
       "content": [
         {
           "text": "BCG",
-          "bold": true
+          "bold": true,
+          "concept": "bcg"
         },
         {
           "text": " gives partial protection against leprosy, and a repeat BCG was once used for contacts; it is no longer advised for that purpose. Newer approaches under trial include rifapentine instead of rifampicin and a combination of bedaquiline with rifampicin for contacts, but SDR-PEP remains the recommendation."
@@ -1379,6 +1463,9 @@
       "teaches": [
         "b-ltr-mdt-why",
         "b-ltr-mdt-table"
+      ],
+      "concepts": [
+        "leprosy-mdt"
       ]
     },
     {
@@ -1436,6 +1523,9 @@
       ],
       "teaches": [
         "b-ltr-dhs-trap"
+      ],
+      "concepts": [
+        "dapsone-hypersensitivity-syndrome"
       ]
     },
     {
@@ -1493,6 +1583,9 @@
       ],
       "teaches": [
         "b-ltr-reaction-table"
+      ],
+      "concepts": [
+        "erythema-nodosum-leprosum"
       ]
     },
     {

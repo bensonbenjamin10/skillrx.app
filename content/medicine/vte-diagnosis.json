@@ -56,6 +56,48 @@
     "q-vted-age-ddimer",
     "q-vted-esc-class"
   ],
+  "concepts": [
+    {
+      "slug": "venous-thromboembolism",
+      "name": "Venous thromboembolism (VTE)",
+      "definition": [
+        {
+          "text": "DVT and pulmonary embolism: one disease at two sites. Most emboli that reach the lung come from the proximal leg veins or pelvic veins. Many patients with proximal DVT have a silent PE."
+        }
+      ],
+      "block": "b-vted-one-disease"
+    },
+    {
+      "slug": "deep-vein-thrombosis",
+      "name": "Deep vein thrombosis (DVT)",
+      "definition": [
+        {
+          "text": "Clot in a deep vein, usually in the leg. Compression ultrasound is the test: a vein that does not compress holds thrombus. 2-point scans miss calf clots, so repeat it in about a week if DVT is likely."
+        }
+      ],
+      "block": "b-vted-cus"
+    },
+    {
+      "slug": "d-dimer",
+      "name": "D-dimer",
+      "definition": [
+        {
+          "text": "Breakdown product of cross-linked fibrin. A normal value rules out VTE when clinical probability is low; a raised value proves nothing. Over 50 years, the cut-off is age x 10 µg/L."
+        }
+      ],
+      "block": "b-vted-ddimer"
+    },
+    {
+      "slug": "pulmonary-embolism",
+      "name": "Pulmonary embolism",
+      "definition": [
+        {
+          "text": "Clot in the pulmonary arteries. CT pulmonary angiography is the standard test; a normal perfusion scan excludes it. If too unstable for CT, a dilated, hypokinetic RV on echo justifies treatment."
+        }
+      ],
+      "block": "b-vted-imaging"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -113,7 +155,14 @@
           "bold": true
         },
         {
-          "text": ": cancer, pregnancy and the puerperium, oestrogen pills and hormone therapy, inflammation and infection, inherited or acquired thrombophilia. Many patients have more than one; a hip fracture supplies all three at once."
+          "text": ": cancer, pregnancy and the puerperium, oestrogen pills and hormone therapy, inflammation and infection, inherited or acquired "
+        },
+        {
+          "text": "thrombophilia",
+          "concept": "inherited-thrombophilia"
+        },
+        {
+          "text": ". Many patients have more than one; a hip fracture supplies all three at once."
         }
       ]
     },
@@ -170,7 +219,14 @@
             ],
             [
               {
-                "text": "Bed rest over 3 days; long sitting travel; older age; obesity; pregnancy; varicose veins; diabetes; hypertension; laparoscopic surgery"
+                "text": "Bed rest over 3 days; long sitting travel; older age; obesity; pregnancy; "
+              },
+              {
+                "text": "varicose veins",
+                "concept": "chronic-venous-disease"
+              },
+              {
+                "text": "; diabetes; hypertension; laparoscopic surgery"
               }
             ]
           ]
@@ -209,7 +265,8 @@
         },
         {
           "text": "factor V Leiden",
-          "bold": true
+          "bold": true,
+          "concept": "factor-v-leiden"
         },
         {
           "text": ", the "
@@ -288,7 +345,21 @@
       "id": "b-vted-dvt-clinical",
       "content": [
         {
-          "text": "The leg tells you little on its own. Pain, swelling, warmth and redness of one calf or thigh are common but non-specific; cellulitis, a ruptured Baker cyst, muscle tear and lymphoedema mimic them. A difference of "
+          "text": "The leg tells you little on its own. Pain, swelling, warmth and redness of one calf or thigh are common but non-specific; "
+        },
+        {
+          "text": "cellulitis",
+          "concept": "cellulitis"
+        },
+        {
+          "text": ", a ruptured Baker cyst, muscle tear and "
+        },
+        {
+          "text": "lymphoedema",
+          "concept": "lymphoedema"
+        },
+        {
+          "text": " mimic them. A difference of "
         },
         {
           "text": "more than 3 cm in calf circumference",
@@ -730,7 +801,14 @@
           "bold": true
         },
         {
-          "text": " is what kills in PE. Hypoxaemia comes from ventilation-perfusion mismatch, low mixed venous oxygen and, sometimes, right-to-left shunting through a patent foramen ovale. Small peripheral emboli cause "
+          "text": " is what kills in PE. Hypoxaemia comes from ventilation-perfusion mismatch, low mixed venous oxygen and, sometimes, right-to-left shunting through a "
+        },
+        {
+          "text": "patent foramen ovale",
+          "concept": "patent-foramen-ovale"
+        },
+        {
+          "text": ". Small peripheral emboli cause "
         },
         {
           "text": "pulmonary infarction",
@@ -1299,7 +1377,8 @@
         },
         {
           "text": "obstructive shock",
-          "bold": true
+          "bold": true,
+          "concept": "obstructive-shock"
         },
         {
           "text": " (systolic pressure below 90 mmHg, or vasopressors needed to keep it at 90, with signs of poor organ perfusion); or "
@@ -1358,7 +1437,11 @@
           "cells": [
             [
               {
-                "text": "Chronic heart failure or chronic lung disease"
+                "text": "Chronic heart failure",
+                "concept": "heart-failure"
+              },
+              {
+                "text": " or chronic lung disease"
               }
             ],
             [
@@ -2330,6 +2413,9 @@
       "teaches": [
         "b-vted-wells-dvt",
         "b-vted-ddimer"
+      ],
+      "concepts": [
+        "d-dimer"
       ]
     },
     {
@@ -2464,6 +2550,9 @@
       ],
       "teaches": [
         "b-vted-ddimer"
+      ],
+      "concepts": [
+        "d-dimer"
       ]
     },
     {
@@ -2591,6 +2680,9 @@
       "teaches": [
         "b-vted-cus",
         "b-vted-dvt-algo"
+      ],
+      "concepts": [
+        "deep-vein-thrombosis"
       ]
     },
     {
@@ -2962,6 +3054,9 @@
       "teaches": [
         "b-vted-imaging",
         "b-vted-pe-algo"
+      ],
+      "concepts": [
+        "pulmonary-embolism"
       ]
     },
     {

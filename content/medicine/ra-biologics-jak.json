@@ -57,6 +57,58 @@
     "q-rab-latent",
     "q-rab-oral"
   ],
+  "concepts": [
+    {
+      "slug": "tnf-inhibitors",
+      "name": "TNF inhibitors",
+      "definition": [
+        {
+          "text": "Biologics such as infliximab, adalimumab and etanercept. They reactivate latent TB, usually within 3 to 6 months and often outside the lungs, so screen everyone for latent TB first."
+        }
+      ],
+      "block": "b-rab-tb"
+    },
+    {
+      "slug": "tocilizumab",
+      "name": "Tocilizumab",
+      "definition": [
+        {
+          "text": "IL-6 receptor blocker. CRP stays low and fever may be absent even with a serious infection, so an unwell patient needs examination, cultures and imaging, not reassurance from a normal CRP."
+        }
+      ],
+      "block": "b-rab-il6-trap"
+    },
+    {
+      "slug": "rituximab",
+      "name": "Rituximab",
+      "definition": [
+        {
+          "text": "Anti-CD20 antibody that depletes B cells. Main risks: hepatitis B reactivation, low immunoglobulins, poor vaccine responses and infusion reactions."
+        }
+      ],
+      "block": "b-rab-classes"
+    },
+    {
+      "slug": "jak-inhibitors",
+      "name": "JAK inhibitors",
+      "definition": [
+        {
+          "text": "Tablets such as tofacitinib, baricitinib and upadacitinib. Risks: herpes zoster, raised lipids and, in at-risk patients, venous thrombosis, cardiovascular events and cancer."
+        }
+      ],
+      "block": "b-rab-classes"
+    },
+    {
+      "slug": "biosimilars",
+      "name": "Biosimilar",
+      "definition": [
+        {
+          "text": "Copy of a biologic shown to have no clinically meaningful difference in structure, effect or safety from the original. Trials such as NOR-SWITCH support switching to one."
+        }
+      ],
+      "block": "b-rab-biosimilar"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -106,7 +158,15 @@
             "TNF inhibitors",
             "Infliximab, etanercept, adalimumab, golimumab, certolizumab pegol",
             "Injection or infusion",
-            "TB reactivation (most with the antibodies), serious infection, worsening heart failure, demyelination, drug-induced lupus"
+            [
+              {
+                "text": "TB reactivation (most with the antibodies), serious infection, worsening heart failure, demyelination, "
+              },
+              {
+                "text": "drug-induced lupus",
+                "concept": "drug-induced-lupus"
+              }
+            ]
           ]
         },
         {
@@ -133,7 +193,15 @@
             "B-cell depletion",
             "Rituximab (anti-CD20)",
             "Two infusions, repeated about every 6 months",
-            "Hepatitis B reactivation, low immunoglobulins, poor vaccine responses, infusion reactions; works mainly in seropositive RA"
+            [
+              {
+                "text": "Hepatitis B reactivation",
+                "concept": "hbv-reactivation"
+              },
+              {
+                "text": ", low immunoglobulins, poor vaccine responses, infusion reactions; works mainly in seropositive RA"
+              }
+            ]
           ]
         },
         {
@@ -226,7 +294,8 @@
         },
         {
           "text": "multiple sclerosis",
-          "bold": true
+          "bold": true,
+          "concept": "multiple-sclerosis"
         },
         {
           "text": "."
@@ -316,8 +385,13 @@
           "id": "i-test",
           "text": [
             {
-              "text": "IGRA or tuberculin skin test",
+              "text": "IGRA or ",
               "bold": true
+            },
+            {
+              "text": "tuberculin skin test",
+              "bold": true,
+              "concept": "tuberculin-skin-test"
             },
             {
               "text": ", plus a "
@@ -462,7 +536,8 @@
         },
         {
           "text": "recombinant zoster vaccine",
-          "bold": true
+          "bold": true,
+          "concept": "recombinant-zoster-vaccine"
         },
         {
           "text": " (non-live; ACR 2022 advises it for adults on immunosuppressive drugs), and COVID-19 and hepatitis B as needed. "
@@ -472,7 +547,14 @@
           "bold": true
         },
         {
-          "text": " (live zoster, MMR, yellow fever, oral typhoid, BCG) are avoided on biologics and JAK inhibitors; if needed, give them at least 4 weeks before starting. Rituximab blunts vaccine responses for months, so vaccinate before the course or just before the next one."
+          "text": " (live zoster, MMR, "
+        },
+        {
+          "text": "yellow fever",
+          "concept": "yellow-fever"
+        },
+        {
+          "text": ", oral typhoid, BCG) are avoided on biologics and JAK inhibitors; if needed, give them at least 4 weeks before starting. Rituximab blunts vaccine responses for months, so vaccinate before the course or just before the next one."
         }
       ]
     },
@@ -1005,7 +1087,21 @@
           "bold": true
         },
         {
-          "text": " (ACR/AAHKS 2022): continue methotrexate, leflunomide, hydroxychloroquine and sulfasalazine. "
+          "text": " (ACR/AAHKS 2022): continue methotrexate, "
+        },
+        {
+          "text": "leflunomide",
+          "concept": "leflunomide"
+        },
+        {
+          "text": ", hydroxychloroquine and "
+        },
+        {
+          "text": "sulfasalazine",
+          "concept": "sulfasalazine"
+        },
+        {
+          "text": ". "
         },
         {
           "text": "Withhold biologics",
@@ -1263,6 +1359,10 @@
       ],
       "teaches": [
         "b-rab-classes"
+      ],
+      "concepts": [
+        "rituximab",
+        "jak-inhibitors"
       ]
     },
     {
@@ -1316,6 +1416,9 @@
       ],
       "teaches": [
         "b-rab-il6-trap"
+      ],
+      "concepts": [
+        "tocilizumab"
       ]
     },
     {

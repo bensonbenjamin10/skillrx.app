@@ -55,6 +55,58 @@
     "q-vent-niv",
     "q-vent-sbt"
   ],
+  "concepts": [
+    {
+      "slug": "non-invasive-ventilation",
+      "name": "Non-invasive ventilation (NIV)",
+      "definition": [
+        {
+          "text": "Positive pressure through a tight mask instead of a tube. First-line in COPD exacerbation with pH 7.35 or less, and used early in cardiogenic pulmonary oedema. Recheck the gas at 1 to 2 hours."
+        }
+      ],
+      "block": "b-vent-niv-table"
+    },
+    {
+      "slug": "high-flow-nasal-oxygen",
+      "name": "High-flow nasal oxygen (HFNO)",
+      "definition": [
+        {
+          "text": "Heated, humidified gas at 30 to 60 L/min with FiO2 up to 1.0. It washes out dead space and adds a small PEEP. Preferred in new hypoxaemic failure; NIV stays first in hypercapnic COPD."
+        }
+      ],
+      "block": "b-vent-hfno"
+    },
+    {
+      "slug": "auto-peep",
+      "name": "Auto-PEEP (dynamic hyperinflation)",
+      "definition": [
+        {
+          "text": "Gas trapped when the next breath comes before the last has left, as in asthma and COPD. Blood pressure can collapse. Slow the rate; in a crash, disconnect the tube for 20 to 30 seconds."
+        }
+      ],
+      "block": "b-vent-autopeep-trap"
+    },
+    {
+      "slug": "spontaneous-breathing-trial",
+      "name": "Spontaneous breathing trial (SBT)",
+      "definition": [
+        {
+          "text": "Test of readiness to come off the ventilator: 30 to 120 minutes on pressure support of 5 to 8 cmH2O, a T-piece or CPAP. Rate above 35, SpO2 below 90% or distress means failure."
+        }
+      ],
+      "block": "b-vent-sbt"
+    },
+    {
+      "slug": "plateau-pressure",
+      "name": "Plateau pressure",
+      "definition": [
+        {
+          "text": "Pressure in the alveoli, read during a 0.5-second inspiratory hold when flow has stopped. Keep it at 30 cmH2O or less. A wide gap between peak and plateau means airway resistance."
+        }
+      ],
+      "block": "b-vent-pressures"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -321,7 +373,11 @@
           "cells": [
             [
               {
-                "text": "De novo hypoxaemic failure (pneumonia, ARDS) and acute asthma"
+                "text": "De novo hypoxaemic failure (pneumonia, ARDS) and "
+              },
+              {
+                "text": "acute asthma",
+                "concept": "acute-severe-asthma"
               }
             ],
             [
@@ -369,7 +425,14 @@
           "bold": true
         },
         {
-          "text": " delivers heated, humidified gas at 30 to 60 L/min with an FiO2 up to 1.0. The flow washes CO2 out of the upper airway dead space, matches the patient's own inspiratory flow and adds a small PEEP. In de novo hypoxaemic failure the ERS 2022 guideline suggests HFNO over standard oxygen and over NIV; the FLORALI trial found fewer deaths at 90 days with HFNO than with either. In hypercapnic COPD, NIV stays first and HFNO is a fallback for those who cannot tolerate the mask. The ARDS notes cover HFNO, the ROX index and awake prone position in detail."
+          "text": " delivers heated, humidified gas at 30 to 60 L/min with an FiO2 up to 1.0. The flow washes CO2 out of the upper airway dead space, matches the patient's own inspiratory flow and adds a small "
+        },
+        {
+          "text": "PEEP",
+          "concept": "peep"
+        },
+        {
+          "text": ". In de novo hypoxaemic failure the ERS 2022 guideline suggests HFNO over standard oxygen and over NIV; the FLORALI trial found fewer deaths at 90 days with HFNO than with either. In hypercapnic COPD, NIV stays first and HFNO is a fallback for those who cannot tolerate the mask. The ARDS notes cover HFNO, the ROX index and awake prone position in detail."
         }
       ]
     },
@@ -626,8 +689,13 @@
           "text": " for most adults: volume assist-control; "
         },
         {
-          "text": "tidal volume 6 to 8 mL/kg of predicted body weight",
+          "text": "tidal volume 6 to 8 mL/kg of ",
           "bold": true
+        },
+        {
+          "text": "predicted body weight",
+          "bold": true,
+          "concept": "predicted-body-weight"
         },
         {
           "text": " (6 in ARDS); rate 14 to 18, but 20 to 30 in severe metabolic acidosis, to match the minute ventilation the patient was making before intubation; PEEP 5 cmH2O, more in ARDS; inspiratory flow about 60 L/min, giving an I:E ratio of about 1:2; FiO2 1.0 at first, brought down quickly to an "
@@ -684,7 +752,8 @@
         },
         {
           "text": "driving pressure",
-          "bold": true
+          "bold": true,
+          "concept": "driving-pressure"
         },
         {
           "text": " (plateau minus PEEP) at about 15 or less."
@@ -794,7 +863,14 @@
           "bold": true
         },
         {
-          "text": ", or dynamic hyperinflation. Pressure in the chest rises, venous return falls, and blood pressure collapses, sometimes into PEA. The clue is an expiratory flow curve that does not return to zero before the next breath. The fix is time to breathe out: "
+          "text": ", or dynamic hyperinflation. Pressure in the chest rises, venous return falls, and blood pressure collapses, sometimes into "
+        },
+        {
+          "text": "PEA",
+          "concept": "pulseless-electrical-activity"
+        },
+        {
+          "text": ". The clue is an expiratory flow curve that does not return to zero before the next breath. The fix is time to breathe out: "
         },
         {
           "text": "a low rate (10 to 12), a modest tidal volume, a faster inspiratory flow",
@@ -1027,7 +1103,14 @@
           "bold": true
         },
         {
-          "text": ". A fentanyl infusion treats the pain of the tube; propofol or dexmedetomidine is preferred over benzodiazepines, which prolong ventilation and cause delirium (SCCM PADIS 2018). Aim for a calm patient who opens the eyes to voice, a RASS of 0 to minus 2. Deep sedation is kept for specific reasons such as severe ARDS with dyssynchrony, raised intracranial pressure or status epilepticus."
+          "text": ". A fentanyl infusion treats the pain of the tube; propofol or dexmedetomidine is preferred over benzodiazepines, which prolong ventilation and cause delirium (SCCM PADIS 2018). Aim for a calm patient who opens the eyes to voice, a "
+        },
+        {
+          "text": "RASS",
+          "concept": "rass"
+        },
+        {
+          "text": " of 0 to minus 2. Deep sedation is kept for specific reasons such as severe ARDS with dyssynchrony, raised intracranial pressure or status epilepticus."
         }
       ]
     },
@@ -1690,7 +1773,8 @@
         },
         {
           "text": "ICU-acquired weakness",
-          "bold": true
+          "bold": true,
+          "concept": "icu-acquired-weakness"
         },
         {
           "text": " of nerve and muscle slows weaning and recovery; steroids, neuromuscular blockers, sepsis and high glucose add to it. The diaphragm itself wastes within days of fully controlled breaths, a reason to let the patient trigger the ventilator early. Delirium, pressure injuries, venous thrombosis, stress ulcer bleeding in those at risk, sinusitis and, later, "
@@ -1700,7 +1784,14 @@
           "bold": true
         },
         {
-          "text": " at the cuff or stoma all follow. Many survivors live with weakness, memory problems, anxiety or depression for months: the post-intensive care syndrome."
+          "text": " at the cuff or stoma all follow. Many survivors live with weakness, memory problems, anxiety or depression for months: the "
+        },
+        {
+          "text": "post-intensive care syndrome",
+          "concept": "post-intensive-care-syndrome"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -1831,6 +1922,9 @@
       ],
       "teaches": [
         "b-vent-niv-table"
+      ],
+      "concepts": [
+        "non-invasive-ventilation"
       ]
     },
     {
@@ -1888,6 +1982,9 @@
       ],
       "teaches": [
         "b-vent-hfno"
+      ],
+      "concepts": [
+        "high-flow-nasal-oxygen"
       ]
     },
     {
@@ -2003,6 +2100,9 @@
       "teaches": [
         "b-vent-pressures",
         "b-vent-pressure-table"
+      ],
+      "concepts": [
+        "plateau-pressure"
       ]
     },
     {
@@ -2060,6 +2160,9 @@
       ],
       "teaches": [
         "b-vent-autopeep-trap"
+      ],
+      "concepts": [
+        "auto-peep"
       ]
     },
     {
@@ -2172,6 +2275,9 @@
       "teaches": [
         "b-vent-sbt",
         "b-vent-atsaccp"
+      ],
+      "concepts": [
+        "spontaneous-breathing-trial"
       ]
     },
     {

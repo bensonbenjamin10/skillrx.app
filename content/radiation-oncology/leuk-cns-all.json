@@ -47,6 +47,38 @@
     "q-lc-cnsstatus",
     "q-lc-vora"
   ],
+  "concepts": [
+    {
+      "slug": "ro-cns-prophylaxis-all",
+      "name": "CNS prophylaxis in acute lymphoblastic leukaemia",
+      "definition": [
+        {
+          "text": "Treatment to stop meningeal relapse. In a pooled study of 16,623 children, cranial radiation cut isolated CNS relapse only in overt CNS disease (4% against 17%), without clearly better survival."
+        }
+      ],
+      "block": "b-lc-vora"
+    },
+    {
+      "slug": "ro-leukoencephalopathy",
+      "name": "Leukoencephalopathy after radiation and methotrexate",
+      "definition": [
+        {
+          "text": "White matter damage, far more frequent when cranial radiation and methotrexate are combined. Do not schedule cranial radiation within about 2 weeks of intravenous methotrexate."
+        }
+      ],
+      "block": "b-lc-mtx-trap"
+    },
+    {
+      "slug": "ro-somnolence-syndrome",
+      "name": "Somnolence syndrome",
+      "definition": [
+        {
+          "text": "Drowsiness, irritability, anorexia and low fever about 4 to 8 weeks after cranial radiation, in up to about half of children. It resolves in 1 to 3 weeks; steroids during radiation may reduce it."
+        }
+      ],
+      "block": "b-lc-late"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -70,7 +102,16 @@
           "text": ", "
         },
         {
-          "text": "total body or total marrow irradiation before an allogeneic transplant",
+          "text": "total body or ",
+          "bold": true
+        },
+        {
+          "text": "total marrow irradiation",
+          "bold": true,
+          "concept": "ro-tmi-tmli"
+        },
+        {
+          "text": " before an allogeneic transplant",
           "bold": true
         },
         {
@@ -81,7 +122,14 @@
           "bold": true
         },
         {
-          "text": " (testis, eye, myeloid sarcoma) and "
+          "text": " (testis, eye, "
+        },
+        {
+          "text": "myeloid sarcoma",
+          "concept": "ro-myeloid-sarcoma"
+        },
+        {
+          "text": ") and "
         },
         {
           "text": "palliation",
@@ -433,7 +481,12 @@
           "text": ", and CNS relapse usually reseeded the marrow. St Jude's Total Therapy studies V and VI showed that "
         },
         {
-          "text": "craniospinal radiation to 24 Gy",
+          "text": "craniospinal radiation",
+          "bold": true,
+          "concept": "ro-craniospinal-irradiation"
+        },
+        {
+          "text": " to 24 Gy",
           "bold": true
         },
         {
@@ -568,7 +621,11 @@
             ],
             [
               {
-                "text": "No gain in control or cognition from hyperfractionation"
+                "text": "No gain in control or cognition from "
+              },
+              {
+                "text": "hyperfractionation",
+                "concept": "ro-hyperfractionation"
               }
             ]
           ]
@@ -1018,7 +1075,12 @@
           "text": "When the patient goes to an allogeneic transplant, "
         },
         {
-          "text": "TBI itself treats the CNS",
+          "text": "TBI",
+          "bold": true,
+          "concept": "ro-total-body-irradiation"
+        },
+        {
+          "text": " itself treats the CNS",
           "bold": true
         },
         {
@@ -1301,7 +1363,14 @@
             ],
             [
               {
-                "text": "Angle both lateral beams 3 to 5 degrees posteriorly, or put the isocentre just behind the lens (half-beam block)"
+                "text": "Angle both lateral beams 3 to 5 degrees posteriorly, or put the isocentre just behind the lens ("
+              },
+              {
+                "text": "half-beam block",
+                "concept": "ro-half-beam-block"
+              },
+              {
+                "text": ")"
               }
             ],
             [
@@ -1691,14 +1760,28 @@
           "bold": true
         },
         {
-          "text": ", with no plateau; the late ones were mostly meningiomas and basal cell skin cancers. Radiation-associated brain tumours split roughly evenly between meningiomas and high-grade gliomas, and the risk rises "
+          "text": ", with no plateau; the late ones were mostly "
+        },
+        {
+          "text": "meningiomas",
+          "concept": "ro-meningioma"
+        },
+        {
+          "text": " and basal cell skin cancers. Radiation-associated brain tumours split roughly evenly between meningiomas and high-grade gliomas, and the risk rises "
         },
         {
           "text": "linearly with cranial dose",
           "bold": true
         },
         {
-          "text": " and is highest when radiation is given under 5 years of age. Even 12 Gy is not risk-free: ALL-BFM 90 reported about 3.4% secondary brain tumours at 16 years. Survivors who had cranial radiation need lifelong follow-up of growth, puberty, school performance, skin and thyroid, under a survivorship guideline such as the COG Long-Term Follow-Up Guidelines."
+          "text": " and is highest when radiation is given under 5 years of age. Even 12 Gy is not risk-free: ALL-BFM 90 reported about 3.4% secondary brain tumours at 16 years. Survivors who had cranial radiation need lifelong follow-up of growth, puberty, school performance, skin and thyroid, under a survivorship guideline such as the "
+        },
+        {
+          "text": "COG Long-Term Follow-Up Guidelines",
+          "concept": "ro-cog-ltfu-guidelines"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -1951,6 +2034,9 @@
       ],
       "teaches": [
         "b-lc-vora"
+      ],
+      "concepts": [
+        "ro-cns-prophylaxis-all"
       ]
     },
     {
@@ -2288,6 +2374,9 @@
       ],
       "teaches": [
         "b-lc-late"
+      ],
+      "concepts": [
+        "ro-somnolence-syndrome"
       ]
     }
   ],

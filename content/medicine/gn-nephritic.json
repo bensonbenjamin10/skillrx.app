@@ -50,6 +50,48 @@
     "q-gnn-latency",
     "q-gnn-iga-tx"
   ],
+  "concepts": [
+    {
+      "slug": "glomerulonephritis",
+      "name": "Glomerulonephritis (nephritic pattern)",
+      "definition": [
+        {
+          "text": "Inflamed glomeruli: haematuria with dysmorphic red cells and red cell casts, hypertension, salt and water retention and falling kidney function. Proteinuria is usually below 3 g a day."
+        }
+      ],
+      "block": "b-gnn-compare"
+    },
+    {
+      "slug": "red-cell-casts",
+      "name": "Red cell casts",
+      "definition": [
+        {
+          "text": "Red cells trapped in protein inside a kidney tubule, so they prove glomerular bleeding: glomerulonephritis until proved otherwise. Look at fresh urine; casts dissolve on standing."
+        }
+      ],
+      "block": "b-gnn-sediment"
+    },
+    {
+      "slug": "iga-nephropathy",
+      "name": "IgA nephropathy",
+      "definition": [
+        {
+          "text": "Commonest primary glomerulonephritis. Visible haematuria within a day or two of a sore throat, or haematuria and proteinuria at a check-up. Complement is normal; only biopsy (mesangial IgA) proves it."
+        }
+      ],
+      "block": "b-gnn-iga-clin"
+    },
+    {
+      "slug": "post-streptococcal-glomerulonephritis",
+      "name": "Post-streptococcal glomerulonephritis",
+      "definition": [
+        {
+          "text": "Nephritis 1 to 3 weeks after a streptococcal sore throat or 3 to 6 weeks after skin infection, mostly in children: cola-coloured urine, oedema, hypertension. C3 is low for about 8 weeks."
+        }
+      ],
+      "block": "b-gnn-psgn"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -288,8 +330,13 @@
           "text": " is nephrotic-range proteinuria, not nephrotic syndrome. It is typical of "
         },
         {
-          "text": "secondary (adaptive) FSGS",
+          "text": "secondary (adaptive) ",
           "bold": true
+        },
+        {
+          "text": "FSGS",
+          "bold": true,
+          "concept": "fsgs"
         },
         {
           "text": " and diabetic kidney disease, where the leak builds slowly. The label matters: nephrotic syndrome with low albumin is the state that brings clots, infections and lipid problems, and in an adult it usually needs a biopsy."
@@ -306,14 +353,28 @@
       "id": "b-gnn-spectrum",
       "content": [
         {
-          "text": "Real patients sit along a spectrum: isolated microscopic haematuria, haematuria with modest proteinuria, an acute nephritic illness, "
+          "text": "Real patients sit along a spectrum: isolated "
+        },
+        {
+          "text": "microscopic haematuria",
+          "concept": "microscopic-haematuria"
+        },
+        {
+          "text": ", haematuria with modest proteinuria, an acute nephritic illness, "
         },
         {
           "text": "rapidly progressive GN",
           "bold": true
         },
         {
-          "text": " (RPGN: kidney function lost over days to weeks), nephrotic syndrome, and slow chronic kidney disease. One disease can present at several points. IgA nephropathy, lupus nephritis and membranoproliferative patterns may be nephritic, nephrotic or both at once (a "
+          "text": " ("
+        },
+        {
+          "text": "RPGN",
+          "concept": "rapidly-progressive-glomerulonephritis"
+        },
+        {
+          "text": ": kidney function lost over days to weeks), nephrotic syndrome, and slow chronic kidney disease. One disease can present at several points. IgA nephropathy, lupus nephritis and membranoproliferative patterns may be nephritic, nephrotic or both at once (a "
         },
         {
           "text": "mixed",
@@ -409,7 +470,18 @@
             ],
             [
               {
-                "text": "Pauci-immune necrotising GN: microscopic polyangiitis, granulomatosis with polyangiitis"
+                "text": "Pauci-immune necrotising GN: "
+              },
+              {
+                "text": "microscopic polyangiitis",
+                "concept": "microscopic-polyangiitis"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "granulomatosis with polyangiitis",
+                "concept": "granulomatosis-with-polyangiitis"
               }
             ]
           ]
@@ -539,8 +611,13 @@
           "id": "i-mpgn",
           "text": [
             {
-              "text": "MPGN and C3 glomerulopathy",
+              "text": "MPGN and ",
               "bold": true
+            },
+            {
+              "text": "C3 glomerulopathy",
+              "bold": true,
+              "concept": "c3-glomerulopathy"
             },
             {
               "text": ": C3 low, often persistently."
@@ -752,7 +829,14 @@
       "id": "b-gnn-psgn-lab",
       "content": [
         {
-          "text": "The urine shows dysmorphic red cells and red cell casts, with modest proteinuria. "
+          "text": "The urine shows "
+        },
+        {
+          "text": "dysmorphic red cells",
+          "concept": "dysmorphic-red-cells"
+        },
+        {
+          "text": " and red cell casts, with modest proteinuria. "
         },
         {
           "text": "C3 is low",
@@ -963,7 +1047,14 @@
           "bold": true
         },
         {
-          "text": " are found at a check-up, with hypertension. A few present with RPGN, nephrotic syndrome (sometimes minimal change disease with IgA deposits), or AKI from red cell casts blocking tubules during a bout of visible haematuria. Up to about 30 to 40% reach kidney failure within 20 years, and the risk tracks proteinuria."
+          "text": " are found at a check-up, with hypertension. A few present with RPGN, nephrotic syndrome (sometimes "
+        },
+        {
+          "text": "minimal change disease",
+          "concept": "minimal-change-disease"
+        },
+        {
+          "text": " with IgA deposits), or AKI from red cell casts blocking tubules during a bout of visible haematuria. Up to about 30 to 40% reach kidney failure within 20 years, and the risk tracks proteinuria."
         }
       ]
     },
@@ -1442,6 +1533,9 @@
       ],
       "teaches": [
         "b-gnn-sediment"
+      ],
+      "concepts": [
+        "red-cell-casts"
       ]
     },
     {
@@ -1557,6 +1651,9 @@
       "teaches": [
         "b-gnn-range-trap",
         "b-gnn-compare"
+      ],
+      "concepts": [
+        "glomerulonephritis"
       ]
     },
     {
@@ -1898,6 +1995,9 @@
       "teaches": [
         "b-gnn-psgn",
         "b-gnn-latency-trap"
+      ],
+      "concepts": [
+        "post-streptococcal-glomerulonephritis"
       ]
     },
     {
@@ -2127,6 +2227,9 @@
       "teaches": [
         "b-gnn-iga-dx",
         "b-gnn-iga-clin"
+      ],
+      "concepts": [
+        "iga-nephropathy"
       ]
     },
     {

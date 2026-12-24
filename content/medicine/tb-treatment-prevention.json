@@ -50,6 +50,58 @@
     "q-tbt-weightband",
     "q-tbt-hepatitis"
   ],
+  "concepts": [
+    {
+      "slug": "standard-tb-regimen",
+      "name": "Standard TB regimen (2HRZE/4HR)",
+      "definition": [
+        {
+          "text": "Isoniazid, rifampicin, pyrazinamide and ethambutol daily for 2 months, then isoniazid and rifampicin for 4. NTEP keeps ethambutol throughout (2HRZE/4HRE). Longer for TB meningitis and spinal TB."
+        }
+      ],
+      "block": "b-tbt-standard"
+    },
+    {
+      "slug": "drug-resistant-tb",
+      "name": "Drug-resistant TB",
+      "definition": [
+        {
+          "text": "MDR-TB resists at least isoniazid and rifampicin; RR-TB resists rifampicin. Pre-XDR adds any fluoroquinolone, and XDR also adds bedaquiline or linezolid."
+        }
+      ],
+      "block": "b-tbt-dr-defs"
+    },
+    {
+      "slug": "bpalm-regimen",
+      "name": "BPaLM regimen",
+      "definition": [
+        {
+          "text": "Six months of oral bedaquiline, pretomanid, linezolid and moxifloxacin for MDR/RR-TB from age 14. Without moxifloxacin (BPaL) if fluoroquinolone-resistant; not used in pregnancy."
+        }
+      ],
+      "block": "b-tbt-bpalm"
+    },
+    {
+      "slug": "tb-preventive-treatment",
+      "name": "TB preventive treatment",
+      "definition": [
+        {
+          "text": "Treats TB infection before disease: for people with HIV, household contacts, and those on anti-TNF therapy or dialysis or awaiting a transplant. Rule out active TB first, or it breeds resistance."
+        }
+      ],
+      "block": "b-tbt-tpt-who"
+    },
+    {
+      "slug": "bcg",
+      "name": "BCG",
+      "definition": [
+        {
+          "text": "Live attenuated M. bovis vaccine given at birth. Protects young children against TB meningitis and miliary TB, weakly against adult lung TB. Not given in known HIV infection or immunodeficiency."
+        }
+      ],
+      "block": "b-tbt-bcg"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -312,7 +364,11 @@
       "id": "b-tbt-hepatitis",
       "content": [
         {
-          "text": "Drug-induced hepatitis is the commonest serious adverse effect. Pyrazinamide causes it most, then isoniazid and rifampicin. Risk rises with age, alcohol, hepatitis B or C, HIV, undernutrition, and pregnancy or the months after delivery: check liver tests at baseline in these patients. "
+          "text": "Drug-induced hepatitis",
+          "concept": "anti-tb-drug-hepatitis"
+        },
+        {
+          "text": " is the commonest serious adverse effect. Pyrazinamide causes it most, then isoniazid and rifampicin. Risk rises with age, alcohol, hepatitis B or C, HIV, undernutrition, and pregnancy or the months after delivery: check liver tests at baseline in these patients. "
         },
         {
           "text": "Stop isoniazid, rifampicin and pyrazinamide when ALT is more than 3 times the upper limit with symptoms or jaundice, or more than 5 times without symptoms",
@@ -426,7 +482,14 @@
           "bold": true
         },
         {
-          "text": ": oral contraceptives (use another method), warfarin, sulfonylureas, corticosteroids, azole antifungals, methadone, several antiretrovirals and immunosuppressants. The effect lasts about two weeks after rifampicin stops. Review every medicine on the first day."
+          "text": ": oral contraceptives (use another method), warfarin, sulfonylureas, corticosteroids, azole antifungals, "
+        },
+        {
+          "text": "methadone",
+          "concept": "methadone"
+        },
+        {
+          "text": ", several antiretrovirals and immunosuppressants. The effect lasts about two weeks after rifampicin stops. Review every medicine on the first day."
         }
       ]
     },
@@ -591,7 +654,12 @@
         {
           "id": "r-pericard",
           "cells": [
-            "TB pericarditis",
+            [
+              {
+                "text": "TB pericarditis",
+                "concept": "tuberculous-pericarditis"
+              }
+            ],
             "Standard regimen. Steroids may be added, mainly in HIV-negative patients, to reduce constriction.",
             "In the IMPI trial prednisolone reduced constriction but not death, and raised cancers in people with HIV."
           ]
@@ -670,8 +738,13 @@
           "text": "Weeks after ART starts, returning immunity can make TB look worse: new fever, larger nodes, a new effusion, a worse chest X-ray. This is "
         },
         {
-          "text": "paradoxical TB-IRIS",
+          "text": "paradoxical ",
           "bold": true
+        },
+        {
+          "text": "TB-IRIS",
+          "bold": true,
+          "concept": "immune-reconstitution-inflammatory-syndrome"
         },
         {
           "text": ". It is likeliest with a low CD4 count, disseminated TB and ART started early. First exclude drug-resistant TB, poor adherence and another infection. Then continue both TB treatment and ART; give an NSAID for mild IRIS and prednisolone for moderate or severe IRIS; drain large collections. Unmasking IRIS is different: TB that was not known about declares itself after ART starts."
@@ -869,7 +942,14 @@
       "id": "b-tbt-india-dr",
       "content": [
         {
-          "text": "NTEP tests every diagnosed patient for rifampicin resistance with a NAAT (CBNAAT or Truenat), and every rifampicin-resistant one for fluoroquinolone resistance by line probe assay. Its 2021 guidelines give a "
+          "text": "NTEP tests every diagnosed patient for rifampicin resistance with a NAAT (CBNAAT or Truenat), and every rifampicin-resistant one for fluoroquinolone resistance by "
+        },
+        {
+          "text": "line probe assay",
+          "concept": "line-probe-assay"
+        },
+        {
+          "text": ". Its 2021 guidelines give a "
         },
         {
           "text": "shorter oral bedaquiline-containing regimen of 9 to 11 months",
@@ -922,7 +1002,14 @@
           "bold": true
         },
         {
-          "text": " (children under 5 without needing a test; older contacts after a positive test for infection, or, under NTEP, where no test is available), and people on anti-TNF therapy, on dialysis, awaiting a transplant, or with silicosis. "
+          "text": " (children under 5 without needing a test; older contacts after a positive test for infection, or, under NTEP, where no test is available), and people on anti-TNF therapy, on dialysis, awaiting a transplant, or with "
+        },
+        {
+          "text": "silicosis",
+          "concept": "silicosis"
+        },
+        {
+          "text": ". "
         },
         {
           "text": "The rule before every course: rule out active TB first",
@@ -1012,8 +1099,13 @@
           "text": ", given intradermally in the left upper arm at birth, or as early as possible up to 1 year (0.05 mL under 1 month of age, 0.1 mL after). It "
         },
         {
-          "text": "protects young children against severe forms, TB meningitis and miliary TB",
+          "text": "protects young children against severe forms, TB meningitis and ",
           "bold": true
+        },
+        {
+          "text": "miliary TB",
+          "bold": true,
+          "concept": "miliary-tb"
         },
         {
           "text": ", but protection against adult pulmonary TB is weak and variable, which is why it does not control TB in a country like India. It is not repeated. It is not given to infants with known HIV infection or other immunodeficiency, in whom the live organism can disseminate."
@@ -1158,6 +1250,9 @@
       "teaches": [
         "b-tbt-weight-bands",
         "b-tbt-standard"
+      ],
+      "concepts": [
+        "standard-tb-regimen"
       ]
     },
     {
@@ -1555,6 +1650,9 @@
       ],
       "teaches": [
         "b-tbt-dr-defs"
+      ],
+      "concepts": [
+        "drug-resistant-tb"
       ]
     },
     {
@@ -1611,6 +1709,9 @@
       ],
       "teaches": [
         "b-tbt-bpalm"
+      ],
+      "concepts": [
+        "bpalm-regimen"
       ]
     },
     {
@@ -1668,6 +1769,9 @@
       "teaches": [
         "b-tbt-tpt-who",
         "b-tbt-tpt-table"
+      ],
+      "concepts": [
+        "tb-preventive-treatment"
       ]
     },
     {
@@ -1724,6 +1828,9 @@
       ],
       "teaches": [
         "b-tbt-bcg"
+      ],
+      "concepts": [
+        "bcg"
       ]
     }
   ],

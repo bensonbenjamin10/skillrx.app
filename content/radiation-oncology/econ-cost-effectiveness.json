@@ -54,6 +54,38 @@
     "q-ce-qaly",
     "q-ce-dom"
   ],
+  "concepts": [
+    {
+      "slug": "ro-qaly",
+      "name": "Quality-adjusted life year (QALY)",
+      "definition": [
+        {
+          "text": "Time in a health state multiplied by its utility, added up over all states. Two years at utility 0.75 give 1.5 QALYs. It puts length and quality of life on one scale."
+        }
+      ],
+      "block": "b-ce-qaly-pearl"
+    },
+    {
+      "slug": "ro-icer",
+      "name": "Incremental cost-effectiveness ratio (ICER)",
+      "definition": [
+        {
+          "text": "Extra cost of a new option divided by its extra effect, usually cost per QALY gained. An option that is cheaper and more effective dominates, and the other is dropped."
+        }
+      ],
+      "block": "b-ce-icer"
+    },
+    {
+      "slug": "ro-tdabc",
+      "name": "Time-driven activity-based costing (TDABC)",
+      "definition": [
+        {
+          "text": "Costs care from the patient's path: the cost per minute of each person or machine times the minutes used. In radiation, staff time, not the machine, is the largest share of a course's cost."
+        }
+      ],
+      "block": "b-ce-tdabc"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -756,7 +788,14 @@
           "bold": true
         },
         {
-          "text": " (US Second Panel and India's HTAIn) or "
+          "text": " (US Second Panel and India's "
+        },
+        {
+          "text": "HTAIn",
+          "concept": "ro-health-technology-assessment"
+        },
+        {
+          "text": ") or "
         },
         {
           "text": "3.5%",
@@ -906,7 +945,14 @@
           "bold": true
         },
         {
-          "text": " in the Department of Health Research commissions economic evaluations (often from PGIMER Chandigarh, AIIMS and other regional resource centres) and advises the Ministry and the National Health Authority, including on PM-JAY packages. Its methods use a "
+          "text": " in the Department of Health Research commissions economic evaluations (often from PGIMER Chandigarh, AIIMS and other regional resource centres) and advises the Ministry and the National Health Authority, including on "
+        },
+        {
+          "text": "PM-JAY",
+          "concept": "ro-pm-jay"
+        },
+        {
+          "text": " packages. Its methods use a "
         },
         {
           "text": "societal perspective, so patients' own costs count as well as the health system's",
@@ -1010,7 +1056,14 @@
           "bold": true
         },
         {
-          "text": ", an MR-linac about twice that, and a proton centre tens to hundreds of millions (see \"Proton therapy evidence by site: the randomised trials, choosing patients, cost and access in India\"). "
+          "text": ", an "
+        },
+        {
+          "text": "MR-linac",
+          "concept": "ro-mr-linac"
+        },
+        {
+          "text": " about twice that, and a proton centre tens to hundreds of millions (see \"Proton therapy evidence by site: the randomised trials, choosing patients, cost and access in India\"). "
         },
         {
           "text": "Variable costs",
@@ -1031,7 +1084,14 @@
           "bold": true
         },
         {
-          "text": ": IMRT planning and patient-specific QA, daily cone-beam CT, and for MR-guided adaptive treatment, a team at the console for each fraction."
+          "text": ": IMRT planning and "
+        },
+        {
+          "text": "patient-specific QA",
+          "concept": "ro-patient-specific-qa"
+        },
+        {
+          "text": ", daily cone-beam CT, and for MR-guided adaptive treatment, a team at the console for each fraction."
         }
       ]
     },
@@ -1178,7 +1238,8 @@
         },
         {
           "text": "cobalt unit",
-          "bold": true
+          "bold": true,
+          "concept": "ro-cobalt-60-unit"
         },
         {
           "text": " costs less to buy and maintain and needs less physics support, which still matters where engineers are scarce, but its source must be replaced about every five years, and it cannot deliver modern conformal treatment as well as a linac. The IAEA offers costing tools to help ministries plan a new radiotherapy service."
@@ -1725,8 +1786,13 @@
           "cells": [
             [
               {
-                "text": "SBRT versus IMRT for low-risk prostate cancer",
+                "text": "SBRT versus IMRT for ",
                 "bold": true
+              },
+              {
+                "text": "low-risk prostate cancer",
+                "bold": true,
+                "concept": "ro-low-risk-prostate-cancer"
               },
               {
                 "text": " (Sher and colleagues, 2014; Markov, US payer, 2012 Medicare prices)"
@@ -1746,7 +1812,14 @@
             ],
             [
               {
-                "text": "SBRT data were immature then; later trials (PACE-B, HYPO-RT-PC) supported equal control"
+                "text": "SBRT data were immature then; later trials (PACE-B, "
+              },
+              {
+                "text": "HYPO-RT-PC",
+                "concept": "ro-hypo-rt-pc-trial"
+              },
+              {
+                "text": ") supported equal control"
               }
             ]
           ]
@@ -1798,7 +1871,14 @@
                 "bold": true
               },
               {
-                "text": " (Chin and colleagues, 2022; inputs from RAPIDO)"
+                "text": " (Chin and colleagues, 2022; inputs from "
+              },
+              {
+                "text": "RAPIDO",
+                "concept": "ro-rapido-trial"
+              },
+              {
+                "text": ")"
               }
             ],
             [
@@ -2207,6 +2287,9 @@
       "teaches": [
         "b-ce-qaly-pearl",
         "b-ce-utility"
+      ],
+      "concepts": [
+        "ro-qaly"
       ]
     },
     {
@@ -2323,6 +2406,9 @@
       "teaches": [
         "b-ce-icer",
         "b-ce-plane"
+      ],
+      "concepts": [
+        "ro-icer"
       ]
     },
     {
@@ -2452,6 +2538,9 @@
       ],
       "teaches": [
         "b-ce-icer"
+      ],
+      "concepts": [
+        "ro-icer"
       ]
     },
     {
@@ -2691,6 +2780,9 @@
       ],
       "teaches": [
         "b-ce-tdabc"
+      ],
+      "concepts": [
+        "ro-tdabc"
       ]
     },
     {

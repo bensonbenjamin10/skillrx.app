@@ -48,6 +48,38 @@
   "q-ph-lung",
   "q-ph-hinge"
  ],
+ "concepts": [
+  {
+   "slug": "ro-bolus",
+   "name": "Bolus on the skin",
+   "definition": [
+    {
+     "text": "Tissue-equivalent material laid on the skin to remove skin sparing on purpose or fill a deficit. Skin dose is full when it is about as thick as the depth of maximum dose; avoid air gaps."
+    }
+   ],
+   "block": "b-ph-bolus"
+  },
+  {
+   "slug": "ro-dose-algorithms",
+   "name": "Dose algorithms: type a, type b and Monte Carlo",
+   "definition": [
+    {
+     "text": "Pencil-beam (type a) methods overestimate dose at a lung-tumour edge. Convolution-superposition (type b) models electron spread approximately; Monte Carlo models it explicitly."
+    }
+   ],
+   "block": "b-ph-algos"
+  },
+  {
+   "slug": "ro-wedge-pair",
+   "name": "Wedge and hinge angle",
+   "definition": [
+    {
+     "text": "A wedge tilts the isodoses. Two wedged beams give a flat dose region when wedge angle = 90° minus half the angle between the beams, with the heels together."
+    }
+   ],
+   "block": "b-ph-hinge"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -102,7 +134,14 @@
      "bold": true
     },
     {
-     "text": " method, which slides the isodose chart down by the gap, reads the PDD there and corrects for inverse square; and the "
+     "text": " method, which slides the isodose chart down by the gap, reads the "
+    },
+    {
+     "text": "PDD",
+     "concept": "ro-percentage-depth-dose"
+    },
+    {
+     "text": " there and corrects for inverse square; and the "
     },
     {
      "text": "isodose shift",
@@ -213,7 +252,14 @@
      "bold": true
     },
     {
-     "text": " follows millions of individual photons and electrons through the CT-derived materials using known interaction probabilities; given enough histories it is the reference method in every situation, including interfaces between very different materials (lung and tumour, tissue and metal) and the magnetic field of an MR-linac. AAPM TG-105 covers its clinical use and TG-157 its commissioning. "
+     "text": " follows millions of individual photons and electrons through the CT-derived materials using known interaction probabilities; given enough histories it is the reference method in every situation, including interfaces between very different materials (lung and tumour, tissue and metal) and the magnetic field of an "
+    },
+    {
+     "text": "MR-linac",
+     "concept": "ro-mr-linac"
+    },
+    {
+     "text": ". AAPM TG-105 covers its clinical use and TG-157 its commissioning. "
     },
     {
      "text": "Linear Boltzmann transport",
@@ -434,7 +480,16 @@
      "text": ", because there is less tissue to attenuate. But inside low-density lung, electrons travel sideways further, so a "
     },
     {
-     "text": "small field loses dose on its axis and its penumbra widens",
+     "text": "small field loses dose on its axis and its ",
+     "bold": true
+    },
+    {
+     "text": "penumbra",
+     "bold": true,
+     "concept": "ro-penumbra"
+    },
+    {
+     "text": " widens",
      "bold": true
     },
     {
@@ -458,10 +513,22 @@
      "bold": true
     },
     {
-     "text": " (larynx, nasal cavity, sinuses) break equilibrium more severely than lung. Just beyond a laryngeal air column, cobalt measurements show a loss of about 12% that recovers within about 5 mm; at 10 MV the loss is about 15% and takes about 2 cm to rebuild. With parallel-opposed fields the combined loss at the interfaces is still about 10%. This is the physics behind treating "
+     "text": " (larynx, nasal cavity, sinuses) break equilibrium more severely than lung. Just beyond a laryngeal air column, cobalt measurements show a loss of about 12% that recovers within about 5 mm; at 10 MV the loss is about 15% and takes about 2 cm to rebuild. With "
     },
     {
-     "text": "early glottic cancer, especially with anterior commissure disease, with cobalt or 4 to 6 MV",
+     "text": "parallel-opposed",
+     "concept": "ro-parallel-opposed-fields"
+    },
+    {
+     "text": " fields the combined loss at the interfaces is still about 10%. This is the physics behind treating "
+    },
+    {
+     "text": "early glottic cancer",
+     "bold": true,
+     "concept": "ro-early-glottic-cancer"
+    },
+    {
+     "text": ", especially with anterior commissure disease, with cobalt or 4 to 6 MV",
      "bold": true
     },
     {
@@ -990,7 +1057,14 @@
      "bold": true
     },
     {
-     "text": " (a thickness ratio of about 0.7 is often quoted, set by measurement). Physical compensators are now rare: IMRT, field-in-field and electronic compensation do the job, although some IMRT systems still deliver modulated fields through milled compensators."
+     "text": " (a thickness ratio of about 0.7 is often quoted, set by measurement). Physical compensators are now rare: "
+    },
+    {
+     "text": "IMRT",
+     "concept": "ro-imrt"
+    },
+    {
+     "text": ", field-in-field and electronic compensation do the job, although some IMRT systems still deliver modulated fields through milled compensators."
     }
    ]
   },
@@ -1133,11 +1207,23 @@
      "text": "Use bolus only when the skin is at risk of disease: postmastectomy chest wall in high-risk or skin-involved disease (often on part of the course), skin cancers, scars, or a nodal mass invading the dermis. "
     },
     {
-     "text": "Unnecessary bolus causes moist desquamation",
+     "text": "Unnecessary bolus causes ",
      "bold": true
     },
     {
-     "text": " with no gain. Check the planning CT and the daily set-up: an air gap of a few millimetres under bolus on a curved chest wall reduces the surface dose it was meant to raise. Electron and kilovoltage bolus are covered in 'Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma'."
+     "text": "moist desquamation",
+     "bold": true,
+     "concept": "ro-moist-desquamation"
+    },
+    {
+     "text": " with no gain. Check the planning CT and the daily set-up: an air gap of a few millimetres under bolus on a curved chest wall reduces the surface dose it was meant to raise. Electron and "
+    },
+    {
+     "text": "kilovoltage",
+     "concept": "ro-orthovoltage"
+    },
+    {
+     "text": " bolus are covered in 'Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma'."
     }
    ]
   },
@@ -1452,6 +1538,9 @@
    "teaches": [
     "b-ph-lung",
     "b-ph-algos"
+   ],
+   "concepts": [
+    "ro-dose-algorithms"
    ]
   },
   {
@@ -1616,6 +1705,9 @@
    "teaches": [
     "b-ph-hinge",
     "b-ph-hinge-tab"
+   ],
+   "concepts": [
+    "ro-wedge-pair"
    ]
   },
   {
@@ -1781,6 +1873,9 @@
    "teaches": [
     "b-ph-bolus",
     "b-ph-bolus-use"
+   ],
+   "concepts": [
+    "ro-bolus"
    ]
   }
  ],

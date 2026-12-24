@@ -5,7 +5,12 @@
     "title": "EP study and ablation, IST and POTS, focal atrial tachycardia and the VA work-up",
     "book": "harrisons-21e",
     "chapter": 243,
-    "alsoCovers": [247, 248, 252, 256],
+    "alsoCovers": [
+      247,
+      248,
+      252,
+      256
+    ],
     "order": 1,
     "highYield": true,
     "segments": [
@@ -55,6 +60,38 @@
   "warmup": [
     "q-eph-pots",
     "q-eph-storm"
+  ],
+  "concepts": [
+    {
+      "slug": "pots",
+      "name": "Postural orthostatic tachycardia syndrome (POTS)",
+      "definition": [
+        {
+          "text": "Pulse rise of 30 or more (40 at age 12 to 19) within 10 minutes of standing, with no fall in BP, and symptoms for at least 3 months. First treat with fluids, salt, compression and recumbent exercise."
+        }
+      ],
+      "block": "b-eph-sinus-table"
+    },
+    {
+      "slug": "electrophysiology-study",
+      "name": "Electrophysiology (EP) study",
+      "definition": [
+        {
+          "text": "Catheters in the heart measure conduction and provoke tachycardia. HV interval is normally 35 to 55 ms; 70 ms or more with syncope and bundle branch block means a pacemaker."
+        }
+      ],
+      "block": "b-eph-study"
+    },
+    {
+      "slug": "focal-atrial-tachycardia",
+      "name": "Focal atrial tachycardia",
+      "definition": [
+        {
+          "text": "Rhythm from one atrial site at 100 to 250 a minute: abnormal P waves with a flat baseline between them, unlike flutter. With AV block, think of digoxin toxicity."
+        }
+      ],
+      "block": "b-eph-at"
+    }
   ],
   "blocks": [
     {
@@ -159,7 +196,12 @@
         {
           "id": "r1",
           "cells": [
-            "AVNRT",
+            [
+              {
+                "text": "AVNRT",
+                "concept": "avnrt"
+              }
+            ],
             "Slow pathway",
             "Cure in about 95%; small risk of AV block (cryoablation is used near the node to lower it)"
           ]
@@ -167,7 +209,15 @@
         {
           "id": "r2",
           "cells": [
-            "AVRT, WPW",
+            [
+              {
+                "text": "AVRT",
+                "concept": "avrt"
+              },
+              {
+                "text": ", WPW"
+              }
+            ],
             "Accessory pathway",
             "Cure in about 95%"
           ]
@@ -176,7 +226,12 @@
           "id": "r3",
           "cells": [
             "Typical atrial flutter",
-            "Cavotricuspid isthmus",
+            [
+              {
+                "text": "Cavotricuspid isthmus",
+                "concept": "cti-ablation"
+              }
+            ],
             "Cure in over 90%; AF often appears later"
           ]
         },
@@ -297,7 +352,15 @@
           "cells": [
             "If that fails",
             "Ivabradine with a beta-blocker",
-            "Off-label: low-dose propranolol, ivabradine, midodrine, fludrocortisone or pyridostigmine"
+            [
+              {
+                "text": "Off-label: low-dose propranolol, ivabradine, midodrine, fludrocortisone or "
+              },
+              {
+                "text": "pyridostigmine",
+                "concept": "pyridostigmine"
+              }
+            ]
           ]
         }
       ]
@@ -434,7 +497,16 @@
       "id": "b-eph-at-pearl",
       "content": [
         {
-          "text": "Incessant atrial tachycardia with a falling ejection fraction is a tachycardia-induced cardiomyopathy until proved otherwise.",
+          "text": "Incessant atrial tachycardia with a falling ejection fraction is a ",
+          "bold": true
+        },
+        {
+          "text": "tachycardia-induced cardiomyopathy",
+          "bold": true,
+          "concept": "tachycardia-induced-cardiomyopathy"
+        },
+        {
+          "text": " until proved otherwise.",
           "bold": true
         },
         {
@@ -542,7 +614,12 @@
           "id": "r3",
           "cells": [
             "T inversion V1 to V3, epsilon wave, dilated RV",
-            "Arrhythmogenic cardiomyopathy",
+            [
+              {
+                "text": "Arrhythmogenic cardiomyopathy",
+                "concept": "arvc"
+              }
+            ],
             "MRI, genetics, family screening"
           ]
         },
@@ -558,7 +635,15 @@
           "id": "r5",
           "cells": [
             "Bidirectional VT",
-            "CPVT or digoxin toxicity",
+            [
+              {
+                "text": "CPVT",
+                "concept": "cpvt"
+              },
+              {
+                "text": " or digoxin toxicity"
+              }
+            ],
             "Digoxin level; exercise test and genetics"
           ]
         },
@@ -578,7 +663,8 @@
       "content": [
         {
           "text": "Electrical storm",
-          "bold": true
+          "bold": true,
+          "concept": "electrical-storm"
         },
         {
           "text": " (3 or more VT or VF episodes in 24 hours) and "
@@ -754,6 +840,9 @@
       ],
       "teaches": [
         "b-eph-study"
+      ],
+      "concepts": [
+        "electrophysiology-study"
       ]
     },
     {
@@ -807,6 +896,9 @@
       ],
       "teaches": [
         "b-eph-sinus-table"
+      ],
+      "concepts": [
+        "pots"
       ]
     },
     {
@@ -861,6 +953,9 @@
       "teaches": [
         "b-eph-at",
         "b-eph-at-rx"
+      ],
+      "concepts": [
+        "focal-atrial-tachycardia"
       ]
     },
     {

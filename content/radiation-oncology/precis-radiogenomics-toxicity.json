@@ -48,6 +48,48 @@
     "q-prt-phase",
     "q-prt-lfs"
   ],
+  "concepts": [
+    {
+      "slug": "ro-radiogenomics",
+      "name": "Radiogenomics",
+      "definition": [
+        {
+          "text": "Study of inherited gene variants that make some patients more prone to radiation toxicity. Many common variants each have a small effect; none is ready for routine use."
+        }
+      ],
+      "block": "b-prt-common"
+    },
+    {
+      "slug": "ro-acute-radiation-syndrome",
+      "name": "Acute radiation syndrome",
+      "definition": [
+        {
+          "text": "Illness after a large whole-body dose, from roughly 1 Gy upward. With rising dose: haematopoietic, gastrointestinal, cutaneous, then cardiovascular and neurological."
+        }
+      ],
+      "block": "b-prt-ars"
+    },
+    {
+      "slug": "ro-dpyd",
+      "name": "DPYD variants and fluoropyrimidines",
+      "definition": [
+        {
+          "text": "Gene variants that slow breakdown of 5-FU and capecitabine and cause severe, even fatal, toxicity. Test first; start at about half dose in heterozygous carriers, avoid in complete deficiency."
+        }
+      ],
+      "block": "b-prt-dpyd"
+    },
+    {
+      "slug": "ro-photodynamic-therapy",
+      "name": "Photodynamic therapy",
+      "definition": [
+        {
+          "text": "A photosensitiser plus light makes singlet oxygen that damages only where drug and light meet. The light penetrates only millimetres, so it suits skin and surfaces reached by endoscope."
+        }
+      ],
+      "block": "b-prt-pdt"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -215,7 +257,11 @@
             ],
             [
               {
-                "text": "Pentoxifylline with vitamin E for fibrosis; hyperbaric oxygen for necrosis and haemorrhagic cystitis; bevacizumab or steroids for brain necrosis"
+                "text": "Pentoxifylline",
+                "concept": "ro-pentoxifylline-vitamin-e"
+              },
+              {
+                "text": " with vitamin E for fibrosis; hyperbaric oxygen for necrosis and haemorrhagic cystitis; bevacizumab or steroids for brain necrosis"
               }
             ]
           ]
@@ -294,7 +340,14 @@
           "bold": true
         },
         {
-          "text": " This is why amifostine, despite its approval, is little used: concern about tumour protection, hypotension and nausea, and the fact that "
+          "text": " This is why "
+        },
+        {
+          "text": "amifostine",
+          "concept": "ro-amifostine"
+        },
+        {
+          "text": ", despite its approval, is little used: concern about tumour protection, hypotension and nausea, and the fact that "
         },
         {
           "text": "parotid-sparing IMRT",
@@ -420,7 +473,8 @@
             [
               {
                 "text": "Ataxia telangiectasia",
-                "bold": true
+                "bold": true,
+                "concept": "ro-ataxia-telangiectasia"
               },
               {
                 "text": " (ATM, both copies)"
@@ -524,7 +578,8 @@
             [
               {
                 "text": "Gorlin syndrome",
-                "bold": true
+                "bold": true,
+                "concept": "ro-gorlin-syndrome"
               },
               {
                 "text": " (PTCH1)"
@@ -548,7 +603,8 @@
             [
               {
                 "text": "Heritable retinoblastoma",
-                "bold": true
+                "bold": true,
+                "concept": "ro-heritable-retinoblastoma"
               },
               {
                 "text": " (RB1)"
@@ -811,7 +867,8 @@
         },
         {
           "text": "robust optimisation",
-          "bold": true
+          "bold": true,
+          "concept": "ro-robust-optimisation"
         },
         {
           "text": ". Clinical proton plans assume an "
@@ -974,7 +1031,8 @@
         },
         {
           "text": "photoelectric effect",
-          "bold": true
+          "bold": true,
+          "concept": "ro-photoelectric-effect"
         },
         {
           "text": " dominates and gold releases photoelectrons and Auger electrons that damage nearby DNA; at "
@@ -988,7 +1046,8 @@
         },
         {
           "text": "NBTXR3",
-          "bold": true
+          "bold": true,
+          "concept": "ro-nbtxr3"
         },
         {
           "text": ", hafnium oxide nanoparticles injected into the tumour: in the randomised "
@@ -1813,6 +1872,9 @@
       ],
       "teaches": [
         "b-prt-dpyd"
+      ],
+      "concepts": [
+        "ro-dpyd"
       ]
     },
     {

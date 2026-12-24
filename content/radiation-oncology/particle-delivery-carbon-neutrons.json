@@ -48,6 +48,58 @@
     "q-pd-proximal",
     "q-pd-carbon"
   ],
+  "concepts": [
+    {
+      "slug": "ro-pencil-beam-scanning",
+      "name": "Pencil-beam scanning and IMPT",
+      "definition": [
+        {
+          "text": "A narrow proton beam steered magnetically lays down spots one energy layer at a time, deepest first. Varying each spot's weight makes intensity-modulated proton therapy (IMPT) possible."
+        }
+      ],
+      "block": "b-pd-pbs"
+    },
+    {
+      "slug": "ro-interplay-effect",
+      "name": "Interplay effect",
+      "definition": [
+        {
+          "text": "Hot and cold patches when a scanned beam paints a target that moves with breathing. Remedies: repainting, gating or breath-hold, compression, larger spots and 4D robust optimisation."
+        }
+      ],
+      "block": "b-pd-interplay"
+    },
+    {
+      "slug": "ro-carbon-ion-radiotherapy",
+      "name": "Carbon ion radiotherapy",
+      "definition": [
+        {
+          "text": "Heavier than protons: sharper lateral penumbra, with a small fragmentation tail beyond the peak. High LET in the peak means less repair and less dependence on oxygen. Needs a synchrotron."
+        }
+      ],
+      "block": "b-pd-carbon-phys"
+    },
+    {
+      "slug": "ro-fast-neutron-therapy",
+      "name": "Fast neutron therapy",
+      "definition": [
+        {
+          "text": "High-LET beam with no Bragg peak and an RBE of about 3. Severe late toxicity in many sites and better photon techniques ended wide use; now mainly for salivary gland cancers."
+        }
+      ],
+      "block": "b-pd-fnt"
+    },
+    {
+      "slug": "ro-bnct",
+      "name": "Boron neutron capture therapy (BNCT)",
+      "definition": [
+        {
+          "text": "A boron-10 drug, then slow neutrons: boron splits into an alpha particle and lithium-7 that travel about one cell diameter, so the kill is confined to cells that took up boron."
+        }
+      ],
+      "block": "b-pd-bnct"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -132,7 +184,8 @@
               },
               {
                 "text": "range shifter",
-                "bold": true
+                "bold": true,
+                "concept": "ro-range-shifter"
               },
               {
                 "text": " at the nozzle, which enlarges the spot"
@@ -293,7 +346,14 @@
           "bold": true
         },
         {
-          "text": " builds the SOBP. A machined "
+          "text": " builds the "
+        },
+        {
+          "text": "SOBP",
+          "concept": "ro-spread-out-bragg-peak"
+        },
+        {
+          "text": ". A machined "
         },
         {
           "text": "brass aperture",
@@ -587,8 +647,13 @@
           "text": ", larger spots, beams along the direction of motion, spreading dose evenly across beams, and "
         },
         {
-          "text": "4D robust optimisation",
+          "text": "4D ",
           "bold": true
+        },
+        {
+          "text": "robust optimisation",
+          "bold": true,
+          "concept": "ro-robust-optimisation"
         },
         {
           "text": " with 4D dose accumulation to check the result. Measure motion on 4D-CT first; small motions may need no special measure, large ones need breath-hold or gating."
@@ -672,7 +737,8 @@
         },
         {
           "text": "pencil-beam algorithms",
-          "bold": true
+          "bold": true,
+          "concept": "ro-dose-algorithms"
         },
         {
           "text": " long used for proton dose calculation handle scatter poorly where very different densities meet: air and bone in the sinuses and skull base, lung and tumour in the chest. "
@@ -840,7 +906,14 @@
           "bold": true
         },
         {
-          "text": " for sacral chordoma, "
+          "text": " for "
+        },
+        {
+          "text": "sacral chordoma",
+          "concept": "ro-sacral-chordoma"
+        },
+        {
+          "text": ", "
         },
         {
           "text": "51.6 Gy(RBE) in 12 fractions",
@@ -854,7 +927,14 @@
           "bold": true
         },
         {
-          "text": " with full-dose gemcitabine (1,000 mg/m²) for locally advanced pancreatic cancer. German (LEM) skull base schedules are about "
+          "text": " with full-dose gemcitabine (1,000 mg/m²) for "
+        },
+        {
+          "text": "locally advanced pancreatic cancer",
+          "concept": "ro-locally-advanced-pancreatic-cancer"
+        },
+        {
+          "text": ". German (LEM) skull base schedules are about "
         },
         {
           "text": "60 to 66 Gy(RBE) in 20 to 22 fractions",
@@ -1358,7 +1438,14 @@
           "bold": true
         },
         {
-          "text": ". For tumours where carbon is most often discussed (unresectable adenoid cystic carcinoma, mucosal melanoma, sacral chordoma, retroperitoneal sarcoma), Indian practice is high-dose "
+          "text": ". For tumours where carbon is most often discussed (unresectable adenoid cystic carcinoma, mucosal melanoma, sacral chordoma, "
+        },
+        {
+          "text": "retroperitoneal sarcoma",
+          "concept": "ro-retroperitoneal-sarcoma"
+        },
+        {
+          "text": "), Indian practice is high-dose "
         },
         {
           "text": "protons",
@@ -1633,6 +1720,9 @@
       "teaches": [
         "b-pd-interplay",
         "b-pd-compare-table"
+      ],
+      "concepts": [
+        "ro-interplay-effect"
       ]
     },
     {
@@ -1746,6 +1836,9 @@
       "teaches": [
         "b-pd-carbon-phys",
         "b-pd-carbon-evidence"
+      ],
+      "concepts": [
+        "ro-carbon-ion-radiotherapy"
       ]
     },
     {
@@ -1799,6 +1892,9 @@
       ],
       "teaches": [
         "b-pd-bnct"
+      ],
+      "concepts": [
+        "ro-bnct"
       ]
     },
     {
@@ -1852,6 +1948,9 @@
       ],
       "teaches": [
         "b-pd-fnt"
+      ],
+      "concepts": [
+        "ro-fast-neutron-therapy"
       ]
     }
   ],

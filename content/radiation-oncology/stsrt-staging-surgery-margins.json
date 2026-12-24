@@ -53,6 +53,38 @@
     "q-st1-care",
     "q-st1-unplanned"
   ],
+  "concepts": [
+    {
+      "slug": "ro-soft-tissue-sarcoma",
+      "name": "Soft tissue sarcoma",
+      "definition": [
+        {
+          "text": "Family of cancers of mesenchymal tissue that spread by blood, to the lung first. Nodes are involved in only 2 to 4%, more often in clear cell, angio-, rhabdomyo- and epithelioid sarcoma."
+        }
+      ],
+      "block": "b-st1-spread"
+    },
+    {
+      "slug": "ro-fnclcc-grade",
+      "name": "FNCLCC sarcoma grade",
+      "definition": [
+        {
+          "text": "French grading of soft tissue sarcoma: adds scores for differentiation (1 to 3), mitotic count (1 to 3) and necrosis (0 to 2). Total 2 or 3 is grade 1, 4 or 5 grade 2, and 6 to 8 grade 3."
+        }
+      ],
+      "block": "b-st1-grade"
+    },
+    {
+      "slug": "ro-unplanned-excision",
+      "name": "Unplanned excision of a sarcoma",
+      "definition": [
+        {
+          "text": "A lump thought benign is shelled out and proves to be sarcoma. Re-excision finds residual tumour in a quarter to over 80%, so the standard response is re-excision by a sarcoma surgeon."
+        }
+      ],
+      "block": "b-st1-unplanned"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -87,7 +119,14 @@
           "bold": true
         },
         {
-          "text": "; the trunk wall, retroperitoneum and head and neck share the rest. This note covers limb and trunk-wall disease; retroperitoneal sarcoma has its own chapter."
+          "text": "; the trunk wall, retroperitoneum and head and neck share the rest. This note covers limb and trunk-wall disease; "
+        },
+        {
+          "text": "retroperitoneal sarcoma",
+          "concept": "ro-retroperitoneal-sarcoma"
+        },
+        {
+          "text": " has its own chapter."
         }
       ]
     },
@@ -110,7 +149,14 @@
           "bold": true
         },
         {
-          "text": " (angiosarcoma after mastectomy, the Stewart-Treves pattern), immune suppression and HHV-8 (Kaposi sarcoma). Inherited syndromes include "
+          "text": " ("
+        },
+        {
+          "text": "angiosarcoma",
+          "concept": "ro-angiosarcoma"
+        },
+        {
+          "text": " after mastectomy, the Stewart-Treves pattern), immune suppression and HHV-8 (Kaposi sarcoma). Inherited syndromes include "
         },
         {
           "text": "Li-Fraumeni (TP53)",
@@ -471,7 +517,8 @@
         },
         {
           "text": "myxoid liposarcoma",
-          "bold": true
+          "bold": true,
+          "concept": "ro-myxoid-liposarcoma"
         },
         {
           "text": " goes to soft tissue (trunk wall, retroperitoneum) and "
@@ -917,14 +964,28 @@
       "title": "Where people go wrong: ignoring the T2 oedema",
       "content": [
         {
-          "text": "The tumour on T1 contrast is the GTV, but the "
+          "text": "The tumour on T1 contrast is the "
+        },
+        {
+          "text": "GTV",
+          "concept": "ro-gross-tumour-volume"
+        },
+        {
+          "text": ", but the "
         },
         {
           "text": "T2 oedema around it can hold sarcoma cells",
           "bold": true
         },
         {
-          "text": ": in one pathology study, cells sat 1 to 4 cm beyond the visible tumour in two thirds of specimens, and their position did not match the oedema neatly. Report the oedema, fuse the MRI to the planning CT, and include suspicious oedema in the CTV when it does not force a much larger field."
+          "text": ": in one pathology study, cells sat 1 to 4 cm beyond the visible tumour in two thirds of specimens, and their position did not match the oedema neatly. Report the oedema, fuse the MRI to the planning CT, and include suspicious oedema in the "
+        },
+        {
+          "text": "CTV",
+          "concept": "ro-clinical-target-volume"
+        },
+        {
+          "text": " when it does not force a much larger field."
         }
       ]
     },
@@ -1388,7 +1449,12 @@
           "cells": [
             [
               {
-                "text": "NCIC SR2 (O'Sullivan, Lancet 2002)",
+                "text": "NCIC SR2",
+                "bold": true,
+                "concept": "ro-ncic-sr2"
+              },
+              {
+                "text": " (O'Sullivan, Lancet 2002)",
                 "bold": true
               }
             ],
@@ -1795,6 +1861,9 @@
       "teaches": [
         "b-st1-spread",
         "b-st1-path"
+      ],
+      "concepts": [
+        "ro-soft-tissue-sarcoma"
       ]
     },
     {
@@ -2054,6 +2123,9 @@
       "teaches": [
         "b-st1-unplanned",
         "b-st1-biopsy"
+      ],
+      "concepts": [
+        "ro-unplanned-excision"
       ]
     },
     {

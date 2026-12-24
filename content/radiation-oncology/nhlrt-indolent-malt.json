@@ -48,6 +48,48 @@
   "q-nf-fort",
   "q-nf-tll18"
  ],
+ "concepts": [
+  {
+   "slug": "ro-follicular-lymphoma",
+   "name": "Follicular lymphoma",
+   "definition": [
+    {
+     "text": "Indolent B-cell lymphoma with nodes that may wax and wane. About 80% have advanced disease; the 20 to 25% at stage I to II can be cured by radiation, after PET-CT and marrow biopsy."
+    }
+   ],
+   "block": "b-nf-fl-present"
+  },
+  {
+   "slug": "ro-malt-lymphoma",
+   "name": "MALT (extranodal marginal zone) lymphoma",
+   "definition": [
+    {
+     "text": "Indolent B-cell lymphoma driven by chronic antigen, such as H. pylori in the stomach or Sjögren syndrome in salivary glands. Two thirds to three quarters present at stage I to II."
+    }
+   ],
+   "block": "b-nf-malt-bio"
+  },
+  {
+   "slug": "ro-low-dose-2x2-gy",
+   "name": "Low-dose 2 x 2 Gy (FoRT trial)",
+   "definition": [
+    {
+     "text": "Palliative dose for indolent lymphoma: 4 Gy in 2 fractions, with almost no side effects. In FoRT it controlled about 70% of sites at 5 years against 90% with 24 Gy, which stays the curative dose."
+    }
+   ],
+   "block": "b-nf-fort"
+  },
+  {
+   "slug": "ro-mantle-cell-lymphoma",
+   "name": "Mantle cell lymphoma",
+   "definition": [
+    {
+     "text": "B-cell lymphoma of older men: CD5 and cyclin D1 positive from t(11;14). Over 75% have stage III to IV disease with marrow and gut involvement. It looks small-cell but behaves badly."
+    }
+   ],
+   "block": "b-nf-mcl"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -100,7 +142,14 @@
      "bold": true
     },
     {
-     "text": " are treated as DLBCL."
+     "text": " are treated as "
+    },
+    {
+     "text": "DLBCL",
+     "concept": "ro-dlbcl"
+    },
+    {
+     "text": "."
     }
    ]
   },
@@ -555,7 +604,21 @@
      "bold": true
     },
     {
-     "text": " covers set-up error. Neck and groin targets are often treated with simple anterior or opposed fields; use 3D or IMRT when salivary glands, thyroid or bowel are close."
+     "text": " covers "
+    },
+    {
+     "text": "set-up error",
+     "concept": "ro-set-up-error"
+    },
+    {
+     "text": ". Neck and groin targets are often treated with simple anterior or "
+    },
+    {
+     "text": "opposed fields",
+     "concept": "ro-parallel-opposed-fields"
+    },
+    {
+     "text": "; use 3D or IMRT when salivary glands, thyroid or bowel are close."
     }
    ]
   },
@@ -606,7 +669,12 @@
      "text": " occurs at about 2-3% per year: suspect it with rising LDH, new B symptoms, one node outgrowing the others, or "
     },
     {
-     "text": "SUVmax over about 10",
+     "text": "SUVmax",
+     "bold": true,
+     "concept": "ro-suv"
+    },
+    {
+     "text": " over about 10",
      "bold": true
     },
     {
@@ -952,7 +1020,12 @@
    "id": "b-nf-orbit",
    "content": [
     {
-     "text": "Ocular adnexal MALT",
+     "text": "Ocular adnexal",
+     "bold": true,
+     "concept": "ro-ocular-adnexal-lymphoma"
+    },
+    {
+     "text": " MALT",
      "bold": true
     },
     {
@@ -998,7 +1071,14 @@
      "bold": true
     },
     {
-     "text": " with photons (wedged pair or IMRT). At "
+     "text": " with photons ("
+    },
+    {
+     "text": "wedged pair",
+     "concept": "ro-wedge-pair"
+    },
+    {
+     "text": " or IMRT). At "
     },
     {
      "text": "24 Gy",
@@ -1063,7 +1143,16 @@
      "text": " presents with splenomegaly and marrow disease; options are rituximab, splenectomy, antiviral therapy if hepatitis C positive, or "
     },
     {
-     "text": "low-dose splenic radiation (about 4-20 Gy)",
+     "text": "low-dose ",
+     "bold": true
+    },
+    {
+     "text": "splenic radiation",
+     "bold": true,
+     "concept": "ro-splenic-irradiation"
+    },
+    {
+     "text": " (about 4-20 Gy)",
      "bold": true
     },
     {
@@ -1453,6 +1542,9 @@
    ],
    "teaches": [
     "b-nf-fort"
+   ],
+   "concepts": [
+    "ro-low-dose-2x2-gy"
    ]
   },
   {

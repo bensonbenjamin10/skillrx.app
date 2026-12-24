@@ -53,6 +53,58 @@
     "q-gnb-esbl-spectrum",
     "q-gnb-stec"
   ],
+  "concepts": [
+    {
+      "slug": "esbl",
+      "name": "ESBL",
+      "definition": [
+        {
+          "text": "Extended-spectrum beta-lactamase, now mostly CTX-M-15: destroys penicillins, cephalosporins and aztreonam, not carbapenems. Presume it in a strain resistant to ceftriaxone."
+        }
+      ],
+      "block": "b-gnb-bl"
+    },
+    {
+      "slug": "carbapenem-resistant-enterobacterales",
+      "name": "Carbapenem-resistant Enterobacterales (CRE)",
+      "definition": [
+        {
+          "text": "Gut bacilli such as Klebsiella that resist carbapenems. IDSA 2024 prefers the new beta-lactam combinations; polymyxins are a last resort. One active drug is enough once susceptibility is known."
+        }
+      ],
+      "block": "b-gnb-cre-rx"
+    },
+    {
+      "slug": "ndm-carbapenemase",
+      "name": "NDM (metallo-beta-lactamase)",
+      "definition": [
+        {
+          "text": "Carbapenemase common in Indian Klebsiella and E. coli, often with OXA-48-like. Ceftazidime-avibactam alone does not cover it; ceftazidime-avibactam plus aztreonam does."
+        }
+      ],
+      "block": "b-gnb-ndm-pearl"
+    },
+    {
+      "slug": "stec",
+      "name": "Shiga toxin-producing E. coli (STEC)",
+      "definition": [
+        {
+          "text": "Bloody diarrhoea and cramps with little or no fever. Antibiotics do not help and may raise the risk of haemolytic uraemic syndrome; give fluids and watch platelets and creatinine."
+        }
+      ],
+      "block": "b-gnb-stec-trap"
+    },
+    {
+      "slug": "klebsiella-liver-abscess",
+      "name": "Klebsiella liver abscess",
+      "definition": [
+        {
+          "text": "Community-acquired pyogenic liver abscess from hypervirulent Klebsiella, often in diabetes with no biliary disease. It spreads through the blood to the eye, brain, lung and fascia."
+        }
+      ],
+      "block": "b-gnb-hvkp"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -73,7 +125,14 @@
           "bold": true
         },
         {
-          "text": ": E. coli, Klebsiella, Enterobacter, Proteus, Citrobacter, Serratia, Morganella and Providencia, with Salmonella and Shigella (which have their own notes). They live in the colon of every person, and in soil, water and the hospital. Three things make them matter: they cause most "
+          "text": ": E. coli, Klebsiella, Enterobacter, Proteus, Citrobacter, Serratia, Morganella and Providencia, with Salmonella and "
+        },
+        {
+          "text": "Shigella",
+          "concept": "shigellosis"
+        },
+        {
+          "text": " (which have their own notes). They live in the colon of every person, and in soil, water and the hospital. Three things make them matter: they cause most "
         },
         {
           "text": "urinary tract infections and gram-negative bacteraemias",
@@ -137,7 +196,18 @@
           "cells": [
             "Enterotoxigenic (ETEC)",
             "Heat-labile and heat-stable toxins make the gut secrete fluid",
-            "Watery travellers' diarrhoea; a major cause of childhood diarrhoea in India"
+            [
+              {
+                "text": "Watery "
+              },
+              {
+                "text": "travellers' diarrhoea",
+                "concept": "travellers-diarrhoea"
+              },
+              {
+                "text": "; a major cause of childhood diarrhoea in India"
+              }
+            ]
           ]
         },
         {
@@ -203,7 +273,14 @@
           "bold": true
         },
         {
-          "text": " splits urea with its urease, alkalinises the urine and forms struvite (staghorn) stones that shelter it. "
+          "text": " splits urea with its urease, alkalinises the urine and forms "
+        },
+        {
+          "text": "struvite",
+          "concept": "struvite-stones"
+        },
+        {
+          "text": " (staghorn) stones that shelter it. "
         },
         {
           "text": "Enterobacter, Klebsiella aerogenes, Citrobacter freundii and Serratia",
@@ -298,10 +375,18 @@
         },
         {
           "text": "spontaneous bacterial peritonitis",
-          "bold": true
+          "bold": true,
+          "concept": "spontaneous-bacterial-peritonitis"
         },
         {
-          "text": " in cirrhosis. It is, with group B streptococcus, a leading cause of "
+          "text": " in cirrhosis. It is, with "
+        },
+        {
+          "text": "group B streptococcus",
+          "concept": "group-b-streptococcus"
+        },
+        {
+          "text": ", a leading cause of "
         },
         {
           "text": "neonatal sepsis and meningitis",
@@ -379,7 +464,16 @@
           "text": "), but the test is neither sensitive nor specific, and aerobactin and rmpA genes mark hvKp better. Its signature is a "
         },
         {
-          "text": "community-acquired pyogenic liver abscess with no biliary disease",
+          "text": "community-acquired ",
+          "bold": true
+        },
+        {
+          "text": "pyogenic liver abscess",
+          "bold": true,
+          "concept": "pyogenic-liver-abscess"
+        },
+        {
+          "text": " with no biliary disease",
           "bold": true
         },
         {
@@ -1296,6 +1390,9 @@
       "teaches": [
         "b-gnb-pathotypes",
         "b-gnb-stec-trap"
+      ],
+      "concepts": [
+        "stec"
       ]
     },
     {
@@ -1410,6 +1507,9 @@
       "teaches": [
         "b-gnb-hvkp",
         "b-gnb-hvkp-pearl"
+      ],
+      "concepts": [
+        "klebsiella-liver-abscess"
       ]
     },
     {
@@ -1519,6 +1619,9 @@
       ],
       "teaches": [
         "b-gnb-bl"
+      ],
+      "concepts": [
+        "esbl"
       ]
     },
     {

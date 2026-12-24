@@ -50,6 +50,48 @@
     "q-tol-parotid",
     "q-tol-lung-conv"
   ],
+  "concepts": [
+    {
+      "slug": "ro-lung-v20",
+      "name": "Lung V20 and mean lung dose",
+      "definition": [
+        {
+          "text": "Predictors of radiation pneumonitis. For lung cancer in conventional fractions keep V20 at or below 30 to 35% and mean lung dose at or below 20 to 23 Gy, for a risk under about 20%."
+        }
+      ],
+      "block": "b-tol3-lung-conv"
+    },
+    {
+      "slug": "ro-mean-heart-dose",
+      "name": "Mean heart dose",
+      "definition": [
+        {
+          "text": "Average dose to the heart. After breast radiation, major coronary events rise about 7.4% per Gy with no threshold; in stage III lung cancer over 20 Gy, 2-year cardiac events were about 21%."
+        }
+      ],
+      "block": "b-tol3-heart"
+    },
+    {
+      "slug": "ro-pharyngeal-constrictors",
+      "name": "Pharyngeal constrictors: dose limit",
+      "definition": [
+        {
+          "text": "Swallowing muscles to spare in head and neck plans: a mean dose under 50 Gy keeps symptomatic dysphagia or aspiration under about 20%. The DARS trial showed better swallowing."
+        }
+      ],
+      "block": "b-tol3-hn-limits"
+    },
+    {
+      "slug": "ro-parsport",
+      "name": "Parotid-sparing IMRT (PARSPORT trial)",
+      "definition": [
+        {
+          "text": "Randomised trial (2011) showing that parotid-sparing IMRT halves grade 2 or worse xerostomia at 1 year in head and neck cancer compared with conventional radiation."
+        }
+      ],
+      "block": "b-tol3-dars"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -318,7 +360,8 @@
         },
         {
           "text": "dysphagia-optimised IMRT",
-          "bold": true
+          "bold": true,
+          "concept": "ro-dysphagia-optimised-imrt"
         },
         {
           "text": ", which held the mean dose to the superior and middle constrictors (or the inferior constrictor) outside the high-dose target to "
@@ -368,7 +411,14 @@
           "bold": true
         },
         {
-          "text": " Parotid and submandibular limits apply only outside the target: do not trim a CTV over level Ib or retrostyloid nodes to meet a salivary number. Where the target allows, sparing the contralateral submandibular gland is the main lever for resting saliva."
+          "text": " Parotid and submandibular limits apply only outside the target: do not trim a CTV over level Ib or "
+        },
+        {
+          "text": "retrostyloid",
+          "concept": "ro-retrostyloid-space"
+        },
+        {
+          "text": " nodes to meet a salivary number. Where the target allows, sparing the contralateral submandibular gland is the main lever for resting saliva."
         }
       ]
     },
@@ -584,10 +634,18 @@
         },
         {
           "text": "extrapleural pneumonectomy",
-          "bold": true
+          "bold": true,
+          "concept": "ro-extrapleural-pneumonectomy"
         },
         {
-          "text": " for mesothelioma, hemithoracic IMRT caused "
+          "text": " for mesothelioma, "
+        },
+        {
+          "text": "hemithoracic IMRT",
+          "concept": "ro-hemithoracic-radiation"
+        },
+        {
+          "text": " caused "
         },
         {
           "text": "fatal pneumonitis in 6 of 13 patients",
@@ -661,7 +719,14 @@
           "bold": true
         },
         {
-          "text": " tumours add bronchial stenosis and haemorrhage; RTOG 0813 found 5-fraction schedules acceptable for central lesions."
+          "text": " tumours add bronchial stenosis and haemorrhage; "
+        },
+        {
+          "text": "RTOG 0813",
+          "concept": "ro-rtog-0813"
+        },
+        {
+          "text": " found 5-fraction schedules acceptable for central lesions."
         }
       ]
     },
@@ -1078,7 +1143,8 @@
         },
         {
           "text": "Amifostine",
-          "bold": true
+          "bold": true,
+          "concept": "ro-amifostine"
         },
         {
           "text": " looked helpful in small trials but failed in RTOG 98-01. LKB fits for acute grade 2 oesophagitis give a TD50 of about 47 to 51 Gy, very different from Emami's fit for stricture or perforation. Often the PTV touches the oesophagus and the limit cannot be met without underdosing tumour; then the target usually wins, and the patient needs early nutritional support."
@@ -1284,14 +1350,28 @@
       "id": "b-tol3-tg101-note",
       "content": [
         {
-          "text": "These TG-101 values are a starting point. Trial protocols (RTOG 0236, 0813, 0915) and the NCCN table use some different numbers, for example an oesophageal maximum of 27 Gy in 3 fractions and 105% of prescription in 5; the version used in this library is in "
+          "text": "These TG-101 values are a starting point. Trial protocols ("
+        },
+        {
+          "text": "RTOG 0236",
+          "concept": "ro-rtog-0236"
+        },
+        {
+          "text": ", 0813, 0915) and the NCCN table use some different numbers, for example an oesophageal maximum of 27 Gy in 3 fractions and 105% of prescription in 5; the version used in this library is in "
         },
         {
           "text": "Lung cancer: workup, staging and SBRT for early-stage NSCLC",
           "bold": true
         },
         {
-          "text": ". For ultracentral tumours touching the oesophagus or main bronchus, severe bleeding and fistula have followed doses within some of these limits, so many centres use 8 fractions or more there."
+          "text": ". For "
+        },
+        {
+          "text": "ultracentral",
+          "concept": "ro-central-lung-tumour"
+        },
+        {
+          "text": " tumours touching the oesophagus or main bronchus, severe bleeding and fistula have followed doses within some of these limits, so many centres use 8 fractions or more there."
         }
       ]
     },
@@ -1497,6 +1577,9 @@
       ],
       "teaches": [
         "b-tol3-hn-limits"
+      ],
+      "concepts": [
+        "ro-pharyngeal-constrictors"
       ]
     },
     {
@@ -1620,6 +1703,9 @@
       ],
       "teaches": [
         "b-tol3-hn-limits"
+      ],
+      "concepts": [
+        "ro-pharyngeal-constrictors"
       ]
     },
     {
@@ -1745,6 +1831,9 @@
       ],
       "teaches": [
         "b-tol3-lung-conv"
+      ],
+      "concepts": [
+        "ro-lung-v20"
       ]
     },
     {
@@ -1998,6 +2087,9 @@
       "teaches": [
         "b-tol3-heart",
         "b-tol3-heart-mod"
+      ],
+      "concepts": [
+        "ro-mean-heart-dose"
       ]
     },
     {

@@ -55,6 +55,28 @@
     "q-epse-t1",
     "q-epse-benzo"
   ],
+  "concepts": [
+    {
+      "slug": "status-epilepticus",
+      "name": "Status epilepticus",
+      "definition": [
+        {
+          "text": "A seizure that does not stop, or repeated seizures without recovery. Treat a tonic-clonic seizure at 5 minutes; lasting brain injury becomes likely at 30 minutes."
+        }
+      ],
+      "block": "b-epse-define"
+    },
+    {
+      "slug": "non-convulsive-status",
+      "name": "Non-convulsive status epilepticus",
+      "definition": [
+        {
+          "text": "Confusion or coma with subtle or no movements, found only by EEG. Suspect it in unexplained ICU coma, or if the patient has not woken 20 to 30 minutes after jerking stops."
+        }
+      ],
+      "block": "b-epse-types"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -220,7 +242,14 @@
           "bold": true
         },
         {
-          "text": ": tuberculous meningitis, viral encephalitis (Japanese encephalitis and other causes of acute encephalitis syndrome in the endemic belt), cerebral malaria and "
+          "text": ": tuberculous meningitis, viral encephalitis (Japanese encephalitis and other causes of acute encephalitis syndrome in the endemic belt), "
+        },
+        {
+          "text": "cerebral malaria",
+          "concept": "cerebral-malaria"
+        },
+        {
+          "text": " and "
         },
         {
           "text": "neurocysticercosis",
@@ -231,7 +260,8 @@
         },
         {
           "text": "Eclampsia",
-          "bold": true
+          "bold": true,
+          "concept": "eclampsia"
         },
         {
           "text": " remains a common cause in young women: its seizures are treated with "
@@ -262,7 +292,14 @@
           "bold": true
         },
         {
-          "text": " in hospital series, mostly from the cause (stroke, anoxia, infection) and its complications: hypoxia, aspiration, lactic acidosis, hyperthermia, rhabdomyolysis with kidney injury, and arrhythmia. Survivors may have cognitive decline and later epilepsy."
+          "text": " in hospital series, mostly from the cause (stroke, anoxia, infection) and its complications: hypoxia, aspiration, lactic acidosis, "
+        },
+        {
+          "text": "hyperthermia",
+          "concept": "hyperthermia"
+        },
+        {
+          "text": ", rhabdomyolysis with kidney injury, and arrhythmia. Survivors may have cognitive decline and later epilepsy."
         }
       ]
     },
@@ -490,7 +527,25 @@
           "cells": [
             "**Sodium valproate**",
             "40 mg/kg IV (max 3,000 mg) over about 10 minutes",
-            "**Avoid in women who could be pregnant**, liver disease, mitochondrial disease (POLG), children under 2, urea cycle disorders; watch platelets and ammonia"
+            [
+              {
+                "text": "**Avoid in women who could be pregnant**, liver disease, "
+              },
+              {
+                "text": "mitochondrial disease",
+                "concept": "mitochondrial-disease"
+              },
+              {
+                "text": " (POLG), children under 2, "
+              },
+              {
+                "text": "urea cycle disorders",
+                "concept": "urea-cycle-disorders"
+              },
+              {
+                "text": "; watch platelets and ammonia"
+              }
+            ]
           ]
         },
         {
@@ -517,7 +572,14 @@
       "title": "Where people go wrong: phenytoin for every status",
       "content": [
         {
-          "text": "Phenytoin is the drug most Indian residents reach for first, and it is often the one in the emergency tray. But it must be infused slowly with cardiac monitoring, so it takes 20 minutes or more to give, it drops blood pressure, and it does not work for seizures caused by drug toxicity or alcohol withdrawal. "
+          "text": "Phenytoin is the drug most Indian residents reach for first, and it is often the one in the emergency tray. But it must be infused slowly with cardiac monitoring, so it takes 20 minutes or more to give, it drops blood pressure, and it does not work for seizures caused by drug toxicity or "
+        },
+        {
+          "text": "alcohol withdrawal",
+          "concept": "alcohol-withdrawal"
+        },
+        {
+          "text": ". "
         },
         {
           "text": "Levetiracetam or valproate are as effective, faster to give and gentler on the heart.",
@@ -823,7 +885,14 @@
           "bold": true
         },
         {
-          "text": ", start first-line immunotherapy (IV methylprednisolone, IV immunoglobulin or plasma exchange) within 72 hours if no other cause is found, and consider second-line agents (rituximab, anakinra, tocilizumab) and the ketogenic diet."
+          "text": ", start first-line immunotherapy (IV methylprednisolone, IV immunoglobulin or plasma exchange) within 72 hours if no other cause is found, and consider second-line agents (rituximab, anakinra, "
+        },
+        {
+          "text": "tocilizumab",
+          "concept": "tocilizumab"
+        },
+        {
+          "text": ") and the ketogenic diet."
         }
       ],
       "segments": [
@@ -842,7 +911,14 @@
           "bold": true
         },
         {
-          "text": ": CT, then MRI; lumbar puncture when infection is possible (after a scan if consciousness stays low); ASM levels; toxicology; autoimmune and paraneoplastic antibodies in NORSE. Restart or raise the patient's usual ASMs: a missed dose is the cause that is easiest to fix."
+          "text": ": CT, then MRI; lumbar puncture when infection is possible (after a scan if consciousness stays low); ASM levels; toxicology; autoimmune and "
+        },
+        {
+          "text": "paraneoplastic",
+          "concept": "paraneoplastic-syndrome"
+        },
+        {
+          "text": " antibodies in NORSE. Restart or raise the patient's usual ASMs: a missed dose is the cause that is easiest to fix."
         }
       ]
     },
@@ -1003,6 +1079,9 @@
       "teaches": [
         "b-epse-define",
         "b-epse-five"
+      ],
+      "concepts": [
+        "status-epilepticus"
       ]
     },
     {

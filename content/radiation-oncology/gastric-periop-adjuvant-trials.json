@@ -47,6 +47,68 @@
   "q-gas-int0116",
   "q-gas-topgear"
  ],
+ "concepts": [
+  {
+   "slug": "ro-int-0116",
+   "name": "INT-0116 (Macdonald trial)",
+   "definition": [
+    {
+     "text": "Chemoradiation (45 Gy with 5-FU) after gastrectomy raised median survival from 27 to 36 months. Only 10% had a D2 dissection, so it shows rescue of limited surgery."
+    }
+   ],
+   "block": "b-gas-int0116"
+  },
+  {
+   "slug": "ro-magic-trial",
+   "name": "MAGIC trial",
+   "definition": [
+    {
+     "text": "ECF chemotherapy before and after surgery for gastric, junction or lower oesophageal adenocarcinoma raised 5-year survival from 23% to 36%. Only about 40% completed the postoperative cycles."
+    }
+   ],
+   "block": "b-gas-magic"
+  },
+  {
+   "slug": "ro-flot",
+   "name": "FLOT chemotherapy",
+   "definition": [
+    {
+     "text": "Docetaxel, oxaliplatin, leucovorin and 5-FU, four cycles before and four after gastrectomy. Median survival was 50 vs 35 months with ECF or ECX; standard for fit patients."
+    }
+   ],
+   "block": "b-gas-flot"
+  },
+  {
+   "slug": "ro-artist-trials",
+   "name": "ARTIST trial",
+   "definition": [
+    {
+     "text": "Added 45 Gy with capecitabine to chemotherapy after D2 gastrectomy. No significant gain overall; disease-free survival was better in node-positive and intestinal-type tumours."
+    }
+   ],
+   "block": "b-gas-artist"
+  },
+  {
+   "slug": "ro-critics-trial",
+   "name": "CRITICS trial",
+   "definition": [
+    {
+     "text": "Postoperative chemoradiation against chemotherapy after preoperative chemotherapy and gastrectomy. No survival gain, and only about 60% in each arm started postoperative treatment."
+    }
+   ],
+   "block": "b-gas-critics"
+  },
+  {
+   "slug": "ro-topgear-trial",
+   "name": "TOPGEAR trial",
+   "definition": [
+    {
+     "text": "Added 45 Gy chemoradiation to perioperative chemotherapy before gastrectomy. Complete response doubled (17% vs 8%), but median survival did not improve (46 vs 49 months)."
+    }
+   ],
+   "block": "b-gas-topgear"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -134,7 +196,14 @@
      "cells": [
       [
        {
-        "text": "Kyoto IORT (Abe)"
+        "text": "Kyoto "
+       },
+       {
+        "text": "IORT",
+        "concept": "ro-iort"
+       },
+       {
+        "text": " (Abe)"
        }
       ],
       [
@@ -375,7 +444,12 @@
      "text": " surgery with no modern chemotherapy. After a "
     },
     {
-     "text": "D2 resection with perioperative chemotherapy",
+     "text": "D2 resection",
+     "bold": true,
+     "concept": "ro-d2-dissection"
+    },
+    {
+     "text": " with perioperative chemotherapy",
      "bold": true
     },
     {
@@ -506,7 +580,21 @@
      "bold": true
     },
     {
-     "text": " in NCCN and ESMO. For junction tumours, ESOPEC showed FLOT beating CROSS: see 'Resectable oesophageal cancer: CROSS, ESOPEC and CheckMate 577'."
+     "text": " in NCCN and ESMO. For junction tumours, "
+    },
+    {
+     "text": "ESOPEC",
+     "concept": "ro-esopec-trial"
+    },
+    {
+     "text": " showed FLOT beating "
+    },
+    {
+     "text": "CROSS",
+     "concept": "ro-cross-trial"
+    },
+    {
+     "text": ": see 'Resectable oesophageal cancer: CROSS, ESOPEC and CheckMate 577'."
     }
    ]
   },
@@ -553,7 +641,12 @@
      "text": " (Bang Lancet 2012; Noh Lancet Oncol 2014; 1,035 patients) gave "
     },
     {
-     "text": "capecitabine and oxaliplatin for 6 months",
+     "text": "capecitabine",
+     "bold": true,
+     "concept": "ro-capecitabine-with-radiation"
+    },
+    {
+     "text": " and oxaliplatin for 6 months",
      "bold": true
     },
     {
@@ -779,7 +872,14 @@
      "bold": true
     },
     {
-     "text": " and no overall survival gain. An earlier Chinese trial (Zhu, Radiother Oncol 2012) of 380 D2 patients with IMRT and 5-FU showed lower local recurrence (about 16% vs 24%) and better relapse-free survival, but no significant overall survival gain."
+     "text": " and no overall survival gain. An earlier Chinese trial (Zhu, Radiother Oncol 2012) of 380 D2 patients with "
+    },
+    {
+     "text": "IMRT",
+     "concept": "ro-imrt"
+    },
+    {
+     "text": " and 5-FU showed lower local recurrence (about 16% vs 24%) and better relapse-free survival, but no significant overall survival gain."
     }
    ]
   },
@@ -802,7 +902,16 @@
      "text": " got three cycles of ECX or EOX, then surgery (mostly D1 plus), then either three more cycles or "
     },
     {
-     "text": "45 Gy in 25 fractions with weekly cisplatin and daily capecitabine",
+     "text": "45 Gy in 25 fractions with ",
+     "bold": true
+    },
+    {
+     "text": "weekly cisplatin",
+     "bold": true,
+     "concept": "ro-concurrent-cisplatin"
+    },
+    {
+     "text": " and daily capecitabine",
      "bold": true
     },
     {
@@ -1761,6 +1870,9 @@
    ],
    "teaches": [
     "b-gas-flot"
+   ],
+   "concepts": [
+    "ro-flot"
    ]
   },
   {
@@ -1883,6 +1995,9 @@
    ],
    "teaches": [
     "b-gas-topgear"
+   ],
+   "concepts": [
+    "ro-topgear-trial"
    ]
   },
   {
@@ -2130,6 +2245,9 @@
    ],
    "teaches": [
     "b-gas-critics"
+   ],
+   "concepts": [
+    "ro-critics-trial"
    ]
   }
  ],
