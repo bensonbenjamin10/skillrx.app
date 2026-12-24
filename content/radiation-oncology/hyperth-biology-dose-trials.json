@@ -1,0 +1,4291 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hyperth-biology-dose-trials",
+    "title": "Hyperthermia with radiation and chemotherapy: biology, CEM43 thermal dose, devices and the randomised trials",
+    "book": "perez-brady-8e",
+    "chapter": 27,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 48
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      }
+    ],
+    "aliases": [
+      "Thermoradiotherapy",
+      "Hyperthermic oncology",
+      "CEM43",
+      "Thermal dose",
+      "Thermal enhancement ratio",
+      "Dutch Deep Hyperthermia Trial",
+      "EORTC 62961 hyperthermia sarcoma",
+      "Regional hyperthermia",
+      "Deep regional hyperthermia",
+      "Capacitive hyperthermia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1942,
+      "to": 1975
+    },
+    "guidelines": [
+      "Perez and Brady 8e, chapter 27",
+      "ESHO hyperthermia quality assurance guidelines (superficial 2017; deep 2012 and 2019)",
+      "Sapareto and Dewey thermal dose (IJROBP 1984)",
+      "NCCN Guidelines: Cervical Cancer, Ovarian Cancer (current versions)",
+      "ESMO-EURACAN-GENTURIS soft tissue and visceral sarcoma guideline (Gronchi, Ann Oncol 2021)",
+      "Cochrane reviews: cervix (Lutgens 2010), rectum (De Haas-Kock 2009)",
+      "CTCAE v5"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-ht-hypoxic",
+    "q-ht-dutch"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ht-bio",
+      "level": 1,
+      "text": "Why heat works: the biology of hyperthermia",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-ht-what",
+      "content": [
+        {
+          "text": "In oncology, "
+        },
+        {
+          "text": "hyperthermia (HT)",
+          "bold": true
+        },
+        {
+          "text": " means raising tumour temperature to about "
+        },
+        {
+          "text": "39 to 45 °C",
+          "bold": true
+        },
+        {
+          "text": ", usually for about an hour, as a partner to radiation or chemotherapy. This is different from "
+        },
+        {
+          "text": "thermal ablation",
+          "bold": true
+        },
+        {
+          "text": " (radiofrequency, microwave or focused ultrasound ablation at well above 50 °C), which destroys tissue outright and is not the subject of this note. At moderate temperatures heat does five useful things: it "
+        },
+        {
+          "text": "kills some cells directly",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "sensitises",
+          "bold": true
+        },
+        {
+          "text": " cells to radiation and many drugs, "
+        },
+        {
+          "text": "blocks repair of DNA damage",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "reoxygenates",
+          "bold": true
+        },
+        {
+          "text": " the tumour, and "
+        },
+        {
+          "text": "opens tumour vessels",
+          "bold": true
+        },
+        {
+          "text": " to large molecules and nanoparticles. It also "
+        },
+        {
+          "text": "stimulates antitumour immunity",
+          "bold": true
+        },
+        {
+          "text": ". These effects do not all need the same temperature, and a heated tumour is never uniformly hot, so different effects happen at once in different parts of the same tumour."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ht-effects",
+      "caption": "The main effects of moderate heat and roughly where they begin (typical 60-minute session)",
+      "rowHeaders": true,
+      "columns": [
+        "Effect",
+        "Rough temperature",
+        "Why it matters with RT or chemotherapy"
+      ],
+      "rows": [
+        {
+          "id": "r-ef-perf",
+          "cells": [
+            [
+              {
+                "text": "Better tumour blood flow and reoxygenation"
+              }
+            ],
+            [
+              {
+                "text": "Mild heat, about 39 to 42 °C (with less oxygen use at 43 to 44 °C)"
+              }
+            ],
+            [
+              {
+                "text": "Fewer hypoxic, radioresistant cells at the next radiation fraction; more drug reaches the tumour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ef-repair",
+          "cells": [
+            [
+              {
+                "text": "Inhibition of DNA repair"
+              }
+            ],
+            [
+              {
+                "text": "About 41.5 °C and above"
+              }
+            ],
+            [
+              {
+                "text": "Radiation and drug damage stays unrepaired; heat degrades BRCA2, which explains the interest in PARP inhibitors"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ef-immune",
+          "cells": [
+            [
+              {
+                "text": "Immune stimulation"
+              }
+            ],
+            [
+              {
+                "text": "About 41.5 °C and above"
+              }
+            ],
+            [
+              {
+                "text": "Heat shock proteins and danger signals released; dendritic, NK and T cells activated; complements the immune effects of RT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ef-kill",
+          "cells": [
+            [
+              {
+                "text": "Direct cell kill"
+              }
+            ],
+            [
+              {
+                "text": "Mainly 43 °C and above"
+              }
+            ],
+            [
+              {
+                "text": "Kills the hypoxic, acidic, nutrient-starved cells that radiation misses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ef-vasc",
+          "cells": [
+            [
+              {
+                "text": "Vascular damage, stasis, new hypoxia"
+              }
+            ],
+            [
+              {
+                "text": "Above about 44 °C for an hour"
+              }
+            ],
+            [
+              {
+                "text": "Unwanted in thermoradiotherapy: it makes the tumour more hypoxic; also why normal tissue is kept below about 44 °C"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-cellkill",
+      "content": [
+        {
+          "text": "Heat kills cells in a "
+        },
+        {
+          "text": "time-dependent, log-linear",
+          "bold": true
+        },
+        {
+          "text": " way: at a fixed temperature, each extra minute kills the same fraction of survivors. "
+        },
+        {
+          "text": "Below about 43 °C",
+          "bold": true
+        },
+        {
+          "text": " the survival curve flattens into a "
+        },
+        {
+          "text": "resistant tail",
+          "bold": true
+        },
+        {
+          "text": ", because the cells become heat-tolerant while they are being heated. "
+        },
+        {
+          "text": "Proteins are the main target",
+          "bold": true
+        },
+        {
+          "text": ": they unfold at rates that track cell killing. Heated cells stop making most proteins but switch on "
+        },
+        {
+          "text": "heat shock proteins (HSPs)",
+          "bold": true
+        },
+        {
+          "text": ", chaperones that refold damaged proteins. The "
+        },
+        {
+          "text": "cytoskeleton",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "respiratory (mitochondrial) enzymes",
+          "bold": true
+        },
+        {
+          "text": " and most "
+        },
+        {
+          "text": "DNA repair proteins",
+          "bold": true
+        },
+        {
+          "text": " are especially heat sensitive, while glycolytic enzymes are more robust. Whether a cell lives or dies is the balance between protein damage and HSP-mediated repair."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ht-complement",
+      "caption": "Why radiation and heat complement each other",
+      "rowHeaders": true,
+      "columns": [
+        "Cell population",
+        "Response to radiation",
+        "Response to heat"
+      ],
+      "rows": [
+        {
+          "id": "r-cp-s",
+          "cells": [
+            [
+              {
+                "text": "S-phase",
+                "bold": true
+              },
+              {
+                "text": " cells"
+              }
+            ],
+            [
+              {
+                "text": "Relatively resistant"
+              }
+            ],
+            [
+              {
+                "text": "Most sensitive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cp-acute",
+          "cells": [
+            [
+              {
+                "text": "Acutely hypoxic",
+                "bold": true
+              },
+              {
+                "text": " cells"
+              }
+            ],
+            [
+              {
+                "text": "About 3 times more resistant (oxygen enhancement ratio about 3)"
+              }
+            ],
+            [
+              {
+                "text": "As sensitive as well-oxygenated cells"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cp-chronic",
+          "cells": [
+            [
+              {
+                "text": "Chronically hypoxic, nutrient-deprived",
+                "bold": true
+              },
+              {
+                "text": " cells (far from vessels)"
+              }
+            ],
+            [
+              {
+                "text": "Resistant"
+              }
+            ],
+            [
+              {
+                "text": "More",
+                "bold": true
+              },
+              {
+                "text": " sensitive than well-fed aerobic cells. Chronic acidity alone does not sensitise; a sudden fall in intracellular pH does"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cp-aerobic",
+          "cells": [
+            [
+              {
+                "text": "Well-oxygenated cells near vessels"
+              }
+            ],
+            [
+              {
+                "text": "Sensitive"
+              }
+            ],
+            [
+              {
+                "text": "Less sensitive, and better cooled by blood flow"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-tolerance",
+      "content": [
+        {
+          "text": "Thermotolerance",
+          "bold": true
+        },
+        {
+          "text": " is a short-lived, HSP-driven resistance to further heat in cells that survive a heat dose. It develops during heating below about 43 °C or afterwards, peaks within a day or so and fades over "
+        },
+        {
+          "text": "several days",
+          "bold": true
+        },
+        {
+          "text": "; the more severe the first heat dose, the longer it lasts. For this reason most thermoradiotherapy trials spaced heat sessions "
+        },
+        {
+          "text": "at least 48 to 72 hours apart",
+          "bold": true
+        },
+        {
+          "text": ", usually "
+        },
+        {
+          "text": "once or twice a week",
+          "bold": true
+        },
+        {
+          "text": ", rather than daily with each radiation fraction. Radiosensitisation by heat is hardly affected by thermotolerance, but direct heat killing is. In a canine sarcoma trial that kept the total thermal dose equal, "
+        },
+        {
+          "text": "one session a week did better than four",
+          "bold": true
+        },
+        {
+          "text": ", which suggests that the direct cell-killing part of heat matters for the combined result."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ht-hypoxic",
+      "questionId": "q-ht-hypoxic"
+    },
+    {
+      "type": "trap",
+      "id": "b-ht-trap-daily",
+      "title": "Where people go wrong: heating with every radiation fraction",
+      "content": [
+        {
+          "text": "It seems logical that more heat sessions give more sensitisation. But daily heating keeps cells in a thermotolerant state, which blunts direct heat killing and adds patient burden for no gain. The tested schedules heat "
+        },
+        {
+          "text": "once or twice weekly",
+          "bold": true
+        },
+        {
+          "text": ", with "
+        },
+        {
+          "text": "at least 48 to 72 hours",
+          "bold": true
+        },
+        {
+          "text": " between sessions."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-physiology",
+      "content": [
+        {
+          "text": "Heat changes blood flow very differently in tumour and normal tissue. "
+        },
+        {
+          "text": "Skin and muscle perfusion can rise about tenfold",
+          "bold": true
+        },
+        {
+          "text": ", while "
+        },
+        {
+          "text": "tumour perfusion rises only about 1.5 to 2 fold",
+          "bold": true
+        },
+        {
+          "text": ", because tumour vessels are chaotic and poorly regulated. Normal tissue is therefore cooled better than tumour, which helps preferential tumour heating. Moderate heat improves "
+        },
+        {
+          "text": "tumour oxygenation",
+          "bold": true
+        },
+        {
+          "text": ": perfusion goes up and, at 43 to 44 °C, damaged mitochondria use less oxygen. Higher exposures (median temperatures above about 44 °C for an hour) do the opposite, causing "
+        },
+        {
+          "text": "vascular stasis, haemorrhage and new hypoxia",
+          "bold": true
+        },
+        {
+          "text": ". Two ideas to make tumours hotter or more heat sensitive have not reached the clinic: "
+        },
+        {
+          "text": "acidifying tumour cells",
+          "bold": true
+        },
+        {
+          "text": " with hyperglycaemia (the pH drop in patients, about 0.17 units, was too small) and "
+        },
+        {
+          "text": "vasoactive drugs",
+          "bold": true
+        },
+        {
+          "text": " that cut tumour flow (doses were limited by blood pressure changes and tumour temperatures did not rise in patients or dogs)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-ter",
+      "content": [
+        {
+          "text": "The size of the radiation-heat interaction is expressed as the "
+        },
+        {
+          "text": "thermal enhancement ratio (TER)",
+          "bold": true
+        },
+        {
+          "text": ": the radiation dose needed for an effect with radiation alone divided by the dose needed for the same effect with radiation plus heat. In human tumours, estimated TERs for local control are mostly "
+        },
+        {
+          "text": "above 1.5 to 2",
+          "bold": true
+        },
+        {
+          "text": ", while TERs for normal tissue damage in the same patients are lower. That gap is the "
+        },
+        {
+          "text": "therapeutic gain",
+          "bold": true
+        },
+        {
+          "text": ". It is supported by randomised trials in dogs with spontaneous tumours, in which adding heat improved control without more clinically relevant late damage. Heat inhibits repair of "
+        },
+        {
+          "text": "sublethal and potentially lethal damage",
+          "bold": true
+        },
+        {
+          "text": " by disabling double-strand break repair, which is the main mechanism of radiosensitisation at moderate temperatures."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ht-chemo",
+      "caption": "How common drugs interact with heat",
+      "rowHeaders": true,
+      "columns": [
+        "Interaction",
+        "Drugs",
+        "Practical point"
+      ],
+      "rows": [
+        {
+          "id": "r-ch-syn",
+          "cells": [
+            [
+              {
+                "text": "Synergy",
+                "bold": true
+              },
+              {
+                "text": " (more than additive)"
+              }
+            ],
+            [
+              {
+                "text": "Cisplatin and other platinums, melphalan, cyclophosphamide, ifosfamide and other alkylators, nitrosoureas, anthracyclines, bleomycin, mitomycin C"
+              }
+            ],
+            [
+              {
+                "text": "Give the drug just before or during heating. Heat partly reverses resistance to cisplatin, melphalan and nitrosoureas"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch-vivo",
+          "cells": [
+            [
+              {
+                "text": "Little in vitro, clear in vivo"
+              }
+            ],
+            [
+              {
+                "text": "Paclitaxel, mitomycin C combinations"
+              }
+            ],
+            [
+              {
+                "text": "Clinical results better than cell culture predicts, probably through immune and vascular effects"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch-add",
+          "cells": [
+            [
+              {
+                "text": "Additive only"
+              }
+            ],
+            [
+              {
+                "text": "5-fluorouracil and most antimetabolites given at the same time"
+              }
+            ],
+            [
+              {
+                "text": "Mild heat (39 to 41 °C) increases activation of 5-FU; infusional 5-FU holds cells in heat-sensitive S phase"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch-none",
+          "cells": [
+            [
+              {
+                "text": "No useful interaction"
+              }
+            ],
+            [
+              {
+                "text": "Vinca alkaloids; etoposide (unpredictable)"
+              }
+            ],
+            [
+              {
+                "text": "Do not count on heat to help these drugs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch-nano",
+          "cells": [
+            [
+              {
+                "text": "Delivery effect"
+              }
+            ],
+            [
+              {
+                "text": "Liposomal and nanoparticle drugs; thermosensitive liposomes"
+              }
+            ],
+            [
+              {
+                "text": "Heat widens pores in tumour vessels; thermosensitive liposomes release their drug inside heated vessels"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ht-pearl-ter",
+      "content": [
+        {
+          "text": "Heat sensitises exactly the cells radiation struggles with",
+          "bold": true
+        },
+        {
+          "text": ": S-phase, acutely hypoxic and chronically hypoxic, acidic cells. Add a TER of 1.5 to 2 for tumour, smaller for normal tissue, and you have the case for thermoradiotherapy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ht-chemo",
+      "questionId": "q-ht-chemo"
+    },
+    {
+      "type": "heading",
+      "id": "h-ht-dose",
+      "level": 1,
+      "text": "Thermal dose: Arrhenius, CEM43 and T90",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ht-arrhenius",
+      "content": [
+        {
+          "text": "Radiation dose is measured in gray; heat dose has to combine "
+        },
+        {
+          "text": "temperature and time",
+          "bold": true
+        },
+        {
+          "text": ". Plotting the rate of heat killing against temperature (an "
+        },
+        {
+          "text": "Arrhenius plot",
+          "bold": true
+        },
+        {
+          "text": ") gives two straight lines that meet at a "
+        },
+        {
+          "text": "break point",
+          "bold": true
+        },
+        {
+          "text": ", near "
+        },
+        {
+          "text": "43 °C",
+          "bold": true
+        },
+        {
+          "text": " in rodent cells and "
+        },
+        {
+          "text": "43.5 to 44 °C",
+          "bold": true
+        },
+        {
+          "text": " in human cells. "
+        },
+        {
+          "text": "Above the break point, each 1 °C rise doubles the killing rate.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Below it, each 1 °C fall cuts the rate by a factor of 4 to 8.",
+          "bold": true
+        },
+        {
+          "text": " So a small temperature difference is a large dose difference: 30 minutes at 44 °C is worth an hour at 43 °C, while an hour at 42 °C is worth only about 15 minutes at 43 °C."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-cem43",
+      "content": [
+        {
+          "text": "Sapareto and Dewey (IJROBP 1984)",
+          "bold": true
+        },
+        {
+          "text": " used this relationship to convert any heating history into "
+        },
+        {
+          "text": "cumulative equivalent minutes at 43 °C (CEM43)",
+          "bold": true
+        },
+        {
+          "text": ". Split the session into short intervals of near-constant temperature; for each, CEM43 = "
+        },
+        {
+          "text": "t × R^(43 − T)",
+          "bold": true
+        },
+        {
+          "text": ", where t is the minutes in the interval, T the average temperature, "
+        },
+        {
+          "text": "R = 0.5 at or above 43 °C",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "R = 0.25 below 43 °C",
+          "bold": true
+        },
+        {
+          "text": "; then add the intervals. Because the R value below 43 °C is so small, time spent at 40 to 41 °C contributes very little thermal dose, even though it still reoxygenates and sensitises."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ht-cem-worked",
+      "caption": "Worked CEM43 values (our own examples)",
+      "rowHeaders": true,
+      "columns": [
+        "Heating",
+        "Calculation",
+        "CEM43 (minutes)"
+      ],
+      "rows": [
+        {
+          "id": "r-cw-44",
+          "cells": [
+            [
+              {
+                "text": "10 minutes at 44 °C"
+              }
+            ],
+            [
+              {
+                "text": "10 × 0.5^(−1) = 10 × 2"
+              }
+            ],
+            [
+              {
+                "text": "20",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cw-43",
+          "cells": [
+            [
+              {
+                "text": "30 minutes at 43 °C"
+              }
+            ],
+            [
+              {
+                "text": "30 × 1"
+              }
+            ],
+            [
+              {
+                "text": "30",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cw-42",
+          "cells": [
+            [
+              {
+                "text": "40 minutes at 42 °C"
+              }
+            ],
+            [
+              {
+                "text": "40 × 0.25^1"
+              }
+            ],
+            [
+              {
+                "text": "10",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cw-41",
+          "cells": [
+            [
+              {
+                "text": "60 minutes at 41.5 °C"
+              }
+            ],
+            [
+              {
+                "text": "60 × 0.25^1.5 = 60 × 0.125"
+              }
+            ],
+            [
+              {
+                "text": "7.5",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cw-40",
+          "cells": [
+            [
+              {
+                "text": "60 minutes at 40 °C"
+              }
+            ],
+            [
+              {
+                "text": "60 × 0.25^3 = 60 ÷ 64"
+              }
+            ],
+            [
+              {
+                "text": "about 1",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-descriptors",
+      "content": [
+        {
+          "text": "A heated tumour has a range of temperatures, so several probes or a thermal map are needed and the distribution is described by percentiles: "
+        },
+        {
+          "text": "T90",
+          "bold": true
+        },
+        {
+          "text": " is the temperature reached or exceeded at "
+        },
+        {
+          "text": "90%",
+          "bold": true
+        },
+        {
+          "text": " of measured points (the cool end), "
+        },
+        {
+          "text": "T50",
+          "bold": true
+        },
+        {
+          "text": " the median and "
+        },
+        {
+          "text": "T10",
+          "bold": true
+        },
+        {
+          "text": " the hot end. Combining the two ideas gives "
+        },
+        {
+          "text": "CEM43T90",
+          "bold": true
+        },
+        {
+          "text": ", the thermal dose received by the coolest 90% of the tumour, and "
+        },
+        {
+          "text": "CEM43T50",
+          "bold": true
+        },
+        {
+          "text": ". Both have been linked to response, local control and survival in retrospective analyses of thermoradiotherapy trials in breast, cervix and sarcoma. Some trials found no thermal dose effect, most likely because they had too few temperature measurements. Thermal dose has "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " been validated for heat with chemotherapy. A "
+        },
+        {
+          "text": "perfectly uniform temperature is neither achievable nor necessarily ideal",
+          "bold": true
+        },
+        {
+          "text": ": a peaked profile gives direct kill in the hot core and reoxygenation and sensitisation at the cooler edge, so what matters is lifting the cool edge (T90) while keeping normal tissue safe."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ht-cem",
+      "questionId": "q-ht-cem"
+    },
+    {
+      "type": "text",
+      "id": "b-ht-dosetrials",
+      "content": [
+        {
+          "text": "Two randomised trials tested thermal dose prospectively. In humans, "
+        },
+        {
+          "text": "Jones (Duke, JCO 2005)",
+          "bold": true
+        },
+        {
+          "text": " gave radiation to superficial tumours no deeper than 3 cm (about two-thirds breast) and, after a first heat session showed the tumour was heatable, randomised "
+        },
+        {
+          "text": "109 patients",
+          "bold": true
+        },
+        {
+          "text": " to "
+        },
+        {
+          "text": "no more heat",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "further twice-weekly heat",
+          "bold": true
+        },
+        {
+          "text": " (up to 10 sessions). Median "
+        },
+        {
+          "text": "CEM43T90 was 0.74 versus 14.3",
+          "bold": true
+        },
+        {
+          "text": " minutes (about 19 times higher). "
+        },
+        {
+          "text": "Complete response was 66% versus 42%",
+          "bold": true
+        },
+        {
+          "text": " (odds ratio about 2.7) and local control 48% versus 25%; the "
+        },
+        {
+          "text": "largest gain was in previously irradiated tumours",
+          "bold": true
+        },
+        {
+          "text": " (complete response 68% versus 23%). In "
+        },
+        {
+          "text": "122 pet dogs with soft tissue sarcoma",
+          "bold": true
+        },
+        {
+          "text": " (Thrall, Clin Cancer Res 2005) a roughly "
+        },
+        {
+          "text": "13-fold",
+          "bold": true
+        },
+        {
+          "text": " higher CEM43T90 gave longer local control. Together they show that heat dose can be prescribed, delivered and related to outcome."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ht-pearl-t90",
+      "content": [
+        {
+          "text": "CEM43T90 is the heat equivalent of the dose to the coldest part of the target.",
+          "bold": true
+        },
+        {
+          "text": " One hour at 40 °C is only about 1 CEM43 minute; one hour at 43 °C is 60. Small temperature gains at the cool edge make the biggest difference."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ht-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "1c00e3a1dfd050db639c59420f18cc60513915b5e6f2bdf2cb3fbe615755819b",
+        "width": 729,
+        "height": 785
+      },
+      "alt": "Six panels of one cross-section through a lower-limb sarcoma: MRI with the tumour outlined; an uneven temperature map (35 to 46 °C, hottest in the upper tumour, about 40 to 42 °C elsewhere); an even radiation dose wash near 3 Gy; and three predicted cell-kill maps for heat alone, radiation alone and both, where kill follows the hot zone.",
+      "longDescription": [
+        {
+          "text": "The tumour, a soft tissue sarcoma of the lower limb, fills most of the cross-section (panel A, outlined). Panel B is a temperature map measured with MRI thermometry during a 54-minute heat session: temperatures are uneven, with a hot zone of 44 to 46 °C in the upper part of the tumour, most of the tumour at roughly 40 to 42 °C, and cooler margins near the surrounding muscle. Panel C shows the single radiation fraction, about 2.75 to 3 Gy, spread evenly. Panels D to F are model predictions of cell kill on a log scale: heat alone (D) kills heavily only where the temperature passed about 44 °C; radiation alone (E) gives a low, even kill; the combination (F) looks like the heat map, with extra kill where heat and radiation overlap. The figure shows why the cool part of the tumour (T90) and not the hottest point decides the thermal dose, and how thermoradiotherapy planning could turn a temperature map into an equivalent radiation effect."
+        }
+      ],
+      "caption": "A sarcoma heated during one session: the MRI temperature map is far from uniform, and modelled cell kill from heat, radiation and both follows the hot zones. This is why heat is reported as a distribution (T90, T50) and why planning aims to lift the cool edge.",
+      "source": {
+        "origin": "open-licence",
+        "title": "MRI thermometry, radiation dose and modelled cell kill in a heated limb sarcoma (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8997141/",
+        "licence": "cc-by-4.0",
+        "credit": "Figure: Cancers (Basel) 2022;14(7):1701, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "heading",
+      "id": "h-ht-devices",
+      "level": 1,
+      "text": "Devices, thermometry, planning and quality assurance",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-ht-sar",
+      "content": [
+        {
+          "text": "Every device deposits non-ionising energy, measured as the "
+        },
+        {
+          "text": "specific absorption rate (SAR, W/kg)",
+          "bold": true
+        },
+        {
+          "text": "; the temperature that results depends on that energy minus what is carried away by "
+        },
+        {
+          "text": "conduction, perfusion and large vessels",
+          "bold": true
+        },
+        {
+          "text": ". Because perfusion rises with heat, the same power gives a lower temperature as the session goes on. With electromagnetic (EM) heating, "
+        },
+        {
+          "text": "frequency sets penetration",
+          "bold": true
+        },
+        {
+          "text": ": the higher the frequency, the shallower the heating (radiofrequency deepest, then microwave, then infrared). Tissues differ in their electrical properties, so energy piles up at boundaries such as "
+        },
+        {
+          "text": "fat-muscle and tissue-bone interfaces",
+          "bold": true
+        },
+        {
+          "text": ", producing "
+        },
+        {
+          "text": "hot spots",
+          "bold": true
+        },
+        {
+          "text": " that limit how much power can be given. Radiative devices sit on a temperature-controlled "
+        },
+        {
+          "text": "water bolus",
+          "bold": true
+        },
+        {
+          "text": ", which couples energy into the body and cools the skin (or warms it when the skin itself is the target)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ht-approaches",
+      "caption": "Heating methods at a glance",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "How it heats",
+        "Depth",
+        "Typical uses"
+      ],
+      "rows": [
+        {
+          "id": "r-ap-sup",
+          "cells": [
+            [
+              {
+                "text": "Superficial radiative",
+                "bold": true
+              },
+              {
+                "text": " (microwave)"
+              }
+            ],
+            [
+              {
+                "text": "Waveguides, spiral or microstrip antennas at 434 or 915 MHz, on a water bolus"
+              }
+            ],
+            [
+              {
+                "text": "Up to about 3 to 4 cm"
+              }
+            ],
+            [
+              {
+                "text": "Recurrent chest wall breast cancer, melanoma, neck nodes, skin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ap-ir",
+          "cells": [
+            [
+              {
+                "text": "Water-filtered infrared",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Lamps; water filter removes the wavelengths that burn skin; infrared camera monitors skin temperature"
+              }
+            ],
+            [
+              {
+                "text": "About 1.5 to 2 cm"
+              }
+            ],
+            [
+              {
+                "text": "Superficial lesions, thin chest wall"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ap-us",
+          "cells": [
+            [
+              {
+                "text": "Ultrasound",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Planar multi-element applicators (0.5 to 10 MHz); focused ultrasound under MR thermometry in development for mild heat"
+              }
+            ],
+            [
+              {
+                "text": "Up to about 6 to 8 cm"
+              }
+            ],
+            [
+              {
+                "text": "Chest wall, breast, axilla, groin, head and neck; bone and air block it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ap-deep",
+          "cells": [
+            [
+              {
+                "text": "Locoregional radiative (phased array)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Rings of RF antennas at about 60 to 150 MHz around the patient; phase and amplitude steering move a 10 to 15 cm focus; needs a shielded room"
+              }
+            ],
+            [
+              {
+                "text": "Deep pelvis and abdomen"
+              }
+            ],
+            [
+              {
+                "text": "Cervix, rectum, bladder, prostate, pancreas, sarcoma; a 434 MHz collar for deep head and neck"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ap-cap",
+          "cells": [
+            [
+              {
+                "text": "Capacitive RF",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Two electrodes on either side of the body at about 8 to 30 MHz; heat concentrates under the smaller electrode"
+              }
+            ],
+            [
+              {
+                "text": "Superficial to semi-deep"
+              }
+            ],
+            [
+              {
+                "text": "Cervix, head and neck, bone metastases; works best in slim patients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ap-int",
+          "cells": [
+            [
+              {
+                "text": "Interstitial and intracavitary",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Antennas or probes in catheters or body cavities (bladder, rectum, vagina, oesophagus, urethra); a 915 MHz bladder catheter with mitomycin C"
+              }
+            ],
+            [
+              {
+                "text": "Local"
+              }
+            ],
+            [
+              {
+                "text": "Brain, prostate, cervix, bladder; interstitial mostly used for ablation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ap-perf",
+          "cells": [
+            [
+              {
+                "text": "Perfusion (conductive)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Heated fluid with drug circulated through a cavity or an isolated limb"
+              }
+            ],
+            [
+              {
+                "text": "A few millimetres"
+              }
+            ],
+            [
+              {
+                "text": "HIPEC (about 42 °C), intrathoracic chemotherapy, intravesical mitomycin C, isolated limb perfusion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ap-mnp",
+          "cells": [
+            [
+              {
+                "text": "Magnetic nanoparticles",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Iron oxide particles injected into the tumour and heated by an alternating magnetic field (about 0.1 to 0.2 MHz)"
+              }
+            ],
+            [
+              {
+                "text": "Wherever injected"
+              }
+            ],
+            [
+              {
+                "text": "Glioblastoma, prostate; uniform particle spread is the problem"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-capacitive",
+      "content": [
+        {
+          "text": "Capacitive heating",
+          "bold": true
+        },
+        {
+          "text": " is cheaper and simpler than phased-array systems, and is widely used in Asia. Its weakness is physics: the electric field runs "
+        },
+        {
+          "text": "perpendicular to the skin",
+          "bold": true
+        },
+        {
+          "text": ", so current crosses the "
+        },
+        {
+          "text": "subcutaneous fat",
+          "bold": true
+        },
+        {
+          "text": ", which has low conductivity and poor perfusion and therefore overheats. Strong surface cooling with a saline bolus helps, but in patients with "
+        },
+        {
+          "text": "thick fat",
+          "bold": true
+        },
+        {
+          "text": " it is hard to reach therapeutic temperatures at depth before fat pain or fat necrosis stops the session. Radiative phased arrays have a field running mostly "
+        },
+        {
+          "text": "head to foot",
+          "bold": true
+        },
+        {
+          "text": ", parallel to the fat layer, and heat deep tissue more evenly."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-thermometry",
+      "content": [
+        {
+          "text": "The aim during a session is "
+        },
+        {
+          "text": "tumour above about 40 °C",
+          "bold": true
+        },
+        {
+          "text": " while keeping "
+        },
+        {
+          "text": "normal tissue below about 43 to 44 °C",
+          "bold": true
+        },
+        {
+          "text": ", to avoid vascular damage and burns. Device modelling cannot predict this reliably because perfusion changes during treatment, so "
+        },
+        {
+          "text": "temperature must be measured",
+          "bold": true
+        },
+        {
+          "text": ". Probes go on the "
+        },
+        {
+          "text": "skin",
+          "bold": true
+        },
+        {
+          "text": " (dense skin mapping is needed for superficial heating), in "
+        },
+        {
+          "text": "natural cavities",
+          "bold": true
+        },
+        {
+          "text": " (bladder, rectum, vagina, urethra; for pelvic tumours, all available cavities) and, where needed, in "
+        },
+        {
+          "text": "catheters inside the tumour",
+          "bold": true
+        },
+        {
+          "text": ". Each sensor type has a catch: "
+        },
+        {
+          "text": "thermocouples",
+          "bold": true
+        },
+        {
+          "text": " give many readings along one probe but their metal leads disturb, and are disturbed by, the EM field unless laid "
+        },
+        {
+          "text": "perpendicular",
+          "bold": true
+        },
+        {
+          "text": " to it; "
+        },
+        {
+          "text": "high-resistance-lead thermistors",
+          "bold": true
+        },
+        {
+          "text": " are little affected by EM fields and can be pulled back through a catheter to map temperature along a track; "
+        },
+        {
+          "text": "fibre-optic",
+          "bold": true
+        },
+        {
+          "text": " sensors ignore EM fields but can be upset by ultrasound or laser heating. All need "
+        },
+        {
+          "text": "regular calibration",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "MR thermometry",
+          "bold": true
+        },
+        {
+          "text": " (proton resonance frequency shift) is routine for ablation and is used with some deep-heating systems inside 1.5 T scanners, but motion limits its accuracy, so it is always backed by cavity probes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-htp",
+      "content": [
+        {
+          "text": "Hyperthermia treatment planning (HTP)",
+          "bold": true
+        },
+        {
+          "text": " builds a patient model from CT or MRI, assigns electrical and thermal tissue properties, and computes SAR and temperature for given antenna phases and amplitudes. Its absolute numbers are uncertain (tissue properties and perfusion are guesses), but it is good enough to choose an applicator, judge whether a tumour can be heated and steer the focus. "
+        },
+        {
+          "text": "Adaptive planning",
+          "bold": true
+        },
+        {
+          "text": " changes antenna settings during the session in response to hot-spot complaints or probe readings, and has been shown to improve tumour heating. The next step is "
+        },
+        {
+          "text": "thermoradiotherapy planning",
+          "bold": true
+        },
+        {
+          "text": ": converting the heat distribution into an "
+        },
+        {
+          "text": "equivalent radiation dose in Gy",
+          "bold": true
+        },
+        {
+          "text": ", so the combined plan can be judged like an EQD2 plan and the interval between radiation and heat chosen on biological grounds."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ht-capacitive",
+      "questionId": "q-ht-capacitive"
+    },
+    {
+      "type": "list",
+      "id": "b-ht-qa",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-qa-guide",
+          "text": [
+            {
+              "text": "Follow the ESHO quality assurance guidelines",
+              "bold": true
+            },
+            {
+              "text": " for superficial, deep and interstitial heating: validated, regularly checked devices; enough thermometry; trained staff; full records of power, temperatures and complaints."
+            }
+          ]
+        },
+        {
+          "id": "i-qa-session",
+          "text": [
+            {
+              "text": "A session",
+              "bold": true
+            },
+            {
+              "text": " is about "
+            },
+            {
+              "text": "60 minutes",
+              "bold": true
+            },
+            {
+              "text": " at therapeutic temperature after a warm-up period, given "
+            },
+            {
+              "text": "once or twice a week",
+              "bold": true
+            },
+            {
+              "text": " with at least 48 to 72 hours between sessions."
+            }
+          ]
+        },
+        {
+          "id": "i-qa-interval",
+          "text": [
+            {
+              "text": "Sequence",
+              "bold": true
+            },
+            {
+              "text": ": in most protocols heat follows the radiation fraction within about "
+            },
+            {
+              "text": "1 to 4 hours",
+              "bold": true
+            },
+            {
+              "text": "; whether a shorter interval matters is debated (cervix analyses conflict). Simultaneous delivery gives the most sensitisation but needs systems still in development."
+            }
+          ]
+        },
+        {
+          "id": "i-qa-report",
+          "text": [
+            {
+              "text": "Report",
+              "bold": true
+            },
+            {
+              "text": " T90, T50 and T10, CEM43T90 (and T50), session time, number of sessions and the RT-HT interval, so results can be compared across centres."
+            }
+          ]
+        },
+        {
+          "id": "i-qa-exclude",
+          "text": [
+            {
+              "text": "Check fitness",
+              "bold": true
+            },
+            {
+              "text": ": the patient must be able to report pain or heat (no deep sedation), tolerate an hour in position, and have no pacemaker or large metal implant in the field; severe heart disease weighs against deep heating, which raises heart rate and cardiac output."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-tox",
+      "content": [
+        {
+          "text": "Toxicity is usually mild and local. "
+        },
+        {
+          "text": "Superficial heating",
+          "bold": true
+        },
+        {
+          "text": " can cause "
+        },
+        {
+          "text": "blisters and burns",
+          "bold": true
+        },
+        {
+          "text": " (in the pooled breast trials about 11% with heat against 2% without) and painful "
+        },
+        {
+          "text": "subcutaneous fat necrosis",
+          "bold": true
+        },
+        {
+          "text": ", a firm tender lump that settles over weeks. "
+        },
+        {
+          "text": "Deep heating",
+          "bold": true
+        },
+        {
+          "text": " causes "
+        },
+        {
+          "text": "systemic stress",
+          "bold": true
+        },
+        {
+          "text": " (sweating, raised heart rate, a rise in core temperature of about 1 °C), "
+        },
+        {
+          "text": "bolus pressure discomfort",
+          "bold": true
+        },
+        {
+          "text": " and occasional fat burns; pain at a hot spot is a signal to re-steer, not to push on. Burns and skin damage are graded with "
+        },
+        {
+          "text": "CTCAE v5",
+          "bold": true
+        },
+        {
+          "text": ". In the randomised trials heat did "
+        },
+        {
+          "text": "not increase late radiation damage",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ht-thermometry",
+      "questionId": "q-ht-thermometry"
+    },
+    {
+      "type": "heading",
+      "id": "h-ht-rt-trials",
+      "level": 1,
+      "text": "Thermoradiotherapy: the randomised evidence",
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-ht-rtog",
+      "content": [
+        {
+          "text": "The first cooperative group trials failed for a reason that teaches the whole field: the heat was not good enough. "
+        },
+        {
+          "text": "RTOG 81-04",
+          "bold": true
+        },
+        {
+          "text": " (Perez, 1991) compared radiation with or without superficial heat for mixed superficial tumours and found no overall gain in complete response, but a benefit in tumours "
+        },
+        {
+          "text": "under 3 cm",
+          "bold": true
+        },
+        {
+          "text": ", the ones that could be heated well. "
+        },
+        {
+          "text": "RTOG 84-19",
+          "bold": true
+        },
+        {
+          "text": " (Emami, 1996) added interstitial heat to interstitial brachytherapy for persistent or recurrent tumours; only "
+        },
+        {
+          "text": "1 of 173",
+          "bold": true
+        },
+        {
+          "text": " patients who could be assessed received heat that reached the protocol's own minimum, so the trial could not answer its question. Quality assurance guidelines, thermal dose prescription and better equipment came out of these failures."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ht-trials",
+      "caption": "Key randomised trials of radiation with or without heat",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Patients",
+        "What heat added"
+      ],
+      "rows": [
+        {
+          "id": "r-tr-dutch",
+          "cells": [
+            [
+              {
+                "text": "Dutch Deep Hyperthermia Trial",
+                "bold": true
+              },
+              {
+                "text": " (van der Zee, Lancet 2000; Franckena, IJROBP 2008)"
+              }
+            ],
+            [
+              {
+                "text": "358 analysed: bulky IIB to IVA cervix, T3-4 bladder, locally advanced or recurrent rectum; weekly deep heat"
+              }
+            ],
+            [
+              {
+                "text": "Cervix: complete response 83% vs 57%; 3-year OS "
+              },
+              {
+                "text": "51% vs 27%",
+                "bold": true
+              },
+              {
+                "text": "; 12-year OS "
+              },
+              {
+                "text": "37% vs 20%",
+                "bold": true
+              },
+              {
+                "text": ". Bladder and rectum: no clear survival gain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-vernon",
+          "cells": [
+            [
+              {
+                "text": "Pooled breast trials",
+                "bold": true
+              },
+              {
+                "text": " (Vernon, IJROBP 1996)"
+              }
+            ],
+            [
+              {
+                "text": "306 women, 5 trials, mostly chest wall recurrence"
+              }
+            ],
+            [
+              {
+                "text": "Complete response "
+              },
+              {
+                "text": "59% vs 41%",
+                "bold": true
+              },
+              {
+                "text": " (OR 2.3). All the gain was in recurrences in previously irradiated areas given low re-irradiation doses: "
+              },
+              {
+                "text": "57% vs 31%",
+                "bold": true
+              },
+              {
+                "text": " (OR 4.7); no difference in unirradiated lesions (63% vs 60%)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-jones",
+          "cells": [
+            [
+              {
+                "text": "Thermal dose trial",
+                "bold": true
+              },
+              {
+                "text": " (Jones, JCO 2005)"
+              }
+            ],
+            [
+              {
+                "text": "109 superficial tumours, high vs low thermal dose"
+              }
+            ],
+            [
+              {
+                "text": "Complete response 66% vs 42%; local control 48% vs 25%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-esho",
+          "cells": [
+            [
+              {
+                "text": "ESHO melanoma",
+                "bold": true
+              },
+              {
+                "text": " (Overgaard, Lancet 1995)"
+              }
+            ],
+            [
+              {
+                "text": "134 metastatic or recurrent lesions in 70 patients; 3 fractions of 8 or 9 Gy over 8 days"
+              }
+            ],
+            [
+              {
+                "text": "2-year local control "
+              },
+              {
+                "text": "46% vs 28%",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-valdagni",
+          "cells": [
+            [
+              {
+                "text": "Neck nodes",
+                "bold": true
+              },
+              {
+                "text": " (Valdagni, IJROBP 1988 and 1994)"
+              }
+            ],
+            [
+              {
+                "text": "41 patients with N3 nodes, head and neck cancer"
+              }
+            ],
+            [
+              {
+                "text": "Complete response about 82% vs 37%; 5-year nodal control 69% vs 24%; 5-year OS 53% vs 0% (small trial)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-datta",
+          "cells": [
+            [
+              {
+                "text": "Head and neck",
+                "bold": true
+              },
+              {
+                "text": " (Datta, Int J Hyperthermia 1990)"
+              }
+            ],
+            [
+              {
+                "text": "65 patients, 60 to 65 Gy with or without twice-weekly heat (India)"
+              }
+            ],
+            [
+              {
+                "text": "In stage III-IV: complete response 58% vs 20%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-hua",
+          "cells": [
+            [
+              {
+                "text": "Nasopharynx",
+                "bold": true
+              },
+              {
+                "text": " (Hua, Int J Hyperthermia 2011)"
+              }
+            ],
+            [
+              {
+                "text": "180 patients; radiation (with cisplatin and 5-FU per the chapter) with or without intracavitary heat twice weekly"
+              }
+            ],
+            [
+              {
+                "text": "5-year local control 91% vs 79% and progression-free survival 73% vs 63%; overall survival 78% vs 70%, "
+              },
+              {
+                "text": "not significant",
+                "bold": true
+              },
+              {
+                "text": ". The 8e text reports the 73% vs 63% as overall survival"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-sneed",
+          "cells": [
+            [
+              {
+                "text": "Glioblastoma",
+                "bold": true
+              },
+              {
+                "text": " (Sneed, IJROBP 1998, UCSF)"
+              }
+            ],
+            [
+              {
+                "text": "79 patients; interstitial brachytherapy boost after EBRT, with or without interstitial heat"
+              }
+            ],
+            [
+              {
+                "text": "2-year OS "
+              },
+              {
+                "text": "31% vs 15%",
+                "bold": true
+              },
+              {
+                "text": "; HR for death about 0.51 adjusted"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-oeso",
+          "cells": [
+            [
+              {
+                "text": "Oesophagus",
+                "bold": true
+              },
+              {
+                "text": " (Kitamura, J Surg Oncol 1995)"
+              }
+            ],
+            [
+              {
+                "text": "66 patients, resectable thoracic squamous cancer, preoperative chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "Pathological complete response 25% vs 5%; 3-year survival 50% vs 24%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-iaea",
+          "cells": [
+            [
+              {
+                "text": "Lung",
+                "bold": true
+              },
+              {
+                "text": " (IAEA, Mitsumori, Int J Hyperthermia 2007)"
+              }
+            ],
+            [
+              {
+                "text": "80 patients, locally advanced NSCLC"
+              }
+            ],
+            [
+              {
+                "text": "No difference in response or OS; better local progression-free survival"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-dutch",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Dutch Deep Hyperthermia Trial",
+          "bold": true
+        },
+        {
+          "text": " is the one to know in detail. Patients with pelvic tumours too advanced for surgery received standard radiation (median total dose 65 Gy; for cervix, external beam plus brachytherapy) with or without "
+        },
+        {
+          "text": "five weekly sessions of locoregional phased-array heat",
+          "bold": true
+        },
+        {
+          "text": ", each about an hour, given within a few hours after a radiation fraction. Across all 358 patients, complete response was "
+        },
+        {
+          "text": "55% versus 39%",
+          "bold": true
+        },
+        {
+          "text": " and local control lasted longer with heat. The benefit was largest in "
+        },
+        {
+          "text": "cervical cancer",
+          "bold": true
+        },
+        {
+          "text": ": complete response "
+        },
+        {
+          "text": "83% versus 57%",
+          "bold": true
+        },
+        {
+          "text": " and 3-year overall survival "
+        },
+        {
+          "text": "51% versus 27%",
+          "bold": true
+        },
+        {
+          "text": ", an absolute gain that has rarely been matched in radiation oncology. In the 114 women with cervical cancer followed for "
+        },
+        {
+          "text": "12 years",
+          "bold": true
+        },
+        {
+          "text": ", local control (56% vs 37%) and survival ("
+        },
+        {
+          "text": "37% vs 20%",
+          "bold": true
+        },
+        {
+          "text": ") still favoured heat, with "
+        },
+        {
+          "text": "no increase in late grade 3 or higher toxicity",
+          "bold": true
+        },
+        {
+          "text": ". A thermal dose effect was seen within the heated arm: patients with higher tumour temperatures did better. (The 8e text gives 56% vs 39% as 2-year local control; the Lancet paper reports 55% vs 39% as complete response.)"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-cervix-now",
+      "content": [
+        {
+          "text": "The trial was published just after the "
+        },
+        {
+          "text": "1999 cisplatin chemoradiation trials",
+          "bold": true
+        },
+        {
+          "text": ", and cisplatin, not heat, became the world standard (see the note \"Cervical cancer: surgery, adjuvant radiation and definitive chemoradiation\"). The evidence for heat in cervix since then: the "
+        },
+        {
+          "text": "Cochrane review",
+          "bold": true
+        },
+        {
+          "text": " (Lutgens 2010; 6 small trials, 74% FIGO IIIB) found less residual tumour after treatment (risk ratio 0.56 for not achieving complete response), less local recurrence (HR 0.48) and better survival (HR 0.67) without more grade 3 to 4 toxicity, but warned about small numbers and flawed trials. The only head-to-head trial of "
+        },
+        {
+          "text": "radiation plus heat versus radiation plus cisplatin",
+          "bold": true
+        },
+        {
+          "text": " ("
+        },
+        {
+          "text": "RADCHOC",
+          "bold": true
+        },
+        {
+          "text": ", Lutgens, Radiother Oncol 2016) closed after 87 of 376 planned patients: event-free and overall survival were similar, but the trial was far too small to show equivalence. Adding heat "
+        },
+        {
+          "text": "to chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " has been tested in Asian trials: in Harima (Int J Hyperthermia 2016; 101 patients, capacitive heat) complete response was higher only after adjustment (88% vs 78%) and the primary end point, overall survival, did not differ significantly; "
+        },
+        {
+          "text": "Wang (IJROBP 2020; 373 patients analysed, stages IB to IV)",
+          "bold": true
+        },
+        {
+          "text": " reported 5-year overall survival of "
+        },
+        {
+          "text": "82% versus 72%",
+          "bold": true
+        },
+        {
+          "text": " without more toxicity. The 8e text describes the Wang control arm as radical hysterectomy; the trial compared "
+        },
+        {
+          "text": "chemoradiation with and without heat",
+          "bold": true
+        },
+        {
+          "text": ". A network meta-analysis (Datta, Int J Hyperthermia 2016) ranked chemoradiation plus heat best for complete response and survival, but on indirect comparison. "
+        },
+        {
+          "text": "NCCN does not include hyperthermia",
+          "bold": true
+        },
+        {
+          "text": " in cervical cancer treatment; in the Netherlands, "
+        },
+        {
+          "text": "radiation plus deep heat is the standard for women who cannot have cisplatin",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ht-dutch",
+      "questionId": "q-ht-dutch"
+    },
+    {
+      "type": "text",
+      "id": "b-ht-other",
+      "content": [
+        {
+          "text": "Other sites: a "
+        },
+        {
+          "text": "Cochrane review in rectal cancer",
+          "bold": true
+        },
+        {
+          "text": " (De Haas-Kock 2009; 6 trials, 520 patients) found more complete responses and better 2-year survival with heat, but the survival gain was not sustained, so heat is not standard in rectal cancer. In "
+        },
+        {
+          "text": "recurrent breast cancer",
+          "bold": true
+        },
+        {
+          "text": ", a meta-analysis (Datta, IJROBP 2016) found complete response 60% with heat versus 38% with radiation alone in the two-arm studies, and about 67% in re-irradiated patients (mean re-irradiation dose about 37 Gy). This is where heat earns its place: "
+        },
+        {
+          "text": "re-irradiation doses are limited, and heat adds effect without adding radiation dose",
+          "bold": true
+        },
+        {
+          "text": ". The breast re-irradiation technique and dose limits are in the note \"Comprehensive chest wall and nodal radiation: technique, and locoregional recurrence with re-irradiation\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ht-rtog",
+      "questionId": "q-ht-rtog"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ht-pearl-reirr",
+      "content": [
+        {
+          "text": "Heat helps most where radiation dose is capped",
+          "bold": true
+        },
+        {
+          "text": ": re-irradiation of chest wall recurrence, women who cannot have cisplatin, and bulky tumours where full dose is unsafe. In previously irradiated tumours, adding heat roughly doubled complete response."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ht-breast",
+      "questionId": "q-ht-breast"
+    },
+    {
+      "type": "heading",
+      "id": "h-ht-chemo-trials",
+      "level": 1,
+      "text": "Heat with chemotherapy, where heat stands, and India",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ht-eortc",
+      "content": [
+        {
+          "text": "EORTC 62961 / ESHO RHT-95",
+          "bold": true
+        },
+        {
+          "text": " (Issels; Lancet Oncol 2010, JAMA Oncol 2018) is the landmark heat-with-drugs trial. "
+        },
+        {
+          "text": "341 adults",
+          "bold": true
+        },
+        {
+          "text": " with "
+        },
+        {
+          "text": "localised high-risk soft tissue sarcoma",
+          "bold": true
+        },
+        {
+          "text": " (5 cm or larger, grade 2 or 3, deep; extremity and non-extremity, including retroperitoneum and trunk) received "
+        },
+        {
+          "text": "etoposide, ifosfamide and doxorubicin (EIA)",
+          "bold": true
+        },
+        {
+          "text": " before and after surgery, with or without "
+        },
+        {
+          "text": "regional RF heat",
+          "bold": true
+        },
+        {
+          "text": " on days 1 and 4 of each cycle; radiation was given where indicated. Heat improved "
+        },
+        {
+          "text": "local progression-free survival (HR about 0.65)",
+          "bold": true
+        },
+        {
+          "text": " and, at a median follow-up over 11 years, "
+        },
+        {
+          "text": "overall survival (HR about 0.73; 10-year 53% vs 43%)",
+          "bold": true
+        },
+        {
+          "text": ". ESMO sarcoma guidance lists regional heat with neoadjuvant chemotherapy as an option in high-risk disease where it is available. The sarcoma radiation note \"Soft tissue sarcoma: target volumes (RTOG 0630), planning, toxicity, brachytherapy and other roles\" places it among limb-saving options."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ht-bladder",
+      "content": [
+        {
+          "text": "Bladder",
+          "bold": true
+        },
+        {
+          "text": ": in intermediate- to high-risk non-muscle-invasive bladder cancer after resection, intravesical "
+        },
+        {
+          "text": "mitomycin C with microwave bladder-wall heating",
+          "bold": true
+        },
+        {
+          "text": " (Colombo, JCO 2003; 83 patients) cut recurrence sharply against mitomycin alone (10-year recurrence-free survival about "
+        },
+        {
+          "text": "53% versus 15%",
+          "bold": true
+        },
+        {
+          "text": "). Against "
+        },
+        {
+          "text": "BCG",
+          "bold": true
+        },
+        {
+          "text": ", heated mitomycin was non-inferior in one trial (Arends, Eur Urol 2016), but in "
+        },
+        {
+          "text": "BCG-failure",
+          "bold": true
+        },
+        {
+          "text": " disease the HYMN trial (Tan, Eur Urol 2019) showed no overall advantage and worse results in carcinoma in situ. These later trials are newer than the 8e summary; heated mitomycin is an alternative, not a replacement for BCG. "
+        },
+        {
+          "text": "HIPEC",
+          "bold": true
+        },
+        {
+          "text": ": in stage III ovarian cancer, "
+        },
+        {
+          "text": "OVHIPEC-1",
+          "bold": true
+        },
+        {
+          "text": " (van Driel, NEJM 2018; 245 women) added cisplatin HIPEC at interval debulking and improved recurrence-free survival (HR 0.66) and median overall survival (about "
+        },
+        {
+          "text": "46 vs 34 months",
+          "bold": true
+        },
+        {
+          "text": "), a benefit that held on long-term follow-up; it is an NCCN option. "
+        },
+        {
+          "text": "HIPECT4",
+          "bold": true
+        },
+        {
+          "text": " (Arjona-Sanchez, JAMA Surg 2023) improved 3-year locoregional control in T4 colon cancer with mitomycin HIPEC (about 98% vs 88%). Heat alone does not rescue the wrong drug, though: "
+        },
+        {
+          "text": "PRODIGE 7",
+          "bold": true
+        },
+        {
+          "text": " (Quenet, Lancet Oncol 2021) found no survival benefit from oxaliplatin HIPEC after complete cytoreduction of colorectal peritoneal metastases."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ht-eortc",
+      "questionId": "q-ht-eortc"
+    },
+    {
+      "type": "text",
+      "id": "b-ht-promising",
+      "content": [
+        {
+          "text": "Signals without phase III proof: deep regional heat with salvage cisplatin-based chemotherapy in "
+        },
+        {
+          "text": "children with refractory or recurrent non-testicular germ cell tumours",
+          "bold": true
+        },
+        {
+          "text": " (Wessalowski, Lancet Oncol 2013: high response, 5-year event-free survival about 62% and overall survival about 72%); "
+        },
+        {
+          "text": "transrectal ultrasound heat with radiation and hormones",
+          "bold": true
+        },
+        {
+          "text": " in unfavourable prostate cancer (Hurwitz, DFCI 94-13: 2-year disease-free survival 84% against 64% in matched RTOG 92-02 controls). New directions include heat with "
+        },
+        {
+          "text": "SBRT",
+          "bold": true
+        },
+        {
+          "text": " (heat and high dose both act on the ceramide and vascular pathways), with "
+        },
+        {
+          "text": "immunotherapy",
+          "bold": true
+        },
+        {
+          "text": " (heat can be repeated without adding radiation dose), with "
+        },
+        {
+          "text": "PARP inhibitors",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "thermosensitive liposomes",
+          "bold": true
+        },
+        {
+          "text": ". Note that the large trials of thermosensitive liposomal doxorubicin with radiofrequency ablation in liver cancer (HEAT, OPTIMA) were negative, so heat-triggered drug release is not yet clinical."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ht-indications",
+      "caption": "Where heat stands (December 2026)",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Strength of evidence",
+        "Comment"
+      ],
+      "rows": [
+        {
+          "id": "r-in-cx",
+          "cells": [
+            [
+              {
+                "text": "Locally advanced cervix, cisplatin not possible"
+              }
+            ],
+            [
+              {
+                "text": "Randomised, survival benefit (Dutch trial, Cochrane)"
+              }
+            ],
+            [
+              {
+                "text": "Standard in the Netherlands; not in NCCN"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-in-cxcrt",
+          "cells": [
+            [
+              {
+                "text": "Locally advanced cervix, with chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "Asian randomised trials (one with a survival gain); network meta-analysis"
+              }
+            ],
+            [
+              {
+                "text": "Promising; confirmatory trials needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-in-cw",
+          "cells": [
+            [
+              {
+                "text": "Recurrent chest wall breast cancer, especially re-irradiation"
+              }
+            ],
+            [
+              {
+                "text": "Randomised and pooled data, meta-analysis"
+              }
+            ],
+            [
+              {
+                "text": "Most consistent superficial indication"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-in-sts",
+          "cells": [
+            [
+              {
+                "text": "High-risk soft tissue sarcoma with neoadjuvant chemotherapy"
+              }
+            ],
+            [
+              {
+                "text": "One large randomised trial with survival benefit"
+              }
+            ],
+            [
+              {
+                "text": "ESMO option where available"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-in-mel",
+          "cells": [
+            [
+              {
+                "text": "Melanoma and nodal recurrence of head and neck cancer"
+              }
+            ],
+            [
+              {
+                "text": "Small randomised trials, mostly pre-immunotherapy and pre-chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "Consider for local control in selected patients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-in-nmibc",
+          "cells": [
+            [
+              {
+                "text": "Non-muscle-invasive bladder cancer"
+              }
+            ],
+            [
+              {
+                "text": "Randomised against mitomycin alone and BCG"
+              }
+            ],
+            [
+              {
+                "text": "Alternative to BCG; poor in BCG-failure CIS"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-in-rect",
+          "cells": [
+            [
+              {
+                "text": "Rectal cancer, glioblastoma, oesophagus, lung, prostate"
+              }
+            ],
+            [
+              {
+                "text": "Small trials, inconsistent or single-centre"
+              }
+            ],
+            [
+              {
+                "text": "Investigational"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ht-india",
+      "content": [
+        {
+          "text": "India took part early: two small randomised trials of radiation with or without heat in stage IIIB cervical cancer from Indian centres (Datta 1987; Sharma 1991) are among the six trials in the Cochrane review, and Datta's 1990 head and neck trial (65 patients, 27.12 MHz radiofrequency heating) is one of the positive randomised studies; a later Indian head and neck trial (Huilgol 2010, 54 patients) also reported more complete responses with heat (79% vs 42%). Today hyperthermia is available in "
+        },
+        {
+          "text": "only a few Indian radiotherapy departments",
+          "bold": true
+        },
+        {
+          "text": ", mostly with "
+        },
+        {
+          "text": "capacitive RF",
+          "bold": true
+        },
+        {
+          "text": " units, which are cheaper but heat deep tumours poorly in heavier patients; phased-array deep heating with invasive thermometry is rare. The clinical need is real: many women with "
+        },
+        {
+          "text": "stage IIIB cervical cancer have renal impairment from hydronephrosis",
+          "bold": true
+        },
+        {
+          "text": " and cannot have cisplatin, which is exactly the group for whom the Dutch trial supports radiation plus deep heat. A centre starting a service should follow the "
+        },
+        {
+          "text": "ESHO quality assurance guidelines",
+          "bold": true
+        },
+        {
+          "text": ", record CEM43T90, and treat within a protocol or registry. Hyperthermia devices use non-ionising energy, so they are not licensed by "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": "; like other medical devices they need CDSCO registration or licensing under the "
+        },
+        {
+          "text": "Medical Devices Rules, 2017",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "HIPEC",
+          "bold": true
+        },
+        {
+          "text": ", by contrast, is widely available in Indian surgical oncology centres, mainly for ovarian cancer and pseudomyxoma."
+        }
+      ],
+      "sources": [
+        "Lutgens L et al. Cochrane Database Syst Rev 2010;(3):CD006377 (includes Datta 1987 and Sharma 1991)",
+        "Datta NR, Bose AK, Kapoor HK. Indian Medical Gazette 1987;121:68-71 (stage IIIB cervix thermoradiotherapy)",
+        "Sharma S, Singhal S, Sandhu AP et al. Asia Oceania J Obstet Gynaecol 1991;17(1):5-12 (cervix thermoradiotherapy)",
+        "Datta NR, Bose AK, Kapoor HK, Gupta S. Int J Hyperthermia 1990;6(3):479-486 (head and neck thermoradiotherapy)",
+        "Paulides MM et al. Radiat Oncol 2016;11:21, Table 1 (Huilgol 2010 head and neck trial)",
+        "Atomic Energy Regulatory Board: scope under the Atomic Energy Act, 1962 (ionising radiation)",
+        "Central Drugs Standard Control Organisation: Medical Devices Rules, 2017"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ht-summary",
+      "points": [
+        {
+          "id": "p-ht-range",
+          "text": [
+            {
+              "text": "Moderate hyperthermia is 39 to 45 °C for about an hour, given with RT or chemotherapy; ablation (above 50 °C) is different."
+            }
+          ]
+        },
+        {
+          "id": "p-ht-bio",
+          "text": [
+            {
+              "text": "Heat kills S-phase and chronically hypoxic, acidic cells, blocks DNA repair, reoxygenates, opens vessels and stimulates immunity."
+            }
+          ]
+        },
+        {
+          "id": "p-ht-tol",
+          "text": [
+            {
+              "text": "Thermotolerance lasts days: heat once or twice weekly, 48 to 72 hours apart, not daily."
+            }
+          ]
+        },
+        {
+          "id": "p-ht-ter",
+          "text": [
+            {
+              "text": "TER for tumours is mostly above 1.5 to 2, lower for normal tissue: therapeutic gain."
+            }
+          ]
+        },
+        {
+          "id": "p-ht-cem",
+          "text": [
+            {
+              "text": "CEM43 = sum of t × R^(43 − T); R 0.5 at or above 43 °C, 0.25 below. CEM43T90 is the dose to the cool 90% of the tumour."
+            }
+          ]
+        },
+        {
+          "id": "p-ht-jones",
+          "text": [
+            {
+              "text": "Jones 2005: higher CEM43T90 (14.3 vs 0.74) gave complete response 66% vs 42%, most in re-irradiated tumours."
+            }
+          ]
+        },
+        {
+          "id": "p-ht-dev",
+          "text": [
+            {
+              "text": "Superficial: 434/915 MHz microwave, IR, ultrasound. Deep: phased-array RF (60 to 150 MHz) or capacitive (8 to 30 MHz, fat overheats)."
+            }
+          ]
+        },
+        {
+          "id": "p-ht-thermo",
+          "text": [
+            {
+              "text": "Tumour above 40 °C, normal tissue below 43 to 44 °C. Thermocouples perpendicular to the E-field; fibre-optics EM-immune; MR thermometry with probes."
+            }
+          ]
+        },
+        {
+          "id": "p-ht-dutch",
+          "text": [
+            {
+              "text": "Dutch Deep Hyperthermia Trial: cervix 3-year OS 51% vs 27%, 12-year 37% vs 20%, no added late toxicity."
+            }
+          ]
+        },
+        {
+          "id": "p-ht-breast",
+          "text": [
+            {
+              "text": "Recurrent breast: complete response 59% vs 41% pooled; biggest gain with re-irradiation."
+            }
+          ]
+        },
+        {
+          "id": "p-ht-eortc",
+          "text": [
+            {
+              "text": "EORTC 62961: EIA plus regional heat in high-risk sarcoma improved local PFS (HR 0.65) and OS (HR 0.73)."
+            }
+          ]
+        },
+        {
+          "id": "p-ht-place",
+          "text": [
+            {
+              "text": "Not in NCCN for cervix; standard in the Netherlands when cisplatin is not possible. HIPEC (OVHIPEC-1) is an NCCN option in ovarian cancer."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ht-hypoxic",
+      "stem": [
+        {
+          "text": "A bulky tumour has a core of cells far from vessels: chronically hypoxic, acidic and short of glucose. How do these cells respond to radiation and to heat at 43 °C?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Resistant to radiation; more sensitive to heat than well-oxygenated cells"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Resistant to both radiation and heat"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Sensitive to radiation; resistant to heat because they are quiescent"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Equally sensitive to both, as low pH cancels the oxygen effect"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Hypoxia does protect against radiation, and it is tempting to assume the same for heat, but heat killing does not need oxygen."
+            }
+          ],
+          "C": [
+            {
+              "text": "Quiescent cells are often radioresistant too; and nutrient deprivation makes cells more heat sensitive, not less."
+            }
+          ],
+          "D": [
+            {
+              "text": "Low pH does not cancel the oxygen effect. What makes these cells heat sensitive is nutrient deprivation (and an acute drop in intracellular pH), not chronic acidity on its own."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Radiation needs oxygen to fix DNA damage, so hypoxic cells are about "
+          },
+          {
+            "text": "3 times more resistant",
+            "bold": true
+          },
+          {
+            "text": ". Heat kills "
+          },
+          {
+            "text": "acutely hypoxic",
+            "bold": true
+          },
+          {
+            "text": " cells as well as aerobic ones, and "
+          },
+          {
+            "text": "chronically hypoxic, nutrient-deprived",
+            "bold": true
+          },
+          {
+            "text": " cells even better. This complementarity, together with heat's preference for "
+          },
+          {
+            "text": "S-phase",
+            "bold": true
+          },
+          {
+            "text": " cells, is the biological basis of thermoradiotherapy."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Radiation misses the hypoxic core; heat finds it."
+            }
+          ],
+          [
+            {
+              "text": "S phase: radioresistant, heat sensitive."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Heat does not need oxygen."
+            }
+          ],
+          "C": [
+            {
+              "text": "Starved cells are heat sensitive."
+            }
+          ],
+          "D": [
+            {
+              "text": "The oxygen effect remains for radiation; starvation, not chronic acidity, drives heat sensitivity."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez and Brady 8e, chapter 27"
+          },
+          {
+            "source": "Dewhirst MW et al. Cancers (Basel) 2022;14:1701"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "hyperthermia"
+      ],
+      "teaches": [
+        "b-ht-complement"
+      ]
+    },
+    {
+      "id": "q-ht-chemo",
+      "stem": [
+        {
+          "text": "A sarcoma protocol will add regional heat to chemotherapy. Which drug is least likely to gain from heat?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Ifosfamide"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Doxorubicin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Vincristine"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Cisplatin"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Ifosfamide is an alkylator; alkylators are among the drugs that interact best with heat."
+            }
+          ],
+          "B": [
+            {
+              "text": "Anthracyclines are on the synergy list, and liposomal forms gain further from heat-opened vessels."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cisplatin is the best known heat-synergistic drug; heat even partly reverses resistance to it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Heat works with "
+          },
+          {
+            "text": "platinums, alkylators, nitrosoureas, anthracyclines, bleomycin and mitomycin C",
+            "bold": true
+          },
+          {
+            "text": ", best when the drug is given just before or during heating. "
+          },
+          {
+            "text": "Vinca alkaloids show no synergy",
+            "bold": true
+          },
+          {
+            "text": ", etoposide is unpredictable, and most antimetabolites are merely additive."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Platinum, alkylators, anthracyclines: yes. Vincas: no."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Synergistic."
+            }
+          ],
+          "B": [
+            {
+              "text": "Synergistic."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct: no useful interaction."
+            }
+          ],
+          "D": [
+            {
+              "text": "Synergistic."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez and Brady 8e, chapter 27"
+          },
+          {
+            "source": "Issels RD et al. Lancet Oncol 2010;11:561-570"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "chemotherapy"
+      ],
+      "teaches": [
+        "b-ht-chemo"
+      ]
+    },
+    {
+      "id": "q-ht-cem",
+      "stem": [
+        {
+          "text": "During a deep heating session the T90 of the tumour stays at 42 °C for 40 minutes. What is the CEM43T90 for the session?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10 minutes"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "20 minutes"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "40 minutes"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "80 minutes"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "This uses R = 0.5, which applies only at or above 43 °C."
+            }
+          ],
+          "C": [
+            {
+              "text": "This ignores the temperature correction, as if 42 °C were 43 °C."
+            }
+          ],
+          "D": [
+            {
+              "text": "This doubles instead of reducing: below 43 °C the equivalent time falls."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Below 43 °C, "
+          },
+          {
+            "text": "R = 0.25",
+            "bold": true
+          },
+          {
+            "text": ". CEM43 = 40 × 0.25^(43 − 42) = 40 × 0.25 = "
+          },
+          {
+            "text": "10 minutes",
+            "bold": true
+          },
+          {
+            "text": ". Each degree below 43 °C cuts the equivalent time by a factor of 4; each degree above doubles it."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Below 43: divide by 4 per degree. Above 43: double per degree."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong R value."
+            }
+          ],
+          "C": [
+            {
+              "text": "No temperature correction."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong direction."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Sapareto SA, Dewey WC. Int J Radiat Oncol Biol Phys 1984;10:787-800"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "thermal-dose"
+      ],
+      "teaches": [
+        "b-ht-cem43",
+        "b-ht-arrhenius"
+      ]
+    },
+    {
+      "id": "q-ht-capacitive",
+      "stem": [
+        {
+          "text": "A 60-year-old woman with a BMI of 34 and stage IIIB cervical cancer is offered deep heat on an 8 MHz capacitive unit. What is the main physical problem likely to limit her treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The subcutaneous fat overheats because the electric field crosses it at right angles"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "8 MHz penetrates less than 1 cm, so the pelvis cannot be reached"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The water bolus reflects most of the energy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Capacitive units cannot be used with intracavitary thermometry"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Very high frequencies penetrate poorly, but 8 MHz is low and penetrates deep; depth is not the issue."
+            }
+          ],
+          "C": [
+            {
+              "text": "The bolus couples energy into the body and cools the skin; it does not reflect it."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cavity probes can be used with capacitive heating; thermometry is not the limiting factor."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In capacitive heating the field runs "
+          },
+          {
+            "text": "perpendicular to the skin",
+            "bold": true
+          },
+          {
+            "text": ", so current passes through the "
+          },
+          {
+            "text": "fat layer",
+            "bold": true
+          },
+          {
+            "text": ", which has low conductivity and poor perfusion and therefore "
+          },
+          {
+            "text": "overheats",
+            "bold": true
+          },
+          {
+            "text": ". In a patient with thick fat, pain or fat necrosis stops the power before the tumour is hot. Phased-array radiative systems, with a field running head to foot, heat deep pelvic tumours more evenly."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Capacitive: field across the fat; thin patients only."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Low frequency penetrates deep."
+            }
+          ],
+          "C": [
+            {
+              "text": "The bolus couples and cools."
+            }
+          ],
+          "D": [
+            {
+              "text": "Probes can be used."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Kok HP et al. Int J Hyperthermia 2020;37:711-741"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 27"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "devices"
+      ],
+      "teaches": [
+        "b-ht-capacitive",
+        "b-ht-approaches"
+      ]
+    },
+    {
+      "id": "q-ht-thermometry",
+      "stem": [
+        {
+          "text": "A physicist wants several temperature readings along one probe in the bladder during radiofrequency phased-array heating. Which probe type is suitable, and what precaution does it need?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Multi-sensor thermocouple, laid perpendicular to the electric field"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Multi-sensor thermocouple, laid parallel to the electric field to pick up its peaks"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Fibre-optic probe, shielded from ultrasound"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Infrared camera aimed at the skin over the bladder"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Parallel leads couple with the field: they distort it, heat up and give false readings."
+            }
+          ],
+          "C": [
+            {
+              "text": "Fibre-optic probes are fine in EM fields, but ultrasound is not used here and most give single readings."
+            }
+          ],
+          "D": [
+            {
+              "text": "Infrared thermography sees only the surface; it cannot measure inside the bladder."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Thermocouples",
+            "bold": true
+          },
+          {
+            "text": " give many readings along one probe, but their "
+          },
+          {
+            "text": "metal leads",
+            "bold": true
+          },
+          {
+            "text": " interact with the EM field unless they lie "
+          },
+          {
+            "text": "perpendicular to it",
+            "bold": true
+          },
+          {
+            "text": ". Fibre-optic sensors are almost immune to EM fields but can be disturbed by ultrasound or laser; high-resistance-lead thermistors are also EM-tolerant and can be pulled through a catheter to map a track. All need regular calibration."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Thermocouple: many points, metal leads, perpendicular to the field."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Parallel leads interfere."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong problem for RF heating."
+            }
+          ],
+          "D": [
+            {
+              "text": "Surface only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESHO quality assurance guidelines for deep hyperthermia (Bruggmoser 2012; Dobsicek Trefna 2019)"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 27"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "physics",
+        "thermometry"
+      ],
+      "teaches": [
+        "b-ht-thermometry"
+      ]
+    },
+    {
+      "id": "q-ht-dutch",
+      "stem": [
+        {
+          "text": "A 52-year-old woman has FIGO 2018 stage IIIB squamous cervical cancer and a creatinine clearance of 28 mL/min after stenting. Cisplatin is not safe. Which addition to radiation and brachytherapy has randomised evidence of a survival benefit?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Weekly locoregional deep hyperthermia"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Weekly carboplatin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Nimorazole"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Daily low-dose gemcitabine"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Carboplatin is often used as a substitute, but it has no randomised survival evidence in this setting."
+            }
+          ],
+          "C": [
+            {
+              "text": "Nimorazole has randomised evidence in head and neck cancer (DAHANCA 5), not cervix."
+            }
+          ],
+          "D": [
+            {
+              "text": "Gemcitabine was tested with cisplatin, not as a single agent in renal impairment."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In the "
+          },
+          {
+            "text": "Dutch Deep Hyperthermia Trial",
+            "bold": true
+          },
+          {
+            "text": ", adding five weekly sessions of deep heat to radiation for bulky cervical cancer raised "
+          },
+          {
+            "text": "3-year survival from 27% to 51%",
+            "bold": true
+          },
+          {
+            "text": ", and the gain held at "
+          },
+          {
+            "text": "12 years (37% vs 20%)",
+            "bold": true
+          },
+          {
+            "text": " without more late toxicity. Radiation plus heat is the standard in the Netherlands for women who cannot have cisplatin, though NCCN does not list it."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Dutch trial: 27 to 51% at 3 years."
+            }
+          ],
+          [
+            {
+              "text": "No cisplatin? Think heat."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "No randomised evidence."
+            }
+          ],
+          "C": [
+            {
+              "text": "Head and neck evidence."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not tested as a substitute."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "van der Zee J et al. Lancet 2000;355:1119-1125"
+          },
+          {
+            "source": "Franckena M et al. Int J Radiat Oncol Biol Phys 2008;70:1176-1182"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "treatment",
+        "cervix",
+        "trials"
+      ],
+      "teaches": [
+        "b-ht-dutch",
+        "b-ht-trials"
+      ]
+    },
+    {
+      "id": "q-ht-rtog",
+      "stem": [
+        {
+          "text": "RTOG 84-19 found no benefit from adding interstitial heat to interstitial brachytherapy. What is the accepted lesson from that trial?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The heat given was inadequate: almost no patients met the minimum heating standard"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Heat protects tumour cells through thermotolerance when combined with brachytherapy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Heat adds nothing to radiation in recurrent tumours"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Interstitial heat causes too much toxicity to be useful"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Thermotolerance is real, but it reduces direct heat killing, not radiosensitisation; it was not the explanation."
+            }
+          ],
+          "C": [
+            {
+              "text": "Later trials in re-irradiated breast cancer showed the biggest gains from heat, so a negative trial with poor heating does not prove this."
+            }
+          ],
+          "D": [
+            {
+              "text": "Toxicity was not the problem; quality of heating was."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Just "
+          },
+          {
+            "text": "1 of 173",
+            "bold": true
+          },
+          {
+            "text": " assessable patients was heated to the protocol's minimum, and the brachytherapy itself had quality problems: a trial that never delivered the intervention cannot show whether it works. With RTOG 81-04 (gain only in tumours under 3 cm) it pushed the field towards "
+          },
+          {
+            "text": "quality assurance guidelines and thermal dose prescription",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "A negative heat trial with poor heat is a non-trial."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not the reason."
+            }
+          ],
+          "C": [
+            {
+              "text": "Contradicted by later trials."
+            }
+          ],
+          "D": [
+            {
+              "text": "Toxicity was not the issue."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Emami B et al. Int J Radiat Oncol Biol Phys 1996;34:1097-1104"
+          },
+          {
+            "source": "Perez CA et al. Am J Clin Oncol 1991;14:133-141"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "trials",
+        "quality"
+      ],
+      "teaches": [
+        "b-ht-rtog"
+      ]
+    },
+    {
+      "id": "q-ht-breast",
+      "stem": [
+        {
+          "text": "A woman has a 4 cm chest wall recurrence 6 years after mastectomy and 50 Gy post-mastectomy radiation. She is offered re-irradiation to a limited dose. In the pooled randomised trials, what did adding superficial heat do in this setting?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Roughly doubled the complete response rate, with more skin blistering but no more late toxicity"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Improved complete response only in previously unirradiated lesions"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Improved overall survival but not local response"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Made no difference once thermal dose was accounted for"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "It is the reverse: the gain was concentrated in re-irradiated lesions where radiation dose was limited."
+            }
+          ],
+          "C": [
+            {
+              "text": "The trials measured local response; heat does not treat distant disease."
+            }
+          ],
+          "D": [
+            {
+              "text": "Thermal dose explained who did best (Jones 2005); it did not cancel the effect."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In Vernon's pooled analysis of five trials (306 women), complete response was "
+          },
+          {
+            "text": "59% versus 41%",
+            "bold": true
+          },
+          {
+            "text": " overall. The gain came from lesions in "
+          },
+          {
+            "text": "previously irradiated",
+            "bold": true
+          },
+          {
+            "text": " areas treated with low re-irradiation doses ("
+          },
+          {
+            "text": "57% versus 31%",
+            "bold": true
+          },
+          {
+            "text": "), while unirradiated lesions given radical doses did about the same with or without heat (63% vs 60%). Blistering rose (11% vs 2%) without more late toxicity. Jones 2005 confirmed the largest gain in re-irradiated tumours (68% vs 23%)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Re-irradiation plus heat: about double the complete response."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "The reverse."
+            }
+          ],
+          "C": [
+            {
+              "text": "Local, not survival, endpoint."
+            }
+          ],
+          "D": [
+            {
+              "text": "Thermal dose predicted response."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Vernon CC et al. Int J Radiat Oncol Biol Phys 1996;35:731-744"
+          },
+          {
+            "source": "Jones EL et al. J Clin Oncol 2005;23:3079-3085"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "breast",
+        "re-irradiation"
+      ],
+      "teaches": [
+        "b-ht-trials",
+        "b-ht-other",
+        "b-ht-dosetrials"
+      ]
+    },
+    {
+      "id": "q-ht-eortc",
+      "stem": [
+        {
+          "text": "In EORTC 62961, what was added to neoadjuvant and adjuvant etoposide, ifosfamide and doxorubicin for high-risk soft tissue sarcoma, and what did it achieve?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Regional RF hyperthermia; better local progression-free and overall survival"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Isolated limb perfusion with melphalan; better limb salvage only"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Preoperative radiation; fewer local recurrences only"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Regional hyperthermia; better response but worse wound complications and no survival gain"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Isolated limb perfusion is a different, non-randomised limb-salvage tool for extremity sarcoma."
+            }
+          ],
+          "C": [
+            {
+              "text": "Radiation was given where indicated in both arms; it was not the randomised question."
+            }
+          ],
+          "D": [
+            {
+              "text": "The early report showed local benefit; long-term follow-up added an overall survival benefit."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "341 patients",
+            "bold": true
+          },
+          {
+            "text": " with high-risk (5 cm or larger, grade 2-3, deep) sarcoma were randomised to EIA with or without "
+          },
+          {
+            "text": "regional RF heat",
+            "bold": true
+          },
+          {
+            "text": ". Heat improved "
+          },
+          {
+            "text": "local progression-free survival (HR about 0.65)",
+            "bold": true
+          },
+          {
+            "text": " and, at over 11 years, "
+          },
+          {
+            "text": "overall survival (HR about 0.73; 10-year 53% vs 43%)",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "EORTC 62961: EIA plus heat, sarcoma, survival gain."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Different technique."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the question."
+            }
+          ],
+          "D": [
+            {
+              "text": "Survival improved."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Issels RD et al. Lancet Oncol 2010;11:561-570"
+          },
+          {
+            "source": "Issels RD et al. JAMA Oncol 2018;4:483-492"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "trials",
+        "sarcoma",
+        "chemotherapy"
+      ],
+      "teaches": [
+        "b-ht-eortc"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ht-range",
+      "front": [
+        {
+          "text": "Temperature range of moderate (non-ablative) hyperthermia?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 39 to 45 °C, usually an hour per session, combined with RT or chemotherapy."
+        }
+      ],
+      "sourceBlockId": "b-ht-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-cycle",
+      "front": [
+        {
+          "text": "Cell cycle phase resistant to radiation but sensitive to heat?"
+        }
+      ],
+      "back": [
+        {
+          "text": "S phase."
+        }
+      ],
+      "sourceBlockId": "b-ht-complement",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-tol",
+      "front": [
+        {
+          "text": "Why are heat sessions spaced 48 to 72 hours apart?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Thermotolerance (HSP-mediated) lasts days and blunts direct heat killing."
+        }
+      ],
+      "sourceBlockId": "b-ht-tolerance",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-ter",
+      "front": [
+        {
+          "text": "Define thermal enhancement ratio (TER)."
+        }
+      ],
+      "back": [
+        {
+          "text": "RT dose for an effect alone ÷ RT dose for the same effect with heat. Tumours mostly above 1.5 to 2; normal tissue lower."
+        }
+      ],
+      "sourceBlockId": "b-ht-ter",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-vinca",
+      "front": [
+        {
+          "text": "Drug class with no useful heat interaction?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Vinca alkaloids (etoposide unpredictable; antimetabolites additive)."
+        }
+      ],
+      "sourceBlockId": "b-ht-chemo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-break",
+      "front": [
+        {
+          "text": "Arrhenius break point in human cells, and the rate change per 1 °C on each side?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 43.5 to 44 °C. Above: killing rate doubles per 1 °C. Below: falls 4 to 8 fold per 1 °C drop."
+        }
+      ],
+      "sourceBlockId": "b-ht-arrhenius",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-cem",
+      "front": [
+        {
+          "text": "CEM43 formula and R values?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CEM43 = Σ t × R^(43 − T); R = 0.5 at or above 43 °C, 0.25 below (Sapareto and Dewey 1984)."
+        }
+      ],
+      "sourceBlockId": "b-ht-cem43",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-t90",
+      "front": [
+        {
+          "text": "What is T90?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The temperature reached or exceeded at 90% of measured tumour points (the cool end of the distribution)."
+        }
+      ],
+      "sourceBlockId": "b-ht-descriptors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-jones",
+      "front": [
+        {
+          "text": "Jones 2005 thermal dose trial: CEM43T90 and complete response?"
+        }
+      ],
+      "back": [
+        {
+          "text": "0.74 vs 14.3 minutes; complete response 42% vs 66%."
+        }
+      ],
+      "sourceBlockId": "b-ht-dosetrials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-deep",
+      "front": [
+        {
+          "text": "Deep regional radiative hyperthermia: frequency and principle?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 60 to 150 MHz phased-array antenna rings; phase and amplitude steering of a 10 to 15 cm focus."
+        }
+      ],
+      "sourceBlockId": "b-ht-approaches",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-cap",
+      "front": [
+        {
+          "text": "Main limitation of capacitive RF heating?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Field perpendicular to skin overheats subcutaneous fat; poor in patients with thick fat."
+        }
+      ],
+      "sourceBlockId": "b-ht-capacitive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-limits",
+      "front": [
+        {
+          "text": "Temperature goals during a session?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumour above about 40 °C; normal tissue below about 43 to 44 °C."
+        }
+      ],
+      "sourceBlockId": "b-ht-thermometry",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-tc",
+      "front": [
+        {
+          "text": "Thermocouple precaution in EM heating?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Lay metal leads perpendicular to the electric field."
+        }
+      ],
+      "sourceBlockId": "b-ht-thermometry",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-rtog",
+      "front": [
+        {
+          "text": "RTOG 84-19 adequacy of heating?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Only 1 of 173 evaluable patients met minimum heating criteria: the trial could not answer its question."
+        }
+      ],
+      "sourceBlockId": "b-ht-rtog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-dutch",
+      "front": [
+        {
+          "text": "Dutch Deep Hyperthermia Trial, cervix: 3-year and 12-year OS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3-year 51% vs 27%; 12-year 37% vs 20%; no extra late toxicity."
+        }
+      ],
+      "sourceBlockId": "b-ht-dutch",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-cochrane",
+      "front": [
+        {
+          "text": "Cochrane cervix (Lutgens 2010): effect sizes for heat plus RT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Residual tumour RR 0.56, local recurrence HR 0.48, OS HR 0.67; 6 small trials, 74% IIIB."
+        }
+      ],
+      "sourceBlockId": "b-ht-cervix-now",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-vernon",
+      "front": [
+        {
+          "text": "Pooled breast trials (Vernon 1996): complete response?"
+        }
+      ],
+      "back": [
+        {
+          "text": "59% vs 41% overall; previously irradiated lesions 57% vs 31%; no gain in unirradiated lesions."
+        }
+      ],
+      "sourceBlockId": "b-ht-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-eortc",
+      "front": [
+        {
+          "text": "EORTC 62961: HRs for local PFS and OS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Local PFS HR about 0.65; OS HR about 0.73 (10-year 53% vs 43%)."
+        }
+      ],
+      "sourceBlockId": "b-ht-eortc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ht-ovhipec",
+      "front": [
+        {
+          "text": "OVHIPEC-1: median OS with cisplatin HIPEC at interval debulking?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 46 vs 34 months (HR for recurrence or death 0.66)."
+        }
+      ],
+      "sourceBlockId": "b-ht-bladder",
+      "kind": "manual"
+    }
+  ]
+}

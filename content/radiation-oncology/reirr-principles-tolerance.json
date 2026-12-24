@@ -1,0 +1,1699 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "reirr-principles-tolerance",
+  "title": "Reirradiation: ESTRO-EORTC definitions, tissue recovery and cumulative EQD2",
+  "book": "perez-brady-8e",
+  "chapter": 28,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 32
+   },
+   {
+    "segment": "practice",
+    "minutes": 16
+   }
+  ],
+  "aliases": [
+   "Re-irradiation principles",
+   "Retreatment radiotherapy",
+   "Cumulative dose summation",
+   "Type 1 and type 2 reirradiation",
+   "Spinal cord reirradiation tolerance"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1976,
+   "to": 2001
+  },
+  "guidelines": [
+   "ESTRO-EORTC reirradiation consensus: definitions, reporting, decisions (Andratschke, Lancet Oncol 2022)",
+   "HyTEC spine SBRT reirradiation (Sahgal 2012; HyTEC, IJROBP 2021)",
+   "QUANTEC (IJROBP 2010)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-rp-type",
+  "q-rp-cord"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-rp-defs",
+   "level": 1,
+   "text": "What counts as reirradiation: the ESTRO-EORTC 2022 definitions",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-rp-why",
+   "content": [
+    {
+     "text": "More patients now live long enough to need a second course of radiation in a region already treated: a local or regional relapse, a "
+    },
+    {
+     "text": "second primary",
+     "bold": true
+    },
+    {
+     "text": " in the same field, a new metastasis next to an old one, or a benign condition. For palliation, such as a painful bone metastasis, a second course is routine and low risk. The hard problem is the "
+    },
+    {
+     "text": "curative-intent, high-dose",
+     "bold": true
+    },
+    {
+     "text": " second course, where the cumulative dose to some normal tissue goes well beyond what a single course would allow. The evidence is thin: mostly retrospective series and single-arm phase II trials, very few randomised trials, and no agreed way of recording what was done. That is why practice varies so much between centres."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-rp-defs-table",
+   "caption": "ESTRO-EORTC consensus terms for a new course near an old one (Andratschke, Lancet Oncol 2022)",
+   "rowHeaders": true,
+   "columns": [
+    "Term",
+    "Do the irradiated volumes overlap?",
+    "Concern about cumulative dose?",
+    "Example"
+   ],
+   "rows": [
+    {
+     "id": "r-rp-defs-table-t1",
+     "cells": [
+      [
+       {
+        "text": "Reirradiation type 1",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Yes, geometric overlap with an earlier course"
+       }
+      ],
+      [
+       {
+        "text": "Not required: overlap alone makes it type 1"
+       }
+      ],
+      [
+       {
+        "text": "Recurrent neck node inside the old 70 Gy volume"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-defs-table-t2",
+     "cells": [
+      [
+       {
+        "text": "Reirradiation type 2",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "No"
+       }
+      ],
+      [
+       {
+        "text": "Yes, the summed dose to an organ raises toxicity concern"
+       }
+      ],
+      [
+       {
+        "text": "A new lung tumour in the other lobe, where the whole-lung or cord dose adds up"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-defs-table-roi",
+     "cells": [
+      [
+       {
+        "text": "Repeat organ irradiation",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "No"
+       }
+      ],
+      [
+       {
+        "text": "No"
+       }
+      ],
+      [
+       {
+        "text": "A second small SBRT target in the liver far from the first"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rp-type2",
+   "content": [
+    {
+     "text": "The point of the framework is that "
+    },
+    {
+     "text": "overlap is not the test",
+     "bold": true
+    },
+    {
+     "text": ". A second course can be type 2 reirradiation with no overlapping field at all, because organs like the lung, the spinal cord or the bowel respond to the dose they receive in total, wherever the beams entered. Conversely, any overlap with a previously irradiated volume counts as type 1 even if the organ doses look harmless. Naming the type tells the team which checks to run: type 1 needs a careful look at tissues inside the old high-dose region; type 2 needs organ-level summation."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rp-report",
+   "content": [
+    {
+     "text": "The same consensus asks every reirradiation to be "
+    },
+    {
+     "text": "recorded",
+     "bold": true
+    },
+    {
+     "text": " in a standard way, so that series can be compared: for each previous course, the dates, dose and fractionation, technique, target and organ doses, and the toxicity it caused; the "
+    },
+    {
+     "text": "interval",
+     "bold": true
+    },
+    {
+     "text": " between courses; the "
+    },
+    {
+     "text": "intent",
+     "bold": true
+    },
+    {
+     "text": " (curative or palliative); any concurrent systemic therapy; and exactly "
+    },
+    {
+     "text": "how doses were summed",
+     "bold": true
+    },
+    {
+     "text": " (point or voxel, rigid or deformable registration, the alpha/beta values and any recovery allowance). The EORTC/ESTRO "
+    },
+    {
+     "text": "ReCare",
+     "bold": true
+    },
+    {
+     "text": " cohort study is collecting real-world data recorded this way."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-rp-defs-pearl",
+   "content": [
+    {
+     "text": "Name the type before you plan.",
+     "bold": true
+    },
+    {
+     "text": " Type 1 means overlap; type 2 means no overlap but an organ that adds up the dose. Both need prior plans and dose summation; only repeat organ irradiation does not."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rp-q-type",
+   "questionId": "q-rp-type"
+  },
+  {
+   "type": "heading",
+   "id": "h-rp-recovery",
+   "level": 1,
+   "text": "How tissues recover: early versus late, organ by organ",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-rp-general",
+   "content": [
+    {
+     "text": "Tissues differ in what a second course costs them. "
+    },
+    {
+     "text": "Rapidly renewing tissues",
+     "bold": true
+    },
+    {
+     "text": " (skin, mucosa) repopulate within weeks to months, so acute reactions to a second course look much like those of the first, unless the first left chronic ulceration. "
+    },
+    {
+     "text": "Late-reacting tissues",
+     "bold": true
+    },
+    {
+     "text": " recover only partly, and some not at all. The single best predictor of serious harm after head and neck reirradiation is "
+    },
+    {
+     "text": "how much damage the first course caused",
+     "bold": true
+    },
+    {
+     "text": " (Lee et al.), and connective and vascular tissue recovers less than epithelium. Fibrosis and vascular injury can go on "
+    },
+    {
+     "text": "progressing for years",
+     "bold": true
+    },
+    {
+     "text": ", so a long interval is not always protective."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rp-cord",
+   "content": [
+    {
+     "text": "The spinal cord has the best data. In "
+    },
+    {
+     "text": "rhesus monkeys (Ang et al.)",
+     "bold": true
+    },
+    {
+     "text": ", 44 Gy at 2.2 Gy per fraction was followed after 1, 2 or 3 years by a second course of 57.2 or 66 Gy. Few animals developed myelopathy, and modelling suggested the cord had recovered about "
+    },
+    {
+     "text": "three quarters of the first dose by 1 year, more by 2 years and nearly all by 3 years",
+     "bold": true
+    },
+    {
+     "text": ": cumulative tolerance of roughly 1.5 to 1.7 times a single course. Human series agree that myelopathy is rare when the "
+    },
+    {
+     "text": "cumulative BED stays at or below about 135.5 Gy2 (EQD2 about 68 Gy)",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "no single course exceeds about 98 Gy2 (EQD2 about 49 Gy)",
+     "bold": true
+    },
+    {
+     "text": " and the "
+    },
+    {
+     "text": "interval is at least 6 months",
+     "bold": true
+    },
+    {
+     "text": " (Nieder 2006). For "
+    },
+    {
+     "text": "SBRT after conventional radiation",
+     "bold": true
+    },
+    {
+     "text": ", Sahgal (2012) and HyTEC (2021) keep the thecal sac point maximum to about "
+    },
+    {
+     "text": "20 to 25 Gy EQD2",
+     "bold": true
+    },
+    {
+     "text": " for the SBRT course and "
+    },
+    {
+     "text": "about 70 Gy EQD2",
+     "bold": true
+    },
+    {
+     "text": " cumulative, with the SBRT share no more than about half and at least 5 months between courses. Fuller detail is in the note 'Brain, optic pathway, brainstem, cochlea and spinal cord: dose limits for conventional RT, SRS and SBRT'."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-rp-organ-table",
+   "caption": "What is known about recovery, organ by organ (doses are cumulative EQD2 unless stated)",
+   "rowHeaders": true,
+   "columns": [
+    "Organ",
+    "What the data show",
+    "Working rule (source)"
+   ],
+   "rows": [
+    {
+     "id": "r-rp-organ-table-skin",
+     "cells": [
+      [
+       {
+        "text": "Skin and mucosa"
+       }
+      ],
+      [
+       {
+        "text": "Acute reactions to a second course are no worse than the first; recovery near complete in months"
+       }
+      ],
+      [
+       {
+        "text": "Re-treat if the first course left no chronic ulcer or necrosis"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-organ-table-cord",
+     "cells": [
+      [
+       {
+        "text": "Spinal cord"
+       }
+      ],
+      [
+       {
+        "text": "Substantial recovery from 1 to 3 years in primates; myelopathy rare under the limits shown"
+       }
+      ],
+      [
+       {
+        "text": "Cumulative BED 135.5 Gy2 or less, each course 98 Gy2 or less, interval 6 months or more (Nieder); SBRT rules (Sahgal, HyTEC)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-organ-table-brain",
+     "cells": [
+      [
+       {
+        "text": "Brain, brainstem, optic pathway"
+       }
+      ],
+      [
+       {
+        "text": "No animal data; clinical series of glioma, meningioma, metastases and nasopharynx (temporal lobe)"
+       }
+      ],
+      [
+       {
+        "text": "One Swiss series: brain up to about 120 Gy, brainstem under 100 Gy, chiasm and optic nerves under 75 Gy (alpha/beta 2) without severe harm; treat these as ceilings, not targets"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-organ-table-artery",
+     "cells": [
+      [
+       {
+        "text": "Aorta and large arteries"
+       }
+      ],
+      [
+       {
+        "text": "Fatal aortic events in about a quarter of lung reirradiation patients whose summed dose to 1 cm³ of aorta reached 120 Gy, none below (Evans)"
+       }
+      ],
+      [
+       {
+        "text": "Keep summed aortic and carotid dose under about 120 Gy (physical sum)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-organ-table-lung",
+     "cells": [
+      [
+       {
+        "text": "Lung"
+       }
+      ],
+      [
+       {
+        "text": "Partial recovery in animals; central airways and oesophagus poorly studied"
+       }
+      ],
+      [
+       {
+        "text": "Central overlap is the danger: fistula and haemoptysis may be tumour or treatment"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-organ-table-heart",
+     "cells": [
+      [
+       {
+        "text": "Heart"
+       }
+      ],
+      [
+       {
+        "text": "Rats: reirradiation tolerance fell when the interval exceeded about 6 months and with a higher first dose"
+       }
+      ],
+      [
+       {
+        "text": "No clinical rule; assume little recovery"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-organ-table-bladder",
+     "cells": [
+      [
+       {
+        "text": "Bladder and kidney"
+       }
+      ],
+      [
+       {
+        "text": "Mice: no long-term bladder recovery up to 9 months; kidney damage progresses with time in rodents and pigs"
+       }
+      ],
+      [
+       {
+        "text": "Assume no recovery; avoid whole-bladder and repeat renal exposure"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-rp-time-pearl",
+   "content": [
+    {
+     "text": "Time helps the cord, not the kidney.",
+     "bold": true
+    },
+    {
+     "text": " For cord and mucosa a longer interval buys tolerance. For kidney, bladder and heart, injury keeps progressing, so a long gap earns no credit."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rp-cbos",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "carotid artery",
+     "bold": true
+    },
+    {
+     "text": " is the organ that kills after head and neck reirradiation. "
+    },
+    {
+     "text": "Carotid blowout syndrome",
+     "bold": true
+    },
+    {
+     "text": " is sudden rupture, usually heralded by a small sentinel bleed. A pooled analysis of 381 patients given CyberKnife reirradiation in seven Japanese centres (Yamazaki) found blowout in "
+    },
+    {
+     "text": "about 8%",
+     "bold": true
+    },
+    {
+     "text": ", a median of 5 months after treatment, and about "
+    },
+    {
+     "text": "two thirds of those patients died",
+     "bold": true
+    },
+    {
+     "text": ". Their "
+    },
+    {
+     "text": "CBOS index",
+     "bold": true
+    },
+    {
+     "text": " scores one point each for "
+    },
+    {
+     "text": "carotid invasion of more than 180°",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "ulceration",
+     "bold": true
+    },
+    {
+     "text": " of the tumour and "
+    },
+    {
+     "text": "irradiation of the nodal area",
+     "bold": true
+    },
+    {
+     "text": "; risk rises with the score. For SBRT reirradiation, HyTEC links carotid bleeding to the new course's carotid maximum (see 'Head, neck and chest: dose limits for salivary glands, larynx, lung, heart and oesophagus'). A high score argues for fractionated rather than single or few large fractions, early vascular assessment, and a frank conversation with the patient."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rp-q-cord",
+   "questionId": "q-rp-cord"
+  },
+  {
+   "type": "question",
+   "id": "b-rp-q-artery",
+   "questionId": "q-rp-artery"
+  },
+  {
+   "type": "heading",
+   "id": "h-rp-sum",
+   "level": 1,
+   "text": "Adding up the dose: cumulative EQD2 in practice",
+   "minutes": 8
+  },
+  {
+   "type": "table",
+   "id": "b-rp-steps",
+   "caption": "Five steps to summing doses before a second course",
+   "rowHeaders": true,
+   "columns": [
+    "Step",
+    "What to do",
+    "Where it goes wrong"
+   ],
+   "rows": [
+    {
+     "id": "r-rp-steps-get",
+     "cells": [
+      [
+       {
+        "text": "1. Get the old plan"
+       }
+      ],
+      [
+       {
+        "text": "Request DICOM CT, structures and dose for every earlier course; failing that, the chart (dose, fractions, fields, dates) and portal or simulator films"
+       }
+      ],
+      [
+       {
+        "text": "A 2D or cobalt plan with no dose file: assume an organ inside the old field got the full prescription"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-steps-reg",
+     "cells": [
+      [
+       {
+        "text": "2. Register"
+       }
+      ],
+      [
+       {
+        "text": "Bring the old CT onto the new one: rigid near bone, deformable for soft tissue; check by eye"
+       }
+      ],
+      [
+       {
+        "text": "Weight loss, surgery, flaps and atelectasis move organs; deformable maps can look right and be wrong"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-steps-conv",
+     "cells": [
+      [
+       {
+        "text": "3. Convert"
+       }
+      ],
+      [
+       {
+        "text": "Convert each course to EQD2 for each organ with its own alpha/beta (cord and brain about 2, most late tissues about 3), voxel by voxel or on the metric that matters (Dmax, D0.03 cm³, mean)"
+       }
+      ],
+      [
+       {
+        "text": "Adding physical doses given at different fraction sizes"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-steps-rec",
+     "cells": [
+      [
+       {
+        "text": "4. Decide recovery"
+       }
+      ],
+      [
+       {
+        "text": "State the recovery credit per organ and interval, or none"
+       }
+      ],
+      [
+       {
+        "text": "Giving credit to organs that do not recover (kidney, bladder, heart)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-steps-lim",
+     "cells": [
+      [
+       {
+        "text": "5. Set new limits"
+       }
+      ],
+      [
+       {
+        "text": "New-course limit = cumulative limit minus the prior EQD2 (after any credit); convert back to physical dose per fraction for the new schedule"
+       }
+      ],
+      [
+       {
+        "text": "Forgetting to convert back, so the new plan is checked against the wrong scale"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rp-worked",
+   "content": [
+    {
+     "text": "Worked example.",
+     "bold": true
+    },
+    {
+     "text": " A man treated 2 years ago with 70 Gy in 35 fractions for a laryngeal cancer has a neck recurrence. His old plan shows a cord maximum of "
+    },
+    {
+     "text": "45 Gy in 35 fractions",
+     "bold": true
+    },
+    {
+     "text": " (1.29 Gy per fraction). With alpha/beta 2: EQD2 = 45 × (1.29 + 2) / (2 + 2) = "
+    },
+    {
+     "text": "about 37 Gy",
+     "bold": true
+    },
+    {
+     "text": ". Using the Nieder cumulative ceiling of about 68 Gy EQD2, the new course may add "
+    },
+    {
+     "text": "about 31 Gy EQD2",
+     "bold": true
+    },
+    {
+     "text": " to the cord maximum. The new prescription is 60 Gy in 30 fractions. If the cord receives x Gy per fraction for 30 fractions, 30x(x + 2)/4 must stay at or below 31, which gives x of about "
+    },
+    {
+     "text": "1.26 Gy",
+     "bold": true
+    },
+    {
+     "text": ": a "
+    },
+    {
+     "text": "cord maximum of about 38 Gy physical",
+     "bold": true
+    },
+    {
+     "text": " in the new plan. Note the interval (over 6 months) and the single-course limit (each under 49 Gy EQD2) are also met. Write every assumption on the plan."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-rp-img-isotoxic",
+   "kind": "scan",
+   "asset": {
+    "sha256": "02be92dbe54551ecac35a084621913161e5cb0144c91f7a41007c0d32fc31972",
+    "width": 722,
+    "height": 387
+   },
+   "alt": "Top left and top right: axial pelvic CT with colour dose wash around a pelvic target beside the hip, the left plan with a larger and hotter high-dose region than the right. Bottom left: the same slice with the difference between the two plans shaded in red and orange. Bottom right: a line-dose graph across the target, a blue curve peaking near 63 Gy and an orange curve peaking near 37 Gy, both falling steeply to either side.",
+   "caption": "Planning a pelvic SBRT reirradiation on top of the old dose. The previous course was mapped onto the new CT by deformable registration and used as a background dose, voxel by voxel in EQD2. The left plan escalates to 50 Gy in 5 while still meeting cumulative organ limits; the right is a 30 Gy plan; the line profile (bottom right) shows how much more tumour dose the isotoxic plan gives along the white line. In this study the vessels and sacral plexus were most often the limiting organs.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Isotoxic pelvic SBRT reirradiation planned on mapped background dose (Figure 1)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12775924/",
+    "licence": "cc-by-4.0",
+    "credit": "Scan and graph: Phys Imaging Radiat Oncol 2025;37:100889, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "trap",
+   "id": "b-rp-sum-trap",
+   "title": "Where people go wrong: trusting the summed number",
+   "content": [
+    {
+     "text": "Three traps. "
+    },
+    {
+     "text": "Adding physical doses",
+     "bold": true
+    },
+    {
+     "text": " from courses given at different fraction sizes gives a meaningless total; convert first. "
+    },
+    {
+     "text": "Adding two point maxima",
+     "bold": true
+    },
+    {
+     "text": " assumes both hot spots sit in the same voxel; that is safe but can be too cautious, while voxel summation after deformable registration is more exact but carries registration error of several millimetres. And the "
+    },
+    {
+     "text": "LQ model is least reliable at very large fraction sizes",
+     "bold": true
+    },
+    {
+     "text": ", so an SBRT EQD2 is an estimate. In a 2026 multicentre benchmark of thoracic reirradiation, centres mapping the same old dose produced visibly different cumulative organ doses, most of all where the anatomy had changed."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rp-q-calc",
+   "questionId": "q-rp-calc"
+  },
+  {
+   "type": "india",
+   "id": "b-rp-india",
+   "content": [
+    {
+     "text": "In India the first course was often given "
+    },
+    {
+     "text": "at another centre, years earlier, on a cobalt unit or a 2D plan",
+     "bold": true
+    },
+    {
+     "text": ", and the patient arrives with a discharge summary rather than a dose file. Ask the family for the treatment card and any simulator or portal films, write to the first centre for the plan, and record what could not be found. Where only the prescription is known, assume any organ "
+    },
+    {
+     "text": "inside the old field received the full prescribed dose",
+     "bold": true
+    },
+    {
+     "text": " and give no recovery credit you cannot justify. When you plan a first course yourself, export and keep the DICOM plan and give the patient a written summary of dose, fractions, fields and dates: it is the record the next radiation oncologist will need."
+    }
+   ],
+   "sources": [
+    "Andratschke N et al. ESTRO-EORTC reirradiation consensus, Lancet Oncol 2022",
+    "Nieder C et al. Int J Radiat Oncol Biol Phys 2006 (cord reirradiation risk model)"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rp-q-physical",
+   "questionId": "q-rp-physical"
+  },
+  {
+   "type": "heading",
+   "id": "h-rp-decide",
+   "level": 1,
+   "text": "Deciding whether and how to re-treat",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-rp-select",
+   "content": [
+    {
+     "text": "Before offering a second course, check five things. "
+    },
+    {
+     "text": "One:",
+     "bold": true
+    },
+    {
+     "text": " the first course did not already exceed tolerance; review the old plan and the late effects it left (fibrosis, fistula, necrosis, cranial nerve palsy). "
+    },
+    {
+     "text": "Two:",
+     "bold": true
+    },
+    {
+     "text": " the patient is fit enough, with a reasonable performance status. "
+    },
+    {
+     "text": "Three:",
+     "bold": true
+    },
+    {
+     "text": " there is "
+    },
+    {
+     "text": "no less toxic option",
+     "bold": true
+    },
+    {
+     "text": " that does the job as well, such as salvage surgery, systemic therapy or symptom care alone. "
+    },
+    {
+     "text": "Four:",
+     "bold": true
+    },
+    {
+     "text": " the doses can be "
+    },
+    {
+     "text": "summed reliably",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Five:",
+     "bold": true
+    },
+    {
+     "text": " the expected gain outweighs the risk to function and quality of life, discussed openly. Prognosis is better with a "
+    },
+    {
+     "text": "longer interval",
+     "bold": true
+    },
+    {
+     "text": ", a "
+    },
+    {
+     "text": "second primary",
+     "bold": true
+    },
+    {
+     "text": " rather than a recurrence, a "
+    },
+    {
+     "text": "resectable",
+     "bold": true
+    },
+    {
+     "text": " tumour, small volume and no organ dysfunction from the first course."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rp-fx",
+   "content": [
+    {
+     "text": "How to fractionate follows radiobiology. "
+    },
+    {
+     "text": "Small targets",
+     "bold": true
+    },
+    {
+     "text": " tolerate larger fractions, so SBRT or radiosurgery suits a small recurrence away from hollow organs and great vessels. "
+    },
+    {
+     "text": "Large volumes",
+     "bold": true
+    },
+    {
+     "text": " are safer with "
+    },
+    {
+     "text": "hyperfractionation",
+     "bold": true
+    },
+    {
+     "text": " (about 1.2 to 1.5 Gy twice daily, at least 6 hours apart), which spares late-reacting tissue; the only randomised test, in recurrent nasopharyngeal cancer, favoured it. Keep targets "
+    },
+    {
+     "text": "tight",
+     "bold": true
+    },
+    {
+     "text": ": the recurrent GTV with a small margin, and "
+    },
+    {
+     "text": "no elective nodal irradiation",
+     "bold": true
+    },
+    {
+     "text": ". Concurrent chemotherapy adds response but also toxicity."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-rp-tools",
+   "caption": "Techniques used for reirradiation and their catch",
+   "rowHeaders": true,
+   "columns": [
+    "Technique",
+    "Where it helps",
+    "The catch"
+   ],
+   "rows": [
+    {
+     "id": "r-rp-tools-imrt",
+     "cells": [
+      [
+       {
+        "text": "IMRT or VMAT with daily image guidance"
+       }
+      ],
+      [
+       {
+        "text": "Most curative head and neck, pelvic and thoracic courses"
+       }
+      ],
+      [
+       {
+        "text": "Mucosa and connective tissue in the PTV still get the full cumulative dose"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-tools-sbrt",
+     "cells": [
+      [
+       {
+        "text": "SBRT or radiosurgery"
+       }
+      ],
+      [
+       {
+        "text": "Small recurrences; spine; brain; peripheral lung"
+       }
+      ],
+      [
+       {
+        "text": "Hollow organs and arteries next to the target (larynx, hypopharynx, carotid, central airways)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-tools-protons",
+     "cells": [
+      [
+       {
+        "text": "Protons"
+       }
+      ],
+      [
+       {
+        "text": "Sparing low-dose regions beyond the target"
+       }
+      ],
+      [
+       {
+        "text": "No less risk inside the target; severe and fatal toxicity reported"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-tools-brachy",
+     "cells": [
+      [
+       {
+        "text": "Brachytherapy and IORT"
+       }
+      ],
+      [
+       {
+        "text": "Breast after repeat lumpectomy; selected head and neck, rectal and gynaecological recurrences"
+       }
+      ],
+      [
+       {
+        "text": "Needs access to the tumour and expertise"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rp-tools-ht",
+     "cells": [
+      [
+       {
+        "text": "Hyperthermia with radiation"
+       }
+      ],
+      [
+       {
+        "text": "Superficial recurrences such as chest wall breast cancer"
+       }
+      ],
+      [
+       {
+        "text": "Few centres offer it"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rp-protons",
+   "content": [
+    {
+     "text": "Conformal tools reduce, but do not remove, risk. With "
+    },
+    {
+     "text": "proton reirradiation",
+     "bold": true
+    },
+    {
+     "text": " of head and neck cancer, severe toxicity was reported in about 15% acutely and 25% late, including deaths. In a multicentre series of 57 patients given proton reirradiation for lung cancer, "
+    },
+    {
+     "text": "six died of treatment",
+     "bold": true
+    },
+    {
+     "text": "; grade 3 or worse toxicity was commoner with overlap of the central airways, higher oesophageal and heart doses, and concurrent chemotherapy. Some tissue in or next to the target always receives a high cumulative dose."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-rp-trap-can",
+   "title": "Where people go wrong: re-treating because the plan passes",
+   "content": [
+    {
+     "text": "A plan that meets every cumulative limit is not by itself a reason to treat. If the patient will die of distant disease within months, or the first course left an organ barely working (a feeding tube, a tracheostomy, a necrotic mandible), reirradiation may add toxicity without adding life. The decision comes first; the dose summation only says whether it is feasible."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rp-q-select",
+   "questionId": "q-rp-select"
+  },
+  {
+   "type": "question",
+   "id": "b-rp-q-fx",
+   "questionId": "q-rp-fx"
+  },
+  {
+   "type": "summary",
+   "id": "b-rp-summary",
+   "points": [
+    {
+     "id": "p-rp1",
+     "text": [
+      {
+       "text": "ESTRO-EORTC 2022: type 1 = overlap with an old irradiated volume; type 2 = no overlap but cumulative-dose concern; repeat organ irradiation = neither."
+      }
+     ]
+    },
+    {
+     "id": "p-rp2",
+     "text": [
+      {
+       "text": "Record prior courses, interval, intent, systemic therapy and how doses were summed (ReCare collects this)."
+      }
+     ]
+    },
+    {
+     "id": "p-rp3",
+     "text": [
+      {
+       "text": "Skin and mucosa recover; cord recovers partly over 1 to 3 years; kidney, bladder and heart do not."
+      }
+     ]
+    },
+    {
+     "id": "p-rp4",
+     "text": [
+      {
+       "text": "Cord: cumulative BED 135.5 Gy2 or less (EQD2 about 68), each course 98 Gy2 or less, interval 6 months or more; SBRT reirradiation thecal sac 20 to 25 Gy EQD2, cumulative about 70."
+      }
+     ]
+    },
+    {
+     "id": "p-rp5",
+     "text": [
+      {
+       "text": "Aorta and carotid: summed dose to 1 cm³ under about 120 Gy; carotid blowout about 8% after head and neck SBRT reirradiation, often fatal."
+      }
+     ]
+    },
+    {
+     "id": "p-rp6",
+     "text": [
+      {
+       "text": "Sum in EQD2 per organ with its own alpha/beta; never add physical doses at different fraction sizes."
+      }
+     ]
+    },
+    {
+     "id": "p-rp7",
+     "text": [
+      {
+       "text": "Select on interval, resectability, new primary vs recurrence, organ function and the existence of gentler options."
+      }
+     ]
+    },
+    {
+     "id": "p-rp8",
+     "text": [
+      {
+       "text": "Small volume: larger fractions or SBRT; large volume: hyperfractionation; tight targets, no elective nodes."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-rp-type",
+   "stem": "A man had SBRT for a right upper lobe lung cancer two years ago. A new primary appears in the left lower lobe; the planned fields do not overlap the old ones, but the combined mean lung dose and the summed cord dose are close to limits. How does the ESTRO-EORTC 2022 consensus classify the new course?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Not reirradiation, because there is no overlap"
+    },
+    {
+     "key": "B",
+     "text": "Reirradiation type 1"
+    },
+    {
+     "key": "C",
+     "text": "Reirradiation type 2"
+    },
+    {
+     "key": "D",
+     "text": "Repeat organ irradiation"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Most people equate reirradiation with overlap, but the consensus also counts courses where the summed dose to an organ raises concern.",
+     "B": "Type 1 needs geometric overlap with the earlier irradiated volume, which is absent here.",
+     "D": "Repeat organ irradiation applies only when there is neither overlap nor a cumulative-dose concern."
+    },
+    "whyRight": "With **no overlap** but a **cumulative-dose concern** for lung and cord, this is **type 2 reirradiation**. It needs organ-level dose summation as much as a type 1 course.",
+    "memoryCues": [
+     "Type 1: overlap. Type 2: adds up. Repeat organ: neither."
+    ],
+    "allOptions": {
+     "A": "Wrong: overlap is not the test.",
+     "B": "Needs overlap.",
+     "C": "Correct.",
+     "D": "Only when there is no concern."
+    },
+    "references": [
+     {
+      "source": "Andratschke N et al. Lancet Oncol 2022"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "definitions"
+   ],
+   "teaches": [
+    "b-rp-defs-table",
+    "b-rp-type2"
+   ]
+  },
+  {
+   "id": "q-rp-cord",
+   "stem": "A patient received 30 Gy in 10 fractions to T6 eight months ago and now has a painful progressing deposit at the same level. You plan conventional reirradiation. Which set of conditions is linked to a low myelopathy risk in human series (Nieder)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cumulative cord BED 135.5 Gy2 or less, each course 98 Gy2 or less, interval 6 months or more"
+    },
+    {
+     "key": "B",
+     "text": "Cumulative cord EQD2 under 100 Gy with any interval"
+    },
+    {
+     "key": "C",
+     "text": "Interval of 3 years or more, whatever the doses"
+    },
+    {
+     "key": "D",
+     "text": "Cumulative physical dose under 60 Gy, ignoring fraction size"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "100 Gy EQD2 is a figure people remember from brain reirradiation series, not a cord limit.",
+     "C": "The primate data do show near-full recovery by 3 years, so waiting feels like the key; but interval alone does not make any dose safe.",
+     "D": "A physical-dose rule looks simple, but doses at different fraction sizes cannot be added without conversion."
+    },
+    "whyRight": "Nieder's analysis found myelopathy rare with **cumulative BED of 135.5 Gy2 or less** (about 68 Gy EQD2), **no single course over 98 Gy2** (about 49 Gy EQD2) and an **interval of at least 6 months**.",
+    "memoryCues": [
+     "135.5 total, 98 per course, 6 months apart."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Brain-level figure, too high for cord.",
+     "C": "Interval matters but is not enough.",
+     "D": "Must convert to EQD2 or BED."
+    },
+    "references": [
+     {
+      "source": "Nieder C et al. Int J Radiat Oncol Biol Phys 2006"
+     },
+     {
+      "source": "Ang KK et al. Int J Radiat Oncol Biol Phys 2001"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "tolerance"
+   ],
+   "teaches": [
+    "b-rp-cord"
+   ]
+  },
+  {
+   "id": "q-rp-artery",
+   "stem": "After chemoradiation for lung cancer, a patient is considered for a second high-dose thoracic course. Summing old and new plans, 1 cm³ of the aortic arch would receive 125 Gy. What does the evidence suggest?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Acceptable: large arteries tolerate high doses"
+    },
+    {
+     "key": "B",
+     "text": "A high risk of fatal aortic toxicity; replan to keep the summed dose under about 120 Gy"
+    },
+    {
+     "key": "C",
+     "text": "Acceptable if the interval exceeds 2 years"
+    },
+    {
+     "key": "D",
+     "text": "Only a risk if concurrent chemotherapy is given"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Arteries are rarely dose-limiting in a first course, so they are easy to forget in a second.",
+     "C": "Longer intervals help the cord, so it feels as if they should help everything; vascular injury does not reliably recover.",
+     "D": "Chemotherapy adds risk for mucosa and lung, but the aortic signal in this series was about dose."
+    },
+    "whyRight": "In Evans's series of lung reirradiation, **fatal aortic events occurred in about a quarter of patients whose summed dose to 1 cm³ reached 120 Gy**, and in none below. Keep the summed aortic (and carotid) dose under about 120 Gy.",
+    "memoryCues": [
+     "Big vessels: 120 is the red line."
+    ],
+    "allOptions": {
+     "A": "Not in reirradiation.",
+     "B": "Correct.",
+     "C": "Interval does not protect vessels.",
+     "D": "Dose was the driver."
+    },
+    "references": [
+     {
+      "source": "Evans JD et al. Radiother Oncol 2013 (aortic dose after thoracic reirradiation)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "tolerance"
+   ],
+   "teaches": [
+    "b-rp-organ-table"
+   ]
+  },
+  {
+   "id": "q-rp-calc",
+   "stem": "A first course gave the cord a maximum of 40 Gy in 20 fractions (2 Gy per fraction). Using a cumulative cord ceiling of about 68 Gy EQD2 and no recovery credit, roughly how much EQD2 may the new course add to the cord maximum?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 8 Gy"
+    },
+    {
+     "key": "B",
+     "text": "About 28 Gy"
+    },
+    {
+     "key": "C",
+     "text": "About 48 Gy"
+    },
+    {
+     "key": "D",
+     "text": "About 68 Gy"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "This would follow if 40 Gy at 2 Gy were converted as if it were a larger-fraction course, inflating the old EQD2.",
+     "C": "This ignores part of the old dose, perhaps from crediting recovery that was not allowed.",
+     "D": "This forgets the first course altogether."
+    },
+    "whyRight": "At 2 Gy per fraction the **EQD2 equals the physical dose**: 40 Gy. Ceiling 68 minus 40 leaves **about 28 Gy EQD2** for the new course, which must then be converted back to physical dose for the new fraction size.",
+    "memoryCues": [
+     "At 2 Gy, EQD2 = physical dose.",
+     "Ceiling minus old = allowance."
+    ],
+    "allOptions": {
+     "A": "Over-counts the old course.",
+     "B": "Correct.",
+     "C": "Credits recovery not allowed.",
+     "D": "Ignores the first course."
+    },
+    "references": [
+     {
+      "source": "Nieder C et al. Int J Radiat Oncol Biol Phys 2006"
+     },
+     {
+      "source": "Joiner MC, van der Kogel AJ. Basic Clinical Radiobiology (LQ and EQD2)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "calculation"
+   ],
+   "teaches": [
+    "b-rp-steps",
+    "b-rp-worked"
+   ]
+  },
+  {
+   "id": "q-rp-physical",
+   "stem": "A trainee sums a first course of 30 Gy in 10 fractions and a second of 20 Gy in 5 fractions to the brachial plexus as \"50 Gy cumulative\" and compares it with a 60 Gy conventional limit. What is wrong?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nothing: physical doses can be added"
+    },
+    {
+     "key": "B",
+     "text": "Doses at different fraction sizes must be converted to EQD2 for the plexus first"
+    },
+    {
+     "key": "C",
+     "text": "The plexus has no dose limit after reirradiation"
+    },
+    {
+     "key": "D",
+     "text": "Only the larger of the two courses should be counted"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Adding grays feels natural because both are in Gy, but 3 Gy and 4 Gy fractions are each worth more than 2 Gy fractions to a late-reacting nerve.",
+     "C": "Plexus limits are uncertain in reirradiation, but uncertainty is not absence.",
+     "D": "Counting only one course is a shortcut that ignores the very risk you are summing for."
+    },
+    "whyRight": "Each course must be **converted to EQD2 with the plexus alpha/beta**, then added. With alpha/beta 3, 30 Gy in 10 is 36 Gy and 20 Gy in 5 is 28 Gy: **about 64 Gy EQD2**, over the limit the trainee thought was respected.",
+    "memoryCues": [
+     "Convert first, add second."
+    ],
+    "allOptions": {
+     "A": "Wrong scale.",
+     "B": "Correct.",
+     "C": "There are limits, if uncertain.",
+     "D": "Both courses count."
+    },
+    "references": [
+     {
+      "source": "Andratschke N et al. Lancet Oncol 2022"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "calculation"
+   ],
+   "teaches": [
+    "b-rp-steps"
+   ]
+  },
+  {
+   "id": "q-rp-select",
+   "stem": "Which patient is the weakest candidate for curative-intent head and neck reirradiation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A new primary 6 years after the first course, resected with close margins"
+    },
+    {
+     "key": "B",
+     "text": "A recurrence 4 years later, unresectable, no feeding tube"
+    },
+    {
+     "key": "C",
+     "text": "A recurrence 10 months after chemoradiation, unresectable, with a tracheostomy and a PEG tube"
+    },
+    {
+     "key": "D",
+     "text": "A small recurrence 3 years later, resected, good performance status"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "A close margin sounds worrying, but a new primary after a long interval is among the best scenarios.",
+     "B": "Unresectable disease sounds bad, but the long interval and preserved function still leave a reasonable chance.",
+     "D": "This is a favourable case: long interval, resected, fit."
+    },
+    "whyRight": "A **short interval**, **unresectable** tumour and **organ dysfunction** from the first course (tracheostomy, feeding tube) together predict poor survival and high toxicity. Gentler options come first here.",
+    "memoryCues": [
+     "Short gap, unresectable, tubes: think twice."
+    ],
+    "allOptions": {
+     "A": "Favourable.",
+     "B": "Intermediate.",
+     "C": "Correct: worst prognosis.",
+     "D": "Favourable."
+    },
+    "references": [
+     {
+      "source": "Ward MC et al. Int J Radiat Oncol Biol Phys 2018 (MIRI)"
+     },
+     {
+      "source": "Andratschke N et al. Lancet Oncol 2022"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "selection"
+   ],
+   "teaches": [
+    "b-rp-select"
+   ]
+  },
+  {
+   "id": "q-rp-fx",
+   "stem": "A large unresectable pelvic recurrence lies within a field treated to 50 Gy three years ago, with small bowel nearby. Which fractionation principle best limits late toxicity in the second course?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Single-fraction radiosurgery"
+    },
+    {
+     "key": "B",
+     "text": "Hyperfractionation, about 1.2 to 1.5 Gy twice daily"
+    },
+    {
+     "key": "C",
+     "text": "5 Gy fractions once weekly"
+    },
+    {
+     "key": "D",
+     "text": "Conventional 2 Gy fractions to an elective nodal volume"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Ablative single doses work for small targets, which makes them tempting; a large volume with bowel nearby is the opposite case.",
+     "C": "Weekly fractions sound gentle because they are spaced out, but large fractions raise late-tissue EQD2.",
+     "D": "Familiar fractionation feels safe, but elective volumes add normal tissue to an already irradiated region."
+    },
+    "whyRight": "For **large volumes**, **hyperfractionation** keeps the late-tissue EQD2 lower for a given tumour dose. Keep the target tight and omit elective nodes.",
+    "memoryCues": [
+     "Big volume: small, twice-daily fractions."
+    ],
+    "allOptions": {
+     "A": "Too large a dose for a large volume.",
+     "B": "Correct.",
+     "C": "Large fractions harm late tissue.",
+     "D": "No elective nodes in reirradiation."
+    },
+    "references": [
+     {
+      "source": "You R et al. Lancet 2023"
+     },
+     {
+      "source": "Valentini V et al. Int J Radiat Oncol Biol Phys 2006"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "technique"
+   ],
+   "teaches": [
+    "b-rp-fx"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-rp-t1",
+   "front": "ESTRO-EORTC reirradiation type 1?",
+   "back": "A new course that overlaps a previously irradiated volume, whatever the organ doses.",
+   "sourceBlockId": "b-rp-defs-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-t2",
+   "front": "ESTRO-EORTC reirradiation type 2?",
+   "back": "No overlap, but the cumulative dose to an organ raises toxicity concern (e.g. lung, cord).",
+   "sourceBlockId": "b-rp-defs-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-roi",
+   "front": "Repeat organ irradiation?",
+   "back": "Same organ, no overlap and no cumulative-dose concern.",
+   "sourceBlockId": "b-rp-type2",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-report",
+   "front": "What must a reirradiation report record?",
+   "back": "Each prior course (dates, dose, technique, organ doses, toxicity), interval, intent, systemic therapy and the summation method.",
+   "sourceBlockId": "b-rp-report",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-nieder",
+   "front": "Nieder cord reirradiation rule?",
+   "back": "Cumulative BED 135.5 Gy2 or less, each course 98 Gy2 or less, interval 6 months or more.",
+   "sourceBlockId": "b-rp-cord",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-sahgal",
+   "front": "SBRT reirradiation thecal sac limits (Sahgal, HyTEC)?",
+   "back": "SBRT Pmax about 20-25 Gy EQD2, cumulative about 70 Gy, SBRT under half the total, 5 months or more apart.",
+   "sourceBlockId": "b-rp-cord",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-aorta",
+   "front": "Summed dose limit for aorta and carotid?",
+   "back": "Under about 120 Gy to 1 cm³ (fatal aortic events at 120 Gy or more, Evans).",
+   "sourceBlockId": "b-rp-organ-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-norecov",
+   "front": "Which organs should get no recovery credit?",
+   "back": "Kidney, bladder and heart: injury progresses rather than recovers.",
+   "sourceBlockId": "b-rp-organ-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-cbos",
+   "front": "CBOS index items?",
+   "back": "Carotid invasion over 180°, tumour ulceration, irradiation of the nodal area (1 point each).",
+   "sourceBlockId": "b-rp-cbos",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-steps",
+   "front": "Five steps of dose summation?",
+   "back": "Get old plan, register, convert to EQD2 per organ, decide recovery, set new limits and convert back.",
+   "sourceBlockId": "b-rp-steps",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-sumtrap",
+   "front": "Why not add physical doses across courses?",
+   "back": "Different fraction sizes give different biological effect; convert to EQD2 per organ first.",
+   "sourceBlockId": "b-rp-sum-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-nofile",
+   "front": "No dose file from the first course?",
+   "back": "Assume an organ inside the old field received the full prescribed dose.",
+   "sourceBlockId": "b-rp-steps",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-fx",
+   "front": "Fractionation for large-volume reirradiation?",
+   "back": "Hyperfractionation, about 1.2-1.5 Gy twice daily; small volumes can take SBRT.",
+   "sourceBlockId": "b-rp-fx",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-protons",
+   "front": "Lung proton reirradiation (57 patients, 6 grade 5): risk factors for grade 3 or worse toxicity?",
+   "back": "Central airway overlap, higher oesophageal and heart dose, concurrent chemotherapy.",
+   "sourceBlockId": "b-rp-protons",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rp-select",
+   "front": "Five checks before reirradiation?",
+   "back": "First course within tolerance, fit patient, no gentler option, reliable summation, benefit outweighs risk.",
+   "sourceBlockId": "b-rp-select",
+   "kind": "manual"
+  }
+ ]
+}

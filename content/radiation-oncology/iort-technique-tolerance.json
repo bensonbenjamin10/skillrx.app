@@ -1,0 +1,2112 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "iort-technique-tolerance",
+    "title": "Intraoperative radiotherapy: biology, electrons, HDR and low-kV methods, tolerance and dose",
+    "book": "perez-brady-8e",
+    "chapter": 19,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 29
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "IORT technique",
+      "IOERT",
+      "HDR-IORT",
+      "HAM applicator",
+      "Intrabeam",
+      "IORT dose tolerance"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1446,
+      "to": 1474
+    },
+    "guidelines": [
+      "AAPM Task Group 48: Intraoperative radiation therapy (Palta, Med Phys 1995)",
+      "AAPM Task Group 72: mobile electron linacs for IORT (Beddar, Med Phys 2006)",
+      "AAPM Medical Physics Practice Guideline 13.a: HDR brachytherapy (2023)",
+      "ESTRO IORT Task Force/ACROP recommendations (rectal, pancreatic, sarcoma, breast; 2020)",
+      "AERB Safety Code for radiotherapy installations"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T10:00:00Z"
+  },
+  "warmup": [
+    "q-it-eqd2",
+    "q-it-dose"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-it-why",
+      "level": 1,
+      "text": "Why give one dose during surgery",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-it-def",
+      "content": [
+        {
+          "text": "Intraoperative radiotherapy (IORT)",
+          "bold": true
+        },
+        {
+          "text": " is a single radiation dose given in the operating theatre, to a tumour bed or to unresectable residue, while the surgeon holds or shields the normal organs out of the beam. Its whole advantage is "
+        },
+        {
+          "text": "geometric",
+          "bold": true
+        },
+        {
+          "text": ": the bowel, stomach or bladder that would limit an external beam dose is "
+        },
+        {
+          "text": "physically moved aside",
+          "bold": true
+        },
+        {
+          "text": ", so the target gets a dose that could never pass through them from outside. Three delivery methods exist: "
+        },
+        {
+          "text": "intraoperative electrons (IOERT)",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "HDR brachytherapy laid on the surface (HDR-IORT)",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "low-kilovoltage X-rays or electronic brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " (the device behind TARGIT). In most sites IORT is a "
+        },
+        {
+          "text": "boost",
+          "bold": true
+        },
+        {
+          "text": ", added to 45 to 50.4 Gy of conventionally fractionated external beam, usually with chemotherapy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-it-history",
+      "content": [
+        {
+          "text": "A short history explains today's practice. Early attempts with "
+        },
+        {
+          "text": "orthovoltage",
+          "bold": true
+        },
+        {
+          "text": " X-rays (1930s to 1950s) failed because the beam did not penetrate. The modern era began in "
+        },
+        {
+          "text": "Kyoto in the 1960s",
+          "bold": true
+        },
+        {
+          "text": ", where Abe combined resection with one large "
+        },
+        {
+          "text": "megavoltage electron",
+          "bold": true
+        },
+        {
+          "text": " dose. US programmes followed at Howard University, "
+        },
+        {
+          "text": "Massachusetts General Hospital (MGH)",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "NCI",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "Mayo Clinic",
+          "bold": true
+        },
+        {
+          "text": ", which added fractionated external beam around the IORT boost. Two inventions widened access: the flexible "
+        },
+        {
+          "text": "Harrison-Anderson-Mick (HAM) applicator",
+          "bold": true
+        },
+        {
+          "text": " for HDR-IORT around 1990, and "
+        },
+        {
+          "text": "self-shielded mobile electron linacs",
+          "bold": true
+        },
+        {
+          "text": " from about 1999, which brought the machine to the patient instead of moving an anaesthetised patient to a bunker. Randomised trials were hard to run, the RTOG committee lapsed, and Europe (the "
+        },
+        {
+          "text": "ISIORT",
+          "bold": true
+        },
+        {
+          "text": ", founded 1998, and the ESTRO IORT Task Force) now leads the consensus work."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-it-bio",
+      "content": [
+        {
+          "text": "The biology cuts both ways. In the "
+        },
+        {
+          "text": "linear-quadratic (LQ) model",
+          "bold": true
+        },
+        {
+          "text": ", a large single dose has a big quadratic term, so its effect rises steeply with dose, and more steeply for "
+        },
+        {
+          "text": "late-reacting tissue (low alpha/beta, about 2 to 3 Gy)",
+          "bold": true
+        },
+        {
+          "text": " than for tumour (about 10 Gy). A single fraction therefore "
+        },
+        {
+          "text": "removes the protective effect of fractionation",
+          "bold": true
+        },
+        {
+          "text": " from any normal tissue left in the field: no repair between fractions, no repopulation, no reoxygenation or redistribution. This is why IORT works only when dose-limiting tissue is "
+        },
+        {
+          "text": "out of the beam",
+          "bold": true
+        },
+        {
+          "text": ", and why it is paired with fractionated external beam, which treats the wider margin and the nodes while sparing tissue through the four Rs. Note also that the LQ model is thought to "
+        },
+        {
+          "text": "overestimate",
+          "bold": true
+        },
+        {
+          "text": " cell kill above roughly 8 to 10 Gy per fraction; corrections such as the universal survival curve or the generalised LQ model exist, but none is validated for IORT, so treat any single-dose EQD2 as an approximation. The arithmetic itself is taught in \"BED, EQD2 and overall treatment time: calculations and treatment gaps\"."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-it-eqd2",
+      "caption": "Rough EQD2 of common single IORT doses (our LQ arithmetic, BED = D(1 + D/(alpha/beta)), EQD2 = BED/(1 + 2/(alpha/beta)))",
+      "rowHeaders": true,
+      "columns": [
+        "Single dose",
+        "EQD2 for tumour (alpha/beta 10)",
+        "EQD2 for late tissue (alpha/beta 3)"
+      ],
+      "rows": [
+        {
+          "id": "r-it-eqd2-1",
+          "cells": [
+            [
+              {
+                "text": "10 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "about 17 Gy"
+              }
+            ],
+            [
+              {
+                "text": "about 26 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-eqd2-2",
+          "cells": [
+            [
+              {
+                "text": "15 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "about 31 Gy"
+              }
+            ],
+            [
+              {
+                "text": "about 54 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-eqd2-3",
+          "cells": [
+            [
+              {
+                "text": "20 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "about 50 Gy"
+              }
+            ],
+            [
+              {
+                "text": "about 92 Gy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-it-ratio-pearl",
+      "content": [
+        {
+          "text": "Rule of thumb: one IORT gray is worth about two fractionated grays to the tumour, and more to any late-reacting tissue left in the field.",
+          "bold": true
+        },
+        {
+          "text": " So 15 Gy IORT on top of 50 Gy external beam takes the tumour bed well past 75 Gy EQD2, a dose the abdomen could never take from outside."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-it-eqd2",
+      "questionId": "q-it-eqd2"
+    },
+    {
+      "type": "heading",
+      "id": "h-it-ioert",
+      "level": 1,
+      "text": "Intraoperative electrons (IOERT)",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-it-mobile",
+      "content": [
+        {
+          "text": "Electrons suit IORT because their dose "
+        },
+        {
+          "text": "stops at a predictable depth",
+          "bold": true
+        },
+        {
+          "text": ". Early programmes used a conventional linac in a theatre built inside a bunker, or moved the patient to the radiotherapy department. Today most IOERT uses one of three "
+        },
+        {
+          "text": "dedicated mobile linacs",
+          "bold": true
+        },
+        {
+          "text": " (Mobetron, LIAC and NOVAC). They produce electrons of roughly "
+        },
+        {
+          "text": "4 to 12 MeV",
+          "bold": true
+        },
+        {
+          "text": ", have "
+        },
+        {
+          "text": "no bending magnet",
+          "bold": true
+        },
+        {
+          "text": ", avoid high-atomic-number parts and add a beam stopper, so photon leakage, scatter and neutron production are small. In most theatres "
+        },
+        {
+          "text": "little or no extra shielding",
+          "bold": true
+        },
+        {
+          "text": " is needed, and the machine waits beside the table for the 1 to 2 minutes of beam time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-it-energy",
+      "content": [
+        {
+          "text": "Four choices set an IOERT plan. "
+        },
+        {
+          "text": "Applicator",
+          "bold": true
+        },
+        {
+          "text": ": a sterile cylinder (usually Perspex) just wider than the target, flat-ended or "
+        },
+        {
+          "text": "bevelled",
+          "bold": true
+        },
+        {
+          "text": " (commonly 15 to 45 degrees) to sit flush on a sloping surface such as the presacral space or pelvic side wall; rectangular ones help with long sarcoma beds. "
+        },
+        {
+          "text": "Energy",
+          "bold": true
+        },
+        {
+          "text": ": chosen so that the "
+        },
+        {
+          "text": "90% isodose",
+          "bold": true
+        },
+        {
+          "text": " covers the deepest point at risk; as a working guide, the 90% depth in centimetres is about the energy in MeV divided by 3.2 (roughly a third) for a flat surface, and less with bevels and small applicators. "
+        },
+        {
+          "text": "Bolus",
+          "bold": true
+        },
+        {
+          "text": " of 0.5 to 1 cm raises the surface dose at low energies. "
+        },
+        {
+          "text": "Dose",
+          "bold": true
+        },
+        {
+          "text": " is usually prescribed to the 90% isodose and set by the amount of residual disease and the external beam already given (typically "
+        },
+        {
+          "text": "10 to 20 Gy",
+          "bold": true
+        },
+        {
+          "text": ")."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-it-docking",
+      "content": [
+        {
+          "text": "The applicator is fixed to the table first, then the machine is aligned to it. "
+        },
+        {
+          "text": "Hard docking",
+          "bold": true
+        },
+        {
+          "text": " physically locks the applicator to the treatment head (LIAC and NOVAC). "
+        },
+        {
+          "text": "Soft docking",
+          "bold": true
+        },
+        {
+          "text": " (Mobetron) aligns the two optically with lasers and leaves an air gap, so if the table, patient or gantry moves there is "
+        },
+        {
+          "text": "no rigid link",
+          "bold": true
+        },
+        {
+          "text": " to transmit force to the patient. Either way, everyone leaves the room for beam-on, and the anaesthetist watches by camera."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-it-qa",
+      "content": [
+        {
+          "text": "Physics work is compressed into a short window. On the morning of an IOERT case the physicist checks "
+        },
+        {
+          "text": "output at each energy",
+          "bold": true
+        },
+        {
+          "text": " that might be used (mobile units have no adjustable collimators, and energy is selected by scattering foils), the "
+        },
+        {
+          "text": "docking",
+          "bold": true
+        },
+        {
+          "text": " system, and the applicator set. Because the theatre is not a bunker, these checks are done quickly, often with a compact water phantom. The governing documents are "
+        },
+        {
+          "text": "AAPM Task Group 48 (1995, IORT in general)",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "AAPM Task Group 72 (2006, mobile electron linacs)",
+          "bold": true
+        },
+        {
+          "text": ", which cover commissioning, room surveys and daily quality assurance. Before beam-on a "
+        },
+        {
+          "text": "time-out",
+          "bold": true
+        },
+        {
+          "text": " confirms energy, applicator, bolus, dose and monitor units, checked independently by the physicist and the radiation oncologist."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-it-fluid-trap",
+      "title": "Where people go wrong: forgetting the fluid and the bevel",
+      "content": [
+        {
+          "text": "Blood or irrigation fluid pooling at the bottom of the applicator, typically in the "
+        },
+        {
+          "text": "posterior pelvis",
+          "bold": true
+        },
+        {
+          "text": ", acts like bolus and "
+        },
+        {
+          "text": "pulls the 90% isodose up",
+          "bold": true
+        },
+        {
+          "text": ", under-dosing the deepest tissue. Suction just before beam-on. A "
+        },
+        {
+          "text": "bevelled",
+          "bold": true
+        },
+        {
+          "text": " applicator also tilts and shortens the dose distribution; read the depth from the measured data for that applicator and angle, not from the flat-field rule."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-it-limits",
+      "content": [
+        {
+          "text": "IOERT has limits. Fields must be "
+        },
+        {
+          "text": "reachable in a straight line",
+          "bold": true
+        },
+        {
+          "text": " by a rigid cylinder, which rules out much of the deep anterior pelvis and curved surfaces. Large areas at risk may need "
+        },
+        {
+          "text": "abutting fields",
+          "bold": true
+        },
+        {
+          "text": ", with a risk of overlap (hot spots on nerves and ureters) or gaps. And because the dose is given before final pathology is known, the decision depends on "
+        },
+        {
+          "text": "frozen sections",
+          "bold": true
+        },
+        {
+          "text": " and the surgeon's judgement in theatre."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-it-energy",
+      "questionId": "q-it-energy"
+    },
+    {
+      "type": "question",
+      "id": "b-q-it-docking",
+      "questionId": "q-it-docking"
+    },
+    {
+      "type": "heading",
+      "id": "h-it-hdr-kv",
+      "level": 1,
+      "text": "HDR-IORT and low-kilovoltage IORT",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-it-hdr",
+      "content": [
+        {
+          "text": "HDR-IORT",
+          "bold": true
+        },
+        {
+          "text": " uses an ordinary iridium-192 remote afterloader. The "
+        },
+        {
+          "text": "HAM applicator",
+          "bold": true
+        },
+        {
+          "text": " is a flexible silicone pad about 1 cm thick with catheters 1 cm apart; it can be cut to the width needed and moulded onto curved surfaces such as the "
+        },
+        {
+          "text": "pelvic side wall, sacrum or retroperitoneum",
+          "bold": true
+        },
+        {
+          "text": ", places a rigid electron cone cannot reach. Dose is commonly prescribed "
+        },
+        {
+          "text": "0.5 cm into tissue",
+          "bold": true
+        },
+        {
+          "text": " from the pad surface, typically 10 to 20 Gy, which suits "
+        },
+        {
+          "text": "thin residual targets",
+          "bold": true
+        },
+        {
+          "text": " (about 5 mm or less) because the inverse-square fall-off is steep. Its costs: treatment takes "
+        },
+        {
+          "text": "tens of minutes",
+          "bold": true
+        },
+        {
+          "text": " rather than one or two, prolonging anaesthesia; the theatre must be "
+        },
+        {
+          "text": "shielded like a brachytherapy suite",
+          "bold": true
+        },
+        {
+          "text": " (or the patient moved to one); and dose close to the catheters is "
+        },
+        {
+          "text": "less homogeneous",
+          "bold": true
+        },
+        {
+          "text": ", so a nerve or bowel wall touching the pad can receive a hot spot."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-it-hdr-safety",
+      "content": [
+        {
+          "text": "The HDR rules are those of any afterloader: licensing and source security, personnel monitoring, door interlocks, audiovisual monitoring and an emergency kit and drill. The current US reference is "
+        },
+        {
+          "text": "AAPM Medical Physics Practice Guideline 13.a (2023)",
+          "bold": true
+        },
+        {
+          "text": "; the IAEA publishes the equivalent international safety standards. On the day, check source strength and position, interlocks, transfer-tube length and connections, and run a "
+        },
+        {
+          "text": "dry run",
+          "bold": true
+        },
+        {
+          "text": " after any software or process change. The physics of afterloader safety is taught in full in the note \"HDR afterloading: quality assurance, radiation protection and emergencies\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-it-lowkv",
+      "content": [
+        {
+          "text": "Low-kilovoltage IORT",
+          "bold": true
+        },
+        {
+          "text": " uses miniature X-ray tubes running at about "
+        },
+        {
+          "text": "50 kV",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "Intrabeam",
+          "bold": true
+        },
+        {
+          "text": " fires electrons down a thin probe onto a gold target at its tip, giving a near-isotropic field inside a "
+        },
+        {
+          "text": "spherical applicator (1.5 to 5 cm)",
+          "bold": true
+        },
+        {
+          "text": " that the surgeon fits snugly into the lumpectomy cavity with a purse-string suture. "
+        },
+        {
+          "text": "Xoft Axxent",
+          "bold": true
+        },
+        {
+          "text": " is a disposable, water-cooled miniature tube inside a balloon or surface applicator. Because the energy is so low, dose falls very steeply: in TARGIT, "
+        },
+        {
+          "text": "20 Gy at the applicator surface falls to roughly 5 to 7 Gy at 1 cm",
+          "bold": true
+        },
+        {
+          "text": ". That steepness is both the selling point (skin, heart and lung barely see dose; no shielded room; staff stay nearby behind mobile shields) and the main weakness (any tissue more than about a centimetre away is largely untreated). Treatment takes about "
+        },
+        {
+          "text": "20 to 45 minutes",
+          "bold": true
+        },
+        {
+          "text": ", depending on applicator size."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-it-compare",
+      "caption": "Choosing an IORT method",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "IOERT (mobile electron linac)",
+        "HDR-IORT (HAM pad, Ir-192)",
+        "Low-kV IORT (50 kV)"
+      ],
+      "rows": [
+        {
+          "id": "r-it-compare-1",
+          "cells": [
+            [
+              {
+                "text": "Depth treated"
+              }
+            ],
+            [
+              {
+                "text": "Up to about 3 to 4 cm, set by energy"
+              }
+            ],
+            [
+              {
+                "text": "About 0.5 to 1 cm"
+              }
+            ],
+            [
+              {
+                "text": "Under about 1 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-compare-2",
+          "cells": [
+            [
+              {
+                "text": "Beam-on time"
+              }
+            ],
+            [
+              {
+                "text": "1 to 2 minutes"
+              }
+            ],
+            [
+              {
+                "text": "Tens of minutes"
+              }
+            ],
+            [
+              {
+                "text": "About 20 to 45 minutes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-compare-3",
+          "cells": [
+            [
+              {
+                "text": "Room shielding"
+              }
+            ],
+            [
+              {
+                "text": "Little or none (self-shielded unit)"
+              }
+            ],
+            [
+              {
+                "text": "Full brachytherapy shielding"
+              }
+            ],
+            [
+              {
+                "text": "None beyond mobile shields"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-compare-4",
+          "cells": [
+            [
+              {
+                "text": "Surface it suits"
+              }
+            ],
+            [
+              {
+                "text": "Flat or gently sloped, reachable in a line"
+              }
+            ],
+            [
+              {
+                "text": "Curved or deep (side wall, sacrum)"
+              }
+            ],
+            [
+              {
+                "text": "A small round cavity (breast) or brain cavity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-compare-5",
+          "cells": [
+            [
+              {
+                "text": "Main sites"
+              }
+            ],
+            [
+              {
+                "text": "Rectum, pancreas, sarcoma, breast (ELIOT)"
+              }
+            ],
+            [
+              {
+                "text": "Recurrent pelvic and retroperitoneal tumours, children"
+              }
+            ],
+            [
+              {
+                "text": "Breast (TARGIT), trials in brain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-compare-6",
+          "cells": [
+            [
+              {
+                "text": "Dose homogeneity"
+              }
+            ],
+            [
+              {
+                "text": "Good"
+              }
+            ],
+            [
+              {
+                "text": "Hot spots near catheters"
+              }
+            ],
+            [
+              {
+                "text": "Very steep fall-off"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-it-choose-pearl",
+      "content": [
+        {
+          "text": "Pick the method from the target's shape and depth.",
+          "bold": true
+        },
+        {
+          "text": " Thick, flat, reachable residue: electrons. Thin residue on a curved or hidden surface: an HDR pad. A small spherical cavity whose wall is the only target: low kV."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-it-india",
+      "content": [
+        {
+          "text": "IORT is scarce in India. A small number of centres, mostly in the private sector, run "
+        },
+        {
+          "text": "low-kV units for breast cancer",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "dedicated mobile electron linacs remain rare",
+          "bold": true
+        },
+        {
+          "text": " (press reports described the first Indian electron IORT programme, at a private Bengaluru hospital, only in 2024), so most Indian residents will see IORT as a referral question rather than a daily tool. HDR afterloaders are widespread (they are the workhorse of cervical brachytherapy), which makes "
+        },
+        {
+          "text": "HDR-IORT the most feasible route",
+          "bold": true
+        },
+        {
+          "text": " for a centre that wants to treat recurrent pelvic or retroperitoneal disease, provided a shielded theatre or a brachytherapy suite with anaesthesia is available. Every IORT installation, including a low-kV unit, needs "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": " licensing, a commissioning report and a named radiological safety officer, as for any radiotherapy equipment."
+        }
+      ],
+      "sources": [
+        "AERB Safety Code: Radiation Therapy Sources, Equipment and Installations (AERB/RF-MED/SC-1, Rev. 1)",
+        "AAPM Medical Physics Practice Guideline 13.a (2023)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-it-ham",
+      "questionId": "q-it-ham"
+    },
+    {
+      "type": "question",
+      "id": "b-q-it-lowkv",
+      "questionId": "q-it-lowkv"
+    },
+    {
+      "type": "heading",
+      "id": "h-it-tolerance",
+      "level": 1,
+      "text": "Normal tissue tolerance and running an IOERT case",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-it-canine",
+      "content": [
+        {
+          "text": "Most single-dose tolerance numbers come from "
+        },
+        {
+          "text": "dog experiments at the NCI and Colorado State University in the 1980s",
+          "bold": true
+        },
+        {
+          "text": ", with clinical series filling the gaps. The doses below are the thresholds at which late damage appeared in dogs given IORT alone; prior or added external beam "
+        },
+        {
+          "text": "lowers",
+          "bold": true
+        },
+        {
+          "text": " every one of them, so they are an upper bound, not a prescription."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-it-tol-table",
+      "caption": "Single-dose IORT tolerance: what the dog studies and clinical series teach",
+      "rowHeaders": true,
+      "columns": [
+        "Structure",
+        "Where damage began",
+        "What it means in theatre"
+      ],
+      "rows": [
+        {
+          "id": "r-it-tol-table-1",
+          "cells": [
+            [
+              {
+                "text": "Peripheral nerve",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "15 Gy",
+                "bold": true
+              },
+              {
+                "text": " (motor neuropathy in dogs)"
+              }
+            ],
+            [
+              {
+                "text": "The dose-limiting tissue in the pelvis and retroperitoneum; keep to 12.5 Gy or less if a nerve must stay in the field"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-tol-table-2",
+          "cells": [
+            [
+              {
+                "text": "Duodenum",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 18 to 20 Gy (ulcer, perforation)"
+              }
+            ],
+            [
+              {
+                "text": "Mobilise or shield it; a head-of-pancreas field is the classic risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-tol-table-3",
+          "cells": [
+            [
+              {
+                "text": "Ureter",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fibrosis and stenosis in dogs at 30 Gy; clinical risk rises above about 20 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Exclude or shield it; stent if it must be treated"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-tol-table-4",
+          "cells": [
+            [
+              {
+                "text": "Kidney",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 15 Gy (tubular loss)"
+              }
+            ],
+            [
+              {
+                "text": "Keep out of the beam"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-tol-table-5",
+          "cells": [
+            [
+              {
+                "text": "Aorta and vena cava",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fibrosis from about 30 Gy, but they stayed patent to 60 Gy in dogs"
+              }
+            ],
+            [
+              {
+                "text": "Large vessels tolerate IORT well; smaller vessels and grafts less so"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-tol-table-6",
+          "cells": [
+            [
+              {
+                "text": "Bile duct and its anastomosis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Duct fibrosis about 20 Gy; anastomoses broke down at 20 Gy or more"
+              }
+            ],
+            [
+              {
+                "text": "Make anastomoses after IORT and outside the field"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-tol-table-7",
+          "cells": [
+            [
+              {
+                "text": "Bowel left in continuity",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low tolerance (ulcer, fistula); a defunctioned loop took far more"
+              }
+            ],
+            [
+              {
+                "text": "Never leave bowel in the beam"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-tol-table-8",
+          "cells": [
+            [
+              {
+                "text": "Bone",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Absorbs more at orthovoltage than with electrons"
+              }
+            ],
+            [
+              {
+                "text": "Necrosis and fracture risk with low-kV beams on bone"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-it-tol-clinical",
+      "content": [
+        {
+          "text": "Clinical data agree with the dogs. "
+        },
+        {
+          "text": "Neuropathy",
+          "bold": true
+        },
+        {
+          "text": " is the commonest late effect: in rectal series it is a few per cent at "
+        },
+        {
+          "text": "12.5 Gy or less",
+          "bold": true
+        },
+        {
+          "text": " and climbs to roughly "
+        },
+        {
+          "text": "15 to 25% at 15 Gy or more",
+          "bold": true
+        },
+        {
+          "text": ", presenting as pain, numbness or weakness months later; gabapentin or pregabalin help. A "
+        },
+        {
+          "text": "ureter in the field",
+          "bold": true
+        },
+        {
+          "text": " develops dysfunction in about half of cases against under 15% when excluded. Wound infection and pelvic abscess are common after pelvic IORT, but these largely reflect the size of the surgery. "
+        },
+        {
+          "text": "Second cancers from IORT are very rare.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-it-trade-pearl",
+      "content": [
+        {
+          "text": "IORT trades bowel for nerves.",
+          "bold": true
+        },
+        {
+          "text": " It solves the enteritis problem by moving the bowel, but nerves, ureters and vessels are fixed in the bed and take the full single dose."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-it-neuro",
+      "questionId": "q-it-neuro"
+    },
+    {
+      "type": "list",
+      "id": "b-it-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Before surgery",
+              "bold": true
+            },
+            {
+              "text": ": full staging (CT or MRI, often PET-CT) and a "
+            },
+            {
+              "text": "confirmatory biopsy",
+              "bold": true
+            },
+            {
+              "text": "; a tumour board agrees that local failure in the bed is the main threat and that a close or positive margin is likely."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Sequence",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "preoperative external beam (45 to 50.4 Gy, usually with chemotherapy)",
+              "bold": true
+            },
+            {
+              "text": " is preferred; it may shrink the tumour, treats an undisturbed, better-oxygenated bed and lets the IORT dose be lower. Surgery follows about 4 to 12 weeks later."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Consent",
+              "bold": true
+            },
+            {
+              "text": " covers both the resection and the IORT: what is gained, what can go wrong, and that the final decision is made in theatre."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "In theatre",
+              "bold": true
+            },
+            {
+              "text": ": resect; send "
+            },
+            {
+              "text": "frozen sections",
+              "bold": true
+            },
+            {
+              "text": " of the closest margins; surgeon and radiation oncologist decide together whether to excise more or to irradiate."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Clear the field",
+              "bold": true
+            },
+            {
+              "text": ": mobilise bowel and other mobile organs out; "
+            },
+            {
+              "text": "lead shields",
+              "bold": true
+            },
+            {
+              "text": " for fixed structures (ureter, a nerve) that must stay near the field."
+            }
+          ]
+        },
+        {
+          "id": "i6",
+          "text": [
+            {
+              "text": "Plan at the table",
+              "bold": true
+            },
+            {
+              "text": ": measure the area, choose applicator size and bevel, choose the energy (90% isodose to the deepest point at risk), add bolus if needed, set the dose by residual disease."
+            }
+          ]
+        },
+        {
+          "id": "i7",
+          "text": [
+            {
+              "text": "Deliver",
+              "bold": true
+            },
+            {
+              "text": ": dock, everyone out, time-out, two-person check, about 1 to 2 minutes of beam; remove the applicator, complete the operation (anastomoses after IORT), document dose, energy, applicator and photographs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-it-dose-ladder",
+      "caption": "The IOERT dose ladder after 45 to 50.4 Gy external beam (ESTRO/ACROP rectal and pancreatic recommendations; the 8e text gives 15 Gy for R1 and 17.5 to 20 Gy for R2)",
+      "rowHeaders": true,
+      "columns": [
+        "Residual disease after resection",
+        "Typical single dose"
+      ],
+      "rows": [
+        {
+          "id": "r-it-dose-ladder-1",
+          "cells": [
+            [
+              {
+                "text": "R0, close margin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "10 to 12.5 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-dose-ladder-2",
+          "cells": [
+            [
+              {
+                "text": "R1, microscopic residue",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "12.5 to 15 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-it-dose-ladder-3",
+          "cells": [
+            [
+              {
+                "text": "R2, gross residue",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "15 to 20 Gy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-it-ladder-mn",
+      "mnemonic": "Ten, fifteen, twenty",
+      "expansion": [
+        {
+          "text": "Ten",
+          "bold": true
+        },
+        {
+          "text": " for a close margin, "
+        },
+        {
+          "text": "fifteen",
+          "bold": true
+        },
+        {
+          "text": " for a positive one, "
+        },
+        {
+          "text": "twenty",
+          "bold": true
+        },
+        {
+          "text": " for gross disease: about 10-12.5, 12.5-15 and 15-20 Gy."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-it-anast-trap",
+      "title": "Where people go wrong: joining before irradiating",
+      "content": [
+        {
+          "text": "An anastomosis made before IORT and left in the field can "
+        },
+        {
+          "text": "break down",
+          "bold": true
+        },
+        {
+          "text": " (bile duct anastomoses failed at 20 Gy in dogs), and an anastomosis is bowel in continuity. "
+        },
+        {
+          "text": "Irradiate first, then reconstruct",
+          "bold": true
+        },
+        {
+          "text": ", with the join outside the field."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-it-sequence",
+      "questionId": "q-it-sequence"
+    },
+    {
+      "type": "question",
+      "id": "b-q-it-dose",
+      "questionId": "q-it-dose"
+    },
+    {
+      "type": "summary",
+      "id": "b-it-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "IORT is one large dose at surgery with normal organs moved aside; it is usually a boost after 45 to 50.4 Gy external beam."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "One IORT gray is worth about two fractionated grays to tumour and more to late tissue: 15 Gy single is about 31 Gy EQD2 (alpha/beta 10) and about 54 Gy (alpha/beta 3)."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "IOERT: mobile linacs, 4 to 12 MeV, 90% isodose to the deepest point, bevelled applicators, bolus, 1 to 2 minutes; AAPM TG-48 and TG-72."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "HDR-IORT: HAM pad, Ir-192, 0.5 cm depth, curved surfaces, shielded room, long beam time, hot spots."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Low kV (50 kV): 20 Gy at the surface, about 5 to 7 Gy at 1 cm; no shielded room; small cavities."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Tolerance: nerve about 15 Gy (keep to 12.5 Gy), duodenum about 18 to 20 Gy, ureter over about 20 Gy; neuropathy is the main late effect."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Dose ladder: close 10 to 12.5, R1 12.5 to 15, R2 15 to 20 Gy; anastomose after IORT, outside the field."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-it-eqd2",
+      "stem": "Using the linear-quadratic model, a 15 Gy single IORT dose is equivalent to roughly how much in 2 Gy fractions for late-reacting tissue (alpha/beta 3 Gy)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 15 Gy"
+        },
+        {
+          "key": "B",
+          "text": "About 31 Gy"
+        },
+        {
+          "key": "C",
+          "text": "About 54 Gy"
+        },
+        {
+          "key": "D",
+          "text": "About 90 Gy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is tempting to treat a gray as a gray, but a single large fraction is far more potent than the same dose split up.",
+          "B": "This is the figure for tumour (alpha/beta 10), not for late-reacting tissue, which is more sensitive to fraction size.",
+          "D": "90 Gy is the BED, not the EQD2; you still need to divide by (1 + 2/3)."
+        },
+        "whyRight": "BED = 15 x (1 + 15/3) = **90 Gy**; EQD2 = 90 / (1 + 2/3) = **54 Gy**. For tumour (alpha/beta 10) the same dose is about 31 Gy. The gap is why late-reacting tissue must be **out of the field**; remember the LQ model probably overstates effect at such doses.",
+        "memoryCues": [
+          "BED first, then divide by 1 + 2/(alpha/beta).",
+          "Late tissue pays most for a big fraction."
+        ],
+        "allOptions": {
+          "A": "Ignores fraction size.",
+          "B": "Tumour value.",
+          "C": "Correct.",
+          "D": "BED, not EQD2."
+        },
+        "references": [
+          {
+            "source": "Okunieff P et al. Biology of large dose per fraction irradiation. In: Gunderson LL et al., eds. Intraoperative Irradiation. 2nd ed. 2011"
+          },
+          {
+            "source": "Perez & Brady 8e, ch. 19"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "calculation"
+      ],
+      "teaches": [
+        "b-it-bio",
+        "b-it-eqd2"
+      ]
+    },
+    {
+      "id": "q-it-energy",
+      "stem": "During an IOERT boost to the presacral space after rectal resection, the planned energy places the 90% isodose 5 mm beyond the deepest point at risk. Just before beam-on, the nurse notes blood pooling in the bottom of the bevelled applicator. What is the right step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Proceed: 5 mm of extra depth covers any fluid"
+        },
+        {
+          "key": "B",
+          "text": "Suction the fluid, then deliver as planned"
+        },
+        {
+          "key": "C",
+          "text": "Increase the dose by 10% to compensate"
+        },
+        {
+          "key": "D",
+          "text": "Change to a flat applicator"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The margin looks comfortable, but a pool of fluid acts as bolus and can pull the 90% isodose up by more than 5 mm, under-dosing the presacral tissue.",
+          "C": "More dose does not push the isodose deeper; it only raises dose everywhere, including the nerves.",
+          "D": "The bevel was chosen to sit flush on a sloping surface; a flat applicator would leave an air gap and a tilted field."
+        },
+        "whyRight": "Fluid in the applicator behaves as **bolus**, shifting the depth-dose curve towards the surface. **Suction** just before beam-on restores the planned depth. Energy, not dose, sets depth.",
+        "memoryCues": [
+          "Fluid is bolus.",
+          "Energy sets depth; dose sets level."
+        ],
+        "allOptions": {
+          "A": "Under-dosage at depth.",
+          "B": "Correct.",
+          "C": "Does not fix depth.",
+          "D": "Worse geometry."
+        },
+        "references": [
+          {
+            "source": "Beddar AS et al. AAPM TG-72. Med Phys 2006"
+          },
+          {
+            "source": "Perez & Brady 8e, ch. 19"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique",
+        "physics"
+      ],
+      "teaches": [
+        "b-it-energy",
+        "b-it-fluid-trap"
+      ]
+    },
+    {
+      "id": "q-it-docking",
+      "stem": "What is the main safety advantage of soft docking over hard docking for an IOERT linac?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It removes the need for a beam stopper"
+        },
+        {
+          "key": "B",
+          "text": "It allows higher electron energies"
+        },
+        {
+          "key": "C",
+          "text": "There is no rigid link between machine and applicator, so movement cannot transmit force to the patient"
+        },
+        {
+          "key": "D",
+          "text": "It makes in-room shielding unnecessary for low energies"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The beam stopper deals with transmitted photons, which docking does not affect.",
+          "B": "Energy depends on the accelerator, not on how it meets the applicator.",
+          "D": "Shielding needs come from leakage and scatter, not from the docking method."
+        },
+        "whyRight": "Soft docking aligns machine and applicator **optically** and leaves an air gap. If the table, gantry or patient moves, **nothing rigid pushes on the patient**; hard docking locks the two together.",
+        "memoryCues": [
+          "Soft dock: lasers and an air gap."
+        ],
+        "allOptions": {
+          "A": "Unrelated.",
+          "B": "Unrelated.",
+          "C": "Correct.",
+          "D": "Unrelated."
+        },
+        "references": [
+          {
+            "source": "Beddar AS et al. AAPM TG-72. Med Phys 2006"
+          },
+          {
+            "source": "Perez & Brady 8e, ch. 19"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "technique",
+        "physics"
+      ],
+      "teaches": [
+        "b-it-docking"
+      ]
+    },
+    {
+      "id": "q-it-ham",
+      "stem": "A recurrent rectal cancer is resected from the left pelvic side wall after prior pelvic chemoradiation. Frozen section shows a 2 mm deposit at the margin on the curved side wall, behind the iliac vessels. Which IORT method fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IOERT with a large flat applicator"
+        },
+        {
+          "key": "B",
+          "text": "HDR-IORT with a flexible HAM pad"
+        },
+        {
+          "key": "C",
+          "text": "Low-kV IORT with a spherical applicator"
+        },
+        {
+          "key": "D",
+          "text": "No IORT: give a postoperative external beam boost"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Electrons are the usual IORT choice, but a rigid cylinder cannot sit flush on a deep curved side wall behind the vessels.",
+          "C": "Low kV treats a small spherical cavity, not a long curved surface.",
+          "D": "After prior pelvic radiation, bowel fills the pelvis and a further external boost carries high risk."
+        },
+        "whyRight": "A **thin residue on a curved, hidden surface** is the case for a **HAM pad**: it bends to the side wall and treats about 0.5 cm deep, at the cost of a shielded room and a longer anaesthetic.",
+        "memoryCues": [
+          "Thin and curved: HDR pad.",
+          "Thick and flat: electrons."
+        ],
+        "allOptions": {
+          "A": "Cannot reach the surface flush.",
+          "B": "Correct.",
+          "C": "Wrong geometry.",
+          "D": "High risk after prior RT."
+        },
+        "references": [
+          {
+            "source": "Calvo FA et al. ESTRO/ACROP IORT recommendations, locally recurrent rectal cancer. Clin Transl Radiat Oncol 2020"
+          },
+          {
+            "source": "Perez & Brady 8e, ch. 19"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique"
+      ],
+      "teaches": [
+        "b-it-hdr",
+        "b-it-compare"
+      ]
+    },
+    {
+      "id": "q-it-lowkv",
+      "stem": "In TARGIT-style breast IORT with a 50 kV source, 20 Gy is prescribed at the applicator surface. About what dose reaches tissue 1 cm from the surface?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 18 Gy"
+        },
+        {
+          "key": "B",
+          "text": "About 12 to 15 Gy"
+        },
+        {
+          "key": "C",
+          "text": "About 5 to 7 Gy"
+        },
+        {
+          "key": "D",
+          "text": "Under 1 Gy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Megavoltage electrons hold dose this well at 1 cm, but 50 kV X-rays fall away much faster.",
+          "B": "This sounds like a moderate fall-off, but low-energy photons lose dose faster through absorption and inverse square.",
+          "D": "Dose falls steeply, but not to nothing within the first centimetre."
+        },
+        "whyRight": "At 50 kV, dose drops from **20 Gy at the surface to about 5 to 7 Gy at 1 cm**. This protects skin, lung and heart and needs no bunker, but tissue beyond about a centimetre is barely treated.",
+        "memoryCues": [
+          "Low kV: 20 at the wall, 5 to 7 at a centimetre."
+        ],
+        "allOptions": {
+          "A": "Electron-like.",
+          "B": "Too shallow a fall.",
+          "C": "Correct.",
+          "D": "Too steep."
+        },
+        "references": [
+          {
+            "source": "Vaidya JS et al. TARGIT-A. BMJ 2020;370:m2836"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "breast"
+      ],
+      "teaches": [
+        "b-it-lowkv"
+      ]
+    },
+    {
+      "id": "q-it-neuro",
+      "stem": "A sacral nerve root cannot be moved out of a planned pelvic IOERT field. The residual disease is microscopic. Which plan best limits late neuropathy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "20 Gy with bolus"
+        },
+        {
+          "key": "B",
+          "text": "Keep the dose at 12.5 Gy or less"
+        },
+        {
+          "key": "C",
+          "text": "15 Gy but with a lower energy"
+        },
+        {
+          "key": "D",
+          "text": "Skip external beam and give 25 Gy IORT"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Bolus fixes surface dose; it does nothing for the nerve, and 20 Gy is a gross-disease dose.",
+          "C": "Lowering energy changes depth, not the dose to a nerve lying on the surface.",
+          "D": "A single large dose with no fractionated component gives nerves the worst of both."
+        },
+        "whyRight": "Neuropathy risk is low at **12.5 Gy or less** and rises steeply at **15 Gy or more** (dogs: motor neuropathy from about 15 Gy; rectal series: a few per cent versus roughly 15 to 25%). When a nerve must stay in the field, choose the lower rung of the ladder.",
+        "memoryCues": [
+          "Nerve in the field: 12.5 or less."
+        ],
+        "allOptions": {
+          "A": "Too high.",
+          "B": "Correct.",
+          "C": "Wrong lever.",
+          "D": "Worst option."
+        },
+        "references": [
+          {
+            "source": "Calvo FA et al. ESTRO/ACROP IORT recommendations, primary locally advanced rectal cancer. Clin Transl Radiat Oncol 2020"
+          },
+          {
+            "source": "Perez & Brady 8e, ch. 19"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "toxicity"
+      ],
+      "teaches": [
+        "b-it-tol-table",
+        "b-it-tol-clinical"
+      ]
+    },
+    {
+      "id": "q-it-dose",
+      "stem": "After 50.4 Gy preoperative chemoradiation and resection of a retroperitoneal mass, frozen section shows tumour at the inked margin (R1) on the psoas, with no nerve in the field. What IOERT dose is usual?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 Gy"
+        },
+        {
+          "key": "B",
+          "text": "10 Gy"
+        },
+        {
+          "key": "C",
+          "text": "12.5 to 15 Gy"
+        },
+        {
+          "key": "D",
+          "text": "20 to 25 Gy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A small dose sounds safe, but it adds little over the external beam already given.",
+          "B": "10 Gy is the close-margin (R0) dose.",
+          "D": "Gross residue gets up to 20 Gy; 25 Gy is beyond the usual range and risks nerve and ureter damage."
+        },
+        "whyRight": "The ladder after 45 to 50.4 Gy external beam: **R0 close 10 to 12.5 Gy, R1 12.5 to 15 Gy, R2 15 to 20 Gy**.",
+        "memoryCues": [
+          "Ten, fifteen, twenty."
+        ],
+        "allOptions": {
+          "A": "Too low.",
+          "B": "R0 dose.",
+          "C": "Correct.",
+          "D": "Too high."
+        },
+        "references": [
+          {
+            "source": "Calvo FA et al. ESTRO/ACROP pancreatic and rectal IORT recommendations. Clin Transl Radiat Oncol 2020"
+          },
+          {
+            "source": "Roeder F et al. ESTRO IORT Task Force/ACROP recommendations for soft tissue sarcoma. Radiother Oncol 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dose"
+      ],
+      "teaches": [
+        "b-it-dose-ladder",
+        "b-it-ladder-mn"
+      ]
+    },
+    {
+      "id": "q-it-sequence",
+      "stem": "Why is external beam usually given before, rather than after, an IOERT boost?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IORT dose cannot be calculated after external beam"
+        },
+        {
+          "key": "B",
+          "text": "Preoperative external beam may shrink the tumour, treats an undisturbed better-oxygenated bed and allows a lower IORT dose"
+        },
+        {
+          "key": "C",
+          "text": "Postoperative external beam is not allowed after any IORT"
+        },
+        {
+          "key": "D",
+          "text": "It removes the need for frozen sections"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "IORT dose is calculated in theatre regardless of what came before.",
+          "C": "Postoperative external beam is possible, just less attractive: bowel falls into the bed and the bed is hypoxic.",
+          "D": "Frozen sections guide the IORT decision whatever the sequence."
+        },
+        "whyRight": "Preoperative external beam can **downstage**, treats a **well-vascularised** bed, irradiates tissue before bowel falls into the space, and lets the IORT boost be **smaller**.",
+        "memoryCues": [
+          "Beam first, boost at surgery."
+        ],
+        "allOptions": {
+          "A": "False.",
+          "B": "Correct.",
+          "C": "False.",
+          "D": "False."
+        },
+        "references": [
+          {
+            "source": "Calvo FA et al. ESTRO/ACROP IORT recommendations. Clin Transl Radiat Oncol 2020"
+          },
+          {
+            "source": "Perez & Brady 8e, ch. 19"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "treatment"
+      ],
+      "teaches": [
+        "b-it-steps"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-it-def",
+      "front": "What is the main advantage of IORT?",
+      "back": "Normal organs are moved aside at surgery so a large single dose reaches the bed.",
+      "sourceBlockId": "b-it-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-hist",
+      "front": "Where did modern megavoltage IOERT begin?",
+      "back": "Kyoto, 1960s (Abe).",
+      "sourceBlockId": "b-it-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-lq",
+      "front": "Why must late-reacting tissue be out of an IORT field?",
+      "back": "A single large fraction removes fractionation sparing; low alpha/beta tissue is hit hardest.",
+      "sourceBlockId": "b-it-bio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-eqd2",
+      "front": "EQD2 of 15 Gy single for alpha/beta 10 and 3?",
+      "back": "About 31 Gy and about 54 Gy.",
+      "sourceBlockId": "b-it-eqd2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-mobile",
+      "front": "Energy range of mobile IOERT linacs?",
+      "back": "About 4 to 12 MeV; no bending magnet, little extra shielding.",
+      "sourceBlockId": "b-it-mobile",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-90",
+      "front": "How is IOERT energy chosen?",
+      "back": "So the 90% isodose covers the deepest point at risk (about E/3.2 cm on a flat surface; less with a bevel).",
+      "sourceBlockId": "b-it-energy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-soft",
+      "front": "Soft versus hard docking?",
+      "back": "Soft: laser alignment with an air gap (Mobetron); hard: rigid lock to the head (LIAC, NOVAC).",
+      "sourceBlockId": "b-it-docking",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-tg",
+      "front": "AAPM reports for IORT?",
+      "back": "TG-48 (1995, IORT) and TG-72 (2006, mobile electron linacs).",
+      "sourceBlockId": "b-it-qa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-fluid",
+      "front": "Effect of fluid pooling in an IOERT applicator?",
+      "back": "Acts as bolus and pulls the 90% isodose up: suction before beam-on.",
+      "sourceBlockId": "b-it-fluid-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-ham",
+      "front": "HAM applicator: spacing and prescription depth?",
+      "back": "Catheters 1 cm apart in a 1 cm pad; dose at 0.5 cm into tissue.",
+      "sourceBlockId": "b-it-hdr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-hdr-cons",
+      "front": "Drawbacks of HDR-IORT?",
+      "back": "Long beam time, shielded room, hot spots near catheters.",
+      "sourceBlockId": "b-it-hdr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-kv",
+      "front": "50 kV IORT: surface and 1 cm dose?",
+      "back": "20 Gy at the surface, about 5 to 7 Gy at 1 cm.",
+      "sourceBlockId": "b-it-lowkv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-choose",
+      "front": "Thin residue on a curved pelvic side wall: which IORT?",
+      "back": "HDR-IORT with a flexible pad.",
+      "sourceBlockId": "b-it-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-nerve",
+      "front": "Nerve tolerance to single-dose IORT?",
+      "back": "Neuropathy from about 15 Gy; keep to 12.5 Gy or less if a nerve is in the field.",
+      "sourceBlockId": "b-it-tol-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-ureter",
+      "front": "Ureter in an IORT field?",
+      "back": "Dysfunction in about half; exclude, shield or stent.",
+      "sourceBlockId": "b-it-tol-clinical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-ladder",
+      "front": "IOERT dose by residual disease?",
+      "back": "R0 close 10 to 12.5, R1 12.5 to 15, R2 15 to 20 Gy.",
+      "sourceBlockId": "b-it-dose-ladder",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-anast",
+      "front": "When is the anastomosis made relative to IORT?",
+      "back": "After IORT, outside the field.",
+      "sourceBlockId": "b-it-anast-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-it-preop",
+      "front": "Preferred sequence for an IOERT boost?",
+      "back": "Preoperative 45 to 50.4 Gy (with chemo), surgery 4 to 12 weeks later with IORT.",
+      "sourceBlockId": "b-it-steps",
+      "kind": "manual"
+    }
+  ]
+}

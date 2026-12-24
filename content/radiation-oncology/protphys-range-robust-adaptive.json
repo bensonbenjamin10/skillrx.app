@@ -1,0 +1,2022 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "protphys-range-robust-adaptive",
+    "title": "Proton range uncertainty in practice: CT stopping-power calibration, robust optimisation, beam arrangements, adaptive therapy and in-vivo range verification",
+    "book": "perez-brady-8e",
+    "chapter": 11,
+    "order": 2,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 31
+      },
+      {
+        "segment": "practice",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Stoichiometric CT calibration",
+      "Hounsfield look-up table protons",
+      "Stopping-power ratio",
+      "Robust optimisation IMPT",
+      "Robustness evaluation",
+      "Adaptive proton therapy",
+      "Prompt gamma imaging",
+      "Proton craniospinal gradient matching"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1014,
+      "to": 1046
+    },
+    "guidelines": [
+      "ICRU Report 78: Prescribing, recording and reporting proton-beam therapy (2007)",
+      "ICRU Report 90: Key data for ionizing-radiation dosimetry (2016)",
+      "Peters N et al. (EPTN): consensus guide on Hounsfield look-up tables for proton therapy (Radiother Oncol 2023)",
+      "Schneider U, Pedroni E, Lomax A: calibration of CT Hounsfield units for treatment planning (Phys Med Biol 1996)",
+      "Paganetti H. Range uncertainties in proton therapy and the role of Monte Carlo simulations (Phys Med Biol 2012)",
+      "PTCOG thoracic subcommittee consensus on proton therapy for lung cancer (Chang et al., IJROBP 2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-ppr-sys",
+    "q-ppr-limits"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ppr-sources",
+      "level": 1,
+      "text": "Where range errors come from, and the CT calibration behind most of them",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-scope",
+      "content": [
+        {
+          "text": "Why a proton plan is sensitive to range, and the headline answers (range margins of about 3.5% plus a few millimetres, robust optimisation on the CTV, dual-energy CT and Monte Carlo), are in \"Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty\". This note works through "
+        },
+        {
+          "text": "the practice",
+          "bold": true
+        },
+        {
+          "text": ": how the CT calibration is built, which errors are systematic and which random, how robust optimisation and evaluation actually run, how beams are arranged site by site, and how centres image, adapt and measure range in the patient."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-sysrand",
+      "content": [
+        {
+          "text": "Errors come in two kinds, and they do different damage. A "
+        },
+        {
+          "text": "systematic",
+          "bold": true
+        },
+        {
+          "text": " error is the same at every fraction (a wrong calibration curve, a misread implant, a sinus that drained after the planning CT): it shifts the dose the same way every day, so it "
+        },
+        {
+          "text": "does not average out",
+          "bold": true
+        },
+        {
+          "text": " and has the larger dosimetric effect. A "
+        },
+        {
+          "text": "random",
+          "bold": true
+        },
+        {
+          "text": " error changes from fraction to fraction (set-up, breathing, CT noise): over many fractions it "
+        },
+        {
+          "text": "blurs",
+          "bold": true
+        },
+        {
+          "text": " the dose rather than moving it. Many sources have both parts. Anatomy changes are the clearest example: a filled sinus that empties before the first fraction is a systematic error for the rest of the course, while day-to-day bowel gas is closer to random."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ppr-error-table",
+      "caption": "Sources of proton range and dose error, sorted by kind, with the usual remedy",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Mostly systematic or random",
+        "Main remedy"
+      ],
+      "rows": [
+        {
+          "id": "r-ppr-hlut",
+          "cells": [
+            [
+              {
+                "text": "CT number to stopping-power conversion"
+              }
+            ],
+            [
+              {
+                "text": "Systematic"
+              }
+            ],
+            [
+              {
+                "text": "Stoichiometric calibration for each scanner and protocol; dual-energy CT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-ival",
+          "cells": [
+            [
+              {
+                "text": "Mean excitation energies (I-values) of tissues"
+              }
+            ],
+            [
+              {
+                "text": "Systematic"
+              }
+            ],
+            [
+              {
+                "text": "Consistent key data (ICRU 90); include in the range margin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-beamcal",
+          "cells": [
+            [
+              {
+                "text": "Beam energy and range calibration; chamber calibration"
+              }
+            ],
+            [
+              {
+                "text": "Systematic"
+              }
+            ],
+            [
+              {
+                "text": "Machine QA (see \"Proton dosimetry and QA: beam range terms, TRS-398 calibration, the scanning nozzle and machine and patient QA\")"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-immob",
+          "cells": [
+            [
+              {
+                "text": "Immobilisation devices, couch top, implanted metal"
+              }
+            ],
+            [
+              {
+                "text": "Systematic"
+              }
+            ],
+            [
+              {
+                "text": "Scan devices in place, assign measured WET, avoid beams through metal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-heterog",
+          "cells": [
+            [
+              {
+                "text": "Complex heterogeneities in the dose engine"
+              }
+            ],
+            [
+              {
+                "text": "Systematic"
+              }
+            ],
+            [
+              {
+                "text": "Monte Carlo dose calculation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-setup",
+          "cells": [
+            [
+              {
+                "text": "Patient set-up"
+              }
+            ],
+            [
+              {
+                "text": "Random (with a systematic part)"
+              }
+            ],
+            [
+              {
+                "text": "Image guidance; set-up error scenarios in robust optimisation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-motion",
+          "cells": [
+            [
+              {
+                "text": "Breathing and organ motion; interplay"
+              }
+            ],
+            [
+              {
+                "text": "Random"
+              }
+            ],
+            [
+              {
+                "text": "4D CT, gating, repainting, robust 4D optimisation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-anat",
+          "cells": [
+            [
+              {
+                "text": "Anatomy change: weight loss, tumour shrinkage, sinus filling, bowel gas"
+              }
+            ],
+            [
+              {
+                "text": "Both"
+              }
+            ],
+            [
+              {
+                "text": "Verification CTs, in-room imaging, adaptive replanning"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-noise",
+          "cells": [
+            [
+              {
+                "text": "CT noise; spot position and weight jitter"
+              }
+            ],
+            [
+              {
+                "text": "Random"
+              }
+            ],
+            [
+              {
+                "text": "Small effect; averages over fractions"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-hlut",
+      "content": [
+        {
+          "text": "The CT scanner measures how strongly tissue "
+        },
+        {
+          "text": "attenuates x-rays",
+          "bold": true
+        },
+        {
+          "text": "; the planning system needs how strongly it "
+        },
+        {
+          "text": "stops protons",
+          "bold": true
+        },
+        {
+          "text": " (the stopping-power ratio to water, SPR). The two are related but not uniquely: two tissues with the same Hounsfield number can stop protons differently. The standard method is the "
+        },
+        {
+          "text": "stoichiometric calibration",
+          "bold": true
+        },
+        {
+          "text": " (Schneider, Pedroni and Lomax, 1996). Scan a phantom of inserts of known composition, fit a model of how that scanner turns composition into Hounsfield numbers, then use the model to predict both the Hounsfield number and the SPR of "
+        },
+        {
+          "text": "real human tissues",
+          "bold": true
+        },
+        {
+          "text": " of tabulated composition. The result is a piecewise "
+        },
+        {
+          "text": "Hounsfield look-up table (HLUT)",
+          "bold": true
+        },
+        {
+          "text": " for that scanner, tube voltage, reconstruction and protocol. Plotting tissue-substitute plastics directly gives a worse curve, because plastics are not tissue."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-hlut-practice",
+      "content": [
+        {
+          "text": "A European consensus guide on HLUT generation (Peters and colleagues for the EPTN, Radiotherapy and Oncology 2023) was written because centres differed widely. Its practical messages: "
+        },
+        {
+          "text": "one HLUT per scanner and protocol",
+          "bold": true
+        },
+        {
+          "text": ", checked against independent tissue samples or an anthropomorphic phantom; the planning CT done "
+        },
+        {
+          "text": "only on the calibrated scanner",
+          "bold": true
+        },
+        {
+          "text": " with the calibrated protocol (a diagnostic scan from elsewhere is not interchangeable); contrast, metal and couch tops handled by explicit rules. The I-value matters too: ICRU Report 90 raised the recommended I-value of water from 75 to "
+        },
+        {
+          "text": "78 eV",
+          "bold": true
+        },
+        {
+          "text": ", which shifts calculated ranges slightly, so beam models and HLUTs must use consistent data."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-dect",
+      "content": [
+        {
+          "text": "Two newer methods shrink the largest error. "
+        },
+        {
+          "text": "Dual-energy CT",
+          "bold": true
+        },
+        {
+          "text": " separates electron density and effective atomic number and so predicts SPR more directly; the Dresden group, after validating a direct SPR method clinically, reduced its range margin for brain tumours from about "
+        },
+        {
+          "text": "3.5% + 2 mm to about 1.7% + 2 mm",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Monte Carlo",
+          "bold": true
+        },
+        {
+          "text": " dose calculation removes most of the range error from complex heterogeneities. Estimates by Paganetti (2012) put the total range uncertainty at up to about "
+        },
+        {
+          "text": "4.6% + 1.2 mm",
+          "bold": true
+        },
+        {
+          "text": " with analytic dose calculation in complex anatomy such as head and neck, and "
+        },
+        {
+          "text": "about 2.4% + 1.2 mm",
+          "bold": true
+        },
+        {
+          "text": " with Monte Carlo, which is why centres with Monte Carlo and DECT are moving to smaller margins."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ppr-metal-trap",
+      "title": "Where people go wrong: planning straight through metal",
+      "content": [
+        {
+          "text": "Titanium rods, dental work and hip prostheses give "
+        },
+        {
+          "text": "streak artefacts",
+          "bold": true
+        },
+        {
+          "text": " that corrupt Hounsfield numbers around them, and the metal itself has an uncertain stopping power. Contour the artefact and override it with a sensible tissue value, assign the implant its known material, and "
+        },
+        {
+          "text": "choose beam angles that avoid the metal",
+          "bold": true
+        },
+        {
+          "text": " altogether where possible. For planned spine surgery before protons, ask the surgeon about "
+        },
+        {
+          "text": "carbon-fibre-reinforced",
+          "bold": true
+        },
+        {
+          "text": " fixation, which images and plans far better than titanium."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ppr-q-sys",
+      "questionId": "q-ppr-sys"
+    },
+    {
+      "type": "question",
+      "id": "b-ppr-q-hlut",
+      "questionId": "q-ppr-hlut"
+    },
+    {
+      "type": "heading",
+      "id": "h-ppr-robust",
+      "level": 1,
+      "text": "Making the plan survive error: beams, margins, smearing and robust optimisation",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-beams",
+      "content": [
+        {
+          "text": "The 8e chapter lists three tools, in rising sophistication. "
+        },
+        {
+          "text": "First, more beams.",
+          "bold": true
+        },
+        {
+          "text": " Spreading the dose over several directions means that a range error in one beam moves only part of the dose; more beams also lengthen delivery, which averages some random error. The price is "
+        },
+        {
+          "text": "integral dose",
+          "bold": true
+        },
+        {
+          "text": ", the quantity protons are meant to save. Where the extra dose falls in tolerant tissue (most brain plans) more beams are worth it; where it does not, a "
+        },
+        {
+          "text": "single beam",
+          "bold": true
+        },
+        {
+          "text": " is accepted, as in a posterior beam for a sacral sarcoma or one beam for an eye."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-margins",
+      "content": [
+        {
+          "text": "Second, "
+        },
+        {
+          "text": "margins and smearing",
+          "bold": true
+        },
+        {
+          "text": ", the scattered-beam tools still used with scanning. Distal and proximal margins are set "
+        },
+        {
+          "text": "per beam",
+          "bold": true
+        },
+        {
+          "text": " from the range uncertainty along that beam, and lateral margins from set-up and motion. In scattered plans the range compensator is also "
+        },
+        {
+          "text": "smeared",
+          "bold": true
+        },
+        {
+          "text": ": each point of the compensator is made to the thinnest value within a set radius, so the distal surface of the dose is pushed deeper and still covers the target if the patient shifts sideways and a dense structure slides into the path. Smearing costs distal conformity and is rarely needed with scanning."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-ro",
+      "content": [
+        {
+          "text": "Third, "
+        },
+        {
+          "text": "robust optimisation",
+          "bold": true
+        },
+        {
+          "text": ". The optimiser no longer plans on a PTV; it plans on the "
+        },
+        {
+          "text": "CTV",
+          "bold": true
+        },
+        {
+          "text": " while computing dose in a set of "
+        },
+        {
+          "text": "error scenarios",
+          "bold": true
+        },
+        {
+          "text": ": the nominal plan, shifts of the patient along each axis, and range over- and undershoots, often combined. Three families exist: "
+        },
+        {
+          "text": "worst-case (minimax)",
+          "bold": true
+        },
+        {
+          "text": ", which makes the worst scenario as good as possible (Fredriksson and colleagues, widely used in commercial systems); "
+        },
+        {
+          "text": "voxel-wise worst case",
+          "bold": true
+        },
+        {
+          "text": ", which takes the worst dose in each voxel across scenarios; and "
+        },
+        {
+          "text": "probabilistic",
+          "bold": true
+        },
+        {
+          "text": " (stochastic) optimisation, which minimises the expected value of the objective over an error distribution (Unkelbach and colleagues). In effect the optimiser learns to "
+        },
+        {
+          "text": "avoid steep dose gradients where an error would hurt",
+          "bold": true
+        },
+        {
+          "text": ": robust plans have softer gradients next to the target and sometimes a little more dose to organs at risk, but the dose actually delivered is much more certain."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ppr-robust-table",
+      "caption": "Robust planning in practice: typical settings and what to look at (local protocols set the numbers)",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Typical choice",
+        "Comment"
+      ],
+      "rows": [
+        {
+          "id": "r-ppr-setup",
+          "cells": [
+            [
+              {
+                "text": "Set-up error"
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "3 mm",
+                "bold": true
+              },
+              {
+                "text": " for head and neck and brain with good immobilisation; about "
+              },
+              {
+                "text": "5 mm",
+                "bold": true
+              },
+              {
+                "text": " for body sites"
+              }
+            ],
+            [
+              {
+                "text": "Taken from the centre's own image-guidance data"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-range",
+          "cells": [
+            [
+              {
+                "text": "Range error"
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "3 to 3.5%",
+                "bold": true
+              },
+              {
+                "text": " of range (lower with DECT and Monte Carlo)"
+              }
+            ],
+            [
+              {
+                "text": "Applied as a uniform scaling of stopping power"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-scen",
+          "cells": [
+            [
+              {
+                "text": "Scenarios"
+              }
+            ],
+            [
+              {
+                "text": "Shifts along the six axis directions, each combined with range over- and undershoot: commonly about "
+              },
+              {
+                "text": "14 to 21",
+                "bold": true
+              },
+              {
+                "text": " scenarios"
+              }
+            ],
+            [
+              {
+                "text": "More scenarios cost time, not safety"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-motion",
+          "cells": [
+            [
+              {
+                "text": "Moving targets"
+              }
+            ],
+            [
+              {
+                "text": "4D robust optimisation over breathing phases, or an ITV with a density override"
+              }
+            ],
+            [
+              {
+                "text": "Interplay checked separately"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-eval",
+          "cells": [
+            [
+              {
+                "text": "Evaluation"
+              }
+            ],
+            [
+              {
+                "text": "Look at the "
+              },
+              {
+                "text": "worst scenario",
+                "bold": true
+              },
+              {
+                "text": ": CTV coverage (for example D98 or V95) and serial-organ maxima must still pass"
+              }
+            ],
+            [
+              {
+                "text": "A DVH band, not a single line"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-limits",
+      "content": [
+        {
+          "text": "Robust optimisation has limits that the 8e chapter states plainly. It handles errors that are "
+        },
+        {
+          "text": "predictable and roughly normally distributed",
+          "bold": true
+        },
+        {
+          "text": " within the magnitudes put into it. It fails when an error is "
+        },
+        {
+          "text": "patient-specific, lopsided or larger than planned for",
+          "bold": true
+        },
+        {
+          "text": ": a tumour that shrinks by a third, a sinus that drains, a neck that loses 8 kg. Making a plan robust to such changes would irradiate a large volume of normal tissue. The clinician then has four honest choices: accept slightly less coverage, accept more normal-tissue dose, ignore a rare scenario knowingly, or "
+        },
+        {
+          "text": "re-image and replan",
+          "bold": true
+        },
+        {
+          "text": ". A Massachusetts General Hospital head and neck study (Lalonde and colleagues, 2021) found that online adaptation handled large anatomical changes better than robust optimisation alone."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ppr-robust-pearl",
+      "content": [
+        {
+          "text": "Robust is not a setting you switch on; it is a contract.",
+          "bold": true
+        },
+        {
+          "text": " The plan is safe only for the errors you told the optimiser about. Write the set-up and range values into the plan approval, and replan when the patient leaves that envelope."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-motion",
+      "content": [
+        {
+          "text": "For thoracic and abdominal targets, plans become robust to motion by "
+        },
+        {
+          "text": "overriding the density inside the ITV",
+          "bold": true
+        },
+        {
+          "text": " with tumour density (so the beam stops correctly wherever the tumour is), by optimising on the "
+        },
+        {
+          "text": "4D CT",
+          "bold": true
+        },
+        {
+          "text": ", by "
+        },
+        {
+          "text": "gating",
+          "bold": true
+        },
+        {
+          "text": ", by "
+        },
+        {
+          "text": "layered or volumetric rescanning",
+          "bold": true
+        },
+        {
+          "text": " and, in research, by "
+        },
+        {
+          "text": "tracking",
+          "bold": true
+        },
+        {
+          "text": ". Rescanning works like adding fractions: the same layer or volume is painted several times at a fraction of the dose so that interplay errors average out. There is "
+        },
+        {
+          "text": "no consensus",
+          "bold": true
+        },
+        {
+          "text": " for targets moving more than about "
+        },
+        {
+          "text": "1 to 2 cm",
+          "bold": true
+        },
+        {
+          "text": "; each centre must model its own spot size, scanning speed, layer-switching time, dose rate and fractionation, because "
+        },
+        {
+          "text": "small spots and few fractions make interplay worse",
+          "bold": true
+        },
+        {
+          "text": ". Interplay itself is explained in \"Delivering particle therapy: accelerators, pencil-beam scanning and IMPT, carbon and helium ions, neutrons, BNCT and FLASH\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ppr-q-robust",
+      "questionId": "q-ppr-robust"
+    },
+    {
+      "type": "question",
+      "id": "b-ppr-q-limits",
+      "questionId": "q-ppr-limits"
+    },
+    {
+      "type": "heading",
+      "id": "h-ppr-sites",
+      "level": 1,
+      "text": "Beam arrangements by site: the planning logic",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-sites-intro",
+      "content": [
+        {
+          "text": "Who should be referred and the trial evidence by site are in \"Proton therapy evidence by site: the randomised trials, choosing patients, cost and access in India\". The planning logic below is the physics: which beams, and why."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ppr-sites-table",
+      "caption": "How proton beams are usually arranged, site by site",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Usual beams",
+        "The physics problem to manage"
+      ],
+      "rows": [
+        {
+          "id": "r-ppr-eye",
+          "cells": [
+            [
+              {
+                "text": "Eye",
+                "bold": true
+              },
+              {
+                "text": " (uveal melanoma)"
+              }
+            ],
+            [
+              {
+                "text": "One low-energy beam (about 70 MeV or less) on a dedicated eye line, with the gaze fixed"
+              }
+            ],
+            [
+              {
+                "text": "The most-treated proton site by patient numbers worldwide (per the 8e chapter): shallow, small fields, so small-field dosimetry and the lateral edge near the optic disc decide the plan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-brain",
+          "cells": [
+            [
+              {
+                "text": "Brain",
+                "bold": true
+              },
+              {
+                "text": " (meningioma, schwannoma, glioma)"
+              }
+            ],
+            [
+              {
+                "text": "Several beams, often including vertex or superior obliques"
+              }
+            ],
+            [
+              {
+                "text": "Many entry angles spread range error and keep integral brain dose low; never end a beam in the brainstem or chiasm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-sb",
+          "cells": [
+            [
+              {
+                "text": "Skull base",
+                "bold": true
+              },
+              {
+                "text": " (chordoma, chondrosarcoma)"
+              }
+            ],
+            [
+              {
+                "text": "Axial beams plus superior obliques; scanned plans use gradient-matched fields"
+              }
+            ],
+            [
+              {
+                "text": "Concave targets wrapped around the brainstem; scattered plans needed patch and through fields matched inside the target"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-hn",
+          "cells": [
+            [
+              {
+                "text": "Head and neck",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Two or more beams; nasal targets have fewer usable angles because of the eyes and optic nerves; oral cavity and lower sites have more freedom"
+              }
+            ],
+            [
+              {
+                "text": "Sinus filling, tumour shrinkage and weight loss change range: frequent verification CTs and adaptation; simultaneous boosts are easy with scanning"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-breast",
+          "cells": [
+            [
+              {
+                "text": "Breast and nodes",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Usually one en face anterior or anterior-oblique beam"
+              }
+            ],
+            [
+              {
+                "text": "Breathing moves the chest wall mostly along the beam; no build-up, so skin dose is higher unless optimised down; range error at the chest wall-lung interface; nodes fit if within the maximum field size"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-thorax",
+          "cells": [
+            [
+              {
+                "text": "Lung and mediastinum",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Two or three beams chosen to avoid passing through moving or changing tissue"
+              }
+            ],
+            [
+              {
+                "text": "Lung heterogeneity (use Monte Carlo), motion and interplay, tumour shrinkage during the course: re-image and replan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-spine",
+          "cells": [
+            [
+              {
+                "text": "Spine and sacral sarcoma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One posterior or one to two posterior-oblique beams"
+              }
+            ],
+            [
+              {
+                "text": "Nothing anterior gets dose; single beams accept less robustness; metal fixation in the path"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-csi",
+          "cells": [
+            [
+              {
+                "text": "Craniospinal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Posterior spine fields and posterior or posterior-oblique brain fields; gradient-matched junctions"
+              }
+            ],
+            [
+              {
+                "text": "Zero exit dose to heart, bowel and thyroid; junction robustness"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-csi",
+      "content": [
+        {
+          "text": "Craniospinal irradiation shows best how scanning changed planning. With "
+        },
+        {
+          "text": "scattered beams",
+          "bold": true
+        },
+        {
+          "text": ", matching the brain and spine fields needed three levels of junction shifts (\"feathering\"), each level with four or five fields and their own apertures and compensators: "
+        },
+        {
+          "text": "12 to 15 fields",
+          "bold": true
+        },
+        {
+          "text": " of hardware for one patient. With "
+        },
+        {
+          "text": "scanning",
+          "bold": true
+        },
+        {
+          "text": ", adjacent fields are given "
+        },
+        {
+          "text": "gradient (ramped) junctions",
+          "bold": true
+        },
+        {
+          "text": " that overlap over several centimetres, each field fading out as the next fades in, so a few millimetres of set-up error changes the junction dose only a little. No daily junction moves are needed, and supine set-up is simpler."
+        },
+        {
+          "text": " The gain is outside the target: no exit dose means a lower expected risk of second cancers in the chest and abdomen, while inside the treated volume (brain and spine) the dose, and so the second-tumour risk such as meningioma, is about the same as with photons."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ppr-breast-pearl",
+      "content": [
+        {
+          "text": "In breast plans, check the distal edge, not just the target.",
+          "bold": true
+        },
+        {
+          "text": " One en face beam means its whole range uncertainty points into lung and heart. Look at the robust scenarios for heart and lung, and remember that the skin and the ribs sit in high dose because protons have no build-up."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ppr-q-breast",
+      "questionId": "q-ppr-breast"
+    },
+    {
+      "type": "question",
+      "id": "b-ppr-q-csi",
+      "questionId": "q-ppr-csi"
+    },
+    {
+      "type": "heading",
+      "id": "h-ppr-adapt",
+      "level": 1,
+      "text": "Seeing the beam and adapting: in-room imaging, adaptive proton therapy and in-vivo range verification",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-igrt",
+      "content": [
+        {
+          "text": "Proton centres used "
+        },
+        {
+          "text": "2D orthogonal x-rays",
+          "bold": true
+        },
+        {
+          "text": " long before photon centres, but adopted "
+        },
+        {
+          "text": "volumetric",
+          "bold": true
+        },
+        {
+          "text": " imaging later. Options now include "
+        },
+        {
+          "text": "CT on rails",
+          "bold": true
+        },
+        {
+          "text": " in the treatment room (PSI, Trento, Dresden and the Mayo Clinic among the first), which gives diagnostic-quality and 4D images but has to move the patient between the imaging position and isocentre; and "
+        },
+        {
+          "text": "cone-beam CT",
+          "bold": true
+        },
+        {
+          "text": ", mounted on the proton gantry, on a C-arm, or on a ring attached to the patient positioner. Raw CBCT numbers are not accurate enough to calculate proton dose, so centres "
+        },
+        {
+          "text": "correct",
+          "bold": true
+        },
+        {
+          "text": " them: scatter correction, "
+        },
+        {
+          "text": "deformable registration",
+          "bold": true
+        },
+        {
+          "text": " of the planning CT onto the CBCT to make a \"virtual CT\", or deep-learning conversion. Dresden has the one in-room "
+        },
+        {
+          "text": "MRI",
+          "bold": true
+        },
+        {
+          "text": " coupled to a proton beam line that the 8e chapter lists, a research platform for MR-guided protons. Imaging physics generally is in \"Set-up error, PTV margins and image guidance: systematic and random error, the van Herk recipe, IGRT modalities and correction protocols\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-adapt",
+      "content": [
+        {
+          "text": "Adaptation matters "
+        },
+        {
+          "text": "more for protons than for photons",
+          "bold": true
+        },
+        {
+          "text": ", because anatomy changes move the dose rather than just reshaping it. "
+        },
+        {
+          "text": "Offline adaptation",
+          "bold": true
+        },
+        {
+          "text": " is now routine: verification CTs (often weekly in head and neck and thorax), recalculation of the plan on them, and a replan when target coverage or an organ limit fails in the recalculated dose. "
+        },
+        {
+          "text": "Online adaptation",
+          "bold": true
+        },
+        {
+          "text": ", re-optimising on the day's image while the patient waits, needs fast Monte Carlo dose, automated contouring and plan QA without a phantom measurement; "
+        },
+        {
+          "text": "PSI",
+          "bold": true
+        },
+        {
+          "text": " is among the first centres to treat patients with daily online-adapted proton plans. Triggers to replan include weight loss, a changed air cavity, fluid shifts and target migration."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ppr-range-table",
+      "caption": "In-vivo range verification: what each method measures",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "Signal and timing",
+        "Where it stands"
+      ],
+      "rows": [
+        {
+          "id": "r-ppr-pg",
+          "cells": [
+            [
+              {
+                "text": "Prompt-gamma imaging and spectroscopy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Gamma rays emitted within nanoseconds of nuclear reactions along the track; their profile ends a few millimetres before the Bragg peak and moves with it"
+              }
+            ],
+            [
+              {
+                "text": "Clinical use began with a slit camera in Dresden (2016); spectroscopy systems aim at about 1 to 2 mm accuracy; real time, during delivery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-pet",
+          "cells": [
+            [
+              {
+                "text": "PET of activation products",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Positron emitters made by the beam (carbon-11, half-life about 20 minutes; oxygen-15, about 2 minutes); imaged in-beam, in-room or offline on a PET-CT"
+              }
+            ],
+            [
+              {
+                "text": "Activity is not dose: compared with a Monte Carlo prediction; biological washout and delay blur it; offline PET loses short-lived signal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-impl",
+          "cells": [
+            [
+              {
+                "text": "Implanted or cavity dosimeters",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Diodes or MOSFETs in a rectal balloon or vaginal applicator; the time pattern of dose as layers pass tells where the range ended"
+              }
+            ],
+            [
+              {
+                "text": "For prostate and gynaecological targets near a cavity; point measurements"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppr-prad",
+          "cells": [
+            [
+              {
+                "text": "Proton radiography and proton CT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Protons energetic enough to cross the patient measure water-equivalent path length directly"
+              }
+            ],
+            [
+              {
+                "text": "Needs energies above most treatment beams; research, promising for SPR calibration"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppr-margin-future",
+      "content": [
+        {
+          "text": "Why this matters for the clinician: if range can be "
+        },
+        {
+          "text": "measured",
+          "bold": true
+        },
+        {
+          "text": " in the patient, the range part of the margin can shrink, and beams could be allowed to end nearer serial organs. Until these methods are validated and routine, plans keep their "
+        },
+        {
+          "text": "range margins and robust evaluation",
+          "bold": true
+        },
+        {
+          "text": ", and the clinic relies on in-room imaging and adaptation to catch the changes that matter."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ppr-india",
+      "content": [
+        {
+          "text": "Both Indian proton centres (Apollo Proton Cancer Centre, Chennai; Tata Memorial Centre at ACTREC, Navi Mumbai) deliver "
+        },
+        {
+          "text": "pencil-beam scanning",
+          "bold": true
+        },
+        {
+          "text": " with "
+        },
+        {
+          "text": "robust optimisation",
+          "bold": true
+        },
+        {
+          "text": " and in-room volumetric imaging, so the referral work falls to the referring oncologist: send the patient "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " metal is placed where possible, pass on all prior imaging, and expect a "
+        },
+        {
+          "text": "planning CT on the proton centre's calibrated scanner",
+          "bold": true
+        },
+        {
+          "text": " (an outside CT cannot be used for proton dose). Plan for "
+        },
+        {
+          "text": "verification CTs and possible replanning",
+          "bold": true
+        },
+        {
+          "text": " in head and neck and thoracic cases, which adds visits for patients who often travel long distances. The Hounsfield calibration and CT protocol at each centre are set by its physicists against its own phantom data; Indian centres follow the same international guidance (EPTN HLUT consensus, AAPM reports) as their European and American peers."
+        }
+      ],
+      "sources": [
+        "Apollo Proton Cancer Centre, Chennai",
+        "Tata Memorial Centre, ACTREC proton therapy facility",
+        "Peters N et al. (EPTN) HLUT consensus guide, Radiother Oncol 2023"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ppr-q-pet",
+      "questionId": "q-ppr-pet"
+    },
+    {
+      "type": "summary",
+      "id": "b-ppr-summary",
+      "points": [
+        {
+          "id": "p-ppr-1",
+          "text": [
+            {
+              "text": "Systematic",
+              "bold": true
+            },
+            {
+              "text": " range errors (CT calibration, I-values, implants, a drained sinus) do not average out; "
+            },
+            {
+              "text": "random",
+              "bold": true
+            },
+            {
+              "text": " ones blur."
+            }
+          ]
+        },
+        {
+          "id": "p-ppr-2",
+          "text": [
+            {
+              "text": "Stoichiometric calibration (Schneider 1996): one HLUT per scanner and protocol; plan only on the calibrated CT."
+            }
+          ]
+        },
+        {
+          "id": "p-ppr-3",
+          "text": [
+            {
+              "text": "Range uncertainty up to about 4.6% + 1.2 mm (analytic, complex anatomy) vs about 2.4% + 1.2 mm (Monte Carlo); DECT let Dresden cut brain margins to about 1.7% + 2 mm."
+            }
+          ]
+        },
+        {
+          "id": "p-ppr-4",
+          "text": [
+            {
+              "text": "Avoid beams through metal; override artefacts; consider carbon-fibre fixation."
+            }
+          ]
+        },
+        {
+          "id": "p-ppr-5",
+          "text": [
+            {
+              "text": "Robustness tools: more beams (cost: integral dose), per-beam margins and smearing, robust optimisation (minimax, voxel-wise, probabilistic)."
+            }
+          ]
+        },
+        {
+          "id": "p-ppr-6",
+          "text": [
+            {
+              "text": "Typical robust settings: 3 mm (head) or 5 mm (body) and 3-3.5% range; judge the "
+            },
+            {
+              "text": "worst scenario",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "p-ppr-7",
+          "text": [
+            {
+              "text": "Robustness fails for large, patient-specific changes: re-image and "
+            },
+            {
+              "text": "adapt",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "p-ppr-8",
+          "text": [
+            {
+              "text": "Breast: one en face beam, no skin sparing, distal edge into lung. CSI: gradient junctions replaced feathering."
+            }
+          ]
+        },
+        {
+          "id": "p-ppr-9",
+          "text": [
+            {
+              "text": "Range checks: prompt gamma (real time), PET (activity not dose), cavity dosimeters, proton radiography."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ppr-sys",
+      "stem": "Which of these is a systematic error that a robust plan built for random set-up error will NOT average out over 30 fractions?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Day-to-day set-up variation of 2 mm"
+        },
+        {
+          "key": "B",
+          "text": "A Hounsfield look-up table that overestimates the stopping power of soft tissue by 2%"
+        },
+        {
+          "key": "C",
+          "text": "Small variations in bowel gas from day to day"
+        },
+        {
+          "key": "D",
+          "text": "CT image noise"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Set-up error is the classic error you plan for, so it feels like the dangerous one; but it changes each day and mostly blurs dose.",
+          "C": "Gas can move a proton beam a lot on a given day, but its day-to-day variation behaves largely at random.",
+          "D": "Noise does change single voxel values, but it is random and its effect on range is small."
+        },
+        "whyRight": "A calibration error is the **same at every fraction**, so every beam stops in the same wrong place every day: here about 2% short of the intended depth. It **does not average out**. That is why the HLUT is checked so carefully and why the range part of the margin exists.",
+        "memoryCues": [
+          "Same every day: systematic.",
+          "Calibration errors never average out."
+        ],
+        "allOptions": {
+          "A": "Random.",
+          "B": "Correct.",
+          "C": "Mostly random.",
+          "D": "Random and small."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 11"
+          },
+          {
+            "source": "Paganetti H. Phys Med Biol 2012"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "planning"
+      ],
+      "teaches": [
+        "b-ppr-sysrand",
+        "b-ppr-error-table"
+      ]
+    },
+    {
+      "id": "q-ppr-hlut",
+      "stem": "A patient referred for proton therapy arrives with a high-quality contrast CT done two weeks ago at another hospital. The referring team asks whether it can be used for planning to save a visit. What is the right answer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, if the slice thickness is 2 mm or less"
+        },
+        {
+          "key": "B",
+          "text": "No: proton dose needs a CT from the scanner and protocol for which the centre has a stopping-power calibration"
+        },
+        {
+          "key": "C",
+          "text": "Yes, after overriding the contrast-filled vessels with water"
+        },
+        {
+          "key": "D",
+          "text": "Yes, because the planning system converts any CT to stopping power"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fine slices help contouring, which makes it tempting; they do not fix the conversion from Hounsfield numbers to stopping power.",
+          "C": "Contrast override is part of the answer for the centre's own scans, but the deeper problem is the uncalibrated scanner.",
+          "D": "The system does convert any CT, which is exactly the danger: it will use the wrong curve without warning."
+        },
+        "whyRight": "Stopping power is read from the CT through a **scanner- and protocol-specific Hounsfield look-up table**. An outside scanner has a different relation between Hounsfield number and stopping power, so its use would add an **unknown systematic range error**. The outside scan is useful for **contouring and registration**, not for dose.",
+        "memoryCues": [
+          "Plan on the calibrated scanner.",
+          "Outside CT: for contours, not for dose."
+        ],
+        "allOptions": {
+          "A": "Not the issue.",
+          "B": "Correct.",
+          "C": "Incomplete.",
+          "D": "Uses the wrong curve."
+        },
+        "references": [
+          {
+            "source": "Schneider U et al. Phys Med Biol 1996"
+          },
+          {
+            "source": "Peters N et al. (EPTN) Radiother Oncol 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "planning",
+        "imaging"
+      ],
+      "teaches": [
+        "b-ppr-hlut",
+        "b-ppr-hlut-practice"
+      ]
+    },
+    {
+      "id": "q-ppr-robust",
+      "stem": "Two IMPT plans for a skull base chordoma have the same nominal DVH. Plan X was optimised on a PTV; plan Y was robustly optimised on the CTV with 3 mm set-up and 3.5% range scenarios. On robust evaluation, what difference do you expect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None: equal nominal DVHs mean equal plans"
+        },
+        {
+          "key": "B",
+          "text": "Plan Y keeps CTV coverage and brainstem limits in more of the error scenarios, with softer gradients near the brainstem"
+        },
+        {
+          "key": "C",
+          "text": "Plan X is more robust because a PTV always covers range error"
+        },
+        {
+          "key": "D",
+          "text": "Plan Y has a sharper dose fall-off next to the brainstem"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The nominal DVH is what you see first, but for protons it hides how the plan behaves under error.",
+          "C": "A PTV works for photons because the dose cloud keeps its shape; a proton dose cloud changes shape when the tissue upstream changes.",
+          "D": "A sharp fall-off sounds like better sparing, but it is exactly what a robust optimiser avoids where errors would push high dose into an organ."
+        },
+        "whyRight": "Robust optimisation calculates dose in each error scenario and **penalises plans that fail in them**. The result keeps **coverage and organ limits across scenarios**, usually by using **softer gradients and fewer steep cross-field patterns** near critical organs. Its DVH band is narrow; a PTV-based proton plan can look the same nominally but fail badly in a range-error scenario.",
+        "memoryCues": [
+          "Same nominal DVH, different worst case.",
+          "Robust plans trade steepness for certainty."
+        ],
+        "allOptions": {
+          "A": "Nominal hides it.",
+          "B": "Correct.",
+          "C": "PTV fails for protons.",
+          "D": "Opposite."
+        },
+        "references": [
+          {
+            "source": "Unkelbach J, Paganetti H. Semin Radiat Oncol 2018"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 11"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "planning"
+      ],
+      "teaches": [
+        "b-ppr-ro",
+        "b-ppr-robust-table"
+      ]
+    },
+    {
+      "id": "q-ppr-limits",
+      "stem": "In week 3 of IMPT for an oropharyngeal cancer, a patient has lost 7 kg and the primary has shrunk visibly. The plan was robustly optimised for 3 mm and 3.5%. The recalculated dose on the verification CT shows the spinal cord maximum above its limit in the nominal scenario. What should happen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue: the plan is robust, so the change is already covered"
+        },
+        {
+          "key": "B",
+          "text": "Replan on the new anatomy"
+        },
+        {
+          "key": "C",
+          "text": "Increase the robustness settings to 6 mm and continue with a re-optimised plan on the old CT"
+        },
+        {
+          "key": "D",
+          "text": "Switch to a single posterior beam"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Robust plans do cope with set-up and range error, which makes the plan feel protected; but a 7 kg loss is a large patient-specific change outside the modelled envelope.",
+          "C": "Bigger robustness settings sound like a safety net, but the old CT no longer describes the patient, and larger settings would raise normal-tissue dose.",
+          "D": "Changing beams without new anatomy repeats the same error."
+        },
+        "whyRight": "Robust optimisation protects only against the **errors put into it**. Weight loss and tumour shrinkage are **large, lopsided, patient-specific** changes. When the recalculated dose fails, **re-image and replan** (offline or online adaptation). This is the clearest case in the 8e chapter for adaptive proton therapy.",
+        "memoryCues": [
+          "Robust covers the modelled errors only.",
+          "Anatomy changed: replan."
+        ],
+        "allOptions": {
+          "A": "Outside the envelope.",
+          "B": "Correct.",
+          "C": "Wrong CT, more dose.",
+          "D": "Same anatomy problem."
+        },
+        "references": [
+          {
+            "source": "Lalonde A et al. Radiother Oncol 2021"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 11"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adaptive",
+        "planning"
+      ],
+      "teaches": [
+        "b-ppr-limits"
+      ]
+    },
+    {
+      "id": "q-ppr-breast",
+      "stem": "A left-sided breast and regional node target is planned with a single en face proton beam. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Skin dose will be lower than with photons because protons have a build-up region"
+        },
+        {
+          "key": "B",
+          "text": "Breathing moves the chest wall mostly along the beam, so motion matters little, but range error points into lung and heart"
+        },
+        {
+          "key": "C",
+          "text": "The beam must stop in the heart to cover the internal mammary nodes"
+        },
+        {
+          "key": "D",
+          "text": "Two opposed tangential proton beams are the standard arrangement"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Megavoltage photons do spare the skin, and it feels natural that protons would too; they do not, because protons ionise directly from the surface.",
+          "C": "The internal mammary nodes lie close to the heart, but the distal edge is placed beyond them with a margin, not in the heart.",
+          "D": "Tangents are the photon habit; with protons a single en face beam does the job and avoids the far side."
+        },
+        "whyRight": "One **en face** beam is usual. Breathing moves the chest wall **roughly along the beam axis**, which changes depth only a little, so motion has a small effect. The beam's **distal edge faces lung and heart**, so range error is checked in robust scenarios. Protons have **no build-up**, so skin dose is higher unless the optimiser is asked to reduce it.",
+        "memoryCues": [
+          "One beam, distal edge into lung and heart.",
+          "No build-up, no skin sparing."
+        ],
+        "allOptions": {
+          "A": "No build-up for protons.",
+          "B": "Correct.",
+          "C": "Never planned that way.",
+          "D": "Photon habit."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 11"
+          },
+          {
+            "source": "Jimenez RB et al. J Clin Oncol 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "planning",
+        "sites"
+      ],
+      "teaches": [
+        "b-ppr-sites-table"
+      ]
+    },
+    {
+      "id": "q-ppr-csi",
+      "stem": "Why did pencil-beam scanning simplify proton craniospinal irradiation compared with scattered beams?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Scanning allows the whole spine to be treated with one field of any length"
+        },
+        {
+          "key": "B",
+          "text": "Adjacent fields can be gradient-matched over several centimetres, so set-up error barely changes the junction dose and daily feathering is no longer needed"
+        },
+        {
+          "key": "C",
+          "text": "Scanning removes all exit dose, which scattered beams did not"
+        },
+        {
+          "key": "D",
+          "text": "Scanning lets the brain be treated with photons and the spine with protons"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fewer fields is part of the gain, but field length is still limited by the nozzle.",
+          "C": "Neither technique gives exit dose beyond the range; that is a property of protons, not of scanning.",
+          "D": "Mixed techniques exist, but this is not what changed with scanning."
+        },
+        "whyRight": "Scattered CSI used **three levels of feathered junctions** with four or five fields each, every field with its own aperture and compensator (12 to 15 fields). Scanning gives **gradient (ramped) junctions**: each field fades out across an overlap as the next fades in, so a few millimetres of error changes the junction dose only slightly. No custom hardware and no daily junction moves.",
+        "memoryCues": [
+          "Gradient match replaced feathering.",
+          "12-15 scattered fields became a handful."
+        ],
+        "allOptions": {
+          "A": "Field size is still limited.",
+          "B": "Correct.",
+          "C": "No exit dose either way.",
+          "D": "Not the change."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 11"
+          },
+          {
+            "source": "Lin H et al. Int J Radiat Oncol Biol Phys 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "planning",
+        "paediatrics"
+      ],
+      "teaches": [
+        "b-ppr-csi"
+      ]
+    },
+    {
+      "id": "q-ppr-pet",
+      "stem": "After a proton fraction for a skull base tumour the patient walks to a PET-CT 15 minutes later. The measured activity profile ends about 5 mm before the planned Bragg peak position. What is the right interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The beam stopped 5 mm short and the plan must be changed"
+        },
+        {
+          "key": "B",
+          "text": "Positron activity is not dose: it must be compared with a Monte Carlo prediction of activity for the same plan, which also ends before the peak"
+        },
+        {
+          "key": "C",
+          "text": "PET cannot see proton activation at all; the signal is from FDG"
+        },
+        {
+          "key": "D",
+          "text": "The shift is caused by prompt gammas"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A short range is exactly what the test is looking for, but activation naturally fades before the dose peak.",
+          "C": "No tracer is given; the signal comes from positron emitters the beam itself makes.",
+          "D": "Prompt gammas are emitted within nanoseconds and are gone long before the PET scan."
+        },
+        "whyRight": "The beam makes positron emitters (carbon-11, oxygen-15) by nuclear reactions that need protons above a threshold energy, so **activity falls off a few millimetres before the Bragg peak**. The measured image is compared with a **Monte Carlo prediction of activity**; only a mismatch between the two suggests a range error. Biological washout and the delay before an offline scan blur the signal further.",
+        "memoryCues": [
+          "PET sees activity, not dose.",
+          "Compare with predicted activity."
+        ],
+        "allOptions": {
+          "A": "Not without the prediction.",
+          "B": "Correct.",
+          "C": "Beam-made emitters.",
+          "D": "Wrong timing."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 11"
+          },
+          {
+            "source": "Parodi K et al. Int J Radiat Oncol Biol Phys 2007"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "verification"
+      ],
+      "teaches": [
+        "b-ppr-range-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ppr-sys",
+      "front": "Which kind of range error does more damage over a course: systematic or random?",
+      "back": "Systematic: it shifts dose the same way every day and does not average out.",
+      "sourceBlockId": "b-ppr-sysrand",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-stoich",
+      "front": "What is the stoichiometric CT calibration (Schneider 1996)?",
+      "back": "Fit the scanner's response to known inserts, then predict HU and SPR of real tissues to build the HLUT.",
+      "sourceBlockId": "b-ppr-hlut",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-one-ct",
+      "front": "Why plan protons only on the centre's own CT?",
+      "back": "The HLUT is specific to scanner and protocol; another CT adds unknown systematic range error.",
+      "sourceBlockId": "b-ppr-hlut-practice",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-paganetti",
+      "front": "Range uncertainty with analytic vs Monte Carlo dose (Paganetti 2012)?",
+      "back": "Up to about 4.6% + 1.2 mm (complex anatomy) vs about 2.4% + 1.2 mm.",
+      "sourceBlockId": "b-ppr-dect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-metal",
+      "front": "Spine fixation that suits later proton therapy?",
+      "back": "Carbon-fibre-reinforced implants; avoid beams through metal.",
+      "sourceBlockId": "b-ppr-metal-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-smear",
+      "front": "What does compensator smearing do?",
+      "back": "Pushes the distal dose surface deeper so lateral shifts do not underdose the target; costs distal conformity.",
+      "sourceBlockId": "b-ppr-margins",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-ro",
+      "front": "Three families of robust optimisation?",
+      "back": "Worst-case (minimax), voxel-wise worst case, probabilistic.",
+      "sourceBlockId": "b-ppr-ro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-settings",
+      "front": "Typical robust settings for head and neck IMPT?",
+      "back": "About 3 mm set-up and 3-3.5% range.",
+      "sourceBlockId": "b-ppr-robust-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-limits",
+      "front": "When does robust optimisation fail?",
+      "back": "Large, patient-specific or non-normal changes (weight loss, shrinkage, sinus drainage).",
+      "sourceBlockId": "b-ppr-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-itv",
+      "front": "Density trick for moving lung targets?",
+      "back": "Override the ITV with tumour density.",
+      "sourceBlockId": "b-ppr-motion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-breast",
+      "front": "Usual proton beam for breast and nodes?",
+      "back": "One en face anterior or anterior-oblique beam.",
+      "sourceBlockId": "b-ppr-sites-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-csi",
+      "front": "Scattered vs scanned CSI junctions?",
+      "back": "Three-level feathering with 12-15 fields vs gradient-matched junctions.",
+      "sourceBlockId": "b-ppr-csi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-cbct",
+      "front": "Why correct CBCT before proton dose calculation?",
+      "back": "Raw CBCT numbers are inaccurate; scatter correction, deformable virtual CT or deep learning.",
+      "sourceBlockId": "b-ppr-igrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-online",
+      "front": "Name a centre that treats patients with daily online-adapted proton plans.",
+      "back": "PSI (Paul Scherrer Institute), Switzerland.",
+      "sourceBlockId": "b-ppr-adapt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-pg",
+      "front": "Which range check works in real time during delivery?",
+      "back": "Prompt-gamma imaging or spectroscopy.",
+      "sourceBlockId": "b-ppr-range-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppr-pet",
+      "front": "Why does PET activity end before the Bragg peak?",
+      "back": "Activation reactions need protons above a threshold energy.",
+      "sourceBlockId": "b-ppr-range-table",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,3153 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "trials-phases-designs",
+  "title": "Clinical trials in radiation oncology: ethics, phases, dose finding and trial designs",
+  "book": "perez-brady-8e",
+  "chapter": 14,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 32
+   },
+   {
+    "segment": "practice",
+    "minutes": 16
+   }
+  ],
+  "aliases": [
+   "Phase I trial design",
+   "3+3 design",
+   "Simon two-stage design",
+   "TiTE-CRM",
+   "Basket and umbrella trials",
+   "Platform trial",
+   "Pragmatic trial",
+   "Clinical trial ethics"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1200,
+   "to": 1294
+  },
+  "guidelines": [
+   "ICH E6(R3) Good Clinical Practice (2025)",
+   "Declaration of Helsinki (WMA, 2024 revision)",
+   "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants (2017)",
+   "New Drugs and Clinical Trials Rules, 2019 (CDSCO, India)",
+   "FDA guidance: Optimizing the dosage of oncology drugs (Project Optimus, 2024)",
+   "PRECIS-2 (Loudon, BMJ 2015)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-tp-33",
+  "q-tp-resprt"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-tp-ethics",
+   "level": 1,
+   "text": "Ethics, oversight and the people who run a trial",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-tp-what",
+   "content": [
+    {
+     "text": "A clinical trial is a "
+    },
+    {
+     "text": "prospective study in which the investigators assign the intervention",
+     "bold": true
+    },
+    {
+     "text": " and then measure what happens in a defined group of patients. That is the difference from an observational study, which only watches what doctors and patients chose. Because a trial gives a person a treatment for a research reason, it needs rules that a laboratory experiment does not: independent approval, real consent, a plan fixed in advance and someone outside the team watching the data."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-tp-milestones",
+   "caption": "Milestones that shaped how trials are run",
+   "rowHeaders": true,
+   "columns": [
+    "Year",
+    "Event",
+    "What it gave us"
+   ],
+   "rows": [
+    {
+     "id": "r-ms-lind",
+     "cells": [
+      [
+       {
+        "text": "1747"
+       }
+      ],
+      [
+       {
+        "text": "Lind's scurvy experiment on HMS Salisbury"
+       }
+      ],
+      [
+       {
+        "text": "Comparing groups treated differently at the same time"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ms-nur",
+     "cells": [
+      [
+       {
+        "text": "1947"
+       }
+      ],
+      [
+       {
+        "text": "Nuremberg Code"
+       }
+      ],
+      [
+       {
+        "text": "Voluntary consent as an absolute condition of research"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ms-mrc",
+     "cells": [
+      [
+       {
+        "text": "1948"
+       }
+      ],
+      [
+       {
+        "text": "MRC streptomycin trial in tuberculosis"
+       }
+      ],
+      [
+       {
+        "text": "Random allocation, with chest films read by assessors who did not know the arm"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ms-hel",
+     "cells": [
+      [
+       {
+        "text": "1964"
+       }
+      ],
+      [
+       {
+        "text": "Declaration of Helsinki (World Medical Association)"
+       }
+      ],
+      [
+       {
+        "text": "The physician's ethical code for research; revised many times, most recently in 2024"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ms-bel",
+     "cells": [
+      [
+       {
+        "text": "1979"
+       }
+      ],
+      [
+       {
+        "text": "Belmont Report (USA)"
+       }
+      ],
+      [
+       {
+        "text": "Three principles: respect for persons, beneficence, justice"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ms-ich",
+     "cells": [
+      [
+       {
+        "text": "1996"
+       }
+      ],
+      [
+       {
+        "text": "ICH Good Clinical Practice (E6)"
+       }
+      ],
+      [
+       {
+        "text": "One standard for trial conduct across regions; current version E6(R3), adopted 2025"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ms-reg",
+     "cells": [
+      [
+       {
+        "text": "2000 to 2009"
+       }
+      ],
+      [
+       {
+        "text": "ClinicalTrials.gov (2000), ICMJE registration rule (2005), CTRI mandatory in India (2009)"
+       }
+      ],
+      [
+       {
+        "text": "Registration before the first patient, so unpublished trials can be found"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-principles",
+   "content": [
+    {
+     "text": "The ethics rest on four principles: "
+    },
+    {
+     "text": "autonomy",
+     "bold": true
+    },
+    {
+     "text": " (the patient may choose or refuse), "
+    },
+    {
+     "text": "beneficence",
+     "bold": true
+    },
+    {
+     "text": " (act for the patient's good), "
+    },
+    {
+     "text": "non-maleficence",
+     "bold": true
+    },
+    {
+     "text": " (avoid harm) and "
+    },
+    {
+     "text": "justice",
+     "bold": true
+    },
+    {
+     "text": " (fair access to the burdens and benefits of research). Randomising is ethical only under "
+    },
+    {
+     "text": "equipoise",
+     "bold": true
+    },
+    {
+     "text": ": genuine uncertainty in the expert community about which arm is better. Emanuel's framework adds the practical tests: the question must have "
+    },
+    {
+     "text": "social value",
+     "bold": true
+    },
+    {
+     "text": ", the design must be "
+    },
+    {
+     "text": "able to answer it",
+     "bold": true
+    },
+    {
+     "text": ", selection must be fair, the risk must be reasonable for the benefit, review must be independent, consent must be informed, and enrolled patients must be respected (including their right to leave)."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-tp-oversight",
+   "caption": "Who does what in a trial",
+   "rowHeaders": true,
+   "columns": [
+    "Party",
+    "Role"
+   ],
+   "rows": [
+    {
+     "id": "r-ov-pi",
+     "cells": [
+      [
+       {
+        "text": "Principal investigator (PI)"
+       }
+      ],
+      [
+       {
+        "text": "Owns the scientific question, the protocol and the team; ensures GCP, consent and safety reporting; publishes the result whatever it shows"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ov-ec",
+     "cells": [
+      [
+       {
+        "text": "Ethics committee (IRB in the USA)"
+       }
+      ],
+      [
+       {
+        "text": "Approves the protocol, consent form and every amendment before use; can stop a trial at its site"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ov-dsmb",
+     "cells": [
+      [
+       {
+        "text": "Data and safety monitoring board (DSMB or DSMC)"
+       }
+      ],
+      [
+       {
+        "text": "Independent experts who alone see unblinded comparative data during the trial and recommend continuing, changing or stopping"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ov-stat",
+     "cells": [
+      [
+       {
+        "text": "Trial statistician"
+       }
+      ],
+      [
+       {
+        "text": "Designs the sample size and analysis plan with the PI from the start; runs the planned analyses"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ov-sponsor",
+     "cells": [
+      [
+       {
+        "text": "Sponsor"
+       }
+      ],
+      [
+       {
+        "text": "Funds and is legally responsible for the trial (industry, a cooperative group, an institution)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ov-reg",
+     "cells": [
+      [
+       {
+        "text": "Regulator"
+       }
+      ],
+      [
+       {
+        "text": "Authorises drug and device trials (CDSCO in India, FDA in the USA, EMA in Europe) and inspects them"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-pi",
+   "content": [
+    {
+     "text": "A PI should be able to answer, before writing a word of protocol: "
+    },
+    {
+     "text": "why does this question matter, and will the answer change practice?",
+     "bold": true
+    },
+    {
+     "text": " Is there a single primary endpoint that measures the objective? Is accrual realistic with the patients the centre actually sees? Is there a statistician, research nurse, data manager, physicist and dosimetrist, and protected time? Without the team and resources, opening the trial is itself unethical, because patients would carry risk for a question that cannot be answered. The PI delegates tasks, not responsibility. One rule is often broken: "
+    },
+    {
+     "text": "the PI does not look at unblinded comparative results",
+     "bold": true
+    },
+    {
+     "text": " during the trial; that is the DSMB's job."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-consent",
+   "content": [
+    {
+     "text": "Consent is a "
+    },
+    {
+     "text": "process, not a signature",
+     "bold": true
+    },
+    {
+     "text": ". The patient hears, in words they understand, the purpose, that the arm will be chosen by chance, the alternatives outside the trial, the known risks, any conflict of interest of the investigator, and that they may "
+    },
+    {
+     "text": "withdraw at any time without losing care",
+     "bold": true
+    },
+    {
+     "text": ". They get a signed copy. When the protocol changes or new risks emerge (for example from another trial of the same drug), the ethics committee approves a revised form and "
+    },
+    {
+     "text": "patients already enrolled are told and re-consented",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-tp-q-dsmb",
+   "questionId": "q-tp-dsmb"
+  },
+  {
+   "type": "text",
+   "id": "b-tp-transparency",
+   "content": [
+    {
+     "text": "Transparency protects the evidence base. A trial must be "
+    },
+    {
+     "text": "registered before the first patient",
+     "bold": true
+    },
+    {
+     "text": " is enrolled (ICMJE journals refuse unregistered trials since 2005), and summary results are due on the registry within about a year of the primary completion date for US-regulated trials. Negative trials must be published; unpublished trials bias every later meta-analysis toward benefit ("
+    },
+    {
+     "text": "publication bias",
+     "bold": true
+    },
+    {
+     "text": "). Conflicts of interest are declared, and a conference abstract alone is not a final report."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-tp-india-reg",
+   "content": [
+    {
+     "text": "In India, every clinical trial must be registered on the "
+    },
+    {
+     "text": "Clinical Trials Registry-India (CTRI)",
+     "bold": true
+    },
+    {
+     "text": ", run by ICMR, before the first participant is enrolled; registration has been mandatory for regulatory trials since 2009, and most journals and ethics committees require it for academic trials too. Drug and device trials follow the "
+    },
+    {
+     "text": "New Drugs and Clinical Trials Rules, 2019",
+     "bold": true
+    },
+    {
+     "text": " (CDSCO): ethics committees must be registered, the sponsor pays "
+    },
+    {
+     "text": "compensation for trial-related injury or death",
+     "bold": true
+    },
+    {
+     "text": ", and the consent process is "
+    },
+    {
+     "text": "audio-video recorded for vulnerable participants in trials of a new chemical or molecular entity (audio only in anti-HIV and anti-leprosy drug trials)",
+     "bold": true
+    },
+    {
+     "text": ". Academic research without a regulatory purpose follows the "
+    },
+    {
+     "text": "ICMR National Ethical Guidelines (2017)",
+     "bold": true
+    },
+    {
+     "text": ", which ask for the same independent review and consent."
+    }
+   ],
+   "sources": [
+    "CTRI (ctri.nic.in), ICMR",
+    "New Drugs and Clinical Trials Rules, 2019 (CDSCO)",
+    "ICMR National Ethical Guidelines 2017"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-tp-q-reconsent",
+   "questionId": "q-tp-reconsent"
+  },
+  {
+   "type": "heading",
+   "id": "h-tp-early",
+   "level": 1,
+   "text": "Phase 0 and phase I: finding a dose that is safe",
+   "minutes": 9
+  },
+  {
+   "type": "table",
+   "id": "b-tp-phases",
+   "caption": "The classic sequence of phases",
+   "rowHeaders": true,
+   "columns": [
+    "Phase",
+    "Question",
+    "Typical size",
+    "Usual primary endpoint"
+   ],
+   "rows": [
+    {
+     "id": "r-ph-0",
+     "cells": [
+      [
+       {
+        "text": "0 (window)"
+       }
+      ],
+      [
+       {
+        "text": "Does the agent reach and hit its target in people? (PK and PD)"
+       }
+      ],
+      [
+       {
+        "text": "About 10 to 15"
+       }
+      ],
+      [
+       {
+        "text": "Drug levels, target inhibition in a biopsy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ph-1",
+     "cells": [
+      [
+       {
+        "text": "I"
+       }
+      ],
+      [
+       {
+        "text": "What dose and schedule are safe?"
+       }
+      ],
+      [
+       {
+        "text": "About 10 to 40"
+       }
+      ],
+      [
+       {
+        "text": "Dose-limiting toxicity; MTD and recommended phase II dose"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ph-2",
+     "cells": [
+      [
+       {
+        "text": "II"
+       }
+      ],
+      [
+       {
+        "text": "Is there enough activity to justify a phase III?"
+       }
+      ],
+      [
+       {
+        "text": "About 30 to 200"
+       }
+      ],
+      [
+       {
+        "text": "Response, PFS, local control, pCR, toxicity"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ph-3",
+     "cells": [
+      [
+       {
+        "text": "III"
+       }
+      ],
+      [
+       {
+        "text": "Is it better than (or as good as) the standard?"
+       }
+      ],
+      [
+       {
+        "text": "Hundreds to thousands"
+       }
+      ],
+      [
+       {
+        "text": "OS, PFS, DFS, local control, patient-reported outcomes"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ph-4",
+     "cells": [
+      [
+       {
+        "text": "IV"
+       }
+      ],
+      [
+       {
+        "text": "What happens in routine use?"
+       }
+      ],
+      [
+       {
+        "text": "Thousands"
+       }
+      ],
+      [
+       {
+        "text": "Rare and late adverse effects"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-phase0",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "phase 0",
+     "bold": true
+    },
+    {
+     "text": " or window trial gives a small, usually non-therapeutic exposure to learn "
+    },
+    {
+     "text": "pharmacokinetics",
+     "bold": true
+    },
+    {
+     "text": " (PK: what the body does to the agent: absorption, peak level, AUC, half-life, clearance) and "
+    },
+    {
+     "text": "pharmacodynamics",
+     "bold": true
+    },
+    {
+     "text": " (PD: what the agent does to the body and the tumour: target inhibition, imaging change, blood counts). The window between a diagnostic biopsy and planned surgery is a common place to do it, because tissue is taken twice anyway."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-phase1",
+   "content": [
+    {
+     "text": "Phase I",
+     "bold": true
+    },
+    {
+     "text": " asks how much can be given safely. Small cohorts receive rising doses; the primary endpoint is the "
+    },
+    {
+     "text": "dose-limiting toxicity (DLT)",
+     "bold": true
+    },
+    {
+     "text": ", defined in the protocol before the trial starts, usually a grade 3 or worse non-haematological or grade 4 haematological toxicity (CTCAE v5) at least possibly related to treatment and occurring within a set "
+    },
+    {
+     "text": "DLT window",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "maximum tolerated dose (MTD)",
+     "bold": true
+    },
+    {
+     "text": " is the highest dose whose DLT rate stays at or below a target, usually about 20 to 33%. The trial ends with a "
+    },
+    {
+     "text": "recommended phase II dose (RP2D)",
+     "bold": true
+    },
+    {
+     "text": ", often the MTD or one level below. The logic assumes that both toxicity and benefit rise with dose."
+    }
+   ]
+  },
+  {
+   "type": "algorithm",
+   "id": "b-tp-33",
+   "title": "The 3+3 rule at one dose level",
+   "nodes": [
+    {
+     "id": "n-33-a",
+     "text": "Three patients treated at this dose. How many had a DLT in the DLT window?",
+     "branches": [
+      {
+       "label": "0 of 3",
+       "outcome": "Escalate to the next dose level."
+      },
+      {
+       "label": "1 of 3",
+       "to": "n-33-b"
+      },
+      {
+       "label": "2 or 3 of 3",
+       "outcome": "Dose exceeds the MTD. Stop escalating; the MTD is the level below, which needs 6 patients treated with at most 1 DLT."
+      }
+     ]
+    },
+    {
+     "id": "n-33-b",
+     "text": "Add 3 more patients at the same dose. DLTs among all 6?",
+     "branches": [
+      {
+       "label": "1 of 6",
+       "outcome": "Escalate to the next dose level."
+      },
+      {
+       "label": "2 or more of 6",
+       "outcome": "Dose exceeds the MTD; the MTD is the level below (with 6 patients and at most 1 DLT)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-33-limits",
+   "content": [
+    {
+     "text": "The 3+3 rule is easy to run but has weaknesses. It "
+    },
+    {
+     "text": "treats many patients at low, probably ineffective doses",
+     "bold": true
+    },
+    {
+     "text": ", uses only the current cohort's data, and in simulation studies picks the true MTD less often than model-based designs. The "
+    },
+    {
+     "text": "continual reassessment method (CRM)",
+     "bold": true
+    },
+    {
+     "text": " fits a dose-toxicity curve to every patient treated so far and assigns the next patient to the dose closest to the target DLT rate. The "
+    },
+    {
+     "text": "Bayesian optimal interval (BOIN)",
+     "bold": true
+    },
+    {
+     "text": " design keeps the simplicity of a rule table (escalate, stay or de-escalate according to the observed DLT rate at the current dose) with performance close to CRM; the FDA designated it fit-for-purpose in 2021. "
+    },
+    {
+     "text": "Accelerated titration",
+     "bold": true
+    },
+    {
+     "text": " treats one patient per level until moderate toxicity appears, then switches to cohorts of three."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-tp-rt-diff",
+   "caption": "Why a phase I trial with radiation is different from a first-in-human drug trial",
+   "rowHeaders": true,
+   "columns": [
+    "Feature",
+    "First-in-human drug trial",
+    "Phase I with radiation"
+   ],
+   "rows": [
+    {
+     "id": "r-rd-pts",
+     "cells": [
+      [
+       {
+        "text": "Patients"
+       }
+      ],
+      [
+       {
+        "text": "Often heavily pre-treated, no standard options left"
+       }
+      ],
+      [
+       {
+        "text": "Often untreated, receiving curative-intent radiation"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rd-agent",
+     "cells": [
+      [
+       {
+        "text": "Agent"
+       }
+      ],
+      [
+       {
+        "text": "New; toxicity unknown"
+       }
+      ],
+      [
+       {
+        "text": "Usually a drug already tested alone, or a new RT dose or schedule"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rd-tox",
+     "cells": [
+      [
+       {
+        "text": "Toxicity"
+       }
+      ],
+      [
+       {
+        "text": "Systemic, appears in days to weeks"
+       }
+      ],
+      [
+       {
+        "text": "Mostly in the field and organ-specific; late effects appear months to years later"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rd-pk",
+     "cells": [
+      [
+       {
+        "text": "PK studies"
+       }
+      ],
+      [
+       {
+        "text": "Essential"
+       }
+      ],
+      [
+       {
+        "text": "Of limited value when the drug's PK is already known"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rd-escal",
+     "cells": [
+      [
+       {
+        "text": "What is escalated"
+       }
+      ],
+      [
+       {
+        "text": "Drug dose"
+       }
+      ],
+      [
+       {
+        "text": "Drug dose with fixed RT, RT dose with a fixed drug, or both in turn; never within one patient, because radiation damage adds up"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-rt-dlt",
+   "content": [
+    {
+     "text": "Before combining a drug with radiation, there should be "
+    },
+    {
+     "text": "preclinical evidence",
+     "bold": true
+    },
+    {
+     "text": " of tumour radiosensitisation (cell lines and animal tumours) without equal sensitisation of normal tissue, at drug levels reachable in patients. DLT definitions for radiation trials add items a drug trial does not need: an "
+    },
+    {
+     "text": "unplanned break in radiation",
+     "bold": true
+    },
+    {
+     "text": " beyond a set number of days, inability to give the planned drug doses, in-field grade 3 toxicity (with named exceptions, such as nausea during upper abdominal RT), and surgical complications when the escalation is preoperative. Because normal tissues differ, the dose found for one site cannot be assumed for another."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-late-tox",
+   "content": [
+    {
+     "text": "Late toxicity is the core problem. A 4-week DLT window misses pneumonitis (1 to 6 months), fibrosis, strictures and myelopathy, yet waiting months for each cohort to mature makes a trial take years. The "
+    },
+    {
+     "text": "time-to-event CRM (TiTE-CRM; Cheung and Chappell, 2000)",
+     "bold": true
+    },
+    {
+     "text": " lets new patients enter while earlier ones are still under observation, giving each patient's toxicity-free follow-up a partial weight. "
+    },
+    {
+     "text": "TiTE-BOIN",
+     "bold": true
+    },
+    {
+     "text": " does the same with a pre-tabulated rule table. The cost is a risk of escalating before late toxicities appear, especially with "
+    },
+    {
+     "text": "fast accrual",
+     "bold": true
+    },
+    {
+     "text": ", so these designs add rules that pause accrual when too little follow-up has accrued."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-tp-q-33",
+   "questionId": "q-tp-33"
+  },
+  {
+   "type": "text",
+   "id": "b-tp-optimus",
+   "content": [
+    {
+     "text": "Targeted drugs and immunotherapy break the more-is-better assumption: activity often "
+    },
+    {
+     "text": "plateaus at a middle dose",
+     "bold": true
+    },
+    {
+     "text": " while toxicity keeps rising, so the MTD may be needlessly high. The FDA's "
+    },
+    {
+     "text": "Project Optimus",
+     "bold": true
+    },
+    {
+     "text": " (2021; final guidance 2024) asks sponsors to compare more than one dose, ideally randomised, before registration. Trials may aim for an "
+    },
+    {
+     "text": "optimal biological dose",
+     "bold": true
+    },
+    {
+     "text": ", the lowest dose that achieves a set effect on the target or a biomarker, and phase I/II designs that weigh toxicity and efficacy together (EffTox, BOIN12)."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-tp-mtd-trap",
+   "title": "Where people go wrong: treating the MTD or a phase I response as proof",
+   "content": [
+    {
+     "text": "The MTD is the "
+    },
+    {
+     "text": "most that can be given",
+     "bold": true
+    },
+    {
+     "text": ", not the dose that works best, and with targeted agents it is often more than is needed. A tumour that shrinks in a phase I trial with radiation tells you almost nothing about the drug, because the radiation alone would have shrunk it. Phase I answers safety; efficacy waits for randomised trials."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-tp-q-tite",
+   "questionId": "q-tp-tite"
+  },
+  {
+   "type": "heading",
+   "id": "h-tp-phase2",
+   "level": 1,
+   "text": "Phase II: is there a signal worth a phase III?",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-tp-p2-aim",
+   "content": [
+    {
+     "text": "Phase II",
+     "bold": true
+    },
+    {
+     "text": " asks whether the treatment, at the RP2D, is active enough to deserve a large trial, and gathers more safety data. It is a screening step: it is "
+    },
+    {
+     "text": "not designed to prove that the new treatment is better",
+     "bold": true
+    },
+    {
+     "text": ". To keep it small, the false-positive rate is often relaxed to a one-sided 10% or even 20%, against 2.5% one-sided (5% two-sided) in phase III. Survival is usually a secondary endpoint because the trial is too small and too short to measure it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-resp-rt",
+   "content": [
+    {
+     "text": "Response rate, the classic phase II endpoint for drugs, fits radiation trials badly. "
+    },
+    {
+     "text": "Radiation shrinks almost every tumour on its own",
+     "bold": true
+    },
+    {
+     "text": ", regression can take months, scar and fibrosis leave masses that cannot be scored, and progression often happens outside the field. Radiation phase II trials therefore use "
+    },
+    {
+     "text": "locoregional control, PFS, pathological complete response, organ preservation, or a reduction in toxicity",
+     "bold": true
+    },
+    {
+     "text": " as the primary endpoint, chosen to match what the treatment is meant to change."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-single-arm",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "single-arm",
+     "bold": true
+    },
+    {
+     "text": " trial compares its result with a fixed historical rate. The protocol names p0, the rate with standard treatment, and p1, a rate worth pursuing; the trial is positive if it excludes p0. Single-arm designs need roughly "
+    },
+    {
+     "text": "a quarter to a third of the patients",
+     "bold": true
+    },
+    {
+     "text": " of a randomised comparison of the same size of effect, but they are less reliable: the historical figure carries its own uncertainty that the test ignores, and it may come from older staging, older supportive care or a different case mix. Single-institution phase II trials also tend to report better results than the multicentre trials that follow."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-simon",
+   "content": [
+    {
+     "text": "The most used single-arm design is "
+    },
+    {
+     "text": "Simon's two-stage design (1989)",
+     "bold": true
+    },
+    {
+     "text": ". A first group of n1 patients is treated; if r1 or fewer respond, the trial "
+    },
+    {
+     "text": "stops for futility",
+     "bold": true
+    },
+    {
+     "text": "; otherwise it enrols to the full size n and the treatment is called promising if more than r respond. The "
+    },
+    {
+     "text": "optimal",
+     "bold": true
+    },
+    {
+     "text": " version minimises the expected number of patients if the drug is inactive; the "
+    },
+    {
+     "text": "minimax",
+     "bold": true
+    },
+    {
+     "text": " version minimises the maximum size. For example, to tell a 20% response rate from 40% (one-sided alpha 5%, power 80%), the optimal design treats 13 patients first, stops if 3 or fewer respond, and otherwise goes to 43, needing more than 12 responses (the minimax version: 4 or fewer of 18, then more than 10 of 33). The design stops early only for futility, never for efficacy."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-tp-q-resprt",
+   "questionId": "q-tp-resprt"
+  },
+  {
+   "type": "trap",
+   "id": "b-tp-hist-trap",
+   "title": "Where people go wrong: trusting a historical comparison",
+   "content": [
+    {
+     "text": "RTOG 0529",
+     "bold": true
+    },
+    {
+     "text": " gave dose-painted IMRT with mitomycin chemoradiation for anal cancer and compared it with the 3D-conformal arm of RTOG 98-11. Its primary aim, fewer acute grade 2 or worse GI and genitourinary toxicities, was "
+    },
+    {
+     "text": "not met",
+     "bold": true
+    },
+    {
+     "text": " (about 77% in both), even though grade 3 or worse skin and GI toxicity fell. IMRT still became standard on that secondary signal. The lessons: a historical control is a moving target, and the primary endpoint must be the one the intervention most plausibly changes (see "
+    },
+    {
+     "text": "Anal cancer: dose, IMRT target volumes, response at 26 weeks and toxicity",
+     "bold": true
+    },
+    {
+     "text": ")."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-rand2",
+   "content": [
+    {
+     "text": "Randomised phase II",
+     "bold": true
+    },
+    {
+     "text": " trials come in two kinds. A "
+    },
+    {
+     "text": "selection (pick-the-winner) design",
+     "bold": true
+    },
+    {
+     "text": " randomises between two or more new regimens and carries forward the one that looks best; it ranks arms but is not powered to compare them, and it does not include the standard. A "
+    },
+    {
+     "text": "screening design",
+     "bold": true
+    },
+    {
+     "text": " randomises the new treatment against the standard with a relaxed alpha (for example one-sided 10 to 20%), which gives a fairer go or no-go than a historical control. Either way the result is "
+    },
+    {
+     "text": "exploratory",
+     "bold": true
+    },
+    {
+     "text": "; it does not replace a phase III trial. The "
+    },
+    {
+     "text": "randomised discontinuation design",
+     "bold": true
+    },
+    {
+     "text": " treats everyone first and then randomises only those with stable disease to continue or stop, a way to test drugs that slow growth rather than shrink tumours."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-tp-p2-pearl",
+   "content": [
+    {
+     "text": "A positive phase II trial means \"worth testing\", not \"better\".",
+     "bold": true
+    },
+    {
+     "text": " Many treatments that looked promising in phase II, especially single-arm, fail in phase III."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-tp-q-simon",
+   "questionId": "q-tp-simon"
+  },
+  {
+   "type": "heading",
+   "id": "h-tp-phase3",
+   "level": 1,
+   "text": "Phase III, phase IV and newer designs",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-tp-p3",
+   "content": [
+    {
+     "text": "Phase III",
+     "bold": true
+    },
+    {
+     "text": " trials randomise the new treatment against the "
+    },
+    {
+     "text": "current standard of care",
+     "bold": true
+    },
+    {
+     "text": " (or best supportive care when there is no standard) and aim to change practice. They ask one of three questions: is the new treatment "
+    },
+    {
+     "text": "better",
+     "bold": true
+    },
+    {
+     "text": " (superiority), "
+    },
+    {
+     "text": "not worse by more than an acceptable margin",
+     "bold": true
+    },
+    {
+     "text": " (non-inferiority, used for shorter, cheaper or gentler treatments such as hypofractionation), or "
+    },
+    {
+     "text": "the same within a margin either way",
+     "bold": true
+    },
+    {
+     "text": " (equivalence). How these are designed and read is covered in "
+    },
+    {
+     "text": "Clinical trials: endpoints, randomisation, sample size and non-inferiority",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-tp-designs",
+   "caption": "Ways to arrange the arms",
+   "rowHeaders": true,
+   "columns": [
+    "Design",
+    "How it works",
+    "Watch for"
+   ],
+   "rows": [
+    {
+     "id": "r-ds-par",
+     "cells": [
+      [
+       {
+        "text": "Parallel"
+       }
+      ],
+      [
+       {
+        "text": "Each patient gets one arm for the whole trial"
+       }
+      ],
+      [
+       {
+        "text": "The standard design; two or more arms"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-fact",
+     "cells": [
+      [
+       {
+        "text": "Factorial (2 x 2)"
+       }
+      ],
+      [
+       {
+        "text": "Two questions at once: each patient is randomised twice. ACT II tested mitomycin vs cisplatin with chemoradiation and, separately, maintenance chemotherapy vs none in 940 patients"
+       }
+      ],
+      [
+       {
+        "text": "Valid only if the two treatments do not interact; if they do, each main effect is distorted, and detecting the interaction itself needs about four times as many patients"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-cross",
+     "cells": [
+      [
+       {
+        "text": "Planned crossover"
+       }
+      ],
+      [
+       {
+        "text": "Control patients may switch to the new treatment at progression"
+       }
+      ],
+      [
+       {
+        "text": "Helps accrual and fairness, but dilutes any overall survival difference"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-clus",
+     "cells": [
+      [
+       {
+        "text": "Cluster"
+       }
+      ],
+      [
+       {
+        "text": "Whole hospitals or wards are randomised, not individual patients"
+       }
+      ],
+      [
+       {
+        "text": "Needs more patients because patients in one cluster resemble each other"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-reg",
+     "cells": [
+      [
+       {
+        "text": "Registry-based"
+       }
+      ],
+      [
+       {
+        "text": "Randomisation and follow-up run through a national registry (TASTE, Sweden)"
+       }
+      ],
+      [
+       {
+        "text": "Cheap and inclusive; data limited to what the registry records"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-p4",
+   "content": [
+    {
+     "text": "Phase IV",
+     "bold": true
+    },
+    {
+     "text": " follows a treatment after approval, in thousands of patients and over years, to find rare and late harms that trials were too small or too short to see. For radiation, prospective registries and long-term follow-up of trial cohorts play this role, because late toxicity can appear a decade later."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-tp-master",
+   "caption": "Master protocols: one infrastructure, many questions",
+   "rowHeaders": true,
+   "columns": [
+    "Design",
+    "Idea",
+    "Examples"
+   ],
+   "rows": [
+    {
+     "id": "r-ma-umb",
+     "cells": [
+      [
+       {
+        "text": "Umbrella"
+       }
+      ],
+      [
+       {
+        "text": "One cancer type; patients sorted by biomarker into arms with different drugs"
+       }
+      ],
+      [
+       {
+        "text": "BATTLE and Lung-MAP in non-small cell lung cancer"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ma-bask",
+     "cells": [
+      [
+       {
+        "text": "Basket"
+       }
+      ],
+      [
+       {
+        "text": "One treatment (or one target) tested across several cancer types"
+       }
+      ],
+      [
+       {
+        "text": "Vemurafenib in BRAF V600 cancers of many sites; the EXTEND trial's lead-in tested local consolidative therapy for oligometastases across histologies"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ma-plat",
+     "cells": [
+      [
+       {
+        "text": "Platform (multi-arm, multi-stage)"
+       }
+      ],
+      [
+       {
+        "text": "Many arms share one control; arms are dropped for futility, graduated or added under one protocol"
+       }
+      ],
+      [
+       {
+        "text": "STAMPEDE in prostate cancer (including prostate RT for low-burden metastatic disease, arm H); I-SPY2 in neoadjuvant breast cancer"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-adaptive",
+   "content": [
+    {
+     "text": "Many newer designs are "
+    },
+    {
+     "text": "adaptive",
+     "bold": true
+    },
+    {
+     "text": ": rules written in advance let the trial change course using its own data, for example dropping a weak arm, enriching for a responsive biomarker group, or moving more patients to the arm that is doing better ("
+    },
+    {
+     "text": "response-adaptive randomisation",
+     "bold": true
+    },
+    {
+     "text": "). "
+    },
+    {
+     "text": "Seamless phase I/II",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "phase II/III",
+     "bold": true
+    },
+    {
+     "text": " designs carry patients and data from one stage into the next without a new protocol. Many use "
+    },
+    {
+     "text": "Bayesian",
+     "bold": true
+    },
+    {
+     "text": " methods, which start from a prior and update it into a posterior probability that the treatment works. These designs save time but demand short-term endpoints, simulation of their operating characteristics, and close work with a statistician; late radiation endpoints fit them poorly."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-tp-q-factorial",
+   "questionId": "q-tp-factorial"
+  },
+  {
+   "type": "text",
+   "id": "b-tp-pragmatic",
+   "content": [
+    {
+     "text": "Explanatory",
+     "bold": true
+    },
+    {
+     "text": " trials ask whether a treatment can work under ideal conditions; "
+    },
+    {
+     "text": "pragmatic",
+     "bold": true
+    },
+    {
+     "text": " trials ask whether it works in ordinary practice. The "
+    },
+    {
+     "text": "PRECIS-2",
+     "bold": true
+    },
+    {
+     "text": " tool (Loudon, BMJ 2015) scores nine domains (eligibility, recruitment, setting, organisation, flexibility of delivery, flexibility of adherence, follow-up, primary outcome and primary analysis) from 1 (very explanatory) to 5 (very pragmatic), so the design matches the intended use. Pragmatic trials have broad eligibility, a usual-care comparator, outcomes that matter to patients, data from routine records, and often "
+    },
+    {
+     "text": "cluster randomisation",
+     "bold": true
+    },
+    {
+     "text": ". Radiation trials face a particular tension: tight central quality assurance makes the experimental arm deliverable as intended, but the stricter it is, the less the result reflects routine centres."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-eligibility",
+   "content": [
+    {
+     "text": "Eligibility is a trade-off between "
+    },
+    {
+     "text": "generalisability",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "feasibility",
+     "bold": true
+    },
+    {
+     "text": " on one side and "
+    },
+    {
+     "text": "safety, competing risks and homogeneity",
+     "bold": true
+    },
+    {
+     "text": " on the other. Patients likely to die of something else before the endpoint dilute the signal, and a subgroup at extreme toxicity risk can close a trial. But older adults, people with treated brain metastases, mild organ dysfunction or controlled HIV have often been excluded without good reason, which slows accrual and leaves those patients without evidence. The general rule: "
+    },
+    {
+     "text": "tighter criteria in early phases, broad criteria in phase III.",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-tp-funding",
+   "content": [
+    {
+     "text": "Radiation is under-represented. Industry now funds most phase III cancer trials, and only a few percent of phase III cancer trials registered between 2002 and 2020 tested a local therapy such as radiation or surgery. Radiation questions depend on academic cooperative groups: the "
+    },
+    {
+     "text": "RTOG",
+     "bold": true
+    },
+    {
+     "text": " (founded 1968, now part of "
+    },
+    {
+     "text": "NRG Oncology",
+     "bold": true
+    },
+    {
+     "text": "), EORTC, TROG, the Canadian Cancer Trials Group, UK networks, and in India the "
+    },
+    {
+     "text": "Tata Memorial Centre",
+     "bold": true
+    },
+    {
+     "text": " and multicentre groups."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-tp-india-trials",
+   "content": [
+    {
+     "text": "Indian academic trials have answered questions that matter for high-volume, resource-limited radiotherapy. Examples: "
+    },
+    {
+     "text": "Shrivastava (JAMA Oncol 2018)",
+     "bold": true
+    },
+    {
+     "text": ", weekly cisplatin with radiation for stage IIIB cervical cancer; "
+    },
+    {
+     "text": "Gupta (JCO 2018)",
+     "bold": true
+    },
+    {
+     "text": ", chemoradiation against neoadjuvant chemotherapy then surgery in cervical cancer; "
+    },
+    {
+     "text": "PARCER (Chopra, JCO 2021)",
+     "bold": true
+    },
+    {
+     "text": ", image-guided IMRT against 3D-conformal RT after hysterectomy, with less late bowel toxicity; and "
+    },
+    {
+     "text": "HYPORT-Adjuvant",
+     "bold": true
+    },
+    {
+     "text": ", 26 Gy in 5 fractions against 40 Gy in 15 to the breast with nodes included. Such trials are funded mainly by institutions, ICMR and DBT, so their design has to be lean: a single clear endpoint, realistic accrual and simple data collection."
+    }
+   ],
+   "sources": [
+    "Shrivastava S et al. JAMA Oncol 2018",
+    "Gupta S et al. J Clin Oncol 2018",
+    "Chopra S et al. (PARCER) J Clin Oncol 2021",
+    "HYPORT-Adjuvant (Tata Memorial Centre), CTRI registered"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-tp-q-master",
+   "questionId": "q-tp-master"
+  },
+  {
+   "type": "summary",
+   "id": "b-tp-summary",
+   "points": [
+    {
+     "id": "p-tp-eth",
+     "text": [
+      {
+       "text": "Trials need equipoise, independent ethics review, consent as a process, prospective registration (CTRI in India) and publication whatever the result."
+      }
+     ]
+    },
+    {
+     "id": "p-tp-dsmb",
+     "text": [
+      {
+       "text": "Only the DSMB sees unblinded comparative data during the trial."
+      }
+     ]
+    },
+    {
+     "id": "p-tp-p1",
+     "text": [
+      {
+       "text": "Phase I: DLT, MTD (DLT rate about 20 to 33%), RP2D. 3+3: 0/3 escalate, 1/3 add 3, 2 or more stop."
+      }
+     ]
+    },
+    {
+     "id": "p-tp-rt1",
+     "text": [
+      {
+       "text": "Radiation phase I: late toxicity needs time-to-event designs (TiTE-CRM, TiTE-BOIN); no within-patient escalation."
+      }
+     ]
+    },
+    {
+     "id": "p-tp-p2",
+     "text": [
+      {
+       "text": "Phase II screens for activity; response rate is a poor RT endpoint; Simon two-stage stops early only for futility."
+      }
+     ]
+    },
+    {
+     "id": "p-tp-hist",
+     "text": [
+      {
+       "text": "Historical controls mislead; randomised phase II is better but still exploratory."
+      }
+     ]
+    },
+    {
+     "id": "p-tp-p3",
+     "text": [
+      {
+       "text": "Phase III: superiority, non-inferiority or equivalence against the standard of care; factorial designs answer two questions if the treatments do not interact."
+      }
+     ]
+    },
+    {
+     "id": "p-tp-master",
+     "text": [
+      {
+       "text": "Umbrella: one cancer, many drugs. Basket: one drug, many cancers. Platform: shared control, arms added and dropped (STAMPEDE, I-SPY2)."
+      }
+     ]
+    },
+    {
+     "id": "p-tp-prag",
+     "text": [
+      {
+       "text": "PRECIS-2 places a trial between explanatory and pragmatic on nine domains; broad eligibility belongs in phase III."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-tp-q-pragmatic",
+   "questionId": "q-tp-pragmatic"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-tp-dsmb",
+   "stem": [
+    {
+     "text": "Midway through a phase III radiation trial, the PI asks the trial statistician for the unblinded survival curves by arm so that she can plan a conference abstract. What is the correct response?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Share them, because the PI is responsible for the trial"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Share them if the ethics committee approves"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Decline: unblinded comparative interim data go only to the independent DSMB"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Share them if the PI promises to keep them confidential"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "The PI is responsible for conduct, which feels like a right to see everything, but early looks by the people running the trial can bias accrual, treatment and later decisions."
+      }
+     ],
+     "B": [
+      {
+       "text": "The ethics committee approves the protocol and consent, which feels like authority over everything, but it does not authorise unplanned looks at comparative efficacy."
+      }
+     ],
+     "D": [
+      {
+       "text": "Confidentiality sounds like enough, but knowing which arm is ahead changes how an investigator recruits and manages patients even if nothing is said."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "During the trial, "
+     },
+     {
+      "text": "only the independent DSMB",
+      "bold": true
+     },
+     {
+      "text": " sees comparative results by arm. It recommends continuing, modifying or stopping according to the pre-planned monitoring rules. The PI and team stay blinded to the comparison until the planned analysis, which protects the trial's integrity and its type I error."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Unblinded comparison mid-trial: DSMB eyes only."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "The PI is responsible but stays blinded to comparative data."
+      }
+     ],
+     "B": [
+      {
+       "text": "Not the ethics committee's role."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Knowledge alone biases conduct."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "ICH E6(R3) Good Clinical Practice (2025)"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "ethics"
+   ],
+   "teaches": [
+    "b-tp-oversight",
+    "b-tp-pi"
+   ]
+  },
+  {
+   "id": "q-tp-reconsent",
+   "stem": [
+    {
+     "text": "In an ongoing trial of a radiosensitiser with chemoradiation, another trial reports that the drug causes late bowel perforation in 3% of patients. What must happen for patients already enrolled in your trial?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Nothing until your own trial reports"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The protocol and consent are amended with ethics approval, and enrolled patients are told and re-consented"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Only new patients are given the revised consent form"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "The DSMB decides privately whether to tell patients"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Waiting for your own data feels scientific, but new information that could change a patient's willingness to continue must be shared now."
+      }
+     ],
+     "C": [
+      {
+       "text": "Updating the form for newcomers is part of it, but patients already on study have the same right to the new information."
+      }
+     ],
+     "D": [
+      {
+       "text": "The DSMB weighs safety data, but informing participants is the investigators' duty through an approved amendment."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "New safety information that could affect a person's decision to stay in the trial must be shared. The "
+     },
+     {
+      "text": "consent form is revised, the ethics committee approves it, and current participants are informed and re-consented",
+      "bold": true
+     },
+     {
+      "text": "; they may withdraw without losing care."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "New risk: amend, approve, re-consent everyone."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Unethical delay."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Leaves current participants uninformed."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not the DSMB's role."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "ICMR National Ethical Guidelines 2017"
+     },
+     {
+      "source": "ICH E6(R3) Good Clinical Practice (2025)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "ethics",
+    "consent"
+   ],
+   "teaches": [
+    "b-tp-consent"
+   ]
+  },
+  {
+   "id": "q-tp-33",
+   "stem": [
+    {
+     "text": "In a 3+3 phase I trial of a drug with fixed-dose chemoradiation, dose level 3 has one DLT among its first three patients. Three more patients are added at level 3, and one of them also has a DLT. Level 2 had six patients with no DLT. What is the MTD?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Level 3, because only 2 of 6 had a DLT"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Level 2"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Level 4 should be tried first"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Level 1, to be safe"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Two of six (33%) sounds close to the target, but in the 3+3 rule two or more DLTs among six means the dose is above the MTD."
+      }
+     ],
+     "C": [
+      {
+       "text": "Escalation needs at most 1 DLT in 6; 2 in 6 stops escalation."
+      }
+     ],
+     "D": [
+      {
+       "text": "Going back two levels wastes the information that level 2 was tolerated by six patients."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "In the 3+3 rule, "
+     },
+     {
+      "text": "2 or more DLTs among 6",
+      "bold": true
+     },
+     {
+      "text": " patients means the level exceeds the MTD. The MTD is the level below, provided it has "
+     },
+     {
+      "text": "6 patients with at most 1 DLT",
+      "bold": true
+     },
+     {
+      "text": ": here level 2."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "0/3 up; 1/3 add three; 1/6 up; 2 or more: stop, one level down."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "2/6 exceeds the MTD."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Escalation is not allowed."
+      }
+     ],
+     "D": [
+      {
+       "text": "Unnecessarily low."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     },
+     {
+      "source": "Le Tourneau C et al. J Natl Cancer Inst 2009 (dose escalation methods)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "phase I"
+   ],
+   "teaches": [
+    "b-tp-33"
+   ]
+  },
+  {
+   "id": "q-tp-tite",
+   "stem": [
+    {
+     "text": "A phase I trial will escalate the thoracic radiation dose with a fixed concurrent drug. The main dose-limiting concern is pneumonitis, which typically appears 1 to 6 months after radiation. Which design handles this best?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "3+3 with a 4-week DLT window"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "3+3, waiting 6 months after each cohort before escalating"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "A time-to-event design (TiTE-CRM or TiTE-BOIN) with a long observation window"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Escalating the dose within each patient until pneumonitis appears"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "A short window keeps the trial quick, but it would miss most pneumonitis and escalate into toxic doses."
+      }
+     ],
+     "B": [
+      {
+       "text": "Waiting fully is safe, but the trial would take many years and accrual would stall."
+      }
+     ],
+     "D": [
+      {
+       "text": "Within-patient escalation works for some drugs, but radiation damage is cumulative, so a patient escalated until toxicity has already been overdosed."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Time-to-event designs let new patients enter while earlier patients are still being watched, weighting each patient's toxicity-free follow-up. They cover "
+     },
+     {
+      "text": "late toxicity without waiting months per cohort",
+      "bold": true
+     },
+     {
+      "text": "; they need rules to pause accrual when follow-up is too short."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Late toxicity in phase I: TiTE designs."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Misses late events."
+      }
+     ],
+     "B": [
+      {
+       "text": "Safe but impractically slow."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Radiation damage accumulates."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Cheung YK, Chappell R. Biometrics 2000 (TiTE-CRM)"
+     },
+     {
+      "source": "Yuan Y et al. Clin Cancer Res 2018 (TiTE-BOIN)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "phase I",
+    "radiation"
+   ],
+   "teaches": [
+    "b-tp-late-tox"
+   ]
+  },
+  {
+   "id": "q-tp-resprt",
+   "stem": [
+    {
+     "text": "You design a phase II trial adding a new radiosensitiser to standard chemoradiation for locally advanced head and neck cancer. Which primary endpoint is most suitable?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Objective response rate on CT at 6 weeks after treatment"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Locoregional control at 2 years"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Overall survival at 5 years"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "The maximum tolerated dose of the drug"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Response is the classic phase II endpoint, but chemoradiation alone shrinks most of these tumours, and residual masses at 6 weeks are often scar."
+      }
+     ],
+     "C": [
+      {
+       "text": "Overall survival is the most important outcome, but a phase II trial is too small and too short to measure it."
+      }
+     ],
+     "D": [
+      {
+       "text": "The MTD belongs to phase I; phase II starts from the recommended dose."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "A radiosensitiser is meant to improve "
+     },
+     {
+      "text": "local tumour control",
+      "bold": true
+     },
+     {
+      "text": ", so "
+     },
+     {
+      "text": "locoregional control",
+      "bold": true
+     },
+     {
+      "text": " at a fixed time is the endpoint that matches its purpose and can be read in a phase II trial. Response rate is uninformative because radiation alone produces high response rates."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Radiation trials: measure control, not shrinkage."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Radiation alone produces responses."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Too slow and underpowered for phase II."
+      }
+     ],
+     "D": [
+      {
+       "text": "A phase I endpoint."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "phase II",
+    "endpoints"
+   ],
+   "teaches": [
+    "b-tp-resp-rt",
+    "b-tp-p2-aim"
+   ]
+  },
+  {
+   "id": "q-tp-simon",
+   "stem": [
+    {
+     "text": "A Simon optimal two-stage phase II trial will stop after stage 1 if 3 or fewer of the first 13 patients respond. Five of the first 13 respond. What happens next?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "The trial stops early for efficacy"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The trial continues to enrol to its full size"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The trial stops for futility"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "The trial converts to a randomised phase III"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Five of 13 looks good, but the Simon design has no efficacy stop; it stops early only for futility."
+      }
+     ],
+     "C": [
+      {
+       "text": "Futility applies only when responses are at or below the stage 1 threshold (3 here)."
+      }
+     ],
+     "D": [
+      {
+       "text": "A promising phase II result leads to planning a phase III, not an automatic conversion."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "More than r1 responses means the trial "
+     },
+     {
+      "text": "passes stage 1 and continues to its full size",
+      "bold": true
+     },
+     {
+      "text": ". Simon designs stop early "
+     },
+     {
+      "text": "only for futility",
+      "bold": true
+     },
+     {
+      "text": ", sparing patients an inactive drug."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Simon: stop early for futility only."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "No efficacy stop."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Threshold not met."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not how phase II works."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Simon R. Control Clin Trials 1989"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "phase II"
+   ],
+   "teaches": [
+    "b-tp-simon"
+   ]
+  },
+  {
+   "id": "q-tp-factorial",
+   "stem": [
+    {
+     "text": "ACT II randomised 940 patients with anal cancer twice: mitomycin or cisplatin with chemoradiation, and then maintenance chemotherapy or none. What assumption makes this 2 x 2 factorial design efficient?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "That both treatments will be better than the control"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "That the effect of one comparison does not depend on the other (no interaction)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "That the trial is blinded"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "That survival is the primary endpoint"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Factorial trials are often hoped to show two benefits, but the efficiency comes from each patient informing both comparisons, whatever the results."
+      }
+     ],
+     "C": [
+      {
+       "text": "Blinding protects against bias but has nothing to do with factorial efficiency."
+      }
+     ],
+     "D": [
+      {
+       "text": "Any endpoint can be used in a factorial design."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "A factorial design answers two questions with one set of patients because "
+     },
+     {
+      "text": "every patient contributes to both comparisons",
+      "bold": true
+     },
+     {
+      "text": ". That works only if the two interventions "
+     },
+     {
+      "text": "do not interact",
+      "bold": true
+     },
+     {
+      "text": "; if they interact, the effect of one depends on the other and each pooled comparison misleads."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Factorial: two questions, one sample, no interaction."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Not required."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Unrelated."
+      }
+     ],
+     "D": [
+      {
+       "text": "Unrelated."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "James RD et al. (ACT II) Lancet Oncol 2013"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "phase III",
+    "design"
+   ],
+   "teaches": [
+    "b-tp-designs"
+   ]
+  },
+  {
+   "id": "q-tp-master",
+   "stem": [
+    {
+     "text": "A trial enrols patients with lung, colorectal, thyroid and brain tumours that all carry the same BRAF V600E mutation and treats them all with one BRAF inhibitor. What kind of design is this?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Umbrella trial"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Basket trial"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Platform trial"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Cluster randomised trial"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Umbrella trials also use biomarkers, but they take one cancer type and test several drugs."
+      }
+     ],
+     "C": [
+      {
+       "text": "Platform trials keep a shared control and add or drop arms; this one tests a single drug."
+      }
+     ],
+     "D": [
+      {
+       "text": "Cluster trials randomise groups such as hospitals; nothing here is randomised by group."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "A "
+     },
+     {
+      "text": "basket",
+      "bold": true
+     },
+     {
+      "text": " trial tests "
+     },
+     {
+      "text": "one treatment across several cancer types",
+      "bold": true
+     },
+     {
+      "text": " that share a target. An umbrella trial is the reverse: "
+     },
+     {
+      "text": "one cancer, several drugs",
+      "bold": true
+     },
+     {
+      "text": " chosen by biomarker."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Basket: one drug, many cancers. Umbrella: one cancer, many drugs."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "One cancer, many drugs."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Shared control, changing arms."
+      }
+     ],
+     "D": [
+      {
+       "text": "Randomises groups."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Hyman DM et al. N Engl J Med 2015"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "design"
+   ],
+   "teaches": [
+    "b-tp-master"
+   ]
+  },
+  {
+   "id": "q-tp-pragmatic",
+   "stem": [
+    {
+     "text": "Which design choice moves a radiation trial toward the pragmatic end of PRECIS-2?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Central review and approval of every contour before treatment starts"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Excluding patients over 70 and those with diabetes"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "A usual-care comparator, broad eligibility and outcomes taken from routine records"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Blinded independent review of every follow-up scan"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Strict contour review improves quality, which feels like good design, but it makes the trial more explanatory and less like routine care."
+      }
+     ],
+     "B": [
+      {
+       "text": "Narrow eligibility makes groups uniform, which is the explanatory end of the scale."
+      }
+     ],
+     "D": [
+      {
+       "text": "Blinded central review reduces bias, but it is a research-only process, so it moves the trial toward the explanatory end."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Pragmatic trials test treatment "
+     },
+     {
+      "text": "as it would be used in ordinary practice",
+      "bold": true
+     },
+     {
+      "text": ": broad eligibility, usual-care comparison, flexible delivery and outcomes collected from routine records. The other choices are valuable but explanatory."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Pragmatic: real patients, real settings, routine data."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Explanatory."
+      }
+     ],
+     "B": [
+      {
+       "text": "Explanatory."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Explanatory."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Loudon K et al. (PRECIS-2) BMJ 2015"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "design",
+    "pragmatic"
+   ],
+   "teaches": [
+    "b-tp-pragmatic",
+    "b-tp-eligibility"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-tp-equipoise",
+   "front": [
+    {
+     "text": "What makes randomising patients ethical?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Equipoise: genuine uncertainty among experts about which arm is better."
+    }
+   ],
+   "sourceBlockId": "b-tp-principles",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-dsmb",
+   "front": [
+    {
+     "text": "Who sees unblinded comparative data during a trial?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Only the independent data and safety monitoring board (DSMB)."
+    }
+   ],
+   "sourceBlockId": "b-tp-oversight",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-register",
+   "front": [
+    {
+     "text": "When must a trial be registered?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Before the first patient is enrolled (ICMJE rule since 2005)."
+    }
+   ],
+   "sourceBlockId": "b-tp-transparency",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-ctri",
+   "front": [
+    {
+     "text": "Indian trial registry, and since when mandatory?"
+    }
+   ],
+   "back": [
+    {
+     "text": "CTRI (ICMR); mandatory for regulatory trials since 2009."
+    }
+   ],
+   "sourceBlockId": "b-tp-india-reg",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-dlt",
+   "front": [
+    {
+     "text": "Typical DLT definition in a phase I trial?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Grade 3 or worse non-haematological or grade 4 haematological toxicity, at least possibly related, within the DLT window."
+    }
+   ],
+   "sourceBlockId": "b-tp-phase1",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-33",
+   "front": [
+    {
+     "text": "3+3 rule in one line?"
+    }
+   ],
+   "back": [
+    {
+     "text": "0/3 escalate; 1/3 add 3 (1/6 escalate); 2 or more DLTs: dose exceeds MTD, go one level down."
+    }
+   ],
+   "sourceBlockId": "b-tp-33",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-rp2d",
+   "front": [
+    {
+     "text": "What does a phase I trial hand to phase II?"
+    }
+   ],
+   "back": [
+    {
+     "text": "The recommended phase II dose (RP2D), often the MTD or one level below."
+    }
+   ],
+   "sourceBlockId": "b-tp-phase1",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-tite",
+   "front": [
+    {
+     "text": "Phase I design for late radiation toxicity?"
+    }
+   ],
+   "back": [
+    {
+     "text": "TiTE-CRM or TiTE-BOIN: enrol while earlier patients are still observed, weighting partial follow-up."
+    }
+   ],
+   "sourceBlockId": "b-tp-late-tox",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-optimus",
+   "front": [
+    {
+     "text": "What is Project Optimus?"
+    }
+   ],
+   "back": [
+    {
+     "text": "FDA initiative (2021, guidance 2024) to compare doses before approval, because the MTD may be more than targeted drugs need."
+    }
+   ],
+   "sourceBlockId": "b-tp-optimus",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-p2aim",
+   "front": [
+    {
+     "text": "What does a phase II trial show?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Whether there is enough activity to justify phase III; it does not prove superiority."
+    }
+   ],
+   "sourceBlockId": "b-tp-p2-aim",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-simon",
+   "front": [
+    {
+     "text": "Simon two-stage design: when does it stop early?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Only for futility, if stage 1 responses are at or below the threshold."
+    }
+   ],
+   "sourceBlockId": "b-tp-simon",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-hist",
+   "front": [
+    {
+     "text": "Main weakness of a single-arm trial against a historical rate?"
+    }
+   ],
+   "back": [
+    {
+     "text": "The historical figure carries uncertainty and comes from different patients, staging and care."
+    }
+   ],
+   "sourceBlockId": "b-tp-single-arm",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-rand2",
+   "front": [
+    {
+     "text": "Selection (pick-the-winner) vs screening randomised phase II?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Selection ranks new arms without comparing to standard; screening compares with the standard at relaxed alpha."
+    }
+   ],
+   "sourceBlockId": "b-tp-rand2",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-factorial",
+   "front": [
+    {
+     "text": "Key assumption of a factorial trial?"
+    }
+   ],
+   "back": [
+    {
+     "text": "No interaction between the two interventions."
+    }
+   ],
+   "sourceBlockId": "b-tp-designs",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-bask",
+   "front": [
+    {
+     "text": "Basket vs umbrella trial?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Basket: one drug across many cancers. Umbrella: one cancer, many drugs by biomarker."
+    }
+   ],
+   "sourceBlockId": "b-tp-master",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-platform",
+   "front": [
+    {
+     "text": "Platform trial, with a radiation example?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Many arms against one shared control, arms added and dropped: STAMPEDE (prostate RT arm H)."
+    }
+   ],
+   "sourceBlockId": "b-tp-master",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-precis",
+   "front": [
+    {
+     "text": "What does PRECIS-2 score?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Nine design domains from 1 (explanatory) to 5 (pragmatic)."
+    }
+   ],
+   "sourceBlockId": "b-tp-pragmatic",
+   "kind": "manual"
+  },
+  {
+   "id": "c-tp-p4",
+   "front": [
+    {
+     "text": "Purpose of phase IV?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Post-approval surveillance for rare and late harms in large populations."
+    }
+   ],
+   "sourceBlockId": "b-tp-p4",
+   "kind": "manual"
+  }
+ ]
+}

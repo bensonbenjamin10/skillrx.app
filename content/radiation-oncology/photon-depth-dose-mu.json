@@ -1,0 +1,2107 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "photon-depth-dose-mu",
+  "title": "Photon beam data and monitor unit calculations: PDD, TAR, TMR, output factors and worked SSD, SAD and cobalt examples",
+  "book": "perez-brady-8e",
+  "chapter": 8,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 40
+   },
+   {
+    "segment": "practice",
+    "minutes": 18
+   }
+  ],
+  "aliases": [
+   "Percentage depth dose",
+   "Tissue-maximum ratio",
+   "Tissue-air ratio",
+   "MU calculation",
+   "Equivalent square",
+   "Mayneord F factor",
+   "Cobalt treatment time"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 766,
+   "to": 855
+  },
+  "guidelines": [
+   "AAPM TG-71 (Gibbons, Med Phys 2014)",
+   "AAPM TG-114 (Stern, Med Phys 2011)",
+   "AAPM TG-219 (Zhu, Med Phys 2021)",
+   "AAPM TG-51 (Almond 1999; addendum 2014)",
+   "IAEA TRS-398 (Rev. 1, 2024)",
+   "BJR Supplement 25 (1996)",
+   "AERB Safety Code AERB/RF-MED/SC-1"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-pd-ssdind",
+  "q-pd-eqsq"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-pd-why",
+   "level": 1,
+   "text": "Why dose has to be calculated so carefully, and the two ways of doing it",
+   "minutes": 5
+  },
+  {
+   "type": "text",
+   "id": "b-pd-steep",
+   "content": [
+    {
+     "text": "Tumour control and normal-tissue damage both rise steeply with dose. Near the middle of these curves, "
+    },
+    {
+     "text": "an error of about 5% in dose can move the chance of control or of a complication by roughly four times as much",
+     "bold": true
+    },
+    {
+     "text": ", and curative doses usually sit close to what nearby organs tolerate. So the dose a patient actually receives has to be known to within a few per cent, which is why the AAPM and ICRU aim for an overall delivery uncertainty of about 3 to 5%."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-families",
+   "content": [
+    {
+     "text": "Every photon dose calculation belongs to one of two families. "
+    },
+    {
+     "text": "Correction-based",
+     "bold": true
+    },
+    {
+     "text": " methods start from beam data measured in a water tank under reference conditions (flat surface, beam perpendicular, standard distance) and multiply by factors for everything the patient does differently: depth, field size and shape, distance, wedges and trays, a sloping surface, lung or bone. "
+    },
+    {
+     "text": "Model-based",
+     "bold": true
+    },
+    {
+     "text": " methods (convolution-superposition, Boltzmann transport, Monte Carlo) compute how energy is released and carried through the patient's own CT densities. Planning systems now use model-based engines; correction-based arithmetic survives as "
+    },
+    {
+     "text": "the hand calculation and the independent check",
+     "bold": true
+    },
+    {
+     "text": ", and as the way physics is examined."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-2d",
+   "content": [
+    {
+     "text": "Two-dimensional planning (2D RTP)",
+     "bold": true
+    },
+    {
+     "text": " draws the fields on a simulator film or a digitally reconstructed radiograph, uses a set-up chosen for the type of case rather than for the individual, and works out the dose on one or a few body outlines, usually the central slice. It ignores the shape of tissues and densities above and below that slice. It is still the everyday method for palliative fields, many cobalt treatments and simple parallel-opposed or four-field plans, and it is the frame in which wedges, weighting and field matching are easiest to understand."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pd-why-pearl",
+   "content": [
+    {
+     "text": "A planning system can be wrong in ways nobody notices on screen. "
+    },
+    {
+     "text": "The hand calculation is the one tool that does not depend on the planning system's beam model",
+     "bold": true
+    },
+    {
+     "text": ", so every resident should be able to do one for a single field, SSD or isocentric, on a linac or a cobalt unit."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-pd-depth",
+   "level": 1,
+   "text": "Depth-dose quantities: PDD, TAR, BSF, TMR and TPR",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-pd-pdd",
+   "content": [
+    {
+     "text": "Percentage depth dose (PDD)",
+     "bold": true
+    },
+    {
+     "text": " is the dose at depth d on the central axis as a percentage of the maximum dose on the same axis, for a fixed source-to-surface distance (SSD). It rises from the surface to a peak at d_max (the "
+    },
+    {
+     "text": "build-up region",
+     "bold": true
+    },
+    {
+     "text": ") and then falls. PDD depends on four things: "
+    },
+    {
+     "text": "beam energy, depth, field size and SSD",
+     "bold": true
+    },
+    {
+     "text": ". It is larger for higher energy, for bigger fields (more scatter) and for longer SSD (the inverse square law falls off more slowly far from the source)."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pd-beams",
+   "caption": "Typical central-axis figures for a 10 × 10 cm field (our summary; check your own machine's commissioning data)",
+   "rowHeaders": true,
+   "columns": [
+    "Beam",
+    "d_max",
+    "PDD at 10 cm",
+    "Loss per cm beyond d_max",
+    "What it means in practice"
+   ],
+   "rows": [
+    {
+     "id": "r-bm-co",
+     "cells": [
+      [
+       {
+        "text": "Cobalt-60",
+        "bold": true
+       },
+       {
+        "text": " (SSD 80 cm)"
+       }
+      ],
+      [
+       {
+        "text": "0.5 cm"
+       }
+      ],
+      [
+       {
+        "text": "about 55 to 56%"
+       }
+      ],
+      [
+       {
+        "text": "about 4.5%"
+       }
+      ],
+      [
+       {
+        "text": "Source 1 to 2 cm across, so a wide penumbra and rounded isodoses; less skin sparing than a linac; suits head and neck, breast and palliation where depth is modest"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bm-4",
+     "cells": [
+      [
+       {
+        "text": "4 MV",
+        "bold": true
+       },
+       {
+        "text": " (SSD 80 to 100 cm)"
+       }
+      ],
+      [
+       {
+        "text": "1 to 1.2 cm"
+       }
+      ],
+      [
+       {
+        "text": "about 61 to 63%"
+       }
+      ],
+      [
+       {
+        "text": "about 4%"
+       }
+      ],
+      [
+       {
+        "text": "Slightly more penetrating than cobalt with a much sharper edge"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bm-6",
+     "cells": [
+      [
+       {
+        "text": "6 MV",
+        "bold": true
+       },
+       {
+        "text": " (SSD 100 cm)"
+       }
+      ],
+      [
+       {
+        "text": "1.5 cm"
+       }
+      ],
+      [
+       {
+        "text": "about 67%"
+       }
+      ],
+      [
+       {
+        "text": "about 3.5%"
+       }
+      ],
+      [
+       {
+        "text": "The workhorse; IMRT and VMAT need little more"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bm-10",
+     "cells": [
+      [
+       {
+        "text": "10 MV",
+        "bold": true
+       },
+       {
+        "text": " (SSD 100 cm)"
+       }
+      ],
+      [
+       {
+        "text": "about 2.3 to 2.5 cm"
+       }
+      ],
+      [
+       {
+        "text": "about 73%"
+       }
+      ],
+      [
+       {
+        "text": "about 2.5 to 3%"
+       }
+      ],
+      [
+       {
+        "text": "Better for thick pelvis with few fields; photoneutrons are small at 10 MV and become a shielding issue above it"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bm-18",
+     "cells": [
+      [
+       {
+        "text": "15 to 18 MV",
+        "bold": true
+       },
+       {
+        "text": " (SSD 100 cm)"
+       }
+      ],
+      [
+       {
+        "text": "3 to 3.5 cm"
+       }
+      ],
+      [
+       {
+        "text": "about 77 to 80%"
+       }
+      ],
+      [
+       {
+        "text": "about 2%"
+       }
+      ],
+      [
+       {
+        "text": "Deepest penetration; more skin sparing; exit dose can exceed entry dose in a thin patient; neutrons need room shielding"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-buildup",
+   "content": [
+    {
+     "text": "In the build-up region, secondary electrons set in motion near the surface deposit their energy deeper, so dose climbs until about the electrons' range. "
+    },
+    {
+     "text": "Surface dose rises",
+     "bold": true
+    },
+    {
+     "text": " with larger fields, with a plastic tray or other material in the beam (electron contamination: keep trays well above the skin, ideally 20 cm or more), and with "
+    },
+    {
+     "text": "oblique incidence",
+     "bold": true
+    },
+    {
+     "text": ", which also pulls d_max towards the skin. On the exit side the last few millimetres lose dose because there is nothing beyond them to scatter back: about 15% at 6 MV and about 11% at 18 MV in published measurements. Tissue-equivalent material about two thirds of d_max thick behind the exit surface restores it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-tar",
+   "content": [
+    {
+     "text": "Tissue-air ratio (TAR)",
+     "bold": true
+    },
+    {
+     "text": " is the dose at a point at depth in phantom divided by the dose at the same point in free space (a small mass of tissue just big enough for electron equilibrium). Because both doses are at the same distance from the source, "
+    },
+    {
+     "text": "TAR does not depend on SSD",
+     "bold": true
+    },
+    {
+     "text": "; it depends on energy, depth and the field size at that depth. "
+    },
+    {
+     "text": "Backscatter factor (BSF)",
+     "bold": true
+    },
+    {
+     "text": " is simply the TAR at d_max: a few per cent above 1 for a 10 × 10 cm cobalt field and close to 1 at high energy. TAR suited cobalt and rotation therapy, but at high energy the build-up cap needed to measure dose in free space becomes too large, so it gave way to ratios measured entirely in phantom."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-tmr",
+   "content": [
+    {
+     "text": "Tissue-maximum ratio (TMR)",
+     "bold": true
+    },
+    {
+     "text": " is the dose at depth d divided by the dose at d_max, "
+    },
+    {
+     "text": "at the same distance from the source",
+     "bold": true
+    },
+    {
+     "text": " and for the same field size at that point. "
+    },
+    {
+     "text": "Tissue-phantom ratio (TPR)",
+     "bold": true
+    },
+    {
+     "text": " is the same idea with a chosen reference depth (often 5 or 10 cm) in the denominator; TMR is the TPR whose reference depth is d_max. Like TAR, both are "
+    },
+    {
+     "text": "almost independent of SSD",
+     "bold": true
+    },
+    {
+     "text": ", so they are the natural quantities for isocentric (SAD) set-ups, where the source-to-skin distance changes from field to field but the isocentre does not. TPR(20,10), the ratio at 20 and 10 cm, is the beam-quality index used by IAEA TRS-398; AAPM TG-51 uses the PDD at 10 cm instead."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pd-quantities",
+   "caption": "The four depth quantities side by side",
+   "rowHeaders": true,
+   "columns": [
+    "Quantity",
+    "Ratio of",
+    "Depends on SSD?",
+    "Used for"
+   ],
+   "rows": [
+    {
+     "id": "r-q-pdd",
+     "cells": [
+      [
+       {
+        "text": "PDD",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dose at depth ÷ dose at d_max on the same axis, fixed SSD"
+       }
+      ],
+      [
+       {
+        "text": "Yes",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "SSD set-ups; isodose charts"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-q-tar",
+     "cells": [
+      [
+       {
+        "text": "TAR",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dose at depth ÷ dose in free space, same point"
+       }
+      ],
+      [
+       {
+        "text": "No"
+       }
+      ],
+      [
+       {
+        "text": "Cobalt, rotation and irregular-field (Clarkson) calculations"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-q-tmr",
+     "cells": [
+      [
+       {
+        "text": "TMR",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dose at depth ÷ dose at d_max, same point"
+       }
+      ],
+      [
+       {
+        "text": "No"
+       }
+      ],
+      [
+       {
+        "text": "Isocentric linac and cobalt calculations"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-q-tpr",
+     "cells": [
+      [
+       {
+        "text": "TPR",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dose at depth ÷ dose at a reference depth, same point"
+       }
+      ],
+      [
+       {
+        "text": "No"
+       }
+      ],
+      [
+       {
+        "text": "Isocentric calculations; TPR(20,10) as beam quality"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-mayneord",
+   "content": [
+    {
+     "text": "PDD tables are measured at one SSD. To use them at another, apply the "
+    },
+    {
+     "text": "Mayneord F factor",
+     "bold": true
+    },
+    {
+     "text": ", which corrects only for inverse square: F = [(f₂ + d_max)/(f₁ + d_max)]² × [(f₁ + d)/(f₂ + d)]², where f₁ is the measured SSD and f₂ the new one. Worked example: 6 MV, PDD 67% at 10 cm for SSD 100. At SSD 120, F = (121.5/101.5)² × (110/130)² = 1.433 × 0.716 = "
+    },
+    {
+     "text": "1.026",
+     "bold": true
+    },
+    {
+     "text": ", so the PDD becomes about "
+    },
+    {
+     "text": "68.7%",
+     "bold": true
+    },
+    {
+     "text": ". The factor slightly overestimates the gain for large fields and great depths, because scatter does not scale with inverse square."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pd-dmax",
+   "questionId": "q-pd-dmax"
+  },
+  {
+   "type": "trap",
+   "id": "b-pd-pdd-trap",
+   "title": "Where people go wrong: using PDD for an isocentric plan",
+   "content": [
+    {
+     "text": "For an SAD plan the skin distance differs for every field and every patient, so a PDD looked up at 100 cm SSD is the wrong number for all of them. "
+    },
+    {
+     "text": "Isocentric calculations use TMR or TPR at the isocentre depth",
+     "bold": true
+    },
+    {
+     "text": ", with the field size defined at the isocentre. A PDD used in an isocentric calculation also double-counts the inverse square fall-off, giving an error of several per cent."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pd-ssdind",
+   "questionId": "q-pd-ssdind"
+  },
+  {
+   "type": "question",
+   "id": "b-q-pd-mayneord",
+   "questionId": "q-pd-mayneord"
+  },
+  {
+   "type": "heading",
+   "id": "h-pd-output",
+   "level": 1,
+   "text": "Field size, equivalent squares and output factors",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-pd-fieldsize",
+   "content": [
+    {
+     "text": "Field size",
+     "bold": true
+    },
+    {
+     "text": " is the width between the two points on a profile where dose falls to 50% of the central-axis value. It is stated at the skin surface for an SSD set-up and at the isocentre for an SAD set-up, and it is the light-field size the jaws project. The tissue outside the 50% line still receives a penumbra dose, which is why the PTV margin and the beam edge are not the same thing."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-eqsq",
+   "content": [
+    {
+     "text": "Beam data are tabulated for squares. A rectangle a × b is matched to the square with the "
+    },
+    {
+     "text": "same area-to-perimeter ratio",
+     "bold": true
+    },
+    {
+     "text": ": side = 4A/P = "
+    },
+    {
+     "text": "2ab/(a + b)",
+     "bold": true
+    },
+    {
+     "text": ". A 6 × 20 cm field behaves like a square of about 9.2 cm, not like the 11 cm square of the same area, because a long thin field loses scatter from its far ends. The rule works for ordinary rectangles; for very elongated or irregular shapes, use published equivalent-square tables (BJR Supplement 25) or a scatter integration."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-scsp",
+   "content": [
+    {
+     "text": "Dose per MU grows with field size for two separate reasons, and the modern formalism (Khan; AAPM TG-71) keeps them apart. "
+    },
+    {
+     "text": "Collimator (head) scatter factor, Sc",
+     "bold": true
+    },
+    {
+     "text": ", measured in air with a mini-phantom, reflects scatter from the flattening filter and primary collimator reaching the point; it depends on the "
+    },
+    {
+     "text": "jaw opening",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Phantom scatter factor, Sp",
+     "bold": true
+    },
+    {
+     "text": ", reflects scatter generated in the patient; it depends on the "
+    },
+    {
+     "text": "field actually irradiated",
+     "bold": true
+    },
+    {
+     "text": " at the point. Their product Sc,p is the total scatter (output) factor measured in water. Both are normalised to 1 for the 10 × 10 cm reference field."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-blocked",
+   "content": [
+    {
+     "text": "The split matters most for "
+    },
+    {
+     "text": "shaped fields",
+     "bold": true
+    },
+    {
+     "text": ". Blocks or MLC leaves inside the jaws hardly change head scatter, but they shrink the irradiated area. So "
+    },
+    {
+     "text": "Sc is looked up at the jaw (collimator) setting and Sp at the blocked, effective field size",
+     "bold": true
+    },
+    {
+     "text": ". Using the jaw field for both overestimates output and underdoses a heavily blocked field. How an MLC enters the calculation depends on where it sits: a tertiary MLC below the jaws behaves like a block; an MLC that replaces a jaw pair also changes head scatter. Each centre documents this for its own machines before clinical use (AAPM TG-50 and TG-71)."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pd-sc-pearl",
+   "content": [
+    {
+     "text": "Sc follows the jaws, Sp follows the patient.",
+     "bold": true
+    },
+    {
+     "text": " Ask two questions of every field: how wide are the jaws (head scatter) and how much tissue is actually irradiated (phantom scatter)?"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pd-eqsq",
+   "questionId": "q-pd-eqsq"
+  },
+  {
+   "type": "text",
+   "id": "b-pd-asym",
+   "content": [
+    {
+     "text": "Asymmetric (independent) jaws",
+     "bold": true
+    },
+    {
+     "text": " move one at a time, so a field can sit off the central axis. The depth dose barely changes unless the asymmetry is extreme, but the beam is not equally intense everywhere: a flattened beam has 'horns' near d_max off axis. Calculate as for the symmetric equivalent field and multiply by an "
+    },
+    {
+     "text": "off-axis ratio",
+     "bold": true
+    },
+    {
+     "text": " for the distance from the central axis to the centre of the open field; wedged asymmetric fields use a wedge off-axis ratio."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-clarkson",
+   "content": [
+    {
+     "text": "For a large irregular field (the classic mantle) or a point away from the central axis, dose is split into "
+    },
+    {
+     "text": "primary",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "scatter",
+     "bold": true
+    },
+    {
+     "text": ". Primary is the zero-field TAR at the point's depth. Scatter is added by "
+    },
+    {
+     "text": "Clarkson integration",
+     "bold": true
+    },
+    {
+     "text": ": draw radii from the point every 10° or so to the field edge, read a scatter-air ratio for each radius and average them, skipping blocked segments. The sum is multiplied by the in-air off-axis factor and corrected for the local SSD. Beam quality also softens slightly off axis with a flattening filter, which careful systems model."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-tray",
+   "content": [
+    {
+     "text": "Tray factor (TF)",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "wedge factor (WF)",
+     "bold": true
+    },
+    {
+     "text": " are the ratios of central-axis dose with and without the tray or wedge, for the same MU. A physical wedge also "
+    },
+    {
+     "text": "hardens the beam",
+     "bold": true
+    },
+    {
+     "text": ", so its depth dose at depth is a few per cent higher than the open field's; a wedge factor measured at d_max holds to about 2% down to 10 cm but can be 5% or more off deeper than that. Whether the isodose chart already includes the wedge factor must be known: "
+    },
+    {
+     "text": "some systems build it into the chart, most apply it separately",
+     "bold": true
+    },
+    {
+     "text": ", and using it twice or not at all is a classic serious error."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pd-block",
+   "questionId": "q-pd-block"
+  },
+  {
+   "type": "question",
+   "id": "b-q-pd-asym",
+   "questionId": "q-pd-asym"
+  },
+  {
+   "type": "heading",
+   "id": "h-pd-mu",
+   "level": 1,
+   "text": "Monitor unit calculations with worked examples",
+   "minutes": 14
+  },
+  {
+   "type": "text",
+   "id": "b-pd-ref",
+   "content": [
+    {
+     "text": "A linac is calibrated (AAPM TG-51 or IAEA TRS-398) so that "
+    },
+    {
+     "text": "1 MU gives a known dose in a stated geometry",
+     "bold": true
+    },
+    {
+     "text": ", usually 1 cGy at d_max for a 10 × 10 cm field, either at SSD 100 (point at 100 + d_max cm) or isocentrically (point at 100 cm). AAPM TG-71 separates the "
+    },
+    {
+     "text": "calibration geometry",
+     "bold": true
+    },
+    {
+     "text": " from the "
+    },
+    {
+     "text": "normalisation geometry",
+     "bold": true
+    },
+    {
+     "text": " in which the clinic quotes cGy per MU; they may differ, and every calculation must know which one its factors refer to. A cobalt unit is handled the same way, except that its output is a "
+    },
+    {
+     "text": "dose rate in cGy per minute",
+     "bold": true
+    },
+    {
+     "text": " that falls as the source decays, and the answer is a time. How the calibration itself is done is in 'Dose quantities, beam calibration (IAEA TRS-398, AAPM TG-51) and radiation detectors'."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-ssd-eq",
+   "content": [
+    {
+     "text": "SSD set-up",
+     "bold": true
+    },
+    {
+     "text": " (dose prescribed at depth d on the central axis): MU = D ÷ [k × Sc(jaws) × Sp(field on skin) × PDD(d, field, SSD)/100 × WF × TF × ISF]. Here k is the cGy per MU in the normalisation geometry and ISF corrects for inverse square if the treatment SSD differs from the calibration SSD."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pd-ssd-ex",
+   "caption": "Worked example 1: a single 6 MV field at SSD 100 cm",
+   "rowHeaders": true,
+   "columns": [
+    "Step",
+    "Value"
+   ],
+   "rows": [
+    {
+     "id": "r-sx-rx",
+     "cells": [
+      [
+       {
+        "text": "Prescription"
+       }
+      ],
+      [
+       {
+        "text": "200 cGy at 10 cm depth, 15 × 15 cm field, SSD 100 cm, open field, no tray"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sx-cal",
+     "cells": [
+      [
+       {
+        "text": "Calibration"
+       }
+      ],
+      [
+       {
+        "text": "1.000 cGy per MU at d_max, 10 × 10 cm, SSD 100 cm (so ISF = 1)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sx-fac",
+     "cells": [
+      [
+       {
+        "text": "Factors from the tables"
+       }
+      ],
+      [
+       {
+        "text": "Sc(15) = 1.020; Sp(15) = 1.015; PDD(10 cm, 15 × 15, SSD 100) = 69.0%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sx-calc",
+     "cells": [
+      [
+       {
+        "text": "Dose per MU at 10 cm"
+       }
+      ],
+      [
+       {
+        "text": "1.000 × 1.020 × 1.015 × 0.690 = 0.714 cGy per MU"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sx-ans",
+     "cells": [
+      [
+       {
+        "text": "MU",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "200 ÷ 0.714 = "
+       },
+       {
+        "text": "280 MU",
+        "bold": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-sad-eq",
+   "content": [
+    {
+     "text": "Isocentric (SAD) set-up",
+     "bold": true
+    },
+    {
+     "text": " (dose prescribed at the isocentre): MU = D ÷ [k × Sc(jaws at isocentre) × Sp(effective field at isocentre) × TMR(d, field) × WF × TF × ISF]. If the machine was calibrated isocentrically, ISF = 1. If it was calibrated at SSD 100 to d_max, the calibration point is at 100 + d_max cm, so ISF = [(100 + d_max)/100]²."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pd-sad-ex",
+   "caption": "Worked example 2: one of a pair of 6 MV isocentric fields",
+   "rowHeaders": true,
+   "columns": [
+    "Step",
+    "Value"
+   ],
+   "rows": [
+    {
+     "id": "r-ax-rx",
+     "cells": [
+      [
+       {
+        "text": "Prescription"
+       }
+      ],
+      [
+       {
+        "text": "100 cGy from this field to the isocentre at 8 cm depth; field 10 × 12 cm at the isocentre"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ax-eq",
+     "cells": [
+      [
+       {
+        "text": "Equivalent square"
+       }
+      ],
+      [
+       {
+        "text": "2 × 10 × 12 ÷ 22 = 10.9 cm"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ax-cal",
+     "cells": [
+      [
+       {
+        "text": "Calibration"
+       }
+      ],
+      [
+       {
+        "text": "1.000 cGy per MU at d_max (1.5 cm), SSD 100 cm, so the calibration point is at 101.5 cm"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ax-isf",
+     "cells": [
+      [
+       {
+        "text": "Inverse square factor"
+       }
+      ],
+      [
+       {
+        "text": "(101.5 ÷ 100)² = 1.030"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ax-fac",
+     "cells": [
+      [
+       {
+        "text": "Factors"
+       }
+      ],
+      [
+       {
+        "text": "Sc(10.9) = 1.005; Sp(10.9) = 1.003; TMR(8 cm, 10.9) = 0.820"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ax-ans",
+     "cells": [
+      [
+       {
+        "text": "MU",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "100 ÷ (1.000 × 1.005 × 1.003 × 0.820 × 1.030) = 100 ÷ 0.851 = "
+       },
+       {
+        "text": "117 to 118 MU",
+        "bold": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-pd-isf-trap",
+   "title": "Where people go wrong: the inverse square factor",
+   "content": [
+    {
+     "text": "The ISF compares "
+    },
+    {
+     "text": "where the calibration point is",
+     "bold": true
+    },
+    {
+     "text": " with "
+    },
+    {
+     "text": "where the dose is prescribed",
+     "bold": true
+    },
+    {
+     "text": ". A machine calibrated at SSD 100 delivers its 1 cGy per MU at 101.5 cm (6 MV); the isocentre is nearer the source at 100 cm, so it receives about 3% more per MU and the MU falls. Forgetting the factor, or inverting it, gives a 3% error at 6 MV and about 6 to 7% at 18 MV (d_max 3 to 3.5 cm), every fraction."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pd-mussd",
+   "questionId": "q-pd-mussd"
+  },
+  {
+   "type": "text",
+   "id": "b-pd-extended",
+   "content": [
+    {
+     "text": "At "
+    },
+    {
+     "text": "extended distances",
+     "bold": true
+    },
+    {
+     "text": " (large fields, TBI at 3 to 5 m) the field on the skin is much bigger than the jaw setting projected to 100 cm. Look up Sc at the jaw setting at the isocentre, Sp and PDD at the real field on the skin, and convert PDD with the F factor. The effective source may sit up to about 2 cm upstream of the target, so the inverse square law should be "
+    },
+    {
+     "text": "measured with an ion chamber at the treatment distance",
+     "bold": true
+    },
+    {
+     "text": " before use. TBI dosimetry is set out in the note 'TBI technique and TMI/TMLI: extended-distance set-up, dosimetry, lung shielding, dose rate, boosts and marrow-targeted IMRT'."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-rotation",
+   "content": [
+    {
+     "text": "For classic "
+    },
+    {
+     "text": "rotation therapy",
+     "bold": true
+    },
+    {
+     "text": " with a fixed field, average the TAR or TMR over radii (depths) at 10° or 20° intervals around the arc: MU = D ÷ (k × Sc,p × TMR_average), and the machine's MU per degree = MU ÷ arc length in degrees. Modern "
+    },
+    {
+     "text": "VMAT",
+     "bold": true
+    },
+    {
+     "text": " changes MLC shape, dose rate and gantry speed together, so no hand formula reproduces it; the MU come from the planning system and are checked by an independent calculation engine or a phantom measurement (AAPM TG-218 and TG-219)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-indep",
+   "content": [
+    {
+     "text": "Every plan needs an "
+    },
+    {
+     "text": "independent MU or dose check",
+     "bold": true
+    },
+    {
+     "text": " (AAPM TG-114 for conventional fields; TG-219 for IMRT and VMAT): a hand or spreadsheet calculation, or software with its own beam model, at a point in a homogeneous region away from steep gradients. A hand check "
+    },
+    {
+     "text": "cannot confirm",
+     "bold": true
+    },
+    {
+     "text": " a point inside a small tumour surrounded by lung, at a chest-wall and lung boundary, or behind a metal prosthesis, because correction-based methods mis-model those regions; there the check software or a measurement must be trusted, after commissioning. Action levels and the chart check sit in the note 'QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules'."
+    }
+   ]
+  },
+  {
+   "type": "active-lesson",
+   "id": "b-pd-lesson",
+   "title": "A cobalt-60 treatment time by hand, with source decay",
+   "minutes": 6,
+   "reason": "Many Indian patients are still treated on telecobalt units, where the answer is a time and the dose rate falls every month. Working one field by hand fixes the order of the factors and shows what a forgotten decay correction costs.",
+   "intro": "Work out the beam-on time for one field of a palliative pelvic plan on a telecobalt unit, six months after the source was calibrated.",
+   "case": [
+    {
+     "text": "A telecobalt unit (SAD 80 cm) was calibrated on 1 January: "
+    },
+    {
+     "text": "150 cGy per minute",
+     "bold": true
+    },
+    {
+     "text": " at d_max (0.5 cm) at the isocentre, 10 × 10 cm field, in phantom. On 1 July you treat a palliative pelvis with "
+    },
+    {
+     "text": "anterior and posterior isocentric fields",
+     "bold": true
+    },
+    {
+     "text": ", 15 × 15 cm at the isocentre, separation 20 cm, isocentre at midplane (10 cm). The prescription is "
+    },
+    {
+     "text": "300 cGy per fraction",
+     "bold": true
+    },
+    {
+     "text": ", half from each field. From the tables: "
+    },
+    {
+     "text": "Sc,p(15) = 1.025",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "TMR(10 cm, 15 × 15) = 0.700",
+     "bold": true
+    },
+    {
+     "text": ". Cobalt-60 half-life is "
+    },
+    {
+     "text": "5.27 years",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "pick",
+     "id": "st-pd-qty",
+     "prompt": "Which depth quantity belongs in this calculation?",
+     "hint": "The skin distance differs between the anterior and posterior fields; what stays fixed?",
+     "why": [
+      {
+       "text": "The set-up is isocentric: the isocentre sits at 80 cm from the source for both fields, whatever the skin distance. So the depth factor is "
+      },
+      {
+       "text": "TMR at the isocentre depth",
+       "bold": true
+      },
+      {
+       "text": ", with the field size defined at the isocentre."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-qty-tmr",
+       "text": "TMR at 10 cm for a 15 × 15 cm field at the isocentre",
+       "right": true
+      },
+      {
+       "id": "op-qty-pdd",
+       "text": "PDD at 10 cm for SSD 80 cm",
+       "why": "PDD belongs to a fixed SSD; here the SSD is 70 cm for each field, and PDD would also carry the wrong inverse square."
+      },
+      {
+       "id": "op-qty-tar",
+       "text": "TAR at d_max (the backscatter factor)",
+       "why": "The backscatter factor is the TAR at 0.5 cm; the prescription point is 10 cm deep."
+      },
+      {
+       "id": "op-qty-none",
+       "text": "None: the isocentre dose rate already includes depth",
+       "why": "The calibration dose rate is at d_max, 0.5 cm deep, not at 10 cm."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-pd-decay",
+     "prompt": "Correct the calibration dose rate for six months of decay.",
+     "hint": "Decay factor = e^(−0.693 × t / T½), with t and T½ in the same units.",
+     "why": [
+      {
+       "text": "t = 0.5 year; 0.693 × 0.5 ÷ 5.27 = 0.0658; e^(−0.0658) = "
+      },
+      {
+       "text": "0.936",
+       "bold": true
+      },
+      {
+       "text": ". Cobalt loses a little over 1% a month, which is why its dose-rate table is updated at least monthly."
+      }
+     ],
+     "answer": [
+      {
+       "text": "150 × 0.936 = about 140.5 cGy per minute",
+       "bold": true
+      },
+      {
+       "text": " at d_max on 1 July."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-pd-time",
+     "prompt": "Work out the beam-on time for the anterior field (150 cGy at the isocentre).",
+     "hint": "Time = dose ÷ (dose rate × Sc,p × TMR).",
+     "why": [
+      {
+       "text": "Dose rate at the isocentre for this field = 140.5 × 1.025 × 0.700 = 100.8 cGy per minute. No inverse square factor is needed because the calibration and the prescription are both at the isocentre. Then add or subtract the unit's measured "
+      },
+      {
+       "text": "shutter (timer) correction",
+       "bold": true
+      },
+      {
+       "text": " as your centre's protocol defines it."
+      }
+     ],
+     "answer": [
+      {
+       "text": "150 ÷ 100.8 = 1.49 minutes (about 1 minute 29 seconds)",
+       "bold": true
+      },
+      {
+       "text": ", before the timer correction."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-pd-forget",
+     "prompt": "If the January dose rate had been used by mistake, what would the patient receive from this field?",
+     "hint": "The time would be calculated with 150 instead of 140.5 cGy per minute.",
+     "why": [
+      {
+       "text": "The time would be 150 ÷ (150 × 1.025 × 0.700) = 1.39 minutes, but the source now gives only 100.8 cGy per minute at the isocentre: 1.39 × 100.8 = "
+      },
+      {
+       "text": "about 140 cGy, a 6% underdose",
+       "bold": true
+      },
+      {
+       "text": " on every field, every fraction. A monthly dose-rate update and an independent second calculation catch this."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-fg-140",
+       "text": "About 140 cGy, a 6% underdose",
+       "right": true
+      },
+      {
+       "id": "op-fg-160",
+       "text": "About 160 cGy, a 6% overdose",
+       "why": "A weaker source with a shorter time can only give less dose, not more."
+      },
+      {
+       "id": "op-fg-150",
+       "text": "150 cGy: six months of decay is negligible",
+       "why": "Six months is about 6% for cobalt-60; that is far outside a 2 to 3% tolerance."
+      },
+      {
+       "id": "op-fg-75",
+       "text": "About 75 cGy",
+       "why": "Halving takes one half-life, 5.27 years."
+      }
+     ]
+    }
+   ],
+   "fallback": [
+    {
+     "text": "For an isocentric cobalt field the time is dose ÷ (dose rate at d_max at the isocentre × Sc,p × TMR at the isocentre depth), then the shutter correction. Decay: e^(−0.693 × 0.5 ÷ 5.27) = 0.936, so 150 cGy per minute becomes 140.5. For 150 cGy at 10 cm with Sc,p 1.025 and TMR 0.700: 140.5 × 1.025 × 0.700 = 100.8 cGy per minute, so 1.49 minutes. Using the undecayed rate gives 1.39 minutes and about 140 cGy, a 6% underdose."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pd-isf",
+   "questionId": "q-pd-isf"
+  },
+  {
+   "type": "heading",
+   "id": "h-pd-cobalt",
+   "level": 1,
+   "text": "Telecobalt practice in India, and the essentials",
+   "minutes": 3
+  },
+  {
+   "type": "india",
+   "id": "b-pd-india",
+   "content": [
+    {
+     "text": "India still runs telecobalt units alongside linacs, including the indigenous "
+    },
+    {
+     "text": "Bhabhatron",
+     "bold": true
+    },
+    {
+     "text": " series (BARC design, source-to-isocentre distance 80 cm). On these machines the hand calculation is a "
+    },
+    {
+     "text": "time",
+     "bold": true
+    },
+    {
+     "text": ", the dose-rate table must be "
+    },
+    {
+     "text": "decay-corrected at least monthly",
+     "bold": true
+    },
+    {
+     "text": " (cobalt-60 loses about 1.1% a month), and the "
+    },
+    {
+     "text": "shutter correction",
+     "bold": true
+    },
+    {
+     "text": " measured at commissioning is applied to every beam-on. Calibration follows "
+    },
+    {
+     "text": "IAEA TRS-398",
+     "bold": true
+    },
+    {
+     "text": ", and AERB licensing requires a qualified medical physicist and periodic QA. For a busy cobalt unit, a second person checking each time against the current month's table is the cheapest safety step available."
+    }
+   ],
+   "sources": [
+    "IAEA TRS-398 (Rev. 1, 2024)",
+    "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1): Radiation Therapy Sources, Equipment and Installations",
+    "AAPM TG-71 (Gibbons, Med Phys 2014)"
+   ]
+  },
+  {
+   "type": "summary",
+   "id": "b-pd-summary",
+   "points": [
+    {
+     "id": "p-pd-1",
+     "text": [
+      {
+       "text": "A 5% dose error can shift control or complication rates by about four times as much; aim for 3 to 5% overall."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-2",
+     "text": [
+      {
+       "text": "PDD depends on energy, depth, field size and SSD; beyond d_max it rises with energy, field size and SSD and falls with depth."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-3",
+     "text": [
+      {
+       "text": "TAR, TMR and TPR compare doses at the same point, so they hardly depend on SSD: use them for isocentric set-ups."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-4",
+     "text": [
+      {
+       "text": "BSF = TAR at d_max; TMR = TPR with d_max as reference; TPR(20,10) is TRS-398 beam quality."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-5",
+     "text": [
+      {
+       "text": "Mayneord F converts PDD to a new SSD: longer SSD, higher PDD."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-6",
+     "text": [
+      {
+       "text": "Equivalent square = 2ab/(a + b); 6 × 20 behaves like 9.2 cm."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-7",
+     "text": [
+      {
+       "text": "Sc at the jaw setting, Sp at the irradiated (blocked) field."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-8",
+     "text": [
+      {
+       "text": "SSD: MU = D ÷ (k × Sc × Sp × PDD × WF × TF × ISF). SAD: TMR in place of PDD; ISF = [(100 + d_max)/100]² if calibrated at SSD 100."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-9",
+     "text": [
+      {
+       "text": "Wedge factor: know whether the chart includes it; a physical wedge hardens the beam."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-10",
+     "text": [
+      {
+       "text": "Independent check for every plan (TG-114, TG-219); hand checks fail in lung, at chest-wall interfaces and near metal."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-11",
+     "text": [
+      {
+       "text": "Cobalt: time not MU; decay about 1.1% a month; shutter correction every beam-on."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-pd-dmax",
+   "stem": "As photon energy rises from cobalt-60 to 18 MV, what happens to the depth of maximum dose and the PDD at 10 cm for a 10 × 10 cm field?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Both increase: d_max moves from about 0.5 cm to about 3 to 3.5 cm, and PDD at 10 cm rises from about 55% to about 80%"
+    },
+    {
+     "key": "B",
+     "text": "d_max increases but PDD at 10 cm falls"
+    },
+    {
+     "key": "C",
+     "text": "d_max stays at the surface; only PDD changes"
+    },
+    {
+     "key": "D",
+     "text": "Both decrease because high-energy photons scatter less"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Deeper d_max can feel like 'less dose at depth', but the beam is also more penetrating, so the curve is higher everywhere beyond d_max.",
+     "C": "A surface maximum belongs to kilovoltage beams; every megavoltage beam has a build-up region.",
+     "D": "High-energy photons do scatter more forward, but that increases depth dose rather than reducing it."
+    },
+    "whyRight": "Higher energy gives secondary electrons a longer range, so **d_max moves deeper** (0.5 cm for cobalt, 1.5 cm for 6 MV, 3 to 3.5 cm for 18 MV), and the beam is **more penetrating** (PDD at 10 cm about 55%, 67% and 80%).",
+    "memoryCues": [
+     "Cobalt 0.5, 6 MV 1.5, 18 MV 3 to 3.5 cm; 55, 67, 80%."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "PDD rises.",
+     "C": "That is kilovoltage.",
+     "D": "Both rise."
+    },
+    "references": [
+     {
+      "source": "Khan's The Physics of Radiation Therapy 6e, depth-dose chapter"
+     },
+     {
+      "source": "Perez & Brady 8e, ch 8"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "pdd"
+   ],
+   "teaches": [
+    "b-pd-beams"
+   ]
+  },
+  {
+   "id": "q-pd-ssdind",
+   "stem": "Which central-axis quantity changes appreciably when the source-to-surface distance changes from 100 to 120 cm, all else equal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tissue-maximum ratio"
+    },
+    {
+     "key": "B",
+     "text": "Tissue-air ratio"
+    },
+    {
+     "key": "C",
+     "text": "Percentage depth dose"
+    },
+    {
+     "key": "D",
+     "text": "Tissue-phantom ratio"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "TMR compares two doses at the same distance from the source, so inverse square cancels.",
+     "B": "TAR is also defined at one point (in phantom and in free space), so distance cancels.",
+     "D": "TPR is TMR with a different reference depth; distance cancels in the same way."
+    },
+    "whyRight": "**PDD** compares the dose at depth with the dose at d_max on the same axis, which are at different distances from the source. So it contains inverse square and **rises with SSD**. TAR, TMR and TPR compare doses at one point and are essentially independent of SSD.",
+    "memoryCues": [
+     "Same point, no SSD: TAR, TMR, TPR. Two points: PDD."
+    ],
+    "allOptions": {
+     "A": "SSD-independent.",
+     "B": "SSD-independent.",
+     "C": "Correct: depends on SSD.",
+     "D": "SSD-independent."
+    },
+    "references": [
+     {
+      "source": "Khan's The Physics of Radiation Therapy 6e"
+     },
+     {
+      "source": "AAPM TG-71 (Gibbons 2014)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "tmr",
+    "pdd"
+   ],
+   "teaches": [
+    "b-pd-tar",
+    "b-pd-tmr"
+   ]
+  },
+  {
+   "id": "q-pd-mayneord",
+   "stem": "A 6 MV PDD of 67% at 10 cm is measured at SSD 100 cm (d_max 1.5 cm). About what is the PDD at 10 cm if the same field size is used at SSD 120 cm?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 64%"
+    },
+    {
+     "key": "B",
+     "text": "About 67%: PDD does not depend on SSD"
+    },
+    {
+     "key": "C",
+     "text": "About 69%"
+    },
+    {
+     "key": "D",
+     "text": "About 80%"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "The direction is backwards: farther from the source, the relative fall-off between d_max and 10 cm is gentler.",
+     "B": "That is true for TMR and TAR, not PDD.",
+     "D": "That is the PDD of an 18 MV beam, not the effect of 20 cm of extra distance."
+    },
+    "whyRight": "Mayneord F = (121.5/101.5)² × (110/130)² ≈ **1.026**, so 67% × 1.026 ≈ **68.7%**. Longer SSD, higher PDD; the F factor slightly overstates the gain for large fields.",
+    "memoryCues": [
+     "Farther source, flatter fall-off, higher PDD."
+    ],
+    "allOptions": {
+     "A": "Wrong direction.",
+     "B": "PDD depends on SSD.",
+     "C": "Correct.",
+     "D": "Far too large."
+    },
+    "references": [
+     {
+      "source": "Khan's The Physics of Radiation Therapy 6e"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "pdd",
+    "calculation"
+   ],
+   "teaches": [
+    "b-pd-mayneord"
+   ]
+  },
+  {
+   "id": "q-pd-eqsq",
+   "stem": "What is the equivalent square of a 6 × 20 cm photon field?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 9.2 cm"
+    },
+    {
+     "key": "B",
+     "text": "About 11 cm (the square root of the area)"
+    },
+    {
+     "key": "C",
+     "text": "13 cm (the average of the sides)"
+    },
+    {
+     "key": "D",
+     "text": "6 cm (the shorter side decides)"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Equal area ignores that a long thin field loses scatter from its far ends; it overestimates output.",
+     "C": "Averaging the sides is not a scatter-equivalence rule.",
+     "D": "The short side matters most, but the long side still adds scatter."
+    },
+    "whyRight": "Equal area-to-perimeter: side = 2ab/(a + b) = 240 ÷ 26 = **9.2 cm**.",
+    "memoryCues": [
+     "4A/P: 2ab over a plus b."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Equal area.",
+     "C": "Average.",
+     "D": "Too small."
+    },
+    "references": [
+     {
+      "source": "Khan's The Physics of Radiation Therapy 6e"
+     },
+     {
+      "source": "BJR Supplement 25"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "equivalent-square"
+   ],
+   "teaches": [
+    "b-pd-eqsq"
+   ]
+  },
+  {
+   "id": "q-pd-block",
+   "stem": "A 20 × 20 cm jaw setting is shaped by MLC to an irregular field equivalent to a 12 × 12 cm square. For the MU calculation, how are the scatter factors looked up?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sc at 20 × 20 (jaws) and Sp at 12 × 12 (irradiated field)"
+    },
+    {
+     "key": "B",
+     "text": "Both at 20 × 20"
+    },
+    {
+     "key": "C",
+     "text": "Both at 12 × 12"
+    },
+    {
+     "key": "D",
+     "text": "Sc at 12 × 12 and Sp at 20 × 20"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The jaws do set head scatter, but the patient only scatters from the tissue actually irradiated; using 20 × 20 for Sp overstates output and underdoses.",
+     "C": "The leaves inside the jaws barely change the scatter coming from the flattening filter, so Sc stays near its 20 × 20 value (for a tertiary MLC).",
+     "D": "This is the reverse pairing."
+    },
+    "whyRight": "**Sc follows the jaws; Sp follows the irradiated field.** For a tertiary MLC: Sc(20 × 20) × Sp(12 × 12). An MLC that replaces a jaw pair must be commissioned to show how it enters Sc.",
+    "memoryCues": [
+     "Head scatter from the head (jaws); phantom scatter from the phantom (field)."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Overestimates output.",
+     "C": "Underestimates head scatter.",
+     "D": "Reversed."
+    },
+    "references": [
+     {
+      "source": "AAPM TG-71 (Gibbons 2014)"
+     },
+     {
+      "source": "Khan FM, Med Phys 1980"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "output-factor",
+    "mlc"
+   ],
+   "teaches": [
+    "b-pd-scsp",
+    "b-pd-blocked"
+   ]
+  },
+  {
+   "id": "q-pd-asym",
+   "stem": "A breast tangent is set with one Y jaw at zero (a half-beam block made by the jaw). Compared with the same-sized symmetric field, what extra factor does the hand calculation need?",
+   "options": [
+    {
+     "key": "A",
+     "text": "An off-axis ratio for the distance from the central axis to the centre of the open field"
+    },
+    {
+     "key": "B",
+     "text": "A new PDD table measured for the asymmetric field"
+    },
+    {
+     "key": "C",
+     "text": "A tray factor for the jaw"
+    },
+    {
+     "key": "D",
+     "text": "No factor: asymmetric fields are identical to symmetric ones"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Depth dose changes little unless the asymmetry is extreme; full new tables are not needed.",
+     "C": "A tray factor is for an acrylic tray in the beam, not for a jaw.",
+     "D": "The beam is not equally intense off axis (horns at shallow depth), so a correction is needed."
+    },
+    "whyRight": "Treat the field as its symmetric equivalent and **multiply by an off-axis ratio** for where its centre lies; a wedged asymmetric field uses a wedge off-axis ratio.",
+    "memoryCues": [
+     "Off axis? Add an off-axis ratio."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not needed.",
+     "C": "Wrong device.",
+     "D": "Ignores the off-axis profile."
+    },
+    "references": [
+     {
+      "source": "AAPM TG-71 (Gibbons 2014)"
+     },
+     {
+      "source": "Perez & Brady 8e, ch 8"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "asymmetric-jaws"
+   ],
+   "teaches": [
+    "b-pd-asym"
+   ]
+  },
+  {
+   "id": "q-pd-mussd",
+   "stem": "A 6 MV field at SSD 100 cm is to give 180 cGy at 5 cm depth. The machine gives 1.000 cGy per MU at d_max for 10 × 10 cm at SSD 100. For this 10 × 10 cm open field, PDD at 5 cm is 86.0%. How many MU?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 155 MU"
+    },
+    {
+     "key": "B",
+     "text": "About 209 MU"
+    },
+    {
+     "key": "C",
+     "text": "180 MU"
+    },
+    {
+     "key": "D",
+     "text": "About 216 MU"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "That multiplies by the PDD instead of dividing; the dose at depth is less than at d_max, so more MU are needed.",
+     "C": "180 MU would give 180 cGy at d_max, not at 5 cm.",
+     "D": "That applies an inverse square factor of about 1.03, which is not needed when treatment and calibration are both at SSD 100."
+    },
+    "whyRight": "Sc, Sp, WF, TF and ISF are all 1 here. MU = 180 ÷ (1.000 × 0.860) = **209 MU**.",
+    "memoryCues": [
+     "Dose at depth is smaller: divide by PDD."
+    ],
+    "allOptions": {
+     "A": "Multiplied instead of divided.",
+     "B": "Correct.",
+     "C": "Dose at d_max.",
+     "D": "Spurious ISF."
+    },
+    "references": [
+     {
+      "source": "AAPM TG-71 (Gibbons 2014)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "mu",
+    "calculation"
+   ],
+   "teaches": [
+    "b-pd-ssd-eq",
+    "b-pd-ssd-ex"
+   ]
+  },
+  {
+   "id": "q-pd-isf",
+   "stem": "An 18 MV linac is calibrated to 1 cGy per MU at d_max (3.3 cm) at SSD 100 cm. A plan prescribes dose to the isocentre at 100 cm. If the inverse square factor is left out of the hand calculation, what happens?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The hand calculation gives about 7% too many MU"
+    },
+    {
+     "key": "B",
+     "text": "It gives about 7% too few MU"
+    },
+    {
+     "key": "C",
+     "text": "No error: inverse square is inside the TMR"
+    },
+    {
+     "key": "D",
+     "text": "About a 3% error, the same as at 6 MV"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The isocentre is nearer the source than the calibration point, so it gets more dose per MU; leaving out ISF ignores that gain and asks for more MU, not fewer.",
+     "C": "TMR compares doses at one point; it contains no inverse square, which is why the ISF exists.",
+     "D": "The error grows with d_max: (103.3/100)² is about 1.067 at 18 MV, against 1.030 at 6 MV."
+    },
+    "whyRight": "The calibration point is at 103.3 cm; the isocentre at 100 cm receives (103.3/100)² ≈ **1.067** times more per MU. Without that factor, the hand calculation gives **about 7% too many MU**, and a 'check' would disagree with a correct plan or approve a wrong one.",
+    "memoryCues": [
+     "Calibrated farther, treating nearer: fewer MU needed."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Wrong direction.",
+     "C": "TMR has no ISF.",
+     "D": "Larger at 18 MV."
+    },
+    "references": [
+     {
+      "source": "AAPM TG-71 (Gibbons 2014)"
+     },
+     {
+      "source": "AAPM TG-114 (Stern 2011)"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "physics",
+    "mu",
+    "inverse-square"
+   ],
+   "teaches": [
+    "b-pd-sad-eq",
+    "b-pd-isf-trap"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-pd-steep",
+   "front": "Why must dose be known to within a few per cent?",
+   "back": "Dose-response curves are steep: about 5% in dose moves control or complication probability by roughly four times as much.",
+   "sourceBlockId": "b-pd-steep",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-families",
+   "front": "Correction-based versus model-based dose calculation?",
+   "back": "Correction-based: measured water data times factors (hand checks). Model-based: convolution-superposition, Boltzmann transport or Monte Carlo on the CT.",
+   "sourceBlockId": "b-pd-families",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-pdd4",
+   "front": "PDD depends on which four things?",
+   "back": "Energy, depth, field size and SSD.",
+   "sourceBlockId": "b-pd-pdd",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-dmax",
+   "front": "d_max and PDD at 10 cm (10 × 10) for cobalt-60, 6 MV and 18 MV?",
+   "back": "d_max about 0.5, 1.5 and 3 to 3.5 cm; PDD10 about 55%, 67% and 80%.",
+   "sourceBlockId": "b-pd-beams",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-bsf",
+   "front": "What is the backscatter factor?",
+   "back": "The TAR at d_max: a few per cent above 1 for a 10 × 10 cm cobalt field, near 1 at high energy.",
+   "sourceBlockId": "b-pd-tar",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-tmr",
+   "front": "TMR definition, and why it suits isocentric plans?",
+   "back": "Dose at depth ÷ dose at d_max at the same point and field size; almost independent of SSD.",
+   "sourceBlockId": "b-pd-tmr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-mayneord",
+   "front": "Mayneord F factor?",
+   "back": "F = [(f₂ + d_max)/(f₁ + d_max)]² × [(f₁ + d)/(f₂ + d)]²; converts PDD to a new SSD (longer SSD, higher PDD).",
+   "sourceBlockId": "b-pd-mayneord",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-eqsq",
+   "front": "Equivalent square of an a × b field?",
+   "back": "2ab/(a + b) (equal area-to-perimeter).",
+   "sourceBlockId": "b-pd-eqsq",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-scsp",
+   "front": "Which field size goes with Sc and which with Sp?",
+   "back": "Sc: the jaw (collimator) setting. Sp: the irradiated (blocked) field.",
+   "sourceBlockId": "b-pd-blocked",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-wedgef",
+   "front": "Two wedge-factor pitfalls?",
+   "back": "Whether the isodose chart already includes it (double counting), and beam hardening making a d_max wedge factor wrong at depth.",
+   "sourceBlockId": "b-pd-tray",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-ssdmu",
+   "front": "SSD MU formula?",
+   "back": "MU = D ÷ (k × Sc × Sp × PDD/100 × WF × TF × ISF).",
+   "sourceBlockId": "b-pd-ssd-eq",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-sadmu",
+   "front": "SAD MU formula and its ISF?",
+   "back": "MU = D ÷ (k × Sc × Sp × TMR × WF × TF × ISF); ISF = [(100 + d_max)/100]² if calibrated at SSD 100 to d_max, 1 if calibrated isocentrically.",
+   "sourceBlockId": "b-pd-sad-eq",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-handfail",
+   "front": "Where can a hand MU check not confirm a plan?",
+   "back": "A small tumour in lung, a chest-wall and lung boundary, near metal: use independent software or measurement.",
+   "sourceBlockId": "b-pd-indep",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-cobalt",
+   "front": "Cobalt-60 decay per month and half-life?",
+   "back": "About 1.1% a month; half-life 5.27 years. Update the dose-rate table at least monthly.",
+   "sourceBlockId": "b-pd-india",
+   "kind": "manual"
+  }
+ ]
+}

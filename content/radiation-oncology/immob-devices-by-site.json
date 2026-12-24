@@ -1,0 +1,2449 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "immob-devices-by-site",
+    "title": "Immobilisation devices by site: simulator set-up, masks, body moulds, prone boards, stereotactic fixation and devices in the beam",
+    "book": "perez-brady-8e",
+    "chapter": 7,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Patient immobilisation",
+      "Thermoplastic mask",
+      "Vacuum bag immobilisation",
+      "Prone belly board",
+      "Prone breast board",
+      "Stereotactic head frame",
+      "AAPM TG-176"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 706,
+      "to": 765
+    },
+    "guidelines": [
+      "AAPM TG-176: dosimetric effects of couch tops and immobilisation devices (Olch, Med Phys 2014)",
+      "AAPM TG-101: stereotactic body radiation therapy (Benedict, Med Phys 2010)",
+      "AAPM TG-334: immobilisation devices and accessories in an MR environment (Hobson et al., Med Phys 2024;51:3822-3849)",
+      "AAPM TG-29: total body photon irradiation (1986)",
+      "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-dv-curved",
+    "q-dv-time"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dv-why",
+      "level": 1,
+      "text": "Why immobilise, and what the simulator has to reproduce",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-dv-why",
+      "content": [
+        {
+          "text": "Every radiotherapy course rests on one assumption: that the patient lies on the treatment couch as they lay on the planning CT. Three families of geometric error break it. "
+        },
+        {
+          "text": "Machine errors",
+          "bold": true
+        },
+        {
+          "text": " (light and radiation field agreement, laser and isocentre alignment, couch sag) are the physicist's QA business. "
+        },
+        {
+          "text": "Localisation errors",
+          "bold": true
+        },
+        {
+          "text": " come from not knowing exactly where the target is, on the planning scan or on the day. "
+        },
+        {
+          "text": "Positioning errors",
+          "bold": true
+        },
+        {
+          "text": " come from the patient: set up a little differently each day, or moving during the beam. Immobilisation is the tool for the third family. It aims at two things: the same position every day ("
+        },
+        {
+          "text": "interfraction",
+          "bold": true
+        },
+        {
+          "text": " reproducibility) and stillness during each session ("
+        },
+        {
+          "text": "intrafraction",
+          "bold": true
+        },
+        {
+          "text": " stability)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dv-good",
+      "content": [
+        {
+          "text": "A good device does more than hold the patient. It lets the therapists draw set-up marks on the device instead of the skin (kinder for a face, and more stable on loose skin), it shortens daily set-up, and it can even improve the plan (a belly board moving bowel away, a prone board letting the breast fall away from the chest wall). It should be "
+        },
+        {
+          "text": "light enough to carry, strong enough to last the course",
+          "bold": true
+        },
+        {
+          "text": ", interact little with the megavoltage beam, and cause no artefacts on CT or cone-beam CT. Its accuracy is only as good as the person who makes it at simulation and the person who sets the patient up each day, so training and enough time on the simulator slot matter as much as the hardware."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dv-simple",
+      "caption": "Simple, cheap aids and what each one prevents (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Aid",
+        "Where",
+        "What it does"
+      ],
+      "rows": [
+        {
+          "id": "r-ds-knee",
+          "cells": [
+            [
+              {
+                "text": "Knee wedge or roll"
+              }
+            ],
+            [
+              {
+                "text": "Any supine set-up"
+              }
+            ],
+            [
+              {
+                "text": "Flattens the lumbar curve; a comfortable back fidgets less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ds-arm",
+          "cells": [
+            [
+              {
+                "text": "Arm and shoulder wedges, T-bar or grip pegs"
+              }
+            ],
+            [
+              {
+                "text": "Arms-up chest, breast and upper abdomen"
+              }
+            ],
+            [
+              {
+                "text": "Supports raised arms so the patient can hold them still for the whole session"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ds-ring",
+          "cells": [
+            [
+              {
+                "text": "Grip ring or hand pegs"
+              }
+            ],
+            [
+              {
+                "text": "Arms-down pelvis, prostate"
+              }
+            ],
+            [
+              {
+                "text": "Keeps hands and elbows in the same place and off the lateral beam path"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ds-strap",
+          "cells": [
+            [
+              {
+                "text": "Shoulder-pull strap or foot board"
+              }
+            ],
+            [
+              {
+                "text": "Head and neck with lateral beams"
+              }
+            ],
+            [
+              {
+                "text": "Draws the shoulders down out of low-neck lateral fields"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ds-head",
+          "cells": [
+            [
+              {
+                "text": "Standard headrests in graded heights"
+              }
+            ],
+            [
+              {
+                "text": "Almost every supine patient"
+              }
+            ],
+            [
+              {
+                "text": "Sets neck flexion; the chosen size is recorded so it is the same daily; mouldable cushions for unusual shapes"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dv-ctsim",
+      "content": [
+        {
+          "text": "What a radiotherapy CT simulator adds to a diagnostic scanner.",
+          "bold": true
+        },
+        {
+          "text": " A diagnostic couch is curved for comfort; a patient scanned on it lies differently on a flat linac couch, so the simulator has a "
+        },
+        {
+          "text": "flat couch top with an indexing system",
+          "bold": true
+        },
+        {
+          "text": " (notches or pegs at fixed positions) that matches the treatment couch, and every device locks to an index position that is written down. A "
+        },
+        {
+          "text": "wide bore",
+          "bold": true
+        },
+        {
+          "text": " (about 80 to 90 cm instead of the usual 70 cm) lets arms-up breast and thorax set-ups, angled boards and large patients fit through. "
+        },
+        {
+          "text": "Moving external lasers",
+          "bold": true
+        },
+        {
+          "text": " take the isocentre chosen on the scan back to the patient: the couch and lasers drive to the planned point and the therapists mark it on skin or device, tying an internal point to external marks."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dv-extend",
+      "content": [
+        {
+          "text": "A device that reaches "
+        },
+        {
+          "text": "beyond the treated region",
+          "bold": true
+        },
+        {
+          "text": " holds better than one that only cradles it: in early Hodgkin lymphoma work, a body mould that ran down past the pelvis held the set-up better than one that covered only the upper trunk. Long marks along the body axis also show "
+        },
+        {
+          "text": "rotation",
+          "bold": true
+        },
+        {
+          "text": ", which a single cross-mark cannot."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dv-curved",
+      "questionId": "q-dv-curved"
+    },
+    {
+      "type": "india",
+      "id": "b-dv-india",
+      "content": [
+        {
+          "text": "Many Indian departments plan on a shared or diagnostic CT and treat on telecobalt as well as linacs. Three checks cost little: put a "
+        },
+        {
+          "text": "flat, indexed overlay",
+          "bold": true
+        },
+        {
+          "text": " on the CT couch that matches each treatment couch; record headrest size, knee rest and index positions on the set-up sheet; and make marks on the mask or mould rather than the face. Thermoplastic sheets and vacuum bags are a recurring cost for a high-volume head and neck service, so stock planning matters, but a mask is "
+        },
+        {
+          "text": "one patient, one course",
+          "bold": true
+        },
+        {
+          "text": ". Every installation and its imaging equipment work under the centre's "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": " licence, which also requires the periodic QA that keeps lasers and couch indexing honest."
+        }
+      ],
+      "sources": [
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)",
+        "Perez & Brady 8e, ch 7"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-dv-hn",
+      "level": 1,
+      "text": "Head, neck and brain: masks, bite blocks and stereotactic fixation",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-dv-mask",
+      "content": [
+        {
+          "text": "The thermoplastic mask",
+          "bold": true
+        },
+        {
+          "text": " replaced plaster shells. A perforated sheet is softened at about "
+        },
+        {
+          "text": "70 °C",
+          "bold": true
+        },
+        {
+          "text": " in a water bath or dry oven, stretched over the face, head and neck, and clipped to a base plate that locks into the couch index. The neck rests on a standard or moulded cushion. The value comes from the "
+        },
+        {
+          "text": "rigid link to the couch",
+          "bold": true
+        },
+        {
+          "text": ": in a 1997 comparison the mask cut physician-requested shifts on portal films from about 16% to about 6% of checks, but only when it was fixed to the couch. Reported set-up error standard deviations for masks are roughly 1 to 4 mm, and a review of portal imaging studies concluded that "
+        },
+        {
+          "text": "systematic and random errors of 2 mm or less",
+          "bold": true
+        },
+        {
+          "text": " are a realistic target for head and neck."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dv-long",
+      "content": [
+        {
+          "text": "Short or long mask?",
+          "bold": true
+        },
+        {
+          "text": " A head-only mask holds the skull well, but the shoulders and lower neck still wander. A mask that extends over the shoulders held a shoulder-level isocentre with a random error of about 1 mm versus about 2.3 mm for the short mask, so use the "
+        },
+        {
+          "text": "long (head-neck-shoulder) mask when the low neck or supraclavicular fossa is treated",
+          "bold": true
+        },
+        {
+          "text": ". Other options: base plates with shoulder-depressing panels, or a strap the patient pulls. Angled base plates can flex or extend the neck to move the eyes or oral cavity out of a beam, and prone masks serve older craniospinal set-ups, but a posture that the diagnostic PET or MRI was not taken in makes "
+        },
+        {
+          "text": "image registration harder",
+          "bold": true
+        },
+        {
+          "text": ". A mouth bite or tongue-depressing stent fixes the tongue and teeth and can push the tongue away from a palatal or sinonasal target, or the palate away from an oral tongue target."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dv-shrink",
+      "title": "Where people go wrong: the mask that was perfect on simulation day",
+      "content": [
+        {
+          "text": "Thermoplastic keeps contracting for many hours after it is moulded. Taken off too early, a mask can be "
+        },
+        {
+          "text": "tight and shifted the next morning",
+          "bold": true
+        },
+        {
+          "text": ": a systematic error for the whole course, or a mask that has to be remade with a new CT. Let it harden fully on the patient as the maker advises. The opposite happens later: a patient who loses weight or whose neck swelling settles during chemoradiation sits "
+        },
+        {
+          "text": "loose in the mask",
+          "bold": true
+        },
+        {
+          "text": ", so check the fit weekly and rescan when the gap is visible or image-guided shifts creep."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dv-claustro",
+      "content": [
+        {
+          "text": "When a patient cannot tolerate a mask.",
+          "bold": true
+        },
+        {
+          "text": " Talk first, show the mask, and allow a trial. Open-face masks leave the eyes, nose and mouth uncovered and are accurate enough for many head and neck courses; they also let a surface camera see the face. A "
+        },
+        {
+          "text": "bite-block system",
+          "bold": true
+        },
+        {
+          "text": " without any mask is another route: a dental mould of the upper teeth is held to the hard palate by suction and fixed to a carbon-fibre frame, the patient can let go at once, and accuracy is about 1 to 3 mm. It needs a cooperative patient and "
+        },
+        {
+          "text": "sound upper teeth",
+          "bold": true
+        },
+        {
+          "text": ": it is unsuitable for poor dentition or edentulous mouths, and a mould must never be made on dentures, which give a wrong position and can break."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dv-longmask",
+      "questionId": "q-dv-longmask"
+    },
+    {
+      "type": "table",
+      "id": "b-dv-cranial",
+      "caption": "Cranial stereotactic fixation: invasive frame or frameless mask (our comparison)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Invasive frame (pins in the skull)",
+        "Frameless stereotactic mask"
+      ],
+      "rows": [
+        {
+          "id": "r-dc-acc",
+          "cells": [
+            [
+              {
+                "text": "Accuracy"
+              }
+            ],
+            [
+              {
+                "text": "Sub-millimetre; the frame is the coordinate system"
+              }
+            ],
+            [
+              {
+                "text": "Sub-millimetre on average with daily image guidance; occasional outliers over 1 mm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dc-fx",
+          "cells": [
+            [
+              {
+                "text": "Fractions"
+              }
+            ],
+            [
+              {
+                "text": "One: frame on, imaging, planning, QA and treatment the same day"
+              }
+            ],
+            [
+              {
+                "text": "One or several (hypofractionated stereotactic treatment)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dc-cost",
+          "cells": [
+            [
+              {
+                "text": "Burden"
+              }
+            ],
+            [
+              {
+                "text": "Local anaesthetic or sedation, pin-site bleeding and infection, nursing support, a long day"
+              }
+            ],
+            [
+              {
+                "text": "Painless; plan can be made days ahead"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dc-loc",
+          "cells": [
+            [
+              {
+                "text": "How position is found"
+              }
+            ],
+            [
+              {
+                "text": "Frame coordinates, fixed to a floor stand or the couch"
+              }
+            ],
+            [
+              {
+                "text": "Not by the mask: by kV imaging or cone-beam CT each fraction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dc-mon",
+          "cells": [
+            [
+              {
+                "text": "Intrafraction check"
+              }
+            ],
+            [
+              {
+                "text": "Rarely needed; the head cannot move"
+              }
+            ],
+            [
+              {
+                "text": "Repeat imaging, or open-face masks with surface or infrared monitoring"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dv-frameless",
+      "content": [
+        {
+          "text": "Frameless masks are a different class from ordinary masks.",
+          "bold": true
+        },
+        {
+          "text": " They hold the back and front of the head with custom parts, can be shimmed tighter or looser (weight loss, steroid swelling) and some allow a fine pitch correction. With a mask and an external localiser box alone, random shifts above 2 mm were seen, so "
+        },
+        {
+          "text": "the image, not the mask, finds the target",
+          "bold": true
+        },
+        {
+          "text": ": verify with kV imaging or CBCT before every fraction. Studies with cone-beam CT before and after treatment, and with imaging at each couch angle, show average intrafraction motion well under 1 mm, with occasional shifts over 1 mm. Single-isocentre plans for many brain metastases raise the stakes, because a small "
+        },
+        {
+          "text": "rotation",
+          "bold": true
+        },
+        {
+          "text": " moves an off-axis target further than one at the isocentre (see the rotation rule in SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients). Dose and platforms are in Stereotactic radiosurgery of the CNS: radiobiology, platforms, plan quality, dose by size and normal-tissue risk."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dv-rot",
+      "content": [
+        {
+          "text": "In frameless radiosurgery, ask for "
+        },
+        {
+          "text": "sub-millimetre and sub-degree",
+          "bold": true
+        },
+        {
+          "text": " accuracy, and remember that a single isocentre for several metastases turns a 1° roll into millimetres at a lesion several centimetres away."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dv-frame",
+      "questionId": "q-dv-frame"
+    },
+    {
+      "type": "heading",
+      "id": "h-dv-body",
+      "level": 1,
+      "text": "Trunk and limbs: body moulds, prone boards and stereotactic body platforms",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-dv-moulds",
+      "caption": "Two kinds of custom body mould (our comparison)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Expanding foam cradle",
+        "Vacuum bag (bead-filled)"
+      ],
+      "rows": [
+        {
+          "id": "r-dm-make",
+          "cells": [
+            [
+              {
+                "text": "How it is made"
+              }
+            ],
+            [
+              {
+                "text": "Two liquids mixed in a plastic bag inside a shell; the foam rises round the patient for 10 to 15 minutes and sets hard"
+              }
+            ],
+            [
+              {
+                "text": "A nylon bag of small plastic beads is shaped round the patient and the air is pumped out, locking the beads"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dm-time",
+          "cells": [
+            [
+              {
+                "text": "At simulation"
+              }
+            ],
+            [
+              {
+                "text": "About half an hour and two therapists; one chance to get it right"
+              }
+            ],
+            [
+              {
+                "text": "Quicker; can be softened and re-formed as often as needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dm-reuse",
+          "cells": [
+            [
+              {
+                "text": "Reuse"
+              }
+            ],
+            [
+              {
+                "text": "Single use"
+              }
+            ],
+            [
+              {
+                "text": "Reusable after cleaning off marks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dm-fail",
+          "cells": [
+            [
+              {
+                "text": "Failure mode"
+              }
+            ],
+            [
+              {
+                "text": "Foam escaping to where it holds nothing; skin irritation from the chemicals"
+              }
+            ],
+            [
+              {
+                "text": "A puncture or slow leak loses the shape: re-simulate and often re-plan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dm-store",
+          "cells": [
+            [
+              {
+                "text": "Storage"
+              }
+            ],
+            [
+              {
+                "text": "Bulky; kept for the whole course"
+              }
+            ],
+            [
+              {
+                "text": "Bulky; kept inflated-hard for 6 weeks or more; satellite centres need transport"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dv-trunk",
+      "content": [
+        {
+          "text": "With good moulds and portal imaging, "
+        },
+        {
+          "text": "systematic and random set-up errors of about 2.5 to 3.5 mm",
+          "bold": true
+        },
+        {
+          "text": " were judged achievable for thorax, abdomen and pelvis in the pre-cone-beam era. Not every study found a benefit: an early prostate comparison showed no clear gain in large deviations, but "
+        },
+        {
+          "text": "heavier patients had bigger errors",
+          "bold": true
+        },
+        {
+          "text": " whatever was used. Skin marks are least reliable where skin slides over fat, in larger and older patients; marks on the device, then small marks to place the patient inside it, help."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dv-belly",
+      "content": [
+        {
+          "text": "Prone belly board for the pelvis.",
+          "bold": true
+        },
+        {
+          "text": " Lying prone over an aperture, the small bowel falls forward out of the pelvis by gravity, and the irradiated small-bowel volume falls at all dose levels, even with IMRT. The gain varies from patient to patient (one series found more bowel in the 50% isodose in older patients, women and lighter patients), so check it on the planning scan. The price is reproducibility: one series repositioned patients after portal imaging in about two thirds of fractions prone versus about a quarter supine, though others found no difference. With "
+        },
+        {
+          "text": "VMAT, daily cone-beam CT and a full-bladder protocol",
+          "bold": true
+        },
+        {
+          "text": ", many centres now treat rectal and gynaecological pelvic fields "
+        },
+        {
+          "text": "supine",
+          "bold": true
+        },
+        {
+          "text": ", because the set-up is steadier and the bowel dose difference becomes small."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dv-pronebreast",
+      "content": [
+        {
+          "text": "Prone breast board.",
+          "bold": true
+        },
+        {
+          "text": " For a "
+        },
+        {
+          "text": "large or pendulous breast",
+          "bold": true
+        },
+        {
+          "text": ", lying prone with the breast hanging through an opening reduces the tissue separation, so the dose is more uniform, the skin hot spot and inframammary fold reaction fall, and less lung is irradiated. Five-year results of prone whole-breast irradiation showed local control comparable to supine with low toxicity. The "
+        },
+        {
+          "text": "heart",
+          "bold": true
+        },
+        {
+          "text": " dose is less predictable prone: lower for most left-sided patients, higher for some. Limits: harder to see the breast for set-up, uncomfortable for frail or bariatric patients, and awkward for "
+        },
+        {
+          "text": "nodal irradiation",
+          "bold": true
+        },
+        {
+          "text": " with an anterior supraclavicular field. Supine alternatives for large breasts include a breast ring, a supportive immobilisation bra, and for left-sided cancers supine "
+        },
+        {
+          "text": "deep-inspiration breath-hold",
+          "bold": true
+        },
+        {
+          "text": " (see Motion management and surface guidance: 4D CT, compression, breath-hold, gating, tracking and SGRT)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dv-belly",
+      "questionId": "q-dv-belly"
+    },
+    {
+      "type": "text",
+      "id": "b-dv-sbrt",
+      "content": [
+        {
+          "text": "Stereotactic body platforms.",
+          "bold": true
+        },
+        {
+          "text": " The first spine radiosurgery in 1995 clamped the spinous processes through an incision; today the body is held non-invasively on a "
+        },
+        {
+          "text": "light carbon-fibre board indexed along its whole length",
+          "bold": true
+        },
+        {
+          "text": ", with a vacuum bag and add-ons: headrest, arm and shoulder supports, thigh and foot rests, and an abdominal compression arch. Some systems add a thin plastic sheet pumped to negative pressure over the body. Two lessons from cone-beam CT studies: first, even in a dedicated frame, set-up errors had standard deviations of several millimetres (up to about 6 mm craniocaudally in over 1,000 sessions), so "
+        },
+        {
+          "text": "the frame does not locate the tumour",
+          "bold": true
+        },
+        {
+          "text": "; second, in lung SBRT the tumour stayed within about 2 mm of position when re-imaged within 34 minutes, but drifted about 5 mm when re-imaged later, so "
+        },
+        {
+          "text": "long sessions need repeat imaging",
+          "bold": true
+        },
+        {
+          "text": ". Patients with poor performance status move more. Motion management and image matching are in SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dv-frame",
+      "content": [
+        {
+          "text": "A stereotactic body frame "
+        },
+        {
+          "text": "reduces motion; it does not tell you where the tumour is",
+          "bold": true
+        },
+        {
+          "text": ". Image every fraction, keep sessions short, and re-image when a session runs past about half an hour."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dv-time",
+      "questionId": "q-dv-time"
+    },
+    {
+      "type": "heading",
+      "id": "h-dv-dose",
+      "level": 1,
+      "text": "Devices in the beam, and immobilisation for special procedures",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-dv-tg176",
+      "content": [
+        {
+          "text": "Anything between the source and the patient changes the dose.",
+          "bold": true
+        },
+        {
+          "text": " AAPM TG-176 reviewed couch tops and immobilisation devices. For photons, a carbon-fibre couch top typically attenuates "
+        },
+        {
+          "text": "2 to 5%",
+          "bold": true
+        },
+        {
+          "text": " of a posterior beam, and up to about "
+        },
+        {
+          "text": "15%",
+          "bold": true
+        },
+        {
+          "text": " through rails, edges and joins. The second effect is on the skin: a beam that passes through a couch top, base plate or mask builds up dose before it reaches the skin, so the "
+        },
+        {
+          "text": "skin-sparing build-up region is lost",
+          "bold": true
+        },
+        {
+          "text": " (a bolus effect). Brisk skin reactions after head and neck IMRT under a mask, and severe chest-wall skin toxicity after lung SBRT delivered through couch and immobilisation, are both reported. For "
+        },
+        {
+          "text": "protons",
+          "bold": true
+        },
+        {
+          "text": ", the device's water-equivalent thickness pulls the range back, so an unmodelled device can move the Bragg peak short of a small target (see Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty)."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dv-tg176-fix",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-dv-f1",
+          "text": [
+            {
+              "text": "Model the couch top and devices",
+              "bold": true
+            },
+            {
+              "text": " in the planning system with their measured size and density, and check that the modelled couch sits where the real one is."
+            }
+          ]
+        },
+        {
+          "id": "i-dv-f2",
+          "text": [
+            {
+              "text": "Avoid beam angles through rails, index bars, buckles and thick parts of boards."
+            }
+          ]
+        },
+        {
+          "id": "i-dv-f3",
+          "text": [
+            {
+              "text": "In inverse planning, contour the skin (a 3 to 5 mm rind) as an avoidance structure and spread beam entry over more angles."
+            }
+          ]
+        },
+        {
+          "id": "i-dv-f4",
+          "text": [
+            {
+              "text": "Cut a window in the mask only where the bolus effect matters and rigidity allows; record it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dv-couch",
+      "title": "Where people go wrong: the posterior beam that was planned through air",
+      "content": [
+        {
+          "text": "A prostate VMAT plan is calculated with the couch top removed from the planning CT. Every posterior arc segment then loses a few per cent on the way in, more through the rails, and the patient's posterior skin gets more dose than planned. Nobody notices on the DVH, because the plan never knew. The fix is a correctly placed couch model on every plan, checked at commissioning with measurement."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dv-couch",
+      "questionId": "q-dv-couch"
+    },
+    {
+      "type": "text",
+      "id": "b-dv-brachy",
+      "content": [
+        {
+          "text": "Brachytherapy is less forgiving than it looks.",
+          "bold": true
+        },
+        {
+          "text": " Margins are small and gradients steep, so the applicator must stay within about "
+        },
+        {
+          "text": "2 to 3 mm",
+          "bold": true
+        },
+        {
+          "text": ". In tandem-and-ovoid HDR, a 5 mm applicator shift changed HR-CTV D90 and organ D2cm³ by clinically relevant amounts in a planning study. Moving a patient from theatre to CT to the treatment room is when applicators slip; a single suite for insertion, imaging and treatment reduces that risk. Newer tools: ultrasound-based prostate planning with a tracked stepper (no transfer to CT), "
+        },
+        {
+          "text": "3D-printed applicators",
+          "bold": true
+        },
+        {
+          "text": " for awkward surfaces such as the nose, and "
+        },
+        {
+          "text": "electromagnetic tracking",
+          "bold": true
+        },
+        {
+          "text": " that reconstructs catheter tips to within about 0.7 mm in seconds, against about 1.1 mm with CT. Sources, dose calculation and HDR safety are in Brachytherapy sources, source strength and calibration; The TG-43 dose formalism, dose-rate classes and implant systems; and HDR afterloading: quality assurance, radiation protection and emergencies."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dv-special",
+      "caption": "Special procedures: what has to be held still, and how (our summary; details in the linked notes)",
+      "rowHeaders": true,
+      "columns": [
+        "Procedure",
+        "What must not move",
+        "How it is held"
+      ],
+      "rows": [
+        {
+          "id": "r-dp-brachy",
+          "cells": [
+            [
+              {
+                "text": "Brachytherapy"
+              }
+            ],
+            [
+              {
+                "text": "The applicator relative to the anatomy, not just the patient"
+              }
+            ],
+            [
+              {
+                "text": "Straps or fitted underwear for vaginal cylinders (watch rotation of multichannel cylinders); belts, packing or rectal balloons for tandem and ring or ovoids; sutured templates with locked or glued needles; reference marks, and imaging before each fraction for fractionated implants"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dp-tbi",
+          "cells": [
+            [
+              {
+                "text": "Total body irradiation (extended distance)"
+              }
+            ],
+            [
+              {
+                "text": "A standing or lying patient for 10 to 40 minutes, with lung blocks in place"
+              }
+            ],
+            [
+              {
+                "text": "Stand with seat, hand grips, shoulder supports and a safety harness; a beam spoiler in front to bring dose up to the skin; a large room for the long distance (AAPM TG-29)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dp-vmattbi",
+          "cells": [
+            [
+              {
+                "text": "VMAT TBI or TMI"
+              }
+            ],
+            [
+              {
+                "text": "The whole body through 6 to 8 isocentres and an hour or more on the couch"
+              }
+            ],
+            [
+              {
+                "text": "Long SBRT board with masks over head, chest, abdomen, pelvis, arms and legs; head-first scan to mid-thigh and feet-first scan from the toes; isocentres about 25 cm apart on one plane; CBCT at each"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dp-tseb",
+          "cells": [
+            [
+              {
+                "text": "Total skin electrons"
+              }
+            ],
+            [
+              {
+                "text": "A standing patient in six positions (Stanford six-dual-field) or on a turning platform"
+              }
+            ],
+            [
+              {
+                "text": "Platform with hand grips above the head and a belt or seat; eye, nail and scalp shields as prescribed; lying-on-the-floor variants for patients who cannot stand"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dp-iort",
+          "cells": [
+            [
+              {
+                "text": "Intraoperative radiotherapy"
+              }
+            ],
+            [
+              {
+                "text": "An anaesthetised patient and an applicator against the tumour bed, watched from outside the room"
+              }
+            ],
+            [
+              {
+                "text": "Applicator clamped to the operating table; articulated arm for a 50 kV x-ray source; soft docking of a mobile electron linac guided by lasers; deeper anaesthesia with a laryngeal mask for steady breathing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dp-mr",
+          "cells": [
+            [
+              {
+                "text": "MR-linac"
+              }
+            ],
+            [
+              {
+                "text": "The patient for a long, sometimes adaptive, session in a 70 cm bore"
+              }
+            ],
+            [
+              {
+                "text": "Only MR-safe or MR-conditional devices that pass safety and artefact tests (AAPM TG-334); coils around the target; comfortable arms; hearing protection, alarm bulb and two-way audio"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dp-upright",
+          "cells": [
+            [
+              {
+                "text": "Upright treatment"
+              }
+            ],
+            [
+              {
+                "text": "A seated patient, often for particles with a fixed beam line"
+              }
+            ],
+            [
+              {
+                "text": "Chair with adjustable back, seat, shin rest and head and torso supports; for patients who cannot lie flat or exceed the couch weight limit; upright CT for planning is not yet widely available"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dv-brachy",
+      "questionId": "q-dv-brachy"
+    },
+    {
+      "type": "text",
+      "id": "b-dv-xref",
+      "content": [
+        {
+          "text": "Technique detail for the special procedures lives with their sites: TBI technique and TMI/TMLI: extended-distance set-up, dosimetry, lung shielding, dose rate, boosts and marrow-targeted IMRT; Mycosis fungoides and Sézary syndrome: TNMB staging, local radiation (8 Gy and 24 Gy) and total skin electron beam therapy (12 Gy versus 36 Gy); Intraoperative radiotherapy: biology, electrons, HDR and low-kV methods, tolerance and dose; and Oncologic anatomy and imaging of the abdomen and pelvis, and MR-guided radiotherapy."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-dv-summary",
+      "points": [
+        {
+          "id": "p-dv-1",
+          "text": [
+            {
+              "text": "Immobilisation targets positioning error: same position daily (interfraction) and stillness during the beam (intrafraction)."
+            }
+          ]
+        },
+        {
+          "id": "p-dv-2",
+          "text": [
+            {
+              "text": "Simulator: flat indexed couch top, wide bore, moving lasers; marks on devices, not faces."
+            }
+          ]
+        },
+        {
+          "id": "p-dv-3",
+          "text": [
+            {
+              "text": "Masks work through the rigid link to the couch; 2 mm or less is achievable in head and neck; long mask for the low neck."
+            }
+          ]
+        },
+        {
+          "id": "p-dv-4",
+          "text": [
+            {
+              "text": "Masks shrink after moulding and loosen with weight loss: check fit weekly."
+            }
+          ]
+        },
+        {
+          "id": "p-dv-5",
+          "text": [
+            {
+              "text": "Bite blocks: alternative for claustrophobia; need sound upper teeth, never dentures."
+            }
+          ]
+        },
+        {
+          "id": "p-dv-6",
+          "text": [
+            {
+              "text": "Invasive frame: single-day radiosurgery, frame is the coordinate system. Frameless mask: the image finds the target; correct rotations."
+            }
+          ]
+        },
+        {
+          "id": "p-dv-7",
+          "text": [
+            {
+              "text": "Trunk: about 2.5 to 3.5 mm achievable; heavier patients err more; belly board spares bowel but wobbles; prone breast for large breasts."
+            }
+          ]
+        },
+        {
+          "id": "p-dv-8",
+          "text": [
+            {
+              "text": "SBRT frames reduce motion but do not locate; drift grows with time on the couch."
+            }
+          ]
+        },
+        {
+          "id": "p-dv-9",
+          "text": [
+            {
+              "text": "Devices in the beam: 2 to 5% attenuation (up to about 15%), lost skin sparing; model them (TG-176); protons lose range."
+            }
+          ]
+        },
+        {
+          "id": "p-dv-10",
+          "text": [
+            {
+              "text": "Brachytherapy: hold the applicator within 2 to 3 mm; transfers are the danger."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dv-curved",
+      "stem": [
+        {
+          "text": "A district hospital starts radiotherapy planning on its diagnostic CT scanner, which has a curved couch. The linac couch is flat. What is the main error this will introduce?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Systematic differences in body shape and position between planning and treatment, repeated every fraction"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Random day-to-day errors that average out over a long course"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Electron density errors from the couch, making dose calculation wrong by about 20%"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Motion artefacts from the patient breathing during the scan"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Many errors do average out, but this one is not random: the shape the patient takes on a curved couch is carried into the plan and then differs the same way every day on a flat couch."
+            }
+          ],
+          "C": [
+            {
+              "text": "Couch material does change dose a little (TG-176 deals with that), but it is a few per cent, and the main issue here is geometry, not density."
+            }
+          ],
+          "D": [
+            {
+              "text": "Breathing artefacts happen on any scanner; they are not caused by the couch shape."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The plan is made on the shape the patient takes at simulation. A curved couch rolls the spine, shoulders and pelvis into a posture that a flat couch cannot reproduce. That difference is the "
+          },
+          {
+            "text": "same every fraction",
+            "bold": true
+          },
+          {
+            "text": ", so it is a "
+          },
+          {
+            "text": "systematic error",
+            "bold": true
+          },
+          {
+            "text": ": it shifts the dose for the whole course and is not averaged away. A flat indexed overlay that matches the treatment couch removes it."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Simulate on what you treat on: flat and indexed."
+            }
+          ],
+          [
+            {
+              "text": "A preparation error repeats every day: systematic."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: a geometry difference carried from planning into every fraction."
+            }
+          ],
+          "B": [
+            {
+              "text": "Random errors differ each day; this one does not."
+            }
+          ],
+          "C": [
+            {
+              "text": "Couch attenuation is a few per cent, not 20%."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unrelated to couch shape."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 7 (simulator features)"
+          },
+          {
+            "source": "Olch AJ et al. AAPM TG-176. Med Phys 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "simulation",
+        "systematic-error"
+      ],
+      "teaches": [
+        "b-dv-ctsim"
+      ]
+    },
+    {
+      "id": "q-dv-longmask",
+      "stem": [
+        {
+          "text": "A man with a hypopharyngeal cancer is planned for IMRT covering levels II to IV and the supraclavicular fossa. The isocentre will lie at shoulder level. Which immobilisation best limits set-up error at the low neck?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A short head-only thermoplastic mask"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A head, neck and shoulder thermoplastic mask clipped to an indexed base plate"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A standard headrest with a forehead strap"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A vacuum-suction bite block without a mask"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A short mask fixes the skull well and many centres use it for upper-neck targets, but at shoulder level it let the random error roughly double compared with a long mask."
+            }
+          ],
+          "C": [
+            {
+              "text": "A strap and headrest are fine for palliative brain or some skin treatments, not for millimetre-margin neck IMRT."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bite blocks fix the skull through the teeth, but nothing holds the shoulders or the lower neck."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The low neck moves with the shoulders, not the skull. A mask that also covers the "
+          },
+          {
+            "text": "shoulders",
+            "bold": true
+          },
+          {
+            "text": ", locked to an "
+          },
+          {
+            "text": "indexed base plate",
+            "bold": true
+          },
+          {
+            "text": ", reduced the random error at a shoulder-level isocentre from about 2.3 mm to about 1 mm in a direct comparison. That is the choice whenever the supraclavicular region or low neck is treated with tight margins."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Low neck target: long mask."
+            }
+          ],
+          [
+            {
+              "text": "Rigid link to the couch is what makes a mask work."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Adequate for skull and upper neck; weaker at the shoulders."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too loose for IMRT."
+            }
+          ],
+          "D": [
+            {
+              "text": "No control of the shoulders."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Gilbeau L et al. Radiother Oncol 2001;58:155-162"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 7"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "head-neck",
+        "immobilisation"
+      ],
+      "teaches": [
+        "b-dv-long"
+      ]
+    },
+    {
+      "id": "q-dv-frame",
+      "stem": [
+        {
+          "text": "A woman with three brain metastases (8 to 14 mm) is offered stereotactic radiosurgery with a single isocentre in a frameless mask. What makes this set-up safe?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The rigid mask, which removes the need for imaging"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Image guidance before treatment with correction of translations and rotations, and a check of motion during treatment"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A larger PTV margin of 5 mm around each lesion"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Treating each lesion with its own isocentre so that rotations do not matter"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Masks restrict movement, but with a mask and localiser box alone random shifts over 2 mm were found; the mask does not locate the target."
+            }
+          ],
+          "C": [
+            {
+              "text": "A 5 mm margin would undo the point of radiosurgery and raise the risk of radionecrosis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Separate isocentres reduce the rotation problem but do not remove the need for imaging; and single-isocentre plans are widely used when rotations are corrected."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A frameless mask restricts movement but does not define position. Safety comes from "
+          },
+          {
+            "text": "pre-treatment imaging with 6-degree-of-freedom correction",
+            "bold": true
+          },
+          {
+            "text": " (rotations matter more with a single isocentre for several lesions) and "
+          },
+          {
+            "text": "intrafraction verification",
+            "bold": true
+          },
+          {
+            "text": ", by repeat imaging or by monitoring the open face with a surface or infrared system."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Frameless: the image finds the target."
+            }
+          ],
+          [
+            {
+              "text": "Off-axis lesions: correct the rotations."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "The mask restricts; it does not locate."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too large for radiosurgery."
+            }
+          ],
+          "D": [
+            {
+              "text": "Does not remove the need to image."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 7 (noninvasive cranial immobilisation)"
+          },
+          {
+            "source": "Al-Hallaq HA et al. AAPM TG-302. Med Phys 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "srs",
+        "image-guidance"
+      ],
+      "teaches": [
+        "b-dv-frameless",
+        "b-dv-cranial"
+      ]
+    },
+    {
+      "id": "q-dv-belly",
+      "stem": [
+        {
+          "text": "A 52-year-old woman with node-positive endometrial cancer needs adjuvant pelvic VMAT with daily cone-beam CT. The physicist asks whether to use a prone belly board. Which statement is most accurate?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A belly board is mandatory with IMRT, because IMRT alone cannot spare small bowel"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A belly board can lower small-bowel dose further, but set-up is often less reproducible prone, so the choice is made per patient on the planning scans"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Prone positioning always gives better set-up reproducibility than supine"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The belly board benefit is the same for all patients, so no comparison is needed"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The board does add bowel sparing even with IMRT, but it is not mandatory: many centres get acceptable bowel doses supine with VMAT, bladder filling and daily CBCT."
+            }
+          ],
+          "C": [
+            {
+              "text": "The opposite was seen in at least one prospective series: repositioning was needed far more often prone."
+            }
+          ],
+          "D": [
+            {
+              "text": "The gain varies with age, sex and body weight in published series, so it must be checked case by case."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The belly board displaces small bowel by gravity and reduces its dose at all levels, even with IMRT, but the effect is "
+          },
+          {
+            "text": "patient-dependent",
+            "bold": true
+          },
+          {
+            "text": " and prone set-ups are often "
+          },
+          {
+            "text": "less reproducible",
+            "bold": true
+          },
+          {
+            "text": ". With VMAT and daily imaging many centres treat supine; compare plans or judge on the planning scan whether the board earns its set-up cost."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Belly board: less bowel, more wobble."
+            }
+          ],
+          [
+            {
+              "text": "Decide per patient, on the scan."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not mandatory; an option."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Prone set-up is often worse."
+            }
+          ],
+          "D": [
+            {
+              "text": "Benefit varies widely."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Wiesendanger-Wittmer EM et al. Radiother Oncol 2012;102:325-334"
+          },
+          {
+            "source": "Martin J et al. Radiother Oncol 2005;74:267-274"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pelvis",
+        "small-bowel"
+      ],
+      "teaches": [
+        "b-dv-belly"
+      ]
+    },
+    {
+      "id": "q-dv-time",
+      "stem": [
+        {
+          "text": "During a lung SBRT fraction, the cone-beam CT match is done and treatment starts, but a gantry fault delays the last arc by 25 minutes. The patient is in a vacuum bag on an indexed SBRT board. What should happen before the last arc?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Nothing; the immobilisation device keeps the tumour within 1 mm"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Repeat the cone-beam CT and re-match, because drift grows with time on the couch"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Add 5 mm to the PTV in the treatment planning system"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Abandon the fraction and re-plan"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Body frames limit motion but in published series tumour position drifted by about 5 mm on average once more than about half an hour had passed since localisation."
+            }
+          ],
+          "C": [
+            {
+              "text": "A plan cannot be changed mid-fraction that way; and the problem is a shift you can measure and correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too drastic: a repeat image and match usually resolves it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Intrafraction error grows with "
+          },
+          {
+            "text": "time since localisation",
+            "bold": true
+          },
+          {
+            "text": ": about 2 mm when re-imaged within 34 minutes versus about 5 mm later in a lung SBRT series. After a long delay, "
+          },
+          {
+            "text": "re-image and re-match",
+            "bold": true
+          },
+          {
+            "text": " before resuming. The device keeps the patient comfortable and still; it does not hold the tumour in place."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Time on the couch is a source of error."
+            }
+          ],
+          [
+            {
+              "text": "Long gap: image again."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Overstates what a frame can do."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not a mid-fraction remedy."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unnecessary."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Purdie TG et al. IJROBP 2007"
+          },
+          {
+            "source": "Benedict SH et al. AAPM TG-101. Med Phys 2010"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sbrt",
+        "intrafraction"
+      ],
+      "teaches": [
+        "b-dv-sbrt"
+      ]
+    },
+    {
+      "id": "q-dv-couch",
+      "stem": [
+        {
+          "text": "A lung SBRT plan (54 Gy in 3 fractions) uses several posterior oblique beams through the carbon-fibre couch and the vacuum bag. The couch was not included in the calculation. What two problems should you expect?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Lower dose to the tumour and higher skin dose on the back"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Higher dose to the tumour and lower skin dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No change: carbon fibre is invisible to megavoltage photons"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Only a change in imaging quality on cone-beam CT"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Material in the beam attenuates, so the tumour gets less, and it removes skin sparing, so the skin gets more; both arrows point the other way."
+            }
+          ],
+          "C": [
+            {
+              "text": "Carbon fibre is chosen because it is light and stiff, but it still attenuates a few per cent and more through rails, and it acts as bolus."
+            }
+          ],
+          "D": [
+            {
+              "text": "Imaging artefacts are a separate issue; the question is about delivered dose."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "An unmodelled couch top "
+          },
+          {
+            "text": "attenuates",
+            "bold": true
+          },
+          {
+            "text": " the beams (typically 2 to 5%, up to about 15% at rails), so the target is underdosed, and it acts as "
+          },
+          {
+            "text": "bolus",
+            "bold": true
+          },
+          {
+            "text": ", destroying skin sparing. With few beams in SBRT the skin under a posterior entry can receive a damaging dose; severe chest-wall skin reactions have been reported. Model the couch and devices (TG-176) and avoid angles through rails."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Couch in the beam: less to the tumour, more to the skin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Both effects reversed."
+            }
+          ],
+          "C": [
+            {
+              "text": "Carbon fibre still attenuates and builds up dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the main issue."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Olch AJ et al. AAPM TG-176. Med Phys 2014;41:061501"
+          },
+          {
+            "source": "Hoppe BS et al. IJROBP 2008;72:1283-1286"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dosimetry",
+        "sbrt"
+      ],
+      "teaches": [
+        "b-dv-tg176"
+      ]
+    },
+    {
+      "id": "q-dv-brachy",
+      "stem": [
+        {
+          "text": "A woman has a tandem and ring placed in theatre for cervical HDR brachytherapy, then is moved to CT for planning and later to the HDR room. Which step most threatens the planned dose to the HR-CTV and rectum?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Applicator movement during transfers, because a few millimetres change D90 and D2cm³ markedly"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The patient breathing during treatment, because the pelvis moves several centimetres"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Couch-top attenuation in the HDR room"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The CT scanner bore size"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Breathing moves upper abdominal organs; the pelvis moves little, and the applicator moves with the cervix."
+            }
+          ],
+          "C": [
+            {
+              "text": "Couch tops matter for external beams, not for a source inside the patient."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bore size limits positioning on a CT simulator but is not a dose problem here."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In brachytherapy the "
+          },
+          {
+            "text": "applicator",
+            "bold": true
+          },
+          {
+            "text": " must be held, not just the patient. A "
+          },
+          {
+            "text": "5 mm shift",
+            "bold": true
+          },
+          {
+            "text": " of a tandem-and-ovoid applicator changed HR-CTV D90 and organ D2cm³ meaningfully. Transfers between theatre, CT and the treatment room are when it slips: immobilise applicator and patient together, mark references, and check position before treatment (or plan and treat in one room)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Brachy: hold the applicator."
+            }
+          ],
+          [
+            {
+              "text": "Every transfer is a chance to slip."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Small in the pelvis."
+            }
+          ],
+          "C": [
+            {
+              "text": "Irrelevant to an internal source."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the threat."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Balsdon A et al. J Med Imaging Radiat Sci 2019;50:441-448"
+          },
+          {
+            "source": "Prisciandaro J et al. (brachytherapy workflows), as cited in Perez & Brady 8e ch 7"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brachytherapy"
+      ],
+      "teaches": [
+        "b-dv-brachy"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dv-three",
+      "front": [
+        {
+          "text": "Three families of geometric error in radiotherapy, and which one immobilisation addresses?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Machine (mechanical), localisation (where is the target) and positioning (patient set-up and movement). Immobilisation addresses positioning."
+        }
+      ],
+      "sourceBlockId": "b-dv-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-sim",
+      "front": [
+        {
+          "text": "Three features a radiotherapy CT simulator needs that a diagnostic CT lacks?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Flat indexed couch top matching the linac; wide bore (about 80 to 90 cm) for arms-up and boards; moving external lasers to mark the isocentre."
+        }
+      ],
+      "sourceBlockId": "b-dv-ctsim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-extend",
+      "front": [
+        {
+          "text": "Why prefer a long body mould with long marks?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A device reaching beyond the treated region holds better, and long marks along the body axis reveal rotation."
+        }
+      ],
+      "sourceBlockId": "b-dv-extend",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-mask",
+      "front": [
+        {
+          "text": "What makes a thermoplastic mask accurate, and what error size is a realistic target in head and neck?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Its rigid clip to an indexed base plate on the couch; systematic and random errors of 2 mm or less."
+        }
+      ],
+      "sourceBlockId": "b-dv-mask",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-long",
+      "front": [
+        {
+          "text": "When should a long (head-neck-shoulder) mask be used?"
+        }
+      ],
+      "back": [
+        {
+          "text": "When the low neck or supraclavicular fossa is treated: at shoulder level it gave about 1 mm random error versus about 2.3 mm for a short mask."
+        }
+      ],
+      "sourceBlockId": "b-dv-long",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-shrink",
+      "front": [
+        {
+          "text": "Two fit problems of thermoplastic masks during a course?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Early: shrinkage after moulding (tight, shifted mask). Later: looseness after weight loss or settled swelling; check weekly and rescan if needed."
+        }
+      ],
+      "sourceBlockId": "b-dv-shrink",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-bite",
+      "front": [
+        {
+          "text": "Who should not have a suction bite-block system?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Patients with poor dentition or no upper teeth; never mould it on dentures."
+        }
+      ],
+      "sourceBlockId": "b-dv-claustro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-frameless",
+      "front": [
+        {
+          "text": "In frameless radiosurgery, what finds the target?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pre-treatment imaging (kV or CBCT) with translation and rotation correction; the mask only restricts motion."
+        }
+      ],
+      "sourceBlockId": "b-dv-frameless",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-moulds",
+      "front": [
+        {
+          "text": "Foam cradle versus vacuum bag: one advantage and one risk of each?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Foam: rigid, but single-use and one chance to mould. Vacuum bag: reusable and re-formable, but a puncture loses the shape and forces re-simulation."
+        }
+      ],
+      "sourceBlockId": "b-dv-moulds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-trunk",
+      "front": [
+        {
+          "text": "Achievable trunk set-up error with good moulds and portal imaging, and who has bigger errors?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 2.5 to 3.5 mm systematic and random; heavier patients have bigger errors."
+        }
+      ],
+      "sourceBlockId": "b-dv-trunk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-belly",
+      "front": [
+        {
+          "text": "Prone belly board: benefit and cost?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Benefit: less small bowel in the field at all doses, even with IMRT. Cost: often less reproducible set-up; benefit varies by patient."
+        }
+      ],
+      "sourceBlockId": "b-dv-belly",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-prone",
+      "front": [
+        {
+          "text": "Who benefits most from a prone breast board, and when is it a poor choice?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Large, pendulous breasts (better homogeneity, less skin reaction and lung dose). Poor for nodal irradiation, frail or bariatric patients; heart dose unpredictable."
+        }
+      ],
+      "sourceBlockId": "b-dv-pronebreast",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-sbrt",
+      "front": [
+        {
+          "text": "Two lessons from cone-beam CT studies of SBRT body frames?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Set-up error SDs of several mm persist (image every fraction); drift grows with time on the couch (about 2 mm under 34 minutes, about 5 mm beyond)."
+        }
+      ],
+      "sourceBlockId": "b-dv-sbrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-tg176",
+      "front": [
+        {
+          "text": "Two dosimetric effects of a couch top or device in a photon beam (TG-176)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Attenuation (typically 2 to 5%, up to about 15% at rails) and loss of skin sparing (bolus effect)."
+        }
+      ],
+      "sourceBlockId": "b-dv-tg176",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-proton",
+      "front": [
+        {
+          "text": "Effect of an unmodelled immobilisation device on a proton beam?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Its water-equivalent thickness shortens the range, pulling the Bragg peak short of the target."
+        }
+      ],
+      "sourceBlockId": "b-dv-tg176",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-brachy",
+      "front": [
+        {
+          "text": "Brachytherapy applicator tolerance and the main danger point?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 2 to 3 mm; transfers between theatre, CT and treatment room."
+        }
+      ],
+      "sourceBlockId": "b-dv-brachy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dv-mr",
+      "front": [
+        {
+          "text": "Two immobilisation constraints peculiar to an MR-linac?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Devices must be MR-safe or conditional and pass artefact tests (TG-334); 70 cm bore with coils and long sessions."
+        }
+      ],
+      "sourceBlockId": "b-dv-special",
+      "kind": "manual"
+    }
+  ]
+}

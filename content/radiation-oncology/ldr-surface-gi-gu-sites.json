@@ -1,0 +1,2513 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "ldr-surface-gi-gu-sites",
+  "title": "LDR and PDR brachytherapy at other sites: moulds, eye surface, gut, bladder and genitals, breast and sarcoma",
+  "book": "perez-brady-8e",
+  "chapter": 22,
+  "order": 3,
+  "highYield": false,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 38
+   },
+   {
+    "segment": "practice",
+    "minutes": 21
+   }
+  ],
+  "aliases": [
+   "Surface mould brachytherapy",
+   "Diffusing alpha-emitter radiation therapy",
+   "DaRT",
+   "Strontium-90 eye applicator",
+   "Seed-loaded stent",
+   "Bladder brachytherapy",
+   "Salvage prostate brachytherapy",
+   "Permanent breast seed implant"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1654,
+   "to": 1739
+  },
+  "guidelines": [
+   "ABS sarcoma brachytherapy consensus (2017)",
+   "GEC-ESTRO ACROP bladder brachytherapy recommendations",
+   "GEC-ESTRO breast APBI trial (Strnad 2016)",
+   "RTOG 0526",
+   "AERB safety code AERB/RF-MED/SC-1"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-lds-stent",
+  "q-lds-bladder"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-lds-surface",
+   "level": 1,
+   "text": "Surface moulds, chest wall re-irradiation and diffusing alpha seeds",
+   "minutes": 8
+  },
+  {
+   "type": "table",
+   "id": "b-lds-map",
+   "caption": "Where the site-specific LDR and PDR content lives (read these first; this note adds only what they do not)",
+   "rowHeaders": true,
+   "columns": [
+    "Site",
+    "Existing note",
+    "What this note adds"
+   ],
+   "rows": [
+    {
+     "id": "r-lds-map-1",
+     "cells": [
+      [
+       {
+        "text": "Prostate seeds"
+       }
+      ],
+      [
+       {
+        "text": "Prostate brachytherapy monotherapy: LDR seeds, TG-137 dosimetry, HDR and toxicity"
+       }
+      ],
+      [
+       {
+        "text": "Salvage seeds (RTOG 0526), PDR boost, large glands"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lds-map-2",
+     "cells": [
+      [
+       {
+        "text": "Cervix, vagina, endometrium"
+       }
+      ],
+      [
+       {
+        "text": "Cervical cancer: image-guided adaptive brachytherapy; Vaginal cancer: brachytherapy technique and dose, toxicity, recurrence and follow-up"
+       }
+      ],
+      [
+       {
+        "text": "PDR specifics: in \"LDR and PDR brachytherapy: dose rate, pulsed delivery, sources, radiobiology and implant care\""
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lds-map-3",
+     "cells": [
+      [
+       {
+        "text": "Penis, urethra"
+       }
+      ],
+      [
+       {
+        "text": "Penile cancer: organ-preserving brachytherapy and external beam radiation; Female urethral cancer: surgery, brachytherapy, external beam, chemoradiation and toxicity"
+       }
+      ],
+      [
+       {
+        "text": "PDR meatal dose limits; urethral doses"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lds-map-4",
+     "cells": [
+      [
+       {
+        "text": "Eye (intraocular)"
+       }
+      ],
+      [
+       {
+        "text": "Uveal melanoma: COMS, plaque brachytherapy, protons and stereotactic radiation; Retinoblastoma: plaque brachytherapy, orbital radiation after enucleation and the move away from EBRT"
+       }
+      ],
+      [
+       {
+        "text": "Beta applicators on the eye surface"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lds-map-5",
+     "cells": [
+      [
+       {
+        "text": "Keloid, pterygium, AMD"
+       }
+      ],
+      [
+       {
+        "text": "Benign hyperproliferative disease: keloid, Dupuytren and Ledderhose, Peyronie, gynaecomastia, desmoid tumour and benign bone lesions; Eye and orbit: lens, retina and optic nerve tolerance, thyroid eye disease and benign ocular radiation"
+       }
+      ],
+      [
+       {
+        "text": "Safety points only"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lds-map-6",
+     "cells": [
+      [
+       {
+        "text": "Oral cavity"
+       }
+      ],
+      [
+       {
+        "text": "Oral cavity cancer: radiation volumes, brachytherapy, subsites and aftercare"
+       }
+      ],
+      [
+       {
+        "text": "Covered in \"LDR and PDR brachytherapy in head and neck, chest and brain: interstitial implants, seed meshes and cavity seeds\""
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-lds-mould",
+   "content": [
+    {
+     "text": "Surface (mould) brachytherapy",
+     "bold": true
+    },
+    {
+     "text": " treats superficial targets by laying catheters on a custom carrier: an acrylic or thermoplastic shell, or increasingly a "
+    },
+    {
+     "text": "3D-printed mould",
+     "bold": true
+    },
+    {
+     "text": " shaped to the patient. A spacer keeps every catheter at the same distance from the skin. With dwell-time optimisation, the treatment depth can "
+    },
+    {
+     "text": "vary along a catheter",
+     "bold": true
+    },
+    {
+     "text": " to follow a lesion of uneven thickness, and on curved or irregular surfaces (nose, ear, scalp, dorsum of the foot) the dose is "
+    },
+    {
+     "text": "more uniform than with electrons",
+     "bold": true
+    },
+    {
+     "text": ", which lose dose at oblique incidence. Brachytherapists who prefer it cite short overall time, conformity to irregular shapes and shallow dose deposition. Thicker lesions need "
+    },
+    {
+     "text": "interstitial",
+     "bold": true
+    },
+    {
+     "text": " catheters to reach depth. Electron, kilovoltage and mould techniques are compared in \"Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma\", and keloid brachytherapy in the benign disease note."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-lds-chestwall",
+   "content": [
+    {
+     "text": "Chest wall recurrence after previous irradiation",
+     "bold": true
+    },
+    {
+     "text": " is a classic mould indication, because the dose can be kept to a few millimetres. Two series show the trade-off. With "
+    },
+    {
+     "text": "LDR iridium-192 in flexible silicone sheets",
+     "bold": true
+    },
+    {
+     "text": ", about "
+    },
+    {
+     "text": "65 Gy at 2 to 4 mm depth in 2 or 3 sessions a month apart",
+     "bold": true
+    },
+    {
+     "text": " gave complete regression in 9 of 11 patients (Delanian); one skin ulcer healed in 8 weeks, but one death from respiratory failure may have been caused by cumulative lung dose, especially where interstitial catheters added deeper dose. With "
+    },
+    {
+     "text": "PDR rubber moulds",
+     "bold": true
+    },
+    {
+     "text": " in 58 previously irradiated patients (Harms), a median "
+    },
+    {
+     "text": "40 Gy at the skin in two sessions about a month apart",
+     "bold": true
+    },
+    {
+     "text": " gave "
+    },
+    {
+     "text": "1-year local control of 96% for microscopic and 89% for macroscopic disease",
+     "bold": true
+    },
+    {
+     "text": " (75% and 71% at 3 years), with chronic ulcers in 7% and "
+    },
+    {
+     "text": "grade 3 telangiectasia in half",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-lds-chestwall-trap",
+   "title": "Where people go wrong: forgetting the lung under a re-irradiated chest wall",
+   "content": [
+    {
+     "text": "A surface mould spares depth, so it feels safe to add interstitial catheters to treat thicker nodules. Every millimetre of depth adds dose to "
+    },
+    {
+     "text": "previously irradiated lung and ribs",
+     "bold": true
+    },
+    {
+     "text": ". Sum the old and new doses in EQD2 before adding depth, and accept "
+    },
+    {
+     "text": "telangiectasia",
+     "bold": true
+    },
+    {
+     "text": " as the usual price of durable control."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-lds-dart",
+   "content": [
+    {
+     "text": "Diffusing alpha-emitter radiation therapy (DaRT)",
+     "bold": true
+    },
+    {
+     "text": " is an investigational interstitial technique. "
+    },
+    {
+     "text": "Radium-224 seeds",
+     "bold": true
+    },
+    {
+     "text": " are placed in the tumour; the short-lived daughter atoms (radon-220 and its progeny, including lead-212) "
+    },
+    {
+     "text": "diffuse a few millimetres",
+     "bold": true
+    },
+    {
+     "text": " into tissue and emit "
+    },
+    {
+     "text": "alpha particles",
+     "bold": true
+    },
+    {
+     "text": ", whose dense ionisation does not depend on oxygen. Seeds sit about 5 mm apart and are "
+    },
+    {
+     "text": "removed after about 2 weeks",
+     "bold": true
+    },
+    {
+     "text": ". In the first-in-human study (Popovtzer, 2020) of 28 patients with "
+    },
+    {
+     "text": "skin or oral squamous cancers up to 5 cm",
+     "bold": true
+    },
+    {
+     "text": ", about "
+    },
+    {
+     "text": "79% of lesions responded completely",
+     "bold": true
+    },
+    {
+     "text": " and the rest partly, though several complete responders relapsed within months. A later US pilot (D'Andrea, JAMA Netw Open 2023) of 10 patients with unresectable skin and soft tissue tumours reported complete responses in all at 12 weeks. It is not yet standard."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-lds-chestwall",
+   "questionId": "q-lds-chestwall"
+  },
+  {
+   "type": "question",
+   "id": "b-q-lds-dart",
+   "questionId": "q-lds-dart"
+  },
+  {
+   "type": "heading",
+   "id": "h-lds-eye",
+   "level": 1,
+   "text": "Beta applicators on the eye surface",
+   "minutes": 5
+  },
+  {
+   "type": "text",
+   "id": "b-lds-beta",
+   "content": [
+    {
+     "text": "Strontium-90",
+     "bold": true
+    },
+    {
+     "text": " (with its daughter yttrium-90) and "
+    },
+    {
+     "text": "ruthenium-106",
+     "bold": true
+    },
+    {
+     "text": " are beta emitters made as curved applicators that sit on the globe. Sr-90 applicators usually have a "
+    },
+    {
+     "text": "fixed diameter (about 12 mm)",
+     "bold": true
+    },
+    {
+     "text": "; ruthenium plaques come in a range of sizes, have a shorter half-life (about a year, so less disposal concern) and are replacing strontium as old strontium sources weaken. They treat "
+    },
+    {
+     "text": "conjunctival tumours",
+     "bold": true
+    },
+    {
+     "text": " (squamous carcinoma, melanoma, lymphoma) and prevent "
+    },
+    {
+     "text": "pterygium",
+     "bold": true
+    },
+    {
+     "text": " recurrence. Strictly, Sr-90 is HDR: the surface dose rate is of the order of "
+    },
+    {
+     "text": "100 Gy per hour",
+     "bold": true
+    },
+    {
+     "text": ", against "
+    },
+    {
+     "text": "0.5 to 1 Gy per hour",
+     "bold": true
+    },
+    {
+     "text": " for an iodine-125 plaque, so a strontium treatment takes minutes to hours where an iodine plaque stays in for days. Its depth dose falls from 100% at the surface to about "
+    },
+    {
+     "text": "4% at 4 mm and about 1% at 6 to 8 mm",
+     "bold": true
+    },
+    {
+     "text": " (roughly the front, equator and back of the lens, per the 8e), which is why the lens is spared."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-lds-beta-steps",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-lds-beta-steps-1",
+     "text": [
+      {
+       "text": "Anaesthetise the eye with "
+      },
+      {
+       "text": "topical drops",
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "i-lds-beta-steps-2",
+     "text": [
+      {
+       "text": "Disinfect the applicator in antiseptic, then rinse twice in sterile saline; lubricate its active face."
+      }
+     ]
+    },
+    {
+     "id": "i-lds-beta-steps-3",
+     "text": [
+      {
+       "text": "Place it over the bare sclera, limbus and affected cornea; "
+      },
+      {
+       "text": "hold it gently",
+       "bold": true
+      },
+      {
+       "text": " for short treatments or "
+      },
+      {
+       "text": "suture it",
+       "bold": true
+      },
+      {
+       "text": " for long ones."
+      }
+     ]
+    },
+    {
+     "id": "i-lds-beta-steps-4",
+     "text": [
+      {
+       "text": "Avoid pressure",
+       "bold": true
+      },
+      {
+       "text": ": pressing the applicator in increases trauma and brings the lens closer to the source."
+      }
+     ]
+    },
+    {
+     "id": "i-lds-beta-steps-5",
+     "text": [
+      {
+       "text": "Overlap fields only if the area exceeds the applicator, accepting more acute and late effects."
+      }
+     ]
+    },
+    {
+     "id": "i-lds-beta-steps-6",
+     "text": [
+      {
+       "text": "Pad the eye for about 2 hours; treat mild conjunctivitis with antibiotic drops and moderate or severe with steroid drops."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-lds-eye-late",
+   "content": [
+    {
+     "text": "Early complications include "
+    },
+    {
+     "text": "scleral ulceration",
+     "bold": true
+    },
+    {
+     "text": " and occasionally symblepharon, more likely with larger fractions and higher totals. Strontium-90 has also been used, as true HDR, for "
+    },
+    {
+     "text": "small to medium choroidal (posterior uveal) melanoma",
+     "bold": true
+    },
+    {
+     "text": ": in a Leuven series of 98 eyes (Van Ginderdeuren, Br J Ophthalmol 2005), local control was about 93% and the eye was kept with complete regression in about 90% at 15 years; recurrences at the edge of the small applicator cost 7% of eyes, and useful vision was kept in 45% at 15 years. (The 8e calls these scleral melanomas; the paper treated choroidal tumours.) For "
+    },
+    {
+     "text": "pterygium",
+     "bold": true
+    },
+    {
+     "text": ", see the eye tolerance note; one safety rule belongs here: "
+    },
+    {
+     "text": "never combine beta irradiation with topical mitomycin or other topical chemotherapy",
+     "bold": true
+    },
+    {
+     "text": ", because together they can melt the sclera. Strontium "
+    },
+    {
+     "text": "epimacular brachytherapy for wet macular degeneration",
+     "bold": true
+    },
+    {
+     "text": " failed: in the MERLOT trial, patients already on anti-VEGF did better with as-needed anti-VEGF alone than with added 24 Gy brachytherapy. Intraocular plaque toxicity (cataract, radiation retinopathy, neovascular glaucoma, optic neuropathy, scleral necrosis) is covered in the uveal melanoma note."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-lds-sr90",
+   "questionId": "q-lds-sr90"
+  },
+  {
+   "type": "heading",
+   "id": "h-lds-gi",
+   "level": 1,
+   "text": "Gastrointestinal sites: anal boost, pelvic recurrence seeds and seed-loaded stents",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-lds-anus",
+   "content": [
+    {
+     "text": "Anal cancer fails mostly "
+    },
+    {
+     "text": "locally",
+     "bold": true
+    },
+    {
+     "text": ", which made a brachytherapy boost attractive. After external beam (preferably with chemotherapy) to the tumour and nodes, an "
+    },
+    {
+     "text": "interstitial implant",
+     "bold": true
+    },
+    {
+     "text": " is placed with a curved perineal template around the anus, often guided by 3D endoanal ultrasound. Papillon's series of "
+    },
+    {
+     "text": "221 patients",
+     "bold": true
+    },
+    {
+     "text": " used an LDR iridium-192 boost of "
+    },
+    {
+     "text": "20 to 30 Gy about two months after external beam",
+     "bold": true
+    },
+    {
+     "text": ": local control matched surgery and "
+    },
+    {
+     "text": "9 in 10 controlled patients kept their sphincter",
+     "bold": true
+    },
+    {
+     "text": ". When a split course stretches the overall time beyond about 80 days, a brachytherapy boost may control the tumour better than an external one. PDR gives similar control and toxicity. Today most centres boost with IMRT instead (see \"Anal cancer: dose, IMRT target volumes, response at 26 weeks and toxicity\")."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-lds-pelvic",
+   "content": [
+    {
+     "text": "CT-guided permanent seeds",
+     "bold": true
+    },
+    {
+     "text": " (iodine-125 or palladium-103) can treat small pelvic or retroperitoneal recurrences of colorectal cancer, usually after previous radiation. In one series of 13 patients (18 implants), a median "
+    },
+    {
+     "text": "80 Gy",
+     "bold": true
+    },
+    {
+     "text": " to the gross tumour gave "
+    },
+    {
+     "text": "1-year in-field control of about 82%",
+     "bold": true
+    },
+    {
+     "text": " with no grade 2 or worse toxicity; "
+    },
+    {
+     "text": "every failure was in a target larger than about 5 cm³",
+     "bold": true
+    },
+    {
+     "text": ". It is an option for small oligorecurrences where SBRT is unsafe because of earlier dose; size decides success."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-lds-stents",
+   "content": [
+    {
+     "text": "Intraluminal brachytherapy for "
+    },
+    {
+     "text": "oesophageal",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "biliary",
+     "bold": true
+    },
+    {
+     "text": " cancer is now delivered almost entirely by "
+    },
+    {
+     "text": "HDR",
+     "bold": true
+    },
+    {
+     "text": " (see \"Oesophageal cancer: palliation, brachytherapy, re-irradiation and toxicity\" and \"Cholangiocarcinoma and gallbladder cancer: BILCAP, SWOG S0809, radiotherapy and the Gangetic belt\"). A Chinese alternative combines the stent with LDR: a self-expanding stent carrying a sleeve of "
+    },
+    {
+     "text": "iodine-125 seeds",
+     "bold": true
+    },
+    {
+     "text": ". In a randomised trial in "
+    },
+    {
+     "text": "malignant dysphagia",
+     "bold": true
+    },
+    {
+     "text": " (Zhu, Lancet Oncol 2014; 160 patients), the seed-loaded stent "
+    },
+    {
+     "text": "lengthened median survival (about 177 versus 147 days)",
+     "bold": true
+    },
+    {
+     "text": " with similar complications and dysphagia relief. In "
+    },
+    {
+     "text": "malignant biliary obstruction",
+     "bold": true
+    },
+    {
+     "text": ", a small randomised trial (Hasimu, J Vasc Interv Radiol 2017; 55 patients) found longer mean stent patency (about 191 versus 88 days) and median survival (about 241 versus 142 days) with a seed-loaded stent."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-lds-india",
+   "content": [
+    {
+     "text": "Almost every site in this note is treated in India with "
+    },
+    {
+     "text": "HDR",
+     "bold": true
+    },
+    {
+     "text": " rather than LDR or PDR: intraluminal oesophageal and biliary brachytherapy, moulds and interstitial implants all run on the iridium-192 or cobalt-60 afterloaders already bought for cervix cancer. "
+    },
+    {
+     "text": "Permanent seeds",
+     "bold": true
+    },
+    {
+     "text": " (iodine-125 stents, palladium breast implants, radium-224 DaRT) are rarely available; any permanent implant needs "
+    },
+    {
+     "text": "AERB",
+     "bold": true
+    },
+    {
+     "text": " approval for procurement and clear "
+    },
+    {
+     "text": "patient-release and disposal",
+     "bold": true
+    },
+    {
+     "text": " instructions. Malignant biliary obstruction from "
+    },
+    {
+     "text": "gallbladder cancer",
+     "bold": true
+    },
+    {
+     "text": " is common in the Gangetic plain, and stenting is the main palliation, so a cheap seed-loaded stent would be worth an Indian trial."
+    }
+   ],
+   "sources": [
+    "AERB safety code AERB/RF-MED/SC-1 (Rev. 1)",
+    "Zhu HD et al. Lancet Oncol 2014",
+    "ICMR-NCDIR National Cancer Registry Programme report 2020"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-lds-stent",
+   "questionId": "q-lds-stent"
+  },
+  {
+   "type": "heading",
+   "id": "h-lds-gu",
+   "level": 1,
+   "text": "Bladder, penis, urethra and prostate: what LDR and PDR add",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-lds-bladder",
+   "content": [
+    {
+     "text": "Bladder-sparing brachytherapy",
+     "bold": true
+    },
+    {
+     "text": " was developed mainly in the Netherlands and Belgium. Short external beam is followed by surgical exploration (with or without partial cystectomy) and an "
+    },
+    {
+     "text": "interstitial implant",
+     "bold": true
+    },
+    {
+     "text": " of the tumour bed. In the largest series ("
+    },
+    {
+     "text": "192 patients",
+     "bold": true
+    },
+    {
+     "text": " with muscle-invasive cancer, LDR or PDR), "
+    },
+    {
+     "text": "salvage-cystectomy-free survival was 93% at 5 years and 85% at 10",
+     "bold": true
+    },
+    {
+     "text": ", cancer-specific survival 75% and 67%, overall survival 65% and 46%, and grade 3 or worse late bladder toxicity 5.7% (Aluwini). The "
+    },
+    {
+     "text": "GEC-ESTRO ACROP",
+     "bold": true
+    },
+    {
+     "text": " recommendations restrict it to a "
+    },
+    {
+     "text": "solitary cT2 to T3 tumour under 5 cm, without carcinoma in situ, away from the bladder neck and prostatic urethra",
+     "bold": true
+    },
+    {
+     "text": ". A typical schedule is "
+    },
+    {
+     "text": "40 Gy in 20 fractions",
+     "bold": true
+    },
+    {
+     "text": " external beam, then "
+    },
+    {
+     "text": "25 to 30 Gy",
+     "bold": true
+    },
+    {
+     "text": " by HDR or PDR. Catheters are placed by open retropubic surgery or by combined laparoscopy and cystoscopy, passing through the abdominal wall into the detrusor. Chemoradiation is taught in \"Bladder chemoradiation: sensitisers, BCON, 55 Gy versus 64 Gy, target volumes and adaptive radiation\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-lds-penis",
+   "content": [
+    {
+     "text": "For "
+    },
+    {
+     "text": "penile cancer",
+     "bold": true
+    },
+    {
+     "text": ", the existing note covers selection, the Paris-system implant and outcomes. PDR adds a dose limit for the commonest complication: in a series of 65 patients (median 60 Gy, about 0.42 Gy per hourly pulse, about 150 pulses), grade 2 "
+    },
+    {
+     "text": "meatal stenosis",
+     "bold": true
+    },
+    {
+     "text": " needing dilatation occurred in about a fifth, and was strongly predicted by the "
+    },
+    {
+     "text": "near-maximum dose to the distal urethra",
+     "bold": true
+    },
+    {
+     "text": "; the authors proposed keeping "
+    },
+    {
+     "text": "D0.1cm³ below about 82 Gy and D0.2cm³ below about 79 Gy",
+     "bold": true
+    },
+    {
+     "text": " (Achkar, Brachytherapy 2025; the 8e, quoting the earlier abstract, gives 78 Gy). For soft tissue necrosis that does not settle with conservative care, "
+    },
+    {
+     "text": "hyperbaric oxygen",
+     "bold": true
+    },
+    {
+     "text": " is tried before debridement or amputation. Men who want to stay fertile can have the "
+    },
+    {
+     "text": "testes shielded",
+     "bold": true
+    },
+    {
+     "text": " with lead during the implant."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-lds-urethra",
+   "content": [
+    {
+     "text": "For "
+    },
+    {
+     "text": "urethral cancer",
+     "bold": true
+    },
+    {
+     "text": ", small superficial lesions can be treated with a single intraluminal catheter; larger ones need interstitial needles, in women often combined with a vaginal mould. Doses with LDR alone are about "
+    },
+    {
+     "text": "60 to 70 Gy over 3 to 5 days",
+     "bold": true
+    },
+    {
+     "text": " (0.5 to 1 Gy per hour by PDR), or "
+    },
+    {
+     "text": "20 to 25 Gy as a boost",
+     "bold": true
+    },
+    {
+     "text": ". In a series of 44 periurethral tumours (half primary, half recurrent, half arising from gynaecological sites), a median 60 Gy alone or 20 Gy after external beam gave six local relapses over a median 21.5 months, an actuarial local control of about 80% (Andraud, Cancers 2022). The external beam and chemoradiation evidence, and the brachytherapy benefit in Milosevic's series, are in the urethral cancer notes."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-lds-prostate",
+   "content": [
+    {
+     "text": "Three prostate points are not in the seed monotherapy note. "
+    },
+    {
+     "text": "Salvage seeds after external beam",
+     "bold": true
+    },
+    {
+     "text": ": in "
+    },
+    {
+     "text": "RTOG 0526",
+     "bold": true
+    },
+    {
+     "text": " (100 patients, 20 centres, median prior dose 74 Gy), 5-year freedom from biochemical failure was "
+    },
+    {
+     "text": "68%",
+     "bold": true
+    },
+    {
+     "text": "; at 10 years, "
+    },
+    {
+     "text": "local failure was only 5% but biochemical failure 46% and distant failure 19%",
+     "bold": true
+    },
+    {
+     "text": ", so salvage fails mainly outside the gland. An international Delphi consensus favours "
+    },
+    {
+     "text": "HDR",
+     "bold": true
+    },
+    {
+     "text": " (whole-gland or focal) for salvage. "
+    },
+    {
+     "text": "PDR boost",
+     "bold": true
+    },
+    {
+     "text": ": in the Amsterdam series (Pieters), 46 Gy external beam was followed by PDR with pulses of 1.2 Gy or less at intervals of 2.2 hours or less (EQD2 about 69 to 74 Gy); 5-year control was similar to HDR boost series, with low rectal and urinary toxicity. "
+    },
+    {
+     "text": "Large glands",
+     "bold": true
+    },
+    {
+     "text": ": although a prostate under 60 mL is the usual criterion, glands of 100 to 205 cm³ have been implanted with 10-year biochemical control of about 85%, at the cost of more urinary retention (Stock)."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-lds-bladder",
+   "questionId": "q-lds-bladder"
+  },
+  {
+   "type": "question",
+   "id": "b-q-lds-meatal",
+   "questionId": "q-lds-meatal"
+  },
+  {
+   "type": "question",
+   "id": "b-q-lds-0526",
+   "questionId": "q-lds-0526"
+  },
+  {
+   "type": "heading",
+   "id": "h-lds-breast",
+   "level": 1,
+   "text": "Breast and soft tissue sarcoma implants",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-lds-breast",
+   "content": [
+    {
+     "text": "Multicatheter interstitial brachytherapy",
+     "bold": true
+    },
+    {
+     "text": " was the first technique for accelerated partial breast irradiation: needles or tubes cross the cavity (template or freehand), the target is the "
+    },
+    {
+     "text": "cavity plus 1 to 2 cm",
+     "bold": true
+    },
+    {
+     "text": ", and LDR or PDR delivers the dose over 4 to 5 days (HDR twice daily is now more usual). The "
+    },
+    {
+     "text": "GEC-ESTRO randomised trial",
+     "bold": true
+    },
+    {
+     "text": " (Strnad, Lancet 2016; HDR or PDR) showed it was "
+    },
+    {
+     "text": "non-inferior to whole-breast radiation",
+     "bold": true
+    },
+    {
+     "text": " in low-risk women (see \"Breast radiation: the axilla, regional nodal irradiation and partial-breast irradiation\"). Many catheters give "
+    },
+    {
+     "text": "more control of skin and chest wall dose",
+     "bold": true
+    },
+    {
+     "text": " than a single-entry balloon, with many small hot spots instead of one large one; and on the left, a single-catheter device can give a higher mean heart dose than whole-breast radiation with breath hold, which multicatheter implants largely avoid."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-lds-pbsi",
+   "content": [
+    {
+     "text": "Two further uses. "
+    },
+    {
+     "text": "Permanent breast seed implant",
+     "bold": true
+    },
+    {
+     "text": ": palladium-103 seeds placed under ultrasound guidance, "
+    },
+    {
+     "text": "90 Gy to the cavity plus 1.5 cm",
+     "bold": true
+    },
+    {
+     "text": ", in a one-hour procedure (Pignol, Toronto). Across three trials of "
+    },
+    {
+     "text": "134 women",
+     "bold": true
+    },
+    {
+     "text": ", local recurrence was about "
+    },
+    {
+     "text": "1.2% at 63 months",
+     "bold": true
+    },
+    {
+     "text": ", similar to whole-breast radiation, with acceptable toxicity. "
+    },
+    {
+     "text": "Second breast conservation",
+     "bold": true
+    },
+    {
+     "text": ": after an in-breast recurrence in a previously irradiated breast, re-excision followed by "
+    },
+    {
+     "text": "multicatheter re-irradiation",
+     "bold": true
+    },
+    {
+     "text": " (LDR, PDR or HDR) gives survival similar to salvage mastectomy in selected women (GEC-ESTRO breast group series); the external-beam alternative is RTOG 1014."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-lds-sarc",
+   "content": [
+    {
+     "text": "Sarcoma",
+     "bold": true
+    },
+    {
+     "text": ": catheters are laid in the bed at surgery and loaded "
+    },
+    {
+     "text": "no earlier than the fifth day",
+     "bold": true
+    },
+    {
+     "text": " to protect wound healing, with the catheters running parallel across the bed about 1 to 1.5 cm apart (ABS 2017); the MSKCC trial (Pisters 1996) and the ABS rules are taught in \"Soft tissue sarcoma: target volumes (RTOG 0630), planning, toxicity, brachytherapy and other roles\". The ABS doses for LDR or PDR are "
+    },
+    {
+     "text": "45 to 50 Gy over 4 to 6 days alone",
+     "bold": true
+    },
+    {
+     "text": ", or "
+    },
+    {
+     "text": "15 to 25 Gy over 2 to 4 days as a boost",
+     "bold": true
+    },
+    {
+     "text": ", at about "
+    },
+    {
+     "text": "0.35 to 0.6 Gy per hour",
+     "bold": true
+    },
+    {
+     "text": ". The CTV is the bed plus about "
+    },
+    {
+     "text": "2 cm longitudinally and 1 to 2 cm laterally",
+     "bold": true
+    },
+    {
+     "text": ". Think of a boost for large tumours, close or positive margins, recurrence without prior radiation, awkward sites and when organ limits block external beam. One caution: in a retrospective MSKCC comparison for primary limb sarcoma, "
+    },
+    {
+     "text": "IMRT gave better 5-year local control than LDR brachytherapy (92% versus 81%)",
+     "bold": true
+    },
+    {
+     "text": " despite more adverse features in the IMRT group (Alektiar 2011)."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-lds-sarc-pearl",
+   "content": [
+    {
+     "text": "Day 5 before loading, 1 to 1.5 cm between catheters.",
+     "bold": true
+    },
+    {
+     "text": " Wait for the wound to start healing, and space the catheters evenly across the bed."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-lds-sarc",
+   "questionId": "q-lds-sarc"
+  },
+  {
+   "type": "summary",
+   "id": "b-lds-summary",
+   "points": [
+    {
+     "id": "p-lds-summary-1",
+     "text": [
+      {
+       "text": "Moulds: 3D-printed or thermoplastic carriers; optimisation varies depth along a catheter; better than electrons on curves."
+      }
+     ]
+    },
+    {
+     "id": "p-lds-summary-2",
+     "text": [
+      {
+       "text": "Chest wall re-irradiation by mould: durable control (PDR 1-year 89 to 96%) but grade 3 telangiectasia in half; mind the lung."
+      }
+     ]
+    },
+    {
+     "id": "p-lds-summary-3",
+     "text": [
+      {
+       "text": "DaRT: radium-224 seeds release alpha-emitting daughters that diffuse a few mm; investigational."
+      }
+     ]
+    },
+    {
+     "id": "p-lds-summary-4",
+     "text": [
+      {
+       "text": "Sr-90 eye applicators: about 100 Gy/h; lens spared by steep fall-off; no pressure; never with topical mitomycin."
+      }
+     ]
+    },
+    {
+     "id": "p-lds-summary-5",
+     "text": [
+      {
+       "text": "Anal LDR boost (Papillon): 20 to 30 Gy two months after EBRT; now mostly IMRT."
+      }
+     ]
+    },
+    {
+     "id": "p-lds-summary-6",
+     "text": [
+      {
+       "text": "I-125 seed-loaded oesophageal stent: longer survival (177 vs 147 days, Zhu 2014); HDR remains standard intraluminal."
+      }
+     ]
+    },
+    {
+     "id": "p-lds-summary-7",
+     "text": [
+      {
+       "text": "Bladder implant: solitary cT2 to T3, under 5 cm, no CIS, not bladder neck; 40 Gy/20 then 25 to 30 Gy."
+      }
+     ]
+    },
+    {
+     "id": "p-lds-summary-8",
+     "text": [
+      {
+       "text": "Penile PDR: distal urethra D0.1cm³ under about 82 Gy to limit meatal stenosis."
+      }
+     ]
+    },
+    {
+     "id": "p-lds-summary-9",
+     "text": [
+      {
+       "text": "RTOG 0526 salvage seeds: local failure 5% but biochemical 46% at 10 years."
+      }
+     ]
+    },
+    {
+     "id": "p-lds-summary-10",
+     "text": [
+      {
+       "text": "Sarcoma LDR/PDR: 45 to 50 Gy alone or 15 to 25 Gy boost at 0.35 to 0.6 Gy/h; load after day 5."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-lds-chestwall",
+   "stem": [
+    {
+     "text": "A woman with a 3 mm-thick chest wall recurrence, previously treated with postmastectomy radiation, is offered PDR mould brachytherapy. What late effect should she be warned is common?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Rib fracture in most patients"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Marked telangiectasia in the treated skin"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Brachial plexopathy"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Radiation pneumonitis in most patients"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Re-irradiating the chest wall raises bone risk, but rib fracture was not the dominant late effect in the series."
+      }
+     ],
+     "C": [
+      {
+       "text": "Plexopathy matters for nodal re-irradiation, not a thin chest wall mould."
+      }
+     ],
+     "D": [
+      {
+       "text": "Lung risk rises when deep catheters are added, but a thin mould keeps lung dose low."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "In the PDR mould series (Harms), local control was durable, but "
+     },
+     {
+      "text": "grade 3 telangiectasia developed in about half",
+      "bold": true
+     },
+     {
+      "text": " and chronic ulcers in 7%. Telangiectasia is the usual price of re-irradiating skin."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Re-irradiated skin: control with telangiectasia."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Not the common effect."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Not expected here."
+      }
+     ],
+     "D": [
+      {
+       "text": "Only with deeper dose."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "breast",
+    "re-irradiation"
+   ],
+   "teaches": [
+    "b-lds-chestwall"
+   ]
+  },
+  {
+   "id": "q-lds-dart",
+   "stem": [
+    {
+     "text": "How does diffusing alpha-emitter radiation therapy (DaRT) deliver dose beyond the tiny range of an alpha particle?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "The radium-224 seeds emit high-energy gamma rays"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Daughter atoms released from the seeds diffuse a few millimetres into the tumour and emit alphas there"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The seeds are moved through the tumour by an afterloader"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Alpha particles travel several centimetres in tissue"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Seeds usually treat by photons, so this feels natural, but DaRT's dose comes from alphas."
+      }
+     ],
+     "C": [
+      {
+       "text": "Afterloaders move sources in catheters; DaRT seeds stay put and are removed after about two weeks."
+      }
+     ],
+     "D": [
+      {
+       "text": "Alpha range in tissue is well under a millimetre."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Radium-224 seeds release "
+     },
+     {
+      "text": "short-lived daughters (radon-220 and progeny such as lead-212)",
+      "bold": true
+     },
+     {
+      "text": " that "
+     },
+     {
+      "text": "diffuse a few millimetres",
+      "bold": true
+     },
+     {
+      "text": " and emit "
+     },
+     {
+      "text": "alpha particles",
+      "bold": true
+     },
+     {
+      "text": " there, so seeds about 5 mm apart can cover a tumour."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "DaRT: the daughters travel, the alphas don't."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Alpha, not gamma."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Static seeds."
+      }
+     ],
+     "D": [
+      {
+       "text": "Far too long."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Popovtzer A et al. IJROBP 2020"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "novel"
+   ],
+   "teaches": [
+    "b-lds-dart"
+   ]
+  },
+  {
+   "id": "q-lds-sr90",
+   "stem": [
+    {
+     "text": "During strontium-90 treatment of a conjunctival lesion near the limbus, a trainee presses the applicator firmly onto the eye to keep it still. Why is this wrong?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Pressure lowers the surface dose"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Pressure increases trauma and brings the lens closer to the source, raising lens dose"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Pressure stops the beta particles"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Pressure is needed; the applicator must indent the globe"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Contact sounds like it changes dose at the surface, but the concern is depth, not surface."
+      }
+     ],
+     "C": [
+      {
+       "text": "Pressure does not change the emission."
+      }
+     ],
+     "D": [
+      {
+       "text": "Firm contact is wrong: gentle placement or suturing is used."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Beta dose falls very steeply (about 4% at 4 mm), so "
+     },
+     {
+      "text": "the lens is spared by distance",
+      "bold": true
+     },
+     {
+      "text": ". Pressing the applicator "
+     },
+     {
+      "text": "reduces that distance and adds corneal and scleral trauma",
+      "bold": true
+     },
+     {
+      "text": "; hold it gently or suture it."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Beta eye: gentle hold, lens far away."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Not the issue."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Wrong."
+      }
+     ],
+     "D": [
+      {
+       "text": "Wrong."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "eye",
+    "technique"
+   ],
+   "teaches": [
+    "b-lds-beta",
+    "b-lds-beta-steps"
+   ]
+  },
+  {
+   "id": "q-lds-stent",
+   "stem": [
+    {
+     "text": "A 72-year-old with inoperable oesophageal cancer and dysphagia to liquids is to have a stent. A colleague mentions iodine-125 seed-loaded stents. What did the randomised trial show?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Faster dysphagia relief only"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Longer median survival (about 177 vs 147 days) with similar complications"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "More fistulas and bleeding"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "No difference in any outcome"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Both arms used a stent, so immediate relief was similar; the difference was later."
+      }
+     ],
+     "C": [
+      {
+       "text": "Radiation near a fistula is a real worry, which makes this plausible, but complications were similar."
+      }
+     ],
+     "D": [
+      {
+       "text": "The trial did find a survival difference."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "In "
+     },
+     {
+      "text": "Zhu, Lancet Oncol 2014",
+      "bold": true
+     },
+     {
+      "text": " (160 patients), the iodine-125 seed-loaded stent "
+     },
+     {
+      "text": "lengthened median survival (about 177 versus 147 days)",
+      "bold": true
+     },
+     {
+      "text": " with similar dysphagia relief and complications. HDR remains the standard intraluminal brachytherapy."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Seeded stent: same relief, more days."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Similar relief."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Similar complications."
+      }
+     ],
+     "D": [
+      {
+       "text": "Survival differed."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Zhu HD et al. Lancet Oncol 2014"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "oesophagus",
+    "evidence"
+   ],
+   "teaches": [
+    "b-lds-stents"
+   ]
+  },
+  {
+   "id": "q-lds-0526",
+   "stem": [
+    {
+     "text": "A man has a biopsy-proven local recurrence 6 years after 76 Gy external beam for prostate cancer and is considering salvage seed brachytherapy. What did RTOG 0526 show at 10 years?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Local failure about 5% but biochemical failure about 46%"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Biochemical failure under 10%"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Local failure about 50%"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Overall survival under 30%"
+      }
+     ]
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": [
+      {
+       "text": "Low local failure suggests excellent PSA control, but many men failed outside the prostate."
+      }
+     ],
+     "C": [
+      {
+       "text": "Local control was in fact excellent."
+      }
+     ],
+     "D": [
+      {
+       "text": "Ten-year overall survival was about 70%."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "In "
+     },
+     {
+      "text": "RTOG 0526",
+      "bold": true
+     },
+     {
+      "text": ", salvage LDR controlled the gland well ("
+     },
+     {
+      "text": "local failure 5% at 10 years",
+      "bold": true
+     },
+     {
+      "text": ") but "
+     },
+     {
+      "text": "biochemical failure reached 46%",
+      "bold": true
+     },
+     {
+      "text": " and distant failure 19%, showing that salvage fails mainly outside the prostate. Careful staging (PSMA PET) before salvage matters."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Salvage seeds: gland controlled, PSA often not."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "B": [
+      {
+       "text": "Too low."
+      }
+     ],
+     "C": [
+      {
+       "text": "Too high."
+      }
+     ],
+     "D": [
+      {
+       "text": "OS about 70%."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "RTOG 0526 (Crook J et al.)"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "prostate",
+    "salvage"
+   ],
+   "teaches": [
+    "b-lds-prostate"
+   ]
+  },
+  {
+   "id": "q-lds-meatal",
+   "stem": [
+    {
+     "text": "Planning a PDR implant for a T1 glans penis cancer, which dose parameter best predicts meatal stenosis?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Mean dose to the penile shaft"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Near-maximum dose to the distal urethra (D0.1cm³ or D0.2cm³)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "V150 of the target"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Dose to the testes"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Shaft dose relates to necrosis risk more than to meatal narrowing."
+      }
+     ],
+     "C": [
+      {
+       "text": "Hot-spot volume drives necrosis, which feels related, but stenosis tracked urethral dose."
+      }
+     ],
+     "D": [
+      {
+       "text": "Testis dose matters for fertility, not the meatus."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "In the PDR series (Achkar), meatal stenosis correlated strongly with "
+     },
+     {
+      "text": "distal urethra D0.1cm³ and D0.2cm³",
+      "bold": true
+     },
+     {
+      "text": "; proposed limits were "
+     },
+     {
+      "text": "about 82 Gy and 79 Gy",
+      "bold": true
+     },
+     {
+      "text": "."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Meatus narrows with urethral hot spots."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Not the predictor."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Necrosis predictor."
+      }
+     ],
+     "D": [
+      {
+       "text": "Fertility."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Achkar S et al. Brachytherapy 2025;24(3):395-403"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "penis",
+    "dose limits"
+   ],
+   "teaches": [
+    "b-lds-penis"
+   ]
+  },
+  {
+   "id": "q-lds-bladder",
+   "stem": [
+    {
+     "text": "Which patient is the best candidate for external beam plus interstitial bladder brachytherapy?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Multifocal T2 tumours with carcinoma in situ"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "A solitary 3 cm T2 tumour on the posterior wall, no carcinoma in situ"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "A 6 cm T3 tumour at the bladder neck"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "T4 tumour invading the prostate"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Brachytherapy treats one site; multifocal disease and CIS are spread through the bladder."
+      }
+     ],
+     "C": [
+      {
+       "text": "Size over 5 cm and bladder neck location both exclude it."
+      }
+     ],
+     "D": [
+      {
+       "text": "Invasion of adjacent organs puts it outside a local implant."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "GEC-ESTRO ACROP limits bladder brachytherapy to a "
+     },
+     {
+      "text": "solitary cT2 to T3 tumour under 5 cm, without carcinoma in situ, away from the bladder neck and prostatic urethra",
+      "bold": true
+     },
+     {
+      "text": ", typically after 40 Gy in 20 fractions."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Bladder implant: one, small, no CIS, not the neck."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Excluded."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Excluded."
+      }
+     ],
+     "D": [
+      {
+       "text": "Excluded."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Pieters BR et al. GEC-ESTRO/ACROP bladder brachytherapy recommendations. Radiother Oncol 2017;122:340-346"
+     },
+     {
+      "source": "Aluwini S et al. Int J Radiat Oncol Biol Phys 2014;88:611-617"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "bladder",
+    "selection"
+   ],
+   "teaches": [
+    "b-lds-bladder"
+   ]
+  },
+  {
+   "id": "q-lds-sarc",
+   "stem": [
+    {
+     "text": "After excision of a high-grade thigh sarcoma, afterloading catheters were placed in the bed. The resident wants to start PDR on day 2 to shorten the stay. What is the advice?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Start on day 2; earlier loading improves control"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Wait until at least day 5 to reduce wound complications"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Wait 6 weeks, as for postoperative external beam"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Load immediately in theatre"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Starting early shortens the stay, but early loading raised wound complications in the MSKCC experience."
+      }
+     ],
+     "C": [
+      {
+       "text": "Six weeks is for external beam; implant catheters cannot stay in that long."
+      }
+     ],
+     "D": [
+      {
+       "text": "Intraoperative treatment is IORT, a different technique."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Catheters are loaded "
+     },
+     {
+      "text": "no earlier than the fifth postoperative day",
+      "bold": true
+     },
+     {
+      "text": " (ABS); earlier loading increased wound complications. The whole treatment is still finished within about 10 to 14 days."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Sarcoma implant: day 5 or later."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "More wound problems."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Wrong technique."
+      }
+     ],
+     "D": [
+      {
+       "text": "IORT."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "ABS sarcoma brachytherapy consensus (Naghavi 2017)"
+     },
+     {
+      "source": "Pisters PW et al. J Clin Oncol 1996"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "sarcoma",
+    "technique"
+   ],
+   "teaches": [
+    "b-lds-sarc"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-lds-mould",
+   "front": [
+    {
+     "text": "Advantage of a brachytherapy mould over electrons on a curved surface?"
+    }
+   ],
+   "back": [
+    {
+     "text": "More uniform dose; optimisation varies depth along each catheter."
+    }
+   ],
+   "sourceBlockId": "b-lds-mould",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-chestwall",
+   "front": [
+    {
+     "text": "PDR mould re-irradiation of chest wall: control and main late effect?"
+    }
+   ],
+   "back": [
+    {
+     "text": "1-year local control 89 to 96%; grade 3 telangiectasia in about half."
+    }
+   ],
+   "sourceBlockId": "b-lds-chestwall",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-dart",
+   "front": [
+    {
+     "text": "DaRT mechanism?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Radium-224 seeds release daughters that diffuse a few mm and emit alphas; seeds out after about 2 weeks."
+    }
+   ],
+   "sourceBlockId": "b-lds-dart",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-sr90",
+   "front": [
+    {
+     "text": "Sr-90 eye applicator: dose rate and depth dose?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 100 Gy/h at the surface; about 4% at 4 mm and 1% at 6 to 8 mm."
+    }
+   ],
+   "sourceBlockId": "b-lds-beta",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-pressure",
+   "front": [
+    {
+     "text": "Why no pressure on a beta eye applicator?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Trauma, and it brings the lens closer to the source."
+    }
+   ],
+   "sourceBlockId": "b-lds-beta-steps",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-mmc",
+   "front": [
+    {
+     "text": "What must not be combined with beta irradiation of the eye surface?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Topical chemotherapy such as mitomycin: risk of scleral melting."
+    }
+   ],
+   "sourceBlockId": "b-lds-eye-late",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-merlot",
+   "front": [
+    {
+     "text": "MERLOT trial of epimacular brachytherapy for wet AMD?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Worse than as-needed anti-VEGF alone."
+    }
+   ],
+   "sourceBlockId": "b-lds-eye-late",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-papillon",
+   "front": [
+    {
+     "text": "Papillon's anal LDR boost?"
+    }
+   ],
+   "back": [
+    {
+     "text": "20 to 30 Gy Ir-192 about two months after EBRT; 9 in 10 controlled patients kept the sphincter."
+    }
+   ],
+   "sourceBlockId": "b-lds-anus",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-pelvic",
+   "front": [
+    {
+     "text": "CT-guided seeds for pelvic recurrence: what predicted failure?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Target over about 5 cm³."
+    }
+   ],
+   "sourceBlockId": "b-lds-pelvic",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-stent",
+   "front": [
+    {
+     "text": "I-125 seed-loaded oesophageal stent RCT (Zhu 2014)?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Median survival about 177 vs 147 days; similar complications."
+    }
+   ],
+   "sourceBlockId": "b-lds-stents",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-bladder",
+   "front": [
+    {
+     "text": "Criteria for bladder brachytherapy?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Solitary cT2 to T3, under 5 cm, no CIS, not bladder neck or prostatic urethra."
+    }
+   ],
+   "sourceBlockId": "b-lds-bladder",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-meatal",
+   "front": [
+    {
+     "text": "PDR penile implant: urethral limits for meatal stenosis?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Distal urethra D0.1cm³ under about 82 Gy, D0.2cm³ under about 79 Gy."
+    }
+   ],
+   "sourceBlockId": "b-lds-penis",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-urethra",
+   "front": [
+    {
+     "text": "Urethral LDR doses alone and as boost?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 60 to 70 Gy over 3 to 5 days; 20 to 25 Gy boost."
+    }
+   ],
+   "sourceBlockId": "b-lds-urethra",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-0526",
+   "front": [
+    {
+     "text": "RTOG 0526 salvage seeds at 10 years?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Local failure 5%, biochemical 46%, distant 19%."
+    }
+   ],
+   "sourceBlockId": "b-lds-prostate",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-pbsi",
+   "front": [
+    {
+     "text": "Permanent breast seed implant: isotope, dose, result?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Pd-103, 90 Gy to cavity plus 1.5 cm; local recurrence about 1.2% at 63 months."
+    }
+   ],
+   "sourceBlockId": "b-lds-pbsi",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-sarc",
+   "front": [
+    {
+     "text": "ABS LDR or PDR doses for sarcoma, alone and as boost?"
+    }
+   ],
+   "back": [
+    {
+     "text": "45 to 50 Gy over 4 to 6 days alone; 15 to 25 Gy over 2 to 4 days boost."
+    }
+   ],
+   "sourceBlockId": "b-lds-sarc",
+   "kind": "manual"
+  },
+  {
+   "id": "c-lds-alektiar",
+   "front": [
+    {
+     "text": "IMRT vs LDR brachytherapy for primary limb sarcoma (MSKCC)?"
+    }
+   ],
+   "back": [
+    {
+     "text": "5-year local control 92% vs 81%, favouring IMRT."
+    }
+   ],
+   "sourceBlockId": "b-lds-sarc",
+   "kind": "manual"
+  }
+ ]
+}

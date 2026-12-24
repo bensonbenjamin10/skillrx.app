@@ -1,0 +1,2381 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "nbl-highrisk-rt",
+    "title": "High-risk neuroblastoma: primary-site radiotherapy after induction, the boost question and metastatic sites",
+    "book": "perez-brady-8e",
+    "chapter": 92,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "21.6 Gy neuroblastoma",
+      "ANBL0532",
+      "ANBL1531",
+      "HR-NBL1",
+      "HR-NBL2",
+      "Neuroblastoma boost",
+      "Neuroblastoma target volume",
+      "Metastatic site irradiation",
+      "Proton therapy neuroblastoma"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 6014,
+      "to": 6053
+    },
+    "guidelines": [
+      "COG ANBL0532 and ANBL1531 radiotherapy guidelines",
+      "SIOPEN HR-NBL2 protocol (NCT04221035)",
+      "PENTEC paediatric normal tissue reviews (2024)",
+      "SIOPE vertebral dose consensus (Hoeben 2019)",
+      "SIOPE spleen report (Arunagiri 2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-nh-0532",
+    "q-nh-ctv"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nh-pathway",
+      "level": 1,
+      "text": "The high-risk pathway and where radiation sits",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-nh-intro",
+      "content": [
+        {
+          "text": "High-risk neuroblastoma needs "
+        },
+        {
+          "text": "every modality in sequence",
+          "bold": true
+        },
+        {
+          "text": ", and radiotherapy is one fixed step in the middle of an 18-month course. Survival has roughly doubled in two decades: about a quarter of children with metastatic disease survived five years in the 1990s European ENSG5 trial, against "
+        },
+        {
+          "text": "5-year EFS about 51% and OS about 63%",
+          "bold": true
+        },
+        {
+          "text": " in the COG ANBL00B1 cohort treated 2007 to 2017. Even so, about half still die of the disease, and survivors carry a heavy load of late effects."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nh-steps",
+      "caption": "The high-risk sequence and the trial behind each step",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "What is given",
+        "Evidence that set it"
+      ],
+      "rows": [
+        {
+          "id": "r-nh-steps1",
+          "cells": [
+            [
+              {
+                "text": "Induction",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "5 to 6 cycles of dose-dense chemotherapy (COG: cyclophosphamide-topotecan, cisplatin-etoposide, vincristine-doxorubicin-cyclophosphamide; SIOPEN: rapid COJEC, with GPOH-type induction tested against it in HR-NBL2); stem cells harvested"
+              }
+            ],
+            [
+              {
+                "text": "HR-NBL1.5 (Garaventa, JCO 2021): the MSKCC N5 regimen was no better than rapid COJEC (3-year EFS about 47% vs 44%) and more toxic, so rapid COJEC stayed the SIOPEN standard"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-steps2",
+          "cells": [
+            [
+              {
+                "text": "Surgery",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Maximal safe resection of the primary after induction"
+              }
+            ],
+            [
+              {
+                "text": "Gross total resection linked with better local control and EFS (HR-NBL1 surgical report, Holmes JCO 2020)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-steps3",
+          "cells": [
+            [
+              {
+                "text": "Consolidation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "High-dose chemotherapy with autologous stem cell rescue: "
+              },
+              {
+                "text": "busulfan-melphalan",
+                "bold": true
+              },
+              {
+                "text": " (SIOPEN) or "
+              },
+              {
+                "text": "tandem",
+                "bold": true
+              },
+              {
+                "text": " thiotepa-cyclophosphamide then CEM (COG)"
+              }
+            ],
+            [
+              {
+                "text": "BuMel beat CEM (HR-NBL1, Ladenstein Lancet Oncol 2017); tandem beat single (ANBL0532, Park JAMA 2019: 3-year EFS about 62% vs 48%)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-steps4",
+          "cells": [
+            [
+              {
+                "text": "Radiotherapy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "21.6 Gy",
+                "bold": true
+              },
+              {
+                "text": " to the primary site; in COG also to persisting metastatic sites"
+              }
+            ],
+            [
+              {
+                "text": "Below"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-steps5",
+          "cells": [
+            [
+              {
+                "text": "Maintenance",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Anti-GD2 antibody (dinutuximab or dinutuximab beta) with or without cytokines, plus "
+              },
+              {
+                "text": "13-cis-retinoic acid",
+                "bold": true
+              },
+              {
+                "text": " (isotretinoin)"
+              }
+            ],
+            [
+              {
+                "text": "ANBL0032 (Yu, NEJM 2010): 2-year EFS about 66% vs 46%; CCG-3891 (Matthay 1999, 2009) for isotretinoin"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nh-tbi",
+      "content": [
+        {
+          "text": "Total body irradiation is gone.",
+          "bold": true
+        },
+        {
+          "text": " It was once part of myeloablative conditioning, but its growth, endocrine, lung and second-cancer toll in toddlers was unacceptable and it was dropped. A COG relapse-pattern analysis (Li, IJROBP 2017) found fewer relapses in previously MIBG-avid sites after TBI, which keeps alive the idea that "
+        },
+        {
+          "text": "systemic radiation, now as 131I-MIBG",
+          "bold": true
+        },
+        {
+          "text": ", might help (TBI technique itself is in the note \"Total body irradiation and total marrow irradiation for leukaemia transplants: FORUM, dose rate, lungs and TMLI\"). Intraoperative RT has been tried at a few centres but is not a standard."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nh-sequence",
+      "questionId": "q-nh-sequence"
+    },
+    {
+      "type": "pearl",
+      "id": "b-nh-timing",
+      "content": [
+        {
+          "text": "RT comes after consolidation, not after surgery.",
+          "bold": true
+        },
+        {
+          "text": " Plan once the child has recovered counts from the last high-dose course; the volume is drawn from the "
+        },
+        {
+          "text": "post-induction, pre-surgery",
+          "bold": true
+        },
+        {
+          "text": " scans, not from diagnosis and not from the post-operative bed alone."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nh-dose",
+      "level": 1,
+      "text": "Primary-site dose and the boost question",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-nh-std",
+      "content": [
+        {
+          "text": "North American and European protocols now agree on "
+        },
+        {
+          "text": "21.6 Gy in 12 daily fractions of 1.8 Gy",
+          "bold": true
+        },
+        {
+          "text": ", given five days a week (COG ANBL1531, SIOPEN HR-NBL2). The earlier SIOPEN trial HR-NBL1 prescribed "
+        },
+        {
+          "text": "21 Gy in 14 fractions of 1.5 Gy",
+          "bold": true
+        },
+        {
+          "text": ", and Memorial Sloan Kettering uses "
+        },
+        {
+          "text": "hyperfractionated twice-daily",
+          "bold": true
+        },
+        {
+          "text": " treatment (1.5 Gy twice a day to 21 Gy; an 18 Gy pilot in 12 twice-daily fractions had no in-field failures in 25 children). At these doses "
+        },
+        {
+          "text": "local control after gross total resection is about 90% or better",
+          "bold": true
+        },
+        {
+          "text": ", because the radiation works alongside surgery and high-dose chemotherapy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nh-0532",
+      "content": [
+        {
+          "text": "ANBL0532 tested a boost.",
+          "bold": true
+        },
+        {
+          "text": " Children with "
+        },
+        {
+          "text": "gross residual primary disease after surgery",
+          "bold": true
+        },
+        {
+          "text": " received 21.6 Gy to the pre-operative volume plus a "
+        },
+        {
+          "text": "14.4 Gy boost to the residual, total 36 Gy",
+          "bold": true
+        },
+        {
+          "text": ". Liu and colleagues (JCO 2020) compared them with A3973, the previous COG trial, where residual disease got 21.6 Gy only. With residual disease the "
+        },
+        {
+          "text": "5-year local progression was 16.3% with the boost versus 10.6% without",
+          "bold": true
+        },
+        {
+          "text": " (not significantly different), and EFS and OS did not differ either. Overall local progression across ANBL0532 was about 11%. Because "
+        },
+        {
+          "text": "the boost did not lower local failure",
+          "bold": true
+        },
+        {
+          "text": ", COG "
+        },
+        {
+          "text": "dropped it",
+          "bold": true
+        },
+        {
+          "text": " from ANBL1531, which gives 21.6 Gy to all."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nh-boostdebate",
+      "caption": "The boost question: arguments on each side",
+      "rowHeaders": true,
+      "columns": [
+        "Position",
+        "Evidence",
+        "Limitation"
+      ],
+      "rows": [
+        {
+          "id": "r-nh-boostdebate1",
+          "cells": [
+            [
+              {
+                "text": "Escalate for gross residual",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "MSK (Casey, PBC 2018): local failure higher when gross disease after surgery got low dose; 30 to 36 Gy controlled it better"
+              }
+            ],
+            [
+              {
+                "text": "Single-institution, retrospective; surgery at MSK is very aggressive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-boostdebate2",
+          "cells": [
+            [
+              {
+                "text": "21.6 Gy is enough",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "ANBL0532 vs A3973: no local-control gain from 36 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Historical comparison, not randomised; small residual subgroup"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-boostdebate3",
+          "cells": [
+            [
+              {
+                "text": "Even less may do",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "St Jude (Lucas, IJROBP 2019): local failure low and tied to IDRFs and response rather than dose; MSK 18 Gy pilot"
+              }
+            ],
+            [
+              {
+                "text": "Small numbers; selected patients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-boostdebate4",
+          "cells": [
+            [
+              {
+                "text": "Randomise it",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "SIOPEN HR-NBL2 randomises children with macroscopic residual primary disease after surgery and high-dose chemotherapy between 21.6 Gy to the pre-operative volume alone and 21.6 Gy plus a sequential 14.4 Gy boost in 8 fractions to the residual (36 Gy in 20 fractions); those without residual disease get 21.6 Gy without randomisation. A UK phase II (Gains, Clin Oncol 2024) showed escalation with arc IMRT is feasible"
+              }
+            ],
+            [
+              {
+                "text": "Results awaited"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nh-0532",
+      "questionId": "q-nh-0532"
+    },
+    {
+      "type": "trap",
+      "id": "b-nh-trap-boost",
+      "title": "Where people go wrong: reflexively boosting residual disease to 36 Gy",
+      "content": [
+        {
+          "text": "It feels logical that visible tumour needs more dose, and older COG trials did it. But the only prospective data (ANBL0532) showed "
+        },
+        {
+          "text": "no fall in local failure",
+          "bold": true
+        },
+        {
+          "text": ", and the extra dose raises cord, kidney, bowel and growth risks, especially after busulfan. "
+        },
+        {
+          "text": "Outside a trial, 21.6 Gy is the standard",
+          "bold": true
+        },
+        {
+          "text": "; any boost is a tumour board decision, ideally on HR-NBL2."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nh-lc-pearl",
+      "content": [
+        {
+          "text": "Local failure is rarely what kills a child with high-risk neuroblastoma.",
+          "bold": true
+        },
+        {
+          "text": " With modern surgery, high-dose chemotherapy and 21.6 Gy, most relapses are "
+        },
+        {
+          "text": "metastatic",
+          "bold": true
+        },
+        {
+          "text": ", in marrow and bone. That is why more primary-site dose buys little, and why the next gains are being sought systemically (MIBG therapy, immunotherapy, ALK inhibitors)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nh-boost",
+      "questionId": "q-nh-boost"
+    },
+    {
+      "type": "heading",
+      "id": "h-nh-volumes",
+      "level": 1,
+      "text": "Simulation, target volumes and organs at risk",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-nh-prep",
+      "content": [
+        {
+          "text": "Paediatric RT belongs in a "
+        },
+        {
+          "text": "specialist unit",
+          "bold": true
+        },
+        {
+          "text": ": paediatric anaesthesia, play specialists who can often prepare a child to lie still without sedation, and written information for parents. Position "
+        },
+        {
+          "text": "supine, arms up or across the chest",
+          "bold": true
+        },
+        {
+          "text": "; a vacuum bag helps reproducibility in the abdomen and a five-point thermoplastic shell for the rare cervical primary. Scan "
+        },
+        {
+          "text": "thorax to pelvis with contrast",
+          "bold": true
+        },
+        {
+          "text": " so every organ at risk can be counted. "
+        },
+        {
+          "text": "4D CT",
+          "bold": true
+        },
+        {
+          "text": " is optional for photons (respiratory motion in anaesthetised infants is small and regular) but more useful for protons."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nh-volumes",
+      "caption": "Target volumes for primary-site RT",
+      "rowHeaders": true,
+      "columns": [
+        "Volume",
+        "How to draw it"
+      ],
+      "rows": [
+        {
+          "id": "r-nh-volumes1",
+          "cells": [
+            [
+              {
+                "text": "GTV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Tumour on the "
+              },
+              {
+                "text": "post-induction, pre-surgery",
+                "bold": true
+              },
+              {
+                "text": " CT or MRI (fused to the planning CT), plus any "
+              },
+              {
+                "text": "involved regional nodes",
+                "bold": true
+              },
+              {
+                "text": "; enlarge it with what the "
+              },
+              {
+                "text": "operation note",
+                "bold": true
+              },
+              {
+                "text": " (ideally the International Neuroblastoma Surgical Report Form) and "
+              },
+              {
+                "text": "pathology",
+                "bold": true
+              },
+              {
+                "text": " reveal. Watch for "
+              },
+              {
+                "text": "retrocrural",
+                "bold": true
+              },
+              {
+                "text": " spread and spread "
+              },
+              {
+                "text": "down along the vessels",
+                "bold": true
+              },
+              {
+                "text": ". Pull it back where pushed organs (liver, kidney) have returned to place."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-volumes2",
+          "cells": [
+            [
+              {
+                "text": "CTV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "GTV plus "
+              },
+              {
+                "text": "5 to 10 mm",
+                "bold": true
+              },
+              {
+                "text": ", edited off uninvolved bone (vertebrae) unless the tumour entered the foramina, and narrower over uninvolved liver or kidney. Keep "
+              },
+              {
+                "text": "every surface the tumour touched",
+                "bold": true
+              },
+              {
+                "text": ", especially around the aorta, coeliac axis, SMA and IMA, renal vessels, IVC and portal vein."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-volumes3",
+          "cells": [
+            [
+              {
+                "text": "PTV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CTV plus about "
+              },
+              {
+                "text": "5 mm",
+                "bold": true
+              },
+              {
+                "text": " for photons (by local audit). Protons use "
+              },
+              {
+                "text": "beam-specific",
+                "bold": true
+              },
+              {
+                "text": " margins for range and position, but draw a standard PTV too so plans can be compared."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nh-oar",
+      "content": [
+        {
+          "text": "Organs at risk.",
+          "bold": true
+        },
+        {
+          "text": " Contour everything in the scan, using the Global Harmonization Group atlas, and judge doses against the "
+        },
+        {
+          "text": "PENTEC",
+          "bold": true
+        },
+        {
+          "text": " paediatric reviews. Four need thought in neuroblastoma: the "
+        },
+        {
+          "text": "kidneys",
+          "bold": true
+        },
+        {
+          "text": " (often abutting tumour, already hurt by cisplatin and surgery: get a "
+        },
+        {
+          "text": "GFR and a DMSA scan",
+          "bold": true
+        },
+        {
+          "text": " to know split function before planning), the "
+        },
+        {
+          "text": "spleen",
+          "bold": true
+        },
+        {
+          "text": " (SIOPE suggests keeping the "
+        },
+        {
+          "text": "mean under about 10 Gy",
+          "bold": true
+        },
+        {
+          "text": " where coverage allows, to protect immunity), the "
+        },
+        {
+          "text": "vertebrae",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "spinal cord",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nh-ctv",
+      "questionId": "q-nh-ctv"
+    },
+    {
+      "type": "table",
+      "id": "b-nh-oartab",
+      "caption": "Organs at risk specific to neuroblastoma planning",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "The concern",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-nh-oartab1",
+          "cells": [
+            [
+              {
+                "text": "Kidneys",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hypoplasia, hypertension and loss of function; one kidney may already be damaged or removed"
+              }
+            ],
+            [
+              {
+                "text": "Know split function (DMSA); spare the better kidney most"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-oartab2",
+          "cells": [
+            [
+              {
+                "text": "Spleen",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hyposplenism and overwhelming infection, worse with left-sided targets"
+              }
+            ],
+            [
+              {
+                "text": "Mean under about 10 Gy if possible (SIOPE 2021); record the dose and immunise if high"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-oartab3",
+          "cells": [
+            [
+              {
+                "text": "Vertebrae",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Steep lateral dose gradient across a growing vertebral body causes "
+              },
+              {
+                "text": "scoliosis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cover the vertebral body "
+              },
+              {
+                "text": "symmetrically",
+                "bold": true
+              },
+              {
+                "text": " (SIOPE consensus, Hoeben 2019): either the whole width or none in the high-dose region"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-oartab4",
+          "cells": [
+            [
+              {
+                "text": "Spinal cord",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "21.6 Gy is safe; higher doses after "
+              },
+              {
+                "text": "busulfan",
+                "bold": true
+              },
+              {
+                "text": " carry myelopathy risk"
+              }
+            ],
+            [
+              {
+                "text": "If boosting, consider a lower cord maximum (about 30 Gy) than the usual adult limit (PENTEC)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nh-oartab5",
+          "cells": [
+            [
+              {
+                "text": "Liver, bowel, pancreas, ovaries, breast buds",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Late liver injury, obstruction, diabetes, ovarian failure, second cancers"
+              }
+            ],
+            [
+              {
+                "text": "Keep as low as achievable; send OAR doses in the discharge summary"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nh-tech",
+      "level": 1,
+      "text": "Technique: arc photons, protons and image guidance",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-nh-technique",
+      "content": [
+        {
+          "text": "Photons:",
+          "bold": true
+        },
+        {
+          "text": " old parallel-opposed pairs often had to under-dose the PTV to respect kidneys; "
+        },
+        {
+          "text": "rotational IMRT (VMAT / arc therapy)",
+          "bold": true
+        },
+        {
+          "text": " gives better coverage and makes escalation possible, at the price of a wider "
+        },
+        {
+          "text": "low-dose bath",
+          "bold": true
+        },
+        {
+          "text": ". 6 MV is usual. "
+        },
+        {
+          "text": "Peer review",
+          "bold": true
+        },
+        {
+          "text": " of contours, inside the department and centrally for trials, catches errors even experts make. "
+        },
+        {
+          "text": "IGRT",
+          "bold": true
+        },
+        {
+          "text": " with daily kV imaging and periodic cone-beam CT (for example on the first three days then weekly) at the lowest dose that does the job."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nh-spleen",
+      "questionId": "q-nh-spleen"
+    },
+    {
+      "type": "text",
+      "id": "b-nh-protons",
+      "content": [
+        {
+          "text": "Protons",
+          "bold": true
+        },
+        {
+          "text": " reduce dose to kidneys, liver, bowel and the growing body, and outcomes at CHOP, MD Anderson and in the German KiProReg registry show "
+        },
+        {
+          "text": "no excess of marginal failures",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Pencil-beam scanning",
+          "bold": true
+        },
+        {
+          "text": " is now preferred to double scattering: it shapes dose around concave targets, needs fewer milled devices and plans faster. Large central tumours wrapped round the vessels can still plan as well or better with arc photons. Use mainly "
+        },
+        {
+          "text": "posterior and posterior-oblique beams",
+          "bold": true
+        },
+        {
+          "text": " to avoid passing through gas-filled bowel, and expect more children to need "
+        },
+        {
+          "text": "anaesthesia",
+          "bold": true
+        },
+        {
+          "text": " for the longer sessions."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nh-lowdose-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "d417938a8fbdecb05c9735024af2d338ac3efa1b1edfc3b5fc33c24a65dae310",
+        "width": 709,
+        "height": 399
+      },
+      "alt": "Four axial CT slices of a child's upper abdomen with a colour dose wash over a paravertebral neuroblastoma target in front of the spine. Left panels: the photon arc plan, whose low-dose blue and green wash spreads across most of the abdomen. Right panels: the proton plan, with dose entering from behind and stopping close to the front edge of the target. Top row shows the 5 Gy region, bottom row the 10 Gy region.",
+      "caption": "Photon arc versus proton plan for an abdominal neuroblastoma: the top row colours tissue receiving 5 Gy or more, the bottom row 10 Gy or more. The arc plan bathes much of the abdomen in low dose; the posterior proton beams stop at the target and leave the front of the abdomen almost untouched. This low-dose bath is what protons save in a growing child; the high-dose coverage of the target is similar.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Photon versus proton plans for abdominal neuroblastoma: 5 Gy and 10 Gy dose wash (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305685/",
+        "licence": "cc-by-4.0",
+        "credit": "Plan: Acta Oncol 2025;64:43865, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-nh-proton-pearl",
+      "content": [
+        {
+          "text": "Same CTV, different PTV.",
+          "bold": true
+        },
+        {
+          "text": " Proton and photon plans share the GTV and CTV; protons swap the isotropic PTV for beam-specific margins, and still need a conventional PTV for plan comparison."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nh-mets",
+      "level": 1,
+      "text": "Metastatic site RT and care during treatment",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-nh-mets",
+      "content": [
+        {
+          "text": "Metastatic sites are where COG and SIOPEN differ most.",
+          "bold": true
+        },
+        {
+          "text": " COG gives "
+        },
+        {
+          "text": "21.6 Gy to metastatic sites still MIBG-avid at the end of induction",
+          "bold": true
+        },
+        {
+          "text": "; when "
+        },
+        {
+          "text": "five or more",
+          "bold": true
+        },
+        {
+          "text": " sites persist, RT is not mandated and may be limited to sites still avid after high-dose chemotherapy. "
+        },
+        {
+          "text": "SIOPEN does not irradiate metastatic sites",
+          "bold": true
+        },
+        {
+          "text": ", for lack of proof. Persisting MIBG uptake after induction is a poor prognostic sign. Retrospective series (Polishchuk IJROBP 2014; Casey IJROBP 2018) show bone relapses cluster in previously involved sites and irradiated sites relapse less, but "
+        },
+        {
+          "text": "no randomised trial",
+          "bold": true
+        },
+        {
+          "text": " has tested it; SIOPEN has proposed one."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nh-ontx",
+      "content": [
+        {
+          "text": "During treatment:",
+          "bold": true
+        },
+        {
+          "text": " check the "
+        },
+        {
+          "text": "blood count",
+          "bold": true
+        },
+        {
+          "text": " often (marrow is depleted after transplant and many vertebrae are in the field), give "
+        },
+        {
+          "text": "antiemetics",
+          "bold": true
+        },
+        {
+          "text": " before each fraction, watch weight and feeding, and remember that central-line infections can occur at any time. Afterwards send a "
+        },
+        {
+          "text": "treatment summary with organ doses",
+          "bold": true
+        },
+        {
+          "text": " to the paediatric oncologist so late-effects follow-up is targeted."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nh-mets",
+      "questionId": "q-nh-mets"
+    },
+    {
+      "type": "india",
+      "id": "b-nh-india",
+      "content": [
+        {
+          "text": "Most Indian centres treat high-risk neuroblastoma on adapted COG or SIOPEN backbones. "
+        },
+        {
+          "text": "Single autologous transplant",
+          "bold": true
+        },
+        {
+          "text": " with BuMel or CEM is more common than tandem, "
+        },
+        {
+          "text": "anti-GD2 antibody is unaffordable for most families",
+          "bold": true
+        },
+        {
+          "text": ", so maintenance is often "
+        },
+        {
+          "text": "isotretinoin alone",
+          "bold": true
+        },
+        {
+          "text": ", and RT is usually "
+        },
+        {
+          "text": "21.6 Gy with IMRT or VMAT",
+          "bold": true
+        },
+        {
+          "text": ". Metastatic site RT follows COG practice in some centres and is omitted in others. Proton therapy is available at the Apollo Proton Cancer Centre (Chennai) and Tata Memorial's ACTREC proton centre (Navi Mumbai) for children with large central or bilateral-kidney-threatening targets."
+        }
+      ],
+      "sources": [
+        "Radhakrishnan V et al, Indian J Pediatr 2019",
+        "SIOP PODC adapted guidelines, Parikh 2015"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nh-protocol",
+      "questionId": "q-nh-protocol"
+    },
+    {
+      "type": "summary",
+      "id": "b-nh-summary",
+      "points": [
+        {
+          "id": "p-nh-summary1",
+          "text": [
+            {
+              "text": "High risk: induction, surgery, high-dose chemotherapy, RT, then anti-GD2 immunotherapy and isotretinoin."
+            }
+          ]
+        },
+        {
+          "id": "p-nh-summary2",
+          "text": [
+            {
+              "text": "Primary-site dose: 21.6 Gy in 12 fractions of 1.8 Gy (COG and SIOPEN)."
+            }
+          ]
+        },
+        {
+          "id": "p-nh-summary3",
+          "text": [
+            {
+              "text": "ANBL0532: 36 Gy (14.4 Gy boost) to gross residual did not lower local failure vs A3973; COG dropped the boost."
+            }
+          ]
+        },
+        {
+          "id": "p-nh-summary4",
+          "text": [
+            {
+              "text": "SIOPEN HR-NBL2 randomises the boost; until then 21.6 Gy is standard."
+            }
+          ]
+        },
+        {
+          "id": "p-nh-summary5",
+          "text": [
+            {
+              "text": "GTV from the post-induction, pre-surgery scan plus surgical findings; CTV 5 to 10 mm; PTV about 5 mm."
+            }
+          ]
+        },
+        {
+          "id": "p-nh-summary6",
+          "text": [
+            {
+              "text": "Kidneys (DMSA), spleen (mean under about 10 Gy), symmetric vertebral dose, cord (care after busulfan)."
+            }
+          ]
+        },
+        {
+          "id": "p-nh-summary7",
+          "text": [
+            {
+              "text": "Protons (pencil beam) spare normal tissue without excess marginal failures."
+            }
+          ]
+        },
+        {
+          "id": "p-nh-summary8",
+          "text": [
+            {
+              "text": "COG irradiates MIBG-avid metastatic sites after induction (fewer than 5); SIOPEN does not."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nh-sequence",
+      "stem": [
+        {
+          "text": "A 4-year-old with stage M MYCN-amplified neuroblastoma has finished induction and resection of the primary. When in the pathway should primary-site RT be given?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Immediately after surgery, before high-dose chemotherapy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "After recovery from high-dose chemotherapy with stem cell rescue, before or with maintenance"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Concurrently with anti-GD2 immunotherapy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Only if the tumour relapses locally"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "In adult cancers RT often follows surgery directly, so this feels natural; in neuroblastoma consolidation comes first."
+            }
+          ],
+          "C": [
+            {
+              "text": "Anti-GD2 therapy causes pain, capillary leak and fever; protocols place RT before it, not with it."
+            }
+          ],
+          "D": [
+            {
+              "text": "Local relapse is hard to salvage after high-dose chemotherapy; RT is given upfront to prevent it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In both COG and SIOPEN protocols, primary-site RT follows "
+          },
+          {
+            "text": "consolidation",
+            "bold": true
+          },
+          {
+            "text": " (high-dose chemotherapy with stem cell rescue), once counts recover, and precedes or overlaps the start of maintenance. The volume is still drawn from the post-induction, pre-surgery scans."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Induction, knife, transplant, rays, antibodies."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong order."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not concurrent."
+            }
+          ],
+          "D": [
+            {
+              "text": "Upfront RT is standard."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 92 (Neuroblastoma)"
+          },
+          {
+            "source": "COG ANBL0532 and ANBL1531 protocols"
+          },
+          {
+            "source": "SIOPEN HR-NBL1 and HR-NBL2 protocols"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "neuroblastoma",
+        "high risk",
+        "sequencing"
+      ],
+      "teaches": [
+        "b-nh-steps",
+        "b-nh-timing"
+      ]
+    },
+    {
+      "id": "q-nh-0532",
+      "stem": [
+        {
+          "text": "In COG ANBL0532, children with gross residual primary neuroblastoma after surgery received a 14.4 Gy boost (36 Gy total). Compared with A3973, where residual disease got 21.6 Gy, what was found?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Local progression halved with the boost"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "No significant reduction in local progression, so the boost was dropped"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Better overall survival but more late toxicity"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Higher local failure because the boost was delayed"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Dose-response is the expected radiobiology, so a benefit is what one predicts; the data did not show it."
+            }
+          ],
+          "C": [
+            {
+              "text": "OS was numerically higher in ANBL0532 overall, but that reflects tandem transplant and immunotherapy, not the boost."
+            }
+          ],
+          "D": [
+            {
+              "text": "Local failure was numerically higher in the boosted group, but the difference was not significant and timing was not the cause."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Liu et al (JCO 2020): with residual disease, 5-year local progression was "
+          },
+          {
+            "text": "16.3% with the boost vs 10.6% without",
+            "bold": true
+          },
+          {
+            "text": " (not significant), with similar EFS and OS. The boost "
+          },
+          {
+            "text": "did not help",
+            "bold": true
+          },
+          {
+            "text": ", so "
+          },
+          {
+            "text": "ANBL1531 removed it",
+            "bold": true
+          },
+          {
+            "text": " and treats all primary sites to 21.6 Gy."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "0532: 36 Gy bought nothing; 1531: 21.6 Gy for all."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not attributable to the boost."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not significant; no timing effect."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 92 (Neuroblastoma)"
+          },
+          {
+            "source": "Liu KX et al, JCO 2020;38:2741-2752"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neuroblastoma",
+        "ANBL0532",
+        "dose"
+      ],
+      "teaches": [
+        "b-nh-0532"
+      ]
+    },
+    {
+      "id": "q-nh-boost",
+      "stem": [
+        {
+          "text": "A 5-year-old has 2 cm of residual primary tumour around the coeliac axis after BuMel high-dose chemotherapy. The family asks if a higher dose than 21.6 Gy would be safer. Which answer is best supported?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Give 36 Gy to the residual: it is the COG standard"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "21.6 Gy is standard; a boost is unproven and is being randomised in SIOPEN HR-NBL2"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Give 45 Gy, as for adult retroperitoneal sarcoma"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Omit RT because residual disease means RT cannot help"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It was COG practice in ANBL0532, which makes it feel standard; it has since been dropped."
+            }
+          ],
+          "C": [
+            {
+              "text": "Sarcoma doses come to mind for retroperitoneal masses, but neuroblastoma is far more radiosensitive and these are toddlers."
+            }
+          ],
+          "D": [
+            {
+              "text": "Residual disease after high-dose chemotherapy is exactly where local control matters; RT is not omitted."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Prospective data (ANBL0532) show no local-control gain from 36 Gy, and retrospective series disagree. "
+          },
+          {
+            "text": "21.6 Gy is the standard",
+            "bold": true
+          },
+          {
+            "text": "; the boost question is being "
+          },
+          {
+            "text": "randomised in HR-NBL2",
+            "bold": true
+          },
+          {
+            "text": ". After "
+          },
+          {
+            "text": "busulfan",
+            "bold": true
+          },
+          {
+            "text": ", higher doses also raise cord and bowel risk, so a boost needs a tumour-board decision."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Residual after transplant: still 21.6 Gy unless on a trial."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No longer standard."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Far too high."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 92 (Neuroblastoma)"
+          },
+          {
+            "source": "SIOPEN HR-NBL2 (NCT04221035)"
+          },
+          {
+            "source": "Casey DL et al, Pediatr Blood Cancer 2018"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "neuroblastoma",
+        "boost",
+        "dose"
+      ],
+      "teaches": [
+        "b-nh-boostdebate",
+        "b-nh-trap-boost"
+      ]
+    },
+    {
+      "id": "q-nh-ctv",
+      "stem": [
+        {
+          "text": "After induction, a left adrenal neuroblastoma shrank but still encased the left renal artery and extended behind the crus; it was then resected. On which image should the GTV be based?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The diagnostic scan before chemotherapy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The post-induction, pre-operative scan, adjusted with surgical and pathology findings"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The post-operative planning CT only, as the tumour bed"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The end-of-induction 123I-MIBG scan alone"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Using the largest volume feels safest, but protocols do not irradiate the volume chemotherapy has already cleared; it would add kidney and bowel dose."
+            }
+          ],
+          "C": [
+            {
+              "text": "A tumour-bed volume works in some adult sites, but the post-operative CT cannot show where the tumour touched the vessels."
+            }
+          ],
+          "D": [
+            {
+              "text": "MIBG SPECT can help, but its resolution is too poor to define the GTV alone."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The GTV is the "
+          },
+          {
+            "text": "post-induction, pre-surgery",
+            "bold": true
+          },
+          {
+            "text": " tumour (fused to the planning CT), "
+          },
+          {
+            "text": "expanded",
+            "bold": true
+          },
+          {
+            "text": " where the operation note or pathology shows more disease, including "
+          },
+          {
+            "text": "retrocrural",
+            "bold": true
+          },
+          {
+            "text": " and perivascular extension, and trimmed where displaced organs have moved back."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Draw what was left after chemo, before the knife."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too large."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Misses contact surfaces."
+            }
+          ],
+          "D": [
+            {
+              "text": "Adjunct only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 92 (Neuroblastoma)"
+          },
+          {
+            "source": "COG ANBL1531 radiotherapy guidelines"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neuroblastoma",
+        "target volume"
+      ],
+      "teaches": [
+        "b-nh-volumes"
+      ]
+    },
+    {
+      "id": "q-nh-spleen",
+      "stem": [
+        {
+          "text": "You are planning 21.6 Gy to a left suprarenal neuroblastoma bed that lies against the splenic hilum. What spleen goal does the SIOPE paediatric radiation oncology working group suggest where coverage allows?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Maximum under 5 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Mean under about 10 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "V20 under 50%"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No limit: the spleen is not radiosensitive"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A very low maximum feels protective, but it would be unreachable next to the target."
+            }
+          ],
+          "C": [
+            {
+              "text": "V20 limits are used for lungs, so a percentage-volume number feels familiar."
+            }
+          ],
+          "D": [
+            {
+              "text": "The spleen was long ignored, which is why this feels true; its immune function is dose-sensitive."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "SIOPE (Arunagiri, Eur J Cancer 2021) treats the spleen as an organ at risk and suggests a "
+          },
+          {
+            "text": "mean dose under about 10 Gy",
+            "bold": true
+          },
+          {
+            "text": " where target coverage allows, to limit hyposplenism and late infection risk. Record the dose so vaccination and prophylaxis can be considered."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Spleen: mean under 10, then think vaccines."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the guideline."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lung-style metric."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 92 (Neuroblastoma)"
+          },
+          {
+            "source": "Arunagiri N et al, Eur J Cancer 2021;143:1-10"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neuroblastoma",
+        "organs at risk"
+      ],
+      "teaches": [
+        "b-nh-oar",
+        "b-nh-oartab"
+      ]
+    },
+    {
+      "id": "q-nh-mets",
+      "stem": [
+        {
+          "text": "A 3-year-old on a COG high-risk protocol has three bone sites still MIBG-avid at the end of induction. What does the COG approach recommend, and how does SIOPEN differ?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "COG: 21.6 Gy to each persisting site; SIOPEN: no metastatic site RT"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Both groups: 36 Gy to each site"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "COG: no metastatic RT; SIOPEN: 21.6 Gy to each site"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Both groups: TBI 12 Gy"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "36 Gy is the old boost dose for the primary, not a metastatic dose."
+            }
+          ],
+          "C": [
+            {
+              "text": "This reverses the two groups' practice."
+            }
+          ],
+          "D": [
+            {
+              "text": "TBI once featured in consolidation and reduced relapse in avid sites, but its toxicity ended its use."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "COG irradiates metastatic sites "
+          },
+          {
+            "text": "still MIBG-avid after induction",
+            "bold": true
+          },
+          {
+            "text": " with "
+          },
+          {
+            "text": "21.6 Gy",
+            "bold": true
+          },
+          {
+            "text": " (not mandated when five or more persist). "
+          },
+          {
+            "text": "SIOPEN does not",
+            "bold": true
+          },
+          {
+            "text": ", because no randomised evidence shows benefit. TBI is no longer used."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "COG zaps leftover MIBG spots; SIOPEN watches."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong dose."
+            }
+          ],
+          "C": [
+            {
+              "text": "Reversed."
+            }
+          ],
+          "D": [
+            {
+              "text": "TBI abandoned."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 92 (Neuroblastoma)"
+          },
+          {
+            "source": "Keshwani K et al, J Cancer Metastasis Treat 2023 (SIOPEN RT committee)"
+          },
+          {
+            "source": "Polishchuk AL et al, IJROBP 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neuroblastoma",
+        "metastatic site RT"
+      ],
+      "teaches": [
+        "b-nh-mets"
+      ]
+    },
+    {
+      "id": "q-nh-protocol",
+      "stem": [
+        {
+          "text": "Which change in high-risk neuroblastoma care came from a randomised SIOPEN trial?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Busulfan-melphalan replaced carboplatin-etoposide-melphalan as high-dose chemotherapy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Tandem transplant replaced single transplant"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The 14.4 Gy boost was removed"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Dinutuximab with GM-CSF and IL-2 was shown to improve EFS"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Tandem transplant came from a randomised trial, but a COG one (ANBL0532)."
+            }
+          ],
+          "C": [
+            {
+              "text": "The boost was removed by COG after a non-randomised comparison."
+            }
+          ],
+          "D": [
+            {
+              "text": "ANBL0032 was COG; SIOPEN later found IL-2 added toxicity without benefit."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "HR-NBL1/SIOPEN (Ladenstein, Lancet Oncol 2017) showed "
+          },
+          {
+            "text": "BuMel",
+            "bold": true
+          },
+          {
+            "text": " gave better EFS and fewer serious toxicities than "
+          },
+          {
+            "text": "CEM",
+            "bold": true
+          },
+          {
+            "text": ". Tandem transplant (ANBL0532) and the boost decision were COG; the dinutuximab with cytokines result was ANBL0032 (COG)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "BuMel is SIOPEN's; tandem is COG's."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "COG trial."
+            }
+          ],
+          "C": [
+            {
+              "text": "COG, not randomised."
+            }
+          ],
+          "D": [
+            {
+              "text": "COG trial."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 92 (Neuroblastoma)"
+          },
+          {
+            "source": "Ladenstein R et al, Lancet Oncol 2017;18:500-514"
+          },
+          {
+            "source": "Park JR et al, JAMA 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neuroblastoma",
+        "trials"
+      ],
+      "teaches": [
+        "b-nh-steps"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nh-seq",
+      "front": [
+        {
+          "text": "High-risk neuroblastoma: order of treatment?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Induction chemo, surgery, high-dose chemo with stem cells, RT, anti-GD2 immunotherapy plus isotretinoin."
+        }
+      ],
+      "sourceBlockId": "b-nh-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-bumel",
+      "front": [
+        {
+          "text": "HR-NBL1 high-dose chemotherapy result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Busulfan-melphalan better EFS than CEM (Ladenstein 2017)."
+        }
+      ],
+      "sourceBlockId": "b-nh-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-tandem",
+      "front": [
+        {
+          "text": "ANBL0532 transplant result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tandem transplant beat single: 3-year EFS about 62% vs 48% (Park JAMA 2019)."
+        }
+      ],
+      "sourceBlockId": "b-nh-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-tbi",
+      "front": [
+        {
+          "text": "Why is TBI no longer used in neuroblastoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Unacceptable late toxicity in young children (growth, endocrine, lung, second cancers)."
+        }
+      ],
+      "sourceBlockId": "b-nh-tbi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-dose",
+      "front": [
+        {
+          "text": "Standard primary-site dose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "21.6 Gy in 12 fractions of 1.8 Gy (COG and HR-NBL2); HR-NBL1 used 21 Gy in 14 fractions of 1.5 Gy."
+        }
+      ],
+      "sourceBlockId": "b-nh-std",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-0532",
+      "front": [
+        {
+          "text": "ANBL0532 boost result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "14.4 Gy boost (36 Gy) to gross residual: local progression 16.3% vs 10.6% without (A3973), not significant; boost dropped."
+        }
+      ],
+      "sourceBlockId": "b-nh-0532",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-hrnbl2",
+      "front": [
+        {
+          "text": "Which trial randomises the boost for residual primary?"
+        }
+      ],
+      "back": [
+        {
+          "text": "SIOPEN HR-NBL2 (macroscopic residual only): 21.6 Gy alone vs 21.6 Gy plus a 14.4 Gy boost in 8 fractions (36 Gy in 20)."
+        }
+      ],
+      "sourceBlockId": "b-nh-boostdebate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-gtv",
+      "front": [
+        {
+          "text": "Which scan defines the primary-site GTV?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Post-induction, pre-surgery imaging, enlarged by surgical and pathology findings."
+        }
+      ],
+      "sourceBlockId": "b-nh-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-ctv",
+      "front": [
+        {
+          "text": "Neuroblastoma CTV margin (Perez 8e)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "5 to 10 mm, edited off uninvolved bone and organs; keep all vessel contact surfaces."
+        }
+      ],
+      "sourceBlockId": "b-nh-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-spleen",
+      "front": [
+        {
+          "text": "Spleen dose goal in paediatric RT (SIOPE)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mean under about 10 Gy where coverage allows."
+        }
+      ],
+      "sourceBlockId": "b-nh-oartab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-vert",
+      "front": [
+        {
+          "text": "How to avoid scoliosis in abdominal RT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Keep the dose symmetric across each vertebral body (whole width or none in the high-dose region)."
+        }
+      ],
+      "sourceBlockId": "b-nh-oartab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-cord",
+      "front": [
+        {
+          "text": "Cord dose caution in neuroblastoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "After busulfan, keep the cord maximum lower (about 30 Gy) if boosting."
+        }
+      ],
+      "sourceBlockId": "b-nh-oartab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-pbs",
+      "front": [
+        {
+          "text": "Why pencil-beam over double-scattered protons?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Conforms to concave targets, fewer milled devices, faster planning."
+        }
+      ],
+      "sourceBlockId": "b-nh-protons",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-beams",
+      "front": [
+        {
+          "text": "Preferred proton beam angles for abdominal neuroblastoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Posterior and posterior-oblique, to avoid traversing gas-filled bowel."
+        }
+      ],
+      "sourceBlockId": "b-nh-protons",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-mets",
+      "front": [
+        {
+          "text": "COG vs SIOPEN metastatic site RT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "COG: 21.6 Gy to sites MIBG-avid after induction (not mandated if 5 or more). SIOPEN: none."
+        }
+      ],
+      "sourceBlockId": "b-nh-mets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nh-mskfx",
+      "front": [
+        {
+          "text": "MSK hyperfractionated primary-site schedule?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1.5 Gy twice daily to 21 Gy (14 fractions); an 18 Gy in 12 twice-daily pilot also had no in-field failures."
+        }
+      ],
+      "sourceBlockId": "b-nh-std",
+      "kind": "manual"
+    }
+  ]
+}

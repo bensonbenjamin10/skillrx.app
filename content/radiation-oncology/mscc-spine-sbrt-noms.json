@@ -1,0 +1,2105 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "mscc-spine-sbrt-noms",
+    "title": "Spinal metastases: SINS, NOMS, prognosis, spine SBRT and reirradiation",
+    "book": "perez-brady-8e",
+    "chapter": 102,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 42
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "Spinal Instability Neoplastic Score",
+      "NOMS framework",
+      "Spine SBRT",
+      "SC.24 trial",
+      "RTOG 0631",
+      "Spine reirradiation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 6460,
+      "to": 6493
+    },
+    "guidelines": [
+      "ASTRO guideline: EBRT for symptomatic bone metastases (Alcorn, Pract Radiat Oncol 2024)",
+      "ESTRO clinical practice guideline: SBRT for spine metastases (2024)",
+      "NICE guideline NG234: Spinal metastases and metastatic spinal cord compression (2023)",
+      "HyTEC spinal cord dose tolerance to SBRT (Sahgal, IJROBP 2021)",
+      "ISRC spine SBRT target volumes (Cox, IJROBP 2012); postoperative (Redmond, IJROBP 2017)",
+      "SPINO response assessment (Laufer, Neuro Oncol 2018)",
+      "CTCAE v5.0 (NCI, 2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T09:00:00Z"
+  },
+  "warmup": [
+    "q-sb-sins",
+    "q-sb-sc24"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sb-sins",
+      "level": 1,
+      "text": "Is the spine stable? The SINS score",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sb-why",
+      "content": [
+        {
+          "text": "A spinal metastasis threatens a patient in three separate ways: "
+        },
+        {
+          "text": "pain",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "epidural compression of the cord",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "mechanical collapse",
+          "bold": true
+        },
+        {
+          "text": ". Radiation treats the tumour but cannot restore a spine that has lost its strength, so stability is judged separately and early. The "
+        },
+        {
+          "text": "Spinal Instability Neoplastic Score (SINS)",
+          "bold": true
+        },
+        {
+          "text": ", built by the Spine Oncology Study Group (Fisher, Spine 2010), adds six clinical and imaging items. Its main job is triage: it tells the radiation oncologist "
+        },
+        {
+          "text": "when to call a spine surgeon",
+          "bold": true
+        },
+        {
+          "text": " before treating."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sb-sins",
+      "caption": "SINS: the six items and their points (Fisher 2010)",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "b-sb-sins-r1",
+          "cells": [
+            [
+              {
+                "text": "Where in the spine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Junctions (occiput to C2, C7 to T2, T11 to L1, L5 to S1): 3; mobile segments (C3 to C6, L2 to L4): 2; semi-rigid thoracic T3 to T10: 1; rigid sacrum S2 to S5: 0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-sins-r2",
+          "cells": [
+            [
+              {
+                "text": "Pain",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mechanical pain (better lying down, worse with movement or loading): 3; occasional non-mechanical pain: 1; no pain: 0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-sins-r3",
+          "cells": [
+            [
+              {
+                "text": "Bone quality of the lesion",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Lytic: 2; mixed: 1; blastic: 0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-sins-r4",
+          "cells": [
+            [
+              {
+                "text": "Alignment on imaging",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Subluxation or translation: 4; new kyphosis or scoliosis: 2; normal: 0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-sins-r5",
+          "cells": [
+            [
+              {
+                "text": "Vertebral body collapse",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "More than 50%: 3; less than 50%: 2; no collapse but over half the body involved: 1; none of these: 0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-sins-r6",
+          "cells": [
+            [
+              {
+                "text": "Posterolateral elements (facet, pedicle, costovertebral joint)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Both sides involved: 3; one side: 1; neither: 0"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-sins-read",
+      "content": [
+        {
+          "text": "The total runs from 0 to 18. "
+        },
+        {
+          "text": "0 to 6: stable. 7 to 12: potentially unstable (indeterminate). 13 to 18: unstable.",
+          "bold": true
+        },
+        {
+          "text": " A score of "
+        },
+        {
+          "text": "7 or more",
+          "bold": true
+        },
+        {
+          "text": " should prompt a "
+        },
+        {
+          "text": "surgical opinion",
+          "bold": true
+        },
+        {
+          "text": "; 13 or more usually means stabilisation (open fixation, percutaneous screws or cement) before or alongside radiation. The score is reliable between radiation oncologists, surgeons and radiologists, which makes it a common language. Two items carry the most weight in practice: "
+        },
+        {
+          "text": "mechanical pain",
+          "bold": true
+        },
+        {
+          "text": ", the clinical marker of instability that radiation cannot fix, and "
+        },
+        {
+          "text": "alignment",
+          "bold": true
+        },
+        {
+          "text": ". NICE NG234 (2023) endorses a validated score such as SINS as part of, not instead of, a full clinical assessment."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-sb-sins-mn",
+      "mnemonic": "SINS = 'Location, Pain, Bone, Alignment, Collapse, Posterior'",
+      "expansion": [
+        {
+          "text": "L",
+          "bold": true
+        },
+        {
+          "text": "ocation, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "ain, "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": "one quality, "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "lignment, "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "ollapse, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "osterolateral elements: 'Lazy People Break All Collapsing Posts'. Scores "
+        },
+        {
+          "text": "7 and above",
+          "bold": true
+        },
+        {
+          "text": " go to the surgeon."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sb-sins",
+      "questionId": "q-sb-sins"
+    },
+    {
+      "type": "trap",
+      "id": "b-sb-trap-mech",
+      "title": "Where people go wrong: treating mechanical pain with radiation alone",
+      "content": [
+        {
+          "text": "Pain that is "
+        },
+        {
+          "text": "absent lying still and severe on sitting or turning",
+          "bold": true
+        },
+        {
+          "text": " is a sign of instability. Radiation will shrink the tumour and help biological pain, but it will not stop a collapsing vertebra from hurting. Ask the history carefully, score SINS, and get the spine surgeon or interventional radiologist involved before you book the simulation."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sb-noms",
+      "level": 1,
+      "text": "Putting it together: NOMS, LMNOP and prognosis",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sb-noms",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "NOMS framework",
+          "bold": true
+        },
+        {
+          "text": " (Memorial Sloan Kettering; Laufer, Oncologist 2013) turns four questions into a plan. "
+        },
+        {
+          "text": "N, neurological:",
+          "bold": true
+        },
+        {
+          "text": " the ESCC grade on MRI plus myelopathy or radiculopathy. "
+        },
+        {
+          "text": "O, oncological:",
+          "bold": true
+        },
+        {
+          "text": " how sensitive the histology is to conventional radiation. "
+        },
+        {
+          "text": "M, mechanical:",
+          "bold": true
+        },
+        {
+          "text": " stability, judged by SINS and mechanical pain, decided on its own: an unstable spine is stabilised whatever the other answers. "
+        },
+        {
+          "text": "S, systemic:",
+          "bold": true
+        },
+        {
+          "text": " extent of disease, fitness for surgery and expected survival. The ESCC scale itself is set out in 'Metastatic spinal cord compression: recognition, steroids, surgery and radiation dose'."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sb-radiosens",
+      "caption": "Histology and conventional radiation in NOMS",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Tumours"
+      ],
+      "rows": [
+        {
+          "id": "b-sb-radiosens-r1",
+          "cells": [
+            [
+              {
+                "text": "Radiosensitive",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Lymphoma, myeloma, seminoma; breast, prostate, ovarian and neuroendocrine carcinoma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-radiosens-r2",
+          "cells": [
+            [
+              {
+                "text": "Radioresistant",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Renal cell, thyroid, hepatocellular, colorectal and non-small cell lung carcinoma, sarcoma, melanoma"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sb-alg",
+      "title": "NOMS: choosing treatment for a spinal metastasis",
+      "nodes": [
+        {
+          "id": "n-mech",
+          "text": "Mechanically unstable (SINS 13 or more, or 7 to 12 with mechanical pain judged unstable)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Stabilise first (open fixation, percutaneous screws or cement augmentation) if the patient can tolerate it, then radiation chosen by the next questions."
+            },
+            {
+              "label": "No",
+              "to": "n-neuro"
+            }
+          ]
+        },
+        {
+          "id": "n-neuro",
+          "text": "High-grade epidural compression (ESCC 2 or 3)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-hs"
+            },
+            {
+              "label": "No",
+              "to": "n-ls"
+            }
+          ]
+        },
+        {
+          "id": "n-hs",
+          "text": "Radiosensitive histology?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Conventional radiation (for example 20 Gy in 5 or 30 Gy in 10) with steroids; systemic therapy for lymphoma, myeloma, seminoma."
+            },
+            {
+              "label": "No",
+              "to": "n-fit"
+            }
+          ]
+        },
+        {
+          "id": "n-fit",
+          "text": "Fit for surgery with a worthwhile expected survival?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Separation surgery (decompression with fixation), then postoperative SBRT."
+            },
+            {
+              "label": "No",
+              "outcome": "Conventional radiation (8 Gy in 1 if survival is short) with steroids and best supportive care."
+            }
+          ]
+        },
+        {
+          "id": "n-ls",
+          "text": "Low-grade compression (ESCC 0 to 1c): radiosensitive histology?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Conventional radiation; SBRT only for selected long survivors or oligometastatic disease."
+            },
+            {
+              "label": "No",
+              "outcome": "SBRT (for example 24 Gy in 2) if fit for it; conventional radiation if survival is short."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-prog",
+      "content": [
+        {
+          "text": "Every one of these decisions depends on "
+        },
+        {
+          "text": "expected survival",
+          "bold": true
+        },
+        {
+          "text": ". Classic scores (Tokuhashi and its revision, Tomita, Bauer and modified Bauer, Katagiri, van der Linden) rest on primary site, performance status, visceral and bone metastases and neurology. "
+        },
+        {
+          "text": "Rades",
+          "bold": true
+        },
+        {
+          "text": " built a score for patients given radiation for MSCC from six factors: "
+        },
+        {
+          "text": "tumour type, interval from cancer diagnosis to MSCC, other bone metastases, visceral metastases, walking status before radiation and how fast the motor deficit developed",
+          "bold": true
+        },
+        {
+          "text": "; the low, middle and high score groups separate 6-month survival well, and SCORE-2 used it to select patients. For surgical candidates, the "
+        },
+        {
+          "text": "SORG machine-learning algorithm",
+          "bold": true
+        },
+        {
+          "text": " predicts 90-day and 1-year survival from age, performance status, primary tumour, number of spinal metastases, lung, liver and brain metastases, prior systemic therapy, white cell count and haemoglobin, and has been validated externally. Use a validated tool and write the estimate down; doctors tend to overestimate survival."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-lmnop",
+      "content": [
+        {
+          "text": "Other frameworks ask the same questions in a different order. "
+        },
+        {
+          "text": "LMNOP",
+          "bold": true
+        },
+        {
+          "text": " (Fourney and the International Spine Oncology Consortium) lists "
+        },
+        {
+          "text": "L",
+          "bold": true
+        },
+        {
+          "text": "evels involved and their location, "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "echanical stability (SINS), "
+        },
+        {
+          "text": "N",
+          "bold": true
+        },
+        {
+          "text": "eurology (deficit and epidural extent), "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "ncology (histology, radiosensitivity, systemic options) and "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "atient factors (fitness, prognosis, wishes and response to earlier treatment). It adds the number of levels and the patient's own goals, which matter for long multi-level disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sb-noms",
+      "questionId": "q-sb-noms"
+    },
+    {
+      "type": "question",
+      "id": "b-q-sb-prog",
+      "questionId": "q-sb-prog"
+    },
+    {
+      "type": "heading",
+      "id": "h-sb-trials",
+      "level": 1,
+      "text": "Spine SBRT versus conventional radiation: the trials",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sb-sbrt-what",
+      "content": [
+        {
+          "text": "Spine SBRT",
+          "bold": true
+        },
+        {
+          "text": " gives a high dose in 1 to 5 fractions to the involved vertebra with a steep fall-off at the cord, using daily image guidance accurate to about a millimetre. Single-arm series report pain response around 80% and 1-year local control around 90%. The question was whether it beats a simple 8 Gy or 20 Gy in 5. Three randomised trials gave mixed answers that are worth knowing in detail."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sb-trials",
+      "caption": "Randomised trials of SBRT versus conventional radiation for painful spinal metastases",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Design",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "b-sb-trials-r1",
+          "cells": [
+            [
+              {
+                "text": "SC.24 (Sahgal, Lancet Oncol 2021), phase 2/3, Canada and Australia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "229 patients with solid tumours (seminoma and small cell lung cancer excluded), 1 to 3 consecutive segments, "
+              },
+              {
+                "text": "SINS 12 or less",
+                "bold": true
+              },
+              {
+                "text": ", no neurological deficit from epidural compression, no prior radiation to the site, ECOG 0 to 2; "
+              },
+              {
+                "text": "24 Gy in 2",
+                "bold": true
+              },
+              {
+                "text": " SBRT vs "
+              },
+              {
+                "text": "20 Gy in 5",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Complete pain response at 3 months "
+              },
+              {
+                "text": "35% vs 14%",
+                "bold": true
+              },
+              {
+                "text": ", still better at 6 months (32% vs 16%); no myelopathy; fractures 11% vs 17% (not significantly different)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-trials-r2",
+          "cells": [
+            [
+              {
+                "text": "SC.24 mature analysis (Zeng, IJROBP 2022)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Same patients, longer follow-up"
+              }
+            ],
+            [
+              {
+                "text": "Local failure about 6% vs 28% at 1 year and 15% vs 36% at 2 years; reirradiation at 1 year about 2% vs 16%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-trials-r3",
+          "cells": [
+            [
+              {
+                "text": "NRG/RTOG 0631 (Ryu, JAMA Oncol 2023), phase 3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "339 patients, 1 to 3 sites, randomised 2:1 to "
+              },
+              {
+                "text": "16 or 18 Gy in 1",
+                "bold": true
+              },
+              {
+                "text": " SRS (vertebra only) vs "
+              },
+              {
+                "text": "8 Gy in 1",
+                "bold": true
+              },
+              {
+                "text": " (vertebra plus one above and below); SINS not used for selection"
+              }
+            ],
+            [
+              {
+                "text": "Pain response at 3 months "
+              },
+              {
+                "text": "41% vs 61%",
+                "bold": true
+              },
+              {
+                "text": ": SRS not better, numerically worse; fractures at 2 years about 20% in both; no clinical myelopathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-trials-r4",
+          "cells": [
+            [
+              {
+                "text": "Sprave (Radiother Oncol 2018), Heidelberg, phase 2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "55 patients; "
+              },
+              {
+                "text": "24 Gy in 1",
+                "bold": true
+              },
+              {
+                "text": " SBRT vs "
+              },
+              {
+                "text": "30 Gy in 10",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pain response not different at 3 months, better with SBRT at 6 months and later; more new fractures with SBRT (5 of 18 vs 1 of 20 at 6 months)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-why-differ",
+      "content": [
+        {
+          "text": "Why did SC.24 succeed where RTOG 0631 failed? SC.24 chose a "
+        },
+        {
+          "text": "two-fraction",
+          "bold": true
+        },
+        {
+          "text": " schedule with a higher biological dose, measured "
+        },
+        {
+          "text": "complete",
+          "bold": true
+        },
+        {
+          "text": " pain response (a stricter endpoint that SBRT is more likely to win), used a mature multi-centre SBRT quality programme with central review, and treated slightly more radioresistant and more painful disease. RTOG 0631 used "
+        },
+        {
+          "text": "overall",
+          "bold": true
+        },
+        {
+          "text": " pain response, a single fraction, and included patients whose pain could also respond to 8 Gy. Pooled analyses agree: SBRT improves "
+        },
+        {
+          "text": "complete",
+          "bold": true
+        },
+        {
+          "text": " pain response and "
+        },
+        {
+          "text": "local control",
+          "bold": true
+        },
+        {
+          "text": " but not overall pain response or survival. A large meta-analysis of de novo spine SBRT prepared for the ESTRO guideline (Guninski, Radiother Oncol 2024; 69 studies, over 5,700 patients) reported overall pain response about 83%, 1-year local control about 94%, fracture about 9%, pain flare about 6% and almost no myelopathy, with wide variation between studies."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sb-astro",
+      "content": [
+        {
+          "text": "ASTRO 2024",
+          "bold": true
+        },
+        {
+          "text": " conditionally recommends "
+        },
+        {
+          "text": "SBRT over conventional radiation",
+          "bold": true
+        },
+        {
+          "text": " for spinal metastases in patients with good performance status who do "
+        },
+        {
+          "text": "not need surgery",
+          "bold": true
+        },
+        {
+          "text": " and have "
+        },
+        {
+          "text": "no neurological deficit",
+          "bold": true
+        },
+        {
+          "text": ", naming "
+        },
+        {
+          "text": "24 Gy in 2",
+          "bold": true
+        },
+        {
+          "text": " and accepting other SBRT schedules. The "
+        },
+        {
+          "text": "ESTRO clinical practice guideline on spine SBRT (2024)",
+          "bold": true
+        },
+        {
+          "text": " and NICE NG234 point to the same patients: good expected survival, limited spinal disease (NICE: up to 3 discrete metastases) or oligometastatic disease, radioresistant histology, and non-mechanical pain. For everyone else, "
+        },
+        {
+          "text": "8 Gy in 1",
+          "bold": true
+        },
+        {
+          "text": " remains the standard for an uncomplicated painful vertebra."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sb-sc24",
+      "questionId": "q-sb-sc24"
+    },
+    {
+      "type": "question",
+      "id": "b-q-sb-0631",
+      "questionId": "q-sb-0631"
+    },
+    {
+      "type": "heading",
+      "id": "h-sb-tech",
+      "level": 1,
+      "text": "Delivering spine SBRT safely",
+      "minutes": 10
+    },
+    {
+      "type": "list",
+      "id": "b-sb-program",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "b-sb-program-i1",
+          "text": [
+            {
+              "text": "A team, not a machine:",
+              "bold": true
+            },
+            {
+              "text": " radiation oncologist, physicist, dosimetrist, therapists, spine surgeon and neuroradiologist, with agreed protocols (AAPM safe-practice guidance; ESTRO 2024)."
+            }
+          ]
+        },
+        {
+          "id": "b-sb-program-i2",
+          "text": [
+            {
+              "text": "Immobilisation:",
+              "bold": true
+            },
+            {
+              "text": " a full-body vacuum cushion or a thermoplastic mask for cervical and upper thoracic levels; comfort matters because treatments take longer."
+            }
+          ]
+        },
+        {
+          "id": "b-sb-program-i3",
+          "text": [
+            {
+              "text": "Imaging:",
+              "bold": true
+            },
+            {
+              "text": " a thin-slice planning CT fused with "
+            },
+            {
+              "text": "MRI",
+              "bold": true
+            },
+            {
+              "text": " (T1 and T2, or MR simulation) to draw the tumour, the cord and the thecal sac; "
+            },
+            {
+              "text": "CT myelography",
+              "bold": true
+            },
+            {
+              "text": " when metal or MRI contraindication obscures the cord."
+            }
+          ]
+        },
+        {
+          "id": "b-sb-program-i4",
+          "text": [
+            {
+              "text": "Delivery:",
+              "bold": true
+            },
+            {
+              "text": " cone-beam CT before each fraction, ideally a "
+            },
+            {
+              "text": "six-degrees-of-freedom couch",
+              "bold": true
+            },
+            {
+              "text": " to correct rotations, and monitoring for movement during the fraction; patient-specific plan QA before the first fraction."
+            }
+          ]
+        },
+        {
+          "id": "b-sb-program-i5",
+          "text": [
+            {
+              "text": "Priority rule:",
+              "bold": true
+            },
+            {
+              "text": " set the organ limits before planning, and give the "
+            },
+            {
+              "text": "cord or thecal sac limit priority over target coverage",
+              "bold": true
+            },
+            {
+              "text": ". Underdosing a sliver of epidural tumour is accepted; myelopathy is not."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-contour",
+      "content": [
+        {
+          "text": "Target volumes follow consensus atlases. For an "
+        },
+        {
+          "text": "intact vertebra",
+          "bold": true
+        },
+        {
+          "text": " (International Spine Radiosurgery Consortium, Cox IJROBP 2012) the GTV is the visible tumour including epidural and paraspinal parts; the CTV adds the "
+        },
+        {
+          "text": "abnormal marrow",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "neighbouring anatomical sectors",
+          "bold": true
+        },
+        {
+          "text": " of the vertebra into which marrow tumour spreads (for a body lesion: the whole body, plus the pedicle on the side of an off-centre tumour); a circumferential 'donut' CTV is used only when tumour surrounds the canal. The PTV margin is small, "
+        },
+        {
+          "text": "about 2 mm or less",
+          "bold": true
+        },
+        {
+          "text": ", edited off the cord. "
+        },
+        {
+          "text": "After surgery",
+          "bold": true
+        },
+        {
+          "text": " (Redmond, IJROBP 2017) the CTV covers the "
+        },
+        {
+          "text": "whole preoperative extent",
+          "bold": true
+        },
+        {
+          "text": " of disease in bone and epidural space plus the adjacent sectors, guided by the preoperative MRI; the hardware and incision are not targets in themselves. "
+        },
+        {
+          "text": "Sacral",
+          "bold": true
+        },
+        {
+          "text": " lesions have their own sector rules (Dunne, Radiother Oncol 2020)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sb-dose",
+      "caption": "Common spine SBRT schedules and cord limits",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Practice"
+      ],
+      "rows": [
+        {
+          "id": "b-sb-dose-r1",
+          "cells": [
+            [
+              {
+                "text": "Intact vertebra, no compression",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "24 Gy in 2 (SC.24); 16 to 24 Gy in 1; 27 Gy in 3; 30 to 35 Gy in 5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-dose-r2",
+          "cells": [
+            [
+              {
+                "text": "After separation surgery",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "24 Gy in 2, 27 Gy in 3 or 30 Gy in 5 to the postoperative CTV"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-dose-r3",
+          "cells": [
+            [
+              {
+                "text": "Cord maximum, de novo (HyTEC, Sahgal IJROBP 2021)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 12.4 to 14 Gy in 1, 17 Gy in 2, 20.3 Gy in 3, 23 Gy in 4, 25.3 Gy in 5 (applied to the cord or a thecal-sac PRV), for a myelopathy risk of about 1 to 5%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-dose-r4",
+          "cells": [
+            [
+              {
+                "text": "Cauda equina and sacral plexus",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Somewhat higher limits than the cord; use the ASTRO 2024 or HyTEC tables for the fraction number chosen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-sb-dose-r5",
+          "cells": [
+            [
+              {
+                "text": "Oesophagus, bowel, skin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Avoid circumferential high dose to the oesophagus (fistula risk, worse after anthracyclines or gemcitabine); respect bowel and skin point limits"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-tox",
+      "content": [
+        {
+          "text": "The main late risk is "
+        },
+        {
+          "text": "vertebral compression fracture (VCF)",
+          "bold": true
+        },
+        {
+          "text": ", in about 10 to 15% of treated segments in large series, most within the first year. It is more likely with "
+        },
+        {
+          "text": "single fractions of 20 Gy or more",
+          "bold": true
+        },
+        {
+          "text": ", a "
+        },
+        {
+          "text": "lytic",
+          "bold": true
+        },
+        {
+          "text": " lesion, an "
+        },
+        {
+          "text": "existing fracture",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "malalignment",
+          "bold": true
+        },
+        {
+          "text": " and a high SINS. Many are painless and need nothing; painful ones respond to cement augmentation. A "
+        },
+        {
+          "text": "pain flare",
+          "bold": true
+        },
+        {
+          "text": " in the first days is common; dexamethasone cover helps (for single 8 Gy, CCTG SC.23 cut flare from about 35% to 26%). "
+        },
+        {
+          "text": "Radiation myelopathy",
+          "bold": true
+        },
+        {
+          "text": " is rare when HyTEC limits are kept. "
+        },
+        {
+          "text": "Plexopathy",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "radiculopathy",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "oesophagitis",
+          "bold": true
+        },
+        {
+          "text": " and, rarely, "
+        },
+        {
+          "text": "oesophageal fistula",
+          "bold": true
+        },
+        {
+          "text": " are the other events to look for, graded by CTCAE v5."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sb-cord",
+      "questionId": "q-sb-cord"
+    },
+    {
+      "type": "text",
+      "id": "b-sb-spino",
+      "content": [
+        {
+          "text": "Response is hard to judge after SBRT: the treated vertebra can look worse on MRI from treatment effect, and pain may come from instability rather than tumour. The "
+        },
+        {
+          "text": "SPINO group",
+          "bold": true
+        },
+        {
+          "text": " (Laufer, Neuro Oncol 2018) recommends recording a fixed set at each visit: "
+        },
+        {
+          "text": "SINS",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "ESCC grade",
+          "bold": true
+        },
+        {
+          "text": " on MRI, a neurological examination (ASIA impairment scale, MRC power, a 10-metre walk), performance status (KPS or ECOG), and patient-reported outcomes (a pain score such as the "
+        },
+        {
+          "text": "Brief Pain Inventory",
+          "bold": true
+        },
+        {
+          "text": ", a general quality-of-life measure such as EQ-5D, and a spine-specific questionnaire). Use the same MRI sequences each time, usually every 2 to 3 months in the first year."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sb-vcf",
+      "questionId": "q-sb-vcf"
+    },
+    {
+      "type": "heading",
+      "id": "h-sb-reirr",
+      "level": 1,
+      "text": "Reirradiation of the spine",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sb-reirr-conv",
+      "content": [
+        {
+          "text": "As patients live longer, more need a "
+        },
+        {
+          "text": "second course",
+          "bold": true
+        },
+        {
+          "text": " at a level already treated. Assess as for a first course (prognosis, stability, compression), then find out "
+        },
+        {
+          "text": "exactly what was given",
+          "bold": true
+        },
+        {
+          "text": ": dose, fractions, field and date. For short expected survival, conventional reirradiation is reasonable: in "
+        },
+        {
+          "text": "CCTG SC.20 (Chow, Lancet Oncol 2014)",
+          "bold": true
+        },
+        {
+          "text": ", 850 patients with painful bone metastases (spine and other sites) were re-treated with "
+        },
+        {
+          "text": "8 Gy in 1 or 20 Gy in multiple fractions",
+          "bold": true
+        },
+        {
+          "text": "; overall pain response at 2 months was 28% vs 32% by intention to treat, which met the non-inferiority margin, and 45% vs 51% among patients who could be assessed, which did not. Single fractions caused less loss of appetite and diarrhoea, so 8 Gy in 1 is a reasonable retreatment for most patients with short survival."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-reirr-cord",
+      "content": [
+        {
+          "text": "For the cord after "
+        },
+        {
+          "text": "conventional",
+          "bold": true
+        },
+        {
+          "text": " courses, a retrospective analysis by "
+        },
+        {
+          "text": "Nieder (IJROBP 2005, updated 2006)",
+          "bold": true
+        },
+        {
+          "text": ", using BED with alpha/beta 2, found a myelopathy risk of "
+        },
+        {
+          "text": "under about 3%",
+          "bold": true
+        },
+        {
+          "text": " when three conditions were met: a "
+        },
+        {
+          "text": "cumulative BED of 135.5 Gy2 or less",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "no single course above 98 Gy2",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "at least 6 months",
+          "bold": true
+        },
+        {
+          "text": " between courses. For example 30 Gy in 10 gives a cord BED of 75 Gy2, and 20 Gy in 5 gives 60 Gy2; adding them gives 135 Gy2, at the limit."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-reirr-sbrt",
+      "content": [
+        {
+          "text": "For patients with a good prognosis, "
+        },
+        {
+          "text": "SBRT reirradiation",
+          "bold": true
+        },
+        {
+          "text": " gives a higher tumour dose while holding the thecal sac to a strict limit. Series report pain relief in about two thirds and local control around 80 to 90%. Sahgal's analysis of reirradiation myelopathy suggested a "
+        },
+        {
+          "text": "cumulative thecal-sac EQD2 (alpha/beta 2) of about 70 Gy or less",
+          "bold": true
+        },
+        {
+          "text": ", an SBRT component of "
+        },
+        {
+          "text": "about 25 Gy EQD2 or less",
+          "bold": true
+        },
+        {
+          "text": ", the SBRT dose making up no more than half the total, and "
+        },
+        {
+          "text": "at least 5 months",
+          "bold": true
+        },
+        {
+          "text": " between courses (Sahgal 2012, carried into HyTEC 2021). From the same data HyTEC derived thecal-sac maximum doses that ASTRO 2024 reproduces: after a conventional first course of 20 Gy in 5 up to 30 Gy in 10 (cord EQD2 about 30 to 37.5 Gy), about "
+        },
+        {
+          "text": "9 Gy in 1, 12.2 Gy in 2, 14.5 Gy in 3, 16.2 Gy in 4 and 18 Gy in 5",
+          "bold": true
+        },
+        {
+          "text": " (the 2 to 5 fraction limits also hold after first courses up to about 43 Gy EQD2). After a full-dose first course of 40 to 50 Gy, single-fraction SBRT reirradiation is not advised. These are point maxima, so they need the same image guidance and QA as a first SBRT course."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sb-reirr",
+      "questionId": "q-sb-reirr"
+    },
+    {
+      "type": "india",
+      "id": "b-sb-india",
+      "content": [
+        {
+          "text": "Spine SBRT in India is available mainly in "
+        },
+        {
+          "text": "larger government, trust and private centres",
+          "bold": true
+        },
+        {
+          "text": " with a linear accelerator capable of cone-beam image guidance and, ideally, a six-degrees-of-freedom couch; AERB licensing and QA requirements apply to every such unit. For most patients, especially on "
+        },
+        {
+          "text": "cobalt-60",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "8 Gy in 1",
+          "bold": true
+        },
+        {
+          "text": " to an uncomplicated painful vertebra remains the sensible standard. Reserve SBRT for patients who will benefit: good performance status, limited spinal disease, radioresistant histology (renal, thyroid, melanoma, sarcoma, hepatocellular), oligometastatic or oligoprogressive disease, and reirradiation in long survivors. Patients often move between centres and cities, so "
+        },
+        {
+          "text": "ask for the previous plan and DVH",
+          "bold": true
+        },
+        {
+          "text": ", not just the discharge summary, before any reirradiation, and give every patient a written record of the dose, fractions and levels treated."
+        }
+      ],
+      "sources": [
+        "AERB Safety Code: Radiotherapy sources, equipment and installations (AERB/RF-MED/SC-1, Rev. 1, 2011)",
+        "ASTRO guideline: EBRT for symptomatic bone metastases (Alcorn, Pract Radiat Oncol 2024)",
+        "ESTRO clinical practice guideline: SBRT for spine metastases (2024)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-sb-summary",
+      "points": [
+        {
+          "id": "b-sb-summary-p1",
+          "text": [
+            {
+              "text": "SINS: location, pain, bone quality, alignment, collapse, posterolateral elements; 0 to 6 stable, 7 to 12 indeterminate, 13 to 18 unstable; 7 or more needs a surgeon."
+            }
+          ]
+        },
+        {
+          "id": "b-sb-summary-p2",
+          "text": [
+            {
+              "text": "NOMS: neurology (ESCC), oncology (radiosensitivity), mechanics (stabilise if unstable), systemic fitness."
+            }
+          ]
+        },
+        {
+          "id": "b-sb-summary-p3",
+          "text": [
+            {
+              "text": "High-grade ESCC + radioresistant + fit: separation surgery then SBRT; radiosensitive: conventional radiation."
+            }
+          ]
+        },
+        {
+          "id": "b-sb-summary-p4",
+          "text": [
+            {
+              "text": "SC.24: 24 Gy in 2 vs 20 Gy in 5, complete pain response 35% vs 14% at 3 months, better local control."
+            }
+          ]
+        },
+        {
+          "id": "b-sb-summary-p5",
+          "text": [
+            {
+              "text": "RTOG 0631: 16 to 18 Gy single SRS not better than 8 Gy for 3-month pain response (41% vs 61%)."
+            }
+          ]
+        },
+        {
+          "id": "b-sb-summary-p6",
+          "text": [
+            {
+              "text": "Cord SBRT limits (HyTEC): about 12.4 to 14 Gy in 1, 17 Gy in 2, 20.3 Gy in 3, 25.3 Gy in 5."
+            }
+          ]
+        },
+        {
+          "id": "b-sb-summary-p7",
+          "text": [
+            {
+              "text": "VCF after SBRT: single 20 Gy or more, lytic, existing fracture, malalignment."
+            }
+          ]
+        },
+        {
+          "id": "b-sb-summary-p8",
+          "text": [
+            {
+              "text": "Conventional reirradiation: cumulative cord BED 135.5 Gy2 or less, each course 98 Gy2 or less, 6 months apart."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sb-sins",
+      "stem": "A patient has a lytic T12 metastasis (junctional) with pain on sitting up that eases lying flat, 30% collapse, normal alignment and tumour in one pedicle. What is the SINS and what does it mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "9: stable, radiation only"
+        },
+        {
+          "key": "B",
+          "text": "11: potentially unstable, get a surgical opinion"
+        },
+        {
+          "key": "C",
+          "text": "13: unstable"
+        },
+        {
+          "key": "D",
+          "text": "7: stable"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Easy to undercount the mechanical pain, which alone scores 3.",
+          "C": "Mechanical pain and collapse feel like instability, but the total stays below 13.",
+          "D": "7 is the threshold, but it is also potentially unstable, not stable."
+        },
+        "whyRight": "Junctional 3 + mechanical pain 3 + lytic 2 + alignment normal 0 + collapse under 50% 2 + unilateral posterolateral 1 = **11**: **potentially unstable**. Any score of 7 or more should go to a spine surgeon before or alongside radiation.",
+        "memoryCues": [
+          "7 or more: call the surgeon."
+        ],
+        "allOptions": {
+          "A": "Miscounted and misread.",
+          "B": "Correct.",
+          "C": "Overcounted.",
+          "D": "Undercounted; 7 is not stable."
+        },
+        "references": [
+          {
+            "source": "Fisher CG et al. Spine 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sins"
+      ],
+      "teaches": [
+        "b-sb-sins",
+        "b-sb-sins-read"
+      ]
+    },
+    {
+      "id": "q-sb-noms",
+      "stem": "A fit 60-year-old with metastatic breast cancer (ER-positive) has T5 ESCC grade 2 compression, mild sensory symptoms, power normal, SINS 4. What does NOMS suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Separation surgery then SBRT"
+        },
+        {
+          "key": "B",
+          "text": "Conventional radiation, for example 20 Gy in 5 or 30 Gy in 10, with steroids"
+        },
+        {
+          "key": "C",
+          "text": "SBRT 24 Gy in 2 alone"
+        },
+        {
+          "key": "D",
+          "text": "Endocrine therapy alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "High-grade compression often means surgery, but NOMS asks about histology first.",
+          "C": "SBRT works well for low-grade disease, but grade 2 compression leaves tumour against the cord.",
+          "D": "Endocrine therapy is slow and does not relieve compression."
+        },
+        "whyRight": "Breast cancer is **radiosensitive** to conventional radiation, the spine is **stable** (SINS 4), and she has no major deficit. In NOMS, high-grade compression from a radiosensitive tumour is treated with **conventional radiation**; separation surgery and SBRT are for radioresistant tumours.",
+        "memoryCues": [
+          "High grade + radiosensitive = conventional RT."
+        ],
+        "allOptions": {
+          "A": "For radioresistant tumours.",
+          "B": "Correct.",
+          "C": "Unsafe dose at the cord.",
+          "D": "Too slow."
+        },
+        "references": [
+          {
+            "source": "Laufer I et al. Oncologist 2013"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "noms"
+      ],
+      "teaches": [
+        "b-sb-radiosens",
+        "b-sb-alg"
+      ]
+    },
+    {
+      "id": "q-sb-prog",
+      "stem": "Which of these is NOT one of the factors in the Rades survival score for patients irradiated for MSCC?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tumour type"
+        },
+        {
+          "key": "B",
+          "text": "Walking status before radiation"
+        },
+        {
+          "key": "C",
+          "text": "Speed of development of motor deficit"
+        },
+        {
+          "key": "D",
+          "text": "Number of fractions planned"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Tumour type is a core factor.",
+          "B": "Walking status is included.",
+          "C": "Time to develop motor deficit is included."
+        },
+        "whyRight": "The Rades score uses **tumour type, interval from diagnosis to MSCC, other bone metastases, visceral metastases, walking status before radiation and the time over which the motor deficit developed**. The schedule is chosen from the score, not part of it.",
+        "memoryCues": [
+          "Rades: tumour, time, bone, viscera, walking, speed."
+        ],
+        "allOptions": {
+          "A": "Included.",
+          "B": "Included.",
+          "C": "Included.",
+          "D": "Correct: not a factor."
+        },
+        "references": [
+          {
+            "source": "Rades D et al. Cancer 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prognosis"
+      ],
+      "teaches": [
+        "b-sb-prog"
+      ]
+    },
+    {
+      "id": "q-sb-sc24",
+      "stem": "In SC.24, what was compared and what was the primary result?",
+      "options": [
+        {
+          "key": "A",
+          "text": "16 Gy in 1 SRS vs 8 Gy in 1; no difference in overall pain response"
+        },
+        {
+          "key": "B",
+          "text": "24 Gy in 2 SBRT vs 20 Gy in 5; complete pain response at 3 months 35% vs 14%"
+        },
+        {
+          "key": "C",
+          "text": "24 Gy in 1 vs 30 Gy in 10; better pain at 3 months"
+        },
+        {
+          "key": "D",
+          "text": "24 Gy in 2 vs 30 Gy in 10; better survival"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That describes RTOG 0631 (16 or 18 Gy), which is easily confused with SC.24.",
+          "C": "That is the Heidelberg (Sprave) trial, whose 3-month result was not significant.",
+          "D": "No SBRT trial has shown better survival for painful spine metastases."
+        },
+        "whyRight": "**SC.24** compared **24 Gy in 2** with **20 Gy in 5** in 229 patients with SINS 12 or less and no neurological deficit from compression; complete pain response at 3 months was **35% vs 14%**, with better local control and fewer reirradiations on longer follow-up. This is the schedule ASTRO 2024 names.",
+        "memoryCues": [
+          "SC.24: 24 in 2 beats 20 in 5."
+        ],
+        "allOptions": {
+          "A": "RTOG 0631.",
+          "B": "Correct.",
+          "C": "Sprave.",
+          "D": "No survival gain."
+        },
+        "references": [
+          {
+            "source": "Sahgal A et al. Lancet Oncol 2021"
+          },
+          {
+            "source": "Zeng KL et al. Int J Radiat Oncol Biol Phys 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sbrt",
+        "trials"
+      ],
+      "teaches": [
+        "b-sb-trials"
+      ]
+    },
+    {
+      "id": "q-sb-0631",
+      "stem": "Which point best explains why RTOG 0631 did not show an SBRT benefit, while SC.24 did?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RTOG 0631 used a lower SBRT dose per fraction"
+        },
+        {
+          "key": "B",
+          "text": "RTOG 0631 measured overall pain response with a single fraction, while SC.24 measured complete response with a two-fraction schedule"
+        },
+        {
+          "key": "C",
+          "text": "RTOG 0631 included patients with cord compression"
+        },
+        {
+          "key": "D",
+          "text": "SC.24 gave chemotherapy with SBRT"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "16 to 18 Gy in 1 is a high dose per fraction; dose per fraction was not the weakness.",
+          "C": "Neither trial enrolled patients with a neurological deficit from cord compression.",
+          "D": "Neither trial was about chemotherapy."
+        },
+        "whyRight": "The trials differ in **endpoint** (overall vs complete pain response), **schedule** (single fraction vs 24 Gy in 2) and quality assurance. SBRT reliably improves **complete** response and **local control**, not overall response, which 8 Gy already gives most patients.",
+        "memoryCues": [
+          "SBRT wins on complete response and control."
+        ],
+        "allOptions": {
+          "A": "Not the reason.",
+          "B": "Correct.",
+          "C": "Not enrolled in either.",
+          "D": "No chemotherapy."
+        },
+        "references": [
+          {
+            "source": "Ryu S et al. JAMA Oncol 2023"
+          },
+          {
+            "source": "Sahgal A et al. Lancet Oncol 2021"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "sbrt",
+        "trials"
+      ],
+      "teaches": [
+        "b-sb-trials",
+        "b-sb-why-differ"
+      ]
+    },
+    {
+      "id": "q-sb-cord",
+      "stem": "You plan 24 Gy in 2 SBRT to a T8 metastasis. The cord abuts the epidural edge of the tumour. What should give way if both cannot be met?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The cord maximum, up to about 20 Gy in 2"
+        },
+        {
+          "key": "B",
+          "text": "Target coverage at the epidural edge, keeping the cord maximum near 17 Gy in 2"
+        },
+        {
+          "key": "C",
+          "text": "The number of fractions, changed to 1"
+        },
+        {
+          "key": "D",
+          "text": "The PTV margin, increased to 5 mm"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Full coverage feels like good treatment, but myelopathy is a catastrophic late effect.",
+          "C": "One fraction gives an even tighter cord limit.",
+          "D": "A larger margin increases the overlap with the cord."
+        },
+        "whyRight": "Spine SBRT gives the **cord or thecal sac limit priority over coverage**. HyTEC sets the cord maximum at about **17 Gy in 2**. A small underdosed epidural rim is accepted; if the gap is too small to treat well, consider separation surgery first.",
+        "memoryCues": [
+          "Cord first, coverage second."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Correct.",
+          "C": "Tighter limit.",
+          "D": "Worse overlap."
+        },
+        "references": [
+          {
+            "source": "Sahgal A et al. Int J Radiat Oncol Biol Phys 2021 (HyTEC)"
+          },
+          {
+            "source": "ASTRO bone metastases guideline 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sbrt",
+        "constraints"
+      ],
+      "teaches": [
+        "b-sb-program",
+        "b-sb-dose"
+      ]
+    },
+    {
+      "id": "q-sb-vcf",
+      "stem": "Which feature most increases the risk of vertebral compression fracture after spine SBRT?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A blastic lesion"
+        },
+        {
+          "key": "B",
+          "text": "A single fraction of 24 Gy to a lytic vertebra with existing collapse"
+        },
+        {
+          "key": "C",
+          "text": "27 Gy in 3 to a stable sclerotic vertebra"
+        },
+        {
+          "key": "D",
+          "text": "Prior bisphosphonate use"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Any metastasis seems fragile, but blastic bone is stronger.",
+          "C": "Fractionated SBRT to a stable vertebra is lower risk.",
+          "D": "Bone-modifying drugs reduce skeletal events rather than causing fractures."
+        },
+        "whyRight": "VCF risk rises with **single fractions of 20 Gy or more**, **lytic** disease, an **existing fracture**, **malalignment** and a high SINS. Choose fractionated SBRT, consider cement first, and watch for pain within the first year.",
+        "memoryCues": [
+          "Big single dose + lytic + collapsed = fracture."
+        ],
+        "allOptions": {
+          "A": "Lower risk.",
+          "B": "Correct.",
+          "C": "Lower risk.",
+          "D": "Protective, if anything."
+        },
+        "references": [
+          {
+            "source": "Sahgal A et al. J Clin Oncol 2013"
+          },
+          {
+            "source": "ASTRO bone metastases guideline 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "toxicity"
+      ],
+      "teaches": [
+        "b-sb-tox"
+      ]
+    },
+    {
+      "id": "q-sb-reirr",
+      "stem": "A man had 30 Gy in 10 to T10 eight months ago. Pain has returned there, without compression; expected survival is about 2 months. What is the most suitable treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No radiation, because the cord has reached tolerance"
+        },
+        {
+          "key": "B",
+          "text": "8 Gy in 1 or 20 Gy in multiple fractions"
+        },
+        {
+          "key": "C",
+          "text": "30 Gy in 10 again"
+        },
+        {
+          "key": "D",
+          "text": "SBRT 24 Gy in 2"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fear of myelopathy is natural, but a modest second course keeps the cumulative BED under 135.5 Gy2.",
+          "C": "Repeating 30 Gy in 10 brings the cord to 150 Gy2, past the Nieder limits.",
+          "D": "SBRT reirradiation suits long survivors, not someone with 2 months."
+        },
+        "whyRight": "For short survival, **conventional reirradiation** is right (SC.20: 8 Gy in 1 non-inferior to 20 Gy in multiple fractions by intention to treat, with less toxicity). The first course gave 75 Gy2 to the cord; 8 Gy in 1 adds 40 Gy2, a total of 115 Gy2, well under **135.5 Gy2**, and more than 6 months have passed.",
+        "memoryCues": [
+          "Short life, simple retreatment."
+        ],
+        "allOptions": {
+          "A": "Undertreats.",
+          "B": "Correct.",
+          "C": "Over the limit.",
+          "D": "Not for short survival."
+        },
+        "references": [
+          {
+            "source": "Chow E et al. Lancet Oncol 2014"
+          },
+          {
+            "source": "Nieder C et al. Int J Radiat Oncol Biol Phys 2005"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "reirradiation"
+      ],
+      "teaches": [
+        "b-sb-reirr-conv",
+        "b-sb-reirr-cord"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sb-sins-bands",
+      "front": "SINS bands?",
+      "back": "0 to 6 stable, 7 to 12 potentially unstable, 13 to 18 unstable.",
+      "sourceBlockId": "b-sb-sins-read",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-sins-items",
+      "front": "Six SINS items?",
+      "back": "Location, pain, bone quality, alignment, collapse, posterolateral elements.",
+      "sourceBlockId": "b-sb-sins",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-sins-mech",
+      "front": "SINS points for mechanical pain?",
+      "back": "3.",
+      "sourceBlockId": "b-sb-sins",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-noms",
+      "front": "NOMS stands for?",
+      "back": "Neurological, Oncological, Mechanical, Systemic.",
+      "sourceBlockId": "b-sb-noms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-radres",
+      "front": "Radioresistant tumours in NOMS?",
+      "back": "Renal, thyroid, HCC, colorectal, NSCLC, sarcoma, melanoma.",
+      "sourceBlockId": "b-sb-radiosens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-highres",
+      "front": "NOMS: high-grade ESCC, radioresistant, fit?",
+      "back": "Separation surgery then SBRT.",
+      "sourceBlockId": "b-sb-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-sorg",
+      "front": "SORG algorithm predicts?",
+      "back": "90-day and 1-year survival for patients having surgery for spinal metastases.",
+      "sourceBlockId": "b-sb-prog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-sc24",
+      "front": "SC.24 primary result?",
+      "back": "24 Gy in 2 vs 20 Gy in 5: complete pain response at 3 months 35% vs 14%.",
+      "sourceBlockId": "b-sb-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-sc24-entry",
+      "front": "SC.24 stability entry rule?",
+      "back": "SINS 12 or less (13 to 18 excluded), with no neurological deficit from compression.",
+      "sourceBlockId": "b-sb-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-0631",
+      "front": "RTOG 0631 primary result?",
+      "back": "16 to 18 Gy SRS vs 8 Gy: pain response at 3 months 41% vs 61% (not superior).",
+      "sourceBlockId": "b-sb-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-astro",
+      "front": "ASTRO 2024 spine SBRT recommendation?",
+      "back": "Conditionally SBRT (24 Gy in 2) over conventional for good PS, no surgery needed, no deficit.",
+      "sourceBlockId": "b-sb-astro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-ptv",
+      "front": "Spine SBRT PTV margin?",
+      "back": "About 2 mm or less, edited off the cord.",
+      "sourceBlockId": "b-sb-contour",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-hytec",
+      "front": "HyTEC cord maximum for 1, 2, 3 and 5 fractions?",
+      "back": "About 12.4 to 14, 17, 20.3 and 25.3 Gy.",
+      "sourceBlockId": "b-sb-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-priority",
+      "front": "Spine SBRT: cord limit or coverage first?",
+      "back": "Cord or thecal sac limit first.",
+      "sourceBlockId": "b-sb-program",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-vcf",
+      "front": "VCF risk factors after SBRT?",
+      "back": "Single 20 Gy or more, lytic lesion, existing fracture, malalignment, high SINS.",
+      "sourceBlockId": "b-sb-tox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-spino",
+      "front": "SPINO: clinician measures after spine SBRT?",
+      "back": "SINS, ESCC grade, neurological exam, performance status (plus patient-reported outcomes).",
+      "sourceBlockId": "b-sb-spino",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-nieder",
+      "front": "Nieder rules for conventional cord reirradiation?",
+      "back": "Cumulative BED 135.5 Gy2 or less, each course 98 Gy2 or less, 6 months or more apart.",
+      "sourceBlockId": "b-sb-reirr-cord",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-sc20",
+      "front": "SC.20 reirradiation trial?",
+      "back": "8 Gy in 1 vs 20 Gy in multiple fractions: pain response 28% vs 32% (non-inferior by intention to treat), less toxicity.",
+      "sourceBlockId": "b-sb-reirr-conv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-reirr-sbrt",
+      "front": "SBRT reirradiation thecal sac rules (Sahgal)?",
+      "back": "Cumulative thecal-sac EQD2 about 70 Gy or less, SBRT part about 25 Gy or less, SBRT at most half the total, 5 months or more apart.",
+      "sourceBlockId": "b-sb-reirr-sbrt",
+      "kind": "manual"
+    }
+  ]
+}

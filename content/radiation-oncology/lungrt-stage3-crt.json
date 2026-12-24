@@ -1,0 +1,1962 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "lungrt-stage3-crt",
+    "title": "Stage III NSCLC: chemoradiation, consolidation, PORT and lung dose limits",
+    "book": "perez-brady-8e",
+    "chapter": 57,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "PACIFIC trial",
+      "Durvalumab consolidation",
+      "RTOG 0617",
+      "Lung ART",
+      "Postoperative radiotherapy lung",
+      "Lung V20",
+      "Pancoast tumour radiotherapy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3577,
+      "to": 3623
+    },
+    "guidelines": [
+      "NCCN Guidelines: Non-Small Cell Lung Cancer (current version)",
+      "ESMO clinical practice guideline: early-stage and locally advanced NSCLC (2023/2024)",
+      "ESTRO-ACROP guideline: target volume definition in locally advanced NSCLC (Nestle, Radiother Oncol 2018)",
+      "QUANTEC lung, heart, oesophagus and spinal cord papers (IJROBP 2010)",
+      "RTOG 0617 protocol dose constraints",
+      "ICMR consensus document for management of lung cancer",
+      "TMC evidence-based management guidelines: thoracic oncology"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-ls3-concurrent",
+    "q-ls3-constraint"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ls3-who",
+      "level": 1,
+      "text": "Who gets surgery and who gets chemoradiation",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-hetero",
+      "content": [
+        {
+          "text": "Stage III is a mixed group, so every patient is discussed by a thoracic tumour board. Broadly, "
+        },
+        {
+          "text": "single-station, non-bulky N2",
+          "bold": true
+        },
+        {
+          "text": " disease in a fit patient may be "
+        },
+        {
+          "text": "resectable",
+          "bold": true
+        },
+        {
+          "text": ", while "
+        },
+        {
+          "text": "bulky or multistation N2, any N3, and T4 tumours invading the mediastinum",
+          "bold": true
+        },
+        {
+          "text": " are "
+        },
+        {
+          "text": "unresectable",
+          "bold": true
+        },
+        {
+          "text": " and treated with "
+        },
+        {
+          "text": "definitive concurrent chemoradiation",
+          "bold": true
+        },
+        {
+          "text": ". Biomarkers (EGFR, ALK, PD-L1) are tested before treatment starts because they change both the operation and the consolidation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-surgery-trials",
+      "content": [
+        {
+          "text": "Adding surgery to chemoradiation has never improved survival in N2 disease. "
+        },
+        {
+          "text": "INT 0139 (Albain, Lancet 2009)",
+          "bold": true
+        },
+        {
+          "text": " gave chemoradiation to 45 Gy and then randomised to surgery or continuing radiation to 61 Gy: overall survival was the same, progression-free survival was a little better with surgery, but "
+        },
+        {
+          "text": "pneumonectomy after chemoradiation had a high mortality",
+          "bold": true
+        },
+        {
+          "text": ", worst on the right. "
+        },
+        {
+          "text": "EORTC 08941",
+          "bold": true
+        },
+        {
+          "text": " found surgery no better than radiation after response to induction chemotherapy. Today, operable stage II to IIIA disease usually gets "
+        },
+        {
+          "text": "perioperative chemo-immunotherapy",
+          "bold": true
+        },
+        {
+          "text": " (CheckMate 816, KEYNOTE-671, AEGEAN), and only patients likely to have a "
+        },
+        {
+          "text": "lobectomy with complete resection",
+          "bold": true
+        },
+        {
+          "text": " go to surgery."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-history",
+      "content": [
+        {
+          "text": "Definitive treatment evolved in steps. "
+        },
+        {
+          "text": "RTOG 73-01",
+          "bold": true
+        },
+        {
+          "text": " set "
+        },
+        {
+          "text": "60 Gy in 2 Gy fractions",
+          "bold": true
+        },
+        {
+          "text": " as the standard dose. "
+        },
+        {
+          "text": "CALGB 8433",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "RTOG 88-08",
+          "bold": true
+        },
+        {
+          "text": " showed that "
+        },
+        {
+          "text": "chemotherapy before radiation",
+          "bold": true
+        },
+        {
+          "text": " improved survival. "
+        },
+        {
+          "text": "Concurrent",
+          "bold": true
+        },
+        {
+          "text": " chemoradiation then beat sequential in "
+        },
+        {
+          "text": "Furuse (JCO 1999)",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "RTOG 9410 (Curran, JNCI 2011)",
+          "bold": true
+        },
+        {
+          "text": ", and the "
+        },
+        {
+          "text": "Aupérin meta-analysis (JCO 2010)",
+          "bold": true
+        },
+        {
+          "text": " put the gain at about "
+        },
+        {
+          "text": "4.5% absolute at 5 years",
+          "bold": true
+        },
+        {
+          "text": " (better locoregional control, not fewer metastases), at the cost of "
+        },
+        {
+          "text": "more severe oesophagitis (about 4% to 18%)",
+          "bold": true
+        },
+        {
+          "text": ". Concurrent chemoradiation is the standard for fit patients (ECOG 0 to 1, little weight loss)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-regimens",
+      "content": [
+        {
+          "text": "No single concurrent regimen is best. Common choices: "
+        },
+        {
+          "text": "cisplatin 50 mg/m² days 1, 8, 29, 36 with etoposide 50 mg/m² days 1 to 5 and 29 to 33",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "weekly carboplatin AUC 2 with paclitaxel 45 to 50 mg/m²",
+          "bold": true
+        },
+        {
+          "text": " (gentler, but a radiosensitiser rather than full systemic dosing); and for non-squamous disease "
+        },
+        {
+          "text": "cisplatin with pemetrexed",
+          "bold": true
+        },
+        {
+          "text": ", which "
+        },
+        {
+          "text": "PROCLAIM",
+          "bold": true
+        },
+        {
+          "text": " found equal to cisplatin-etoposide with less neutropenia. Patients unfit for concurrent treatment get "
+        },
+        {
+          "text": "sequential",
+          "bold": true
+        },
+        {
+          "text": " chemotherapy then radiation, or radiation alone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ls3-concurrent",
+      "questionId": "q-ls3-concurrent"
+    },
+    {
+      "type": "india",
+      "id": "b-ls3-india-access",
+      "content": [
+        {
+          "text": "In India most patients with NSCLC present at "
+        },
+        {
+          "text": "stage III or IV",
+          "bold": true
+        },
+        {
+          "text": ", often after months on empirical anti-TB treatment. Concurrent chemoradiation needs a "
+        },
+        {
+          "text": "linear accelerator with CT planning",
+          "bold": true
+        },
+        {
+          "text": ", and India has far fewer radiotherapy machines per head of population than international (IAEA and WHO) benchmarks, with long waits in many states. "
+        },
+        {
+          "text": "Cisplatin-etoposide or weekly carboplatin-paclitaxel",
+          "bold": true
+        },
+        {
+          "text": " are cheap and widely available. Treatment is funded through "
+        },
+        {
+          "text": "Ayushman Bharat PM-JAY",
+          "bold": true
+        },
+        {
+          "text": " and state schemes in empanelled centres, but durvalumab for a full year costs far more than most families can pay; access programmes and biosimilars are changing this slowly. Plan the full course before starting: "
+        },
+        {
+          "text": "an unplanned break costs survival",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sources": [
+        "Noronha V et al. South Asian J Cancer 2016",
+        "IAEA DIRAC database (radiotherapy centres)",
+        "Ayushman Bharat PM-JAY health benefit packages",
+        "ICMR consensus document for management of lung cancer (2017)"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ls3-rt",
+      "level": 1,
+      "text": "Dose, target volumes and lung dose limits",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-0617",
+      "content": [
+        {
+          "text": "60 Gy in 30 fractions",
+          "bold": true
+        },
+        {
+          "text": " with concurrent chemotherapy is the standard dose. "
+        },
+        {
+          "text": "RTOG 0617 (Bradley, Lancet Oncol 2015; JCO 2020)",
+          "bold": true
+        },
+        {
+          "text": " randomised 60 against "
+        },
+        {
+          "text": "74 Gy",
+          "bold": true
+        },
+        {
+          "text": ", with or without cetuximab: "
+        },
+        {
+          "text": "74 Gy was worse",
+          "bold": true
+        },
+        {
+          "text": " (median survival about 20 vs 29 months), with more treatment-related deaths and severe oesophagitis. "
+        },
+        {
+          "text": "Heart dose",
+          "bold": true
+        },
+        {
+          "text": " (V5 and V30) predicted death in that trial, and cetuximab added toxicity without benefit. Dose escalation beyond 60 Gy is now tested only within trials (for example PET-guided boosts)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-volumes",
+      "content": [
+        {
+          "text": "Target volumes follow the "
+        },
+        {
+          "text": "ESTRO-ACROP 2018",
+          "bold": true
+        },
+        {
+          "text": " guideline. The "
+        },
+        {
+          "text": "GTV",
+          "bold": true
+        },
+        {
+          "text": " is the primary and the involved nodes from "
+        },
+        {
+          "text": "PET-CT within about 3 weeks of planning",
+          "bold": true
+        },
+        {
+          "text": " plus "
+        },
+        {
+          "text": "EBUS",
+          "bold": true
+        },
+        {
+          "text": " results. Use "
+        },
+        {
+          "text": "involved-field radiation",
+          "bold": true
+        },
+        {
+          "text": ", not elective nodal irradiation: elective nodal failure is under about 5 to 10%, and the "
+        },
+        {
+          "text": "PET-Plan trial (Nestle, Lancet Oncol 2020)",
+          "bold": true
+        },
+        {
+          "text": " showed PET-based volumes gave at least as good locoregional control as conventional ones. The "
+        },
+        {
+          "text": "CTV",
+          "bold": true
+        },
+        {
+          "text": " adds about "
+        },
+        {
+          "text": "5 to 8 mm",
+          "bold": true
+        },
+        {
+          "text": " to the primary (pathology series: around 8 mm for adenocarcinoma, 6 mm for squamous) and "
+        },
+        {
+          "text": "3 to 5 mm",
+          "bold": true
+        },
+        {
+          "text": " to nodes, edited off bone, heart and vessels unless invaded. An "
+        },
+        {
+          "text": "ITV",
+          "bold": true
+        },
+        {
+          "text": " accounts for motion from the 4D CT; the "
+        },
+        {
+          "text": "PTV",
+          "bold": true
+        },
+        {
+          "text": " adds 5 mm or more depending on daily image guidance."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ls3-plan-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "1eac3a392204eeb8b4bc63347354ab29f11b7636b9711eb15f91f628894a7187",
+        "width": 1600,
+        "height": 1139
+      },
+      "alt": "Four panels of a chest planning CT for a right perihilar tumour next to the mediastinum. Left panels: axial and coronal views with PET uptake fused in colour and contour lines for the planning target, clinical target, a PET-avid sub-volume, the bronchi and the oesophagus. Right panels: the same views with a dose colour wash covering the target and a hot core over the PET-avid region.",
+      "caption": "A VMAT plan for unresectable stage III NSCLC built on a 4D planning CT with fused PET: target contours and planning organ-at-risk volumes for the oesophagus and main bronchi are drawn. This is an investigational plan that boosts the PET-avid core above 60 Gy; outside a trial, the whole target gets 60 Gy in 30.",
+      "source": {
+        "origin": "open-licence",
+        "title": "PET-guided VMAT plan for locally advanced NSCLC with target and airway contours (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605950/",
+        "licence": "cc-by-4.0",
+        "credit": "Plan: Cancers (Basel) 2026;18(18):3061, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-ls3-oar",
+      "caption": "Organ-at-risk limits for conventionally fractionated thoracic chemoradiation (NCCN NSCLC table; QUANTEC; RTOG 0617)",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Limit",
+        "What it protects against"
+      ],
+      "rows": [
+        {
+          "id": "r-c-lung",
+          "cells": [
+            [
+              {
+                "text": "Lungs minus GTV"
+              }
+            ],
+            [
+              {
+                "text": "V20 under 35 to 40%",
+                "bold": true
+              },
+              {
+                "text": " (aim for 30% or less); "
+              },
+              {
+                "text": "mean lung dose under 20 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Symptomatic pneumonitis (about 20% when MLD is about 20 Gy, QUANTEC)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c-heart",
+          "cells": [
+            [
+              {
+                "text": "Heart"
+              }
+            ],
+            [
+              {
+                "text": "V50 under 25%",
+                "bold": true
+              },
+              {
+                "text": "; "
+              },
+              {
+                "text": "mean under 20 Gy",
+                "bold": true
+              },
+              {
+                "text": " (lower is better; keep V5 and V30 low)"
+              }
+            ],
+            [
+              {
+                "text": "Cardiac events and deaths (RTOG 0617)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c-oes",
+          "cells": [
+            [
+              {
+                "text": "Oesophagus"
+              }
+            ],
+            [
+              {
+                "text": "Mean under 34 Gy",
+                "bold": true
+              },
+              {
+                "text": "; maximum no more than 105% of prescription; spare the far wall"
+              }
+            ],
+            [
+              {
+                "text": "Acute and late oesophagitis, stricture"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c-cord",
+          "cells": [
+            [
+              {
+                "text": "Spinal cord"
+              }
+            ],
+            [
+              {
+                "text": "Maximum 50 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Myelopathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c-plexus",
+          "cells": [
+            [
+              {
+                "text": "Brachial plexus"
+              }
+            ],
+            [
+              {
+                "text": "Maximum 66 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Plexopathy in apical tumours"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-oar-notes",
+      "content": [
+        {
+          "text": "Two further points. After a "
+        },
+        {
+          "text": "pneumonectomy",
+          "bold": true
+        },
+        {
+          "text": ", the remaining lung tolerates much less: fatal pneumonitis has followed V20 values that would be safe with two lungs, so keep the V20 under about 10% and the mean lung dose under about 8 Gy. And if the lung V20 cannot be brought under about 35% in a bulky tumour, options include "
+        },
+        {
+          "text": "induction chemotherapy to shrink it",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "IMRT or VMAT",
+          "bold": true
+        },
+        {
+          "text": " with care to keep the low-dose bath down, "
+        },
+        {
+          "text": "protons",
+          "bold": true
+        },
+        {
+          "text": ", or accepting a lower dose. "
+        },
+        {
+          "text": "IMRT",
+          "bold": true
+        },
+        {
+          "text": " cut severe pneumonitis compared with 3D conformal radiation in a secondary analysis of RTOG 0617 and is now preferred."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-ls3-oar-mn",
+      "mnemonic": "20-35-34-50-66",
+      "expansion": [
+        {
+          "text": "Mean lung "
+        },
+        {
+          "text": "20",
+          "bold": true
+        },
+        {
+          "text": ", lung V20 "
+        },
+        {
+          "text": "35",
+          "bold": true
+        },
+        {
+          "text": ", oesophagus mean "
+        },
+        {
+          "text": "34",
+          "bold": true
+        },
+        {
+          "text": ", cord max "
+        },
+        {
+          "text": "50",
+          "bold": true
+        },
+        {
+          "text": ", plexus max "
+        },
+        {
+          "text": "66",
+          "bold": true
+        },
+        {
+          "text": " (heart: V50 under 25%, mean under 20)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ls3-constraint",
+      "questionId": "q-ls3-constraint"
+    },
+    {
+      "type": "trap",
+      "id": "b-ls3-break-trap",
+      "title": "Where people go wrong: a long break for oesophagitis",
+      "content": [
+        {
+          "text": "Oesophagitis peaks in weeks 3 to 5. A pooled RTOG analysis found survival falls by about "
+        },
+        {
+          "text": "2% for every day",
+          "bold": true
+        },
+        {
+          "text": " the radiation course runs beyond its planned end. Prevent breaks: "
+        },
+        {
+          "text": "dietary advice, analgesics (paracetamol, then opioids), antacids or sucralfate, treat candida",
+          "bold": true
+        },
+        {
+          "text": ", and a feeding tube if needed. Pause only for grade 3 to 4 toxicity, and compensate for lost days."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ls3-0617",
+      "questionId": "q-ls3-0617"
+    },
+    {
+      "type": "heading",
+      "id": "h-ls3-consol",
+      "level": 1,
+      "text": "Consolidation after chemoradiation: PACIFIC and after",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-pacific",
+      "content": [
+        {
+          "text": "PACIFIC (Antonia, NEJM 2017 and 2018; Spigel, JCO 2022)",
+          "bold": true
+        },
+        {
+          "text": " randomised 713 patients "
+        },
+        {
+          "text": "without progression after concurrent platinum chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " (2:1) to "
+        },
+        {
+          "text": "durvalumab",
+          "bold": true
+        },
+        {
+          "text": " (anti-PD-L1) or placebo for "
+        },
+        {
+          "text": "up to 12 months",
+          "bold": true
+        },
+        {
+          "text": ", starting 1 to 42 days after radiation. Median PFS rose from "
+        },
+        {
+          "text": "5.6 to 16.8 months",
+          "bold": true
+        },
+        {
+          "text": " and median overall survival from "
+        },
+        {
+          "text": "29.1 to 47.5 months",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "5-year survival was about 43% vs 33%",
+          "bold": true
+        },
+        {
+          "text": ". Pneumonitis of any grade was a little more common (about 34% vs 25%), but grade 3 or 4 was only about 3%. Durvalumab is now given as "
+        },
+        {
+          "text": "1500 mg every 4 weeks",
+          "bold": true
+        },
+        {
+          "text": " (or 10 mg/kg every 2 weeks) for 12 months."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-pdl1",
+      "content": [
+        {
+          "text": "Two details matter. "
+        },
+        {
+          "text": "PD-L1 under 1%",
+          "bold": true
+        },
+        {
+          "text": ": an exploratory analysis showed no clear survival benefit, so the "
+        },
+        {
+          "text": "EMA approved durvalumab only for PD-L1 1% or more",
+          "bold": true
+        },
+        {
+          "text": ", while the "
+        },
+        {
+          "text": "FDA",
+          "bold": true
+        },
+        {
+          "text": " approved it regardless of PD-L1; NCCN recommends it for all eligible patients. "
+        },
+        {
+          "text": "EGFR-mutant or ALK-positive",
+          "bold": true
+        },
+        {
+          "text": " tumours do not benefit from PD-L1 blockade, and osimertinib given soon after immunotherapy raises pneumonitis risk; durvalumab is "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " used for them."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-successors",
+      "content": [
+        {
+          "text": "Trials after PACIFIC have mostly failed to improve on it. "
+        },
+        {
+          "text": "PACIFIC-2",
+          "bold": true
+        },
+        {
+          "text": " (durvalumab given "
+        },
+        {
+          "text": "during",
+          "bold": true
+        },
+        {
+          "text": " chemoradiation and after) did not improve PFS; nor did combinations such as tiragolumab with atezolizumab ("
+        },
+        {
+          "text": "SKYSCRAPER-03",
+          "bold": true
+        },
+        {
+          "text": "). "
+        },
+        {
+          "text": "PACIFIC-6",
+          "bold": true
+        },
+        {
+          "text": " showed durvalumab was safe after "
+        },
+        {
+          "text": "sequential",
+          "bold": true
+        },
+        {
+          "text": " chemoradiation in less fit patients. "
+        },
+        {
+          "text": "GEMSTONE-301",
+          "bold": true
+        },
+        {
+          "text": " (sugemalimab, mainly China) improved PFS after concurrent or sequential treatment. The clear newcomer is "
+        },
+        {
+          "text": "LAURA (Lu, NEJM 2024)",
+          "bold": true
+        },
+        {
+          "text": ": for "
+        },
+        {
+          "text": "EGFR-mutant",
+          "bold": true
+        },
+        {
+          "text": " unresectable stage III disease, "
+        },
+        {
+          "text": "osimertinib after chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " raised median PFS from about "
+        },
+        {
+          "text": "5.6 to 39 months",
+          "bold": true
+        },
+        {
+          "text": "; it is now the standard consolidation for these patients (NCCN)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ls3-trials",
+      "caption": "Trials that decide consolidation after chemoradiation for stage III NSCLC",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Question",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-tr-pacific",
+          "cells": [
+            [
+              {
+                "text": "PACIFIC (NEJM 2017, 2018)"
+              }
+            ],
+            [
+              {
+                "text": "Durvalumab for 12 months after concurrent CRT"
+              }
+            ],
+            [
+              {
+                "text": "Better PFS and OS",
+                "bold": true
+              },
+              {
+                "text": "; 5-year OS about 43% vs 33%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-p6",
+          "cells": [
+            [
+              {
+                "text": "PACIFIC-6 (2022)"
+              }
+            ],
+            [
+              {
+                "text": "Durvalumab after sequential CRT"
+              }
+            ],
+            [
+              {
+                "text": "Safe; similar to historical benefit"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-p2",
+          "cells": [
+            [
+              {
+                "text": "PACIFIC-2 (2024)"
+              }
+            ],
+            [
+              {
+                "text": "Durvalumab started during CRT"
+              }
+            ],
+            [
+              {
+                "text": "No gain",
+                "bold": true
+              },
+              {
+                "text": "; start after CRT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-laura",
+          "cells": [
+            [
+              {
+                "text": "LAURA (NEJM 2024)"
+              }
+            ],
+            [
+              {
+                "text": "Osimertinib after CRT, EGFR-mutant"
+              }
+            ],
+            [
+              {
+                "text": "Median PFS about 39 vs 5.6 months",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-gem",
+          "cells": [
+            [
+              {
+                "text": "GEMSTONE-301 (Lancet Oncol 2022)"
+              }
+            ],
+            [
+              {
+                "text": "Sugemalimab after concurrent or sequential CRT"
+              }
+            ],
+            [
+              {
+                "text": "Better PFS"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ls3-laura",
+      "questionId": "q-ls3-laura"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ls3-pacific-pearl",
+      "content": [
+        {
+          "text": "Start consolidation within 6 weeks.",
+          "bold": true
+        },
+        {
+          "text": " PACIFIC enrolled patients 1 to 42 days after radiation. Book the restaging CT and the oncology visit before the last fraction, so a slow referral does not cost the patient the benefit."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-unfit",
+      "content": [
+        {
+          "text": "For patients "
+        },
+        {
+          "text": "unfit for concurrent treatment",
+          "bold": true
+        },
+        {
+          "text": " (ECOG 2, major weight loss, poor lung function), options are "
+        },
+        {
+          "text": "sequential chemotherapy then radiation",
+          "bold": true
+        },
+        {
+          "text": " (with durvalumab after, per PACIFIC-6), or "
+        },
+        {
+          "text": "hypofractionated radiation alone",
+          "bold": true
+        },
+        {
+          "text": ", for example "
+        },
+        {
+          "text": "55 Gy in 20 fractions",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "60 Gy in 15 fractions",
+          "bold": true
+        },
+        {
+          "text": ", which gave similar results to 60 Gy in 30 in a randomised UT Southwestern trial. Be cautious with hypofractionation for central and ultracentral tumours."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ls3-port",
+      "level": 1,
+      "text": "Postoperative radiation and superior sulcus tumours",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-port-history",
+      "content": [
+        {
+          "text": "After resection, local failure occurs at the bronchial stump and in the mediastinal nodes. The "
+        },
+        {
+          "text": "PORT meta-analysis (Lancet 1998)",
+          "bold": true
+        },
+        {
+          "text": " found older postoperative radiation (often cobalt, large fields) "
+        },
+        {
+          "text": "harmful in N0 and N1",
+          "bold": true
+        },
+        {
+          "text": " disease and of uncertain value in N2. Large database studies suggested benefit in "
+        },
+        {
+          "text": "pN2",
+          "bold": true
+        },
+        {
+          "text": ", so two modern trials tested it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-lungart",
+      "content": [
+        {
+          "text": "Lung ART (Le Péchoux, Lancet Oncol 2022)",
+          "bold": true
+        },
+        {
+          "text": " randomised 501 patients with "
+        },
+        {
+          "text": "completely resected pN2",
+          "bold": true
+        },
+        {
+          "text": " NSCLC, most after chemotherapy, to "
+        },
+        {
+          "text": "54 Gy in 27 fractions",
+          "bold": true
+        },
+        {
+          "text": " of 3D conformal PORT or none. Three-year disease-free survival was "
+        },
+        {
+          "text": "not significantly different (about 47% vs 44%)",
+          "bold": true
+        },
+        {
+          "text": " and overall survival was similar. PORT "
+        },
+        {
+          "text": "halved mediastinal relapse (about 25% vs 46%)",
+          "bold": true
+        },
+        {
+          "text": " but "
+        },
+        {
+          "text": "cardiopulmonary deaths were higher",
+          "bold": true
+        },
+        {
+          "text": " in the PORT arm. "
+        },
+        {
+          "text": "PORT-C (Hui, JAMA Oncol 2022)",
+          "bold": true
+        },
+        {
+          "text": ", 394 Chinese patients with pN2 disease after four cycles of chemotherapy and mostly IMRT to 50 Gy, also found no significant gain in disease-free or overall survival."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-port-now",
+      "content": [
+        {
+          "text": "So, after an "
+        },
+        {
+          "text": "R0 resection",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "PORT is not routine for pN2",
+          "bold": true
+        },
+        {
+          "text": " disease (NCCN, ESMO); it may be considered for selected patients with high mediastinal risk (for example extracapsular extension or many involved stations), using "
+        },
+        {
+          "text": "IMRT",
+          "bold": true
+        },
+        {
+          "text": " and strict heart limits. "
+        },
+        {
+          "text": "PORT is recommended for positive margins",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "R1",
+          "bold": true
+        },
+        {
+          "text": " (microscopic) usually "
+        },
+        {
+          "text": "54 to 60 Gy",
+          "bold": true
+        },
+        {
+          "text": ", with chemotherapy sequentially or concurrently, and "
+        },
+        {
+          "text": "R2",
+          "bold": true
+        },
+        {
+          "text": " (gross residual) "
+        },
+        {
+          "text": "concurrent chemoradiation to 60 to 70 Gy",
+          "bold": true
+        },
+        {
+          "text": " (NCCN). Typical R0 dose when PORT is used is "
+        },
+        {
+          "text": "50 to 54 Gy",
+          "bold": true
+        },
+        {
+          "text": " in 1.8 to 2 Gy fractions. The target is the "
+        },
+        {
+          "text": "bronchial stump and the involved and adjacent high-risk nodal stations",
+          "bold": true
+        },
+        {
+          "text": ", not the whole mediastinum."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ls3-pancoast",
+      "content": [
+        {
+          "text": "Superior sulcus (Pancoast) tumours",
+          "bold": true
+        },
+        {
+          "text": " invade the chest wall at the apex and cause "
+        },
+        {
+          "text": "shoulder pain radiating down the ulnar arm (C8 to T1), Horner syndrome and hand weakness",
+          "bold": true
+        },
+        {
+          "text": ". Staging needs "
+        },
+        {
+          "text": "MRI",
+          "bold": true
+        },
+        {
+          "text": " to judge the brachial plexus, subclavian vessels and vertebrae. For resectable T3 to T4 N0 to N1 tumours the standard is "
+        },
+        {
+          "text": "trimodality",
+          "bold": true
+        },
+        {
+          "text": ": induction "
+        },
+        {
+          "text": "chemoradiation to 45 Gy in 25 fractions with cisplatin-etoposide",
+          "bold": true
+        },
+        {
+          "text": ", then "
+        },
+        {
+          "text": "surgery 3 to 5 weeks later",
+          "bold": true
+        },
+        {
+          "text": ". In "
+        },
+        {
+          "text": "SWOG 9416 / INT 0160 (Rusch, JCO 2007)",
+          "bold": true
+        },
+        {
+          "text": " about three quarters had complete resection, many had a pathological complete response, and "
+        },
+        {
+          "text": "5-year survival was about 44%",
+          "bold": true
+        },
+        {
+          "text": ". Unresectable or N2 to N3 disease gets "
+        },
+        {
+          "text": "definitive chemoradiation to 60 Gy",
+          "bold": true
+        },
+        {
+          "text": ", with care to keep the "
+        },
+        {
+          "text": "brachial plexus under about 66 Gy",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ls3-port",
+      "questionId": "q-ls3-port"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ls3-pancoast",
+      "questionId": "q-ls3-pancoast"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ls3-alg",
+      "title": "Stage III NSCLC: choosing the pathway",
+      "nodes": [
+        {
+          "id": "n-res",
+          "text": "Tumour board: resectable by lobectomy (single-station, non-bulky N2) and fit?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Perioperative chemo-immunotherapy and surgery; PORT only for positive margins or selected high risk."
+            },
+            {
+              "label": "No",
+              "to": "n-fit3"
+            }
+          ]
+        },
+        {
+          "id": "n-fit3",
+          "text": "Fit for concurrent chemoradiation (ECOG 0 to 1, lung V20 achievable)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-bio"
+            },
+            {
+              "label": "No",
+              "outcome": "Sequential chemotherapy then 60 Gy (durvalumab after, PACIFIC-6), or hypofractionated RT alone (55 Gy in 20, 60 Gy in 15)."
+            }
+          ]
+        },
+        {
+          "id": "n-bio",
+          "text": "Concurrent platinum doublet with 60 Gy in 30. Driver mutation?",
+          "branches": [
+            {
+              "label": "EGFR mutant",
+              "outcome": "Osimertinib consolidation (LAURA)."
+            },
+            {
+              "label": "No driver",
+              "outcome": "Durvalumab for 12 months if no progression (PACIFIC)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ls3-summary",
+      "points": [
+        {
+          "id": "p-std",
+          "text": [
+            {
+              "text": "Unresectable stage III: concurrent platinum chemoradiation, 60 Gy in 30 (RTOG 0617: 74 Gy worse)."
+            }
+          ]
+        },
+        {
+          "id": "p-vol",
+          "text": [
+            {
+              "text": "Involved-field volumes from PET-CT and EBUS; no elective nodes (ESTRO-ACROP, PET-Plan)."
+            }
+          ]
+        },
+        {
+          "id": "p-oar",
+          "text": [
+            {
+              "text": "Lung V20 under 35 to 40%, MLD under 20 Gy; heart V50 under 25%; oesophagus mean under 34; cord 50; plexus 66."
+            }
+          ]
+        },
+        {
+          "id": "p-pac",
+          "text": [
+            {
+              "text": "Durvalumab for 12 months after CRT (PACIFIC: 5-year OS about 43% vs 33%); osimertinib for EGFR (LAURA)."
+            }
+          ]
+        },
+        {
+          "id": "p-port",
+          "text": [
+            {
+              "text": "R0 pN2: no routine PORT (Lung ART, PORT-C); R1 54 to 60 Gy; R2 chemoradiation 60 to 70 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-panc",
+          "text": [
+            {
+              "text": "Pancoast: 45 Gy chemoradiation then surgery (SWOG 9416)."
+            }
+          ]
+        },
+        {
+          "id": "p-break",
+          "text": [
+            {
+              "text": "Avoid breaks: each day of prolongation costs about 2% survival."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ls3-concurrent",
+      "stem": "A fit 58-year-old (ECOG 0) has squamous NSCLC with bulky subcarinal and right paratracheal nodes (T2a N2, multistation). Which treatment gives him the best chance of cure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lobectomy with mediastinal dissection, then adjuvant chemotherapy"
+        },
+        {
+          "key": "B",
+          "text": "Concurrent chemoradiation to 60 Gy, then durvalumab consolidation"
+        },
+        {
+          "key": "C",
+          "text": "Sequential chemotherapy, then radiation 60 Gy, no consolidation"
+        },
+        {
+          "key": "D",
+          "text": "Chemotherapy alone, radiation only for symptoms"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Surgery feels definitive, but bulky multistation N2 disease is not suited to upfront resection, and INT 0139 found surgery added no survival.",
+          "C": "Sequential treatment is gentler, but concurrent chemoradiation adds about 4.5% survival at 5 years in a fit patient (Aupérin), and leaving out consolidation forgoes the PACIFIC gain.",
+          "D": "Distant failure dominates in stage III, but local treatment is still needed for cure; chemotherapy alone rarely cures."
+        },
+        "whyRight": "For **unresectable stage III NSCLC** in a fit patient, the standard is **concurrent platinum-based chemoradiation to 60 Gy**, followed by **durvalumab for 12 months** if there is no progression (PACIFIC).",
+        "memoryCues": [
+          "Fit, unresectable stage III: concurrent CRT 60 Gy, then durvalumab."
+        ],
+        "allOptions": {
+          "A": "Not for bulky multistation N2.",
+          "B": "Correct.",
+          "C": "Worse than concurrent; no consolidation.",
+          "D": "Not curative."
+        },
+        "references": [
+          {
+            "source": "Aupérin A et al. J Clin Oncol 2010"
+          },
+          {
+            "source": "Antonia SJ et al. (PACIFIC) NEJM 2018"
+          },
+          {
+            "source": "NCCN Guidelines: Non-Small Cell Lung Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "treatment"
+      ],
+      "teaches": [
+        "b-ls3-history"
+      ]
+    },
+    {
+      "id": "q-ls3-constraint",
+      "stem": "Your plan for a stage IIIB tumour gives a lung V20 of 42%, mean lung dose 22 Gy, oesophagus mean 30 Gy and cord maximum 44 Gy at 60 Gy in 30. What is the main problem and the best fix?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The cord dose is too high; add a posterior block"
+        },
+        {
+          "key": "B",
+          "text": "Lung dose is above the usual limits; replan with VMAT, review margins and consider induction chemotherapy to shrink the target"
+        },
+        {
+          "key": "C",
+          "text": "The oesophagus dose is too high; switch to sequential treatment"
+        },
+        {
+          "key": "D",
+          "text": "All doses are acceptable; treat as planned"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cord safety is always checked first, but 44 Gy is well under the 50 Gy limit.",
+          "C": "Oesophagitis is the commonest acute toxicity, but a mean of 30 Gy is under the 34 Gy limit.",
+          "D": "Plans near the limits are common, but V20 over about 35 to 40% and MLD over 20 Gy predict a symptomatic pneumonitis risk of well over 20%."
+        },
+        "whyRight": "**Lung V20 under 35 to 40%** and **mean lung dose under 20 Gy** are the key limits (QUANTEC, NCCN, RTOG 0617). Here both are exceeded. Replan with **VMAT or IMRT**, check margins, and if still too high consider **induction chemotherapy** to shrink the target.",
+        "memoryCues": [
+          "Lung: V20 under 35, mean under 20."
+        ],
+        "allOptions": {
+          "A": "Cord is fine.",
+          "B": "Correct.",
+          "C": "Oesophagus is fine.",
+          "D": "Pneumonitis risk too high."
+        },
+        "references": [
+          {
+            "source": "Marks LB et al. QUANTEC lung, IJROBP 2010"
+          },
+          {
+            "source": "Bradley JD et al. (RTOG 0617) Lancet Oncol 2015"
+          },
+          {
+            "source": "NCCN Guidelines: Non-Small Cell Lung Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "constraints",
+        "planning"
+      ],
+      "teaches": [
+        "b-ls3-oar"
+      ]
+    },
+    {
+      "id": "q-ls3-0617",
+      "stem": "A resident proposes 74 Gy with concurrent chemotherapy for a bulky stage IIIA tumour, arguing that more dose means more control. What did RTOG 0617 find?",
+      "options": [
+        {
+          "key": "A",
+          "text": "74 Gy improved local control and survival"
+        },
+        {
+          "key": "B",
+          "text": "74 Gy gave worse overall survival than 60 Gy"
+        },
+        {
+          "key": "C",
+          "text": "74 Gy was equivalent with less toxicity"
+        },
+        {
+          "key": "D",
+          "text": "74 Gy was better only with cetuximab"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Earlier phase II studies suggested this, and the dose-response logic is attractive, but the phase III trial found the opposite.",
+          "C": "The high-dose arm had more severe oesophagitis and more treatment-related deaths, not less toxicity.",
+          "D": "Cetuximab did not improve survival in either dose arm and added grade 3 or worse toxicity."
+        },
+        "whyRight": "In **RTOG 0617** the **74 Gy arm had worse overall survival** (median about 20 vs 29 months). Heart dose predicted death. **60 Gy in 30 fractions** remains the standard.",
+        "memoryCues": [
+          "0617: 74 loses to 60. Watch the heart."
+        ],
+        "allOptions": {
+          "A": "Opposite of the result.",
+          "B": "Correct.",
+          "C": "More toxicity.",
+          "D": "Cetuximab failed."
+        },
+        "references": [
+          {
+            "source": "Bradley JD et al. (RTOG 0617) Lancet Oncol 2015"
+          },
+          {
+            "source": "Bradley JD et al. J Clin Oncol 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "evidence",
+        "dose"
+      ],
+      "teaches": [
+        "b-ls3-0617"
+      ]
+    },
+    {
+      "id": "q-ls3-laura",
+      "stem": "After concurrent chemoradiation for stage IIIA adenocarcinoma, a 52-year-old never-smoker has stable disease on CT. Her tumour has an EGFR exon 19 deletion; PD-L1 is 30%. What consolidation is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Durvalumab for 12 months"
+        },
+        {
+          "key": "B",
+          "text": "Osimertinib until progression"
+        },
+        {
+          "key": "C",
+          "text": "Observation"
+        },
+        {
+          "key": "D",
+          "text": "Durvalumab followed by osimertinib"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "PACIFIC made durvalumab the standard, and her PD-L1 is positive, but EGFR-mutant tumours gain little from PD-L1 blockade.",
+          "C": "Observation was the old standard, but LAURA showed a very large PFS gain with osimertinib in exactly this group.",
+          "D": "Combining sounds thorough, but osimertinib soon after a checkpoint inhibitor raises the risk of severe pneumonitis."
+        },
+        "whyRight": "For **EGFR-mutant** unresectable stage III NSCLC without progression after chemoradiation, **LAURA** showed **osimertinib** raised median PFS from about 5.6 to 39 months. Durvalumab is not used in EGFR or ALK-driven disease.",
+        "memoryCues": [
+          "EGFR after CRT: osimertinib (LAURA), not durvalumab."
+        ],
+        "allOptions": {
+          "A": "Little benefit in EGFR-mutant disease.",
+          "B": "Correct.",
+          "C": "Forgoes LAURA benefit.",
+          "D": "Pneumonitis risk."
+        },
+        "references": [
+          {
+            "source": "Lu S et al. (LAURA) NEJM 2024"
+          },
+          {
+            "source": "NCCN Guidelines: Non-Small Cell Lung Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "consolidation",
+        "biomarkers"
+      ],
+      "teaches": [
+        "b-ls3-pdl1",
+        "b-ls3-successors"
+      ]
+    },
+    {
+      "id": "q-ls3-port",
+      "stem": "After lobectomy and mediastinal dissection, pathology shows a 3 cm adenocarcinoma with two positive mediastinal stations (pN2), all margins negative. She will receive adjuvant chemotherapy. EGFR and ALK are negative. What is the role of PORT?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PORT 54 Gy for all pN2 disease, as Lung ART showed better survival"
+        },
+        {
+          "key": "B",
+          "text": "PORT is not routinely recommended after complete resection of pN2 disease"
+        },
+        {
+          "key": "C",
+          "text": "PORT 60 Gy with concurrent chemotherapy"
+        },
+        {
+          "key": "D",
+          "text": "PORT only for pN1 disease"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "PORT does halve mediastinal relapse, which makes it feel right, but Lung ART found no disease-free or overall survival gain and more cardiopulmonary deaths.",
+          "C": "Concurrent chemoradiation to 60 Gy is for gross residual (R2) disease, not a clean resection.",
+          "D": "The 1998 meta-analysis found PORT harmful in pN1 disease, the opposite of this option."
+        },
+        "whyRight": "**Lung ART** and **PORT-C** found **no survival benefit** from PORT after **complete resection of pN2** NSCLC. It is **not routine**; it is reserved for **positive margins** (R1 54 to 60 Gy; R2 chemoradiation 60 to 70 Gy) or carefully selected high-risk cases.",
+        "memoryCues": [
+          "R0 pN2: no routine PORT (Lung ART). Margin positive: PORT."
+        ],
+        "allOptions": {
+          "A": "Lung ART was negative for survival.",
+          "B": "Correct.",
+          "C": "For R2.",
+          "D": "Harmful in pN1."
+        },
+        "references": [
+          {
+            "source": "Le Péchoux C et al. (Lung ART) Lancet Oncol 2022"
+          },
+          {
+            "source": "Hui Z et al. (PORT-C) JAMA Oncol 2022"
+          },
+          {
+            "source": "PORT Meta-analysis Trialists Group. Lancet 1998"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "port",
+        "adjuvant"
+      ],
+      "teaches": [
+        "b-ls3-lungart",
+        "b-ls3-port-now"
+      ]
+    },
+    {
+      "id": "q-ls3-pancoast",
+      "stem": "A 55-year-old with right shoulder pain, ptosis and miosis has a 5 cm right apical squamous carcinoma invading the first rib, N0 on PET and EBUS. MRI shows no brachial plexus or vertebral invasion. What is the standard approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Upfront en bloc resection, then adjuvant radiation"
+        },
+        {
+          "key": "B",
+          "text": "Induction chemoradiation to 45 Gy with cisplatin-etoposide, then resection"
+        },
+        {
+          "key": "C",
+          "text": "SBRT 54 Gy in 3 fractions"
+        },
+        {
+          "key": "D",
+          "text": "Palliative radiation 20 Gy in 5 fractions"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Resection is the goal, but upfront surgery for superior sulcus tumours gave low complete resection rates before induction treatment became standard.",
+          "C": "SBRT is for small N0 tumours away from critical structures; a chest wall-invading apical tumour next to the plexus is not suitable.",
+          "D": "The symptoms are dramatic, but this tumour is curable; palliation alone would be undertreatment."
+        },
+        "whyRight": "For a **resectable superior sulcus tumour (T3 to T4 N0 to N1)**, **SWOG 9416** set the standard: **45 Gy with concurrent cisplatin-etoposide, then surgery**, giving about 44% 5-year survival.",
+        "memoryCues": [
+          "Pancoast: chemoradiation 45 Gy, then surgery (SWOG 9416)."
+        ],
+        "allOptions": {
+          "A": "Lower complete resection.",
+          "B": "Correct.",
+          "C": "Wrong setting.",
+          "D": "Undertreats a curable tumour."
+        },
+        "references": [
+          {
+            "source": "Rusch VW et al. (SWOG 9416/INT 0160) J Clin Oncol 2007"
+          },
+          {
+            "source": "NCCN Guidelines: Non-Small Cell Lung Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pancoast"
+      ],
+      "teaches": [
+        "b-ls3-pancoast"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ls3-0139",
+      "front": "INT 0139 result?",
+      "back": "Surgery after CRT 45 Gy: same OS as CRT to 61 Gy, slightly better PFS; high pneumonectomy mortality.",
+      "sourceBlockId": "b-ls3-surgery-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-auperin",
+      "front": "Concurrent vs sequential CRT (Aupérin 2010)?",
+      "back": "About 4.5% absolute 5-year survival gain; more grade 3 to 4 oesophagitis (about 4% to 18%).",
+      "sourceBlockId": "b-ls3-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-ep",
+      "front": "Cisplatin-etoposide schedule with thoracic RT?",
+      "back": "Cisplatin 50 mg/m² days 1, 8, 29, 36; etoposide 50 mg/m² days 1 to 5 and 29 to 33.",
+      "sourceBlockId": "b-ls3-regimens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-cp",
+      "front": "Weekly carboplatin-paclitaxel with RT?",
+      "back": "Carboplatin AUC 2 and paclitaxel 45 to 50 mg/m² weekly.",
+      "sourceBlockId": "b-ls3-regimens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-0617",
+      "front": "RTOG 0617 result?",
+      "back": "74 Gy worse OS than 60 Gy; cetuximab no benefit; heart V5 and V30 predicted death.",
+      "sourceBlockId": "b-ls3-0617",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-ctv",
+      "front": "CTV margin for the primary in NSCLC?",
+      "back": "About 5 to 8 mm (around 8 adeno, 6 squamous); nodes 3 to 5 mm. Involved-field only, no elective nodes.",
+      "sourceBlockId": "b-ls3-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-lung",
+      "front": "Lung limits for conventional chemoradiation?",
+      "back": "V20 under 35 to 40% and mean lung dose under 20 Gy; oesophagus mean under 34 Gy.",
+      "sourceBlockId": "b-ls3-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-heart",
+      "front": "Heart limits for thoracic chemoradiation?",
+      "back": "V50 under 25%, mean under 20 Gy (NCCN); keep V5 and V30 low.",
+      "sourceBlockId": "b-ls3-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-pneumonectomy",
+      "front": "Lung limits after pneumonectomy?",
+      "back": "Much stricter: V20 under about 10%, mean lung dose under about 8 Gy.",
+      "sourceBlockId": "b-ls3-oar-notes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-pacific",
+      "front": "PACIFIC regimen and result?",
+      "back": "Durvalumab for 12 months, starting 1 to 42 days after CRT; median OS 47.5 vs 29.1 months.",
+      "sourceBlockId": "b-ls3-pacific",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-ema",
+      "front": "EMA restriction on durvalumab after CRT?",
+      "back": "PD-L1 1% or more (FDA: any PD-L1).",
+      "sourceBlockId": "b-ls3-pdl1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-laura",
+      "front": "LAURA?",
+      "back": "Osimertinib after CRT in EGFR-mutant stage III: median PFS about 39 vs 5.6 months.",
+      "sourceBlockId": "b-ls3-successors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-p2",
+      "front": "PACIFIC-2?",
+      "back": "Durvalumab started during CRT: no PFS gain.",
+      "sourceBlockId": "b-ls3-successors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-lungart",
+      "front": "Lung ART result?",
+      "back": "PORT 54 Gy for R0 pN2: no DFS or OS gain; mediastinal relapse halved; more cardiopulmonary deaths.",
+      "sourceBlockId": "b-ls3-lungart",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-r1r2",
+      "front": "PORT dose for R1 and R2 resections?",
+      "back": "R1: 54 to 60 Gy; R2: concurrent chemoradiation 60 to 70 Gy.",
+      "sourceBlockId": "b-ls3-port-now",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-swog9416",
+      "front": "SWOG 9416 regimen for Pancoast tumours?",
+      "back": "45 Gy in 25 with cisplatin-etoposide, surgery 3 to 5 weeks later; 5-year OS about 44%.",
+      "sourceBlockId": "b-ls3-pancoast",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ls3-hypo",
+      "front": "Hypofractionated radical RT for unfit stage III?",
+      "back": "55 Gy in 20 or 60 Gy in 15 fractions.",
+      "sourceBlockId": "b-ls3-unfit",
+      "kind": "manual"
+    }
+  ]
+}

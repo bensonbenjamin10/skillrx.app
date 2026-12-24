@@ -1,0 +1,2853 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "sbrt-physics-technique",
+    "title": "SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients",
+    "book": "perez-brady-8e",
+    "chapter": 17,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 38
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "SABR physics",
+      "Respiratory motion management",
+      "AAPM TG-101",
+      "SBRT plan quality metrics",
+      "Small-field dosimetry",
+      "4D CT and ITV"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1399,
+      "to": 1429
+    },
+    "guidelines": [
+      "ACR-ASTRO practice guideline for SBRT (Potters, IJROBP 2010)",
+      "AAPM TG-101: Stereotactic body radiation therapy (Benedict, Med Phys 2010)",
+      "AAPM TG-76: Management of respiratory motion in radiation oncology (Keall, Med Phys 2006)",
+      "ASTRO white paper: quality and safety in SRS and SBRT (Solberg, Pract Radiat Oncol 2012)",
+      "AAPM MPPG 9.a for SRS-SBRT (Halvorsen, J Appl Clin Med Phys 2017)",
+      "ICRU Report 91: stereotactic treatments with small photon beams (2017)",
+      "IAEA TRS-483: dosimetry of small static fields (2017)",
+      "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-sp-fewfx",
+    "q-sp-algo"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sp-def",
+      "level": 1,
+      "text": "What makes treatment stereotactic, and what a programme needs",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sp-def",
+      "content": [
+        {
+          "text": "Stereotactic body radiotherapy (SBRT)",
+          "bold": true
+        },
+        {
+          "text": ", also called "
+        },
+        {
+          "text": "stereotactic ablative radiotherapy (SABR)",
+          "bold": true
+        },
+        {
+          "text": ", gives a very high dose per fraction in a handful of fractions to a target outside the brain. The ACR-ASTRO practice parameter defines it as "
+        },
+        {
+          "text": "1 to 5 fractions",
+          "bold": true
+        },
+        {
+          "text": "; some consortia stretch the label to 8. Three things set it apart from a short conventional course: an "
+        },
+        {
+          "text": "ablative intent",
+          "bold": true
+        },
+        {
+          "text": " (for most tumours a BED10 around 100 Gy or more), a dose that "
+        },
+        {
+          "text": "falls off steeply",
+          "bold": true
+        },
+        {
+          "text": " outside the target with a deliberately hot centre, and "
+        },
+        {
+          "text": "verified target position before, and often during, every fraction",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-history",
+      "content": [
+        {
+          "text": "The word once meant a rigid external frame whose coordinates were registered to the anatomy inside. In the early 1990s groups in Stockholm (Blomgren and Lax, with a body frame), Japan (Uematsu, with CT in the treatment room) and the United States (spine radiosurgery) adapted cranial radiosurgery ideas to the body using home-built equipment. Today most SBRT is "
+        },
+        {
+          "text": "frameless",
+          "bold": true
+        },
+        {
+          "text": ": the target is located by image guidance against the machine's own coordinate system. Every SBRT fraction is image-guided; the frame is optional, the imaging is not."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-margin-budget",
+      "content": [
+        {
+          "text": "Why precision matters more here than in a 30-fraction course: a conventional field edge sits in a shallow gradient, and day-to-day "
+        },
+        {
+          "text": "random errors blur out",
+          "bold": true
+        },
+        {
+          "text": " over many fractions. In SBRT the edge sits in a gradient of several per cent per millimetre, and with 1 to 5 fractions a random error "
+        },
+        {
+          "text": "does not average away",
+          "bold": true
+        },
+        {
+          "text": ": each fraction's miss behaves almost like a systematic error. A 3 mm shift on one of three fractions can cold-spot a third of the tumour edge or put an ablative dose on bowel. This is why SBRT margins come from "
+        },
+        {
+          "text": "measured",
+          "bold": true
+        },
+        {
+          "text": " set-up and motion data in the centre that uses them."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sp-programme",
+      "caption": "What an SBRT programme needs: our checklist built from the ACR-ASTRO practice parameter, AAPM TG-101 and AAPM MPPG 9.a",
+      "rowHeaders": true,
+      "columns": [
+        "Element",
+        "What it means in practice"
+      ],
+      "rows": [
+        {
+          "id": "r-pg-people",
+          "cells": [
+            [
+              {
+                "text": "People",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A radiation oncologist and a qualified medical physicist trained in SBRT, radiation therapists trained on the imaging and motion system, and a dosimetrist or planner; named roles at the machine for each fraction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pg-commission",
+          "cells": [
+            [
+              {
+                "text": "Commissioning",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Small-field beam data measured with suitable detectors; imaging-to-treatment isocentre coincidence checked (Winston-Lutz type test, about 1 mm); couch and imaging accuracy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pg-e2e",
+          "cells": [
+            [
+              {
+                "text": "End-to-end test",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A phantom with a hidden target taken through CT, contouring, planning, image guidance and delivery, then dose and position measured: tests the joins between steps"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pg-sim",
+          "cells": [
+            [
+              {
+                "text": "Simulation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Reproducible immobilisation; thin CT slices (TG-101 suggests 1 to 3 mm); motion measured (4D CT, fluoroscopy or breath-hold scans)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pg-plan",
+          "cells": [
+            [
+              {
+                "text": "Planning",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Heterogeneity-corrected type B or Monte Carlo algorithm; dose grid 2 mm or finer; protocol plan-quality metrics; fraction-specific normal tissue limits"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pg-qa",
+          "cells": [
+            [
+              {
+                "text": "Patient-specific QA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Independent monitor-unit check; measurement for modulated plans; physician and physicist review of the image match before the beam goes on"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pg-safety",
+          "cells": [
+            [
+              {
+                "text": "Safety system",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Checklists and time-outs, peer review before the first fraction, incident learning (for example RO-ILS), documentation of every image shift"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-fewfx",
+      "questionId": "q-sp-fewfx"
+    },
+    {
+      "type": "text",
+      "id": "b-sp-safety",
+      "content": [
+        {
+          "text": "Because the whole course may be one to five sessions, there is "
+        },
+        {
+          "text": "no time to correct an error once treatment starts",
+          "bold": true
+        },
+        {
+          "text": ". ASTRO's Target Safely campaign commissioned a white paper on SRS and SBRT quality and safety (Solberg, Pract Radiat Oncol 2012) whose central message is a proactive culture: written procedures, checklists at fixed checkpoints, "
+        },
+        {
+          "text": "peer review of contours and plan before the first fraction",
+          "bold": true
+        },
+        {
+          "text": " (not at weekly chart rounds after the course is over), a physicist available at the machine, and reporting and analysis of near misses."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sp-chain",
+      "content": [
+        {
+          "text": "An SBRT programme is a chain: CT, contours, plan, image guidance, delivery. Testing each link alone misses errors at the joins (wrong CT orientation, a shifted isocentre, an imaging offset). "
+        },
+        {
+          "text": "The end-to-end phantom test checks the whole chain at once",
+          "bold": true
+        },
+        {
+          "text": "; repeat it after any major software or hardware change."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sp-india",
+      "content": [
+        {
+          "text": "In India every radiotherapy installation and its staff are licensed by the "
+        },
+        {
+          "text": "Atomic Energy Regulatory Board (AERB)",
+          "bold": true
+        },
+        {
+          "text": ", which requires a qualified medical physicist and a radiological safety officer, acceptance tests and periodic QA; an SBRT service sits inside that licence and the centre's own SBRT procedures. Many regional cancer centres now have linacs with cone-beam CT that can deliver SBRT, but motion-management devices, small-field detectors and physicist time are the real limits. "
+        },
+        {
+          "text": "Telecobalt is not suited to SBRT",
+          "bold": true
+        },
+        {
+          "text": ": its large source gives a wide penumbra, so the steep fall-off that makes ablative doses safe cannot be achieved. Where SBRT is new, start with the simplest targets (peripheral lung, spine with conservative cord limits) and an independent end-to-end audit."
+        }
+      ],
+      "sources": [
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1): Radiation Therapy Sources, Equipment and Installations",
+        "AAPM MPPG 9.a for SRS-SBRT (Halvorsen, J Appl Clin Med Phys 2017)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-e2e",
+      "questionId": "q-sp-e2e"
+    },
+    {
+      "type": "heading",
+      "id": "h-sp-motion",
+      "level": 1,
+      "text": "Immobilisation, simulation and motion management",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-sp-immob",
+      "content": [
+        {
+          "text": "Immobilisation aims at "
+        },
+        {
+          "text": "stillness the patient can keep",
+          "bold": true
+        },
+        {
+          "text": " for a 20 to 60 minute session: a vacuum cushion or body frame, arms above the head for chest and upper abdominal targets, knee and foot supports. Comfort is part of accuracy; a patient in pain drifts. For upper abdominal targets ask the patient to fast for about 2 hours before simulation and each fraction so the stomach is similar every time, and use oral or IV contrast when bowel or vessels matter."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-4dct",
+      "content": [
+        {
+          "text": "4D CT",
+          "bold": true
+        },
+        {
+          "text": " records a breathing signal (a marker block or belt on the abdomen) while scanning, then sorts the images into about ten phase bins. From it you see the tumour's path and build an "
+        },
+        {
+          "text": "internal target volume (ITV)",
+          "bold": true
+        },
+        {
+          "text": ": the GTV over all phases. A "
+        },
+        {
+          "text": "maximum intensity projection (MIP)",
+          "bold": true
+        },
+        {
+          "text": " quickly shows the envelope of a dense tumour moving in low-density lung, but it "
+        },
+        {
+          "text": "fails where the tumour touches tissue of similar density",
+          "bold": true
+        },
+        {
+          "text": " (diaphragm, chest wall, mediastinum, liver), because the MIP cannot separate them; there, draw on individual phases. Dose is calculated on the "
+        },
+        {
+          "text": "average intensity projection",
+          "bold": true
+        },
+        {
+          "text": " or a mid-ventilation phase. Irregular breathing causes sorting artefacts that can halve or double a tumour's apparent size, so coach the patient and inspect every phase."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-tg76",
+      "content": [
+        {
+          "text": "How much motion is too much? "
+        },
+        {
+          "text": "AAPM TG-76",
+          "bold": true
+        },
+        {
+          "text": " advises active motion management when the target moves "
+        },
+        {
+          "text": "more than 5 mm",
+          "bold": true
+        },
+        {
+          "text": " in any direction, or when it would spare a meaningful amount of normal tissue. Lower-lobe lung tumours and liver lesions near the dome move most, often 1 to 2 cm craniocaudally; upper-lobe tumours and spine targets move little."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sp-motion-table",
+      "caption": "Five ways to deal with breathing motion (our comparison)",
+      "rowHeaders": true,
+      "columns": [
+        "Strategy",
+        "How it works",
+        "Gains",
+        "Costs and pitfalls"
+      ],
+      "rows": [
+        {
+          "id": "r-mo-itv",
+          "cells": [
+            [
+              {
+                "text": "Motion-encompassing (ITV, free breathing)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cover every position the tumour reaches; PTV around the ITV"
+              }
+            ],
+            [
+              {
+                "text": "Simple, robust, no extra equipment"
+              }
+            ],
+            [
+              {
+                "text": "Irradiates the whole path; assumes breathing at treatment matches the 4D CT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mo-damp",
+          "cells": [
+            [
+              {
+                "text": "Dampening (abdominal compression)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A plate or belt limits diaphragm excursion and makes breathing shallower and more costal"
+              }
+            ],
+            [
+              {
+                "text": "Cheap; shrinks lower-lobe and liver motion"
+              }
+            ],
+            [
+              {
+                "text": "Uncomfortable; little effect on upper-lobe tumours; can displace organs, so scan with the device on"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mo-bh",
+          "cells": [
+            [
+              {
+                "text": "Breath-hold (voluntary or with an active breathing control valve)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Freeze the tumour at one point of the cycle, usually deep inspiration or end-expiration"
+              }
+            ],
+            [
+              {
+                "text": "Smallest target volume; lung volume up in deep inspiration"
+              }
+            ],
+            [
+              {
+                "text": "Needs a cooperative patient; position must be reproducible from hold to hold; longer sessions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mo-gate",
+          "cells": [
+            [
+              {
+                "text": "Gating",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Beam on only while a surrogate (external marker or internal fiducial) is in a window"
+              }
+            ],
+            [
+              {
+                "text": "Free breathing with a smaller volume"
+              }
+            ],
+            [
+              {
+                "text": "Duty cycle of 30 to 50% lengthens treatment; residual motion inside the window; surrogate may drift from the tumour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mo-track",
+          "cells": [
+            [
+              {
+                "text": "Tracking",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The beam follows the tumour (robotic linac with a correlation model, MLC or couch tracking)"
+              }
+            ],
+            [
+              {
+                "text": "Beam on all the time; smallest margins"
+              }
+            ],
+            [
+              {
+                "text": "Complex QA; system latency; usually needs fiducials and periodic x-ray verification"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sp-surrogate",
+      "title": "Where people go wrong: trusting the external surrogate",
+      "content": [
+        {
+          "text": "A marker on the abdominal wall is not the tumour. The relation between the two can change during a session ("
+        },
+        {
+          "text": "baseline drift",
+          "bold": true
+        },
+        {
+          "text": ") or differ between inhalation and exhalation ("
+        },
+        {
+          "text": "hysteresis",
+          "bold": true
+        },
+        {
+          "text": "). A gate that opens perfectly on the surrogate can treat a tumour that has drifted several millimetres. Verify with in-room imaging of the tumour or fiducials at the start and during delivery, and re-set the gating baseline when the two disagree."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-mip",
+      "questionId": "q-sp-mip"
+    },
+    {
+      "type": "text",
+      "id": "b-sp-ptv",
+      "content": [
+        {
+          "text": "Margins.",
+          "bold": true
+        },
+        {
+          "text": " In the lung SBRT trials the GTV was the CTV (no microscopic expansion), and the PTV was the ITV plus about "
+        },
+        {
+          "text": "5 mm",
+          "bold": true
+        },
+        {
+          "text": " with daily cone-beam CT; the chapter quotes "
+        },
+        {
+          "text": "3 to 5 mm",
+          "bold": true
+        },
+        {
+          "text": " for residual motion in general. Liver lesions, harder to see and more mobile, commonly get about "
+        },
+        {
+          "text": "5 mm axially and 5 to 10 mm craniocaudally",
+          "bold": true
+        },
+        {
+          "text": " unless breath-hold or compression is used. Spine SBRT uses a CTV by vertebral sector and a PTV of 0 to 2 mm (see 'Spinal metastases: SINS, NOMS, prognosis, spine SBRT and reirradiation'). Margin recipes such as van Herk's 2.5Σ + 0.7σ assume many fractions, in which random error blurs; with few fractions the random term deserves more weight."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-gate",
+      "questionId": "q-sp-gate"
+    },
+    {
+      "type": "heading",
+      "id": "h-sp-igrt",
+      "level": 1,
+      "text": "Image guidance and delivery",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-sp-igrt-options",
+      "caption": "Image guidance for SBRT: what each method sees",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "What it shows",
+        "Best use",
+        "Limits"
+      ],
+      "rows": [
+        {
+          "id": "r-ig-cbct",
+          "cells": [
+            [
+              {
+                "text": "Kilovoltage cone-beam CT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "3D anatomy with soft-tissue contrast"
+              }
+            ],
+            [
+              {
+                "text": "Lung tumours (match on the tumour), spine, prostate, kidney"
+              }
+            ],
+            [
+              {
+                "text": "Liver lesions often invisible; motion blur; takes about a minute"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ig-stereo",
+          "cells": [
+            [
+              {
+                "text": "Room-mounted stereoscopic kV x-rays",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Two oblique planar images: bone and implanted markers"
+              }
+            ],
+            [
+              {
+                "text": "Spine, fiducial-based targets; can repeat during delivery"
+              }
+            ],
+            [
+              {
+                "text": "Little soft tissue; no 3D organ view"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ig-ctrail",
+          "cells": [
+            [
+              {
+                "text": "CT on rails",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Diagnostic-quality CT in the treatment room; couch slides to the linac"
+              }
+            ],
+            [
+              {
+                "text": "Early spine SBRT (MD Anderson)"
+              }
+            ],
+            [
+              {
+                "text": "Patient moves between imaging and treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ig-fid",
+          "cells": [
+            [
+              {
+                "text": "Fiducial markers",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Gold seeds or coils placed by needle, bronchoscopy or endoscopic ultrasound"
+              }
+            ],
+            [
+              {
+                "text": "Liver, pancreas, prostate; gating and tracking"
+              }
+            ],
+            [
+              {
+                "text": "Invasive (pneumothorax in lung); can migrate; wait about a week for oedema to settle"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ig-em",
+          "cells": [
+            [
+              {
+                "text": "Electromagnetic transponders",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Continuous real-time position"
+              }
+            ],
+            [
+              {
+                "text": "Prostate"
+              }
+            ],
+            [
+              {
+                "text": "Only the transponder's position; MRI artefact"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ig-sgrt",
+          "cells": [
+            [
+              {
+                "text": "Surface guidance",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The patient's skin surface by optical cameras"
+              }
+            ],
+            [
+              {
+                "text": "Set-up, breath-hold and patient motion monitoring"
+              }
+            ],
+            [
+              {
+                "text": "The skin is a surrogate; it does not show the internal target"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ig-mr",
+          "cells": [
+            [
+              {
+                "text": "MR-guided linac",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Soft tissue every day, cine MRI during the beam"
+              }
+            ],
+            [
+              {
+                "text": "Pancreas, liver, adrenal, prostate; daily adaptation"
+              }
+            ],
+            [
+              {
+                "text": "Long sessions, cost, few machines; claustrophobia and implants"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-6dof",
+      "content": [
+        {
+          "text": "Rotations matter at a distance.",
+          "bold": true
+        },
+        {
+          "text": " Translational shifts move the whole patient; a rotation moves points far from the isocentre more than those near it. Arc length = angle (in radians) × distance, so a "
+        },
+        {
+          "text": "1° error moves a point 10 cm away by about 1.7 mm",
+          "bold": true
+        },
+        {
+          "text": ", and one 20 cm away by about 3.5 mm. This matters for long spinal targets and for several metastases treated from one isocentre. A six-degree-of-freedom couch corrects pitch, roll and yaw; if not available, re-set the patient rather than accept a large rotation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-liver",
+      "questionId": "q-sp-liver"
+    },
+    {
+      "type": "text",
+      "id": "b-sp-intrafx",
+      "content": [
+        {
+          "text": "Intrafraction motion",
+          "bold": true
+        },
+        {
+          "text": " grows with time on the couch: the prostate drifts with rectal gas, patients relax and slide, and breathing baselines creep. Long sessions therefore need imaging before the beam, between arcs and sometimes after. "
+        },
+        {
+          "text": "Flattening-filter-free beams",
+          "bold": true
+        },
+        {
+          "text": " (dose rates of roughly 1,400 to 2,400 MU per minute against about 600 for flattened beams) cut beam-on time and with it drift. Delivery time also has a biological price for low alpha/beta tissues, discussed in 'SBRT radiobiology and site evidence: the high-dose LQ debate, vascular and immune effects, and liver, pancreas, prostate and kidney data'."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sp-match",
+      "content": [
+        {
+          "text": "Match on the target, then look at the organ that can kill.",
+          "bold": true
+        },
+        {
+          "text": " Lung tumours move relative to bone, so match the ITV on the tumour, not the spine. After the shift, check the nearest serial organ (cord, main bronchus, duodenum) before the beam goes on: a correct tumour match can still move a bowel loop into the high-dose region."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-rot",
+      "questionId": "q-sp-rot"
+    },
+    {
+      "type": "text",
+      "id": "b-sp-adaptive",
+      "content": [
+        {
+          "text": "Online adaptation",
+          "bold": true
+        },
+        {
+          "text": " goes one step further: on an MR-linac, and now on some CBCT-based systems, the team re-contours the target and nearby bowel on the day's images and re-optimises the plan while the patient waits. Its value is greatest where hollow organs move around a fixed target, as in pancreatic and upper abdominal SBRT (see 'Locally advanced pancreatic cancer: LAP07, SBRT, MR-guided adaptive RT and palliation'), and where margins can shrink safely, as in the prostate MIRAGE trial (see 'External beam for low-risk prostate cancer: moderate hypofractionation, SBRT, technique, toxicity and spacers'). The chapter notes early MR-linac feasibility work in liver tumours as well."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sp-dose",
+      "level": 1,
+      "text": "Shaping the dose: gradients, prescription, plan quality and small fields",
+      "minutes": 12
+    },
+    {
+      "type": "text",
+      "id": "b-sp-beams",
+      "content": [
+        {
+          "text": "A steep fall-off comes from "
+        },
+        {
+          "text": "many beams that each carry little dose",
+          "bold": true
+        },
+        {
+          "text": " and overlap only on the target: often "
+        },
+        {
+          "text": "10 or more non-coplanar fields",
+          "bold": true
+        },
+        {
+          "text": ", several arcs, or the hundreds of beam directions of a robotic linac. Non-coplanar angles steepen the gradient most in the craniocaudal direction, which coplanar arcs handle poorly. Apertures are drawn tight to the PTV, sometimes inside its edge, because the penumbra itself covers the margin; intensity modulation can be added but is not essential."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-hetero",
+      "content": [
+        {
+          "text": "Prescription is to an isodose surface, not to a point.",
+          "bold": true
+        },
+        {
+          "text": " Conventional planning keeps the PTV within about 95 to 107% of the prescription (ICRU 50 and 62). SBRT prescribes to the isodose that covers the PTV, commonly "
+        },
+        {
+          "text": "60 to 90% of the maximum",
+          "bold": true
+        },
+        {
+          "text": ", so the centre of the tumour receives "
+        },
+        {
+          "text": "110 to 160%",
+          "bold": true
+        },
+        {
+          "text": " or more. The hot centre is intended: it lies in the GTV, where hypoxic cells are, and steepens the fall-off. The chapter's lung example prescribed 60 Gy in 3 with a maximum near 88 Gy. The rule is that the hot spot must stay "
+        },
+        {
+          "text": "inside the GTV",
+          "bold": true
+        },
+        {
+          "text": ", never in the PTV rim next to a bronchus, bowel or cord."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-icru91",
+      "content": [
+        {
+          "text": "ICRU Report 91 (2017)",
+          "bold": true
+        },
+        {
+          "text": " sets the language for prescribing and reporting stereotactic treatment with small beams. Prescribe to the dose that covers a stated fraction of the PTV (for example D98% or D95%), and report the near-minimum, median (D50%) and near-maximum doses with the calculation algorithm. For a PTV of "
+        },
+        {
+          "text": "2 cm³ or more",
+          "bold": true
+        },
+        {
+          "text": " the near-minimum is D98% and the near-maximum D2%, as in ICRU 83; for a "
+        },
+        {
+          "text": "PTV under 2 cm³",
+          "bold": true
+        },
+        {
+          "text": ", where 2% is only a few voxels, ICRU 91 uses an absolute volume: the dose to the hottest "
+        },
+        {
+          "text": "35 mm³ (0.035 cm³)",
+          "bold": true
+        },
+        {
+          "text": " as the near-maximum and the dose to all but 35 mm³ as the near-minimum. Reporting the same quantities makes plans comparable across centres and trials."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sp-metrics",
+      "caption": "Plan quality metrics for SBRT and what each tells you (per-protocol limits from the RTOG 0915 lung SBRT protocol table; interpolate between the listed PTV sizes)",
+      "rowHeaders": true,
+      "columns": [
+        "Metric",
+        "Definition",
+        "What good looks like"
+      ],
+      "rows": [
+        {
+          "id": "r-me-ci",
+          "cells": [
+            [
+              {
+                "text": "RTOG conformity index",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Prescription isodose volume ÷ PTV volume"
+              }
+            ],
+            [
+              {
+                "text": "Under 1.2 (1.2 to 1.5 a minor deviation)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-me-paddick",
+          "cells": [
+            [
+              {
+                "text": "Paddick conformity index",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "(PTV volume inside the prescription isodose)² ÷ (PTV volume × prescription isodose volume)"
+              }
+            ],
+            [
+              {
+                "text": "Close to 1; penalises both spill and missed target"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-me-r50",
+          "cells": [
+            [
+              {
+                "text": "R50%",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Volume of the 50% isodose ÷ PTV volume"
+              }
+            ],
+            [
+              {
+                "text": "Per-protocol limit falls as the PTV grows: under 5.9 at 1.8 cm³, 4.3 at 34 cm³ and 2.9 at 163 cm³ (about 1 unit higher is a minor deviation)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-me-d2cm",
+          "cells": [
+            [
+              {
+                "text": "D2cm",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Maximum dose 2 cm from the PTV in any direction, as % of prescription"
+              }
+            ],
+            [
+              {
+                "text": "Under 50% for PTVs up to about 13 cm³, then rising: 54% at 22 cm³, 58% at 34 cm³, 77% at 163 cm³"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-me-spill",
+          "cells": [
+            [
+              {
+                "text": "High-dose spill",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Volume outside the PTV receiving over 105% of prescription"
+              }
+            ],
+            [
+              {
+                "text": "Under 15% of the PTV volume"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-me-gi",
+          "cells": [
+            [
+              {
+                "text": "Gradient index (Paddick)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Volume of half the prescription dose ÷ prescription isodose volume"
+              }
+            ],
+            [
+              {
+                "text": "Lower is steeper; around 3 for a good small-target plan"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-algo",
+      "content": [
+        {
+          "text": "The calculation algorithm matters most in lung.",
+          "bold": true
+        },
+        {
+          "text": " In low-density lung, secondary electrons travel further sideways, so the penumbra widens and the dose at the edge of a small tumour drops. Simple pencil-beam (type A) algorithms scale only along the beam and "
+        },
+        {
+          "text": "overestimate the dose to the tumour periphery",
+          "bold": true
+        },
+        {
+          "text": ". Use a type B algorithm (collapsed cone, convolution-superposition, AAA) or Monte Carlo or Acuros, with a dose grid of 2 mm or finer. History shows the size of the effect: RTOG 0236 prescribed 60 Gy in 3 without heterogeneity correction, which corresponds to roughly 54 Gy in 3 when correctly calculated (see 'Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology')."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-r50",
+      "questionId": "q-sp-r50"
+    },
+    {
+      "type": "text",
+      "id": "b-sp-smallfield",
+      "content": [
+        {
+          "text": "Small fields break the usual dosimetry rules.",
+          "bold": true
+        },
+        {
+          "text": " When a field is about as narrow as the sideways range of its secondary electrons, there is "
+        },
+        {
+          "text": "no lateral electronic equilibrium",
+          "bold": true
+        },
+        {
+          "text": "; the collimator also starts to hide part of the x-ray source; and an ordinary ion chamber averages dose over a volume larger than the flat part of the beam. The measured output of a small field is then "
+        },
+        {
+          "text": "too low",
+          "bold": true
+        },
+        {
+          "text": " with a large detector. "
+        },
+        {
+          "text": "IAEA TRS-483 (2017)",
+          "bold": true
+        },
+        {
+          "text": " gives the code of practice: define the field by its measured size, use small detectors (diodes, microDiamond, plastic scintillators, microchambers, film), apply detector-specific output correction factors, and cross-check with two detector types."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sp-toulouse",
+      "title": "Where people go wrong: commissioning small fields with the wrong detector",
+      "content": [
+        {
+          "text": "From April 2006 to April 2007 at the university hospital in Toulouse, a new linac for intracranial radiosurgery with a micro-multileaf collimator was commissioned using a Farmer-type ion chamber of about 0.65 cm³, where the vendor's procedure called for a detector of 0.03 cm³ or less. The chamber under-read the small-field output (by up to about a factor of 3 for the smallest fields), so treatment times were too long, and "
+        },
+        {
+          "text": "145 of the first 172 patients were overexposed",
+          "bold": true
+        },
+        {
+          "text": " before a cross-site comparison found it. Small-field output factors deserve a suitable small detector, a second detector type and an independent audit before the first patient."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-algo",
+      "questionId": "q-sp-algo"
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-small",
+      "questionId": "q-sp-small"
+    },
+    {
+      "type": "image",
+      "id": "b-sp-img-plans",
+      "kind": "scan",
+      "asset": {
+        "sha256": "ee21f6d5b5b307defc49a6f2c73753bf36d838e1d1e6c58433eab18eb18120e0",
+        "width": 708,
+        "height": 440
+      },
+      "alt": "Three rows of paired axial and sagittal CT images of the same central lung tumour beside the mediastinum, each overlaid with coloured isodose lines from 500 to 5500 cGy. Row A is a 3D conformal plan, row B an IMRT plan and row C a dynamic conformal arc plan; a legend on the right lists the organs at risk and dose levels.",
+      "caption": "One central lung tumour planned three ways for SBRT. Follow the middle isodose lines (green and cyan): how tightly they hug the target and how far the low-dose blue line spreads are what conformity and R50% put into numbers.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Three SBRT plans for a central lung tumour: 3D conformal, IMRT and dynamic conformal arcs (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11655335/",
+        "licence": "cc-by-4.0",
+        "credit": "Plans: Front Oncol 2024;14:1431082, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-sp-oar",
+      "content": [
+        {
+          "text": "Normal tissue limits are specific to the number of fractions.",
+          "bold": true
+        },
+        {
+          "text": " Serial organs (cord, oesophagus, bronchus, bowel) are limited by a near-point dose on a tiny volume (for example 0.03 cc); parallel organs (lung, liver, kidney) by the "
+        },
+        {
+          "text": "critical-volume",
+          "bold": true
+        },
+        {
+          "text": " rule, which keeps a minimum functioning volume below a threshold dose, the classic example being at least 700 cc of normal liver under 15 Gy in 3 fractions from the Colorado liver trials. Take the numbers from AAPM TG-101, the UK SABR Consortium guidance, HyTEC or the trial protocol for the same fraction number, as set out in 'Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models' and the organ notes that follow it."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-sp-case",
+      "title": "Checking a peripheral lung SBRT plan before approval",
+      "presentation": [
+        {
+          "text": "A 78-year-old man with severe COPD has a 2.4 cm biopsy-proven adenocarcinoma in the posterior right lower lobe, 3 cm from the chest wall, N0 on PET-CT and EBUS. He is not fit for surgery. The plan is 54 Gy in 3 fractions."
+        }
+      ],
+      "steps": [
+        {
+          "id": "s-cs-motion",
+          "prompt": [
+            {
+              "text": "The 4D CT shows the tumour moving 14 mm craniocaudally. What do you ask for?"
+            }
+          ],
+          "reveal": [
+            {
+              "text": "Motion is well over 5 mm, so manage it. He cannot hold his breath, so try abdominal compression, repeat the 4D CT with the plate on, and draw the ITV on the individual phases because the tumour lies close to the diaphragm, where a MIP can mislead."
+            }
+          ]
+        },
+        {
+          "id": "s-cs-algo",
+          "prompt": [
+            {
+              "text": "The first plan was calculated with a pencil-beam algorithm and shows 97% PTV coverage. Approve?"
+            }
+          ],
+          "reveal": [
+            {
+              "text": "No. Recalculate with a type B or Monte Carlo algorithm. The periphery of a small tumour in lung will lose dose; reoptimise on the correct calculation."
+            }
+          ]
+        },
+        {
+          "id": "s-cs-metrics",
+          "prompt": [
+            {
+              "text": "The recalculated plan: PTV 32 cc, conformity index 1.08, R50% 6.4, D2cm 58%, maximum dose 132% inside the GTV. What needs work?"
+            }
+          ],
+          "reveal": [
+            {
+              "text": "Conformity and the hot centre are fine. R50% is too high: for a 32 cm³ PTV the RTOG 0915 table allows about 4.3 (up to about 5.3 as a minor deviation), so 6.4 means the intermediate dose spreads too far. D2cm of 58% is also just over the per-protocol value of about 57% at this size. Add non-coplanar arcs or a ring optimisation structure and replan; both numbers usually improve together."
+            }
+          ]
+        },
+        {
+          "id": "s-cs-cbct",
+          "prompt": [
+            {
+              "text": "At fraction 1, matching the cone-beam CT on the vertebrae leaves the tumour 4 mm above the ITV. What now?"
+            }
+          ],
+          "reveal": [
+            {
+              "text": "Match on the tumour itself, check that the ITV encloses it on the CBCT, then look at the cord and the nearest chest wall before treating. Re-image between arcs because his breathing baseline has already shifted once."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-sp-summary",
+      "points": [
+        {
+          "id": "p-sp-1",
+          "text": [
+            {
+              "text": "SBRT: 1 to 5 fractions (ACR-ASTRO), ablative dose, steep fall-off, verified position every fraction."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-2",
+          "text": [
+            {
+              "text": "Few fractions: random errors do not average out, so margins come from your own measured data."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-3",
+          "text": [
+            {
+              "text": "Programme: trained team, small-field commissioning, end-to-end test, peer review before fraction 1."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-4",
+          "text": [
+            {
+              "text": "Motion over 5 mm (TG-76): ITV, compression, breath-hold, gating or tracking; external surrogates can drift."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-5",
+          "text": [
+            {
+              "text": "MIP fails next to similar-density tissue; dose on the average CT."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-6",
+          "text": [
+            {
+              "text": "Match on the tumour, check the serial organ; 1° rotation moves a point 10 cm away by about 1.7 mm."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-7",
+          "text": [
+            {
+              "text": "Prescribe to the covering isodose (60 to 90%); hot spot inside the GTV only."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-8",
+          "text": [
+            {
+              "text": "Plan metrics: CI under 1.2, R50% and D2cm by PTV size, spill over 105% under 15% of PTV."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-9",
+          "text": [
+            {
+              "text": "Type B or Monte Carlo in lung; small fields need small detectors and TRS-483 corrections."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sp-fewfx",
+      "stem": [
+        {
+          "text": "A centre that treats prostate cancer in 39 fractions with a 7 mm margin starts lung SBRT in 3 fractions. A physicist argues that a set-up error of 3 mm matters more in SBRT. What is the main reason?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "With few fractions, random errors do not average out, and the field edge lies in a steep gradient"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "SBRT uses lower beam energies, which scatter more"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "SBRT penumbras are wider than conventional ones"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "SBRT planning ignores tissue heterogeneity"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Energy does affect penumbra in lung, but SBRT is usually given with 6 MV, often flattening-filter-free; energy is not why errors matter more."
+            }
+          ],
+          "C": [
+            {
+              "text": "It is the opposite: SBRT aims for the sharpest possible fall-off, which is exactly why a small shift moves so much dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "Modern SBRT planning must correct for heterogeneity; this is not the reason."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Over 30 or more fractions, day-to-day random errors "
+          },
+          {
+            "text": "blur",
+            "bold": true
+          },
+          {
+            "text": " the dose edge and largely cancel. With "
+          },
+          {
+            "text": "1 to 5 fractions",
+            "bold": true
+          },
+          {
+            "text": " each error acts almost like a systematic one, and the edge sits in a "
+          },
+          {
+            "text": "steep gradient",
+            "bold": true
+          },
+          {
+            "text": ", so a few millimetres can cold-spot the tumour edge or overdose a nearby organ."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Few fractions: random behaves like systematic."
+            }
+          ],
+          [
+            {
+              "text": "Steep edge: millimetres become per cent."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not the reason; 6 MV is typical."
+            }
+          ],
+          "C": [
+            {
+              "text": "Penumbra is made as sharp as possible."
+            }
+          ],
+          "D": [
+            {
+              "text": "Heterogeneity correction is mandatory."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Benedict SH et al. AAPM TG-101. Med Phys 2010"
+          },
+          {
+            "source": "Potters L et al. ACR-ASTRO practice guideline for SBRT. IJROBP 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "margins"
+      ],
+      "teaches": [
+        "b-sp-margin-budget"
+      ]
+    },
+    {
+      "id": "q-sp-e2e",
+      "stem": [
+        {
+          "text": "A new SBRT service has passed separate checks of CT geometry, planning-system dose, imaging isocentre and linac output. Which further test is most likely to find an error that these miss?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A daily output constancy check"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "An end-to-end test with a phantom containing a hidden target, taken through the whole workflow"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "An MLC picket-fence test"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A monthly couch-sag measurement"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Output constancy is essential but checks only one link, the linac's dose per monitor unit."
+            }
+          ],
+          "C": [
+            {
+              "text": "Picket-fence testing checks leaf positions, again one link."
+            }
+          ],
+          "D": [
+            {
+              "text": "Couch sag matters, but it tests a single mechanical property."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Errors often hide "
+          },
+          {
+            "text": "between",
+            "bold": true
+          },
+          {
+            "text": " steps: an image orientation flip, an isocentre transfer error, an imaging-to-beam offset. An "
+          },
+          {
+            "text": "end-to-end test",
+            "bold": true
+          },
+          {
+            "text": " sends a phantom with a hidden target through CT, contouring, planning, image guidance and delivery, then measures where the dose landed and how much. It is the only test of the chain as a whole (TG-101, MPPG 9.a)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Test the chain, not just the links."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Single-link check."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Single-link check."
+            }
+          ],
+          "D": [
+            {
+              "text": "Single-link check."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Benedict SH et al. AAPM TG-101. Med Phys 2010"
+          },
+          {
+            "source": "Halvorsen PH et al. AAPM MPPG 9.a. J Appl Clin Med Phys 2017"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "QA"
+      ],
+      "teaches": [
+        "b-sp-programme",
+        "b-sp-chain"
+      ]
+    },
+    {
+      "id": "q-sp-mip",
+      "stem": [
+        {
+          "text": "A 2 cm tumour sits at the base of the right lower lobe touching the diaphragm. The planner draws the ITV only on the maximum intensity projection of the 4D CT. What is the risk?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The ITV will be far too large because the MIP exaggerates motion"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The tumour cannot be separated from the moving diaphragm on the MIP, so its true path may be drawn wrongly"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The MIP cannot be used for dose calculation, so the plan will fail"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "There is no risk; the MIP is the standard ITV method everywhere"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The MIP shows the brightest voxel along time; it does not exaggerate motion. Its weakness is contrast, not size."
+            }
+          ],
+          "C": [
+            {
+              "text": "True that dose is computed on the average or a mid-ventilation scan, but that is not the contouring risk asked about."
+            }
+          ],
+          "D": [
+            {
+              "text": "The MIP works well for a dense tumour surrounded by lung, not next to soft tissue of similar density."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The MIP keeps the highest density seen at each voxel over the breathing cycle. Next to the "
+          },
+          {
+            "text": "diaphragm, liver, chest wall or mediastinum",
+            "bold": true
+          },
+          {
+            "text": ", the moving soft tissue is as dense as the tumour, so the envelope "
+          },
+          {
+            "text": "merges",
+            "bold": true
+          },
+          {
+            "text": " and the tumour's own path cannot be seen. Draw on individual phases there."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "MIP: good in lung, blind next to soft tissue."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong mechanism."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "True fact, wrong question."
+            }
+          ],
+          "D": [
+            {
+              "text": "Only for tumours surrounded by lung."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Keall PJ et al. AAPM TG-76. Med Phys 2006"
+          },
+          {
+            "source": "Benedict SH et al. AAPM TG-101. Med Phys 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "simulation",
+        "motion"
+      ],
+      "teaches": [
+        "b-sp-4dct"
+      ]
+    },
+    {
+      "id": "q-sp-gate",
+      "stem": [
+        {
+          "text": "A patient has gated lung SBRT using an infrared marker on the abdomen. Midway through, a kilovoltage image shows the tumour 6 mm lower than planned while the gating trace looks normal. What is the best explanation and action?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The image is wrong; continue, because the gating signal is reliable"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The relation between surrogate and tumour has drifted; stop, re-image and re-set the gating baseline or shift"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Hysteresis is harmless; widen the gating window to finish faster"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The tumour has shrunk; replan after the session"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The gating signal tracks the skin, not the tumour; the image shows the tumour itself and should win."
+            }
+          ],
+          "C": [
+            {
+              "text": "A wider window allows more residual motion, making the miss worse, not better."
+            }
+          ],
+          "D": [
+            {
+              "text": "Shrinkage does not move a tumour 6 mm in one session; drift does."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "External surrogates can lose their "
+          },
+          {
+            "text": "correlation",
+            "bold": true
+          },
+          {
+            "text": " with the tumour during a session (baseline drift). The gate then opens at the right surrogate position while the tumour is elsewhere. "
+          },
+          {
+            "text": "Stop, image the tumour or fiducials, correct the shift or baseline",
+            "bold": true
+          },
+          {
+            "text": ", and continue with in-room checks."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "The marker is the skin, not the tumour."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Ignores direct evidence of a miss."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Worsens the miss."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong mechanism."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Keall PJ et al. AAPM TG-76. Med Phys 2006"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "motion",
+        "gating"
+      ],
+      "teaches": [
+        "b-sp-surrogate",
+        "b-sp-motion-table"
+      ]
+    },
+    {
+      "id": "q-sp-liver",
+      "stem": [
+        {
+          "text": "A 3 cm colorectal liver metastasis in segment 7 is planned for SBRT. On the planning contrast CT it is visible, but on the treatment cone-beam CT it cannot be seen. What image guidance is most reliable?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Match on the vertebral bodies"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Gold fiducial markers placed near the lesion, imaged with kV x-rays or CBCT"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Skin tattoos and lasers"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Megavoltage portal images of the field"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The liver moves with breathing relative to the spine by a centimetre or more, so a bony match does not place the lesion."
+            }
+          ],
+          "C": [
+            {
+              "text": "Skin marks show only external set-up; they say nothing about where the liver is."
+            }
+          ],
+          "D": [
+            {
+              "text": "MV portal images have poor soft-tissue contrast and will not show a liver lesion either."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Liver lesions are often "
+          },
+          {
+            "text": "invisible on CBCT",
+            "bold": true
+          },
+          {
+            "text": " without contrast. "
+          },
+          {
+            "text": "Fiducials",
+            "bold": true
+          },
+          {
+            "text": " in or near the lesion give a visible surrogate that moves with it; they also support gating or tracking. Without them, matching on the liver outline or diaphragm plus a larger margin is the fallback."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Can't see it on CBCT? Implant something you can."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Liver moves relative to bone."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "External only."
+            }
+          ],
+          "D": [
+            {
+              "text": "Poor soft-tissue contrast."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Benedict SH et al. AAPM TG-101. Med Phys 2010"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "IGRT",
+        "liver"
+      ],
+      "teaches": [
+        "b-sp-igrt-options"
+      ]
+    },
+    {
+      "id": "q-sp-rot",
+      "stem": [
+        {
+          "text": "During spine SBRT set-up, the 6D match reports a 1° yaw error that is not corrected. The far end of the target lies 10 cm from the isocentre. About how far is it displaced?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "0.2 mm"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "1.7 mm"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "5 mm"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "10 mm"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "This drops a factor of ten: 1° is about 0.0175 radians, and 0.0175 × 100 mm is about 1.75 mm."
+            }
+          ],
+          "C": [
+            {
+              "text": "That would need about 3° at 10 cm."
+            }
+          ],
+          "D": [
+            {
+              "text": "That would need about 6° at 10 cm."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Displacement = angle in radians × distance. "
+          },
+          {
+            "text": "1° ≈ 0.0175 rad; × 100 mm ≈ 1.7 mm.",
+            "bold": true
+          },
+          {
+            "text": " For a target with a 1 to 2 mm PTV next to the cord, that is the whole margin."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "1 degree, 10 cm: about 1.7 mm."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Off by ten."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "About 3 degrees."
+            }
+          ],
+          "D": [
+            {
+              "text": "About 6 degrees."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Benedict SH et al. AAPM TG-101. Med Phys 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IGRT",
+        "calculation"
+      ],
+      "teaches": [
+        "b-sp-6dof"
+      ]
+    },
+    {
+      "id": "q-sp-r50",
+      "stem": [
+        {
+          "text": "A lung SBRT plan has PTV 34 cc, conformity index 1.1, and R50% of 6.0. What does the R50% value tell you?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Target coverage is inadequate"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The intermediate dose spreads too far outside the target; the gradient should be improved"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The maximum dose inside the GTV is too high"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The wrong dose algorithm was used"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Coverage is judged by the PTV dose-volume and conformity index, not R50%."
+            }
+          ],
+          "C": [
+            {
+              "text": "R50% says nothing about the hot spot inside the target."
+            }
+          ],
+          "D": [
+            {
+              "text": "An algorithm problem affects all dose values; R50% alone cannot reveal it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "R50% is the volume of the "
+          },
+          {
+            "text": "50% isodose divided by the PTV volume",
+            "bold": true
+          },
+          {
+            "text": ": a measure of "
+          },
+          {
+            "text": "intermediate-dose spill",
+            "bold": true
+          },
+          {
+            "text": ". For a 34 cm³ PTV the RTOG 0915 table sets the per-protocol limit at under 4.3, with up to 5.3 as a minor deviation, so 6.0 is beyond even a minor deviation. Add beam angles (non-coplanar), use rings in optimisation, or change the arc arrangement."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "R50: how far half the dose spreads."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not what R50% measures."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not what R50% measures."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not what R50% measures."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "RTOG 0915 protocol, conformality table (Videtic, IJROBP 2015 for the trial)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "planning",
+        "plan quality"
+      ],
+      "teaches": [
+        "b-sp-metrics"
+      ]
+    },
+    {
+      "id": "q-sp-algo",
+      "stem": [
+        {
+          "text": "Why is a pencil-beam algorithm unacceptable for planning SBRT for a small tumour surrounded by lung?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It underestimates dose in lung, causing overdose of the tumour"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It overestimates the dose at the tumour edge because it ignores sideways electron transport in low-density tissue"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It cannot model flattening-filter-free beams"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It needs a dose grid larger than 5 mm"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The error runs the other way: the plan looks better than the delivered dose."
+            }
+          ],
+          "C": [
+            {
+              "text": "FFF beams can be modelled by most algorithms; this is not the lung problem."
+            }
+          ],
+          "D": [
+            {
+              "text": "Grid size is a separate setting, not a property of pencil-beam algorithms."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In lung, secondary electrons travel further laterally; the penumbra widens and dose falls at the edge of a small dense tumour. "
+          },
+          {
+            "text": "Pencil-beam (type A) algorithms scale only along the ray",
+            "bold": true
+          },
+          {
+            "text": ", so they "
+          },
+          {
+            "text": "overestimate",
+            "bold": true
+          },
+          {
+            "text": " the edge dose. Use type B (collapsed cone, AAA) or Monte Carlo."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Lung plus pencil beam: plan looks better than reality."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong direction."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the issue."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the issue."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Benedict SH et al. AAPM TG-101. Med Phys 2010"
+          },
+          {
+            "source": "Timmerman R et al. RTOG 0236. JAMA 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "planning",
+        "algorithm"
+      ],
+      "teaches": [
+        "b-sp-algo"
+      ]
+    },
+    {
+      "id": "q-sp-small",
+      "stem": [
+        {
+          "text": "A physicist measures the output factor of a 0.6 cm field with a 0.6 cc Farmer chamber. What error is expected, and what happens to patients if it is used?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Output overestimated; patients underdosed"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Output underestimated through volume averaging; the planning system adds monitor units and patients are overdosed"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No error; ion chambers are the reference detector"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Output underestimated; patients underdosed"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A large chamber averages over the falling beam edge, which reads low, not high."
+            }
+          ],
+          "C": [
+            {
+              "text": "A Farmer chamber is the reference detector for large fields (TRS-398), not for fields smaller than the chamber."
+            }
+          ],
+          "D": [
+            {
+              "text": "A low measured output makes the system think each MU gives less dose, so it asks for more MUs: overdose, not underdose."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A chamber larger than the field's flat region "
+          },
+          {
+            "text": "averages",
+            "bold": true
+          },
+          {
+            "text": " the dose and "
+          },
+          {
+            "text": "reads low",
+            "bold": true
+          },
+          {
+            "text": ". The planning system then believes each monitor unit gives less dose and "
+          },
+          {
+            "text": "adds monitor units",
+            "bold": true
+          },
+          {
+            "text": ", overdosing patients. This is what happened in Toulouse. Use small detectors and TRS-483 correction factors."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Big detector, small field: reads low, treats high."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong direction."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not for small fields."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong consequence."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "IAEA TRS-483 (2017)"
+          },
+          {
+            "source": "Benedict SH et al. AAPM TG-101. Med Phys 2010"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "physics",
+        "dosimetry"
+      ],
+      "teaches": [
+        "b-sp-smallfield",
+        "b-sp-toulouse"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sp-def",
+      "front": [
+        {
+          "text": "How many fractions define SBRT in the ACR-ASTRO practice parameter?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1 to 5 fractions, high dose per fraction, image-guided, steep fall-off."
+        }
+      ],
+      "sourceBlockId": "b-sp-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-fewfx",
+      "front": [
+        {
+          "text": "Why do random set-up errors matter more in SBRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "With 1 to 5 fractions they do not average out; each behaves almost like a systematic error in a steep gradient."
+        }
+      ],
+      "sourceBlockId": "b-sp-margin-budget",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-e2e",
+      "front": [
+        {
+          "text": "Which test checks the whole SBRT chain?"
+        }
+      ],
+      "back": [
+        {
+          "text": "An end-to-end phantom test: CT, contours, plan, IGRT and delivery, then measured position and dose."
+        }
+      ],
+      "sourceBlockId": "b-sp-chain",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-wl",
+      "front": [
+        {
+          "text": "What does a Winston-Lutz type test check?"
+        }
+      ],
+      "back": [
+        {
+          "text": "That the radiation isocentre and the imaging or laser isocentre coincide (about 1 mm)."
+        }
+      ],
+      "sourceBlockId": "b-sp-programme",
+      "kind": "manual",
+      "sourcePart": "r-pg-commission"
+    },
+    {
+      "id": "c-sp-peer",
+      "front": [
+        {
+          "text": "When should contours and plan be peer reviewed in SBRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Before the first fraction: the course is too short to correct afterwards."
+        }
+      ],
+      "sourceBlockId": "b-sp-safety",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-tg76",
+      "front": [
+        {
+          "text": "TG-76 threshold for active motion management?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Target motion over 5 mm in any direction (or when it spares meaningful normal tissue)."
+        }
+      ],
+      "sourceBlockId": "b-sp-tg76",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-mip",
+      "front": [
+        {
+          "text": "When does a MIP fail for drawing an ITV?"
+        }
+      ],
+      "back": [
+        {
+          "text": "When the tumour touches tissue of similar density (diaphragm, chest wall, mediastinum, liver); dose is then calculated on the average CT."
+        }
+      ],
+      "sourceBlockId": "b-sp-4dct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-motion",
+      "front": [
+        {
+          "text": "Five ways to handle breathing motion?"
+        }
+      ],
+      "back": [
+        {
+          "text": "ITV, abdominal compression, breath-hold, gating, tracking."
+        }
+      ],
+      "sourceBlockId": "b-sp-motion-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-drift",
+      "front": [
+        {
+          "text": "Main risk of gating on an external marker?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Baseline drift or hysteresis: the surrogate no longer matches the tumour."
+        }
+      ],
+      "sourceBlockId": "b-sp-surrogate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-ptv",
+      "front": [
+        {
+          "text": "Typical PTV margins in SBRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Lung: ITV + about 5 mm (3 to 5 mm); liver about 5 mm axial and 5 to 10 mm craniocaudal; spine 0 to 2 mm."
+        }
+      ],
+      "sourceBlockId": "b-sp-ptv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-rot",
+      "front": [
+        {
+          "text": "How far does a 1° rotation move a point 10 cm from the isocentre?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 1.7 mm (0.0175 rad × 100 mm)."
+        }
+      ],
+      "sourceBlockId": "b-sp-6dof",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-liverig",
+      "front": [
+        {
+          "text": "Liver lesion invisible on CBCT: image guidance?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Fiducial markers in or near the lesion, imaged with kV or CBCT."
+        }
+      ],
+      "sourceBlockId": "b-sp-igrt-options",
+      "kind": "manual",
+      "sourcePart": "r-ig-fid"
+    },
+    {
+      "id": "c-sp-fff",
+      "front": [
+        {
+          "text": "Why use flattening-filter-free beams in SBRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Much higher dose rate shortens beam-on time, cutting intrafraction drift."
+        }
+      ],
+      "sourceBlockId": "b-sp-intrafx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-presc",
+      "front": [
+        {
+          "text": "SBRT prescription isodose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The isodose covering the PTV, commonly 60 to 90% of the maximum; hot spot kept inside the GTV."
+        }
+      ],
+      "sourceBlockId": "b-sp-hetero",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-r50",
+      "front": [
+        {
+          "text": "What is R50%?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Volume of the 50% isodose ÷ PTV volume: intermediate-dose spill, judged by PTV size (conformity index, the 100% isodose ÷ PTV, should be under 1.2)."
+        }
+      ],
+      "sourceBlockId": "b-sp-metrics",
+      "kind": "manual",
+      "sourcePart": "r-me-r50"
+    },
+    {
+      "id": "c-sp-algo",
+      "front": [
+        {
+          "text": "Pencil-beam algorithm in lung SBRT: error?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Overestimates dose at the tumour periphery; use type B or Monte Carlo."
+        }
+      ],
+      "sourceBlockId": "b-sp-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-trs483",
+      "front": [
+        {
+          "text": "Code of practice for small-field dosimetry?"
+        }
+      ],
+      "back": [
+        {
+          "text": "IAEA TRS-483 (2017): small detectors with detector-specific output correction factors."
+        }
+      ],
+      "sourceBlockId": "b-sp-smallfield",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-toulouse",
+      "front": [
+        {
+          "text": "Lesson of the Toulouse stereotactic incident?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A Farmer chamber far too large for micro-MLC fields read the output low; more monitor units were given and 145 of 172 radiosurgery patients were overexposed (2006 to 2007)."
+        }
+      ],
+      "sourceBlockId": "b-sp-toulouse",
+      "kind": "manual"
+    }
+  ]
+}

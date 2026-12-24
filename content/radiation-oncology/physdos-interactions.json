@@ -1,0 +1,2005 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "physdos-interactions",
+  "title": "Radiation physics for the oncologist: atoms, radioactive decay, x-ray production and how photons and particles interact with matter",
+  "book": "perez-brady-8e",
+  "chapter": 6,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 32
+   },
+   {
+    "segment": "practice",
+    "minutes": 15
+   }
+  ],
+  "aliases": [
+   "Photon interactions with matter",
+   "Compton scattering",
+   "Photoelectric effect",
+   "Pair production",
+   "Half-value layer",
+   "Radioactive decay and half-life",
+   "Bremsstrahlung",
+   "Attenuation coefficient",
+   "Electron range rule of thumb"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 601,
+   "to": 705
+  },
+  "guidelines": [
+   "ICRU Report 85a: fundamental quantities and units for ionizing radiation (2011)",
+   "ICRU Report 90: key data for ionizing-radiation dosimetry (2016)",
+   "NIST XCOM photon cross-section database",
+   "ICRP Publication 103 (2007)",
+   "ICRU Report 78: prescribing, recording and reporting proton-beam therapy (2007)",
+   "AAPM TG-256: relative biological effectiveness of proton beams (Paganetti 2019)",
+   "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-pi-bone",
+  "q-pi-electron"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-pi-atoms",
+   "level": 1,
+   "text": "Atoms, units and radioactive decay",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-pi-atom",
+   "content": [
+    {
+     "text": "An atom is about 10⁻¹⁰ m across; its nucleus is some ten thousand times smaller and holds almost all of the mass. The nucleus is described by two numbers: the "
+    },
+    {
+     "text": "atomic number Z",
+     "bold": true
+    },
+    {
+     "text": " (protons) and the "
+    },
+    {
+     "text": "mass number A",
+     "bold": true
+    },
+    {
+     "text": " (protons plus neutrons), so the neutron number is N = A − Z. Nuclides that share Z are "
+    },
+    {
+     "text": "isotopes",
+     "bold": true
+    },
+    {
+     "text": " (same chemistry, different stability: Co-59 is stable, Co-60 is radioactive). Nuclides that share A are "
+    },
+    {
+     "text": "isobars",
+     "bold": true
+    },
+    {
+     "text": ", those that share N are "
+    },
+    {
+     "text": "isotones",
+     "bold": true
+    },
+    {
+     "text": ", and a nucleus parked in a long-lived excited state is an "
+    },
+    {
+     "text": "isomer",
+     "bold": true
+    },
+    {
+     "text": " (Tc-99m is the isomer of Tc-99). Energies in radiation physics are given in electron volts: 1 eV is the energy an electron gains across 1 volt, 1.6 × 10⁻¹⁹ J. The electron's rest energy is "
+    },
+    {
+     "text": "0.511 MeV",
+     "bold": true
+    },
+    {
+     "text": ", a number that returns in pair production and annihilation."
+    }
+   ]
+  },
+  {
+   "type": "mnemonic",
+   "id": "b-pi-iso-mn",
+   "mnemonic": "isotoPe, isobAr, isotoNe, isomEr",
+   "expansion": [
+    {
+     "text": "Isoto"
+    },
+    {
+     "text": "P",
+     "bold": true
+    },
+    {
+     "text": "es share "
+    },
+    {
+     "text": "P",
+     "bold": true
+    },
+    {
+     "text": "rotons, isob"
+    },
+    {
+     "text": "A",
+     "bold": true
+    },
+    {
+     "text": "rs share "
+    },
+    {
+     "text": "A",
+     "bold": true
+    },
+    {
+     "text": " (mass number), isoto"
+    },
+    {
+     "text": "N",
+     "bold": true
+    },
+    {
+     "text": "es share "
+    },
+    {
+     "text": "N",
+     "bold": true
+    },
+    {
+     "text": "eutrons, and an isom"
+    },
+    {
+     "text": "E",
+     "bold": true
+    },
+    {
+     "text": "r is the same nuclide in an "
+    },
+    {
+     "text": "E",
+     "bold": true
+    },
+    {
+     "text": "xcited state."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pi-shells",
+   "content": [
+    {
+     "text": "Electrons sit in shells (K, L, M from the inside out), each holding at most 2n² electrons. The "
+    },
+    {
+     "text": "binding energy",
+     "bold": true
+    },
+    {
+     "text": " is what it costs to pull an electron out, and it is largest for the K shell and rises steeply with Z: about "
+    },
+    {
+     "text": "69.5 keV for the tungsten K shell",
+     "bold": true
+    },
+    {
+     "text": ", but under 1 keV for the K shells of carbon, nitrogen and oxygen. That is why a tungsten target gives useful characteristic x-rays while the soft tissue elements give only low-energy ones that are absorbed on the spot. Photons are electromagnetic radiation, and their energy goes with frequency and against wavelength (E = hν = hc/λ; a handy form is E in keV ≈ 1.24 / λ in nm). Ionising radiation starts in the far ultraviolet; diagnostic and therapy photons sit at the short-wavelength end of the spectrum."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pi-units",
+   "caption": "Radiation quantities and their units: SI against the old units",
+   "rowHeaders": true,
+   "columns": [
+    "Quantity",
+    "SI unit (special name)",
+    "Old unit",
+    "Conversion"
+   ],
+   "rows": [
+    {
+     "id": "r-u-act",
+     "cells": [
+      [
+       {
+        "text": "Activity",
+        "bold": true
+       },
+       {
+        "text": " (decays per second)"
+       }
+      ],
+      [
+       {
+        "text": "s⁻¹ (becquerel, Bq)"
+       }
+      ],
+      [
+       {
+        "text": "curie (Ci)"
+       }
+      ],
+      [
+       {
+        "text": "1 Ci = 3.7 × 10¹⁰ Bq = 37 GBq"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-u-exp",
+     "cells": [
+      [
+       {
+        "text": "Exposure",
+        "bold": true
+       },
+       {
+        "text": " (charge freed in air per kg of air)"
+       }
+      ],
+      [
+       {
+        "text": "C/kg (no special name)"
+       }
+      ],
+      [
+       {
+        "text": "roentgen (R)"
+       }
+      ],
+      [
+       {
+        "text": "1 R = 2.58 × 10⁻⁴ C/kg"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-u-dose",
+     "cells": [
+      [
+       {
+        "text": "Absorbed dose",
+        "bold": true
+       },
+       {
+        "text": ", and "
+       },
+       {
+        "text": "kerma",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "J/kg (gray, Gy)"
+       }
+      ],
+      [
+       {
+        "text": "rad"
+       }
+      ],
+      [
+       {
+        "text": "1 Gy = 100 rad; 1 cGy = 1 rad"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-u-sv",
+     "cells": [
+      [
+       {
+        "text": "Equivalent dose",
+        "bold": true
+       },
+       {
+        "text": " and "
+       },
+       {
+        "text": "effective dose",
+        "bold": true
+       },
+       {
+        "text": " (radiation protection only)"
+       }
+      ],
+      [
+       {
+        "text": "J/kg (sievert, Sv)"
+       }
+      ],
+      [
+       {
+        "text": "rem"
+       }
+      ],
+      [
+       {
+        "text": "1 Sv = 100 rem"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pi-decay",
+   "content": [
+    {
+     "text": "A radioactive sample decays exponentially: N = N₀e^(−λt), where λ is the decay constant, the fraction of atoms that decay per unit time. Activity follows the same curve (A = λN = A₀e^(−λt)). The "
+    },
+    {
+     "text": "half-life",
+     "bold": true
+    },
+    {
+     "text": " is T½ = 0.693/λ, so after n half-lives (½)ⁿ remains: about 3% after 5 and about 0.1% after 10. The "
+    },
+    {
+     "text": "mean life",
+     "bold": true
+    },
+    {
+     "text": " is 1.44 × T½: a source that kept its starting activity for 1.44 half-lives and then stopped would give the same total decays as one that decays for ever. That is the factor used for a "
+    },
+    {
+     "text": "permanent implant",
+     "bold": true
+    },
+    {
+     "text": ": total dose = initial dose rate × 1.44 × T½. Two half-lives are worth knowing by how fast they lose activity: "
+    },
+    {
+     "text": "Co-60 (5.27 years) loses about 1% a month",
+     "bold": true
+    },
+    {
+     "text": ", and "
+    },
+    {
+     "text": "Ir-192 (73.8 days) about 1% a day",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pi-modes",
+   "caption": "How unstable nuclei decay, with the sources radiation oncologists meet",
+   "rowHeaders": true,
+   "columns": [
+    "Decay mode",
+    "What happens in the nucleus",
+    "What comes out",
+    "Clinical examples"
+   ],
+   "rows": [
+    {
+     "id": "r-m-a",
+     "cells": [
+      [
+       {
+        "text": "Alpha (α)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Heavy nucleus (mostly Z above 82) sheds 2 protons and 2 neutrons"
+       }
+      ],
+      [
+       {
+        "text": "Helium nucleus with a fixed energy, a few MeV; range in tissue under 0.1 mm"
+       }
+      ],
+      [
+       {
+        "text": "Ra-226 to Rn-222; Ra-223 (Xofigo) for bone metastases; Ac-225"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-m-bm",
+     "cells": [
+      [
+       {
+        "text": "Beta minus (β⁻)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Neutron becomes proton (neutron-rich nuclei)"
+       }
+      ],
+      [
+       {
+        "text": "Electron plus antineutrino; continuous energy spectrum, mean about one third of the maximum"
+       }
+      ],
+      [
+       {
+        "text": "P-32, Sr-90/Y-90, I-131, Lu-177; Co-60 (followed by its γ-rays)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-m-bp",
+     "cells": [
+      [
+       {
+        "text": "Beta plus (β⁺)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Proton becomes neutron (proton-rich nuclei)"
+       }
+      ],
+      [
+       {
+        "text": "Positron plus neutrino; the positron annihilates into two 0.511 MeV photons about 180° apart"
+       }
+      ],
+      [
+       {
+        "text": "F-18, Ga-68 (PET)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-m-ec",
+     "cells": [
+      [
+       {
+        "text": "Electron capture",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "An inner (usually K) electron joins a proton to make a neutron"
+       }
+      ],
+      [
+       {
+        "text": "Characteristic x-rays and Auger electrons as the shell refills, often a γ-ray"
+       }
+      ],
+      [
+       {
+        "text": "I-125, Pd-103 seeds"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-m-g",
+     "cells": [
+      [
+       {
+        "text": "Gamma emission, isomeric transition",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "An excited nucleus drops to a lower level"
+       }
+      ],
+      [
+       {
+        "text": "γ-ray (same physics as an x-ray, but from the nucleus)"
+       }
+      ],
+      [
+       {
+        "text": "Tc-99m (140 keV); the γ-rays of Co-60, Ir-192, Cs-137"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-m-ic",
+     "cells": [
+      [
+       {
+        "text": "Internal conversion",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "The excitation energy is handed to an orbital electron instead"
+       }
+      ],
+      [
+       {
+        "text": "Conversion electron, then characteristic x-rays or Auger electrons; commoner at high Z"
+       }
+      ],
+      [
+       {
+        "text": "Part of the I-125 and Tc-99m emissions"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pi-q-meanlife",
+   "questionId": "q-pi-meanlife"
+  },
+  {
+   "type": "text",
+   "id": "b-pi-equil",
+   "content": [
+    {
+     "text": "When a parent decays to a radioactive daughter, the pair can reach "
+    },
+    {
+     "text": "equilibrium",
+     "bold": true
+    },
+    {
+     "text": ". If the parent lives only somewhat longer than the daughter, the result is "
+    },
+    {
+     "text": "transient equilibrium",
+     "bold": true
+    },
+    {
+     "text": ": the daughter's activity ends up slightly above the parent's and falls with the parent's half-life (Mo-99, 66 hours, to Tc-99m, 6 hours: the basis of the technetium generator that is milked each morning). If the parent lives far longer, the result is "
+    },
+    {
+     "text": "secular equilibrium",
+     "bold": true
+    },
+    {
+     "text": ", with daughter and parent activities equal (Ra-226, about 1,600 years, to Rn-222, 3.8 days). If the daughter outlives the parent, no equilibrium forms. Above lead (Z = 82) every element is unstable. The 8e text calls bismuth the one stable exception; Bi-209 was shown in 2003 to alpha decay, but with a half-life of about 2 × 10¹⁹ years, so for every practical purpose it is stable."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-pi-india-brit",
+   "content": [
+    {
+     "text": "In India the isotopes behind radiotherapy come largely from the Department of Atomic Energy: the "
+    },
+    {
+     "text": "Board of Radiation and Isotope Technology (BRIT)",
+     "bold": true
+    },
+    {
+     "text": " supplies cobalt-60 made in BARC reactors as well as radiopharmaceuticals such as I-131. Every sealed source, from a teletherapy head to an HDR iridium pellet, is licensed by the "
+    },
+    {
+     "text": "Atomic Energy Regulatory Board (AERB)",
+     "bold": true
+    },
+    {
+     "text": ", and a decayed source can be moved or disposed of only with AERB permission. The decay arithmetic above is what decides when a cobalt source is too weak to treat efficiently and when an Ir-192 HDR source is due for exchange (about every three months)."
+    }
+   ],
+   "sources": [
+    "BRIT, Department of Atomic Energy: products and services",
+    "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)",
+    "Atomic Energy (Radiation Protection) Rules, 2004"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pi-q-equil",
+   "questionId": "q-pi-equil"
+  },
+  {
+   "type": "heading",
+   "id": "h-pi-xray",
+   "level": 1,
+   "text": "Making x-rays and describing beam quality",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-pi-brems",
+   "content": [
+    {
+     "text": "Fast electrons striking a target lose energy in two ways. Most collisions with "
+    },
+    {
+     "text": "orbital electrons",
+     "bold": true
+    },
+    {
+     "text": " only excite or ionise atoms and end as heat: at diagnostic voltages about 99% of the beam energy heats the anode. Close passes by a "
+    },
+    {
+     "text": "nucleus",
+     "bold": true
+    },
+    {
+     "text": " brake the electron, and the energy it loses leaves as a photon: "
+    },
+    {
+     "text": "bremsstrahlung",
+     "bold": true
+    },
+    {
+     "text": ". An electron can lose any fraction of its energy this way, so bremsstrahlung is a "
+    },
+    {
+     "text": "continuous spectrum",
+     "bold": true
+    },
+    {
+     "text": " from near zero up to a maximum equal to the electron's kinetic energy (a 6 MV beam contains photons up to 6 MeV, with a mean of roughly a third of that). Radiative yield rises with the "
+    },
+    {
+     "text": "target Z and the electron energy",
+     "bold": true
+    },
+    {
+     "text": ", which is why targets are tungsten (Z = 74, melting point over 3,400 °C). At kilovoltage the photons leave in all directions, so tubes use a reflection target; at megavoltage they are thrown "
+    },
+    {
+     "text": "forward",
+     "bold": true
+    },
+    {
+     "text": ", so linacs use a transmission target and need a flattening filter."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pi-char",
+   "content": [
+    {
+     "text": "When an incoming electron (or photon) knocks out an inner-shell electron, an outer electron drops into the hole and the difference in binding energies leaves either as a "
+    },
+    {
+     "text": "characteristic x-ray",
+     "bold": true
+    },
+    {
+     "text": " (a sharp line typical of the element) or by ejecting another electron, an "
+    },
+    {
+     "text": "Auger electron",
+     "bold": true
+    },
+    {
+     "text": ". Auger emission wins in light elements, characteristic x-rays in heavy ones. Tungsten's K lines (about 58 to 69 keV) appear only when the tube voltage exceeds the K binding energy, 69.5 keV, and they sit as spikes on top of the bremsstrahlung curve."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pi-mv-pearl",
+   "content": [
+    {
+     "text": "\"6 MV\" names the accelerating potential, not a photon energy.",
+     "bold": true
+    },
+    {
+     "text": " The beam is a bremsstrahlung spectrum up to 6 MeV with a mean near 2 MeV. This is why megavoltage beams are described by measured depth-dose quantities (%dd(10)x or TPR20,10), not by their nominal label."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pi-quality",
+   "content": [
+    {
+     "text": "Beam quality",
+     "bold": true
+    },
+    {
+     "text": " means penetrating power. A full spectrum describes it exactly but is impractical, so kilovoltage beams are named by their "
+    },
+    {
+     "text": "half-value layer (HVL)",
+     "bold": true
+    },
+    {
+     "text": " together with the tube voltage: millimetres of aluminium for superficial beams, millimetres of copper for orthovoltage. A "
+    },
+    {
+     "text": "filter",
+     "bold": true
+    },
+    {
+     "text": " removes low-energy photons more than high-energy ones, so the beam leaves "
+    },
+    {
+     "text": "harder",
+     "bold": true
+    },
+    {
+     "text": " (higher mean energy, greater HVL) but weaker; there is a practical limit before treatment times grow too long. The "
+    },
+    {
+     "text": "homogeneity coefficient",
+     "bold": true
+    },
+    {
+     "text": " (first HVL divided by the second HVL) is below 1 for any real spectrum and approaches 1 as filtration narrows it. An "
+    },
+    {
+     "text": "equivalent energy",
+     "bold": true
+    },
+    {
+     "text": " is the energy of a single-energy beam with the same HVL. Orthovoltage units use a compound "
+    },
+    {
+     "text": "Thoraeus filter",
+     "bold": true
+    },
+    {
+     "text": " of tin, copper and aluminium, mounted with "
+    },
+    {
+     "text": "tin nearest the target and aluminium nearest the patient",
+     "bold": true
+    },
+    {
+     "text": ", so each layer soaks up the characteristic x-rays produced in the one before it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pi-hvl",
+   "content": [
+    {
+     "text": "In "
+    },
+    {
+     "text": "narrow-beam (good) geometry",
+     "bold": true
+    },
+    {
+     "text": ", where scattered photons cannot reach the detector, transmission falls exponentially: N = N₀e^(−μx). The "
+    },
+    {
+     "text": "linear attenuation coefficient μ",
+     "bold": true
+    },
+    {
+     "text": " depends on photon energy and the material; dividing by density gives the "
+    },
+    {
+     "text": "mass attenuation coefficient μ/ρ",
+     "bold": true
+    },
+    {
+     "text": ", which no longer depends on whether the material is compressed or not. The "
+    },
+    {
+     "text": "HVL = 0.693/μ",
+     "bold": true
+    },
+    {
+     "text": " and the "
+    },
+    {
+     "text": "tenth-value layer TVL = 2.303/μ ≈ 3.3 HVL",
+     "bold": true
+    },
+    {
+     "text": "; shielding is designed in TVLs. Two further coefficients follow the energy, not the photon: the "
+    },
+    {
+     "text": "energy-transfer coefficient μtr/ρ",
+     "bold": true
+    },
+    {
+     "text": " (energy handed to electrons) and the "
+    },
+    {
+     "text": "energy-absorption coefficient μen/ρ",
+     "bold": true
+    },
+    {
+     "text": " (the part of that energy the electrons deposit locally, after bremsstrahlung escapes). Always μen ≤ μtr ≤ μ."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pi-q-thoraeus",
+   "questionId": "q-pi-thoraeus"
+  },
+  {
+   "type": "trap",
+   "id": "b-pi-hvl-trap",
+   "title": "Where people go wrong: measuring HVL in a broad beam",
+   "content": [
+    {
+     "text": "Measure HVL with a "
+    },
+    {
+     "text": "narrow beam and a distant detector",
+     "bold": true
+    },
+    {
+     "text": ". In a broad beam, photons scattered in the filter also reach the detector, transmission looks higher, the HVL looks larger and the beam looks harder than it is. The same scatter is why broad-beam shielding needs a \"buildup factor\" on top of the narrow-beam exponential."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pi-q-block",
+   "questionId": "q-pi-block"
+  },
+  {
+   "type": "heading",
+   "id": "h-pi-photon",
+   "level": 1,
+   "text": "Photon interactions with matter",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-pi-five",
+   "content": [
+    {
+     "text": "A photon crossing matter either passes untouched or interacts in one of five ways: "
+    },
+    {
+     "text": "coherent scattering, the photoelectric effect, Compton scattering, pair production and photonuclear reactions",
+     "bold": true
+    },
+    {
+     "text": ". The total attenuation coefficient is the sum of the five (μ/ρ = σcoh/ρ + τ/ρ + σc/ρ + κ/ρ + photonuclear). Each process depends on photon energy and on the material in its own way, and those dependences explain most of clinical physics: why bone shows on a kV image, why megavoltage beams spare bone, and why high-energy linacs need neutron shielding."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pi-int-table",
+   "caption": "The five photon interactions side by side",
+   "rowHeaders": true,
+   "columns": [
+    "Process",
+    "What happens",
+    "Dependence on Z and energy",
+    "Where it matters"
+   ],
+   "rows": [
+    {
+     "id": "r-i-coh",
+     "cells": [
+      [
+       {
+        "text": "Coherent (Rayleigh) scattering",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Photon is deflected by the atom as a whole; no energy is given up, no ionisation"
+       }
+      ],
+      [
+       {
+        "text": "Rises with Z, falls fast with energy"
+       }
+      ],
+      [
+       {
+        "text": "Only a few per cent of interactions at low kV; nothing in therapy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-i-pe",
+     "cells": [
+      [
+       {
+        "text": "Photoelectric effect",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Photon is absorbed by a tightly bound (often K-shell) electron, which leaves with the photon energy minus its binding energy; characteristic x-ray or Auger electron follows"
+       }
+      ],
+      [
+       {
+        "text": "Per gram roughly "
+       },
+       {
+        "text": "∝ Z³/E³",
+        "bold": true
+       },
+       {
+        "text": "; sharp jumps (absorption edges) just above each shell's binding energy"
+       }
+      ],
+      [
+       {
+        "text": "Image contrast in kV radiography and CT; extra bone dose with orthovoltage; iodine (33 keV edge) and gadolinium contrast; high-Z dose enhancement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-i-c",
+     "cells": [
+      [
+       {
+        "text": "Compton scattering",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Photon hits a loosely bound electron and shares its energy with it; a scattered photon continues"
+       }
+      ],
+      [
+       {
+        "text": "Almost independent of Z",
+        "bold": true
+       },
+       {
+        "text": "; proportional to electrons per gram; falls slowly with energy"
+       }
+      ],
+      [
+       {
+        "text": "Dominant from about "
+       },
+       {
+        "text": "30 keV to 24 MeV in water",
+        "bold": true
+       },
+       {
+        "text": ": all megavoltage therapy, scatter in patient and room"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-i-pp",
+     "cells": [
+      [
+       {
+        "text": "Pair production",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Near a nucleus the photon turns into an electron and a positron; the positron later annihilates into two 0.511 MeV photons"
+       }
+      ],
+      [
+       {
+        "text": "Threshold "
+       },
+       {
+        "text": "1.022 MeV",
+        "bold": true
+       },
+       {
+        "text": "; per atom ∝ Z²; rises with energy"
+       }
+      ],
+      [
+       {
+        "text": "A minor share at 10 to 18 MV in soft tissue, more in bone and metal; dominant above about 24 MeV in water"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-i-pn",
+     "cells": [
+      [
+       {
+        "text": "Photonuclear (photodisintegration)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "The nucleus absorbs the photon and ejects a neutron (or proton)"
+       }
+      ],
+      [
+       {
+        "text": "Threshold about 8 to 10 MeV for most nuclei of the linac head"
+       }
+      ],
+      [
+       {
+        "text": "Neutrons from linacs above about 10 MV: maze and door shielding, activation of the head"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pi-compton",
+   "content": [
+    {
+     "text": "In Compton scattering the photon's energy is shared between the electron and the scattered photon according to the angle (hν′ = hν / [1 + α(1 − cos θ)], with α = hν/0.511 MeV). Three consequences are worth knowing. First, "
+    },
+    {
+     "text": "a photon scattered straight back (180°) carries at most 0.255 MeV, and one scattered at 90° at most 0.511 MeV",
+     "bold": true
+    },
+    {
+     "text": ", however energetic the incoming photon: room scatter is soft, which keeps secondary shielding thin. Second, the Compton electron always moves forward (0° to 90°), and at megavoltage the electron takes most of the energy, which is why MV beams build up dose below the skin. Third, because Compton probability follows "
+    },
+    {
+     "text": "electron density",
+     "bold": true
+    },
+    {
+     "text": ", a gram of bone absorbs slightly less than a gram of soft tissue at MV (hydrogen has about twice as many electrons per gram as other elements), and treatment planning converts CT numbers to electron density to correct for lung and bone."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pi-z3-pearl",
+   "content": [
+    {
+     "text": "The Z³ of the photoelectric effect is the story of kilovoltage beams.",
+     "bold": true
+    },
+    {
+     "text": " At 100 to 250 kV bone absorbs several times more energy per gram than soft tissue, which gave orthovoltage its bone necrosis and gives kV images their contrast. In the Compton range (Co-60 and linacs) bone and soft tissue absorb almost equally per gram, so megavoltage spares bone and its portal images are flat."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pi-q-compton",
+   "questionId": "q-pi-compton"
+  },
+  {
+   "type": "text",
+   "id": "b-pi-relimp",
+   "content": [
+    {
+     "text": "In water and soft tissue (effective Z about 7.4) the "
+    },
+    {
+     "text": "photoelectric effect dominates below about 30 keV, Compton from about 30 keV to 24 MeV, and pair production above that",
+     "bold": true
+    },
+    {
+     "text": ". In lead (Z = 82) Compton dominates only over a narrow band around 0.5 to 5 MeV, which is why lead shields kV photons so well. In practice: diagnostic and kV CBCT beams interact by a mix of photoelectric and Compton; orthovoltage beams have a large photoelectric share in bone; Co-60 and 6 MV interact almost entirely by Compton; an 18 MV beam adds some pair production and photonuclear neutrons. Pair production can also occur in the field of an electron (triplet production, threshold 2.044 MeV), but it is a small share."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-pi-mu-trap",
+   "title": "Where people go wrong: attenuation is not absorption",
+   "content": [
+    {
+     "text": "The coefficient a beam is attenuated by ("
+    },
+    {
+     "text": "μ/ρ",
+     "bold": true
+    },
+    {
+     "text": ", photons removed) is not the one that sets dose ("
+    },
+    {
+     "text": "μen/ρ",
+     "bold": true
+    },
+    {
+     "text": ", energy kept locally). Scattered photons leave, so μen is always smaller. The 8e text prints the sum of the interaction coefficients with the energy-absorption symbol; that sum is the "
+    },
+    {
+     "text": "total mass attenuation coefficient μ/ρ",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pi-q-bone",
+   "questionId": "q-pi-bone"
+  },
+  {
+   "type": "heading",
+   "id": "h-pi-particles",
+   "level": 1,
+   "text": "Charged particles and neutrons in matter",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-pi-elec",
+   "content": [
+    {
+     "text": "Electrons are "
+    },
+    {
+     "text": "directly ionising",
+     "bold": true
+    },
+    {
+     "text": ": they lose energy continuously along their track. "
+    },
+    {
+     "text": "Collision losses",
+     "bold": true
+    },
+    {
+     "text": " (ionisation and excitation) dominate in tissue; some freed electrons are fast enough to ionise on their own ("
+    },
+    {
+     "text": "delta rays",
+     "bold": true
+    },
+    {
+     "text": "). "
+    },
+    {
+     "text": "Radiative losses",
+     "bold": true
+    },
+    {
+     "text": " (bremsstrahlung) grow with electron energy and with Z, and give every clinical electron beam a small x-ray tail beyond its range. In water a therapeutic electron loses about "
+    },
+    {
+     "text": "2 MeV per cm",
+     "bold": true
+    },
+    {
+     "text": ", so its range in centimetres is about half its energy in MeV. Because an electron is so light it can lose a large share of its energy in one collision and be deflected through large angles; electrons of one starting energy therefore stop at a spread of depths ("
+    },
+    {
+     "text": "range straggling",
+     "bold": true
+    },
+    {
+     "text": "), and the depth dose falls off over a centimetre or more rather than at a sharp edge. "
+    },
+    {
+     "text": "Linear energy transfer (LET)",
+     "bold": true
+    },
+    {
+     "text": ", energy given up per micrometre of track, is low for electrons and megavoltage photons (well under 10 keV/µm) and high for alpha particles and slow heavy ions; its biology is in \"Radiation damage, the oxygen effect and cell death: LET, clustered DNA lesions, OER, the hypoxic fraction and how irradiated cells die\"."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pi-elec-pearl",
+   "content": [
+    {
+     "text": "Electron rules of thumb (in cm of water, E in MeV): therapeutic depth R90 ≈ E/3.2 (R80 ≈ E/2.8), practical range Rp ≈ E/2.",
+     "bold": true
+    },
+    {
+     "text": " A 12 MeV beam treats to about 3.7 cm and is essentially gone by 6 cm, apart from the x-ray tail."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pi-protons",
+   "content": [
+    {
+     "text": "Protons and heavier ions are far heavier than electrons, so they travel in "
+    },
+    {
+     "text": "nearly straight lines",
+     "bold": true
+    },
+    {
+     "text": " and scatter little. Their energy loss per unit length rises as they slow (roughly with 1/velocity²), so dose stays modest along the entrance path and then rises into a sharp "
+    },
+    {
+     "text": "Bragg peak",
+     "bold": true
+    },
+    {
+     "text": " near the end of the range, falling to almost nothing within millimetres beyond it. A single peak is too narrow for a tumour, so beams of several energies are stacked into a "
+    },
+    {
+     "text": "spread-out Bragg peak (SOBP)",
+     "bold": true
+    },
+    {
+     "text": ", at the cost of a higher entrance dose. Clinical proton doses are weighted by a "
+    },
+    {
+     "text": "fixed RBE of 1.1",
+     "bold": true
+    },
+    {
+     "text": " (ICRU 78); the AAPM TG-256 report confirmed that RBE in fact rises towards the distal edge, where LET is highest, and advised care when that edge falls in a critical organ. Carbon ions scatter and straggle even less, giving sharper edges, carry a much higher LET in the peak (RBE roughly 2 to 3), and leave a low dose tail beyond the peak from nuclear fragments. The full treatment is in \"Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty\"."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pi-q-electron",
+   "questionId": "q-pi-electron"
+  },
+  {
+   "type": "text",
+   "id": "b-pi-neutrons",
+   "content": [
+    {
+     "text": "Neutrons, like photons, are uncharged and "
+    },
+    {
+     "text": "indirectly ionising",
+     "bold": true
+    },
+    {
+     "text": ", and a neutron beam is attenuated exponentially. Neutrons ignore electrons and interact with "
+    },
+    {
+     "text": "nuclei",
+     "bold": true
+    },
+    {
+     "text": ". In tissue the main event for fast neutrons is an elastic collision with "
+    },
+    {
+     "text": "hydrogen",
+     "bold": true
+    },
+    {
+     "text": ", which sends off a recoil proton; collisions and reactions with carbon, nitrogen and oxygen add alpha particles and heavy recoil nuclei. These secondary particles are densely ionising, so fast neutrons have a high and uncertain RBE and little oxygen effect; that, and severe late effects, ended fast-neutron therapy in all but a few centres. Today neutrons matter mostly as an unwanted by-product of photon beams above about 10 MV and of passively scattered proton beams, and, at thermal energies, in boron neutron capture therapy (\"Delivering particle therapy: accelerators, pencil-beam scanning and IMPT, carbon and helium ions, neutrons, BNCT and FLASH\")."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-pi-neut-trap",
+   "title": "Where people go wrong: shielding neutrons with lead",
+   "content": [
+    {
+     "text": "Lead stops photons well but barely slows fast neutrons, because a neutron loses little energy bouncing off a heavy nucleus. Neutrons are slowed by "
+    },
+    {
+     "text": "hydrogen-rich material",
+     "bold": true
+    },
+    {
+     "text": " (concrete, water, polyethylene) and then captured, best by "
+    },
+    {
+     "text": "boron",
+     "bold": true
+    },
+    {
+     "text": ". Capture itself releases gamma-rays (2.2 MeV from hydrogen, 0.48 MeV from boron), so a high-energy vault door combines borated polyethylene with lead or steel."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pi-q-neutron",
+   "questionId": "q-pi-neutron"
+  },
+  {
+   "type": "summary",
+   "id": "b-pi-summary",
+   "points": [
+    {
+     "id": "p-pi-1",
+     "text": [
+      {
+       "text": "Isotopes share Z, isobars A, isotones N; an isomer is an excited state (Tc-99m)."
+      }
+     ]
+    },
+    {
+     "id": "p-pi-2",
+     "text": [
+      {
+       "text": "T½ = 0.693/λ; mean life 1.44 T½; Co-60 loses about 1% a month, Ir-192 about 1% a day."
+      }
+     ]
+    },
+    {
+     "id": "p-pi-3",
+     "text": [
+      {
+       "text": "Transient equilibrium (Mo-99/Tc-99m) and secular equilibrium (Ra-226/Rn-222)."
+      }
+     ]
+    },
+    {
+     "id": "p-pi-4",
+     "text": [
+      {
+       "text": "Bremsstrahlung is continuous up to the electron energy; characteristic lines are element-specific; \"MV\" is not the photon energy."
+      }
+     ]
+    },
+    {
+     "id": "p-pi-5",
+     "text": [
+      {
+       "text": "kV quality by HVL and kVp; filtration hardens; Thoraeus filter Sn, Cu, Al from target outward; TVL ≈ 3.3 HVL."
+      }
+     ]
+    },
+    {
+     "id": "p-pi-6",
+     "text": [
+      {
+       "text": "Photoelectric ∝ Z³/E³ (kV contrast, bone dose); Compton follows electron density (all MV therapy); pair production above 1.022 MeV; photonuclear neutrons above about 10 MV."
+      }
+     ]
+    },
+    {
+     "id": "p-pi-7",
+     "text": [
+      {
+       "text": "In soft tissue: photoelectric under 30 keV, Compton 30 keV to 24 MeV, pair production above."
+      }
+     ]
+    },
+    {
+     "id": "p-pi-8",
+     "text": [
+      {
+       "text": "Electrons: about 2 MeV/cm; R90 ≈ E/3.2 cm, Rp ≈ E/2 cm; range straggling and an x-ray tail."
+      }
+     ]
+    },
+    {
+     "id": "p-pi-9",
+     "text": [
+      {
+       "text": "Protons: Bragg peak, SOBP, RBE 1.1 with a rise at the distal edge; neutrons interact with hydrogen and need hydrogen-rich shielding."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-pi-meanlife",
+   "stem": "A permanent I-125 prostate implant (half-life 59.4 days) gives an initial dose rate of 7 cGy per hour at the prescription isodose. About what total dose will that isodose receive once the seeds have fully decayed?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 4 Gy"
+    },
+    {
+     "key": "B",
+     "text": "About 100 Gy"
+    },
+    {
+     "key": "C",
+     "text": "About 145 Gy"
+    },
+    {
+     "key": "D",
+     "text": "About 200 Gy"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "This multiplies 0.07 Gy by 59.4 without turning the hourly rate into a daily one.",
+     "B": "This is the dose rate times one half-life. The seeds keep irradiating after one half-life, so the total is larger.",
+     "D": "This assumes the source keeps its full strength for longer than its mean life; the mean life is 1.44, not 2, half-lives."
+    },
+    "whyRight": "Total dose from a permanent implant = **initial dose rate × mean life**, and the mean life is **1.44 × T½**. 7 cGy/h is 1.68 Gy/day; the mean life is 1.44 × 59.4 ≈ 85.5 days; 1.68 × 85.5 ≈ **144 Gy**, the usual I-125 monotherapy prescription.",
+    "memoryCues": [
+     "Permanent implant: rate × 1.44 × T½."
+    ],
+    "allOptions": {
+     "A": "Units slip (hours against days).",
+     "B": "One half-life only.",
+     "C": "Correct: rate × 1.44 × T½.",
+     "D": "Wrong multiplier."
+    },
+    "references": [
+     {
+      "source": "Khan FM, Gibbons JP. Khan's The Physics of Radiation Therapy, 5th ed. 2014"
+     },
+     {
+      "source": "AAPM TG-43U1 (Rivard 2004)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "radioactivity"
+   ],
+   "teaches": [
+    "b-pi-decay"
+   ]
+  },
+  {
+   "id": "q-pi-equil",
+   "stem": "A nuclear medicine department elutes its Mo-99/Tc-99m generator each morning. Once equilibrium is reached between elutions, how does the Tc-99m activity in the column behave?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It equals the Mo-99 activity at all times"
+    },
+    {
+     "key": "B",
+     "text": "It ends slightly above the Mo-99 activity and falls with the Mo-99 half-life"
+    },
+    {
+     "key": "C",
+     "text": "It falls with its own 6-hour half-life"
+    },
+    {
+     "key": "D",
+     "text": "No equilibrium forms because Tc-99m is an isomer"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Equal activities describe secular equilibrium, where the parent lives far longer than the daughter (Ra-226 and Rn-222). Mo-99 lives only about 11 times longer than Tc-99m.",
+     "C": "Once in equilibrium, the daughter is replenished as fast as the parent decays, so the parent's half-life sets the pace.",
+     "D": "Isomeric transition is just how Tc-99m decays; it does not prevent equilibrium."
+    },
+    "whyRight": "Mo-99 (66 h) and Tc-99m (6 h) are in **transient equilibrium**: the daughter activity settles slightly above the parent's and then decays with the **parent's half-life**. (In a real generator some Mo-99 decays bypass Tc-99m, so the measured daughter activity is a little below the parent's, but the shape is the same.)",
+    "memoryCues": [
+     "Transient: daughter a bit above parent, parent's half-life.",
+     "Secular: equal activities."
+    ],
+    "allOptions": {
+     "A": "Secular equilibrium.",
+     "B": "Correct.",
+     "C": "Ignores the parent.",
+     "D": "Irrelevant."
+    },
+    "references": [
+     {
+      "source": "Khan FM, Gibbons JP. Khan's The Physics of Radiation Therapy, 5th ed. 2014"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "radioactivity"
+   ],
+   "teaches": [
+    "b-pi-equil"
+   ]
+  },
+  {
+   "id": "q-pi-thoraeus",
+   "stem": "An orthovoltage unit's Thoraeus filter is reassembled after servicing with the aluminium layer nearest the target and the tin layer nearest the patient. What is the main problem?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The HVL falls because aluminium hardens the beam less"
+    },
+    {
+     "key": "B",
+     "text": "Tin's characteristic x-rays (about 25 to 29 keV) now reach the skin unabsorbed"
+    },
+    {
+     "key": "C",
+     "text": "The beam becomes harder than intended and the skin is underdosed"
+    },
+    {
+     "key": "D",
+     "text": "No change: attenuation does not depend on the order of layers"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "The total attenuation is almost the same in either order; the problem is which characteristic x-rays escape.",
+     "C": "Hardening is set mostly by the total filtration, which is unchanged.",
+     "D": "Narrow-beam attenuation by the layers is nearly order-independent, but the fluorescence each layer emits is not: only a following layer can absorb it."
+    },
+    "whyRight": "Each filter layer emits its own **characteristic x-rays**. Tin's K lines (around 25 to 29 keV) are absorbed by the copper behind it, copper's (about 8 keV) by the aluminium, and aluminium's (about 1.5 keV) by air. Reversing the order leaves **tin's fluorescence unfiltered**, adding a soft component that raises skin dose.",
+    "memoryCues": [
+     "Thoraeus: Sn, Cu, Al from the target outward."
+    ],
+    "allOptions": {
+     "A": "Not the main effect.",
+     "B": "Correct.",
+     "C": "Total filtration unchanged.",
+     "D": "Ignores fluorescence."
+    },
+    "references": [
+     {
+      "source": "Khan FM, Gibbons JP. Khan's The Physics of Radiation Therapy, 5th ed. 2014"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "physics",
+    "beam quality"
+   ],
+   "teaches": [
+    "b-pi-quality"
+   ]
+  },
+  {
+   "id": "q-pi-block",
+   "stem": "A shielding block must transmit no more than about 5% of a Co-60 beam's primary dose. The block material has an HVL of 1.2 cm for Co-60. What is the least thickness that meets this?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 2.5 cm (2 HVL)"
+    },
+    {
+     "key": "B",
+     "text": "About 3.6 cm (3 HVL)"
+    },
+    {
+     "key": "C",
+     "text": "About 5.4 cm (4.5 HVL)"
+    },
+    {
+     "key": "D",
+     "text": "About 12 cm (10 HVL)"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Two HVLs leave 25%, far too much.",
+     "B": "Three HVLs leave 12.5%.",
+     "D": "Ten HVLs leave 0.1%: safe, but needlessly heavy for a hand-placed block."
+    },
+    "whyRight": "Each HVL halves the beam: 4 HVL leaves 6.25%, **4.5 HVL leaves about 4.4%**, and 5 HVL about 3%. Clinical blocks are therefore made about **4.5 to 5 HVL** thick (Cerrobend is roughly 1.2 times thicker than lead for the same effect).",
+    "memoryCues": [
+     "Block = 4.5 to 5 HVL, under 5% transmission."
+    ],
+    "allOptions": {
+     "A": "25%.",
+     "B": "12.5%.",
+     "C": "Correct.",
+     "D": "Excessive."
+    },
+    "references": [
+     {
+      "source": "Khan FM, Gibbons JP. Khan's The Physics of Radiation Therapy, 5th ed. 2014"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "attenuation"
+   ],
+   "teaches": [
+    "b-pi-hvl"
+   ]
+  },
+  {
+   "id": "q-pi-compton",
+   "stem": "A 15 MV photon beam is used in a vault. A physicist reassures you that photons scattered from the patient back towards the gantry side of the room are soft. What is the most energy a photon scattered through 180° can carry?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 0.255 MeV"
+    },
+    {
+     "key": "B",
+     "text": "About 0.511 MeV"
+    },
+    {
+     "key": "C",
+     "text": "About 5 MeV, one third of 15 MeV"
+    },
+    {
+     "key": "D",
+     "text": "Up to 15 MeV"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "0.511 MeV is the ceiling for 90° scatter, not for back-scatter.",
+     "C": "One third is the mean energy of a bremsstrahlung spectrum, not a Compton limit.",
+     "D": "A Compton photon always loses energy to the electron, and loses most at large angles."
+    },
+    "whyRight": "As the incident energy grows, the scattered photon's energy at a fixed angle approaches a ceiling of 0.511 / (1 − cos θ) MeV: **0.255 MeV at 180°** and 0.511 MeV at 90°. Back-scatter from a megavoltage beam is therefore soft, which is why secondary barriers are far thinner than primary ones.",
+    "memoryCues": [
+     "Compton ceilings: 90° gives 0.511, 180° gives 0.255 MeV."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "90° limit.",
+     "C": "Spectrum mean.",
+     "D": "Impossible."
+    },
+    "references": [
+     {
+      "source": "Khan FM, Gibbons JP. Khan's The Physics of Radiation Therapy, 5th ed. 2014"
+     },
+     {
+      "source": "NCRP Report 151 (2005)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "interactions"
+   ],
+   "teaches": [
+    "b-pi-compton"
+   ]
+  },
+  {
+   "id": "q-pi-bone",
+   "stem": "A patient with a femoral metastasis is treated either with a 250 kV orthovoltage beam or with a 6 MV beam. Compared per gram with nearby muscle, how much energy does cortical bone absorb in each case?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Much more with 250 kV; slightly less with 6 MV"
+    },
+    {
+     "key": "B",
+     "text": "The same with both, because dose is energy per mass"
+    },
+    {
+     "key": "C",
+     "text": "Much more with 6 MV, because pair production rises with Z"
+    },
+    {
+     "key": "D",
+     "text": "Slightly less with 250 kV; much more with 6 MV"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Dose is energy per mass, but how much energy a gram absorbs depends on which interaction dominates, and that changes with photon energy.",
+     "C": "Pair production is a small share at 6 MV in tissue, and its Z-dependence per gram is only about linear.",
+     "D": "This reverses the physics: the strong Z-dependence belongs to the photoelectric effect at kV."
+    },
+    "whyRight": "At 250 kV the **photoelectric effect (∝ Z³)** still matters, so bone (effective Z about 13) absorbs several times more energy per gram than muscle: the orthovoltage era's bone necrosis. At 6 MV **Compton** dominates and follows electrons per gram, which is slightly lower in bone (less hydrogen), so bone absorbs **slightly less** per gram.",
+    "memoryCues": [
+     "kV: Z³, bone hot. MV: electrons per gram, bone slightly cool."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Ignores interaction physics.",
+     "C": "Wrong process.",
+     "D": "Reversed."
+    },
+    "references": [
+     {
+      "source": "Johns HE, Cunningham JR. The Physics of Radiology, 4th ed. 1983"
+     },
+     {
+      "source": "ICRU Report 90 (2016)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "interactions"
+   ],
+   "teaches": [
+    "b-pi-int-table",
+    "b-pi-z3-pearl",
+    "b-pi-relimp"
+   ]
+  },
+  {
+   "id": "q-pi-electron",
+   "stem": "A 2 cm thick skin tumour over the sternum is to be treated with electrons so that it lies within the 90% isodose, while the dose beyond about 4 cm is kept low. Which nominal energy fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "6 MeV"
+    },
+    {
+     "key": "B",
+     "text": "9 MeV"
+    },
+    {
+     "key": "C",
+     "text": "16 MeV"
+    },
+    {
+     "key": "D",
+     "text": "20 MeV"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "6 MeV gives R90 of about 1.9 cm: the deep edge of a 2 cm tumour, once any bolus or margin is allowed, would be underdosed.",
+     "C": "16 MeV treats to about 5 cm and reaches up to 8 cm, irradiating heart and lung needlessly.",
+     "D": "20 MeV penetrates about 10 cm: far too deep for a superficial target."
+    },
+    "whyRight": "Use **R90 ≈ E/3.2** cm: 9 MeV gives about 2.8 cm, enough to cover a 2 cm target with margin, and **Rp ≈ E/2** gives about 4.5 cm, so the dose falls away by the depth of the heart. Final choice comes from the machine's measured depth-dose curves.",
+    "memoryCues": [
+     "R90 ≈ E/3.2; Rp ≈ E/2."
+    ],
+    "allOptions": {
+     "A": "Too shallow.",
+     "B": "Correct.",
+     "C": "Too deep.",
+     "D": "Far too deep."
+    },
+    "references": [
+     {
+      "source": "Khan FM et al. AAPM TG-25 electron beam dosimetry (Med Phys 1991)"
+     },
+     {
+      "source": "Gerbi BJ et al. AAPM TG-70 (Med Phys 2009)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "electrons"
+   ],
+   "teaches": [
+    "b-pi-elec-pearl",
+    "b-pi-elec"
+   ]
+  },
+  {
+   "id": "q-pi-neutron",
+   "stem": "A new 18 MV bunker is being designed. Which statement about the neutrons produced is correct?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They come from pair production in the patient and need no special shielding"
+    },
+    {
+     "key": "B",
+     "text": "They arise by photonuclear reactions in the high-Z head and are best slowed by hydrogen-rich material such as borated polyethylene"
+    },
+    {
+     "key": "C",
+     "text": "They are stopped efficiently by extra lead in the maze"
+    },
+    {
+     "key": "D",
+     "text": "They appear only with electron beams, not photon beams"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Pair production makes electron-positron pairs, not neutrons. The neutrons come from photonuclear reactions.",
+     "C": "Neutrons lose little energy bouncing off heavy nuclei; lead is a poor neutron moderator.",
+     "D": "Photonuclear neutrons come from high-energy photons striking the target, flattening filter, collimators and the patient."
+    },
+    "whyRight": "Photons above about **8 to 10 MeV** knock neutrons out of the tungsten and lead of the linac head (photonuclear reactions). Fast neutrons are slowed best by **hydrogen** (concrete, polyethylene) and captured by **boron**; the capture gammas are then stopped by lead or steel. Hence long mazes and borated polyethylene in the doors of high-energy vaults.",
+    "memoryCues": [
+     "High-energy neutrons: slow with hydrogen, catch with boron."
+    ],
+    "allOptions": {
+     "A": "Wrong process.",
+     "B": "Correct.",
+     "C": "Lead is a poor moderator.",
+     "D": "Photons make them."
+    },
+    "references": [
+     {
+      "source": "NCRP Report 151 (2005)"
+     },
+     {
+      "source": "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "shielding"
+   ],
+   "teaches": [
+    "b-pi-int-table",
+    "b-pi-neutrons"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-pi-iso",
+   "front": "Isotopes, isobars, isotones: what does each share?",
+   "back": "Isotopes: Z (protons). Isobars: A (mass number). Isotones: N (neutrons).",
+   "sourceBlockId": "b-pi-atom",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-ci",
+   "front": "1 curie in becquerels?",
+   "back": "3.7 × 10¹⁰ Bq (37 GBq).",
+   "sourceBlockId": "b-pi-units",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-mean",
+   "front": "Mean life, and its use?",
+   "back": "1.44 × T½. Permanent implant total dose = initial dose rate × 1.44 × T½.",
+   "sourceBlockId": "b-pi-decay",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-decay-rate",
+   "front": "Monthly loss of Co-60 output; daily loss of Ir-192 activity?",
+   "back": "Co-60 (5.27 y): about 1% a month. Ir-192 (73.8 d): about 1% a day.",
+   "sourceBlockId": "b-pi-decay",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-equil",
+   "front": "Transient vs secular equilibrium: an example of each?",
+   "back": "Transient: Mo-99 to Tc-99m (parent slightly longer-lived). Secular: Ra-226 to Rn-222 (parent far longer-lived; activities equal).",
+   "sourceBlockId": "b-pi-equil",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-brems-max",
+   "front": "Maximum photon energy in a bremsstrahlung beam?",
+   "back": "Equal to the kinetic energy of the electrons hitting the target (the kVp or nominal MV).",
+   "sourceBlockId": "b-pi-brems",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-auger",
+   "front": "Characteristic x-ray or Auger electron: which wins in low-Z atoms?",
+   "back": "Auger electrons dominate in low-Z elements; characteristic x-rays in high-Z elements.",
+   "sourceBlockId": "b-pi-char",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-thoraeus",
+   "front": "Order of a Thoraeus filter from target to patient?",
+   "back": "Tin, then copper, then aluminium: each layer absorbs the characteristic x-rays of the one before.",
+   "sourceBlockId": "b-pi-quality",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-hc",
+   "front": "Homogeneity coefficient?",
+   "back": "First HVL / second HVL; under 1 for a real spectrum, nearer 1 as filtration hardens the beam.",
+   "sourceBlockId": "b-pi-quality",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-tvl",
+   "front": "HVL and TVL from μ?",
+   "back": "HVL = 0.693/μ; TVL = 2.303/μ ≈ 3.3 HVL.",
+   "sourceBlockId": "b-pi-hvl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-pe-z",
+   "front": "Photoelectric probability: Z and energy dependence?",
+   "back": "Per gram about Z³/E³, with jumps at absorption edges.",
+   "sourceBlockId": "b-pi-int-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-c-z",
+   "front": "Compton probability depends on what?",
+   "back": "Electron density (electrons per gram); almost independent of Z; falls slowly with energy.",
+   "sourceBlockId": "b-pi-int-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-pair",
+   "front": "Threshold of pair production; energy of annihilation photons?",
+   "back": "1.022 MeV; two 0.511 MeV photons about 180° apart.",
+   "sourceBlockId": "b-pi-int-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-180",
+   "front": "Most energy a 180° Compton photon can carry? A 90° one?",
+   "back": "0.255 MeV at 180°; 0.511 MeV at 90°, whatever the incident energy.",
+   "sourceBlockId": "b-pi-compton",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-dom",
+   "front": "Dominant interaction in soft tissue by energy band?",
+   "back": "Photoelectric under ~30 keV; Compton ~30 keV to 24 MeV; pair production above ~24 MeV.",
+   "sourceBlockId": "b-pi-relimp",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-r90",
+   "front": "Electron beam therapeutic depth (R90) and practical range in water?",
+   "back": "R90 ≈ E/3.2 cm; Rp ≈ E/2 cm (E in MeV).",
+   "sourceBlockId": "b-pi-elec-pearl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-loss",
+   "front": "Energy loss of a therapeutic electron in water per cm?",
+   "back": "About 2 MeV per cm.",
+   "sourceBlockId": "b-pi-elec",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-rbe",
+   "front": "Clinical RBE for protons and where it rises?",
+   "back": "1.1 (ICRU 78); rises towards the distal edge of the Bragg peak where LET is highest (TG-256).",
+   "sourceBlockId": "b-pi-protons",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-neut-h",
+   "front": "Main interaction of fast neutrons in tissue?",
+   "back": "Elastic collision with hydrogen nuclei, producing recoil protons.",
+   "sourceBlockId": "b-pi-neutrons",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pi-neut-shield",
+   "front": "What slows and captures neutrons in vault shielding?",
+   "back": "Hydrogen-rich material (concrete, polyethylene) slows them; boron captures them; lead or steel then stops capture gammas.",
+   "sourceBlockId": "b-pi-neut-trap",
+   "kind": "manual"
+  }
+ ]
+}

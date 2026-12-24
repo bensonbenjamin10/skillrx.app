@@ -1,0 +1,1577 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "brachyphys-radiobiology-protection",
+  "title": "Radiobiology of brachytherapy: dose rate, LDR, PDR and HDR, and radiation protection",
+  "book": "perez-brady-8e",
+  "chapter": 21,
+  "order": 3,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 34
+   },
+   {
+    "segment": "practice",
+    "minutes": 17
+   }
+  ],
+  "aliases": [
+   "Dose rate effect",
+   "LDR versus HDR",
+   "Pulsed dose rate brachytherapy",
+   "Lea-Catcheside factor",
+   "Prostate alpha/beta",
+   "Brachytherapy radiation safety",
+   "Equivalent uniform dose"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1528,
+   "to": 1653
+  },
+  "guidelines": [
+   "AAPM TG-267 (biological models in brachytherapy)",
+   "ICRU Report 89 (2013)",
+   "ICRP Publication 98 (2005)",
+   "NCRP Report 155 (2006)",
+   "Atomic Energy (Radiation Protection) Rules, 2004",
+   "AERB Safety Code AERB/RF-MED/SC-1"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-brb-g",
+  "q-brb-f"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-brb-lq",
+   "level": 1,
+   "text": "Dose rate and the linear-quadratic model",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-brb-why",
+   "content": [
+    {
+     "text": "Brachytherapy spares normal tissue mainly by "
+    },
+    {
+     "text": "geometry",
+     "bold": true
+    },
+    {
+     "text": ": a small volume is treated and the dose falls fast outside it, so the course can be short and repopulation has little time to act. But it also gives dose at rates that external beam never uses, from a few centigray per hour in a permanent seed implant to hundreds of gray per hour at 1 cm from an HDR source. The same physical dose can therefore have quite different biological effects, and the linear-quadratic (LQ) model is the tool used to compare them. The general model and the 4 or 5 Rs are in \"Fractionation radiobiology: the five Rs and the linear-quadratic model\"; this section adds dose rate."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-g",
+   "content": [
+    {
+     "text": "In the LQ model the surviving fraction is "
+    },
+    {
+     "text": "S = exp(−αD − GβD²)",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "α term",
+     "bold": true
+    },
+    {
+     "text": " is damage from a single track, which repair cannot undo. The "
+    },
+    {
+     "text": "β term",
+     "bold": true
+    },
+    {
+     "text": " needs two separate sublethal lesions to interact, so if the dose is spread out in time the first lesion may be "
+    },
+    {
+     "text": "repaired before the second arrives",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "Lea-Catcheside factor G",
+     "bold": true
+    },
+    {
+     "text": " carries this: G = 1 for an acute dose, falls towards 0 for a very long exposure, and depends on the delivery pattern and the repair half-time (about 0.5 to 1.5 hours for many tissues; 1.5 hours is the usual planning assumption). For a constant dose rate over time T, G = 2[e^(−μT) + μT − 1]/(μT)², where μ = 0.693 ÷ repair half-time. "
+    },
+    {
+     "text": "Lowering the dose rate only shrinks the β term.",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-bed",
+   "content": [
+    {
+     "text": "The biologically effective dose follows: "
+    },
+    {
+     "text": "BED = D × [1 + G × D ÷ (α/β)]",
+     "bold": true
+    },
+    {
+     "text": ". For a continuous exposure much longer than the repair half-time this simplifies to "
+    },
+    {
+     "text": "BED ≈ D × [1 + 2R ÷ (μ × α/β)]",
+     "bold": true
+    },
+    {
+     "text": ", where R is the dose rate. A worked example shows the classic result: 60 Gy at 0.5 Gy per hour (120 hours, repair half-time 1.5 hours) gives an EQD2 of about "
+    },
+    {
+     "text": "61 Gy for both tumour (α/β 10) and late tissue (α/β 3)",
+     "bold": true
+    },
+    {
+     "text": ". That is why LDR at around 0.5 Gy per hour was treated, for decades, as equivalent to 2 Gy fractions. At 1 Gy per hour the late-tissue EQD2 climbs well above the tumour figure. Summing these with external beam doses is taught in \"BED, EQD2 and overall treatment time: calculations and treatment gaps\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-withers",
+   "content": [
+    {
+     "text": "Why does lowering the dose rate widen the therapeutic window? Withers, Thames and colleagues showed in the 1980s that "
+    },
+    {
+     "text": "late-reacting tissues have small α/β ratios (about 3 Gy)",
+     "bold": true
+    },
+    {
+     "text": " and curvy survival curves, whereas most tumours and early-reacting tissues have "
+    },
+    {
+     "text": "large α/β ratios (about 10 Gy)",
+     "bold": true
+    },
+    {
+     "text": " and straighter curves. Protraction removes the curved, β part of the response, so it spares late tissues more than tumours. Raising the dose rate does the reverse. The other Rs also act during brachytherapy: "
+    },
+    {
+     "text": "repopulation",
+     "bold": true
+    },
+    {
+     "text": " can be added as a loss of γ(T − T_k), with γ = 0.693 ÷ T_pot; "
+    },
+    {
+     "text": "redistribution and reoxygenation",
+     "bold": true
+    },
+    {
+     "text": " (lumped together as resensitisation) tend to raise sensitivity as a course goes on, which a single large fraction forgoes."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-brb-rate-table",
+   "caption": "What changes as the dose rate falls (classic LDR radiobiology)",
+   "rowHeaders": true,
+   "columns": [
+    "Dose rate",
+    "What happens during delivery",
+    "Clinical example"
+   ],
+   "rows": [
+    {
+     "id": "r-brb-r-acute",
+     "cells": [
+      [
+       {
+        "text": "Above about 1 Gy per minute"
+       }
+      ],
+      [
+       {
+        "text": "Too fast for repair during delivery; each fraction acts as an acute dose"
+       }
+      ],
+      [
+       {
+        "text": "HDR fraction, external beam"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-brb-r-ldr",
+     "cells": [
+      [
+       {
+        "text": "About 0.4 to 2 Gy per hour"
+       }
+      ],
+      [
+       {
+        "text": "Sublethal damage repaired during delivery; late tissues spared most"
+       }
+      ],
+      [
+       {
+        "text": "Temporary LDR iridium or caesium"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-brb-r-uldr",
+     "cells": [
+      [
+       {
+        "text": "Below about 0.3 Gy per hour and falling"
+       }
+      ],
+      [
+       {
+        "text": "Repair nearly complete; cell kill per gray low; repopulation competes over weeks"
+       }
+      ],
+      [
+       {
+        "text": "Permanent iodine-125 seeds"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-brb-g-pearl",
+   "content": [
+    {
+     "text": "Dose rate acts only on the β (quadratic) term.",
+     "bold": true
+    },
+    {
+     "text": " LDR at about 0.5 Gy per hour behaves like 2 Gy fractions; faster than that, late tissues pay first."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-brb-q-g",
+   "questionId": "q-brb-g"
+  },
+  {
+   "type": "question",
+   "id": "b-brb-q-ldr",
+   "questionId": "q-brb-ldr"
+  },
+  {
+   "type": "heading",
+   "id": "h-brb-hdr",
+   "level": 1,
+   "text": "HDR, LDR and PDR: why HDR works in the cervix and prostate",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-brb-hdr-problem",
+   "content": [
+    {
+     "text": "Moving from LDR to HDR is "
+    },
+    {
+     "text": "biologically a step in the wrong direction",
+     "bold": true
+    },
+    {
+     "text": ": a large dose per fraction harms late tissues more than tumour. The HDR dose per insertion must be cut to match tumour effect, and that cut is not enough to protect late tissues receiving the same dose. HDR spread widely anyway for practical reasons (outpatient treatment, no staff exposure, a short insertion that holds the geometry, optimisable dwell times). Two curative sites show why it works, each for a different reason."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-cervix",
+   "content": [
+    {
+     "text": "In the "
+    },
+    {
+     "text": "cervix",
+     "bold": true
+    },
+    {
+     "text": " the bladder and rectum receive only "
+    },
+    {
+     "text": "a fraction f of the prescription dose",
+     "bold": true
+    },
+    {
+     "text": ". Because BED rises with the square of the dose per fraction, a lower physical dose to the organ lowers its biological dose much more than proportionally. Brenner and Hall's analysis showed that once the organ dose is below roughly "
+    },
+    {
+     "text": "three quarters",
+     "bold": true
+    },
+    {
+     "text": " of the prescription, an HDR course matched to the LDR tumour effect gives "
+    },
+    {
+     "text": "no more late damage",
+     "bold": true
+    },
+    {
+     "text": " than LDR, provided it uses enough fractions (about five or more, also allowing reoxygenation between them). HDR adds a physical gain: during a short fraction packing and retraction hold the rectum and bladder away, lowering their dose by around a fifth compared with a multi-day LDR insertion."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-brb-f-table",
+   "caption": "The geometric advantage in numbers: 7 Gy × 4 HDR prescription, organ EQD2 (α/β 3) by the fraction of the prescription it receives",
+   "rowHeaders": true,
+   "columns": [
+    "Organ dose as % of prescription",
+    "Dose per fraction to the organ",
+    "Organ EQD2 from brachytherapy"
+   ],
+   "rows": [
+    {
+     "id": "r-brb-f100",
+     "cells": [
+      [
+       {
+        "text": "100%"
+       }
+      ],
+      [
+       {
+        "text": "7.0 Gy"
+       }
+      ],
+      [
+       {
+        "text": "56.0 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-brb-f80",
+     "cells": [
+      [
+       {
+        "text": "80%"
+       }
+      ],
+      [
+       {
+        "text": "5.6 Gy"
+       }
+      ],
+      [
+       {
+        "text": "38.5 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-brb-f60",
+     "cells": [
+      [
+       {
+        "text": "60%"
+       }
+      ],
+      [
+       {
+        "text": "4.2 Gy"
+       }
+      ],
+      [
+       {
+        "text": "24.2 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-brb-f40",
+     "cells": [
+      [
+       {
+        "text": "40%"
+       }
+      ],
+      [
+       {
+        "text": "2.8 Gy"
+       }
+      ],
+      [
+       {
+        "text": "13.0 Gy"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-cervix-trials",
+   "content": [
+    {
+     "text": "Clinical data agree. Randomised and quasi-randomised comparisons, including the PGIMER Chandigarh trial (Patel, IJROBP 1994) and Japanese and Thai trials, found "
+    },
+    {
+     "text": "similar local control, survival and late complications",
+     "bold": true
+    },
+    {
+     "text": " for HDR and LDR in cervical cancer, and a Cochrane review (Wang, 2010) reached the same conclusion. With four or five fractions, the HDR physical dose is roughly 0.55 to 0.6 of the LDR dose for the same effect. Modern schedules and EQD2 limits are in \"Cervical cancer: image-guided adaptive brachytherapy\"."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-brb-india-hdr",
+   "content": [
+    {
+     "text": "The trial that settled HDR against LDR for many Indian departments came from "
+    },
+    {
+     "text": "PGIMER, Chandigarh",
+     "bold": true
+    },
+    {
+     "text": " (Patel and colleagues, IJROBP 1994). After pelvic radiation, 482 women with squamous cervical cancer were allocated alternately to LDR (246) or HDR (236) intracavitary treatment. Local control (about 80% against 76%) and 5-year survival by stage were similar, and overall rectal complications were "
+    },
+    {
+     "text": "fewer with HDR (6.4% against 19.9%)",
+     "bold": true
+    },
+    {
+     "text": "; grade 3 to 4 rectal toxicity was rare in both arms and not significantly different. HDR let Indian centres treat far more women per applicator and per room, without admitting each for days, which is why almost every Indian brachytherapy unit today is an iridium-192 or cobalt-60 HDR afterloader."
+    }
+   ],
+   "sources": [
+    "Patel FD, Sharma SC, Negi PS et al. Int J Radiat Oncol Biol Phys 1994;28:335-341",
+    "Indian Brachytherapy Society practice surveys"
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-prostate",
+   "content": [
+    {
+     "text": "In the "
+    },
+    {
+     "text": "prostate",
+     "bold": true
+    },
+    {
+     "text": " the argument is different: the tumour itself appears to have a "
+    },
+    {
+     "text": "low α/β",
+     "bold": true
+    },
+    {
+     "text": ". Brenner and Hall (1999), comparing seed and external beam results, estimated "
+    },
+    {
+     "text": "1.5 Gy",
+     "bold": true
+    },
+    {
+     "text": " (95% CI 0.8 to 2.2); an HDR boost comparison of two against three fractions at one centre gave about 1.2 Gy, and later pooled analyses and the CHHiP trial gave figures around 1.3 to 1.8 Gy. Late rectal toxicity, by contrast, gives α/β estimates of about "
+    },
+    {
+     "text": "4 to 5 Gy",
+     "bold": true
+    },
+    {
+     "text": ". If the tumour is the more fraction-sensitive tissue, "
+    },
+    {
+     "text": "large fractions favour tumour control",
+     "bold": true
+    },
+    {
+     "text": ", which is the biological case for HDR boosts, HDR monotherapy and moderate or ultra-hypofractionated external beam. There is a floor: single-fraction 19 Gy HDR monotherapy gave more biochemical failure than two fractions of 13.5 Gy (Morton, randomised phase II), with relapses mostly inside the prostate at the original tumour, possibly because one fraction forgoes resensitisation. See \"Prostate brachytherapy monotherapy: LDR seeds, TG-137 dosimetry, HDR and toxicity\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-pdr",
+   "content": [
+    {
+     "text": "Pulsed dose rate",
+     "bold": true
+    },
+    {
+     "text": " treatment, proposed by Brenner and Hall in 1991, uses one iridium-192 source of about 37 GBq stepping through the implant for a few minutes every hour, so that the "
+    },
+    {
+     "text": "average dose rate and total time match an LDR course",
+     "bold": true
+    },
+    {
+     "text": ". It keeps the radiobiology of LDR while giving dwell-time optimisation, one source instead of a stock of wires, and no staff exposure between pulses. The usual conditions for equivalence (Brenner and Hall; Fowler and Mount) are the same total dose and overall time as LDR, an average dose rate around 0.5 Gy per hour, and pulses repeated every hour, each giving about 0.4 to 1 Gy. Larger pulses at longer intervals behave more like HDR fractions; the penalty is greatest if late tissues repair quickly (repair half-times under about an hour), whereas slow repair hides the gaps. PDR remains common in some European centres (Aarhus used it in its image-guided cervix series) but is rare in India."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-brb-mdr-trap",
+   "title": "Faster is not just quicker",
+   "content": [
+    {
+     "text": "When UK centres replaced manual caesium or radium insertions at about 0.5 Gy per hour with remote afterloading at higher dose rates in the 1980s and 1990s, many reduced the total dose a little but not enough, and late rectal and bladder complications rose (Newman, Radiother Oncol 1996: \"Increased morbidity following the introduction of remote afterloading, with increased dose rate\"). Any change of dose rate, fraction size or number of fractions needs an LQ conversion with late-tissue α/β, not a guess."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-brb-hdr-pearl",
+   "content": [
+    {
+     "text": "HDR works in the cervix because of geometry (organs get under about 75% of the dose, packing holds them away) and in the prostate because of biology (tumour α/β about 1.5 Gy).",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-brb-q-f",
+   "questionId": "q-brb-f"
+  },
+  {
+   "type": "question",
+   "id": "b-brb-q-prostate",
+   "questionId": "q-brb-prostate"
+  },
+  {
+   "type": "question",
+   "id": "b-brb-q-pdr",
+   "questionId": "q-brb-pdr"
+  },
+  {
+   "type": "heading",
+   "id": "h-brb-perm",
+   "level": 1,
+   "text": "Permanent implants, uneven dose and RBE",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-brb-teff",
+   "content": [
+    {
+     "text": "A permanent implant delivers dose at a "
+    },
+    {
+     "text": "falling rate",
+     "bold": true
+    },
+    {
+     "text": " for months. Early on, cell kill outpaces tumour repopulation; later, the dose rate drops so low that repopulation wins. Dale called the crossover the "
+    },
+    {
+     "text": "effective treatment time",
+     "bold": true
+    },
+    {
+     "text": ": dose given after it kills no net tumour cells and is in effect wasted. Initial dose rates are low: about 7 cGy per hour for a 145 Gy iodine-125 implant and about 21 cGy per hour for a 125 Gy palladium-103 implant (total = initial rate × 1.44 × half-life). For a 145 Gy iodine-125 prostate implant with typical prostate parameters, the effective dose is about "
+    },
+    {
+     "text": "139 Gy",
+     "bold": true
+    },
+    {
+     "text": ". The slower the tumour grows, the less dose is wasted, which suits the long-lived iodine-125 to slow-growing prostate cancer."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-isotope",
+   "content": [
+    {
+     "text": "LQ modelling suggests "
+    },
+    {
+     "text": "short-lived sources (palladium-103, caesium-131) suit faster-growing tumours",
+     "bold": true
+    },
+    {
+     "text": " and long-lived iodine-125 suits slow ones, and that short-lived sources are less sensitive to errors in the assumed tumour parameters. Two physical factors complicate this. "
+    },
+    {
+     "text": "Prostate oedema",
+     "bold": true
+    },
+    {
+     "text": " after needling spreads the seeds apart and resolves over weeks (half-life around 10 days); while swollen, the dose is lower. The loss is larger for short half-lives and lower photon energies, so palladium-103 is the most affected and iodine-125 the least. "
+    },
+    {
+     "text": "Tumour shrinkage",
+     "bold": true
+    },
+    {
+     "text": " during a long implant brings cells closer to the seeds, which helps iodine-125 most. In practice, a randomised comparison of iodine-125 with palladium-103 found similar biochemical control, and implant quality matters more than isotope."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-eud",
+   "content": [
+    {
+     "text": "Brachytherapy dose is never uniform: tissue next to a source can get several times the prescription, and the edge of the target is cold. "
+    },
+    {
+     "text": "Equivalent uniform dose (EUD, Niemierko 1997)",
+     "bold": true
+    },
+    {
+     "text": " is the uniform dose that would give the same cell survival as the actual distribution; "
+    },
+    {
+     "text": "EUBED",
+     "bold": true
+    },
+    {
+     "text": " does the same in BED. The "
+    },
+    {
+     "text": "generalised EUD",
+     "bold": true
+    },
+    {
+     "text": " (gEUD) uses one parameter, a: large negative values make it approach the minimum dose (tumours), a = 1 gives the mean dose (parallel organs), and large positive values approach the maximum dose (serial organs). For prostate seed implants, dose between 100 and 130% of the D99 raised the EUBED by roughly 20 to 70%; but cold spots dominate tumour EUD, and results change a lot with the arbitrary dose cut-offs that studies use. The safest use of these models is "
+    },
+    {
+     "text": "comparing plans and schedules",
+     "bold": true
+    },
+    {
+     "text": ", not predicting an absolute cure rate."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-rbe",
+   "content": [
+    {
+     "text": "Low-energy photons deposit energy more densely than cobalt-60 gamma rays, so their "
+    },
+    {
+     "text": "relative biological effectiveness (RBE)",
+     "bold": true
+    },
+    {
+     "text": " is higher: in vitro estimates for iodine-125 range from about 1.3 to 2.1 at low dose rate, and microdosimetric estimates put iodine-125 and palladium-103 near 2 relative to cobalt-60. Clinical seed prescriptions do not apply an RBE explicitly; they rest on outcome-calibrated doses, which is another reason LDR iridium experience cannot be transferred to seeds. Californium-252, a neutron-emitting brachytherapy source with a much higher RBE, was used for bulky hypoxic cervix tumours but source production for medical use stopped in 1997."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-brb-perm-pearl",
+   "content": [
+    {
+     "text": "Use radiobiological models to compare schedules and plans, not to promise a cure rate.",
+     "bold": true
+    },
+    {
+     "text": " Absolute TCP and NTCP depend on parameters (clonogen number, cut-offs) that nobody knows for a given patient. This is also the stance of the joint AAPM and GEC-ESTRO report on biophysical models in brachytherapy (TG-267, Chen, Med Phys 2024)."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-brb-q-perm",
+   "questionId": "q-brb-perm"
+  },
+  {
+   "type": "question",
+   "id": "b-brb-q-eud",
+   "questionId": "q-brb-eud"
+  },
+  {
+   "type": "heading",
+   "id": "h-brb-protect",
+   "level": 1,
+   "text": "Radiation protection in brachytherapy",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-brb-tds",
+   "content": [
+    {
+     "text": "Protection rests on "
+    },
+    {
+     "text": "time, distance and shielding",
+     "bold": true
+    },
+    {
+     "text": ", and in brachytherapy distance is the strongest because of the inverse square law: stepping from 1 m to 2 m from a patient with a temporary implant cuts the dose rate to a quarter. "
+    },
+    {
+     "text": "Afterloading",
+     "bold": true
+    },
+    {
+     "text": " removed most staff exposure; remote afterloading removed the rest. A patient with a "
+    },
+    {
+     "text": "temporary LDR implant",
+     "bold": true
+    },
+    {
+     "text": " stays in a shielded single room, with mobile lead shields at the bedside, nursing care planned to be brief and logged, and limited visiting (no children or pregnant visitors). When the implant comes out, every source is counted back and the patient and room are surveyed."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-hvl",
+   "content": [
+    {
+     "text": "Shielding is counted in "
+    },
+    {
+     "text": "half-value layers",
+     "bold": true
+    },
+    {
+     "text": ": n HVLs transmit (1/2)^n, so about "
+    },
+    {
+     "text": "10 HVLs cut the dose rate a thousandfold",
+     "bold": true
+    },
+    {
+     "text": ". With the narrow-beam lead HVLs in the sources table, that is about 25 mm of lead for iridium-192 and about 110 mm for cobalt-60, but only a fraction of a millimetre for iodine-125. Room barriers are designed by the physicist with broad-beam tenth-value layers and workload, not from this rough rule. An HDR room for iridium-192 can usually be a converted linear accelerator vault; cobalt-60 needs more. A "
+    },
+    {
+     "text": "lead apron",
+     "bold": true
+    },
+    {
+     "text": " (0.25 to 0.5 mm of lead) is almost useless against iridium-192, reducing the dose by only about 5 to 15% (0.2 HVL or less), but it stops essentially all the radiation from iodine-125 seeds."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-seeds",
+   "content": [
+    {
+     "text": "Permanent seed patients",
+     "bold": true
+    },
+    {
+     "text": " go home: their soft x-rays are mostly absorbed in their own tissue. Release rules are set so that no member of the public is likely to receive more than about 5 mSv from the patient (the US NRC criterion), and the usual advice for iodine-125 is to avoid prolonged close contact with pregnant women and small children (no child on the lap) for the first two months or so, to use a condom for the first few ejaculations because a seed can be passed, and to pick up a passed seed with a spoon or forceps and return it. ICRP Publication 98 adds: give the patient a wallet card describing the implant, tell any later surgeon about it, and avoid cremation unless 12 months have passed after an iodine-125 implant (3 months for palladium-103), or take special measures if death comes earlier. Older permanent sources were different: radon-222 and gold-198 emit high-energy photons, so their patients stayed in hospital for about 10 days while the activity decayed."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-brb-hdr-protect",
+   "content": [
+    {
+     "text": "With "
+    },
+    {
+     "text": "HDR",
+     "bold": true
+    },
+    {
+     "text": ", the hazard is concentrated in minutes. The room is shielded and interlocked, a radiation monitor independent of the console shows whether the source is out, and an emergency container and long forceps sit by the patient. After every fraction the patient is surveyed with a hand-held meter before leaving. The case that made this rule: in 1992 at Indiana, Pennsylvania, an HDR source wire broke and the source stayed in a patient's applicator after treatment; the room alarm was ignored as a fault, and she died days later. The full emergency drill and QA programme are in \"HDR afterloading: quality assurance, radiation protection and emergencies\"."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-brb-india-aerb",
+   "content": [
+    {
+     "text": "In India, "
+    },
+    {
+     "text": "AERB",
+     "bold": true
+    },
+    {
+     "text": " licenses every brachytherapy source, room and procedure under the Atomic Energy Act and the Atomic Energy (Radiation Protection) Rules, 2004. A department needs layout approval before building, a licence before use, a named "
+    },
+    {
+     "text": "Radiological Safety Officer",
+     "bold": true
+    },
+    {
+     "text": ", permission to procure each source and arrangements to return decayed sources to the supplier. Occupational dose limits are "
+    },
+    {
+     "text": "20 mSv a year averaged over five years, no more than 30 mSv in any one year",
+     "bold": true
+    },
+    {
+     "text": "; the public limit is "
+    },
+    {
+     "text": "1 mSv a year",
+     "bold": true
+    },
+    {
+     "text": ". Every worker wears a personal dosimeter, and incidents, including a stuck or lost source, must be reported to AERB."
+    }
+   ],
+   "sources": [
+    "Atomic Energy (Radiation Protection) Rules, 2004",
+    "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-brb-apron-trap",
+   "title": "Trusting the lead apron",
+   "content": [
+    {
+     "text": "A lead apron worn beside an iridium-192 or cobalt-60 source gives a false sense of safety: it removes only a small part of the dose, and the extra minutes spent close to the patient because one \"feels protected\" can cost more than the apron saves. With high-energy sources, step back and use the room's shielding and the mobile bedside screens. With low-energy seeds in theatre, the apron and thin lead do work."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-brb-protect-pearl",
+   "content": [
+    {
+     "text": "Distance first, then time, then shielding.",
+     "bold": true
+    },
+    {
+     "text": " Ten half-value layers cut the dose a thousandfold; survey the patient after every HDR fraction and every temporary implant removal."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-brb-q-hvl",
+   "questionId": "q-brb-hvl"
+  },
+  {
+   "type": "question",
+   "id": "b-brb-q-apron",
+   "questionId": "q-brb-apron"
+  },
+  {
+   "type": "summary",
+   "id": "b-brb-summary",
+   "points": [
+    {
+     "id": "p-brb-1",
+     "text": [
+      {
+       "text": "Lowering the dose rate reduces only the β term (G factor); LDR at about 0.5 Gy per hour is roughly equivalent to 2 Gy fractions."
+      }
+     ]
+    },
+    {
+     "id": "p-brb-2",
+     "text": [
+      {
+       "text": "Late tissues (α/β about 3 Gy) gain most from protraction, so moving to HDR needs a dose reduction and enough fractions."
+      }
+     ]
+    },
+    {
+     "id": "p-brb-3",
+     "text": [
+      {
+       "text": "HDR matches LDR in the cervix because organs receive under about 75% of the dose and packing holds them away (Patel 1994, Cochrane 2010)."
+      }
+     ]
+    },
+    {
+     "id": "p-brb-4",
+     "text": [
+      {
+       "text": "Prostate cancer has a low α/β (about 1.5 Gy), below the rectum's 4 to 5 Gy, which favours HDR and hypofractionation; single 19 Gy fractions underperform."
+      }
+     ]
+    },
+    {
+     "id": "p-brb-5",
+     "text": [
+      {
+       "text": "PDR imitates LDR with hourly pulses from one source; permanent implants waste dose after the effective treatment time, and oedema hurts short-lived, low-energy seeds most."
+      }
+     ]
+    },
+    {
+     "id": "p-brb-6",
+     "text": [
+      {
+       "text": "Protection: inverse square, 10 HVLs for a thousandfold cut, aprons useless for iridium, seeds allow release with contact advice; AERB limits 20 mSv a year averaged, 1 mSv public."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-brb-g",
+   "stem": "A tumour is treated with the same total dose delivered either as one acute exposure or continuously over three days. In the linear-quadratic model, which part of the cell kill is reduced by the slower delivery?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The α term, because single-track damage is repaired over time"
+    },
+    {
+     "key": "B",
+     "text": "The β term, because sublethal lesions are repaired before they can interact"
+    },
+    {
+     "key": "C",
+     "text": "Both terms equally"
+    },
+    {
+     "key": "D",
+     "text": "Neither term; only repopulation differs"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Repair over time sounds like it should affect all damage, but α damage is lethal from one track and cannot be repaired away.",
+     "C": "A uniform reduction is intuitive, but dose rate acts only on interacting sublethal lesions.",
+     "D": "Repopulation adds over days, but the main dose-rate effect is repair during delivery."
+    },
+    "whyRight": "The **β term** depends on two sublethal lesions from separate tracks interacting. Spreading the dose in time lets the first be **repaired** before the second arrives, which the **Lea-Catcheside factor G** captures (G = 1 acute, towards 0 for long exposures). The α term is unchanged.",
+    "memoryCues": [
+     "Slow delivery shrinks G, and G multiplies only β."
+    ],
+    "allOptions": {
+     "A": "α damage is not repairable.",
+     "B": "Correct.",
+     "C": "Only β changes.",
+     "D": "Repair dominates."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     },
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist 8e"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "radiobiology",
+    "dose rate"
+   ],
+   "teaches": [
+    "b-brb-g"
+   ]
+  },
+  {
+   "id": "q-brb-ldr",
+   "stem": "An LDR course delivers 60 Gy at 0.5 Gy per hour (repair half-time 1.5 hours). What is its approximate EQD2 for tumour (α/β 10) and for late tissue (α/β 3)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 50 Gy and 40 Gy"
+    },
+    {
+     "key": "B",
+     "text": "About 61 Gy and 61 Gy"
+    },
+    {
+     "key": "C",
+     "text": "About 61 Gy and 90 Gy"
+    },
+    {
+     "key": "D",
+     "text": "About 73 Gy and 103 Gy"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Reducing both feels right for \"gentle\" LDR, but at 0.5 Gy per hour the β term is not removed entirely.",
+     "C": "Late tissues do suffer more at higher dose rates, but at 0.5 Gy per hour the late EQD2 stays close to the tumour figure.",
+     "D": "These are the BED values (Gy10 and Gy3), not EQD2; dividing by 1.2 and 1.67 gives about 61 Gy each."
+    },
+    "whyRight": "BED ≈ D × [1 + 2R ÷ (μ × α/β)], μ = 0.693 ÷ 1.5 = 0.46 per hour. Tumour: 60 × (1 + 1 ÷ 4.6) ≈ 73 Gy10 → EQD2 ≈ **61 Gy**. Late: 60 × (1 + 1 ÷ 1.39) ≈ 103 Gy3 → EQD2 ≈ **61 Gy**. LDR at about 0.5 Gy per hour behaves like 2 Gy fractions.",
+    "memoryCues": [
+     "0.5 Gy per hour LDR ≈ 2 Gy fractions.",
+     "BED ÷ (1 + 2/(α/β)) = EQD2."
+    ],
+    "allOptions": {
+     "A": "Too low.",
+     "B": "Correct.",
+     "C": "Late figure too high at this rate.",
+     "D": "BED, not EQD2."
+    },
+    "references": [
+     {
+      "source": "Dale RG. Br J Radiol 1985"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "radiobiology",
+    "calculation"
+   ],
+   "teaches": [
+    "b-brb-bed"
+   ]
+  },
+  {
+   "id": "q-brb-f",
+   "stem": "A centre replaces LDR cervix brachytherapy with HDR, matching the tumour effect. Which condition best keeps late rectal effects no worse than with LDR?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Giving HDR in one or two large fractions to shorten treatment"
+    },
+    {
+     "key": "B",
+     "text": "Keeping the rectal dose well below the prescription (under about three quarters) and using several fractions"
+    },
+    {
+     "key": "C",
+     "text": "Using cobalt-60 instead of iridium-192"
+    },
+    {
+     "key": "D",
+     "text": "Matching the HDR physical dose to the LDR dose"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Fewer fractions are convenient, but larger fractions raise late damage and remove reoxygenation between fractions.",
+     "C": "The isotope barely changes the dose pattern or the radiobiology at these energies.",
+     "D": "Equal physical dose at HDR gives far more biological effect; the HDR dose must be reduced."
+    },
+    "whyRight": "Late effects rise with the square of the dose per fraction, so the organ that receives a **fraction f** of the dose gains disproportionately as f falls. Analysis by Brenner and Hall showed HDR is **no worse than LDR when f is below about 0.75** and enough fractions (about five) are used; packing and the short fraction lower f further.",
+    "memoryCues": [
+     "Geometry rescues HDR in the cervix."
+    ],
+    "allOptions": {
+     "A": "Worse late effects.",
+     "B": "Correct.",
+     "C": "Not the issue.",
+     "D": "Overdose."
+    },
+    "references": [
+     {
+      "source": "Brenner DJ, Hall EJ. Br J Radiol 1991"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "radiobiology",
+    "cervix"
+   ],
+   "teaches": [
+    "b-brb-cervix",
+    "b-brb-f-table"
+   ]
+  },
+  {
+   "id": "q-brb-prostate",
+   "stem": "Why might HDR or hypofractionated radiation improve the therapeutic ratio in prostate cancer, unlike most tumours?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Prostate cancer is hypoxic, so large fractions overcome hypoxia"
+    },
+    {
+     "key": "B",
+     "text": "The tumour α/β (about 1.5 Gy) is lower than that of the rectum (about 4 to 5 Gy)"
+    },
+    {
+     "key": "C",
+     "text": "Prostate cancer repopulates fast, so short courses are needed"
+    },
+    {
+     "key": "D",
+     "text": "The rectum has a high α/β of about 10 Gy"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Hypoxia is real in some prostate tumours, but large fractions make hypoxic cells relatively more resistant, not less.",
+     "C": "Prostate cancer grows slowly; fast repopulation is a head and neck problem.",
+     "D": "The rectum's late α/β estimates are about 4 to 5 Gy, not 10."
+    },
+    "whyRight": "Prostate cancer has few cycling cells and an estimated **α/β around 1.5 Gy** (Brenner and Hall 1999; later estimates 1.2 to 1.8 Gy), **below the late rectal estimates of about 4 to 5 Gy**. Large fractions then favour tumour kill over rectal damage, the basis for HDR boosts and hypofractionation.",
+    "memoryCues": [
+     "Prostate α/β lower than rectum: big fractions favour the tumour."
+    ],
+    "allOptions": {
+     "A": "Wrong mechanism.",
+     "B": "Correct.",
+     "C": "Slow growth.",
+     "D": "Too high."
+    },
+    "references": [
+     {
+      "source": "Brenner DJ, Hall EJ. IJROBP 1999"
+     },
+     {
+      "source": "Dearnaley D et al. (CHHiP) Lancet Oncol 2016"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "radiobiology",
+    "prostate"
+   ],
+   "teaches": [
+    "b-brb-prostate"
+   ]
+  },
+  {
+   "id": "q-brb-pdr",
+   "stem": "What is the main purpose of pulsed dose rate brachytherapy?",
+   "options": [
+    {
+     "key": "A",
+     "text": "To deliver HDR-type large fractions as an inpatient"
+    },
+    {
+     "key": "B",
+     "text": "To reproduce LDR radiobiology with a single optimisable stepping source"
+    },
+    {
+     "key": "C",
+     "text": "To use low-energy seeds for temporary implants"
+    },
+    {
+     "key": "D",
+     "text": "To shorten treatment to under an hour"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Each pulse uses an HDR-strength source, but the pulses are small and hourly, so the biology is LDR, not HDR.",
+     "C": "PDR uses an iridium-192 stepping source, not seeds.",
+     "D": "A PDR course runs over one or more days, like LDR."
+    },
+    "whyRight": "PDR (Brenner and Hall, 1991) steps one **iridium-192 source of about 37 GBq** through the implant for a few minutes **each hour**, so the average dose rate and total time **match LDR**, with pulses of about 0.4 to 1 Gy, while keeping dwell-time optimisation and avoiding staff exposure between pulses.",
+    "memoryCues": [
+     "PDR: LDR biology, HDR technology."
+    ],
+    "allOptions": {
+     "A": "Pulses are small.",
+     "B": "Correct.",
+     "C": "Iridium source.",
+     "D": "Runs over days."
+    },
+    "references": [
+     {
+      "source": "Brenner DJ, Hall EJ. IJROBP 1991"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "radiobiology",
+    "PDR"
+   ],
+   "teaches": [
+    "b-brb-pdr"
+   ]
+  },
+  {
+   "id": "q-brb-perm",
+   "stem": "Marked oedema develops after a permanent prostate seed implant and resolves over several weeks. Which seed choice loses the most effective dose as a result?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Iodine-125"
+    },
+    {
+     "key": "B",
+     "text": "Palladium-103"
+    },
+    {
+     "key": "C",
+     "text": "All lose equally"
+    },
+    {
+     "key": "D",
+     "text": "None; oedema raises the dose by stretching the prostate"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Iodine-125 has the longest half-life, so most of its dose is given after the oedema settles.",
+     "C": "Equal loss sounds fair, but the share of dose given while swollen depends on half-life, and the fall-off depends on energy.",
+     "D": "Swelling moves seeds apart, so the dose to the gland falls, not rises."
+    },
+    "whyRight": "Oedema spreads the seeds while it lasts. A **short half-life** means more of the dose is given during that window, and a **lower photon energy** makes the dose more sensitive to seed spacing. **Palladium-103** (17 days, about 21 keV) is hit hardest, iodine-125 least; caesium-131 lies between despite its shorter half-life because its photons are more energetic.",
+    "memoryCues": [
+     "Short half-life + low energy = most oedema loss."
+    ],
+    "allOptions": {
+     "A": "Least affected.",
+     "B": "Correct.",
+     "C": "Not equal.",
+     "D": "Dose falls."
+    },
+    "references": [
+     {
+      "source": "Chen ZJ et al. (oedema modelling) as cited in Perez & Brady 8e, chapter 21"
+     },
+     {
+      "source": "AAPM TG-137"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "radiobiology",
+    "prostate"
+   ],
+   "teaches": [
+    "b-brb-isotope"
+   ]
+  },
+  {
+   "id": "q-brb-eud",
+   "stem": "In the generalised EUD formula, which value of the volume parameter a makes gEUD approach the minimum dose, as used for tumours?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A large positive value"
+    },
+    {
+     "key": "B",
+     "text": "a = 1"
+    },
+    {
+     "key": "C",
+     "text": "a = 0"
+    },
+    {
+     "key": "D",
+     "text": "A large negative value"
+    }
+   ],
+   "correct": "D",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Large positive a weights the hottest voxels and approaches the maximum dose, the model for serial organs.",
+     "B": "a = 1 gives the arithmetic mean dose, used for parallel organs.",
+     "C": "a = 0 gives the geometric mean, a mathematical midpoint, not the tumour setting."
+    },
+    "whyRight": "With a **large negative a**, the coldest voxels dominate and gEUD tends to the **minimum dose**, reflecting that a tumour is controlled only if its least-treated cells are killed. Positive large a mimics serial organs (maximum dose); a = 1 the mean dose (parallel organs).",
+    "memoryCues": [
+     "Tumour: negative a, cold spots rule. Serial organ: positive a, hot spots rule."
+    ],
+    "allOptions": {
+     "A": "Serial organs.",
+     "B": "Mean dose.",
+     "C": "Geometric mean.",
+     "D": "Correct."
+    },
+    "references": [
+     {
+      "source": "Niemierko A. Med Phys 1997 and 1999"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "radiobiology",
+    "models"
+   ],
+   "teaches": [
+    "b-brb-eud"
+   ]
+  },
+  {
+   "id": "q-brb-hvl",
+   "stem": "How much lead, roughly, reduces the narrow-beam dose rate from an iridium-192 source a thousandfold, taking its HVL as 2.5 mm?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 2.5 mm"
+    },
+    {
+     "key": "B",
+     "text": "About 10 mm"
+    },
+    {
+     "key": "C",
+     "text": "About 25 mm"
+    },
+    {
+     "key": "D",
+     "text": "About 110 mm"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "One HVL halves the dose; it does not cut it a thousandfold.",
+     "B": "Four HVLs give only a sixteenfold reduction.",
+     "D": "This is the figure for cobalt-60, whose HVL is about 11 mm."
+    },
+    "whyRight": "A thousandfold cut needs about **10 HVLs** (2^10 = 1,024). 10 × 2.5 mm = **25 mm of lead** for iridium-192. Cobalt-60 would need about 110 mm. Real room barriers are designed with broad-beam tenth-value layers.",
+    "memoryCues": [
+     "Ten halvings ≈ one thousandth."
+    ],
+    "allOptions": {
+     "A": "One HVL.",
+     "B": "Four HVLs.",
+     "C": "Correct.",
+     "D": "Cobalt-60."
+    },
+    "references": [
+     {
+      "source": "Khan FM. The Physics of Radiation Therapy 6e"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "protection",
+    "calculation"
+   ],
+   "teaches": [
+    "b-brb-hvl"
+   ]
+  },
+  {
+   "id": "q-brb-apron",
+   "stem": "A nurse caring for a woman with an LDR iridium-192 interstitial implant asks whether a 0.5 mm lead apron will protect her. What is the best answer?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes, it stops almost all of the radiation"
+    },
+    {
+     "key": "B",
+     "text": "It reduces the dose by only about 10 to 15%; keep visits short and stay back or behind the bedside shield"
+    },
+    {
+     "key": "C",
+     "text": "It doubles her dose through scatter from the lead"
+    },
+    {
+     "key": "D",
+     "text": "Aprons are only needed for cobalt-60"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Aprons work for diagnostic x-rays and for iodine-125 seeds, so the reassurance feels true, but iridium-192 needs about 2.5 mm of lead per halving.",
+     "C": "Lead does not double the dose; it simply removes too little to matter.",
+     "D": "Cobalt-60 is even more penetrating; an apron helps it even less."
+    },
+    "whyRight": "0.5 mm of lead is only about **one fifth of an HVL** for iridium-192, so it removes **about 13%** of the dose. The useful protection is **distance** (inverse square), **short planned contact** and the **mobile lead screens**. An apron does stop iodine-125 photons.",
+    "memoryCues": [
+     "Apron: yes for seeds, no for iridium."
+    ],
+    "allOptions": {
+     "A": "Not for iridium-192.",
+     "B": "Correct.",
+     "C": "Wrong.",
+     "D": "Wrong."
+    },
+    "references": [
+     {
+      "source": "NCRP Report 155 (management of brachytherapy patients)"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "protection"
+   ],
+   "teaches": [
+    "b-brb-hvl",
+    "b-brb-tds"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-brb-lq",
+   "front": "LQ survival with dose rate?",
+   "back": "S = exp(−αD − GβD²); G (Lea-Catcheside) = 1 acute, towards 0 for long exposures.",
+   "sourceBlockId": "b-brb-g",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-trep",
+   "front": "Usual repair half-time assumed in LDR conversions?",
+   "back": "About 1.5 hours (range 0.5-1.5 h for many tissues).",
+   "sourceBlockId": "b-brb-g",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-bedldr",
+   "front": "BED for long continuous LDR?",
+   "back": "BED ≈ D × [1 + 2R ÷ (μ × α/β)], μ = 0.693 ÷ repair half-time.",
+   "sourceBlockId": "b-brb-bed",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-05",
+   "front": "LDR dose rate roughly equivalent to 2 Gy fractions?",
+   "back": "About 0.5 Gy per hour.",
+   "sourceBlockId": "b-brb-bed",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-ab",
+   "front": "Typical α/β for late tissues and for most tumours?",
+   "back": "About 3 Gy and about 10 Gy.",
+   "sourceBlockId": "b-brb-withers",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-f",
+   "front": "When is HDR no worse than LDR for late cervix effects?",
+   "back": "Organ dose under about 75% of prescription and about five or more fractions.",
+   "sourceBlockId": "b-brb-cervix",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-patel",
+   "front": "Patel 1994 (PGIMER) HDR vs LDR cervix?",
+   "back": "482 women, alternate allocation: similar local control and survival; overall rectal complications 6.4% HDR vs 19.9% LDR.",
+   "sourceBlockId": "b-brb-india-hdr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-prost-ab",
+   "front": "Prostate cancer α/β vs rectum?",
+   "back": "Prostate about 1.5 Gy (1.2-1.8); late rectum about 4-5 Gy.",
+   "sourceBlockId": "b-brb-prostate",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-pdr",
+   "front": "How does PDR imitate LDR?",
+   "back": "One ~37 GBq Ir-192 source gives short pulses each hour, averaging the LDR dose rate over days.",
+   "sourceBlockId": "b-brb-pdr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-mdr",
+   "front": "Lesson of the MDR experience?",
+   "back": "Too small a dose reduction when raising dose rate led to more late rectal and bladder damage.",
+   "sourceBlockId": "b-brb-mdr-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-teff",
+   "front": "Effective treatment time of a permanent implant?",
+   "back": "When falling cell kill rate equals repopulation; later dose is wasted (145 Gy I-125 ≈ 139 Gy effective).",
+   "sourceBlockId": "b-brb-teff",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-oedema",
+   "front": "Which seeds lose most dose to prostate oedema?",
+   "back": "Short half-life, low energy: Pd-103 most, I-125 least.",
+   "sourceBlockId": "b-brb-isotope",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-geud",
+   "front": "gEUD parameter a for tumour, parallel and serial organ?",
+   "back": "Large negative (minimum); 1 (mean); large positive (maximum).",
+   "sourceBlockId": "b-brb-eud",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-rbe",
+   "front": "RBE of I-125 photons?",
+   "back": "About 1.3-2.1 in vitro; near 2 relative to Co-60 by microdosimetry.",
+   "sourceBlockId": "b-brb-rbe",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-10hvl",
+   "front": "HVLs for a thousandfold reduction; lead for Ir-192?",
+   "back": "About 10 HVLs; about 25 mm lead (narrow beam).",
+   "sourceBlockId": "b-brb-hvl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-seed-advice",
+   "front": "Advice after I-125 seed implant?",
+   "back": "Avoid prolonged close contact with pregnant women and small children for about 2 months; condom for first ejaculations; pick up passed seeds with a spoon; wallet card; no cremation within 12 months (I-125) or 3 months (Pd-103) (ICRP 98).",
+   "sourceBlockId": "b-brb-seeds",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-survey",
+   "front": "Why survey the patient after every HDR fraction?",
+   "back": "The console can be wrong; in Indiana, Pennsylvania (1992) a source that broke off stayed in a patient undetected and she died of the radiation exposure.",
+   "sourceBlockId": "b-brb-hdr-protect",
+   "kind": "manual"
+  },
+  {
+   "id": "c-brb-aerb",
+   "front": "AERB dose limits?",
+   "back": "Workers 20 mSv/year averaged over 5 years, max 30 mSv in one year; public 1 mSv/year.",
+   "sourceBlockId": "b-brb-india-aerb",
+   "kind": "manual"
+  }
+ ]
+}

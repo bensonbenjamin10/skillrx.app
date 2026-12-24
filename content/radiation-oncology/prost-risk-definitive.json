@@ -1,0 +1,2113 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "prost-risk-definitive",
+  "title": "Intermediate- and high-risk prostate cancer: risk groups, PSMA staging and definitive radiation",
+  "book": "perez-brady-8e",
+  "chapter": 73,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 38
+   },
+   {
+    "segment": "practice",
+    "minutes": 21
+   }
+  ],
+  "aliases": [
+   "NCCN prostate risk groups",
+   "Unfavourable intermediate-risk prostate cancer",
+   "ASCENDE-RT trial",
+   "Prostate brachytherapy boost",
+   "PSMA PET staging prostate",
+   "Roach formula"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 4738,
+   "to": 4819
+  },
+  "guidelines": [
+   "NCCN Guidelines: Prostate Cancer (current version)",
+   "ESTRO-ACROP consensus on prostate CTV (Salembier, Radiother Oncol 2018)",
+   "QUANTEC (IJROBP 2010)",
+   "ABS and GEC-ESTRO prostate brachytherapy guidelines",
+   "RTOG-ASTRO Phoenix consensus (2006)",
+   "TMC evidence-based management guidelines"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-21T12:00:00Z"
+ },
+ "warmup": [
+  "q-pr-uir",
+  "q-pr-ascende"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-pr-risk",
+   "level": 1,
+   "text": "Risk groups and prognostic factors",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-pr-risk-intro",
+   "content": [
+    {
+     "text": "Every treatment decision in localised prostate cancer starts from three numbers: the "
+    },
+    {
+     "text": "clinical T stage",
+     "bold": true
+    },
+    {
+     "text": " (from the rectal examination, with MRI as a modifier), the "
+    },
+    {
+     "text": "pre-treatment PSA",
+     "bold": true
+    },
+    {
+     "text": " and the "
+    },
+    {
+     "text": "biopsy grade",
+     "bold": true
+    },
+    {
+     "text": ". Grouping men by these three gives risk groups that predict PSA relapse, metastasis and death after treatment. Older trials used the three-tier D'Amico system (low, intermediate, high). The current "
+    },
+    {
+     "text": "NCCN",
+     "bold": true
+    },
+    {
+     "text": " scheme splits intermediate risk into "
+    },
+    {
+     "text": "favourable and unfavourable",
+     "bold": true
+    },
+    {
+     "text": ", and high risk into "
+    },
+    {
+     "text": "high and very high",
+     "bold": true
+    },
+    {
+     "text": ", because each split changes how much hormone therapy and how large a field a man needs. Staging is AJCC 8th edition TNM with grade group and PSA folded into the prognostic stage."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pr-gg",
+   "caption": "ISUP grade groups and the Gleason scores they replace",
+   "rowHeaders": true,
+   "columns": [
+    "Grade group",
+    "Gleason score",
+    "What it means"
+   ],
+   "rows": [
+    {
+     "id": "r-pr-gg-1",
+     "cells": [
+      [
+       {
+        "text": "GG1",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "3+3 = 6"
+       }
+      ],
+      [
+       {
+        "text": "Lowest grade seen on biopsy; usually surveillance"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-gg-2",
+     "cells": [
+      [
+       {
+        "text": "GG2",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "3+4 = 7"
+       }
+      ],
+      [
+       {
+        "text": "Mostly pattern 3; favourable intermediate if it is the only risk factor"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-gg-3",
+     "cells": [
+      [
+       {
+        "text": "GG3",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "4+3 = 7"
+       }
+      ],
+      [
+       {
+        "text": "Mostly pattern 4; makes intermediate risk unfavourable by itself"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-gg-4",
+     "cells": [
+      [
+       {
+        "text": "GG4",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "8 (4+4, 3+5, 5+3)"
+       }
+      ],
+      [
+       {
+        "text": "High risk"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-gg-5",
+     "cells": [
+      [
+       {
+        "text": "GG5",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "9 or 10"
+       }
+      ],
+      [
+       {
+        "text": "High risk; primary pattern 5 is very high risk"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pr-nccn",
+   "caption": "NCCN risk groups for intermediate- and high-risk disease, and the radiation plan each usually gets",
+   "rowHeaders": true,
+   "columns": [
+    "Group",
+    "Definition",
+    "Usual radiation plan"
+   ],
+   "rows": [
+    {
+     "id": "r-pr-nccn-1",
+     "cells": [
+      [
+       {
+        "text": "Favourable intermediate",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "One intermediate risk factor (T2b-T2c, GG2 or GG3, PSA 10-20), "
+       },
+       {
+        "text": "and",
+        "bold": true
+       },
+       {
+        "text": " GG1 or GG2, "
+       },
+       {
+        "text": "and",
+        "bold": true
+       },
+       {
+        "text": " under 50% of biopsy cores positive"
+       }
+      ],
+      [
+       {
+        "text": "Prostate RT alone (EBRT or brachytherapy monotherapy); no ADT"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-nccn-2",
+     "cells": [
+      [
+       {
+        "text": "Unfavourable intermediate",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Two or three intermediate risk factors, "
+       },
+       {
+        "text": "or",
+        "bold": true
+       },
+       {
+        "text": " GG3, "
+       },
+       {
+        "text": "or",
+        "bold": true
+       },
+       {
+        "text": " 50% or more of cores positive"
+       }
+      ],
+      [
+       {
+        "text": "Dose-escalated RT (or EBRT with brachytherapy boost) plus 4-6 months ADT"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-nccn-3",
+     "cells": [
+      [
+       {
+        "text": "High",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Any one of: T3a, GG4-GG5, PSA over 20 (and no very-high feature)"
+       }
+      ],
+      [
+       {
+        "text": "RT with 18-36 months ADT; consider pelvic nodes"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-nccn-4",
+     "cells": [
+      [
+       {
+        "text": "Very high",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Any of: T3b-T4, primary Gleason pattern 5, two or three high-risk features, more than four cores of GG4-GG5"
+       }
+      ],
+      [
+       {
+        "text": "RT with pelvic nodes, 2-3 years ADT, and abiraterone (STAMPEDE)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pr-factors",
+   "content": [
+    {
+     "text": "The three factors do not carry equal weight. "
+    },
+    {
+     "text": "Grade predicts death from prostate cancer best",
+     "bold": true
+    },
+    {
+     "text": ", with T stage next. PSA tracks the chance of a PSA relapse closely but tells less about dying of the disease; oddly, a low PSA alongside a high grade can mark a poorly differentiated tumour that makes little PSA. Palpation staging is subjective and examiners often disagree. Several extras move a man up or down within his group: the "
+    },
+    {
+     "text": "share of biopsy cores that are positive",
+     "bold": true
+    },
+    {
+     "text": " (more than half behaves like the next group up), how much pattern 4 a Gleason 7 contains (a 3+4 with only a trace of pattern 4 does almost as well as a 3+3, while a tiny focus of 4+4 often runs a course closer to grade group 2-3), and age. In pooled RTOG data, men over about 70 treated with radiation had lower prostate cancer mortality after adjusting for competing deaths. "
+    },
+    {
+     "text": "Race",
+     "bold": true
+    },
+    {
+     "text": " is not an independent adverse factor when treatment is equal: in pooled RTOG trials Black men did as well as or better than others, so worse population outcomes reflect access to screening and care."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pr-uir",
+   "questionId": "q-pr-uir"
+  },
+  {
+   "type": "text",
+   "id": "b-pr-genomic",
+   "content": [
+    {
+     "text": "Tissue and AI biomarkers now sharpen these groups. "
+    },
+    {
+     "text": "Decipher",
+     "bold": true
+    },
+    {
+     "text": " (22-gene expression, score 0 to 1), "
+    },
+    {
+     "text": "Prolaris",
+     "bold": true
+    },
+    {
+     "text": " (cell-cycle progression genes), "
+    },
+    {
+     "text": "Oncotype DX GPS",
+     "bold": true
+    },
+    {
+     "text": " (17 genes, 0 to 100) and the protein assay "
+    },
+    {
+     "text": "ProMark",
+     "bold": true
+    },
+    {
+     "text": " are "
+    },
+    {
+     "text": "prognostic",
+     "bold": true
+    },
+    {
+     "text": ": they tell how the disease is likely to behave whatever the treatment. A "
+    },
+    {
+     "text": "predictive",
+     "bold": true
+    },
+    {
+     "text": " marker tells who benefits from a specific treatment. Two have shown predictive signals in NRG trial tissue: Decipher for the benefit of dose escalation in RTOG 0126, and the "
+    },
+    {
+     "text": "ArteraAI multimodal AI",
+     "bold": true
+    },
+    {
+     "text": " model (digital pathology plus clinical data) for the benefit of short-term ADT in RTOG 9408. NCCN lists both as options to refine intermediate-risk decisions, for example to omit ADT when the AI model predicts no benefit."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pr-roach",
+   "caption": "Roach formulas: quick estimates from PSA and Gleason score (GS) used to select fields",
+   "rowHeaders": true,
+   "columns": [
+    "Risk estimated",
+    "Formula",
+    "How it is used"
+   ],
+   "rows": [
+    {
+     "id": "r-pr-roach-1",
+     "cells": [
+      [
+       {
+        "text": "Extracapsular extension",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "(3/2 × PSA) + (GS − 3) × 10"
+       }
+      ],
+      [
+       {
+        "text": "Margin and boost technique for T3 disease"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-roach-2",
+     "cells": [
+      [
+       {
+        "text": "Seminal vesicle invasion",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "PSA + (GS − 6) × 10"
+       }
+      ],
+      [
+       {
+        "text": "How much seminal vesicle to include in the CTV"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-roach-3",
+     "cells": [
+      [
+       {
+        "text": "Lymph node involvement",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "(2/3 × PSA) + (GS − 6) × 10"
+       }
+      ],
+      [
+       {
+        "text": "Over 15% was the entry rule for RTOG 9413 and 0924 pelvic node trials"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pr-phoenix",
+   "content": [
+    {
+     "text": "After radiation, failure is defined by the "
+    },
+    {
+     "text": "Phoenix definition",
+     "bold": true
+    },
+    {
+     "text": " (RTOG-ASTRO 2005): a "
+    },
+    {
+     "text": "PSA rise of 2 ng/mL or more above the lowest PSA reached (nadir)",
+     "bold": true
+    },
+    {
+     "text": ". It applies to EBRT or brachytherapy with or without short-term ADT. The failure date is the day the definition is met, not backdated. Any salvage treatment given before the rise counts as failure. Phoenix was built to ignore the "
+    },
+    {
+     "text": "PSA bounce",
+     "bold": true
+    },
+    {
+     "text": " (a temporary rise, often 1-2 years after brachytherapy), so it should not be used to compare cure rates with surgery, where failure is a PSA of 0.2 ng/mL or more."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pr-bounce",
+   "content": [
+    {
+     "text": "A PSA bounce is not a relapse.",
+     "bold": true
+    },
+    {
+     "text": " A temporary rise of 0.2 ng/mL or more, then a fall without treatment, occurs in roughly a third of men after brachytherapy and less often after EBRT, usually 1-2 years after treatment and more often in younger men. Repeat the PSA before acting."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pr-phoenix",
+   "questionId": "q-pr-phoenix"
+  },
+  {
+   "type": "heading",
+   "id": "h-pr-imaging",
+   "level": 1,
+   "text": "Staging imaging: PSMA PET and nodal mapping",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-pr-mri-ct",
+   "content": [
+    {
+     "text": "Staging aims to find disease outside the prostate before the volume is drawn. "
+    },
+    {
+     "text": "Multiparametric MRI",
+     "bold": true
+    },
+    {
+     "text": " of the prostate shows extraprostatic extension, seminal vesicle invasion and the dominant lesion (useful for a focal boost). "
+    },
+    {
+     "text": "CT and bone scan",
+     "bold": true
+    },
+    {
+     "text": " were the standard for unfavourable intermediate and higher risk, but they detect nodes only by size (over about 8-10 mm) and miss small deposits. Older risk-group trials were staged this way, so their results apply to men staged the same way."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pr-psma",
+   "content": [
+    {
+     "text": "PSMA PET",
+     "bold": true
+    },
+    {
+     "text": " targets prostate-specific membrane antigen, a surface protein over-expressed by most prostate cancers. In "
+    },
+    {
+     "text": "proPSMA",
+     "bold": true
+    },
+    {
+     "text": " (Hofman, Lancet 2020), 302 high-risk men were randomised to PSMA PET-CT or CT plus bone scan: PSMA PET had "
+    },
+    {
+     "text": "92% accuracy against 65%",
+     "bold": true
+    },
+    {
+     "text": ", fewer equivocal results, changed management more often and gave a lower radiation dose. NCCN accepts PSMA PET as an alternative to conventional imaging for initial staging of unfavourable intermediate, high and very-high risk disease. Approved tracers include "
+    },
+    {
+     "text": "68Ga-PSMA-11",
+     "bold": true
+    },
+    {
+     "text": " (half-life 68 minutes, made from a generator on site) and the "
+    },
+    {
+     "text": "18F agents",
+     "bold": true
+    },
+    {
+     "text": " piflufolastat (DCFPyL) and flotufolastat (rhPSMA-7.3), whose 110-minute half-life lets one cyclotron supply many centres; 18F-PSMA-1007 is widely used in Europe and Asia."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-pr-psma-image",
+   "kind": "scan",
+   "asset": {
+    "sha256": "fd51ccc85ee8b91d3b47a70ef1078746dfec4eb5d6a4b2fc51396c4b7e871e45",
+    "width": 757,
+    "height": 414
+   },
+   "alt": "Panel A: three axial CT slices with lymph nodes measuring 4 mm in the chest, 6 mm beside the aorta and 10 mm in the pelvis, beside a whole-body bone scan with no abnormal uptake, labelled M0. Panel B: a PSMA PET maximum-intensity projection with many dark avid nodes in the pelvis, along the aorta and in the neck and chest, labelled M1a. A red arrow runs from M0 to M1a.",
+   "caption": "Stage migration: nodes too small to call on CT and a clean bone scan (M0) become widespread nodal disease on PSMA PET (M1a) in a man with high-risk cancer. Trials staged with CT and bone scan do not describe men like him.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Stage migration from M0 on CT and bone scan to M1a on PSMA PET (Figure 2)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13359636/",
+    "licence": "cc-by-4.0",
+    "credit": "Scan: Cancers (Basel) 2026;18(13):2094, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-21"
+   }
+  },
+  {
+   "type": "trap",
+   "id": "b-pr-psma-trap",
+   "title": "Where people go wrong: treating every PSMA-avid spot as cancer",
+   "content": [
+    {
+     "text": "PSMA uptake is not specific. "
+    },
+    {
+     "text": "Coeliac, stellate and sacral ganglia",
+     "bold": true
+    },
+    {
+     "text": " and the "
+    },
+    {
+     "text": "ureter",
+     "bold": true
+    },
+    {
+     "text": " can look like nodes and have been irradiated by mistake. "
+    },
+    {
+     "text": "Solitary rib lesions",
+     "bold": true
+    },
+    {
+     "text": " are usually benign (fracture, fibrous dysplasia), and Paget disease, haemangioma, sarcoid and adrenal adenoma can take up tracer. Correlate with CT or MRI and the pattern of spread before changing intent. The opposite error matters too: sensitivity for nodes is only about 40-60% in pooled data because deposits under about 4 mm are missed, so "
+    },
+    {
+     "text": "a negative PSMA PET does not remove the case for pelvic nodal treatment",
+     "bold": true
+    },
+    {
+     "text": " in a high-risk man."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pr-sentinel",
+   "content": [
+    {
+     "text": "Before PSMA PET, two research tools mapped prostate drainage and shaped today's nodal volumes. "
+    },
+    {
+     "text": "Sentinel node SPECT-CT",
+     "bold": true
+    },
+    {
+     "text": " after injection of a radiocolloid into the prostate found sentinel nodes outside the standard pelvic CTV in at least a quarter of men, sometimes in the presacral, pararectal or common iliac regions; in a UCSF series the RTOG pelvic volume covered every sentinel node in only about 30% of cases. "
+    },
+    {
+     "text": "Lymphotropic nanoparticle MRI",
+     "bold": true
+    },
+    {
+     "text": " (ferumoxtran-10) detected small involved nodes with over 90% sensitivity and was used to set vessel-based CTV margins, but the agent is hardly available. Both explain why modern atlases start the nodal volume higher, at L4-L5."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pr-psma-rib",
+   "questionId": "q-pr-psma-rib"
+  },
+  {
+   "type": "heading",
+   "id": "h-pr-dose",
+   "level": 1,
+   "text": "Definitive EBRT: dose and fractionation",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-pr-rp-rt",
+   "content": [
+    {
+     "text": "Radiation and radical prostatectomy have never been shown to differ in survival in a randomised trial. "
+    },
+    {
+     "text": "ProtecT",
+     "bold": true
+    },
+    {
+     "text": " (Hamdy, NEJM 2023) randomised 1,643 men with PSA-detected localised cancer to active monitoring, surgery or radiation with short ADT: at 15 years prostate cancer deaths were about 3% in every arm, with more metastasis under monitoring and no difference between surgery and radiation. About a third of men were intermediate or high risk on later regrading. Registry analyses that favour surgery suffer from "
+    },
+    {
+     "text": "selection bias",
+     "bold": true
+    },
+    {
+     "text": " (surgical patients are younger and healthier, with lower all-cause mortality than the general population) and "
+    },
+    {
+     "text": "misattribution of cause of death",
+     "bold": true
+    },
+    {
+     "text": ". The choice should rest on side effects, comorbidity and the man's preference. Claims that sexual function ends up the same after surgery ignore that surgical patients start with better function, so they lose more."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pr-escal",
+   "content": [
+    {
+     "text": "Every randomised "
+    },
+    {
+     "text": "dose-escalation",
+     "bold": true
+    },
+    {
+     "text": " trial (MD Anderson, PROG 95-09, MRC RT01, Dutch CKVO 96-10, GETUG 06) improved PSA control without improving overall survival. The largest, "
+    },
+    {
+     "text": "RTOG 0126",
+     "bold": true
+    },
+    {
+     "text": " (Michalski, JAMA Oncol 2018), gave 1,532 intermediate-risk men 79.2 Gy in 44 fractions or 70.2 Gy in 39 without ADT. At 8 years the higher dose "
+    },
+    {
+     "text": "halved biochemical failure (20% vs 35%)",
+     "bold": true
+    },
+    {
+     "text": " and lowered distant metastasis (4% vs 6%), with no survival difference and more late grade 2 or worse bowel (21% vs 15%) and bladder (12% vs 7%) toxicity. Dose escalation to at least about 76-80 Gy EQD2 is the accepted standard for intermediate and high risk."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pr-schedules",
+   "caption": "Tested prostate schedules for intermediate- and high-risk disease (NCCN lists these)",
+   "rowHeaders": true,
+   "columns": [
+    "Schedule",
+    "Evidence",
+    "Where it fits"
+   ],
+   "rows": [
+    {
+     "id": "r-pr-schedules-1",
+     "cells": [
+      [
+       {
+        "text": "75.6-81 Gy in 1.8-2 Gy fractions",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "RTOG 0126 and other escalation trials"
+       }
+      ],
+      [
+       {
+        "text": "Any risk group; the reference schedule with long-course ADT"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-schedules-2",
+     "cells": [
+      [
+       {
+        "text": "60 Gy in 20 (3 Gy)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "CHHiP (non-inferior to 74 Gy in 37); PROFIT"
+       }
+      ],
+      [
+       {
+        "text": "Intermediate and high risk; the commonest moderate schedule"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-schedules-3",
+     "cells": [
+      [
+       {
+        "text": "70 Gy in 28 (2.5 Gy)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "RTOG 0415 (low risk; used widely for higher risk)"
+       }
+      ],
+      [
+       {
+        "text": "Alternative moderate schedule"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-schedules-4",
+     "cells": [
+      [
+       {
+        "text": "36.25 Gy in 5 (SBRT)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "PACE-B (low and favourable intermediate risk, no ADT); HYPO-RT-PC used 42.7 Gy in 7"
+       }
+      ],
+      [
+       {
+        "text": "Low and intermediate risk; high-risk use is supported by single-arm and pooled data only"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-schedules-5",
+     "cells": [
+      [
+       {
+        "text": "Focal boost to MRI lesion (up to 95 Gy) with 77 Gy in 35",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "FLAME (Kerkmeijer, JCO 2021)"
+       }
+      ],
+      [
+       {
+        "text": "Intermediate and high risk with a visible dominant lesion"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pr-rb-xref",
+   "content": [
+    {
+     "text": "Why larger fractions work in prostate cancer is a radiobiology question: the tumour's α/β is low (about 1.5), lower than the rectum's, so hypofractionation gives the tumour more effect per unit of late rectal damage. The CHHiP and PACE-B trials, their EQD2 arithmetic and the 57 Gy in 19 lesson are taught in the note "
+    },
+    {
+     "text": "\"Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology\"",
+     "bold": true
+    },
+    {
+     "text": "; read it alongside this section rather than relearning them here."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pr-flame",
+   "content": [
+    {
+     "text": "FLAME",
+     "bold": true
+    },
+    {
+     "text": " (Kerkmeijer, JCO 2021) randomised 571 intermediate- and high-risk men to 77 Gy in 35 fractions to the whole prostate with or without an "
+    },
+    {
+     "text": "integrated boost of up to 95 Gy to the MRI-visible tumour",
+     "bold": true
+    },
+    {
+     "text": ". Five-year biochemical disease-free survival rose from 85% to 92%, with no significant increase in late bowel or bladder toxicity because organ-at-risk limits took priority over the boost dose. It shows that where in the gland the dose goes matters as well as how much."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pr-0126",
+   "questionId": "q-pr-0126"
+  },
+  {
+   "type": "india",
+   "id": "b-pr-india-fx",
+   "content": [
+    {
+     "text": "In most Indian centres the fraction count decides how many men can be treated. "
+    },
+    {
+     "text": "60 Gy in 20",
+     "bold": true
+    },
+    {
+     "text": " (CHHiP) is the usual radical schedule for intermediate- and high-risk disease where IGRT is available, and it saves 3-4 weeks of travel and lodging compared with 78 Gy in 39. SBRT (36.25 Gy in 5) is offered in centres with daily image guidance and fiducials or CBCT, mainly for favourable disease. The Tata Memorial Centre POP-RT trial used "
+    },
+    {
+     "text": "68 Gy in 25",
+     "bold": true
+    },
+    {
+     "text": " to the prostate with 50 Gy in 25 to the pelvis, a moderately hypofractionated schedule many Indian departments now copy for high-risk men."
+    }
+   ],
+   "sources": [
+    "Murthy V et al. (POP-RT) J Clin Oncol 2021",
+    "Dearnaley D et al. (CHHiP) Lancet Oncol 2016",
+    "TMC evidence-based management guidelines: prostate cancer"
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-pr-boost",
+   "level": 1,
+   "text": "Boost: brachytherapy and SBRT",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-pr-ascende",
+   "content": [
+    {
+     "text": "A brachytherapy boost delivers a biologically effective dose that EBRT cannot reach safely. "
+    },
+    {
+     "text": "ASCENDE-RT",
+     "bold": true
+    },
+    {
+     "text": " (Morris, IJROBP 2017) took 398 men with intermediate- or high-risk disease (about two-thirds high risk); all received "
+    },
+    {
+     "text": "12 months of ADT",
+     "bold": true
+    },
+    {
+     "text": " and 46 Gy in 23 fractions to the pelvis, then were randomised to an EBRT boost to 78 Gy or an "
+    },
+    {
+     "text": "LDR iodine-125 boost of 115 Gy",
+     "bold": true
+    },
+    {
+     "text": ". The LDR arm had about "
+    },
+    {
+     "text": "half the biochemical failure",
+     "bold": true
+    },
+    {
+     "text": " (9-year biochemical progression-free survival about 83% vs 62%), with no difference in overall survival in the 2023 update. The price was urinary (Rodda, IJROBP 2017): the 5-year "
+    },
+    {
+     "text": "cumulative incidence of grade 3 genitourinary toxicity was 18.4% against 5.2%",
+     "bold": true
+    },
+    {
+     "text": ", mostly urethral stricture, with more temporary catheterisation and pad use. Many events settled, so the share of men living with grade 3 urinary toxicity at 5 years was lower (8.6% vs 2.2%)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pr-hdr",
+   "content": [
+    {
+     "text": "HDR boost has its own randomised support. "
+    },
+    {
+     "text": "Hoskin",
+     "bold": true
+    },
+    {
+     "text": " (Radiother Oncol 2012, 12-year update 2021) randomised 218 men to 55 Gy in 20 fractions or 35.75 Gy in 13 fractions followed by "
+    },
+    {
+     "text": "HDR 17 Gy in 2 fractions",
+     "bold": true
+    },
+    {
+     "text": ": biochemical control was better with HDR and stayed better at 12 years, with similar severe late toxicity and no survival difference. HDR gives flexible dwell-time optimisation, covers extracapsular disease better than seeds, needs no radiation protection after the procedure, and suits T3 disease. "
+    },
+    {
+     "text": "RTOG 0232",
+     "bold": true
+    },
+    {
+     "text": " showed that in favourable intermediate risk, adding EBRT to LDR brachytherapy did not improve control, so "
+    },
+    {
+     "text": "seeds alone",
+     "bold": true
+    },
+    {
+     "text": " are enough there."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pr-boost-table",
+   "caption": "Boost doses used in trials and listed by NCCN (EBRT to prostate, seminal vesicles ± pelvis 45-50.4 Gy in 1.8-2 Gy first)",
+   "rowHeaders": true,
+   "columns": [
+    "Boost",
+    "Dose",
+    "Source"
+   ],
+   "rows": [
+    {
+     "id": "r-pr-boost-table-1",
+     "cells": [
+      [
+       {
+        "text": "LDR iodine-125",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "110-115 Gy"
+       }
+      ],
+      [
+       {
+        "text": "ASCENDE-RT 115 Gy; RTOG 0815 and 0924 110 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-boost-table-2",
+     "cells": [
+      [
+       {
+        "text": "LDR palladium-103",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "90-100 Gy"
+       }
+      ],
+      [
+       {
+        "text": "RTOG 0815 and 0924 100 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-boost-table-3",
+     "cells": [
+      [
+       {
+        "text": "HDR iridium-192, one fraction",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "15 Gy"
+       }
+      ],
+      [
+       {
+        "text": "RTOG 0924; NCCN lists 15 Gy × 1 after 45-50.4 Gy EBRT, or 12-15 Gy × 1 after 37.5 Gy in 15"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-boost-table-4",
+     "cells": [
+      [
+       {
+        "text": "HDR iridium-192, two fractions",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "10.5-10.75 Gy × 2 (at least 6 hours apart if same day)"
+       }
+      ],
+      [
+       {
+        "text": "RTOG 0815 used 10.5 Gy × 2; NCCN lists 10.75 Gy × 2"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-boost-table-5",
+     "cells": [
+      [
+       {
+        "text": "SBRT boost",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Two to five fractions; schedules vary"
+       }
+      ],
+      [
+       {
+        "text": "Single-arm series and meta-analyses; no randomised comparison with brachytherapy"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pr-hdr-oar",
+   "content": [
+    {
+     "text": "For HDR boost, RTOG 0815 and 0924 used dose-volume limits expressed as a percentage of the prescription: "
+    },
+    {
+     "text": "bladder V75 under 1 cm³, rectum V75 under 1 cm³, urethra V125 under 1 cm³ and V150 = 0",
+     "bold": true
+    },
+    {
+     "text": ". Implants are planned on transrectal ultrasound or CT/MRI with catheters through a perineal template. The implant may be done before EBRT or within 1-2 weeks after it."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-pr-boost-trap",
+   "title": "Where people go wrong: choosing a boost for a gland or bladder that cannot take it",
+   "content": [
+    {
+     "text": "Brachytherapy boost is relatively contraindicated with a "
+    },
+    {
+     "text": "gland over about 60 cm³",
+     "bold": true
+    },
+    {
+     "text": " (pubic arch interference; ADT can shrink it first), a "
+    },
+    {
+     "text": "large TURP defect",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "severe urinary symptoms (IPSS over 20)",
+     "bold": true
+    },
+    {
+     "text": ", anticoagulation that cannot be stopped, or unfitness for anaesthesia. In these men the ASCENDE-RT gain in PSA control is outweighed by retention and stricture. Use dose-escalated IMRT, an SBRT boost, or a focal boost instead."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pr-ascende",
+   "questionId": "q-pr-ascende"
+  },
+  {
+   "type": "text",
+   "id": "b-pr-sbrt-boost",
+   "content": [
+    {
+     "text": "An "
+    },
+    {
+     "text": "SBRT boost",
+     "bold": true
+    },
+    {
+     "text": " after pelvic EBRT is a non-invasive alternative where brachytherapy is not available or not suitable. Pooled data (a meta-analysis of over 6,000 SBRT patients by Jackson, IJROBP 2019, and the review by Gonzalez-Motta and Roach) report 5-year biochemical control around 90-98% for SBRT boost in high-risk men, with late grade 3 urinary toxicity in the low single figures. These are single-arm series; there is no randomised trial against brachytherapy, so SBRT boost should be used with fiducials or soft-tissue IGRT, a urethra-sparing plan and prospective audit."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pr-boost-ci",
+   "questionId": "q-pr-boost-ci"
+  },
+  {
+   "type": "heading",
+   "id": "h-pr-technique",
+   "level": 1,
+   "text": "Planning: volumes, image guidance and organs at risk",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-pr-ctv",
+   "content": [
+    {
+     "text": "Simulation is supine with a "
+    },
+    {
+     "text": "comfortably full bladder and an empty rectum",
+     "bold": true
+    },
+    {
+     "text": " (enema or bowel routine), CT at 2-3 mm slices, and MRI fusion to define the apex. The ESTRO-ACROP consensus (Salembier, Radiother Oncol 2018) defines the CTV as the "
+    },
+    {
+     "text": "prostate with the proximal seminal vesicles",
+     "bold": true
+    },
+    {
+     "text": ": about 1 cm of vesicle for intermediate risk, about 2 cm for high risk, and the whole involved vesicle in T3b. Extracapsular extension seen on MRI is added with a margin. The pelvic nodal volume, when used, is covered in \"Prostate cancer radiation with ADT: duration, pelvic nodes and metastatic disease\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pr-igrt",
+   "content": [
+    {
+     "text": "The prostate moves with rectal and bladder filling between fractions and drifts during a fraction: a slow posterior-inferior drift as the pelvic floor relaxes, and sudden anterior-superior jumps with rectal gas. In electromagnetic tracking studies the gland was more than 3 mm away from its planned position for about 14% of beam time and more than 5 mm for about 3%. "
+    },
+    {
+     "text": "Daily IGRT",
+     "bold": true
+    },
+    {
+     "text": " with three implanted gold fiducials (base, mid-gland, apex) or soft-tissue CBCT allows a "
+    },
+    {
+     "text": "PTV margin of about 3-5 mm",
+     "bold": true
+    },
+    {
+     "text": " (often smaller posteriorly); without daily imaging 5-10 mm is needed. When the pelvis is treated too, matching on the prostate can shift the nodes, so check nodal coverage on the CBCT."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pr-oar",
+   "caption": "Organ-at-risk limits for conventionally fractionated prostate IMRT (for 60 Gy in 20 or SBRT use the trial's own limits)",
+   "rowHeaders": true,
+   "columns": [
+    "Organ",
+    "Limit",
+    "Source"
+   ],
+   "rows": [
+    {
+     "id": "r-pr-oar-1",
+     "cells": [
+      [
+       {
+        "text": "Rectum",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "V50 < 50%, V60 < 35%, V65 < 25%, V70 < 20%, V75 < 15%"
+       }
+      ],
+      [
+       {
+        "text": "QUANTEC (Michalski 2010)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-oar-2",
+     "cells": [
+      [
+       {
+        "text": "Bladder",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "V65 ≤ 50%, V70 ≤ 35%, V75 ≤ 25%, V80 ≤ 15%"
+       }
+      ],
+      [
+       {
+        "text": "QUANTEC, from RTOG 0415"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-oar-3",
+     "cells": [
+      [
+       {
+        "text": "Penile bulb",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Mean dose to 95% of the bulb < 50 Gy"
+       }
+      ],
+      [
+       {
+        "text": "QUANTEC (Roach 2010)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-oar-4",
+     "cells": [
+      [
+       {
+        "text": "Femoral heads",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "V50 < 5%"
+       }
+      ],
+      [
+       {
+        "text": "RTOG pelvic consensus (Lawton 2009)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pr-oar-5",
+     "cells": [
+      [
+       {
+        "text": "Small bowel (pelvic fields)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Max < 52 Gy; bowel bag V45 < 195 cm³"
+       }
+      ],
+      [
+       {
+        "text": "RTOG pelvic consensus; QUANTEC"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pr-spacer",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "hydrogel rectal spacer",
+     "bold": true
+    },
+    {
+     "text": " injected between the prostate and rectum moves the anterior rectal wall about 1 cm away. In its pivotal randomised trial (Mariados, IJROBP 2015) it cut the rectal V70 and late rectal toxicity. The 8e chapter's authors advise "
+    },
+    {
+     "text": "against spacers in unfavourable intermediate and high-risk men",
+     "bold": true
+    },
+    {
+     "text": ": the gel can push away tissue that holds posterior extracapsular disease, and real-world reports describe rectal wall infiltration, abscess and fistula. Practical rule: check MRI first, and "
+    },
+    {
+     "text": "do not place a spacer when there is posterior extracapsular extension (T3 posteriorly)",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pr-ptv",
+   "questionId": "q-pr-ptv"
+  },
+  {
+   "type": "text",
+   "id": "b-pr-tox",
+   "content": [
+    {
+     "text": "Acute effects (CTCAE v5) are urinary frequency, urgency, nocturia and dysuria (alpha-blockers help) and loose stools or proctitis. Late effects appear from about 6 months: "
+    },
+    {
+     "text": "rectal bleeding",
+     "bold": true
+    },
+    {
+     "text": " from telangiectasia (avoid biopsy of the anterior rectal wall; treat with sucralfate enemas, argon plasma coagulation or hyperbaric oxygen), "
+    },
+    {
+     "text": "urethral stricture",
+     "bold": true
+    },
+    {
+     "text": " (more after brachytherapy boost), haematuria, and "
+    },
+    {
+     "text": "erectile dysfunction",
+     "bold": true
+    },
+    {
+     "text": ", which in RTOG 0126 affected about half of men at 12 months on the higher dose. "
+    },
+    {
+     "text": "Follow-up",
+     "bold": true
+    },
+    {
+     "text": ": PSA every 6-12 months for 5 years then yearly (NCCN), rectal examination yearly or when PSA rises, and the Phoenix definition for failure."
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "id": "b-pr-summary",
+   "points": [
+    {
+     "id": "p-pr-summary-1",
+     "text": [
+      {
+       "text": "NCCN groups: favourable IR (one factor, GG1-2, <50% cores), unfavourable IR (GG3, ≥50% cores or 2-3 factors), high (T3a, GG4-5, PSA >20), very high (T3b-4, pattern 5, ≥2 high factors)."
+      }
+     ]
+    },
+    {
+     "id": "p-pr-summary-2",
+     "text": [
+      {
+       "text": "Grade predicts death most; PSA predicts PSA relapse; Decipher and ArteraAI refine intermediate-risk choices."
+      }
+     ]
+    },
+    {
+     "id": "p-pr-summary-3",
+     "text": [
+      {
+       "text": "PSMA PET beats CT plus bone scan (proPSMA 92% vs 65%); watch ganglia, ureter and rib false positives."
+      }
+     ]
+    },
+    {
+     "id": "p-pr-summary-4",
+     "text": [
+      {
+       "text": "Dose escalation improves control, not survival (RTOG 0126); 60 Gy in 20 is the usual moderate schedule."
+      }
+     ]
+    },
+    {
+     "id": "p-pr-summary-5",
+     "text": [
+      {
+       "text": "ASCENDE-RT: LDR boost halves PSA failure with more urinary toxicity; HDR 15 Gy × 1 or 10.5-10.75 Gy × 2."
+      }
+     ]
+    },
+    {
+     "id": "p-pr-summary-6",
+     "text": [
+      {
+       "text": "CTV prostate plus 1-2 cm vesicles; PTV 3-5 mm with daily fiducial IGRT; rectum V70 < 20%; no spacer with posterior T3."
+      }
+     ]
+    },
+    {
+     "id": "p-pr-summary-7",
+     "text": [
+      {
+       "text": "Phoenix failure = nadir + 2 ng/mL."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-pr-uir",
+   "stem": "A 66-year-old has cT2a disease, PSA 8 ng/mL and Gleason 4+3 in 4 of 12 cores. MRI shows no extraprostatic extension; staging is negative. How is his risk classified (NCCN)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Low risk"
+    },
+    {
+     "key": "B",
+     "text": "Favourable intermediate risk"
+    },
+    {
+     "key": "C",
+     "text": "Unfavourable intermediate risk"
+    },
+    {
+     "key": "D",
+     "text": "High risk"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "PSA under 10 and T2a look low risk, but grade 4+3 alone takes him out of low risk.",
+     "B": "He has only one intermediate factor and under 50% cores, which fits favourable, but GG3 is excluded from the favourable group.",
+     "D": "4+3 sounds aggressive, but high risk needs GG4-5, T3a or PSA over 20."
+    },
+    "whyRight": "Gleason **4+3 is grade group 3**. In the NCCN scheme, GG3 makes intermediate risk **unfavourable** even when it is the only risk factor and fewer than half the cores are positive. He needs dose-escalated radiation with **4-6 months of ADT**.",
+    "memoryCues": [
+     "GG3 alone = unfavourable intermediate.",
+     "Favourable IR allows only GG1-2."
+    ],
+    "allOptions": {
+     "A": "GG3 excludes low risk.",
+     "B": "GG3 excludes favourable.",
+     "C": "Correct.",
+     "D": "Needs GG4-5, T3a or PSA >20."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "staging",
+    "risk groups"
+   ],
+   "teaches": [
+    "b-pr-gg",
+    "b-pr-nccn"
+   ]
+  },
+  {
+   "id": "q-pr-phoenix",
+   "stem": "Eighteen months after LDR brachytherapy for favourable intermediate-risk disease, a man's PSA has gone from a nadir of 0.3 ng/mL to 1.1 ng/mL. He feels well. What is the best next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Repeat PSA in 3 months; this does not meet the failure definition"
+    },
+    {
+     "key": "B",
+     "text": "Start ADT now for biochemical failure"
+    },
+    {
+     "key": "C",
+     "text": "Arrange a prostate biopsy for local recurrence"
+    },
+    {
+     "key": "D",
+     "text": "Order PSMA PET to find the recurrence"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A rising PSA feels like relapse, but the rise is 0.8 ng/mL, below the nadir + 2 threshold, and a bounce is common at this time after seeds.",
+     "C": "Biopsy seems definitive, but a biopsy before 2-3 years after RT is often falsely positive and the PSA has not met Phoenix.",
+     "D": "PSMA PET is the modern relapse test, but it is not indicated before biochemical failure and is rarely positive at this PSA."
+    },
+    "whyRight": "The **Phoenix definition** needs a rise of **2 ng/mL above the nadir** (here 2.3 ng/mL). A smaller rise 1-2 years after brachytherapy is often a **benign PSA bounce**. Keep watching with serial PSA.",
+    "memoryCues": [
+     "Phoenix = nadir + 2.",
+     "Bounce peaks 1-2 years after seeds."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not failure yet.",
+     "C": "Too early; PSA not met.",
+     "D": "Not indicated yet."
+    },
+    "references": [
+     {
+      "source": "Roach M et al. (Phoenix consensus) IJROBP 2006"
+     },
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "follow-up",
+    "PSA"
+   ],
+   "teaches": [
+    "b-pr-phoenix"
+   ]
+  },
+  {
+   "id": "q-pr-psma-rib",
+   "stem": "A 68-year-old with cT3a, PSA 24, GG4 prostate cancer has PSMA PET-CT showing a single mildly avid focus in the left 7th rib with no lesion on CT, and no other uptake. Pelvic nodes are not avid. What is the best plan?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Treat as oligometastatic: SBRT to the rib with systemic therapy only"
+    },
+    {
+     "key": "B",
+     "text": "Treat with curative intent; correlate the rib with dedicated imaging and do not change intent on this finding alone"
+    },
+    {
+     "key": "C",
+     "text": "Omit pelvic nodal radiation because the nodes are PSMA negative"
+    },
+    {
+     "key": "D",
+     "text": "Start ADT alone because the disease is now metastatic"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Any avid bone lesion feels like M1, but a solitary faint rib focus without a CT correlate is benign in most series.",
+     "C": "Negative nodes seem reassuring, but PSMA misses small nodal deposits; his nodal risk is high.",
+     "D": "Labelling him metastatic seems cautious, but it would withdraw curative treatment on a likely false positive."
+    },
+    "whyRight": "Solitary mildly avid **rib lesions** on PSMA PET are mostly **benign**. Without a CT or MRI correlate, keep **curative intent** (RT with long-term ADT, pelvic nodes for this nodal risk) and image the rib if needed. A negative PSMA does not exclude microscopic nodal disease.",
+    "memoryCues": [
+     "Solitary faint rib uptake: usually benign.",
+     "PSMA-negative nodes are not node-negative."
+    ],
+    "allOptions": {
+     "A": "Over-staging on a likely false positive.",
+     "B": "Correct.",
+     "C": "PSMA misses micrometastases.",
+     "D": "Withdraws cure."
+    },
+    "references": [
+     {
+      "source": "Hofman MS et al. (proPSMA) Lancet 2020"
+     },
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "staging",
+    "PSMA"
+   ],
+   "teaches": [
+    "b-pr-psma-trap"
+   ]
+  },
+  {
+   "id": "q-pr-0126",
+   "stem": "A colleague says dose escalation is pointless because RTOG 0126 showed no survival gain. Which statement about RTOG 0126 (79.2 vs 70.2 Gy, intermediate risk, no ADT) is correct?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Higher dose lowered biochemical failure and distant metastasis, with more late toxicity"
+    },
+    {
+     "key": "B",
+     "text": "Higher dose improved overall survival at 8 years"
+    },
+    {
+     "key": "C",
+     "text": "Higher dose reduced late bowel toxicity because IMRT was mandated"
+    },
+    {
+     "key": "D",
+     "text": "Higher dose made ADT unnecessary for unfavourable intermediate risk"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A large trial with a positive result invites the assumption of survival benefit, but no escalation trial has shown it.",
+     "C": "IMRT was allowed in later years, but grade 2+ bowel toxicity was higher in the 79.2 Gy arm.",
+     "D": "It is tempting to swap ADT for dose, but 0126 did not test that; RTOG 0815 and DART found ADT still helps with high dose."
+    },
+    "whyRight": "RTOG 0126 cut **biochemical failure (20% vs 35%)** and **distant metastasis (4% vs 6%)** at 8 years with **no overall survival difference** and more late grade 2+ toxicity. Escalation is standard because it reduces relapse and the need for salvage, not because it extends life.",
+    "memoryCues": [
+     "Dose buys control, not survival (so far).",
+     "0126: BF 20 vs 35%."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "No OS gain.",
+     "C": "More bowel toxicity.",
+     "D": "Did not test ADT omission."
+    },
+    "references": [
+     {
+      "source": "Michalski JM et al. (RTOG 0126) JAMA Oncol 2018"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dose escalation",
+    "trials"
+   ],
+   "teaches": [
+    "b-pr-escal"
+   ]
+  },
+  {
+   "id": "q-pr-ascende",
+   "stem": "A fit 64-year-old with cT2c, PSA 14, GG4 prostate cancer (gland 38 cm³, IPSS 6) asks what the ASCENDE-RT trial means for him. Which is the most accurate summary?",
+   "options": [
+    {
+     "key": "A",
+     "text": "An LDR boost roughly halves PSA failure compared with an EBRT boost to 78 Gy, at the cost of more late urinary toxicity"
+    },
+    {
+     "key": "B",
+     "text": "An LDR boost improved overall survival, so it is mandatory"
+    },
+    {
+     "key": "C",
+     "text": "An LDR boost allows ADT to be omitted"
+    },
+    {
+     "key": "D",
+     "text": "LDR boost and EBRT boost gave the same PSA control but less toxicity with LDR"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A large control gain suggests survival gain, but ASCENDE-RT has not shown it.",
+     "C": "Better local dose tempts dropping ADT, but every patient in the trial had 12 months of ADT.",
+     "D": "Brachytherapy is often thought gentler, but urinary grade 3 toxicity was higher with LDR."
+    },
+    "whyRight": "**ASCENDE-RT**: with 12 months ADT and pelvic EBRT, an **LDR boost** roughly **halved biochemical failure** against an EBRT boost to 78 Gy, with **no OS difference**, and a higher 5-year cumulative incidence of grade 3 urinary toxicity (**18.4% vs 5.2%**, mostly stricture). He is a good candidate (small gland, few symptoms).",
+    "memoryCues": [
+     "ASCENDE: seeds halve PSA failure, cost urethra.",
+     "All arms had 12 months ADT."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "No OS gain shown.",
+     "C": "ADT was part of both arms.",
+     "D": "More GU toxicity with LDR."
+    },
+    "references": [
+     {
+      "source": "Morris WJ et al. (ASCENDE-RT) IJROBP 2017"
+     },
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     },
+     {
+      "source": "Rodda S et al. (ASCENDE-RT morbidity) IJROBP 2017"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "brachytherapy",
+    "trials"
+   ],
+   "teaches": [
+    "b-pr-ascende"
+   ]
+  },
+  {
+   "id": "q-pr-boost-ci",
+   "stem": "Which man is the poorest candidate for an HDR brachytherapy boost after pelvic EBRT?",
+   "options": [
+    {
+     "key": "A",
+     "text": "T3a disease with a 35 cm³ gland"
+    },
+    {
+     "key": "B",
+     "text": "A 72-year-old with GG4 disease, IPSS 8"
+    },
+    {
+     "key": "C",
+     "text": "A man with a 75 cm³ gland, IPSS 24 and a previous TURP with a large cavity"
+    },
+    {
+     "key": "D",
+     "text": "A man on aspirin who can stop it for a week"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "T3 seems a reason to avoid an implant, but HDR covers extracapsular disease well and is preferred to seeds here.",
+     "B": "Age 72 may seem old for an implant, but fitness and urinary function matter, not age.",
+     "D": "Any antiplatelet sounds risky, but a drug that can be paused is not a contraindication."
+    },
+    "whyRight": "A **large gland, severe obstructive symptoms and a big TURP defect** are each relative contraindications to a brachytherapy boost (retention, poor catheter placement, urethral necrosis). He is better served by IMRT or SBRT boost.",
+    "memoryCues": [
+     "Big gland, bad IPSS, TURP hole: no implant."
+    ],
+    "allOptions": {
+     "A": "HDR suits T3.",
+     "B": "Age is not the barrier.",
+     "C": "Correct.",
+     "D": "Pausable drug is fine."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     },
+     {
+      "source": "ABS consensus guidelines for HDR prostate brachytherapy"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "brachytherapy",
+    "selection"
+   ],
+   "teaches": [
+    "b-pr-boost-trap"
+   ]
+  },
+  {
+   "id": "q-pr-ptv",
+   "stem": "A centre is starting prostate IMRT with daily kV imaging of three implanted fiducials. What PTV expansion of the prostate CTV is reasonable?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 3-5 mm, often tighter posteriorly"
+    },
+    {
+     "key": "B",
+     "text": "1.5-2 cm in all directions"
+    },
+    {
+     "key": "C",
+     "text": "No margin, because fiducials remove all motion"
+    },
+    {
+     "key": "D",
+     "text": "10 mm everywhere because intrafraction motion cannot be imaged"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Large margins feel safe, but they were needed for 2D bony matching and raise rectal dose without improving control.",
+     "C": "Fiducials correct set-up error but not intrafraction drift or contouring uncertainty.",
+     "D": "Intrafraction motion is real, but with daily fiducial matching it is small for most of the beam time."
+    },
+    "whyRight": "Daily fiducial IGRT removes most set-up and interfraction error, so a **3-5 mm PTV** (tighter posteriorly to spare the rectum) is standard. Without daily image guidance, margins of 5-10 mm are needed.",
+    "memoryCues": [
+     "Fiducials daily: 3-5 mm.",
+     "No IGRT: up to 1 cm."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Old 2D margins.",
+     "C": "Residual motion remains.",
+     "D": "Too large with daily IGRT."
+    },
+    "references": [
+     {
+      "source": "Salembier C et al. (ESTRO-ACROP) Radiother Oncol 2018"
+     },
+     {
+      "source": "NCCN Guidelines: Prostate Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "technique",
+    "IGRT"
+   ],
+   "teaches": [
+    "b-pr-igrt"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-pr-gg",
+   "front": "Gleason 4+3 = 7: which grade group, and what risk effect?",
+   "back": "GG3; it makes intermediate risk unfavourable by itself (NCCN).",
+   "sourceBlockId": "b-pr-gg",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-uir",
+   "front": "Three ways to be unfavourable intermediate risk (NCCN)?",
+   "back": "Two or three intermediate risk factors, GG3, or 50% or more cores positive.",
+   "sourceBlockId": "b-pr-nccn",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-vhr",
+   "front": "Very-high-risk features (NCCN)?",
+   "back": "T3b-T4, primary Gleason pattern 5, two or three high-risk features, or more than four cores of GG4-5.",
+   "sourceBlockId": "b-pr-nccn",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-bounce",
+   "front": "PSA bounce after brachytherapy?",
+   "back": "Temporary rise then fall without treatment, usually 1-2 years after seeds; repeat PSA before acting.",
+   "sourceBlockId": "b-pr-bounce",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-phoenix",
+   "front": "Phoenix definition of failure after radiation?",
+   "back": "PSA rise of 2 ng/mL or more above the nadir; dated when met, not backdated.",
+   "sourceBlockId": "b-pr-phoenix",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-propsma",
+   "front": "proPSMA result?",
+   "back": "PSMA PET-CT accuracy 92% vs 65% for CT plus bone scan in high-risk men (Lancet 2020).",
+   "sourceBlockId": "b-pr-psma",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-f18",
+   "front": "Why do 18F PSMA tracers suit a regional network?",
+   "back": "110-minute half-life (vs 68 for 68Ga), so one cyclotron supplies many PET centres.",
+   "sourceBlockId": "b-pr-psma",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-psma-fp",
+   "front": "Common PSMA false positives that get irradiated in error?",
+   "back": "Ganglia (coeliac, stellate, sacral) and the ureter; also solitary rib lesions.",
+   "sourceBlockId": "b-pr-psma-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-0126",
+   "front": "RTOG 0126 (79.2 vs 70.2 Gy) result at 8 years?",
+   "back": "Biochemical failure 20% vs 35%, distant metastasis 4% vs 6%; no OS difference; more late toxicity.",
+   "sourceBlockId": "b-pr-escal",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-chhip",
+   "front": "Standard moderate hypofractionation for intact prostate?",
+   "back": "60 Gy in 20 fractions (CHHiP, PROFIT).",
+   "sourceBlockId": "b-pr-schedules",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-flame",
+   "front": "FLAME trial?",
+   "back": "Focal boost to MRI lesion up to 95 Gy with 77 Gy in 35: 5-year bDFS 92% vs 85%, no added toxicity.",
+   "sourceBlockId": "b-pr-flame",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-protect",
+   "front": "ProtecT at 15 years?",
+   "back": "Prostate cancer death about 3% with monitoring, surgery or RT; no surgery-RT difference.",
+   "sourceBlockId": "b-pr-rp-rt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-ascende",
+   "front": "ASCENDE-RT design and result?",
+   "back": "12 months ADT + 46 Gy pelvis, then LDR 115 Gy vs EBRT to 78 Gy: LDR halved PSA failure; 5-year cumulative grade 3 GU 18.4% vs 5.2%.",
+   "sourceBlockId": "b-pr-ascende",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-0232",
+   "front": "RTOG 0232 lesson?",
+   "back": "Favourable intermediate risk: LDR alone is as good as EBRT plus LDR.",
+   "sourceBlockId": "b-pr-hdr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-hdr-dose",
+   "front": "HDR boost doses in RTOG 0924 and 0815?",
+   "back": "15 Gy in 1 fraction (0924); 10.5 Gy × 2 (0815).",
+   "sourceBlockId": "b-pr-boost-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-hdr-oar",
+   "front": "HDR boost limits for urethra (RTOG 0815/0924)?",
+   "back": "Urethra V125 under 1 cm³ and V150 = 0; bladder and rectum V75 under 1 cm³.",
+   "sourceBlockId": "b-pr-hdr-oar",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-boost-ci",
+   "front": "Relative contraindications to a brachytherapy boost?",
+   "back": "Gland over about 60 cm³, large TURP defect, IPSS over 20, anticoagulation that cannot stop, unfit for anaesthesia.",
+   "sourceBlockId": "b-pr-boost-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-sv",
+   "front": "How much seminal vesicle in the CTV (ESTRO-ACROP)?",
+   "back": "About 1 cm for intermediate risk, about 2 cm for high risk, the whole involved vesicle in T3b.",
+   "sourceBlockId": "b-pr-ctv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-rectum",
+   "front": "QUANTEC rectal limits for conventional prostate IMRT?",
+   "back": "V50 < 50%, V60 < 35%, V65 < 25%, V70 < 20%, V75 < 15%.",
+   "sourceBlockId": "b-pr-oar",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-spacer",
+   "front": "When not to place a rectal spacer?",
+   "back": "Posterior extracapsular extension (posterior T3); the 8e authors avoid spacers in unfavourable IR and high risk.",
+   "sourceBlockId": "b-pr-spacer",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pr-motion",
+   "front": "Two patterns of intrafraction prostate motion?",
+   "back": "Slow posterior-inferior drift; sudden transient anterior-superior jumps with rectal gas or peristalsis.",
+   "sourceBlockId": "b-pr-igrt",
+   "kind": "manual"
+  }
+ ]
+}

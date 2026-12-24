@@ -1,0 +1,2361 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "palcare-prognosis-end-of-life-rt",
+    "title": "Prognosis, goals of care and radiation near the end of life: survival estimates, the 30-day mortality problem, breathlessness and delirium",
+    "book": "perez-brady-8e",
+    "chapter": 106,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 42
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "30-day mortality after palliative radiotherapy",
+      "Prognosis communication",
+      "Serious Illness Conversation Guide",
+      "Palliative Prognostic Index",
+      "TEACHH model",
+      "Quad shot",
+      "Breathlessness in advanced cancer",
+      "Delirium in advanced cancer",
+      "End-of-life radiotherapy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 6581,
+      "to": 6615
+    },
+    "guidelines": [
+      "ASCO guideline: management of dyspnea in advanced cancer (Hui, JCO 2021)",
+      "ESMO clinical practice guideline: delirium in adult cancer patients (Bush, Ann Oncol 2018)",
+      "Royal College of Radiologists: Radiotherapy dose fractionation, 4th edition (2024)",
+      "Royal College of Radiologists audit: 30-day mortality after palliative radiotherapy",
+      "ASCO guideline: palliative care for patients with cancer (Sanders, JCO 2024)",
+      "Common Cause v Union of India (Supreme Court, 2018; 2023 order)",
+      "ICMR end-of-life care terms (2018) and DNAR guidance (2020)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-pcp-chen",
+    "q-pcp-o2"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pcp-estimate",
+      "level": 1,
+      "text": "Estimating how long a patient has",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pcp-overestimate",
+      "content": [
+        {
+          "text": "Doctors are poor at predicting survival, and almost always err on the hopeful side. In "
+        },
+        {
+          "text": "Christakis and Lamont's study (BMJ 2000)",
+          "bold": true
+        },
+        {
+          "text": " of 468 patients referred to hospice, only "
+        },
+        {
+          "text": "20% of doctors' predictions were accurate",
+          "bold": true
+        },
+        {
+          "text": " (within a third of actual survival); "
+        },
+        {
+          "text": "63% were too optimistic",
+          "bold": true
+        },
+        {
+          "text": ", overall by a "
+        },
+        {
+          "text": "factor of about five",
+          "bold": true
+        },
+        {
+          "text": ", and the longer the doctor had known the patient, the worse the error. For radiation oncologists this matters directly: a course that relieves symptoms in 4 weeks is no help to someone with 2 weeks to live."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pcp-tools",
+      "caption": "Tools that make survival estimates more honest",
+      "rowHeaders": true,
+      "columns": [
+        "Tool",
+        "What it uses",
+        "How it reads"
+      ],
+      "rows": [
+        {
+          "id": "r-pcp-ps",
+          "cells": [
+            [
+              {
+                "text": "Performance status (KPS, ECOG)"
+              }
+            ],
+            [
+              {
+                "text": "Function"
+              }
+            ],
+            [
+              {
+                "text": "The single strongest predictor; ECOG 3 to 4 (KPS 40 or less) usually means weeks to a few months"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-pps",
+          "cells": [
+            [
+              {
+                "text": "Palliative Performance Scale (PPS)"
+              }
+            ],
+            [
+              {
+                "text": "Mobility, activity, self-care, intake, consciousness, in 10% steps"
+              }
+            ],
+            [
+              {
+                "text": "PPS 30% or less: survival usually days to a few weeks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-ppi",
+          "cells": [
+            [
+              {
+                "text": "Palliative Prognostic Index (PPI)"
+              }
+            ],
+            [
+              {
+                "text": "PPS, oral intake, oedema, breathlessness at rest, delirium"
+              }
+            ],
+            [
+              {
+                "text": "Score over 6: likely under 3 weeks; over 4: likely under 6 weeks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-pap",
+          "cells": [
+            [
+              {
+                "text": "Palliative Prognostic Score (PaP)"
+              }
+            ],
+            [
+              {
+                "text": "Clinician estimate, KPS, anorexia, breathlessness, white cell count, lymphocyte percentage"
+              }
+            ],
+            [
+              {
+                "text": "Groups patients by 30-day survival probability"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-chow",
+          "cells": [
+            [
+              {
+                "text": "Chow three-variable model"
+              }
+            ],
+            [
+              {
+                "text": "Non-breast primary, metastases beyond bone, KPS 60 or less"
+              }
+            ],
+            [
+              {
+                "text": "Built in palliative radiation patients; more factors, shorter survival"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-teachh",
+          "cells": [
+            [
+              {
+                "text": "TEACHH (Krishnan 2014)"
+              }
+            ],
+            [
+              {
+                "text": "Tumour type, ECOG, age, prior palliative chemotherapy, hospital admissions in the last 3 months, liver metastases"
+              }
+            ],
+            [
+              {
+                "text": "Built to choose palliative radiation schedules; separates patients with about 3 months from those with over a year"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-sq",
+          "cells": [
+            [
+              {
+                "text": "Surprise question"
+              }
+            ],
+            [
+              {
+                "text": "'Would I be surprised if this patient died in the next year?'"
+              }
+            ],
+            [
+              {
+                "text": "'No' flags the patient for a goals-of-care conversation, not a precise estimate"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pcp-range",
+      "content": [
+        {
+          "text": "Give prognosis as a "
+        },
+        {
+          "text": "range in units",
+          "bold": true
+        },
+        {
+          "text": ": 'hours to days', 'days to weeks', 'weeks to months', 'months to a year or two'. Anchor it on performance status and a tool, say how uncertain it is, and "
+        },
+        {
+          "text": "revisit it",
+          "bold": true
+        },
+        {
+          "text": " when the patient changes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcp-q-christakis",
+      "questionId": "q-pcp-christakis"
+    },
+    {
+      "type": "heading",
+      "id": "h-pcp-talk",
+      "level": 1,
+      "text": "Talking about prognosis and goals",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pcp-awareness",
+      "content": [
+        {
+          "text": "Many patients do not know that their treatment cannot cure them. Among patients with metastatic lung or colorectal cancer having chemotherapy, "
+        },
+        {
+          "text": "69% and 81%",
+          "bold": true
+        },
+        {
+          "text": " did not understand that it was unlikely to cure (Weeks, NEJM 2012), and patients who were more accurately informed rated their doctor's communication "
+        },
+        {
+          "text": "lower",
+          "bold": true
+        },
+        {
+          "text": ". Radiation is no exception: in a study of 384 patients with stage IIIB or IV lung cancer, "
+        },
+        {
+          "text": "64% did not understand that palliative radiation was not at all likely to cure them",
+          "bold": true
+        },
+        {
+          "text": " (Chen, JCO 2013). A clear talk may not be thanked on the day, but it is the basis of every later decision."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcp-wright",
+      "content": [
+        {
+          "text": "Talking helps. In the Coping with Cancer study (Wright, JAMA 2008), patients who had an "
+        },
+        {
+          "text": "end-of-life discussion",
+          "bold": true
+        },
+        {
+          "text": " with their doctor received "
+        },
+        {
+          "text": "less aggressive care",
+          "bold": true
+        },
+        {
+          "text": " near death (ventilation, resuscitation, intensive care), entered hospice earlier, and were "
+        },
+        {
+          "text": "not more depressed or anxious",
+          "bold": true
+        },
+        {
+          "text": ". More aggressive care was linked to "
+        },
+        {
+          "text": "worse quality of life",
+          "bold": true
+        },
+        {
+          "text": " for the patient and "
+        },
+        {
+          "text": "worse bereavement",
+          "bold": true
+        },
+        {
+          "text": " for the carer."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pcp-sicg",
+      "style": "number",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Set up",
+              "bold": true
+            },
+            {
+              "text": ": 'I'd like to talk about what is ahead with your illness. Is that all right?' Ask who should be present."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Assess",
+              "bold": true
+            },
+            {
+              "text": ": 'What is your understanding of where things are?' and 'How much information would you like?'"
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Share",
+              "bold": true
+            },
+            {
+              "text": ": a headline, then a pause. Use 'I wish' and 'I worry' statements: 'I wish the radiation could cure this. I worry that time may be short, weeks to months.'"
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Respond to emotion",
+              "bold": true
+            },
+            {
+              "text": " before adding facts: name it, understand it, respect it, support it, explore it."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Explore",
+              "bold": true
+            },
+            {
+              "text": ": goals, fears, sources of strength, abilities that matter most, trade-offs the patient will and will not accept, and how much the family knows."
+            }
+          ]
+        },
+        {
+          "id": "i6",
+          "text": [
+            {
+              "text": "Close and recommend",
+              "bold": true
+            },
+            {
+              "text": ": 'Given what you have told me, I recommend 8 Gy in one treatment for the pain, and I would like the palliative team to see you today.' Document the conversation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcp-framework",
+      "content": [
+        {
+          "text": "The steps above follow the "
+        },
+        {
+          "text": "Serious Illness Conversation Guide",
+          "bold": true
+        },
+        {
+          "text": " (Ariadne Labs); SPIKES is the older six-step model for breaking bad news and is taught, with Indian law on living wills, in the medicine note 'Breaking bad news, living wills in India, and the last days of life'. Two habits help most: "
+        },
+        {
+          "text": "ask before telling",
+          "bold": true
+        },
+        {
+          "text": " ('ask-tell-ask'), and make a "
+        },
+        {
+          "text": "recommendation",
+          "bold": true
+        },
+        {
+          "text": " rather than handing the patient a menu. 'Hope for the best and prepare for the worst' lets patients hold both at once."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pcp-india-talk",
+      "content": [
+        {
+          "text": "In India the family often decides, and relatives commonly ask the doctor "
+        },
+        {
+          "text": "not to tell the patient",
+          "bold": true
+        },
+        {
+          "text": " the diagnosis or prognosis. Do not refuse outright and do not simply comply: explore the family's fear, then ask the patient how much they want to know and whom they want involved; most patients already suspect. Decisions about withholding or withdrawing treatment now have a legal route: the Supreme Court recognised "
+        },
+        {
+          "text": "advance directives",
+          "bold": true
+        },
+        {
+          "text": " in "
+        },
+        {
+          "text": "Common Cause v Union of India (2018)",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "simplified the procedure in January 2023",
+          "bold": true
+        },
+        {
+          "text": " (attestation by a notary or gazetted officer; hospital primary and secondary medical boards with time limits). The ICMR has published definitions of end-of-life terms (2018) and consensus guidelines on "
+        },
+        {
+          "text": "do not attempt resuscitation (DNAR)",
+          "bold": true
+        },
+        {
+          "text": " (2020) for Indian hospitals. Record goals and resuscitation decisions in the radiation chart, not only in the ward notes."
+        }
+      ],
+      "sources": [
+        "Common Cause v Union of India, Supreme Court of India, 2018 and order of 24 January 2023",
+        "ICMR: Definition of terms used in limitation of treatment and providing palliative care at end of life, 2018",
+        "ICMR consensus guidelines on 'do not attempt resuscitation', 2020"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pcp-trap-treatment",
+      "title": "Where people go wrong: 'treatment' heard as 'cure'",
+      "content": [
+        {
+          "text": "A resident tells a man with metastatic lung cancer, 'We will give you radiation treatment to the chest.' He tells his family the doctors will remove the tumour. Say what radiation is for, in plain words: "
+        },
+        {
+          "text": "'This is to ease your cough and bleeding. It will not make the cancer go away.'",
+          "bold": true
+        },
+        {
+          "text": " Then check what he heard."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcp-q-chen",
+      "questionId": "q-pcp-chen"
+    },
+    {
+      "type": "question",
+      "id": "b-pcp-q-wright",
+      "questionId": "q-pcp-wright"
+    },
+    {
+      "type": "heading",
+      "id": "h-pcp-lastmonth",
+      "level": 1,
+      "text": "Radiation in the last month of life",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-pcp-lastmonth",
+      "content": [
+        {
+          "text": "Palliative radiation works, but "
+        },
+        {
+          "text": "its benefit takes time",
+          "bold": true
+        },
+        {
+          "text": ": bone pain relief starts within days and is usually complete by 4 to 6 weeks; airway and bleeding responses take one to several weeks. A patient who dies during or just after a course pays the cost (travel, waiting, fatigue, time away from home) without the reward. In US Medicare data (Guadagnolo, JCO 2013), "
+        },
+        {
+          "text": "7.6% of patients who died of lung, breast, prostate, colorectal or pancreatic cancer received radiation in their last 30 days",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "about 18% of those were treated for more than 10 days",
+          "bold": true
+        },
+        {
+          "text": ", a large share of their remaining life."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcp-30dm",
+      "content": [
+        {
+          "text": "Thirty-day mortality after palliative radiation",
+          "bold": true
+        },
+        {
+          "text": " is used as a quality indicator. In a population study of 14,972 palliative courses in England (Spencer, Radiother Oncol 2015) it was "
+        },
+        {
+          "text": "12.3%",
+          "bold": true
+        },
+        {
+          "text": ", varying with primary site, treatment site and schedule; the Royal College of Radiologists runs it as a national audit. The number has two failure modes: a "
+        },
+        {
+          "text": "high",
+          "bold": true
+        },
+        {
+          "text": " rate suggests patients near death are being given courses they cannot benefit from; a "
+        },
+        {
+          "text": "very low",
+          "bold": true
+        },
+        {
+          "text": " rate may mean dying patients with bleeding or pain are being denied a single quick fraction that would help within days. The aim is the "
+        },
+        {
+          "text": "right patient on the shortest effective schedule",
+          "bold": true
+        },
+        {
+          "text": ", not avoidance."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pcp-short",
+      "caption": "Shortest effective courses for common problems near the end of life (details in the site notes)",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Short schedule",
+        "Where it is taught"
+      ],
+      "rows": [
+        {
+          "id": "r-pcp-s-bone",
+          "cells": [
+            [
+              {
+                "text": "Painful bone metastasis"
+              }
+            ],
+            [
+              {
+                "text": "8 Gy in 1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "'Palliative radiation for painful bone metastases: 8 Gy versus multiple fractions, pain flare and retreatment'"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-s-mscc",
+          "cells": [
+            [
+              {
+                "text": "Cord compression, poor prognosis"
+              }
+            ],
+            [
+              {
+                "text": "8 Gy in 1",
+                "bold": true
+              },
+              {
+                "text": " (SCORAD III: walking at 8 weeks 69% vs 73% against 20 Gy in 5; strict non-inferiority narrowly missed, but accepted for short expected survival)"
+              }
+            ],
+            [
+              {
+                "text": "'Metastatic spinal cord compression: recognition, steroids, surgery and radiation dose'"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-s-brain",
+          "cells": [
+            [
+              {
+                "text": "Brain metastases, poor prognosis (low GPA, KPS under 70)"
+              }
+            ],
+            [
+              {
+                "text": "Often "
+              },
+              {
+                "text": "steroids and best supportive care alone",
+                "bold": true
+              },
+              {
+                "text": " (QUARTZ: WBRT added no quality-adjusted survival in poor-prognosis NSCLC)"
+              }
+            ],
+            [
+              {
+                "text": "'Brain metastases: prognosis (GPA), steroids, whole-brain RT, hippocampal avoidance and systemic therapy'"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-s-chest",
+          "cells": [
+            [
+              {
+                "text": "Haemoptysis, cough or obstruction from lung cancer"
+              }
+            ],
+            [
+              {
+                "text": "10 Gy in 1",
+                "bold": true
+              },
+              {
+                "text": " or "
+              },
+              {
+                "text": "16 to 17 Gy in 2",
+                "bold": true
+              },
+              {
+                "text": " a week apart for poor performance; 20 Gy in 5 for fitter patients"
+              }
+            ],
+            [
+              {
+                "text": "'Palliative radiation for visceral metastases and recurrences: bleeding, airway and SVC obstruction, liver, spleen and the pelvis'"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-s-bleed",
+          "cells": [
+            [
+              {
+                "text": "Bleeding from bladder, rectum, cervix, skin or stomach"
+              }
+            ],
+            [
+              {
+                "text": "8 Gy in 1",
+                "bold": true
+              },
+              {
+                "text": " (repeatable) or 20 Gy in 5"
+              }
+            ],
+            [
+              {
+                "text": "Same visceral palliation note"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-s-hn",
+          "cells": [
+            [
+              {
+                "text": "Fungating or bleeding head and neck tumour"
+              }
+            ],
+            [
+              {
+                "text": "'Quad shot'",
+                "bold": true
+              },
+              {
+                "text": ": 3.7 Gy twice daily for 2 days (14.8 Gy), repeated every 3 to 4 weeks if helping"
+              }
+            ],
+            [
+              {
+                "text": "Same visceral palliation note"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pcp-time-pearl",
+      "content": [
+        {
+          "text": "Before booking, ask: "
+        },
+        {
+          "text": "will the benefit arrive before the patient is likely to die, and is the burden of getting here worth it?",
+          "bold": true
+        },
+        {
+          "text": " If yes, use the fewest fractions that work. If the expected survival is days, radiation is rarely the answer; good symptom control at home usually is."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pcp-alg",
+      "title": "Should this patient near the end of life start palliative radiation?",
+      "nodes": [
+        {
+          "id": "n-symptom",
+          "text": "Is there a symptom that radiation reliably relieves (pain, bleeding, obstruction, neurological threat)?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "No radiation. Symptom control, goals talk, palliative team."
+            },
+            {
+              "label": "Yes",
+              "to": "n-prog"
+            }
+          ]
+        },
+        {
+          "id": "n-prog",
+          "text": "Estimated survival with PS and a tool (PPS, PPI, TEACHH)?",
+          "branches": [
+            {
+              "label": "Days (PPS 30% or less, PPI over 6)",
+              "outcome": "Usually no radiation; drugs, haemostatic dressings or tranexamic acid, home or hospice care. A single fraction only if the patient is in the department and it can help within days."
+            },
+            {
+              "label": "Weeks",
+              "outcome": "Single fraction or the shortest course (8 Gy in 1, quad shot), ideally same-day consult, planning and treatment."
+            },
+            {
+              "label": "Months or more",
+              "to": "n-long"
+            }
+          ]
+        },
+        {
+          "id": "n-long",
+          "text": "Good performance status, limited disease, durable control matters?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Consider a longer or ablative course (20 Gy in 5, 30 Gy in 10, SBRT) after discussing goals."
+            },
+            {
+              "label": "No",
+              "outcome": "Short course; re-treat if needed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pcp-trap-30",
+      "title": "Where people go wrong: ten fractions in the last weeks",
+      "content": [
+        {
+          "text": "A woman with liver failure from metastatic breast cancer, ECOG 3 and PPS 30%, is booked for 30 Gy in 10 to a painful hip. She is admitted on day 4 and dies on day 12, having spent most of her last days in an ambulance or a waiting room. "
+        },
+        {
+          "text": "8 Gy in 1 on the day of consultation",
+          "bold": true
+        },
+        {
+          "text": " would have given the same pain relief, and a palliative referral would have given her family a plan."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcp-rapid",
+      "content": [
+        {
+          "text": "Rapid-access palliative radiation clinics",
+          "bold": true
+        },
+        {
+          "text": " (the Toronto Rapid Response Radiotherapy Program, from 1996, is the model) see, plan and treat on the same day, with a palliative nurse or physician in the same clinic. They cut waiting, travel and the number of visits, and make single fractions the default. Many Indian departments already run same-day single-fraction slots for pain and bleeding; the next step is pairing them with a palliative team in the same corridor."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pcp-india-eol",
+      "content": [
+        {
+          "text": "In India, travel and money weigh heavily near the end of life. A family may travel hundreds of kilometres, rent a room near the hospital and lose two incomes for a 2-week course. "
+        },
+        {
+          "text": "Single fractions on cobalt or linac",
+          "bold": true
+        },
+        {
+          "text": ", given the same day, are often the kindest option. Many patients prefer to "
+        },
+        {
+          "text": "die at home",
+          "bold": true
+        },
+        {
+          "text": "; few districts have hospice beds, but Kerala's community networks and growing home-care services elsewhere can take over if the radiation team links the family before discharge. Long waiting lists also mean that a fraction given to a dying patient is a slot not given to a curable one, a further reason to choose carefully."
+        }
+      ],
+      "sources": [
+        "National Programme for Palliative Care, MoHFW, 2012",
+        "Royal College of Radiologists: Radiotherapy dose fractionation, 4th edition, 2024"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcp-q-30",
+      "questionId": "q-pcp-30"
+    },
+    {
+      "type": "question",
+      "id": "b-pcp-q-quad",
+      "questionId": "q-pcp-quad"
+    },
+    {
+      "type": "heading",
+      "id": "h-pcp-dyspdel",
+      "level": 1,
+      "text": "Breathlessness and delirium in patients under the radiation team",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pcp-dysp",
+      "content": [
+        {
+          "text": "Breathlessness is common in advanced cancer and frightening for patients and families. "
+        },
+        {
+          "text": "First look for a cause you can treat",
+          "bold": true
+        },
+        {
+          "text": " (ASCO dyspnoea guideline, 2021): central airway obstruction (external radiation, endobronchial brachytherapy, stent), "
+        },
+        {
+          "text": "superior vena cava obstruction",
+          "bold": true
+        },
+        {
+          "text": " (stent for severe symptoms, then radiation), pleural or pericardial effusion (drainage, pleurodesis, indwelling catheter), anaemia, pneumonia, pulmonary embolism, lymphangitis, and "
+        },
+        {
+          "text": "treatment-induced pneumonitis",
+          "bold": true
+        },
+        {
+          "text": " from radiation or immunotherapy (corticosteroids). Corticosteroids also help airway obstruction and inflammation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pcp-dysp-table",
+      "caption": "Symptomatic treatment of breathlessness in advanced cancer (ASCO 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "Use",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-pcp-d-fan",
+          "cells": [
+            [
+              {
+                "text": "Fan to the face, positioning, breathing techniques"
+              }
+            ],
+            [
+              {
+                "text": "Everyone"
+              }
+            ],
+            [
+              {
+                "text": "Cheap and effective; airflow across the cheek reduces the sensation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-d-o2",
+          "cells": [
+            [
+              {
+                "text": "Oxygen"
+              }
+            ],
+            [
+              {
+                "text": "Only if "
+              },
+              {
+                "text": "hypoxaemic",
+                "bold": true
+              },
+              {
+                "text": " (saturation 90% or less)"
+              }
+            ],
+            [
+              {
+                "text": "In patients who are not hypoxaemic, oxygen was no better than room air (Abernethy, Lancet 2010)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-d-op",
+          "cells": [
+            [
+              {
+                "text": "Systemic opioids"
+              }
+            ],
+            [
+              {
+                "text": "When non-drug measures are not enough"
+              }
+            ],
+            [
+              {
+                "text": "Low dose, for example oral morphine 2.5 to 5 mg as needed or a low regular dose; titrate. Not respiratory depressants at these doses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-d-bz",
+          "cells": [
+            [
+              {
+                "text": "Benzodiazepines"
+              }
+            ],
+            [
+              {
+                "text": "Breathlessness with anxiety, after opioids"
+              }
+            ],
+            [
+              {
+                "text": "Short-acting, second line"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp-d-st",
+          "cells": [
+            [
+              {
+                "text": "Corticosteroids"
+              }
+            ],
+            [
+              {
+                "text": "Airway obstruction, lymphangitis, pneumonitis"
+              }
+            ],
+            [
+              {
+                "text": "Radiation pneumonitis: prednisolone about 1 mg/kg, tapered slowly over weeks"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pcp-trap-o2",
+      "title": "Where people go wrong: oxygen for every breathless patient",
+      "content": [
+        {
+          "text": "A breathless patient with saturations of 96% is put on oxygen and becomes tied to a concentrator at home. Oxygen helps only if he is hypoxaemic. A "
+        },
+        {
+          "text": "fan, positioning and a low-dose opioid",
+          "bold": true
+        },
+        {
+          "text": " work better and leave him free to move."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcp-delir",
+      "content": [
+        {
+          "text": "Delirium",
+          "bold": true
+        },
+        {
+          "text": " is an acute, fluctuating disturbance of attention and awareness. It is common in advanced cancer, present in a large share of patients admitted to palliative units and in most in the last days. The "
+        },
+        {
+          "text": "hypoactive",
+          "bold": true
+        },
+        {
+          "text": " form (quiet, drowsy, withdrawn) is the commonest and the most often missed. Screen with a brief tool such as the "
+        },
+        {
+          "text": "4AT",
+          "bold": true
+        },
+        {
+          "text": " or the Confusion Assessment Method. In the radiation clinic think of "
+        },
+        {
+          "text": "brain metastases or oedema, steroid psychosis or steroid withdrawal, opioid toxicity, hypercalcaemia, hyponatraemia",
+          "bold": true
+        },
+        {
+          "text": " (SIADH in small cell lung cancer), infection, dehydration, hypoxia and drugs with anticholinergic or sedative effects. About half of episodes in palliative patients can be reversed (Lawlor, Arch Intern Med 2000), so look for causes unless the patient is clearly dying."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcp-delir-tx",
+      "content": [
+        {
+          "text": "Treat the cause, and use non-drug care: a calm, lit room, glasses and hearing aids, a familiar person, orientation, sleep at night. "
+        },
+        {
+          "text": "Antipsychotics are not for mild to moderate delirium",
+          "bold": true
+        },
+        {
+          "text": ": in a randomised trial in palliative care (Agar, JAMA Internal Medicine 2017), risperidone or haloperidol made delirium symptoms "
+        },
+        {
+          "text": "worse",
+          "bold": true
+        },
+        {
+          "text": " than placebo, and haloperidol was associated with shorter survival. Low-dose haloperidol is still used for "
+        },
+        {
+          "text": "distressing agitation or psychosis",
+          "bold": true
+        },
+        {
+          "text": " that endangers the patient. Refractory agitation in the last days calls for the palliative team and, if needed, "
+        },
+        {
+          "text": "palliative sedation",
+          "bold": true
+        },
+        {
+          "text": " with midazolam. The medicine note 'Palliative care: pain, opioids, breathlessness, nausea and delirium' covers drug doses."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcp-q-o2",
+      "questionId": "q-pcp-o2"
+    },
+    {
+      "type": "question",
+      "id": "b-pcp-q-delir",
+      "questionId": "q-pcp-delir"
+    },
+    {
+      "type": "summary",
+      "id": "b-pcp-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Doctors overestimate survival, about 5-fold (Christakis 2000); use performance status and a tool (PPS, PPI, Chow, TEACHH) and give ranges."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "About two thirds of patients with incurable lung cancer think palliative radiation might cure them (Chen 2013): say plainly what it is for."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "End-of-life discussions lead to less aggressive care and do not increase distress (Wright 2008)."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Use ask-tell-ask, 'I wish / I worry', respond to emotion, and make a recommendation (Serious Illness Conversation Guide)."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "India: handle family requests not to tell with care; advance directives are lawful (Common Cause 2018, simplified 2023)."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "7.6% of US cancer decedents had radiation in their last month; 30-day mortality after palliative radiation is about 12% (England)."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Match the schedule to survival: 8 Gy in 1, quad shot, 10 Gy in 1 to the chest; often no radiation when survival is days."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Breathlessness: treat causes; fan and opioids; oxygen only if hypoxaemic (ASCO 2021)."
+            }
+          ]
+        },
+        {
+          "id": "p9",
+          "text": [
+            {
+              "text": "Delirium: screen (4AT), find the cause (steroids, opioids, calcium, sodium, brain), non-drug care; antipsychotics worsened mild to moderate delirium (Agar 2017)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pcp-christakis",
+      "stem": [
+        {
+          "text": "In Christakis and Lamont's study of doctors' survival predictions for terminally ill patients, what was the typical error?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Predictions were accurate in most cases"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Doctors were usually too pessimistic"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Doctors were usually too optimistic, by about a factor of five"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Errors were smallest when the doctor knew the patient well"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Experience feels like it should make doctors accurate, but only about 20% of predictions were within a third of the true survival."
+            }
+          ],
+          "B": [
+            {
+              "text": "Doctors worry about frightening patients with bad news, but their errors ran the other way."
+            }
+          ],
+          "D": [
+            {
+              "text": "Familiarity felt reassuring, yet a longer relationship made predictions more optimistic and less accurate."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Only "
+          },
+          {
+            "text": "20%",
+            "bold": true
+          },
+          {
+            "text": " of predictions were accurate and "
+          },
+          {
+            "text": "63%",
+            "bold": true
+          },
+          {
+            "text": " too optimistic, overall by a factor of about "
+          },
+          {
+            "text": "5.3",
+            "bold": true
+          },
+          {
+            "text": "; a longer doctor-patient relationship made the error worse."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "We overestimate, by about five."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong direction."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong: the reverse."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Christakis NA, Lamont EB. BMJ 2000;320:469-472"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "prognosis"
+      ],
+      "teaches": [
+        "b-pcp-overestimate"
+      ]
+    },
+    {
+      "id": "q-pcp-chen",
+      "stem": [
+        {
+          "text": "In Chen's study of patients receiving radiation for incurable (stage IIIB or IV) lung cancer, what proportion did not understand that radiation was not at all likely to cure them?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "About 10%"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "About 25%"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "About 64%"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Nearly 100%"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "One might expect a palliative consent conversation to leave few in doubt; it did not."
+            }
+          ],
+          "B": [
+            {
+              "text": "Lower figures would be reassuring, but the study found nearly two thirds misunderstood."
+            }
+          ],
+          "D": [
+            {
+              "text": "Most, not all: about a third did understand."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "About 64%",
+            "bold": true
+          },
+          {
+            "text": " of 384 patients misunderstood that palliative radiation could not cure them (Chen, JCO 2013), similar to the chemotherapy findings of Weeks (NEJM 2012)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Two thirds think palliative RT might cure."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too low."
+            }
+          ],
+          "B": [
+            {
+              "text": "Too low."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too high."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Chen AB et al. J Clin Oncol 2013;31:2730-2735"
+          },
+          {
+            "source": "Weeks JC et al. N Engl J Med 2012;367:1616-1625"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "communication"
+      ],
+      "teaches": [
+        "b-pcp-awareness"
+      ]
+    },
+    {
+      "id": "q-pcp-wright",
+      "stem": [
+        {
+          "text": "What did the Coping with Cancer study (Wright, JAMA 2008) find in patients who had an end-of-life discussion with their doctor?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "More depression and loss of hope"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Less aggressive care near death, earlier hospice, and no rise in depression or anxiety"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "More intensive care admissions"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No measurable effect"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The fear that honest talk destroys hope is the main reason doctors avoid it; the study did not find more depression or anxiety."
+            }
+          ],
+          "C": [
+            {
+              "text": "The opposite: ventilation, resuscitation and ICU use were lower."
+            }
+          ],
+          "D": [
+            {
+              "text": "There were clear differences in care received and in carers' outcomes."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "End-of-life discussions were linked to "
+          },
+          {
+            "text": "less aggressive end-of-life care and earlier hospice",
+            "bold": true
+          },
+          {
+            "text": ", without more distress; aggressive care was linked to worse patient quality of life and worse carer bereavement."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Talking does not take away hope."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Wright AA et al. JAMA 2008;300:1665-1673"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "communication"
+      ],
+      "teaches": [
+        "b-pcp-wright",
+        "b-pcp-sicg"
+      ]
+    },
+    {
+      "id": "q-pcp-30",
+      "stem": [
+        {
+          "text": "In the English population study of palliative radiation (Spencer, Radiother Oncol 2015), about what proportion of patients died within 30 days of a palliative course?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "About 1%"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "About 12%"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "About 40%"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "About 60%"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Palliative courses are often thought of as low-stakes, but many patients are very near death when treated."
+            }
+          ],
+          "C": [
+            {
+              "text": "Such a high rate would describe treatment in the last days of life only."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too high; most patients live well beyond a month."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "30-day mortality was "
+          },
+          {
+            "text": "12.3%",
+            "bold": true
+          },
+          {
+            "text": " of 14,972 courses. It is used as a quality indicator: high values suggest overtreatment near death; very low values may mean dying patients are denied quick, useful palliation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "One in eight die within a month."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too low."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too high."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too high."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Spencer K et al. Radiother Oncol 2015;115:264-271"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "end of life",
+        "quality"
+      ],
+      "teaches": [
+        "b-pcp-30dm"
+      ]
+    },
+    {
+      "id": "q-pcp-quad",
+      "stem": [
+        {
+          "text": "A man with ECOG 3 and an estimated survival of a few weeks has a bleeding, painful neck mass from recurrent head and neck cancer. Which schedule fits best?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "70 Gy in 35 fractions with cisplatin"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "'Quad shot': 3.7 Gy twice daily for 2 days, repeated at 3 to 4 weeks if helping"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "60 Gy in 30 fractions IMRT reirradiation"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No treatment is possible"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A curative schedule is familiar, but 7 weeks of treatment exceeds his likely survival."
+            }
+          ],
+          "C": [
+            {
+              "text": "Reirradiation to high dose is for selected fit patients with long expected survival."
+            }
+          ],
+          "D": [
+            {
+              "text": "Short palliative schedules can control bleeding and pain within days to weeks."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "quad shot",
+            "bold": true
+          },
+          {
+            "text": " (14.8 Gy in 4 fractions over 2 days, repeatable) palliates bleeding and pain with two days of treatment, matching the expected survival."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Weeks to live: days of treatment."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong: too long."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong: too long."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Corry J et al. Head Neck 2005;27:1103-1112"
+          },
+          {
+            "source": "Spanos WJ et al. RTOG 85-02, Int J Radiat Oncol Biol Phys 1993"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "end of life",
+        "schedules"
+      ],
+      "teaches": [
+        "b-pcp-short",
+        "b-pcp-alg"
+      ]
+    },
+    {
+      "id": "q-pcp-o2",
+      "stem": [
+        {
+          "text": "A man with metastatic lung cancer is breathless at rest. His saturation on air is 95%. Effusion, anaemia and embolism have been excluded. What is the best symptomatic treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Long-term oxygen"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A fan and a low-dose opioid"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Regular lorazepam alone"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Nebulised furosemide"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Oxygen seems logical for breathlessness, but without hypoxaemia it is no better than air."
+            }
+          ],
+          "C": [
+            {
+              "text": "Benzodiazepines are second line, for anxiety after opioids."
+            }
+          ],
+          "D": [
+            {
+              "text": "Nebulised furosemide has weak and inconsistent evidence."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Without hypoxaemia, "
+          },
+          {
+            "text": "airflow (a fan)",
+            "bold": true
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "systemic opioids",
+            "bold": true
+          },
+          {
+            "text": " are first-line (ASCO 2021); oxygen is for patients with saturation of 90% or less."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Fan first, opioid next, oxygen only if hypoxic."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not indicated."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Second line."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not recommended."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Hui D et al. ASCO guideline: management of dyspnea in advanced cancer, J Clin Oncol 2021;39:1389-1411"
+          },
+          {
+            "source": "Abernethy AP et al. Lancet 2010;376:784-793"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dyspnoea"
+      ],
+      "teaches": [
+        "b-pcp-dysp-table"
+      ]
+    },
+    {
+      "id": "q-pcp-delir",
+      "stem": [
+        {
+          "text": "A woman on dexamethasone 16 mg/day during whole-brain radiation becomes confused and restless at night. Calcium and sodium are normal. Which statement is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Start regular haloperidol at once; antipsychotics shorten delirium"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Look for causes such as steroid toxicity, opioids and infection, and use non-drug measures first"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Delirium in brain metastases is irreversible"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Increase the dexamethasone to 32 mg"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Antipsychotics feel like the obvious fix, but in mild to moderate delirium they worsened symptoms (Agar 2017)."
+            }
+          ],
+          "C": [
+            {
+              "text": "About half of delirium episodes in palliative patients reverse when the cause is treated."
+            }
+          ],
+          "D": [
+            {
+              "text": "Higher steroid doses may be the cause of her symptoms."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Find and treat the cause (here "
+          },
+          {
+            "text": "steroid toxicity",
+            "bold": true
+          },
+          {
+            "text": " is likely: reduce dexamethasone to the lowest effective dose), use non-drug care, and reserve antipsychotics for distressing agitation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Delirium: find the cause; drugs are not the treatment."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Agar MR et al. JAMA Intern Med 2017;177:34-42"
+          },
+          {
+            "source": "Lawlor PG et al. Arch Intern Med 2000;160:786-794"
+          },
+          {
+            "source": "Bush SH et al. ESMO delirium guideline, Ann Oncol 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "delirium"
+      ],
+      "teaches": [
+        "b-pcp-delir",
+        "b-pcp-delir-tx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pcp-christakis",
+      "front": [
+        {
+          "text": "Christakis 2000: how often were doctors' survival predictions accurate, and which way did they err?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 20% accurate; 63% too optimistic (about 5-fold overall)."
+        }
+      ],
+      "sourceBlockId": "b-pcp-overestimate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-ppi",
+      "front": [
+        {
+          "text": "Palliative Prognostic Index cut-offs?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Over 6: likely under 3 weeks; over 4: likely under 6 weeks."
+        }
+      ],
+      "sourceBlockId": "b-pcp-tools",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-teachh",
+      "front": [
+        {
+          "text": "TEACHH factors?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumour type, ECOG, Age, prior palliative Chemotherapy, Hospitalisations in 3 months, Hepatic metastases."
+        }
+      ],
+      "sourceBlockId": "b-pcp-tools",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-range",
+      "front": [
+        {
+          "text": "How to give a prognosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "As a range in units (days to weeks, weeks to months), anchored on PS and a tool, with uncertainty stated and revisited."
+        }
+      ],
+      "sourceBlockId": "b-pcp-range",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-chen",
+      "front": [
+        {
+          "text": "Chen 2013: share of incurable lung cancer patients who misunderstood palliative RT as possibly curative?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 64% (384 patients)."
+        }
+      ],
+      "sourceBlockId": "b-pcp-awareness",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-weeks",
+      "front": [
+        {
+          "text": "Weeks 2012: share of metastatic lung and colorectal patients who thought chemotherapy might cure?"
+        }
+      ],
+      "back": [
+        {
+          "text": "69% (lung) and 81% (colorectal)."
+        }
+      ],
+      "sourceBlockId": "b-pcp-awareness",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-wright",
+      "front": [
+        {
+          "text": "Effect of end-of-life discussions (Wright 2008)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Less aggressive care, earlier hospice, no more depression; better carer bereavement."
+        }
+      ],
+      "sourceBlockId": "b-pcp-wright",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-iwish",
+      "front": [
+        {
+          "text": "Two phrases from the Serious Illness Conversation Guide to share prognosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "'I wish ...' and 'I worry ...'."
+        }
+      ],
+      "sourceBlockId": "b-pcp-sicg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-commoncause",
+      "front": [
+        {
+          "text": "Indian legal basis for advance directives?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Common Cause v Union of India (2018); procedure simplified January 2023."
+        }
+      ],
+      "sourceBlockId": "b-pcp-india-talk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-guad",
+      "front": [
+        {
+          "text": "Guadagnolo 2013: share of Medicare cancer decedents treated with radiation in the last 30 days?"
+        }
+      ],
+      "back": [
+        {
+          "text": "7.6%; about 18% of them for more than 10 days."
+        }
+      ],
+      "sourceBlockId": "b-pcp-lastmonth",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-30dm",
+      "front": [
+        {
+          "text": "30-day mortality after palliative radiation in England (Spencer 2015)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "12.3% of 14,972 courses."
+        }
+      ],
+      "sourceBlockId": "b-pcp-30dm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-quad",
+      "front": [
+        {
+          "text": "Quad shot schedule?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3.7 Gy twice daily for 2 days (14.8 Gy), repeated every 3 to 4 weeks if helping."
+        }
+      ],
+      "sourceBlockId": "b-pcp-short",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-chest",
+      "front": [
+        {
+          "text": "Short palliative lung schedules for poor performance status?"
+        }
+      ],
+      "back": [
+        {
+          "text": "10 Gy in 1, or 16 to 17 Gy in 2 a week apart."
+        }
+      ],
+      "sourceBlockId": "b-pcp-short",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-o2",
+      "front": [
+        {
+          "text": "Oxygen for breathlessness in advanced cancer: who benefits?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Only hypoxaemic patients (saturation 90% or less); otherwise no better than air."
+        }
+      ],
+      "sourceBlockId": "b-pcp-dysp-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-dysp-causes",
+      "front": [
+        {
+          "text": "Reversible causes of breathlessness to check first?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Airway obstruction, SVC obstruction, effusion, anaemia, pneumonia, embolism, lymphangitis, pneumonitis."
+        }
+      ],
+      "sourceBlockId": "b-pcp-dysp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-hypo",
+      "front": [
+        {
+          "text": "Commonest and most missed form of delirium?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Hypoactive delirium."
+        }
+      ],
+      "sourceBlockId": "b-pcp-delir",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcp-agar",
+      "front": [
+        {
+          "text": "Agar 2017 trial result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Risperidone or haloperidol worsened mild to moderate delirium symptoms vs placebo in palliative care."
+        }
+      ],
+      "sourceBlockId": "b-pcp-delir-tx",
+      "kind": "manual"
+    }
+  ]
+}

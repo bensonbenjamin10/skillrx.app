@@ -1,0 +1,1686 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hnla-definitive-crt",
+    "title": "Locally advanced head and neck cancer: the case for concurrent chemoradiation and the definitive prescription",
+    "book": "perez-brady-8e",
+    "chapter": 46,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "MACH-NC meta-analysis",
+      "MARCH meta-analysis",
+      "Concurrent chemoradiation head and neck",
+      "RTOG 0129 trial",
+      "Head and neck IMRT dose levels",
+      "Head and neck CTV delineation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2838,
+      "to": 2894
+    },
+    "guidelines": [
+      "NCCN Guidelines: Head and Neck Cancers (current version)",
+      "ESMO-EURACAN head and neck squamous cell carcinoma guidelines (2020)",
+      "Grégoire V et al. CTV delineation of the primary tumour, Radiother Oncol 2018",
+      "Grégoire V et al. Neck node level delineation, Radiother Oncol 2014",
+      "QUANTEC (IJROBP 2010)",
+      "TMC evidence-based management guidelines: head and neck cancers"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-hnla-machnc",
+    "q-hnla-repop"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hnla-why",
+      "level": 1,
+      "text": "Why concurrent chemoradiation",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-burden",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "60% of head and neck squamous cancers",
+          "bold": true
+        },
+        {
+          "text": " present as locally advanced, non-metastatic disease (stage III to IVB). These patients mostly fail, and die, "
+        },
+        {
+          "text": "above the clavicles",
+          "bold": true
+        },
+        {
+          "text": ": locoregional failure is the dominant pattern. Radiation alone, however it is fractionated, leaves the primary uncontrolled in roughly a third to a half of patients, and only about three or four in ten are alive without disease. That gap is why chemotherapy was added."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-march",
+      "content": [
+        {
+          "text": "The first gain came from changing the fractionation. The "
+        },
+        {
+          "text": "MARCH meta-analysis",
+          "bold": true
+        },
+        {
+          "text": " (Bourhis, Lancet 2006; updated by Lacas, Lancet Oncol 2017) pooled 33 trials and about 11,400 patients. Altered fractionation added an absolute "
+        },
+        {
+          "text": "3.1% overall survival at 5 years",
+          "bold": true
+        },
+        {
+          "text": " and 1.2% at 10 years. "
+        },
+        {
+          "text": "Hyperfractionation",
+          "bold": true
+        },
+        {
+          "text": " gave the largest benefit; pure acceleration with a lower total dose gave the least."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-machnc",
+      "content": [
+        {
+          "text": "The bigger gain came from chemotherapy given "
+        },
+        {
+          "text": "at the same time",
+          "bold": true
+        },
+        {
+          "text": " as radiation. The "
+        },
+        {
+          "text": "MACH-NC meta-analysis",
+          "bold": true
+        },
+        {
+          "text": " (Lacas, Radiother Oncol 2021: 107 trials, 19,805 patients) found that concurrent chemotherapy adds an absolute "
+        },
+        {
+          "text": "6.5% overall survival at 5 years",
+          "bold": true
+        },
+        {
+          "text": " and 3.6% at 10 years. Induction and adjuvant chemotherapy added no significant survival on their own. The benefit was largest with "
+        },
+        {
+          "text": "platinum",
+          "bold": true
+        },
+        {
+          "text": ", came almost entirely from "
+        },
+        {
+          "text": "better locoregional control",
+          "bold": true
+        },
+        {
+          "text": " (distant metastases barely changed) and "
+        },
+        {
+          "text": "shrank with age",
+          "bold": true
+        },
+        {
+          "text": ", with little gain in patients over 70."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hnla-timing-table",
+      "caption": "Where chemotherapy sits relative to radiation (MACH-NC)",
+      "rowHeaders": false,
+      "columns": [
+        "Timing",
+        "Survival effect",
+        "What it mainly changes"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Concurrent",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 6.5% absolute at 5 years"
+              }
+            ],
+            [
+              {
+                "text": "Locoregional control"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Induction (before RT)"
+              }
+            ],
+            [
+              {
+                "text": "Small or none; well below concurrent"
+              }
+            ],
+            [
+              {
+                "text": "Distant metastases"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Adjuvant (after RT)"
+              }
+            ],
+            [
+              {
+                "text": "None"
+              }
+            ],
+            [
+              {
+                "text": "Distant metastases, if the patient can take it"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hnla-concurrent-pearl",
+      "content": [
+        {
+          "text": "Concurrent beats sequential.",
+          "bold": true
+        },
+        {
+          "text": " Platinum given with radiation both sensitises tumour cells and adds its own kill inside the field, which is where this disease recurs. Induction and adjuvant drugs mostly act on distant spread, which is not what usually kills these patients."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-cost",
+      "content": [
+        {
+          "text": "The price is toxicity. Concurrent chemoradiation increases "
+        },
+        {
+          "text": "acute mucositis",
+          "bold": true
+        },
+        {
+          "text": ", dermatitis, weight loss and late dysphagia compared with radiation alone. Mucositis is the main reason treatment gets interrupted, and up to about "
+        },
+        {
+          "text": "one third",
+          "bold": true
+        },
+        {
+          "text": " of patients need a feeding tube or admission. Every regimen choice below is a balance between this toxicity and locoregional control."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-intergroup",
+      "content": [
+        {
+          "text": "The plainest test of standard radiation against the same radiation with cisplatin was the "
+        },
+        {
+          "text": "Intergroup trial in unresectable disease",
+          "bold": true
+        },
+        {
+          "text": " (Adelstein, JCO 2003). All three arms got 70 Gy in 35 fractions: alone, with "
+        },
+        {
+          "text": "cisplatin 100 mg/m² every 3 weeks",
+          "bold": true
+        },
+        {
+          "text": ", or as a split course with cisplatin and 5-FU. Three-year survival was "
+        },
+        {
+          "text": "37% with continuous chemoradiation against 23% with radiation alone",
+          "bold": true
+        },
+        {
+          "text": "; the split-course arm (27%) gained little, because the break gave tumour time to regrow. Grade 3 or worse toxicity rose from about half to almost nine in ten."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla-machnc",
+      "questionId": "q-hnla-machnc"
+    },
+    {
+      "type": "trap",
+      "id": "b-hnla-age-trap",
+      "title": "Where people go wrong: assuming every patient gains equally",
+      "content": [
+        {
+          "text": "The MACH-NC benefit "
+        },
+        {
+          "text": "falls with age",
+          "bold": true
+        },
+        {
+          "text": " and is small over 70. In an older patient with comorbidity, cisplatin adds toxicity for little survival. Fitness and organ function, not the stage alone, decide whether to add it."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hnla-gray",
+      "level": 1,
+      "text": "What the chemotherapy is worth in gray",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-repop",
+      "content": [
+        {
+          "text": "Head and neck squamous cancers "
+        },
+        {
+          "text": "repopulate faster",
+          "bold": true
+        },
+        {
+          "text": " once radiation is under way (Withers, Acta Oncol 1988). Each day a course is prolonged costs roughly "
+        },
+        {
+          "text": "0.6 Gy",
+          "bold": true
+        },
+        {
+          "text": " of tumour effect. The bleomycin trials showed what this means for a combined regimen. In the EORTC trial, a higher bleomycin dose prolonged radiation in 30% of patients and gave no benefit. In the NCOG trial, a lower dose caused no delays and doubled locoregional control. "
+        },
+        {
+          "text": "Schedule chemotherapy so that radiation is never interrupted.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-gray-equiv",
+      "content": [
+        {
+          "text": "Several trials let us price the chemotherapy in gray. In the Princess Margaret trial, a split course with a 4-week break plus mitomycin and 5-FU matched continuous radiation alone to the same 50 Gy; covering 28 days of repopulation would have needed about "
+        },
+        {
+          "text": "17 Gy",
+          "bold": true
+        },
+        {
+          "text": " more radiation. A modelling study of the randomised trials (Kasibhatla, IJROBP 2007) put the tumour effect of concurrent chemotherapy at about "
+        },
+        {
+          "text": "10 to 12 Gy",
+          "bold": true
+        },
+        {
+          "text": "; for mucositis the cost was about 8 Gy (Lee and Eisbruch, IJROBP 2009)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-vs-altered",
+      "content": [
+        {
+          "text": "Could more radiation do the same job? Not when the radiation is already maximal. Accelerated or hyperfractionated schedules near 72 to 80 Gy cannot be pushed another 10 Gy. Trials then tested "
+        },
+        {
+          "text": "chemoradiation against the most intensive radiation alone",
+          "bold": true
+        },
+        {
+          "text": " (with a lower radiation dose in the chemoradiation arm in the Duke and German 95-06 trials, the same dose in Jeremic and FNCLCC-GORTEC), and chemoradiation won each time."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hnla-altered-table",
+      "caption": "Chemoradiation against intensive radiation alone: the key trials",
+      "rowHeaders": false,
+      "columns": [
+        "Trial",
+        "Design",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Duke (Brizel, NEJM 1998)"
+              }
+            ],
+            [
+              {
+                "text": "75 Gy twice daily alone vs 70 Gy twice daily (split) with cisplatin and 5-FU"
+              }
+            ],
+            [
+              {
+                "text": "Locoregional control "
+              },
+              {
+                "text": "70% vs 44%",
+                "bold": true
+              },
+              {
+                "text": "; better survival with chemoradiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "German 95-06 (Budach, JCO 2005)"
+              }
+            ],
+            [
+              {
+                "text": "77.6 Gy alone vs 70.6 Gy with mitomycin and 5-FU"
+              }
+            ],
+            [
+              {
+                "text": "Better locoregional control and survival; toxicity similar"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Jeremic (JCO 2000)"
+              }
+            ],
+            [
+              {
+                "text": "77 Gy hyperfractionated, with or without daily cisplatin 6 mg/m²"
+              }
+            ],
+            [
+              {
+                "text": "5-year survival "
+              },
+              {
+                "text": "46% vs 25%",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "FNCLCC-GORTEC (Bensadoun, IJROBP 2006)"
+              }
+            ],
+            [
+              {
+                "text": "1.2 Gy twice daily to 80.4 Gy (oropharynx) or 75.6 Gy (hypopharynx), with or without cisplatin and 5-FU"
+              }
+            ],
+            [
+              {
+                "text": "3-year disease-free survival "
+              },
+              {
+                "text": "48% vs 25%",
+                "bold": true
+              },
+              {
+                "text": ", survival 38% vs 20%, in unresectable pharynx cancer"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-rtog0129",
+      "content": [
+        {
+          "text": "RTOG 0129",
+          "bold": true
+        },
+        {
+          "text": " (Nguyen-Tan, JCO 2014) asked whether accelerating the radiation helps once cisplatin is given. In 743 patients it compared "
+        },
+        {
+          "text": "accelerated concomitant boost",
+          "bold": true
+        },
+        {
+          "text": " (72 Gy in 42 fractions over 6 weeks, cisplatin 100 mg/m² for two cycles) with "
+        },
+        {
+          "text": "standard 70 Gy in 35 fractions over 7 weeks",
+          "bold": true
+        },
+        {
+          "text": " with three cycles. Locoregional failure, distant metastasis and survival were the same; "
+        },
+        {
+          "text": "8-year overall survival was 48% in both arms",
+          "bold": true
+        },
+        {
+          "text": ". Only about 69% in the standard arm managed all three cycles."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hnla-200-pearl",
+      "content": [
+        {
+          "text": "About 200 mg/m² of cumulative cisplatin",
+          "bold": true
+        },
+        {
+          "text": " appears to give most of the benefit. Many patients do not get the third 100 mg/m² dose, and secondary analyses of RTOG 0129 and others found no clear gain from it. Count the total dose delivered, not the number of cycles planned."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla-repop",
+      "questionId": "q-hnla-repop"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla-0129",
+      "questionId": "q-hnla-0129"
+    },
+    {
+      "type": "heading",
+      "id": "h-hnla-rx",
+      "level": 1,
+      "text": "The standard prescription",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-standard",
+      "content": [
+        {
+          "text": "For a fit patient with locally advanced disease of the oropharynx, larynx or hypopharynx, or unresectable oral cavity disease, the standard non-surgical treatment is "
+        },
+        {
+          "text": "70 Gy in 35 fractions over 7 weeks with concurrent cisplatin",
+          "bold": true
+        },
+        {
+          "text": " (NCCN; high-dose cisplatin 100 mg/m² every 3 weeks is the category 1 regimen). Resectable oral cavity cancer is treated with "
+        },
+        {
+          "text": "surgery first",
+          "bold": true
+        },
+        {
+          "text": " and postoperative radiation by pathology. Larynx preservation is covered in the next topic."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hnla-fx-table",
+      "caption": "Definitive radiation schedules for head and neck cancer (NCCN)",
+      "rowHeaders": false,
+      "columns": [
+        "Schedule",
+        "Prescription",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Conventional"
+              }
+            ],
+            [
+              {
+                "text": "70 Gy in 35 fractions",
+                "bold": true
+              },
+              {
+                "text": ", 2 Gy daily, 5 days a week, 7 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Standard partner for concurrent cisplatin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Accelerated, 6 fractions a week"
+              }
+            ],
+            [
+              {
+                "text": "66 to 70 Gy in 2 Gy fractions over 6 weeks"
+              }
+            ],
+            [
+              {
+                "text": "DAHANCA 6 and 7 (Lancet 2003): better locoregional control than 5 a week"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Concomitant boost"
+              }
+            ],
+            [
+              {
+                "text": "72 Gy in 42 fractions over 6 weeks",
+                "bold": true
+              },
+              {
+                "text": ": 1.8 Gy daily, with a second 1.5 Gy fraction on the last 12 days"
+              }
+            ],
+            [
+              {
+                "text": "RTOG 9003 arm; with cisplatin it matched 70 Gy in RTOG 0129"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Hyperfractionation"
+              }
+            ],
+            [
+              {
+                "text": "81.6 Gy in 68 fractions",
+                "bold": true
+              },
+              {
+                "text": ", 1.2 Gy twice daily, 7 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Best radiation-alone survival in MARCH; for patients who cannot take chemotherapy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-dose-levels",
+      "content": [
+        {
+          "text": "With IMRT, the dose levels are given in one plan as a "
+        },
+        {
+          "text": "simultaneous integrated boost",
+          "bold": true
+        },
+        {
+          "text": ". The gross tumour and involved nodes get 70 Gy in 35 fractions (2 Gy). Volumes at intermediate risk get about 60 to 63 Gy and elective, low-risk nodal volumes about "
+        },
+        {
+          "text": "54 to 56 Gy",
+          "bold": true
+        },
+        {
+          "text": " in the same 35 fractions (1.6 to 1.8 Gy each). NCCN gives the low-to-intermediate range as 44 to 50 Gy in 2 Gy fractions sequentially, or 54 to 63 Gy at 1.6 to 1.8 Gy."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hnla-dose-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "91ea44bca0a5615cd6a44c8dda6ed2c32889063e66ee655833a4173228bdf77c",
+        "width": 1959,
+        "height": 2024
+      },
+      "alt": "A three by three grid of the same axial CT slice through the oropharynx, each with a colour wash of radiation dose. Top row: a lower dose covers both sides of the neck inside blue and red outlines. Middle row: a higher dose covers the primary and one side of the neck inside the red outline. Bottom row: only a small area around the primary, outlined in black, is coloured, and it becomes larger and redder from left to right.",
+      "caption": "Dose shown at three thresholds on one oropharyngeal plan from a planning study: about 51 Gy (top) fills both elective necks, about 62 Gy (middle) stays with the primary and the involved side, and about 70 Gy (bottom) sits on the gross tumour. This layering of elective, intermediate and gross-disease doses in one plan is a simultaneous integrated boost. The columns add increasing boost doses above 70 Gy to the tumour; that escalation is experimental, and standard treatment stops at 70 Gy.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Colour wash dose distributions in dose-escalated oropharyngeal cancer IMRT plans (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8817487/",
+        "licence": "cc-by-4.0",
+        "credit": "Plan: Radiat Oncol 2022;17:24, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-bed",
+      "content": [
+        {
+          "text": "To compare schedules, use the "
+        },
+        {
+          "text": "biologically effective dose",
+          "bold": true
+        },
+        {
+          "text": ": BED = n × d × [1 + d/(α/β)], with α/β about "
+        },
+        {
+          "text": "10 Gy",
+          "bold": true
+        },
+        {
+          "text": " for tumour and acute mucosa and about "
+        },
+        {
+          "text": "3 Gy",
+          "bold": true
+        },
+        {
+          "text": " for late-responding tissue. For 70 Gy in 35 fractions, the tumour BED is 70 × 1.2 = "
+        },
+        {
+          "text": "84 Gy₁₀",
+          "bold": true
+        },
+        {
+          "text": ", and the late-tissue BED is 70 × 1.67 = about "
+        },
+        {
+          "text": "117 Gy₃",
+          "bold": true
+        },
+        {
+          "text": ". Subtract roughly 0.6 Gy for each day the course runs beyond about 3 to 4 weeks when you compare schedules of different length."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hnla-india-imrt",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "Tata Memorial Centre",
+          "bold": true
+        },
+        {
+          "text": " randomised trial (Gupta T et al., Radiother Oncol 2012) compared "
+        },
+        {
+          "text": "IMRT with 3D conformal radiation",
+          "bold": true
+        },
+        {
+          "text": " in head and neck squamous cancer. IMRT gave significantly "
+        },
+        {
+          "text": "less grade 2 or worse xerostomia",
+          "bold": true
+        },
+        {
+          "text": " with the same locoregional control. Many Indian centres still treat with 3D conformal plans or cobalt units, where parotid sparing is limited; in those settings, counsel patients about permanent dry mouth. In India most locally advanced cases are "
+        },
+        {
+          "text": "tobacco-related oral cavity",
+          "bold": true
+        },
+        {
+          "text": " cancers, for which surgery comes first; HPV-positive oropharynx cancer is much less common than in the West."
+        }
+      ],
+      "sources": [
+        "Gupta T et al. Radiother Oncol 2012",
+        "TMC evidence-based management guidelines: head and neck cancers",
+        "ICMR consensus document for the management of head and neck cancers"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla-fx",
+      "questionId": "q-hnla-fx"
+    },
+    {
+      "type": "heading",
+      "id": "h-hnla-volumes",
+      "level": 1,
+      "text": "Target volumes and organs at risk",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-gtv-ctv",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "GTV",
+          "bold": true
+        },
+        {
+          "text": " is the primary and involved nodes seen on examination, endoscopy, contrast CT or MRI and PET-CT. The international consensus on primary tumour volumes (Grégoire, Radiother Oncol 2018) builds the "
+        },
+        {
+          "text": "CTV in two steps of 5 mm",
+          "bold": true
+        },
+        {
+          "text": ": a high-dose CTV of GTV plus "
+        },
+        {
+          "text": "5 mm",
+          "bold": true
+        },
+        {
+          "text": ", and a lower-dose CTV of a further 5 mm (about 10 mm from the GTV). Both are "
+        },
+        {
+          "text": "edited at anatomical barriers",
+          "bold": true
+        },
+        {
+          "text": " such as bone and air that the tumour has not crossed. The PTV margin, usually "
+        },
+        {
+          "text": "3 to 5 mm",
+          "bold": true
+        },
+        {
+          "text": ", depends on the centre's immobilisation and image guidance."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-nodes",
+      "content": [
+        {
+          "text": "Neck nodes are outlined by "
+        },
+        {
+          "text": "level",
+          "bold": true
+        },
+        {
+          "text": " using the consensus atlas of Grégoire (Radiother Oncol 2014), which defines levels I to X on CT. Which levels to treat electively depends on the primary site and the nodal stage (Biau, Radiother Oncol 2019). As a rule for oropharynx, larynx and hypopharynx, a node-negative neck gets "
+        },
+        {
+          "text": "levels II to IV",
+          "bold": true
+        },
+        {
+          "text": " (with VIIa, the retropharyngeal nodes, for the pharynx). A node-positive neck adds "
+        },
+        {
+          "text": "levels IB and V",
+          "bold": true
+        },
+        {
+          "text": " and the retrostyloid space (VIIb) near a high level II node."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hnla-oar-table",
+      "caption": "Organ-at-risk constraints for conventional fractionation (QUANTEC, IJROBP 2010)",
+      "rowHeaders": false,
+      "columns": [
+        "Organ",
+        "Constraint",
+        "End point"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Spinal cord"
+              }
+            ],
+            [
+              {
+                "text": "Dmax "
+              },
+              {
+                "text": "50 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Myelopathy about 0.2%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Brainstem"
+              }
+            ],
+            [
+              {
+                "text": "Dmax "
+              },
+              {
+                "text": "54 Gy",
+                "bold": true
+              },
+              {
+                "text": " (small volumes to 59 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "Necrosis or neuropathy under 5%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Parotid"
+              }
+            ],
+            [
+              {
+                "text": "Mean "
+              },
+              {
+                "text": "under 25 Gy",
+                "bold": true
+              },
+              {
+                "text": " to both, or under 20 Gy to one"
+              }
+            ],
+            [
+              {
+                "text": "Severe xerostomia under 20%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Pharyngeal constrictors"
+              }
+            ],
+            [
+              {
+                "text": "Mean "
+              },
+              {
+                "text": "under 50 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Symptomatic dysphagia and aspiration"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Larynx"
+              }
+            ],
+            [
+              {
+                "text": "Mean "
+              },
+              {
+                "text": "under 44 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Laryngeal oedema"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            [
+              {
+                "text": "Cochlea"
+              }
+            ],
+            [
+              {
+                "text": "Mean "
+              },
+              {
+                "text": "45 Gy or less",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Sensorineural hearing loss"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hnla-prv-trap",
+      "title": "Where people go wrong: putting the constraint on the cord itself",
+      "content": [
+        {
+          "text": "Set the cord limit on a "
+        },
+        {
+          "text": "planning risk volume",
+          "bold": true
+        },
+        {
+          "text": " (the cord plus about 3 to 5 mm) so that set-up error cannot push the real cord over its limit. Many protocols hold the cord PRV to about 45 to 50 Gy. Never trade target coverage against a parotid without accepting the cost, but never trade a cord constraint at all."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla-parotid",
+      "questionId": "q-hnla-parotid"
+    },
+    {
+      "type": "text",
+      "id": "b-hnla-igrt",
+      "content": [
+        {
+          "text": "Head and neck IMRT needs a "
+        },
+        {
+          "text": "thermoplastic shell",
+          "bold": true
+        },
+        {
+          "text": " covering head and shoulders, daily or frequent "
+        },
+        {
+          "text": "image guidance",
+          "bold": true
+        },
+        {
+          "text": " (cone-beam CT), and an eye on weight loss and tumour shrinkage. If the mask becomes loose or the anatomy shifts, "
+        },
+        {
+          "text": "re-plan",
+          "bold": true
+        },
+        {
+          "text": " rather than accept a dose drift to the cord or parotids."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla-ctv",
+      "questionId": "q-hnla-ctv"
+    },
+    {
+      "type": "summary",
+      "id": "b-hnla-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Concurrent chemotherapy adds about 6.5% 5-year survival (MACH-NC); induction and adjuvant add little; the benefit is locoregional and falls with age."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Altered fractionation alone adds about 3% (MARCH); hyperfractionation best."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Each day of prolongation costs about 0.6 Gy; concurrent chemotherapy is worth about 10 to 12 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Chemoradiation beats even maximal radiation alone (Duke, German 95-06, Jeremic)."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "RTOG 0129: accelerated radiation adds nothing once cisplatin is given; aim for about 200 mg/m² cumulative."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Standard: 70 Gy in 35 fractions with cisplatin; elective volumes about 54 to 56 Gy by SIB."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "CTV: GTV plus 5 mm, then a further 5 mm, edited at barriers (Grégoire 2018); nodal levels by the 2014 atlas."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "QUANTEC: cord 50 Gy, brainstem 54 Gy, parotid mean under 25 Gy (or one under 20 Gy), constrictors mean under 50 Gy."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hnla-machnc",
+      "stem": "A 58-year-old with a T3N2 squamous carcinoma of the hypopharynx is fit for any treatment. A colleague proposes three cycles of chemotherapy before radiation instead of chemotherapy during radiation, to \"treat the micrometastases first\". What does the MACH-NC meta-analysis say about this choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Induction gives the larger survival gain because it acts on distant disease"
+        },
+        {
+          "key": "B",
+          "text": "Concurrent chemotherapy gives the clear survival gain, mainly through locoregional control"
+        },
+        {
+          "key": "C",
+          "text": "Both give the same survival gain, so either is fine"
+        },
+        {
+          "key": "D",
+          "text": "Neither adds survival over radiation alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Induction does reduce distant metastases, which makes it sound stronger, but distant spread is not what usually kills these patients.",
+          "C": "Both sound like \"adding chemotherapy\", but the survival gains differ: concurrent is clearly larger.",
+          "D": "This is true of adjuvant chemotherapy, which can make it seem true of all chemotherapy, but concurrent chemotherapy adds about 6.5% at 5 years."
+        },
+        "whyRight": "MACH-NC found an absolute **6.5% 5-year survival gain with concurrent chemotherapy**, mainly from **locoregional control**. Induction gave a small gain at best and adjuvant none.",
+        "memoryCues": [
+          "Concurrent, not sequential.",
+          "MACH-NC: 6.5% at 5 years."
+        ],
+        "allOptions": {
+          "A": "Acts on distant disease; little survival.",
+          "B": "Correct.",
+          "C": "Gains differ.",
+          "D": "Wrong for concurrent."
+        },
+        "references": [
+          {
+            "source": "Lacas B et al. (MACH-NC) Radiother Oncol 2021"
+          },
+          {
+            "source": "Pignon JP et al. Radiother Oncol 2009"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "trials",
+        "chemotherapy"
+      ],
+      "teaches": [
+        "b-hnla-machnc",
+        "b-hnla-timing-table",
+        "b-hnla-concurrent-pearl"
+      ]
+    },
+    {
+      "id": "q-hnla-repop",
+      "stem": "A patient on 70 Gy in 35 fractions with weekly cisplatin develops grade 3 mucositis and misses 10 treatment days, which extends his course by two weeks. Using the usual estimate for head and neck squamous cancer, about how much tumour dose is lost to repopulation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None, because cisplatin protects against repopulation"
+        },
+        {
+          "key": "B",
+          "text": "About 2 Gy"
+        },
+        {
+          "key": "C",
+          "text": "About 8 to 9 Gy"
+        },
+        {
+          "key": "D",
+          "text": "About 20 Gy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Chemotherapy can partly offset repopulation, which makes this sound plausible, but it does not cancel the effect of a two-week gap.",
+          "B": "This would be the loss for about 3 days, not 14.",
+          "D": "This overestimates: 20 Gy would need more than a month of prolongation at 0.6 Gy a day."
+        },
+        "whyRight": "Repopulation costs about **0.6 Gy per day** of prolongation. Fourteen extra days × 0.6 Gy = **about 8.4 Gy**, close to the whole value of the concurrent chemotherapy. Avoid gaps; if one happens, compensate (for example, two fractions a day at least 6 hours apart) rather than simply extend.",
+        "memoryCues": [
+          "0.6 Gy a day lost.",
+          "A two-week gap undoes the chemotherapy."
+        ],
+        "allOptions": {
+          "A": "Not protective enough.",
+          "B": "Too small.",
+          "C": "Correct.",
+          "D": "Too large."
+        },
+        "references": [
+          {
+            "source": "Withers HR et al. Acta Oncol 1988"
+          },
+          {
+            "source": "Kasibhatla M et al. IJROBP 2007"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "repopulation"
+      ],
+      "teaches": [
+        "b-hnla-repop",
+        "b-hnla-gray-equiv"
+      ]
+    },
+    {
+      "id": "q-hnla-0129",
+      "stem": "In RTOG 0129, what happened when accelerated concomitant boost radiation with two cycles of cisplatin was compared with 70 Gy in 7 weeks with three cycles?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accelerated radiation improved survival by about 10%"
+        },
+        {
+          "key": "B",
+          "text": "Survival and locoregional control were the same"
+        },
+        {
+          "key": "C",
+          "text": "Accelerated radiation improved local control but caused more deaths"
+        },
+        {
+          "key": "D",
+          "text": "The standard arm was better because it had more cisplatin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Acceleration helped in radiation-alone trials, so a gain here seems logical, but with cisplatin there was none.",
+          "C": "Accelerated schedules are more toxic acutely, which makes this sound likely, but control and survival were equal.",
+          "D": "More cisplatin sounds better, but the third cycle did not add outcome; many patients did not get it anyway."
+        },
+        "whyRight": "RTOG 0129 found **no difference** in locoregional failure, distant metastasis or survival; 8-year overall survival was **48% in both arms**. The accelerated schedule compensated for the missing third cycle. **70 Gy in 35 fractions with cisplatin remains standard.**",
+        "memoryCues": [
+          "Acceleration adds nothing once cisplatin is given."
+        ],
+        "allOptions": {
+          "A": "No gain.",
+          "B": "Correct.",
+          "C": "No difference.",
+          "D": "No difference."
+        },
+        "references": [
+          {
+            "source": "Nguyen-Tan PF et al. (RTOG 0129) J Clin Oncol 2014"
+          },
+          {
+            "source": "Ang KK et al. N Engl J Med 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "fractionation"
+      ],
+      "teaches": [
+        "b-hnla-rtog0129",
+        "b-hnla-200-pearl"
+      ]
+    },
+    {
+      "id": "q-hnla-fx",
+      "stem": "A 70-year-old with T3N1 squamous carcinoma of the larynx has chronic kidney disease (creatinine clearance 35 mL/min) and cannot receive cisplatin. He declines laryngectomy. Which radiation schedule has the strongest evidence for survival when radiation is given alone?",
+      "options": [
+        {
+          "key": "A",
+          "text": "70 Gy in 35 fractions over 7 weeks"
+        },
+        {
+          "key": "B",
+          "text": "81.6 Gy in 68 fractions twice daily (hyperfractionation)"
+        },
+        {
+          "key": "C",
+          "text": "50 Gy in 20 fractions over 4 weeks"
+        },
+        {
+          "key": "D",
+          "text": "60 Gy in 30 fractions over 6 weeks"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the standard schedule with cisplatin, which makes it the familiar choice, but alone it is less effective than altered fractionation.",
+          "C": "A short hypofractionated course is attractive for a frail patient, but it is a palliative or low-intensity dose for this stage.",
+          "D": "Lower total dose reduces toxicity, but it undertreats gross disease of this size."
+        },
+        "whyRight": "When chemotherapy is not possible, **altered fractionation** improves survival, and in MARCH **hyperfractionation (81.6 Gy in 68 fractions, 1.2 Gy twice daily)** gave the largest gain. Six fractions a week or the concomitant boost are reasonable alternatives where twice-daily treatment is impractical.",
+        "memoryCues": [
+          "No chemo: alter the fractionation.",
+          "Hyperfractionation: largest MARCH gain."
+        ],
+        "allOptions": {
+          "A": "Standard with chemo.",
+          "B": "Correct.",
+          "C": "Too low.",
+          "D": "Too low."
+        },
+        "references": [
+          {
+            "source": "Lacas B et al. (MARCH) Lancet Oncol 2017"
+          },
+          {
+            "source": "Fu KK et al. (RTOG 9003) IJROBP 2000"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fractionation"
+      ],
+      "teaches": [
+        "b-hnla-fx-table",
+        "b-hnla-march"
+      ]
+    },
+    {
+      "id": "q-hnla-parotid",
+      "stem": "You are planning bilateral neck IMRT for an oropharyngeal cancer. The ipsilateral parotid overlaps the level II nodal target. Which parotid goal follows QUANTEC?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mean dose under 25 Gy to both parotids, or under 20 Gy to at least one"
+        },
+        {
+          "key": "B",
+          "text": "Maximum dose under 26 Gy to each parotid"
+        },
+        {
+          "key": "C",
+          "text": "Mean dose under 40 Gy to both parotids"
+        },
+        {
+          "key": "D",
+          "text": "Volume receiving 50 Gy under 50% of each parotid"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The number 26 is often quoted for the parotid, but as a mean in RTOG protocols, not as a maximum.",
+          "C": "A higher limit sounds realistic for an overlapping gland, but at this mean dose saliva rarely recovers.",
+          "D": "Volume-based limits are used for some organs, but QUANTEC gives the parotid a mean-dose goal."
+        },
+        "whyRight": "QUANTEC: keep the **mean dose under 25 Gy to both parotids**, or **under 20 Gy to at least one**, to hold the risk of severe xerostomia under 20%. When one gland overlaps the target, **spare the other one hard**.",
+        "memoryCues": [
+          "Parotid: 25 both, or 20 one."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not a QUANTEC maximum.",
+          "C": "Too high.",
+          "D": "Not the QUANTEC form."
+        },
+        "references": [
+          {
+            "source": "Deasy JO et al. (QUANTEC) IJROBP 2010"
+          },
+          {
+            "source": "Nutting CM et al. (PARSPORT) Lancet Oncol 2011"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "planning",
+        "organs at risk"
+      ],
+      "teaches": [
+        "b-hnla-oar-table"
+      ]
+    },
+    {
+      "id": "q-hnla-ctv",
+      "stem": "A T2 tonsil carcinoma abuts but does not invade the medial pterygoid muscle and mandible on MRI. How should the high-dose primary CTV be drawn under the 2018 international consensus?",
+      "options": [
+        {
+          "key": "A",
+          "text": "GTV plus a uniform 15 mm in every direction"
+        },
+        {
+          "key": "B",
+          "text": "GTV plus 5 mm, trimmed back where bone or air form a barrier the tumour has not crossed"
+        },
+        {
+          "key": "C",
+          "text": "GTV plus 5 mm, always including the whole mandible"
+        },
+        {
+          "key": "D",
+          "text": "The whole oropharynx and nasopharynx as a single volume"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Wide uniform margins feel safe, but they load the mandible and constrictors with dose for no gain.",
+          "C": "The mandible is close, so including it seems cautious, but uninvaded bone is a barrier and is edited out.",
+          "D": "Whole-site volumes belong to 2D planning; they give up the main advantage of IMRT."
+        },
+        "whyRight": "Grégoire 2018: high-dose CTV = **GTV plus 5 mm**, then a further 5 mm for the lower-dose CTV, both **edited at anatomical barriers** the tumour has not crossed, such as bone and air.",
+        "memoryCues": [
+          "5 plus 5, then edit."
+        ],
+        "allOptions": {
+          "A": "Too wide.",
+          "B": "Correct.",
+          "C": "Bone is a barrier.",
+          "D": "Outdated."
+        },
+        "references": [
+          {
+            "source": "Grégoire V et al. Radiother Oncol 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "contouring"
+      ],
+      "teaches": [
+        "b-hnla-gtv-ctv"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hnla-la-share",
+      "front": "What share of head and neck squamous cancers present locally advanced, and how do they fail?",
+      "back": "About 60%; they fail mostly locoregionally.",
+      "sourceBlockId": "b-hnla-burden",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-march",
+      "front": "MARCH meta-analysis survival gain from altered fractionation?",
+      "back": "About 3.1% absolute at 5 years; hyperfractionation best.",
+      "sourceBlockId": "b-hnla-march",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-machnc",
+      "front": "MACH-NC survival gain from concurrent chemotherapy?",
+      "back": "About 6.5% absolute at 5 years (3.6% at 10); platinum best; locoregional; less with age.",
+      "sourceBlockId": "b-hnla-machnc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-intergroup",
+      "front": "Intergroup unresectable trial (Adelstein 2003): 3-year survival with 70 Gy plus 3-weekly cisplatin vs 70 Gy alone?",
+      "back": "37% vs 23%; the split-course chemoradiation arm (27%) did not gain.",
+      "sourceBlockId": "b-hnla-intergroup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-induction-effect",
+      "front": "What does induction chemotherapy mainly reduce?",
+      "back": "Distant metastases, with little survival gain.",
+      "sourceBlockId": "b-hnla-timing-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-repop",
+      "front": "Tumour dose lost per day of prolongation in head and neck SCC?",
+      "back": "About 0.6 Gy per day.",
+      "sourceBlockId": "b-hnla-repop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-gray",
+      "front": "What is concurrent chemotherapy worth in radiation dose?",
+      "back": "About 10 to 12 Gy for the tumour (Kasibhatla 2007).",
+      "sourceBlockId": "b-hnla-gray-equiv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-duke",
+      "front": "Duke trial (Brizel 1998) locoregional control?",
+      "back": "70% with lower-dose chemoradiation vs 44% with intensive radiation alone.",
+      "sourceBlockId": "b-hnla-altered-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-0129",
+      "front": "RTOG 0129 result?",
+      "back": "Accelerated (72 Gy, 2 cycles) equal to standard (70 Gy, 3 cycles); 8-year OS 48% both.",
+      "sourceBlockId": "b-hnla-rtog0129",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-200",
+      "front": "Cumulative cisplatin dose that gives most of the benefit?",
+      "back": "About 200 mg/m².",
+      "sourceBlockId": "b-hnla-200-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-std",
+      "front": "Standard definitive schedule with cisplatin?",
+      "back": "70 Gy in 35 fractions over 7 weeks.",
+      "sourceBlockId": "b-hnla-standard",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-cb",
+      "front": "Concomitant boost schedule?",
+      "back": "72 Gy in 42 fractions over 6 weeks: 1.8 Gy daily, plus a second 1.5 Gy fraction on the last 12 days.",
+      "sourceBlockId": "b-hnla-fx-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-hfx",
+      "front": "Hyperfractionation schedule (RTOG 9003)?",
+      "back": "81.6 Gy in 68 fractions, 1.2 Gy twice daily, 7 weeks.",
+      "sourceBlockId": "b-hnla-fx-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-bed",
+      "front": "Tumour BED of 70 Gy in 35 fractions?",
+      "back": "84 Gy₁₀ (70 × 1.2).",
+      "sourceBlockId": "b-hnla-bed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-ctv",
+      "front": "High-dose primary CTV in the 2018 consensus?",
+      "back": "GTV plus 5 mm, edited at barriers; lower-dose CTV a further 5 mm.",
+      "sourceBlockId": "b-hnla-gtv-ctv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-neck",
+      "front": "Elective levels for a node-negative pharynx or larynx neck?",
+      "back": "Levels II to IV (with VIIa for the pharynx).",
+      "sourceBlockId": "b-hnla-nodes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-parotid",
+      "front": "QUANTEC parotid goal?",
+      "back": "Mean under 25 Gy to both, or under 20 Gy to one.",
+      "sourceBlockId": "b-hnla-oar-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-cord",
+      "front": "QUANTEC cord and brainstem limits?",
+      "back": "Cord Dmax 50 Gy; brainstem Dmax 54 Gy.",
+      "sourceBlockId": "b-hnla-oar-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla-constrictor",
+      "front": "Pharyngeal constrictor goal?",
+      "back": "Mean under 50 Gy.",
+      "sourceBlockId": "b-hnla-oar-table",
+      "kind": "manual"
+    }
+  ]
+}

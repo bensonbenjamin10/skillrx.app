@@ -1,0 +1,1874 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "brachyphys-sources-dosimetry",
+  "title": "Brachytherapy physics: implant types, sources, the inverse square law and TG-43",
+  "book": "perez-brady-8e",
+  "chapter": 21,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 31
+   },
+   {
+    "segment": "practice",
+    "minutes": 16
+   }
+  ],
+  "aliases": [
+   "Brachytherapy radionuclides",
+   "Inverse square law",
+   "Air kerma strength brachytherapy",
+   "TG-43 dose calculation",
+   "TG-186 model-based dose",
+   "Dose rate classes LDR HDR",
+   "Iridium-192 versus cobalt-60"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1528,
+   "to": 1653
+  },
+  "guidelines": [
+   "AAPM TG-43U1 (Rivard 2004) and supplements",
+   "AAPM TG-186 (Beaulieu 2012)",
+   "AAPM/ESTRO high-energy source report (Perez-Calatayud 2012)",
+   "ICRU Report 38 (1985)",
+   "ICRU Report 89 (2013)",
+   "AERB Safety Code AERB/RF-MED/SC-1"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-bps-isl",
+  "q-bps-tg43"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-bps-terms",
+   "level": 1,
+   "text": "Implant types and dose-rate classes",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-bps-intro",
+   "content": [
+    {
+     "text": "Brachytherapy places sealed radioactive sources in the tumour or against it. Dose is intense next to a source and thins out quickly a short way off, so "
+    },
+    {
+     "text": "a small volume can take a high dose over a short course",
+     "bold": true
+    },
+    {
+     "text": " while tissue a few centimetres away is largely spared. That one fact drives everything in this note: it is why the method works, and why a source a few millimetres out of place matters so much."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-geometry",
+   "content": [
+    {
+     "text": "Implants are described in four ways. "
+    },
+    {
+     "text": "By geometry",
+     "bold": true
+    },
+    {
+     "text": ": interstitial (needles, catheters or seeds placed in tissue: prostate, breast, tongue, sarcoma bed), intracavitary (applicators in a body cavity: cervix, uterus, vaginal vault), intraluminal (a single line of source positions in a lumen: oesophagus, bronchus, bile duct, and once coronary arteries) and surface or mould treatment, also called plesiotherapy (a moulded applicator on skin or mucosa). "
+    },
+    {
+     "text": "By duration",
+     "bold": true
+    },
+    {
+     "text": ": temporary implants are removed after the planned time; permanent implants stay, and the dose is complete only when the sources have decayed. Permanent sources are now also placed in a resection bed, for example caesium-131 tiles sewn into a brain tumour cavity. "
+    },
+    {
+     "text": "By loading",
+     "bold": true
+    },
+    {
+     "text": ": preloaded, manually afterloaded or remotely afterloaded. "
+    },
+    {
+     "text": "By dose rate",
+     "bold": true
+    },
+    {
+     "text": ", as in the table."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-afterload",
+   "content": [
+    {
+     "text": "Until the 1960s radium needles and preloaded applicators were put in by hand, and the radiation oncologist, theatre staff and nurses were all exposed. "
+    },
+    {
+     "text": "Afterloading",
+     "bold": true
+    },
+    {
+     "text": " changed this: empty tubes or applicators are placed and checked first, and the sources follow later, by hand in a protected room (manual afterloading) or by a motor-driven unit while staff stand outside (remote afterloading). Every high and pulsed dose rate treatment today is remotely afterloaded. The machine and its safety layers are taught in \"HDR afterloading: quality assurance, radiation protection and emergencies\"."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bps-rate-table",
+   "caption": "Dose-rate classes (ICRU Report 38 bands; the ultra-low band is a later, informal term for permanent seeds)",
+   "rowHeaders": true,
+   "columns": [
+    "Class",
+    "Dose rate at the prescription point",
+    "Typical delivery today"
+   ],
+   "rows": [
+    {
+     "id": "r-bps-uldr",
+     "cells": [
+      [
+       {
+        "text": "Ultra-low (ULDR)"
+       }
+      ],
+      [
+       {
+        "text": "About 0.01 to 0.3 Gy per hour, falling as the seeds decay"
+       }
+      ],
+      [
+       {
+        "text": "Permanent iodine-125, palladium-103 or caesium-131 seeds"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-ldr",
+     "cells": [
+      [
+       {
+        "text": "Low (LDR)"
+       }
+      ],
+      [
+       {
+        "text": "0.4 to 2 Gy per hour"
+       }
+      ],
+      [
+       {
+        "text": "Temporary iridium-192 wires or caesium tubes over 1 to 6 days, inpatient; now uncommon"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-mdr",
+     "cells": [
+      [
+       {
+        "text": "Medium (MDR)"
+       }
+      ],
+      [
+       {
+        "text": "2 to 12 Gy per hour"
+       }
+      ],
+      [
+       {
+        "text": "Rarely used; early experience needed a larger dose reduction than expected"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-hdr",
+     "cells": [
+      [
+       {
+        "text": "High (HDR)"
+       }
+      ],
+      [
+       {
+        "text": "More than 12 Gy per hour (0.2 Gy per minute)"
+       }
+      ],
+      [
+       {
+        "text": "Iridium-192 or cobalt-60 stepping source, a few minutes per fraction, outpatient"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-pdr",
+     "cells": [
+      [
+       {
+        "text": "Pulsed (PDR)"
+       }
+      ],
+      [
+       {
+        "text": "Short HDR-strength pulses, usually hourly, averaging an LDR rate"
+       }
+      ],
+      [
+       {
+        "text": "Single iridium-192 source of about 37 GBq; inpatient over one or more days"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bps-rate-pearl",
+   "content": [
+    {
+     "text": "LDR is 0.4 to 2 Gy per hour; HDR is over 12 Gy per hour.",
+     "bold": true
+    },
+    {
+     "text": " The band between (MDR) is the one that caught people out. Permanent seeds sit below LDR and behave as a different treatment."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bps-rate-trap",
+   "title": "The label understates the HDR dose rate",
+   "content": [
+    {
+     "text": "The HDR threshold of 12 Gy per hour is only the class boundary. A fresh iridium-192 HDR source gives several hundred gray per hour at 1 cm, so a fraction takes minutes and a source that stops in the wrong place injures tissue within seconds. At the other end, the seed dose rate is so low that LDR clinical experience does not transfer to it: the photons are softer, their biological effectiveness is higher, and repopulation competes with cell kill over weeks."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bps-q-rate",
+   "questionId": "q-bps-rate"
+  },
+  {
+   "type": "heading",
+   "id": "h-bps-sources",
+   "level": 1,
+   "text": "The sources and what decides their use",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-bps-props",
+   "content": [
+    {
+     "text": "Five properties decide where a radionuclide fits. "
+    },
+    {
+     "text": "Photon energy",
+     "bold": true
+    },
+    {
+     "text": " decides how much lead or concrete you need and, below about 100 keV, how fast dose falls in tissue. "
+    },
+    {
+     "text": "Half-life",
+     "bold": true
+    },
+    {
+     "text": " decides how often a source is replaced and whether it can be left in a patient. "
+    },
+    {
+     "text": "Specific activity",
+     "bold": true
+    },
+    {
+     "text": " (activity per gram) decides how small a source of a given strength can be, which matters for an HDR source that must pass through a thin catheter. "
+    },
+    {
+     "text": "Physical and chemical form",
+     "bold": true
+    },
+    {
+     "text": " decides what happens if a capsule breaks: a gas or a soluble salt is far worse than a metal or a ceramic. "
+    },
+    {
+     "text": "Production and cost",
+     "bold": true
+    },
+    {
+     "text": " decide whether it is available at all."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bps-source-table",
+   "caption": "The sources a resident should know (half-lives and mean energies from nuclear data; half-value layers in lead as tabulated in Khan)",
+   "rowHeaders": true,
+   "columns": [
+    "Source",
+    "Half-life",
+    "Mean photon energy",
+    "Lead HVL",
+    "Where it is used"
+   ],
+   "rows": [
+    {
+     "id": "r-bps-ra",
+     "cells": [
+      [
+       {
+        "text": "Radium-226"
+       }
+      ],
+      [
+       {
+        "text": "About 1,600 years"
+       }
+      ],
+      [
+       {
+        "text": "About 0.83 MeV (many lines)"
+       }
+      ],
+      [
+       {
+        "text": "Thick (not needed today)"
+       }
+      ],
+      [
+       {
+        "text": "Historical only; the old dose systems and the milligram-hour came from it"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-cs137",
+     "cells": [
+      [
+       {
+        "text": "Caesium-137"
+       }
+      ],
+      [
+       {
+        "text": "30 years"
+       }
+      ],
+      [
+       {
+        "text": "0.662 MeV"
+       }
+      ],
+      [
+       {
+        "text": "5.5 mm"
+       }
+      ],
+      [
+       {
+        "text": "Former LDR gynaecological tubes and needles"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-co",
+     "cells": [
+      [
+       {
+        "text": "Cobalt-60"
+       }
+      ],
+      [
+       {
+        "text": "5.27 years"
+       }
+      ],
+      [
+       {
+        "text": "1.25 MeV (two lines)"
+       }
+      ],
+      [
+       {
+        "text": "11 mm"
+       }
+      ],
+      [
+       {
+        "text": "HDR afterloaders; common in India"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-ir",
+     "cells": [
+      [
+       {
+        "text": "Iridium-192"
+       }
+      ],
+      [
+       {
+        "text": "73.8 days"
+       }
+      ],
+      [
+       {
+        "text": "About 0.38 MeV"
+       }
+      ],
+      [
+       {
+        "text": "2.5 mm"
+       }
+      ],
+      [
+       {
+        "text": "HDR and PDR stepping sources; LDR wires and ribbons"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-au",
+     "cells": [
+      [
+       {
+        "text": "Gold-198"
+       }
+      ],
+      [
+       {
+        "text": "2.7 days"
+       }
+      ],
+      [
+       {
+        "text": "0.41 MeV"
+       }
+      ],
+      [
+       {
+        "text": "A few mm"
+       }
+      ],
+      [
+       {
+        "text": "Old permanent grains; patient kept in hospital about 10 days"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-i125",
+     "cells": [
+      [
+       {
+        "text": "Iodine-125"
+       }
+      ],
+      [
+       {
+        "text": "59.4 days"
+       }
+      ],
+      [
+       {
+        "text": "About 28 keV"
+       }
+      ],
+      [
+       {
+        "text": "0.025 mm"
+       }
+      ],
+      [
+       {
+        "text": "Permanent prostate seeds; eye plaques"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-pd",
+     "cells": [
+      [
+       {
+        "text": "Palladium-103"
+       }
+      ],
+      [
+       {
+        "text": "17.0 days"
+       }
+      ],
+      [
+       {
+        "text": "About 21 keV"
+       }
+      ],
+      [
+       {
+        "text": "0.008 mm"
+       }
+      ],
+      [
+       {
+        "text": "Permanent prostate seeds"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-cs131",
+     "cells": [
+      [
+       {
+        "text": "Caesium-131"
+       }
+      ],
+      [
+       {
+        "text": "9.7 days"
+       }
+      ],
+      [
+       {
+        "text": "About 30 keV"
+       }
+      ],
+      [
+       {
+        "text": "About 0.03 mm"
+       }
+      ],
+      [
+       {
+        "text": "Permanent prostate seeds; brain cavity tiles"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-ebt",
+     "cells": [
+      [
+       {
+        "text": "Electronic source"
+       }
+      ],
+      [
+       {
+        "text": "None (switched on and off)"
+       }
+      ],
+      [
+       {
+        "text": "About 50 kV x-rays, mean near 30 keV"
+       }
+      ],
+      [
+       {
+        "text": "Very thin"
+       }
+      ],
+      [
+       {
+        "text": "Intraoperative breast and skin treatment"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-radium",
+   "content": [
+    {
+     "text": "Radium founded the subject, which is why units such as the milligram-hour and the old dosage systems were written for it. It was dropped because its decay chain makes "
+    },
+    {
+     "text": "radon gas",
+     "bold": true
+    },
+    {
+     "text": ", so a cracked tube contaminates a room, and because its long half-life made disposal a lasting liability. "
+    },
+    {
+     "text": "Caesium-137",
+     "bold": true
+    },
+    {
+     "text": " replaced it for LDR gynaecological work from about 1970 to 2000: similar dose pattern in tissue, a single gamma line, and a solid daughter. Caesium in turn gave way to iridium-192 HDR; caesium tubes stopped being sold in the United States after 2014, partly for security reasons, as caesium chloride is a dirty-bomb concern."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-hdr-why",
+   "content": [
+    {
+     "text": "An HDR source must fit in a capsule under 1 mm across and a few millimetres long yet give at least 12 Gy per hour. That demands very high specific activity. "
+    },
+    {
+     "text": "Iridium-192",
+     "bold": true
+    },
+    {
+     "text": " has it, which is why it dominates HDR: a modern source is a small iridium core sealed in a steel or nickel-titanium capsule welded to a flexible drive cable. Radium and caesium cannot be made strong enough in that size. "
+    },
+    {
+     "text": "Cobalt-60",
+     "bold": true
+    },
+    {
+     "text": " can, and its 5-year half-life means one source change every few years instead of every three to four months, but its 1.25 MeV photons need about four times the lead of iridium, so the room and the safe must be heavier. Iridium-192 photons are stopped by the barriers of an ordinary linear accelerator bunker."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-lowenergy",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "low-energy seeds",
+     "bold": true
+    },
+    {
+     "text": " changed permanent implants. Iodine-125 (developed by Lawrence in the 1960s and brought into clinics at Memorial Sloan Kettering by Hilaris), palladium-103 (from 1987) and caesium-131 (from 2006) decay by electron capture and emit mainly characteristic x-rays of 20 to 35 keV. Tissue absorbs these within a few centimetres and a thin lead foil stops them, so theatre staff receive little dose and the patient goes home the same day. The price is a dose that falls faster than the radium-like sources, a dose that depends on the tissue it passes through, and a dosimetry history full of corrections: the I-125 dose-rate constant and the national seed standard were revised several times between the 1970s and 1999, each change shifting what a stated dose meant."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-ebt",
+   "content": [
+    {
+     "text": "Electronic brachytherapy",
+     "bold": true
+    },
+    {
+     "text": " replaces the isotope with a miniature x-ray tube run at about 50 kV (the INTRABEAM and Xoft Axxent systems). There is no source to store, ship or lose, and a lead apron or a thin shield is enough in theatre. Its use is mainly intraoperative partial breast irradiation and skin cancer. Because its dose falls even faster than iridium-192, a plan with the same target coverage carries more volume at 150% and 200% of the prescription, and whether it equals iridium-based partial breast treatment is still argued. The clinical side is in \"Intraoperative radiotherapy: biology, electrons, HDR and low-kV methods, tolerance and dose\"."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bps-energy-pearl",
+   "content": [
+    {
+     "text": "Above about 200 keV every source gives nearly the same dose pattern in tissue; what changes is the shielding.",
+     "bold": true
+    },
+    {
+     "text": " Iridium for HDR because of specific activity; seeds for permanent implants because tissue and a lead foil stop their photons."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-bps-india-co",
+   "content": [
+    {
+     "text": "Many Indian departments run "
+    },
+    {
+     "text": "cobalt-60 HDR",
+     "bold": true
+    },
+    {
+     "text": " afterloaders. An iridium-192 source has to be imported, cleared, approved and paid for about four times a year; a cobalt-60 source lasts about five years, which suits centres far from ports and with tight budgets. Dosimetric comparisons for cervix plans show that cobalt-60 and iridium-192 give equivalent target coverage and organ doses at the prescription level; cobalt deposits a little more dose further out, and its room and transport container need more shielding. Every source purchase, installation and return is licensed by AERB."
+    }
+   ],
+   "sources": [
+    "AERB Safety Code for Radiation Therapy Sources, Equipment and Installations (AERB/RF-MED/SC-1, Rev. 1)",
+    "Indian Brachytherapy Society practice surveys"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bps-q-hdr",
+   "questionId": "q-bps-hdr-source"
+  },
+  {
+   "type": "heading",
+   "id": "h-bps-falloff",
+   "level": 1,
+   "text": "What shapes the dose around a source",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-bps-isl",
+   "content": [
+    {
+     "text": "For a point source in a vacuum, photons spread over a sphere whose area grows with the square of the radius, so the dose rate falls as "
+    },
+    {
+     "text": "1/r²",
+     "bold": true
+    },
+    {
+     "text": ". This "
+    },
+    {
+     "text": "inverse square law",
+     "bold": true
+    },
+    {
+     "text": " is by far the strongest influence on brachytherapy dose. Run the numbers: going from 0.5 cm to 5 cm is a tenfold change in distance, so distance alone cuts the dose a hundredfold. The capsule and the tissue (attenuation and scatter) only nudge that by a small factor over the same range. That is why the spacing of sources, and their distance from the rectum or bladder, controls an implant far more than the choice of isotope."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bps-isl-table",
+   "caption": "Relative dose from an ideal point source, inverse square law alone (normalised to 100% at 1 cm)",
+   "rowHeaders": true,
+   "columns": [
+    "Distance from source",
+    "Relative dose",
+    "What it means"
+   ],
+   "rows": [
+    {
+     "id": "r-bps-isl-05",
+     "cells": [
+      [
+       {
+        "text": "0.5 cm"
+       }
+      ],
+      [
+       {
+        "text": "400%"
+       }
+      ],
+      [
+       {
+        "text": "Tissue touching an applicator gets a very high dose"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-isl-1",
+     "cells": [
+      [
+       {
+        "text": "1 cm"
+       }
+      ],
+      [
+       {
+        "text": "100%"
+       }
+      ],
+      [
+       {
+        "text": "The reference distance used for source strength"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-isl-2",
+     "cells": [
+      [
+       {
+        "text": "2 cm"
+       }
+      ],
+      [
+       {
+        "text": "25%"
+       }
+      ],
+      [
+       {
+        "text": "Point A lies about here from the tandem"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-isl-3",
+     "cells": [
+      [
+       {
+        "text": "3 cm"
+       }
+      ],
+      [
+       {
+        "text": "11%"
+       }
+      ],
+      [
+       {
+        "text": "A small shift of the rectum changes its dose a lot"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-isl-5",
+     "cells": [
+      [
+       {
+        "text": "5 cm"
+       }
+      ],
+      [
+       {
+        "text": "4%"
+       }
+      ],
+      [
+       {
+        "text": "Point B and the pelvic wall get little from brachytherapy"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-four",
+   "content": [
+    {
+     "text": "A real source adds three more effects to distance. First, the "
+    },
+    {
+     "text": "source core and capsule",
+     "bold": true
+    },
+    {
+     "text": " absorb and scatter some photons. Photons leaving near the long axis travel through more metal than those leaving sideways, so the dose is lower off the ends of the source than at the same distance on its side: this "
+    },
+    {
+     "text": "oblique filtration",
+     "bold": true
+    },
+    {
+     "text": " is the main cause of "
+    },
+    {
+     "text": "anisotropy",
+     "bold": true
+    },
+    {
+     "text": ". Second, the surrounding tissue "
+    },
+    {
+     "text": "attenuates",
+     "bold": true
+    },
+    {
+     "text": " primary photons. Third, the same tissue "
+    },
+    {
+     "text": "scatters",
+     "bold": true
+    },
+    {
+     "text": " photons, and scatter adds dose back. For sources above about 200 keV (cobalt-60, caesium-137, iridium-192, gold-198, radium) attenuation and scatter nearly cancel out to about 5 cm, so the dose stays within about 5% of the inverse square law from 1 to 5 cm. These are called "
+    },
+    {
+     "text": "radium-equivalent",
+     "bold": true
+    },
+    {
+     "text": " sources."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-medium",
+   "content": [
+    {
+     "text": "Below about 40 keV the picture changes. Photoelectric absorption dominates and scatter can no longer make up for attenuation, so the dose from iodine-125, palladium-103 and caesium-131 falls "
+    },
+    {
+     "text": "faster than the inverse square law",
+     "bold": true
+    },
+    {
+     "text": ". Photoelectric absorption rises steeply with atomic number (roughly as Z³), so the tissue matters: an iodine-125 seed in fat gives roughly "
+    },
+    {
+     "text": "half the dose at 1 cm",
+     "bold": true
+    },
+    {
+     "text": " that it gives in water, and calcifications in the prostate or the mix of fat and gland in the breast change the dose noticeably. At high energies Compton scatter dominates, it depends on electron density, and soft tissues behave almost like water. In a narrow band near 60 to 100 keV scatter overshoots and the dose at 5 cm is higher than inverse square predicts; intermediate-energy sources such as ytterbium-169 have been studied for this reason (radium-like dose, thin shielding) but none is in routine use."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bps-isl-pearl",
+   "content": [
+    {
+     "text": "Double the distance, a quarter of the dose.",
+     "bold": true
+    },
+    {
+     "text": " Distance is the master variable; energy matters for the dose pattern only for the low-energy seeds."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bps-isl-trap",
+   "title": "Inverse square applies to a point, not a long source",
+   "content": [
+    {
+     "text": "Close to a line source the point-source shortcut fails. At a distance shorter than the active length (about 1.5 cm for an old intracavitary tube) the error is 10% or more; beyond about 1.5 times the active length it falls under 5%. For a stepping source the planning system sums many dwell positions, each treated as its own source; a hand check with inverse square works only for a single dwell or a point well away from the applicator."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-clinical",
+   "content": [
+    {
+     "text": "The clinical rules of brachytherapy are this physics in disguise. A "
+    },
+    {
+     "text": "2 to 3 mm shift",
+     "bold": true
+    },
+    {
+     "text": " of an applicator towards the rectum changes the rectal dose by tens of per cent. "
+    },
+    {
+     "text": "Packing and retraction",
+     "bold": true
+    },
+    {
+     "text": " push the rectum and bladder away, and with a short HDR fraction they hold their place. "
+    },
+    {
+     "text": "Larger ovoids",
+     "bold": true
+    },
+    {
+     "text": " keep sources further from the vaginal mucosa, lowering the surface dose relative to the dose at depth. The same steep gradient explains why a cold spot at the edge of a target, a few millimetres from the nearest source, is the usual reason an implant fails."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bps-q-isl",
+   "questionId": "q-bps-isl"
+  },
+  {
+   "type": "question",
+   "id": "b-bps-q-lowe",
+   "questionId": "q-bps-lowe"
+  },
+  {
+   "type": "heading",
+   "id": "h-bps-tg43",
+   "level": 1,
+   "text": "Source strength, TG-43 and model-based dose",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-bps-strength",
+   "content": [
+    {
+     "text": "Sources are specified by what comes out of them, not by how much activity is inside, because the capsule and self-absorption change the output and an activity figure hides that. The modern quantity is the "
+    },
+    {
+     "text": "air kerma strength, S_K",
+     "bold": true
+    },
+    {
+     "text": ": the air kerma rate in vacuo at a distance d on the source's transverse bisector, multiplied by d². Its unit is "
+    },
+    {
+     "text": "U",
+     "bold": true
+    },
+    {
+     "text": " (1 U = 1 µGy m² per hour = 1 cGy cm² per hour). For low-energy seeds photons below 5 keV are excluded. Outside North America the same measurement is reported as the "
+    },
+    {
+     "text": "reference air kerma rate",
+     "bold": true
+    },
+    {
+     "text": ", the air kerma rate at 1 m in µGy per hour; it is numerically equal to S_K. Old units (milligram radium equivalent, apparent activity) were built on radium and should be converted, not typed into a planning system. The measurement chain from the national standard to the department well chamber is in \"Brachytherapy sources, source strength and calibration\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-trak",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "total reference air kerma (TRAK)",
+     "bold": true
+    },
+    {
+     "text": " is the sum of each source's strength multiplied by its time in the patient. It is the modern replacement for milligram-hours and milligram radium equivalent-hours, which differed by about 7% because they assumed different platinum filtration. ICRU Reports 38 and 89 ask for TRAK to be reported for every gynaecological application. It sounds dry, but it has a physical meaning taught in \"Brachytherapy dose systems and dose specification: Manchester, Paris and the ICRU reports\": for an intracavitary insertion it predicts the volume of tissue that receives a high dose."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-tg43",
+   "content": [
+    {
+     "text": "Older dose calculations started from activity and worked outward with physical constants, assumed one data set per isotope whatever the source design, and went wrong for low-energy seeds. "
+    },
+    {
+     "text": "AAPM Task Group 43",
+     "bold": true
+    },
+    {
+     "text": " (Nath, 1995; updated as TG-43U1 by Rivard, 2004; a 2007 supplement added seed data and a 2017 supplement was written jointly with GEC-ESTRO) replaced this with a "
+    },
+    {
+     "text": "table-based formalism",
+     "bold": true
+    },
+    {
+     "text": " fed by dose distributions measured (mostly with lithium fluoride TLD chips in water-like phantoms) or calculated by Monte Carlo for each source model. The dose rate at distance r and angle θ is "
+    },
+    {
+     "text": "Ḋ(r, θ) = S_K × Λ × [G(r, θ) / G(r₀, θ₀)] × g(r) × F(r, θ)",
+     "bold": true
+    },
+    {
+     "text": ", with the reference point at r₀ = 1 cm on the transverse axis (θ₀ = 90°). A seed model may be used routinely only when its data meet AAPM requirements (independent measurement and Monte Carlo studies, and traceable calibration); qualifying sources are listed on the joint AAPM and IROC Houston source registry."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bps-tg43-table",
+   "caption": "The TG-43 factors in clinical words (values from AAPM TG-43U1 and the AAPM/ESTRO high-energy report)",
+   "rowHeaders": true,
+   "columns": [
+    "Factor",
+    "What it carries",
+    "Typical values"
+   ],
+   "rows": [
+    {
+     "id": "r-bps-sk",
+     "cells": [
+      [
+       {
+        "text": "S_K, air kerma strength"
+       }
+      ],
+      [
+       {
+        "text": "How strong this source is today"
+       }
+      ],
+      [
+       {
+        "text": "Measured at each source change; decays with the half-life"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-lambda",
+     "cells": [
+      [
+       {
+        "text": "Λ, dose rate constant"
+       }
+      ],
+      [
+       {
+        "text": "Dose rate in water at 1 cm per unit S_K, for this source design"
+       }
+      ],
+      [
+       {
+        "text": "About 1.11 cGy per hour per U for HDR iridium-192; about 0.94 to 0.97 for iodine-125 seeds; about 0.69 for palladium-103"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-g",
+     "cells": [
+      [
+       {
+        "text": "G(r, θ), geometry function"
+       }
+      ],
+      [
+       {
+        "text": "Spread of photons with distance for a point or line source, without any tissue effect"
+       }
+      ],
+      [
+       {
+        "text": "Close to 1/r² beyond a few source lengths"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-gr",
+     "cells": [
+      [
+       {
+        "text": "g(r), radial dose function"
+       }
+      ],
+      [
+       {
+        "text": "Attenuation and scatter in water along the transverse axis, normalised to 1 at 1 cm"
+       }
+      ],
+      [
+       {
+        "text": "Iridium-192 stays near 1 out to about 5 cm; iodine-125 about 0.36 at 5 cm; palladium-103 under 0.1 at 5 cm"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bps-f",
+     "cells": [
+      [
+       {
+        "text": "F(r, θ), anisotropy function"
+       }
+      ],
+      [
+       {
+        "text": "How dose varies with angle, mainly lower off the source ends"
+       }
+      ],
+      [
+       {
+        "text": "Below 1 near the long axis; seeds use an averaged 1D anisotropy factor"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bps-tg43-pearl",
+   "content": [
+    {
+     "text": "At 1 cm on the transverse axis, TG-43 reduces to dose rate = S_K × Λ.",
+     "bold": true
+    },
+    {
+     "text": " Everything else is a correction for geometry, water and angle."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-era",
+   "content": [
+    {
+     "text": "Changing the dosimetry changes the dose that a number on a chart means. When the US national seed standard changed in 1999 and TG-43 parameters replaced the old ones, an iodine-125 prostate implant that used to be called "
+    },
+    {
+     "text": "160 Gy",
+     "bold": true
+    },
+    {
+     "text": " was found to deliver what TG-43 calls about "
+    },
+    {
+     "text": "145 Gy",
+     "bold": true
+    },
+    {
+     "text": ": the same implant, a different number. Palladium-103 went the other way: the ABS advised keeping the monotherapy prescription at "
+    },
+    {
+     "text": "125 Gy",
+     "bold": true
+    },
+    {
+     "text": " rather than the 115 Gy used before 2000. So when you compare your results with an older series, first ask which dosimetry it used."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bps-q-tg43",
+   "questionId": "q-bps-tg43"
+  },
+  {
+   "type": "text",
+   "id": "b-bps-tg43-limits",
+   "content": [
+    {
+     "text": "TG-43 places every source at the centre of a large sphere of "
+    },
+    {
+     "text": "water",
+     "bold": true
+    },
+    {
+     "text": ". It ignores tissue composition, air and missing scatter near the skin, the shielding inside applicators, and seeds shielding one another. For iridium-192 the errors are modest: near the skin or chest wall in breast treatment TG-43 overestimates the dose by roughly 4 to 8%, and the tungsten shields of some vaginal applicators reduce the true bladder and rectal dose by about 8 to 25%. For low-energy seeds the errors are large: in prostate implants the TG-43 and Monte Carlo (prostate tissue) D90 values differed by about 9% on average, and by 10% or more in most patients, small calcifications shifted DVH values by up to about 35%, and breast seed implants differed by 4 to 50% from patient to patient."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bps-mbdca",
+   "content": [
+    {
+     "text": "Model-based dose calculation algorithms",
+     "bold": true
+    },
+    {
+     "text": " solve the transport of radiation through the actual patient and applicator. Monte Carlo is the reference; commercial systems use a grid-based Boltzmann solver (Acuros BV) or a collapsed-cone method (ACE). "
+    },
+    {
+     "text": "AAPM TG-186",
+     "bold": true
+    },
+    {
+     "text": " (Beaulieu, 2012) set out how to commission and use them: assign tissues from CT using a standard list of materials, and report "
+    },
+    {
+     "text": "dose to medium in medium",
+     "bold": true
+    },
+    {
+     "text": ". The AAPM working group report on dose calculation (Report 372, 2023) supplies test cases for commissioning the commercial iridium-192 algorithms. Because prescriptions and dose-response data were built on TG-43, the recommendation is to "
+    },
+    {
+     "text": "report the model-based dose alongside the TG-43 dose",
+     "bold": true
+    },
+    {
+     "text": ", not to switch prescriptions silently."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bps-mbdca-trap",
+   "title": "A new algorithm is not a new prescription",
+   "content": [
+    {
+     "text": "Switching a planning system from TG-43 to a model-based algorithm can lower the calculated skin, rib or rectal dose by several per cent without anything changing in the patient. If the team then scales the prescription to restore the old numbers, the delivered dose rises. Keep TG-43 as the prescribing reference until a guideline or an outcome series says otherwise, and record both."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bps-q-era",
+   "questionId": "q-bps-era"
+  },
+  {
+   "type": "question",
+   "id": "b-bps-q-mbdca",
+   "questionId": "q-bps-mbdca"
+  },
+  {
+   "type": "summary",
+   "id": "b-bps-summary",
+   "points": [
+    {
+     "id": "p-bps-1",
+     "text": [
+      {
+       "text": "Brachytherapy is classified by geometry, duration, loading and dose rate; LDR is 0.4 to 2 Gy per hour and HDR over 12 Gy per hour (ICRU 38)."
+      }
+     ]
+    },
+    {
+     "id": "p-bps-2",
+     "text": [
+      {
+       "text": "Iridium-192 dominates HDR because of its specific activity; cobalt-60 lasts five years but needs more shielding; low-energy seeds allow permanent implants and same-day discharge."
+      }
+     ]
+    },
+    {
+     "id": "p-bps-3",
+     "text": [
+      {
+       "text": "The inverse square law controls the dose; radium-equivalent sources stay within about 5% of it to 5 cm, while low-energy seeds fall faster and depend on tissue composition."
+      }
+     ]
+    },
+    {
+     "id": "p-bps-4",
+     "text": [
+      {
+       "text": "Strength is specified as air kerma strength (U) or reference air kerma rate; TRAK replaces milligram-hours."
+      }
+     ]
+    },
+    {
+     "id": "p-bps-5",
+     "text": [
+      {
+       "text": "TG-43: Ḋ = S_K × Λ × G ratio × g(r) × F; it assumes water, so report model-based dose (TG-186) beside it rather than replacing it."
+      }
+     ]
+    },
+    {
+     "id": "p-bps-6",
+     "text": [
+      {
+       "text": "Dosimetry changes rename doses: 160 Gy pre-TG-43 iodine-125 equals about 145 Gy today."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-bps-rate",
+   "stem": "An afterloaded caesium system with high-strength pellets delivers 30 Gy to the prescription point over 6 hours. How does ICRU Report 38 class this treatment?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ultra-low dose rate"
+    },
+    {
+     "key": "B",
+     "text": "Low dose rate"
+    },
+    {
+     "key": "C",
+     "text": "Medium dose rate"
+    },
+    {
+     "key": "D",
+     "text": "High dose rate"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Long continuous treatments feel like the \"low\" end, but ultra-low describes permanent seeds at well under 0.4 Gy per hour.",
+     "B": "Caesium is the classic LDR isotope, so the source suggests LDR, but 5 Gy per hour is above the LDR ceiling of 2 Gy per hour.",
+     "D": "An afterloader suggests HDR, but HDR starts above 12 Gy per hour."
+    },
+    "whyRight": "30 Gy in 6 hours is **5 Gy per hour**, inside the ICRU 38 **medium dose rate** band of 2 to 12 Gy per hour. The class follows the dose rate at the prescription point, not the isotope or the machine. Early MDR caesium treatments that kept LDR total doses gave more late damage, which is why the band is remembered.",
+    "memoryCues": [
+     "LDR 0.4 to 2, MDR 2 to 12, HDR over 12 Gy per hour."
+    ],
+    "allOptions": {
+     "A": "Below LDR; permanent seeds.",
+     "B": "0.4 to 2 Gy per hour.",
+     "C": "2 to 12 Gy per hour.",
+     "D": "Over 12 Gy per hour."
+    },
+    "references": [
+     {
+      "source": "ICRU Report 38 (1985)"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "dose rate"
+   ],
+   "teaches": [
+    "b-bps-rate-table"
+   ]
+  },
+  {
+   "id": "q-bps-hdr-source",
+   "stem": "Why is iridium-192, rather than caesium-137, the standard isotope for a single stepping HDR source?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Its photon energy gives a better depth dose in tissue"
+    },
+    {
+     "key": "B",
+     "text": "Its very high specific activity allows a sub-millimetre source of high strength"
+    },
+    {
+     "key": "C",
+     "text": "Its long half-life avoids frequent source changes"
+    },
+    {
+     "key": "D",
+     "text": "Its decay produces no gamma rays above 100 keV, so shielding is thin"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Energy sounds like the obvious physics answer, but above about 200 keV all these sources give nearly the same dose pattern in tissue.",
+     "C": "Half-life matters for logistics, but iridium-192 lasts only 73.8 days and is changed about every three months; caesium lasts 30 years.",
+     "D": "Iridium-192 does need less lead than caesium or cobalt, but it still emits gammas up to about 1.4 MeV, and shielding is not why it was chosen."
+    },
+    "whyRight": "An HDR source must be **under about 1 mm across and a few millimetres long** yet deliver over 12 Gy per hour. Only a nuclide with **very high specific activity** can be packed that densely, and iridium-192 can be activated in a reactor to far higher activity per gram than caesium-137 allows. Radium and caesium simply cannot reach HDR strength in that size.",
+    "memoryCues": [
+     "HDR = tiny and strong = specific activity.",
+     "Iridium for HDR, seeds for permanent, cobalt for long life."
+    ],
+    "allOptions": {
+     "A": "Radium-equivalent sources all have similar tissue dose patterns.",
+     "B": "Correct.",
+     "C": "Iridium-192 has a short half-life.",
+     "D": "Iridium-192 emits gammas up to about 1.4 MeV."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     },
+     {
+      "source": "Khan FM. The Physics of Radiation Therapy 6e"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "sources"
+   ],
+   "teaches": [
+    "b-bps-hdr-why"
+   ]
+  },
+  {
+   "id": "q-bps-isl",
+   "stem": "With a single HDR dwell position, a point 1 cm from the source receives 8 Gy. Ignoring attenuation and scatter, roughly what does a point 4 cm away on the same axis receive?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2 Gy"
+    },
+    {
+     "key": "B",
+     "text": "1 Gy"
+    },
+    {
+     "key": "C",
+     "text": "0.5 Gy"
+    },
+    {
+     "key": "D",
+     "text": "0.25 Gy"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Dividing by four treats distance as linear; dose falls with the square of the distance.",
+     "B": "Halving three times feels like steep fall-off, but the inverse square law gives a sixteenfold drop at four times the distance.",
+     "D": "This is 1/32 of the dose, as if the distance were nearly six times greater."
+    },
+    "whyRight": "Inverse square law: dose falls by (1/4)² = **1/16**. 8 Gy ÷ 16 = **0.5 Gy**. For a radium-equivalent source such as iridium-192, tissue attenuation and scatter nearly cancel out to about 5 cm, so the estimate is close.",
+    "memoryCues": [
+     "Double the distance, a quarter of the dose; four times the distance, a sixteenth."
+    ],
+    "allOptions": {
+     "A": "Linear fall-off; wrong.",
+     "B": "One eighth; wrong.",
+     "C": "Correct: one sixteenth.",
+     "D": "One thirty-second; wrong."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "calculation"
+   ],
+   "teaches": [
+    "b-bps-isl",
+    "b-bps-isl-table"
+   ]
+  },
+  {
+   "id": "q-bps-lowe",
+   "stem": "An iodine-125 seed sits in fatty tissue instead of water. What happens to the dose at 1 cm, and why?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Almost no change, because Compton scatter depends only on electron density"
+    },
+    {
+     "key": "B",
+     "text": "It roughly halves, because photoelectric absorption depends strongly on atomic number"
+    },
+    {
+     "key": "C",
+     "text": "It doubles, because fat scatters more photons back to the point"
+    },
+    {
+     "key": "D",
+     "text": "It rises slightly, because fat has lower density and attenuates less"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "That reasoning is right for iridium-192 or cobalt-60, where Compton scatter dominates, but not for a 28 keV source.",
+     "C": "Scatter build-up does raise dose at some energies, but at 28 keV absorption, not scatter, governs the dose.",
+     "D": "Lower attenuation sounds like more dose, but the energy absorbed per gram falls more than attenuation gains back."
+    },
+    "whyRight": "At about 28 keV most energy is deposited by the **photoelectric effect**, which rises roughly with the cube of atomic number. Fat has a lower effective atomic number than water, so it absorbs **about half** as much energy per gram at 1 cm. This is why TG-43, which assumes water, can misstate seed doses in prostate, breast and calcified tissue.",
+    "memoryCues": [
+     "Low energy: Z matters. High energy: electron density matters."
+    ],
+    "allOptions": {
+     "A": "True for high-energy sources only.",
+     "B": "Correct.",
+     "C": "Wrong direction.",
+     "D": "Wrong direction."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     },
+     {
+      "source": "Beaulieu L et al. AAPM TG-186. Med Phys 2012"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "low-energy seeds"
+   ],
+   "teaches": [
+    "b-bps-medium"
+   ]
+  },
+  {
+   "id": "q-bps-tg43",
+   "stem": "In the TG-43 formalism, which product gives the dose rate in water at 1 cm on the transverse axis of a source?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Activity × exposure rate constant"
+    },
+    {
+     "key": "B",
+     "text": "Air kerma strength × dose rate constant"
+    },
+    {
+     "key": "C",
+     "text": "Air kerma strength × radial dose function"
+    },
+    {
+     "key": "D",
+     "text": "Dose rate constant × anisotropy function"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "This is the pre-TG-43 approach, starting from activity and a constant; TG-43 abandoned it.",
+     "C": "The radial dose function is set to 1 at 1 cm, so it carries no information at the reference point.",
+     "D": "The anisotropy function is 1 on the transverse axis, and without S_K there is no source strength in the product."
+    },
+    "whyRight": "At r₀ = 1 cm and θ₀ = 90° the geometry ratio, g(r) and F(r, θ) all equal 1, leaving **Ḋ = S_K × Λ**. For an HDR iridium-192 source Λ is about 1.11 cGy per hour per U, so a source of 40,000 U gives about 44,000 cGy per hour at 1 cm.",
+    "memoryCues": [
+     "At the reference point: strength times the constant."
+    ],
+    "allOptions": {
+     "A": "Old method.",
+     "B": "Correct.",
+     "C": "g(1 cm) = 1.",
+     "D": "F = 1 on the transverse axis; no source strength."
+    },
+    "references": [
+     {
+      "source": "Rivard MJ et al. AAPM TG-43U1. Med Phys 2004"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "TG-43"
+   ],
+   "teaches": [
+    "b-bps-tg43",
+    "b-bps-tg43-table"
+   ]
+  },
+  {
+   "id": "q-bps-era",
+   "stem": "You compare your iodine-125 prostate implants, prescribed 145 Gy with TG-43 dosimetry, with a 1990s series prescribed 160 Gy. What is the right reading?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The older series used a 10% higher dose and should be expected to show better control"
+    },
+    {
+     "key": "B",
+     "text": "The two prescriptions describe about the same physical implant; the number changed with the calibration standard and TG-43"
+    },
+    {
+     "key": "C",
+     "text": "The older series must have used palladium-103 seeds"
+    },
+    {
+     "key": "D",
+     "text": "Your implants are underdosed and the prescription should be raised to 160 Gy"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Comparing numbers directly is natural, but the two numbers come from different dosimetry systems.",
+     "C": "Palladium doses are lower, around 115 to 125 Gy, not 160 Gy.",
+     "D": "Raising the TG-43 prescription to 160 Gy would deliver more than the historical implants did."
+    },
+    "whyRight": "AAPM analysis of the change in the US seed standard (1999) and the TG-43 parameters showed that the **historical 160 Gy** iodine-125 prescription corresponds to about **145 Gy** in current dosimetry. The patients received the same physical treatment; only the label changed. Always check the dosimetry era before comparing doses.",
+    "memoryCues": [
+     "160 old = 145 new for iodine-125."
+    ],
+    "allOptions": {
+     "A": "Different dosimetry, not a different dose.",
+     "B": "Correct.",
+     "C": "Wrong isotope.",
+     "D": "Would overdose."
+    },
+    "references": [
+     {
+      "source": "Williamson JF et al. AAPM recommendations on dose prescription for I-125 and Pd-103 (ABS/AAPM 2005)"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 21"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "prostate"
+   ],
+   "teaches": [
+    "b-bps-era"
+   ]
+  },
+  {
+   "id": "q-bps-mbdca",
+   "stem": "Your HDR planning system adds a model-based algorithm (TG-186 compliant). For a breast catheter plan it shows a skin dose 6% lower than TG-43. What should the department do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Raise the prescription by 6% so the skin and target doses match the old plans"
+    },
+    {
+     "key": "B",
+     "text": "Prescribe as before on TG-43 and report the model-based dose alongside it"
+    },
+    {
+     "key": "C",
+     "text": "Abandon the model-based algorithm, since it disagrees with TG-43"
+    },
+    {
+     "key": "D",
+     "text": "Use the model-based dose for the target and TG-43 for the organs"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Matching old numbers feels safe, but it raises the dose actually delivered, as the old plans were already reality.",
+     "C": "Disagreement is expected: TG-43 assumes full water scatter that is missing near the skin.",
+     "D": "Mixing two calculation methods in one plan makes the numbers uninterpretable."
+    },
+    "whyRight": "TG-43 assumes the source sits in unlimited water, so near the skin, where scatter is missing, it **overestimates** the dose. The model-based result is closer to the truth, but prescriptions and toxicity data were built on TG-43. **AAPM TG-186** advises reporting the model-based dose to medium alongside TG-43, keeping TG-43 for prescription until outcome data support a change.",
+    "memoryCues": [
+     "New algorithm, same prescription; report both."
+    ],
+    "allOptions": {
+     "A": "Increases delivered dose.",
+     "B": "Correct.",
+     "C": "Throws away better information.",
+     "D": "Inconsistent."
+    },
+    "references": [
+     {
+      "source": "Beaulieu L et al. AAPM TG-186. Med Phys 2012"
+     },
+     {
+      "source": "AAPM WGDCAB Report 372 (2023)"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "physics",
+    "dose calculation"
+   ],
+   "teaches": [
+    "b-bps-tg43-limits",
+    "b-bps-mbdca"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-bps-rate",
+   "front": "ICRU 38 dose-rate bands?",
+   "back": "LDR 0.4-2 Gy/h; MDR 2-12 Gy/h; HDR over 12 Gy/h (0.2 Gy/min).",
+   "sourceBlockId": "b-bps-rate-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-pdr",
+   "front": "What is PDR brachytherapy?",
+   "back": "Hourly short pulses from one ~37 GBq Ir-192 source, averaging an LDR dose rate over one or more days.",
+   "sourceBlockId": "b-bps-rate-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-afterload",
+   "front": "What did afterloading change?",
+   "back": "Empty applicators placed first, sources loaded later (manually or by machine): staff exposure removed.",
+   "sourceBlockId": "b-bps-afterload",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-props",
+   "front": "Five properties that decide a brachytherapy source?",
+   "back": "Photon energy, half-life, specific activity, physical/chemical form, production and cost.",
+   "sourceBlockId": "b-bps-props",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-ir",
+   "front": "Iridium-192: half-life, mean energy, lead HVL?",
+   "back": "73.8 days; about 0.38 MeV; about 2.5 mm lead.",
+   "sourceBlockId": "b-bps-source-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-co",
+   "front": "Cobalt-60 HDR: advantage and cost?",
+   "back": "Source lasts about 5 years (half-life 5.27 y); needs about four times the lead of Ir-192.",
+   "sourceBlockId": "b-bps-hdr-why",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-radium",
+   "front": "Why was radium abandoned?",
+   "back": "Decay chain makes radon gas (leak hazard) and its 1,600-year half-life made disposal a liability.",
+   "sourceBlockId": "b-bps-radium",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-seeds",
+   "front": "Low-energy seed isotopes and half-lives?",
+   "back": "I-125 59.4 d, Pd-103 17.0 d, Cs-131 9.7 d; photons 20-35 keV.",
+   "sourceBlockId": "b-bps-source-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-isl",
+   "front": "Dose at 2 cm and 5 cm relative to 1 cm (inverse square only)?",
+   "back": "25% at 2 cm; 4% at 5 cm.",
+   "sourceBlockId": "b-bps-isl-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-radeq",
+   "front": "What is a radium-equivalent source?",
+   "back": "Above ~200 keV: attenuation and scatter cancel, dose within ~5% of inverse square from 1 to 5 cm (Co-60, Cs-137, Ir-192, Au-198).",
+   "sourceBlockId": "b-bps-four",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-fat",
+   "front": "I-125 seed in fat vs water at 1 cm?",
+   "back": "About half the dose in fat: photoelectric absorption rises with atomic number.",
+   "sourceBlockId": "b-bps-medium",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-sk",
+   "front": "Define air kerma strength and its unit.",
+   "back": "Air kerma rate in vacuo on the transverse bisector × distance²; U = µGy m²/h = cGy cm²/h.",
+   "sourceBlockId": "b-bps-strength",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-trak",
+   "front": "What is TRAK?",
+   "back": "Total reference air kerma: sum of source strength × time; replaces mg-h; reported per ICRU 38 and 89.",
+   "sourceBlockId": "b-bps-trak",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-tg43eq",
+   "front": "TG-43 2D equation?",
+   "back": "Ḋ(r,θ) = S_K × Λ × [G(r,θ)/G(1 cm, 90°)] × g(r) × F(r,θ).",
+   "sourceBlockId": "b-bps-tg43",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-160",
+   "front": "Historical 160 Gy I-125 prostate prescription in TG-43 terms?",
+   "back": "About 145 Gy (same implant, new standard and parameters).",
+   "sourceBlockId": "b-bps-era",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bps-tg186",
+   "front": "What does AAPM TG-186 recommend?",
+   "back": "Model-based dose calculation with standard tissue assignment; report dose to medium in medium alongside TG-43.",
+   "sourceBlockId": "b-bps-mbdca",
+   "kind": "manual"
+  }
+ ]
+}

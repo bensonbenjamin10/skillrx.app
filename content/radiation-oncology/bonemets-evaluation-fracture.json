@@ -1,0 +1,1768 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "bonemets-evaluation-fracture",
+    "title": "Bone metastases: biology, imaging, fracture risk (Mirels), surgery and bone-targeted drugs",
+    "book": "perez-brady-8e",
+    "chapter": 103,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Mirels score",
+      "Impending pathological fracture",
+      "Bone metastasis imaging",
+      "Postoperative radiation after fixation",
+      "Denosumab and zoledronic acid for bone metastases"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 6494,
+      "to": 6522
+    },
+    "guidelines": [
+      "ASTRO guideline: EBRT for palliation of symptomatic bone metastases (Alcorn, Pract Radiat Oncol 2024)",
+      "ESMO clinical practice guideline: bone health in cancer (Coleman, Ann Oncol 2020)",
+      "NCCN Guidelines: Adult Cancer Pain and Palliative Care (current versions)",
+      "WHO guidelines for the pharmacological and radiotherapeutic management of cancer pain (2019)",
+      "CTCAE v5.0 (NCI, 2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-bmf-mirels",
+    "q-bmf-imaging"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-bmf-bio",
+      "level": 1,
+      "text": "Who gets bone metastases, and why they hurt",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-burden",
+      "content": [
+        {
+          "text": "Bone is the third commonest site of metastasis after lung and liver, and the commonest source of cancer pain. "
+        },
+        {
+          "text": "Breast, prostate and lung cancer",
+          "bold": true
+        },
+        {
+          "text": " account for most cases; at autopsy up to about four in five people dying of these cancers have bone disease. Kidney and thyroid cancer and melanoma also seed bone often, while gastrointestinal cancers do so in only a small minority. Myeloma and lymphoma destroy bone too, but behave differently (see 'Radiation in multiple myeloma: palliative bone doses, cord compression, drug interactions, hemibody, TBI and CAR-T bridging')."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-sites",
+      "content": [
+        {
+          "text": "Deposits favour the "
+        },
+        {
+          "text": "red-marrow skeleton",
+          "bold": true
+        },
+        {
+          "text": ": vertebrae (the lumbar spine most of all), pelvis, ribs, skull and the proximal ends of the femur and humerus. Below the elbow and knee they are rare, and a deposit in a hand or foot should make you think of lung cancer. Some primaries have habits worth knowing: renal cancer and the scapula, breast cancer and the skull, genitourinary cancers and the toes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-prognosis",
+      "content": [
+        {
+          "text": "Survival after bone metastasis depends mostly on the primary and on whether the viscera are involved. With lung cancer the median is about six months; with "
+        },
+        {
+          "text": "bone-only breast or prostate cancer",
+          "bold": true
+        },
+        {
+          "text": " it is commonly two to four years and lengthening as drugs improve. Either way, patients need help for pain, fracture, cord or root compression, hypercalcaemia, immobility, poor sleep and low mood. Every decision in this chapter is a trade between the "
+        },
+        {
+          "text": "expected survival",
+          "bold": true
+        },
+        {
+          "text": " and the burden of treatment. A small group with only a few deposits (the "
+        },
+        {
+          "text": "oligometastatic",
+          "bold": true
+        },
+        {
+          "text": " state described by Hellman and Weichselbaum in 1995) may gain disease control and even survival from ablative treatment; that is covered in 'Bone metastases beyond a single field: SBRT, prophylactic radiation, hemibody irradiation and radiopharmaceuticals'."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-cycle",
+      "content": [
+        {
+          "text": "Tumour cells do not dissolve bone themselves. They release signals ("
+        },
+        {
+          "text": "RANKL",
+          "bold": true
+        },
+        {
+          "text": ", parathyroid hormone-related peptide, interleukins 1 and 6, TGF-beta and others) that switch on osteoclasts. RANKL on osteoblasts and stromal cells binds RANK on osteoclast precursors and drives them to mature; osteoprotegerin is the natural decoy that blocks it. Resorbed bone then releases growth factors that feed the tumour, a "
+        },
+        {
+          "text": "vicious cycle",
+          "bold": true
+        },
+        {
+          "text": ". This is why drugs aimed at the osteoclast (bisphosphonates, denosumab) reduce skeletal events, and it is one explanation for why a modest radiation dose relieves pain long before the tumour shrinks."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bmf-lytic",
+      "caption": "How the lesion looks, by primary (most deposits are mixed)",
+      "rowHeaders": true,
+      "columns": [
+        "Appearance",
+        "Typical primaries",
+        "What it changes"
+      ],
+      "rows": [
+        {
+          "id": "r-bmf-lyt",
+          "cells": [
+            [
+              {
+                "text": "Mainly lytic"
+              }
+            ],
+            [
+              {
+                "text": "Breast, lung, kidney, thyroid, melanoma; myeloma (purely lytic)"
+              }
+            ],
+            [
+              {
+                "text": "Higher fracture risk; bone scan can miss aggressive lytic disease and myeloma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-bla",
+          "cells": [
+            [
+              {
+                "text": "Mainly blastic (sclerotic)"
+              }
+            ],
+            [
+              {
+                "text": "Prostate; some breast cancers; carcinoid"
+              }
+            ],
+            [
+              {
+                "text": "Bone scan shows it well; radionuclides that follow bone formation work best here"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-mix",
+          "cells": [
+            [
+              {
+                "text": "Mixed"
+              }
+            ],
+            [
+              {
+                "text": "Most other solid tumours"
+              }
+            ],
+            [
+              {
+                "text": "Judge fracture risk on the lytic part and the cortex"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-pain",
+      "content": [
+        {
+          "text": "Bone pain has several sources at once: chemical irritation from osteoclast activity and tumour cytokines, nerve growth factor and direct nerve injury, stretching of the periosteum, and mechanical failure of weakened bone. The pattern helps at the bedside. "
+        },
+        {
+          "text": "Biological pain",
+          "bold": true
+        },
+        {
+          "text": " is constant and worse at night. "
+        },
+        {
+          "text": "Mechanical pain",
+          "bold": true
+        },
+        {
+          "text": " comes with loading (standing on a femoral or acetabular lesion, sitting on a sacral or ischial one) and warns of fracture or instability. "
+        },
+        {
+          "text": "Neuropathic pain",
+          "bold": true
+        },
+        {
+          "text": " follows a dermatome, burns or shoots, and comes from a root or plexus. Radiating pain is not always neuropathic: spasm in muscles attached near a hip deposit can refer pain to the knee."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-complicated",
+      "content": [
+        {
+          "text": "Trials and guidelines split metastases into "
+        },
+        {
+          "text": "uncomplicated",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "complicated",
+          "bold": true
+        },
+        {
+          "text": ". A complicated metastasis has a pathological fracture (present or impending), compression of the cord or cauda equina, a neuropathic pain component, a significant soft-tissue mass, or has had surgery. Most randomised fractionation trials enrolled uncomplicated lesions, so their conclusions apply there; complicated lesions need individual decisions, often with a surgeon."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bmf-pearl-types",
+      "content": [
+        {
+          "text": "Name the pain before you treat it.",
+          "bold": true
+        },
+        {
+          "text": " Biological pain responds to radiation; mechanical pain needs a surgeon or cement as well; neuropathic pain may need a longer course and adjuvant analgesics."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bmf-q-complicated",
+      "questionId": "q-bmf-complicated"
+    },
+    {
+      "type": "question",
+      "id": "b-bmf-q-mech",
+      "questionId": "q-bmf-mech"
+    },
+    {
+      "type": "heading",
+      "id": "h-bmf-imaging",
+      "level": 1,
+      "text": "Finding the lesion and measuring the pain",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-exam",
+      "content": [
+        {
+          "text": "Start with the examination. Press along the spine, pelvis and long bones: "
+        },
+        {
+          "text": "point tenderness",
+          "bold": true
+        },
+        {
+          "text": " usually sits over the deposit, and one very painful site often hides others that the patient has stopped mentioning. Examine the nervous system in anyone with spinal disease, looking for early cord, cauda equina or root compression (see 'Metastatic spinal cord compression: recognition, steroids, surgery and radiation dose')."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bmf-modalities",
+      "caption": "Imaging bone metastases: what each test does well and where it fails",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Strength",
+        "Limitation"
+      ],
+      "rows": [
+        {
+          "id": "r-bmf-bs",
+          "cells": [
+            [
+              {
+                "text": "Technetium-99m bone scan"
+              }
+            ],
+            [
+              {
+                "text": "Cheap whole-skeleton survey; good for blastic disease (prostate, breast)"
+              }
+            ],
+            [
+              {
+                "text": "Shows bone formation, not tumour: misses purely lytic disease and myeloma; false positives with arthritis, trauma, Paget disease; healing after treatment can look like progression (flare)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-xr",
+          "cells": [
+            [
+              {
+                "text": "Plain radiograph"
+              }
+            ],
+            [
+              {
+                "text": "First test for a tender spot or a hot spot on scan; judges cortical loss in long bones"
+              }
+            ],
+            [
+              {
+                "text": "About 30 to 50% of mineral must be lost before a lesion shows"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-ct",
+          "cells": [
+            [
+              {
+                "text": "CT"
+              }
+            ],
+            [
+              {
+                "text": "Cortical destruction, fracture risk, soft-tissue extent; guides biopsy; planning"
+              }
+            ],
+            [
+              {
+                "text": "Poor at marrow disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-mri",
+          "cells": [
+            [
+              {
+                "text": "MRI (T1, STIR, contrast)"
+              }
+            ],
+            [
+              {
+                "text": "Best for marrow and the spine (sensitivity over 90%); shows epidural disease; separates malignant from osteoporotic collapse"
+              }
+            ],
+            [
+              {
+                "text": "Too long and costly for screening the whole skeleton in most centres"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-pet",
+          "cells": [
+            [
+              {
+                "text": "PET-CT (FDG; sodium fluoride; PSMA, fluciclovine or choline for prostate; DOTATATE for neuroendocrine)"
+              }
+            ],
+            [
+              {
+                "text": "Most sensitive whole-body tests; PSMA and DOTATATE are tumour-specific"
+              }
+            ],
+            [
+              {
+                "text": "FDG is weaker for sclerotic deposits and the skull (brain uptake); cost and access"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bmf-img-acetab",
+      "kind": "scan",
+      "asset": {
+        "sha256": "5cff74275d789fbe6d1fdf386a4632bb16094b661fce8632b743240b599fc6a2",
+        "width": 744,
+        "height": 432
+      },
+      "alt": "Six panels of one pelvis. Top row: a frontal pelvic radiograph with a lytic area in the right acetabulum, then coronal and sagittal CT slices showing the bone loss around the right hip socket in detail. Bottom row: a coronal MRI with abnormal signal filling the right acetabulum, then a frontal radiograph and an oblique view of the same hip months later, with denser, more uniform bone where the lytic area was.",
+      "caption": "Breast cancer metastasis in the right acetabulum seen four ways: radiograph (A), coronal and sagittal CT (B, C) and coronal MRI (D). CT shows how much cortex is left; MRI shows how far the tumour fills the marrow. Panels E and F, three months after radiation and denosumab, show the lesion recalcified without surgery.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Lytic acetabular metastasis on radiograph, CT and MRI, and recalcification after radiation and denosumab (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8870648/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Cancers (Basel) 2022;14(4):893, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-biopsy",
+      "content": [
+        {
+          "text": "Biopsy a bone lesion when it is the "
+        },
+        {
+          "text": "first sign of metastatic disease",
+          "bold": true
+        },
+        {
+          "text": ", when the primary is unknown, when the cancer has been in remission for years, or when the picture is unusual (a solitary lesion, a second cancer possible, a benign mimic such as an insufficiency fracture). CT guidance is usual. In India, remember "
+        },
+        {
+          "text": "tuberculosis",
+          "bold": true
+        },
+        {
+          "text": " as a mimic of a destructive vertebral or pelvic lesion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-painscore",
+      "content": [
+        {
+          "text": "Doctors underestimate cancer pain, and patients under-report it, sometimes from fear of addiction or of seeming ungrateful. Measure it. The "
+        },
+        {
+          "text": "Brief Pain Inventory",
+          "bold": true
+        },
+        {
+          "text": " records the worst, least and average pain on a 0 to 10 scale and how much pain interferes with daily life; record the oral morphine equivalent dose alongside. The same scale before and after treatment is what turns 'feels a bit better' into a response."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-analgesia",
+      "content": [
+        {
+          "text": "Radiation takes days to weeks to work, so analgesia comes first. Give drugs "
+        },
+        {
+          "text": "by the clock",
+          "bold": true
+        },
+        {
+          "text": ", not on demand, stepping from paracetamol or an NSAID to a strong opioid as needed; scheduled analgesia controls pain in roughly three quarters of patients. Prescribe a "
+        },
+        {
+          "text": "laxative with every opioid",
+          "bold": true
+        },
+        {
+          "text": ", warn about nausea and drowsiness, and add gabapentin, pregabalin, amitriptyline or duloxetine for a neuropathic component. NSAIDs and a short steroid course help inflammatory bone pain; watch the kidneys and the stomach."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-bmf-india-morphine",
+      "content": [
+        {
+          "text": "Oral morphine is cheap and effective, yet for years most Indian patients could not get it because each state licensed it separately. The "
+        },
+        {
+          "text": "Narcotic Drugs and Psychotropic Substances (Amendment) Act 2014",
+          "bold": true
+        },
+        {
+          "text": " created a single route: "
+        },
+        {
+          "text": "Recognised Medical Institutions",
+          "bold": true
+        },
+        {
+          "text": " can now stock and prescribe essential narcotic drugs (morphine, fentanyl, methadone) under one approval. Check that your hospital is recognised, and link patients to a palliative care service under the "
+        },
+        {
+          "text": "National Programme for Palliative Care",
+          "bold": true
+        },
+        {
+          "text": " so that analgesia continues near home after the radiation course."
+        }
+      ],
+      "sources": [
+        "Narcotic Drugs and Psychotropic Substances (Amendment) Act, 2014, Government of India",
+        "National Programme for Palliative Care, Ministry of Health and Family Welfare, Government of India"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bmf-trap-scan",
+      "title": "Where people go wrong: reading a worse bone scan as progression",
+      "content": [
+        {
+          "text": "Two to three months after effective systemic treatment, a bone scan can show brighter or even new spots as lesions heal and form new bone (the "
+        },
+        {
+          "text": "flare phenomenon",
+          "bold": true
+        },
+        {
+          "text": "). Do not call progression on the scan alone in that window: check symptoms, markers (for example PSA) and CT or MRI, and repeat the scan later."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bmf-q-imaging",
+      "questionId": "q-bmf-imaging"
+    },
+    {
+      "type": "heading",
+      "id": "h-bmf-fracture",
+      "level": 1,
+      "text": "Fracture risk, fixation and procedures",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-fx-why",
+      "content": [
+        {
+          "text": "A pathological fracture of a weight-bearing bone can end a patient's independence and shorten life. Fixing an "
+        },
+        {
+          "text": "impending",
+          "bold": true
+        },
+        {
+          "text": " fracture is simpler, safer and gives a better result than repairing one that has happened. The femur accounts for about two thirds of pathological fractures that need surgery, and the "
+        },
+        {
+          "text": "peritrochanteric",
+          "bold": true
+        },
+        {
+          "text": " region is where a fracture does most harm, so the threshold to fix is lowest there. The humerus and the vertebrae need attention too."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-fx-size",
+      "content": [
+        {
+          "text": "Size and cortical loss predict fracture. In older plain-film series, femoral lesions of 2.5 cm or more, or destroying more than half the cortex, fractured often (about four in five when three quarters of the cortex was gone). The Dutch Bone Metastasis Study analysis by "
+        },
+        {
+          "text": "van der Linden (2004)",
+          "bold": true
+        },
+        {
+          "text": " found one measure that worked best: "
+        },
+        {
+          "text": "axial cortical involvement over 30 mm",
+          "bold": true
+        },
+        {
+          "text": " in the femur carried a fracture risk of about 23%, against about 3% at 30 mm or less. Lesions in the medial and inferior femoral neck weaken the bone most."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bmf-mirels",
+      "caption": "Mirels score (1989): add the four items; total 4 to 12",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "1 point",
+        "2 points",
+        "3 points"
+      ],
+      "rows": [
+        {
+          "id": "r-bmf-mir-site",
+          "cells": [
+            [
+              {
+                "text": "Site"
+              }
+            ],
+            [
+              {
+                "text": "Upper limb"
+              }
+            ],
+            [
+              {
+                "text": "Lower limb"
+              }
+            ],
+            [
+              {
+                "text": "Peritrochanteric"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-mir-pain",
+          "cells": [
+            [
+              {
+                "text": "Pain"
+              }
+            ],
+            [
+              {
+                "text": "Mild"
+              }
+            ],
+            [
+              {
+                "text": "Moderate"
+              }
+            ],
+            [
+              {
+                "text": "Functional (with use or loading)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-mir-type",
+          "cells": [
+            [
+              {
+                "text": "Lesion type"
+              }
+            ],
+            [
+              {
+                "text": "Blastic"
+              }
+            ],
+            [
+              {
+                "text": "Mixed"
+              }
+            ],
+            [
+              {
+                "text": "Lytic"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-mir-size",
+          "cells": [
+            [
+              {
+                "text": "Size (share of the bone's diameter)"
+              }
+            ],
+            [
+              {
+                "text": "Under one third"
+              }
+            ],
+            [
+              {
+                "text": "One third to two thirds"
+              }
+            ],
+            [
+              {
+                "text": "Over two thirds"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-mirels-read",
+      "content": [
+        {
+          "text": "Reading the score: "
+        },
+        {
+          "text": "9 or more",
+          "bold": true
+        },
+        {
+          "text": " means an impending fracture, and prophylactic fixation should be discussed (fracture risk about a third at 9, and higher above it). "
+        },
+        {
+          "text": "8",
+          "bold": true
+        },
+        {
+          "text": " is borderline (about 15%); use judgement and the CT. "
+        },
+        {
+          "text": "7 or less",
+          "bold": true
+        },
+        {
+          "text": " carries a low risk (around 4% in Mirels' series), and radiation alone is reasonable. The score is sensitive but not specific: many lesions scoring 9 never fracture, so it is a prompt for a surgical opinion, not an order to operate. For a long femoral lesion, the "
+        },
+        {
+          "text": "30 mm axial cortical rule",
+          "bold": true
+        },
+        {
+          "text": " is a useful second check, and CT-based estimates of bone strength are increasingly used."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-bmf-mirels-mn",
+      "mnemonic": "Mirels is 'SPLiT' at 9",
+      "expansion": [
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "ite, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "ain, "
+        },
+        {
+          "text": "L",
+          "bold": true
+        },
+        {
+          "text": "esion type, s"
+        },
+        {
+          "text": "i",
+          "bold": true
+        },
+        {
+          "text": "ze: score each 1 to 3, total of 9 or more means "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "alk to the orthopaedic surgeon before radiation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-surgery",
+      "content": [
+        {
+          "text": "The operation depends on where the bone has failed, and on whether the patient will live long enough to benefit (prognostic tools such as "
+        },
+        {
+          "text": "PATHFx",
+          "bold": true
+        },
+        {
+          "text": " or the SPRING model help). Femoral neck: arthroplasty or a proximal femoral endoprosthesis, because a fixation device will not heal through tumour. Intertrochanteric and shaft lesions: a "
+        },
+        {
+          "text": "long cephalomedullary nail",
+          "bold": true
+        },
+        {
+          "text": " that protects the whole femur. Extensive proximal destruction: endoprosthetic replacement. Proximal humerus: often a prosthesis; humeral shaft: nail or plate, with care for the radial nerve. Most pelvic lesions need no surgery, except the "
+        },
+        {
+          "text": "acetabulum",
+          "bold": true
+        },
+        {
+          "text": ", where load-bearing reconstruction may be needed. Bone cement is often used to fill defects."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bmf-img-nail",
+      "kind": "scan",
+      "asset": {
+        "sha256": "e6562c4fbbba8f186827ab5efa8eb6caa6bc439394d8b7e8a20d80b8109f537e",
+        "width": 799,
+        "height": 281
+      },
+      "alt": "Three pelvic and hip radiographs. The first shows patchy dense and mottled bone throughout the lower spine, pelvis and both upper femurs, with the right upper femur extensively involved. The second, after surgery, shows a long metal nail down the right femoral shaft with a screw up into the femoral neck. The third is a closer view of the right hip with the nail in place and a thin broken drill fragment lying inside the marrow canal.",
+      "caption": "Widespread prostate cancer metastases (A) with extensive involvement of the right peritrochanteric femur and mechanical pain. The femur was stabilised with a long cephalomedullary nail (B, C) so the whole bone is protected; panel C also shows a broken drill fragment left in the canal. Postoperative radiation should cover the whole length of the nail once the wound heals.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Peritrochanteric prostate cancer metastases before and after cephalomedullary nailing (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8870648/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Cancers (Basel) 2022;14(4):893, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-postop",
+      "content": [
+        {
+          "text": "Radiate after fixation.",
+          "bold": true
+        },
+        {
+          "text": " Hardware stabilises the bone but leaves tumour behind, which can grow, loosen the implant and cause pain. In the University of Kansas series (Townsend, IJROBP 1995) patients given postoperative radiation more often regained normal function (about 53% vs 11%) and needed a second operation less often (about 3% vs 15%); survival was also longer, though selection explains part of that. Start once the wound has healed (about 2 to 4 weeks), cover the "
+        },
+        {
+          "text": "whole length of the implant",
+          "bold": true
+        },
+        {
+          "text": " with a margin, and use a course such as 20 Gy in 5 or 30 Gy in 10 (the RCR 2024 guidance also accepts 8 Gy in 1). ASTRO's 2024 guideline recommends postoperative radiation for non-spine bone metastases that needed surgery."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-cement",
+      "content": [
+        {
+          "text": "In the spine, "
+        },
+        {
+          "text": "vertebroplasty",
+          "bold": true
+        },
+        {
+          "text": " (cement injected through a needle) and "
+        },
+        {
+          "text": "kyphoplasty",
+          "bold": true
+        },
+        {
+          "text": " (a balloon first restores some height, then cement fills the cavity) relieve pain from a collapsed or painful vertebral body within a day or two, including after earlier radiation. Cement can leak into the canal, so retropulsed bone, epidural tumour and collapse to under a third of the original height are relative contraindications; serious complications are uncommon but real (in one review of 987 patients, 5 deaths and 19 other serious events). Kyphoplasty may suit a vertebra with a deficient wall. "
+        },
+        {
+          "text": "Radiofrequency ablation",
+          "bold": true
+        },
+        {
+          "text": " works best for lytic or mixed tumour and "
+        },
+        {
+          "text": "cryoablation",
+          "bold": true
+        },
+        {
+          "text": " for larger or sclerotic lesions, with temperature monitoring near the cord and nerves. These procedures do not treat the tumour: ASTRO states that augmentation does not remove the need for radiation in appropriate patients. Stability scoring of the spine (SINS) is in 'Spinal metastases: SINS, NOMS, prognosis, spine SBRT and reirradiation'."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-bmf-alg-longbone",
+      "title": "Painful long-bone metastasis: fix first or radiate?",
+      "nodes": [
+        {
+          "id": "n-fx",
+          "text": "Is the bone already fractured?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-fit"
+            },
+            {
+              "label": "No",
+              "to": "n-score"
+            }
+          ]
+        },
+        {
+          "id": "n-score",
+          "text": "Mirels 9 or more, or femoral axial cortical involvement over 30 mm?",
+          "branches": [
+            {
+              "label": "Yes (impending fracture)",
+              "to": "n-fit"
+            },
+            {
+              "label": "No (Mirels 8 or less)",
+              "outcome": "Radiation alone (8 Gy in 1 for most); protect weight bearing if Mirels is 8 or pain is mechanical; review if pain does not settle."
+            }
+          ]
+        },
+        {
+          "id": "n-fit",
+          "text": "Fit for surgery, with an expected survival of more than a few weeks?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Orthopaedic fixation or replacement, then postoperative radiation to the whole implant once the wound heals."
+            },
+            {
+              "label": "No",
+              "outcome": "Radiation for pain (single fraction), splint or traction, analgesia, and a frank talk about goals."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bmf-trap-rtalone",
+      "title": "Where people go wrong: radiating an impending femoral fracture and sending the patient home",
+      "content": [
+        {
+          "text": "Radiation relieves pain but does not make bone stronger for weeks to months; recalcification is slow. A patient with a lytic peritrochanteric lesion and pain on walking (Mirels 11 or 12) who is radiated and allowed to bear weight may fracture during or soon after the course. Get the orthopaedic opinion first, and if surgery is not possible, limit weight bearing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bmf-q-mirels",
+      "questionId": "q-bmf-mirels"
+    },
+    {
+      "type": "question",
+      "id": "b-bmf-q-postop",
+      "questionId": "q-bmf-postop"
+    },
+    {
+      "type": "question",
+      "id": "b-bmf-q-vertebro",
+      "questionId": "q-bmf-vertebro"
+    },
+    {
+      "type": "heading",
+      "id": "h-bmf-systemic",
+      "level": 1,
+      "text": "Systemic and bone-targeted drugs alongside radiation",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-sys-why",
+      "content": [
+        {
+          "text": "Because most patients have many deposits, systemic treatment reaches sites that radiation cannot. "
+        },
+        {
+          "text": "Hormonal therapy",
+          "bold": true
+        },
+        {
+          "text": " palliates breast and prostate cancer with little toxicity; in an MRC trial in metastatic prostate cancer, deferring androgen deprivation roughly doubled serious complications such as fracture and cord compression. Chemotherapy palliates too: mitoxantrone with prednisone relieved pain more often than prednisone alone (about 29% vs 12%, Tannock 1996), and docetaxel improved survival and bone pain in TAX327. Modern targeted drugs, immunotherapy and androgen-receptor inhibitors have widened this further. Judging bone response on imaging is slow and unreliable (recalcification takes six months or more), so pain and function are the practical measures."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-concurrent",
+      "content": [
+        {
+          "text": "Concurrent chemotherapy and palliative radiation are seldom needed and add toxicity, especially with radiosensitising drugs or large fields over bowel and marrow. For most painful bone deposits, give the single fraction between cycles. Check specific drug interactions (for example targeted agents with known radiation recall or bowel toxicity) with the medical oncologist."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-bisphos",
+      "content": [
+        {
+          "text": "Bisphosphonates",
+          "bold": true
+        },
+        {
+          "text": " are pyrophosphate analogues that bind bone mineral and poison the osteoclasts that resorb it; the nitrogen-containing ones (zoledronic acid, pamidronate, ibandronate) block farnesyl diphosphate synthase. In breast cancer, monthly pamidronate reduced skeletal-related events (fracture, cord compression, hypercalcaemia, or the need for radiation or surgery to bone) and pain, and halved the need for palliative radiation. In other solid tumours (773 patients, mostly lung cancer), zoledronic acid 4 mg did not significantly lower the share with an event (about 38% vs 44%) but did delay the first event (about 230 vs 163 days; Rosen, JCO 2003). Clodronate improved survival in men starting hormones for metastatic prostate cancer in the MRC PR05 trial."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-deno",
+      "content": [
+        {
+          "text": "Denosumab",
+          "bold": true
+        },
+        {
+          "text": " 120 mg under the skin every 4 weeks is an antibody against RANKL. In head-to-head trials in breast and prostate cancer it delayed the first skeletal-related event more than zoledronic acid, without a survival difference. Zoledronic acid 4 mg IV (over at least 15 minutes, dose-reduced for renal impairment) every 3 to 4 weeks, or "
+        },
+        {
+          "text": "every 12 weeks",
+          "bold": true
+        },
+        {
+          "text": " after the first few months (non-inferior in CALGB 70604), remains a good, cheaper choice. These drugs reduce events but are not analgesics for an acute painful site: a painful deposit still needs radiation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bmf-bta-safety",
+      "caption": "Safety checks before and during bone-targeted therapy",
+      "rowHeaders": true,
+      "columns": [
+        "Risk",
+        "Which drug",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-bmf-onj",
+          "cells": [
+            [
+              {
+                "text": "Osteonecrosis of the jaw (medication-related; about 1 to 2% over a few years)"
+              }
+            ],
+            [
+              {
+                "text": "Both; higher with long use, dental extraction, poor oral health; slightly more with denosumab"
+              }
+            ],
+            [
+              {
+                "text": "Dental review and treatment before starting; avoid extractions on treatment; report exposed bone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-ren",
+          "cells": [
+            [
+              {
+                "text": "Kidney injury"
+              }
+            ],
+            [
+              {
+                "text": "Zoledronic acid (renally excreted)"
+              }
+            ],
+            [
+              {
+                "text": "Creatinine before each dose; reduce dose or slow infusion; denosumab needs no renal adjustment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-ca",
+          "cells": [
+            [
+              {
+                "text": "Hypocalcaemia"
+              }
+            ],
+            [
+              {
+                "text": "Denosumab more than zoledronic acid, worst in renal failure"
+              }
+            ],
+            [
+              {
+                "text": "Calcium and vitamin D supplements; check calcium"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmf-reb",
+          "cells": [
+            [
+              {
+                "text": "Rebound bone loss and vertebral fractures after stopping"
+              }
+            ],
+            [
+              {
+                "text": "Denosumab"
+              }
+            ],
+            [
+              {
+                "text": "Do not stop abruptly without a plan; consider a bisphosphonate"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bmf-repair",
+      "content": [
+        {
+          "text": "Radiation and bone-targeted drugs work together on bone repair. Small prospective series of radiation with ibandronate or pamidronate reported high pain response and visible recalcification of lytic lesions over the following months (bone density at the site rose substantially by 10 months in one series). Recalcification after radiation alone usually takes "
+        },
+        {
+          "text": "3 to 6 months",
+          "bold": true
+        },
+        {
+          "text": ", which is why weight bearing on a weakened bone needs care during that time."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-bmf-india-bta",
+      "content": [
+        {
+          "text": "Generic "
+        },
+        {
+          "text": "zoledronic acid",
+          "bold": true
+        },
+        {
+          "text": " is inexpensive in India and is the usual bone-targeted drug; the 12-weekly schedule halves visits and cost once the patient is stable. Denosumab costs more, though biosimilars have lowered the price. Oral and dental disease is common, so arrange a "
+        },
+        {
+          "text": "dental check",
+          "bold": true
+        },
+        {
+          "text": " before the first dose, and check calcium and creatinine where follow-up is far from the treating centre."
+        }
+      ],
+      "sources": [
+        "Himelstein AL et al. CALGB 70604. JAMA 2017;317(1):48-58",
+        "National Programme for Palliative Care, Ministry of Health and Family Welfare, Government of India"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bmf-pearl-bta",
+      "content": [
+        {
+          "text": "Bone drugs prevent events; radiation treats the painful site.",
+          "bold": true
+        },
+        {
+          "text": " Start a bone-targeted agent for most patients with bone metastases and a reasonable prognosis, and still radiate the deposit that hurts."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bmf-q-deno",
+      "questionId": "q-bmf-deno"
+    },
+    {
+      "type": "summary",
+      "id": "b-bmf-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Breast, prostate and lung cause most bone metastases; red-marrow sites, lumbar spine most often."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Tumour drives osteoclasts through RANKL; the bone, not the tumour cell, is dissolved."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Uncomplicated vs complicated (fracture, compression, neuropathic pain, soft-tissue mass, post-surgery) decides how much evidence applies."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Bone scan for blastic disease and survey; MRI for marrow and spine; CT for cortex and fracture risk; PET most sensitive."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Mirels 9 or more (or femoral axial cortex over 30 mm): surgical opinion before radiation."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "After fixation, radiate the whole implant once the wound heals (Townsend; ASTRO 2024)."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Cement and ablation relieve pain but do not replace radiation."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Zoledronic acid or denosumab reduce skeletal events; dental check first; zoledronate every 12 weeks is non-inferior."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-bmf-complicated",
+      "stem": "Which bone metastasis is 'uncomplicated' in the sense used by the fractionation trials?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A painful L3 vertebral deposit with no epidural disease, no fracture and no radicular pain"
+        },
+        {
+          "key": "B",
+          "text": "A lytic femoral lesion after intramedullary nailing"
+        },
+        {
+          "key": "C",
+          "text": "A rib deposit with a 5 cm soft-tissue mass and intercostal neuralgia"
+        },
+        {
+          "key": "D",
+          "text": "A T8 deposit with epidural tumour touching the cord"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fixation removes the fracture risk, but a post-surgical site counts as complicated and needs a fractionated course over the whole implant.",
+          "C": "Ribs are a simple site, but the soft-tissue mass and the neuropathic pain each make it complicated.",
+          "D": "No neurological deficit yet, but epidural disease threatening the cord makes it complicated."
+        },
+        "whyRight": "An **uncomplicated** metastasis is painful bone disease without fracture (actual or impending), cord or cauda equina compression, neuropathic pain, a soft-tissue mass or prior surgery. The single-versus-multiple fraction trials mostly enrolled these lesions.",
+        "memoryCues": [
+          "Complicated = fracture, compression, nerve pain, mass, or surgery."
+        ],
+        "allOptions": {
+          "A": "Correct: painful bone only.",
+          "B": "Post-operative: complicated.",
+          "C": "Mass and neuropathic pain: complicated.",
+          "D": "Epidural disease: complicated."
+        },
+        "references": [
+          {
+            "source": "Dennis K et al. Clin Oncol 2013"
+          },
+          {
+            "source": "Alcorn SR et al. ASTRO guideline. Pract Radiat Oncol 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "definitions",
+        "palliation"
+      ],
+      "teaches": [
+        "b-bmf-complicated"
+      ]
+    },
+    {
+      "id": "q-bmf-mech",
+      "stem": "A man with prostate cancer has pain in the left hip that is absent at rest and severe when he stands. Radiographs show a mixed lesion in the left femoral neck. What does the pattern of pain mainly suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neuropathic pain from the femoral nerve"
+        },
+        {
+          "key": "B",
+          "text": "Mechanical weakness with fracture risk"
+        },
+        {
+          "key": "C",
+          "text": "Pain flare after radiation"
+        },
+        {
+          "key": "D",
+          "text": "Referred pain from a lumbar root"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Hip pain can radiate, but neuropathic pain is burning or shooting along a nerve, not tied to standing.",
+          "C": "Flare follows radiation within days; he has not been treated.",
+          "D": "Root pain follows a dermatome and is often worse with spinal movement, not hip loading."
+        },
+        "whyRight": "Pain on **loading** that settles at rest is **mechanical**: the bone is failing under weight. It is a warning of fracture (it scores 3 for pain in Mirels) and calls for an orthopaedic opinion, not just radiation.",
+        "memoryCues": [
+          "Pain on loading = bone failing."
+        ],
+        "allOptions": {
+          "A": "Wrong pattern.",
+          "B": "Correct.",
+          "C": "No treatment yet.",
+          "D": "Wrong distribution."
+        },
+        "references": [
+          {
+            "source": "Mirels H. Clin Orthop Relat Res 1989"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "assessment",
+        "fracture"
+      ],
+      "teaches": [
+        "b-bmf-pain"
+      ]
+    },
+    {
+      "id": "q-bmf-imaging",
+      "stem": "A woman with breast cancer has persistent thoracic back pain with point tenderness over T9. Her bone scan is normal. Which test is most useful next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat the bone scan in 3 months"
+        },
+        {
+          "key": "B",
+          "text": "MRI of the whole spine"
+        },
+        {
+          "key": "C",
+          "text": "Plain radiograph only"
+        },
+        {
+          "key": "D",
+          "text": "Serum alkaline phosphatase"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Waiting assumes the scan is reliable, but bone scans miss purely lytic and marrow disease.",
+          "C": "A radiograph is cheap, but 30 to 50% of mineral must be lost before it shows anything.",
+          "D": "Alkaline phosphatase rises with bone formation and can be normal in lytic disease."
+        },
+        "whyRight": "**MRI** is the most sensitive test for marrow and vertebral disease (sensitivity over 90%) and also shows epidural extension. A bone scan depends on osteoblastic reaction and can be falsely normal in aggressive lytic deposits.",
+        "memoryCues": [
+          "Bone scan sees bone forming; MRI sees marrow."
+        ],
+        "allOptions": {
+          "A": "False reassurance.",
+          "B": "Correct.",
+          "C": "Insensitive.",
+          "D": "Insensitive for lytic disease."
+        },
+        "references": [
+          {
+            "source": "Hamaoka T et al. J Clin Oncol 2004"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "imaging"
+      ],
+      "teaches": [
+        "b-bmf-modalities"
+      ]
+    },
+    {
+      "id": "q-bmf-mirels",
+      "stem": "A 58-year-old with lung cancer has a lytic lesion in the mid-shaft of the right femur, involving about half the bone's diameter, with moderate pain. What is the Mirels score and the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "7; radiation alone"
+        },
+        {
+          "key": "B",
+          "text": "9; orthopaedic opinion on prophylactic fixation before radiation"
+        },
+        {
+          "key": "C",
+          "text": "10; amputation"
+        },
+        {
+          "key": "D",
+          "text": "8; radiation and full weight bearing"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The lesion is lytic (3) and in the lower limb, so the score cannot be as low as 7.",
+          "C": "Even a high score leads to fixation, not amputation.",
+          "D": "Scoring the lesion as mixed gives 8, but it is lytic (3), so the total is 9; full weight bearing would also be unsafe."
+        },
+        "whyRight": "Site lower limb 2 (femoral shaft, not the peritrochanteric region), pain moderate 2, lytic 3, one third to two thirds of the diameter 2: total **9**. A score of 9 or more means an **impending fracture**: get a surgical opinion on fixation, then radiate the whole implant.",
+        "memoryCues": [
+          "9 or more: fix first, then radiate."
+        ],
+        "allOptions": {
+          "A": "Miscount.",
+          "B": "Correct.",
+          "C": "Not indicated.",
+          "D": "Miscount and unsafe advice."
+        },
+        "references": [
+          {
+            "source": "Mirels H. Clin Orthop Relat Res 1989"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fracture",
+        "scoring"
+      ],
+      "teaches": [
+        "b-bmf-mirels",
+        "b-bmf-mirels-read"
+      ]
+    },
+    {
+      "id": "q-bmf-postop",
+      "stem": "After intramedullary nailing of a pathological femoral shaft fracture from breast cancer, what radiation is appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None; the nail has fixed the problem"
+        },
+        {
+          "key": "B",
+          "text": "8 Gy in 1 to the fracture site only, on the day after surgery"
+        },
+        {
+          "key": "C",
+          "text": "20 Gy in 5 or 30 Gy in 10 to the whole length of the nail once the wound has healed"
+        },
+        {
+          "key": "D",
+          "text": "50 Gy in 25 to the whole femur"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The bone is stable now, but tumour left behind grows and loosens the implant.",
+          "B": "Treating early and narrowly is quick, but the reaming spreads tumour along the canal and wound healing comes first.",
+          "D": "Covering the whole femur sounds thorough, but radical doses are not needed for palliation."
+        },
+        "whyRight": "Postoperative radiation improves function and lowers reoperation (Townsend 1995) and is recommended by **ASTRO 2024**. Wait for the wound to heal (about 2 to 4 weeks), then cover the **whole implant** with a fractionated course.",
+        "memoryCues": [
+          "Nail in, whole nail treated."
+        ],
+        "allOptions": {
+          "A": "Leaves tumour.",
+          "B": "Too early, too small.",
+          "C": "Correct.",
+          "D": "Too much."
+        },
+        "references": [
+          {
+            "source": "Townsend PW et al. Int J Radiat Oncol Biol Phys 1995"
+          },
+          {
+            "source": "Alcorn SR et al. Pract Radiat Oncol 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "postoperative",
+        "fracture"
+      ],
+      "teaches": [
+        "b-bmf-postop"
+      ]
+    },
+    {
+      "id": "q-bmf-vertebro",
+      "stem": "Which finding is the strongest relative contraindication to vertebroplasty for a painful metastatic L1 collapse?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prior radiation to L1"
+        },
+        {
+          "key": "B",
+          "text": "Retropulsed bone fragment with epidural tumour"
+        },
+        {
+          "key": "C",
+          "text": "Collapse of 30% of the vertebral height"
+        },
+        {
+          "key": "D",
+          "text": "Mixed lytic and sclerotic tumour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Prior radiation feels like a reason to avoid more procedures, but vertebroplasty works after radiation.",
+          "C": "Collapse matters only when the body is reduced to under about a third of its height.",
+          "D": "Mixed tumour is fine for cement; sclerotic tumour affects the choice of ablation."
+        },
+        "whyRight": "Cement can leak backwards into the canal. **Retropulsed bone and epidural tumour** (and severe collapse to under a third of the height) raise that risk and are relative contraindications.",
+        "memoryCues": [
+          "Bone or tumour in the canal: think twice about cement."
+        ],
+        "allOptions": {
+          "A": "Not a contraindication.",
+          "B": "Correct.",
+          "C": "Moderate collapse is acceptable.",
+          "D": "Not a contraindication."
+        },
+        "references": [
+          {
+            "source": "Chew C et al. Clin Radiol 2011"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "procedures",
+        "spine"
+      ],
+      "teaches": [
+        "b-bmf-cement"
+      ]
+    },
+    {
+      "id": "q-bmf-deno",
+      "stem": "Before starting denosumab for bone metastases from breast cancer, which step is most important?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dental assessment and needed extractions first"
+        },
+        {
+          "key": "B",
+          "text": "Stopping all calcium supplements"
+        },
+        {
+          "key": "C",
+          "text": "Confirming creatinine clearance over 60 mL/min"
+        },
+        {
+          "key": "D",
+          "text": "Planning to stop after 3 doses"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Calcium feels risky with bone disease, but denosumab causes hypocalcaemia; supplements are given, not stopped.",
+          "C": "Renal function matters for zoledronic acid; denosumab needs no renal dose change (though calcium falls more in renal failure).",
+          "D": "Stopping abruptly risks rebound bone loss and vertebral fractures."
+        },
+        "whyRight": "Osteonecrosis of the jaw is the key avoidable harm of bone-targeted drugs: complete **dental treatment before** the first dose and avoid extractions during treatment. Give **calcium and vitamin D**.",
+        "memoryCues": [
+          "Teeth first, then the bone drug."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Opposite of right.",
+          "C": "That is for zoledronate.",
+          "D": "Unsafe."
+        },
+        "references": [
+          {
+            "source": "Coleman R et al. ESMO bone health guideline. Ann Oncol 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "systemic",
+        "safety"
+      ],
+      "teaches": [
+        "b-bmf-bta-safety"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-bmf-primaries",
+      "front": "Three primaries causing most bone metastases?",
+      "back": "Breast, prostate, lung (then kidney, thyroid, melanoma).",
+      "sourceBlockId": "b-bmf-burden",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-site",
+      "front": "Commonest site of bone metastasis?",
+      "back": "Spine (lumbar most often), then pelvis and ribs; proximal femur in the limbs.",
+      "sourceBlockId": "b-bmf-sites",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-rankl",
+      "front": "Which cell dissolves bone in lytic metastasis, and what switches it on?",
+      "back": "The osteoclast, driven by RANKL (plus PTHrP, IL-6 and others from the tumour).",
+      "sourceBlockId": "b-bmf-cycle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-compl",
+      "front": "Five features of a complicated bone metastasis?",
+      "back": "Fracture (actual or impending), cord or cauda compression, neuropathic pain, soft-tissue mass, post-surgery.",
+      "sourceBlockId": "b-bmf-complicated",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-xr",
+      "front": "Mineral loss needed before a lesion shows on plain film?",
+      "back": "About 30 to 50%.",
+      "sourceBlockId": "b-bmf-modalities",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-bsmiss",
+      "front": "Bone scan misses which disease?",
+      "back": "Purely lytic disease, especially myeloma and aggressive lytic deposits.",
+      "sourceBlockId": "b-bmf-modalities",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-flare",
+      "front": "Bone scan flare phenomenon?",
+      "back": "Brighter or new spots 2 to 3 months after effective treatment from healing; not progression.",
+      "sourceBlockId": "b-bmf-trap-scan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-bpi",
+      "front": "Pain tool used in RTOG 9714 and most bone trials?",
+      "back": "Brief Pain Inventory (0 to 10), with oral morphine equivalent dose.",
+      "sourceBlockId": "b-bmf-painscore",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-mirels",
+      "front": "Mirels items and the cut-off?",
+      "back": "Site, pain, lesion type, size, each 1 to 3; 9 or more: consider prophylactic fixation.",
+      "sourceBlockId": "b-bmf-mirels",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-30mm",
+      "front": "Van der Linden femoral fracture predictor?",
+      "back": "Axial cortical involvement over 30 mm: about 23% fracture risk vs 3%.",
+      "sourceBlockId": "b-bmf-fx-size",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-postop",
+      "front": "Radiation after fixation: when and what?",
+      "back": "After wound healing (2 to 4 weeks), whole implant, 20 Gy in 5 or 30 Gy in 10.",
+      "sourceBlockId": "b-bmf-postop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-cement-ci",
+      "front": "Relative contraindications to vertebroplasty?",
+      "back": "Retropulsed bone, epidural tumour, collapse to under one third of height.",
+      "sourceBlockId": "b-bmf-cement",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-deno",
+      "front": "Denosumab vs zoledronic acid?",
+      "back": "Denosumab delays the first skeletal event more; no survival difference.",
+      "sourceBlockId": "b-bmf-deno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-zol12",
+      "front": "Can zoledronic acid be given less often?",
+      "back": "Yes: every 12 weeks is non-inferior to every 4 weeks (CALGB 70604).",
+      "sourceBlockId": "b-bmf-deno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bmf-onj",
+      "front": "Key step before any bone-targeted drug?",
+      "back": "Dental assessment and treatment; then calcium and vitamin D.",
+      "sourceBlockId": "b-bmf-bta-safety",
+      "kind": "manual"
+    }
+  ]
+}

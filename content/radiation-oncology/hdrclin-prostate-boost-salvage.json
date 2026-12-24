@@ -1,0 +1,1801 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hdrclin-prostate-boost-salvage",
+    "title": "HDR prostate brachytherapy: boost with external beam, salvage after radiation, and planning workflow",
+    "book": "perez-brady-8e",
+    "chapter": 24,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 31
+      },
+      {
+        "segment": "practice",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "HDR prostate boost",
+      "RTOG 0321",
+      "Salvage HDR prostate",
+      "Prostate HDR 15 Gy single boost",
+      "Radiorecurrent prostate cancer brachytherapy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1793,
+      "to": 1821
+    },
+    "guidelines": [
+      "ABS consensus guidelines for HDR prostate brachytherapy (Yamada, Brachytherapy 2012)",
+      "GEC-ESTRO ACROP prostate brachytherapy guidelines (Henry, Radiother Oncol 2022)",
+      "NCCN Guidelines: Prostate Cancer (current version)",
+      "AROI and TMC evidence-based management guidelines: prostate cancer"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-hp-select",
+    "q-hp-pelvis"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hp-why",
+      "level": 1,
+      "text": "Why HDR for the prostate, and who can have it",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hp-intro",
+      "content": [
+        {
+          "text": "This note covers the parts of HDR prostate brachytherapy that the site notes leave out: the "
+        },
+        {
+          "text": "boost with external beam",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "salvage of a local recurrence after radiation",
+          "bold": true
+        },
+        {
+          "text": ", and the practical "
+        },
+        {
+          "text": "implant-to-treatment workflow",
+          "bold": true
+        },
+        {
+          "text": ". HDR monotherapy schedules, the Morton single-fraction trial and LDR seeds are in \"Prostate brachytherapy monotherapy: LDR seeds, TG-137 dosimetry, HDR and toxicity\"; the rationale for a boost and ASCENDE-RT are in \"Intermediate- and high-risk prostate cancer: risk groups, PSMA staging and definitive radiation\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hp-physics",
+      "content": [
+        {
+          "text": "HDR has two physical advantages that matter clinically. Against "
+        },
+        {
+          "text": "LDR seeds",
+          "bold": true
+        },
+        {
+          "text": ", the plan is made after the needles are in and is shaped by changing "
+        },
+        {
+          "text": "dwell times",
+          "bold": true
+        },
+        {
+          "text": ", so the result does not depend on seeds staying where they were dropped. Against "
+        },
+        {
+          "text": "SBRT",
+          "bold": true
+        },
+        {
+          "text": ", the iridium-192 source (mean photon energy about "
+        },
+        {
+          "text": "0.38 MeV",
+          "bold": true
+        },
+        {
+          "text": ") gives a dose that falls steeply within millimetres, so the gland can receive far more than any external plan while the rectal wall stays within limits. A phase 2 study that fused MRI with live TRUS pushed the dominant intraprostatic lesion (DIL) to a "
+        },
+        {
+          "text": "D90 of about 140% of the prescription",
+          "bold": true
+        },
+        {
+          "text": " without breaking organ limits, a degree of focal escalation that external beam cannot match."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hp-select",
+      "caption": "Selecting a man for an HDR implant (ABS HDR consensus and the chapter's criteria)",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "What to look for",
+        "Why it matters"
+      ],
+      "rows": [
+        {
+          "id": "r-hp-select-1",
+          "cells": [
+            [
+              {
+                "text": "Life expectancy"
+              }
+            ],
+            [
+              {
+                "text": "10 years or more",
+                "bold": true
+              },
+              {
+                "text": " for intermediate risk; "
+              },
+              {
+                "text": "more than 5 years",
+                "bold": true
+              },
+              {
+                "text": " for high risk"
+              }
+            ],
+            [
+              {
+                "text": "The benefit of dose escalation shows late"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-select-2",
+          "cells": [
+            [
+              {
+                "text": "Urinary function"
+              }
+            ],
+            [
+              {
+                "text": "IPSS 15 or less",
+                "bold": true
+              },
+              {
+                "text": " (a relative limit)"
+              }
+            ],
+            [
+              {
+                "text": "Implant swelling can tip a poor stream into retention"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-select-3",
+          "cells": [
+            [
+              {
+                "text": "Gland size"
+              }
+            ],
+            [
+              {
+                "text": "60 cm³ or less",
+                "bold": true
+              },
+              {
+                "text": " is easiest; larger glands may need ADT to shrink"
+              }
+            ],
+            [
+              {
+                "text": "Pubic arch interference",
+                "bold": true
+              },
+              {
+                "text": " blocks anterior needles"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-select-4",
+          "cells": [
+            [
+              {
+                "text": "Previous TURP"
+              }
+            ],
+            [
+              {
+                "text": "A large defect needs careful planning at the urethra and bladder neck"
+              }
+            ],
+            [
+              {
+                "text": "Risk of urethral necrosis and incontinence"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-select-5",
+          "cells": [
+            [
+              {
+                "text": "Absolute bars"
+              }
+            ],
+            [
+              {
+                "text": "Cannot be anaesthetised in lithotomy",
+                "bold": true
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "no rectum",
+                "bold": true
+              },
+              {
+                "text": " (after abdominoperineal resection), "
+              },
+              {
+                "text": "active inflammatory bowel disease",
+                "bold": true
+              },
+              {
+                "text": ", unacceptable operative risk"
+              }
+            ],
+            [
+              {
+                "text": "No safe route for TRUS guidance, or the rectum will not tolerate the dose"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hp-colonoscopy",
+      "content": [
+        {
+          "text": "Ask about the bowel before the implant. If a man has had no colonoscopy in the "
+        },
+        {
+          "text": "3 years",
+          "bold": true
+        },
+        {
+          "text": " before diagnosis, consider one first. An asymptomatic rectal cancer found later leads to biopsies of an irradiated anterior rectal wall, and "
+        },
+        {
+          "text": "biopsy of the anterior rectal wall after prostate brachytherapy is a classic route to a rectourethral fistula",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hp-trap-biopsy",
+      "title": "Where people go wrong: the routine post-implant rectal biopsy",
+      "content": [
+        {
+          "text": "A gastroenterologist sees telangiectasia or a red patch on the anterior rectal wall a year after an implant and biopsies it. The biopsy can open a fistula. "
+        },
+        {
+          "text": "Tell every patient, and write to his gastroenterologist, that he has had prostate brachytherapy",
+          "bold": true
+        },
+        {
+          "text": "; bleeding from radiation proctopathy is treated by its appearance, and a biopsy of the anterior wall needs a clear reason."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-select",
+      "questionId": "q-hp-select"
+    },
+    {
+      "type": "heading",
+      "id": "h-hp-boost",
+      "level": 1,
+      "text": "HDR boost with external beam: the evidence",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hp-boost-role",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "unfavourable intermediate- and high-risk",
+          "bold": true
+        },
+        {
+          "text": " disease, HDR is given as a "
+        },
+        {
+          "text": "boost",
+          "bold": true
+        },
+        {
+          "text": " to pelvic or prostate-only external beam, usually with "
+        },
+        {
+          "text": "ADT",
+          "bold": true
+        },
+        {
+          "text": ". Only one randomised trial has tested an HDR boost against external beam alone (Hoskin, Mount Vernon; summarised in the risk-group note), and its external-beam doses were lower than today's. The rest of the evidence is phase 2 and large single-centre series."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hp-boost-trials",
+      "caption": "Key HDR boost studies beyond the Mount Vernon randomised trial",
+      "rowHeaders": true,
+      "columns": [
+        "Study",
+        "Schedule",
+        "What it showed"
+      ],
+      "rows": [
+        {
+          "id": "r-hp-boost-trials-1",
+          "cells": [
+            [
+              {
+                "text": "RTOG 0321",
+                "bold": true
+              },
+              {
+                "text": " (Hsu, IJROBP 2021; multi-centre phase 2, 129 men, 43% had ADT)"
+              }
+            ],
+            [
+              {
+                "text": "EBRT 45 Gy/25 then HDR "
+              },
+              {
+                "text": "19 Gy in 2 fractions",
+                "bold": true
+              },
+              {
+                "text": " on one implant"
+              }
+            ],
+            [
+              {
+                "text": "10-year biochemical failure about 23%, "
+              },
+              {
+                "text": "local failure about 2%",
+                "bold": true
+              },
+              {
+                "text": ", distant failure about 8%; late grade 3 urinary or bowel toxicity about 5%, with no grade 4-5. HDR boost is feasible in a cooperative group"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-boost-trials-2",
+          "cells": [
+            [
+              {
+                "text": "Sunnybrook single-fraction boost",
+                "bold": true
+              },
+              {
+                "text": " (Helou, Radiother Oncol 2015; phase 2, 123 men, mostly intermediate risk, no ADT)"
+              }
+            ],
+            [
+              {
+                "text": "HDR "
+              },
+              {
+                "text": "15 Gy x 1",
+                "bold": true
+              },
+              {
+                "text": ", then EBRT "
+              },
+              {
+                "text": "37.5 Gy/15",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "5-year biochemical control about 97%, against about 93% in an earlier series of 10 Gy x 2 + 45 Gy/25; late grade 2 urinary toxicity common (about 59%), grade 3 about 4%; larger glands had more urinary toxicity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-boost-trials-3",
+          "cells": [
+            [
+              {
+                "text": "Mount Vernon pelvic series",
+                "bold": true
+              },
+              {
+                "text": " (Tharmalingam, IJROBP 2020; 812 men)"
+              }
+            ],
+            [
+              {
+                "text": "HDR "
+              },
+              {
+                "text": "15 Gy x 1",
+                "bold": true
+              },
+              {
+                "text": " with whole-pelvis or prostate-only EBRT"
+              }
+            ],
+            [
+              {
+                "text": "5-year biochemical control 89% with pelvic RT vs 81% without; the gain was confined to "
+              },
+              {
+                "text": "high-risk",
+                "bold": true
+              },
+              {
+                "text": " men (about 84% vs 77%); grade 3 toxicity 1.5% or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-boost-trials-4",
+          "cells": [
+            [
+              {
+                "text": "TROG 03.04 RADAR",
+                "bold": true
+              },
+              {
+                "text": " HDR stratum"
+              }
+            ],
+            [
+              {
+                "text": "EBRT 46 Gy/23 + HDR "
+              },
+              {
+                "text": "19.5 Gy in 3",
+                "bold": true
+              },
+              {
+                "text": ", with 6 or 18 months of ADT"
+              }
+            ],
+            [
+              {
+                "text": "18 months of ADT cut distant progression in the HDR stratum too (sHR about 0.61); the HDR group had the lowest 10-year local progression (about 2%) despite more T3-T4 and grade group 4-5 tumours"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hp-schedules",
+      "content": [
+        {
+          "text": "Current boost schedules: the 2022 GEC-ESTRO ACROP guideline now recommends "
+        },
+        {
+          "text": "15 Gy x 1",
+          "bold": true
+        },
+        {
+          "text": " after 45-50 Gy, and the ABS also lists two-fraction schedules such as "
+        },
+        {
+          "text": "9.5-10 Gy x 2",
+          "bold": true
+        },
+        {
+          "text": " (RTOG 0321 used 9.5 Gy x 2 on one implant), combined with "
+        },
+        {
+          "text": "EBRT 45-50.4 Gy in 25-28 fractions",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "37.5 Gy in 15",
+          "bold": true
+        },
+        {
+          "text": ". A 15 Gy single boost is acceptable because external beam carries much of the dose; this is different from single-fraction "
+        },
+        {
+          "text": "monotherapy",
+          "bold": true
+        },
+        {
+          "text": ", which failed in Morton's trial. Give ADT by risk group: about "
+        },
+        {
+          "text": "6 months for unfavourable intermediate",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "18 months or longer for high risk",
+          "bold": true
+        },
+        {
+          "text": " (RADAR supports 18 months even with an HDR boost; NCCN lists 12-36 months with a brachytherapy boost)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hp-pelvis",
+      "content": [
+        {
+          "text": "Whether to add "
+        },
+        {
+          "text": "pelvic nodes",
+          "bold": true
+        },
+        {
+          "text": " to an HDR-boost course follows the same logic as with external beam alone. The Mount Vernon series found the benefit only in high-risk men, which fits the Indian "
+        },
+        {
+          "text": "POP-RT",
+          "bold": true
+        },
+        {
+          "text": " trial (see the india block). Prostate-only EBRT with the boost is reasonable for unfavourable intermediate risk; whole-pelvis EBRT is favoured for high risk with a meaningful nodal risk. Pelvic nodal volumes and ADT duration are taught in \"Prostate cancer radiation with ADT: duration, pelvic nodes and metastatic disease\"."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hp-pearl-single",
+      "content": [
+        {
+          "text": "15 Gy x 1 as a boost, yes; 19 Gy x 1 alone, no.",
+          "bold": true
+        },
+        {
+          "text": " The same single fraction behaves differently when external beam has already given most of the dose."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-pelvis",
+      "questionId": "q-hp-pelvis"
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-adt",
+      "questionId": "q-hp-adt"
+    },
+    {
+      "type": "india",
+      "id": "b-hp-india",
+      "content": [
+        {
+          "text": "Two Indian facts shape HDR boost practice. First, "
+        },
+        {
+          "text": "most large Indian departments already own an HDR afterloader",
+          "bold": true
+        },
+        {
+          "text": " (iridium-192 or cobalt-60, bought for cervix), so an HDR boost is often more practical than LDR seeds, which need imported sources and a seed inventory. Second, Tata Memorial's "
+        },
+        {
+          "text": "POP-RT",
+          "bold": true
+        },
+        {
+          "text": " trial (Murthy, JCO 2021) randomised high-risk, node-negative men to prostate-only or whole-pelvis radiation with long-term ADT: whole-pelvis treatment improved 5-year biochemical failure-free survival (about "
+        },
+        {
+          "text": "95% vs 81%",
+          "bold": true
+        },
+        {
+          "text": ") and disease-free survival. It used external beam only, but its message on nodes is applied to boost courses too."
+        }
+      ],
+      "sources": [
+        "Murthy V et al. (POP-RT) J Clin Oncol 2021",
+        "Tharmalingam H et al. Int J Radiat Oncol Biol Phys 2020 (impact of EBRT volume with HDR boost)",
+        "AROI and TMC evidence-based management guidelines: prostate cancer"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hp-salvage",
+      "level": 1,
+      "text": "Salvage HDR after previous radiation",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hp-salv-what",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "radiorecurrent",
+          "bold": true
+        },
+        {
+          "text": " cancer is persistent or recurrent disease inside the prostate after external beam or seeds. Salvage options are prostatectomy, HDR or LDR brachytherapy, SBRT, cryotherapy and HIFU; none has a randomised trial. HDR series differ in schedule ("
+        },
+        {
+          "text": "6 Gy x 6, 8 Gy x 4, 10 Gy x 3, 10.5 Gy x 2, 19 Gy x 1",
+          "bold": true
+        },
+        {
+          "text": "), in whole-gland versus "
+        },
+        {
+          "text": "focal",
+          "bold": true
+        },
+        {
+          "text": " treatment, and in staging, the newer ones using "
+        },
+        {
+          "text": "PSMA PET",
+          "bold": true
+        },
+        {
+          "text": ". A meta-analysis of local salvage (Valle, Eur Urol 2021) found "
+        },
+        {
+          "text": "similar 5-year relapse-free survival",
+          "bold": true
+        },
+        {
+          "text": " across modalities (roughly 55-60%) but "
+        },
+        {
+          "text": "less severe urinary and rectal toxicity",
+          "bold": true
+        },
+        {
+          "text": " with HDR than with salvage prostatectomy. The 2022 GEC-ESTRO ACROP guideline still regards salvage brachytherapy as investigational, best offered within a trial or a prospective protocol, and sets no dose objectives for it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hp-salv-select",
+      "caption": "Who is a candidate for salvage brachytherapy",
+      "rowHeaders": true,
+      "columns": [
+        "Requirement",
+        "Usual threshold"
+      ],
+      "rows": [
+        {
+          "id": "r-hp-salv-select-1",
+          "cells": [
+            [
+              {
+                "text": "Proof of recurrence"
+              }
+            ],
+            [
+              {
+                "text": "Biopsy-proven",
+                "bold": true
+              },
+              {
+                "text": " cancer in the prostate (MRI-targeted); PSA rise alone is not enough"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-salv-select-2",
+          "cells": [
+            [
+              {
+                "text": "Disease only in the prostate"
+              }
+            ],
+            [
+              {
+                "text": "PSMA PET",
+                "bold": true
+              },
+              {
+                "text": " with no nodal or distant disease; it finds metastases that conventional imaging and fluciclovine PET miss"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-salv-select-3",
+          "cells": [
+            [
+              {
+                "text": "Time since radiation"
+              }
+            ],
+            [
+              {
+                "text": "More than about "
+              },
+              {
+                "text": "30 months",
+                "bold": true
+              },
+              {
+                "text": " (late failure suggests local rather than occult systemic disease)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-salv-select-4",
+          "cells": [
+            [
+              {
+                "text": "Gland and urinary function"
+              }
+            ],
+            [
+              {
+                "text": "Prostate "
+              },
+              {
+                "text": "45 cm³ or less",
+                "bold": true
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "IPSS 15 or less",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-salv-select-5",
+          "cells": [
+            [
+              {
+                "text": "Previous toxicity"
+              }
+            ],
+            [
+              {
+                "text": "No persisting grade 2 or worse",
+                "bold": true
+              },
+              {
+                "text": " urinary or rectal toxicity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-salv-select-6",
+          "cells": [
+            [
+              {
+                "text": "Source of these limits"
+              }
+            ],
+            [
+              {
+                "text": "RTOG 0526 (salvage LDR phase 2) and later HDR series"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hp-trap-salv",
+      "title": "Where people go wrong: treating a rising PSA with a second implant",
+      "content": [
+        {
+          "text": "A rising PSA after radiation may be a "
+        },
+        {
+          "text": "bounce",
+          "bold": true
+        },
+        {
+          "text": ", nodal relapse or metastases. Re-implanting the gland without a "
+        },
+        {
+          "text": "positive biopsy",
+          "bold": true
+        },
+        {
+          "text": " and a "
+        },
+        {
+          "text": "negative PSMA PET",
+          "bold": true
+        },
+        {
+          "text": " outside the prostate exposes a man to fistula and incontinence for a cancer that may not be there, or not only there."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-salv",
+      "questionId": "q-hp-salvage"
+    },
+    {
+      "type": "heading",
+      "id": "h-hp-workflow",
+      "level": 1,
+      "text": "From needles to treatment: planning on CT or ultrasound",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hp-implant",
+      "content": [
+        {
+          "text": "Under general or spinal anaesthesia in "
+        },
+        {
+          "text": "lithotomy",
+          "bold": true
+        },
+        {
+          "text": ", needles go in through a perineal template under "
+        },
+        {
+          "text": "TRUS",
+          "bold": true
+        },
+        {
+          "text": " guidance. For a whole-gland plan about "
+        },
+        {
+          "text": "16 needles",
+          "bold": true
+        },
+        {
+          "text": " are usual (about 12 around the periphery and 4 more centrally); extra needles are placed into the DIL for a focal boost, and MRI-TRUS fusion helps find it. Cystoscopy or fluoroscopy confirms that needles reach the "
+        },
+        {
+          "text": "base",
+          "bold": true
+        },
+        {
+          "text": " without entering the bladder."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hp-ct-us",
+      "caption": "CT-based against ultrasound-based HDR planning",
+      "rowHeaders": true,
+      "columns": [
+        "Aspect",
+        "CT (or MRI) based",
+        "Real-time TRUS based"
+      ],
+      "rows": [
+        {
+          "id": "r-hp-ct-us-1",
+          "cells": [
+            [
+              {
+                "text": "Where it happens"
+              }
+            ],
+            [
+              {
+                "text": "Patient moved to the CT room after the implant"
+              }
+            ],
+            [
+              {
+                "text": "Planned and treated on the table, in lithotomy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-ct-us-2",
+          "cells": [
+            [
+              {
+                "text": "Fractions per implant"
+              }
+            ],
+            [
+              {
+                "text": "Two fractions",
+                "bold": true
+              },
+              {
+                "text": " can be given about "
+              },
+              {
+                "text": "6 hours apart",
+                "bold": true
+              },
+              {
+                "text": " on one implant"
+              }
+            ],
+            [
+              {
+                "text": "One fraction",
+                "bold": true
+              },
+              {
+                "text": "; a second needs a new implant or a CT replan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-ct-us-3",
+          "cells": [
+            [
+              {
+                "text": "Catheter movement"
+              }
+            ],
+            [
+              {
+                "text": "Needles "
+              },
+              {
+                "text": "slip caudally",
+                "bold": true
+              },
+              {
+                "text": " when the legs come down and between scan and treatment; verify with X-ray, CBCT or CT before each fraction and adjust"
+              }
+            ],
+            [
+              {
+                "text": "No change of position between imaging and treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-ct-us-4",
+          "cells": [
+            [
+              {
+                "text": "Seeing the prostate"
+              }
+            ],
+            [
+              {
+                "text": "Poor prostate contrast on CT; fiducials at base and apex, or MRI, help"
+              }
+            ],
+            [
+              {
+                "text": "Prostate well seen, but needle artefacts can blur the outline"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-ct-us-5",
+          "cells": [
+            [
+              {
+                "text": "Needs"
+              }
+            ],
+            [
+              {
+                "text": "A CT scanner near the brachytherapy suite"
+              }
+            ],
+            [
+              {
+                "text": "A shielded theatre"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hp-pearl-caudal",
+      "content": [
+        {
+          "text": "Needles fall towards the feet.",
+          "bold": true
+        },
+        {
+          "text": " Caudal displacement of a few millimetres to a centimetre leaves the base cold and overdoses the bulb and apex. Re-image before every fraction on a CT-planned implant and push catheters back or replan."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-us",
+      "questionId": "q-hp-us"
+    },
+    {
+      "type": "table",
+      "id": "b-hp-limits",
+      "caption": "Planning aims (Sunnybrook trial protocol for monotherapy; GEC-ESTRO ACROP 2022 for the boost; adapt to your protocol)",
+      "rowHeaders": true,
+      "columns": [
+        "Structure",
+        "Monotherapy, 13.5 Gy x 2 (Sunnybrook trial)",
+        "Boost (GEC-ESTRO ACROP 2022)"
+      ],
+      "rows": [
+        {
+          "id": "r-hp-limits-1",
+          "cells": [
+            [
+              {
+                "text": "Prostate"
+              }
+            ],
+            [
+              {
+                "text": "V100 over 95%",
+                "bold": true
+              },
+              {
+                "text": ", V150 under 35%, V200 under 12%"
+              }
+            ],
+            [
+              {
+                "text": "V100 over 95%",
+                "bold": true
+              },
+              {
+                "text": ", D90 over 100%, V150 40% or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-limits-2",
+          "cells": [
+            [
+              {
+                "text": "Urethra"
+              }
+            ],
+            [
+              {
+                "text": "Dmax under 120%, D10 under 115%"
+              }
+            ],
+            [
+              {
+                "text": "D10 120 Gy or less and D30 105 Gy or less (EQD2, EBRT and HDR summed); for 15 Gy x 1, D10 17 Gy or less and D30 15 Gy or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hp-limits-3",
+          "cells": [
+            [
+              {
+                "text": "Rectum"
+              }
+            ],
+            [
+              {
+                "text": "Dmax under about 90%, V80 under 0.2 cm³"
+              }
+            ],
+            [
+              {
+                "text": "D2cm³ 75 Gy or less (EQD2 summed); for 15 Gy x 1, 10 Gy or less"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-ct",
+      "questionId": "q-hp-ct"
+    },
+    {
+      "type": "text",
+      "id": "b-hp-follow",
+      "content": [
+        {
+          "text": "Follow-up",
+          "bold": true
+        },
+        {
+          "text": ": PSA and symptoms every "
+        },
+        {
+          "text": "6 months for 5 years",
+          "bold": true
+        },
+        {
+          "text": ", then yearly; judge failure by the "
+        },
+        {
+          "text": "Phoenix",
+          "bold": true
+        },
+        {
+          "text": " definition (nadir + 2 ng/mL) and expect a benign bounce in some men (see the monotherapy note). Persistent urinary symptoms despite an "
+        },
+        {
+          "text": "alpha-blocker",
+          "bold": true
+        },
+        {
+          "text": ", with a negative urine culture, deserve an early urology opinion (stricture, retention, rarely necrosis). Rectal bleeding is usually telangiectasia; do not biopsy the anterior wall casually."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-fistula",
+      "questionId": "q-hp-fistula"
+    },
+    {
+      "type": "summary",
+      "id": "b-hp-summary",
+      "points": [
+        {
+          "id": "p-hp-1",
+          "text": [
+            {
+              "text": "HDR beats seeds on plan control (dwell-time optimisation) and beats SBRT on intraprostatic dose; DIL D90 near 140% is achievable."
+            }
+          ]
+        },
+        {
+          "id": "p-hp-2",
+          "text": [
+            {
+              "text": "Bars: no lithotomy anaesthesia, no rectum, active IBD. Cautions: IPSS over 15, gland over 60 cm³, big TURP defect."
+            }
+          ]
+        },
+        {
+          "id": "p-hp-3",
+          "text": [
+            {
+              "text": "Colonoscopy first if none in 3 years; never biopsy the anterior rectal wall casually after an implant."
+            }
+          ]
+        },
+        {
+          "id": "p-hp-4",
+          "text": [
+            {
+              "text": "Boost: 15 Gy x 1 or 9.5-10 Gy x 2 with EBRT 45-50.4 Gy/25-28 or 37.5 Gy/15; RTOG 0321 local failure about 2% at 10 years."
+            }
+          ]
+        },
+        {
+          "id": "p-hp-5",
+          "text": [
+            {
+              "text": "Pelvic EBRT with the boost helps high risk only (Mount Vernon series; POP-RT)."
+            }
+          ]
+        },
+        {
+          "id": "p-hp-6",
+          "text": [
+            {
+              "text": "RADAR: 18 months of ADT beats 6 months even with an HDR boost."
+            }
+          ]
+        },
+        {
+          "id": "p-hp-7",
+          "text": [
+            {
+              "text": "Salvage: positive biopsy, PSMA PET local only, over 30 months since RT, gland 45 cm³ or less, IPSS 15 or less, no grade 2+ toxicity."
+            }
+          ]
+        },
+        {
+          "id": "p-hp-8",
+          "text": [
+            {
+              "text": "CT planning allows two fractions per implant but needles slip caudally: re-image before each fraction. TRUS planning gives one fraction."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hp-select",
+      "stem": "A 66-year-old with unfavourable intermediate-risk prostate cancer is offered EBRT with an HDR boost. Which finding rules the implant out altogether?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prostate volume of 58 cm³"
+        },
+        {
+          "key": "B",
+          "text": "IPSS of 14"
+        },
+        {
+          "key": "C",
+          "text": "Abdominoperineal resection for rectal cancer 8 years ago"
+        },
+        {
+          "key": "D",
+          "text": "Life expectancy of about 12 years"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Gland size is a caution because of pubic arch interference, but 58 cm³ is under the usual 60 cm³ threshold.",
+          "B": "Urinary symptoms are a real concern, yet an IPSS of 14 is within the usual limit of 15.",
+          "D": "Life expectancy is checked for every candidate, but 12 years is ample for an intermediate-risk man."
+        },
+        "whyRight": "With **no rectum**, there is no route for the TRUS probe that guides needle placement and monitors the rectal wall, so an HDR implant cannot be done safely. The other absolute bars are inability to be anaesthetised in lithotomy, **active inflammatory bowel disease** and prohibitive operative risk. Gland size, IPSS and a TURP defect are relative cautions.",
+        "memoryCues": [
+          "No rectum, no TRUS, no implant.",
+          "Size, IPSS, TURP: cautions, not bars."
+        ],
+        "allOptions": {
+          "A": "Under 60 cm³: acceptable.",
+          "B": "IPSS 15 or less: acceptable.",
+          "C": "Correct: no rectum.",
+          "D": "Adequate life expectancy."
+        },
+        "references": [
+          {
+            "source": "Yamada Y et al. ABS consensus for HDR prostate brachytherapy. Brachytherapy 2012"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 24"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "selection",
+        "prostate"
+      ],
+      "teaches": [
+        "b-hp-select"
+      ]
+    },
+    {
+      "id": "q-hp-pelvis",
+      "stem": "A 68-year-old with high-risk prostate cancer (PSA 32, Gleason 4+5, cT3a, PSMA PET node-negative) will have an HDR boost of 15 Gy in one fraction with long-term ADT. What external beam should go with it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prostate and seminal vesicles only, 37.5 Gy in 15 fractions"
+        },
+        {
+          "key": "B",
+          "text": "Whole pelvis including pelvic nodes, about 45-46 Gy in 23-25 fractions"
+        },
+        {
+          "key": "C",
+          "text": "No external beam: raise the HDR to 19 Gy in one fraction"
+        },
+        {
+          "key": "D",
+          "text": "Para-aortic and pelvic nodes to 50 Gy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Prostate-only treatment is reasonable for unfavourable intermediate risk and keeps toxicity down, but in the Mount Vernon series the benefit of pelvic treatment was seen precisely in high-risk men.",
+          "C": "A single 19 Gy fraction feels like a bigger boost, but as monotherapy it gave poor biochemical control in a randomised trial.",
+          "D": "Extending to the para-aortic nodes seems thorough, yet there is no nodal disease and no evidence for prophylactic para-aortic treatment here."
+        },
+        "whyRight": "For **high-risk** disease with an HDR boost, add **whole-pelvis EBRT**. In the Mount Vernon series of 812 men treated with 15 Gy x 1, pelvic RT improved 5-year biochemical control only in the high-risk group (about 84% vs 77%), matching the external-beam POP-RT trial from Tata Memorial.",
+        "memoryCues": [
+          "High risk + boost: treat the pelvis.",
+          "Single fraction works as a boost, not alone."
+        ],
+        "allOptions": {
+          "A": "Underdoses nodal risk in high-risk disease.",
+          "B": "Correct.",
+          "C": "Single-fraction monotherapy failed.",
+          "D": "No indication for para-aortic RT."
+        },
+        "references": [
+          {
+            "source": "Tharmalingam H et al. Int J Radiat Oncol Biol Phys 2020 (Mount Vernon HDR boost and EBRT volume)"
+          },
+          {
+            "source": "Murthy V et al. (POP-RT) J Clin Oncol 2021"
+          },
+          {
+            "source": "Morton G et al. Radiother Oncol 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "treatment",
+        "prostate"
+      ],
+      "teaches": [
+        "b-hp-boost-trials",
+        "b-hp-pelvis"
+      ]
+    },
+    {
+      "id": "q-hp-adt",
+      "stem": "A man with high-risk prostate cancer is having EBRT 46 Gy in 23 fractions with an HDR boost. He asks whether 6 months of hormone therapy will do, since the boost is so effective. What does RADAR suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Six months is enough because the boost controls the prostate"
+        },
+        {
+          "key": "B",
+          "text": "Eighteen months reduced distant progression even in the HDR boost stratum"
+        },
+        {
+          "key": "C",
+          "text": "ADT is not needed with a brachytherapy boost"
+        },
+        {
+          "key": "D",
+          "text": "Three years is mandatory; 18 months was inferior"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The HDR stratum did have the lowest local progression, which makes the boost seem to replace hormones, but distant progression is driven by micrometastases that local dose cannot reach.",
+          "C": "ASCENDE-RT gave ADT to everyone, so no trial supports dropping it in high-risk disease.",
+          "D": "Longer ADT is often given, but RADAR compared 6 with 18 months and did not test 3 years."
+        },
+        "whyRight": "In **TROG 03.04 RADAR**, 18 months of ADT reduced distant progression across all radiation doses, including the **HDR boost** stratum (sHR about 0.61). Local control from a boost and systemic control from ADT are separate jobs.",
+        "memoryCues": [
+          "Boost treats the gland; ADT treats the rest.",
+          "RADAR: 18 beats 6, even with HDR."
+        ],
+        "allOptions": {
+          "A": "Local dose does not replace systemic therapy.",
+          "B": "Correct.",
+          "C": "Not supported in high risk.",
+          "D": "Not what RADAR tested."
+        },
+        "references": [
+          {
+            "source": "Joseph D et al. (TROG 03.04 RADAR) Lancet Oncol 2020"
+          },
+          {
+            "source": "NCCN Guidelines: Prostate Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "treatment",
+        "ADT"
+      ],
+      "teaches": [
+        "b-hp-boost-trials",
+        "b-hp-schedules"
+      ]
+    },
+    {
+      "id": "q-hp-salvage",
+      "stem": "Five years after 78 Gy EBRT, a 70-year-old's PSA has risen to 4.2 ng/mL (nadir 0.5). MRI shows a lesion in the left peripheral zone. He is keen on salvage HDR. What must you have before planning it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A repeat PSA in 3 months only"
+        },
+        {
+          "key": "B",
+          "text": "A positive targeted biopsy and a PSMA PET showing no disease outside the prostate"
+        },
+        {
+          "key": "C",
+          "text": "A bone scan alone"
+        },
+        {
+          "key": "D",
+          "text": "Nothing more: MRI and the PSA rise are enough"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Repeating the PSA guards against a bounce, which is late after EBRT anyway, but it cannot prove local disease or exclude metastases.",
+          "C": "A bone scan is the traditional staging test, but it misses nodal and small-volume disease that PSMA PET finds.",
+          "D": "MRI changes after radiation are hard to read, and a rising PSA does not localise the relapse."
+        },
+        "whyRight": "Salvage brachytherapy needs **biopsy proof** of cancer in the gland and **PSMA PET** showing disease confined to the prostate, plus an interval of more than about **30 months**, a gland of **45 cm³ or less**, **IPSS 15 or less** and **no persisting grade 2+ toxicity**. The toxicity risk is too high to treat on suspicion.",
+        "memoryCues": [
+          "Biopsy in, PSMA out.",
+          "Salvage: prove it local, then implant."
+        ],
+        "allOptions": {
+          "A": "Does not localise disease.",
+          "B": "Correct.",
+          "C": "Insensitive staging.",
+          "D": "Not enough proof."
+        },
+        "references": [
+          {
+            "source": "Crook JM et al. (RTOG 0526) J Clin Oncol 2019"
+          },
+          {
+            "source": "Valle LF et al. Eur Urol 2021 (MASTER meta-analysis)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 24"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "salvage",
+        "prostate"
+      ],
+      "teaches": [
+        "b-hp-salv-select"
+      ]
+    },
+    {
+      "id": "q-hp-ct",
+      "stem": "A man has a CT-planned HDR prostate implant with two fractions planned 6 hours apart on one implant. Before the second fraction, what is the most important step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Re-image to check catheter position and correct caudal displacement"
+        },
+        {
+          "key": "B",
+          "text": "Repeat the full CT contouring of every organ"
+        },
+        {
+          "key": "C",
+          "text": "Treat immediately to keep the 6-hour gap exact"
+        },
+        {
+          "key": "D",
+          "text": "Remove two needles to reduce urethral dose"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Full re-contouring is thorough, but the predictable problem is catheter movement, which a quick verification image detects.",
+          "C": "The interval matters for repair, yet treating without checking position risks underdosing the base.",
+          "D": "Removing needles would wreck the planned distribution rather than protect the urethra."
+        },
+        "whyRight": "Catheters in a CT-planned implant **migrate caudally**, especially after the legs come down from lithotomy and in the hours before treatment. Check position with **X-ray, CBCT or CT** before each fraction, then push catheters back or replan.",
+        "memoryCues": [
+          "Needles fall to the feet.",
+          "Verify before every fraction."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the main risk.",
+          "C": "Unsafe without verification.",
+          "D": "Not a correction."
+        },
+        "references": [
+          {
+            "source": "Holly R et al. Int J Radiat Oncol Biol Phys 2011 (catheter displacement in HDR prostate)"
+          },
+          {
+            "source": "Henry A et al. GEC-ESTRO ACROP prostate brachytherapy guidelines, Radiother Oncol 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique"
+      ],
+      "teaches": [
+        "b-hp-ct-us"
+      ]
+    },
+    {
+      "id": "q-hp-fistula",
+      "stem": "Two years after EBRT with an HDR prostate boost, a man has occasional bright red bleeding. At colonoscopy a red, telangiectatic area is seen on the anterior rectal wall. What should the endoscopist do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Take several deep biopsies to exclude cancer"
+        },
+        {
+          "key": "B",
+          "text": "Avoid biopsying the anterior wall unless there is a clear suspicion of tumour, and treat radiation proctopathy"
+        },
+        {
+          "key": "C",
+          "text": "Refer for urgent abdominoperineal resection"
+        },
+        {
+          "key": "D",
+          "text": "Inject the area with steroid"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Biopsy feels like the safe default for any rectal lesion, but in the irradiated anterior wall it can create a rectourethral fistula.",
+          "C": "Major surgery for typical radiation telangiectasia is far out of proportion.",
+          "D": "Local injection is not a standard treatment and also breaches the wall."
+        },
+        "whyRight": "Telangiectasia on the anterior rectal wall after prostate brachytherapy is **radiation proctopathy**. Biopsy there can open a **fistula**, so the endoscopist must know the history; treat bleeding by its appearance (for example argon plasma coagulation or sucralfate enemas) and biopsy only for a genuine suspicion of cancer.",
+        "memoryCues": [
+          "Anterior wall after an implant: look, do not bite.",
+          "Tell the gastroenterologist."
+        ],
+        "allOptions": {
+          "A": "Risks fistula.",
+          "B": "Correct.",
+          "C": "Overtreatment.",
+          "D": "Not standard."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 24"
+          },
+          {
+            "source": "ABS HDR prostate consensus (Yamada 2012)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "toxicity",
+        "follow-up"
+      ],
+      "teaches": [
+        "b-hp-colonoscopy",
+        "b-hp-trap-biopsy"
+      ]
+    },
+    {
+      "id": "q-hp-us",
+      "stem": "A centre has a shielded theatre and wants to plan HDR prostate treatment on live ultrasound with the patient still in lithotomy. Which statement is true of that approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It allows two fractions 6 hours apart on one implant without moving the patient"
+        },
+        {
+          "key": "B",
+          "text": "It removes the error from catheter movement between imaging and treatment, but gives one fraction per implant"
+        },
+        {
+          "key": "C",
+          "text": "It needs MRI for every plan"
+        },
+        {
+          "key": "D",
+          "text": "It cannot be used for a single 15 Gy boost"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Keeping the patient on the table feels like it should allow repeated fractions, but holding a man anaesthetised in lithotomy for 6 hours is not practical, so a second fraction needs a new implant or a CT replan.",
+          "C": "MRI fusion helps target a DIL but is not required for every TRUS plan.",
+          "D": "Single 15 Gy boosts are commonly delivered with TRUS-based planning, as in the chapter's example plan."
+        },
+        "whyRight": "TRUS-based planning plans and treats in the **same position**, so there is no catheter shift between imaging and delivery and the procedure is quick. Its limits are **one fraction per implant** and needle artefact that can obscure the prostate outline.",
+        "memoryCues": [
+          "Ultrasound: no shift, one shot.",
+          "CT: two shots, watch the shift."
+        ],
+        "allOptions": {
+          "A": "Only one fraction per implant.",
+          "B": "Correct.",
+          "C": "Not required.",
+          "D": "Commonly used for 15 Gy x 1."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 24"
+          },
+          {
+            "source": "Henry A et al. GEC-ESTRO ACROP prostate brachytherapy guidelines, Radiother Oncol 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique"
+      ],
+      "teaches": [
+        "b-hp-ct-us"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hp-adv",
+      "front": "HDR's advantage over LDR seeds and over SBRT in prostate?",
+      "back": "Over seeds: plan made after needles are in, shaped by dwell times. Over SBRT: steep Ir-192 fall-off allows higher intraprostatic dose (DIL D90 about 140%).",
+      "sourceBlockId": "b-hp-physics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-bars",
+      "front": "Absolute contraindications to an HDR prostate implant?",
+      "back": "Cannot be anaesthetised in lithotomy, no rectum (APR), active IBD, unacceptable operative risk.",
+      "sourceBlockId": "b-hp-select",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-caution",
+      "front": "Relative cautions for an HDR prostate implant?",
+      "back": "IPSS over 15, gland over 60 cm³ (pubic arch), large TURP defect.",
+      "sourceBlockId": "b-hp-select",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-colo",
+      "front": "Why consider colonoscopy before prostate brachytherapy?",
+      "back": "To find occult rectal cancer now, so the irradiated anterior rectal wall is not biopsied later (fistula risk).",
+      "sourceBlockId": "b-hp-colonoscopy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-0321",
+      "front": "RTOG 0321 schedule and 10-year results?",
+      "back": "EBRT 45 Gy/25 + HDR 19 Gy in 2; biochemical failure about 23%, local about 2%, distant about 8%; late grade 3 about 5%.",
+      "sourceBlockId": "b-hp-boost-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-15",
+      "front": "Sunnybrook single-fraction HDR boost schedule?",
+      "back": "HDR 15 Gy x 1 then EBRT 37.5 Gy/15; 5-year biochemical control about 97%.",
+      "sourceBlockId": "b-hp-boost-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-sched",
+      "front": "Standard HDR boost schedules?",
+      "back": "15 Gy x 1 or 9.5-10 Gy x 2, with EBRT 45-50.4 Gy/25-28 or 37.5 Gy/15.",
+      "sourceBlockId": "b-hp-schedules",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-radar",
+      "front": "RADAR finding for the HDR boost stratum?",
+      "back": "18 months of ADT reduced distant progression versus 6 months (sHR about 0.61).",
+      "sourceBlockId": "b-hp-boost-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-pelvis",
+      "front": "Who benefits from whole-pelvis EBRT with an HDR boost?",
+      "back": "High-risk men (Mount Vernon 812-patient series: about 84% vs 77% at 5 years); fits POP-RT.",
+      "sourceBlockId": "b-hp-pelvis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-salv-sched",
+      "front": "HDR salvage schedules reported for radiorecurrent prostate cancer?",
+      "back": "6 Gy x 6, 8 Gy x 4, 10 Gy x 3, 10.5 Gy x 2, 19 Gy x 1; whole gland or focal.",
+      "sourceBlockId": "b-hp-salv-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-salv-sel",
+      "front": "Salvage brachytherapy selection criteria?",
+      "back": "Positive biopsy, PSMA PET local only, more than 30 months since RT, gland 45 cm³ or less, IPSS 15 or less, no grade 2+ toxicity.",
+      "sourceBlockId": "b-hp-salv-select",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-master",
+      "front": "Salvage HDR vs salvage prostatectomy (meta-analysis)?",
+      "back": "Similar 5-year relapse-free survival; less severe GU and GI toxicity with HDR.",
+      "sourceBlockId": "b-hp-salv-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-needles",
+      "front": "Typical needle number for a whole-gland HDR prostate implant?",
+      "back": "About 16: 12 peripheral, 4 central; more for a DIL boost.",
+      "sourceBlockId": "b-hp-implant",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-ctus",
+      "front": "CT-based vs TRUS-based HDR planning: main trade-off?",
+      "back": "CT: two fractions per implant but caudal catheter shift. TRUS: no shift, one fraction per implant.",
+      "sourceBlockId": "b-hp-ct-us",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-boostlim",
+      "front": "GEC-ESTRO ACROP 2022 urethral and rectal limits for an HDR boost?",
+      "back": "Summed EQD2: urethra D10 120 Gy, D30 105 Gy; rectum D2cm³ 75 Gy. For 15 Gy x 1: urethra D10 17 Gy, D30 15 Gy; rectum D2cm³ 10 Gy (all 'or less').",
+      "sourceBlockId": "b-hp-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-fu",
+      "front": "Follow-up after HDR prostate brachytherapy?",
+      "back": "PSA and review every 6 months for 5 years, then yearly; Phoenix nadir + 2.",
+      "sourceBlockId": "b-hp-follow",
+      "kind": "manual"
+    }
+  ]
+}

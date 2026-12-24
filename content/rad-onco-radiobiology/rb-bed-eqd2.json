@@ -1,0 +1,2336 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "rb-bed-eqd2",
+  "title": "BED, EQD2 and overall treatment time: calculations and treatment gaps",
+  "book": "hall-radiobiology-8e",
+  "chapter": 900,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 34
+   },
+   {
+    "segment": "practice",
+    "minutes": 17
+   }
+  ],
+  "aliases": [
+   "BED calculation",
+   "EQD2 conversion",
+   "Biologically effective dose",
+   "Treatment gap correction",
+   "Overall treatment time",
+   "Accelerated repopulation"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1
+  },
+  "guidelines": [
+   "Hall and Giaccia, Radiobiology for the Radiologist 8e",
+   "RCR unscheduled treatment interruptions, 4th ed. (2019)",
+   "ICRU Report 89 (2016)",
+   "EMBRACE II protocol (2018)",
+   "QUANTEC (2010)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-19T12:00:00Z"
+ },
+ "warmup": [
+  "q-rb-bed",
+  "q-rb-withers"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-rb-bed",
+   "level": 1,
+   "text": "BED and EQD2: one currency for different schedules",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-rb-bed-why",
+   "content": [
+    {
+     "text": "Physical dose cannot compare 60 Gy in 30 fractions with 40 Gy in 15: the fraction sizes differ, so the biology differs. The LQ model gives a common currency. Divide the effect n(αd + βd²) by α and you get the "
+    },
+    {
+     "text": "biologically effective dose",
+     "bold": true
+    },
+    {
+     "text": ": "
+    },
+    {
+     "text": "BED = nd × (1 + d / (α/β))",
+     "bold": true
+    },
+    {
+     "text": ". BED is the total dose that would give the same effect if delivered in infinitely small fractions. Because it depends on α/β, write the ratio used as a subscript: "
+    },
+    {
+     "text": "Gy10",
+     "bold": true
+    },
+    {
+     "text": " for tumour and acute tissue, "
+    },
+    {
+     "text": "Gy3",
+     "bold": true
+    },
+    {
+     "text": " for late tissue (Barendsen 1982; Fowler 1989)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-eqd2",
+   "content": [
+    {
+     "text": "BED numbers are large and unfamiliar (70 Gy in 35 fractions is 84 Gy10 and 117 Gy3). Converting them to the "
+    },
+    {
+     "text": "equivalent dose in 2 Gy fractions",
+     "bold": true
+    },
+    {
+     "text": " puts them back on the scale every constraint uses: "
+    },
+    {
+     "text": "EQD2 = BED / (1 + 2 / (α/β)) = nd × (d + α/β) / (2 + α/β)",
+     "bold": true
+    },
+    {
+     "text": ". EQD2 is the total dose, in 2 Gy fractions, that gives the same effect. QUANTEC constraints (written for 1.8 to 2 Gy fractions), EMBRACE II limits and ICRU 89 brachytherapy reporting all work on this scale."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-rb-eqd2-table",
+   "caption": "Common schedules in EQD2, calculated with the LQ formula (no time factor)",
+   "rowHeaders": true,
+   "columns": [
+    "Schedule",
+    "Where it is used",
+    "EQD2, α/β 10",
+    "EQD2, α/β 3"
+   ],
+   "rows": [
+    {
+     "id": "r-e-70",
+     "cells": [
+      [
+       {
+        "text": "70 Gy in 35"
+       }
+      ],
+      [
+       {
+        "text": "Head and neck radical"
+       }
+      ],
+      [
+       {
+        "text": "70.0 Gy"
+       }
+      ],
+      [
+       {
+        "text": "70.0 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-40",
+     "cells": [
+      [
+       {
+        "text": "40 Gy in 15"
+       }
+      ],
+      [
+       {
+        "text": "Breast (START B)"
+       }
+      ],
+      [
+       {
+        "text": "42.2 Gy"
+       }
+      ],
+      [
+       {
+        "text": "45.3 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-26",
+     "cells": [
+      [
+       {
+        "text": "26 Gy in 5"
+       }
+      ],
+      [
+       {
+        "text": "Breast (FAST-Forward)"
+       }
+      ],
+      [
+       {
+        "text": "32.9 Gy"
+       }
+      ],
+      [
+       {
+        "text": "42.6 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-60",
+     "cells": [
+      [
+       {
+        "text": "60 Gy in 20"
+       }
+      ],
+      [
+       {
+        "text": "Prostate (CHHiP)"
+       }
+      ],
+      [
+       {
+        "text": "65.0 Gy"
+       }
+      ],
+      [
+       {
+        "text": "72.0 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-3625",
+     "cells": [
+      [
+       {
+        "text": "36.25 Gy in 5"
+       }
+      ],
+      [
+       {
+        "text": "Prostate SBRT (PACE-B)"
+       }
+      ],
+      [
+       {
+        "text": "52.1 Gy"
+       }
+      ],
+      [
+       {
+        "text": "74.3 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-30",
+     "cells": [
+      [
+       {
+        "text": "30 Gy in 10"
+       }
+      ],
+      [
+       {
+        "text": "Palliative"
+       }
+      ],
+      [
+       {
+        "text": "32.5 Gy"
+       }
+      ],
+      [
+       {
+        "text": "36.0 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-20",
+     "cells": [
+      [
+       {
+        "text": "20 Gy in 5"
+       }
+      ],
+      [
+       {
+        "text": "Palliative"
+       }
+      ],
+      [
+       {
+        "text": "23.3 Gy"
+       }
+      ],
+      [
+       {
+        "text": "28.0 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-8",
+     "cells": [
+      [
+       {
+        "text": "8 Gy in 1"
+       }
+      ],
+      [
+       {
+        "text": "Palliative bone"
+       }
+      ],
+      [
+       {
+        "text": "12.0 Gy"
+       }
+      ],
+      [
+       {
+        "text": "17.6 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-54",
+     "cells": [
+      [
+       {
+        "text": "54 Gy in 3"
+       }
+      ],
+      [
+       {
+        "text": "Lung SBRT (RTOG 0236)"
+       }
+      ],
+      [
+       {
+        "text": "126.0 Gy"
+       }
+      ],
+      [
+       {
+        "text": "226.8 Gy"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-rb-eqd2-pearl",
+   "content": [
+    {
+     "text": "At 2 Gy per fraction, EQD2 equals the physical dose for every α/β.",
+     "bold": true
+    },
+    {
+     "text": " Above 2 Gy, late tissue (low α/β) gains more EQD2 than tumour; below 2 Gy, it gains less."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-worked",
+   "content": [
+    {
+     "text": "Worked example: breast, "
+    },
+    {
+     "text": "40 Gy in 15 fractions",
+     "bold": true
+    },
+    {
+     "text": ", d = 2.67 Gy. Late tissue (α/β 3): EQD2 = 40 × (2.67 + 3) / (2 + 3) = 40 × 5.67 / 5 = "
+    },
+    {
+     "text": "45.3 Gy",
+     "bold": true
+    },
+    {
+     "text": ". Tumour if α/β were 10: 40 × 12.67 / 12 = "
+    },
+    {
+     "text": "42.2 Gy",
+     "bold": true
+    },
+    {
+     "text": ". With the START estimate for breast cancer (α/β 3.5): 40 × 6.17 / 5.5 = "
+    },
+    {
+     "text": "44.8 Gy",
+     "bold": true
+    },
+    {
+     "text": ", close to the late-tissue value, which is why the shorter schedule controls breast cancer as well as 50 Gy in 25 without more late harm. For the prostate (α/β 1.5), "
+    },
+    {
+     "text": "60 Gy in 20",
+     "bold": true
+    },
+    {
+     "text": " gives 60 × 4.5 / 3.5 = "
+    },
+    {
+     "text": "77.1 Gy",
+     "bold": true
+    },
+    {
+     "text": ", more than 74 Gy in 37."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-rb-units-trap",
+   "title": "Where people go wrong: adding numbers that do not add",
+   "content": [
+    {
+     "text": "Never add "
+    },
+    {
+     "text": "physical doses",
+     "bold": true
+    },
+    {
+     "text": " given at different fraction sizes, and never add a BED in Gy10 to one in Gy3. Convert each course to EQD2 "
+    },
+    {
+     "text": "for one tissue with one α/β",
+     "bold": true
+    },
+    {
+     "text": ", then add. And remember that the EQD2 of a single point (the cord maximum, a D2cm³) is not the EQD2 of the whole organ."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-bed",
+   "questionId": "q-rb-bed"
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-eqd2",
+   "questionId": "q-rb-eqd2"
+  },
+  {
+   "type": "heading",
+   "id": "h-rb-apply",
+   "level": 1,
+   "text": "Using EQD2 in practice: summing courses, dose rate and limits",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-rb-sum",
+   "content": [
+    {
+     "text": "Summing external beam and brachytherapy.",
+     "bold": true
+    },
+    {
+     "text": " Convert each part to EQD2 with the α/β of the structure, then add (ICRU 89; EMBRACE II). Example, cervix: 45 Gy in 25 fractions is "
+    },
+    {
+     "text": "44.3 Gy",
+     "bold": true
+    },
+    {
+     "text": " EQD2 to the tumour (α/β 10) and "
+    },
+    {
+     "text": "43.2 Gy",
+     "bold": true
+    },
+    {
+     "text": " to organs (α/β 3). Four HDR fractions of 7 Gy to the CTV-HR add 4 × 7 × (7 + 10)/12 = "
+    },
+    {
+     "text": "39.7 Gy",
+     "bold": true
+    },
+    {
+     "text": ", for a total near "
+    },
+    {
+     "text": "84 Gy",
+     "bold": true
+    },
+    {
+     "text": ". The same arithmetic, done per organ on the D2cm³, gives the bladder, rectum and sigmoid sums."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-rb-sum-pearl",
+   "content": [
+    {
+     "text": "Convert first, add second.",
+     "bold": true
+    },
+    {
+     "text": " One tissue, one α/β, one EQD2 per course; then add the courses."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-reirr",
+   "content": [
+    {
+     "text": "Re-irradiation.",
+     "bold": true
+    },
+    {
+     "text": " Add the old course's EQD2 to the new one for each organ at risk, then decide how much recovery to allow for the time in between. Recovery is a judgement, not a law. For the spinal cord, Nieder and colleagues (2006) found a low risk of myelopathy when the cumulative BED was at most "
+    },
+    {
+     "text": "135.5 Gy2",
+     "bold": true
+    },
+    {
+     "text": ", no single course exceeded "
+    },
+    {
+     "text": "98 Gy2",
+     "bold": true
+    },
+    {
+     "text": " and the interval was at least "
+    },
+    {
+     "text": "6 months",
+     "bold": true
+    },
+    {
+     "text": ". Write the assumptions on the plan."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-limits",
+   "content": [
+    {
+     "text": "Where the arithmetic stops.",
+     "bold": true
+    },
+    {
+     "text": " The plain LQ formula assumes full repair between fractions, so it needs a correction for continuous low-dose-rate brachytherapy and for fractions given too close together (Dale 1985). It has no term for "
+    },
+    {
+     "text": "overall time",
+     "bold": true
+    },
+    {
+     "text": " unless one is added (next section). It ignores concurrent chemotherapy, volume effects and dose heterogeneity. Above about "
+    },
+    {
+     "text": "8 to 10 Gy per fraction",
+     "bold": true
+    },
+    {
+     "text": " its predictions are debated (see the SBRT section of the altered fractionation topic)."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-sum",
+   "questionId": "q-rb-sum"
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-limits",
+   "questionId": "q-rb-limits"
+  },
+  {
+   "type": "heading",
+   "id": "h-rb-time",
+   "level": 1,
+   "text": "Overall treatment time, repopulation and gaps",
+   "minutes": 12
+  },
+  {
+   "type": "text",
+   "id": "b-rb-withers",
+   "content": [
+    {
+     "text": "Withers and colleagues (1988) gathered head and neck control data and found that the dose needed to control half the tumours was flat for about "
+    },
+    {
+     "text": "4 weeks",
+     "bold": true
+    },
+    {
+     "text": ", then "
+    },
+    {
+     "text": "rose by about 0.6 Gy per day",
+     "bold": true
+    },
+    {
+     "text": ". This is "
+    },
+    {
+     "text": "accelerated repopulation",
+     "bold": true
+    },
+    {
+     "text": ": after a lag (often written Tk, the kick-off time, about 21 to 28 days) surviving clonogens divide much faster. A gap in the second half of a course is therefore costlier than one in the first week, and a prolonged course loses control however much total dose is given."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-time-evidence",
+   "content": [
+    {
+     "text": "Clinical series agree. In head and neck cancer, each extra day of overall time costs roughly "
+    },
+    {
+     "text": "1 to 2% of local control",
+     "bold": true
+    },
+    {
+     "text": " (Fowler and Lindstrom's 1992 review found a median loss of about 14% per week). In cervical cancer treated with radiotherapy and brachytherapy, pelvic control falls by about "
+    },
+    {
+     "text": "0.7 to 1% per day",
+     "bold": true
+    },
+    {
+     "text": " of prolongation (about 1% beyond 30 days in Fyles 1992; 0.7% beyond the median of 55 days in Petereit 1995), so courses are kept within about "
+    },
+    {
+     "text": "8 weeks (56 days)",
+     "bold": true
+    },
+    {
+     "text": "; EMBRACE II sets a maximum of "
+    },
+    {
+     "text": "50 days",
+     "bold": true
+    },
+    {
+     "text": ". Squamous lung, oesophageal and anal cancers are also time-sensitive. Prostate and breast cancers, which grow slowly, are much less so."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-bedtime",
+   "content": [
+    {
+     "text": "To put time into the arithmetic, subtract the dose wasted on repopulation: "
+    },
+    {
+     "text": "EQD2 lost ≈ Dprolif × (T − Tk)",
+     "bold": true
+    },
+    {
+     "text": ", where T is the overall time in days and Dprolif is the dose per day that repopulation cancels. For head and neck squamous cancer, Withers' data give about "
+    },
+    {
+     "text": "0.6 Gy per day",
+     "bold": true
+    },
+    {
+     "text": " in 2 Gy-fraction dose after a Tk of about 21 to 28 days (Withers 1988); RCR 2019 uses a working value of 0.9 Gy of BED10 per day (about 0.75 Gy EQD2) after 28 days. The uncertainty is large, so use the number to compare options, not to promise an outcome."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-rb-gap-pearl",
+   "content": [
+    {
+     "text": "Three missed weekday fractions cost five calendar days.",
+     "bold": true
+    },
+    {
+     "text": " If they are added at the end, the last fraction moves from Friday to the next Wednesday, because the weekend falls in between."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-rcr",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "RCR guidance (2019)",
+     "bold": true
+    },
+    {
+     "text": " sorts patients by how much prolongation matters. The highest-priority group is radical treatment of tumours known to repopulate quickly, such as "
+    },
+    {
+     "text": "squamous head and neck, cervix and lung cancers",
+     "bold": true
+    },
+    {
+     "text": ": here the course should not be prolonged by more than 2 days beyond the prescription. Anal, oesophageal squamous and small cell lung cancers are in the same group. Gaps should be planned for in advance (bank holidays, machine servicing), recorded, and corrected by the methods below, in order of preference."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-rb-gap-table",
+   "caption": "Correcting a treatment gap (RCR 2019 order of preference)",
+   "rowHeaders": true,
+   "columns": [
+    "Method",
+    "How",
+    "Watch for"
+   ],
+   "rows": [
+    {
+     "id": "r-g-weekend",
+     "cells": [
+      [
+       {
+        "text": "1. Treat on a weekend or holiday"
+       }
+      ],
+      [
+       {
+        "text": "Give the missed fraction on a Saturday or Sunday at the same dose"
+       }
+      ],
+      [
+       {
+        "text": "Nothing extra: same fraction size, same overall time"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-g-bid",
+     "cells": [
+      [
+       {
+        "text": "2. Two fractions a day"
+       }
+      ],
+      [
+       {
+        "text": "Give two fractions on one or more days, at least 6 hours apart"
+       }
+      ],
+      [
+       {
+        "text": "Incomplete repair if the gap is shorter; keep the cord dose in mind"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-g-hypo",
+     "cells": [
+      [
+       {
+        "text": "3. Larger fractions"
+       }
+      ],
+      [
+       {
+        "text": "Give the remaining dose in fewer, larger fractions to finish on time, recalculated with LQ"
+       }
+      ],
+      [
+       {
+        "text": "Higher late-tissue EQD2; check every organ at risk"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-g-extend",
+     "cells": [
+      [
+       {
+        "text": "4. Accept a longer course, add dose"
+       }
+      ],
+      [
+       {
+        "text": "Extend the course and add dose for the days lost (Dprolif)"
+       }
+      ],
+      [
+       {
+        "text": "Least preferred: repopulation cannot be fully bought back, and late effects rise"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-rb-gap-trap",
+   "title": "Where people go wrong: adding the missed fractions at the end",
+   "content": [
+    {
+     "text": "Tacking the missed fractions on after the last planned day looks tidy but "
+    },
+    {
+     "text": "extends the overall time",
+     "bold": true
+    },
+    {
+     "text": ", in the very weeks when repopulation is fastest. In a time-sensitive tumour, correct the gap within the original time: weekend days first, then two fractions a day."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-rb-india-saturday",
+   "content": [
+    {
+     "text": "Many Indian departments already treat on Saturdays, so a gap can often be made up the same week at no cost to the plan. Six fractions a week has been tested in low- and middle-income countries: the IAEA-ACC trial in head and neck cancer gave "
+    },
+    {
+     "text": "six instead of five fractions a week",
+     "bold": true
+    },
+    {
+     "text": " at the same total dose and improved locoregional control (Overgaard 2010). In India the commoner causes of gaps are patient travel from other districts, cost, festivals and toxicity breaks without nutrition support, and machine downtime (including cobalt-60 source exchange). Plan nutrition (a feeding tube when needed) and transport support before the course starts."
+    }
+   ],
+   "sources": [
+    "Overgaard J et al. Lancet Oncol 2010;11:553-60 (IAEA-ACC)",
+    "RCR. Unscheduled treatment interruptions, 4th ed. (2019)"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-withers",
+   "questionId": "q-rb-withers"
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-cervix-ott",
+   "questionId": "q-rb-cervix-ott"
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-gap",
+   "questionId": "q-rb-gap"
+  },
+  {
+   "type": "active-lesson",
+   "id": "b-rb-gap-lesson",
+   "title": "Correcting a treatment gap in head and neck cancer",
+   "minutes": 8,
+   "reason": "Gap correction is a chain of linked decisions: whether the gap matters, which method to use, and what each option costs in EQD2 to tumour and late tissue. Working the numbers on one real course teaches the trade-offs better than reading the rules.",
+   "intro": "A linac breaks down in week 3. Decide whether to correct the gap, how, and what each option costs.",
+   "case": [
+    {
+     "text": "A 58-year-old with a "
+    },
+    {
+     "text": "T3N1 p16-negative oropharyngeal squamous cancer",
+     "bold": true
+    },
+    {
+     "text": " is on "
+    },
+    {
+     "text": "70 Gy in 35 fractions",
+     "bold": true
+    },
+    {
+     "text": ", Monday to Friday, with weekly cisplatin, planned to finish on the Friday of week 7. He has had "
+    },
+    {
+     "text": "12 fractions",
+     "bold": true
+    },
+    {
+     "text": " (24 Gy) when the linac fails on "
+    },
+    {
+     "text": "Wednesday, Thursday and Friday of week 3",
+     "bold": true
+    },
+    {
+     "text": ". Three fractions are missed; "
+    },
+    {
+     "text": "23 fractions (46 Gy)",
+     "bold": true
+    },
+    {
+     "text": " remain."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "pick",
+     "id": "st-matters",
+     "prompt": "Does this gap need correcting?",
+     "hint": "Think about the tumour type and the RCR priority groups.",
+     "why": [
+      {
+       "text": "Radical treatment of "
+      },
+      {
+       "text": "squamous head and neck cancer",
+       "bold": true
+      },
+      {
+       "text": " is in the RCR's highest-priority group. Accelerated repopulation after about 4 weeks means each day of prolongation costs roughly "
+      },
+      {
+       "text": "1 to 2% of local control",
+       "bold": true
+      },
+      {
+       "text": ". The gap must be corrected within the planned overall time."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-yes",
+       "text": "Yes: squamous head and neck cancer treated radically is time-sensitive",
+       "right": true
+      },
+      {
+       "id": "op-no-early",
+       "text": "No: the gap is in week 3, before repopulation accelerates",
+       "why": "The lost days are added to the end of the course, in weeks 7 and 8, when repopulation is fastest."
+      },
+      {
+       "id": "op-no-chemo",
+       "text": "No: concurrent cisplatin makes overall time irrelevant",
+       "why": "Chemotherapy does not remove the effect of time; RCR guidance applies to chemoradiation too."
+      },
+      {
+       "id": "op-later",
+       "text": "Only if more than five fractions are missed",
+       "why": "There is no such threshold; even two days matter in this group."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-cost",
+     "prompt": "If nothing is done and the three fractions are added at the end, how many calendar days longer is the course, and roughly how much tumour EQD2 is lost?",
+     "hint": "Count the weekend, then use Withers' figure of about 0.6 Gy per day.",
+     "why": [
+      {
+       "text": "The last fraction moves from Friday of week 7 to Wednesday of week 8: "
+      },
+      {
+       "text": "5 calendar days",
+       "bold": true
+      },
+      {
+       "text": ". At about "
+      },
+      {
+       "text": "0.6 Gy per day",
+       "bold": true
+      },
+      {
+       "text": " (Withers 1988) that is roughly "
+      },
+      {
+       "text": "3 Gy EQD2",
+       "bold": true
+      },
+      {
+       "text": " lost; with the RCR working value (0.9 Gy of BED10 per day), about 4.5 Gy10 of BED, or about 3.8 Gy EQD2."
+      }
+     ],
+     "answer": [
+      {
+       "text": "5 days longer, about 3 Gy of tumour EQD2 lost",
+       "bold": true
+      },
+      {
+       "text": " (nearly 4 Gy with the RCR value). That is a 4 to 5% drop in effective dose at the steep part of the dose-response curve."
+      }
+     ]
+    },
+    {
+     "kind": "order",
+     "id": "st-methods",
+     "prompt": "Put the correction methods in the RCR order of preference.",
+     "hint": "The best methods change neither the fraction size nor the overall time.",
+     "why": [
+      {
+       "text": "Weekend or holiday treatment changes nothing else. Two fractions a day keeps the fraction size but needs a 6-hour gap. Larger fractions keep the time but raise late-tissue dose. Extending the course with extra dose is last."
+      }
+     ],
+     "items": [
+      {
+       "id": "o-weekend",
+       "text": "Treat on Saturday and Sunday"
+      },
+      {
+       "id": "o-bid",
+       "text": "Two fractions a day, at least 6 hours apart"
+      },
+      {
+       "id": "o-hypo",
+       "text": "Fewer, larger fractions recalculated with LQ"
+      },
+      {
+       "id": "o-extend",
+       "text": "Extend the course and add dose for the days lost"
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-hypo",
+     "prompt": "The unit cannot open at weekends this week. A colleague suggests giving the remaining 46 Gy in 20 fractions of 2.3 Gy, which finishes on time. What does this cost the late tissues (α/β 3)?",
+     "adds": [
+      {
+       "text": "Tumour (α/β 10): 46 × (2.3 + 10)/12 = "
+      },
+      {
+       "text": "47.2 Gy",
+       "bold": true
+      },
+      {
+       "text": " EQD2. Late tissue (α/β 3): 46 × (2.3 + 3)/5 = "
+      },
+      {
+       "text": "48.8 Gy",
+       "bold": true
+      },
+      {
+       "text": " EQD2, against 46 Gy planned."
+      }
+     ],
+     "hint": "Work out the EQD2 of 46 Gy at 2.3 Gy per fraction for α/β 3.",
+     "why": [
+      {
+       "text": "Late-tissue EQD2 rises by about "
+      },
+      {
+       "text": "2.8 Gy",
+       "bold": true
+      },
+      {
+       "text": " while the tumour gains about 1.2 Gy and loses nothing to time. The tumour dose could be trimmed, but every organ at risk (cord, mandible, larynx) must be rechecked. "
+      },
+      {
+       "text": "Two fractions a day",
+       "bold": true
+      },
+      {
+       "text": " at 2 Gy avoids the late-tissue penalty entirely, so it comes first."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-none",
+       "text": "Nothing: the total dose is unchanged",
+       "why": "Same total dose in larger fractions raises late-tissue EQD2."
+      },
+      {
+       "id": "op-28",
+       "text": "About 2.8 Gy more late-tissue EQD2 (48.8 instead of 46 Gy)",
+       "right": true
+      },
+      {
+       "id": "op-10",
+       "text": "About 10 Gy more late-tissue EQD2",
+       "why": "Overestimate: recompute 46 × 5.3 / 5."
+      },
+      {
+       "id": "op-less",
+       "text": "Less late-tissue EQD2, because fewer fractions are given",
+       "why": "Fewer, larger fractions always cost low-α/β tissue more."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-plan",
+     "prompt": "The unit can open on the Saturday of week 3 only. Which plan keeps the original finish date with 2 Gy fractions?",
+     "hint": "You need three extra treatments within the original seven weeks.",
+     "why": [
+      {
+       "text": "Saturday gives one fraction back; two days with "
+      },
+      {
+       "text": "two fractions at least 6 hours apart",
+       "bold": true
+      },
+      {
+       "text": " give the other two. All 35 fractions of 2 Gy are delivered by the Friday of week 7, so overall time, fraction size and total dose are as planned."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-sat-bid",
+       "text": "One fraction on Saturday, then two days in week 4 with two fractions 6 hours apart",
+       "right": true
+      },
+      {
+       "id": "op-sat-only",
+       "text": "One fraction on Saturday, then carry on as normal",
+       "why": "That recovers one fraction; two are still missing, so the course ends two working days late."
+      },
+      {
+       "id": "op-bid-3h",
+       "text": "Three days of two fractions 3 hours apart",
+       "why": "Three hours is too short for complete repair; late tissues are overdosed."
+      },
+      {
+       "id": "op-end",
+       "text": "Add three fractions after week 7",
+       "why": "Extends overall time by 5 days, the outcome you are trying to avoid."
+      }
+     ]
+    }
+   ],
+   "fallback": [
+    {
+     "text": "Radical squamous head and neck cancer is time-sensitive: after about 4 weeks, repopulation cancels about 0.6 Gy EQD2 per day (RCR 2019: 0.9 Gy of BED10 per day), and each extra day costs about 1 to 2% of local control. Three missed weekday fractions added at the end extend the course by 5 calendar days and lose about 3 Gy EQD2. Correct within the planned time, in the RCR order: weekend or holiday treatment, then two fractions a day at least 6 hours apart, then fewer larger fractions recalculated with LQ (46 Gy in 20 fractions of 2.3 Gy raises late-tissue EQD2 from 46 to 48.8 Gy), and last an extended course with extra dose. Here, one Saturday fraction plus two twice-daily days finishes 35 fractions of 2 Gy on the original Friday."
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "id": "b-rb2-summary",
+   "points": [
+    {
+     "id": "p-rb2-bed",
+     "text": [
+      {
+       "text": "BED = nd(1 + d/(α/β)); EQD2 = nd(d + α/β)/(2 + α/β)."
+      }
+     ]
+    },
+    {
+     "id": "p-rb2-2gy",
+     "text": [
+      {
+       "text": "At 2 Gy per fraction, EQD2 equals physical dose for every α/β."
+      }
+     ]
+    },
+    {
+     "id": "p-rb2-nums",
+     "text": [
+      {
+       "text": "40 Gy in 15 is 45.3 Gy EQD2 to late tissue; 30 Gy in 10 is 36 Gy; 8 Gy in 1 is 17.6 Gy (α/β 3)."
+      }
+     ]
+    },
+    {
+     "id": "p-rb2-sum",
+     "text": [
+      {
+       "text": "Convert each course per tissue, then add (ICRU 89, EMBRACE II)."
+      }
+     ]
+    },
+    {
+     "id": "p-rb2-withers",
+     "text": [
+      {
+       "text": "Head and neck: repopulation accelerates after about 4 weeks, about 0.6 Gy per day (Withers 1988)."
+      }
+     ]
+    },
+    {
+     "id": "p-rb2-cervix",
+     "text": [
+      {
+       "text": "Cervix: finish within about 8 weeks; EMBRACE II aims for 50 days."
+      }
+     ]
+    },
+    {
+     "id": "p-rb2-rcr",
+     "text": [
+      {
+       "text": "Gap correction order (RCR 2019): weekend, twice daily 6 hours apart, larger fractions with LQ, extend with extra dose."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-rb-bed",
+   "stem": [
+    {
+     "text": "What is the BED to the tumour (α/β 10) of 60 Gy in 20 fractions?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "60 Gy10"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "65 Gy10"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "78 Gy10"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "120 Gy10"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "That is the physical dose; BED adds the d/(α/β) term."
+      }
+     ],
+     "B": [
+      {
+       "text": "65 Gy is the EQD2 at α/β 10, not the BED."
+      }
+     ],
+     "D": [
+      {
+       "text": "120 Gy is the BED at α/β 3, the late-tissue value."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "BED = nd × (1 + d/(α/β)) = 60 × (1 + 3/10) = "
+     },
+     {
+      "text": "78 Gy10",
+      "bold": true
+     },
+     {
+      "text": ". Divide by 1.2 (that is, 1 + 2/10) to get the EQD2 of "
+     },
+     {
+      "text": "65 Gy",
+      "bold": true
+     },
+     {
+      "text": "."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "BED = nd(1 + d/(α/β))."
+      }
+     ],
+     [
+      {
+       "text": "EQD2 = BED ÷ (1 + 2/(α/β))."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Physical dose."
+      }
+     ],
+     "B": [
+      {
+       "text": "EQD2."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "BED at α/β 3."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Fowler JF. Br J Radiol 1989;62:679-94"
+     },
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "BED",
+    "calculation"
+   ],
+   "teaches": [
+    "b-rb-bed-why"
+   ]
+  },
+  {
+   "id": "q-rb-eqd2",
+   "stem": [
+    {
+     "text": "A palliative course of 30 Gy in 10 fractions crossed the spinal cord. Using α/β 3 for late tissue, what is the cord EQD2 if the cord received the full prescription?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "30 Gy"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "32.5 Gy"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "36 Gy"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "60 Gy"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "30 Gy is the physical dose; at 3 Gy per fraction late tissue sees more than that."
+      }
+     ],
+     "B": [
+      {
+       "text": "32.5 Gy is the EQD2 at α/β 10, the tumour value."
+      }
+     ],
+     "D": [
+      {
+       "text": "60 Gy is the BED in Gy3, not the EQD2."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "EQD2 = nd × (d + α/β)/(2 + α/β) = 30 × (3 + 3)/(2 + 3) = "
+     },
+     {
+      "text": "36 Gy",
+      "bold": true
+     },
+     {
+      "text": ". Using α/β 2 for cord gives 30 × 5/4 = 37.5 Gy. This is the number to carry forward if the cord is re-treated later."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Late tissue pays for big fractions."
+      }
+     ],
+     [
+      {
+       "text": "Convert first, then add."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Physical dose."
+      }
+     ],
+     "B": [
+      {
+       "text": "Tumour EQD2."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "BED."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     },
+     {
+      "source": "RCR. Unscheduled treatment interruptions, 4th ed. (2019)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "EQD2",
+    "calculation",
+    "spinal cord"
+   ],
+   "teaches": [
+    "b-rb-eqd2",
+    "b-rb-eqd2-table"
+   ]
+  },
+  {
+   "id": "q-rb-sum",
+   "stem": [
+    {
+     "text": "A cervix patient had 45 Gy in 25 fractions. Three HDR fractions of 8 Gy are planned to the CTV-HR. What is the approximate total EQD2 (α/β 10) to the CTV-HR?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "69 Gy"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "80 Gy"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "84 Gy"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "96 Gy"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "69 Gy adds the physical doses (45 + 24), which ignores the fraction-size effect."
+      }
+     ],
+     "C": [
+      {
+       "text": "84 Gy is the total for four fractions of 7 Gy, a different schedule."
+      }
+     ],
+     "D": [
+      {
+       "text": "96 Gy uses α/β 3 for both parts (43.2 + 52.8 Gy); the target uses α/β 10."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "EBRT: 45 × (1.8 + 10)/12 = "
+     },
+     {
+      "text": "44.3 Gy",
+      "bold": true
+     },
+     {
+      "text": ". Brachytherapy: 3 × 8 × (8 + 10)/12 = "
+     },
+     {
+      "text": "36 Gy",
+      "bold": true
+     },
+     {
+      "text": ". Total about "
+     },
+     {
+      "text": "80 Gy",
+      "bold": true
+     },
+     {
+      "text": ", below the EMBRACE II CTV-HR D90 aim of 90 Gy and the 85 Gy minimum, which is why a fourth fraction or a larger dose is usually needed."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Convert each course, then add."
+      }
+     ],
+     [
+      {
+       "text": "8 Gy × 3 is 36 Gy EQD2 at α/β 10."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Physical sum."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Different schedule."
+      }
+     ],
+     "D": [
+      {
+       "text": "Wrong α/β."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "ICRU Report 89 (2016)"
+     },
+     {
+      "source": "Pötter R et al. Clin Transl Radiat Oncol 2018;9:48-60 (EMBRACE II)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "EQD2",
+    "brachytherapy",
+    "calculation"
+   ],
+   "teaches": [
+    "b-rb-sum",
+    "b-rb-sum-pearl"
+   ]
+  },
+  {
+   "id": "q-rb-limits",
+   "stem": [
+    {
+     "text": "Which situation is the plain LQ formula, without corrections, least suited to?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Converting 40 Gy in 15 fractions to EQD2"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Comparing 70 Gy in 35 with 66 Gy in 33"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Continuous low-dose-rate brachytherapy over three days"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Summing external beam and HDR brachytherapy for the bladder"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "This is the range LQ was built for, about 1 to 8 Gy per fraction."
+      }
+     ],
+     "B": [
+      {
+       "text": "Both are conventional schedules; LQ handles them directly."
+      }
+     ],
+     "D": [
+      {
+       "text": "Summing EBRT and HDR is standard practice once each part is converted to EQD2 (ICRU 89)."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "The plain formula assumes "
+     },
+     {
+      "text": "complete repair between discrete fractions",
+      "bold": true
+     },
+     {
+      "text": ". In continuous low-dose-rate irradiation, repair happens during the exposure, so the β term needs an "
+     },
+     {
+      "text": "incomplete-repair correction",
+      "bold": true
+     },
+     {
+      "text": " (Dale 1985). Without it the biological dose is misjudged."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "LQ assumes full repair between fractions."
+      }
+     ],
+     [
+      {
+       "text": "LDR needs a repair correction."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Fine."
+      }
+     ],
+     "B": [
+      {
+       "text": "Fine."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Fine after conversion."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Dale RG. Br J Radiol 1985;58:515-28"
+     },
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "linear-quadratic",
+    "dose rate"
+   ],
+   "teaches": [
+    "b-rb-limits"
+   ]
+  },
+  {
+   "id": "q-rb-withers",
+   "stem": [
+    {
+     "text": "According to Withers' analysis of head and neck cancer, what happens to the dose needed for tumour control as overall time increases?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "It is constant throughout the course"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "It rises from the first day at about 0.6 Gy per day"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "It is flat for about 4 weeks, then rises by about 0.6 Gy per day"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "It falls after 4 weeks as the tumour reoxygenates"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "That would mean no repopulation; the data showed a clear rise after the lag."
+      }
+     ],
+     "B": [
+      {
+       "text": "The rise begins after a lag of about 3 to 4 weeks, not from day one."
+      }
+     ],
+     "D": [
+      {
+       "text": "Reoxygenation does not outweigh repopulation; the dose needed goes up, not down."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Withers (1988) found the TCD50 was "
+     },
+     {
+      "text": "flat for about 4 weeks",
+      "bold": true
+     },
+     {
+      "text": ", then rose by about "
+     },
+     {
+      "text": "0.6 Gy per day",
+      "bold": true
+     },
+     {
+      "text": ": "
+     },
+     {
+      "text": "accelerated repopulation",
+      "bold": true
+     },
+     {
+      "text": " after a kick-off time. This is the reason for keeping head and neck courses short and correcting gaps."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Hockey stick: flat, then up."
+      }
+     ],
+     [
+      {
+       "text": "About 4 weeks, then 0.6 Gy a day."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "No."
+      }
+     ],
+     "B": [
+      {
+       "text": "No lag."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Wrong direction."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Withers HR et al. Acta Oncol 1988;27:131-46"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "repopulation",
+    "overall time"
+   ],
+   "teaches": [
+    "b-rb-withers"
+   ]
+  },
+  {
+   "id": "q-rb-cervix-ott",
+   "stem": [
+    {
+     "text": "For definitive chemoradiation and brachytherapy of cervical cancer, which overall treatment time target is commonly used?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Within 4 weeks"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Within about 8 weeks (EMBRACE II aims for 50 days)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Within 12 weeks"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Overall time does not matter in cervical cancer"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Four weeks is not achievable with 25 external fractions plus brachytherapy, and is not the target."
+      }
+     ],
+     "C": [
+      {
+       "text": "Pelvic control falls once overall time passes about 8 weeks; 12 weeks is too long."
+      }
+     ],
+     "D": [
+      {
+       "text": "Cervical squamous cancer repopulates; each day of prolongation costs about 0.7 to 1% of pelvic control."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Pelvic control falls by about "
+     },
+     {
+      "text": "0.7 to 1% per day",
+      "bold": true
+     },
+     {
+      "text": " of prolongation (Fyles 1992; Petereit 1995), and courses are kept within about "
+     },
+     {
+      "text": "56 days",
+      "bold": true
+     },
+     {
+      "text": ". EMBRACE II sets "
+     },
+     {
+      "text": "50 days",
+      "bold": true
+     },
+     {
+      "text": " as its aim. Plan brachytherapy to start as external beam finishes, not weeks later."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Cervix: finish within 8 weeks."
+      }
+     ],
+     [
+      {
+       "text": "EMBRACE II: 50 days."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Too short to be the target."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Too long."
+      }
+     ],
+     "D": [
+      {
+       "text": "False."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Fyles A et al. Radiother Oncol 1992;25:273-9"
+     },
+     {
+      "source": "Petereit DG et al. Int J Radiat Oncol Biol Phys 1995;32:1301-7"
+     },
+     {
+      "source": "Pötter R et al. Clin Transl Radiat Oncol 2018 (EMBRACE II)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "overall time",
+    "cervix"
+   ],
+   "teaches": [
+    "b-rb-time-evidence"
+   ]
+  },
+  {
+   "id": "q-rb-gap",
+   "stem": [
+    {
+     "text": "A patient on radical radiotherapy for laryngeal squamous cancer misses two fractions because of a machine fault. The department can treat on Saturday. What is the best first correction?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Add the two fractions at the end of the course"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Treat on Saturday and, if needed, give one day of two fractions at least 6 hours apart"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Increase the remaining fractions to 2.2 Gy without recalculating"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Accept the gap; two days do not matter"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Adding fractions at the end extends overall time in the phase when repopulation is fastest."
+      }
+     ],
+     "C": [
+      {
+       "text": "Larger fractions are a later option, and only after an LQ recalculation of every organ at risk."
+      }
+     ],
+     "D": [
+      {
+       "text": "Laryngeal squamous cancer is in the highest-priority group; two days matter."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "The RCR order is: "
+     },
+     {
+      "text": "weekend or holiday treatment",
+      "bold": true
+     },
+     {
+      "text": " first, then "
+     },
+     {
+      "text": "two fractions a day at least 6 hours apart",
+      "bold": true
+     },
+     {
+      "text": ", then larger fractions recalculated with LQ, and only last an extended course with extra dose. The first two keep both fraction size and overall time unchanged."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Weekend first, then twice a day."
+      }
+     ],
+     [
+      {
+       "text": "Keep the overall time."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Extends time."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Later option, needs a recalculation."
+      }
+     ],
+     "D": [
+      {
+       "text": "Wrong group."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "RCR. Unscheduled treatment interruptions, 4th ed. (2019)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "treatment gaps",
+    "head and neck"
+   ],
+   "teaches": [
+    "b-rb-gap-table"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-rb-bed",
+   "front": [
+    {
+     "text": "BED formula?"
+    }
+   ],
+   "back": [
+    {
+     "text": "BED = nd × (1 + d/(α/β))."
+    }
+   ],
+   "sourceBlockId": "b-rb-bed-why",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-eqd2",
+   "front": [
+    {
+     "text": "EQD2 formula?"
+    }
+   ],
+   "back": [
+    {
+     "text": "EQD2 = nd × (d + α/β)/(2 + α/β), or BED ÷ (1 + 2/(α/β))."
+    }
+   ],
+   "sourceBlockId": "b-rb-eqd2",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-2gy",
+   "front": [
+    {
+     "text": "When does EQD2 equal the physical dose for every α/β?"
+    }
+   ],
+   "back": [
+    {
+     "text": "When the dose per fraction is 2 Gy."
+    }
+   ],
+   "sourceBlockId": "b-rb-eqd2-pearl",
+   "kind": "auto"
+  },
+  {
+   "id": "c-rb-4015",
+   "front": [
+    {
+     "text": "EQD2 of 40 Gy in 15 fractions for late tissue (α/β 3)?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 45.3 Gy."
+    }
+   ],
+   "sourceBlockId": "b-rb-worked",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-units",
+   "front": [
+    {
+     "text": "Can you add BEDs calculated with different α/β values?"
+    }
+   ],
+   "back": [
+    {
+     "text": "No. Convert each course to EQD2 for one tissue with one α/β, then add."
+    }
+   ],
+   "sourceBlockId": "b-rb-units-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-sum",
+   "front": [
+    {
+     "text": "How do you sum EBRT and HDR brachytherapy for the cervix target?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Convert each to EQD2 with α/β 10, then add (45 Gy in 25 is 44.3 Gy; 7 Gy × 4 is 39.7 Gy)."
+    }
+   ],
+   "sourceBlockId": "b-rb-sum-pearl",
+   "kind": "auto"
+  },
+  {
+   "id": "c-rb-nieder",
+   "front": [
+    {
+     "text": "Nieder 2006 spinal cord re-irradiation limits?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Cumulative BED at most 135.5 Gy2, no course over 98 Gy2, interval at least 6 months."
+    }
+   ],
+   "sourceBlockId": "b-rb-reirr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-ldr",
+   "front": [
+    {
+     "text": "Why does the plain LQ formula need a correction for LDR brachytherapy?"
+    }
+   ],
+   "back": [
+    {
+     "text": "It assumes full repair between discrete fractions; in continuous irradiation repair happens during exposure (Dale 1985)."
+    }
+   ],
+   "sourceBlockId": "b-rb-limits",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-withers",
+   "front": [
+    {
+     "text": "Withers 1988: when does repopulation accelerate and by how much?"
+    }
+   ],
+   "back": [
+    {
+     "text": "After about 4 weeks; the control dose rises by about 0.6 Gy per day."
+    }
+   ],
+   "sourceBlockId": "b-rb-withers",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-cervix-ott",
+   "front": [
+    {
+     "text": "Overall time target in cervical cancer?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Within about 8 weeks (56 days); EMBRACE II aims for 50 days. About 0.7 to 1% pelvic control lost per extra day."
+    }
+   ],
+   "sourceBlockId": "b-rb-time-evidence",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-gap5",
+   "front": [
+    {
+     "text": "Three missed weekday fractions added at the end lengthen the course by how much?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Five calendar days, because a weekend falls in between."
+    }
+   ],
+   "sourceBlockId": "b-rb-gap-pearl",
+   "kind": "auto"
+  },
+  {
+   "id": "c-rb-rcr",
+   "front": [
+    {
+     "text": "RCR order for correcting a gap?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Weekend or holiday treatment; two fractions a day at least 6 hours apart; fewer larger fractions recalculated with LQ; last, extend and add dose."
+    }
+   ],
+   "sourceBlockId": "b-rb-gap-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-iaea",
+   "front": [
+    {
+     "text": "What did the IAEA-ACC trial show?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Six fractions a week instead of five, same total dose, improved locoregional control in head and neck cancer in low- and middle-income countries."
+    }
+   ],
+   "sourceBlockId": "b-rb-india-saturday",
+   "kind": "manual"
+  }
+ ]
+}

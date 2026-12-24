@@ -1,0 +1,2162 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cx-brachytherapy",
+    "title": "Cervical cancer: image-guided adaptive brachytherapy",
+    "book": "perez-brady-8e",
+    "chapter": 76,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Cervix brachytherapy",
+      "IGABT",
+      "HR-CTV",
+      "EMBRACE II constraints",
+      "EQD2 cervix",
+      "Point A"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 4912,
+      "to": 5108
+    },
+    "guidelines": [
+      "GEC-ESTRO recommendations for cervix brachytherapy (2005, 2006)",
+      "ICRU Report 89 (2016)",
+      "EMBRACE II protocol (2018)",
+      "ABS consensus guidelines for locally advanced cervical cancer (2012)",
+      "ICMR consensus document for cancer cervix 2016",
+      "TMC evidence-based management guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-19T12:00:00Z"
+  },
+  "warmup": [
+    "q-cx-hrctv",
+    "q-cx-eqd2"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cx-bt-why",
+      "level": 1,
+      "text": "Why brachytherapy, and the points it grew up with",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cx-bt-why",
+      "content": [
+        {
+          "text": "No external beam technique can give the cervix what brachytherapy gives it. A source placed "
+        },
+        {
+          "text": "inside the tumour",
+          "bold": true
+        },
+        {
+          "text": " gives a very high central dose that falls off steeply, by the "
+        },
+        {
+          "text": "inverse square law",
+          "bold": true
+        },
+        {
+          "text": ", before it reaches the bladder and rectum a few centimetres away. A full course of EBRT plus brachytherapy takes the tumour to "
+        },
+        {
+          "text": "85 Gy EQD2 or more",
+          "bold": true
+        },
+        {
+          "text": ", which external beam cannot do safely. Population studies show that "
+        },
+        {
+          "text": "omitting brachytherapy lowers survival",
+          "bold": true
+        },
+        {
+          "text": ", and IMRT or SBRT boosts are not accepted substitutes (ABS, ESTRO). If a patient cannot have intracavitary brachytherapy, the answer is usually "
+        },
+        {
+          "text": "interstitial",
+          "bold": true
+        },
+        {
+          "text": " brachytherapy or referral, not an external boost."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-manchester",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Manchester system",
+          "bold": true
+        },
+        {
+          "text": " prescribed to points. "
+        },
+        {
+          "text": "Point A",
+          "bold": true
+        },
+        {
+          "text": " lies 2 cm above the lateral vaginal fornix (in modern use, above the flange or cervical marker) along the tandem and "
+        },
+        {
+          "text": "2 cm lateral",
+          "bold": true
+        },
+        {
+          "text": " to it, where the uterine artery crosses the ureter; it stands in for the paracervical tissue. "
+        },
+        {
+          "text": "Point B",
+          "bold": true
+        },
+        {
+          "text": " is 3 cm lateral to point A (5 cm from the midline) and stands in for the obturator nodes at the pelvic sidewall. "
+        },
+        {
+          "text": "ICRU 38",
+          "bold": true
+        },
+        {
+          "text": " added the "
+        },
+        {
+          "text": "bladder point",
+          "bold": true
+        },
+        {
+          "text": " (the back of a Foley balloon filled with 7 cm³ of contrast, on the lateral film) and the "
+        },
+        {
+          "text": "rectal point",
+          "bold": true
+        },
+        {
+          "text": " (5 mm behind the posterior vaginal wall at the level of the ovoids). Point doses are cheap and reproducible, but they say nothing about the actual tumour or the hottest part of each organ. For modern applicators the American Brachytherapy Society (2012) redrew point A from the applicator itself: take the midpoint of the line joining the centres of the ovoids, move up the tandem by the ovoid radius and then 2 cm more, and go 2 cm out on each side at right angles to the tandem. Rings and cylinders need their own reference point, set out in the ABS guideline."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cx-dose-rate",
+      "caption": "Dose-rate bands (ICRU 38)",
+      "rowHeaders": true,
+      "columns": [
+        "Band",
+        "Dose rate",
+        "Typical use"
+      ],
+      "rows": [
+        {
+          "id": "r-ldr",
+          "cells": [
+            [
+              {
+                "text": "Low dose rate (LDR)"
+              }
+            ],
+            [
+              {
+                "text": "0.4 to 2 Gy per hour"
+              }
+            ],
+            [
+              {
+                "text": "Caesium-137 over 1 to 3 days; now rare"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mdr",
+          "cells": [
+            [
+              {
+                "text": "Medium dose rate (MDR)"
+              }
+            ],
+            [
+              {
+                "text": "2 to 12 Gy per hour"
+              }
+            ],
+            [
+              {
+                "text": "Little used; needed dose reduction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hdr",
+          "cells": [
+            [
+              {
+                "text": "High dose rate (HDR)"
+              }
+            ],
+            [
+              {
+                "text": "More than 12 Gy per hour"
+              }
+            ],
+            [
+              {
+                "text": "Iridium-192 or cobalt-60 afterloader, minutes per fraction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pdr",
+          "cells": [
+            [
+              {
+                "text": "Pulsed dose rate (PDR)"
+              }
+            ],
+            [
+              {
+                "text": "Hourly HDR pulses imitating LDR"
+              }
+            ],
+            [
+              {
+                "text": "Iridium-192, mainly in Europe"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cx-pointa-pearl",
+      "content": [
+        {
+          "text": "Point A: 2 up, 2 across.",
+          "bold": true
+        },
+        {
+          "text": " Point B is 3 cm further out (5 cm from midline). Points describe the applicator, not the tumour."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-pointa",
+      "questionId": "q-cx-pointa"
+    },
+    {
+      "type": "heading",
+      "id": "h-cx-bt-applicators",
+      "level": 1,
+      "text": "Applicators, insertion and sources",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cx-applicators",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "intracavitary",
+          "bold": true
+        },
+        {
+          "text": " applicator is a uterine "
+        },
+        {
+          "text": "tandem",
+          "bold": true
+        },
+        {
+          "text": " with a vaginal component: "
+        },
+        {
+          "text": "ovoids",
+          "bold": true
+        },
+        {
+          "text": " (Fletcher type), a "
+        },
+        {
+          "text": "ring",
+          "bold": true
+        },
+        {
+          "text": ", or a "
+        },
+        {
+          "text": "cylinder",
+          "bold": true
+        },
+        {
+          "text": " when the vagina is narrow or the upper vagina is involved. When residual disease extends into the parametrium or the geometry is poor, "
+        },
+        {
+          "text": "interstitial needles",
+          "bold": true
+        },
+        {
+          "text": " are added. A "
+        },
+        {
+          "text": "hybrid intracavitary-interstitial",
+          "bold": true
+        },
+        {
+          "text": " applicator (the Vienna ring or Venezia type) guides needles parallel to the tandem into the parametria. Purely "
+        },
+        {
+          "text": "interstitial template",
+          "bold": true
+        },
+        {
+          "text": " implants (the Syed-Neblett template, or the MUPIT used in many Indian centres) treat distal vaginal disease, a narrow vagina, or bulky parametrial disease that a hybrid cannot reach."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-insertion",
+      "content": [
+        {
+          "text": "Insertion is done under anaesthesia or sedation. Examine first: the findings at brachytherapy are recorded on the same diagram as at diagnosis. "
+        },
+        {
+          "text": "Sound the uterus and insert the tandem under transabdominal ultrasound guidance",
+          "bold": true
+        },
+        {
+          "text": ": uterine perforation is not rare after chemoradiation, and a tandem outside the cavity sends the dose into bowel. "
+        },
+        {
+          "text": "Vaginal packing",
+          "bold": true
+        },
+        {
+          "text": " (gauze or a rectal retractor) pushes the bladder and rectum away from the sources. A urinary catheter fixes bladder filling, which should be the same at imaging and at treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-bt-timing",
+      "content": [
+        {
+          "text": "Timing and geometry.",
+          "bold": true
+        },
+        {
+          "text": " The first insertion is normally booked for the final week of EBRT or the days after it, when shrinkage has pushed bladder and rectum away from the applicator; a small tumour can be implanted from the second week onwards, which shortens the overall time. Keep external beam and HDR fractions on separate days where you can; when a day must carry both, leave a gap of 6 hours or more. Re-examine at every insertion. "
+        },
+        {
+          "text": "Geometry decides local control",
+          "bold": true
+        },
+        {
+          "text": ": in a review of RTOG 0116 and 0128 implants, ovoids sitting asymmetrically on the tandem or displaced from the cervical os, and poorly placed packing, were linked with more local failure. The main procedural risks are "
+        },
+        {
+          "text": "uterine perforation",
+          "bold": true
+        },
+        {
+          "text": " (about 3% of insertions in a large MD Anderson series, more often over age 60) and, after longer LDR or PDR implants, thromboembolism."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cx-template-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "ce242458602f229b34566933eede673882bc6d52e547d394a8a8ad367b5b75ec",
+        "width": 770,
+        "height": 555
+      },
+      "alt": "Four-panel figure: pre-brachytherapy MRI with persistent residual disease and parametrial extension; a 3D planning view of a vaginal template with planned needle paths into the target; a photo of catheters placed through a patient-specific transvaginal template; and a post-implant image with isodose lines and a dose-volume histogram.",
+      "caption": "Image-guided interstitial brachytherapy for residual parametrial disease: MRI shows what the tandem cannot reach, needles are planned and inserted through a template, and the plan is checked on the post-implant image and DVH.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Template-guided image-guided adaptive brachytherapy workflow for residual parametrial disease (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13465610/",
+        "licence": "cc-by-4.0",
+        "credit": "Figure: Cancers (Basel) 2026;18(15):2399, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-19"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-cx-sources",
+      "content": [
+        {
+          "text": "Modern HDR afterloaders use "
+        },
+        {
+          "text": "iridium-192",
+          "bold": true
+        },
+        {
+          "text": " (half-life 73.8 days, replaced every three to four months) or "
+        },
+        {
+          "text": "cobalt-60",
+          "bold": true
+        },
+        {
+          "text": " (half-life 5.27 years, replaced about every five years). Their depth-dose patterns at the distances that matter in the cervix are close, and clinical results are comparable. Cobalt-60 HDR saves the cost and logistics of four source changes a year, which is why it suits many Indian centres; it needs heavier shielding."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cx-india-co60",
+      "content": [
+        {
+          "text": "India has many more cervical cancers than brachytherapy suites, so "
+        },
+        {
+          "text": "cobalt-60 HDR",
+          "bold": true
+        },
+        {
+          "text": " units have spread widely, supported by the low cost of one source every five years. Indian practice surveys show that most centres now use HDR, many with CT-based planning, and that MRI at every insertion is still limited to larger centres. Where MRI is not available, "
+        },
+        {
+          "text": "CT with the pre-brachytherapy MRI and clinical drawing",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "transrectal ultrasound",
+          "bold": true
+        },
+        {
+          "text": " are used to define the target; Tata Memorial Centre has published ultrasound-based protocols. AERB licenses every HDR source and installation."
+        }
+      ],
+      "sources": [
+        "AERB safety code for brachytherapy",
+        "TMC evidence-based management guidelines: cervical cancer",
+        "AROI practice guidance",
+        "Mahantshetty U et al. Ultrasound in cervix brachytherapy (TMC)"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cx-perforation-trap",
+      "title": "Where people go wrong: treating a tandem you have not imaged in the cavity",
+      "content": [
+        {
+          "text": "A tandem through the uterine wall still looks right on a plain film. Use "
+        },
+        {
+          "text": "ultrasound",
+          "bold": true
+        },
+        {
+          "text": " at insertion and check the tandem tip on the planning MRI or CT before you treat. A perforation found on imaging is managed by removing and re-inserting the tandem (or deferring), not by treating through it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-hybrid",
+      "questionId": "q-cx-hybrid"
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-cobalt",
+      "questionId": "q-cx-cobalt"
+    },
+    {
+      "type": "heading",
+      "id": "h-cx-igabt",
+      "level": 1,
+      "text": "Image-guided adaptive brachytherapy: volumes and DVH",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cx-gec-volumes",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "GEC-ESTRO recommendations (2005, 2006)",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "ICRU Report 89 (2016)",
+          "bold": true
+        },
+        {
+          "text": " moved prescription from points to "
+        },
+        {
+          "text": "volumes on MRI with the applicator in place",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "residual GTV (GTV-res)",
+          "bold": true
+        },
+        {
+          "text": " is the tumour still seen at brachytherapy. The "
+        },
+        {
+          "text": "high-risk CTV (CTV-HR)",
+          "bold": true
+        },
+        {
+          "text": " is the GTV-res plus "
+        },
+        {
+          "text": "the whole cervix",
+          "bold": true
+        },
+        {
+          "text": " plus any "
+        },
+        {
+          "text": "residual pathological tissue",
+          "bold": true
+        },
+        {
+          "text": " (\"grey zones\") in the parametria, vagina, uterus or adjacent organs. The "
+        },
+        {
+          "text": "intermediate-risk CTV (CTV-IR)",
+          "bold": true
+        },
+        {
+          "text": " adds a margin around the CTV-HR that takes in the "
+        },
+        {
+          "text": "initial extent of disease at diagnosis",
+          "bold": true
+        },
+        {
+          "text": ", with a wider margin in the direction of the initial spread. The approach is "
+        },
+        {
+          "text": "adaptive",
+          "bold": true
+        },
+        {
+          "text": ": the volume is redrawn at each insertion as the tumour shrinks."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-dvh",
+      "content": [
+        {
+          "text": "The plan is judged on "
+        },
+        {
+          "text": "dose-volume histogram (DVH)",
+          "bold": true
+        },
+        {
+          "text": " parameters. "
+        },
+        {
+          "text": "D90",
+          "bold": true
+        },
+        {
+          "text": " is the minimum dose covering 90% of a target; "
+        },
+        {
+          "text": "D98",
+          "bold": true
+        },
+        {
+          "text": " covers 98%. For organs at risk, "
+        },
+        {
+          "text": "D2cm³",
+          "bold": true
+        },
+        {
+          "text": " is the minimum dose to the most exposed 2 cm³ of the organ wall (bladder, rectum, sigmoid, bowel), a measure that tracks late toxicity; D0.1cm³ marks hot spots. ICRU 89 asks for reporting of CTV-HR D90 and D98, GTV-res D98, CTV-IR D98, the OAR D2cm³ values, "
+        },
+        {
+          "text": "point A",
+          "bold": true
+        },
+        {
+          "text": " (kept for comparison), the "
+        },
+        {
+          "text": "ICRU recto-vaginal point",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "PIBS",
+          "bold": true
+        },
+        {
+          "text": " vaginal points and the "
+        },
+        {
+          "text": "total reference air kerma (TRAK)",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cx-embrace-table",
+      "caption": "EMBRACE II planning aims and limits, total EBRT plus brachytherapy, EQD2 (tumour α/β 10, organs α/β 3)",
+      "rowHeaders": true,
+      "columns": [
+        "Structure",
+        "Parameter",
+        "Planning aim",
+        "Hard limit"
+      ],
+      "rows": [
+        {
+          "id": "r-e-hrctv",
+          "cells": [
+            [
+              {
+                "text": "CTV-HR"
+              }
+            ],
+            [
+              {
+                "text": "D90"
+              }
+            ],
+            [
+              {
+                "text": "90 to 95 Gy"
+              }
+            ],
+            [
+              {
+                "text": "At least 85 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e-hrctv98",
+          "cells": [
+            [
+              {
+                "text": "CTV-HR"
+              }
+            ],
+            [
+              {
+                "text": "D98"
+              }
+            ],
+            [
+              {
+                "text": "More than 75 Gy"
+              }
+            ],
+            [
+              {
+                "text": "—"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e-gtv",
+          "cells": [
+            [
+              {
+                "text": "GTV-res"
+              }
+            ],
+            [
+              {
+                "text": "D98"
+              }
+            ],
+            [
+              {
+                "text": "More than 95 Gy"
+              }
+            ],
+            [
+              {
+                "text": "At least 90 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e-irctv",
+          "cells": [
+            [
+              {
+                "text": "CTV-IR"
+              }
+            ],
+            [
+              {
+                "text": "D98"
+              }
+            ],
+            [
+              {
+                "text": "More than 60 Gy"
+              }
+            ],
+            [
+              {
+                "text": "—"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e-pointa",
+          "cells": [
+            [
+              {
+                "text": "Point A"
+              }
+            ],
+            [
+              {
+                "text": "Dose"
+              }
+            ],
+            [
+              {
+                "text": "More than 65 Gy"
+              }
+            ],
+            [
+              {
+                "text": "—"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e-bladder",
+          "cells": [
+            [
+              {
+                "text": "Bladder"
+              }
+            ],
+            [
+              {
+                "text": "D2cm³"
+              }
+            ],
+            [
+              {
+                "text": "Under 80 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 90 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e-rectum",
+          "cells": [
+            [
+              {
+                "text": "Rectum"
+              }
+            ],
+            [
+              {
+                "text": "D2cm³"
+              }
+            ],
+            [
+              {
+                "text": "Under 65 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 75 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e-sigmoid",
+          "cells": [
+            [
+              {
+                "text": "Sigmoid and bowel"
+              }
+            ],
+            [
+              {
+                "text": "D2cm³"
+              }
+            ],
+            [
+              {
+                "text": "Under 70 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 75 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e-rv",
+          "cells": [
+            [
+              {
+                "text": "Recto-vaginal point"
+              }
+            ],
+            [
+              {
+                "text": "Dose"
+              }
+            ],
+            [
+              {
+                "text": "Under 65 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 75 Gy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cx-oar-pearl",
+      "content": [
+        {
+          "text": "80, 65, 70.",
+          "bold": true
+        },
+        {
+          "text": " EMBRACE II aims to keep bladder, rectum and sigmoid D2cm³ under 80, 65 and 70 Gy EQD2, with hard limits of 90, 75 and 75 Gy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-hrctv",
+      "questionId": "q-cx-hrctv"
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-oar",
+      "questionId": "q-cx-oar"
+    },
+    {
+      "type": "heading",
+      "id": "h-cx-igabt-evidence",
+      "level": 1,
+      "text": "The evidence for image guidance, and the CT pitfall",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cx-embrace-results",
+      "content": [
+        {
+          "text": "The approach works. "
+        },
+        {
+          "text": "EMBRACE I (Pötter, Lancet Oncol 2021)",
+          "bold": true
+        },
+        {
+          "text": " treated 1,341 women in 24 centres with MRI-guided adaptive brachytherapy after chemoradiation: "
+        },
+        {
+          "text": "5-year local control was 92%",
+          "bold": true
+        },
+        {
+          "text": " and overall survival 74%, with severe (grade 3 to 5) late morbidity in single-digit percentages per organ: by 5 years about 8.5% for bowel, 7% for bladder, 6% for vagina and 3% for fistula, about 18% for any of these together, and about 1% treatment-related deaths (Vittrup, IJROBP 2023). Local control rose with CTV-HR D90 and was high when D90 reached about 85 Gy or more, and late bladder, rectal and vaginal morbidity rose with their D2cm³ and point doses. Those dose-effect curves became the EMBRACE II aims."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-3d-evidence",
+      "content": [
+        {
+          "text": "Why move from films to 3D planning?",
+          "bold": true
+        },
+        {
+          "text": " The French "
+        },
+        {
+          "text": "STIC",
+          "bold": true
+        },
+        {
+          "text": " study (Charra-Brunaud, Radiother Oncol 2012) compared centres planning on plain films with centres planning on CT or MRI. In women having chemoradiation, 3D planning improved local relapse-free survival and cut severe late toxicity from about 23% to under 3%; the 2-year overall survival difference was not significant. A pooled analysis of 24 series found volume-based planning gave 3-year local control of about 92% against 86% for point-based planning, and better disease-free survival, with no more grade 3 or worse toxicity. For bulky tumours responding poorly to EBRT, the Vienna series (Dimopoulos, 2009) found local failure fell sharply once the CTV-HR D90 reached about 87 Gy."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cx-ct-trap",
+      "title": "Where people go wrong: contouring the CTV-HR on CT as if it were MRI",
+      "content": [
+        {
+          "text": "CT cannot separate tumour from normal cervix or parametrial fibrosis, so a CT-drawn CTV-HR tends to be "
+        },
+        {
+          "text": "too wide",
+          "bold": true
+        },
+        {
+          "text": " laterally and the D90 is understated, or the plan is pushed to cover normal tissue. When planning on CT, draw with the "
+        },
+        {
+          "text": "pre-brachytherapy MRI and the clinical drawing beside you",
+          "bold": true
+        },
+        {
+          "text": ", follow the published CT-based contouring guidance, and use MRI for at least the first insertion if you can."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-stic",
+      "questionId": "q-cx-stic"
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-ct",
+      "questionId": "q-cx-ct"
+    },
+    {
+      "type": "heading",
+      "id": "h-cx-eqd2",
+      "level": 1,
+      "text": "Fractionation and EQD2 arithmetic",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cx-eqd2",
+      "content": [
+        {
+          "text": "Doses from EBRT and HDR brachytherapy are added in "
+        },
+        {
+          "text": "EQD2",
+          "bold": true
+        },
+        {
+          "text": ", the dose in 2 Gy fractions with the same biological effect: "
+        },
+        {
+          "text": "EQD2 = n × d × (d + α/β) ÷ (2 + α/β)",
+          "bold": true
+        },
+        {
+          "text": ", where n is the number of fractions and d the dose per fraction. Tumour uses "
+        },
+        {
+          "text": "α/β = 10",
+          "bold": true
+        },
+        {
+          "text": ", late-reacting organs "
+        },
+        {
+          "text": "α/β = 3",
+          "bold": true
+        },
+        {
+          "text": ". So 45 Gy in 25 fractions is about "
+        },
+        {
+          "text": "44.3 Gy EQD2 to tumour",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "43.2 Gy EQD2 to the organs",
+          "bold": true
+        },
+        {
+          "text": ". Brachytherapy for each fraction is added on top, using the D90 of the target and the D2cm³ of each organ. The same model translated the old LDR experience: with four or five HDR fractions the HDR physical dose is roughly 0.55 to 0.6 of the LDR dose, nearer 0.75 with more fractions, so use an EQD2 worksheet (the ABS provides one) rather than a fixed factor. For point-based planning the ABS aims for a point A total of 80 to 85 Gy EQD2 in early disease and 85 to 90 Gy in advanced disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cx-hdr-table",
+      "caption": "EQD2 of common HDR schedules added to 45 Gy in 25 fractions (tumour α/β 10)",
+      "rowHeaders": true,
+      "columns": [
+        "HDR schedule",
+        "HDR EQD2",
+        "Total with EBRT"
+      ],
+      "rows": [
+        {
+          "id": "r-h-7x4",
+          "cells": [
+            [
+              {
+                "text": "7 Gy × 4"
+              }
+            ],
+            [
+              {
+                "text": "39.7 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 84 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-6x5",
+          "cells": [
+            [
+              {
+                "text": "6 Gy × 5"
+              }
+            ],
+            [
+              {
+                "text": "40.0 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 84 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-55x5",
+          "cells": [
+            [
+              {
+                "text": "5.5 Gy × 5"
+              }
+            ],
+            [
+              {
+                "text": "35.5 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 80 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-8x3",
+          "cells": [
+            [
+              {
+                "text": "8 Gy × 3"
+              }
+            ],
+            [
+              {
+                "text": "36.0 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 80 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-7x3",
+          "cells": [
+            [
+              {
+                "text": "7 Gy × 3"
+              }
+            ],
+            [
+              {
+                "text": "29.8 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 74 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-9x2",
+          "cells": [
+            [
+              {
+                "text": "9 Gy × 2"
+              }
+            ],
+            [
+              {
+                "text": "28.5 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 73 Gy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cx-eqd2-pearl",
+      "content": [
+        {
+          "text": "Add EQD2, never physical dose.",
+          "bold": true
+        },
+        {
+          "text": " 45 Gy plus 4 × 7 Gy is not 73 Gy: it is about 84 Gy EQD2 to the target."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cx-india-schedules",
+      "content": [
+        {
+          "text": "Indian centres use a range of HDR schedules, including "
+        },
+        {
+          "text": "7 Gy × 3 or 4",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "8 Gy × 3",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "9 Gy × 2",
+          "bold": true
+        },
+        {
+          "text": ", often chosen by applicator time, theatre lists and travel distance. Fewer fractions save resources but each fraction carries more weight: run the EQD2 sum for "
+        },
+        {
+          "text": "both the CTV-HR D90 and every organ",
+          "bold": true
+        },
+        {
+          "text": " before you choose. With fewer fractions, the organ D2cm³ per fraction must be lower to stay inside the same EQD2 limit. Note from the table that after 45 Gy EBRT, 7 Gy × 3 and 9 Gy × 2 reach only about 73 to 74 Gy EQD2 at the prescribed dose, short of the EMBRACE II minimum of 85 Gy for the CTV-HR D90; with image guidance, check what the CTV-HR actually receives."
+        }
+      ],
+      "sources": [
+        "ICMR consensus document for management of cancer cervix (2016)",
+        "TMC evidence-based management guidelines: cervical cancer",
+        "AROI practice guidance"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-eqd2",
+      "questionId": "q-cx-eqd2"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-cx-bt-lesson",
+      "title": "Planning the first image-guided brachytherapy fraction",
+      "minutes": 7,
+      "reason": "Image-guided brachytherapy is a sequence of linked decisions: choose the applicator for the residual disease, draw the volumes, then check every organ's EQD2 sum before treating. Doing each step in order teaches it better than reading the limits.",
+      "intro": "Plan one patient's first HDR fraction after chemoradiation, from applicator to DVH check.",
+      "case": [
+        {
+          "text": "A 46-year-old with a "
+        },
+        {
+          "text": "5.5 cm FIGO IIB",
+          "bold": true
+        },
+        {
+          "text": " squamous tumour (left parametrial invasion) has finished "
+        },
+        {
+          "text": "45 Gy in 25 fractions",
+          "bold": true
+        },
+        {
+          "text": " with weekly cisplatin. Four HDR fractions are planned. On today's examination the cervix has shrunk to 2.5 cm but there is "
+        },
+        {
+          "text": "residual nodular thickening in the left parametrium",
+          "bold": true
+        },
+        {
+          "text": ", about 2 cm lateral to the cervix."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-applicator",
+          "prompt": "Which applicator gives the best chance of covering the residual disease?",
+          "hint": "Ask how far an intracavitary dose reaches laterally.",
+          "why": [
+            {
+              "text": "Residual parametrial disease 2 cm out lies beyond what tandem and ring alone can cover without overdosing the bladder and rectum. Needles placed into the left parametrium carry the dose there: a "
+            },
+            {
+              "text": "hybrid intracavitary-interstitial",
+              "bold": true
+            },
+            {
+              "text": " implant."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-to",
+              "text": "Tandem and ovoids alone",
+              "why": "Intracavitary dose falls steeply; pushing it 2 cm laterally overdoses the organs."
+            },
+            {
+              "id": "op-hybrid",
+              "text": "Tandem and ring with interstitial needles into the left parametrium",
+              "right": true
+            },
+            {
+              "id": "op-cyl",
+              "text": "Tandem and vaginal cylinder",
+              "why": "A cylinder treats the vaginal wall; it adds nothing laterally."
+            },
+            {
+              "id": "op-ebrt",
+              "text": "Skip brachytherapy and give an IMRT parametrial boost",
+              "why": "External boosts do not replace brachytherapy; omitting it lowers survival."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-workflow",
+          "prompt": "Put the steps of today's insertion in order.",
+          "hint": "Imaging comes after the applicator and packing are in, and before any contour.",
+          "why": [
+            {
+              "text": "Insert under ultrasound guidance, pack to push organs away, image with the applicator in place, contour on that image, then optimise and check the DVH before treating."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-insert",
+              "text": "Insert the tandem under ultrasound, then the ring and needles"
+            },
+            {
+              "id": "o-pack",
+              "text": "Pack the vagina and fix bladder filling with a catheter"
+            },
+            {
+              "id": "o-mri",
+              "text": "MRI (or CT) with the applicator in place"
+            },
+            {
+              "id": "o-contour",
+              "text": "Contour GTV-res, CTV-HR, CTV-IR and the organs"
+            },
+            {
+              "id": "o-optimise",
+              "text": "Optimise dwell times and check the DVH against the limits"
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-volumes",
+          "prompt": "On the MRI, sort each structure into the volume it belongs to.",
+          "hint": "CTV-HR is what is there now; CTV-IR remembers what was there at diagnosis.",
+          "why": [
+            {
+              "text": "The "
+            },
+            {
+              "text": "CTV-HR",
+              "bold": true
+            },
+            {
+              "text": " is the whole cervix plus residual tumour and grey zones today. The "
+            },
+            {
+              "text": "CTV-IR",
+              "bold": true
+            },
+            {
+              "text": " adds a margin that takes in the initial extent now regressed. The bladder wall is an organ at risk, never target."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-hr",
+              "label": "CTV-HR"
+            },
+            {
+              "id": "bin-ir",
+              "label": "CTV-IR only"
+            },
+            {
+              "id": "bin-oar",
+              "label": "Organ at risk"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-cervix",
+              "text": "The whole cervix, including normal-looking stroma",
+              "bin": "bin-hr",
+              "why": "The whole cervix is always in the CTV-HR."
+            },
+            {
+              "id": "it-grey",
+              "text": "Residual grey zone in the left parametrium",
+              "bin": "bin-hr",
+              "why": "Residual pathological tissue at brachytherapy is high risk."
+            },
+            {
+              "id": "it-initial",
+              "text": "Left parametrium that was involved at diagnosis but now looks normal",
+              "bin": "bin-ir",
+              "why": "Initial extent now regressed belongs to the CTV-IR."
+            },
+            {
+              "id": "it-bladder",
+              "text": "Posterior bladder wall next to the cervix",
+              "bin": "bin-oar",
+              "why": "An organ at risk: report its D2cm³."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-bladder",
+          "prompt": "The plan gives CTV-HR D90 8 Gy and bladder D2cm³ 6.5 Gy per fraction. Over four fractions with 45 Gy EBRT, the bladder sum is about 93 Gy EQD2. What now?",
+          "adds": "Bladder EQD2: EBRT 43.2 Gy + 4 × (6.5 × 9.5 ÷ 5 = 12.35 Gy) ≈ 92.6 Gy, over the 90 Gy limit. CTV-HR D90: 44.3 + 4 × 12.0 ≈ 92 Gy.",
+          "hint": "The target is in its aim; only the bladder is over.",
+          "why": [
+            {
+              "text": "Re-optimise: lower the tandem and ring dwell times next to the bladder, load the parametrial needles more, and check packing and bladder filling. Keeping bladder D2cm³ under about "
+            },
+            {
+              "text": "6.2 Gy per fraction",
+              "bold": true
+            },
+            {
+              "text": " keeps the sum under 90 Gy; about "
+            },
+            {
+              "text": "5.4 Gy",
+              "bold": true
+            },
+            {
+              "text": " meets the 80 Gy aim."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-accept",
+              "text": "Accept it: the CTV-HR is well covered",
+              "why": "A sum over the 90 Gy hard limit raises the risk of severe bladder injury."
+            },
+            {
+              "id": "op-reopt",
+              "text": "Re-optimise dwell times and needle loading to lower bladder D2cm³ while keeping D90 above 85 Gy",
+              "right": true
+            },
+            {
+              "id": "op-pointa",
+              "text": "Prescribe to point A instead",
+              "why": "Point A ignores both the tumour and the bladder; the problem remains."
+            },
+            {
+              "id": "op-drop",
+              "text": "Drop the fourth fraction",
+              "why": "That under-doses the target; fix the plan instead."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-sum",
+          "prompt": "After re-optimisation, bladder D2cm³ is 5.4 Gy and rectum 3.8 Gy per fraction; CTV-HR D90 stays 8 Gy. Is the plan acceptable if all four fractions match?",
+          "why": [
+            {
+              "text": "Bladder 43.2 + 4 × (5.4 × 8.4 ÷ 5 = 9.1) ≈ 79.5 Gy (aim under 80); rectum 43.2 + 4 × (3.8 × 6.8 ÷ 5 = 5.2) ≈ 64 Gy (aim under 65); CTV-HR D90 about 92 Gy (aim 90 to 95)."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Yes.",
+              "bold": true
+            },
+            {
+              "text": " Every organ meets its EMBRACE II aim and the CTV-HR D90 is within 90 to 95 Gy. Recalculate the running sum after each fraction, because the anatomy changes between insertions."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "For residual parametrial disease beyond about 1.5 to 2 cm, add interstitial needles (hybrid applicator). Insert the tandem under ultrasound, pack, image with the applicator in place, then contour: CTV-HR is the whole cervix plus residual tumour and grey zones; CTV-IR adds the initial extent. Sum EQD2 (EBRT 45 Gy in 25 is 44.3 Gy to tumour, 43.2 Gy to organs). Aim for CTV-HR D90 of 90 to 95 Gy, bladder D2cm³ under 80 Gy, rectum under 65 Gy, sigmoid under 70 Gy, and never exceed 90, 75 and 75 Gy. Re-optimise dwell times and needles rather than accept an organ over its limit."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-cx-summary3",
+      "points": [
+        {
+          "id": "p-bt-must",
+          "text": [
+            {
+              "text": "Brachytherapy is mandatory in definitive treatment; omitting it lowers survival; no external boost replaces it."
+            }
+          ]
+        },
+        {
+          "id": "p-points",
+          "text": [
+            {
+              "text": "Point A 2 cm up and 2 cm lateral; point B 5 cm from midline; ICRU 38 bladder and rectal points."
+            }
+          ]
+        },
+        {
+          "id": "p-rates",
+          "text": [
+            {
+              "text": "LDR 0.4 to 2, MDR 2 to 12, HDR over 12 Gy per hour."
+            }
+          ]
+        },
+        {
+          "id": "p-sources",
+          "text": [
+            {
+              "text": "Ir-192 half-life 73.8 days; Co-60 5.27 years, one source change in about five years."
+            }
+          ]
+        },
+        {
+          "id": "p-volumes",
+          "text": [
+            {
+              "text": "CTV-HR: GTV-res, whole cervix and grey zones at brachytherapy; CTV-IR adds initial extent."
+            }
+          ]
+        },
+        {
+          "id": "p-aims",
+          "text": [
+            {
+              "text": "EMBRACE II: CTV-HR D90 90 to 95 Gy (at least 85); bladder, rectum, sigmoid D2cm³ under 80, 65, 70 (limits 90, 75, 75)."
+            }
+          ]
+        },
+        {
+          "id": "p-eqd2",
+          "text": [
+            {
+              "text": "EQD2 = nd(d + α/β)/(2 + α/β); 45 Gy in 25 is 44.3 Gy (α/β 10) and 43.2 Gy (α/β 3)."
+            }
+          ]
+        },
+        {
+          "id": "p-embrace1",
+          "text": [
+            {
+              "text": "EMBRACE I: 5-year local control 92% with MRI-guided adaptive brachytherapy."
+            }
+          ]
+        },
+        {
+          "id": "p-stic",
+          "text": [
+            {
+              "text": "3D planning (STIC) improves local control and cuts severe toxicity; ABS 2012 point A starts from the ovoid line."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cx-pointa",
+      "stem": "In the Manchester system, where is point A?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 cm above the lateral fornix along the tandem and 2 cm lateral to it"
+        },
+        {
+          "key": "B",
+          "text": "5 cm lateral to the midline at the level of the ovoids"
+        },
+        {
+          "key": "C",
+          "text": "2 cm above the external os and 3 cm lateral to the tandem"
+        },
+        {
+          "key": "D",
+          "text": "At the posterior surface of the Foley balloon on the lateral film"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "5 cm from the midline is point B, which stands in for the obturator nodes at the pelvic sidewall.",
+          "C": "Three centimetres is the distance from point A to point B, not from the tandem to point A.",
+          "D": "The back of the Foley balloon is the ICRU 38 bladder point, an organ point, not a prescription point."
+        },
+        "whyRight": "**Point A** is 2 cm superior to the lateral vaginal fornix (or flange) along the tandem and **2 cm lateral** to it, near where the uterine artery crosses the ureter. **Point B** is 3 cm further lateral, 5 cm from midline.",
+        "memoryCues": [
+          "2 up, 2 across.",
+          "B is 5 from the middle."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Point B.",
+          "C": "Wrong lateral distance.",
+          "D": "ICRU bladder point."
+        },
+        "references": [
+          {
+            "source": "ICRU Report 38 (1985)"
+          },
+          {
+            "source": "ICRU Report 89 (2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "brachytherapy"
+      ],
+      "teaches": [
+        "b-cx-manchester"
+      ]
+    },
+    {
+      "id": "q-cx-hybrid",
+      "stem": "After chemoradiation, a patient has residual disease reaching 2.5 cm into the right parametrium and a normal vagina. Which brachytherapy approach is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tandem and ovoids, prescribing to point B"
+        },
+        {
+          "key": "B",
+          "text": "Hybrid intracavitary-interstitial implant with right parametrial needles"
+        },
+        {
+          "key": "C",
+          "text": "Vaginal cylinder alone"
+        },
+        {
+          "key": "D",
+          "text": "IMRT parametrial boost in place of brachytherapy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Prescribing further out sounds like a way to reach the disease, but raising the dose to point B with an intracavitary applicator overdoses the bladder and rectum.",
+          "C": "A cylinder treats the vaginal mucosa; it reaches neither the cervix well nor the parametrium.",
+          "D": "An external boost feels safer than needles, but it does not replace brachytherapy and outcomes are worse without it."
+        },
+        "whyRight": "Residual parametrial disease beyond the reach of intracavitary dose is the main indication for **interstitial needles**. A **hybrid** applicator adds needles to the tandem and ring, so the dose reaches the parametrium without overdosing the organs.",
+        "memoryCues": [
+          "Disease lateral, needles lateral."
+        ],
+        "allOptions": {
+          "A": "Overdoses organs.",
+          "B": "Correct.",
+          "C": "Vagina only.",
+          "D": "Not a substitute."
+        },
+        "references": [
+          {
+            "source": "GEC-ESTRO/ABS recommendations for interstitial brachytherapy"
+          },
+          {
+            "source": "EMBRACE II protocol (Pötter R et al. Clin Transl Radiat Oncol 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brachytherapy"
+      ],
+      "teaches": [
+        "b-cx-applicators"
+      ]
+    },
+    {
+      "id": "q-cx-hrctv",
+      "stem": "At the first brachytherapy insertion, MRI shows a 1.5 cm residual tumour in the cervix and a grey zone in the left parametrium; the right parametrium, involved at diagnosis, now looks normal. What does the CTV-HR include?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The residual tumour only"
+        },
+        {
+          "key": "B",
+          "text": "The residual tumour, the whole cervix and the left parametrial grey zone"
+        },
+        {
+          "key": "C",
+          "text": "Everything involved at diagnosis, including the right parametrium"
+        },
+        {
+          "key": "D",
+          "text": "The whole uterus and both parametria"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The visible tumour is the GTV-res. The CTV-HR always takes in the whole cervix as well.",
+          "C": "Initial extent now regressed belongs to the CTV-IR, which gets a lower dose; putting it in the CTV-HR inflates the volume and the organ doses.",
+          "D": "That is closer to the EBRT CTV. Brachytherapy targets are much smaller and drawn on the image at the time of insertion."
+        },
+        "whyRight": "Per GEC-ESTRO and ICRU 89, the **CTV-HR** is the **GTV-res plus the whole cervix plus residual pathological tissue (grey zones)** at the time of brachytherapy. The regressed right parametrium belongs to the **CTV-IR**.",
+        "memoryCues": [
+          "HR is what is there now; IR is what was there then."
+        ],
+        "allOptions": {
+          "A": "GTV-res only.",
+          "B": "Correct.",
+          "C": "Mixes in CTV-IR.",
+          "D": "EBRT-type volume."
+        },
+        "references": [
+          {
+            "source": "Haie-Meder C et al. GEC-ESTRO recommendations I. Radiother Oncol 2005"
+          },
+          {
+            "source": "ICRU Report 89 (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brachytherapy",
+        "contouring"
+      ],
+      "teaches": [
+        "b-cx-gec-volumes"
+      ]
+    },
+    {
+      "id": "q-cx-ct",
+      "stem": "A centre without MRI at insertion plans brachytherapy on CT. What is the main pitfall in drawing the CTV-HR?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT draws it too small, under-treating the cervix"
+        },
+        {
+          "key": "B",
+          "text": "CT draws it too wide laterally, because tumour and parametrial tissue look the same"
+        },
+        {
+          "key": "C",
+          "text": "CT cannot show the applicator"
+        },
+        {
+          "key": "D",
+          "text": "CT overestimates the bladder dose"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Under-coverage sounds like the obvious risk with a poorer image, but studies show CT-based CTV-HR is usually larger, not smaller.",
+          "C": "Applicators are clearly seen on CT; that is not the problem.",
+          "D": "Organ walls and D2cm³ are reasonably reproducible on CT; the difficulty is the target."
+        },
+        "whyRight": "On CT, tumour, normal cervix and parametrial fibrosis have similar density, so the CTV-HR is often drawn **too wide** laterally. Contour with the **pre-brachytherapy MRI and clinical drawing** alongside, and use MRI for at least the first insertion when possible.",
+        "memoryCues": [
+          "CT makes the cervix fat."
+        ],
+        "allOptions": {
+          "A": "Usually the opposite.",
+          "B": "Correct.",
+          "C": "Applicator is visible.",
+          "D": "Not the main pitfall."
+        },
+        "references": [
+          {
+            "source": "Viswanathan AN et al. CT vs MRI contouring for cervical brachytherapy. IJROBP 2007"
+          },
+          {
+            "source": "ICRU Report 89 (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brachytherapy",
+        "imaging"
+      ],
+      "teaches": [
+        "b-cx-ct-trap"
+      ]
+    },
+    {
+      "id": "q-cx-eqd2",
+      "stem": "A patient receives 45 Gy in 25 fractions to the pelvis, then HDR brachytherapy 7 Gy × 4 to the CTV-HR D90. Using α/β 10, what is the approximate total CTV-HR D90 in EQD2?",
+      "options": [
+        {
+          "key": "A",
+          "text": "73 Gy"
+        },
+        {
+          "key": "B",
+          "text": "84 Gy"
+        },
+        {
+          "key": "C",
+          "text": "95 Gy"
+        },
+        {
+          "key": "D",
+          "text": "90 Gy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "73 Gy is the physical sum (45 + 28). Doses at different fraction sizes must be converted to EQD2 first.",
+          "C": "95 Gy would need a higher dose per fraction or a fifth fraction; it is the top of the EMBRACE II aim, not this schedule.",
+          "D": "90 Gy is the EMBRACE II planning aim for CTV-HR D90, so it feels like the expected answer, but 7 Gy × 4 falls a little short of it."
+        },
+        "whyRight": "EBRT: 45 × (1.8 + 10) ÷ 12 ≈ **44.3 Gy**. HDR: 28 × (7 + 10) ÷ 12 ≈ **39.7 Gy**. Total **about 84 Gy EQD2**, just short of the EMBRACE II minimum of 85 Gy for CTV-HR D90; most image-guided plans push D90 a little above 7 Gy per fraction.",
+        "memoryCues": [
+          "Convert first, then add."
+        ],
+        "allOptions": {
+          "A": "Physical sum.",
+          "B": "Correct.",
+          "C": "Too high for this schedule.",
+          "D": "The aim, not this schedule."
+        },
+        "references": [
+          {
+            "source": "ICRU Report 89 (2016)"
+          },
+          {
+            "source": "EMBRACE II protocol (Pötter R et al. Clin Transl Radiat Oncol 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology"
+      ],
+      "teaches": [
+        "b-cx-eqd2",
+        "b-cx-hdr-table"
+      ]
+    },
+    {
+      "id": "q-cx-oar",
+      "stem": "Which set of EMBRACE II planning aims for D2cm³ (total EQD2, α/β 3) is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bladder under 80 Gy, rectum under 65 Gy, sigmoid under 70 Gy"
+        },
+        {
+          "key": "B",
+          "text": "Bladder under 90 Gy, rectum under 75 Gy, sigmoid under 75 Gy"
+        },
+        {
+          "key": "C",
+          "text": "Bladder under 70 Gy, rectum under 70 Gy, sigmoid under 70 Gy"
+        },
+        {
+          "key": "D",
+          "text": "Bladder under 65 Gy, rectum under 80 Gy, sigmoid under 70 Gy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "These are the EMBRACE II hard limits, not the planning aims. Plans should meet the lower aims where possible.",
+          "C": "One number for every organ is easier to remember, but the bladder tolerates more and the rectum less.",
+          "D": "Bladder and rectum are swapped: the bladder tolerates the higher dose."
+        },
+        "whyRight": "EMBRACE II aims: **bladder D2cm³ under 80 Gy, rectum under 65 Gy, sigmoid and bowel under 70 Gy**, with hard limits of 90, 75 and 75 Gy.",
+        "memoryCues": [
+          "80, 65, 70; limits 90, 75, 75."
+        ],
+        "allOptions": {
+          "A": "Correct: the aims.",
+          "B": "The hard limits.",
+          "C": "Not the numbers.",
+          "D": "Bladder and rectum swapped."
+        },
+        "references": [
+          {
+            "source": "EMBRACE II protocol (Pötter R et al. Clin Transl Radiat Oncol 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "constraints"
+      ],
+      "teaches": [
+        "b-cx-embrace-table",
+        "b-cx-oar-pearl"
+      ]
+    },
+    {
+      "id": "q-cx-cobalt",
+      "stem": "Why have many Indian centres chosen cobalt-60 rather than iridium-192 HDR sources?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cobalt-60 gives a much better dose distribution for cervix"
+        },
+        {
+          "key": "B",
+          "text": "Cobalt-60 has a half-life of about 5.3 years, so one source lasts about five years"
+        },
+        {
+          "key": "C",
+          "text": "Cobalt-60 needs less room shielding"
+        },
+        {
+          "key": "D",
+          "text": "Cobalt-60 allows MRI-compatible applicators"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is tempting to assume a choice was made for physics, but at the distances that matter in the cervix the two sources give similar distributions.",
+          "C": "Cobalt-60 emits higher-energy photons and needs more shielding, not less.",
+          "D": "MRI compatibility depends on the applicator material, not the source."
+        },
+        "whyRight": "Iridium-192 (half-life 73.8 days) must be replaced every three to four months; **cobalt-60 (half-life 5.27 years)** lasts about five years. The saving in cost and logistics matters most where resources are tight. Clinical results are comparable.",
+        "memoryCues": [
+          "Iridium every season, cobalt every five years."
+        ],
+        "allOptions": {
+          "A": "Similar distributions.",
+          "B": "Correct.",
+          "C": "Needs more shielding.",
+          "D": "Applicator property."
+        },
+        "references": [
+          {
+            "source": "IAEA and AERB guidance on HDR brachytherapy sources"
+          },
+          {
+            "source": "TMC evidence-based management guidelines: cervical cancer"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "india",
+        "physics"
+      ],
+      "teaches": [
+        "b-cx-sources",
+        "b-cx-india-co60"
+      ]
+    },
+    {
+      "id": "q-cx-stic",
+      "stem": "What did the French STIC study show for women treated with chemoradiation followed by brachytherapy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3D (CT or MRI) planning improved local relapse-free survival and greatly reduced severe late toxicity compared with plain-film planning"
+        },
+        {
+          "key": "B",
+          "text": "3D planning significantly improved 2-year overall survival"
+        },
+        {
+          "key": "C",
+          "text": "3D and plain-film planning gave the same local control and toxicity"
+        },
+        {
+          "key": "D",
+          "text": "MRI planning was better than CT planning for local control"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Overall survival was numerically higher with 3D planning, but the 2-year difference was not significant.",
+          "C": "The gains in local relapse-free survival and toxicity were both significant.",
+          "D": "STIC compared 3D (mostly CT) with 2D planning; it was not designed to compare MRI with CT."
+        },
+        "whyRight": "STIC was a prospective French comparison of **2D versus 3D image-based brachytherapy**. In the chemoradiation group, 3D planning improved **local relapse-free survival** and cut **severe late toxicity from about 23% to under 3%**. It is the main prospective evidence for moving from films to image-guided planning.",
+        "memoryCues": [
+          "STIC: 3D beats 2D for control and toxicity; survival not yet different at 2 years."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not significant.",
+          "C": "Both differed.",
+          "D": "Not the comparison."
+        },
+        "references": [
+          {
+            "source": "Charra-Brunaud C et al. Radiother Oncol 2012 (STIC)"
+          },
+          {
+            "source": "ICRU Report 89 (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brachytherapy",
+        "evidence"
+      ],
+      "teaches": [
+        "b-cx-3d-evidence"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cx-bt-must",
+      "front": "Can an IMRT or SBRT boost replace brachytherapy in cervical cancer?",
+      "back": "No. Omitting brachytherapy lowers survival; use interstitial brachytherapy if intracavitary is not possible.",
+      "sourceBlockId": "b-cx-bt-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-pointa",
+      "front": "Point A and point B?",
+      "back": "A: 2 cm above the fornix (flange) and 2 cm lateral to the tandem. B: 3 cm lateral to A, 5 cm from midline.",
+      "sourceBlockId": "b-cx-pointa-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cx-icru38",
+      "front": "ICRU 38 bladder and rectal points?",
+      "back": "Bladder: back of a 7 cm³ Foley balloon on the lateral film. Rectum: 5 mm behind the posterior vaginal wall at the ovoids.",
+      "sourceBlockId": "b-cx-manchester",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-rates",
+      "front": "ICRU dose-rate bands?",
+      "back": "LDR 0.4 to 2 Gy/h; MDR 2 to 12 Gy/h; HDR more than 12 Gy/h.",
+      "sourceBlockId": "b-cx-dose-rate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-interstitial",
+      "front": "Indications for interstitial cervix brachytherapy?",
+      "back": "Residual parametrial disease beyond intracavitary reach, distal vaginal disease, narrow vagina, poor geometry.",
+      "sourceBlockId": "b-cx-applicators",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-us",
+      "front": "Why use ultrasound at tandem insertion?",
+      "back": "To avoid and detect uterine perforation, which is not rare after chemoradiation.",
+      "sourceBlockId": "b-cx-insertion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-halflife",
+      "front": "Half-lives of Ir-192 and Co-60?",
+      "back": "Ir-192 73.8 days (change every 3 to 4 months); Co-60 5.27 years (about five years).",
+      "sourceBlockId": "b-cx-sources",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-hrctv",
+      "front": "What is the CTV-HR?",
+      "back": "GTV-res plus the whole cervix plus residual grey zones at brachytherapy. CTV-IR adds a margin around it that takes in the initial extent.",
+      "sourceBlockId": "b-cx-gec-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-d2cc",
+      "front": "What does D2cm³ mean?",
+      "back": "The minimum dose to the most exposed 2 cm³ of an organ; it tracks late toxicity.",
+      "sourceBlockId": "b-cx-dvh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-oar-aims",
+      "front": "EMBRACE II D2cm³ aims and limits?",
+      "back": "CTV-HR D90 90 to 95 (at least 85). D2cm³: bladder under 80 (limit 90); rectum under 65 (75); sigmoid and bowel under 70 (75) Gy EQD2.",
+      "sourceBlockId": "b-cx-oar-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cx-embrace1",
+      "front": "EMBRACE I headline result?",
+      "back": "5-year local control 92%, overall survival 74% with MRI-guided adaptive brachytherapy.",
+      "sourceBlockId": "b-cx-embrace-results",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-eqd2",
+      "front": "EQD2 formula?",
+      "back": "EQD2 = n × d × (d + α/β) ÷ (2 + α/β); tumour α/β 10, late organs 3.",
+      "sourceBlockId": "b-cx-eqd2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-45-eqd2",
+      "front": "EQD2 of 45 Gy in 25 fractions?",
+      "back": "About 44.3 Gy to tumour (α/β 10), 43.2 Gy to organs (α/β 3).",
+      "sourceBlockId": "b-cx-eqd2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-7x4",
+      "front": "Total EQD2 of 45 Gy EBRT plus 7 Gy × 4 HDR?",
+      "back": "About 84 Gy (44.3 + 39.7), α/β 10.",
+      "sourceBlockId": "b-cx-eqd2-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cx-ct-hrctv",
+      "front": "Pitfall of CT-based CTV-HR?",
+      "back": "Too wide laterally; contour with the pre-brachy MRI and clinical drawing.",
+      "sourceBlockId": "b-cx-ct-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-abs-pointa",
+      "front": "ABS 2012 point A for tandem and ovoids?",
+      "back": "From the line through the ovoid centres, up the tandem by the ovoid radius plus 2 cm, then 2 cm lateral.",
+      "sourceBlockId": "b-cx-manchester",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-same-day",
+      "front": "EBRT and HDR on the same day?",
+      "back": "Prefer separate days; if both fall on one day, a gap of 6 hours or more.",
+      "sourceBlockId": "b-cx-bt-timing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-stic",
+      "front": "STIC study result (chemoradiation group)?",
+      "back": "3D planning improved local relapse-free survival and cut severe late toxicity from about 23% to under 3%.",
+      "sourceBlockId": "b-cx-3d-evidence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-ldr-hdr",
+      "front": "LDR to HDR conversion factor?",
+      "back": "About 0.55 to 0.6 for four or five HDR fractions; nearer 0.75 with more. Prefer an EQD2 worksheet.",
+      "sourceBlockId": "b-cx-eqd2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-embrace-tox",
+      "front": "EMBRACE I 5-year severe (G3+) organ morbidity?",
+      "back": "About 18% overall: bowel 8.5%, bladder 7%, vagina 6%, fistula 3%; treatment deaths about 1%.",
+      "sourceBlockId": "b-cx-embrace-results",
+      "kind": "manual"
+    }
+  ]
+}
