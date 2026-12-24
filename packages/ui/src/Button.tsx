@@ -24,6 +24,8 @@ export interface ButtonProps {
   hint?: string;
   /** Something drawn before the label (an icon). */
   icon?: ReactNode;
+  /** Something drawn after the label: the chevron of a button that opens and closes something below it. */
+  iconAfter?: ReactNode;
   /** The reader theme's colours, or another surface's. */
   colors?: Partial<ButtonColors>;
   /** Narrow side padding (8), for three buttons sharing a phone's row (recall's ratings), so their words keep one line. */
@@ -47,7 +49,7 @@ export interface ButtonProps {
  * The one button family (see `buttons.ts`): primary, secondary, link, onDark and chip, at lg or md. Main actions fill
  * the width they are given; a screen never sizes one by its words. Always at least a 44pt target.
  */
-export function Button({ label, onPress, variant = 'primary', size, disabled, busy, selected, wrap, hint, icon, colors, compact, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, expanded, testID, ref }: ButtonProps) {
+export function Button({ label, onPress, variant = 'primary', size, disabled, busy, selected, wrap, hint, icon, iconAfter, colors, compact, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, expanded, testID, ref }: ButtonProps) {
   const c = { ...APP_BUTTON_COLORS, ...colors };
   const s = BUTTON_SIZE[variant === 'chip' ? 'md' : (size ?? defaultSize(variant))];
   // Disabled (not busy: a busy button keeps its look and shows a spinner) is a neutral fill, never a faded colour.
@@ -86,6 +88,7 @@ export function Button({ label, onPress, variant = 'primary', size, disabled, bu
       <View style={styles.row}>
         {busy ? <ActivityIndicator size="small" color={fg} /> : icon}
         <Text numberOfLines={hint ? 1 : variant === 'chip' ? (wrap ? 2 : 1) : undefined} style={[styles.label, wrap && variant === 'chip' && styles.wrapLabel, { fontSize: s.font, lineHeight: s.line, color: fg }]}>{label}</Text>
+        {iconAfter}
       </View>
       {hint ? <Text style={[styles.hint, { color: off ? off.label : variant === 'primary' || variant === 'onDark' ? c.onAccent : color.muted, opacity: !off && (variant === 'primary' || variant === 'onDark') ? 0.9 : 1 }]}>{hint}</Text> : null}
     </Pressable>

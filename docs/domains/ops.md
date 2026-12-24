@@ -60,6 +60,7 @@ apply. Tools build paths only from fixed route templates and URL-encoded segment
 | `validate_topic` | read | dry-run validation (`issues` with paths) |
 | `list_audit` | read | `GET /v1/admin/content/audit` |
 | `list_card_reports` | read | `GET /v1/admin/card-reports` (reported recall cards grouped by topic, live version and source; names no doctor) |
+| `list_note_reports` | read | `GET /v1/admin/note-reports` (errors doctors reported in a note, grouped by question or place, with the lines they picked and their words; names no doctor; R1-270) |
 | `list_account_deletions` | read | `GET /v1/admin/account-deletions`: requests to delete an account that are waiting for their date, held (the account is an admin's now), being deleted, failing their final sweep, and those finished in the last 30 days. A doctor is named by display name and the last four digits of the number, and not at all once deleted |
 | `list_rx_reports` | read | `GET /v1/admin/rx/reports` (answers of Rx that doctors reported: question, note, line, answer text, reason; names no doctor) |
 | `try_search` | read | `POST /v1/search` as the connected admin (their own specialty's notes and depth): the passages and questions a doctor would get, and how each was found. Scope `saved` searches only inside what the admin saved in the app themselves |

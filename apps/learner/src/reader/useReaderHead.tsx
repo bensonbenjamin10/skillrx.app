@@ -31,6 +31,7 @@ interface Doors {
   onTheme: () => void;
   goTo: (blockId: string) => void;
   marks: { count: number; onOpen: () => void };
+  onReport: () => void;
 }
 
 /**
@@ -67,6 +68,7 @@ export function useReaderHead({ topic, ids, sections, total, at, reading, missed
           if (next) d.goTo(next);
         }}
         door={{ count: d.marks.count, onOpen: () => close(d.marks.onOpen) }}
+        onReport={() => close(d.onReport)}
       />
     ),
   });

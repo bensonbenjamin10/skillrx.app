@@ -189,6 +189,9 @@ export function focusNoteIfLost(): void {
   place.focus({ preventScroll: true });
 }
 
+/** The keyboard is on the page and not in an open sheet or card. */
+export const keysOutsideDialog = (): boolean => !document.activeElement?.closest('[role="dialog"]');
+
 /** What has the keyboard now, and a way to give it back later if it is still on the page and the keyboard is nowhere. */
 export function rememberFocus(): () => void {
   const from = document.activeElement;

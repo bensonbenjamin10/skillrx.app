@@ -27,9 +27,12 @@ import { LESSON_RUNS, type LessonRuns } from '../repository/lesson-runs';
 import { POSITIONS, type Positions } from '../repository/positions';
 import { PROGRESS, type Progress } from '../repository/progress';
 import { READING_GATE, type ReadingGate } from '../../../platform/reading';
+import { DOCTOR_STUDY, type DoctorStudy } from '../../../platform/study';
 import { CardsService } from './cards.service';
 import { ConceptStateService } from './concept-state.service';
 import { ListenPlaceService } from './listen-place.service';
+import { NoteReportsService } from './note-reports.service';
+import { OthersService } from './others.service';
 
 const toWire = (a: StoredAttempt): RecordedAttempt => ({
   questionId: a.questionId,
@@ -68,11 +71,14 @@ export class LearningService {
     @Inject(LESSON_RUNS) private readonly runs: LessonRuns,
     @Inject(ConceptStateService) private readonly concepts: ConceptStateService,
     @Inject(ListenPlaceService) private readonly listening: ListenPlaceService,
+    @Inject(OthersService) private readonly others: OthersService,
+    @Inject(NoteReportsService) private readonly reports: NoteReportsService,
+    @Inject(DOCTOR_STUDY) private readonly study: DoctorStudy,
   ) {}
 
   async state(doctorId: string, slug: string): Promise<TopicLearningState> {
     const key = await this.key(slug);
-    const [position, counted, misses, finished, runs, concepts, listening] = await Promise.all([
+    const [position, counted, misses, finished, runs, concepts, listening, reported] = await Promise.all([
       this.positions.find(doctorId, slug),
       this.applying(doctorId, slug, key),
       this.attempts.misses(doctorId, slug),
@@ -80,7 +86,10 @@ export class LearningService {
       this.runs.list(doctorId, slug),
       this.concepts.of(doctorId, slug),
       this.listening.resume(doctorId, slug),
+      this.reports.reported(doctorId, slug, key.version),
     ]);
+    // Only what she has answered in the note: the numbers never come before her own pick (R1-270).
+    const others = await this.others.of(doctorId, slug, key, counted.filter((a) => a.phase === 'note').map((a) => a.questionId));
     return {
       slug,
       version: key.version,
@@ -97,6 +106,8 @@ export class LearningService {
       // One row per concept of the note read (R1-20b); left out when it has none, or they could not be read.
       ...(concepts?.length ? { concepts } : {}),
       listening,
+      others,
+      reported,
     };
   }
 
@@ -173,8 +184,13 @@ export class LearningService {
     if (stored.counted) await this.cards.fromAnswer(doctorId, slug, stored, now);
     const correctOption = stored.correctOption ?? key.questions.find((q) => q.id === stored.questionId)?.correct ?? (stored.correct ? stored.chosen : null);
     if (!correctOption) throw new AppError('NOT_FOUND', 'This question is no longer in the note.');
-    const [counted, misses] = await Promise.all([this.applying(doctorId, slug, key), this.attempts.misses(doctorId, slug)]);
-    return { attempt: toWire(stored), correctOption, marks: marksFor(key, counted), misses: misses[body.questionId] ?? 0 };
+    const [counted, misses, others] = await Promise.all([
+      this.applying(doctorId, slug, key),
+      this.attempts.misses(doctorId, slug),
+      this.others.of(doctorId, slug, key, stored.phase === 'note' ? [stored.questionId] : []),
+    ]);
+    const how = others[stored.questionId];
+    return { attempt: toWire(stored), correctOption, marks: marksFor(key, counted), misses: misses[body.questionId] ?? 0, ...(how ? { others: how } : {}) };
   }
 
   private async record(doctorId: string, slug: string, key: AnswerKey, body: PostAttemptBody, now: Date): Promise<StoredAttempt> {
@@ -196,6 +212,7 @@ export class LearningService {
       log.warn('LEARNING_PRACTICE_RATE_LIMITED', 'too many practice answers in a short time');
       throw new AppError('RATE_LIMITED', 'That is a lot of practice in a few minutes. Take a short break and try again.');
     }
+    const { residencyYear } = await this.study.studyOf(doctorId);
     return this.attempts.record({
       id: body.attemptId,
       doctorId,
@@ -208,6 +225,7 @@ export class LearningService {
       source: body.source ?? 'tap',
       correct: g.correct,
       correctOption: g.correctOption,
+      residencyYear,
       answeredAt: notAfter(body.answeredAt ? new Date(body.answeredAt) : now, now),
     });
   }

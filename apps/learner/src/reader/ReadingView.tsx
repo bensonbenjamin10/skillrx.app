@@ -13,7 +13,7 @@ import { useMyMarks } from './marks/useMyMarks';
 import { InkMarksContext, useInkMarks } from './marks/useInkMarks';
 import { Explanation } from './Explanation';
 import { ExplanationSheet } from './ExplanationSheet';
-import { askingBlock, blockNoun, missedAt, openBlocks, pageLabel, plain, questionIndex, reachedShown, sectionsOf, topicMinutes, visibleBlocks } from './model';
+import { askingBlock, blockNoun, missedAt, openBlocks, pageLabel, placeName, plain, questionIndex, reachedShown, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { useSelectionActions } from './pill/useSelectionActions';
 import { NOTE_MARK } from './rx/select';
 import { useHighlights } from './rx/useHighlights';
@@ -28,6 +28,8 @@ import { useNoteToasts } from './noteToasts';
 import { NoteTop } from './NoteTop';
 import { openingHidden, useOpeningCover } from './OpeningCover';
 import { ReaderStrip } from './ReaderStrip';
+import { ReportSheet } from './report/ReportSheet';
+import { useReport } from './report/useReport';
 import { useTextSize } from './textSize';
 import { useReaderTheme, type ThemePref } from './theme';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
@@ -166,6 +168,9 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const selection = useNoteSelection();
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
+  const report = useReport({ slug, version: topic.version.number, reported: state.reported ?? [], say: picked.say });
+  const reportOf = (q: Question) => report.ofQuestion(q.id, `This question: ${plain(q.stem)}`);
+  const reportHere = () => ids[at] && report.start({ kind: 'block', id: ids[at] }, placeName(sections, at, topic.topic.title));
   const pen = useReaderPen({ slug, version: topic.version.number, blocks, ink: ink.source, say: picked.say, lasso: { ask: rx.asking.onAsk, selection: selection.store, all: mine.all, list: mine.list } });
   const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void ending.finishAndLeave(), state: ending.finish, before: !!state.completedAt }, covered: !!rx.foot, minutesLeft: head.left, listenNow: listenNow === 'play' });
   // At the limit the note ends after the block the doctor was in (or the furthest reached), never mid-block; while
@@ -194,6 +199,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     onExplain: setExplaining,
     onTaught: (q) => { const id = taughtAt(q); return id ? () => scrollTo(id) : null; },
     onAsk: (q) => { const block = askingBlock(blocks, q.id); if (block) rx.asking.onAsk({ anchor: { block }, quote: plain(q.stem) }); },
+    reportOf,
     inked: (qid) => inked.has(askingBlock(blocks, qid) ?? ''),
   });
 
@@ -208,6 +214,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
         question={explained}
         answer={explainedAnswer as Answer & { status: 'done' }}
         showBlock={teaches ? { noun: blockNoun(blocks.find((b) => b.id === teaches)), go: () => { setExplaining(null); pos.scrollTo(teaches); } } : undefined}
+        report={reportOf(explained)}
       />
     ) : null;
   useLayoutEffect(() => columnWidth(layout.contentWidth), [columnWidth, layout.contentWidth]);
@@ -237,7 +244,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       scrollRef={pos.scrollRef}
       onScroll={onScroll}
       onViewHeight={pos.onViewHeight}
-      {...head.draw({ backAt: m.limit ? backAtLabel(m.meter?.resetsAt ?? null) : null, listen: listen.bar, pen: pen.bar, onClose: () => void ending.out(onClose), onTheme: () => setThemeOpen(true), goTo: scrollTo, marks: { count: marksCount, onOpen: () => myMarks.open() } })}
+      {...head.draw({ backAt: m.limit ? backAtLabel(m.meter?.resetsAt ?? null) : null, listen: listen.bar, pen: pen.bar, onClose: () => void ending.out(onClose), onTheme: () => setThemeOpen(true), goTo: scrollTo, marks: { count: marksCount, onOpen: () => myMarks.open() }, onReport: reportHere })}
       keepBar={m.limit || !!pen.bar?.tools}
       sheetColors={{ surface: t.sheet, scrim: t.scrim, handle: t.control, close: t.secondary }}
       strip={<>{m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} place={{ blocks, reading: current, listening: listen.on, wholeSection: m.meter?.listenStop === 'section' }} offline={offline} /></>}
@@ -254,9 +261,10 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
-          <ExplanationSheet open={!!explanation} onClose={() => setExplaining(null)}>
+          <ExplanationSheet open={!!explanation} onClose={() => setExplaining(null)} report={report}>
             {explanation ? <View onStartShouldSetResponderCapture={touched}>{explanation}</View> : null}
           </ExplanationSheet>
+          <ReportSheet report={report} shut={!!explanation} />
           <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} onSize={(stop) => { if (current) keepInView(current); setStop(stop); }} pen={pen.aa} />
           {rx.overlay}
           {picked.overlay}

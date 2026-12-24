@@ -1,4 +1,5 @@
 import type { AttemptPhase } from '@skillrx/contracts';
+import type { PickTally } from '../domain/others';
 import type { CountedAnswer, CountedCheck, NewAttempt, StoredAttempt } from '../domain/model';
 
 /** Port: a doctor's answers. Implemented by attempts.repository.ts. */
@@ -23,5 +24,10 @@ export interface Attempts {
   practiceSince(doctorId: string, since: Date): Promise<number>;
   /** Wrong answers per question (counted and practice, every version). */
   misses(doctorId: string, topicSlug: string): Promise<Record<string, number>>;
+  /**
+   * What doctors picked on these questions (R1-270): each doctor's earliest counted answer to a question, in the warm-up
+   * or the note, so none was given after its answer was shown. `year`: those who answered in that year of residency.
+   */
+  picks(topicSlug: string, questionIds: readonly string[], year: number | null): Promise<PickTally[]>;
 }
 export const ATTEMPTS = Symbol('ATTEMPTS');

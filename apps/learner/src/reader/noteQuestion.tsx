@@ -2,6 +2,7 @@ import type { Confidence, OptionKey, Question } from '@skillrx/contracts';
 import type { ReactNode } from 'react';
 import { QuestionCard } from './QuestionCard';
 import { QuestionMore } from './QuestionMore';
+import type { QuestionReport } from './report/useReport';
 import { answerKey, type Answer } from './useAnswers';
 
 interface Args {
@@ -15,6 +16,8 @@ interface Args {
   /** To the block that teaches a question; null where the note shows none. */
   onTaught: (q: Question) => (() => void) | null;
   onAsk: (q: Question) => void;
+  /** "Report an error" on a question (R1-270). */
+  reportOf: (q: Question) => QuestionReport;
   /** Whether her pen's notes have the margin beside a question: what else there is to say stays behind its link. */
   inked: (qid: string) => boolean;
   /** Questions whose answer was shown while listening: closed for answering in this visit. */
@@ -27,7 +30,7 @@ interface Args {
  * The note's quick check for a question id, as `BlockView` draws it inside the note: its answer in the note, and
  * whether the doctor met it in the warm-up (missed there, it comes back here, canon 07 part 4).
  */
-export function noteQuestion({ questions, answers, misses, onAnswer, onRetry, onExplain, onTaught, onAsk, inked, revealed, fromRx }: Args) {
+export function noteQuestion({ questions, answers, misses, onAnswer, onRetry, onExplain, onTaught, onAsk, reportOf, inked, revealed, fromRx }: Args) {
   return (qid: string, ring?: ReactNode) => {
     const q = questions.get(qid);
     if (!q) return null;
@@ -45,7 +48,7 @@ export function noteQuestion({ questions, answers, misses, onAnswer, onRetry, on
         onExplain={() => onExplain(qid)}
         held={fromRx.has(answers[answerKey('note', qid)]?.attemptId ?? '')}
         locked={revealed.has(qid)}
-        more={inked(qid) ? undefined : (answer) => <QuestionMore question={q} answer={answer} onTaught={onTaught(q)} onAsk={() => onAsk(q)} />}
+        more={inked(qid) ? undefined : (answer) => <QuestionMore question={q} answer={answer} onTaught={onTaught(q)} onAsk={() => onAsk(q)} report={reportOf(q)} />}
       />
     );
   };

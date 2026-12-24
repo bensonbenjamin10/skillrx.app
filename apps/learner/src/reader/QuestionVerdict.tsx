@@ -48,7 +48,7 @@ export function QuestionVerdict({ question: q, answer, misses, fresh, onMore }: 
         <StillConfused cards={q.stillConfused} onDone={() => setLesson(false)} />
       ) : !onMore && !confused ? null : (
         <View style={styles.links}>
-          {onMore ? <Button variant="link" label={moreLink(correct, answer.chosen)} onPress={onMore} colors={readerButtons(t)} /> : null}
+          {onMore ? <Button variant="link" label={moreLink(correct, answer.chosen, !!answer.others)} onPress={onMore} colors={readerButtons(t)} /> : null}
           {confused ? <Button variant="link" label="Still confused?" onPress={() => setLesson(true)} colors={readerButtons(t)} /> : null}
         </View>
       )}
