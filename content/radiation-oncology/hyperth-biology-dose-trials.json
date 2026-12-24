@@ -53,6 +53,28 @@
     "q-ht-hypoxic",
     "q-ht-dutch"
   ],
+  "concepts": [
+    {
+      "slug": "ro-hyperthermia",
+      "name": "Hyperthermia",
+      "definition": [
+        {
+          "text": "Heating a tumour to about 39 to 45 °C, usually for an hour, with radiation or chemotherapy. It kills some cells, blocks DNA repair and reoxygenates. Thermal ablation (well above 50 °C) is different."
+        }
+      ],
+      "block": "b-ht-what"
+    },
+    {
+      "slug": "ro-cem43-thermal-dose",
+      "name": "CEM43 thermal dose",
+      "definition": [
+        {
+          "text": "Cumulative equivalent minutes at 43 °C: the thermal dose of a heating session. CEM43 = t x R^(43 - T), with R 0.5 at or above 43 °C and 0.25 below, so time at 40 to 41 °C adds little."
+        }
+      ],
+      "block": "b-ht-cem43"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -360,7 +382,14 @@
             ],
             [
               {
-                "text": "About 3 times more resistant (oxygen enhancement ratio about 3)"
+                "text": "About 3 times more resistant ("
+              },
+              {
+                "text": "oxygen enhancement ratio",
+                "concept": "ro-oxygen-enhancement-ratio"
+              },
+              {
+                "text": " about 3)"
               }
             ],
             [
@@ -574,7 +603,14 @@
           "bold": true
         },
         {
-          "text": " by disabling double-strand break repair, which is the main mechanism of radiosensitisation at moderate temperatures."
+          "text": " by disabling "
+        },
+        {
+          "text": "double-strand break",
+          "concept": "ro-double-strand-break"
+        },
+        {
+          "text": " repair, which is the main mechanism of radiosensitisation at moderate temperatures."
         }
       ]
     },
@@ -998,7 +1034,14 @@
           "bold": true
         },
         {
-          "text": ": a peaked profile gives direct kill in the hot core and reoxygenation and sensitisation at the cooler edge, so what matters is lifting the cool edge (T90) while keeping normal tissue safe."
+          "text": ": a peaked profile gives direct kill in the hot core and "
+        },
+        {
+          "text": "reoxygenation",
+          "concept": "ro-reoxygenation"
+        },
+        {
+          "text": " and sensitisation at the cooler edge, so what matters is lifting the cool edge (T90) while keeping normal tissue safe."
         }
       ]
     },
@@ -1064,8 +1107,13 @@
           "text": " (complete response 68% versus 23%). In "
         },
         {
-          "text": "122 pet dogs with soft tissue sarcoma",
+          "text": "122 pet dogs with ",
           "bold": true
+        },
+        {
+          "text": "soft tissue sarcoma",
+          "bold": true,
+          "concept": "ro-soft-tissue-sarcoma"
         },
         {
           "text": " (Thrall, Clin Cancer Res 2005) a roughly "
@@ -1367,7 +1415,11 @@
             ],
             [
               {
-                "text": "HIPEC (about 42 °C), intrathoracic chemotherapy, intravesical mitomycin C, isolated limb perfusion"
+                "text": "HIPEC (about 42 °C), intrathoracic chemotherapy, intravesical mitomycin C, "
+              },
+              {
+                "text": "isolated limb perfusion",
+                "concept": "ro-isolated-limb-perfusion"
               }
             ]
           ]
@@ -2200,7 +2252,14 @@
           "bold": true
         },
         {
-          "text": " without more toxicity. The 8e text describes the Wang control arm as radical hysterectomy; the trial compared "
+          "text": " without more toxicity. The 8e text describes the Wang control arm as "
+        },
+        {
+          "text": "radical hysterectomy",
+          "concept": "ro-radical-hysterectomy"
+        },
+        {
+          "text": "; the trial compared "
         },
         {
           "text": "chemoradiation with and without heat",
@@ -2396,7 +2455,14 @@
           "bold": true
         },
         {
-          "text": " (van Driel, NEJM 2018; 245 women) added cisplatin HIPEC at interval debulking and improved recurrence-free survival (HR 0.66) and median overall survival (about "
+          "text": " (van Driel, NEJM 2018; 245 women) added cisplatin HIPEC at "
+        },
+        {
+          "text": "interval debulking",
+          "concept": "ro-interval-debulking"
+        },
+        {
+          "text": " and improved recurrence-free survival (HR 0.66) and median overall survival (about "
         },
         {
           "text": "46 vs 34 months",
@@ -2463,7 +2529,8 @@
         },
         {
           "text": "PARP inhibitors",
-          "bold": true
+          "bold": true,
+          "concept": "ro-parp-inhibitors"
         },
         {
           "text": ", and "
@@ -3194,6 +3261,9 @@
       "teaches": [
         "b-ht-cem43",
         "b-ht-arrhenius"
+      ],
+      "concepts": [
+        "ro-cem43-thermal-dose"
       ]
     },
     {

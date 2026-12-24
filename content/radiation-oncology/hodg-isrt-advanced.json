@@ -47,6 +47,38 @@
     "q-hodg2-isrt",
     "q-hodg2-hd15"
   ],
+  "concepts": [
+    {
+      "slug": "ro-involved-site-radiotherapy",
+      "name": "Involved-site radiotherapy (ISRT)",
+      "definition": [
+        {
+          "text": "Standard lymphoma volume after chemotherapy: the CTV keeps the original length of disease but shrinks to the residual width, leaving out lung, heart and bone that the mass had only pushed aside."
+        }
+      ],
+      "block": "b-hodg2-isrt"
+    },
+    {
+      "slug": "ro-involved-node-radiotherapy",
+      "name": "Involved-node radiotherapy (INRT)",
+      "definition": [
+        {
+          "text": "Strictest lymphoma field: only the originally involved nodes. It needs a pre-chemotherapy PET-CT in the treatment position and good fusion; when any part is missing, use ISRT."
+        }
+      ],
+      "block": "b-hodg2-inrt"
+    },
+    {
+      "slug": "ro-mantle-field",
+      "name": "Mantle field",
+      "definition": [
+        {
+          "text": "Old Hodgkin lymphoma field covering every nodal region at risk above the diaphragm. Involved-field, then involved-node and involved-site fields replaced it, with less dose to heart, lungs and breasts."
+        }
+      ],
+      "block": "b-hodg2-history"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -78,7 +110,8 @@
         },
         {
           "text": "total lymphoid irradiation",
-          "bold": true
+          "bold": true,
+          "concept": "ro-total-lymphoid-irradiation"
         },
         {
           "text": ". Once chemotherapy could clear subclinical disease, trials (for example GHSG HD8 and EORTC H8) showed that "
@@ -470,7 +503,14 @@
           "bold": true
         },
         {
-          "text": ". In breath-hold the lungs expand, so a smaller fraction of lung sits in the beam, and the heart drops and moves away from disease in the upper chest. The cardiac benefit shrinks when the disease itself sits low, next to the heart or in the cardiophrenic angle. At simulation, take more than one breath-hold scan to see whether the patient can repeat the same breath, and confirm it at each fraction with surface guidance or CBCT."
+          "text": ". In breath-hold the lungs expand, so a smaller fraction of lung sits in the beam, and the heart drops and moves away from disease in the upper chest. The cardiac benefit shrinks when the disease itself sits low, next to the heart or in the cardiophrenic angle. At simulation, take more than one breath-hold scan to see whether the patient can repeat the same breath, and confirm it at each fraction with "
+        },
+        {
+          "text": "surface guidance",
+          "concept": "ro-surface-guidance"
+        },
+        {
+          "text": " or CBCT."
         }
       ]
     },
@@ -694,7 +734,8 @@
         },
         {
           "text": "oophoropexy",
-          "bold": true
+          "bold": true,
+          "concept": "ro-ovarian-transposition"
         },
         {
           "text": " moves them out of the field; ask the surgeon to leave metal clips on each ovary so they can be seen on the planning CT. The oocyte is very radiosensitive (lethal dose for half of them under 2 Gy), so the dose that causes immediate ovarian failure falls with age: by "
@@ -708,7 +749,8 @@
         },
         {
           "text": "clamshell shield",
-          "bold": true
+          "bold": true,
+          "concept": "ro-testicular-shield"
         },
         {
           "text": " cuts that dose several-fold."
@@ -843,7 +885,14 @@
           "cells": [
             [
               {
-                "text": "Radiation alone (NLPHL)"
+                "text": "Radiation alone ("
+              },
+              {
+                "text": "NLPHL",
+                "concept": "ro-nlphl"
+              },
+              {
+                "text": ")"
               }
             ],
             [
@@ -896,7 +945,8 @@
         },
         {
           "text": "dropped-head syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "ro-dropped-head-syndrome"
         },
         {
           "text": " and valve disease belong to the old 36 to 44 Gy era. When a site stays PET-positive, it is more resistant, so the dose goes up or a biopsy decides whether salvage therapy is needed instead."
@@ -1274,7 +1324,12 @@
           "text": " to a site that is "
         },
         {
-          "text": "Deauville 4 to 5 at the end of treatment",
+          "text": "Deauville",
+          "bold": true,
+          "concept": "ro-deauville-score"
+        },
+        {
+          "text": " 4 to 5 at the end of treatment",
           "bold": true
         },
         {
@@ -1395,7 +1450,8 @@
         },
         {
           "text": "CheckMate 744",
-          "bold": true
+          "bold": true,
+          "concept": "ro-checkmate-744"
         },
         {
           "text": " low-risk cohort, brentuximab plus nivolumab followed by "
@@ -1582,6 +1638,9 @@
       "teaches": [
         "b-hodg2-isrt",
         "b-hodg2-width"
+      ],
+      "concepts": [
+        "ro-involved-site-radiotherapy"
       ]
     },
     {

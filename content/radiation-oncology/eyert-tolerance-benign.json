@@ -48,6 +48,48 @@
     "q-tb-quantec",
     "q-tb-ted"
   ],
+  "concepts": [
+    {
+      "slug": "ro-radiation-retinopathy",
+      "name": "Radiation retinopathy",
+      "definition": [
+        {
+          "text": "Slowly progressive small-vessel disease of the retina, 6 months to 3 years after radiation. Risk rises above about 45 to 50 Gy; intravitreal anti-VEGF treats macular oedema."
+        }
+      ],
+      "block": "b-tb-retina"
+    },
+    {
+      "slug": "ro-radiation-cataract",
+      "name": "Radiation cataract",
+      "definition": [
+        {
+          "text": "Posterior subcapsular lens opacity after radiation; the ICRP threshold is about 0.5 Gy. Surgery cures it, so the lens is a soft constraint: never compromise tumour cover to save it."
+        }
+      ],
+      "block": "b-tb-lens"
+    },
+    {
+      "slug": "ro-thyroid-eye-disease",
+      "name": "Thyroid eye disease",
+      "definition": [
+        {
+          "text": "Autoimmune swelling of eye muscles and orbital fat. Radiation helps only the active phase (clinical activity score 3 or more), second line with steroids after IV methylprednisolone."
+        }
+      ],
+      "block": "b-tb-ted"
+    },
+    {
+      "slug": "ro-pterygium",
+      "name": "Pterygium",
+      "definition": [
+        {
+          "text": "Wing of fibrovascular conjunctiva growing onto the cornea; excision alone recurs in 20 to 80%. Conjunctival autograft is standard; strontium-90 was largely dropped after late scleral necrosis."
+        }
+      ],
+      "block": "b-tb-pteryg"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -421,7 +463,12 @@
       "id": "b-tb-rion",
       "content": [
         {
-          "text": "Radiation-induced optic neuropathy (RION)",
+          "text": "Radiation-induced optic neuropathy",
+          "bold": true,
+          "concept": "ro-radiation-optic-neuropathy"
+        },
+        {
+          "text": " (RION)",
           "bold": true
         },
         {
@@ -467,7 +514,14 @@
           "bold": true
         },
         {
-          "text": ". Pituitary patients have developed RION at lower doses (about 46 Gy). In a large skull base series treated with protons (Li 2019), RION was under 1% when the nerve received under 59 Gy (RBE)."
+          "text": ". Pituitary patients have developed RION at lower doses (about 46 Gy). In a large skull base series treated with protons (Li 2019), RION was under 1% when the nerve received under 59 Gy ("
+        },
+        {
+          "text": "RBE",
+          "concept": "ro-rbe"
+        },
+        {
+          "text": ")."
         }
       ]
     },
@@ -490,8 +544,13 @@
           "text": " lowers corneal and conjunctival dose when the target allows. For electrons, an "
         },
         {
-          "text": "internal tungsten or lead eye shield",
+          "text": "internal tungsten or lead ",
           "bold": true
+        },
+        {
+          "text": "eye shield",
+          "bold": true,
+          "concept": "ro-eye-shield"
         },
         {
           "text": " protects the lens and cornea (at low energies). Shield the lacrimal gland when tumour cover allows. Use "
@@ -916,7 +975,8 @@
         },
         {
           "text": "half-beam block",
-          "bold": true
+          "bold": true,
+          "concept": "ro-half-beam-block"
         },
         {
           "text": " so the diverging beam does not cross the opposite lens. The usual dose is "
@@ -1127,7 +1187,12 @@
           "text": " (facial port-wine stain), often causing exudative detachment in childhood. "
         },
         {
-          "text": "Photodynamic therapy with verteporfin",
+          "text": "Photodynamic therapy",
+          "bold": true,
+          "concept": "ro-photodynamic-therapy"
+        },
+        {
+          "text": " with verteporfin",
           "bold": true
         },
         {
@@ -1161,8 +1226,13 @@
       "id": "b-tb-onsm",
       "content": [
         {
-          "text": "Optic nerve sheath meningioma",
+          "text": "Optic nerve sheath ",
           "bold": true
+        },
+        {
+          "text": "meningioma",
+          "bold": true,
+          "concept": "ro-meningioma"
         },
         {
           "text": " is 1 to 2% of meningiomas and the second commonest optic nerve tumour after glioma. It causes "
@@ -1264,7 +1334,16 @@
           "text": " (or amniotic membrane) is now the standard adjunct, with mitomycin C as an alternative. "
         },
         {
-          "text": "Beta irradiation with a strontium-90 applicator",
+          "text": "Beta irradiation with a ",
+          "bold": true
+        },
+        {
+          "text": "strontium-90",
+          "bold": true,
+          "concept": "ro-strontium-90-applicator"
+        },
+        {
+          "text": " applicator",
           "bold": true
         },
         {
@@ -1821,6 +1900,9 @@
       ],
       "teaches": [
         "b-tb-lens"
+      ],
+      "concepts": [
+        "ro-radiation-cataract"
       ]
     },
     {
@@ -1945,6 +2027,9 @@
       "teaches": [
         "b-tb-retina",
         "b-tb-sparing"
+      ],
+      "concepts": [
+        "ro-radiation-retinopathy"
       ]
     },
     {
@@ -2082,6 +2167,9 @@
         "b-tb-ted",
         "b-tb-ted-mgmt",
         "b-tb-ted-trials"
+      ],
+      "concepts": [
+        "ro-thyroid-eye-disease"
       ]
     },
     {

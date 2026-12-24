@@ -48,6 +48,28 @@
     "q-ptc-ddpcr",
     "q-ptc-dmmr"
   ],
+  "concepts": [
+    {
+      "slug": "ro-circulating-tumour-dna",
+      "name": "Circulating tumour DNA (ctDNA)",
+      "definition": [
+        {
+          "text": "The tumour's share of cell-free DNA in plasma, often well under 1%. It clears within hours, so it reflects the tumour alive now; found through a mutation, methylation, fragment pattern or virus."
+        }
+      ],
+      "block": "b-ptc-cfdna"
+    },
+    {
+      "slug": "ro-hpv-dna",
+      "name": "Circulating HPV DNA",
+      "definition": [
+        {
+          "text": "Viral DNA in plasma that no normal cell carries, so a near-perfect marker of HPV-driven cancer. Found before treatment in about nine in ten patients with HPV-positive oropharyngeal cancer."
+        }
+      ],
+      "block": "b-ptc-hpvdna"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -72,7 +94,8 @@
         },
         {
           "text": "stem-like cells",
-          "bold": true
+          "bold": true,
+          "concept": "ro-cancer-stem-cells"
         },
         {
           "text": ", and harsh niches select the most aggressive clones. The environment also "
@@ -82,7 +105,14 @@
           "bold": true
         },
         {
-          "text": ": fractionation kills the well-oxygenated cells first and lets oxygen reach the hypoxic ones (reoxygenation), whereas single doses above roughly 10 to 15 Gy also injure the endothelium (see 'SBRT radiobiology and site evidence: the high-dose LQ debate, vascular and immune effects, and liver, pancreas, prostate and kidney data'). The biology of hypoxia, HIF and angiogenesis is taught in 'Tumour hypoxia, HIF signalling and angiogenesis: how the microenvironment resists radiation'; this note looks at it as a question of "
+          "text": ": fractionation kills the well-oxygenated cells first and lets oxygen reach the hypoxic ones (reoxygenation), whereas single doses above roughly 10 to 15 Gy also injure the endothelium (see 'SBRT radiobiology and site evidence: the high-dose LQ debate, vascular and immune effects, and liver, pancreas, prostate and kidney data'). The biology of hypoxia, HIF and "
+        },
+        {
+          "text": "angiogenesis",
+          "concept": "ro-angiogenesis"
+        },
+        {
+          "text": " is taught in 'Tumour hypoxia, HIF signalling and angiogenesis: how the microenvironment resists radiation'; this note looks at it as a question of "
         },
         {
           "text": "selecting patients",
@@ -829,7 +859,14 @@
           "bold": true
         },
         {
-          "text": " patients with HPV-positive oropharyngeal cancer. For the disease itself see 'Oropharyngeal cancer: HPV, subsites, spread and AJCC 8th edition staging' and 'Locally advanced head and neck cancer: HPV-positive oropharynx, de-escalation, immunotherapy and toxicity'."
+          "text": " patients with "
+        },
+        {
+          "text": "HPV-positive oropharyngeal cancer",
+          "concept": "ro-hpv-positive-oropharyngeal-cancer"
+        },
+        {
+          "text": ". For the disease itself see 'Oropharyngeal cancer: HPV, subsites, spread and AJCC 8th edition staging' and 'Locally advanced head and neck cancer: HPV-positive oropharynx, de-escalation, immunotherapy and toxicity'."
         }
       ]
     },
@@ -900,7 +937,8 @@
       "content": [
         {
           "text": "Plasma EBV DNA",
-          "bold": true
+          "bold": true,
+          "concept": "ro-plasma-ebv-dna"
         },
         {
           "text": " in nasopharyngeal cancer is the oldest viral ctDNA marker. It rises with stage, falls with treatment, and "
@@ -1019,7 +1057,11 @@
             ],
             [
               {
-                "text": "PORTEC-4a favourable profile observed without recurrence excess; molecular cohorts"
+                "text": "PORTEC-4a",
+                "concept": "ro-portec-4a"
+              },
+              {
+                "text": " favourable profile observed without recurrence excess; molecular cohorts"
               }
             ],
             [
@@ -1049,7 +1091,11 @@
             ],
             [
               {
-                "text": "Dostarlimab for 6 months: clinical complete response in all first 12 patients (Cercek, NEJM 2022), durable in the larger 2025 cohort"
+                "text": "Dostarlimab",
+                "concept": "ro-dostarlimab"
+              },
+              {
+                "text": " for 6 months: clinical complete response in all first 12 patients (Cercek, NEJM 2022), durable in the larger 2025 cohort"
               }
             ],
             [
@@ -1128,8 +1174,13 @@
           "cells": [
             [
               {
-                "text": "Prostate: low Decipher",
+                "text": "Prostate: low ",
                 "bold": true
+              },
+              {
+                "text": "Decipher",
+                "bold": true,
+                "concept": "ro-decipher"
               }
             ],
             [
@@ -2046,6 +2097,9 @@
       "teaches": [
         "b-ptc-hpvdna",
         "b-ptc-ebv"
+      ],
+      "concepts": [
+        "ro-hpv-dna"
       ]
     },
     {

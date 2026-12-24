@@ -44,6 +44,58 @@
     "q-rim-cross",
     "q-rim-abscopal"
   ],
+  "concepts": [
+    {
+      "slug": "ro-abscopal-effect",
+      "name": "Abscopal effect",
+      "definition": [
+        {
+          "text": "Immune-mediated shrinkage of tumour outside the radiation field after local radiation. Rare with radiation alone: one review found only 46 reported cases between 1969 and 2014."
+        }
+      ],
+      "block": "b-rim-abs-def"
+    },
+    {
+      "slug": "ro-immunogenic-cell-death",
+      "name": "Immunogenic cell death",
+      "definition": [
+        {
+          "text": "Cell death the immune system notices. Dying cells show calreticulin ('eat me'), release ATP ('find me') and HMGB1 (binds TLR4), so dendritic cells take up and cross-present tumour antigen."
+        }
+      ],
+      "block": "b-rim-icd"
+    },
+    {
+      "slug": "ro-cgas-sting",
+      "name": "cGAS-STING pathway",
+      "definition": [
+        {
+          "text": "DNA-sensing pathway linking radiation damage to immunity. cGAS binds DNA from ruptured micronuclei and activates STING, which switches on interferon-beta and helps prime CD8+ T cells."
+        }
+      ],
+      "block": "b-rim-cgas"
+    },
+    {
+      "slug": "ro-in-situ-vaccination",
+      "name": "In situ vaccination by radiation",
+      "definition": [
+        {
+          "text": "The idea that an irradiated tumour becomes its own vaccine: dying cells supply antigen and danger signals act as adjuvant. A true vaccine effect must control tumour outside the field."
+        }
+      ],
+      "block": "b-rim-insitu"
+    },
+    {
+      "slug": "ro-immune-checkpoint-inhibitors",
+      "name": "Immune checkpoint inhibitors",
+      "definition": [
+        {
+          "text": "Antibodies that release brakes on T cells. CTLA-4 (ipilimumab) acts early, at priming in the node; PD-1 (pembrolizumab, nivolumab) and PD-L1 (durvalumab, atezolizumab) act later, in the tissue."
+        }
+      ],
+      "block": "b-rim-ici"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -71,7 +123,14 @@
           "bold": true
         },
         {
-          "text": ", not an optional extra, and anything that harms it (a large field, lymphopenia, long steroid courses) may cost some tumour control."
+          "text": ", not an optional extra, and anything that harms it (a large field, "
+        },
+        {
+          "text": "lymphopenia",
+          "concept": "ro-radiation-lymphopenia"
+        },
+        {
+          "text": ", long steroid courses) may cost some tumour control."
         }
       ]
     },
@@ -735,8 +794,13 @@
           "text": "; anti-PD-1 "
         },
         {
-          "text": "pembrolizumab, nivolumab, cemiplimab, dostarlimab",
+          "text": "pembrolizumab, nivolumab, cemiplimab, ",
           "bold": true
+        },
+        {
+          "text": "dostarlimab",
+          "bold": true,
+          "concept": "ro-dostarlimab"
         },
         {
           "text": "; anti-PD-L1 "
@@ -1366,7 +1430,14 @@
           "bold": true
         },
         {
-          "text": ". In practice radiation probably relies on immune clearance of the clonogens it leaves behind."
+          "text": ". In practice radiation probably relies on immune clearance of the "
+        },
+        {
+          "text": "clonogens",
+          "concept": "ro-clonogen"
+        },
+        {
+          "text": " it leaves behind."
         }
       ]
     },
@@ -1389,7 +1460,14 @@
           "bold": true
         },
         {
-          "text": ": CXCL9 and CXCL10, which attract CXCR3+ T cells, and CXCL16, which drew activated CXCR6+ CD8+ T cells into irradiated breast tumours in mice (Matsumura, J Immunol 2008) and was needed for radiation plus checkpoint blockade to work there. Low doses can reprogramme macrophages into an iNOS-making type that normalises vessels and lets transferred T cells in (Klug, Cancer Cell 2013). In patients, biopsies after preoperative radiation for soft tissue sarcoma show more T cells, B cells and NK cells, and resected oral and kidney cancers show more dividing (Ki-67+) CD8+ T cells. T-cell receptor sequencing shows radiation both expands old clones and adds new ones."
+          "text": ": CXCL9 and CXCL10, which attract CXCR3+ T cells, and CXCL16, which drew activated CXCR6+ CD8+ T cells into irradiated breast tumours in mice (Matsumura, J Immunol 2008) and was needed for radiation plus checkpoint blockade to work there. Low doses can reprogramme macrophages into an iNOS-making type that normalises vessels and lets transferred T cells in (Klug, Cancer Cell 2013). In patients, biopsies after preoperative radiation for "
+        },
+        {
+          "text": "soft tissue sarcoma",
+          "concept": "ro-soft-tissue-sarcoma"
+        },
+        {
+          "text": " show more T cells, B cells and NK cells, and resected oral and kidney cancers show more dividing (Ki-67+) CD8+ T cells. T-cell receptor sequencing shows radiation both expands old clones and adds new ones."
         }
       ]
     },
@@ -1477,7 +1555,14 @@
           "bold": true
         },
         {
-          "text": " in indolent B-cell lymphoma and mycosis fungoides: roughly one patient in five had responses at distant, untreated sites, some lasting years. Neither CpG nor 4 Gy alone is expected to do that. Adding Flt3 ligand (to expand DCs) and a TLR3 agonist (poly-ICLC) to low-dose radiation gave durable distant remissions in some patients (Hammerich, Nat Med 2019)."
+          "text": " in indolent B-cell lymphoma and "
+        },
+        {
+          "text": "mycosis fungoides",
+          "concept": "ro-mycosis-fungoides"
+        },
+        {
+          "text": ": roughly one patient in five had responses at distant, untreated sites, some lasting years. Neither CpG nor 4 Gy alone is expected to do that. Adding Flt3 ligand (to expand DCs) and a TLR3 agonist (poly-ICLC) to low-dose radiation gave durable distant remissions in some patients (Hammerich, Nat Med 2019)."
         }
       ]
     },
@@ -1528,7 +1613,21 @@
           "bold": true
         },
         {
-          "text": " is driven by HPV, whose E6 and E7 proteins are viral, truly foreign antigens; KEYNOTE-A18 showed that pembrolizumab added to chemoradiation helps in high-risk disease. "
+          "text": " is driven by HPV, whose "
+        },
+        {
+          "text": "E6 and E7",
+          "concept": "ro-hpv-e6-e7"
+        },
+        {
+          "text": " proteins are viral, truly foreign antigens; "
+        },
+        {
+          "text": "KEYNOTE-A18",
+          "concept": "ro-keynote-a18"
+        },
+        {
+          "text": " showed that pembrolizumab added to chemoradiation helps in high-risk disease. "
         },
         {
           "text": "Tobacco-related head and neck and lung cancers",
@@ -1977,6 +2076,9 @@
       ],
       "teaches": [
         "b-rim-ici"
+      ],
+      "concepts": [
+        "ro-immune-checkpoint-inhibitors"
       ]
     },
     {
@@ -2080,6 +2182,9 @@
       "teaches": [
         "b-rim-icd",
         "b-rim-icd-table"
+      ],
+      "concepts": [
+        "ro-immunogenic-cell-death"
       ]
     },
     {

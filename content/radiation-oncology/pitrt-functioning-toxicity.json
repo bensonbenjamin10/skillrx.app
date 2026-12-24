@@ -48,6 +48,48 @@
     "q-pf-optic",
     "q-pf-define"
   ],
+  "concepts": [
+    {
+      "slug": "ro-acromegaly",
+      "name": "Acromegaly",
+      "definition": [
+        {
+          "text": "Growth hormone excess with raised GH and IGF-1. Surgery comes first, then medical therapy; radiation is usually third, for residual growth or disease that drugs do not control."
+        }
+      ],
+      "block": "b-pf-acro-place"
+    },
+    {
+      "slug": "ro-cushing-disease",
+      "name": "Cushing disease",
+      "definition": [
+        {
+          "text": "High cortisol driven by a pituitary corticotroph adenoma. Surgery is first-line; after radiosurgery cortisol takes about 14 to 15 months to normalise, so control it with drugs meanwhile."
+        }
+      ],
+      "block": "b-pf-cush"
+    },
+    {
+      "slug": "ro-prolactinoma",
+      "name": "Prolactinoma",
+      "definition": [
+        {
+          "text": "Prolactin-secreting pituitary adenoma. Dopamine agonists come first (cabergoline controls most), surgery is for resistance or intolerance, and radiation is the last step."
+        }
+      ],
+      "block": "b-pf-prl"
+    },
+    {
+      "slug": "ro-radiation-hypopituitarism",
+      "name": "Hypopituitarism after radiation",
+      "definition": [
+        {
+          "text": "Loss of pituitary hormones, the commonest late effect of pituitary radiation: about 8% at 1 year and 31% at 10 years after radiosurgery, more after fractionated RT. Test every axis."
+        }
+      ],
+      "block": "b-pf-hypopit"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -82,7 +124,14 @@
           "bold": true
         },
         {
-          "text": ": months to a few years after SRS and often longer after fractionated RT, so "
+          "text": ": months to a few years after "
+        },
+        {
+          "text": "SRS",
+          "concept": "ro-stereotactic-radiosurgery"
+        },
+        {
+          "text": " and often longer after fractionated RT, so "
         },
         {
           "text": "medical therapy bridges",
@@ -809,7 +858,14 @@
             ],
             [
               {
-                "text": "QUANTEC (Mayo 2010); AAPM TG-101. The 8e table (from CORSAIR) prints the 5-fraction value as \"< 1 Gy\", a misprint; TG-101 gives 31 Gy."
+                "text": "QUANTEC (Mayo 2010); AAPM "
+              },
+              {
+                "text": "TG-101",
+                "concept": "ro-tg-101"
+              },
+              {
+                "text": ". The 8e table (from CORSAIR) prints the 5-fraction value as \"< 1 Gy\", a misprint; TG-101 gives 31 Gy."
               }
             ]
           ]
@@ -959,7 +1015,8 @@
         },
         {
           "text": "Temporal lobe necrosis",
-          "bold": true
+          "bold": true,
+          "concept": "ro-temporal-lobe-necrosis"
         },
         {
           "text": " and "
@@ -978,7 +1035,14 @@
       "id": "b-pf-india-hypo",
       "content": [
         {
-          "text": "In an Indian Gamma Knife series of non-functioning adenomas (Maldar, J Neurooncol 2022), new hormone deficiency reached about "
+          "text": "In an Indian Gamma Knife series of "
+        },
+        {
+          "text": "non-functioning adenomas",
+          "concept": "ro-pituitary-adenoma"
+        },
+        {
+          "text": " (Maldar, J Neurooncol 2022), new hormone deficiency reached about "
         },
         {
           "text": "30% at 10 years",
@@ -1510,6 +1574,9 @@
       ],
       "teaches": [
         "b-pf-cush"
+      ],
+      "concepts": [
+        "ro-cushing-disease"
       ]
     },
     {
@@ -1621,6 +1688,9 @@
       ],
       "teaches": [
         "b-pf-prl"
+      ],
+      "concepts": [
+        "ro-prolactinoma"
       ]
     },
     {
@@ -1676,6 +1746,9 @@
       ],
       "teaches": [
         "b-pf-hypopit"
+      ],
+      "concepts": [
+        "ro-radiation-hypopituitarism"
       ]
     },
     {

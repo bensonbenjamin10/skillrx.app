@@ -1,2459 +1,2459 @@
 {
-  "schemaVersion": 2,
-  "topic": {
-    "slug": "oesoph-gerd-oesophagitis",
-    "title": "GERD, Barrett's oesophagus, eosinophilic and caustic oesophagitis",
-    "book": "harrisons-21e",
-    "chapter": 323,
-    "order": 2,
-    "highYield": true,
-    "segments": [
-      {
-        "segment": "resident",
-        "minutes": 34
-      },
-      {
-        "segment": "pg",
-        "minutes": 28
-      },
-      {
-        "segment": "mbbs",
-        "minutes": 20
-      }
-    ],
-    "aliases": [
-      "GERD",
-      "GORD",
-      "Gastroesophageal reflux disease",
-      "Acid reflux",
-      "Barrett's esophagus",
-      "Eosinophilic esophagitis",
-      "EoE",
-      "Corrosive ingestion",
-      "Caustic injury",
-      "Lyon consensus",
-      "Candida esophagitis",
-      "Pill esophagitis"
-    ]
-  },
-  "source": {
-    "pages": {
-      "from": 2423,
-      "to": 2433
-    },
-    "guidelines": [
-      "ACG clinical guideline for the diagnosis and management of GERD, 2022",
-      "Lyon Consensus 2.0, 2024",
-      "ACG clinical guideline: Barrett's esophagus, 2022",
-      "AGA/JTF guidelines for eosinophilic esophagitis, 2020",
-      "Indian consensus on GERD in adults (ISG), 2019",
-      "WSES consensus on foregut caustic injuries, 2015"
-    ]
-  },
-  "drafting": {
-    "model": "claude-opus-5-5",
-    "draftedAt": "2026-12-15T10:00:00Z"
-  },
-  "warmup": [
-    "q-ogo-trial",
-    "q-ogo-eoe"
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "oesoph-gerd-oesophagitis",
+  "title": "GERD, Barrett's oesophagus, eosinophilic and caustic oesophagitis",
+  "book": "harrisons-21e",
+  "chapter": 323,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 34
+   },
+   {
+    "segment": "pg",
+    "minutes": 28
+   },
+   {
+    "segment": "mbbs",
+    "minutes": 20
+   }
   ],
-  "concepts": [
-    {
-      "slug": "gerd",
-      "name": "Gastro-oesophageal reflux disease (GERD)",
-      "definition": [
-        {
-          "text": "Reflux causing troublesome symptoms or mucosal damage. Heartburn without alarm features: 8 weeks of a once-daily PPI before breakfast. If it fails, prove GERD with endoscopy and pH monitoring."
-        }
-      ],
-      "block": "b-ogo-trial"
-    },
-    {
-      "slug": "barretts-oesophagus",
-      "name": "Barrett's oesophagus",
-      "definition": [
-        {
-          "text": "Reflux replaces the distal squamous lining with columnar epithelium and intestinal metaplasia, at least 1 cm above the junction. Precursor of adenocarcinoma: 0.2 to 0.5% a year without dysplasia."
-        }
-      ],
-      "block": "b-ogo-barrett-def"
-    },
-    {
-      "slug": "eosinophilic-oesophagitis",
-      "name": "Eosinophilic oesophagitis",
-      "definition": [
-        {
-          "text": "Food-antigen-driven inflammation, typically in a young atopic man with food bolus impaction. Needs 15 or more eosinophils per high-power field; take at least six biopsies from two levels."
-        }
-      ],
-      "block": "b-ogo-eoe-dx"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "id": "h-ogo-gerd",
-      "level": 1,
-      "text": "GERD: when to treat and when to test",
-      "minutes": 7
-    },
-    {
-      "type": "text",
-      "id": "b-ogo-gerd-def",
-      "content": [
-        {
-          "text": "Gastro-oesophageal reflux disease (GERD) is reflux of gastric contents that causes "
-        },
-        {
-          "text": "troublesome symptoms or mucosal damage",
-          "bold": true
-        },
-        {
-          "text": ". Reflux is normal after meals; disease begins when the barrier fails often enough. The barrier fails through "
-        },
-        {
-          "text": "transient LOS relaxations",
-          "bold": true
-        },
-        {
-          "text": " (the commonest mechanism), a hypotensive LOS, and a "
-        },
-        {
-          "text": "hiatal hernia",
-          "bold": true
-        },
-        {
-          "text": " that separates the LOS from the crural diaphragm and traps acid in a pocket above the stomach. Obesity, pregnancy and a large evening meal push the same way."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-ogo-symptoms",
-      "content": [
-        {
-          "text": "The typical symptoms are "
-        },
-        {
-          "text": "heartburn and regurgitation",
-          "bold": true
-        },
-        {
-          "text": ". Chest pain, chronic cough, hoarseness and asthma can be reflux too, but most such patients have another cause. "
-        },
-        {
-          "text": "Alarm features",
-          "bold": true,
-          "concept": "gi-alarm-features"
-        },
-        {
-          "text": " change the plan: dysphagia, odynophagia, weight loss, GI bleeding or anaemia, persistent vomiting, and a family history of upper GI cancer. Most patients have "
-        },
-        {
-          "text": "non-erosive reflux disease",
-          "bold": true
-        },
-        {
-          "text": " (NERD): typical symptoms with normal endoscopy."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-ogo-lyon",
-      "caption": "Lyon Consensus 2.0 (2024): what proves GERD",
-      "rowHeaders": true,
-      "columns": [
-        "Evidence",
-        "Endoscopy",
-        "Reflux monitoring off PPI"
-      ],
-      "rows": [
-        {
-          "id": "r-concl",
-          "cells": [
-            [
-              {
-                "text": "Conclusive",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "LA grade B, C or D",
-                "bold": true
-              },
-              {
-                "text": " oesophagitis; biopsy-proven Barrett's; peptic stricture"
-              }
-            ],
-            [
-              {
-                "text": "Acid exposure time (AET) above 6%",
-                "bold": true
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-border",
-          "cells": [
-            [
-              {
-                "text": "Borderline",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "LA grade A"
-              }
-            ],
-            [
-              {
-                "text": "AET 4 to 6%"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-against",
-          "cells": [
-            [
-              {
-                "text": "Against GERD",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Normal"
-              }
-            ],
-            [
-              {
-                "text": "AET under 4%"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-ogo-adjunct",
-      "content": [
-        {
-          "text": "When the result is borderline, supportive findings tip the balance: "
-        },
-        {
-          "text": "more than 80 reflux episodes a day",
-          "bold": true
-        },
-        {
-          "text": ", a "
-        },
-        {
-          "text": "low mean nocturnal baseline impedance",
-          "bold": true
-        },
-        {
-          "text": ", a hiatal hernia, and a positive symptom-reflux association. Lyon 2.0 grades its conclusions against a clinical question: is the patient a candidate for long-term PPI or for antireflux surgery? Where it is available, "
-        },
-        {
-          "text": "prolonged wireless (96-hour) pH monitoring",
-          "bold": true
-        },
-        {
-          "text": " off PPI is the preferred test. Normal acid exposure with symptoms linked to reflux is "
-        },
-        {
-          "text": "reflux hypersensitivity",
-          "bold": true
-        },
-        {
-          "text": "; no link at all is "
-        },
-        {
-          "text": "functional heartburn",
-          "bold": true
-        },
-        {
-          "text": "."
-        }
-      ],
-      "segments": [
-        "resident",
-        "pg"
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-ogo-trial",
-      "content": [
-        {
-          "text": "Typical heartburn or regurgitation with "
-        },
-        {
-          "text": "no alarm features: an 8-week trial of a once-daily PPI",
-          "bold": true
-        },
-        {
-          "text": " before breakfast (ACG 2022). If it works, try to stop it. If it fails, or long-term use is planned, "
-        },
-        {
-          "text": "prove GERD",
-          "bold": true
-        },
-        {
-          "text": ": endoscopy, and reflux monitoring off PPI if endoscopy is normal."
-        }
-      ]
-    },
-    {
-      "type": "trap",
-      "id": "b-ogo-extra-trap",
-      "title": "Where people go wrong: the empirical PPI for a cough",
-      "content": [
-        {
-          "text": "A chronic cough or hoarseness with no heartburn invites a PPI 'just in case'. ACG 2022 advises "
-        },
-        {
-          "text": "testing for reflux before a PPI",
-          "bold": true
-        },
-        {
-          "text": " when symptoms are only extraoesophageal: most such patients do not have GERD, and months of PPI delay the real diagnosis (asthma, post-nasal drip, ACE inhibitor, TB)."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-ogo-q-trial",
-      "questionId": "q-ogo-trial"
-    },
-    {
-      "type": "question",
-      "id": "b-ogo-q-lyon",
-      "questionId": "q-ogo-lyon"
-    },
-    {
-      "type": "heading",
-      "id": "h-ogo-treat",
-      "level": 1,
-      "text": "Treating GERD: PPI first, done properly",
-      "minutes": 6
-    },
-    {
-      "type": "list",
-      "id": "b-ogo-lifestyle",
-      "style": "bullet",
-      "items": [
-        {
-          "id": "i-wt",
-          "text": [
-            {
-              "text": "Weight loss",
-              "bold": true
-            },
-            {
-              "text": " if overweight: the lifestyle change with the best evidence."
-            }
-          ]
-        },
-        {
-          "id": "i-late",
-          "text": [
-            {
-              "text": "No meals for 2 to 3 hours before lying down.",
-              "bold": true
-            }
-          ]
-        },
-        {
-          "id": "i-bed",
-          "text": [
-            {
-              "text": "Raise the head end of the bed",
-              "bold": true
-            },
-            {
-              "text": " for night-time symptoms; extra pillows do not do the same."
-            }
-          ]
-        },
-        {
-          "id": "i-trig",
-          "text": [
-            {
-              "text": "Avoid foods that reliably trigger the patient's symptoms; blanket bans on coffee, spice and citrus are not needed."
-            }
-          ]
-        },
-        {
-          "id": "i-smoke",
-          "text": [
-            {
-              "text": "Stop smoking."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-ogo-ppi",
-      "content": [
-        {
-          "text": "PPIs heal oesophagitis and control heartburn",
-          "bold": true
-        },
-        {
-          "text": " better than H2-receptor antagonists. They block only active pumps, so a PPI works best "
-        },
-        {
-          "text": "30 to 60 minutes before breakfast",
-          "bold": true
-        },
-        {
-          "text": "; a second dose goes before dinner. For partial response, check timing and adherence, then go to twice daily or switch PPI. Erosive oesophagitis "
-        },
-        {
-          "text": "LA C or D and Barrett's",
-          "bold": true
-        },
-        {
-          "text": " need long-term PPI; NERD and mild oesophagitis can step down to the lowest dose that works, on-demand use, or stop. "
-        },
-        {
-          "text": "Vonoprazan",
-          "bold": true,
-          "concept": "vonoprazan"
-        },
-        {
-          "text": ", a potassium-competitive acid blocker, acts from the first dose and does not depend on meal timing; it heals severe (LA C and D) oesophagitis at least as well as lansoprazole."
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-ogo-timing",
-      "content": [
-        {
-          "text": "Before calling GERD refractory, ask "
-        },
-        {
-          "text": "when the PPI is taken",
-          "bold": true
-        },
-        {
-          "text": ". A PPI swallowed at bedtime or after breakfast loses much of its effect."
-        }
-      ]
-    },
-    {
-      "type": "trap",
-      "id": "b-ogo-ppi-safety-trap",
-      "title": "Where people go wrong: fear of PPIs, and their overuse",
-      "content": [
-        {
-          "text": "Links between long-term PPIs and fractures, kidney disease, dementia and infection come mostly from observational studies and are not proved to be causal. Do not stop a PPI that has a clear indication (LA C or D, Barrett's, peptic stricture). Do stop the many PPIs that have none, and "
-        },
-        {
-          "text": "never add metoclopramide, domperidone or levosulpiride for GERD",
-          "bold": true
-        },
-        {
-          "text": ": prokinetics do not treat reflux and carry neurological or cardiac harm."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-ogo-q-timing",
-      "questionId": "q-ogo-timing"
-    },
-    {
-      "type": "text",
-      "id": "b-ogo-surgery",
-      "content": [
-        {
-          "text": "Antireflux procedures need "
-        },
-        {
-          "text": "proven GERD",
-          "bold": true
-        },
-        {
-          "text": " (Lyon 2.0) and work best for "
-        },
-        {
-          "text": "regurgitation",
-          "bold": true
-        },
-        {
-          "text": " and large hiatal hernias. "
-        },
-        {
-          "text": "Laparoscopic fundoplication",
-          "bold": true
-        },
-        {
-          "text": " (Nissen or partial) is the standard; "
-        },
-        {
-          "text": "magnetic sphincter augmentation",
-          "bold": true
-        },
-        {
-          "text": " and transoral incisionless fundoplication are options in selected patients. In obesity, "
-        },
-        {
-          "text": "Roux-en-Y ",
-          "bold": true
-        },
-        {
-          "text": "gastric bypass",
-          "bold": true,
-          "concept": "bariatric-surgery"
-        },
-        {
-          "text": " treats both; sleeve gastrectomy often worsens reflux. Baclofen reduces transient LOS relaxations and helps some patients with belching or regurgitation, at the cost of drowsiness."
-        }
-      ],
-      "segments": [
-        "resident",
-        "pg"
-      ]
-    },
-    {
-      "type": "india",
-      "id": "b-ogo-india",
-      "content": [
-        {
-          "text": "The "
-        },
-        {
-          "text": "Indian Society of Gastroenterology consensus",
-          "bold": true
-        },
-        {
-          "text": " (2019) found GERD in roughly 8 to 30% of Indians in community studies, with "
-        },
-        {
-          "text": "NERD and mild oesophagitis the usual pattern",
-          "bold": true
-        },
-        {
-          "text": " and Barrett's oesophagus less common than in the West. Two Indian habits deserve correction. PPIs are bought over the counter for 'acidity' and taken for years without a diagnosis. And PPIs are widely prescribed as "
-        },
-        {
-          "text": "fixed-dose combinations with domperidone or levosulpiride",
-          "bold": true
-        },
-        {
-          "text": ", which add risk and no proven benefit in GERD. "
-        },
-        {
-          "text": "Vonoprazan",
-          "bold": true
-        },
-        {
-          "text": " is now marketed in India."
-        }
-      ],
-      "sources": [
-        "Bhatia SJ et al. Indian consensus on GERD in adults (ISG). Indian J Gastroenterol 2019;38:411-40",
-        "Katz PO et al. ACG clinical guideline for GERD. Am J Gastroenterol 2022;117:27-56"
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-ogo-q-surgery",
-      "questionId": "q-ogo-surgery"
-    },
-    {
-      "type": "heading",
-      "id": "h-ogo-barrett",
-      "level": 1,
-      "text": "Barrett's oesophagus: find it, grade it, watch it",
-      "minutes": 7
-    },
-    {
-      "type": "text",
-      "id": "b-ogo-barrett-def",
-      "content": [
-        {
-          "text": "In "
-        },
-        {
-          "text": "Barrett's oesophagus",
-          "bold": true
-        },
-        {
-          "text": " chronic reflux replaces the squamous lining of the distal oesophagus with "
-        },
-        {
-          "text": "columnar epithelium with intestinal metaplasia",
-          "bold": true
-        },
-        {
-          "text": " (goblet cells). ACG 2022 requires "
-        },
-        {
-          "text": "salmon-coloured mucosa reaching at least 1 cm above the gastro-oesophageal junction",
-          "bold": true
-        },
-        {
-          "text": " (the top of the gastric folds) and a biopsy showing intestinal metaplasia. It is described by the "
-        },
-        {
-          "text": "Prague C and M",
-          "bold": true
-        },
-        {
-          "text": " criteria: the circumferential extent and the maximum length. Barrett's is the precursor of "
-        },
-        {
-          "text": "oesophageal adenocarcinoma",
-          "bold": true
-        },
-        {
-          "text": ", but a patient without dysplasia has a low risk, roughly 0.2 to 0.5% a year."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-ogo-screen",
-      "content": [
-        {
-          "text": "ACG 2022 suggests a "
-        },
-        {
-          "text": "single screening endoscopy in chronic GERD with three or more risk factors",
-          "bold": true
-        },
-        {
-          "text": ": male sex, age over 50, white race, smoking, obesity (central), and a first-degree relative with Barrett's or adenocarcinoma. A swallowable sponge device is an acceptable non-endoscopic alternative. Biopsy with the "
-        },
-        {
-          "text": "Seattle protocol",
-          "bold": true
-        },
-        {
-          "text": ": four-quadrant biopsies every 2 cm, every 1 cm when dysplasia is known or suspected, plus targeted biopsies of any visible lesion under high-definition white light and virtual chromoendoscopy."
-        }
-      ],
-      "segments": [
-        "resident",
-        "pg"
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-ogo-lac-pearl",
-      "content": [
-        {
-          "text": "Severe oesophagitis ("
-        },
-        {
-          "text": "LA C or D",
-          "bold": true
-        },
-        {
-          "text": ") can hide Barrett's under inflammation. "
-        },
-        {
-          "text": "Repeat the endoscopy after 8 to 12 weeks of PPI",
-          "bold": true
-        },
-        {
-          "text": " to look for it once the mucosa has healed."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-ogo-barrett-plan",
-      "caption": "Barrett's: what each finding means (ACG 2022)",
-      "rowHeaders": true,
-      "columns": [
-        "Finding",
-        "Plan"
-      ],
-      "rows": [
-        {
-          "id": "r-nd-short",
-          "cells": [
-            [
-              {
-                "text": "No dysplasia, segment "
-              },
-              {
-                "text": "under 3 cm",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Surveillance endoscopy every "
-              },
-              {
-                "text": "5 years",
-                "bold": true
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-nd-long",
-          "cells": [
-            [
-              {
-                "text": "No dysplasia, segment "
-              },
-              {
-                "text": "3 cm or longer",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Surveillance every "
-              },
-              {
-                "text": "3 years",
-                "bold": true
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-ind",
-          "cells": [
-            [
-              {
-                "text": "Indefinite for dysplasia"
-              }
-            ],
-            [
-              {
-                "text": "Optimise PPI, repeat endoscopy with biopsies"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-lgd",
-          "cells": [
-            [
-              {
-                "text": "Low-grade dysplasia",
-                "bold": true
-              },
-              {
-                "text": ", confirmed by an expert GI pathologist"
-              }
-            ],
-            [
-              {
-                "text": "Endoscopic eradication therapy",
-                "bold": true
-              },
-              {
-                "text": " preferred; surveillance at 12 months is the alternative"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-hgd",
-          "cells": [
-            [
-              {
-                "text": "High-grade dysplasia",
-                "bold": true
-              },
-              {
-                "text": " or intramucosal cancer (T1a)"
-              }
-            ],
-            [
-              {
-                "text": "Endoscopic eradication",
-                "bold": true
-              },
-              {
-                "text": ": resect any visible lesion (EMR or ESD), then ablate the flat Barrett's (radiofrequency ablation)"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-sm",
-          "cells": [
-            [
-              {
-                "text": "Cancer invading the submucosa (T1b) or deeper"
-              }
-            ],
-            [
-              {
-                "text": "Staging; oesophagectomy or chemoradiation, or endoscopic resection in selected low-risk T1b"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "trap",
-      "id": "b-ogo-dysplasia-trap",
-      "title": "Where people go wrong: one pathologist, one reading",
-      "content": [
-        {
-          "text": "Dysplasia is often over-called in inflamed Barrett's. A diagnosis of "
-        },
-        {
-          "text": "any dysplasia must be confirmed by a second, expert GI pathologist",
-          "bold": true
-        },
-        {
-          "text": " before ablation or surgery, and biopsies are best taken after inflammation has been settled with a PPI."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-ogo-q-surv",
-      "questionId": "q-ogo-surv"
-    },
-    {
-      "type": "india",
-      "id": "b-ogo-india-ca",
-      "content": [
-        {
-          "text": "Oesophageal cancer",
-          "concept": "oesophageal-cancer"
-        },
-        {
-          "text": " in India is mostly "
-        },
-        {
-          "text": "squamous cell carcinoma",
-          "bold": true
-        },
-        {
-          "text": ", not the Barrett's-linked adenocarcinoma of the West. It clusters in the "
-        },
-        {
-          "text": "north-east",
-          "bold": true
-        },
-        {
-          "text": " (Assam, Meghalaya, Mizoram), where tobacco, betel quid, alcohol and very hot drinks are common, and in pockets of Kashmir. So in an Indian adult with dysphagia, the cancer to exclude is usually squamous, anywhere in the oesophagus, and Barrett's screening protocols written for white men over 50 apply poorly."
-        }
-      ],
-      "sources": [
-        "ICMR-NCDIR. Report of National Cancer Registry Programme 2020, Bengaluru",
-        "Bhatia SJ et al. Indian consensus on GERD in adults (ISG). Indian J Gastroenterol 2019;38:411-40"
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-ogo-q-lgd",
-      "questionId": "q-ogo-lgd"
-    },
-    {
-      "type": "question",
-      "id": "b-ogo-q-lac",
-      "questionId": "q-ogo-lac"
-    },
-    {
-      "type": "heading",
-      "id": "h-ogo-eoe",
-      "level": 1,
-      "text": "Eosinophilic, infective and pill oesophagitis",
-      "minutes": 7
-    },
-    {
-      "type": "text",
-      "id": "b-ogo-eoe",
-      "content": [
-        {
-          "text": "Eosinophilic oesophagitis",
-          "bold": true
-        },
-        {
-          "text": " (EoE) is a chronic, "
-        },
-        {
-          "text": "food-antigen-driven, type 2 (Th2) inflammation",
-          "bold": true
-        },
-        {
-          "text": ". The typical patient is a "
-        },
-        {
-          "text": "young man with atopy",
-          "bold": true
-        },
-        {
-          "text": " (asthma, eczema, "
-        },
-        {
-          "text": "allergic rhinitis",
-          "concept": "allergic-rhinitis"
-        },
-        {
-          "text": ") who eats slowly, chews carefully, drinks water with every mouthful, and presents with "
-        },
-        {
-          "text": "food bolus impaction",
-          "bold": true
-        },
-        {
-          "text": ". Children present with feeding problems, vomiting or pain. Untreated, inflammation turns to fibrosis and strictures."
-        }
-      ]
-    },
-    {
-      "type": "mnemonic",
-      "id": "b-ogo-erefs",
-      "mnemonic": "EREFS",
-      "expansion": [
-        {
-          "text": "The endoscopic signs of EoE: "
-        },
-        {
-          "text": "E",
-          "bold": true
-        },
-        {
-          "text": "dema (loss of vascular pattern), "
-        },
-        {
-          "text": "R",
-          "bold": true
-        },
-        {
-          "text": "ings (fixed rings, the 'trachealised' oesophagus), "
-        },
-        {
-          "text": "E",
-          "bold": true
-        },
-        {
-          "text": "xudates (white plaques of eosinophils), "
-        },
-        {
-          "text": "F",
-          "bold": true
-        },
-        {
-          "text": "urrows (vertical lines), "
-        },
-        {
-          "text": "S",
-          "bold": true
-        },
-        {
-          "text": "tricture (narrow calibre)."
-        }
-      ]
-    },
-    {
-      "type": "image",
-      "id": "b-ogo-eoe-image",
-      "kind": "photo",
-      "asset": {
-        "sha256": "60618283e875e12dee2414c051a7dcb30d3e3a303df1948a1ecb3b448ec75a6e",
-        "width": 702,
-        "height": 268
-      },
-      "alt": "Three endoscopic views of the oesophagus, labelled with arrows: a pale, swollen mucosa marked edema; vertical lines running along the lumen marked furrow; and stacked concentric rings around the lumen marked rings.",
-      "caption": "Endoscopic signs of eosinophilic oesophagitis: (a) oedema, a pale mucosa that has lost its vessels; (b) longitudinal furrows; (c) concentric rings. Biopsies, not the look, make the diagnosis.",
-      "source": {
-        "origin": "open-licence",
-        "title": "Eosinophilic oesophagitis at endoscopy: oedema, furrows and rings (Figure 2)",
-        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13433513/",
-        "licence": "cc-by-4.0",
-        "credit": "Endoscopy: Front Allergy 2026;7:1728648, CC BY 4.0, via PMC",
-        "retrievedAt": "2026-12-15"
-      }
-    },
-    {
-      "type": "text",
-      "id": "b-ogo-eoe-dx",
-      "content": [
-        {
-          "text": "The diagnosis needs three things: "
-        },
-        {
-          "text": "symptoms of oesophageal dysfunction",
-          "bold": true
-        },
-        {
-          "text": ", a peak of "
-        },
-        {
-          "text": "15 or more eosinophils per high-power field",
-          "bold": true
-        },
-        {
-          "text": " on biopsy, and no other cause of oesophageal eosinophilia. Take "
-        },
-        {
-          "text": "at least six biopsies from two levels",
-          "bold": true
-        },
-        {
-          "text": " (proximal and distal), because the inflammation is patchy. Response to a PPI no longer excludes EoE: 'PPI-responsive oesophageal eosinophilia' is now simply EoE that responds to a PPI."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-ogo-eoe-rx",
-      "caption": "Treating EoE (AGA/JTF 2020; the 'three Ds' and more)",
-      "rowHeaders": true,
-      "columns": [
-        "Approach",
-        "Detail"
-      ],
-      "rows": [
-        {
-          "id": "r-drug",
-          "cells": [
-            [
-              {
-                "text": "Drugs",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "High-dose PPI; "
-              },
-              {
-                "text": "swallowed topical steroids",
-                "bold": true
-              },
-              {
-                "text": " (budesonide orodispersible tablet or slurry, fluticasone from an inhaler swallowed, not inhaled); "
-              },
-              {
-                "text": "dupilumab",
-                "bold": true
-              },
-              {
-                "text": " (anti-IL-4 receptor alpha) for refractory disease"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-diet",
-          "cells": [
-            [
-              {
-                "text": "Diet",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Elimination of milk alone, or of 2, 4 or 6 common food groups, reintroduced one by one under endoscopic review; elemental formula in children"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-dil",
-          "cells": [
-            [
-              {
-                "text": "Dilation",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "For strictures and narrow calibre; relieves symptoms but does not treat the inflammation"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-ogo-infect",
-      "caption": "Odynophagia: infective and pill oesophagitis",
-      "rowHeaders": true,
-      "columns": [
-        "Cause",
-        "Endoscopy",
-        "Treat"
-      ],
-      "rows": [
-        {
-          "id": "r-cand",
-          "cells": [
-            [
-              {
-                "text": "Candida",
-                "bold": true
-              },
-              {
-                "text": " (HIV, steroids, diabetes, inhaled steroids)"
-              }
-            ],
-            [
-              {
-                "text": "White plaques that cannot be washed off"
-              }
-            ],
-            [
-              {
-                "text": "Fluconazole; in HIV with "
-              },
-              {
-                "text": "oral thrush",
-                "concept": "oral-thrush"
-              },
-              {
-                "text": " and odynophagia, treat empirically"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-hsv",
-          "cells": [
-            [
-              {
-                "text": "Herpes simplex",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Small, punched-out 'volcano' ulcers; biopsy the "
-              },
-              {
-                "text": "edge",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Aciclovir"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-cmv",
-          "cells": [
-            [
-              {
-                "text": "Cytomegalovirus",
-                "bold": true
-              },
-              {
-                "text": " (advanced HIV, transplant)"
-              }
-            ],
-            [
-              {
-                "text": "Large, shallow, "
-              },
-              {
-                "text": "linear",
-                "bold": true
-              },
-              {
-                "text": " ulcers; biopsy the "
-              },
-              {
-                "text": "base",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Ganciclovir",
-                "concept": "ganciclovir"
-              },
-              {
-                "text": " or valganciclovir"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-pill",
-          "cells": [
-            [
-              {
-                "text": "Pill oesophagitis",
-                "bold": true
-              },
-              {
-                "text": ": doxycycline, NSAIDs, bisphosphonates, potassium chloride, iron"
-              }
-            ],
-            [
-              {
-                "text": "A discrete ulcer at the aortic arch or above the LOS"
-              }
-            ],
-            [
-              {
-                "text": "Stop or change the drug; take tablets upright with a full glass of water and stay upright for 30 minutes"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-ogo-q-eoe",
-      "questionId": "q-ogo-eoe"
-    },
-    {
-      "type": "question",
-      "id": "b-ogo-q-cmv",
-      "questionId": "q-ogo-cmv"
-    },
-    {
-      "type": "heading",
-      "id": "h-ogo-caustic",
-      "level": 1,
-      "text": "Caustic ingestion",
-      "minutes": 7
-    },
-    {
-      "type": "text",
-      "id": "b-ogo-caustic-mech",
-      "content": [
-        {
-          "text": "Alkalis",
-          "bold": true
-        },
-        {
-          "text": " (drain cleaners, washing soda, button batteries) cause "
-        },
-        {
-          "text": "liquefactive necrosis",
-          "bold": true
-        },
-        {
-          "text": ": they dissolve tissue and penetrate deep, so the oesophagus suffers most. "
-        },
-        {
-          "text": "Acids",
-          "bold": true
-        },
-        {
-          "text": " (toilet cleaners with hydrochloric acid, battery acid) cause "
-        },
-        {
-          "text": "coagulative necrosis",
-          "bold": true
-        },
-        {
-          "text": ": an eschar limits depth, the oesophagus may be spared, and the "
-        },
-        {
-          "text": "stomach, especially the antrum and pylorus",
-          "bold": true
-        },
-        {
-          "text": ", bears the injury. The amount, concentration and whether it was deliberate predict severity better than symptoms do: a clean mouth does not exclude severe oesophageal or gastric burns."
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "id": "b-ogo-caustic-first",
-      "style": "number",
-      "items": [
-        {
-          "id": "i-air",
-          "text": [
-            {
-              "text": "Airway first",
-              "bold": true
-            },
-            {
-              "text": ": stridor, hoarseness or drooling may need early intubation, done by the most experienced hand."
-            }
-          ]
-        },
-        {
-          "id": "i-no",
-          "text": [
-            {
-              "text": "Do not",
-              "bold": true
-            },
-            {
-              "text": " induce vomiting, give neutralising agents or charcoal, or pass a blind nasogastric tube."
-            }
-          ]
-        },
-        {
-          "id": "i-perf",
-          "text": [
-            {
-              "text": "Look for "
-            },
-            {
-              "text": "perforation",
-              "bold": true
-            },
-            {
-              "text": ": chest pain, surgical emphysema, peritonitis; erect chest X-ray and "
-            },
-            {
-              "text": "CT",
-              "bold": true
-            },
-            {
-              "text": " of chest and abdomen."
-            }
-          ]
-        },
-        {
-          "id": "i-scope",
-          "text": [
-            {
-              "text": "Endoscopy within 12 to 48 hours",
-              "bold": true
-            },
-            {
-              "text": " to grade the injury, unless perforation is suspected; avoid it from about day 5 to week 3, when the healing wall is weakest."
-            }
-          ]
-        },
-        {
-          "id": "i-psych",
-          "text": [
-            {
-              "text": "Most adult ingestions are deliberate: a "
-            },
-            {
-              "text": "psychiatric assessment",
-              "bold": true
-            },
-            {
-              "text": " is part of care."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-ogo-zargar",
-      "caption": "Zargar endoscopic grading and what it predicts",
-      "rowHeaders": true,
-      "columns": [
-        "Grade",
-        "Endoscopy",
-        "Course"
-      ],
-      "rows": [
-        {
-          "id": "r-z1",
-          "cells": [
-            [
-              {
-                "text": "0 and 1"
-              }
-            ],
-            [
-              {
-                "text": "Normal; oedema and redness"
-              }
-            ],
-            [
-              {
-                "text": "Heals; early feeding and discharge"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-z2a",
-          "cells": [
-            [
-              {
-                "text": "2a"
-              }
-            ],
-            [
-              {
-                "text": "Superficial ulcers, erosions, exudates"
-              }
-            ],
-            [
-              {
-                "text": "Heals; strictures uncommon"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-z2b",
-          "cells": [
-            [
-              {
-                "text": "2b",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Deep discrete or "
-              },
-              {
-                "text": "circumferential",
-                "bold": true
-              },
-              {
-                "text": " ulcers"
-              }
-            ],
-            [
-              {
-                "text": "High risk of stricture",
-                "bold": true
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-z3a",
-          "cells": [
-            [
-              {
-                "text": "3a",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Scattered small areas of necrosis"
-              }
-            ],
-            [
-              {
-                "text": "High risk of stricture"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-z3b",
-          "cells": [
-            [
-              {
-                "text": "3b",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Extensive necrosis"
-              }
-            ],
-            [
-              {
-                "text": "High mortality; perforation; often surgery"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-ogo-q-caustic",
-      "questionId": "q-ogo-caustic"
-    },
-    {
-      "type": "text",
-      "id": "b-ogo-caustic-late",
-      "content": [
-        {
-          "text": "Grades 2b and 3 often form "
-        },
-        {
-          "text": "strictures within about 2 months",
-          "bold": true
-        },
-        {
-          "text": "; they are treated with serial dilation, and refractory strictures with stents, steroid injection or oesophageal replacement (colon or gastric conduit). Acid often leaves "
-        },
-        {
-          "text": "gastric outlet obstruction",
-          "bold": true,
-          "concept": "gastric-outlet-obstruction"
-        },
-        {
-          "text": " from antral scarring. "
-        },
-        {
-          "text": "Systemic steroids do not prevent strictures",
-          "bold": true
-        },
-        {
-          "text": " and are not recommended. Years later, the scarred oesophagus carries a much higher risk of "
-        },
-        {
-          "text": "squamous cell carcinoma",
-          "bold": true
-        },
-        {
-          "text": ", often appearing decades after the ingestion."
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-ogo-caustic-pearl",
-      "content": [
-        {
-          "text": "Grade 2b is the turning point",
-          "bold": true
-        },
-        {
-          "text": ": below it, injuries heal; from 2b upwards, expect a stricture and plan surveillance for it."
-        }
-      ]
-    },
-    {
-      "type": "india",
-      "id": "b-ogo-india-caustic",
-      "content": [
-        {
-          "text": "In India caustic ingestion is common and differs from the Western pattern: most adult cases are "
-        },
-        {
-          "text": "deliberate",
-          "bold": true
-        },
-        {
-          "text": ", and the agent is often an "
-        },
-        {
-          "text": "acid",
-          "bold": true
-        },
-        {
-          "text": ", usually a hydrochloric acid toilet cleaner sold cheaply in every market. So Indian units see many "
-        },
-        {
-          "text": "gastric and pyloric",
-          "bold": true
-        },
-        {
-          "text": " injuries and gastric outlet obstruction as well as oesophageal strictures. The "
-        },
-        {
-          "text": "Zargar grading",
-          "bold": true
-        },
-        {
-          "text": " that is used worldwide came from India (Srinagar, 1991). Since the 2013 Supreme Court order, the retail sale of acids is regulated, but household acid cleaners remain within easy reach."
-        }
-      ],
-      "sources": [
-        "Zargar SA et al. Modified endoscopic classification of corrosive burns. Gastrointest Endosc 1991;37:165-9",
-        "Chirica M et al. Caustic ingestion. Lancet 2017;389:2041-52",
-        "Supreme Court of India. Laxmi v Union of India, order of 18 July 2013"
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-ogo-q-zargar",
-      "questionId": "q-ogo-zargar"
-    },
-    {
-      "type": "summary",
-      "id": "b-ogo-summary",
-      "points": [
-        {
-          "id": "p-trial",
-          "text": [
-            {
-              "text": "Typical GERD without alarm features: 8-week PPI trial before breakfast. Fails, or long-term use planned: prove GERD with endoscopy and pH monitoring off PPI."
-            }
-          ]
-        },
-        {
-          "id": "p-lyon",
-          "text": [
-            {
-              "text": "Lyon 2.0: LA B, C, D, Barrett's, peptic stricture or AET over 6% proves GERD; LA A or AET 4 to 6% is borderline; AET under 4% argues against."
-            }
-          ]
-        },
-        {
-          "id": "p-ppi",
-          "text": [
-            {
-              "text": "Check PPI timing before calling it refractory. No prokinetics for GERD. Surgery needs proven GERD; best for regurgitation."
-            }
-          ]
-        },
-        {
-          "id": "p-be",
-          "text": [
-            {
-              "text": "Barrett's: 1 cm or more of salmon mucosa with intestinal metaplasia. No dysplasia: endoscopy every 5 years (under 3 cm) or 3 years. Confirmed dysplasia: endoscopic eradication."
-            }
-          ]
-        },
-        {
-          "id": "p-eoe",
-          "text": [
-            {
-              "text": "EoE: young atopic man, bolus impaction, rings and furrows, 15 or more eosinophils per HPF on six biopsies from two levels. PPI, swallowed steroid, diet, dilation."
-            }
-          ]
-        },
-        {
-          "id": "p-caustic",
-          "text": [
-            {
-              "text": "Caustic: airway, no emesis or neutralisation, CT for perforation, endoscopy in 12 to 48 hours. Zargar 2b or worse: strictures. Late squamous cancer."
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "questions": [
-    {
-      "id": "q-ogo-trial",
-      "stem": "A 35-year-old man has had heartburn after large dinners for 6 months. He has no dysphagia, weight loss, anaemia or vomiting. What is the best first step?",
-      "options": [
-        {
-          "key": "A",
-          "text": "An 8-week trial of a once-daily PPI before breakfast"
-        },
-        {
-          "key": "B",
-          "text": "Upper GI endoscopy"
-        },
-        {
-          "key": "C",
-          "text": "24-hour pH-impedance monitoring"
-        },
-        {
-          "key": "D",
-          "text": "A PPI with domperidone"
-        },
-        {
-          "key": "E",
-          "text": "Laparoscopic fundoplication"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Endoscopy feels thorough, but with typical symptoms and no alarm features it adds little before a PPI trial.",
-          "C": "pH monitoring proves GERD, but is for PPI failure or before surgery, not first.",
-          "D": "The combination is often prescribed, but prokinetics add nothing for reflux.",
-          "E": "Surgery needs proven GERD and failed or unwanted medical therapy."
-        },
-        "whyRight": "ACG 2022: typical heartburn or regurgitation with no alarm features gets an 8-week trial of a once-daily PPI before a meal; if it works, try to stop.",
-        "memoryCues": [
-          "Typical and no alarm: treat. Fails or long-term: test."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "For alarm features or PPI failure.",
-          "C": "Off PPI, after a failed trial.",
-          "D": "No prokinetic.",
-          "E": "Not first line."
-        },
-        "references": [
-          {
-            "source": "Katz PO et al. ACG clinical guideline for GERD. Am J Gastroenterol 2022;117:27-56"
-          }
-        ]
-      },
-      "difficulty": "easy",
-      "tags": [
-        "GERD",
-        "PPI"
-      ],
-      "teaches": [
-        "b-ogo-trial"
-      ],
-      "concepts": [
-        "gerd"
-      ]
-    },
-    {
-      "id": "q-ogo-lyon",
-      "stem": "A woman with heartburn despite PPI stops it for 2 weeks and has an endoscopy showing LA grade A oesophagitis. Wireless pH monitoring off PPI shows an acid exposure time of 5%. By Lyon 2.0, how should this be read?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Borderline: look at supportive findings before calling it GERD"
-        },
-        {
-          "key": "B",
-          "text": "Conclusive GERD"
-        },
-        {
-          "key": "C",
-          "text": "GERD excluded"
-        },
-        {
-          "key": "D",
-          "text": "Functional heartburn"
-        },
-        {
-          "key": "E",
-          "text": "Reflux hypersensitivity"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Any oesophagitis feels like proof, but LA A is borderline; only B, C or D is conclusive.",
-          "C": "5% is under the 6% threshold, but it is above 4%, the level below which GERD is argued against.",
-          "D": "Functional heartburn needs normal acid exposure and no symptom link; 5% is not normal.",
-          "E": "Reflux hypersensitivity needs normal acid exposure with symptoms linked to reflux."
-        },
-        "whyRight": "Lyon 2.0: LA grade A and an AET of 4 to 6% are borderline. Supportive findings (over 80 reflux episodes a day, low nocturnal baseline impedance, hiatal hernia, symptom association) decide.",
-        "memoryCues": [
-          "Under 4 against, 4 to 6 borderline, over 6 conclusive.",
-          "LA A borderline; B, C, D conclusive."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Needs LA B or worse or AET over 6%.",
-          "C": "Needs AET under 4%.",
-          "D": "Needs normal acid exposure.",
-          "E": "Needs normal acid exposure."
-        },
-        "references": [
-          {
-            "source": "Gyawali CP et al. Updates to the modern diagnosis of GERD: Lyon consensus 2.0. Gut 2024;73:361-71"
-          }
-        ]
-      },
-      "difficulty": "hard",
-      "tags": [
-        "GERD",
-        "Lyon consensus"
-      ],
-      "teaches": [
-        "b-ogo-lyon",
-        "b-ogo-adjunct"
-      ]
-    },
-    {
-      "id": "q-ogo-timing",
-      "stem": "A 50-year-old man says pantoprazole 40 mg 'does nothing' for his heartburn. He takes it at bedtime, with his last snack. What do you do first?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Move the dose to 30 to 60 minutes before breakfast"
-        },
-        {
-          "key": "B",
-          "text": "Double the dose to twice daily at bedtime"
-        },
-        {
-          "key": "C",
-          "text": "Add levosulpiride"
-        },
-        {
-          "key": "D",
-          "text": "Refer for fundoplication"
-        },
-        {
-          "key": "E",
-          "text": "Switch to an H2-receptor antagonist"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Twice-daily dosing is the next step for partial response, but only once the timing is right.",
-          "C": "Prokinetic combinations are common in India, but they do not treat reflux and cause extrapyramidal effects.",
-          "D": "Surgery seems decisive, but his PPI has not been given a fair trial and his GERD is unproven.",
-          "E": "H2 blockers are weaker than PPIs."
-        },
-        "whyRight": "PPIs block active proton pumps, which are switched on by a meal. Taken 30 to 60 minutes before breakfast they work best; at bedtime much of the effect is lost.",
-        "memoryCues": [
-          "PPI: before breakfast, not before bed."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "After fixing timing.",
-          "C": "No role in GERD.",
-          "D": "Premature.",
-          "E": "Less effective."
-        },
-        "references": [
-          {
-            "source": "Katz PO et al. ACG clinical guideline for GERD. Am J Gastroenterol 2022;117:27-56"
-          }
-        ]
-      },
-      "difficulty": "easy",
-      "tags": [
-        "PPI",
-        "refractory GERD"
-      ],
-      "teaches": [
-        "b-ogo-ppi",
-        "b-ogo-timing"
-      ]
-    },
-    {
-      "id": "q-ogo-surgery",
-      "stem": "A 42-year-old woman with a BMI of 41 has proven GERD with LA C oesophagitis and a 4 cm hiatal hernia. She wants surgery for her reflux and her weight. Which operation suits her best?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Roux-en-Y gastric bypass"
-        },
-        {
-          "key": "B",
-          "text": "Sleeve gastrectomy"
-        },
-        {
-          "key": "C",
-          "text": "Laparoscopic Nissen fundoplication alone"
-        },
-        {
-          "key": "D",
-          "text": "Magnetic sphincter augmentation"
-        },
-        {
-          "key": "E",
-          "text": "Intragastric balloon"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Sleeve gastrectomy is the commonest weight-loss operation, but it often worsens reflux.",
-          "C": "Fundoplication is the standard antireflux operation, but it fails more often in severe obesity and does nothing for her weight.",
-          "D": "Magnetic augmentation is an antireflux option, but not for severe obesity with a large hernia.",
-          "E": "A balloon causes temporary weight loss and does not treat reflux."
-        },
-        "whyRight": "In severe obesity with GERD, Roux-en-Y gastric bypass treats both: it diverts acid and bile and produces lasting weight loss. Sleeve gastrectomy often makes reflux worse.",
-        "memoryCues": [
-          "Obese with reflux: bypass, not sleeve."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Worsens reflux.",
-          "C": "Higher failure in obesity.",
-          "D": "Not for this patient.",
-          "E": "Temporary; no reflux benefit."
-        },
-        "references": [
-          {
-            "source": "Katz PO et al. ACG clinical guideline for GERD. Am J Gastroenterol 2022;117:27-56"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "GERD",
-        "bariatric surgery"
-      ],
-      "teaches": [
-        "b-ogo-surgery"
-      ]
-    },
-    {
-      "id": "q-ogo-surv",
-      "stem": "A 58-year-old man has a 2 cm Barrett's segment with intestinal metaplasia and no dysplasia on Seattle-protocol biopsies. When should his next endoscopy be?",
-      "options": [
-        {
-          "key": "A",
-          "text": "In 5 years"
-        },
-        {
-          "key": "B",
-          "text": "In 3 years"
-        },
-        {
-          "key": "C",
-          "text": "In 1 year"
-        },
-        {
-          "key": "D",
-          "text": "In 6 months"
-        },
-        {
-          "key": "E",
-          "text": "No further endoscopy is needed"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Three years applies to a long segment, 3 cm or more.",
-          "C": "Twelve months is the surveillance option for low-grade dysplasia.",
-          "D": "Six months fits worrying histology, not non-dysplastic Barrett's.",
-          "E": "His cancer risk is low, but not low enough to stop surveillance while he is fit."
-        },
-        "whyRight": "ACG 2022: non-dysplastic Barrett's under 3 cm is surveyed every 5 years; 3 cm or longer every 3 years.",
-        "memoryCues": [
-          "Short 5, long 3."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "For 3 cm or longer.",
-          "C": "LGD on surveillance.",
-          "D": "Not indicated.",
-          "E": "Surveillance continues."
-        },
-        "references": [
-          {
-            "source": "Shaheen NJ et al. Diagnosis and management of Barrett's esophagus: ACG clinical guideline. Am J Gastroenterol 2022;117:559-87"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "Barrett's",
-        "surveillance"
-      ],
-      "teaches": [
-        "b-ogo-barrett-plan"
-      ]
-    },
-    {
-      "id": "q-ogo-lgd",
-      "stem": "Biopsies from a 4 cm flat Barrett's segment show low-grade dysplasia, confirmed by a second expert GI pathologist. There is no visible lesion. What does ACG 2022 prefer?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Endoscopic eradication therapy, usually radiofrequency ablation"
-        },
-        {
-          "key": "B",
-          "text": "Oesophagectomy"
-        },
-        {
-          "key": "C",
-          "text": "Surveillance every 3 years"
-        },
-        {
-          "key": "D",
-          "text": "Double-dose PPI and no further endoscopy"
-        },
-        {
-          "key": "E",
-          "text": "Endoscopic mucosal resection of the whole segment"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Dysplasia sounds pre-cancerous enough for surgery, but the operation is far riskier than ablation.",
-          "C": "Three-yearly surveillance is for non-dysplastic long segments.",
-          "D": "PPIs are part of treatment but do not remove dysplasia.",
-          "E": "Resection is for visible lesions; flat Barrett's is ablated."
-        },
-        "whyRight": "Confirmed low-grade dysplasia: ACG 2022 suggests endoscopic eradication (ablation of flat mucosa), with surveillance at 12 months as the alternative.",
-        "memoryCues": [
-          "Confirmed dysplasia: burn it, after a second pathologist."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Not for LGD.",
-          "C": "Non-dysplastic segment.",
-          "D": "Insufficient.",
-          "E": "For visible lesions."
-        },
-        "references": [
-          {
-            "source": "Shaheen NJ et al. Diagnosis and management of Barrett's esophagus: ACG clinical guideline. Am J Gastroenterol 2022;117:559-87"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "Barrett's",
-        "dysplasia"
-      ],
-      "teaches": [
-        "b-ogo-barrett-plan",
-        "b-ogo-dysplasia-trap"
-      ]
-    },
-    {
-      "id": "q-ogo-lac",
-      "stem": "Endoscopy in a 60-year-old with heartburn shows LA grade D oesophagitis. Why repeat endoscopy after 8 to 12 weeks of high-dose PPI?",
-      "options": [
-        {
-          "key": "A",
-          "text": "To look for Barrett's oesophagus hidden by the inflammation"
-        },
-        {
-          "key": "B",
-          "text": "To confirm that the PPI is being taken"
-        },
-        {
-          "key": "C",
-          "text": "To measure acid exposure time"
-        },
-        {
-          "key": "D",
-          "text": "To grade it with the Zargar scale"
-        },
-        {
-          "key": "E",
-          "text": "A repeat is not needed if symptoms improve"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Adherence matters, but endoscopy is not how you check it.",
-          "C": "Acid exposure is measured by pH monitoring, not endoscopy.",
-          "D": "Zargar grades caustic injury, not reflux.",
-          "E": "Symptoms improve before the mucosa heals, and Barrett's under severe oesophagitis is silent."
-        },
-        "whyRight": "Severe oesophagitis can mask Barrett's. After healing on PPI, repeat endoscopy to look for it.",
-        "memoryCues": [
-          "LA C or D: heal, then look again."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Not the purpose.",
-          "C": "pH monitoring.",
-          "D": "Caustic grading.",
-          "E": "Repeat is advised."
-        },
-        "references": [
-          {
-            "source": "Katz PO et al. ACG clinical guideline for GERD. Am J Gastroenterol 2022;117:27-56"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "Barrett's",
-        "erosive oesophagitis"
-      ],
-      "teaches": [
-        "b-ogo-lac-pearl"
-      ]
-    },
-    {
-      "id": "q-ogo-eoe",
-      "stem": "A 24-year-old man with asthma presents with a piece of chicken stuck for 3 hours. After it is removed, the oesophagus shows rings and furrows. What confirms the likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "At least six biopsies from two levels showing 15 or more eosinophils per HPF"
-        },
-        {
-          "key": "B",
-          "text": "A raised serum IgE"
-        },
-        {
-          "key": "C",
-          "text": "Skin prick tests to foods"
-        },
-        {
-          "key": "D",
-          "text": "Barium swallow"
-        },
-        {
-          "key": "E",
-          "text": "Failure to respond to an 8-week PPI trial"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "He is atopic, so IgE is likely high, but it does not diagnose EoE.",
-          "C": "Food antigens drive EoE, so allergy tests feel logical, but they predict poorly which foods matter.",
-          "D": "Barium may show a narrow oesophagus, not eosinophils.",
-          "E": "PPI failure was once required, but PPI response no longer excludes EoE."
-        },
-        "whyRight": "EoE needs symptoms of oesophageal dysfunction plus 15 or more eosinophils per HPF on biopsy, with other causes excluded. Take six or more biopsies from proximal and distal oesophagus.",
-        "memoryCues": [
-          "EoE: 15 per HPF, 6 biopsies, 2 levels."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Not diagnostic.",
-          "C": "Poor guide.",
-          "D": "Not diagnostic.",
-          "E": "No longer part of the definition."
-        },
-        "references": [
-          {
-            "source": "Dellon ES et al. Updated international consensus diagnostic criteria for EoE (AGREE). Gastroenterology 2018;155:1022-33"
-          },
-          {
-            "source": "Hirano I et al. AGA/JTF guidelines for EoE. Gastroenterology 2020;158:1776-86"
-          }
-        ]
-      },
-      "difficulty": "easy",
-      "tags": [
-        "EoE"
-      ],
-      "teaches": [
-        "b-ogo-eoe",
-        "b-ogo-eoe-dx"
-      ],
-      "concepts": [
-        "eosinophilic-oesophagitis"
-      ]
-    },
-    {
-      "id": "q-ogo-cmv",
-      "stem": "A man with advanced HIV (CD4 30 per µL) has severe odynophagia. He has no oral thrush, and fluconazole for a week has not helped. Endoscopy shows large, shallow, linear ulcers in the distal oesophagus. What is the most likely cause?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Cytomegalovirus"
-        },
-        {
-          "key": "B",
-          "text": "Candida"
-        },
-        {
-          "key": "C",
-          "text": "Herpes simplex virus"
-        },
-        {
-          "key": "D",
-          "text": "Pill oesophagitis from co-trimoxazole"
-        },
-        {
-          "key": "E",
-          "text": "Eosinophilic oesophagitis"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Candida is the commonest cause in HIV, but it gives white plaques and he has failed fluconazole.",
-          "C": "HSV causes ulcers too, but small, punched-out 'volcano' ones.",
-          "D": "Pills cause discrete ulcers, usually at the arch level, not large linear ones.",
-          "E": "EoE gives rings and furrows, not deep ulcers, and is not linked to HIV."
-        },
-        "whyRight": "In advanced HIV, large, shallow, linear ulcers are CMV. Biopsy the ulcer base for inclusions, and treat with ganciclovir or valganciclovir.",
-        "memoryCues": [
-          "CMV: big, linear, biopsy the base. HSV: small, volcano, biopsy the edge."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Plaques.",
-          "C": "Small vesicles and ulcers.",
-          "D": "Discrete ulcer.",
-          "E": "Rings and furrows."
-        },
-        "references": [
-          {
-            "source": "Harrison's Principles of Internal Medicine 21e, ch. 323"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "infective oesophagitis",
-        "HIV"
-      ],
-      "teaches": [
-        "b-ogo-infect"
-      ]
-    },
-    {
-      "id": "q-ogo-caustic",
-      "stem": "A 22-year-old woman drank a cup of toilet-cleaning acid 2 hours ago. She is alert, with no stridor, chest pain or abdominal guarding. What is the right plan?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Nil by mouth, CT if perforation is suspected, and endoscopy within 12 to 48 hours"
-        },
-        {
-          "key": "B",
-          "text": "Induce vomiting to remove the acid"
-        },
-        {
-          "key": "C",
-          "text": "Give milk or a sodium bicarbonate solution to neutralise it"
-        },
-        {
-          "key": "D",
-          "text": "Pass a nasogastric tube and lavage the stomach"
-        },
-        {
-          "key": "E",
-          "text": "Start prednisolone to prevent a stricture"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Removing the poison feels logical, but vomiting re-exposes the oesophagus and risks aspiration.",
-          "C": "Neutralising feels chemical common sense, but the reaction releases heat and adds injury.",
-          "D": "Lavage removes other poisons, but a blind tube can perforate a burnt oesophagus.",
-          "E": "Steroids sound protective, but they do not prevent strictures and mask perforation."
-        },
-        "whyRight": "Caustic ingestion: airway, no emesis, no neutralisation, no blind tube; CT for perforation; endoscopy within 12 to 48 hours to grade injury and plan feeding.",
-        "memoryCues": [
-          "Caustic: nothing in, nothing out, look within 48 hours."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Harmful.",
-          "C": "Harmful.",
-          "D": "Harmful.",
-          "E": "No benefit."
-        },
-        "references": [
-          {
-            "source": "Chirica M et al. Caustic ingestion. Lancet 2017;389:2041-52"
-          },
-          {
-            "source": "Bonavina L et al. Foregut caustic injuries: WSES consensus. World J Emerg Surg 2015;10:44"
-          }
-        ]
-      },
-      "difficulty": "easy",
-      "tags": [
-        "caustic ingestion"
-      ],
-      "teaches": [
-        "b-ogo-caustic-first"
-      ]
-    },
-    {
-      "id": "q-ogo-zargar",
-      "stem": "Endoscopy 24 hours after an alkali ingestion shows deep circumferential ulceration of the mid-oesophagus without necrosis. What is the main risk in the weeks ahead?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Oesophageal stricture"
-        },
-        {
-          "key": "B",
-          "text": "Squamous cell carcinoma"
-        },
-        {
-          "key": "C",
-          "text": "Barrett's oesophagus"
-        },
-        {
-          "key": "D",
-          "text": "Achalasia"
-        },
-        {
-          "key": "E",
-          "text": "Complete healing without sequelae"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "The cancer risk is real, but it appears decades later.",
-          "C": "Columnar metaplasia follows reflux, not a single caustic burn.",
-          "D": "A scarred oesophagus may move poorly, but that is not achalasia.",
-          "E": "Superficial grade 2a injuries heal; deep circumferential ulcers (2b) do not heal cleanly."
-        },
-        "whyRight": "Deep or circumferential ulcers are Zargar grade 2b, which carries a high risk of stricture, usually within 2 months.",
-        "memoryCues": [
-          "2b and up: stricture ahead."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Decades later.",
-          "C": "Reflux-related.",
-          "D": "Not caused by caustics.",
-          "E": "Only lower grades."
-        },
-        "references": [
-          {
-            "source": "Zargar SA et al. Modified endoscopic classification of corrosive burns. Gastrointest Endosc 1991;37:165-9"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "caustic ingestion",
-        "Zargar"
-      ],
-      "teaches": [
-        "b-ogo-zargar",
-        "b-ogo-caustic-late"
-      ]
-    }
-  ],
-  "cards": [
-    {
-      "id": "c-ogo-tlesr",
-      "front": "Commonest mechanism of GERD?",
-      "back": "Transient lower oesophageal sphincter relaxations.",
-      "sourceBlockId": "b-ogo-gerd-def",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-alarm",
-      "front": "Alarm features in GERD that need endoscopy?",
-      "back": "Dysphagia, odynophagia, weight loss, bleeding or anaemia, persistent vomiting, family history of upper GI cancer.",
-      "sourceBlockId": "b-ogo-symptoms",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-lyon",
-      "front": "Lyon 2.0: what proves GERD?",
-      "back": "LA B, C or D oesophagitis, Barrett's, peptic stricture, or AET over 6%.",
-      "sourceBlockId": "b-ogo-lyon",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-fh",
-      "front": "Normal acid exposure, no symptom link to reflux: diagnosis?",
-      "back": "Functional heartburn. (With a symptom link: reflux hypersensitivity.)",
-      "sourceBlockId": "b-ogo-adjunct",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-extra",
-      "front": "Isolated chronic cough suspected to be reflux: PPI first or test first?",
-      "back": "Test first (ACG 2022).",
-      "sourceBlockId": "b-ogo-extra-trap",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-bed",
-      "front": "Which lifestyle change has the best evidence in GERD?",
-      "back": "Weight loss.",
-      "sourceBlockId": "b-ogo-lifestyle",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-ppi-time",
-      "front": "When should a once-daily PPI be taken?",
-      "back": "30 to 60 minutes before breakfast.",
-      "sourceBlockId": "b-ogo-timing",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-prok",
-      "front": "Add a prokinetic to a PPI for GERD?",
-      "back": "No: no benefit and added harm.",
-      "sourceBlockId": "b-ogo-ppi-safety-trap",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-be-def",
-      "front": "ACG 2022 definition of Barrett's?",
-      "back": "Salmon mucosa at least 1 cm above the GEJ with intestinal metaplasia on biopsy.",
-      "sourceBlockId": "b-ogo-barrett-def",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-seattle",
-      "front": "Seattle protocol?",
-      "back": "Four-quadrant biopsies every 2 cm (every 1 cm if dysplasia), plus targeted biopsies.",
-      "sourceBlockId": "b-ogo-screen",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-surv",
-      "front": "Surveillance in non-dysplastic Barrett's?",
-      "back": "Under 3 cm: every 5 years. 3 cm or more: every 3 years.",
-      "sourceBlockId": "b-ogo-barrett-plan",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-dys",
-      "front": "Before treating Barrett's dysplasia?",
-      "back": "Confirm it with a second expert GI pathologist.",
-      "sourceBlockId": "b-ogo-dysplasia-trap",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-india-ca",
-      "front": "Commonest oesophageal cancer type in India?",
-      "back": "Squamous cell carcinoma.",
-      "sourceBlockId": "b-ogo-india-ca",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-erefs",
-      "front": "Endoscopic signs of EoE?",
-      "back": "EREFS: oedema, rings, exudates, furrows, stricture.",
-      "sourceBlockId": "b-ogo-erefs",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-eoe-dx",
-      "front": "Histological threshold for EoE?",
-      "back": "15 or more eosinophils per high-power field.",
-      "sourceBlockId": "b-ogo-eoe-dx",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-eoe-rx",
-      "front": "Treatments of EoE?",
-      "back": "PPI, swallowed topical steroid, elimination diet, dupilumab; dilation for strictures.",
-      "sourceBlockId": "b-ogo-eoe-rx",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-hsv-cmv",
-      "front": "HSV vs CMV oesophagitis: where to biopsy?",
-      "back": "HSV: ulcer edge. CMV: ulcer base.",
-      "sourceBlockId": "b-ogo-infect",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-alk",
-      "front": "Alkali vs acid injury?",
-      "back": "Alkali: liquefactive, deep, oesophagus. Acid: coagulative, stomach and pylorus.",
-      "sourceBlockId": "b-ogo-caustic-mech",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-scope",
-      "front": "When to scope after caustic ingestion?",
-      "back": "Within 12 to 48 hours; avoid from about day 5 to week 3.",
-      "sourceBlockId": "b-ogo-caustic-first",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-2b",
-      "front": "Which Zargar grade predicts stricture?",
-      "back": "2b and above.",
-      "sourceBlockId": "b-ogo-caustic-pearl",
-      "kind": "manual"
-    },
-    {
-      "id": "c-ogo-steroid",
-      "front": "Do steroids prevent caustic strictures?",
-      "back": "No.",
-      "sourceBlockId": "b-ogo-caustic-late",
-      "kind": "manual"
-    }
+  "aliases": [
+   "GERD",
+   "GORD",
+   "Gastroesophageal reflux disease",
+   "Acid reflux",
+   "Barrett's esophagus",
+   "Eosinophilic esophagitis",
+   "EoE",
+   "Corrosive ingestion",
+   "Caustic injury",
+   "Lyon consensus",
+   "Candida esophagitis",
+   "Pill esophagitis"
   ]
+ },
+ "source": {
+  "pages": {
+   "from": 2423,
+   "to": 2433
+  },
+  "guidelines": [
+   "ACG clinical guideline for the diagnosis and management of GERD, 2022",
+   "Lyon Consensus 2.0, 2024",
+   "ACG clinical guideline: Barrett's esophagus, 2022",
+   "AGA/JTF guidelines for eosinophilic esophagitis, 2020",
+   "Indian consensus on GERD in adults (ISG), 2019",
+   "WSES consensus on foregut caustic injuries, 2015"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-15T10:00:00Z"
+ },
+ "warmup": [
+  "q-ogo-trial",
+  "q-ogo-eoe"
+ ],
+ "concepts": [
+  {
+   "slug": "gerd",
+   "name": "Gastro-oesophageal reflux disease (GERD)",
+   "definition": [
+    {
+     "text": "Reflux causing troublesome symptoms or mucosal damage. Heartburn without alarm features: 8 weeks of a once-daily PPI before breakfast. If it fails, prove GERD with endoscopy and pH monitoring."
+    }
+   ],
+   "block": "b-ogo-trial"
+  },
+  {
+   "slug": "barretts-oesophagus",
+   "name": "Barrett's oesophagus",
+   "definition": [
+    {
+     "text": "Reflux replaces the distal squamous lining with columnar epithelium and intestinal metaplasia, at least 1 cm above the junction. Precursor of adenocarcinoma: 0.2 to 0.5% a year without dysplasia."
+    }
+   ],
+   "block": "b-ogo-barrett-def"
+  },
+  {
+   "slug": "eosinophilic-oesophagitis",
+   "name": "Eosinophilic oesophagitis",
+   "definition": [
+    {
+     "text": "Food-antigen-driven inflammation, typically in a young atopic man with food bolus impaction. Needs 15 or more eosinophils per high-power field; take at least six biopsies from two levels."
+    }
+   ],
+   "block": "b-ogo-eoe-dx"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-ogo-gerd",
+   "level": 1,
+   "text": "GERD: when to treat and when to test",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-ogo-gerd-def",
+   "content": [
+    {
+     "text": "Gastro-oesophageal reflux disease (GERD) is reflux of gastric contents that causes "
+    },
+    {
+     "text": "troublesome symptoms or mucosal damage",
+     "bold": true
+    },
+    {
+     "text": ". Reflux is normal after meals; disease begins when the barrier fails often enough. The barrier fails through "
+    },
+    {
+     "text": "transient LOS relaxations",
+     "bold": true
+    },
+    {
+     "text": " (the commonest mechanism), a hypotensive LOS, and a "
+    },
+    {
+     "text": "hiatal hernia",
+     "bold": true
+    },
+    {
+     "text": " that separates the LOS from the crural diaphragm and traps acid in a pocket above the stomach. Obesity, pregnancy and a large evening meal push the same way."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ogo-symptoms",
+   "content": [
+    {
+     "text": "The typical symptoms are "
+    },
+    {
+     "text": "heartburn and regurgitation",
+     "bold": true
+    },
+    {
+     "text": ". Chest pain, chronic cough, hoarseness and asthma can be reflux too, but most such patients have another cause. "
+    },
+    {
+     "text": "Alarm features",
+     "bold": true,
+     "concept": "gi-alarm-features"
+    },
+    {
+     "text": " change the plan: dysphagia, odynophagia, weight loss, GI bleeding or anaemia, persistent vomiting, and a family history of upper GI cancer. Most patients have "
+    },
+    {
+     "text": "non-erosive reflux disease",
+     "bold": true
+    },
+    {
+     "text": " (NERD): typical symptoms with normal endoscopy."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ogo-lyon",
+   "caption": "Lyon Consensus 2.0 (2024): what proves GERD",
+   "rowHeaders": true,
+   "columns": [
+    "Evidence",
+    "Endoscopy",
+    "Reflux monitoring off PPI"
+   ],
+   "rows": [
+    {
+     "id": "r-concl",
+     "cells": [
+      [
+       {
+        "text": "Conclusive",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "LA grade B, C or D",
+        "bold": true
+       },
+       {
+        "text": " oesophagitis; biopsy-proven Barrett's; peptic stricture"
+       }
+      ],
+      [
+       {
+        "text": "Acid exposure time (AET) above 6%",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-border",
+     "cells": [
+      [
+       {
+        "text": "Borderline",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "LA grade A"
+       }
+      ],
+      [
+       {
+        "text": "AET 4 to 6%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-against",
+     "cells": [
+      [
+       {
+        "text": "Against GERD",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Normal"
+       }
+      ],
+      [
+       {
+        "text": "AET under 4%"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ogo-adjunct",
+   "content": [
+    {
+     "text": "When the result is borderline, supportive findings tip the balance: "
+    },
+    {
+     "text": "more than 80 reflux episodes a day",
+     "bold": true
+    },
+    {
+     "text": ", a "
+    },
+    {
+     "text": "low mean nocturnal baseline impedance",
+     "bold": true
+    },
+    {
+     "text": ", a hiatal hernia, and a positive symptom-reflux association. Lyon 2.0 grades its conclusions against a clinical question: is the patient a candidate for long-term PPI or for antireflux surgery? Where it is available, "
+    },
+    {
+     "text": "prolonged wireless (96-hour) pH monitoring",
+     "bold": true
+    },
+    {
+     "text": " off PPI is the preferred test. Normal acid exposure with symptoms linked to reflux is "
+    },
+    {
+     "text": "reflux hypersensitivity",
+     "bold": true
+    },
+    {
+     "text": "; no link at all is "
+    },
+    {
+     "text": "functional heartburn",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ],
+   "segments": [
+    "resident",
+    "pg"
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ogo-trial",
+   "content": [
+    {
+     "text": "Typical heartburn or regurgitation with "
+    },
+    {
+     "text": "no alarm features: an 8-week trial of a once-daily PPI",
+     "bold": true
+    },
+    {
+     "text": " before breakfast (ACG 2022). If it works, try to stop it. If it fails, or long-term use is planned, "
+    },
+    {
+     "text": "prove GERD",
+     "bold": true
+    },
+    {
+     "text": ": endoscopy, and reflux monitoring off PPI if endoscopy is normal."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ogo-extra-trap",
+   "title": "Where people go wrong: the empirical PPI for a cough",
+   "content": [
+    {
+     "text": "A chronic cough or hoarseness with no heartburn invites a PPI 'just in case'. ACG 2022 advises "
+    },
+    {
+     "text": "testing for reflux before a PPI",
+     "bold": true
+    },
+    {
+     "text": " when symptoms are only extraoesophageal: most such patients do not have GERD, and months of PPI delay the real diagnosis (asthma, post-nasal drip, ACE inhibitor, TB)."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ogo-q-trial",
+   "questionId": "q-ogo-trial"
+  },
+  {
+   "type": "question",
+   "id": "b-ogo-q-lyon",
+   "questionId": "q-ogo-lyon"
+  },
+  {
+   "type": "heading",
+   "id": "h-ogo-treat",
+   "level": 1,
+   "text": "Treating GERD: PPI first, done properly",
+   "minutes": 6
+  },
+  {
+   "type": "list",
+   "id": "b-ogo-lifestyle",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-wt",
+     "text": [
+      {
+       "text": "Weight loss",
+       "bold": true
+      },
+      {
+       "text": " if overweight: the lifestyle change with the best evidence."
+      }
+     ]
+    },
+    {
+     "id": "i-late",
+     "text": [
+      {
+       "text": "No meals for 2 to 3 hours before lying down.",
+       "bold": true
+      }
+     ]
+    },
+    {
+     "id": "i-bed",
+     "text": [
+      {
+       "text": "Raise the head end of the bed",
+       "bold": true
+      },
+      {
+       "text": " for night-time symptoms; extra pillows do not do the same."
+      }
+     ]
+    },
+    {
+     "id": "i-trig",
+     "text": [
+      {
+       "text": "Avoid foods that reliably trigger the patient's symptoms; blanket bans on coffee, spice and citrus are not needed."
+      }
+     ]
+    },
+    {
+     "id": "i-smoke",
+     "text": [
+      {
+       "text": "Stop smoking."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ogo-ppi",
+   "content": [
+    {
+     "text": "PPIs heal oesophagitis and control heartburn",
+     "bold": true
+    },
+    {
+     "text": " better than H2-receptor antagonists. They block only active pumps, so a PPI works best "
+    },
+    {
+     "text": "30 to 60 minutes before breakfast",
+     "bold": true
+    },
+    {
+     "text": "; a second dose goes before dinner. For partial response, check timing and adherence, then go to twice daily or switch PPI. Erosive oesophagitis "
+    },
+    {
+     "text": "LA C or D and Barrett's",
+     "bold": true
+    },
+    {
+     "text": " need long-term PPI; NERD and mild oesophagitis can step down to the lowest dose that works, on-demand use, or stop. "
+    },
+    {
+     "text": "Vonoprazan",
+     "bold": true,
+     "concept": "vonoprazan"
+    },
+    {
+     "text": ", a potassium-competitive acid blocker, acts from the first dose and does not depend on meal timing; it heals severe (LA C and D) oesophagitis at least as well as lansoprazole."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ogo-timing",
+   "content": [
+    {
+     "text": "Before calling GERD refractory, ask "
+    },
+    {
+     "text": "when the PPI is taken",
+     "bold": true
+    },
+    {
+     "text": ". A PPI swallowed at bedtime or after breakfast loses much of its effect."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ogo-ppi-safety-trap",
+   "title": "Where people go wrong: fear of PPIs, and their overuse",
+   "content": [
+    {
+     "text": "Links between long-term PPIs and fractures, kidney disease, dementia and infection come mostly from observational studies and are not proved to be causal. Do not stop a PPI that has a clear indication (LA C or D, Barrett's, peptic stricture). Do stop the many PPIs that have none, and "
+    },
+    {
+     "text": "never add metoclopramide, domperidone or levosulpiride for GERD",
+     "bold": true
+    },
+    {
+     "text": ": prokinetics do not treat reflux and carry neurological or cardiac harm."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ogo-q-timing",
+   "questionId": "q-ogo-timing"
+  },
+  {
+   "type": "text",
+   "id": "b-ogo-surgery",
+   "content": [
+    {
+     "text": "Antireflux procedures need "
+    },
+    {
+     "text": "proven GERD",
+     "bold": true
+    },
+    {
+     "text": " (Lyon 2.0) and work best for "
+    },
+    {
+     "text": "regurgitation",
+     "bold": true
+    },
+    {
+     "text": " and large hiatal hernias. "
+    },
+    {
+     "text": "Laparoscopic fundoplication",
+     "bold": true
+    },
+    {
+     "text": " (Nissen or partial) is the standard; "
+    },
+    {
+     "text": "magnetic sphincter augmentation",
+     "bold": true
+    },
+    {
+     "text": " and transoral incisionless fundoplication are options in selected patients. In obesity, "
+    },
+    {
+     "text": "Roux-en-Y ",
+     "bold": true
+    },
+    {
+     "text": "gastric bypass",
+     "bold": true,
+     "concept": "bariatric-surgery"
+    },
+    {
+     "text": " treats both; sleeve gastrectomy often worsens reflux. Baclofen reduces transient LOS relaxations and helps some patients with belching or regurgitation, at the cost of drowsiness."
+    }
+   ],
+   "segments": [
+    "resident",
+    "pg"
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-ogo-india",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Indian Society of Gastroenterology consensus",
+     "bold": true
+    },
+    {
+     "text": " (2019) found GERD in roughly 8 to 30% of Indians in community studies, with "
+    },
+    {
+     "text": "NERD and mild oesophagitis the usual pattern",
+     "bold": true
+    },
+    {
+     "text": " and Barrett's oesophagus less common than in the West. Two Indian habits deserve correction. PPIs are bought over the counter for 'acidity' and taken for years without a diagnosis. And PPIs are widely prescribed as "
+    },
+    {
+     "text": "fixed-dose combinations with domperidone or levosulpiride",
+     "bold": true
+    },
+    {
+     "text": ", which add risk and no proven benefit in GERD. "
+    },
+    {
+     "text": "Vonoprazan",
+     "bold": true
+    },
+    {
+     "text": " is now marketed in India."
+    }
+   ],
+   "sources": [
+    "Bhatia SJ et al. Indian consensus on GERD in adults (ISG). Indian J Gastroenterol 2019;38:411-40",
+    "Katz PO et al. ACG clinical guideline for GERD. Am J Gastroenterol 2022;117:27-56"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ogo-q-surgery",
+   "questionId": "q-ogo-surgery"
+  },
+  {
+   "type": "heading",
+   "id": "h-ogo-barrett",
+   "level": 1,
+   "text": "Barrett's oesophagus: find it, grade it, watch it",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-ogo-barrett-def",
+   "content": [
+    {
+     "text": "In "
+    },
+    {
+     "text": "Barrett's oesophagus",
+     "bold": true
+    },
+    {
+     "text": " chronic reflux replaces the squamous lining of the distal oesophagus with "
+    },
+    {
+     "text": "columnar epithelium with intestinal metaplasia",
+     "bold": true
+    },
+    {
+     "text": " (goblet cells). ACG 2022 requires "
+    },
+    {
+     "text": "salmon-coloured mucosa reaching at least 1 cm above the gastro-oesophageal junction",
+     "bold": true
+    },
+    {
+     "text": " (the top of the gastric folds) and a biopsy showing intestinal metaplasia. It is described by the "
+    },
+    {
+     "text": "Prague C and M",
+     "bold": true
+    },
+    {
+     "text": " criteria: the circumferential extent and the maximum length. Barrett's is the precursor of "
+    },
+    {
+     "text": "oesophageal adenocarcinoma",
+     "bold": true
+    },
+    {
+     "text": ", but a patient without dysplasia has a low risk, roughly 0.2 to 0.5% a year."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ogo-screen",
+   "content": [
+    {
+     "text": "ACG 2022 suggests a "
+    },
+    {
+     "text": "single screening endoscopy in chronic GERD with three or more risk factors",
+     "bold": true
+    },
+    {
+     "text": ": male sex, age over 50, white race, smoking, obesity (central), and a first-degree relative with Barrett's or adenocarcinoma. A swallowable sponge device is an acceptable non-endoscopic alternative. Biopsy with the "
+    },
+    {
+     "text": "Seattle protocol",
+     "bold": true
+    },
+    {
+     "text": ": four-quadrant biopsies every 2 cm, every 1 cm when dysplasia is known or suspected, plus targeted biopsies of any visible lesion under high-definition white light and virtual chromoendoscopy."
+    }
+   ],
+   "segments": [
+    "resident",
+    "pg"
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ogo-lac-pearl",
+   "content": [
+    {
+     "text": "Severe oesophagitis ("
+    },
+    {
+     "text": "LA C or D",
+     "bold": true
+    },
+    {
+     "text": ") can hide Barrett's under inflammation. "
+    },
+    {
+     "text": "Repeat the endoscopy after 8 to 12 weeks of PPI",
+     "bold": true
+    },
+    {
+     "text": " to look for it once the mucosa has healed."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ogo-barrett-plan",
+   "caption": "Barrett's: what each finding means (ACG 2022)",
+   "rowHeaders": true,
+   "columns": [
+    "Finding",
+    "Plan"
+   ],
+   "rows": [
+    {
+     "id": "r-nd-short",
+     "cells": [
+      [
+       {
+        "text": "No dysplasia, segment "
+       },
+       {
+        "text": "under 3 cm",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Surveillance endoscopy every "
+       },
+       {
+        "text": "5 years",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nd-long",
+     "cells": [
+      [
+       {
+        "text": "No dysplasia, segment "
+       },
+       {
+        "text": "3 cm or longer",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Surveillance every "
+       },
+       {
+        "text": "3 years",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ind",
+     "cells": [
+      [
+       {
+        "text": "Indefinite for dysplasia"
+       }
+      ],
+      [
+       {
+        "text": "Optimise PPI, repeat endoscopy with biopsies"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lgd",
+     "cells": [
+      [
+       {
+        "text": "Low-grade dysplasia",
+        "bold": true
+       },
+       {
+        "text": ", confirmed by an expert GI pathologist"
+       }
+      ],
+      [
+       {
+        "text": "Endoscopic eradication therapy",
+        "bold": true
+       },
+       {
+        "text": " preferred; surveillance at 12 months is the alternative"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hgd",
+     "cells": [
+      [
+       {
+        "text": "High-grade dysplasia",
+        "bold": true
+       },
+       {
+        "text": " or intramucosal cancer (T1a)"
+       }
+      ],
+      [
+       {
+        "text": "Endoscopic eradication",
+        "bold": true
+       },
+       {
+        "text": ": resect any visible lesion (EMR or ESD), then ablate the flat Barrett's (radiofrequency ablation)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sm",
+     "cells": [
+      [
+       {
+        "text": "Cancer invading the submucosa (T1b) or deeper"
+       }
+      ],
+      [
+       {
+        "text": "Staging; oesophagectomy or chemoradiation, or endoscopic resection in selected low-risk T1b"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ogo-dysplasia-trap",
+   "title": "Where people go wrong: one pathologist, one reading",
+   "content": [
+    {
+     "text": "Dysplasia is often over-called in inflamed Barrett's. A diagnosis of "
+    },
+    {
+     "text": "any dysplasia must be confirmed by a second, expert GI pathologist",
+     "bold": true
+    },
+    {
+     "text": " before ablation or surgery, and biopsies are best taken after inflammation has been settled with a PPI."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ogo-q-surv",
+   "questionId": "q-ogo-surv"
+  },
+  {
+   "type": "india",
+   "id": "b-ogo-india-ca",
+   "content": [
+    {
+     "text": "Oesophageal cancer",
+     "concept": "oesophageal-cancer"
+    },
+    {
+     "text": " in India is mostly "
+    },
+    {
+     "text": "squamous cell carcinoma",
+     "bold": true
+    },
+    {
+     "text": ", not the Barrett's-linked adenocarcinoma of the West. It clusters in the "
+    },
+    {
+     "text": "north-east",
+     "bold": true
+    },
+    {
+     "text": " (Assam, Meghalaya, Mizoram), where tobacco, betel quid, alcohol and very hot drinks are common, and in pockets of Kashmir. So in an Indian adult with dysphagia, the cancer to exclude is usually squamous, anywhere in the oesophagus, and Barrett's screening protocols written for white men over 50 apply poorly."
+    }
+   ],
+   "sources": [
+    "ICMR-NCDIR. Report of National Cancer Registry Programme 2020, Bengaluru",
+    "Bhatia SJ et al. Indian consensus on GERD in adults (ISG). Indian J Gastroenterol 2019;38:411-40"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ogo-q-lgd",
+   "questionId": "q-ogo-lgd"
+  },
+  {
+   "type": "question",
+   "id": "b-ogo-q-lac",
+   "questionId": "q-ogo-lac"
+  },
+  {
+   "type": "heading",
+   "id": "h-ogo-eoe",
+   "level": 1,
+   "text": "Eosinophilic, infective and pill oesophagitis",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-ogo-eoe",
+   "content": [
+    {
+     "text": "Eosinophilic oesophagitis",
+     "bold": true
+    },
+    {
+     "text": " (EoE) is a chronic, "
+    },
+    {
+     "text": "food-antigen-driven, type 2 (Th2) inflammation",
+     "bold": true
+    },
+    {
+     "text": ". The typical patient is a "
+    },
+    {
+     "text": "young man with atopy",
+     "bold": true
+    },
+    {
+     "text": " (asthma, eczema, "
+    },
+    {
+     "text": "allergic rhinitis",
+     "concept": "allergic-rhinitis"
+    },
+    {
+     "text": ") who eats slowly, chews carefully, drinks water with every mouthful, and presents with "
+    },
+    {
+     "text": "food bolus impaction",
+     "bold": true
+    },
+    {
+     "text": ". Children present with feeding problems, vomiting or pain. Untreated, inflammation turns to fibrosis and strictures."
+    }
+   ]
+  },
+  {
+   "type": "mnemonic",
+   "id": "b-ogo-erefs",
+   "mnemonic": "EREFS",
+   "expansion": [
+    {
+     "text": "The endoscopic signs of EoE: "
+    },
+    {
+     "text": "E",
+     "bold": true
+    },
+    {
+     "text": "dema (loss of vascular pattern), "
+    },
+    {
+     "text": "R",
+     "bold": true
+    },
+    {
+     "text": "ings (fixed rings, the 'trachealised' oesophagus), "
+    },
+    {
+     "text": "E",
+     "bold": true
+    },
+    {
+     "text": "xudates (white plaques of eosinophils), "
+    },
+    {
+     "text": "F",
+     "bold": true
+    },
+    {
+     "text": "urrows (vertical lines), "
+    },
+    {
+     "text": "S",
+     "bold": true
+    },
+    {
+     "text": "tricture (narrow calibre)."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-ogo-eoe-image",
+   "kind": "photo",
+   "asset": {
+    "sha256": "60618283e875e12dee2414c051a7dcb30d3e3a303df1948a1ecb3b448ec75a6e",
+    "width": 702,
+    "height": 268
+   },
+   "alt": "Three endoscopic views of the oesophagus, labelled with arrows: a pale, swollen mucosa marked edema; vertical lines running along the lumen marked furrow; and stacked concentric rings around the lumen marked rings.",
+   "caption": "Endoscopic signs of eosinophilic oesophagitis: (a) oedema, a pale mucosa that has lost its vessels; (b) longitudinal furrows; (c) concentric rings. Biopsies, not the look, make the diagnosis.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Eosinophilic oesophagitis at endoscopy: oedema, furrows and rings (Figure 2)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13433513/",
+    "licence": "cc-by-4.0",
+    "credit": "Endoscopy: Front Allergy 2026;7:1728648, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-15"
+   }
+  },
+  {
+   "type": "text",
+   "id": "b-ogo-eoe-dx",
+   "content": [
+    {
+     "text": "The diagnosis needs three things: "
+    },
+    {
+     "text": "symptoms of oesophageal dysfunction",
+     "bold": true
+    },
+    {
+     "text": ", a peak of "
+    },
+    {
+     "text": "15 or more eosinophils per high-power field",
+     "bold": true
+    },
+    {
+     "text": " on biopsy, and no other cause of oesophageal eosinophilia. Take "
+    },
+    {
+     "text": "at least six biopsies from two levels",
+     "bold": true
+    },
+    {
+     "text": " (proximal and distal), because the inflammation is patchy. Response to a PPI no longer excludes EoE: 'PPI-responsive oesophageal eosinophilia' is now simply EoE that responds to a PPI."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ogo-eoe-rx",
+   "caption": "Treating EoE (AGA/JTF 2020; the 'three Ds' and more)",
+   "rowHeaders": true,
+   "columns": [
+    "Approach",
+    "Detail"
+   ],
+   "rows": [
+    {
+     "id": "r-drug",
+     "cells": [
+      [
+       {
+        "text": "Drugs",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "High-dose PPI; "
+       },
+       {
+        "text": "swallowed topical steroids",
+        "bold": true
+       },
+       {
+        "text": " (budesonide orodispersible tablet or slurry, fluticasone from an inhaler swallowed, not inhaled); "
+       },
+       {
+        "text": "dupilumab",
+        "bold": true
+       },
+       {
+        "text": " (anti-IL-4 receptor alpha) for refractory disease"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-diet",
+     "cells": [
+      [
+       {
+        "text": "Diet",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Elimination of milk alone, or of 2, 4 or 6 common food groups, reintroduced one by one under endoscopic review; elemental formula in children"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dil",
+     "cells": [
+      [
+       {
+        "text": "Dilation",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "For strictures and narrow calibre; relieves symptoms but does not treat the inflammation"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ogo-infect",
+   "caption": "Odynophagia: infective and pill oesophagitis",
+   "rowHeaders": true,
+   "columns": [
+    "Cause",
+    "Endoscopy",
+    "Treat"
+   ],
+   "rows": [
+    {
+     "id": "r-cand",
+     "cells": [
+      [
+       {
+        "text": "Candida",
+        "bold": true
+       },
+       {
+        "text": " (HIV, steroids, diabetes, inhaled steroids)"
+       }
+      ],
+      [
+       {
+        "text": "White plaques that cannot be washed off"
+       }
+      ],
+      [
+       {
+        "text": "Fluconazole; in HIV with "
+       },
+       {
+        "text": "oral thrush",
+        "concept": "oral-thrush"
+       },
+       {
+        "text": " and odynophagia, treat empirically"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hsv",
+     "cells": [
+      [
+       {
+        "text": "Herpes simplex",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Small, punched-out 'volcano' ulcers; biopsy the "
+       },
+       {
+        "text": "edge",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Aciclovir"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cmv",
+     "cells": [
+      [
+       {
+        "text": "Cytomegalovirus",
+        "bold": true
+       },
+       {
+        "text": " (advanced HIV, transplant)"
+       }
+      ],
+      [
+       {
+        "text": "Large, shallow, "
+       },
+       {
+        "text": "linear",
+        "bold": true
+       },
+       {
+        "text": " ulcers; biopsy the "
+       },
+       {
+        "text": "base",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Ganciclovir",
+        "concept": "ganciclovir"
+       },
+       {
+        "text": " or valganciclovir"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pill",
+     "cells": [
+      [
+       {
+        "text": "Pill oesophagitis",
+        "bold": true
+       },
+       {
+        "text": ": doxycycline, NSAIDs, bisphosphonates, potassium chloride, iron"
+       }
+      ],
+      [
+       {
+        "text": "A discrete ulcer at the aortic arch or above the LOS"
+       }
+      ],
+      [
+       {
+        "text": "Stop or change the drug; take tablets upright with a full glass of water and stay upright for 30 minutes"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ogo-q-eoe",
+   "questionId": "q-ogo-eoe"
+  },
+  {
+   "type": "question",
+   "id": "b-ogo-q-cmv",
+   "questionId": "q-ogo-cmv"
+  },
+  {
+   "type": "heading",
+   "id": "h-ogo-caustic",
+   "level": 1,
+   "text": "Caustic ingestion",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-ogo-caustic-mech",
+   "content": [
+    {
+     "text": "Alkalis",
+     "bold": true
+    },
+    {
+     "text": " (drain cleaners, washing soda, button batteries) cause "
+    },
+    {
+     "text": "liquefactive necrosis",
+     "bold": true
+    },
+    {
+     "text": ": they dissolve tissue and penetrate deep, so the oesophagus suffers most. "
+    },
+    {
+     "text": "Acids",
+     "bold": true
+    },
+    {
+     "text": " (toilet cleaners with hydrochloric acid, battery acid) cause "
+    },
+    {
+     "text": "coagulative necrosis",
+     "bold": true
+    },
+    {
+     "text": ": an eschar limits depth, the oesophagus may be spared, and the "
+    },
+    {
+     "text": "stomach, especially the antrum and pylorus",
+     "bold": true
+    },
+    {
+     "text": ", bears the injury. The amount, concentration and whether it was deliberate predict severity better than symptoms do: a clean mouth does not exclude severe oesophageal or gastric burns."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-ogo-caustic-first",
+   "style": "number",
+   "items": [
+    {
+     "id": "i-air",
+     "text": [
+      {
+       "text": "Airway first",
+       "bold": true
+      },
+      {
+       "text": ": stridor, hoarseness or drooling may need early intubation, done by the most experienced hand."
+      }
+     ]
+    },
+    {
+     "id": "i-no",
+     "text": [
+      {
+       "text": "Do not",
+       "bold": true
+      },
+      {
+       "text": " induce vomiting, give neutralising agents or charcoal, or pass a blind nasogastric tube."
+      }
+     ]
+    },
+    {
+     "id": "i-perf",
+     "text": [
+      {
+       "text": "Look for "
+      },
+      {
+       "text": "perforation",
+       "bold": true
+      },
+      {
+       "text": ": chest pain, surgical emphysema, peritonitis; erect chest X-ray and "
+      },
+      {
+       "text": "CT",
+       "bold": true
+      },
+      {
+       "text": " of chest and abdomen."
+      }
+     ]
+    },
+    {
+     "id": "i-scope",
+     "text": [
+      {
+       "text": "Endoscopy within 12 to 48 hours",
+       "bold": true
+      },
+      {
+       "text": " to grade the injury, unless perforation is suspected; avoid it from about day 5 to week 3, when the healing wall is weakest."
+      }
+     ]
+    },
+    {
+     "id": "i-psych",
+     "text": [
+      {
+       "text": "Most adult ingestions are deliberate: a "
+      },
+      {
+       "text": "psychiatric assessment",
+       "bold": true
+      },
+      {
+       "text": " is part of care."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ogo-zargar",
+   "caption": "Zargar endoscopic grading and what it predicts",
+   "rowHeaders": true,
+   "columns": [
+    "Grade",
+    "Endoscopy",
+    "Course"
+   ],
+   "rows": [
+    {
+     "id": "r-z1",
+     "cells": [
+      [
+       {
+        "text": "0 and 1"
+       }
+      ],
+      [
+       {
+        "text": "Normal; oedema and redness"
+       }
+      ],
+      [
+       {
+        "text": "Heals; early feeding and discharge"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-z2a",
+     "cells": [
+      [
+       {
+        "text": "2a"
+       }
+      ],
+      [
+       {
+        "text": "Superficial ulcers, erosions, exudates"
+       }
+      ],
+      [
+       {
+        "text": "Heals; strictures uncommon"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-z2b",
+     "cells": [
+      [
+       {
+        "text": "2b",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Deep discrete or "
+       },
+       {
+        "text": "circumferential",
+        "bold": true
+       },
+       {
+        "text": " ulcers"
+       }
+      ],
+      [
+       {
+        "text": "High risk of stricture",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-z3a",
+     "cells": [
+      [
+       {
+        "text": "3a",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Scattered small areas of necrosis"
+       }
+      ],
+      [
+       {
+        "text": "High risk of stricture"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-z3b",
+     "cells": [
+      [
+       {
+        "text": "3b",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Extensive necrosis"
+       }
+      ],
+      [
+       {
+        "text": "High mortality; perforation; often surgery"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ogo-q-caustic",
+   "questionId": "q-ogo-caustic"
+  },
+  {
+   "type": "text",
+   "id": "b-ogo-caustic-late",
+   "content": [
+    {
+     "text": "Grades 2b and 3 often form "
+    },
+    {
+     "text": "strictures within about 2 months",
+     "bold": true
+    },
+    {
+     "text": "; they are treated with serial dilation, and refractory strictures with stents, steroid injection or oesophageal replacement (colon or gastric conduit). Acid often leaves "
+    },
+    {
+     "text": "gastric outlet obstruction",
+     "bold": true,
+     "concept": "gastric-outlet-obstruction"
+    },
+    {
+     "text": " from antral scarring. "
+    },
+    {
+     "text": "Systemic steroids do not prevent strictures",
+     "bold": true
+    },
+    {
+     "text": " and are not recommended. Years later, the scarred oesophagus carries a much higher risk of "
+    },
+    {
+     "text": "squamous cell carcinoma",
+     "bold": true
+    },
+    {
+     "text": ", often appearing decades after the ingestion."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ogo-caustic-pearl",
+   "content": [
+    {
+     "text": "Grade 2b is the turning point",
+     "bold": true
+    },
+    {
+     "text": ": below it, injuries heal; from 2b upwards, expect a stricture and plan surveillance for it."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-ogo-india-caustic",
+   "content": [
+    {
+     "text": "In India caustic ingestion is common and differs from the Western pattern: most adult cases are "
+    },
+    {
+     "text": "deliberate",
+     "bold": true
+    },
+    {
+     "text": ", and the agent is often an "
+    },
+    {
+     "text": "acid",
+     "bold": true
+    },
+    {
+     "text": ", usually a hydrochloric acid toilet cleaner sold cheaply in every market. So Indian units see many "
+    },
+    {
+     "text": "gastric and pyloric",
+     "bold": true
+    },
+    {
+     "text": " injuries and gastric outlet obstruction as well as oesophageal strictures. The "
+    },
+    {
+     "text": "Zargar grading",
+     "bold": true
+    },
+    {
+     "text": " that is used worldwide came from India (Srinagar, 1991). Since the 2013 Supreme Court order, the retail sale of acids is regulated, but household acid cleaners remain within easy reach."
+    }
+   ],
+   "sources": [
+    "Zargar SA et al. Modified endoscopic classification of corrosive burns. Gastrointest Endosc 1991;37:165-9",
+    "Chirica M et al. Caustic ingestion. Lancet 2017;389:2041-52",
+    "Supreme Court of India. Laxmi v Union of India, order of 18 July 2013"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ogo-q-zargar",
+   "questionId": "q-ogo-zargar"
+  },
+  {
+   "type": "summary",
+   "id": "b-ogo-summary",
+   "points": [
+    {
+     "id": "p-trial",
+     "text": [
+      {
+       "text": "Typical GERD without alarm features: 8-week PPI trial before breakfast. Fails, or long-term use planned: prove GERD with endoscopy and pH monitoring off PPI."
+      }
+     ]
+    },
+    {
+     "id": "p-lyon",
+     "text": [
+      {
+       "text": "Lyon 2.0: LA B, C, D, Barrett's, peptic stricture or AET over 6% proves GERD; LA A or AET 4 to 6% is borderline; AET under 4% argues against."
+      }
+     ]
+    },
+    {
+     "id": "p-ppi",
+     "text": [
+      {
+       "text": "Check PPI timing before calling it refractory. No prokinetics for GERD. Surgery needs proven GERD; best for regurgitation."
+      }
+     ]
+    },
+    {
+     "id": "p-be",
+     "text": [
+      {
+       "text": "Barrett's: 1 cm or more of salmon mucosa with intestinal metaplasia. No dysplasia: endoscopy every 5 years (under 3 cm) or 3 years. Confirmed dysplasia: endoscopic eradication."
+      }
+     ]
+    },
+    {
+     "id": "p-eoe",
+     "text": [
+      {
+       "text": "EoE: young atopic man, bolus impaction, rings and furrows, 15 or more eosinophils per HPF on six biopsies from two levels. PPI, swallowed steroid, diet, dilation."
+      }
+     ]
+    },
+    {
+     "id": "p-caustic",
+     "text": [
+      {
+       "text": "Caustic: airway, no emesis or neutralisation, CT for perforation, endoscopy in 12 to 48 hours. Zargar 2b or worse: strictures. Late squamous cancer."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-ogo-trial",
+   "stem": "A 35-year-old man has had heartburn after large dinners for 6 months. He has no dysphagia, weight loss, anaemia or vomiting. What is the best first step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "An 8-week trial of a once-daily PPI before breakfast"
+    },
+    {
+     "key": "B",
+     "text": "Upper GI endoscopy"
+    },
+    {
+     "key": "C",
+     "text": "24-hour pH-impedance monitoring"
+    },
+    {
+     "key": "D",
+     "text": "A PPI with domperidone"
+    },
+    {
+     "key": "E",
+     "text": "Laparoscopic fundoplication"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Endoscopy feels thorough, but with typical symptoms and no alarm features it adds little before a PPI trial.",
+     "C": "pH monitoring proves GERD, but is for PPI failure or before surgery, not first.",
+     "D": "The combination is often prescribed, but prokinetics add nothing for reflux.",
+     "E": "Surgery needs proven GERD and failed or unwanted medical therapy."
+    },
+    "whyRight": "ACG 2022: typical heartburn or regurgitation with no alarm features gets an 8-week trial of a once-daily PPI before a meal; if it works, try to stop.",
+    "memoryCues": [
+     "Typical and no alarm: treat. Fails or long-term: test."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "For alarm features or PPI failure.",
+     "C": "Off PPI, after a failed trial.",
+     "D": "No prokinetic.",
+     "E": "Not first line."
+    },
+    "references": [
+     {
+      "source": "Katz PO et al. ACG clinical guideline for GERD. Am J Gastroenterol 2022;117:27-56"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "GERD",
+    "PPI"
+   ],
+   "teaches": [
+    "b-ogo-trial"
+   ],
+   "concepts": [
+    "gerd"
+   ]
+  },
+  {
+   "id": "q-ogo-lyon",
+   "stem": "A woman with heartburn despite PPI stops it for 2 weeks and has an endoscopy showing LA grade A oesophagitis. Wireless pH monitoring off PPI shows an acid exposure time of 5%. By Lyon 2.0, how should this be read?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Borderline: look at supportive findings before calling it GERD"
+    },
+    {
+     "key": "B",
+     "text": "Conclusive GERD"
+    },
+    {
+     "key": "C",
+     "text": "GERD excluded"
+    },
+    {
+     "key": "D",
+     "text": "Functional heartburn"
+    },
+    {
+     "key": "E",
+     "text": "Reflux hypersensitivity"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Any oesophagitis feels like proof, but LA A is borderline; only B, C or D is conclusive.",
+     "C": "5% is under the 6% threshold, but it is above 4%, the level below which GERD is argued against.",
+     "D": "Functional heartburn needs normal acid exposure and no symptom link; 5% is not normal.",
+     "E": "Reflux hypersensitivity needs normal acid exposure with symptoms linked to reflux."
+    },
+    "whyRight": "Lyon 2.0: LA grade A and an AET of 4 to 6% are borderline. Supportive findings (over 80 reflux episodes a day, low nocturnal baseline impedance, hiatal hernia, symptom association) decide.",
+    "memoryCues": [
+     "Under 4 against, 4 to 6 borderline, over 6 conclusive.",
+     "LA A borderline; B, C, D conclusive."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Needs LA B or worse or AET over 6%.",
+     "C": "Needs AET under 4%.",
+     "D": "Needs normal acid exposure.",
+     "E": "Needs normal acid exposure."
+    },
+    "references": [
+     {
+      "source": "Gyawali CP et al. Updates to the modern diagnosis of GERD: Lyon consensus 2.0. Gut 2024;73:361-71"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "GERD",
+    "Lyon consensus"
+   ],
+   "teaches": [
+    "b-ogo-lyon",
+    "b-ogo-adjunct"
+   ]
+  },
+  {
+   "id": "q-ogo-timing",
+   "stem": "A 50-year-old man says pantoprazole 40 mg 'does nothing' for his heartburn. He takes it at bedtime, with his last snack. What do you do first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Move the dose to 30 to 60 minutes before breakfast"
+    },
+    {
+     "key": "B",
+     "text": "Double the dose to twice daily at bedtime"
+    },
+    {
+     "key": "C",
+     "text": "Add levosulpiride"
+    },
+    {
+     "key": "D",
+     "text": "Refer for fundoplication"
+    },
+    {
+     "key": "E",
+     "text": "Switch to an H2-receptor antagonist"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Twice-daily dosing is the next step for partial response, but only once the timing is right.",
+     "C": "Prokinetic combinations are common in India, but they do not treat reflux and cause extrapyramidal effects.",
+     "D": "Surgery seems decisive, but his PPI has not been given a fair trial and his GERD is unproven.",
+     "E": "H2 blockers are weaker than PPIs."
+    },
+    "whyRight": "PPIs block active proton pumps, which are switched on by a meal. Taken 30 to 60 minutes before breakfast they work best; at bedtime much of the effect is lost.",
+    "memoryCues": [
+     "PPI: before breakfast, not before bed."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "After fixing timing.",
+     "C": "No role in GERD.",
+     "D": "Premature.",
+     "E": "Less effective."
+    },
+    "references": [
+     {
+      "source": "Katz PO et al. ACG clinical guideline for GERD. Am J Gastroenterol 2022;117:27-56"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "PPI",
+    "refractory GERD"
+   ],
+   "teaches": [
+    "b-ogo-ppi",
+    "b-ogo-timing"
+   ]
+  },
+  {
+   "id": "q-ogo-surgery",
+   "stem": "A 42-year-old woman with a BMI of 41 has proven GERD with LA C oesophagitis and a 4 cm hiatal hernia. She wants surgery for her reflux and her weight. Which operation suits her best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Roux-en-Y gastric bypass"
+    },
+    {
+     "key": "B",
+     "text": "Sleeve gastrectomy"
+    },
+    {
+     "key": "C",
+     "text": "Laparoscopic Nissen fundoplication alone"
+    },
+    {
+     "key": "D",
+     "text": "Magnetic sphincter augmentation"
+    },
+    {
+     "key": "E",
+     "text": "Intragastric balloon"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Sleeve gastrectomy is the commonest weight-loss operation, but it often worsens reflux.",
+     "C": "Fundoplication is the standard antireflux operation, but it fails more often in severe obesity and does nothing for her weight.",
+     "D": "Magnetic augmentation is an antireflux option, but not for severe obesity with a large hernia.",
+     "E": "A balloon causes temporary weight loss and does not treat reflux."
+    },
+    "whyRight": "In severe obesity with GERD, Roux-en-Y gastric bypass treats both: it diverts acid and bile and produces lasting weight loss. Sleeve gastrectomy often makes reflux worse.",
+    "memoryCues": [
+     "Obese with reflux: bypass, not sleeve."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Worsens reflux.",
+     "C": "Higher failure in obesity.",
+     "D": "Not for this patient.",
+     "E": "Temporary; no reflux benefit."
+    },
+    "references": [
+     {
+      "source": "Katz PO et al. ACG clinical guideline for GERD. Am J Gastroenterol 2022;117:27-56"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "GERD",
+    "bariatric surgery"
+   ],
+   "teaches": [
+    "b-ogo-surgery"
+   ]
+  },
+  {
+   "id": "q-ogo-surv",
+   "stem": "A 58-year-old man has a 2 cm Barrett's segment with intestinal metaplasia and no dysplasia on Seattle-protocol biopsies. When should his next endoscopy be?",
+   "options": [
+    {
+     "key": "A",
+     "text": "In 5 years"
+    },
+    {
+     "key": "B",
+     "text": "In 3 years"
+    },
+    {
+     "key": "C",
+     "text": "In 1 year"
+    },
+    {
+     "key": "D",
+     "text": "In 6 months"
+    },
+    {
+     "key": "E",
+     "text": "No further endoscopy is needed"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Three years applies to a long segment, 3 cm or more.",
+     "C": "Twelve months is the surveillance option for low-grade dysplasia.",
+     "D": "Six months fits worrying histology, not non-dysplastic Barrett's.",
+     "E": "His cancer risk is low, but not low enough to stop surveillance while he is fit."
+    },
+    "whyRight": "ACG 2022: non-dysplastic Barrett's under 3 cm is surveyed every 5 years; 3 cm or longer every 3 years.",
+    "memoryCues": [
+     "Short 5, long 3."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "For 3 cm or longer.",
+     "C": "LGD on surveillance.",
+     "D": "Not indicated.",
+     "E": "Surveillance continues."
+    },
+    "references": [
+     {
+      "source": "Shaheen NJ et al. Diagnosis and management of Barrett's esophagus: ACG clinical guideline. Am J Gastroenterol 2022;117:559-87"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "Barrett's",
+    "surveillance"
+   ],
+   "teaches": [
+    "b-ogo-barrett-plan"
+   ]
+  },
+  {
+   "id": "q-ogo-lgd",
+   "stem": "Biopsies from a 4 cm flat Barrett's segment show low-grade dysplasia, confirmed by a second expert GI pathologist. There is no visible lesion. What does ACG 2022 prefer?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Endoscopic eradication therapy, usually radiofrequency ablation"
+    },
+    {
+     "key": "B",
+     "text": "Oesophagectomy"
+    },
+    {
+     "key": "C",
+     "text": "Surveillance every 3 years"
+    },
+    {
+     "key": "D",
+     "text": "Double-dose PPI and no further endoscopy"
+    },
+    {
+     "key": "E",
+     "text": "Endoscopic mucosal resection of the whole segment"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Dysplasia sounds pre-cancerous enough for surgery, but the operation is far riskier than ablation.",
+     "C": "Three-yearly surveillance is for non-dysplastic long segments.",
+     "D": "PPIs are part of treatment but do not remove dysplasia.",
+     "E": "Resection is for visible lesions; flat Barrett's is ablated."
+    },
+    "whyRight": "Confirmed low-grade dysplasia: ACG 2022 suggests endoscopic eradication (ablation of flat mucosa), with surveillance at 12 months as the alternative.",
+    "memoryCues": [
+     "Confirmed dysplasia: burn it, after a second pathologist."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not for LGD.",
+     "C": "Non-dysplastic segment.",
+     "D": "Insufficient.",
+     "E": "For visible lesions."
+    },
+    "references": [
+     {
+      "source": "Shaheen NJ et al. Diagnosis and management of Barrett's esophagus: ACG clinical guideline. Am J Gastroenterol 2022;117:559-87"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "Barrett's",
+    "dysplasia"
+   ],
+   "teaches": [
+    "b-ogo-barrett-plan",
+    "b-ogo-dysplasia-trap"
+   ]
+  },
+  {
+   "id": "q-ogo-lac",
+   "stem": "Endoscopy in a 60-year-old with heartburn shows LA grade D oesophagitis. Why repeat endoscopy after 8 to 12 weeks of high-dose PPI?",
+   "options": [
+    {
+     "key": "A",
+     "text": "To look for Barrett's oesophagus hidden by the inflammation"
+    },
+    {
+     "key": "B",
+     "text": "To confirm that the PPI is being taken"
+    },
+    {
+     "key": "C",
+     "text": "To measure acid exposure time"
+    },
+    {
+     "key": "D",
+     "text": "To grade it with the Zargar scale"
+    },
+    {
+     "key": "E",
+     "text": "A repeat is not needed if symptoms improve"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Adherence matters, but endoscopy is not how you check it.",
+     "C": "Acid exposure is measured by pH monitoring, not endoscopy.",
+     "D": "Zargar grades caustic injury, not reflux.",
+     "E": "Symptoms improve before the mucosa heals, and Barrett's under severe oesophagitis is silent."
+    },
+    "whyRight": "Severe oesophagitis can mask Barrett's. After healing on PPI, repeat endoscopy to look for it.",
+    "memoryCues": [
+     "LA C or D: heal, then look again."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not the purpose.",
+     "C": "pH monitoring.",
+     "D": "Caustic grading.",
+     "E": "Repeat is advised."
+    },
+    "references": [
+     {
+      "source": "Katz PO et al. ACG clinical guideline for GERD. Am J Gastroenterol 2022;117:27-56"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "Barrett's",
+    "erosive oesophagitis"
+   ],
+   "teaches": [
+    "b-ogo-lac-pearl"
+   ]
+  },
+  {
+   "id": "q-ogo-eoe",
+   "stem": "A 24-year-old man with asthma presents with a piece of chicken stuck for 3 hours. After it is removed, the oesophagus shows rings and furrows. What confirms the likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "At least six biopsies from two levels showing 15 or more eosinophils per HPF"
+    },
+    {
+     "key": "B",
+     "text": "A raised serum IgE"
+    },
+    {
+     "key": "C",
+     "text": "Skin prick tests to foods"
+    },
+    {
+     "key": "D",
+     "text": "Barium swallow"
+    },
+    {
+     "key": "E",
+     "text": "Failure to respond to an 8-week PPI trial"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "He is atopic, so IgE is likely high, but it does not diagnose EoE.",
+     "C": "Food antigens drive EoE, so allergy tests feel logical, but they predict poorly which foods matter.",
+     "D": "Barium may show a narrow oesophagus, not eosinophils.",
+     "E": "PPI failure was once required, but PPI response no longer excludes EoE."
+    },
+    "whyRight": "EoE needs symptoms of oesophageal dysfunction plus 15 or more eosinophils per HPF on biopsy, with other causes excluded. Take six or more biopsies from proximal and distal oesophagus.",
+    "memoryCues": [
+     "EoE: 15 per HPF, 6 biopsies, 2 levels."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not diagnostic.",
+     "C": "Poor guide.",
+     "D": "Not diagnostic.",
+     "E": "No longer part of the definition."
+    },
+    "references": [
+     {
+      "source": "Dellon ES et al. Updated international consensus diagnostic criteria for EoE (AGREE). Gastroenterology 2018;155:1022-33"
+     },
+     {
+      "source": "Hirano I et al. AGA/JTF guidelines for EoE. Gastroenterology 2020;158:1776-86"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "EoE"
+   ],
+   "teaches": [
+    "b-ogo-eoe",
+    "b-ogo-eoe-dx"
+   ],
+   "concepts": [
+    "eosinophilic-oesophagitis"
+   ]
+  },
+  {
+   "id": "q-ogo-cmv",
+   "stem": "A man with advanced HIV (CD4 30 per µL) has severe odynophagia. He has no oral thrush, and fluconazole for a week has not helped. Endoscopy shows large, shallow, linear ulcers in the distal oesophagus. What is the most likely cause?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cytomegalovirus"
+    },
+    {
+     "key": "B",
+     "text": "Candida"
+    },
+    {
+     "key": "C",
+     "text": "Herpes simplex virus"
+    },
+    {
+     "key": "D",
+     "text": "Pill oesophagitis from co-trimoxazole"
+    },
+    {
+     "key": "E",
+     "text": "Eosinophilic oesophagitis"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Candida is the commonest cause in HIV, but it gives white plaques and he has failed fluconazole.",
+     "C": "HSV causes ulcers too, but small, punched-out 'volcano' ones.",
+     "D": "Pills cause discrete ulcers, usually at the arch level, not large linear ones.",
+     "E": "EoE gives rings and furrows, not deep ulcers, and is not linked to HIV."
+    },
+    "whyRight": "In advanced HIV, large, shallow, linear ulcers are CMV. Biopsy the ulcer base for inclusions, and treat with ganciclovir or valganciclovir.",
+    "memoryCues": [
+     "CMV: big, linear, biopsy the base. HSV: small, volcano, biopsy the edge."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Plaques.",
+     "C": "Small vesicles and ulcers.",
+     "D": "Discrete ulcer.",
+     "E": "Rings and furrows."
+    },
+    "references": [
+     {
+      "source": "Harrison's Principles of Internal Medicine 21e, ch. 323"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "infective oesophagitis",
+    "HIV"
+   ],
+   "teaches": [
+    "b-ogo-infect"
+   ]
+  },
+  {
+   "id": "q-ogo-caustic",
+   "stem": "A 22-year-old woman drank a cup of toilet-cleaning acid 2 hours ago. She is alert, with no stridor, chest pain or abdominal guarding. What is the right plan?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nil by mouth, CT if perforation is suspected, and endoscopy within 12 to 48 hours"
+    },
+    {
+     "key": "B",
+     "text": "Induce vomiting to remove the acid"
+    },
+    {
+     "key": "C",
+     "text": "Give milk or a sodium bicarbonate solution to neutralise it"
+    },
+    {
+     "key": "D",
+     "text": "Pass a nasogastric tube and lavage the stomach"
+    },
+    {
+     "key": "E",
+     "text": "Start prednisolone to prevent a stricture"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Removing the poison feels logical, but vomiting re-exposes the oesophagus and risks aspiration.",
+     "C": "Neutralising feels chemical common sense, but the reaction releases heat and adds injury.",
+     "D": "Lavage removes other poisons, but a blind tube can perforate a burnt oesophagus.",
+     "E": "Steroids sound protective, but they do not prevent strictures and mask perforation."
+    },
+    "whyRight": "Caustic ingestion: airway, no emesis, no neutralisation, no blind tube; CT for perforation; endoscopy within 12 to 48 hours to grade injury and plan feeding.",
+    "memoryCues": [
+     "Caustic: nothing in, nothing out, look within 48 hours."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Harmful.",
+     "C": "Harmful.",
+     "D": "Harmful.",
+     "E": "No benefit."
+    },
+    "references": [
+     {
+      "source": "Chirica M et al. Caustic ingestion. Lancet 2017;389:2041-52"
+     },
+     {
+      "source": "Bonavina L et al. Foregut caustic injuries: WSES consensus. World J Emerg Surg 2015;10:44"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "caustic ingestion"
+   ],
+   "teaches": [
+    "b-ogo-caustic-first"
+   ]
+  },
+  {
+   "id": "q-ogo-zargar",
+   "stem": "Endoscopy 24 hours after an alkali ingestion shows deep circumferential ulceration of the mid-oesophagus without necrosis. What is the main risk in the weeks ahead?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Oesophageal stricture"
+    },
+    {
+     "key": "B",
+     "text": "Squamous cell carcinoma"
+    },
+    {
+     "key": "C",
+     "text": "Barrett's oesophagus"
+    },
+    {
+     "key": "D",
+     "text": "Achalasia"
+    },
+    {
+     "key": "E",
+     "text": "Complete healing without sequelae"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The cancer risk is real, but it appears decades later.",
+     "C": "Columnar metaplasia follows reflux, not a single caustic burn.",
+     "D": "A scarred oesophagus may move poorly, but that is not achalasia.",
+     "E": "Superficial grade 2a injuries heal; deep circumferential ulcers (2b) do not heal cleanly."
+    },
+    "whyRight": "Deep or circumferential ulcers are Zargar grade 2b, which carries a high risk of stricture, usually within 2 months.",
+    "memoryCues": [
+     "2b and up: stricture ahead."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Decades later.",
+     "C": "Reflux-related.",
+     "D": "Not caused by caustics.",
+     "E": "Only lower grades."
+    },
+    "references": [
+     {
+      "source": "Zargar SA et al. Modified endoscopic classification of corrosive burns. Gastrointest Endosc 1991;37:165-9"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "caustic ingestion",
+    "Zargar"
+   ],
+   "teaches": [
+    "b-ogo-zargar",
+    "b-ogo-caustic-late"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-ogo-tlesr",
+   "front": "Commonest mechanism of GERD?",
+   "back": "Transient lower oesophageal sphincter relaxations.",
+   "sourceBlockId": "b-ogo-gerd-def",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-alarm",
+   "front": "Alarm features in GERD that need endoscopy?",
+   "back": "Dysphagia, odynophagia, weight loss, bleeding or anaemia, persistent vomiting, family history of upper GI cancer.",
+   "sourceBlockId": "b-ogo-symptoms",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-lyon",
+   "front": "Lyon 2.0: what proves GERD?",
+   "back": "LA B, C or D oesophagitis, Barrett's, peptic stricture, or AET over 6%.",
+   "sourceBlockId": "b-ogo-lyon",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-fh",
+   "front": "Normal acid exposure, no symptom link to reflux: diagnosis?",
+   "back": "Functional heartburn. (With a symptom link: reflux hypersensitivity.)",
+   "sourceBlockId": "b-ogo-adjunct",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-extra",
+   "front": "Isolated chronic cough suspected to be reflux: PPI first or test first?",
+   "back": "Test first (ACG 2022).",
+   "sourceBlockId": "b-ogo-extra-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-bed",
+   "front": "Which lifestyle change has the best evidence in GERD?",
+   "back": "Weight loss.",
+   "sourceBlockId": "b-ogo-lifestyle",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-ppi-time",
+   "front": "When should a once-daily PPI be taken?",
+   "back": "30 to 60 minutes before breakfast.",
+   "sourceBlockId": "b-ogo-timing",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-prok",
+   "front": "Add a prokinetic to a PPI for GERD?",
+   "back": "No: no benefit and added harm.",
+   "sourceBlockId": "b-ogo-ppi-safety-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-be-def",
+   "front": "ACG 2022 definition of Barrett's?",
+   "back": "Salmon mucosa at least 1 cm above the GEJ with intestinal metaplasia on biopsy.",
+   "sourceBlockId": "b-ogo-barrett-def",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-seattle",
+   "front": "Seattle protocol?",
+   "back": "Four-quadrant biopsies every 2 cm (every 1 cm if dysplasia), plus targeted biopsies.",
+   "sourceBlockId": "b-ogo-screen",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-surv",
+   "front": "Surveillance in non-dysplastic Barrett's?",
+   "back": "Under 3 cm: every 5 years. 3 cm or more: every 3 years.",
+   "sourceBlockId": "b-ogo-barrett-plan",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-dys",
+   "front": "Before treating Barrett's dysplasia?",
+   "back": "Confirm it with a second expert GI pathologist.",
+   "sourceBlockId": "b-ogo-dysplasia-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-india-ca",
+   "front": "Commonest oesophageal cancer type in India?",
+   "back": "Squamous cell carcinoma.",
+   "sourceBlockId": "b-ogo-india-ca",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-erefs",
+   "front": "Endoscopic signs of EoE?",
+   "back": "EREFS: oedema, rings, exudates, furrows, stricture.",
+   "sourceBlockId": "b-ogo-erefs",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-eoe-dx",
+   "front": "Histological threshold for EoE?",
+   "back": "15 or more eosinophils per high-power field.",
+   "sourceBlockId": "b-ogo-eoe-dx",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-eoe-rx",
+   "front": "Treatments of EoE?",
+   "back": "PPI, swallowed topical steroid, elimination diet, dupilumab; dilation for strictures.",
+   "sourceBlockId": "b-ogo-eoe-rx",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-hsv-cmv",
+   "front": "HSV vs CMV oesophagitis: where to biopsy?",
+   "back": "HSV: ulcer edge. CMV: ulcer base.",
+   "sourceBlockId": "b-ogo-infect",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-alk",
+   "front": "Alkali vs acid injury?",
+   "back": "Alkali: liquefactive, deep, oesophagus. Acid: coagulative, stomach and pylorus.",
+   "sourceBlockId": "b-ogo-caustic-mech",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-scope",
+   "front": "When to scope after caustic ingestion?",
+   "back": "Within 12 to 48 hours; avoid from about day 5 to week 3.",
+   "sourceBlockId": "b-ogo-caustic-first",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-2b",
+   "front": "Which Zargar grade predicts stricture?",
+   "back": "2b and above.",
+   "sourceBlockId": "b-ogo-caustic-pearl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ogo-steroid",
+   "front": "Do steroids prevent caustic strictures?",
+   "back": "No.",
+   "sourceBlockId": "b-ogo-caustic-late",
+   "kind": "manual"
+  }
+ ]
 }

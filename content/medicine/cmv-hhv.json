@@ -1,2217 +1,2217 @@
 {
-  "schemaVersion": 2,
-  "topic": {
-    "slug": "cmv-hhv",
-    "title": "CMV and HHV-6, 7 and 8: transplant, retinitis, congenital infection and Kaposi sarcoma",
-    "book": "harrisons-21e",
-    "chapter": 195,
-    "order": 1,
-    "highYield": true,
-    "segments": [
-      {
-        "segment": "resident",
-        "minutes": 32
-      },
-      {
-        "segment": "pg",
-        "minutes": 26
-      },
-      {
-        "segment": "mbbs",
-        "minutes": 18
-      }
-    ],
-    "aliases": [
-      "CMV",
-      "Cytomegalovirus",
-      "CMV retinitis",
-      "Congenital CMV",
-      "Letermovir",
-      "Maribavir",
-      "Roseola infantum",
-      "HHV-6",
-      "Kaposi sarcoma",
-      "HHV-8"
-    ]
-  },
-  "source": {
-    "pages": {
-      "from": 1487,
-      "to": 1491
-    },
-    "guidelines": [
-      "Kotton CN et al. Fourth International Consensus Guidelines on CMV in Solid Organ Transplantation, Transplantation 2025",
-      "Razonable RR, Humar A. CMV in solid organ transplant recipients: AST IDCOP guidelines, Clin Transplant 2019",
-      "Ljungman P et al. ECIL-7 guidelines on CMV in haematopoietic cell transplantation and leukaemia, Lancet Infect Dis 2019",
-      "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (CMV section)",
-      "Leruez-Ville M et al. Congenital CMV: consensus recommendations, Lancet Reg Health Eur 2024",
-      "NACO National Guidelines for HIV Care and Treatment 2021"
-    ]
-  },
-  "drafting": {
-    "model": "claude-opus-5-5",
-    "draftedAt": "2026-12-17T10:00:00Z"
-  },
-  "warmup": [
-    "q-cmv-donor",
-    "q-cmv-roseola"
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "cmv-hhv",
+  "title": "CMV and HHV-6, 7 and 8: transplant, retinitis, congenital infection and Kaposi sarcoma",
+  "book": "harrisons-21e",
+  "chapter": 195,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 32
+   },
+   {
+    "segment": "pg",
+    "minutes": 26
+   },
+   {
+    "segment": "mbbs",
+    "minutes": 18
+   }
   ],
-  "concepts": [
-    {
-      "slug": "cytomegalovirus",
-      "name": "Cytomegalovirus (CMV)",
-      "definition": [
-        {
-          "text": "Herpesvirus that stays latent for life. After transplant it causes fever with low counts, colitis, hepatitis and pneumonitis. In organ transplant, risk is highest if only the donor is CMV positive."
-        }
-      ],
-      "block": "b-cmv-risk"
-    },
-    {
-      "slug": "cmv-retinitis",
-      "name": "CMV retinitis",
-      "definition": [
-        {
-          "text": "Late AIDS infection at CD4 below 50/microL. Painless floaters, flashes or blurred vision in a white eye; fluffy white retinitis with haemorrhages along vessels. Untreated, it destroys the retina."
-        }
-      ],
-      "block": "b-cmv-retinitis"
-    },
-    {
-      "slug": "cmv-colitis",
-      "name": "CMV colitis",
-      "definition": [
-        {
-          "text": "Gut CMV in steroid-refractory ulcerative colitis or after transplant, with bloody diarrhoea. Blood PCR can be negative or low; biopsy at endoscopy with immunohistochemistry makes the diagnosis."
-        }
-      ],
-      "block": "b-cmv-colitis-trap"
-    },
-    {
-      "slug": "kaposi-sarcoma",
-      "name": "Kaposi sarcoma",
-      "definition": [
-        {
-          "text": "HHV-8 tumour: purple, red or brown macules, plaques or nodules on the legs, face and hard palate, sometimes gut and lung. In AIDS give ART to all; after transplant reduce immunosuppression."
-        }
-      ],
-      "block": "b-cmv-ks"
-    },
-    {
-      "slug": "hhv-6",
-      "name": "HHV-6 reactivation",
-      "definition": [
-        {
-          "text": "Human herpesvirus 6 reactivates after stem-cell transplant and can cause limbic encephalitis within 2 to 6 weeks: confusion, memory loss, seizures, SIADH. It also accompanies DRESS."
-        }
-      ],
-      "block": "b-cmv-hhv6"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "id": "h-cmv-basics",
-      "level": 1,
-      "text": "CMV: the virus and the healthy host",
-      "minutes": 5
-    },
-    {
-      "type": "text",
-      "id": "b-cmv-virus",
-      "content": [
-        {
-          "text": "Cytomegalovirus (CMV, human herpesvirus 5)",
-          "bold": true
-        },
-        {
-          "text": " is a beta-herpesvirus. It spreads in saliva, urine, genital secretions, breast milk, blood and transplanted organs, and "
-        },
-        {
-          "text": "stays latent for life",
-          "bold": true
-        },
-        {
-          "text": " in monocytes, macrophages and their marrow precursors. Infected cells swell (cytomegaly) and carry large intranuclear inclusions with a halo, the "
-        },
-        {
-          "text": "'owl's eye'",
-          "bold": true
-        },
-        {
-          "text": " on histology. T cells keep it in check: disease comes when "
-        },
-        {
-          "text": "T-cell immunity fails",
-          "bold": true
-        },
-        {
-          "text": " (transplant, advanced HIV) or when the immune system is immature (the fetus)."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-cmv-mono",
-      "content": [
-        {
-          "text": "In a healthy adult, first infection is usually silent. When it is not, it causes "
-        },
-        {
-          "text": "CMV mononucleosis",
-          "bold": true
-        },
-        {
-          "text": ": weeks of fever and tiredness, with "
-        },
-        {
-          "text": "little sore throat and few enlarged nodes",
-          "bold": true
-        },
-        {
-          "text": ", mildly raised transaminases and "
-        },
-        {
-          "text": "atypical lymphocytes",
-          "bold": true
-        },
-        {
-          "text": ", but a "
-        },
-        {
-          "text": "negative heterophile (",
-          "bold": true
-        },
-        {
-          "text": "Monospot",
-          "bold": true,
-          "concept": "monospot-test"
-        },
-        {
-          "text": ") test",
-          "bold": true
-        },
-        {
-          "text": ". It affects slightly older adults than EBV, and can follow a blood transfusion. Rare complications include Guillain-Barre syndrome, hepatitis, myocarditis and haemolytic anaemia. It settles without antiviral treatment."
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-cmv-hetneg-pearl",
-      "content": [
-        {
-          "text": "Heterophile-negative mononucleosis: CMV, ",
-          "bold": true
-        },
-        {
-          "text": "acute HIV",
-          "bold": true,
-          "concept": "acute-hiv-infection"
-        },
-        {
-          "text": ", toxoplasmosis, HHV-6.",
-          "bold": true
-        },
-        {
-          "text": " Test for acute HIV in every such patient with a risk (see ebv-mononucleosis and hiv-diagnosis-monitoring)."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-cmv-tests",
-      "caption": "Tests for CMV and what each answers",
-      "rowHeaders": true,
-      "columns": [
-        "Test",
-        "Use"
-      ],
-      "rows": [
-        {
-          "id": "r-igg",
-          "cells": [
-            [
-              {
-                "text": "IgG serology",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Who has been infected: decides donor and recipient risk before transplant. Useless for diagnosing disease in the immunocompromised."
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-igm",
-          "cells": [
-            [
-              {
-                "text": "IgM and IgG avidity",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Recent primary infection, especially in pregnancy: "
-              },
-              {
-                "text": "low avidity means infection within about the last 3 months",
-                "bold": true
-              },
-              {
-                "text": ". IgM alone can persist or reappear."
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-pcr",
-          "cells": [
-            [
-              {
-                "text": "Quantitative PCR",
-                "bold": true
-              },
-              {
-                "text": " in plasma or whole blood"
-              }
-            ],
-            [
-              {
-                "text": "Monitoring and pre-emptive therapy after transplant; response to treatment. Report in IU/mL (WHO standard), but thresholds differ between labs."
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-hist",
-          "cells": [
-            [
-              {
-                "text": "Tissue histology",
-                "bold": true
-              },
-              {
-                "text": " with immunohistochemistry"
-              }
-            ],
-            [
-              {
-                "text": "Proves tissue-invasive disease (colitis, pneumonitis). "
-              },
-              {
-                "text": "Blood PCR can be negative in CMV colitis.",
-                "bold": true
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-urine",
-          "cells": [
-            [
-              {
-                "text": "Urine or saliva PCR",
-                "bold": true
-              },
-              {
-                "text": " in the newborn"
-              }
-            ],
-            [
-              {
-                "text": "Congenital CMV, if taken "
-              },
-              {
-                "text": "within 3 weeks of birth",
-                "bold": true
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cmv-mono",
-      "questionId": "q-cmv-mono"
-    },
-    {
-      "type": "trap",
-      "id": "b-cmv-colitis-trap",
-      "title": "Where people go wrong: a negative blood PCR in suspected CMV colitis",
-      "content": [
-        {
-          "text": "A patient with steroid-refractory ulcerative colitis or a transplant recipient with bloody diarrhoea can have "
-        },
-        {
-          "text": "CMV colitis with a negative or low blood PCR",
-          "bold": true
-        },
-        {
-          "text": ", because the virus replicates in the bowel wall. "
-        },
-        {
-          "text": "Biopsy at endoscopy with immunohistochemistry",
-          "bold": true
-        },
-        {
-          "text": " makes the diagnosis. Similarly, CMV retinitis and CMV encephalitis are diagnosed in the eye and CSF, not by the blood load."
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "id": "h-cmv-tx",
-      "level": 1,
-      "text": "CMV after transplant: prevent, watch, treat",
-      "minutes": 8
-    },
-    {
-      "type": "text",
-      "id": "b-cmv-risk",
-      "content": [
-        {
-          "text": "CMV is the most important virus after transplant. It causes "
-        },
-        {
-          "text": "direct effects",
-          "bold": true
-        },
-        {
-          "text": ", a "
-        },
-        {
-          "text": "CMV syndrome",
-          "bold": true
-        },
-        {
-          "text": " (fever, low white cells and platelets with viraemia) and "
-        },
-        {
-          "text": "tissue-invasive disease",
-          "bold": true
-        },
-        {
-          "text": " (colitis, hepatitis, pneumonitis, nephritis of the graft), and "
-        },
-        {
-          "text": "indirect effects",
-          "bold": true
-        },
-        {
-          "text": ": graft rejection, more bacterial and fungal infection, and "
-        },
-        {
-          "text": "graft-versus-host disease",
-          "concept": "graft-versus-host-disease"
-        },
-        {
-          "text": ". Risk is set by serostatus. In "
-        },
-        {
-          "text": "solid-organ transplant",
-          "bold": true
-        },
-        {
-          "text": ", the highest risk is "
-        },
-        {
-          "text": "donor positive, recipient negative (D+/R-)",
-          "bold": true
-        },
-        {
-          "text": ": a naive recipient meets the virus in the organ. In "
-        },
-        {
-          "text": "allogeneic stem-cell transplant",
-          "bold": true
-        },
-        {
-          "text": ", the highest risk is a "
-        },
-        {
-          "text": "seropositive recipient (R+)",
-          "bold": true
-        },
-        {
-          "text": ", whose own latent virus reactivates while the new immune system is not yet working. "
-        },
-        {
-          "text": "Antithymocyte globulin",
-          "concept": "antithymocyte-globulin"
-        },
-        {
-          "text": " and alemtuzumab raise the risk further."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-cmv-strategy",
-      "caption": "Two ways to prevent CMV disease",
-      "rowHeaders": true,
-      "columns": [
-        "Aspect",
-        "Universal prophylaxis",
-        "Pre-emptive therapy"
-      ],
-      "rows": [
-        {
-          "id": "r-what",
-          "cells": [
-            [
-              {
-                "text": "What",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Antiviral to all at risk from transplant for a fixed time"
-              }
-            ],
-            [
-              {
-                "text": "Weekly PCR",
-                "bold": true
-              },
-              {
-                "text": ", usually for about 12 weeks; treat when the load crosses a threshold"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-drug",
-          "cells": [
-            [
-              {
-                "text": "Drugs",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Valganciclovir 900 mg daily",
-                "bold": true
-              },
-              {
-                "text": " (SOT, 3 to 6 months; 6 months for D+/R- kidney); "
-              },
-              {
-                "text": "letermovir",
-                "bold": true
-              },
-              {
-                "text": " (R+ allo-HSCT to day 100, longer in high risk; D+/R- kidney to day 200)"
-              }
-            ],
-            [
-              {
-                "text": "Valganciclovir 900 mg twice daily or IV ganciclovir until the load clears"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-good",
-          "cells": [
-            [
-              {
-                "text": "Strengths",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Simple; prevents indirect effects; no lab logistics"
-              }
-            ],
-            [
-              {
-                "text": "Less drug, less neutropenia; immunity can develop"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-bad",
-          "cells": [
-            [
-              {
-                "text": "Weaknesses",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Late-onset CMV",
-                "bold": true
-              },
-              {
-                "text": " after it stops; ganciclovir neutropenia"
-              }
-            ],
-            [
-              {
-                "text": "Needs reliable weekly testing and fast action"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-cmv-letermovir",
-      "content": [
-        {
-          "text": "Letermovir",
-          "bold": true
-        },
-        {
-          "text": " blocks the CMV "
-        },
-        {
-          "text": "terminase complex",
-          "bold": true
-        },
-        {
-          "text": " (UL56), a target no other drug uses. It has "
-        },
-        {
-          "text": "no marrow toxicity",
-          "bold": true
-        },
-        {
-          "text": ", so it became the standard prophylaxis for "
-        },
-        {
-          "text": "CMV-seropositive allogeneic stem-cell transplant recipients",
-          "bold": true
-        },
-        {
-          "text": ", where ganciclovir's neutropenia threatens engraftment. It was later shown to match valganciclovir with less neutropenia in D+/R- kidney transplant. Two limits matter: it is "
-        },
-        {
-          "text": "prophylaxis only, not treatment",
-          "bold": true
-        },
-        {
-          "text": ", and it has "
-        },
-        {
-          "text": "no activity against HSV or VZV",
-          "bold": true
-        },
-        {
-          "text": ", so acyclovir or valacyclovir must be added. It raises ciclosporin and tacrolimus levels; the dose is halved with ciclosporin."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-cmv-treat",
-      "content": [
-        {
-          "text": "Treatment of CMV infection or disease",
-          "bold": true
-        },
-        {
-          "text": ": oral "
-        },
-        {
-          "text": "valganciclovir 900 mg twice daily",
-          "bold": true
-        },
-        {
-          "text": " for non-severe disease that can be absorbed, "
-        },
-        {
-          "text": "IV ganciclovir 5 mg/kg twice daily",
-          "bold": true
-        },
-        {
-          "text": " for severe or tissue-invasive disease; both adjusted for kidney function. Reduce immunosuppression where possible. Continue for "
-        },
-        {
-          "text": "at least 2 weeks and until the viral load is below the threshold",
-          "bold": true
-        },
-        {
-          "text": " on one or two weekly tests, then consider secondary prophylaxis. "
-        },
-        {
-          "text": "Ganciclovir and valganciclovir suppress the marrow",
-          "bold": true
-        },
-        {
-          "text": " (neutropenia, thrombocytopenia): check counts weekly."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cmv-donor",
-      "questionId": "q-cmv-donor"
-    },
-    {
-      "type": "table",
-      "id": "b-cmv-drugs",
-      "caption": "Second-line CMV drugs",
-      "rowHeaders": true,
-      "columns": [
-        "Drug",
-        "Target",
-        "Main harm"
-      ],
-      "rows": [
-        {
-          "id": "r-fos",
-          "cells": [
-            [
-              {
-                "text": "Foscarnet",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Viral DNA polymerase (UL54), directly"
-              }
-            ],
-            [
-              {
-                "text": "Nephrotoxicity",
-                "bold": true
-              },
-              {
-                "text": "; low calcium, magnesium, potassium and phosphate (perioral tingling, seizures); genital ulcers"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-cido",
-          "cells": [
-            [
-              {
-                "text": "Cidofovir",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "DNA polymerase (UL54)"
-              }
-            ],
-            [
-              {
-                "text": "Nephrotoxicity",
-                "bold": true
-              },
-              {
-                "text": " (give with probenecid and saline); neutropenia; uveitis"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-mari",
-          "cells": [
-            [
-              {
-                "text": "Maribavir",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "UL97 kinase",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Taste disturbance; few marrow or kidney effects. "
-              },
-              {
-                "text": "Antagonises ganciclovir",
-                "bold": true
-              },
-              {
-                "text": "; poor eye and brain penetration"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-cmv-resist-pearl",
-      "content": [
-        {
-          "text": "Suspect resistance when the viral load rises after 2 weeks of full-dose treatment",
-          "bold": true
-        },
-        {
-          "text": " (a rise in the first week or two is common and not resistance). Send a "
-        },
-        {
-          "text": "genotype",
-          "bold": true
-        },
-        {
-          "text": ": "
-        },
-        {
-          "text": "UL97",
-          "bold": true
-        },
-        {
-          "text": " mutations cause ganciclovir resistance only; "
-        },
-        {
-          "text": "UL54",
-          "bold": true
-        },
-        {
-          "text": " (polymerase) mutations can cross-resist with "
-        },
-        {
-          "text": "foscarnet",
-          "concept": "foscarnet"
-        },
-        {
-          "text": " and cidofovir. "
-        },
-        {
-          "text": "Maribavir",
-          "bold": true
-        },
-        {
-          "text": " is licensed for post-transplant CMV that is refractory or resistant to these drugs, but not for retinitis or CNS disease."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cmv-letermovir",
-      "questionId": "q-cmv-letermovir"
-    },
-    {
-      "type": "question",
-      "id": "b-q-cmv-maribavir",
-      "questionId": "q-cmv-maribavir"
-    },
-    {
-      "type": "heading",
-      "id": "h-cmv-eye",
-      "level": 1,
-      "text": "CMV retinitis and congenital CMV",
-      "minutes": 7
-    },
-    {
-      "type": "text",
-      "id": "b-cmv-retinitis",
-      "content": [
-        {
-          "text": "CMV retinitis",
-          "bold": true
-        },
-        {
-          "text": " is the classic late AIDS infection, seen at "
-        },
-        {
-          "text": "CD4 counts below 50/microL",
-          "bold": true
-        },
-        {
-          "text": ". It is "
-        },
-        {
-          "text": "painless",
-          "bold": true
-        },
-        {
-          "text": ": floaters, flashes, blurred vision or a field defect, often in one eye first; the eye is white and quiet. The fundus shows "
-        },
-        {
-          "text": "fluffy white necrotising retinitis with haemorrhages along the vessels",
-          "bold": true
-        },
-        {
-          "text": " ('pizza pie' or 'cottage cheese and ketchup'), or a granular, less haemorrhagic form at the periphery. Untreated, it spreads, destroys the retina and can detach it. Because early peripheral disease has no symptoms, "
-        },
-        {
-          "text": "anyone with a CD4 below 50 needs a dilated fundus examination",
-          "bold": true
-        },
-        {
-          "text": "."
-        }
-      ]
-    },
-    {
-      "type": "image",
-      "id": "b-cmv-fundus-image",
-      "kind": "photo",
-      "asset": {
-        "sha256": "00ab68f7c8cefc0453e0162a23da48f94ede92c3a72c0510335f1eae244a4426",
-        "width": 761,
-        "height": 421
-      },
-      "alt": "Six panels from three patients. Wide-field fundus montages and single fundus photographs show yellow-white patches of retinitis marked with white arrowheads, one patch at the macula enlarging between two visits with red haemorrhage at its edge; one panel is a slit-lamp view of the front of the eye.",
-      "caption": "CMV retinitis in advanced HIV: yellow-white necrotic retina (arrowheads) with haemorrhage at its edge, in the periphery and at the macula. One macular lesion enlarges over a month without treatment.",
-      "source": {
-        "origin": "open-licence",
-        "title": "Fundus photographs of HIV-associated CMV retinitis in three patients (Figure 1)",
-        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13397873/",
-        "licence": "cc-by-4.0",
-        "credit": "Fundus: Infect Dis Rep 2026;18(4):66, CC BY 4.0, via PMC",
-        "retrievedAt": "2026-12-17"
-      }
-    },
-    {
-      "type": "text",
-      "id": "b-cmv-retinitis-rx",
-      "content": [
-        {
-          "text": "Treat with "
-        },
-        {
-          "text": "oral valganciclovir 900 mg twice daily for 14 to 21 days, then 900 mg once daily",
-          "bold": true
-        },
-        {
-          "text": " as maintenance. For lesions that threaten sight (near the fovea or optic disc), add "
-        },
-        {
-          "text": "intravitreal ganciclovir or foscarnet",
-          "bold": true
-        },
-        {
-          "text": " injections for rapid local levels. Start "
-        },
-        {
-          "text": "ART within 2 weeks",
-          "bold": true
-        },
-        {
-          "text": ". Stop maintenance once the CD4 has been "
-        },
-        {
-          "text": "above 100/microL for 3 to 6 months",
-          "bold": true
-        },
-        {
-          "text": " and the lesions are inactive. Watch for "
-        },
-        {
-          "text": "immune recovery uveitis",
-          "bold": true
-        },
-        {
-          "text": ": inflammation, macular oedema and cataract as immunity returns; it is treated with steroids, not antivirals."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-cmv-congenital",
-      "content": [
-        {
-          "text": "Congenital CMV is the commonest congenital infection",
-          "bold": true
-        },
-        {
-          "text": " and the leading non-genetic cause of "
-        },
-        {
-          "text": "sensorineural hearing loss",
-          "bold": true
-        },
-        {
-          "text": " in children. A mother can pass the virus after a "
-        },
-        {
-          "text": "primary infection",
-          "bold": true
-        },
-        {
-          "text": " (transmission about 30 to 40%, most severe in the first trimester) or after "
-        },
-        {
-          "text": "reactivation or reinfection",
-          "bold": true
-        },
-        {
-          "text": " (lower transmission, but in high-seroprevalence countries such as India, most infected babies are born to mothers who were already seropositive). "
-        },
-        {
-          "text": "Most affected babies (85 to 90%) look normal at birth",
-          "bold": true
-        },
-        {
-          "text": ", yet some of them lose hearing over the first years."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cmv-retinitis",
-      "questionId": "q-cmv-retinitis"
-    },
-    {
-      "type": "list",
-      "id": "b-cmv-cong-signs",
-      "style": "bullet",
-      "items": [
-        {
-          "id": "i-cns",
-          "text": [
-            {
-              "text": "Brain:",
-              "bold": true
-            },
-            {
-              "text": " microcephaly, "
-            },
-            {
-              "text": "periventricular calcification",
-              "bold": true
-            },
-            {
-              "text": ", ventriculomegaly, seizures, later developmental delay."
-            }
-          ]
-        },
-        {
-          "id": "i-ear",
-          "text": [
-            {
-              "text": "Ear and eye:",
-              "bold": true
-            },
-            {
-              "text": " progressive sensorineural hearing loss; chorioretinitis."
-            }
-          ]
-        },
-        {
-          "id": "i-body",
-          "text": [
-            {
-              "text": "Body:",
-              "bold": true
-            },
-            {
-              "text": " small for gestational age, petechiae and purpura ('blueberry muffin' rash from skin haematopoiesis), jaundice, hepatosplenomegaly, thrombocytopenia."
-            }
-          ]
-        },
-        {
-          "id": "i-dx",
-          "text": [
-            {
-              "text": "Diagnosis:",
-              "bold": true
-            },
-            {
-              "text": " CMV PCR on "
-            },
-            {
-              "text": "urine or saliva within the first 3 weeks",
-              "bold": true
-            },
-            {
-              "text": " (confirm a saliva positive with urine, as breast milk can contaminate saliva). After 3 weeks, a positive test may be postnatal infection; a stored newborn dried blood spot can settle it."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-cmv-cong-rx",
-      "content": [
-        {
-          "text": "Babies with symptomatic congenital CMV get oral valganciclovir 16 mg/kg twice daily for 6 months",
-          "bold": true
-        },
-        {
-          "text": ", started within the first month. It improves hearing and developmental outcomes. Watch the neutrophil count. Every infected baby, symptomatic or not, needs "
-        },
-        {
-          "text": "repeated hearing tests",
-          "bold": true
-        },
-        {
-          "text": " through early childhood."
-        }
-      ]
-    },
-    {
-      "type": "trap",
-      "id": "b-cmv-preg-trap",
-      "title": "Where people go wrong: CMV in pregnancy",
-      "content": [
-        {
-          "text": "A positive CMV IgM in pregnancy does not prove a recent infection: IgM persists for months and appears with reactivation. Check "
-        },
-        {
-          "text": "IgG avidity",
-          "bold": true,
-          "concept": "igg-avidity"
-        },
-        {
-          "text": ": low avidity points to a primary infection in the last few months. When a "
-        },
-        {
-          "text": "primary infection is confirmed in the first trimester or around conception",
-          "bold": true
-        },
-        {
-          "text": ", current consensus advises "
-        },
-        {
-          "text": "high-dose valaciclovir (8 g a day)",
-          "bold": true
-        },
-        {
-          "text": " to reduce fetal infection, with specialist fetal medicine follow-up; amniocentesis after 20 weeks (and at least 8 weeks after maternal infection) shows whether the fetus is infected. Hygiene (no sharing of cutlery with toddlers, handwashing after nappies) is the main prevention."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cmv-congenital",
-      "questionId": "q-cmv-congenital"
-    },
-    {
-      "type": "heading",
-      "id": "h-cmv-hhv",
-      "level": 1,
-      "text": "HHV-6, HHV-7 and HHV-8",
-      "minutes": 6
-    },
-    {
-      "type": "text",
-      "id": "b-cmv-roseola",
-      "content": [
-        {
-          "text": "HHV-6B causes roseola infantum",
-          "bold": true
-        },
-        {
-          "text": " (exanthem subitum, sixth disease), usually between "
-        },
-        {
-          "text": "6 months and 2 years",
-          "bold": true
-        },
-        {
-          "text": ". "
-        },
-        {
-          "text": "Three to five days of high fever",
-          "bold": true
-        },
-        {
-          "text": " in a well-looking infant end suddenly, and then a "
-        },
-        {
-          "text": "pink maculopapular rash",
-          "bold": true
-        },
-        {
-          "text": " appears on the trunk and neck "
-        },
-        {
-          "text": "as the fever goes",
-          "bold": true
-        },
-        {
-          "text": ". Febrile seizures are common and HHV-6 is a frequent cause of a first febrile seizure. "
-        },
-        {
-          "text": "HHV-7",
-          "bold": true
-        },
-        {
-          "text": " causes a similar illness, sometimes a second roseola, and has been linked to pityriasis rosea."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-cmv-hhv6",
-      "content": [
-        {
-          "text": "After transplant, HHV-6B reactivates in many allogeneic stem-cell recipients, especially after "
-        },
-        {
-          "text": "cord-blood transplant",
-          "bold": true
-        },
-        {
-          "text": ". It can cause "
-        },
-        {
-          "text": "post-transplant limbic encephalitis",
-          "bold": true
-        },
-        {
-          "text": " within 2 to 6 weeks: confusion, "
-        },
-        {
-          "text": "short-term memory loss",
-          "bold": true
-        },
-        {
-          "text": ", seizures and "
-        },
-        {
-          "text": "SIADH",
-          "bold": true
-        },
-        {
-          "text": ", with medial temporal changes on MRI and HHV-6 DNA in the CSF. Treat with "
-        },
-        {
-          "text": "foscarnet or ganciclovir",
-          "bold": true
-        },
-        {
-          "text": ". HHV-6 reactivation also accompanies "
-        },
-        {
-          "text": "DRESS",
-          "bold": true
-        },
-        {
-          "text": " (drug reaction with eosinophilia and systemic symptoms)."
-        }
-      ]
-    },
-    {
-      "type": "trap",
-      "id": "b-cmv-cihhv6-trap",
-      "title": "Where people go wrong: treating a test result",
-      "content": [
-        {
-          "text": "About 1% of people carry "
-        },
-        {
-          "text": "chromosomally integrated HHV-6 (ciHHV-6)",
-          "bold": true
-        },
-        {
-          "text": ": the viral genome sits in a chromosome and is inherited, so "
-        },
-        {
-          "text": "every nucleated cell carries it",
-          "bold": true
-        },
-        {
-          "text": ". Their whole-blood HHV-6 DNA is "
-        },
-        {
-          "text": "persistently very high",
-          "bold": true
-        },
-        {
-          "text": " (often a million copies per mL or more) and present in hair follicles and nails, with no disease. Before giving toxic antivirals to a well transplant recipient with a 'high HHV-6 load', "
-        },
-        {
-          "text": "consider ciHHV-6",
-          "bold": true
-        },
-        {
-          "text": "; a hair-follicle or nail PCR confirms it."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cmv-roseola",
-      "questionId": "q-cmv-roseola"
-    },
-    {
-      "type": "text",
-      "id": "b-cmv-hhv8",
-      "content": [
-        {
-          "text": "HHV-8 (Kaposi sarcoma herpesvirus, KSHV)",
-          "bold": true
-        },
-        {
-          "text": " causes three diseases: "
-        },
-        {
-          "text": "Kaposi sarcoma",
-          "bold": true
-        },
-        {
-          "text": ", "
-        },
-        {
-          "text": "primary effusion lymphoma",
-          "bold": true
-        },
-        {
-          "text": " (a lymphoma growing in a pleural, pericardial or peritoneal fluid with no mass) and "
-        },
-        {
-          "text": "multicentric Castleman disease",
-          "bold": true
-        },
-        {
-          "text": " (fever, nodes, a large spleen, cytopenias and high IL-6, partly from a viral IL-6). It spreads mainly in saliva. Kaposi sarcoma has four settings: "
-        },
-        {
-          "text": "classic",
-          "bold": true
-        },
-        {
-          "text": " (older men of Mediterranean or Jewish descent, slow, on the legs), "
-        },
-        {
-          "text": "endemic",
-          "bold": true
-        },
-        {
-          "text": " (sub-Saharan Africa), "
-        },
-        {
-          "text": "AIDS-associated",
-          "bold": true
-        },
-        {
-          "text": " (most aggressive, mainly in men who have sex with men) and "
-        },
-        {
-          "text": "iatrogenic",
-          "bold": true
-        },
-        {
-          "text": " (transplant recipients)."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-cmv-ks",
-      "caption": "Kaposi sarcoma: what to recognise and do",
-      "rowHeaders": true,
-      "columns": [
-        "Aspect",
-        "Points"
-      ],
-      "rows": [
-        {
-          "id": "r-look",
-          "cells": [
-            [
-              {
-                "text": "Look",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Purple, red or brown "
-              },
-              {
-                "text": "macules, plaques or nodules",
-                "bold": true
-              },
-              {
-                "text": ", often on the legs, face and "
-              },
-              {
-                "text": "hard palate",
-                "bold": true
-              },
-              {
-                "text": "; lymphoedema; GI bleeding; lung disease with breathlessness and bloody effusions"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-path",
-          "cells": [
-            [
-              {
-                "text": "Biopsy",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Spindle cells forming "
-              },
-              {
-                "text": "slit-like vascular spaces",
-                "bold": true
-              },
-              {
-                "text": " with extravasated red cells; "
-              },
-              {
-                "text": "LANA-1 (HHV-8) immunostain",
-                "bold": true
-              },
-              {
-                "text": " positive"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-hiv",
-          "cells": [
-            [
-              {
-                "text": "AIDS-associated",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "ART for all",
-                "bold": true
-              },
-              {
-                "text": "; limited disease may regress with ART alone. Extensive or visceral disease: "
-              },
-              {
-                "text": "liposomal doxorubicin",
-                "bold": true
-              },
-              {
-                "text": " or paclitaxel with ART"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-tx",
-          "cells": [
-            [
-              {
-                "text": "Transplant",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Reduce immunosuppression",
-                "bold": true
-              },
-              {
-                "text": " and switch the calcineurin inhibitor to "
-              },
-              {
-                "text": "sirolimus",
-                "bold": true
-              },
-              {
-                "text": ", which also has anti-KS activity"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "india",
-      "id": "b-cmv-india",
-      "content": [
-        {
-          "text": "CMV is near-universal in Indian adults",
-          "bold": true
-        },
-        {
-          "text": ": seroprevalence studies in pregnant women and blood donors from several Indian cities find well over 90% are IgG positive. So most congenital CMV in India follows "
-        },
-        {
-          "text": "reinfection or reactivation",
-          "bold": true
-        },
-        {
-          "text": ", maternal serology screening is not useful, and "
-        },
-        {
-          "text": "newborn hearing screening",
-          "bold": true
-        },
-        {
-          "text": " (part of "
-        },
-        {
-          "text": "newborn screening",
-          "concept": "newborn-screening"
-        },
-        {
-          "text": " under the Rashtriya Bal Swasthya Karyakram) is the way to find affected children. "
-        },
-        {
-          "text": "CMV retinitis",
-          "bold": true
-        },
-        {
-          "text": " remains a leading cause of blindness in Indians with advanced HIV who start ART late; a dilated eye examination is advised for anyone with a CD4 count below 50/microL, and "
-        },
-        {
-          "text": "intravitreal ganciclovir",
-          "bold": true
-        },
-        {
-          "text": " is widely used because it is cheap and acts quickly. "
-        },
-        {
-          "text": "Kaposi sarcoma is rare in India",
-          "bold": true
-        },
-        {
-          "text": ", even in advanced HIV, in keeping with low HHV-8 seroprevalence; a purple nodule in an Indian patient with HIV more often turns out to be "
-        },
-        {
-          "text": "bacillary angiomatosis",
-          "concept": "bacillary-angiomatosis"
-        },
-        {
-          "text": ", a fungal infection or another tumour, so biopsy before treating."
-        }
-      ],
-      "sources": [
-        "NACO National Guidelines for HIV Care and Treatment 2021",
-        "MoHFW Rashtriya Bal Swasthya Karyakram operational guidelines (newborn hearing screening)",
-        "Indian CMV seroprevalence studies in pregnant women and blood donors"
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cmv-cihhv6",
-      "questionId": "q-cmv-cihhv6"
-    },
-    {
-      "type": "question",
-      "id": "b-q-cmv-ks",
-      "questionId": "q-cmv-ks"
-    },
-    {
-      "type": "summary",
-      "id": "b-cmv-summary",
-      "points": [
-        {
-          "id": "p-latent",
-          "text": [
-            {
-              "text": "CMV: beta-herpesvirus, latent in myeloid cells, owl's eye inclusions; disease when T cells fail."
-            }
-          ]
-        },
-        {
-          "id": "p-mono",
-          "text": [
-            {
-              "text": "Healthy host: heterophile-negative mono with few nodes; no antivirals."
-            }
-          ]
-        },
-        {
-          "id": "p-risk",
-          "text": [
-            {
-              "text": "SOT highest risk D+/R-; allo-HSCT highest risk R+."
-            }
-          ]
-        },
-        {
-          "id": "p-prev",
-          "text": [
-            {
-              "text": "Prevent by prophylaxis (valganciclovir; letermovir) or pre-emptive weekly PCR."
-            }
-          ]
-        },
-        {
-          "id": "p-leter",
-          "text": [
-            {
-              "text": "Letermovir: terminase inhibitor, no marrow toxicity, no HSV cover, prophylaxis only."
-            }
-          ]
-        },
-        {
-          "id": "p-rx",
-          "text": [
-            {
-              "text": "Treat: valganciclovir 900 twice daily or IV ganciclovir 5 mg/kg twice daily. Resistance: UL97 (ganciclovir), UL54 (cross). Maribavir for refractory."
-            }
-          ]
-        },
-        {
-          "id": "p-eye",
-          "text": [
-            {
-              "text": "Retinitis at CD4 below 50: painless, haemorrhagic necrosis; valganciclovir, intravitreal for sight-threatening, ART in 2 weeks."
-            }
-          ]
-        },
-        {
-          "id": "p-cong",
-          "text": [
-            {
-              "text": "Congenital CMV: commonest congenital infection, hearing loss; urine PCR in 3 weeks; valganciclovir 6 months if symptomatic."
-            }
-          ]
-        },
-        {
-          "id": "p-hhv",
-          "text": [
-            {
-              "text": "HHV-6: roseola, post-HSCT encephalitis, ciHHV-6. HHV-8: Kaposi, PEL, multicentric Castleman."
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "questions": [
-    {
-      "id": "q-cmv-mono",
-      "stem": "A 32-year-old has had fever and tiredness for 3 weeks. There is no pharyngitis and only small nodes. ALT is 110 U/L, the film shows atypical lymphocytes, and the Monospot is negative twice. HIV tests are negative. What is the likeliest cause?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Cytomegalovirus"
-        },
-        {
-          "key": "B",
-          "text": "Epstein-Barr virus"
-        },
-        {
-          "key": "C",
-          "text": "Streptococcal pharyngitis"
-        },
-        {
-          "key": "D",
-          "text": "Acute hepatitis A"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "EBV is the usual cause of mononucleosis, but sore throat and nodes are prominent and the Monospot is usually positive by 3 weeks.",
-          "C": "There is no sore throat and the picture is weeks long.",
-          "D": "Hepatitis A gives far higher transaminases and jaundice, not atypical lymphocytes for weeks."
-        },
-        "whyRight": "CMV mononucleosis is heterophile negative, with prolonged fever, few nodes and little pharyngitis, mild hepatitis and atypical lymphocytes.",
-        "memoryCues": [
-          "Mono without throat or nodes, Monospot negative: CMV."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Monospot positive, throat sore.",
-          "C": "No pharyngitis.",
-          "D": "Different picture."
-        },
-        "references": [
-          {
-            "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (CMV section)"
-          }
-        ]
-      },
-      "difficulty": "easy",
-      "tags": [
-        "CMV",
-        "mononucleosis"
-      ],
-      "teaches": [
-        "b-cmv-mono",
-        "b-cmv-hetneg-pearl"
-      ]
-    },
-    {
-      "id": "q-cmv-donor",
-      "stem": "Which kidney transplant recipient is at the highest risk of CMV disease?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Donor CMV IgG positive, recipient negative"
-        },
-        {
-          "key": "B",
-          "text": "Donor negative, recipient positive"
-        },
-        {
-          "key": "C",
-          "text": "Donor positive, recipient positive"
-        },
-        {
-          "key": "D",
-          "text": "Donor negative, recipient negative"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Recipient-positive is the highest-risk group in stem-cell transplant, not solid-organ transplant.",
-          "C": "Seropositive recipients have intermediate risk: they have some immunity.",
-          "D": "With neither carrying the virus the risk is lowest."
-        },
-        "whyRight": "In solid-organ transplant, a naive recipient receiving a seropositive organ (D+/R-) has the highest risk and gets prophylaxis.",
-        "memoryCues": [
-          "Organ brings the virus to a naive host: D+/R-."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "HSCT high-risk group.",
-          "C": "Intermediate.",
-          "D": "Lowest."
-        },
-        "references": [
-          {
-            "source": "Kotton CN et al. Fourth International Consensus Guidelines on CMV in Solid Organ Transplantation, Transplantation 2025"
-          }
-        ]
-      },
-      "difficulty": "easy",
-      "tags": [
-        "CMV",
-        "transplant"
-      ],
-      "teaches": [
-        "b-cmv-risk"
-      ],
-      "concepts": [
-        "cytomegalovirus"
-      ]
-    },
-    {
-      "id": "q-cmv-letermovir",
-      "stem": "A CMV-seropositive patient starts letermovir prophylaxis after allogeneic stem-cell transplant. Which drug must be continued alongside it?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Acyclovir or valacyclovir"
-        },
-        {
-          "key": "B",
-          "text": "Valganciclovir"
-        },
-        {
-          "key": "C",
-          "text": "Foscarnet"
-        },
-        {
-          "key": "D",
-          "text": "Maribavir"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Valganciclovir is a CMV drug, but adding it defeats the purpose of avoiding marrow toxicity.",
-          "C": "Foscarnet is for treatment of resistant CMV, not routine prophylaxis.",
-          "D": "Maribavir treats refractory CMV; it is not added to prophylaxis."
-        },
-        "whyRight": "Letermovir has no activity against HSV or VZV, so acyclovir or valacyclovir prophylaxis continues.",
-        "memoryCues": [
-          "Letermovir covers CMV only: keep acyclovir."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Marrow toxic.",
-          "C": "Treatment drug.",
-          "D": "Treatment drug."
-        },
-        "references": [
-          {
-            "source": "Ljungman P et al. ECIL-7 guidelines on CMV in haematopoietic cell transplantation and leukaemia, Lancet Infect Dis 2019"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "CMV",
-        "letermovir"
-      ],
-      "teaches": [
-        "b-cmv-letermovir"
-      ]
-    },
-    {
-      "id": "q-cmv-maribavir",
-      "stem": "A kidney transplant recipient has CMV viraemia that keeps rising after 3 weeks of full-dose IV ganciclovir. Genotyping shows a UL97 mutation and no UL54 mutation. His creatinine is rising. Which is the most suitable drug?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Maribavir"
-        },
-        {
-          "key": "B",
-          "text": "Foscarnet"
-        },
-        {
-          "key": "C",
-          "text": "Cidofovir"
-        },
-        {
-          "key": "D",
-          "text": "Letermovir"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Foscarnet works against UL97-mutant virus, but its nephrotoxicity is a problem with a failing graft.",
-          "C": "Cidofovir also works against UL97 mutants but is highly nephrotoxic.",
-          "D": "Letermovir is licensed for prophylaxis, not treatment of active infection."
-        },
-        "whyRight": "Maribavir is licensed for refractory or resistant post-transplant CMV and spares the kidney and marrow; do not give it with ganciclovir, which it antagonises.",
-        "memoryCues": [
-          "Refractory CMV, kidney at risk: maribavir."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Nephrotoxic.",
-          "C": "Nephrotoxic.",
-          "D": "Prophylaxis only."
-        },
-        "references": [
-          {
-            "source": "Kotton CN et al. Fourth International Consensus Guidelines on CMV in Solid Organ Transplantation, Transplantation 2025"
-          }
-        ]
-      },
-      "difficulty": "hard",
-      "tags": [
-        "CMV",
-        "resistance"
-      ],
-      "teaches": [
-        "b-cmv-drugs",
-        "b-cmv-resist-pearl"
-      ]
-    },
-    {
-      "id": "q-cmv-retinitis",
-      "stem": "A man with HIV, CD4 count 28/microL, not on ART, has floaters in his right eye. The eye is not red or painful. The fundus shows white retinal necrosis with haemorrhages along the vessels, away from the fovea. What is the best plan?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Oral valganciclovir induction, then start ART within 2 weeks"
-        },
-        {
-          "key": "B",
-          "text": "Topical steroid drops"
-        },
-        {
-          "key": "C",
-          "text": "Start ART alone and review in 3 months"
-        },
-        {
-          "key": "D",
-          "text": "IV acyclovir"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Steroids treat uveitis, but this is a viral retinitis; steroids alone would let it spread.",
-          "C": "ART restores immunity slowly; the retina is destroyed before that without antivirals.",
-          "D": "Acyclovir treats acute retinal necrosis from HSV or VZV, which is painful with a red eye; CMV needs ganciclovir."
-        },
-        "whyRight": "CMV retinitis at CD4 below 50 is treated with valganciclovir 900 mg twice daily for 14 to 21 days, intravitreal therapy if sight-threatening, and ART within 2 weeks.",
-        "memoryCues": [
-          "Pizza pie fundus, CD4 under 50: valganciclovir, then ART."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Wrong treatment.",
-          "C": "Too slow.",
-          "D": "Wrong virus."
-        },
-        "references": [
-          {
-            "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (CMV section)"
-          },
-          {
-            "source": "NACO National Guidelines for HIV Care and Treatment 2021"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "CMV",
-        "retinitis"
-      ],
-      "teaches": [
-        "b-cmv-retinitis",
-        "b-cmv-retinitis-rx"
-      ],
-      "concepts": [
-        "cmv-retinitis"
-      ]
-    },
-    {
-      "id": "q-cmv-congenital",
-      "stem": "A 10-day-old baby fails the newborn hearing screen. He has microcephaly, petechiae and a large liver; cranial ultrasound shows periventricular calcification. What is the best next step?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Urine CMV PCR, and if positive, oral valganciclovir for 6 months"
-        },
-        {
-          "key": "B",
-          "text": "Toxoplasma serology and spiramycin"
-        },
-        {
-          "key": "C",
-          "text": "Wait for a repeat hearing test at 6 months"
-        },
-        {
-          "key": "D",
-          "text": "Maternal CMV IgM"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Toxoplasmosis also calcifies the brain, but scattered rather than periventricular, and hearing loss points to CMV.",
-          "C": "Waiting misses the 3-week window for diagnosis and the first month for treatment.",
-          "D": "Maternal IgM does not prove or exclude infection of the baby."
-        },
-        "whyRight": "Periventricular calcification, microcephaly and hearing loss suggest congenital CMV. Confirm with urine PCR before 3 weeks; treat symptomatic babies with valganciclovir 16 mg/kg twice daily for 6 months.",
-        "memoryCues": [
-          "Periventricular calcium and deafness: CMV."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Toxo pattern differs.",
-          "C": "Misses window.",
-          "D": "Does not diagnose baby."
-        },
-        "references": [
-          {
-            "source": "Leruez-Ville M et al. Congenital CMV: consensus recommendations, Lancet Reg Health Eur 2024"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "congenital CMV"
-      ],
-      "teaches": [
-        "b-cmv-cong-signs",
-        "b-cmv-cong-rx"
-      ]
-    },
-    {
-      "id": "q-cmv-roseola",
-      "stem": "A 10-month-old had a temperature of 40 C for 3 days while playful between fevers. On day 4 the fever ended and a pink rash appeared on the trunk. What is the cause?",
-      "options": [
-        {
-          "key": "A",
-          "text": "HHV-6B"
-        },
-        {
-          "key": "B",
-          "text": "Measles virus"
-        },
-        {
-          "key": "C",
-          "text": "Parvovirus B19"
-        },
-        {
-          "key": "D",
-          "text": "Rubella virus"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Measles has a rash too, but it appears at the height of the fever with cough, coryza and conjunctivitis.",
-          "C": "Parvovirus gives slapped cheeks and a lacy limb rash, without days of high fever.",
-          "D": "Rubella comes with posterior nodes and a mild fever at the same time as the rash."
-        },
-        "whyRight": "Roseola: high fever for 3 to 5 days, then a truncal rash as the fever goes. HHV-6B is the main cause.",
-        "memoryCues": [
-          "Fever goes, rash comes: roseola."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Rash with fever.",
-          "C": "Slapped cheek.",
-          "D": "Mild fever, nodes."
-        },
-        "references": [
-          {
-            "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (CMV section)"
-          }
-        ]
-      },
-      "difficulty": "easy",
-      "tags": [
-        "HHV-6",
-        "roseola"
-      ],
-      "teaches": [
-        "b-cmv-roseola"
-      ]
-    },
-    {
-      "id": "q-cmv-cihhv6",
-      "stem": "A well kidney transplant recipient has a whole-blood HHV-6 DNA load of 4 million copies/mL on every test for 6 months. He has no symptoms. What is the most likely explanation?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Chromosomally integrated HHV-6"
-        },
-        {
-          "key": "B",
-          "text": "HHV-6 encephalitis"
-        },
-        {
-          "key": "C",
-          "text": "Laboratory contamination"
-        },
-        {
-          "key": "D",
-          "text": "Drug-resistant HHV-6"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "HHV-6 encephalitis causes confusion and memory loss, mostly after stem-cell transplant; he is well.",
-          "C": "Contamination would not give the same high value on every sample for months.",
-          "D": "Resistance implies treatment and disease; he has neither."
-        },
-        "whyRight": "About 1% of people inherit HHV-6 integrated in a chromosome, so every cell carries it and the load stays very high with no illness. A hair-follicle PCR confirms; no antivirals.",
-        "memoryCues": [
-          "Sky-high, steady HHV-6 in a well patient: ciHHV-6."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "He is well.",
-          "C": "Steady values.",
-          "D": "No disease."
-        },
-        "references": [
-          {
-            "source": "Ljungman P et al. ECIL-7 guidelines on CMV in haematopoietic cell transplantation and leukaemia, Lancet Infect Dis 2019"
-          }
-        ]
-      },
-      "difficulty": "hard",
-      "tags": [
-        "HHV-6"
-      ],
-      "teaches": [
-        "b-cmv-cihhv6-trap"
-      ]
-    },
-    {
-      "id": "q-cmv-ks",
-      "stem": "A kidney transplant recipient on tacrolimus, mycophenolate and prednisolone develops several purple plaques on both legs. Biopsy shows spindle cells with slit-like vessels and LANA-1 staining. What is the first step?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Reduce immunosuppression and switch tacrolimus to sirolimus"
-        },
-        {
-          "key": "B",
-          "text": "Start valganciclovir"
-        },
-        {
-          "key": "C",
-          "text": "Wide surgical excision of every lesion"
-        },
-        {
-          "key": "D",
-          "text": "Increase prednisolone"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Valganciclovir is active against herpesviruses but does not treat established Kaposi sarcoma.",
-          "C": "Excision does not deal with the cause; new lesions keep appearing.",
-          "D": "More immunosuppression makes Kaposi sarcoma grow."
-        },
-        "whyRight": "Transplant Kaposi sarcoma is driven by immunosuppression. Reduce it and switch to sirolimus, which also inhibits KS growth.",
-        "memoryCues": [
-          "Transplant KS: less immunosuppression, sirolimus."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Not KS treatment.",
-          "C": "Misses the cause.",
-          "D": "Worsens KS."
-        },
-        "references": [
-          {
-            "source": "Kotton CN et al. Fourth International Consensus Guidelines on CMV in Solid Organ Transplantation, Transplantation 2025"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "HHV-8",
-        "Kaposi"
-      ],
-      "teaches": [
-        "b-cmv-ks"
-      ],
-      "concepts": [
-        "kaposi-sarcoma"
-      ]
-    }
-  ],
-  "cards": [
-    {
-      "id": "c-cmv-owl",
-      "front": "Histology of CMV-infected cells?",
-      "back": "Large cells with an intranuclear 'owl's eye' inclusion.",
-      "sourceBlockId": "b-cmv-virus",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-latent",
-      "front": "Where does CMV stay latent?",
-      "back": "Monocytes, macrophages and their marrow precursors.",
-      "sourceBlockId": "b-cmv-virus",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-mono",
-      "front": "CMV mononucleosis differs from EBV how?",
-      "back": "Heterophile negative; little sore throat; few nodes.",
-      "sourceBlockId": "b-cmv-mono",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-avidity",
-      "front": "Low CMV IgG avidity means?",
-      "back": "Primary infection within about 3 months.",
-      "sourceBlockId": "b-cmv-tests",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-colitis",
-      "front": "Diagnose CMV colitis how?",
-      "back": "Endoscopic biopsy with immunohistochemistry; blood PCR may be negative.",
-      "sourceBlockId": "b-cmv-colitis-trap",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-sotrisk",
-      "front": "Highest CMV risk in organ transplant?",
-      "back": "D+/R-.",
-      "sourceBlockId": "b-cmv-risk",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-hsctrisk",
-      "front": "Highest CMV risk in allogeneic HSCT?",
-      "back": "Seropositive recipient (R+).",
-      "sourceBlockId": "b-cmv-risk",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-leter",
-      "front": "Letermovir target and gap?",
-      "back": "Terminase (UL56); no HSV or VZV cover; prophylaxis only.",
-      "sourceBlockId": "b-cmv-letermovir",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-fos",
-      "front": "Foscarnet toxicity?",
-      "back": "Nephrotoxicity; low Ca, Mg, K, phosphate; genital ulcers.",
-      "sourceBlockId": "b-cmv-drugs",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-ul97",
-      "front": "UL97 vs UL54 mutation?",
-      "back": "UL97: ganciclovir only. UL54: can cross-resist with foscarnet and cidofovir.",
-      "sourceBlockId": "b-cmv-resist-pearl",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-retcd4",
-      "front": "CD4 count for CMV retinitis?",
-      "back": "Below 50/microL.",
-      "sourceBlockId": "b-cmv-retinitis",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-retstop",
-      "front": "Stop CMV retinitis maintenance when?",
-      "back": "CD4 above 100 for 3 to 6 months, lesions inactive.",
-      "sourceBlockId": "b-cmv-retinitis-rx",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-cong",
-      "front": "Leading non-genetic cause of childhood sensorineural hearing loss?",
-      "back": "Congenital CMV.",
-      "sourceBlockId": "b-cmv-congenital",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-congdx",
-      "front": "Diagnose congenital CMV?",
-      "back": "Urine or saliva CMV PCR within 3 weeks of birth.",
-      "sourceBlockId": "b-cmv-cong-signs",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-congrx",
-      "front": "Treatment of symptomatic congenital CMV?",
-      "back": "Valganciclovir 16 mg/kg twice daily for 6 months.",
-      "sourceBlockId": "b-cmv-cong-rx",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-roseola",
-      "front": "Roseola: virus and pattern?",
-      "back": "HHV-6B; 3 to 5 days of high fever, rash as fever falls.",
-      "sourceBlockId": "b-cmv-roseola",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-ci",
-      "front": "Chromosomally integrated HHV-6?",
-      "back": "About 1%; persistently very high HHV-6 DNA; no disease.",
-      "sourceBlockId": "b-cmv-cihhv6-trap",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-hhv8",
-      "front": "Diseases of HHV-8?",
-      "back": "Kaposi sarcoma, primary effusion lymphoma, multicentric Castleman.",
-      "sourceBlockId": "b-cmv-hhv8",
-      "kind": "manual"
-    },
-    {
-      "id": "c-cmv-kstx",
-      "front": "Kaposi sarcoma after transplant: drug switch?",
-      "back": "Calcineurin inhibitor to sirolimus.",
-      "sourceBlockId": "b-cmv-ks",
-      "kind": "manual"
-    }
+  "aliases": [
+   "CMV",
+   "Cytomegalovirus",
+   "CMV retinitis",
+   "Congenital CMV",
+   "Letermovir",
+   "Maribavir",
+   "Roseola infantum",
+   "HHV-6",
+   "Kaposi sarcoma",
+   "HHV-8"
   ]
+ },
+ "source": {
+  "pages": {
+   "from": 1487,
+   "to": 1491
+  },
+  "guidelines": [
+   "Kotton CN et al. Fourth International Consensus Guidelines on CMV in Solid Organ Transplantation, Transplantation 2025",
+   "Razonable RR, Humar A. CMV in solid organ transplant recipients: AST IDCOP guidelines, Clin Transplant 2019",
+   "Ljungman P et al. ECIL-7 guidelines on CMV in haematopoietic cell transplantation and leukaemia, Lancet Infect Dis 2019",
+   "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (CMV section)",
+   "Leruez-Ville M et al. Congenital CMV: consensus recommendations, Lancet Reg Health Eur 2024",
+   "NACO National Guidelines for HIV Care and Treatment 2021"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-17T10:00:00Z"
+ },
+ "warmup": [
+  "q-cmv-donor",
+  "q-cmv-roseola"
+ ],
+ "concepts": [
+  {
+   "slug": "cytomegalovirus",
+   "name": "Cytomegalovirus (CMV)",
+   "definition": [
+    {
+     "text": "Herpesvirus that stays latent for life. After transplant it causes fever with low counts, colitis, hepatitis and pneumonitis. In organ transplant, risk is highest if only the donor is CMV positive."
+    }
+   ],
+   "block": "b-cmv-risk"
+  },
+  {
+   "slug": "cmv-retinitis",
+   "name": "CMV retinitis",
+   "definition": [
+    {
+     "text": "Late AIDS infection at CD4 below 50/microL. Painless floaters, flashes or blurred vision in a white eye; fluffy white retinitis with haemorrhages along vessels. Untreated, it destroys the retina."
+    }
+   ],
+   "block": "b-cmv-retinitis"
+  },
+  {
+   "slug": "cmv-colitis",
+   "name": "CMV colitis",
+   "definition": [
+    {
+     "text": "Gut CMV in steroid-refractory ulcerative colitis or after transplant, with bloody diarrhoea. Blood PCR can be negative or low; biopsy at endoscopy with immunohistochemistry makes the diagnosis."
+    }
+   ],
+   "block": "b-cmv-colitis-trap"
+  },
+  {
+   "slug": "kaposi-sarcoma",
+   "name": "Kaposi sarcoma",
+   "definition": [
+    {
+     "text": "HHV-8 tumour: purple, red or brown macules, plaques or nodules on the legs, face and hard palate, sometimes gut and lung. In AIDS give ART to all; after transplant reduce immunosuppression."
+    }
+   ],
+   "block": "b-cmv-ks"
+  },
+  {
+   "slug": "hhv-6",
+   "name": "HHV-6 reactivation",
+   "definition": [
+    {
+     "text": "Human herpesvirus 6 reactivates after stem-cell transplant and can cause limbic encephalitis within 2 to 6 weeks: confusion, memory loss, seizures, SIADH. It also accompanies DRESS."
+    }
+   ],
+   "block": "b-cmv-hhv6"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-cmv-basics",
+   "level": 1,
+   "text": "CMV: the virus and the healthy host",
+   "minutes": 5
+  },
+  {
+   "type": "text",
+   "id": "b-cmv-virus",
+   "content": [
+    {
+     "text": "Cytomegalovirus (CMV, human herpesvirus 5)",
+     "bold": true
+    },
+    {
+     "text": " is a beta-herpesvirus. It spreads in saliva, urine, genital secretions, breast milk, blood and transplanted organs, and "
+    },
+    {
+     "text": "stays latent for life",
+     "bold": true
+    },
+    {
+     "text": " in monocytes, macrophages and their marrow precursors. Infected cells swell (cytomegaly) and carry large intranuclear inclusions with a halo, the "
+    },
+    {
+     "text": "'owl's eye'",
+     "bold": true
+    },
+    {
+     "text": " on histology. T cells keep it in check: disease comes when "
+    },
+    {
+     "text": "T-cell immunity fails",
+     "bold": true
+    },
+    {
+     "text": " (transplant, advanced HIV) or when the immune system is immature (the fetus)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-cmv-mono",
+   "content": [
+    {
+     "text": "In a healthy adult, first infection is usually silent. When it is not, it causes "
+    },
+    {
+     "text": "CMV mononucleosis",
+     "bold": true
+    },
+    {
+     "text": ": weeks of fever and tiredness, with "
+    },
+    {
+     "text": "little sore throat and few enlarged nodes",
+     "bold": true
+    },
+    {
+     "text": ", mildly raised transaminases and "
+    },
+    {
+     "text": "atypical lymphocytes",
+     "bold": true
+    },
+    {
+     "text": ", but a "
+    },
+    {
+     "text": "negative heterophile (",
+     "bold": true
+    },
+    {
+     "text": "Monospot",
+     "bold": true,
+     "concept": "monospot-test"
+    },
+    {
+     "text": ") test",
+     "bold": true
+    },
+    {
+     "text": ". It affects slightly older adults than EBV, and can follow a blood transfusion. Rare complications include Guillain-Barre syndrome, hepatitis, myocarditis and haemolytic anaemia. It settles without antiviral treatment."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-cmv-hetneg-pearl",
+   "content": [
+    {
+     "text": "Heterophile-negative mononucleosis: CMV, ",
+     "bold": true
+    },
+    {
+     "text": "acute HIV",
+     "bold": true,
+     "concept": "acute-hiv-infection"
+    },
+    {
+     "text": ", toxoplasmosis, HHV-6.",
+     "bold": true
+    },
+    {
+     "text": " Test for acute HIV in every such patient with a risk (see ebv-mononucleosis and hiv-diagnosis-monitoring)."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-cmv-tests",
+   "caption": "Tests for CMV and what each answers",
+   "rowHeaders": true,
+   "columns": [
+    "Test",
+    "Use"
+   ],
+   "rows": [
+    {
+     "id": "r-igg",
+     "cells": [
+      [
+       {
+        "text": "IgG serology",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Who has been infected: decides donor and recipient risk before transplant. Useless for diagnosing disease in the immunocompromised."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-igm",
+     "cells": [
+      [
+       {
+        "text": "IgM and IgG avidity",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Recent primary infection, especially in pregnancy: "
+       },
+       {
+        "text": "low avidity means infection within about the last 3 months",
+        "bold": true
+       },
+       {
+        "text": ". IgM alone can persist or reappear."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pcr",
+     "cells": [
+      [
+       {
+        "text": "Quantitative PCR",
+        "bold": true
+       },
+       {
+        "text": " in plasma or whole blood"
+       }
+      ],
+      [
+       {
+        "text": "Monitoring and pre-emptive therapy after transplant; response to treatment. Report in IU/mL (WHO standard), but thresholds differ between labs."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hist",
+     "cells": [
+      [
+       {
+        "text": "Tissue histology",
+        "bold": true
+       },
+       {
+        "text": " with immunohistochemistry"
+       }
+      ],
+      [
+       {
+        "text": "Proves tissue-invasive disease (colitis, pneumonitis). "
+       },
+       {
+        "text": "Blood PCR can be negative in CMV colitis.",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-urine",
+     "cells": [
+      [
+       {
+        "text": "Urine or saliva PCR",
+        "bold": true
+       },
+       {
+        "text": " in the newborn"
+       }
+      ],
+      [
+       {
+        "text": "Congenital CMV, if taken "
+       },
+       {
+        "text": "within 3 weeks of birth",
+        "bold": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-cmv-mono",
+   "questionId": "q-cmv-mono"
+  },
+  {
+   "type": "trap",
+   "id": "b-cmv-colitis-trap",
+   "title": "Where people go wrong: a negative blood PCR in suspected CMV colitis",
+   "content": [
+    {
+     "text": "A patient with steroid-refractory ulcerative colitis or a transplant recipient with bloody diarrhoea can have "
+    },
+    {
+     "text": "CMV colitis with a negative or low blood PCR",
+     "bold": true
+    },
+    {
+     "text": ", because the virus replicates in the bowel wall. "
+    },
+    {
+     "text": "Biopsy at endoscopy with immunohistochemistry",
+     "bold": true
+    },
+    {
+     "text": " makes the diagnosis. Similarly, CMV retinitis and CMV encephalitis are diagnosed in the eye and CSF, not by the blood load."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-cmv-tx",
+   "level": 1,
+   "text": "CMV after transplant: prevent, watch, treat",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-cmv-risk",
+   "content": [
+    {
+     "text": "CMV is the most important virus after transplant. It causes "
+    },
+    {
+     "text": "direct effects",
+     "bold": true
+    },
+    {
+     "text": ", a "
+    },
+    {
+     "text": "CMV syndrome",
+     "bold": true
+    },
+    {
+     "text": " (fever, low white cells and platelets with viraemia) and "
+    },
+    {
+     "text": "tissue-invasive disease",
+     "bold": true
+    },
+    {
+     "text": " (colitis, hepatitis, pneumonitis, nephritis of the graft), and "
+    },
+    {
+     "text": "indirect effects",
+     "bold": true
+    },
+    {
+     "text": ": graft rejection, more bacterial and fungal infection, and "
+    },
+    {
+     "text": "graft-versus-host disease",
+     "concept": "graft-versus-host-disease"
+    },
+    {
+     "text": ". Risk is set by serostatus. In "
+    },
+    {
+     "text": "solid-organ transplant",
+     "bold": true
+    },
+    {
+     "text": ", the highest risk is "
+    },
+    {
+     "text": "donor positive, recipient negative (D+/R-)",
+     "bold": true
+    },
+    {
+     "text": ": a naive recipient meets the virus in the organ. In "
+    },
+    {
+     "text": "allogeneic stem-cell transplant",
+     "bold": true
+    },
+    {
+     "text": ", the highest risk is a "
+    },
+    {
+     "text": "seropositive recipient (R+)",
+     "bold": true
+    },
+    {
+     "text": ", whose own latent virus reactivates while the new immune system is not yet working. "
+    },
+    {
+     "text": "Antithymocyte globulin",
+     "concept": "antithymocyte-globulin"
+    },
+    {
+     "text": " and alemtuzumab raise the risk further."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-cmv-strategy",
+   "caption": "Two ways to prevent CMV disease",
+   "rowHeaders": true,
+   "columns": [
+    "Aspect",
+    "Universal prophylaxis",
+    "Pre-emptive therapy"
+   ],
+   "rows": [
+    {
+     "id": "r-what",
+     "cells": [
+      [
+       {
+        "text": "What",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Antiviral to all at risk from transplant for a fixed time"
+       }
+      ],
+      [
+       {
+        "text": "Weekly PCR",
+        "bold": true
+       },
+       {
+        "text": ", usually for about 12 weeks; treat when the load crosses a threshold"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-drug",
+     "cells": [
+      [
+       {
+        "text": "Drugs",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Valganciclovir 900 mg daily",
+        "bold": true
+       },
+       {
+        "text": " (SOT, 3 to 6 months; 6 months for D+/R- kidney); "
+       },
+       {
+        "text": "letermovir",
+        "bold": true
+       },
+       {
+        "text": " (R+ allo-HSCT to day 100, longer in high risk; D+/R- kidney to day 200)"
+       }
+      ],
+      [
+       {
+        "text": "Valganciclovir 900 mg twice daily or IV ganciclovir until the load clears"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-good",
+     "cells": [
+      [
+       {
+        "text": "Strengths",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Simple; prevents indirect effects; no lab logistics"
+       }
+      ],
+      [
+       {
+        "text": "Less drug, less neutropenia; immunity can develop"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bad",
+     "cells": [
+      [
+       {
+        "text": "Weaknesses",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Late-onset CMV",
+        "bold": true
+       },
+       {
+        "text": " after it stops; ganciclovir neutropenia"
+       }
+      ],
+      [
+       {
+        "text": "Needs reliable weekly testing and fast action"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-cmv-letermovir",
+   "content": [
+    {
+     "text": "Letermovir",
+     "bold": true
+    },
+    {
+     "text": " blocks the CMV "
+    },
+    {
+     "text": "terminase complex",
+     "bold": true
+    },
+    {
+     "text": " (UL56), a target no other drug uses. It has "
+    },
+    {
+     "text": "no marrow toxicity",
+     "bold": true
+    },
+    {
+     "text": ", so it became the standard prophylaxis for "
+    },
+    {
+     "text": "CMV-seropositive allogeneic stem-cell transplant recipients",
+     "bold": true
+    },
+    {
+     "text": ", where ganciclovir's neutropenia threatens engraftment. It was later shown to match valganciclovir with less neutropenia in D+/R- kidney transplant. Two limits matter: it is "
+    },
+    {
+     "text": "prophylaxis only, not treatment",
+     "bold": true
+    },
+    {
+     "text": ", and it has "
+    },
+    {
+     "text": "no activity against HSV or VZV",
+     "bold": true
+    },
+    {
+     "text": ", so acyclovir or valacyclovir must be added. It raises ciclosporin and tacrolimus levels; the dose is halved with ciclosporin."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-cmv-treat",
+   "content": [
+    {
+     "text": "Treatment of CMV infection or disease",
+     "bold": true
+    },
+    {
+     "text": ": oral "
+    },
+    {
+     "text": "valganciclovir 900 mg twice daily",
+     "bold": true
+    },
+    {
+     "text": " for non-severe disease that can be absorbed, "
+    },
+    {
+     "text": "IV ganciclovir 5 mg/kg twice daily",
+     "bold": true
+    },
+    {
+     "text": " for severe or tissue-invasive disease; both adjusted for kidney function. Reduce immunosuppression where possible. Continue for "
+    },
+    {
+     "text": "at least 2 weeks and until the viral load is below the threshold",
+     "bold": true
+    },
+    {
+     "text": " on one or two weekly tests, then consider secondary prophylaxis. "
+    },
+    {
+     "text": "Ganciclovir and valganciclovir suppress the marrow",
+     "bold": true
+    },
+    {
+     "text": " (neutropenia, thrombocytopenia): check counts weekly."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-cmv-donor",
+   "questionId": "q-cmv-donor"
+  },
+  {
+   "type": "table",
+   "id": "b-cmv-drugs",
+   "caption": "Second-line CMV drugs",
+   "rowHeaders": true,
+   "columns": [
+    "Drug",
+    "Target",
+    "Main harm"
+   ],
+   "rows": [
+    {
+     "id": "r-fos",
+     "cells": [
+      [
+       {
+        "text": "Foscarnet",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Viral DNA polymerase (UL54), directly"
+       }
+      ],
+      [
+       {
+        "text": "Nephrotoxicity",
+        "bold": true
+       },
+       {
+        "text": "; low calcium, magnesium, potassium and phosphate (perioral tingling, seizures); genital ulcers"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cido",
+     "cells": [
+      [
+       {
+        "text": "Cidofovir",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "DNA polymerase (UL54)"
+       }
+      ],
+      [
+       {
+        "text": "Nephrotoxicity",
+        "bold": true
+       },
+       {
+        "text": " (give with probenecid and saline); neutropenia; uveitis"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mari",
+     "cells": [
+      [
+       {
+        "text": "Maribavir",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "UL97 kinase",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Taste disturbance; few marrow or kidney effects. "
+       },
+       {
+        "text": "Antagonises ganciclovir",
+        "bold": true
+       },
+       {
+        "text": "; poor eye and brain penetration"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-cmv-resist-pearl",
+   "content": [
+    {
+     "text": "Suspect resistance when the viral load rises after 2 weeks of full-dose treatment",
+     "bold": true
+    },
+    {
+     "text": " (a rise in the first week or two is common and not resistance). Send a "
+    },
+    {
+     "text": "genotype",
+     "bold": true
+    },
+    {
+     "text": ": "
+    },
+    {
+     "text": "UL97",
+     "bold": true
+    },
+    {
+     "text": " mutations cause ganciclovir resistance only; "
+    },
+    {
+     "text": "UL54",
+     "bold": true
+    },
+    {
+     "text": " (polymerase) mutations can cross-resist with "
+    },
+    {
+     "text": "foscarnet",
+     "concept": "foscarnet"
+    },
+    {
+     "text": " and cidofovir. "
+    },
+    {
+     "text": "Maribavir",
+     "bold": true
+    },
+    {
+     "text": " is licensed for post-transplant CMV that is refractory or resistant to these drugs, but not for retinitis or CNS disease."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-cmv-letermovir",
+   "questionId": "q-cmv-letermovir"
+  },
+  {
+   "type": "question",
+   "id": "b-q-cmv-maribavir",
+   "questionId": "q-cmv-maribavir"
+  },
+  {
+   "type": "heading",
+   "id": "h-cmv-eye",
+   "level": 1,
+   "text": "CMV retinitis and congenital CMV",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-cmv-retinitis",
+   "content": [
+    {
+     "text": "CMV retinitis",
+     "bold": true
+    },
+    {
+     "text": " is the classic late AIDS infection, seen at "
+    },
+    {
+     "text": "CD4 counts below 50/microL",
+     "bold": true
+    },
+    {
+     "text": ". It is "
+    },
+    {
+     "text": "painless",
+     "bold": true
+    },
+    {
+     "text": ": floaters, flashes, blurred vision or a field defect, often in one eye first; the eye is white and quiet. The fundus shows "
+    },
+    {
+     "text": "fluffy white necrotising retinitis with haemorrhages along the vessels",
+     "bold": true
+    },
+    {
+     "text": " ('pizza pie' or 'cottage cheese and ketchup'), or a granular, less haemorrhagic form at the periphery. Untreated, it spreads, destroys the retina and can detach it. Because early peripheral disease has no symptoms, "
+    },
+    {
+     "text": "anyone with a CD4 below 50 needs a dilated fundus examination",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-cmv-fundus-image",
+   "kind": "photo",
+   "asset": {
+    "sha256": "00ab68f7c8cefc0453e0162a23da48f94ede92c3a72c0510335f1eae244a4426",
+    "width": 761,
+    "height": 421
+   },
+   "alt": "Six panels from three patients. Wide-field fundus montages and single fundus photographs show yellow-white patches of retinitis marked with white arrowheads, one patch at the macula enlarging between two visits with red haemorrhage at its edge; one panel is a slit-lamp view of the front of the eye.",
+   "caption": "CMV retinitis in advanced HIV: yellow-white necrotic retina (arrowheads) with haemorrhage at its edge, in the periphery and at the macula. One macular lesion enlarges over a month without treatment.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Fundus photographs of HIV-associated CMV retinitis in three patients (Figure 1)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13397873/",
+    "licence": "cc-by-4.0",
+    "credit": "Fundus: Infect Dis Rep 2026;18(4):66, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-17"
+   }
+  },
+  {
+   "type": "text",
+   "id": "b-cmv-retinitis-rx",
+   "content": [
+    {
+     "text": "Treat with "
+    },
+    {
+     "text": "oral valganciclovir 900 mg twice daily for 14 to 21 days, then 900 mg once daily",
+     "bold": true
+    },
+    {
+     "text": " as maintenance. For lesions that threaten sight (near the fovea or optic disc), add "
+    },
+    {
+     "text": "intravitreal ganciclovir or foscarnet",
+     "bold": true
+    },
+    {
+     "text": " injections for rapid local levels. Start "
+    },
+    {
+     "text": "ART within 2 weeks",
+     "bold": true
+    },
+    {
+     "text": ". Stop maintenance once the CD4 has been "
+    },
+    {
+     "text": "above 100/microL for 3 to 6 months",
+     "bold": true
+    },
+    {
+     "text": " and the lesions are inactive. Watch for "
+    },
+    {
+     "text": "immune recovery uveitis",
+     "bold": true
+    },
+    {
+     "text": ": inflammation, macular oedema and cataract as immunity returns; it is treated with steroids, not antivirals."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-cmv-congenital",
+   "content": [
+    {
+     "text": "Congenital CMV is the commonest congenital infection",
+     "bold": true
+    },
+    {
+     "text": " and the leading non-genetic cause of "
+    },
+    {
+     "text": "sensorineural hearing loss",
+     "bold": true
+    },
+    {
+     "text": " in children. A mother can pass the virus after a "
+    },
+    {
+     "text": "primary infection",
+     "bold": true
+    },
+    {
+     "text": " (transmission about 30 to 40%, most severe in the first trimester) or after "
+    },
+    {
+     "text": "reactivation or reinfection",
+     "bold": true
+    },
+    {
+     "text": " (lower transmission, but in high-seroprevalence countries such as India, most infected babies are born to mothers who were already seropositive). "
+    },
+    {
+     "text": "Most affected babies (85 to 90%) look normal at birth",
+     "bold": true
+    },
+    {
+     "text": ", yet some of them lose hearing over the first years."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-cmv-retinitis",
+   "questionId": "q-cmv-retinitis"
+  },
+  {
+   "type": "list",
+   "id": "b-cmv-cong-signs",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-cns",
+     "text": [
+      {
+       "text": "Brain:",
+       "bold": true
+      },
+      {
+       "text": " microcephaly, "
+      },
+      {
+       "text": "periventricular calcification",
+       "bold": true
+      },
+      {
+       "text": ", ventriculomegaly, seizures, later developmental delay."
+      }
+     ]
+    },
+    {
+     "id": "i-ear",
+     "text": [
+      {
+       "text": "Ear and eye:",
+       "bold": true
+      },
+      {
+       "text": " progressive sensorineural hearing loss; chorioretinitis."
+      }
+     ]
+    },
+    {
+     "id": "i-body",
+     "text": [
+      {
+       "text": "Body:",
+       "bold": true
+      },
+      {
+       "text": " small for gestational age, petechiae and purpura ('blueberry muffin' rash from skin haematopoiesis), jaundice, hepatosplenomegaly, thrombocytopenia."
+      }
+     ]
+    },
+    {
+     "id": "i-dx",
+     "text": [
+      {
+       "text": "Diagnosis:",
+       "bold": true
+      },
+      {
+       "text": " CMV PCR on "
+      },
+      {
+       "text": "urine or saliva within the first 3 weeks",
+       "bold": true
+      },
+      {
+       "text": " (confirm a saliva positive with urine, as breast milk can contaminate saliva). After 3 weeks, a positive test may be postnatal infection; a stored newborn dried blood spot can settle it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-cmv-cong-rx",
+   "content": [
+    {
+     "text": "Babies with symptomatic congenital CMV get oral valganciclovir 16 mg/kg twice daily for 6 months",
+     "bold": true
+    },
+    {
+     "text": ", started within the first month. It improves hearing and developmental outcomes. Watch the neutrophil count. Every infected baby, symptomatic or not, needs "
+    },
+    {
+     "text": "repeated hearing tests",
+     "bold": true
+    },
+    {
+     "text": " through early childhood."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-cmv-preg-trap",
+   "title": "Where people go wrong: CMV in pregnancy",
+   "content": [
+    {
+     "text": "A positive CMV IgM in pregnancy does not prove a recent infection: IgM persists for months and appears with reactivation. Check "
+    },
+    {
+     "text": "IgG avidity",
+     "bold": true,
+     "concept": "igg-avidity"
+    },
+    {
+     "text": ": low avidity points to a primary infection in the last few months. When a "
+    },
+    {
+     "text": "primary infection is confirmed in the first trimester or around conception",
+     "bold": true
+    },
+    {
+     "text": ", current consensus advises "
+    },
+    {
+     "text": "high-dose valaciclovir (8 g a day)",
+     "bold": true
+    },
+    {
+     "text": " to reduce fetal infection, with specialist fetal medicine follow-up; amniocentesis after 20 weeks (and at least 8 weeks after maternal infection) shows whether the fetus is infected. Hygiene (no sharing of cutlery with toddlers, handwashing after nappies) is the main prevention."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-cmv-congenital",
+   "questionId": "q-cmv-congenital"
+  },
+  {
+   "type": "heading",
+   "id": "h-cmv-hhv",
+   "level": 1,
+   "text": "HHV-6, HHV-7 and HHV-8",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-cmv-roseola",
+   "content": [
+    {
+     "text": "HHV-6B causes roseola infantum",
+     "bold": true
+    },
+    {
+     "text": " (exanthem subitum, sixth disease), usually between "
+    },
+    {
+     "text": "6 months and 2 years",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Three to five days of high fever",
+     "bold": true
+    },
+    {
+     "text": " in a well-looking infant end suddenly, and then a "
+    },
+    {
+     "text": "pink maculopapular rash",
+     "bold": true
+    },
+    {
+     "text": " appears on the trunk and neck "
+    },
+    {
+     "text": "as the fever goes",
+     "bold": true
+    },
+    {
+     "text": ". Febrile seizures are common and HHV-6 is a frequent cause of a first febrile seizure. "
+    },
+    {
+     "text": "HHV-7",
+     "bold": true
+    },
+    {
+     "text": " causes a similar illness, sometimes a second roseola, and has been linked to pityriasis rosea."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-cmv-hhv6",
+   "content": [
+    {
+     "text": "After transplant, HHV-6B reactivates in many allogeneic stem-cell recipients, especially after "
+    },
+    {
+     "text": "cord-blood transplant",
+     "bold": true
+    },
+    {
+     "text": ". It can cause "
+    },
+    {
+     "text": "post-transplant limbic encephalitis",
+     "bold": true
+    },
+    {
+     "text": " within 2 to 6 weeks: confusion, "
+    },
+    {
+     "text": "short-term memory loss",
+     "bold": true
+    },
+    {
+     "text": ", seizures and "
+    },
+    {
+     "text": "SIADH",
+     "bold": true
+    },
+    {
+     "text": ", with medial temporal changes on MRI and HHV-6 DNA in the CSF. Treat with "
+    },
+    {
+     "text": "foscarnet or ganciclovir",
+     "bold": true
+    },
+    {
+     "text": ". HHV-6 reactivation also accompanies "
+    },
+    {
+     "text": "DRESS",
+     "bold": true
+    },
+    {
+     "text": " (drug reaction with eosinophilia and systemic symptoms)."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-cmv-cihhv6-trap",
+   "title": "Where people go wrong: treating a test result",
+   "content": [
+    {
+     "text": "About 1% of people carry "
+    },
+    {
+     "text": "chromosomally integrated HHV-6 (ciHHV-6)",
+     "bold": true
+    },
+    {
+     "text": ": the viral genome sits in a chromosome and is inherited, so "
+    },
+    {
+     "text": "every nucleated cell carries it",
+     "bold": true
+    },
+    {
+     "text": ". Their whole-blood HHV-6 DNA is "
+    },
+    {
+     "text": "persistently very high",
+     "bold": true
+    },
+    {
+     "text": " (often a million copies per mL or more) and present in hair follicles and nails, with no disease. Before giving toxic antivirals to a well transplant recipient with a 'high HHV-6 load', "
+    },
+    {
+     "text": "consider ciHHV-6",
+     "bold": true
+    },
+    {
+     "text": "; a hair-follicle or nail PCR confirms it."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-cmv-roseola",
+   "questionId": "q-cmv-roseola"
+  },
+  {
+   "type": "text",
+   "id": "b-cmv-hhv8",
+   "content": [
+    {
+     "text": "HHV-8 (Kaposi sarcoma herpesvirus, KSHV)",
+     "bold": true
+    },
+    {
+     "text": " causes three diseases: "
+    },
+    {
+     "text": "Kaposi sarcoma",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "primary effusion lymphoma",
+     "bold": true
+    },
+    {
+     "text": " (a lymphoma growing in a pleural, pericardial or peritoneal fluid with no mass) and "
+    },
+    {
+     "text": "multicentric Castleman disease",
+     "bold": true
+    },
+    {
+     "text": " (fever, nodes, a large spleen, cytopenias and high IL-6, partly from a viral IL-6). It spreads mainly in saliva. Kaposi sarcoma has four settings: "
+    },
+    {
+     "text": "classic",
+     "bold": true
+    },
+    {
+     "text": " (older men of Mediterranean or Jewish descent, slow, on the legs), "
+    },
+    {
+     "text": "endemic",
+     "bold": true
+    },
+    {
+     "text": " (sub-Saharan Africa), "
+    },
+    {
+     "text": "AIDS-associated",
+     "bold": true
+    },
+    {
+     "text": " (most aggressive, mainly in men who have sex with men) and "
+    },
+    {
+     "text": "iatrogenic",
+     "bold": true
+    },
+    {
+     "text": " (transplant recipients)."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-cmv-ks",
+   "caption": "Kaposi sarcoma: what to recognise and do",
+   "rowHeaders": true,
+   "columns": [
+    "Aspect",
+    "Points"
+   ],
+   "rows": [
+    {
+     "id": "r-look",
+     "cells": [
+      [
+       {
+        "text": "Look",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Purple, red or brown "
+       },
+       {
+        "text": "macules, plaques or nodules",
+        "bold": true
+       },
+       {
+        "text": ", often on the legs, face and "
+       },
+       {
+        "text": "hard palate",
+        "bold": true
+       },
+       {
+        "text": "; lymphoedema; GI bleeding; lung disease with breathlessness and bloody effusions"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-path",
+     "cells": [
+      [
+       {
+        "text": "Biopsy",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Spindle cells forming "
+       },
+       {
+        "text": "slit-like vascular spaces",
+        "bold": true
+       },
+       {
+        "text": " with extravasated red cells; "
+       },
+       {
+        "text": "LANA-1 (HHV-8) immunostain",
+        "bold": true
+       },
+       {
+        "text": " positive"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hiv",
+     "cells": [
+      [
+       {
+        "text": "AIDS-associated",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "ART for all",
+        "bold": true
+       },
+       {
+        "text": "; limited disease may regress with ART alone. Extensive or visceral disease: "
+       },
+       {
+        "text": "liposomal doxorubicin",
+        "bold": true
+       },
+       {
+        "text": " or paclitaxel with ART"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tx",
+     "cells": [
+      [
+       {
+        "text": "Transplant",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Reduce immunosuppression",
+        "bold": true
+       },
+       {
+        "text": " and switch the calcineurin inhibitor to "
+       },
+       {
+        "text": "sirolimus",
+        "bold": true
+       },
+       {
+        "text": ", which also has anti-KS activity"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-cmv-india",
+   "content": [
+    {
+     "text": "CMV is near-universal in Indian adults",
+     "bold": true
+    },
+    {
+     "text": ": seroprevalence studies in pregnant women and blood donors from several Indian cities find well over 90% are IgG positive. So most congenital CMV in India follows "
+    },
+    {
+     "text": "reinfection or reactivation",
+     "bold": true
+    },
+    {
+     "text": ", maternal serology screening is not useful, and "
+    },
+    {
+     "text": "newborn hearing screening",
+     "bold": true
+    },
+    {
+     "text": " (part of "
+    },
+    {
+     "text": "newborn screening",
+     "concept": "newborn-screening"
+    },
+    {
+     "text": " under the Rashtriya Bal Swasthya Karyakram) is the way to find affected children. "
+    },
+    {
+     "text": "CMV retinitis",
+     "bold": true
+    },
+    {
+     "text": " remains a leading cause of blindness in Indians with advanced HIV who start ART late; a dilated eye examination is advised for anyone with a CD4 count below 50/microL, and "
+    },
+    {
+     "text": "intravitreal ganciclovir",
+     "bold": true
+    },
+    {
+     "text": " is widely used because it is cheap and acts quickly. "
+    },
+    {
+     "text": "Kaposi sarcoma is rare in India",
+     "bold": true
+    },
+    {
+     "text": ", even in advanced HIV, in keeping with low HHV-8 seroprevalence; a purple nodule in an Indian patient with HIV more often turns out to be "
+    },
+    {
+     "text": "bacillary angiomatosis",
+     "concept": "bacillary-angiomatosis"
+    },
+    {
+     "text": ", a fungal infection or another tumour, so biopsy before treating."
+    }
+   ],
+   "sources": [
+    "NACO National Guidelines for HIV Care and Treatment 2021",
+    "MoHFW Rashtriya Bal Swasthya Karyakram operational guidelines (newborn hearing screening)",
+    "Indian CMV seroprevalence studies in pregnant women and blood donors"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-cmv-cihhv6",
+   "questionId": "q-cmv-cihhv6"
+  },
+  {
+   "type": "question",
+   "id": "b-q-cmv-ks",
+   "questionId": "q-cmv-ks"
+  },
+  {
+   "type": "summary",
+   "id": "b-cmv-summary",
+   "points": [
+    {
+     "id": "p-latent",
+     "text": [
+      {
+       "text": "CMV: beta-herpesvirus, latent in myeloid cells, owl's eye inclusions; disease when T cells fail."
+      }
+     ]
+    },
+    {
+     "id": "p-mono",
+     "text": [
+      {
+       "text": "Healthy host: heterophile-negative mono with few nodes; no antivirals."
+      }
+     ]
+    },
+    {
+     "id": "p-risk",
+     "text": [
+      {
+       "text": "SOT highest risk D+/R-; allo-HSCT highest risk R+."
+      }
+     ]
+    },
+    {
+     "id": "p-prev",
+     "text": [
+      {
+       "text": "Prevent by prophylaxis (valganciclovir; letermovir) or pre-emptive weekly PCR."
+      }
+     ]
+    },
+    {
+     "id": "p-leter",
+     "text": [
+      {
+       "text": "Letermovir: terminase inhibitor, no marrow toxicity, no HSV cover, prophylaxis only."
+      }
+     ]
+    },
+    {
+     "id": "p-rx",
+     "text": [
+      {
+       "text": "Treat: valganciclovir 900 twice daily or IV ganciclovir 5 mg/kg twice daily. Resistance: UL97 (ganciclovir), UL54 (cross). Maribavir for refractory."
+      }
+     ]
+    },
+    {
+     "id": "p-eye",
+     "text": [
+      {
+       "text": "Retinitis at CD4 below 50: painless, haemorrhagic necrosis; valganciclovir, intravitreal for sight-threatening, ART in 2 weeks."
+      }
+     ]
+    },
+    {
+     "id": "p-cong",
+     "text": [
+      {
+       "text": "Congenital CMV: commonest congenital infection, hearing loss; urine PCR in 3 weeks; valganciclovir 6 months if symptomatic."
+      }
+     ]
+    },
+    {
+     "id": "p-hhv",
+     "text": [
+      {
+       "text": "HHV-6: roseola, post-HSCT encephalitis, ciHHV-6. HHV-8: Kaposi, PEL, multicentric Castleman."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-cmv-mono",
+   "stem": "A 32-year-old has had fever and tiredness for 3 weeks. There is no pharyngitis and only small nodes. ALT is 110 U/L, the film shows atypical lymphocytes, and the Monospot is negative twice. HIV tests are negative. What is the likeliest cause?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cytomegalovirus"
+    },
+    {
+     "key": "B",
+     "text": "Epstein-Barr virus"
+    },
+    {
+     "key": "C",
+     "text": "Streptococcal pharyngitis"
+    },
+    {
+     "key": "D",
+     "text": "Acute hepatitis A"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "EBV is the usual cause of mononucleosis, but sore throat and nodes are prominent and the Monospot is usually positive by 3 weeks.",
+     "C": "There is no sore throat and the picture is weeks long.",
+     "D": "Hepatitis A gives far higher transaminases and jaundice, not atypical lymphocytes for weeks."
+    },
+    "whyRight": "CMV mononucleosis is heterophile negative, with prolonged fever, few nodes and little pharyngitis, mild hepatitis and atypical lymphocytes.",
+    "memoryCues": [
+     "Mono without throat or nodes, Monospot negative: CMV."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Monospot positive, throat sore.",
+     "C": "No pharyngitis.",
+     "D": "Different picture."
+    },
+    "references": [
+     {
+      "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (CMV section)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "CMV",
+    "mononucleosis"
+   ],
+   "teaches": [
+    "b-cmv-mono",
+    "b-cmv-hetneg-pearl"
+   ]
+  },
+  {
+   "id": "q-cmv-donor",
+   "stem": "Which kidney transplant recipient is at the highest risk of CMV disease?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Donor CMV IgG positive, recipient negative"
+    },
+    {
+     "key": "B",
+     "text": "Donor negative, recipient positive"
+    },
+    {
+     "key": "C",
+     "text": "Donor positive, recipient positive"
+    },
+    {
+     "key": "D",
+     "text": "Donor negative, recipient negative"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Recipient-positive is the highest-risk group in stem-cell transplant, not solid-organ transplant.",
+     "C": "Seropositive recipients have intermediate risk: they have some immunity.",
+     "D": "With neither carrying the virus the risk is lowest."
+    },
+    "whyRight": "In solid-organ transplant, a naive recipient receiving a seropositive organ (D+/R-) has the highest risk and gets prophylaxis.",
+    "memoryCues": [
+     "Organ brings the virus to a naive host: D+/R-."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "HSCT high-risk group.",
+     "C": "Intermediate.",
+     "D": "Lowest."
+    },
+    "references": [
+     {
+      "source": "Kotton CN et al. Fourth International Consensus Guidelines on CMV in Solid Organ Transplantation, Transplantation 2025"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "CMV",
+    "transplant"
+   ],
+   "teaches": [
+    "b-cmv-risk"
+   ],
+   "concepts": [
+    "cytomegalovirus"
+   ]
+  },
+  {
+   "id": "q-cmv-letermovir",
+   "stem": "A CMV-seropositive patient starts letermovir prophylaxis after allogeneic stem-cell transplant. Which drug must be continued alongside it?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Acyclovir or valacyclovir"
+    },
+    {
+     "key": "B",
+     "text": "Valganciclovir"
+    },
+    {
+     "key": "C",
+     "text": "Foscarnet"
+    },
+    {
+     "key": "D",
+     "text": "Maribavir"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Valganciclovir is a CMV drug, but adding it defeats the purpose of avoiding marrow toxicity.",
+     "C": "Foscarnet is for treatment of resistant CMV, not routine prophylaxis.",
+     "D": "Maribavir treats refractory CMV; it is not added to prophylaxis."
+    },
+    "whyRight": "Letermovir has no activity against HSV or VZV, so acyclovir or valacyclovir prophylaxis continues.",
+    "memoryCues": [
+     "Letermovir covers CMV only: keep acyclovir."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Marrow toxic.",
+     "C": "Treatment drug.",
+     "D": "Treatment drug."
+    },
+    "references": [
+     {
+      "source": "Ljungman P et al. ECIL-7 guidelines on CMV in haematopoietic cell transplantation and leukaemia, Lancet Infect Dis 2019"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "CMV",
+    "letermovir"
+   ],
+   "teaches": [
+    "b-cmv-letermovir"
+   ]
+  },
+  {
+   "id": "q-cmv-maribavir",
+   "stem": "A kidney transplant recipient has CMV viraemia that keeps rising after 3 weeks of full-dose IV ganciclovir. Genotyping shows a UL97 mutation and no UL54 mutation. His creatinine is rising. Which is the most suitable drug?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Maribavir"
+    },
+    {
+     "key": "B",
+     "text": "Foscarnet"
+    },
+    {
+     "key": "C",
+     "text": "Cidofovir"
+    },
+    {
+     "key": "D",
+     "text": "Letermovir"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Foscarnet works against UL97-mutant virus, but its nephrotoxicity is a problem with a failing graft.",
+     "C": "Cidofovir also works against UL97 mutants but is highly nephrotoxic.",
+     "D": "Letermovir is licensed for prophylaxis, not treatment of active infection."
+    },
+    "whyRight": "Maribavir is licensed for refractory or resistant post-transplant CMV and spares the kidney and marrow; do not give it with ganciclovir, which it antagonises.",
+    "memoryCues": [
+     "Refractory CMV, kidney at risk: maribavir."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Nephrotoxic.",
+     "C": "Nephrotoxic.",
+     "D": "Prophylaxis only."
+    },
+    "references": [
+     {
+      "source": "Kotton CN et al. Fourth International Consensus Guidelines on CMV in Solid Organ Transplantation, Transplantation 2025"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "CMV",
+    "resistance"
+   ],
+   "teaches": [
+    "b-cmv-drugs",
+    "b-cmv-resist-pearl"
+   ]
+  },
+  {
+   "id": "q-cmv-retinitis",
+   "stem": "A man with HIV, CD4 count 28/microL, not on ART, has floaters in his right eye. The eye is not red or painful. The fundus shows white retinal necrosis with haemorrhages along the vessels, away from the fovea. What is the best plan?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Oral valganciclovir induction, then start ART within 2 weeks"
+    },
+    {
+     "key": "B",
+     "text": "Topical steroid drops"
+    },
+    {
+     "key": "C",
+     "text": "Start ART alone and review in 3 months"
+    },
+    {
+     "key": "D",
+     "text": "IV acyclovir"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Steroids treat uveitis, but this is a viral retinitis; steroids alone would let it spread.",
+     "C": "ART restores immunity slowly; the retina is destroyed before that without antivirals.",
+     "D": "Acyclovir treats acute retinal necrosis from HSV or VZV, which is painful with a red eye; CMV needs ganciclovir."
+    },
+    "whyRight": "CMV retinitis at CD4 below 50 is treated with valganciclovir 900 mg twice daily for 14 to 21 days, intravitreal therapy if sight-threatening, and ART within 2 weeks.",
+    "memoryCues": [
+     "Pizza pie fundus, CD4 under 50: valganciclovir, then ART."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Wrong treatment.",
+     "C": "Too slow.",
+     "D": "Wrong virus."
+    },
+    "references": [
+     {
+      "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (CMV section)"
+     },
+     {
+      "source": "NACO National Guidelines for HIV Care and Treatment 2021"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "CMV",
+    "retinitis"
+   ],
+   "teaches": [
+    "b-cmv-retinitis",
+    "b-cmv-retinitis-rx"
+   ],
+   "concepts": [
+    "cmv-retinitis"
+   ]
+  },
+  {
+   "id": "q-cmv-congenital",
+   "stem": "A 10-day-old baby fails the newborn hearing screen. He has microcephaly, petechiae and a large liver; cranial ultrasound shows periventricular calcification. What is the best next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Urine CMV PCR, and if positive, oral valganciclovir for 6 months"
+    },
+    {
+     "key": "B",
+     "text": "Toxoplasma serology and spiramycin"
+    },
+    {
+     "key": "C",
+     "text": "Wait for a repeat hearing test at 6 months"
+    },
+    {
+     "key": "D",
+     "text": "Maternal CMV IgM"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Toxoplasmosis also calcifies the brain, but scattered rather than periventricular, and hearing loss points to CMV.",
+     "C": "Waiting misses the 3-week window for diagnosis and the first month for treatment.",
+     "D": "Maternal IgM does not prove or exclude infection of the baby."
+    },
+    "whyRight": "Periventricular calcification, microcephaly and hearing loss suggest congenital CMV. Confirm with urine PCR before 3 weeks; treat symptomatic babies with valganciclovir 16 mg/kg twice daily for 6 months.",
+    "memoryCues": [
+     "Periventricular calcium and deafness: CMV."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Toxo pattern differs.",
+     "C": "Misses window.",
+     "D": "Does not diagnose baby."
+    },
+    "references": [
+     {
+      "source": "Leruez-Ville M et al. Congenital CMV: consensus recommendations, Lancet Reg Health Eur 2024"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "congenital CMV"
+   ],
+   "teaches": [
+    "b-cmv-cong-signs",
+    "b-cmv-cong-rx"
+   ]
+  },
+  {
+   "id": "q-cmv-roseola",
+   "stem": "A 10-month-old had a temperature of 40 C for 3 days while playful between fevers. On day 4 the fever ended and a pink rash appeared on the trunk. What is the cause?",
+   "options": [
+    {
+     "key": "A",
+     "text": "HHV-6B"
+    },
+    {
+     "key": "B",
+     "text": "Measles virus"
+    },
+    {
+     "key": "C",
+     "text": "Parvovirus B19"
+    },
+    {
+     "key": "D",
+     "text": "Rubella virus"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Measles has a rash too, but it appears at the height of the fever with cough, coryza and conjunctivitis.",
+     "C": "Parvovirus gives slapped cheeks and a lacy limb rash, without days of high fever.",
+     "D": "Rubella comes with posterior nodes and a mild fever at the same time as the rash."
+    },
+    "whyRight": "Roseola: high fever for 3 to 5 days, then a truncal rash as the fever goes. HHV-6B is the main cause.",
+    "memoryCues": [
+     "Fever goes, rash comes: roseola."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Rash with fever.",
+     "C": "Slapped cheek.",
+     "D": "Mild fever, nodes."
+    },
+    "references": [
+     {
+      "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (CMV section)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "HHV-6",
+    "roseola"
+   ],
+   "teaches": [
+    "b-cmv-roseola"
+   ]
+  },
+  {
+   "id": "q-cmv-cihhv6",
+   "stem": "A well kidney transplant recipient has a whole-blood HHV-6 DNA load of 4 million copies/mL on every test for 6 months. He has no symptoms. What is the most likely explanation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Chromosomally integrated HHV-6"
+    },
+    {
+     "key": "B",
+     "text": "HHV-6 encephalitis"
+    },
+    {
+     "key": "C",
+     "text": "Laboratory contamination"
+    },
+    {
+     "key": "D",
+     "text": "Drug-resistant HHV-6"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "HHV-6 encephalitis causes confusion and memory loss, mostly after stem-cell transplant; he is well.",
+     "C": "Contamination would not give the same high value on every sample for months.",
+     "D": "Resistance implies treatment and disease; he has neither."
+    },
+    "whyRight": "About 1% of people inherit HHV-6 integrated in a chromosome, so every cell carries it and the load stays very high with no illness. A hair-follicle PCR confirms; no antivirals.",
+    "memoryCues": [
+     "Sky-high, steady HHV-6 in a well patient: ciHHV-6."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "He is well.",
+     "C": "Steady values.",
+     "D": "No disease."
+    },
+    "references": [
+     {
+      "source": "Ljungman P et al. ECIL-7 guidelines on CMV in haematopoietic cell transplantation and leukaemia, Lancet Infect Dis 2019"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "HHV-6"
+   ],
+   "teaches": [
+    "b-cmv-cihhv6-trap"
+   ]
+  },
+  {
+   "id": "q-cmv-ks",
+   "stem": "A kidney transplant recipient on tacrolimus, mycophenolate and prednisolone develops several purple plaques on both legs. Biopsy shows spindle cells with slit-like vessels and LANA-1 staining. What is the first step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Reduce immunosuppression and switch tacrolimus to sirolimus"
+    },
+    {
+     "key": "B",
+     "text": "Start valganciclovir"
+    },
+    {
+     "key": "C",
+     "text": "Wide surgical excision of every lesion"
+    },
+    {
+     "key": "D",
+     "text": "Increase prednisolone"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Valganciclovir is active against herpesviruses but does not treat established Kaposi sarcoma.",
+     "C": "Excision does not deal with the cause; new lesions keep appearing.",
+     "D": "More immunosuppression makes Kaposi sarcoma grow."
+    },
+    "whyRight": "Transplant Kaposi sarcoma is driven by immunosuppression. Reduce it and switch to sirolimus, which also inhibits KS growth.",
+    "memoryCues": [
+     "Transplant KS: less immunosuppression, sirolimus."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not KS treatment.",
+     "C": "Misses the cause.",
+     "D": "Worsens KS."
+    },
+    "references": [
+     {
+      "source": "Kotton CN et al. Fourth International Consensus Guidelines on CMV in Solid Organ Transplantation, Transplantation 2025"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "HHV-8",
+    "Kaposi"
+   ],
+   "teaches": [
+    "b-cmv-ks"
+   ],
+   "concepts": [
+    "kaposi-sarcoma"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-cmv-owl",
+   "front": "Histology of CMV-infected cells?",
+   "back": "Large cells with an intranuclear 'owl's eye' inclusion.",
+   "sourceBlockId": "b-cmv-virus",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-latent",
+   "front": "Where does CMV stay latent?",
+   "back": "Monocytes, macrophages and their marrow precursors.",
+   "sourceBlockId": "b-cmv-virus",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-mono",
+   "front": "CMV mononucleosis differs from EBV how?",
+   "back": "Heterophile negative; little sore throat; few nodes.",
+   "sourceBlockId": "b-cmv-mono",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-avidity",
+   "front": "Low CMV IgG avidity means?",
+   "back": "Primary infection within about 3 months.",
+   "sourceBlockId": "b-cmv-tests",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-colitis",
+   "front": "Diagnose CMV colitis how?",
+   "back": "Endoscopic biopsy with immunohistochemistry; blood PCR may be negative.",
+   "sourceBlockId": "b-cmv-colitis-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-sotrisk",
+   "front": "Highest CMV risk in organ transplant?",
+   "back": "D+/R-.",
+   "sourceBlockId": "b-cmv-risk",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-hsctrisk",
+   "front": "Highest CMV risk in allogeneic HSCT?",
+   "back": "Seropositive recipient (R+).",
+   "sourceBlockId": "b-cmv-risk",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-leter",
+   "front": "Letermovir target and gap?",
+   "back": "Terminase (UL56); no HSV or VZV cover; prophylaxis only.",
+   "sourceBlockId": "b-cmv-letermovir",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-fos",
+   "front": "Foscarnet toxicity?",
+   "back": "Nephrotoxicity; low Ca, Mg, K, phosphate; genital ulcers.",
+   "sourceBlockId": "b-cmv-drugs",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-ul97",
+   "front": "UL97 vs UL54 mutation?",
+   "back": "UL97: ganciclovir only. UL54: can cross-resist with foscarnet and cidofovir.",
+   "sourceBlockId": "b-cmv-resist-pearl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-retcd4",
+   "front": "CD4 count for CMV retinitis?",
+   "back": "Below 50/microL.",
+   "sourceBlockId": "b-cmv-retinitis",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-retstop",
+   "front": "Stop CMV retinitis maintenance when?",
+   "back": "CD4 above 100 for 3 to 6 months, lesions inactive.",
+   "sourceBlockId": "b-cmv-retinitis-rx",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-cong",
+   "front": "Leading non-genetic cause of childhood sensorineural hearing loss?",
+   "back": "Congenital CMV.",
+   "sourceBlockId": "b-cmv-congenital",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-congdx",
+   "front": "Diagnose congenital CMV?",
+   "back": "Urine or saliva CMV PCR within 3 weeks of birth.",
+   "sourceBlockId": "b-cmv-cong-signs",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-congrx",
+   "front": "Treatment of symptomatic congenital CMV?",
+   "back": "Valganciclovir 16 mg/kg twice daily for 6 months.",
+   "sourceBlockId": "b-cmv-cong-rx",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-roseola",
+   "front": "Roseola: virus and pattern?",
+   "back": "HHV-6B; 3 to 5 days of high fever, rash as fever falls.",
+   "sourceBlockId": "b-cmv-roseola",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-ci",
+   "front": "Chromosomally integrated HHV-6?",
+   "back": "About 1%; persistently very high HHV-6 DNA; no disease.",
+   "sourceBlockId": "b-cmv-cihhv6-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-hhv8",
+   "front": "Diseases of HHV-8?",
+   "back": "Kaposi sarcoma, primary effusion lymphoma, multicentric Castleman.",
+   "sourceBlockId": "b-cmv-hhv8",
+   "kind": "manual"
+  },
+  {
+   "id": "c-cmv-kstx",
+   "front": "Kaposi sarcoma after transplant: drug switch?",
+   "back": "Calcineurin inhibitor to sirolimus.",
+   "sourceBlockId": "b-cmv-ks",
+   "kind": "manual"
+  }
+ ]
 }

@@ -47,6 +47,48 @@
     "q-cx-iiic1",
     "q-cx-figo-ia2"
   ],
+  "concepts": [
+    {
+      "slug": "ro-hpv-cervical-cancer",
+      "name": "High-risk HPV",
+      "definition": [
+        {
+          "text": "Persistent infection causes almost every cervical cancer; types 16 and 18 cause about 70%. E6 sends p53 for degradation and E7 binds pRb, which is why tumour cells over-express p16."
+        }
+      ],
+      "block": "b-cx-hpv"
+    },
+    {
+      "slug": "ro-figo-2018-cervix",
+      "name": "FIGO 2018 cervical staging",
+      "definition": [
+        {
+          "text": "Cervical staging that allows imaging and pathology at every stage. Pelvic nodes are IIIC1 and para-aortic nodes IIIC2 (suffix r or p), and IB3 is a tumour over 4 cm. LVSI does not change the stage."
+        }
+      ],
+      "block": "b-cx-figo-change"
+    },
+    {
+      "slug": "ro-transformation-zone",
+      "name": "Transformation zone",
+      "definition": [
+        {
+          "text": "The area of the cervix where columnar epithelium is replaced by squamous metaplasia, and where cervical cancer starts. CIN there takes 10 to 20 years on average to become invasive."
+        }
+      ],
+      "block": "b-cx-tz"
+    },
+    {
+      "slug": "ro-bullous-oedema",
+      "name": "Bullous oedema of the bladder",
+      "definition": [
+        {
+          "text": "Bladder base swelling from lymphatic obstruction, common in bulky IIB and IIIB cervical cancer. It is not mucosal invasion: without a positive biopsy the tumour is not stage IVA."
+        }
+      ],
+      "block": "b-cx-bullous-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -100,7 +142,12 @@
           "text": " and sends it for degradation, and "
         },
         {
-          "text": "E7 binds the retinoblastoma protein (pRb)",
+          "text": "E7",
+          "bold": true,
+          "concept": "ro-hpv-e6-e7"
+        },
+        {
+          "text": " binds the retinoblastoma protein (pRb)",
           "bold": true
         },
         {
@@ -328,7 +375,14 @@
           "bold": true
         },
         {
-          "text": " is rare but spreads early and widely; it is treated with etoposide and platinum, like small cell lung cancer, alongside local therapy. Stage it with PET-CT and a brain MRI; prophylactic cranial irradiation is not given, because brain spread without lung metastases is rare."
+          "text": " is rare but spreads early and widely; it is treated with etoposide and platinum, like small cell lung cancer, alongside local therapy. Stage it with PET-CT and a brain MRI; "
+        },
+        {
+          "text": "prophylactic cranial irradiation",
+          "concept": "ro-prophylactic-cranial-irradiation"
+        },
+        {
+          "text": " is not given, because brain spread without lung metastases is rare."
         }
       ]
     },
@@ -533,7 +587,12 @@
           "text": ", with IB3 for tumours larger than 4 cm. Horizontal spread no longer counts in stage IA, and "
         },
         {
-          "text": "lymphovascular space invasion does not change the stage",
+          "text": "lymphovascular space invasion",
+          "bold": true,
+          "concept": "ro-lvsi-endometrial"
+        },
+        {
+          "text": " does not change the stage",
           "bold": true
         },
         {
@@ -1314,7 +1373,14 @@
           "bold": true
         },
         {
-          "text": ": a raised pretreatment SCC antigen goes with higher stage and nodal disease, and a level that stays raised after treatment, or HPV circulating tumour DNA still found after chemoradiation, signals a high risk of relapse."
+          "text": ": a raised pretreatment SCC antigen goes with higher stage and nodal disease, and a level that stays raised after treatment, or "
+        },
+        {
+          "text": "HPV circulating tumour DNA",
+          "concept": "ro-hpv-dna"
+        },
+        {
+          "text": " still found after chemoradiation, signals a high risk of relapse."
         }
       ]
     },
@@ -1471,6 +1537,9 @@
       ],
       "teaches": [
         "b-cx-hpv"
+      ],
+      "concepts": [
+        "ro-hpv-cervical-cancer"
       ]
     },
     {
@@ -1634,6 +1703,9 @@
       "teaches": [
         "b-cx-figo-change",
         "b-cx-figo-table"
+      ],
+      "concepts": [
+        "ro-figo-2018-cervix"
       ]
     },
     {
@@ -1745,6 +1817,9 @@
       "teaches": [
         "b-cx-pelvic-wall",
         "b-cx-bullous-trap"
+      ],
+      "concepts": [
+        "ro-bullous-oedema"
       ]
     },
     {

@@ -49,6 +49,48 @@
     "q-rectal-sto",
     "q-rectal-crm"
   ],
+  "concepts": [
+    {
+      "slug": "ro-circumferential-resection-margin",
+      "name": "Circumferential resection margin (rectum)",
+      "definition": [
+        {
+          "text": "Distance from tumour to the surgeon's plane, the mesorectal fascia. Tumour, a deposit or an involved node within 1 mm on MRI means a threatened margin, which guides neoadjuvant choice."
+        }
+      ],
+      "block": "b-rectal-mri"
+    },
+    {
+      "slug": "ro-emvi",
+      "name": "Extramural venous invasion (EMVI)",
+      "definition": [
+        {
+          "text": "Rectal cancer growing into veins outside the bowel wall, reported on staging MRI. It predicts local or distant failure, so it weighs in the choice of neoadjuvant treatment."
+        }
+      ],
+      "block": "b-rectal-mri"
+    },
+    {
+      "slug": "ro-total-mesorectal-excision",
+      "name": "Total mesorectal excision (TME)",
+      "definition": [
+        {
+          "text": "Removal of the rectum and its mesorectum as one intact package by sharp dissection between the pelvic fascial planes. Local recurrence fell from 15 to 30% or more to 5 to 10%."
+        }
+      ],
+      "block": "b-rectal-tme"
+    },
+    {
+      "slug": "ro-abdominoperineal-resection",
+      "name": "Abdominoperineal resection (APR)",
+      "definition": [
+        {
+          "text": "Removes the rectum and anus and leaves a permanent colostomy; needed when tumour invades the sphincters or levators. Preoperative radiation roughly doubles perineal wound problems."
+        }
+      ],
+      "block": "b-rectal-lar-apr"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -354,7 +396,14 @@
               "bold": true
             },
             {
-              "text": " at the tumour edges if organ preservation is possible; it marks the scar later."
+              "text": " at the tumour edges if "
+            },
+            {
+              "text": "organ preservation",
+              "concept": "ro-organ-preservation"
+            },
+            {
+              "text": " is possible; it marks the scar later."
             }
           ]
         },
@@ -424,7 +473,14 @@
           "id": "i7",
           "text": [
             {
-              "text": "Fertility counselling before pelvic radiation in younger patients (sperm banking, oocyte or embryo storage, ovarian transposition)."
+              "text": "Fertility counselling before pelvic radiation in younger patients (sperm banking, oocyte or embryo storage, "
+            },
+            {
+              "text": "ovarian transposition",
+              "concept": "ro-ovarian-transposition"
+            },
+            {
+              "text": ")."
             }
           ]
         }
@@ -726,7 +782,11 @@
             ],
             [
               {
-                "text": "Short-course RT or CRT, or chemotherapy first with selective RT (PROSPECT)"
+                "text": "Short-course RT",
+                "concept": "ro-short-course-radiotherapy"
+              },
+              {
+                "text": " or CRT, or chemotherapy first with selective RT (PROSPECT)"
               }
             ]
           ]
@@ -996,7 +1056,14 @@
           "bold": true
         },
         {
-          "text": ", JAMA 2015) could not show it was non-inferior to open surgery for a composite of a complete TME, a clear CRM and a clear distal margin; later survival and recurrence results were similar. "
+          "text": ", JAMA 2015) could not show it was "
+        },
+        {
+          "text": "non-inferior",
+          "concept": "ro-non-inferiority"
+        },
+        {
+          "text": " to open surgery for a composite of a complete TME, a clear CRM and a clear distal margin; later survival and recurrence results were similar. "
         },
         {
           "text": "Transanal TME",
@@ -1361,7 +1428,16 @@
       "id": "b-rectal-ci-pearl",
       "content": [
         {
-          "text": "Protracted infusion beat bolus 5-FU, and capecitabine copies the infusion.",
+          "text": "Protracted infusion beat bolus 5-FU, and ",
+          "bold": true
+        },
+        {
+          "text": "capecitabine",
+          "bold": true,
+          "concept": "ro-capecitabine-with-radiation"
+        },
+        {
+          "text": " copies the infusion.",
           "bold": true
         },
         {
@@ -1456,7 +1532,21 @@
           "bold": true
         },
         {
-          "text": " still had nodal disease after CRT. With modern MRI, an upper or mid-rectal cT3a to b N0 tumour with a clear CRM and no EMVI can go straight to TME (ESMO), or be treated with chemotherapy first and selective radiation (PROSPECT, see Rectal cancer neoadjuvant therapy: German trial, short course and TNT)."
+          "text": " still had nodal disease after CRT. With modern MRI, an upper or mid-rectal cT3a to b N0 tumour with a clear CRM and no EMVI can go straight to TME (ESMO), or be treated with chemotherapy first and selective radiation ("
+        },
+        {
+          "text": "PROSPECT",
+          "concept": "ro-prospect-trial"
+        },
+        {
+          "text": ", see Rectal cancer neoadjuvant therapy: German trial, short course and "
+        },
+        {
+          "text": "TNT",
+          "concept": "ro-total-neoadjuvant-therapy"
+        },
+        {
+          "text": ")."
         }
       ]
     },
@@ -1830,6 +1920,10 @@
       ],
       "teaches": [
         "b-rectal-mri"
+      ],
+      "concepts": [
+        "ro-circumferential-resection-margin",
+        "ro-emvi"
       ]
     },
     {
@@ -2089,6 +2183,9 @@
       ],
       "teaches": [
         "b-rectal-tme"
+      ],
+      "concepts": [
+        "ro-total-mesorectal-excision"
       ]
     },
     {

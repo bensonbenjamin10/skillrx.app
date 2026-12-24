@@ -46,6 +46,48 @@
     "q-tp-phd",
     "q-tp-dahanca"
   ],
+  "concepts": [
+    {
+      "slug": "ro-tumour-hypoxia",
+      "name": "Tumour hypoxia",
+      "definition": [
+        {
+          "text": "Low oxygen in a tumour, which predicts local failure and distant spread independently of stage. In cervical cancer a median pO2 of 10 mmHg or less did worse after surgery as well as radiation."
+        }
+      ],
+      "block": "b-tp-prog"
+    },
+    {
+      "slug": "ro-hypoxia-inducible-factor",
+      "name": "Hypoxia-inducible factor (HIF)",
+      "definition": [
+        {
+          "text": "Transcription factor that is destroyed in oxygen (through VHL) and switches on hypoxia response genes when oxygen falls. VHL loss keeps it on in clear cell renal cancer."
+        }
+      ],
+      "block": "b-tp-hif"
+    },
+    {
+      "slug": "ro-bevacizumab",
+      "name": "Bevacizumab (anti-VEGF)",
+      "definition": [
+        {
+          "text": "Antibody against VEGF-A. Reduces oedema and steroid need in brain radiation necrosis; no survival gain in glioblastoma. Risks: poor wound healing, bleeding, bowel perforation or fistula."
+        }
+      ],
+      "block": "b-tp-aat"
+    },
+    {
+      "slug": "ro-angiogenesis",
+      "name": "Tumour angiogenesis",
+      "definition": [
+        {
+          "text": "Growth of new vessels when pro-angiogenic factors such as VEGF-A outweigh inhibitors. Without it a tumour would stay about 1 to 2 mm across, the size oxygen diffusion can feed."
+        }
+      ],
+      "block": "b-tp-switch"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -384,7 +426,14 @@
           "bold": true
         },
         {
-          "text": ". The oxygen enhancement ratio and reoxygenation between fractions are taught in "
+          "text": ". The "
+        },
+        {
+          "text": "oxygen enhancement ratio",
+          "concept": "ro-oxygen-enhancement-ratio"
+        },
+        {
+          "text": " and reoxygenation between fractions are taught in "
         },
         {
           "text": "Fractionation radiobiology: the five Rs and the linear-quadratic model",
@@ -507,7 +556,14 @@
           "bold": true
         },
         {
-          "text": " works there (FDA 2021 for VHL disease, 2023 for advanced renal cancer); PI3K-mTOR and RAS signalling raise HIF-α translation."
+          "text": " works there (FDA 2021 for "
+        },
+        {
+          "text": "VHL disease",
+          "concept": "ro-von-hippel-lindau-disease"
+        },
+        {
+          "text": ", 2023 for advanced renal cancer); PI3K-mTOR and RAS signalling raise HIF-α translation."
         }
       ]
     },
@@ -710,7 +766,14 @@
               "bold": true
             },
             {
-              "text": " chronic hypoxia lowers homologous recombination and mismatch repair proteins (RAD51, BRCA1, MLH1), so mutations pile up."
+              "text": " chronic hypoxia lowers "
+            },
+            {
+              "text": "homologous recombination",
+              "concept": "ro-homologous-recombination"
+            },
+            {
+              "text": " and mismatch repair proteins (RAD51, BRCA1, MLH1), so mutations pile up."
             }
           ]
         },
@@ -757,7 +820,12 @@
       "id": "b-tp-csc",
       "content": [
         {
-          "text": "Stem-like cells sit where radiation works worst.",
+          "text": "Stem-like cells",
+          "bold": true,
+          "concept": "ro-cancer-stem-cells"
+        },
+        {
+          "text": " sit where radiation works worst.",
           "bold": true
         },
         {
@@ -1187,7 +1255,16 @@
                 "text": "Longer progression-free survival, no overall survival gain (AVAglio and RTOG 0825, NEJM 2014); see "
               },
               {
-                "text": "Glioblastoma: Stupp chemoradiation, short courses for older patients, TTFields and recurrence",
+                "text": "Glioblastoma: Stupp chemoradiation, short courses for older patients, ",
+                "bold": true
+              },
+              {
+                "text": "TTFields",
+                "bold": true,
+                "concept": "ro-ttfields"
+              },
+              {
+                "text": " and recurrence",
                 "bold": true
               }
             ]
@@ -1414,7 +1491,14 @@
             ],
             [
               {
-                "text": "Picked who gained from nimorazole (DAHANCA 5) and from carbogen-nicotinamide (BCON) in trial reanalyses"
+                "text": "Picked who gained from nimorazole (DAHANCA 5) and from carbogen-nicotinamide ("
+              },
+              {
+                "text": "BCON",
+                "concept": "ro-bcon-trial"
+              },
+              {
+                "text": ") in trial reanalyses"
               }
             ],
             [
@@ -1537,7 +1621,11 @@
           "cells": [
             [
               {
-                "text": "Carbogen plus nicotinamide"
+                "text": "Carbogen",
+                "concept": "ro-arcon-carbogen-nicotinamide"
+              },
+              {
+                "text": " plus nicotinamide"
               }
             ],
             [
@@ -1593,7 +1681,11 @@
             ],
             [
               {
-                "text": "Tirapazamine (HeadSTART, Rischin 2010); evofosfamide"
+                "text": "Tirapazamine",
+                "concept": "ro-tirapazamine"
+              },
+              {
+                "text": " (HeadSTART, Rischin 2010); evofosfamide"
               }
             ],
             [
@@ -1980,6 +2072,9 @@
       ],
       "teaches": [
         "b-tp-hif"
+      ],
+      "concepts": [
+        "ro-hypoxia-inducible-factor"
       ]
     },
     {
@@ -2152,6 +2247,9 @@
       ],
       "teaches": [
         "b-tp-aat"
+      ],
+      "concepts": [
+        "ro-bevacizumab"
       ]
     },
     {

@@ -48,6 +48,28 @@
     "q-eb-oblique",
     "q-eb-lead"
   ],
+  "concepts": [
+    {
+      "slug": "ro-eye-shield",
+      "name": "Internal eye shield",
+      "definition": [
+        {
+          "text": "Shield under the eyelid that protects the lens. A lead x-ray shield lets through about half the dose at 6 MeV electrons; tungsten shields stop electrons up to about 9 MeV."
+        }
+      ],
+      "block": "b-eb-eye"
+    },
+    {
+      "slug": "ro-skin-collimation",
+      "name": "Skin collimation for electrons",
+      "definition": [
+        {
+          "text": "Lead laid on the skin to give the sharpest possible electron field edge. Used for small fields (under about 4 cm) near critical structures such as the eye."
+        }
+      ],
+      "block": "b-eb-skin"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -61,14 +83,28 @@
       "id": "b-eb-ideal",
       "content": [
         {
-          "text": "An electron beam behaves as its water data promise only when it meets a "
+          "text": "An "
+        },
+        {
+          "text": "electron beam",
+          "concept": "ro-electron-beam"
+        },
+        {
+          "text": " behaves as its water data promise only when it meets a "
         },
         {
           "text": "flat surface at right angles",
           "bold": true
         },
         {
-          "text": " over uniform soft tissue: an even dose from the surface to R90 and the sharpest fall-off sideways and in depth. Three things spoil this in patients: "
+          "text": " over uniform soft tissue: an even dose from the surface to "
+        },
+        {
+          "text": "R90",
+          "concept": "ro-electron-range-rules"
+        },
+        {
+          "text": " and the sharpest fall-off sideways and in depth. Three things spoil this in patients: "
         },
         {
           "text": "oblique incidence",
@@ -439,7 +475,14 @@
           "bold": true
         },
         {
-          "text": " than in soft tissue. A chest wall plan calculated as if the patient were water shows the low isodoses ending at the pleura; with true lung density they run several centimetres into the lung. Even a low isodose matters: 40% of a 50 Gy course is 20 Gy, the level counted in the lung V20, so a water-only calculation can badly understate it. Surplus energy is the usual culprit. Every 1 MeV above what the target needs adds about "
+          "text": " than in soft tissue. A chest wall plan calculated as if the patient were water shows the low isodoses ending at the pleura; with true lung density they run several centimetres into the lung. Even a low isodose matters: 40% of a 50 Gy course is 20 Gy, the level counted in the "
+        },
+        {
+          "text": "lung V20",
+          "concept": "ro-lung-v20"
+        },
+        {
+          "text": ", so a water-only calculation can badly understate it. Surplus energy is the usual culprit. Every 1 MeV above what the target needs adds about "
         },
         {
           "text": "0.5 cm of tissue range",
@@ -634,7 +677,21 @@
           "bold": true
         },
         {
-          "text": "; and patients who may move. The lead must touch the skin and extend far enough, inside and outside the opening, to catch the penumbra from the upstream cut-out. A 3 × 3 cm field formed in the applicator 10 cm above the skin at 6 MeV is almost all penumbra; the same 3 × 3 cm formed in lead on the skin, under a 6 × 6 cm applicator opening, gives a usable distribution for an eyelid or nose. Dose under the lead is a little bremsstrahlung from the beam and the lead itself; keep a measured table of dose under lead by thickness for each energy, or use in vivo dosimetry when it matters. Leaded vinyl and bismuth-based mouldable putties also work, after commissioning."
+          "text": "; and patients who may move. The lead must touch the skin and extend far enough, inside and outside the opening, to catch the penumbra from the upstream cut-out. A 3 × 3 cm field formed in the applicator 10 cm above the skin at 6 MeV is almost all penumbra; the same 3 × 3 cm formed in lead on the skin, under a 6 × 6 cm applicator opening, gives a usable distribution for an eyelid or nose. Dose under the lead is a little "
+        },
+        {
+          "text": "bremsstrahlung",
+          "concept": "ro-bremsstrahlung"
+        },
+        {
+          "text": " from the beam and the lead itself; keep a measured table of dose under lead by thickness for each energy, or use "
+        },
+        {
+          "text": "in vivo dosimetry",
+          "concept": "ro-in-vivo-dosimetry"
+        },
+        {
+          "text": " when it matters. Leaded vinyl and bismuth-based mouldable putties also work, after commissioning."
         }
       ]
     },
@@ -1016,7 +1073,14 @@
           "bold": true
         },
         {
-          "text": " Lead x-ray eye shields made for kilovoltage beams let through roughly "
+          "text": " Lead x-ray eye shields made for "
+        },
+        {
+          "text": "kilovoltage beams",
+          "concept": "ro-orthovoltage"
+        },
+        {
+          "text": " let through roughly "
         },
         {
           "text": "half the dose at 6 MeV",
@@ -1033,7 +1097,12 @@
           "text": ". If only an x-ray shield is available, lower the energy reaching it by placing "
         },
         {
-          "text": "bolus over the eye and shield",
+          "text": "bolus over",
+          "bold": true,
+          "concept": "ro-bolus"
+        },
+        {
+          "text": " the eye and shield",
           "bold": true
         },
         {
@@ -1708,6 +1777,9 @@
       ],
       "teaches": [
         "b-eb-eye"
+      ],
+      "concepts": [
+        "ro-eye-shield"
       ]
     },
     {

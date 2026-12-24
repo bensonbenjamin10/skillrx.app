@@ -46,6 +46,18 @@
     "q-aif-overfit",
     "q-aif-synthct"
   ],
+  "concepts": [
+    {
+      "slug": "ro-synthetic-ct",
+      "name": "Synthetic CT and MR-only planning",
+      "definition": [
+        {
+          "text": "CT-like image made from MRI to supply the electron density that dose calculation needs. It allows MR-only planning, which removes one registration step and its error and avoids the CT dose."
+        }
+      ],
+      "block": "b-aif-synthct"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -107,7 +119,8 @@
         },
         {
           "text": "Radiomics",
-          "bold": true
+          "bold": true,
+          "concept": "ro-radiomics"
         },
         {
           "text": ", "
@@ -228,7 +241,14 @@
             ],
             [
               {
-                "text": "Classic NTCP and toxicity models"
+                "text": "Classic "
+              },
+              {
+                "text": "NTCP",
+                "concept": "ro-ntcp"
+              },
+              {
+                "text": " and toxicity models"
               }
             ]
           ]
@@ -308,7 +328,11 @@
             ],
             [
               {
-                "text": "Auto-contouring, synthetic CT, 3D dose prediction"
+                "text": "Auto-contouring",
+                "concept": "ro-auto-contouring"
+              },
+              {
+                "text": ", synthetic CT, 3D dose prediction"
               }
             ]
           ]
@@ -799,7 +823,11 @@
             ],
             [
               {
-                "text": "Knowledge-based planning; 3D dose prediction; automated optimisation"
+                "text": "Knowledge-based planning",
+                "concept": "ro-knowledge-based-planning"
+              },
+              {
+                "text": "; 3D dose prediction; automated optimisation"
               }
             ],
             [
@@ -940,7 +968,8 @@
         },
         {
           "text": "MR-linacs",
-          "bold": true
+          "bold": true,
+          "concept": "ro-mr-linac"
         },
         {
           "text": ", field strengths run from about "
@@ -957,7 +986,14 @@
           "bold": true
         },
         {
-          "text": " quality (less scatter, closer Hounsfield units), which matters for online adaptive planning on the day's CBCT."
+          "text": " quality (less scatter, closer Hounsfield units), which matters for "
+        },
+        {
+          "text": "online adaptive",
+          "concept": "ro-adaptive-radiotherapy"
+        },
+        {
+          "text": " planning on the day's CBCT."
         }
       ]
     },
@@ -1040,7 +1076,14 @@
           "bold": true
         },
         {
-          "text": " standard names. Text-based tools struggle with our jargon, our inconsistent naming and the shortage of labelled radiotherapy text, and data sit in separate systems (EMR, treatment planning system, record-and-verify)."
+          "text": " standard names. Text-based tools struggle with our jargon, our inconsistent naming and the shortage of labelled radiotherapy text, and data sit in separate systems (EMR, treatment planning system, "
+        },
+        {
+          "text": "record-and-verify",
+          "concept": "ro-record-and-verify"
+        },
+        {
+          "text": ")."
         }
       ]
     },
@@ -1070,7 +1113,14 @@
           "bold": true
         },
         {
-          "text": " well in lung cancer notes, then performed worse on oesophageal cancer notes, where the same words carry a different context. That second result is the "
+          "text": " well in lung cancer notes, then performed worse on "
+        },
+        {
+          "text": "oesophageal cancer",
+          "concept": "ro-oesophageal-cancer-types"
+        },
+        {
+          "text": " notes, where the same words carry a different context. That second result is the "
         },
         {
           "text": "domain-shift",
@@ -1572,6 +1622,9 @@
       ],
       "teaches": [
         "b-aif-synthct"
+      ],
+      "concepts": [
+        "ro-synthetic-ct"
       ]
     },
     {

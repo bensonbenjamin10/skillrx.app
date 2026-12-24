@@ -48,6 +48,48 @@
   "q-gb-stupp",
   "q-gb-frail"
  ],
+ "concepts": [
+  {
+   "slug": "ro-glioblastoma",
+   "name": "Glioblastoma",
+   "definition": [
+    {
+     "text": "Commonest malignant primary brain tumour of adults, IDH-wildtype, peaking in the sixties. It recurs locally; median survival in trials is about 15 to 20 months. Age and fitness lead prognosis."
+    }
+   ],
+   "block": "b-gb-intro"
+  },
+  {
+   "slug": "ro-stupp-regimen",
+   "name": "Stupp regimen",
+   "definition": [
+    {
+     "text": "Glioblastoma standard: temozolomide 75 mg/m² daily through 6 weeks of radiation with Pneumocystis prophylaxis, a 4-week break, then 150 to 200 mg/m² on days 1 to 5 every 28 days for 6 cycles."
+    }
+   ],
+   "block": "b-gb-stupp-schedule"
+  },
+  {
+   "slug": "ro-ttfields",
+   "name": "Tumour-treating fields (TTFields)",
+   "definition": [
+    {
+     "text": "Low-intensity 200 kHz electric fields from arrays on the shaved scalp that disturb mitosis in glioblastoma. Worn at least 18 hours a day; the main side effect is scalp irritation."
+    }
+   ],
+   "block": "b-gb-ttf-how"
+  },
+  {
+   "slug": "ro-mgmt-methylation",
+   "name": "MGMT promoter methylation",
+   "definition": [
+    {
+     "text": "Marker of how much temozolomide adds in glioblastoma. With chemoradiation, median survival was about 22 months if methylated and 13 months if not, where temozolomide added very little."
+    }
+   ],
+   "block": "b-gb-mgmt"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -61,8 +103,13 @@
    "id": "b-gb-intro",
    "content": [
     {
-     "text": "Glioblastoma, IDH-wildtype",
+     "text": "Glioblastoma, ",
      "bold": true
+    },
+    {
+     "text": "IDH-wildtype",
+     "bold": true,
+     "concept": "ro-idh-mutation"
     },
     {
      "text": " is the commonest malignant primary brain tumour of adults, with a peak in the sixties. It infiltrates along white matter, almost never spreads outside the CNS, and recurs locally. With modern treatment, median survival in trial populations is about "
@@ -273,7 +320,11 @@
      "cells": [
       [
        {
-        "text": "Simultaneous boost to 75 Gy in 30 with temozolomide"
+        "text": "Simultaneous boost",
+        "concept": "ro-simultaneous-integrated-boost"
+       },
+       {
+        "text": " to 75 Gy in 30 with temozolomide"
        }
       ],
       [
@@ -304,7 +355,14 @@
      "cells": [
       [
        {
-        "text": "Hypoxic sensitisers (misonidazole, carbogen and nicotinamide, motexafin)"
+        "text": "Hypoxic sensitisers (misonidazole, "
+       },
+       {
+        "text": "carbogen",
+        "concept": "ro-arcon-carbogen-nicotinamide"
+       },
+       {
+        "text": " and nicotinamide, motexafin)"
        }
       ],
       [
@@ -549,7 +607,8 @@
     },
     {
      "text": "Bevacizumab",
-     "bold": true
+     "bold": true,
+     "concept": "ro-bevacizumab"
     },
     {
      "text": " in newly diagnosed disease (AVAglio and RTOG 0825, both 2014) prolonged progression-free survival but "
@@ -559,7 +618,14 @@
      "bold": true
     },
     {
-     "text": ". Cilengitide, PARP inhibitors and checkpoint inhibitors (nivolumab in CheckMate 498 and 548) were negative. One exception: in "
+     "text": ". Cilengitide, "
+    },
+    {
+     "text": "PARP inhibitors",
+     "concept": "ro-parp-inhibitors"
+    },
+    {
+     "text": " and checkpoint inhibitors (nivolumab in CheckMate 498 and 548) were negative. One exception: in "
     },
     {
      "text": "MGMT-methylated",
@@ -758,8 +824,13 @@
       ],
       [
        {
-        "text": "25 Gy in 5 non-inferior",
+        "text": "25 Gy in 5 ",
         "bold": true
+       },
+       {
+        "text": "non-inferior",
+        "bold": true,
+        "concept": "ro-non-inferiority"
        }
       ]
      ]
@@ -1216,7 +1287,8 @@
     },
     {
      "text": "RTOG 1205",
-     "bold": true
+     "bold": true,
+     "concept": "ro-rtog-1205"
     },
     {
      "text": " (Tsien, JCO 2023) added 35 Gy in 10 to bevacizumab: "
@@ -1226,7 +1298,14 @@
      "bold": true
     },
     {
-     "text": ", but overall survival did not change (about 10 months in both). Cumulative dose to the chiasm and brainstem must be summed in EQD2 before planning."
+     "text": ", but overall survival did not change (about 10 months in both). Cumulative dose to the chiasm and brainstem must be summed in "
+    },
+    {
+     "text": "EQD2",
+     "concept": "ro-bed-eqd2"
+    },
+    {
+     "text": " before planning."
     }
    ]
   },
@@ -1594,6 +1673,9 @@
    ],
    "teaches": [
     "b-gb-stupp-schedule"
+   ],
+   "concepts": [
+    "ro-stupp-regimen"
    ]
   },
   {

@@ -49,6 +49,58 @@
     "q-lsc-convert",
     "q-lsc-pci-dose"
   ],
+  "concepts": [
+    {
+      "slug": "ro-limited-stage-sclc",
+      "name": "Limited-stage small cell lung cancer",
+      "definition": [
+        {
+          "text": "Small cell lung cancer confined to one hemithorax that fits safely in one radiation field; anything beyond is extensive stage. About two thirds present with extensive disease."
+        }
+      ],
+      "block": "b-lsc-basics"
+    },
+    {
+      "slug": "ro-turrisi-convert",
+      "name": "Twice-daily radiation in limited-stage SCLC",
+      "definition": [
+        {
+          "text": "INT 0096 (Turrisi): 45 Gy twice daily over 3 weeks beat 45 Gy once daily, 5-year survival 26% vs 16%. In CONVERT, 66 Gy once daily gave survival not significantly different from 45 Gy twice daily."
+        }
+      ],
+      "block": "b-lsc-turrisi"
+    },
+    {
+      "slug": "ro-prophylactic-cranial-irradiation",
+      "name": "Prophylactic cranial irradiation (PCI)",
+      "definition": [
+        {
+          "text": "Brain radiation to prevent metastases in small cell lung cancer that has responded. 25 Gy in 10 fractions; 36 Gy was no better and more toxic. MRI surveillance is the alternative."
+        }
+      ],
+      "block": "b-lsc-pci-ls"
+    },
+    {
+      "slug": "ro-svc-obstruction",
+      "name": "Superior vena cava obstruction",
+      "definition": [
+        {
+          "text": "Swollen face and arms, distended chest veins, breathlessness. Rarely an emergency: get tissue first. Stridor, cerebral oedema or haemodynamic compromise need a stent at once."
+        }
+      ],
+      "block": "b-lsc-svc"
+    },
+    {
+      "slug": "ro-endobronchial-brachytherapy",
+      "name": "Endobronchial brachytherapy",
+      "definition": [
+        {
+          "text": "HDR iridium-192 through a bronchoscopically placed catheter for a visible endoluminal tumour causing obstruction or haemoptysis. External beam comes first; fatal haemoptysis is a known risk."
+        }
+      ],
+      "block": "b-lsc-ebb"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -275,7 +327,16 @@
           "text": " and cut local failure, at the cost of more "
         },
         {
-          "text": "grade 3 oesophagitis (about 27% vs 11%)",
+          "text": "grade 3 ",
+          "bold": true
+        },
+        {
+          "text": "oesophagitis",
+          "bold": true,
+          "concept": "ro-radiation-oesophagitis"
+        },
+        {
+          "text": " (about 27% vs 11%)",
           "bold": true
         },
         {
@@ -499,7 +560,14 @@
           "bold": true
         },
         {
-          "text": ", even if they have shrunk. Elective nodal irradiation is not used; some protocols include the ipsilateral hilum. Use 4D CT, IMRT or VMAT, and the same lung, oesophagus and heart limits as NSCLC chemoradiation (lung V20 under about 35 to 40%, mean lung dose under 20 Gy)."
+          "text": ", even if they have shrunk. Elective nodal irradiation is not used; some protocols include the ipsilateral hilum. Use 4D CT, IMRT or VMAT, and the same lung, oesophagus and heart limits as NSCLC chemoradiation ("
+        },
+        {
+          "text": "lung V20",
+          "concept": "ro-lung-v20"
+        },
+        {
+          "text": " under about 35 to 40%, mean lung dose under 20 Gy)."
         }
       ]
     },
@@ -568,7 +636,14 @@
           "bold": true
         },
         {
-          "text": " needs a CT and bronchoscopic or EBUS biopsy, not empirical ATT. Access shapes treatment: "
+          "text": " needs a CT and bronchoscopic or "
+        },
+        {
+          "text": "EBUS",
+          "concept": "ro-ebus-tbna"
+        },
+        {
+          "text": " biopsy, not empirical ATT. Access shapes treatment: "
         },
         {
           "text": "twice-daily radiation",
@@ -808,14 +883,16 @@
         },
         {
           "text": "Memantine",
-          "bold": true
+          "bold": true,
+          "concept": "ro-memantine"
         },
         {
           "text": " during whole-brain radiation (RTOG 0614) and "
         },
         {
           "text": "hippocampal avoidance",
-          "bold": true
+          "bold": true,
+          "concept": "ro-hippocampal-avoidance"
         },
         {
           "text": " (NRG CC001, in brain metastases from other cancers) both slowed cognitive decline. For PCI the trials disagree: "
@@ -1150,7 +1227,14 @@
           "bold": true
         },
         {
-          "text": " (HDR iridium-192 through a catheter placed at bronchoscopy) relieves obstruction or haemoptysis from a visible endoluminal tumour. External beam is preferred first; brachytherapy is useful when external beam has failed or the airway has already been irradiated, with care because "
+          "text": " ("
+        },
+        {
+          "text": "HDR",
+          "concept": "ro-hdr-brachytherapy"
+        },
+        {
+          "text": " iridium-192 through a catheter placed at bronchoscopy) relieves obstruction or haemoptysis from a visible endoluminal tumour. External beam is preferred first; brachytherapy is useful when external beam has failed or the airway has already been irradiated, with care because "
         },
         {
           "text": "fatal haemoptysis",
@@ -1183,7 +1267,12 @@
           "text": ", a randomised phase II trial stopped early, found local consolidative therapy raised median PFS from about 4.4 to 14.2 months and median OS from about 17 to 41 months; a UT Southwestern trial (Iyengar, JAMA Oncol 2018) agreed. "
         },
         {
-          "text": "SABR-COMET (Palma, Lancet 2019; JCO 2020)",
+          "text": "SABR-COMET",
+          "bold": true,
+          "concept": "ro-sabr-comet"
+        },
+        {
+          "text": " (Palma, Lancet 2019; JCO 2020)",
           "bold": true
         },
         {
@@ -1198,7 +1287,8 @@
         },
         {
           "text": "oligoprogression",
-          "bold": true
+          "bold": true,
+          "concept": "ro-oligoprogression"
         },
         {
           "text": " (a few growing sites while the rest respond), SBRT lets the patient stay on the same drug: in "
@@ -1456,6 +1546,9 @@
       "teaches": [
         "b-lsc-turrisi",
         "b-lsc-dose-now"
+      ],
+      "concepts": [
+        "ro-turrisi-convert"
       ]
     },
     {
@@ -1509,6 +1602,9 @@
       ],
       "teaches": [
         "b-lsc-turrisi"
+      ],
+      "concepts": [
+        "ro-turrisi-convert"
       ]
     },
     {
@@ -1567,6 +1663,9 @@
       ],
       "teaches": [
         "b-lsc-pci-ls"
+      ],
+      "concepts": [
+        "ro-prophylactic-cranial-irradiation"
       ]
     },
     {
@@ -1734,6 +1833,9 @@
       ],
       "teaches": [
         "b-lsc-svc"
+      ],
+      "concepts": [
+        "ro-svc-obstruction"
       ]
     }
   ],

@@ -48,6 +48,38 @@
     "q-rbe-unilateral",
     "q-rbe-icrb"
   ],
+  "concepts": [
+    {
+      "slug": "ro-retinoblastoma",
+      "name": "Retinoblastoma",
+      "definition": [
+        {
+          "text": "Commonest eye cancer of childhood, at a median age near 2 years; about 60% unilateral and 40% bilateral. While it is still inside the eye, survival in high-income countries is close to 99%."
+        }
+      ],
+      "block": "b-rbe-intro"
+    },
+    {
+      "slug": "ro-heritable-retinoblastoma",
+      "name": "Heritable retinoblastoma and second cancers",
+      "definition": [
+        {
+          "text": "One RB1 copy is inactive in every cell. By 50 years after diagnosis, 36% had a new cancer against 5.7% of non-heritable survivors, and radiation multiplied the heritable risk about 3-fold."
+        }
+      ],
+      "block": "b-rbe-scc-risk"
+    },
+    {
+      "slug": "ro-trilateral-retinoblastoma",
+      "name": "Trilateral retinoblastoma",
+      "definition": [
+        {
+          "text": "Separate midline brain tumour in a germline RB1 carrier, usually a pineoblastoma; not a metastasis. Seen in about 4% of bilateral cases. Look for it with brain MRI at diagnosis."
+        }
+      ],
+      "block": "b-rbe-trilateral"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -755,7 +787,16 @@
           "text": " disease, and 5-year survival was 65%. "
         },
         {
-          "text": "Extraocular disease was the strongest predictor of death (hazard ratio about 5)",
+          "text": "Extraocular disease was the strongest predictor of death (",
+          "bold": true
+        },
+        {
+          "text": "hazard ratio",
+          "bold": true,
+          "concept": "ro-hazard-ratio"
+        },
+        {
+          "text": " about 5)",
           "bold": true
         },
         {
@@ -1187,7 +1228,14 @@
           "bold": true
         },
         {
-          "text": ", in the meninges around it, or through the sclera into orbital tissue. The companion topic, Retinoblastoma: plaque brachytherapy, orbital radiation after enucleation and the move away from EBRT, turns these into treatment."
+          "text": ", in the meninges around it, or through the sclera into orbital tissue. The companion topic, Retinoblastoma: "
+        },
+        {
+          "text": "plaque brachytherapy",
+          "concept": "ro-eye-plaque-brachytherapy"
+        },
+        {
+          "text": ", orbital radiation after enucleation and the move away from EBRT, turns these into treatment."
         }
       ]
     },
@@ -1510,14 +1558,16 @@
         },
         {
           "text": "osteosarcoma",
-          "bold": true
+          "bold": true,
+          "concept": "ro-osteosarcoma"
         },
         {
           "text": " (in the irradiated skull and orbit, but also in the femur and other bones far from any field) and "
         },
         {
           "text": "soft tissue sarcomas",
-          "bold": true
+          "bold": true,
+          "concept": "ro-soft-tissue-sarcoma"
         },
         {
           "text": ", especially "
@@ -2086,6 +2136,9 @@
       "teaches": [
         "b-rbe-hcat",
         "b-rbe-trilateral"
+      ],
+      "concepts": [
+        "ro-trilateral-retinoblastoma"
       ]
     },
     {
@@ -2616,6 +2669,9 @@
       "teaches": [
         "b-rbe-scc-risk",
         "b-rbe-scc-types"
+      ],
+      "concepts": [
+        "ro-heritable-retinoblastoma"
       ]
     },
     {

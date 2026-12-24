@@ -1,2097 +1,2097 @@
 {
-  "schemaVersion": 2,
-  "topic": {
-    "slug": "pjp-pneumocystis",
-    "title": "Pneumocystis pneumonia: with and without HIV",
-    "book": "harrisons-21e",
-    "chapter": 220,
-    "order": 1,
-    "highYield": true,
-    "segments": [
-      {
-        "segment": "resident",
-        "minutes": 30
-      },
-      {
-        "segment": "pg",
-        "minutes": 24
-      },
-      {
-        "segment": "mbbs",
-        "minutes": 17
-      }
-    ],
-    "aliases": [
-      "PCP",
-      "PJP",
-      "Pneumocystis jirovecii pneumonia",
-      "Pneumocystis carinii",
-      "Co-trimoxazole prophylaxis",
-      "Beta-D-glucan",
-      "Non-HIV Pneumocystis"
-    ]
-  },
-  "source": {
-    "pages": {
-      "from": 1690,
-      "to": 1694
-    },
-    "guidelines": [
-      "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)",
-      "ECIL-5 guidelines on Pneumocystis jirovecii pneumonia in haematology patients, J Antimicrob Chemother 2016",
-      "AST Infectious Diseases Community of Practice: Pneumocystis in solid organ transplantation, Clin Transplant 2019",
-      "EULAR recommendations for screening and prophylaxis of chronic and opportunistic infections in AIIRD, 2022",
-      "NACO National Guidelines for HIV Care and Treatment 2021"
-    ]
-  },
-  "drafting": {
-    "model": "claude-opus-5-5",
-    "draftedAt": "2026-12-17T10:00:00Z"
-  },
-  "warmup": [
-    "q-pjp-risk",
-    "q-pjp-steroids"
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "pjp-pneumocystis",
+  "title": "Pneumocystis pneumonia: with and without HIV",
+  "book": "harrisons-21e",
+  "chapter": 220,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 30
+   },
+   {
+    "segment": "pg",
+    "minutes": 24
+   },
+   {
+    "segment": "mbbs",
+    "minutes": 17
+   }
   ],
-  "concepts": [
-    {
-      "slug": "pneumocystis-pneumonia",
-      "name": "Pneumocystis pneumonia",
-      "definition": [
-        {
-          "text": "Dry cough, fever and breathlessness with hypoxaemia out of proportion to a chest that is often clear. Clue: saturation falls 3% or more on a walk or stair test; LDH is usually raised."
-        }
-      ],
-      "block": "b-pjp-clinical"
-    },
-    {
-      "slug": "pneumocystis-prophylaxis",
-      "name": "Pneumocystis prophylaxis: who needs it",
-      "definition": [
-        {
-          "text": "HIV with CD4 below 200/microL, prednisolone about 20 mg or more a day for 4 weeks or more (above all with a second immunosuppressant), ALL, and transplant recipients."
-        }
-      ],
-      "block": "b-pjp-who"
-    },
-    {
-      "slug": "beta-d-glucan",
-      "name": "Beta-D-glucan",
-      "definition": [
-        {
-          "text": "Fungal marker, used to rule out Pneumocystis. IV immunoglobulin, albumin, some dialysis membranes and gauze give false positives. It does not detect Cryptococcus or Mucorales."
-        }
-      ],
-      "block": "b-pjp-bdg-pearl"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "id": "h-pjp-who",
-      "level": 1,
-      "text": "The organism and who gets it",
-      "minutes": 5
-    },
-    {
-      "type": "text",
-      "id": "b-pjp-org",
-      "content": [
-        {
-          "text": "Pneumocystis jirovecii",
-          "bold": true
-        },
-        {
-          "text": " is a fungus that lives only in human lungs. It cannot be grown in culture. Most people meet it in early childhood and clear it; it spreads person to person through the air, so outbreaks occur on transplant wards. It attaches to type I alveolar cells and fills the alveoli with a foamy exudate of organisms. Its cell membrane has "
-        },
-        {
-          "text": "cholesterol, not ergosterol",
-          "bold": true
-        },
-        {
-          "text": ", so amphotericin B and azoles do not work against it; treatment relies on "
-        },
-        {
-          "text": "folate-pathway drugs",
-          "bold": true
-        },
-        {
-          "text": ". The old name PCP is kept for the disease: Pneumocystis pneumonia."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-pjp-risk",
-      "content": [
-        {
-          "text": "Disease follows a loss of "
-        },
-        {
-          "text": "CD4 T-cell",
-          "bold": true
-        },
-        {
-          "text": " function. In HIV the risk is high when the "
-        },
-        {
-          "text": "CD4 count is below 200/microL",
-          "bold": true
-        },
-        {
-          "text": " (or below 14%), with oral thrush or another AIDS-defining illness. Without HIV, the risks are "
-        },
-        {
-          "text": "glucocorticoids",
-          "bold": true
-        },
-        {
-          "text": " (classically 20 mg or more of prednisolone a day for 4 weeks or longer, especially with a second immunosuppressant), "
-        },
-        {
-          "text": "haematological cancers",
-          "bold": true
-        },
-        {
-          "text": " ("
-        },
-        {
-          "text": "acute lymphoblastic leukaemia",
-          "concept": "acute-lymphoblastic-leukaemia"
-        },
-        {
-          "text": ", lymphoma, CLL), "
-        },
-        {
-          "text": "stem-cell and solid-organ transplant",
-          "bold": true
-        },
-        {
-          "text": ", and drugs that kill lymphocytes: "
-        },
-        {
-          "text": "rituximab, alemtuzumab, fludarabine, temozolomide with radiotherapy, idelalisib",
-          "bold": true
-        },
-        {
-          "text": ". Rheumatic and inflammatory disease on high-dose steroids, such as "
-        },
-        {
-          "text": "ANCA vasculitis",
-          "concept": "anca-associated-vasculitis"
-        },
-        {
-          "text": " on cyclophosphamide or rituximab, is a growing source of cases."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-pjp-compare",
-      "caption": "PJP with and without HIV",
-      "rowHeaders": true,
-      "columns": [
-        "Feature",
-        "HIV",
-        "Without HIV"
-      ],
-      "rows": [
-        {
-          "id": "r-onset",
-          "cells": [
-            [
-              {
-                "text": "Onset",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Subacute: 2 to 4 weeks of dry cough, fever and breathlessness"
-              }
-            ],
-            [
-              {
-                "text": "Acute: days",
-                "bold": true
-              },
-              {
-                "text": ", often as steroids are being tapered"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-burden",
-          "cells": [
-            [
-              {
-                "text": "Organism load"
-              }
-            ],
-            [
-              {
-                "text": "High: induced sputum often diagnostic"
-              }
-            ],
-            [
-              {
-                "text": "Low",
-                "bold": true
-              },
-              {
-                "text": ": BAL often needed; PCR more useful"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-hypox",
-          "cells": [
-            [
-              {
-                "text": "Hypoxaemia at diagnosis"
-              }
-            ],
-            [
-              {
-                "text": "Milder"
-              }
-            ],
-            [
-              {
-                "text": "More severe",
-                "bold": true
-              },
-              {
-                "text": "; more ventilation"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-death",
-          "cells": [
-            [
-              {
-                "text": "Mortality"
-              }
-            ],
-            [
-              {
-                "text": "About 10 to 20%"
-              }
-            ],
-            [
-              {
-                "text": "About 30 to 50%",
-                "bold": true
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-steroid",
-          "cells": [
-            [
-              {
-                "text": "Adjunctive steroids"
-              }
-            ],
-            [
-              {
-                "text": "Proven benefit",
-                "bold": true
-              },
-              {
-                "text": " if PaO2 below 70 mmHg"
-              }
-            ],
-            [
-              {
-                "text": "Not proven; decided case by case"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-pjp-taper-pearl",
-      "content": [
-        {
-          "text": "Non-HIV PJP often appears as steroids are tapered.",
-          "bold": true
-        },
-        {
-          "text": " The fall in dose lets inflammation return against organisms that multiplied under cover of the high dose. A patient on a steroid taper who becomes breathless with a clear chest and falling saturations has PJP until shown otherwise."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-pjp-risk",
-      "questionId": "q-pjp-risk"
-    },
-    {
-      "type": "question",
-      "id": "b-q-pjp-azole",
-      "questionId": "q-pjp-azole"
-    },
-    {
-      "type": "trap",
-      "id": "b-pjp-azole-trap",
-      "title": "Where people go wrong: antifungals for a fungus",
-      "content": [
-        {
-          "text": "Pneumocystis is a fungus, so it is tempting to reach for voriconazole or amphotericin B. "
-        },
-        {
-          "text": "Neither works",
-          "bold": true
-        },
-        {
-          "text": ": they act on ergosterol, which Pneumocystis lacks. Echinocandins act on its cyst wall but do not kill the trophic forms and are not a standard treatment. "
-        },
-        {
-          "text": "Co-trimoxazole is the drug.",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "id": "h-pjp-dx",
-      "level": 1,
-      "text": "Diagnosis: the clue, the film, the sample",
-      "minutes": 6
-    },
-    {
-      "type": "text",
-      "id": "b-pjp-clinical",
-      "content": [
-        {
-          "text": "The hallmark is "
-        },
-        {
-          "text": "hypoxaemia out of proportion to the chest signs",
-          "bold": true
-        },
-        {
-          "text": ": a dry cough, fever and breathlessness, a chest that is often clear on listening, and "
-        },
-        {
-          "text": "oxygen saturation that drops on exertion",
-          "bold": true
-        },
-        {
-          "text": " (a fall of 3% or more on a walk or stair test is a useful bedside clue). The "
-        },
-        {
-          "text": "serum LDH is usually raised",
-          "bold": true
-        },
-        {
-          "text": ", sensitive but not specific. Arterial blood gas shows a low PaO2 and a widened "
-        },
-        {
-          "text": "A-a gradient",
-          "concept": "a-a-gradient"
-        },
-        {
-          "text": "; this sets the severity and decides on steroids."
-        }
-      ]
-    },
-    {
-      "type": "image",
-      "id": "b-pjp-ct-image",
-      "kind": "scan",
-      "asset": {
-        "sha256": "ddcb348eaacdea076a2b22121025bea6a3b512f6afc7ee0d46e288bd7753fceb",
-        "width": 1600,
-        "height": 866
-      },
-      "alt": "Two axial CT slices of the chest at the level of the heart. Left: hazy ground-glass shadowing in both lungs around the hila, with red arrows on each side. Right: the same level later, with clearer lungs.",
-      "caption": "Pneumocystis pneumonia on CT in a patient without HIV: ground-glass opacity around both hila (arrows), clearing after treatment. Note that the lung edges are relatively spared.",
-      "source": {
-        "origin": "open-licence",
-        "title": "Chest CT: bilateral perihilar ground-glass opacities of Pneumocystis pneumonia, before and after treatment (Figure 2)",
-        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13580520/",
-        "licence": "cc-by-4.0",
-        "credit": "CT: Cureus 2026;18(8):e114640, CC BY 4.0, via PMC",
-        "retrievedAt": "2026-12-17"
-      }
-    },
-    {
-      "type": "text",
-      "id": "b-pjp-imaging",
-      "content": [
-        {
-          "text": "The chest film shows "
-        },
-        {
-          "text": "bilateral, symmetrical perihilar interstitial or ground-glass shadowing",
-          "bold": true
-        },
-        {
-          "text": "; it is "
-        },
-        {
-          "text": "normal in up to a quarter",
-          "bold": true
-        },
-        {
-          "text": " early on. "
-        },
-        {
-          "text": "CT is more sensitive",
-          "bold": true
-        },
-        {
-          "text": ": diffuse ground-glass opacity, often patchy with sparing of the lung periphery, sometimes with cysts (pneumatoceles). Cysts can rupture to cause a "
-        },
-        {
-          "text": "pneumothorax",
-          "bold": true
-        },
-        {
-          "text": ". Lobar consolidation, a pleural effusion and enlarged hilar nodes are unusual and suggest another or added cause, such as bacterial pneumonia, TB or lymphoma."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-pjp-tests",
-      "caption": "Tests for Pneumocystis",
-      "rowHeaders": true,
-      "columns": [
-        "Test",
-        "Sample",
-        "What to know"
-      ],
-      "rows": [
-        {
-          "id": "r-stain",
-          "cells": [
-            [
-              {
-                "text": "Stains",
-                "bold": true
-              },
-              {
-                "text": ": immunofluorescence, Grocott-Gomori methenamine silver (cysts), Giemsa or Diff-Quik (trophic forms)"
-              }
-            ],
-            [
-              {
-                "text": "Induced sputum, BAL"
-              }
-            ],
-            [
-              {
-                "text": "Specific. Immunofluorescence is the most sensitive stain. Induced sputum is enough in many HIV patients; BAL is better in non-HIV disease."
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-pcr",
-          "cells": [
-            [
-              {
-                "text": "PCR",
-                "bold": true
-              },
-              {
-                "text": " (quantitative where available)"
-              }
-            ],
-            [
-              {
-                "text": "BAL, induced sputum; oral wash in some labs"
-              }
-            ],
-            [
-              {
-                "text": "Very sensitive: a negative BAL PCR largely excludes PJP.",
-                "bold": true
-              },
-              {
-                "text": " A low positive result can be colonisation; read it with the picture."
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-bdg",
-          "cells": [
-            [
-              {
-                "text": "Serum (1,3)-beta-D-glucan",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Blood"
-              }
-            ],
-            [
-              {
-                "text": "Sensitive in PJP (about 90%), especially in HIV. "
-              },
-              {
-                "text": "Not specific",
-                "bold": true
-              },
-              {
-                "text": ": Candida, Aspergillus and other fungi raise it too. "
-              },
-              {
-                "text": "A negative result makes PJP unlikely.",
-                "bold": true
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-ldh",
-          "cells": [
-            [
-              {
-                "text": "LDH"
-              }
-            ],
-            [
-              {
-                "text": "Blood"
-              }
-            ],
-            [
-              {
-                "text": "Raised in most; a rising LDH on treatment is a poor sign"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-pjp-bdg-pearl",
-      "content": [
-        {
-          "text": "Beta-D-glucan is a rule-out test.",
-          "bold": true
-        },
-        {
-          "text": " False positives come from intravenous immunoglobulin, albumin, some haemodialysis membranes, surgical gauze and other fungal infections. A high value in a patient with HIV and diffuse ground glass supports PJP; a negative one should make you look for another cause. It does not detect Cryptococcus or Mucorales, which carry little of the glucan."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-pjp-differential",
-      "content": [
-        {
-          "text": "The differential depends on the host. In HIV, think of "
-        },
-        {
-          "text": "TB",
-          "bold": true
-        },
-        {
-          "text": " (always in India), bacterial pneumonia, CMV pneumonitis (rare in HIV), "
-        },
-        {
-          "text": "Kaposi sarcoma",
-          "concept": "kaposi-sarcoma"
-        },
-        {
-          "text": " and histoplasmosis. Without HIV, think of drug pneumonitis (methotrexate, "
-        },
-        {
-          "text": "bleomycin",
-          "concept": "bleomycin-lung-toxicity"
-        },
-        {
-          "text": ", mTOR inhibitors), viral pneumonia (influenza, COVID-19, CMV), the underlying disease (vasculitis, lymphoma) and pulmonary oedema. "
-        },
-        {
-          "text": "TB and PJP can coexist",
-          "bold": true
-        },
-        {
-          "text": ": treating one does not rule out the other."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-pjp-bdg",
-      "questionId": "q-pjp-bdg"
-    },
-    {
-      "type": "question",
-      "id": "b-q-pjp-film",
-      "questionId": "q-pjp-film"
-    },
-    {
-      "type": "heading",
-      "id": "h-pjp-rx",
-      "level": 1,
-      "text": "Treatment: co-trimoxazole, steroids and the alternatives",
-      "minutes": 7
-    },
-    {
-      "type": "text",
-      "id": "b-pjp-tmp",
-      "content": [
-        {
-          "text": "Co-trimoxazole (trimethoprim-sulfamethoxazole, TMP-SMX) is first-line at every severity.",
-          "bold": true
-        },
-        {
-          "text": " Dose by the trimethoprim part: "
-        },
-        {
-          "text": "15 to 20 mg/kg a day in 3 or 4 divided doses",
-          "bold": true
-        },
-        {
-          "text": ", intravenous if severe or if the gut is unreliable, oral otherwise; a 60 to 70 kg adult takes "
-        },
-        {
-          "text": "2 double-strength tablets (160/800 mg) three times a day",
-          "bold": true
-        },
-        {
-          "text": ". Treat for "
-        },
-        {
-          "text": "21 days in HIV",
-          "bold": true
-        },
-        {
-          "text": " and for 14 to 21 days in non-HIV patients. Some recent studies suggest that lower doses (about 10 mg/kg a day) work as well with fewer side effects, but the standard dose remains the norm. Adjust for renal function."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-pjp-ae",
-      "caption": "Side effects of high-dose co-trimoxazole, and what to watch",
-      "rowHeaders": true,
-      "columns": [
-        "Effect",
-        "Why or when",
-        "Watch"
-      ],
-      "rows": [
-        {
-          "id": "r-rash",
-          "cells": [
-            [
-              {
-                "text": "Rash",
-                "bold": true
-              },
-              {
-                "text": ", fever; rarely Stevens-Johnson syndrome"
-              }
-            ],
-            [
-              {
-                "text": "Common in HIV, often week 2"
-              }
-            ],
-            [
-              {
-                "text": "Skin; stop for blistering or mucosal involvement"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-marrow",
-          "cells": [
-            [
-              {
-                "text": "Neutropenia, anaemia, thrombocytopenia",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Folate antagonism"
-              }
-            ],
-            [
-              {
-                "text": "Blood count twice weekly"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-k",
-          "cells": [
-            [
-              {
-                "text": "Hyperkalaemia",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Trimethoprim blocks the distal sodium channel like amiloride"
-              }
-            ],
-            [
-              {
-                "text": "Potassium, more so with ACE inhibitors and CKD"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-cr",
-          "cells": [
-            [
-              {
-                "text": "Rise in creatinine",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Trimethoprim blocks creatinine secretion; true kidney injury is less common"
-              }
-            ],
-            [
-              {
-                "text": "Urea, urine output"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-liver",
-          "cells": [
-            [
-              {
-                "text": "Hepatitis, hyponatraemia, hypoglycaemia (rare)"
-              }
-            ],
-            [
-              {
-                "text": "Uncommon at standard doses"
-              }
-            ],
-            [
-              {
-                "text": "Liver tests, sodium"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-pjp-steroids",
-      "content": [
-        {
-          "text": "Add steroids in HIV-associated PJP when PaO2 on room air is below 70 mmHg or the A-a gradient is 35 mmHg or more.",
-          "bold": true
-        },
-        {
-          "text": " Start within 72 hours of the antibiotic: prednisolone "
-        },
-        {
-          "text": "40 mg twice daily for 5 days, 40 mg once daily for 5 days, then 20 mg once daily for 11 days",
-          "bold": true
-        },
-        {
-          "text": " (21 days). Steroids blunt the lung inflammation that follows the death of the organisms and "
-        },
-        {
-          "text": "reduce mortality and ventilation",
-          "bold": true
-        },
-        {
-          "text": ". In non-HIV PJP the evidence is observational and mixed; many clinicians give steroids in severe hypoxaemia, especially if the patient was on steroids that were recently tapered, but it is a case-by-case call."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-pjp-alt",
-      "caption": "When co-trimoxazole cannot be used",
-      "rowHeaders": true,
-      "columns": [
-        "Severity",
-        "Alternative",
-        "Catch"
-      ],
-      "rows": [
-        {
-          "id": "r-mild1",
-          "cells": [
-            [
-              {
-                "text": "Mild to moderate"
-              }
-            ],
-            [
-              {
-                "text": "Trimethoprim plus dapsone",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Check "
-              },
-              {
-                "text": "G6PD",
-                "bold": true
-              },
-              {
-                "text": " first (haemolysis, "
-              },
-              {
-                "text": "methaemoglobinaemia",
-                "concept": "methaemoglobinaemia"
-              },
-              {
-                "text": ")"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-mild2",
-          "cells": [
-            [
-              {
-                "text": "Mild to moderate"
-              }
-            ],
-            [
-              {
-                "text": "Primaquine plus clindamycin",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Check G6PD"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-mild3",
-          "cells": [
-            [
-              {
-                "text": "Mild"
-              }
-            ],
-            [
-              {
-                "text": "Atovaquone",
-                "bold": true
-              },
-              {
-                "text": " suspension with food"
-              }
-            ],
-            [
-              {
-                "text": "Less effective; costly"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-sev1",
-          "cells": [
-            [
-              {
-                "text": "Moderate to severe"
-              }
-            ],
-            [
-              {
-                "text": "Primaquine plus IV clindamycin",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Usual second line; check G6PD"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-sev2",
-          "cells": [
-            [
-              {
-                "text": "Moderate to severe"
-              }
-            ],
-            [
-              {
-                "text": "IV pentamidine",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Toxic: hypo- then hyperglycaemia, pancreatitis, kidney injury, QT prolongation"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-pjp-steroids",
-      "questionId": "q-pjp-steroids"
-    },
-    {
-      "type": "trap",
-      "id": "b-pjp-worse-trap",
-      "title": "Where people go wrong: calling failure too early",
-      "content": [
-        {
-          "text": "Patients often "
-        },
-        {
-          "text": "get worse in the first 3 to 5 days",
-          "bold": true
-        },
-        {
-          "text": " of treatment, as dying organisms inflame the lung. This is not failure. Treatment failure is judged only after "
-        },
-        {
-          "text": "4 to 8 days",
-          "bold": true
-        },
-        {
-          "text": " without improvement. Before switching drugs, look for a second diagnosis (TB, bacterial or CMV pneumonia, pneumothorax, drug reaction) with BAL or CT."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-pjp-alt",
-      "questionId": "q-pjp-alt"
-    },
-    {
-      "type": "text",
-      "id": "b-pjp-art",
-      "content": [
-        {
-          "text": "In HIV, "
-        },
-        {
-          "text": "start ART within 2 weeks",
-          "bold": true
-        },
-        {
-          "text": " of starting PJP treatment; early ART reduced AIDS progression and death in a randomised trial. Watch for "
-        },
-        {
-          "text": "immune reconstitution inflammatory syndrome",
-          "concept": "immune-reconstitution-inflammatory-syndrome"
-        },
-        {
-          "text": " (IRIS), which can bring back fever and infiltrates. A patient diagnosed with PJP should also be tested for TB and cryptococcal antigen, and the CD4 count and viral load checked (see hiv-opportunistic-infections)."
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "id": "h-pjp-proph",
-      "level": 1,
-      "text": "Prophylaxis: who, which drug, when to stop",
-      "minutes": 6
-    },
-    {
-      "type": "table",
-      "id": "b-pjp-who",
-      "caption": "Who needs PJP prophylaxis",
-      "rowHeaders": true,
-      "columns": [
-        "Group",
-        "Threshold"
-      ],
-      "rows": [
-        {
-          "id": "r-hiv",
-          "cells": [
-            [
-              {
-                "text": "HIV",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "CD4 below 200/microL or below 14%, oral candidiasis, or an AIDS-defining illness; after an episode of PJP (secondary prophylaxis)"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-steroid",
-          "cells": [
-            [
-              {
-                "text": "Glucocorticoids",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "About 20 mg or more of prednisolone a day for 4 weeks or more, especially with a second immunosuppressant or an underlying risk (EULAR: consider above 15 to 30 mg a day for more than 2 to 4 weeks)"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-haem",
-          "cells": [
-            [
-              {
-                "text": "Haematology",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "All with acute lymphoblastic leukaemia; allogeneic stem-cell transplant (and many autologous); alemtuzumab; fludarabine-based or other purine-analogue regimens; idelalisib"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-sot",
-          "cells": [
-            [
-              {
-                "text": "Solid-organ transplant",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "All recipients for "
-              },
-              {
-                "text": "6 to 12 months",
-                "bold": true
-              },
-              {
-                "text": " after transplant (longer for lung, and after treatment of rejection)"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-onc",
-          "cells": [
-            [
-              {
-                "text": "Oncology",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Temozolomide with radiotherapy for glioma; prolonged high-dose steroids in brain tumours"
-              }
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-pjp-proph-drugs",
-      "content": [
-        {
-          "text": "Co-trimoxazole is the best prophylaxis",
-          "bold": true
-        },
-        {
-          "text": ": one double-strength tablet daily, or one single-strength daily, or one double-strength three times a week. It also prevents "
-        },
-        {
-          "text": "toxoplasmosis and some Nocardia, urinary and other bacterial infections",
-          "bold": true
-        },
-        {
-          "text": ". If it cannot be used: "
-        },
-        {
-          "text": "dapsone 100 mg daily",
-          "bold": true
-        },
-        {
-          "text": " (check G6PD; add pyrimethamine and leucovorin if toxoplasma IgG is positive and CD4 is below 100), "
-        },
-        {
-          "text": "atovaquone 1500 mg daily",
-          "bold": true
-        },
-        {
-          "text": ", or "
-        },
-        {
-          "text": "aerosolised pentamidine 300 mg monthly",
-          "bold": true
-        },
-        {
-          "text": " (less protection, and none against extrapulmonary disease). Mild rash on co-trimoxazole can often be treated through, or the drug reintroduced by graded desensitisation."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-pjp-stop",
-      "content": [
-        {
-          "text": "Stopping in HIV.",
-          "bold": true
-        },
-        {
-          "text": " Prophylaxis can stop when the CD4 count has been "
-        },
-        {
-          "text": "above 200/microL for at least 3 months on ART",
-          "bold": true
-        },
-        {
-          "text": ". US guidelines also allow stopping with a CD4 of 100 to 200 if the viral load has been undetectable for 3 to 6 months. In non-HIV patients, it continues while the immunosuppression lasts: until steroids fall below the threshold, and for at least 6 months after stem-cell transplant or longer while on immunosuppressants for "
-        },
-        {
-          "text": "graft-versus-host disease",
-          "concept": "graft-versus-host-disease"
-        },
-        {
-          "text": ". The cancer-specific schedules are in caninfx-defects-prophylaxis."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-pjp-proph",
-      "questionId": "q-pjp-proph"
-    },
-    {
-      "type": "india",
-      "id": "b-pjp-india",
-      "content": [
-        {
-          "text": "India uses co-trimoxazole prophylaxis more widely than the West.",
-          "bold": true
-        },
-        {
-          "text": " NACO advises co-trimoxazole preventive therapy for adults and adolescents with HIV in "
-        },
-        {
-          "text": "WHO clinical stage 3 or 4, or with a CD4 count of 350/microL or below",
-          "bold": true
-        },
-        {
-          "text": ", because it also prevents bacterial infections, malaria and toxoplasmosis in a setting where these are common. It is cheap and supplied free at ART centres. PJP is probably underdiagnosed in India because BAL and PCR are not available everywhere and the clinical picture overlaps with "
-        },
-        {
-          "text": "smear-negative TB",
-          "bold": true
-        },
-        {
-          "text": "; a patient with HIV, a clear chest, falling saturations and a negative TB test needs PJP considered. "
-        },
-        {
-          "text": "G6PD deficiency is common in several Indian communities",
-          "bold": true
-        },
-        {
-          "text": ", so check G6PD before dapsone or primaquine."
-        }
-      ],
-      "sources": [
-        "NACO National Guidelines for HIV Care and Treatment 2021",
-        "ICMR multicentre study on G6PD deficiency in India"
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-pjp-tbpearl",
-      "content": [
-        {
-          "text": "In India, test for TB in every case of PJP, and think of PJP in 'smear-negative TB' with severe hypoxaemia.",
-          "bold": true
-        },
-        {
-          "text": " The two share a patient group, can coexist, and a fluoroquinolone given for 'pneumonia' blunts the TB test."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-pjp-stop",
-      "questionId": "q-pjp-stop"
-    },
-    {
-      "type": "active-lesson",
-      "id": "b-pjp-lesson",
-      "title": "Breathless on a steroid taper",
-      "minutes": 6,
-      "reason": "Non-HIV PJP is missed because it is not considered. Walking one patient from suspicion to the right test, dose, steroid decision and prophylaxis teaches the chain of calls.",
-      "intro": "Take a patient on steroids for vasculitis from the first breathless visit to discharge.",
-      "case": [
-        {
-          "text": "A "
-        },
-        {
-          "text": "58-year-old, 70 kg",
-          "bold": true
-        },
-        {
-          "text": ", has ANCA vasculitis. She received "
-        },
-        {
-          "text": "rituximab",
-          "bold": true
-        },
-        {
-          "text": " and "
-        },
-        {
-          "text": "prednisolone 60 mg a day",
-          "bold": true
-        },
-        {
-          "text": ", now tapered to 20 mg over 8 weeks. She was given no prophylaxis. For 4 days she has had a dry cough and fever. Her chest is clear; "
-        },
-        {
-          "text": "SpO2 94% at rest, 86% after a short walk",
-          "bold": true
-        },
-        {
-          "text": ". CT shows diffuse ground glass with peripheral sparing."
-        }
-      ],
-      "steps": [
-        {
-          "kind": "pick",
-          "id": "st-pjp-test",
-          "prompt": "Which tests best confirm the diagnosis?",
-          "hint": "Her organism load is likely low.",
-          "why": [
-            {
-              "text": "In non-HIV PJP the organism load is low, so "
-            },
-            {
-              "text": "BAL with PCR and immunofluorescence",
-              "bold": true
-            },
-            {
-              "text": " is the test of choice; serum beta-D-glucan supports it."
-            }
-          ],
-          "options": [
-            {
-              "id": "op-pjp-bal",
-              "text": "Bronchoalveolar lavage for Pneumocystis PCR and immunofluorescence, with serum beta-D-glucan",
-              "right": true
-            },
-            {
-              "id": "op-pjp-culture",
-              "text": "Fungal culture of sputum",
-              "why": "Pneumocystis does not grow in culture."
-            },
-            {
-              "id": "op-pjp-gm",
-              "text": "Serum galactomannan",
-              "why": "Galactomannan is for Aspergillus, not Pneumocystis."
-            },
-            {
-              "id": "op-pjp-anca",
-              "text": "Repeat ANCA titre",
-              "why": "A flare is possible, but it does not explain exertional desaturation with a clear chest so well, and it does not test for the infection."
-            }
-          ]
-        },
-        {
-          "kind": "pick",
-          "id": "st-pjp-dose",
-          "prompt": "BAL PCR is strongly positive. What co-trimoxazole dose do you start (normal kidney function)?",
-          "why": [
-            {
-              "text": "15 to 20 mg/kg a day of trimethoprim is about 1050 to 1400 mg a day for 70 kg; the standard oral regimen in adults is "
-            },
-            {
-              "text": "2 double-strength tablets (320 mg trimethoprim) three times a day",
-              "bold": true
-            },
-            {
-              "text": " (960 mg, close to the bottom of the range), or IV in divided doses by weight."
-            }
-          ],
-          "options": [
-            {
-              "id": "op-pjp-2ds",
-              "text": "2 double-strength tablets three times a day",
-              "right": true
-            },
-            {
-              "id": "op-pjp-1ds",
-              "text": "1 double-strength tablet once a day",
-              "why": "That is the prophylaxis dose."
-            },
-            {
-              "id": "op-pjp-1ds2",
-              "text": "1 double-strength tablet twice a day",
-              "why": "That is a urinary tract infection dose, about a third of what is needed."
-            },
-            {
-              "id": "op-pjp-4ds",
-              "text": "4 double-strength tablets four times a day",
-              "why": "About 37 mg/kg a day: double the dose, with more marrow and kidney toxicity."
-            }
-          ]
-        },
-        {
-          "kind": "reveal",
-          "id": "st-pjp-steroid",
-          "prompt": "Her PaO2 on air is 62 mmHg. Should she get higher-dose steroids?",
-          "why": [
-            {
-              "text": "The trials of steroids in PJP were in HIV. In non-HIV PJP the data are observational."
-            }
-          ],
-          "answer": [
-            {
-              "text": "Probably yes, but as a judgment, not a rule.",
-              "bold": true
-            },
-            {
-              "text": " With a PaO2 below 70 mmHg and a recent steroid taper, many clinicians raise the prednisolone for the course; in HIV the benefit is proven. Discuss with the team and record why."
-            }
-          ]
-        },
-        {
-          "kind": "sort",
-          "id": "st-pjp-sort",
-          "prompt": "Sort these patients: who needs PJP prophylaxis?",
-          "why": [
-            {
-              "text": "Prophylaxis follows a lasting defect in T-cell immunity: low CD4, high-dose steroids for weeks, transplant, ALL and lymphocyte-depleting drugs."
-            }
-          ],
-          "bins": [
-            {
-              "id": "bin-yes",
-              "label": "Prophylaxis"
-            },
-            {
-              "id": "bin-no",
-              "label": "Not needed"
-            }
-          ],
-          "items": [
-            {
-              "id": "it-vasc",
-              "text": "This patient after treatment, still on steroids after rituximab",
-              "bin": "bin-yes",
-              "why": "Rituximab and steroids together: she needs secondary prophylaxis."
-            },
-            {
-              "id": "it-cd4",
-              "text": "HIV, CD4 150/microL, starting ART",
-              "bin": "bin-yes",
-              "why": "CD4 below 200."
-            },
-            {
-              "id": "it-kt",
-              "text": "Kidney transplant recipient, month 2",
-              "bin": "bin-yes",
-              "why": "All transplant recipients for 6 to 12 months."
-            },
-            {
-              "id": "it-copd",
-              "text": "COPD, a 5-day prednisolone burst",
-              "bin": "bin-no",
-              "why": "A short course does not reach the threshold."
-            },
-            {
-              "id": "it-cd4hi",
-              "text": "HIV, CD4 450/microL for a year on ART, viral load suppressed",
-              "bin": "bin-no",
-              "why": "Prophylaxis can stop above 200 for 3 months on ART (NACO's 350 threshold also passed)."
-            }
-          ]
-        }
-      ],
-      "fallback": [
-        {
-          "text": "A patient on rituximab and a steroid taper with a dry cough, fever, a clear chest, exertional desaturation and ground glass on CT has PJP until shown otherwise. Confirm with BAL PCR and immunofluorescence; serum beta-D-glucan supports. Treat with co-trimoxazole 15 to 20 mg/kg a day of trimethoprim: 2 double-strength tablets three times a day for 70 kg. Steroids are proven in HIV when PaO2 is below 70 mmHg; in non-HIV disease they are a case-by-case decision. Afterwards she needs prophylaxis, as do people with HIV and CD4 below 200, and transplant recipients; a short steroid burst does not need it."
-        }
-      ]
-    },
-    {
-      "type": "summary",
-      "id": "b-pjp-summary",
-      "points": [
-        {
-          "id": "p-org",
-          "text": [
-            {
-              "text": "Pneumocystis jirovecii: a fungus with no ergosterol and no culture; azoles and amphotericin fail."
-            }
-          ]
-        },
-        {
-          "id": "p-risk",
-          "text": [
-            {
-              "text": "HIV with CD4 below 200; steroids 20 mg or more for 4 weeks; ALL, transplant, rituximab, alemtuzumab, fludarabine, temozolomide."
-            }
-          ]
-        },
-        {
-          "id": "p-non",
-          "text": [
-            {
-              "text": "Non-HIV PJP: acute, more hypoxic, low organism load, higher mortality, often on a steroid taper."
-            }
-          ]
-        },
-        {
-          "id": "p-dx",
-          "text": [
-            {
-              "text": "Clear chest, exertional desaturation, high LDH, perihilar ground glass. Negative BAL PCR or beta-D-glucan largely excludes."
-            }
-          ]
-        },
-        {
-          "id": "p-rx",
-          "text": [
-            {
-              "text": "Co-trimoxazole 15 to 20 mg/kg/day trimethoprim for 21 days; watch potassium, marrow, rash."
-            }
-          ]
-        },
-        {
-          "id": "p-ster",
-          "text": [
-            {
-              "text": "HIV: prednisolone 40 twice daily if PaO2 below 70 mmHg or A-a 35 or more."
-            }
-          ]
-        },
-        {
-          "id": "p-alt",
-          "text": [
-            {
-              "text": "Alternatives: primaquine plus clindamycin, TMP plus dapsone (G6PD first), atovaquone, IV pentamidine."
-            }
-          ]
-        },
-        {
-          "id": "p-proph",
-          "text": [
-            {
-              "text": "Prophylaxis: co-trimoxazole 1 DS daily; stop in HIV when CD4 above 200 for 3 months. NACO: CD4 350 or below."
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "questions": [
-    {
-      "id": "q-pjp-risk",
-      "stem": "Which patient is at the highest risk of Pneumocystis pneumonia?",
-      "options": [
-        {
-          "key": "A",
-          "text": "A man with granulomatosis with polyangiitis on rituximab and prednisolone 40 mg a day for 6 weeks"
-        },
-        {
-          "key": "B",
-          "text": "A woman with type 2 diabetes and an HbA1c of 11%"
-        },
-        {
-          "key": "C",
-          "text": "A man with COPD after a 5-day course of prednisolone"
-        },
-        {
-          "key": "D",
-          "text": "A woman with HIV and a CD4 count of 600/microL"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Diabetes impairs neutrophils and raises the risk of many infections, but not of PJP, which follows T-cell defects.",
-          "C": "Steroids are a risk, but a 5-day burst is far below the dose and duration that matter.",
-          "D": "HIV is the classic risk, but at a CD4 count of 600 the risk is low."
-        },
-        "whyRight": "Prolonged high-dose steroids plus a lymphocyte-depleting drug is one of the strongest non-HIV risks for PJP.",
-        "memoryCues": [
-          "Steroid weeks plus rituximab: think PJP."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Not a T-cell defect.",
-          "C": "Too short.",
-          "D": "CD4 high."
-        },
-        "references": [
-          {
-            "source": "ECIL-5 guidelines on Pneumocystis jirovecii pneumonia in haematology patients, J Antimicrob Chemother 2016"
-          },
-          {
-            "source": "EULAR recommendations for screening and prophylaxis of chronic and opportunistic infections in AIIRD, 2022"
-          }
-        ]
-      },
-      "difficulty": "easy",
-      "tags": [
-        "PJP",
-        "risk"
-      ],
-      "teaches": [
-        "b-pjp-risk"
-      ]
-    },
-    {
-      "id": "q-pjp-azole",
-      "stem": "A transplant recipient is confirmed to have Pneumocystis pneumonia. A colleague suggests voriconazole, since it is a fungus. Why is this wrong?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Pneumocystis lacks ergosterol in its membrane"
-        },
-        {
-          "key": "B",
-          "text": "Pneumocystis is a protozoan"
-        },
-        {
-          "key": "C",
-          "text": "Voriconazole cannot reach the lungs"
-        },
-        {
-          "key": "D",
-          "text": "Voriconazole interacts with tacrolimus"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "It was long thought to be a protozoan, and it does respond to antiprotozoal-type drugs, but it is a fungus.",
-          "C": "Voriconazole reaches the lung well; that is why it treats aspergillosis.",
-          "D": "The interaction is real and important, but it is not why the drug fails."
-        },
-        "whyRight": "Azoles and amphotericin act on ergosterol, which Pneumocystis does not have. Folate-pathway drugs treat it.",
-        "memoryCues": [
-          "No ergosterol, no azole."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "It is a fungus.",
-          "C": "Good lung levels.",
-          "D": "True but not the reason."
-        },
-        "references": [
-          {
-            "source": "ECIL-5 guidelines on Pneumocystis jirovecii pneumonia in haematology patients, J Antimicrob Chemother 2016"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "PJP",
-        "microbiology"
-      ],
-      "teaches": [
-        "b-pjp-org",
-        "b-pjp-azole-trap"
-      ]
-    },
-    {
-      "id": "q-pjp-bdg",
-      "stem": "A patient with HIV, CD4 count 60/microL, has 3 weeks of dry cough and bilateral ground glass. Serum beta-D-glucan is negative. How do you read this?",
-      "options": [
-        {
-          "key": "A",
-          "text": "PJP is unlikely; look hard for another cause"
-        },
-        {
-          "key": "B",
-          "text": "PJP is confirmed"
-        },
-        {
-          "key": "C",
-          "text": "The test is not useful in HIV"
-        },
-        {
-          "key": "D",
-          "text": "It points to cryptococcal pneumonia"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "A positive result supports PJP; a negative one points away from it.",
-          "C": "Beta-D-glucan is in fact most sensitive in HIV-associated PJP, where the organism load is high.",
-          "D": "Cryptococcus carries little beta-D-glucan, so a negative test says nothing for or against it."
-        },
-        "whyRight": "Beta-D-glucan is sensitive for PJP, so a negative result makes it unlikely; it is not specific, so a positive needs context.",
-        "memoryCues": [
-          "BDG: negative rules out, positive rules in nothing alone."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Reversed.",
-          "C": "Useful in HIV.",
-          "D": "Not detected by BDG."
-        },
-        "references": [
-          {
-            "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
-          },
-          {
-            "source": "ECIL-5 guidelines on Pneumocystis jirovecii pneumonia in haematology patients, J Antimicrob Chemother 2016"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "PJP",
-        "diagnosis"
-      ],
-      "teaches": [
-        "b-pjp-tests",
-        "b-pjp-bdg-pearl"
-      ],
-      "concepts": [
-        "beta-d-glucan"
-      ]
-    },
-    {
-      "id": "q-pjp-film",
-      "stem": "A man with HIV and a CD4 count of 90/microL has 2 weeks of dry cough, exertional breathlessness and SpO2 that falls from 95% to 87% on walking. His chest X-ray is normal. What next?",
-      "options": [
-        {
-          "key": "A",
-          "text": "CT chest and induced sputum or BAL for Pneumocystis"
-        },
-        {
-          "key": "B",
-          "text": "Reassure; a normal film excludes pneumonia"
-        },
-        {
-          "key": "C",
-          "text": "Start a 5-day course of amoxicillin"
-        },
-        {
-          "key": "D",
-          "text": "Start antitubercular therapy at once"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "A normal film usually reassures, but it is normal in up to a quarter of early PJP.",
-          "C": "Bacterial pneumonia is common in HIV, but it comes on in days with consolidation, not weeks with exertional desaturation.",
-          "D": "TB must be tested for, but starting treatment without a test skips the likelier diagnosis here."
-        },
-        "whyRight": "Exertional desaturation at a CD4 below 200 is PJP until shown otherwise; CT shows ground glass when the film is normal, and sputum or BAL confirms.",
-        "memoryCues": [
-          "Normal film, falling saturations: CT."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Normal film does not exclude.",
-          "C": "Wrong picture.",
-          "D": "Test first."
-        },
-        "references": [
-          {
-            "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "PJP",
-        "imaging"
-      ],
-      "teaches": [
-        "b-pjp-clinical",
-        "b-pjp-imaging"
-      ],
-      "concepts": [
-        "pneumocystis-pneumonia"
-      ]
-    },
-    {
-      "id": "q-pjp-steroids",
-      "stem": "A patient with HIV and confirmed PJP has a PaO2 of 64 mmHg on room air. Besides co-trimoxazole, what should you give?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Prednisolone 40 mg twice daily, then tapered over 21 days"
-        },
-        {
-          "key": "B",
-          "text": "Nothing else"
-        },
-        {
-          "key": "C",
-          "text": "Prednisolone only if he needs ventilation"
-        },
-        {
-          "key": "D",
-          "text": "Methylprednisolone 1 g daily for 3 days"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Steroids seem risky in an immunocompromised patient, but here they reduce death.",
-          "C": "Waiting for ventilation loses the benefit; steroids should start within 72 hours.",
-          "D": "Pulse doses are for vasculitis flares; PJP uses a 21-day oral taper."
-        },
-        "whyRight": "In HIV-associated PJP with PaO2 below 70 mmHg or A-a gradient 35 mmHg or more, adjunctive prednisolone reduces death and the need for ventilation.",
-        "memoryCues": [
-          "Under 70: steroids within 72 hours."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Misses mortality benefit.",
-          "C": "Too late.",
-          "D": "Wrong regimen."
-        },
-        "references": [
-          {
-            "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
-          }
-        ]
-      },
-      "difficulty": "easy",
-      "tags": [
-        "PJP",
-        "steroids"
-      ],
-      "teaches": [
-        "b-pjp-steroids"
-      ]
-    },
-    {
-      "id": "q-pjp-alt",
-      "stem": "A man with HIV and moderate PJP develops a widespread blistering rash with mouth ulcers on day 7 of co-trimoxazole. His G6PD level is normal. Which is the best switch?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Primaquine plus clindamycin"
-        },
-        {
-          "key": "B",
-          "text": "Dapsone with trimethoprim"
-        },
-        {
-          "key": "C",
-          "text": "Continue co-trimoxazole with an antihistamine"
-        },
-        {
-          "key": "D",
-          "text": "Voriconazole"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Trimethoprim plus dapsone is a good mild-moderate option, but dapsone is a sulfone and cross-reacts in severe sulfonamide reactions.",
-          "C": "Treating through a mild rash is often fine, but blistering and mucosal ulcers suggest SJS: stop the drug.",
-          "D": "An azole does not act on Pneumocystis."
-        },
-        "whyRight": "With a severe reaction to co-trimoxazole, switch to primaquine plus clindamycin (G6PD normal), or IV pentamidine if severe.",
-        "memoryCues": [
-          "Blisters on co-trimoxazole: stop; primaquine plus clindamycin."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Cross-reaction risk.",
-          "C": "SJS risk.",
-          "D": "Inactive."
-        },
-        "references": [
-          {
-            "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
-          }
-        ]
-      },
-      "difficulty": "hard",
-      "tags": [
-        "PJP",
-        "treatment"
-      ],
-      "teaches": [
-        "b-pjp-alt",
-        "b-pjp-ae"
-      ]
-    },
-    {
-      "id": "q-pjp-proph",
-      "stem": "A woman with HIV, CD4 count 120/microL, cannot take co-trimoxazole because of an earlier severe reaction. Her toxoplasma IgG is positive. What prophylaxis do you choose?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Dapsone with pyrimethamine and leucovorin"
-        },
-        {
-          "key": "B",
-          "text": "Aerosolised pentamidine monthly"
-        },
-        {
-          "key": "C",
-          "text": "Atovaquone only for 2 weeks"
-        },
-        {
-          "key": "D",
-          "text": "No prophylaxis until the CD4 falls below 50"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Pentamidine protects the lungs from Pneumocystis, but gives no protection against toxoplasmosis.",
-          "C": "Atovaquone is an option daily and long-term, not a 2-week course.",
-          "D": "Waiting misses the PJP threshold of 200 and the toxoplasma threshold of 100."
-        },
-        "whyRight": "With CD4 below 100 and positive toxoplasma serology, dapsone plus pyrimethamine and leucovorin covers both Pneumocystis and toxoplasma. Check G6PD first.",
-        "memoryCues": [
-          "Toxo-positive, CD4 under 100: dapsone plus pyrimethamine."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "No toxoplasma cover.",
-          "C": "Wrong duration.",
-          "D": "Too late."
-        },
-        "references": [
-          {
-            "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
-          }
-        ]
-      },
-      "difficulty": "hard",
-      "tags": [
-        "PJP",
-        "prophylaxis"
-      ],
-      "teaches": [
-        "b-pjp-proph-drugs"
-      ]
-    },
-    {
-      "id": "q-pjp-stop",
-      "stem": "A man with HIV has had a CD4 count above 200/microL for 4 months on ART, with a suppressed viral load. He takes co-trimoxazole prophylaxis. Under the US guidelines, what do you do?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Stop PJP prophylaxis"
-        },
-        {
-          "key": "B",
-          "text": "Continue it for life"
-        },
-        {
-          "key": "C",
-          "text": "Switch to dapsone"
-        },
-        {
-          "key": "D",
-          "text": "Stop it only when the CD4 exceeds 500"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Lifelong prophylaxis was the rule before ART; with immune recovery the drug only adds side effects.",
-          "C": "Dapsone is a substitute when co-trimoxazole cannot be taken, not a step down.",
-          "D": "500 is not a threshold for PJP."
-        },
-        "whyRight": "Stop when the CD4 has been above 200 for at least 3 months on ART. NACO's practice of keeping it until CD4 is above 350 reflects its wider benefits in India.",
-        "memoryCues": [
-          "Over 200 for 3 months: stop."
-        ],
-        "allOptions": {
-          "A": "Correct.",
-          "B": "Outdated.",
-          "C": "Not needed.",
-          "D": "Wrong number."
-        },
-        "references": [
-          {
-            "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
-          },
-          {
-            "source": "NACO National Guidelines for HIV Care and Treatment 2021"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "PJP",
-        "prophylaxis"
-      ],
-      "teaches": [
-        "b-pjp-stop"
-      ]
-    }
-  ],
-  "cards": [
-    {
-      "id": "c-pjp-erg",
-      "front": "Why azoles fail in PJP?",
-      "back": "Pneumocystis has cholesterol, not ergosterol.",
-      "sourceBlockId": "b-pjp-org",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-cd4",
-      "front": "CD4 threshold for PJP in HIV?",
-      "back": "Below 200/microL (or below 14%).",
-      "sourceBlockId": "b-pjp-risk",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-steroid-risk",
-      "front": "Steroid dose that puts patients at PJP risk?",
-      "back": "About 20 mg or more of prednisolone a day for 4 weeks or more.",
-      "sourceBlockId": "b-pjp-risk",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-nonhiv",
-      "front": "Non-HIV PJP compared with HIV PJP?",
-      "back": "Acute, more hypoxic, lower organism load, higher mortality.",
-      "sourceBlockId": "b-pjp-compare",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-taper",
-      "front": "When does non-HIV PJP often appear?",
-      "back": "As steroids are being tapered.",
-      "sourceBlockId": "b-pjp-taper-pearl",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-sign",
-      "front": "Bedside clue to PJP?",
-      "back": "Desaturation on exertion with a clear chest.",
-      "sourceBlockId": "b-pjp-clinical",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-ct",
-      "front": "CT pattern of PJP?",
-      "back": "Diffuse ground glass, peripheral sparing, sometimes cysts and pneumothorax.",
-      "sourceBlockId": "b-pjp-imaging",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-if",
-      "front": "Most sensitive stain for Pneumocystis?",
-      "back": "Immunofluorescence.",
-      "sourceBlockId": "b-pjp-tests",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-bdg",
-      "front": "Negative serum beta-D-glucan in suspected PJP?",
-      "back": "PJP is unlikely.",
-      "sourceBlockId": "b-pjp-bdg-pearl",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-dose",
-      "front": "Treatment dose of co-trimoxazole for PJP?",
-      "back": "15 to 20 mg/kg/day of trimethoprim, divided 3 to 4 times, for 21 days.",
-      "sourceBlockId": "b-pjp-tmp",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-k",
-      "front": "Why hyperkalaemia on co-trimoxazole?",
-      "back": "Trimethoprim blocks the ENaC sodium channel, like amiloride.",
-      "sourceBlockId": "b-pjp-ae",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-ster",
-      "front": "When to add steroids in HIV PJP?",
-      "back": "PaO2 below 70 mmHg or A-a gradient 35 mmHg or more.",
-      "sourceBlockId": "b-pjp-steroids",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-g6pd",
-      "front": "Check before dapsone or primaquine?",
-      "back": "G6PD.",
-      "sourceBlockId": "b-pjp-alt",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-fail",
-      "front": "When to judge PJP treatment failure?",
-      "back": "After 4 to 8 days without improvement; early worsening is common.",
-      "sourceBlockId": "b-pjp-worse-trap",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-sot",
-      "front": "PJP prophylaxis after organ transplant?",
-      "back": "All recipients for 6 to 12 months.",
-      "sourceBlockId": "b-pjp-who",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-ds",
-      "front": "Prophylactic co-trimoxazole dose?",
-      "back": "1 double-strength (or single-strength) tablet daily, or DS three times a week.",
-      "sourceBlockId": "b-pjp-proph-drugs",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-stop",
-      "front": "Stop PJP prophylaxis in HIV?",
-      "back": "CD4 above 200 for 3 months on ART.",
-      "sourceBlockId": "b-pjp-stop",
-      "kind": "manual"
-    },
-    {
-      "id": "c-pjp-naco",
-      "front": "NACO threshold for co-trimoxazole prophylaxis?",
-      "back": "CD4 350/microL or below, or WHO stage 3 or 4.",
-      "sourceBlockId": "b-pjp-india",
-      "kind": "manual"
-    }
+  "aliases": [
+   "PCP",
+   "PJP",
+   "Pneumocystis jirovecii pneumonia",
+   "Pneumocystis carinii",
+   "Co-trimoxazole prophylaxis",
+   "Beta-D-glucan",
+   "Non-HIV Pneumocystis"
   ]
+ },
+ "source": {
+  "pages": {
+   "from": 1690,
+   "to": 1694
+  },
+  "guidelines": [
+   "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)",
+   "ECIL-5 guidelines on Pneumocystis jirovecii pneumonia in haematology patients, J Antimicrob Chemother 2016",
+   "AST Infectious Diseases Community of Practice: Pneumocystis in solid organ transplantation, Clin Transplant 2019",
+   "EULAR recommendations for screening and prophylaxis of chronic and opportunistic infections in AIIRD, 2022",
+   "NACO National Guidelines for HIV Care and Treatment 2021"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-17T10:00:00Z"
+ },
+ "warmup": [
+  "q-pjp-risk",
+  "q-pjp-steroids"
+ ],
+ "concepts": [
+  {
+   "slug": "pneumocystis-pneumonia",
+   "name": "Pneumocystis pneumonia",
+   "definition": [
+    {
+     "text": "Dry cough, fever and breathlessness with hypoxaemia out of proportion to a chest that is often clear. Clue: saturation falls 3% or more on a walk or stair test; LDH is usually raised."
+    }
+   ],
+   "block": "b-pjp-clinical"
+  },
+  {
+   "slug": "pneumocystis-prophylaxis",
+   "name": "Pneumocystis prophylaxis: who needs it",
+   "definition": [
+    {
+     "text": "HIV with CD4 below 200/microL, prednisolone about 20 mg or more a day for 4 weeks or more (above all with a second immunosuppressant), ALL, and transplant recipients."
+    }
+   ],
+   "block": "b-pjp-who"
+  },
+  {
+   "slug": "beta-d-glucan",
+   "name": "Beta-D-glucan",
+   "definition": [
+    {
+     "text": "Fungal marker, used to rule out Pneumocystis. IV immunoglobulin, albumin, some dialysis membranes and gauze give false positives. It does not detect Cryptococcus or Mucorales."
+    }
+   ],
+   "block": "b-pjp-bdg-pearl"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-pjp-who",
+   "level": 1,
+   "text": "The organism and who gets it",
+   "minutes": 5
+  },
+  {
+   "type": "text",
+   "id": "b-pjp-org",
+   "content": [
+    {
+     "text": "Pneumocystis jirovecii",
+     "bold": true
+    },
+    {
+     "text": " is a fungus that lives only in human lungs. It cannot be grown in culture. Most people meet it in early childhood and clear it; it spreads person to person through the air, so outbreaks occur on transplant wards. It attaches to type I alveolar cells and fills the alveoli with a foamy exudate of organisms. Its cell membrane has "
+    },
+    {
+     "text": "cholesterol, not ergosterol",
+     "bold": true
+    },
+    {
+     "text": ", so amphotericin B and azoles do not work against it; treatment relies on "
+    },
+    {
+     "text": "folate-pathway drugs",
+     "bold": true
+    },
+    {
+     "text": ". The old name PCP is kept for the disease: Pneumocystis pneumonia."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pjp-risk",
+   "content": [
+    {
+     "text": "Disease follows a loss of "
+    },
+    {
+     "text": "CD4 T-cell",
+     "bold": true
+    },
+    {
+     "text": " function. In HIV the risk is high when the "
+    },
+    {
+     "text": "CD4 count is below 200/microL",
+     "bold": true
+    },
+    {
+     "text": " (or below 14%), with oral thrush or another AIDS-defining illness. Without HIV, the risks are "
+    },
+    {
+     "text": "glucocorticoids",
+     "bold": true
+    },
+    {
+     "text": " (classically 20 mg or more of prednisolone a day for 4 weeks or longer, especially with a second immunosuppressant), "
+    },
+    {
+     "text": "haematological cancers",
+     "bold": true
+    },
+    {
+     "text": " ("
+    },
+    {
+     "text": "acute lymphoblastic leukaemia",
+     "concept": "acute-lymphoblastic-leukaemia"
+    },
+    {
+     "text": ", lymphoma, CLL), "
+    },
+    {
+     "text": "stem-cell and solid-organ transplant",
+     "bold": true
+    },
+    {
+     "text": ", and drugs that kill lymphocytes: "
+    },
+    {
+     "text": "rituximab, alemtuzumab, fludarabine, temozolomide with radiotherapy, idelalisib",
+     "bold": true
+    },
+    {
+     "text": ". Rheumatic and inflammatory disease on high-dose steroids, such as "
+    },
+    {
+     "text": "ANCA vasculitis",
+     "concept": "anca-associated-vasculitis"
+    },
+    {
+     "text": " on cyclophosphamide or rituximab, is a growing source of cases."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pjp-compare",
+   "caption": "PJP with and without HIV",
+   "rowHeaders": true,
+   "columns": [
+    "Feature",
+    "HIV",
+    "Without HIV"
+   ],
+   "rows": [
+    {
+     "id": "r-onset",
+     "cells": [
+      [
+       {
+        "text": "Onset",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Subacute: 2 to 4 weeks of dry cough, fever and breathlessness"
+       }
+      ],
+      [
+       {
+        "text": "Acute: days",
+        "bold": true
+       },
+       {
+        "text": ", often as steroids are being tapered"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-burden",
+     "cells": [
+      [
+       {
+        "text": "Organism load"
+       }
+      ],
+      [
+       {
+        "text": "High: induced sputum often diagnostic"
+       }
+      ],
+      [
+       {
+        "text": "Low",
+        "bold": true
+       },
+       {
+        "text": ": BAL often needed; PCR more useful"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hypox",
+     "cells": [
+      [
+       {
+        "text": "Hypoxaemia at diagnosis"
+       }
+      ],
+      [
+       {
+        "text": "Milder"
+       }
+      ],
+      [
+       {
+        "text": "More severe",
+        "bold": true
+       },
+       {
+        "text": "; more ventilation"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-death",
+     "cells": [
+      [
+       {
+        "text": "Mortality"
+       }
+      ],
+      [
+       {
+        "text": "About 10 to 20%"
+       }
+      ],
+      [
+       {
+        "text": "About 30 to 50%",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-steroid",
+     "cells": [
+      [
+       {
+        "text": "Adjunctive steroids"
+       }
+      ],
+      [
+       {
+        "text": "Proven benefit",
+        "bold": true
+       },
+       {
+        "text": " if PaO2 below 70 mmHg"
+       }
+      ],
+      [
+       {
+        "text": "Not proven; decided case by case"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pjp-taper-pearl",
+   "content": [
+    {
+     "text": "Non-HIV PJP often appears as steroids are tapered.",
+     "bold": true
+    },
+    {
+     "text": " The fall in dose lets inflammation return against organisms that multiplied under cover of the high dose. A patient on a steroid taper who becomes breathless with a clear chest and falling saturations has PJP until shown otherwise."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pjp-risk",
+   "questionId": "q-pjp-risk"
+  },
+  {
+   "type": "question",
+   "id": "b-q-pjp-azole",
+   "questionId": "q-pjp-azole"
+  },
+  {
+   "type": "trap",
+   "id": "b-pjp-azole-trap",
+   "title": "Where people go wrong: antifungals for a fungus",
+   "content": [
+    {
+     "text": "Pneumocystis is a fungus, so it is tempting to reach for voriconazole or amphotericin B. "
+    },
+    {
+     "text": "Neither works",
+     "bold": true
+    },
+    {
+     "text": ": they act on ergosterol, which Pneumocystis lacks. Echinocandins act on its cyst wall but do not kill the trophic forms and are not a standard treatment. "
+    },
+    {
+     "text": "Co-trimoxazole is the drug.",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-pjp-dx",
+   "level": 1,
+   "text": "Diagnosis: the clue, the film, the sample",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-pjp-clinical",
+   "content": [
+    {
+     "text": "The hallmark is "
+    },
+    {
+     "text": "hypoxaemia out of proportion to the chest signs",
+     "bold": true
+    },
+    {
+     "text": ": a dry cough, fever and breathlessness, a chest that is often clear on listening, and "
+    },
+    {
+     "text": "oxygen saturation that drops on exertion",
+     "bold": true
+    },
+    {
+     "text": " (a fall of 3% or more on a walk or stair test is a useful bedside clue). The "
+    },
+    {
+     "text": "serum LDH is usually raised",
+     "bold": true
+    },
+    {
+     "text": ", sensitive but not specific. Arterial blood gas shows a low PaO2 and a widened "
+    },
+    {
+     "text": "A-a gradient",
+     "concept": "a-a-gradient"
+    },
+    {
+     "text": "; this sets the severity and decides on steroids."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-pjp-ct-image",
+   "kind": "scan",
+   "asset": {
+    "sha256": "ddcb348eaacdea076a2b22121025bea6a3b512f6afc7ee0d46e288bd7753fceb",
+    "width": 1600,
+    "height": 866
+   },
+   "alt": "Two axial CT slices of the chest at the level of the heart. Left: hazy ground-glass shadowing in both lungs around the hila, with red arrows on each side. Right: the same level later, with clearer lungs.",
+   "caption": "Pneumocystis pneumonia on CT in a patient without HIV: ground-glass opacity around both hila (arrows), clearing after treatment. Note that the lung edges are relatively spared.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Chest CT: bilateral perihilar ground-glass opacities of Pneumocystis pneumonia, before and after treatment (Figure 2)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13580520/",
+    "licence": "cc-by-4.0",
+    "credit": "CT: Cureus 2026;18(8):e114640, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-17"
+   }
+  },
+  {
+   "type": "text",
+   "id": "b-pjp-imaging",
+   "content": [
+    {
+     "text": "The chest film shows "
+    },
+    {
+     "text": "bilateral, symmetrical perihilar interstitial or ground-glass shadowing",
+     "bold": true
+    },
+    {
+     "text": "; it is "
+    },
+    {
+     "text": "normal in up to a quarter",
+     "bold": true
+    },
+    {
+     "text": " early on. "
+    },
+    {
+     "text": "CT is more sensitive",
+     "bold": true
+    },
+    {
+     "text": ": diffuse ground-glass opacity, often patchy with sparing of the lung periphery, sometimes with cysts (pneumatoceles). Cysts can rupture to cause a "
+    },
+    {
+     "text": "pneumothorax",
+     "bold": true
+    },
+    {
+     "text": ". Lobar consolidation, a pleural effusion and enlarged hilar nodes are unusual and suggest another or added cause, such as bacterial pneumonia, TB or lymphoma."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pjp-tests",
+   "caption": "Tests for Pneumocystis",
+   "rowHeaders": true,
+   "columns": [
+    "Test",
+    "Sample",
+    "What to know"
+   ],
+   "rows": [
+    {
+     "id": "r-stain",
+     "cells": [
+      [
+       {
+        "text": "Stains",
+        "bold": true
+       },
+       {
+        "text": ": immunofluorescence, Grocott-Gomori methenamine silver (cysts), Giemsa or Diff-Quik (trophic forms)"
+       }
+      ],
+      [
+       {
+        "text": "Induced sputum, BAL"
+       }
+      ],
+      [
+       {
+        "text": "Specific. Immunofluorescence is the most sensitive stain. Induced sputum is enough in many HIV patients; BAL is better in non-HIV disease."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pcr",
+     "cells": [
+      [
+       {
+        "text": "PCR",
+        "bold": true
+       },
+       {
+        "text": " (quantitative where available)"
+       }
+      ],
+      [
+       {
+        "text": "BAL, induced sputum; oral wash in some labs"
+       }
+      ],
+      [
+       {
+        "text": "Very sensitive: a negative BAL PCR largely excludes PJP.",
+        "bold": true
+       },
+       {
+        "text": " A low positive result can be colonisation; read it with the picture."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bdg",
+     "cells": [
+      [
+       {
+        "text": "Serum (1,3)-beta-D-glucan",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Blood"
+       }
+      ],
+      [
+       {
+        "text": "Sensitive in PJP (about 90%), especially in HIV. "
+       },
+       {
+        "text": "Not specific",
+        "bold": true
+       },
+       {
+        "text": ": Candida, Aspergillus and other fungi raise it too. "
+       },
+       {
+        "text": "A negative result makes PJP unlikely.",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldh",
+     "cells": [
+      [
+       {
+        "text": "LDH"
+       }
+      ],
+      [
+       {
+        "text": "Blood"
+       }
+      ],
+      [
+       {
+        "text": "Raised in most; a rising LDH on treatment is a poor sign"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pjp-bdg-pearl",
+   "content": [
+    {
+     "text": "Beta-D-glucan is a rule-out test.",
+     "bold": true
+    },
+    {
+     "text": " False positives come from intravenous immunoglobulin, albumin, some haemodialysis membranes, surgical gauze and other fungal infections. A high value in a patient with HIV and diffuse ground glass supports PJP; a negative one should make you look for another cause. It does not detect Cryptococcus or Mucorales, which carry little of the glucan."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pjp-differential",
+   "content": [
+    {
+     "text": "The differential depends on the host. In HIV, think of "
+    },
+    {
+     "text": "TB",
+     "bold": true
+    },
+    {
+     "text": " (always in India), bacterial pneumonia, CMV pneumonitis (rare in HIV), "
+    },
+    {
+     "text": "Kaposi sarcoma",
+     "concept": "kaposi-sarcoma"
+    },
+    {
+     "text": " and histoplasmosis. Without HIV, think of drug pneumonitis (methotrexate, "
+    },
+    {
+     "text": "bleomycin",
+     "concept": "bleomycin-lung-toxicity"
+    },
+    {
+     "text": ", mTOR inhibitors), viral pneumonia (influenza, COVID-19, CMV), the underlying disease (vasculitis, lymphoma) and pulmonary oedema. "
+    },
+    {
+     "text": "TB and PJP can coexist",
+     "bold": true
+    },
+    {
+     "text": ": treating one does not rule out the other."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pjp-bdg",
+   "questionId": "q-pjp-bdg"
+  },
+  {
+   "type": "question",
+   "id": "b-q-pjp-film",
+   "questionId": "q-pjp-film"
+  },
+  {
+   "type": "heading",
+   "id": "h-pjp-rx",
+   "level": 1,
+   "text": "Treatment: co-trimoxazole, steroids and the alternatives",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-pjp-tmp",
+   "content": [
+    {
+     "text": "Co-trimoxazole (trimethoprim-sulfamethoxazole, TMP-SMX) is first-line at every severity.",
+     "bold": true
+    },
+    {
+     "text": " Dose by the trimethoprim part: "
+    },
+    {
+     "text": "15 to 20 mg/kg a day in 3 or 4 divided doses",
+     "bold": true
+    },
+    {
+     "text": ", intravenous if severe or if the gut is unreliable, oral otherwise; a 60 to 70 kg adult takes "
+    },
+    {
+     "text": "2 double-strength tablets (160/800 mg) three times a day",
+     "bold": true
+    },
+    {
+     "text": ". Treat for "
+    },
+    {
+     "text": "21 days in HIV",
+     "bold": true
+    },
+    {
+     "text": " and for 14 to 21 days in non-HIV patients. Some recent studies suggest that lower doses (about 10 mg/kg a day) work as well with fewer side effects, but the standard dose remains the norm. Adjust for renal function."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pjp-ae",
+   "caption": "Side effects of high-dose co-trimoxazole, and what to watch",
+   "rowHeaders": true,
+   "columns": [
+    "Effect",
+    "Why or when",
+    "Watch"
+   ],
+   "rows": [
+    {
+     "id": "r-rash",
+     "cells": [
+      [
+       {
+        "text": "Rash",
+        "bold": true
+       },
+       {
+        "text": ", fever; rarely Stevens-Johnson syndrome"
+       }
+      ],
+      [
+       {
+        "text": "Common in HIV, often week 2"
+       }
+      ],
+      [
+       {
+        "text": "Skin; stop for blistering or mucosal involvement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-marrow",
+     "cells": [
+      [
+       {
+        "text": "Neutropenia, anaemia, thrombocytopenia",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Folate antagonism"
+       }
+      ],
+      [
+       {
+        "text": "Blood count twice weekly"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-k",
+     "cells": [
+      [
+       {
+        "text": "Hyperkalaemia",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Trimethoprim blocks the distal sodium channel like amiloride"
+       }
+      ],
+      [
+       {
+        "text": "Potassium, more so with ACE inhibitors and CKD"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cr",
+     "cells": [
+      [
+       {
+        "text": "Rise in creatinine",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Trimethoprim blocks creatinine secretion; true kidney injury is less common"
+       }
+      ],
+      [
+       {
+        "text": "Urea, urine output"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-liver",
+     "cells": [
+      [
+       {
+        "text": "Hepatitis, hyponatraemia, hypoglycaemia (rare)"
+       }
+      ],
+      [
+       {
+        "text": "Uncommon at standard doses"
+       }
+      ],
+      [
+       {
+        "text": "Liver tests, sodium"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pjp-steroids",
+   "content": [
+    {
+     "text": "Add steroids in HIV-associated PJP when PaO2 on room air is below 70 mmHg or the A-a gradient is 35 mmHg or more.",
+     "bold": true
+    },
+    {
+     "text": " Start within 72 hours of the antibiotic: prednisolone "
+    },
+    {
+     "text": "40 mg twice daily for 5 days, 40 mg once daily for 5 days, then 20 mg once daily for 11 days",
+     "bold": true
+    },
+    {
+     "text": " (21 days). Steroids blunt the lung inflammation that follows the death of the organisms and "
+    },
+    {
+     "text": "reduce mortality and ventilation",
+     "bold": true
+    },
+    {
+     "text": ". In non-HIV PJP the evidence is observational and mixed; many clinicians give steroids in severe hypoxaemia, especially if the patient was on steroids that were recently tapered, but it is a case-by-case call."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pjp-alt",
+   "caption": "When co-trimoxazole cannot be used",
+   "rowHeaders": true,
+   "columns": [
+    "Severity",
+    "Alternative",
+    "Catch"
+   ],
+   "rows": [
+    {
+     "id": "r-mild1",
+     "cells": [
+      [
+       {
+        "text": "Mild to moderate"
+       }
+      ],
+      [
+       {
+        "text": "Trimethoprim plus dapsone",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Check "
+       },
+       {
+        "text": "G6PD",
+        "bold": true
+       },
+       {
+        "text": " first (haemolysis, "
+       },
+       {
+        "text": "methaemoglobinaemia",
+        "concept": "methaemoglobinaemia"
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mild2",
+     "cells": [
+      [
+       {
+        "text": "Mild to moderate"
+       }
+      ],
+      [
+       {
+        "text": "Primaquine plus clindamycin",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Check G6PD"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mild3",
+     "cells": [
+      [
+       {
+        "text": "Mild"
+       }
+      ],
+      [
+       {
+        "text": "Atovaquone",
+        "bold": true
+       },
+       {
+        "text": " suspension with food"
+       }
+      ],
+      [
+       {
+        "text": "Less effective; costly"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sev1",
+     "cells": [
+      [
+       {
+        "text": "Moderate to severe"
+       }
+      ],
+      [
+       {
+        "text": "Primaquine plus IV clindamycin",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Usual second line; check G6PD"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sev2",
+     "cells": [
+      [
+       {
+        "text": "Moderate to severe"
+       }
+      ],
+      [
+       {
+        "text": "IV pentamidine",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Toxic: hypo- then hyperglycaemia, pancreatitis, kidney injury, QT prolongation"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pjp-steroids",
+   "questionId": "q-pjp-steroids"
+  },
+  {
+   "type": "trap",
+   "id": "b-pjp-worse-trap",
+   "title": "Where people go wrong: calling failure too early",
+   "content": [
+    {
+     "text": "Patients often "
+    },
+    {
+     "text": "get worse in the first 3 to 5 days",
+     "bold": true
+    },
+    {
+     "text": " of treatment, as dying organisms inflame the lung. This is not failure. Treatment failure is judged only after "
+    },
+    {
+     "text": "4 to 8 days",
+     "bold": true
+    },
+    {
+     "text": " without improvement. Before switching drugs, look for a second diagnosis (TB, bacterial or CMV pneumonia, pneumothorax, drug reaction) with BAL or CT."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pjp-alt",
+   "questionId": "q-pjp-alt"
+  },
+  {
+   "type": "text",
+   "id": "b-pjp-art",
+   "content": [
+    {
+     "text": "In HIV, "
+    },
+    {
+     "text": "start ART within 2 weeks",
+     "bold": true
+    },
+    {
+     "text": " of starting PJP treatment; early ART reduced AIDS progression and death in a randomised trial. Watch for "
+    },
+    {
+     "text": "immune reconstitution inflammatory syndrome",
+     "concept": "immune-reconstitution-inflammatory-syndrome"
+    },
+    {
+     "text": " (IRIS), which can bring back fever and infiltrates. A patient diagnosed with PJP should also be tested for TB and cryptococcal antigen, and the CD4 count and viral load checked (see hiv-opportunistic-infections)."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-pjp-proph",
+   "level": 1,
+   "text": "Prophylaxis: who, which drug, when to stop",
+   "minutes": 6
+  },
+  {
+   "type": "table",
+   "id": "b-pjp-who",
+   "caption": "Who needs PJP prophylaxis",
+   "rowHeaders": true,
+   "columns": [
+    "Group",
+    "Threshold"
+   ],
+   "rows": [
+    {
+     "id": "r-hiv",
+     "cells": [
+      [
+       {
+        "text": "HIV",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "CD4 below 200/microL or below 14%, oral candidiasis, or an AIDS-defining illness; after an episode of PJP (secondary prophylaxis)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-steroid",
+     "cells": [
+      [
+       {
+        "text": "Glucocorticoids",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 20 mg or more of prednisolone a day for 4 weeks or more, especially with a second immunosuppressant or an underlying risk (EULAR: consider above 15 to 30 mg a day for more than 2 to 4 weeks)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-haem",
+     "cells": [
+      [
+       {
+        "text": "Haematology",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "All with acute lymphoblastic leukaemia; allogeneic stem-cell transplant (and many autologous); alemtuzumab; fludarabine-based or other purine-analogue regimens; idelalisib"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sot",
+     "cells": [
+      [
+       {
+        "text": "Solid-organ transplant",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "All recipients for "
+       },
+       {
+        "text": "6 to 12 months",
+        "bold": true
+       },
+       {
+        "text": " after transplant (longer for lung, and after treatment of rejection)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-onc",
+     "cells": [
+      [
+       {
+        "text": "Oncology",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Temozolomide with radiotherapy for glioma; prolonged high-dose steroids in brain tumours"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pjp-proph-drugs",
+   "content": [
+    {
+     "text": "Co-trimoxazole is the best prophylaxis",
+     "bold": true
+    },
+    {
+     "text": ": one double-strength tablet daily, or one single-strength daily, or one double-strength three times a week. It also prevents "
+    },
+    {
+     "text": "toxoplasmosis and some Nocardia, urinary and other bacterial infections",
+     "bold": true
+    },
+    {
+     "text": ". If it cannot be used: "
+    },
+    {
+     "text": "dapsone 100 mg daily",
+     "bold": true
+    },
+    {
+     "text": " (check G6PD; add pyrimethamine and leucovorin if toxoplasma IgG is positive and CD4 is below 100), "
+    },
+    {
+     "text": "atovaquone 1500 mg daily",
+     "bold": true
+    },
+    {
+     "text": ", or "
+    },
+    {
+     "text": "aerosolised pentamidine 300 mg monthly",
+     "bold": true
+    },
+    {
+     "text": " (less protection, and none against extrapulmonary disease). Mild rash on co-trimoxazole can often be treated through, or the drug reintroduced by graded desensitisation."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pjp-stop",
+   "content": [
+    {
+     "text": "Stopping in HIV.",
+     "bold": true
+    },
+    {
+     "text": " Prophylaxis can stop when the CD4 count has been "
+    },
+    {
+     "text": "above 200/microL for at least 3 months on ART",
+     "bold": true
+    },
+    {
+     "text": ". US guidelines also allow stopping with a CD4 of 100 to 200 if the viral load has been undetectable for 3 to 6 months. In non-HIV patients, it continues while the immunosuppression lasts: until steroids fall below the threshold, and for at least 6 months after stem-cell transplant or longer while on immunosuppressants for "
+    },
+    {
+     "text": "graft-versus-host disease",
+     "concept": "graft-versus-host-disease"
+    },
+    {
+     "text": ". The cancer-specific schedules are in caninfx-defects-prophylaxis."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pjp-proph",
+   "questionId": "q-pjp-proph"
+  },
+  {
+   "type": "india",
+   "id": "b-pjp-india",
+   "content": [
+    {
+     "text": "India uses co-trimoxazole prophylaxis more widely than the West.",
+     "bold": true
+    },
+    {
+     "text": " NACO advises co-trimoxazole preventive therapy for adults and adolescents with HIV in "
+    },
+    {
+     "text": "WHO clinical stage 3 or 4, or with a CD4 count of 350/microL or below",
+     "bold": true
+    },
+    {
+     "text": ", because it also prevents bacterial infections, malaria and toxoplasmosis in a setting where these are common. It is cheap and supplied free at ART centres. PJP is probably underdiagnosed in India because BAL and PCR are not available everywhere and the clinical picture overlaps with "
+    },
+    {
+     "text": "smear-negative TB",
+     "bold": true
+    },
+    {
+     "text": "; a patient with HIV, a clear chest, falling saturations and a negative TB test needs PJP considered. "
+    },
+    {
+     "text": "G6PD deficiency is common in several Indian communities",
+     "bold": true
+    },
+    {
+     "text": ", so check G6PD before dapsone or primaquine."
+    }
+   ],
+   "sources": [
+    "NACO National Guidelines for HIV Care and Treatment 2021",
+    "ICMR multicentre study on G6PD deficiency in India"
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pjp-tbpearl",
+   "content": [
+    {
+     "text": "In India, test for TB in every case of PJP, and think of PJP in 'smear-negative TB' with severe hypoxaemia.",
+     "bold": true
+    },
+    {
+     "text": " The two share a patient group, can coexist, and a fluoroquinolone given for 'pneumonia' blunts the TB test."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-pjp-stop",
+   "questionId": "q-pjp-stop"
+  },
+  {
+   "type": "active-lesson",
+   "id": "b-pjp-lesson",
+   "title": "Breathless on a steroid taper",
+   "minutes": 6,
+   "reason": "Non-HIV PJP is missed because it is not considered. Walking one patient from suspicion to the right test, dose, steroid decision and prophylaxis teaches the chain of calls.",
+   "intro": "Take a patient on steroids for vasculitis from the first breathless visit to discharge.",
+   "case": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "58-year-old, 70 kg",
+     "bold": true
+    },
+    {
+     "text": ", has ANCA vasculitis. She received "
+    },
+    {
+     "text": "rituximab",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "prednisolone 60 mg a day",
+     "bold": true
+    },
+    {
+     "text": ", now tapered to 20 mg over 8 weeks. She was given no prophylaxis. For 4 days she has had a dry cough and fever. Her chest is clear; "
+    },
+    {
+     "text": "SpO2 94% at rest, 86% after a short walk",
+     "bold": true
+    },
+    {
+     "text": ". CT shows diffuse ground glass with peripheral sparing."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "pick",
+     "id": "st-pjp-test",
+     "prompt": "Which tests best confirm the diagnosis?",
+     "hint": "Her organism load is likely low.",
+     "why": [
+      {
+       "text": "In non-HIV PJP the organism load is low, so "
+      },
+      {
+       "text": "BAL with PCR and immunofluorescence",
+       "bold": true
+      },
+      {
+       "text": " is the test of choice; serum beta-D-glucan supports it."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-pjp-bal",
+       "text": "Bronchoalveolar lavage for Pneumocystis PCR and immunofluorescence, with serum beta-D-glucan",
+       "right": true
+      },
+      {
+       "id": "op-pjp-culture",
+       "text": "Fungal culture of sputum",
+       "why": "Pneumocystis does not grow in culture."
+      },
+      {
+       "id": "op-pjp-gm",
+       "text": "Serum galactomannan",
+       "why": "Galactomannan is for Aspergillus, not Pneumocystis."
+      },
+      {
+       "id": "op-pjp-anca",
+       "text": "Repeat ANCA titre",
+       "why": "A flare is possible, but it does not explain exertional desaturation with a clear chest so well, and it does not test for the infection."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-pjp-dose",
+     "prompt": "BAL PCR is strongly positive. What co-trimoxazole dose do you start (normal kidney function)?",
+     "why": [
+      {
+       "text": "15 to 20 mg/kg a day of trimethoprim is about 1050 to 1400 mg a day for 70 kg; the standard oral regimen in adults is "
+      },
+      {
+       "text": "2 double-strength tablets (320 mg trimethoprim) three times a day",
+       "bold": true
+      },
+      {
+       "text": " (960 mg, close to the bottom of the range), or IV in divided doses by weight."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-pjp-2ds",
+       "text": "2 double-strength tablets three times a day",
+       "right": true
+      },
+      {
+       "id": "op-pjp-1ds",
+       "text": "1 double-strength tablet once a day",
+       "why": "That is the prophylaxis dose."
+      },
+      {
+       "id": "op-pjp-1ds2",
+       "text": "1 double-strength tablet twice a day",
+       "why": "That is a urinary tract infection dose, about a third of what is needed."
+      },
+      {
+       "id": "op-pjp-4ds",
+       "text": "4 double-strength tablets four times a day",
+       "why": "About 37 mg/kg a day: double the dose, with more marrow and kidney toxicity."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-pjp-steroid",
+     "prompt": "Her PaO2 on air is 62 mmHg. Should she get higher-dose steroids?",
+     "why": [
+      {
+       "text": "The trials of steroids in PJP were in HIV. In non-HIV PJP the data are observational."
+      }
+     ],
+     "answer": [
+      {
+       "text": "Probably yes, but as a judgment, not a rule.",
+       "bold": true
+      },
+      {
+       "text": " With a PaO2 below 70 mmHg and a recent steroid taper, many clinicians raise the prednisolone for the course; in HIV the benefit is proven. Discuss with the team and record why."
+      }
+     ]
+    },
+    {
+     "kind": "sort",
+     "id": "st-pjp-sort",
+     "prompt": "Sort these patients: who needs PJP prophylaxis?",
+     "why": [
+      {
+       "text": "Prophylaxis follows a lasting defect in T-cell immunity: low CD4, high-dose steroids for weeks, transplant, ALL and lymphocyte-depleting drugs."
+      }
+     ],
+     "bins": [
+      {
+       "id": "bin-yes",
+       "label": "Prophylaxis"
+      },
+      {
+       "id": "bin-no",
+       "label": "Not needed"
+      }
+     ],
+     "items": [
+      {
+       "id": "it-vasc",
+       "text": "This patient after treatment, still on steroids after rituximab",
+       "bin": "bin-yes",
+       "why": "Rituximab and steroids together: she needs secondary prophylaxis."
+      },
+      {
+       "id": "it-cd4",
+       "text": "HIV, CD4 150/microL, starting ART",
+       "bin": "bin-yes",
+       "why": "CD4 below 200."
+      },
+      {
+       "id": "it-kt",
+       "text": "Kidney transplant recipient, month 2",
+       "bin": "bin-yes",
+       "why": "All transplant recipients for 6 to 12 months."
+      },
+      {
+       "id": "it-copd",
+       "text": "COPD, a 5-day prednisolone burst",
+       "bin": "bin-no",
+       "why": "A short course does not reach the threshold."
+      },
+      {
+       "id": "it-cd4hi",
+       "text": "HIV, CD4 450/microL for a year on ART, viral load suppressed",
+       "bin": "bin-no",
+       "why": "Prophylaxis can stop above 200 for 3 months on ART (NACO's 350 threshold also passed)."
+      }
+     ]
+    }
+   ],
+   "fallback": [
+    {
+     "text": "A patient on rituximab and a steroid taper with a dry cough, fever, a clear chest, exertional desaturation and ground glass on CT has PJP until shown otherwise. Confirm with BAL PCR and immunofluorescence; serum beta-D-glucan supports. Treat with co-trimoxazole 15 to 20 mg/kg a day of trimethoprim: 2 double-strength tablets three times a day for 70 kg. Steroids are proven in HIV when PaO2 is below 70 mmHg; in non-HIV disease they are a case-by-case decision. Afterwards she needs prophylaxis, as do people with HIV and CD4 below 200, and transplant recipients; a short steroid burst does not need it."
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "id": "b-pjp-summary",
+   "points": [
+    {
+     "id": "p-org",
+     "text": [
+      {
+       "text": "Pneumocystis jirovecii: a fungus with no ergosterol and no culture; azoles and amphotericin fail."
+      }
+     ]
+    },
+    {
+     "id": "p-risk",
+     "text": [
+      {
+       "text": "HIV with CD4 below 200; steroids 20 mg or more for 4 weeks; ALL, transplant, rituximab, alemtuzumab, fludarabine, temozolomide."
+      }
+     ]
+    },
+    {
+     "id": "p-non",
+     "text": [
+      {
+       "text": "Non-HIV PJP: acute, more hypoxic, low organism load, higher mortality, often on a steroid taper."
+      }
+     ]
+    },
+    {
+     "id": "p-dx",
+     "text": [
+      {
+       "text": "Clear chest, exertional desaturation, high LDH, perihilar ground glass. Negative BAL PCR or beta-D-glucan largely excludes."
+      }
+     ]
+    },
+    {
+     "id": "p-rx",
+     "text": [
+      {
+       "text": "Co-trimoxazole 15 to 20 mg/kg/day trimethoprim for 21 days; watch potassium, marrow, rash."
+      }
+     ]
+    },
+    {
+     "id": "p-ster",
+     "text": [
+      {
+       "text": "HIV: prednisolone 40 twice daily if PaO2 below 70 mmHg or A-a 35 or more."
+      }
+     ]
+    },
+    {
+     "id": "p-alt",
+     "text": [
+      {
+       "text": "Alternatives: primaquine plus clindamycin, TMP plus dapsone (G6PD first), atovaquone, IV pentamidine."
+      }
+     ]
+    },
+    {
+     "id": "p-proph",
+     "text": [
+      {
+       "text": "Prophylaxis: co-trimoxazole 1 DS daily; stop in HIV when CD4 above 200 for 3 months. NACO: CD4 350 or below."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-pjp-risk",
+   "stem": "Which patient is at the highest risk of Pneumocystis pneumonia?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A man with granulomatosis with polyangiitis on rituximab and prednisolone 40 mg a day for 6 weeks"
+    },
+    {
+     "key": "B",
+     "text": "A woman with type 2 diabetes and an HbA1c of 11%"
+    },
+    {
+     "key": "C",
+     "text": "A man with COPD after a 5-day course of prednisolone"
+    },
+    {
+     "key": "D",
+     "text": "A woman with HIV and a CD4 count of 600/microL"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Diabetes impairs neutrophils and raises the risk of many infections, but not of PJP, which follows T-cell defects.",
+     "C": "Steroids are a risk, but a 5-day burst is far below the dose and duration that matter.",
+     "D": "HIV is the classic risk, but at a CD4 count of 600 the risk is low."
+    },
+    "whyRight": "Prolonged high-dose steroids plus a lymphocyte-depleting drug is one of the strongest non-HIV risks for PJP.",
+    "memoryCues": [
+     "Steroid weeks plus rituximab: think PJP."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not a T-cell defect.",
+     "C": "Too short.",
+     "D": "CD4 high."
+    },
+    "references": [
+     {
+      "source": "ECIL-5 guidelines on Pneumocystis jirovecii pneumonia in haematology patients, J Antimicrob Chemother 2016"
+     },
+     {
+      "source": "EULAR recommendations for screening and prophylaxis of chronic and opportunistic infections in AIIRD, 2022"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "PJP",
+    "risk"
+   ],
+   "teaches": [
+    "b-pjp-risk"
+   ]
+  },
+  {
+   "id": "q-pjp-azole",
+   "stem": "A transplant recipient is confirmed to have Pneumocystis pneumonia. A colleague suggests voriconazole, since it is a fungus. Why is this wrong?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Pneumocystis lacks ergosterol in its membrane"
+    },
+    {
+     "key": "B",
+     "text": "Pneumocystis is a protozoan"
+    },
+    {
+     "key": "C",
+     "text": "Voriconazole cannot reach the lungs"
+    },
+    {
+     "key": "D",
+     "text": "Voriconazole interacts with tacrolimus"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "It was long thought to be a protozoan, and it does respond to antiprotozoal-type drugs, but it is a fungus.",
+     "C": "Voriconazole reaches the lung well; that is why it treats aspergillosis.",
+     "D": "The interaction is real and important, but it is not why the drug fails."
+    },
+    "whyRight": "Azoles and amphotericin act on ergosterol, which Pneumocystis does not have. Folate-pathway drugs treat it.",
+    "memoryCues": [
+     "No ergosterol, no azole."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "It is a fungus.",
+     "C": "Good lung levels.",
+     "D": "True but not the reason."
+    },
+    "references": [
+     {
+      "source": "ECIL-5 guidelines on Pneumocystis jirovecii pneumonia in haematology patients, J Antimicrob Chemother 2016"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "PJP",
+    "microbiology"
+   ],
+   "teaches": [
+    "b-pjp-org",
+    "b-pjp-azole-trap"
+   ]
+  },
+  {
+   "id": "q-pjp-bdg",
+   "stem": "A patient with HIV, CD4 count 60/microL, has 3 weeks of dry cough and bilateral ground glass. Serum beta-D-glucan is negative. How do you read this?",
+   "options": [
+    {
+     "key": "A",
+     "text": "PJP is unlikely; look hard for another cause"
+    },
+    {
+     "key": "B",
+     "text": "PJP is confirmed"
+    },
+    {
+     "key": "C",
+     "text": "The test is not useful in HIV"
+    },
+    {
+     "key": "D",
+     "text": "It points to cryptococcal pneumonia"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A positive result supports PJP; a negative one points away from it.",
+     "C": "Beta-D-glucan is in fact most sensitive in HIV-associated PJP, where the organism load is high.",
+     "D": "Cryptococcus carries little beta-D-glucan, so a negative test says nothing for or against it."
+    },
+    "whyRight": "Beta-D-glucan is sensitive for PJP, so a negative result makes it unlikely; it is not specific, so a positive needs context.",
+    "memoryCues": [
+     "BDG: negative rules out, positive rules in nothing alone."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Reversed.",
+     "C": "Useful in HIV.",
+     "D": "Not detected by BDG."
+    },
+    "references": [
+     {
+      "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
+     },
+     {
+      "source": "ECIL-5 guidelines on Pneumocystis jirovecii pneumonia in haematology patients, J Antimicrob Chemother 2016"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "PJP",
+    "diagnosis"
+   ],
+   "teaches": [
+    "b-pjp-tests",
+    "b-pjp-bdg-pearl"
+   ],
+   "concepts": [
+    "beta-d-glucan"
+   ]
+  },
+  {
+   "id": "q-pjp-film",
+   "stem": "A man with HIV and a CD4 count of 90/microL has 2 weeks of dry cough, exertional breathlessness and SpO2 that falls from 95% to 87% on walking. His chest X-ray is normal. What next?",
+   "options": [
+    {
+     "key": "A",
+     "text": "CT chest and induced sputum or BAL for Pneumocystis"
+    },
+    {
+     "key": "B",
+     "text": "Reassure; a normal film excludes pneumonia"
+    },
+    {
+     "key": "C",
+     "text": "Start a 5-day course of amoxicillin"
+    },
+    {
+     "key": "D",
+     "text": "Start antitubercular therapy at once"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A normal film usually reassures, but it is normal in up to a quarter of early PJP.",
+     "C": "Bacterial pneumonia is common in HIV, but it comes on in days with consolidation, not weeks with exertional desaturation.",
+     "D": "TB must be tested for, but starting treatment without a test skips the likelier diagnosis here."
+    },
+    "whyRight": "Exertional desaturation at a CD4 below 200 is PJP until shown otherwise; CT shows ground glass when the film is normal, and sputum or BAL confirms.",
+    "memoryCues": [
+     "Normal film, falling saturations: CT."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Normal film does not exclude.",
+     "C": "Wrong picture.",
+     "D": "Test first."
+    },
+    "references": [
+     {
+      "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "PJP",
+    "imaging"
+   ],
+   "teaches": [
+    "b-pjp-clinical",
+    "b-pjp-imaging"
+   ],
+   "concepts": [
+    "pneumocystis-pneumonia"
+   ]
+  },
+  {
+   "id": "q-pjp-steroids",
+   "stem": "A patient with HIV and confirmed PJP has a PaO2 of 64 mmHg on room air. Besides co-trimoxazole, what should you give?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Prednisolone 40 mg twice daily, then tapered over 21 days"
+    },
+    {
+     "key": "B",
+     "text": "Nothing else"
+    },
+    {
+     "key": "C",
+     "text": "Prednisolone only if he needs ventilation"
+    },
+    {
+     "key": "D",
+     "text": "Methylprednisolone 1 g daily for 3 days"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Steroids seem risky in an immunocompromised patient, but here they reduce death.",
+     "C": "Waiting for ventilation loses the benefit; steroids should start within 72 hours.",
+     "D": "Pulse doses are for vasculitis flares; PJP uses a 21-day oral taper."
+    },
+    "whyRight": "In HIV-associated PJP with PaO2 below 70 mmHg or A-a gradient 35 mmHg or more, adjunctive prednisolone reduces death and the need for ventilation.",
+    "memoryCues": [
+     "Under 70: steroids within 72 hours."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Misses mortality benefit.",
+     "C": "Too late.",
+     "D": "Wrong regimen."
+    },
+    "references": [
+     {
+      "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "PJP",
+    "steroids"
+   ],
+   "teaches": [
+    "b-pjp-steroids"
+   ]
+  },
+  {
+   "id": "q-pjp-alt",
+   "stem": "A man with HIV and moderate PJP develops a widespread blistering rash with mouth ulcers on day 7 of co-trimoxazole. His G6PD level is normal. Which is the best switch?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Primaquine plus clindamycin"
+    },
+    {
+     "key": "B",
+     "text": "Dapsone with trimethoprim"
+    },
+    {
+     "key": "C",
+     "text": "Continue co-trimoxazole with an antihistamine"
+    },
+    {
+     "key": "D",
+     "text": "Voriconazole"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Trimethoprim plus dapsone is a good mild-moderate option, but dapsone is a sulfone and cross-reacts in severe sulfonamide reactions.",
+     "C": "Treating through a mild rash is often fine, but blistering and mucosal ulcers suggest SJS: stop the drug.",
+     "D": "An azole does not act on Pneumocystis."
+    },
+    "whyRight": "With a severe reaction to co-trimoxazole, switch to primaquine plus clindamycin (G6PD normal), or IV pentamidine if severe.",
+    "memoryCues": [
+     "Blisters on co-trimoxazole: stop; primaquine plus clindamycin."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Cross-reaction risk.",
+     "C": "SJS risk.",
+     "D": "Inactive."
+    },
+    "references": [
+     {
+      "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "PJP",
+    "treatment"
+   ],
+   "teaches": [
+    "b-pjp-alt",
+    "b-pjp-ae"
+   ]
+  },
+  {
+   "id": "q-pjp-proph",
+   "stem": "A woman with HIV, CD4 count 120/microL, cannot take co-trimoxazole because of an earlier severe reaction. Her toxoplasma IgG is positive. What prophylaxis do you choose?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Dapsone with pyrimethamine and leucovorin"
+    },
+    {
+     "key": "B",
+     "text": "Aerosolised pentamidine monthly"
+    },
+    {
+     "key": "C",
+     "text": "Atovaquone only for 2 weeks"
+    },
+    {
+     "key": "D",
+     "text": "No prophylaxis until the CD4 falls below 50"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Pentamidine protects the lungs from Pneumocystis, but gives no protection against toxoplasmosis.",
+     "C": "Atovaquone is an option daily and long-term, not a 2-week course.",
+     "D": "Waiting misses the PJP threshold of 200 and the toxoplasma threshold of 100."
+    },
+    "whyRight": "With CD4 below 100 and positive toxoplasma serology, dapsone plus pyrimethamine and leucovorin covers both Pneumocystis and toxoplasma. Check G6PD first.",
+    "memoryCues": [
+     "Toxo-positive, CD4 under 100: dapsone plus pyrimethamine."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "No toxoplasma cover.",
+     "C": "Wrong duration.",
+     "D": "Too late."
+    },
+    "references": [
+     {
+      "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "PJP",
+    "prophylaxis"
+   ],
+   "teaches": [
+    "b-pjp-proph-drugs"
+   ]
+  },
+  {
+   "id": "q-pjp-stop",
+   "stem": "A man with HIV has had a CD4 count above 200/microL for 4 months on ART, with a suppressed viral load. He takes co-trimoxazole prophylaxis. Under the US guidelines, what do you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Stop PJP prophylaxis"
+    },
+    {
+     "key": "B",
+     "text": "Continue it for life"
+    },
+    {
+     "key": "C",
+     "text": "Switch to dapsone"
+    },
+    {
+     "key": "D",
+     "text": "Stop it only when the CD4 exceeds 500"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Lifelong prophylaxis was the rule before ART; with immune recovery the drug only adds side effects.",
+     "C": "Dapsone is a substitute when co-trimoxazole cannot be taken, not a step down.",
+     "D": "500 is not a threshold for PJP."
+    },
+    "whyRight": "Stop when the CD4 has been above 200 for at least 3 months on ART. NACO's practice of keeping it until CD4 is above 350 reflects its wider benefits in India.",
+    "memoryCues": [
+     "Over 200 for 3 months: stop."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Outdated.",
+     "C": "Not needed.",
+     "D": "Wrong number."
+    },
+    "references": [
+     {
+      "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV (Pneumocystis section)"
+     },
+     {
+      "source": "NACO National Guidelines for HIV Care and Treatment 2021"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "PJP",
+    "prophylaxis"
+   ],
+   "teaches": [
+    "b-pjp-stop"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-pjp-erg",
+   "front": "Why azoles fail in PJP?",
+   "back": "Pneumocystis has cholesterol, not ergosterol.",
+   "sourceBlockId": "b-pjp-org",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-cd4",
+   "front": "CD4 threshold for PJP in HIV?",
+   "back": "Below 200/microL (or below 14%).",
+   "sourceBlockId": "b-pjp-risk",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-steroid-risk",
+   "front": "Steroid dose that puts patients at PJP risk?",
+   "back": "About 20 mg or more of prednisolone a day for 4 weeks or more.",
+   "sourceBlockId": "b-pjp-risk",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-nonhiv",
+   "front": "Non-HIV PJP compared with HIV PJP?",
+   "back": "Acute, more hypoxic, lower organism load, higher mortality.",
+   "sourceBlockId": "b-pjp-compare",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-taper",
+   "front": "When does non-HIV PJP often appear?",
+   "back": "As steroids are being tapered.",
+   "sourceBlockId": "b-pjp-taper-pearl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-sign",
+   "front": "Bedside clue to PJP?",
+   "back": "Desaturation on exertion with a clear chest.",
+   "sourceBlockId": "b-pjp-clinical",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-ct",
+   "front": "CT pattern of PJP?",
+   "back": "Diffuse ground glass, peripheral sparing, sometimes cysts and pneumothorax.",
+   "sourceBlockId": "b-pjp-imaging",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-if",
+   "front": "Most sensitive stain for Pneumocystis?",
+   "back": "Immunofluorescence.",
+   "sourceBlockId": "b-pjp-tests",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-bdg",
+   "front": "Negative serum beta-D-glucan in suspected PJP?",
+   "back": "PJP is unlikely.",
+   "sourceBlockId": "b-pjp-bdg-pearl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-dose",
+   "front": "Treatment dose of co-trimoxazole for PJP?",
+   "back": "15 to 20 mg/kg/day of trimethoprim, divided 3 to 4 times, for 21 days.",
+   "sourceBlockId": "b-pjp-tmp",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-k",
+   "front": "Why hyperkalaemia on co-trimoxazole?",
+   "back": "Trimethoprim blocks the ENaC sodium channel, like amiloride.",
+   "sourceBlockId": "b-pjp-ae",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-ster",
+   "front": "When to add steroids in HIV PJP?",
+   "back": "PaO2 below 70 mmHg or A-a gradient 35 mmHg or more.",
+   "sourceBlockId": "b-pjp-steroids",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-g6pd",
+   "front": "Check before dapsone or primaquine?",
+   "back": "G6PD.",
+   "sourceBlockId": "b-pjp-alt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-fail",
+   "front": "When to judge PJP treatment failure?",
+   "back": "After 4 to 8 days without improvement; early worsening is common.",
+   "sourceBlockId": "b-pjp-worse-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-sot",
+   "front": "PJP prophylaxis after organ transplant?",
+   "back": "All recipients for 6 to 12 months.",
+   "sourceBlockId": "b-pjp-who",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-ds",
+   "front": "Prophylactic co-trimoxazole dose?",
+   "back": "1 double-strength (or single-strength) tablet daily, or DS three times a week.",
+   "sourceBlockId": "b-pjp-proph-drugs",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-stop",
+   "front": "Stop PJP prophylaxis in HIV?",
+   "back": "CD4 above 200 for 3 months on ART.",
+   "sourceBlockId": "b-pjp-stop",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pjp-naco",
+   "front": "NACO threshold for co-trimoxazole prophylaxis?",
+   "back": "CD4 350/microL or below, or WHO stage 3 or 4.",
+   "sourceBlockId": "b-pjp-india",
+   "kind": "manual"
+  }
+ ]
 }

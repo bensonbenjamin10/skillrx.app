@@ -47,6 +47,58 @@
     "q-cx-peters",
     "q-cx-interlace"
   ],
+  "concepts": [
+    {
+      "slug": "ro-sedlis-criteria",
+      "name": "Sedlis criteria",
+      "definition": [
+        {
+          "text": "Intermediate-risk factors after radical hysterectomy with clear nodes and margins: LVSI, depth of stromal invasion and tumour size combined. Pelvic radiation alone cut recurrence from 28% to 15%."
+        }
+      ],
+      "block": "b-cx-sedlis"
+    },
+    {
+      "slug": "ro-peters-criteria",
+      "name": "Peters criteria",
+      "definition": [
+        {
+          "text": "High-risk factors after radical hysterectomy: positive pelvic nodes, positive margins or parametrial invasion. Any one means pelvic chemoradiation, which raised 4-year survival from 71% to 81%."
+        }
+      ],
+      "block": "b-cx-peters"
+    },
+    {
+      "slug": "ro-radical-hysterectomy",
+      "name": "Radical hysterectomy",
+      "definition": [
+        {
+          "text": "Removal of the uterus with the paracervix out to the internal iliac vessels and part of the vagina (Piver III, Querleu-Morrow C). Used for stage IB1 to IIA1 cervical cancer when surgery is chosen."
+        }
+      ],
+      "block": "b-cx-hyst-types"
+    },
+    {
+      "slug": "ro-keynote-a18",
+      "name": "KEYNOTE-A18",
+      "definition": [
+        {
+          "text": "Pembrolizumab during and after chemoradiation for high-risk locally advanced cervical cancer. Three-year overall survival was about 83% vs 75%; approved for FIGO 2014 stage III to IVA."
+        }
+      ],
+      "block": "b-cx-interlace"
+    },
+    {
+      "slug": "ro-parcer-trial",
+      "name": "PARCER trial",
+      "definition": [
+        {
+          "text": "Tata Memorial trial of image-guided IMRT against 3D conformal postoperative pelvic radiation. IMRT halved late grade 2 or worse bowel toxicity (21% vs 42% at 3 years) with no loss of control."
+        }
+      ],
+      "block": "b-cx-india-parcer"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -63,8 +115,13 @@
           "text": "Microinvasive disease is treated by surgery. "
         },
         {
-          "text": "IA1 without LVSI",
+          "text": "IA1 without ",
           "bold": true
+        },
+        {
+          "text": "LVSI",
+          "bold": true,
+          "concept": "ro-lvsi-endometrial"
         },
         {
           "text": " needs only a "
@@ -194,7 +251,8 @@
         },
         {
           "text": "non-inferior",
-          "bold": true
+          "bold": true,
+          "concept": "ro-non-inferiority"
         },
         {
           "text": " to radical hysterectomy for pelvic recurrence, with less urinary dysfunction."
@@ -387,7 +445,14 @@
           "bold": true
         },
         {
-          "text": " is the standard for high-risk disease, with vaginal brachytherapy added for a close or positive vaginal margin."
+          "text": " is the standard for high-risk disease, with "
+        },
+        {
+          "text": "vaginal brachytherapy",
+          "concept": "ro-vaginal-cuff-brachytherapy"
+        },
+        {
+          "text": " added for a close or positive vaginal margin."
         }
       ]
     },
@@ -690,7 +755,12 @@
           "text": " showed "
         },
         {
-          "text": "weekly cisplatin 40 mg/m²",
+          "text": "weekly cisplatin",
+          "bold": true,
+          "concept": "ro-concurrent-cisplatin"
+        },
+        {
+          "text": " 40 mg/m²",
           "bold": true
         },
         {
@@ -1104,7 +1174,14 @@
           "bold": true
         },
         {
-          "text": ". Brachytherapy capacity, not EBRT, is the usual bottleneck: book it on day one. EMBRACE II aims to finish within "
+          "text": ". Brachytherapy capacity, not EBRT, is the usual bottleneck: book it on day one. "
+        },
+        {
+          "text": "EMBRACE II",
+          "concept": "ro-embrace-ii"
+        },
+        {
+          "text": " aims to finish within "
         },
         {
           "text": "50 days",
@@ -1397,7 +1474,14 @@
           "cells": [
             [
               {
-                "text": "Peritoneal cavity (bowel bag)"
+                "text": "Peritoneal cavity ("
+              },
+              {
+                "text": "bowel bag",
+                "concept": "ro-bowel-bag"
+              },
+              {
+                "text": ")"
               }
             ],
             [
@@ -1442,7 +1526,14 @@
             ],
             [
               {
-                "text": "Maximum 50 Gy gives about 0.2% myelopathy; most keep it under 45 Gy"
+                "text": "Maximum 50 Gy gives about "
+              },
+              {
+                "text": "0.2% myelopathy",
+                "concept": "ro-radiation-myelopathy"
+              },
+              {
+                "text": "; most keep it under 45 Gy"
               }
             ],
             [
@@ -1507,7 +1598,14 @@
           "bold": true
         },
         {
-          "text": " with 2D or 3D fields; a well-placed four-field box is safe and effective, but where a linear accelerator with IGRT is available, IMRT is preferred, especially for extended fields and postoperative cases."
+          "text": " with 2D or 3D fields; a well-placed "
+        },
+        {
+          "text": "four-field box",
+          "concept": "ro-four-field-box"
+        },
+        {
+          "text": " is safe and effective, but where a linear accelerator with IGRT is available, IMRT is preferred, especially for extended fields and postoperative cases."
         }
       ],
       "sources": [
@@ -1883,6 +1981,9 @@
       "teaches": [
         "b-cx-peters",
         "b-cx-peters-mn"
+      ],
+      "concepts": [
+        "ro-peters-criteria"
       ]
     },
     {
@@ -1939,6 +2040,9 @@
       "teaches": [
         "b-cx-sedlis",
         "b-cx-sedlis-table"
+      ],
+      "concepts": [
+        "ro-sedlis-criteria"
       ]
     },
     {
@@ -2054,6 +2158,9 @@
       "teaches": [
         "b-cx-interlace",
         "b-cx-trials-table"
+      ],
+      "concepts": [
+        "ro-keynote-a18"
       ]
     },
     {

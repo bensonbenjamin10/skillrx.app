@@ -48,6 +48,38 @@
   "q-plrb-dose",
   "q-plrb-bounce"
  ],
+ "concepts": [
+  {
+   "slug": "ro-aapm-tg-137",
+   "name": "TG-137",
+   "definition": [
+    {
+     "text": "AAPM report on prostate seed implants. Every implant needs postimplant dosimetry on CT (ideally fused with MRI), reported in the same metrics, in grays and as a percentage of the prescription."
+    }
+   ],
+   "block": "b-plrb-metrics-why"
+  },
+  {
+   "slug": "ro-psa-bounce",
+   "name": "PSA bounce",
+   "definition": [
+    {
+     "text": "Temporary PSA rise of 0.2 ng/mL or more above the nadir that falls again untreated. Seen in a third to nearly half of men, mostly 12-24 months after LDR seeds. It does not predict failure."
+    }
+   ],
+   "block": "b-plrb-bounce"
+  },
+  {
+   "slug": "ro-pubic-arch-interference",
+   "name": "Pubic arch interference",
+   "definition": [
+    {
+     "text": "A big prostate behind a narrow pubic arch: bone blocks the needles from its anterolateral parts. CT or transrectal ultrasound shows it at planning; 3 months of cytoreduction shrinks the gland."
+    }
+   ],
+   "block": "b-plrb-size"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -89,7 +121,14 @@
      "bold": true
     },
     {
-     "text": " after pelvic external beam for unfavourable and high-risk disease (ASCENDE-RT, Hoskin) is taught in \"Intermediate- and high-risk prostate cancer: risk groups, PSMA staging and definitive radiation\". The physics of the sources and the TG-43 dose calculation are in \"Brachytherapy sources, source strength and calibration\" and \"The TG-43 dose formalism, dose-rate classes and implant systems\"."
+     "text": " after pelvic external beam for unfavourable and high-risk disease ("
+    },
+    {
+     "text": "ASCENDE-RT",
+     "concept": "ro-ascende-rt"
+    },
+    {
+     "text": ", Hoskin) is taught in \"Intermediate- and high-risk prostate cancer: risk groups, PSMA staging and definitive radiation\". The physics of the sources and the TG-43 dose calculation are in \"Brachytherapy sources, source strength and calibration\" and \"The TG-43 dose formalism, dose-rate classes and implant systems\"."
     }
    ]
   },
@@ -115,7 +154,18 @@
       ],
       [
        {
-        "text": "Life expectancy too short to benefit; unfit for anaesthesia; distant metastasis; no rectum for the ultrasound probe (prior abdominoperineal resection); a TURP defect too large to hold seeds; ataxia telangiectasia"
+        "text": "Life expectancy too short to benefit; unfit for anaesthesia; distant metastasis; no rectum for the ultrasound probe (prior "
+       },
+       {
+        "text": "abdominoperineal resection",
+        "concept": "ro-abdominoperineal-resection"
+       },
+       {
+        "text": "); a TURP defect too large to hold seeds; "
+       },
+       {
+        "text": "ataxia telangiectasia",
+        "concept": "ro-ataxia-telangiectasia"
        }
       ],
       [
@@ -554,8 +604,13 @@
      "cells": [
       [
        {
-        "text": "Prostate V150",
+        "text": "Prostate ",
         "bold": true
+       },
+       {
+        "text": "V150",
+        "bold": true,
+        "concept": "ro-v150"
        }
       ],
       [
@@ -1023,7 +1078,21 @@
    "id": "b-plrb-hdr",
    "content": [
     {
-     "text": "HDR monotherapy uses an iridium-192 stepping source driven through 12-20 temporary catheters placed through a perineal template under ultrasound. The plan is optimised by dwell times, so coverage and urethral sparing are adjusted after the catheters are in, there are no permanent seeds and no radiation-protection advice afterwards, and the swelling problem of LDR dosimetry does not arise. The common schedules are "
+     "text": "HDR monotherapy uses an iridium-192 stepping source driven through 12-20 temporary catheters placed through a perineal template under ultrasound. The plan is optimised by "
+    },
+    {
+     "text": "dwell times",
+     "concept": "ro-dwell-time"
+    },
+    {
+     "text": ", so coverage and urethral sparing are adjusted after the catheters are in, there are no "
+    },
+    {
+     "text": "permanent seeds",
+     "concept": "ro-permanent-seed-implant"
+    },
+    {
+     "text": " and no radiation-protection advice afterwards, and the swelling problem of LDR dosimetry does not arise. The common schedules are "
     },
     {
      "text": "27 Gy in 2 fractions of 13.5 Gy",
@@ -1277,11 +1346,19 @@
      "bold": true
     },
     {
-     "text": " taken for bleeding, so tell the gastroenterologist about the implant and ask for no biopsy unless cancer is genuinely suspected. Treat bleeding with sucralfate or steroid enemas, then argon plasma coagulation or hyperbaric oxygen. "
+     "text": " taken for bleeding, so tell the gastroenterologist about the implant and ask for no biopsy unless cancer is genuinely suspected. Treat bleeding with sucralfate or steroid enemas, then "
+    },
+    {
+     "text": "argon plasma coagulation",
+     "concept": "ro-argon-plasma-coagulation"
+    },
+    {
+     "text": " or hyperbaric oxygen. "
     },
     {
      "text": "Erectile dysfunction",
-     "bold": true
+     "bold": true,
+     "concept": "ro-radiation-erectile-dysfunction"
     },
     {
      "text": " affects about "
@@ -1537,6 +1614,9 @@
    "teaches": [
     "b-plrb-ci",
     "b-plrb-size"
+   ],
+   "concepts": [
+    "ro-pubic-arch-interference"
    ]
   },
   {
@@ -1810,6 +1890,9 @@
    ],
    "teaches": [
     "b-plrb-bounce"
+   ],
+   "concepts": [
+    "ro-psa-bounce"
    ]
   },
   {

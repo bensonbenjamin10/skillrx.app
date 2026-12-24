@@ -48,6 +48,28 @@
     "q-aic-dice",
     "q-aic-kbp"
   ],
+  "concepts": [
+    {
+      "slug": "ro-auto-contouring",
+      "name": "Auto-contouring",
+      "definition": [
+        {
+          "text": "Software that draws contours. Atlas methods deform stored scans; deep learning labels each voxel in about a minute or less, but can fail plausibly on inputs unlike its training data."
+        }
+      ],
+      "block": "b-aic-atlas-dl"
+    },
+    {
+      "slug": "ro-knowledge-based-planning",
+      "name": "Knowledge-based planning",
+      "definition": [
+        {
+          "text": "A model trained on a library of good past plans predicts an achievable DVH band for each organ at risk, then sets optimisation objectives from it. It gives more consistent, quicker plans."
+        }
+      ],
+      "block": "b-aic-kbp"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -219,14 +241,16 @@
         },
         {
           "text": "GTV",
-          "bold": true
+          "bold": true,
+          "concept": "ro-gross-tumour-volume"
         },
         {
           "text": " depends on information outside the planning CT (endoscopy, examination, MRI, PET, biopsy). A "
         },
         {
           "text": "CTV",
-          "bold": true
+          "bold": true,
+          "concept": "ro-clinical-target-volume"
         },
         {
           "text": " depends on clinical judgement about microscopic spread, guideline choice and institutional style. Models for nodal CTVs and some GTVs (for example brain metastases on multi-sequence MRI) are improving, but target contours from AI need the "
@@ -632,7 +656,14 @@
               "bold": true
             },
             {
-              "text": " From the patient's CT and contours, estimate what a good plan could achieve: DVH points, a whole DVH, or a full 3D dose distribution."
+              "text": " From the patient's CT and contours, estimate what a good plan could achieve: "
+            },
+            {
+              "text": "DVH",
+              "concept": "ro-dose-volume-histogram"
+            },
+            {
+              "text": " points, a whole DVH, or a full 3D dose distribution."
             }
           ]
         },
@@ -644,7 +675,14 @@
               "bold": true
             },
             {
-              "text": " Turn that prediction into objectives for the optimiser, or directly into fluence maps and machine parameters (MLC, monitor units, arcs), then calculate the true dose."
+              "text": " Turn that prediction into objectives for the optimiser, or directly into fluence maps and machine parameters (MLC, "
+            },
+            {
+              "text": "monitor units",
+              "concept": "ro-monitor-unit"
+            },
+            {
+              "text": ", arcs), then calculate the true dose."
             }
           ]
         }
@@ -864,7 +902,14 @@
           "bold": true
         },
         {
-          "text": " (body habitus, advanced tumour bulk, local contouring conventions), and the time saved should go into review, not into skipping it. AERB's radiotherapy safety code requires a QA programme run by qualified medical physicists; it has no AI-specific rule, so commission and check AI tools within that programme."
+          "text": " (body habitus, advanced tumour bulk, local contouring conventions), and the time saved should go into review, not into skipping it. "
+        },
+        {
+          "text": "AERB",
+          "concept": "ro-aerb"
+        },
+        {
+          "text": "'s radiotherapy safety code requires a QA programme run by qualified medical physicists; it has no AI-specific rule, so commission and check AI tools within that programme."
         }
       ],
       "sources": [
@@ -925,7 +970,12 @@
       "id": "b-aic-psqa",
       "content": [
         {
-          "text": "Patient-specific QA.",
+          "text": "Patient-specific QA",
+          "bold": true,
+          "concept": "ro-patient-specific-qa"
+        },
+        {
+          "text": ".",
           "bold": true
         },
         {
@@ -952,7 +1002,16 @@
           "text": " generates years of well-recorded data, ideal for learning. Models have predicted "
         },
         {
-          "text": "drift in CBCT image quality",
+          "text": "drift in ",
+          "bold": true
+        },
+        {
+          "text": "CBCT",
+          "bold": true,
+          "concept": "ro-image-guided-radiotherapy"
+        },
+        {
+          "text": " image quality",
           "bold": true
         },
         {
@@ -1184,6 +1243,9 @@
       ],
       "teaches": [
         "b-aic-atlas-dl"
+      ],
+      "concepts": [
+        "ro-auto-contouring"
       ]
     },
     {
@@ -1352,6 +1414,9 @@
       "teaches": [
         "b-aic-kbp",
         "b-aic-kbp-limits"
+      ],
+      "concepts": [
+        "ro-knowledge-based-planning"
       ]
     },
     {

@@ -49,6 +49,58 @@
   "q-bps-isl",
   "q-bps-tg43"
  ],
+ "concepts": [
+  {
+   "slug": "ro-inverse-square-law",
+   "name": "Inverse square law",
+   "definition": [
+    {
+     "text": "Dose rate from a point source falls as 1/r². The strongest influence on brachytherapy dose: ten times the distance cuts it a hundredfold, so spacing matters more than the isotope."
+    }
+   ],
+   "block": "b-bps-isl"
+  },
+  {
+   "slug": "ro-afterloading",
+   "name": "Afterloading",
+   "definition": [
+    {
+     "text": "Empty applicators are placed and checked first and the sources follow, by hand or by a motor-driven unit with staff outside (remote). All HDR and PDR treatment is remotely afterloaded."
+    }
+   ],
+   "block": "b-bps-afterload"
+  },
+  {
+   "slug": "ro-tg-43",
+   "name": "TG-43 dose formalism",
+   "definition": [
+    {
+     "text": "Table-based brachytherapy dose calculation that places every source in a large sphere of water. It ignores tissue composition, missing scatter near skin and applicator shielding."
+    }
+   ],
+   "block": "b-bps-tg43-limits"
+  },
+  {
+   "slug": "ro-tg-186",
+   "name": "Model-based brachytherapy dose (TG-186)",
+   "definition": [
+    {
+     "text": "Dose calculation through the actual patient and applicator (Monte Carlo, Boltzmann solver or collapsed cone). Report it beside the TG-43 dose; do not switch prescriptions silently."
+    }
+   ],
+   "block": "b-bps-mbdca"
+  },
+  {
+   "slug": "ro-electronic-brachytherapy",
+   "name": "Electronic brachytherapy",
+   "definition": [
+    {
+     "text": "A miniature x-ray tube at about 50 kV replaces the isotope, so a lead apron or thin shield is enough. Used mainly for intraoperative partial breast irradiation and skin cancer."
+    }
+   ],
+   "block": "b-bps-ebt"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -248,7 +300,14 @@
      "bold": true
     },
     {
-     "text": " The band between (MDR) is the one that caught people out. Permanent seeds sit below LDR and behave as a different treatment."
+     "text": " The band between (MDR) is the one that caught people out. "
+    },
+    {
+     "text": "Permanent seeds",
+     "concept": "ro-permanent-seed-implant"
+    },
+    {
+     "text": " sit below LDR and behave as a different treatment."
     }
    ]
   },
@@ -674,7 +733,14 @@
      "bold": true
     },
     {
-     "text": " replaces the isotope with a miniature x-ray tube run at about 50 kV (the INTRABEAM and Xoft Axxent systems). There is no source to store, ship or lose, and a lead apron or a thin shield is enough in theatre. Its use is mainly intraoperative partial breast irradiation and skin cancer. Because its dose falls even faster than iridium-192, a plan with the same target coverage carries more volume at 150% and 200% of the prescription, and whether it equals iridium-based partial breast treatment is still argued. The clinical side is in \"Intraoperative radiotherapy: biology, electrons, HDR and low-kV methods, tolerance and dose\"."
+     "text": " replaces the isotope with a miniature x-ray tube run at about 50 kV (the INTRABEAM and Xoft Axxent systems). There is no source to store, ship or lose, and a lead apron or a thin shield is enough in theatre. Its use is mainly intraoperative "
+    },
+    {
+     "text": "partial breast irradiation",
+     "concept": "ro-partial-breast-irradiation"
+    },
+    {
+     "text": " and skin cancer. Because its dose falls even faster than iridium-192, a plan with the same target coverage carries more volume at 150% and 200% of the prescription, and whether it equals iridium-based partial breast treatment is still argued. The clinical side is in \"Intraoperative radiotherapy: biology, electrons, HDR and low-kV methods, tolerance and dose\"."
     }
    ]
   },
@@ -700,7 +766,8 @@
     },
     {
      "text": "cobalt-60 HDR",
-     "bold": true
+     "bold": true,
+     "concept": "ro-cobalt-60-hdr"
     },
     {
      "text": " afterloaders. An iridium-192 source has to be imported, cleared, approved and paid for about four times a year; a cobalt-60 source lasts about five years, which suits centres far from ports and with tight budgets. Dosimetric comparisons for cervix plans show that cobalt-60 and iridium-192 give equivalent target coverage and organ doses at the prescription level; cobalt deposits a little more dose further out, and its room and transport container need more shielding. Every source purchase, installation and return is licensed by AERB."
@@ -915,7 +982,14 @@
    "id": "b-bps-medium",
    "content": [
     {
-     "text": "Below about 40 keV the picture changes. Photoelectric absorption dominates and scatter can no longer make up for attenuation, so the dose from iodine-125, palladium-103 and caesium-131 falls "
+     "text": "Below about 40 keV the picture changes. "
+    },
+    {
+     "text": "Photoelectric",
+     "concept": "ro-photoelectric-effect"
+    },
+    {
+     "text": " absorption dominates and scatter can no longer make up for attenuation, so the dose from iodine-125, palladium-103 and caesium-131 falls "
     },
     {
      "text": "faster than the inverse square law",
@@ -929,7 +1003,14 @@
      "bold": true
     },
     {
-     "text": " that it gives in water, and calcifications in the prostate or the mix of fat and gland in the breast change the dose noticeably. At high energies Compton scatter dominates, it depends on electron density, and soft tissues behave almost like water. In a narrow band near 60 to 100 keV scatter overshoots and the dose at 5 cm is higher than inverse square predicts; intermediate-energy sources such as ytterbium-169 have been studied for this reason (radium-like dose, thin shielding) but none is in routine use."
+     "text": " that it gives in water, and calcifications in the prostate or the mix of fat and gland in the breast change the dose noticeably. At high energies "
+    },
+    {
+     "text": "Compton scatter",
+     "concept": "ro-compton-scattering"
+    },
+    {
+     "text": " dominates, it depends on electron density, and soft tissues behave almost like water. In a narrow band near 60 to 100 keV scatter overshoots and the dose at 5 cm is higher than inverse square predicts; intermediate-energy sources such as ytterbium-169 have been studied for this reason (radium-like dose, thin shielding) but none is in routine use."
     }
    ]
   },
@@ -952,7 +1033,14 @@
    "title": "Inverse square applies to a point, not a long source",
    "content": [
     {
-     "text": "Close to a line source the point-source shortcut fails. At a distance shorter than the active length (about 1.5 cm for an old intracavitary tube) the error is 10% or more; beyond about 1.5 times the active length it falls under 5%. For a stepping source the planning system sums many dwell positions, each treated as its own source; a hand check with inverse square works only for a single dwell or a point well away from the applicator."
+     "text": "Close to a line source the point-source shortcut fails. At a distance shorter than the active length (about 1.5 cm for an old intracavitary tube) the error is 10% or more; beyond about 1.5 times the active length it falls under 5%. For a stepping source the planning system sums many "
+    },
+    {
+     "text": "dwell positions",
+     "concept": "ro-dwell-time"
+    },
+    {
+     "text": ", each treated as its own source; a hand check with inverse square works only for a single dwell or a point well away from the applicator."
     }
    ]
   },
@@ -1011,7 +1099,16 @@
      "text": "Sources are specified by what comes out of them, not by how much activity is inside, because the capsule and self-absorption change the output and an activity figure hides that. The modern quantity is the "
     },
     {
-     "text": "air kerma strength, S_K",
+     "text": "air ",
+     "bold": true
+    },
+    {
+     "text": "kerma",
+     "bold": true,
+     "concept": "ro-kerma"
+    },
+    {
+     "text": " strength, S_K",
      "bold": true
     },
     {
@@ -1041,7 +1138,12 @@
      "text": "The "
     },
     {
-     "text": "total reference air kerma (TRAK)",
+     "text": "total reference air kerma",
+     "bold": true,
+     "concept": "ro-trak"
+    },
+    {
+     "text": " (TRAK)",
      "bold": true
     },
     {
@@ -1531,6 +1633,9 @@
    "teaches": [
     "b-bps-isl",
     "b-bps-isl-table"
+   ],
+   "concepts": [
+    "ro-inverse-square-law"
    ]
   },
   {
@@ -1754,6 +1859,10 @@
    "teaches": [
     "b-bps-tg43-limits",
     "b-bps-mbdca"
+   ],
+   "concepts": [
+    "ro-tg-43",
+    "ro-tg-186"
    ]
   }
  ],

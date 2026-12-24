@@ -44,6 +44,28 @@
   "q-rp-type",
   "q-rp-cord"
  ],
+ "concepts": [
+  {
+   "slug": "ro-reirradiation-types",
+   "name": "Reirradiation (types 1 and 2)",
+   "definition": [
+    {
+     "text": "A new course near an old one. ESTRO-EORTC type 1: volumes overlap. Type 2: no overlap, but the summed organ dose raises toxicity concern. Neither: repeat organ irradiation."
+    }
+   ],
+   "block": "b-rp-defs-table"
+  },
+  {
+   "slug": "ro-carotid-blowout",
+   "name": "Carotid blowout syndrome",
+   "definition": [
+    {
+     "text": "Sudden carotid rupture, usually after a small sentinel bleed. Seen in about 8% after CyberKnife head and neck reirradiation; about two thirds of them died. Risk rises with invasion over 180 degrees."
+    }
+   ],
+   "block": "b-rp-cbos"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -64,10 +86,22 @@
      "bold": true
     },
     {
-     "text": " in the same field, a new metastasis next to an old one, or a benign condition. For palliation, such as a painful bone metastasis, a second course is routine and low risk. The hard problem is the "
+     "text": " in the same field, a new metastasis next to an old one, or a benign condition. For palliation, such as a "
     },
     {
-     "text": "curative-intent, high-dose",
+     "text": "painful bone metastasis",
+     "concept": "ro-painful-bone-metastases"
+    },
+    {
+     "text": ", a second course is routine and low risk. The hard problem is the "
+    },
+    {
+     "text": "curative-intent",
+     "bold": true,
+     "concept": "ro-curative-intent"
+    },
+    {
+     "text": ", high-dose",
      "bold": true
     },
     {
@@ -216,7 +250,14 @@
      "bold": true
     },
     {
-     "text": " (point or voxel, rigid or deformable registration, the alpha/beta values and any recovery allowance). The EORTC/ESTRO "
+     "text": " (point or voxel, rigid or deformable registration, the "
+    },
+    {
+     "text": "alpha/beta",
+     "concept": "ro-alpha-beta-ratio"
+    },
+    {
+     "text": " values and any recovery allowance). The EORTC/ESTRO "
     },
     {
      "text": "ReCare",
@@ -415,7 +456,14 @@
       ],
       [
        {
-        "text": "No animal data; clinical series of glioma, meningioma, metastases and nasopharynx (temporal lobe)"
+        "text": "No animal data; clinical series of glioma, "
+       },
+       {
+        "text": "meningioma",
+        "concept": "ro-meningioma"
+       },
+       {
+        "text": ", metastases and nasopharynx (temporal lobe)"
        }
       ],
       [
@@ -827,7 +875,16 @@
      "text": "In India the first course was often given "
     },
     {
-     "text": "at another centre, years earlier, on a cobalt unit or a 2D plan",
+     "text": "at another centre, years earlier, on a ",
+     "bold": true
+    },
+    {
+     "text": "cobalt unit",
+     "bold": true,
+     "concept": "ro-cobalt-60-unit"
+    },
+    {
+     "text": " or a 2D plan",
      "bold": true
     },
     {
@@ -963,7 +1020,14 @@
      "bold": true
     },
     {
-     "text": " (about 1.2 to 1.5 Gy twice daily, at least 6 hours apart), which spares late-reacting tissue; the only randomised test, in recurrent nasopharyngeal cancer, favoured it. Keep targets "
+     "text": " (about 1.2 to 1.5 Gy twice daily, at least 6 hours apart), which spares late-reacting tissue; the only randomised test, in recurrent "
+    },
+    {
+     "text": "nasopharyngeal cancer",
+     "concept": "ro-nasopharyngeal-carcinoma"
+    },
+    {
+     "text": ", favoured it. Keep targets "
     },
     {
      "text": "tight",
@@ -1057,7 +1121,11 @@
      "cells": [
       [
        {
-        "text": "Brachytherapy and IORT"
+        "text": "Brachytherapy and "
+       },
+       {
+        "text": "IORT",
+        "concept": "ro-iort"
        }
       ],
       [
@@ -1077,7 +1145,11 @@
      "cells": [
       [
        {
-        "text": "Hyperthermia with radiation"
+        "text": "Hyperthermia",
+        "concept": "ro-hyperthermia"
+       },
+       {
+        "text": " with radiation"
        }
       ],
       [
@@ -1260,6 +1332,9 @@
    "teaches": [
     "b-rp-defs-table",
     "b-rp-type2"
+   ],
+   "concepts": [
+    "ro-reirradiation-types"
    ]
   },
   {

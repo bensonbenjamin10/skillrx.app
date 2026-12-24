@@ -49,6 +49,38 @@
     "q-mf-stage",
     "q-mf-8gy"
   ],
+  "concepts": [
+    {
+      "slug": "ro-mycosis-fungoides",
+      "name": "Mycosis fungoides",
+      "definition": [
+        {
+          "text": "Commonest primary cutaneous lymphoma: a cancer of skin-homing CD4-positive T cells. It makes up about half of cutaneous T-cell lymphomas; median age is in the mid to late 50s."
+        }
+      ],
+      "block": "b-mf-intro"
+    },
+    {
+      "slug": "ro-sezary-syndrome",
+      "name": "Sézary syndrome",
+      "definition": [
+        {
+          "text": "Leukaemic form of cutaneous T-cell lymphoma: erythroderma with at least 1,000 circulating Sézary-type cells per microlitre and a matching clone. It is always at least stage IV."
+        }
+      ],
+      "block": "b-mf-sezary"
+    },
+    {
+      "slug": "ro-total-skin-electron-therapy",
+      "name": "Total skin electron beam therapy (TSEBT)",
+      "definition": [
+        {
+          "text": "Shallow electron treatment of the whole skin for mycosis fungoides. 12 Gy has largely replaced 36 Gy: overall response is about 87 to 88%, toxicity is far lower and it can be repeated at relapse."
+        }
+      ],
+      "block": "b-ts-dose"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -401,7 +433,14 @@
               "bold": true
             },
             {
-              "text": " (1 cm or more in the head and neck), firm, fixed or matted. Choose the largest node draining involved skin or the one with the highest SUV on PET; if equal, cervical before axillary before inguinal."
+              "text": " (1 cm or more in the head and neck), firm, fixed or matted. Choose the largest node draining involved skin or the one with the highest "
+            },
+            {
+              "text": "SUV",
+              "concept": "ro-suv"
+            },
+            {
+              "text": " on PET; if equal, cervical before axillary before inguinal."
             }
           ]
         },
@@ -1255,8 +1294,13 @@
           "cells": [
             [
               {
-                "text": "Minimal (unilesional) stage IA, curative intent",
+                "text": "Minimal (unilesional) stage IA, ",
                 "bold": true
+              },
+              {
+                "text": "curative intent",
+                "bold": true,
+                "concept": "ro-curative-intent"
               }
             ],
             [
@@ -1667,7 +1711,14 @@
                 "bold": true
               },
               {
-                "text": " of the surface maximum when shielded; bremsstrahlung (photon) dose to marrow "
+                "text": " of the surface maximum when shielded; "
+              },
+              {
+                "text": "bremsstrahlung",
+                "concept": "ro-bremsstrahlung"
+              },
+              {
+                "text": " (photon) dose to marrow "
               },
               {
                 "text": "under 0.7 Gy",
@@ -1757,8 +1808,13 @@
           "text": " protects the most sensitive parts: "
         },
         {
-          "text": "internal (contact lens) eye shields",
+          "text": "internal (contact lens) ",
           "bold": true
+        },
+        {
+          "text": "eye shields",
+          "bold": true,
+          "concept": "ro-eye-shield"
         },
         {
           "text": " for part of the course, or external goggles when the eyelids are free of disease; lead "
@@ -2178,7 +2234,16 @@
           "id": "i-tt-grade",
           "text": [
             {
-              "text": "Grading (CTCAE v5 radiation dermatitis):",
+              "text": "Grading (CTCAE v5 ",
+              "bold": true
+            },
+            {
+              "text": "radiation dermatitis",
+              "bold": true,
+              "concept": "ro-radiation-dermatitis"
+            },
+            {
+              "text": "):",
               "bold": true
             },
             {
@@ -2772,6 +2837,9 @@
       "teaches": [
         "b-mf-sezary",
         "b-mf-groups"
+      ],
+      "concepts": [
+        "ro-sezary-syndrome"
       ]
     },
     {
@@ -3098,6 +3166,9 @@
       "teaches": [
         "b-ts-dose",
         "b-ts-compare"
+      ],
+      "concepts": [
+        "ro-total-skin-electron-therapy"
       ]
     },
     {

@@ -52,6 +52,48 @@
     "q-ph-mibg",
     "q-am-comet"
   ],
+  "concepts": [
+    {
+      "slug": "ro-phaeochromocytoma",
+      "name": "Phaeochromocytoma",
+      "definition": [
+        {
+          "text": "Catecholamine-secreting adrenal medullary tumour: episodic headache, sweating, palpitations and hypertension. Check plasma free metanephrines first, and offer every patient genetic testing."
+        }
+      ],
+      "block": "b-ph-present"
+    },
+    {
+      "slug": "ro-alpha-blockade",
+      "name": "Alpha-blockade before catecholamine tumours are treated",
+      "definition": [
+        {
+          "text": "Phenoxybenzamine or doxazosin for 1 to 2 weeks before phaeochromocytoma surgery, with liberal salt and fluid. Add a beta-blocker only afterwards; giving it first can precipitate a crisis."
+        }
+      ],
+      "block": "b-ph-prep"
+    },
+    {
+      "slug": "ro-metanephrines",
+      "name": "Metanephrines before an adrenal biopsy or SBRT",
+      "definition": [
+        {
+          "text": "Test plasma metanephrines before any biopsy, SBRT or ablation of an adrenal lesion. A biopsy of an unsuspected phaeochromocytoma can cause bleeding, capsular rupture and a hypertensive crisis."
+        }
+      ],
+      "block": "b-ph-trap"
+    },
+    {
+      "slug": "ro-adrenal-metastasis",
+      "name": "Adrenal metastasis",
+      "definition": [
+        {
+          "text": "Far commoner than primary adrenal cancer, often from lung. Work up with PET-CT, adrenal CT (10 HU or less suggests adenoma) and metanephrines; if both adrenals are involved, check cortisol and ACTH."
+        }
+      ],
+      "block": "b-am-who"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -103,7 +145,16 @@
           "text": ". Histology cannot predict this; scoring systems (PASS, GAPP) are imperfect. Metastasis occurs in roughly "
         },
         {
-          "text": "10% of adrenal tumours and more often with extra-adrenal tumours, size over 5 cm and SDHB variants",
+          "text": "10% of adrenal tumours and more often with extra-adrenal tumours, size over 5 cm and ",
+          "bold": true
+        },
+        {
+          "text": "SDHB",
+          "bold": true,
+          "concept": "ro-sdhb-paraganglioma"
+        },
+        {
+          "text": " variants",
           "bold": true
         },
         {
@@ -184,7 +235,14 @@
             ],
             [
               {
-                "text": "Phaeochromocytoma in roughly 10% to 25% of carriers (the 8e text says 25%); retinal and CNS haemangioblastoma, renal cell carcinoma"
+                "text": "Phaeochromocytoma in roughly 10% to 25% of carriers (the 8e text says 25%); retinal and CNS "
+              },
+              {
+                "text": "haemangioblastoma",
+                "concept": "ro-haemangioblastoma"
+              },
+              {
+                "text": ", renal cell carcinoma"
               }
             ]
           ]
@@ -220,7 +278,11 @@
             ],
             [
               {
-                "text": "Medullary thyroid cancer; MEN2B adds mucosal neuromas and marfanoid habitus"
+                "text": "Medullary thyroid cancer",
+                "concept": "ro-medullary-thyroid-cancer"
+              },
+              {
+                "text": "; MEN2B adds mucosal neuromas and marfanoid habitus"
               }
             ]
           ]
@@ -517,7 +579,14 @@
           "bold": true
         },
         {
-          "text": ", which works best in SDHB tumours with MGMT silencing; "
+          "text": ", which works best in SDHB tumours with "
+        },
+        {
+          "text": "MGMT",
+          "concept": "ro-mgmt-methylation"
+        },
+        {
+          "text": " silencing; "
         },
         {
           "text": "sunitinib",
@@ -666,7 +735,14 @@
           "bold": true
         },
         {
-          "text": " MIBG-avid: 131I-MIBG. DOTATATE-avid: PRRT. Before MIBG therapy, "
+          "text": " MIBG-avid: 131I-MIBG. DOTATATE-avid: "
+        },
+        {
+          "text": "PRRT",
+          "concept": "ro-prrt"
+        },
+        {
+          "text": ". Before MIBG therapy, "
         },
         {
           "text": "stop drugs that block uptake",
@@ -715,7 +791,14 @@
           "bold": true
         },
         {
-          "text": ". Palliative bone schedules (8 Gy in 1, 20 Gy in 5, 30 Gy in 10) work as for other cancers (see *Palliative radiation for painful bone metastases: 8 Gy versus multiple fractions, pain flare and retreatment*); for "
+          "text": ". Palliative bone schedules (8 Gy in 1, 20 Gy in 5, 30 Gy in 10) work as for other cancers (see *Palliative radiation for painful bone metastases: 8 Gy versus multiple fractions, "
+        },
+        {
+          "text": "pain flare",
+          "concept": "ro-pain-flare"
+        },
+        {
+          "text": " and retreatment*); for "
         },
         {
           "text": "durable control",
@@ -1334,7 +1417,21 @@
           "bold": true
         },
         {
-          "text": " Check cortisol and ACTH before and after treatment, teach steroid sick-day rules, and remember that a patient on dexamethasone for nausea or brain metastases may have the problem hidden until the steroid is stopped. On the kidney side, a solitary kidney follows the single-kidney rule from *Adrenocortical carcinoma: staging, surgery, mitotane and adjuvant radiotherapy*; a full table of kidney SABR limits is in *Renal cell carcinoma: staging, the radioresistance myth and SABR for the primary tumour*."
+          "text": " Check cortisol and ACTH before and after treatment, teach steroid sick-day rules, and remember that a patient on dexamethasone for nausea or brain metastases may have the problem hidden until the steroid is stopped. On the kidney side, a solitary kidney follows the single-kidney rule from *"
+        },
+        {
+          "text": "Adrenocortical carcinoma",
+          "concept": "ro-adrenocortical-carcinoma"
+        },
+        {
+          "text": ": staging, surgery, "
+        },
+        {
+          "text": "mitotane",
+          "concept": "ro-mitotane"
+        },
+        {
+          "text": " and adjuvant radiotherapy*; a full table of kidney SABR limits is in *Renal cell carcinoma: staging, the radioresistance myth and SABR for the primary tumour*."
         }
       ]
     },
@@ -1646,6 +1743,10 @@
       "teaches": [
         "b-ph-trap",
         "b-ph-present"
+      ],
+      "concepts": [
+        "ro-phaeochromocytoma",
+        "ro-metanephrines"
       ]
     },
     {
@@ -1699,6 +1800,9 @@
       ],
       "teaches": [
         "b-ph-prep"
+      ],
+      "concepts": [
+        "ro-alpha-blockade"
       ]
     },
     {

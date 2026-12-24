@@ -54,6 +54,48 @@
     "q-h3-bilcap",
     "q-h3-t1b"
   ],
+  "concepts": [
+    {
+      "slug": "ro-cholangiocarcinoma",
+      "name": "Cholangiocarcinoma",
+      "definition": [
+        {
+          "text": "Bile duct cancer: intrahepatic, perihilar (Klatskin, the commonest) or distal. It spreads along the duct wall, nerves and lymphatics, so margins are often positive."
+        }
+      ],
+      "block": "b-h3-sites"
+    },
+    {
+      "slug": "ro-bilcap-trial",
+      "name": "BILCAP trial",
+      "definition": [
+        {
+          "text": "Six months of capecitabine after resection of biliary cancer: median survival 51 vs 36 months. Not significant by intention to treat, but accepted as the adjuvant standard."
+        }
+      ],
+      "block": "b-h3-bilcap"
+    },
+    {
+      "slug": "ro-swog-s0809",
+      "name": "SWOG S0809",
+      "definition": [
+        {
+          "text": "Single-arm trial behind adjuvant chemoradiation for extrahepatic bile duct and gallbladder cancer (pT2 to T4, node-positive or R1): 45 Gy to nodes, 54 to 59.4 Gy to the bed."
+        }
+      ],
+      "block": "b-h3-s0809"
+    },
+    {
+      "slug": "ro-gallbladder-cancer",
+      "name": "Gallbladder cancer",
+      "definition": [
+        {
+          "text": "Biliary cancer with a heavy burden in the Gangetic plain and north-east India, especially in women. Gallstones are the key risk. Jaundice at presentation usually means it is unresectable."
+        }
+      ],
+      "block": "b-h3-india"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -88,7 +130,14 @@
           "bold": true
         },
         {
-          "text": " tumours arise in the common bile duct and are resected by pancreaticoduodenectomy; "
+          "text": " tumours arise in the common bile duct and are resected by "
+        },
+        {
+          "text": "pancreaticoduodenectomy",
+          "concept": "ro-whipple-operation"
+        },
+        {
+          "text": "; "
         },
         {
           "text": "gallbladder cancer",
@@ -361,7 +410,8 @@
         },
         {
           "text": "CA 19-9",
-          "bold": true
+          "bold": true,
+          "concept": "ro-ca19-9"
         },
         {
           "text": " (falsely high with cholangitis or obstruction, so recheck after drainage); EUS and brush cytology or biopsy; PET-CT where it changes management; "
@@ -448,11 +498,23 @@
           "text": " patients after resection of cholangiocarcinoma or muscle-invasive gallbladder cancer to "
         },
         {
-          "text": "capecitabine for 24 weeks (8 cycles)",
+          "text": "capecitabine",
+          "bold": true,
+          "concept": "ro-capecitabine-with-radiation"
+        },
+        {
+          "text": " for 24 weeks (8 cycles)",
           "bold": true
         },
         {
-          "text": " or observation. In the intention-to-treat analysis median OS was "
+          "text": " or observation. In the "
+        },
+        {
+          "text": "intention-to-treat",
+          "concept": "ro-intention-to-treat"
+        },
+        {
+          "text": " analysis median OS was "
         },
         {
           "text": "51 vs 36 months",
@@ -524,7 +586,16 @@
           "text": " disease received "
         },
         {
-          "text": "4 cycles of gemcitabine plus capecitabine",
+          "text": "4 cycles of ",
+          "bold": true
+        },
+        {
+          "text": "gemcitabine",
+          "bold": true,
+          "concept": "ro-gemcitabine-with-radiation"
+        },
+        {
+          "text": " plus capecitabine",
           "bold": true
         },
         {
@@ -761,7 +832,14 @@
           "bold": true
         },
         {
-          "text": ". Hypofractionated protons (Hong 2016, 67.5 Gy(RBE)/15) gave 2-year local control of about 94% in ICC. SBRT (commonly "
+          "text": ". Hypofractionated protons (Hong 2016, 67.5 "
+        },
+        {
+          "text": "Gy(RBE)",
+          "concept": "ro-rbe"
+        },
+        {
+          "text": "/15) gave 2-year local control of about 94% in ICC. SBRT (commonly "
         },
         {
           "text": "30 to 60 Gy in 3 to 5 fractions",
@@ -849,7 +927,21 @@
       "id": "b-h3-brachy",
       "content": [
         {
-          "text": "Intraluminal brachytherapy reaches the tumour through the bile duct itself. A closed-ended catheter is placed across the stricture, either through a percutaneous transhepatic drain or endoscopically at ERCP (the Mayo route), and loaded with iridium-192, now usually from an HDR afterloader. Plan dwell positions over the whole stricture plus about 1 to 2 cm each way, and prescribe at "
+          "text": "Intraluminal brachytherapy reaches the tumour through the bile duct itself. A closed-ended catheter is placed across the stricture, either through a percutaneous transhepatic drain or endoscopically at ERCP (the Mayo route), and loaded with iridium-192, now usually from an HDR "
+        },
+        {
+          "text": "afterloader",
+          "concept": "ro-afterloading"
+        },
+        {
+          "text": ". Plan "
+        },
+        {
+          "text": "dwell positions",
+          "concept": "ro-dwell-time"
+        },
+        {
+          "text": " over the whole stricture plus about 1 to 2 cm each way, and prescribe at "
         },
         {
           "text": "1 cm from the source axis",
@@ -1620,6 +1712,9 @@
       ],
       "teaches": [
         "b-h3-bilcap"
+      ],
+      "concepts": [
+        "ro-bilcap-trial"
       ]
     },
     {
@@ -1750,6 +1845,9 @@
       ],
       "teaches": [
         "b-h3-s0809"
+      ],
+      "concepts": [
+        "ro-swog-s0809"
       ]
     },
     {
@@ -2364,6 +2462,9 @@
       ],
       "teaches": [
         "b-h3-india"
+      ],
+      "concepts": [
+        "ro-gallbladder-cancer"
       ]
     },
     {
@@ -2498,6 +2599,9 @@
       ],
       "teaches": [
         "b-h3-india"
+      ],
+      "concepts": [
+        "ro-gallbladder-cancer"
       ]
     }
   ],

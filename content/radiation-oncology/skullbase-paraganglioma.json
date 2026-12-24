@@ -48,6 +48,28 @@
     "q-sbpg-biopsy",
     "q-sbpg-dose"
   ],
+  "concepts": [
+    {
+      "slug": "ro-paraganglioma",
+      "name": "Head and neck paraganglioma",
+      "definition": [
+        {
+          "text": "Very vascular tumour of parasympathetic paraganglia (carotid body, jugular, vagal, tympanic). Do not biopsy: imaging makes the diagnosis. Test plasma free metanephrines in every patient."
+        }
+      ],
+      "block": "b-sbpg-imaging"
+    },
+    {
+      "slug": "ro-sdhb-paraganglioma",
+      "name": "SDHB mutation (PGL4)",
+      "definition": [
+        {
+          "text": "Germline cause of hereditary paraganglioma with the highest metastatic risk, up to about 40% over a lifetime. Also linked to renal cell cancer, GIST, breast and thyroid cancers."
+        }
+      ],
+      "block": "b-sbpg-genes"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -163,7 +185,11 @@
       "id": "b-sbpg-epi",
       "content": [
         {
-          "text": "Phaeochromocytoma and paraganglioma together occur in about "
+          "text": "Phaeochromocytoma",
+          "concept": "ro-phaeochromocytoma"
+        },
+        {
+          "text": " and paraganglioma together occur in about "
         },
         {
           "text": "4 to 8 per million per year",
@@ -194,7 +220,12 @@
           "text": ", smokers and those with chronic lung disease. High-altitude tumours are even more female-predominant, less often bilateral or familial, and grow faster. Many of the predisposing genes switch on "
         },
         {
-          "text": "hypoxia-inducible factor (HIF) signalling",
+          "text": "hypoxia-inducible factor",
+          "bold": true,
+          "concept": "ro-hypoxia-inducible-factor"
+        },
+        {
+          "text": " (HIF) signalling",
           "bold": true
         },
         {
@@ -327,7 +358,14 @@
                 "bold": true
               },
               {
-                "text": ", shorter survival when metastatic; also renal cell cancer, GIST, breast and thyroid cancers"
+                "text": ", shorter survival when metastatic; also "
+              },
+              {
+                "text": "renal cell cancer",
+                "concept": "ro-renal-cell-carcinoma"
+              },
+              {
+                "text": ", GIST, breast and thyroid cancers"
               }
             ]
           ]
@@ -498,8 +536,13 @@
           "text": " for secretion with "
         },
         {
-          "text": "plasma free metanephrines",
+          "text": "plasma free ",
           "bold": true
+        },
+        {
+          "text": "metanephrines",
+          "bold": true,
+          "concept": "ro-metanephrines"
         },
         {
           "text": " (include "
@@ -512,7 +555,12 @@
           "text": ", the dopamine product typical of head and neck and SDH-related tumours, where available). The often-quoted figure that only 5% secrete is an underestimate: in one series of 182 patients, 9% were clearly hyperadrenergic and another 9% had milder abnormalities. Raised levels can also mean a second tumour, such as a phaeochromocytoma. A secreting tumour needs "
         },
         {
-          "text": "alpha-blockade for 7 to 14 days before surgery",
+          "text": "alpha-blockade",
+          "bold": true,
+          "concept": "ro-alpha-blockade"
+        },
+        {
+          "text": " for 7 to 14 days before surgery",
           "bold": true
         },
         {
@@ -1269,7 +1317,14 @@
           "bold": true
         },
         {
-          "text": ": in a small series, RT alone gave better overall quality of life than surgery followed by RT, with less trismus and speech difficulty. \"Control\" means no growth, but tumours "
+          "text": ": in a small series, RT alone gave better overall quality of life than surgery followed by RT, with less "
+        },
+        {
+          "text": "trismus",
+          "concept": "ro-trismus"
+        },
+        {
+          "text": " and speech difficulty. \"Control\" means no growth, but tumours "
         },
         {
           "text": "shrink slowly",
@@ -1650,10 +1705,18 @@
         },
         {
           "text": "177Lu-DOTATATE",
-          "bold": true
+          "bold": true,
+          "concept": "ro-prrt"
         },
         {
-          "text": " when DOTATATE PET shows high uptake, or 131I-MIBG when MIBG uptake is strong. The oral HIF-2α inhibitor "
+          "text": " when DOTATATE PET shows high uptake, or "
+        },
+        {
+          "text": "131I-MIBG",
+          "concept": "ro-mibg-therapy"
+        },
+        {
+          "text": " when MIBG uptake is strong. The oral HIF-2α inhibitor "
         },
         {
           "text": "belzutifan",
@@ -2109,6 +2172,9 @@
       ],
       "teaches": [
         "b-sbpg-genes"
+      ],
+      "concepts": [
+        "ro-sdhb-paraganglioma"
       ]
     },
     {
@@ -2243,6 +2309,9 @@
       "teaches": [
         "b-sbpg-imaging",
         "b-sbpg-biochem"
+      ],
+      "concepts": [
+        "ro-paraganglioma"
       ]
     },
     {

@@ -57,6 +57,38 @@
   "q-pd-buildup",
   "q-pd-tpr"
  ],
+ "concepts": [
+  {
+   "slug": "ro-trs-398-tg-51",
+   "name": "TRS-398 and TG-51 beam calibration",
+   "definition": [
+    {
+     "text": "The IAEA and AAPM protocols for calibrating a beam in dose to water: the corrected chamber reading x its cobalt-60 calibration factor x kQ, which converts to the user's beam."
+    }
+   ],
+   "block": "b-pd-formula"
+  },
+  {
+   "slug": "ro-kerma",
+   "name": "Kerma",
+   "definition": [
+    {
+     "text": "Kinetic energy released per unit mass: the energy photons hand to electrons, in grays. Absorbed dose is the energy those electrons then deposit."
+    }
+   ],
+   "block": "b-pd-chain"
+  },
+  {
+   "slug": "ro-effective-dose",
+   "name": "Effective dose (sievert)",
+   "definition": [
+    {
+     "text": "Radiation-protection quantity in sieverts: organ doses weighted for radiation type and tissue. It compares stochastic risk; never use it for a patient's tumour or organ dose."
+    }
+   ],
+   "block": "b-pd-protect"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -126,7 +158,14 @@
      "bold": true
     },
     {
-     "text": " part that leaves as bremsstrahlung; the collision kerma is Kcol = Ψ × (μen/ρ). The radiative share is small in water and air at therapy energies (about 0.3% for Co-60 in air) and grows with energy and Z."
+     "text": " part that leaves as "
+    },
+    {
+     "text": "bremsstrahlung",
+     "concept": "ro-bremsstrahlung"
+    },
+    {
+     "text": "; the collision kerma is Kcol = Ψ × (μen/ρ). The radiative share is small in water and air at therapy energies (about 0.3% for Co-60 in air) and grows with energy and Z."
     }
    ]
   },
@@ -184,7 +223,14 @@
      "bold": true
     },
     {
-     "text": " to a maximum at dmax, roughly the range of the forward Compton electrons: this is "
+     "text": " to a maximum at dmax, roughly the range of the forward "
+    },
+    {
+     "text": "Compton",
+     "concept": "ro-compton-scattering"
+    },
+    {
+     "text": " electrons: this is "
     },
     {
      "text": "skin sparing",
@@ -253,7 +299,14 @@
      "bold": true
     },
     {
-     "text": " across the megavoltage range, but up to about 4 for bone at low kV, the photoelectric effect again."
+     "text": " across the megavoltage range, but up to about 4 for bone at low kV, the "
+    },
+    {
+     "text": "photoelectric effect",
+     "concept": "ro-photoelectric-effect"
+    },
+    {
+     "text": " again."
     }
    ]
   },
@@ -470,7 +523,14 @@
      "bold": true
     },
     {
-     "text": " and changes slowly across photon beams, but in electron beams it changes markedly with energy and depth, which is why electron calibrations are made at a defined depth."
+     "text": " and changes slowly across photon beams, but in "
+    },
+    {
+     "text": "electron beams",
+     "concept": "ro-electron-beam"
+    },
+    {
+     "text": " it changes markedly with energy and depth, which is why electron calibrations are made at a defined depth."
     }
    ]
   },
@@ -737,7 +797,14 @@
         "bold": true
        },
        {
-        "text": ": photon-only percentage depth dose at 10 cm, SSD 100 cm, 10 × 10 cm; a 1 mm lead foil removes contaminant electrons at the higher energies"
+        "text": ": photon-only "
+       },
+       {
+        "text": "percentage depth dose",
+        "concept": "ro-percentage-depth-dose"
+       },
+       {
+        "text": " at 10 cm, SSD 100 cm, 10 × 10 cm; a 1 mm lead foil removes contaminant electrons at the higher energies"
        }
       ]
      ]
@@ -868,7 +935,14 @@
      "bold": true
     },
     {
-     "text": " is found by the two-voltage method: readings at full and at half (or a third of) the voltage; it is usually under 1% but larger with the high dose per pulse of flattening-filter-free beams. "
+     "text": " is found by the two-voltage method: readings at full and at half (or a third of) the voltage; it is usually under 1% but larger with the high dose per pulse of "
+    },
+    {
+     "text": "flattening-filter-free",
+     "concept": "ro-flattening-filter-free"
+    },
+    {
+     "text": " beams. "
     },
     {
      "text": "Polarity",
@@ -958,8 +1032,13 @@
      "text": " (low leakage, small polarity and recombination effects, stable over time) and recommends a volume-averaging correction in FFF beams. Fields too small for these conditions (radiosurgery cones, small MLC fields, Gamma Knife, CyberKnife) follow "
     },
     {
-     "text": "IAEA TRS-483",
+     "text": "IAEA ",
      "bold": true
+    },
+    {
+     "text": "TRS-483",
+     "bold": true,
+     "concept": "ro-small-field-dosimetry"
     },
     {
      "text": " with machine-specific reference fields and detector-specific output correction factors, covered in \"SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients\". MR-linacs need extra chamber corrections for the magnetic field."
@@ -1367,7 +1446,11 @@
       ],
       [
        {
-        "text": "In vivo dosimetry, audits, imaging dose"
+        "text": "In vivo dosimetry",
+        "concept": "ro-in-vivo-dosimetry"
+       },
+       {
+        "text": ", audits, imaging dose"
        }
       ]
      ]

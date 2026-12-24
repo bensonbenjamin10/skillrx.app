@@ -51,6 +51,48 @@
     "q-pa-espac1",
     "q-pa-preopanc"
   ],
+  "concepts": [
+    {
+      "slug": "ro-folfirinox-pancreas",
+      "name": "FOLFIRINOX in pancreatic cancer",
+      "definition": [
+        {
+          "text": "Combination chemotherapy. In modified form it is the adjuvant standard for fit patients: 24 weeks after resection gave median survival of 54.4 vs 35.0 months with gemcitabine, with more toxicity."
+        }
+      ],
+      "block": "b-pa-prodige"
+    },
+    {
+      "slug": "ro-preopanc",
+      "name": "PREOPANC",
+      "definition": [
+        {
+          "text": "Gemcitabine with 36 Gy in 15 fractions before surgery for resectable or borderline pancreatic cancer. R0 rate 71% vs 40% and 5-year survival 20.5% vs 6.5% against upfront surgery."
+        }
+      ],
+      "block": "b-pa-preopanc"
+    },
+    {
+      "slug": "ro-rtog-9704",
+      "name": "RTOG 9704",
+      "definition": [
+        {
+          "text": "Adjuvant pancreatic trial of gemcitabine or 5-FU around the same 50.4 Gy chemoradiation. It did not test radiation. Patients whose plans broke protocol lived significantly shorter."
+        }
+      ],
+      "block": "b-pa-9704"
+    },
+    {
+      "slug": "ro-alliance-a021501",
+      "name": "Alliance A021501",
+      "definition": [
+        {
+          "text": "Borderline pancreatic cancer: mFOLFIRINOX with or without SBRT. The SBRT arm closed early for a low R0 rate, but each arm was judged against history, not against the other."
+        }
+      ],
+      "block": "b-pa-a021501"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -410,7 +452,8 @@
         },
         {
           "text": "gemcitabine",
-          "bold": true
+          "bold": true,
+          "concept": "ro-gemcitabine-with-radiation"
         },
         {
           "text": " or observation. Disease-free survival roughly doubled (median about "
@@ -472,7 +515,8 @@
         },
         {
           "text": "capecitabine",
-          "bold": true
+          "bold": true,
+          "concept": "ro-capecitabine-with-radiation"
         },
         {
           "text": " to gemcitabine and lengthened median survival from about "
@@ -505,7 +549,12 @@
           "text": " fit patients (ECOG 0 to 1, postoperative "
         },
         {
-          "text": "CA19-9 180 U/mL or less",
+          "text": "CA19-9",
+          "bold": true,
+          "concept": "ro-ca19-9"
+        },
+        {
+          "text": " 180 U/mL or less",
           "bold": true
         },
         {
@@ -1071,7 +1120,14 @@
           "bold": true
         },
         {
-          "text": " box. For a head tumour it ran from mid T11 (margin on the coeliac origin at T12 to L1) down to L2 or L3 (SMA nodes and the third part of the duodenum); the AP/PA fields carried most of the right kidney with the duodenal loop, so about two thirds of the left kidney was shielded; the laterals reached 1.5 cm behind the front of the vertebral body for the para-aortic nodes and gave only 15 to 18 Gy because of kidney and liver. For a body or tail tumour the field swung left to the splenic hilum, taking half or more of the left kidney and sparing most of the right. CT-based CTVs have replaced all of this."
+          "text": " box. For a head tumour it ran from mid T11 (margin on the coeliac origin at T12 to L1) down to L2 or L3 (SMA nodes and the third part of the duodenum); the "
+        },
+        {
+          "text": "AP/PA",
+          "concept": "ro-parallel-opposed-fields"
+        },
+        {
+          "text": " fields carried most of the right kidney with the duodenal loop, so about two thirds of the left kidney was shielded; the laterals reached 1.5 cm behind the front of the vertebral body for the para-aortic nodes and gave only 15 to 18 Gy because of kidney and liver. For a body or tail tumour the field swung left to the splenic hilum, taking half or more of the left kidney and sparing most of the right. CT-based CTVs have replaced all of this."
         }
       ]
     },
@@ -1213,7 +1269,14 @@
               "bold": true
             },
             {
-              "text": " Recovery from a Whipple is slow, and roughly one patient in three starts adjuvant treatment late or never; given first, every patient gets it."
+              "text": " Recovery from a "
+            },
+            {
+              "text": "Whipple",
+              "concept": "ro-whipple-operation"
+            },
+            {
+              "text": " is slow, and roughly one patient in three starts adjuvant treatment late or never; given first, every patient gets it."
             }
           ]
         },
@@ -1292,7 +1355,14 @@
           "bold": true
         },
         {
-          "text": ", with fewer positive nodes and less perineural and venous invasion. Median OS by intention to treat was only modestly longer (about "
+          "text": ", with fewer positive nodes and less perineural and venous invasion. Median OS by "
+        },
+        {
+          "text": "intention to treat",
+          "concept": "ro-intention-to-treat"
+        },
+        {
+          "text": " was only modestly longer (about "
         },
         {
           "text": "15.7 vs 14.3 months",
@@ -1817,7 +1887,14 @@
           "bold": true
         },
         {
-          "text": " (Alliance A021501 and Johns Hopkins and Moffitt practice). Targets are the gross tumour with a margin, with or without the adjacent nodal and vascular regions; elective nodal coverage is not standard with SBRT. For comparing these schedules by BED, see BED, EQD2 and overall treatment time: calculations and treatment gaps."
+          "text": " (Alliance A021501 and Johns Hopkins and Moffitt practice). Targets are the gross tumour with a margin, with or without the adjacent nodal and vascular regions; elective nodal coverage is not standard with SBRT. For comparing these schedules by "
+        },
+        {
+          "text": "BED",
+          "concept": "ro-bed-eqd2"
+        },
+        {
+          "text": ", see BED, EQD2 and overall treatment time: calculations and treatment gaps."
         }
       ]
     },
@@ -2319,6 +2396,9 @@
       ],
       "teaches": [
         "b-pa-prodige"
+      ],
+      "concepts": [
+        "ro-folfirinox-pancreas"
       ]
     },
     {
@@ -2469,6 +2549,9 @@
       ],
       "teaches": [
         "b-pa-9704"
+      ],
+      "concepts": [
+        "ro-rtog-9704"
       ]
     },
     {
@@ -2738,6 +2821,9 @@
       ],
       "teaches": [
         "b-pa-preopanc"
+      ],
+      "concepts": [
+        "ro-preopanc"
       ]
     },
     {

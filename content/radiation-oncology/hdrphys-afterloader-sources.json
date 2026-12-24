@@ -48,6 +48,28 @@
     "q-hpa-rate",
     "q-hpa-batch"
   ],
+  "concepts": [
+    {
+      "slug": "ro-hdr-brachytherapy",
+      "name": "High dose rate (HDR) brachytherapy",
+      "definition": [
+        {
+          "text": "Brachytherapy above 12 Gy per hour at the specification point (ICRU 38). One small, intense source stops at a series of dwell positions for times set by the plan."
+        }
+      ],
+      "block": "b-hpa-history"
+    },
+    {
+      "slug": "ro-cobalt-60-hdr",
+      "name": "Cobalt-60 HDR source",
+      "definition": [
+        {
+          "text": "Half-life 5.27 years against 73.8 days for iridium-192: changed about once in five years, not four times a year. Its harder photons need more shielding (tenth-value layer about 4 cm of lead)."
+        }
+      ],
+      "block": "b-hpa-compare"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -79,7 +101,8 @@
         },
         {
           "text": "dwell positions",
-          "bold": true
+          "bold": true,
+          "concept": "ro-dwell-time"
         },
         {
           "text": " for "
@@ -206,7 +229,11 @@
             ],
             [
               {
-                "text": "Not relevant to surface moulds"
+                "text": "Not relevant to "
+              },
+              {
+                "text": "surface moulds",
+                "concept": "ro-surface-mould"
               }
             ]
           ]
@@ -285,7 +312,14 @@
           "bold": true
         },
         {
-          "text": ": a large dose per fraction spares late-reacting normal tissue less than continuous low dose rate does, so the therapeutic ratio for most tumours is worse unless the course is "
+          "text": ": a large dose per fraction spares late-reacting normal tissue less than continuous low dose rate does, so the "
+        },
+        {
+          "text": "therapeutic ratio",
+          "concept": "ro-therapeutic-ratio"
+        },
+        {
+          "text": " for most tumours is worse unless the course is "
         },
         {
           "text": "fractionated",
@@ -899,7 +933,14 @@
           "bold": true
         },
         {
-          "text": " compared with a fresh iridium source, though that time stays almost constant for years. Both are calculated with the TG-43 formalism, explained in \"The TG-43 dose formalism, dose-rate classes and implant systems\"; calibration in a well chamber, for each source model, is in \"Brachytherapy sources, source strength and calibration\"."
+          "text": " compared with a fresh iridium source, though that time stays almost constant for years. Both are calculated with the "
+        },
+        {
+          "text": "TG-43",
+          "concept": "ro-tg-43"
+        },
+        {
+          "text": " formalism, explained in \"The TG-43 dose formalism, dose-rate classes and implant systems\"; calibration in a well chamber, for each source model, is in \"Brachytherapy sources, source strength and calibration\"."
         }
       ]
     },
@@ -919,7 +960,8 @@
         },
         {
           "text": "AERB",
-          "bold": true
+          "bold": true,
+          "concept": "ro-aerb"
         },
         {
           "text": " for procurement and shipped about "
@@ -1041,7 +1083,14 @@
       "id": "b-hpa-shield-calc",
       "content": [
         {
-          "text": "A worked estimate shows the scale. A fresh iridium source of 40,000 U gives an air kerma rate of "
+          "text": "A worked estimate shows the scale. A fresh iridium source of 40,000 U gives an air "
+        },
+        {
+          "text": "kerma",
+          "concept": "ro-kerma"
+        },
+        {
+          "text": " rate of "
         },
         {
           "text": "40 mGy per hour at 1 m",
@@ -1526,6 +1575,9 @@
       ],
       "teaches": [
         "b-hpa-compare"
+      ],
+      "concepts": [
+        "ro-cobalt-60-hdr"
       ]
     },
     {
@@ -1583,6 +1635,9 @@
       "teaches": [
         "b-hpa-equiv",
         "b-hpa-compare"
+      ],
+      "concepts": [
+        "ro-cobalt-60-hdr"
       ]
     },
     {

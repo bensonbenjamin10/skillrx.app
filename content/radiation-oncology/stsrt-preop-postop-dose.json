@@ -51,6 +51,28 @@
     "q-st2-sr2",
     "q-st2-mlps"
   ],
+  "concepts": [
+    {
+      "slug": "ro-ncic-sr2",
+      "name": "NCIC SR2 trial",
+      "definition": [
+        {
+          "text": "Radiation before or after limb sarcoma surgery: major wound complications were 35% with preoperative and 17% with postoperative radiation; 5-year local control was the same (about 93% and 92%)."
+        }
+      ],
+      "block": "b-st2-sr2-result"
+    },
+    {
+      "slug": "ro-myxoid-liposarcoma",
+      "name": "Myxoid liposarcoma",
+      "definition": [
+        {
+          "text": "Sarcoma with the FUS-DDIT3 fusion, usually in the thigh, and unusually radiosensitive. It spreads to soft tissue and bone, especially spine, so add spine or whole-body MRI and abdominopelvic CT."
+        }
+      ],
+      "block": "b-st2-mlps-bio"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -422,7 +444,8 @@
         },
         {
           "text": "unplanned excision",
-          "bold": true
+          "bold": true,
+          "concept": "ro-unplanned-excision"
         },
         {
           "text": " that cannot be re-excised, when the "
@@ -462,11 +485,19 @@
           "bold": true
         },
         {
-          "text": ", and patients whose flaps lay almost wholly outside the PTV had a rate of about 14% against about 40%. Other steps: crop the PTV a few millimetres under the skin where skin will be removed anyway, "
+          "text": ", and patients whose flaps lay almost wholly outside the "
+        },
+        {
+          "text": "PTV",
+          "concept": "ro-planning-target-volume"
+        },
+        {
+          "text": " had a rate of about 14% against about 40%. Other steps: crop the PTV a few millimetres under the skin where skin will be removed anyway, "
         },
         {
           "text": "no bolus",
-          "bold": true
+          "bold": true,
+          "concept": "ro-bolus"
         },
         {
           "text": ", operate "
@@ -670,7 +701,8 @@
         },
         {
           "text": "simultaneous integrated boost",
-          "bold": true
+          "bold": true,
+          "concept": "ro-simultaneous-integrated-boost"
         },
         {
           "text": " shortens treatment and is accepted practice."
@@ -740,7 +772,16 @@
           "text": "Five weeks of daily treatment is a burden, and sarcoma is thought to have a fairly "
         },
         {
-          "text": "low alpha/beta ratio (about 3 to 5 Gy)",
+          "text": "low ",
+          "bold": true
+        },
+        {
+          "text": "alpha/beta",
+          "bold": true,
+          "concept": "ro-alpha-beta-ratio"
+        },
+        {
+          "text": " ratio (about 3 to 5 Gy)",
           "bold": true
         },
         {
@@ -1006,8 +1047,13 @@
           "text": "In India, distance, cost and lost wages make a five-week course hard for many patients, and machine time is short in busy public centres, so short courses are attractive. The cautious way to use them is the way the evidence allows: "
         },
         {
-          "text": "42.75 Gy in 15 or 30 Gy in 5 with IMRT and daily image guidance",
+          "text": "42.75 Gy in 15 or 30 Gy in 5 with IMRT and ",
           "bold": true
+        },
+        {
+          "text": "daily image guidance",
+          "bold": true,
+          "concept": "ro-image-guided-radiotherapy"
         },
         {
           "text": ", careful skin-flap sparing, and prospective recording of wound and late effects, ideally as part of an institutional protocol or trial. Where only "
@@ -1112,7 +1158,8 @@
         },
         {
           "text": "adaptive replanning",
-          "bold": true
+          "bold": true,
+          "concept": "ro-adaptive-radiotherapy"
         },
         {
           "text": " is reasonable when change is large. Do not read shrinkage alone as proof of cure: surgery still follows. Bone and soft tissue metastases also respond well to modest palliative doses."
@@ -1398,6 +1445,9 @@
       "teaches": [
         "b-st2-sr2-result",
         "b-st2-late"
+      ],
+      "concepts": [
+        "ro-ncic-sr2"
       ]
     },
     {
@@ -2055,6 +2105,9 @@
       "teaches": [
         "b-st2-mlps-bio",
         "b-st2-mlps-shrink"
+      ],
+      "concepts": [
+        "ro-myxoid-liposarcoma"
       ]
     },
     {

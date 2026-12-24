@@ -45,6 +45,38 @@
     "q-os-iiia1",
     "q-os-parp"
   ],
+  "concepts": [
+    {
+      "slug": "ro-ca-125",
+      "name": "CA-125",
+      "definition": [
+        {
+          "text": "Ovarian cancer marker. Starting chemotherapy on a rising level alone did not lengthen survival and worsened quality of life (MRC OV05), so image her and confirm the relapse first."
+        }
+      ],
+      "block": "b-os-ca125-trap"
+    },
+    {
+      "slug": "ro-platinum-sensitive-relapse",
+      "name": "Platinum-sensitive relapse",
+      "definition": [
+        {
+          "text": "Ovarian cancer relapse traditionally defined as beyond 6 months from platinum. Treated with a platinum doublet, plus bevacizumab or PARP maintenance; selected women gain from secondary cytoreduction."
+        }
+      ],
+      "block": "b-os-recurrence"
+    },
+    {
+      "slug": "ro-interval-debulking",
+      "name": "Interval debulking",
+      "definition": [
+        {
+          "text": "Ovarian cancer surgery after about three cycles of carboplatin and paclitaxel, then three more, when complete resection looks impossible at first. Survival equalled primary surgery in two trials."
+        }
+      ],
+      "block": "b-os-nact"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -72,7 +104,14 @@
           "bold": true
         },
         {
-          "text": ", but you will be asked to palliate, to treat an isolated recurrence, and to explain why the whole-abdominal radiation of the past was dropped. To do that well you need the surgery and drug story the gynaecological oncologist is working from. The plain-language overview for students sits in the medicine note "
+          "text": ", but you will be asked to palliate, to treat an isolated recurrence, and to explain why the "
+        },
+        {
+          "text": "whole-abdominal radiation",
+          "concept": "ro-whole-abdominal-radiotherapy"
+        },
+        {
+          "text": " of the past was dropped. To do that well you need the surgery and drug story the gynaecological oncologist is working from. The plain-language overview for students sits in the medicine note "
         },
         {
           "text": "Cervical, ovarian and endometrial cancer",
@@ -301,7 +340,8 @@
         },
         {
           "text": "Lynch syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "ro-lynch-syndrome"
         },
         {
           "text": " (mismatch-repair genes; more endometrioid and clear cell, younger, earlier stage) and from RAD51C, RAD51D, BRIP1 and PALB2. BRCA carriers tend to present with high-grade serous disease, yet live longer, because their tumours stay sensitive to platinum and PARP inhibitors. Current NCCN and ESMO-ESGO guidance is that "
@@ -480,7 +520,16 @@
           "text": " (germ cell and sex cord-stromal) behave differently and are covered in "
         },
         {
-          "text": "Ovarian cancer radiation: whole-abdominal RT, clear cell carcinoma, granulosa cell and germ cell tumours",
+          "text": "Ovarian cancer radiation: whole-abdominal RT, ",
+          "bold": true
+        },
+        {
+          "text": "clear cell carcinoma",
+          "bold": true,
+          "concept": "ro-ovarian-clear-cell-carcinoma"
+        },
+        {
+          "text": ", granulosa cell and germ cell tumours",
           "bold": true
         },
         {
@@ -559,8 +608,13 @@
           "text": " (raised in most advanced serous cancers but also in endometriosis, fibroids, cirrhosis and any serosal fluid); "
         },
         {
-          "text": "CEA and CA 19-9",
+          "text": "CEA and ",
           "bold": true
+        },
+        {
+          "text": "CA 19-9",
+          "bold": true,
+          "concept": "ro-ca19-9"
         },
         {
           "text": " when a mucinous or gut primary is possible; "
@@ -958,8 +1012,13 @@
           "text": "Two stage IV details often matter to radiation oncologists. A malignant pleural effusion is IVA and usually responds to chemotherapy; a solitary supraclavicular or inguinal node is IVB, yet behaves biologically like low-volume disease, and is one of the situations in which local treatment of residual or recurrent nodal disease later becomes a reasonable question (see "
         },
         {
-          "text": "Recurrent ovarian cancer: palliative radiation, involved-field salvage and SBRT for oligometastases",
+          "text": "Recurrent ovarian cancer: palliative radiation, involved-field salvage and SBRT for ",
           "bold": true
+        },
+        {
+          "text": "oligometastases",
+          "bold": true,
+          "concept": "ro-oligometastatic-disease"
         },
         {
           "text": ")."
@@ -1254,7 +1313,14 @@
           "bold": true
         },
         {
-          "text": " helped only women not given bevacizumab. "
+          "text": " helped only women not given "
+        },
+        {
+          "text": "bevacizumab",
+          "concept": "ro-bevacizumab"
+        },
+        {
+          "text": ". "
         },
         {
           "text": "Intraperitoneal",
@@ -1426,7 +1492,21 @@
           "bold": true
         },
         {
-          "text": ": cells that cannot repair double-strand breaks by homologous recombination (BRCA loss, HRD) die when the backup single-strand repair enzyme is blocked. The practical message from the trials: "
+          "text": ": cells that cannot repair "
+        },
+        {
+          "text": "double-strand breaks",
+          "concept": "ro-double-strand-break"
+        },
+        {
+          "text": " by "
+        },
+        {
+          "text": "homologous recombination",
+          "concept": "ro-homologous-recombination"
+        },
+        {
+          "text": " (BRCA loss, HRD) die when the backup single-strand repair enzyme is blocked. The practical message from the trials: "
         },
         {
           "text": "BRCA-mutated",
@@ -2052,6 +2132,9 @@
       ],
       "teaches": [
         "b-os-nact"
+      ],
+      "concepts": [
+        "ro-interval-debulking"
       ]
     },
     {
@@ -2168,6 +2251,9 @@
       ],
       "teaches": [
         "b-os-recurrence"
+      ],
+      "concepts": [
+        "ro-platinum-sensitive-relapse"
       ]
     },
     {

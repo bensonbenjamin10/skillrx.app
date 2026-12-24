@@ -54,6 +54,28 @@
   "q-oi1-adc",
   "q-oi1-deauville"
  ],
+ "concepts": [
+  {
+   "slug": "ro-deauville-score",
+   "name": "Deauville score",
+   "definition": [
+    {
+     "text": "Five-point FDG PET scale for lymphoma. 1: no uptake; 2: up to mediastinum; 3: up to liver; 4: moderately above liver; 5: markedly above or new lesion. 1 to 3 usually means complete response."
+    }
+   ],
+   "block": "b-oi1-deauville"
+  },
+  {
+   "slug": "ro-suv",
+   "name": "Standardised uptake value (SUV)",
+   "definition": [
+    {
+     "text": "PET tissue activity divided by injected activity per body weight. Many cancers exceed an SUVmax of about 2.5, but it is no cut-off. Compare scans only with the same scanner and protocol."
+    }
+   ],
+   "block": "b-oi1-suv"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -645,7 +667,14 @@
      "bold": true
     },
     {
-     "text": " cancels fat (bone marrow oedema, brachial plexus), and "
+     "text": " cancels fat (bone marrow oedema, "
+    },
+    {
+     "text": "brachial plexus",
+     "concept": "ro-brachial-plexus-contouring"
+    },
+    {
+     "text": "), and "
     },
     {
      "text": "FLAIR",
@@ -1034,7 +1063,12 @@
      "text": " reach the abdomen and pelvis with less detail. Bone and gas block sound and cast shadows, while fluid transmits it well, which is why a full bladder is a window for pelvic scanning. Doppler shows flow. Ultrasound is operator dependent, but it is cheap, portable and radiation-free, and in radiation oncology it guides "
     },
     {
-     "text": "tandem insertion in cervical brachytherapy",
+     "text": "tandem insertion",
+     "bold": true,
+     "concept": "ro-tandem-and-ovoids"
+    },
+    {
+     "text": " in cervical brachytherapy",
      "bold": true
     },
     {
@@ -1308,7 +1342,8 @@
     },
     {
      "text": "RECIST 1.1",
-     "bold": true
+     "bold": true,
+     "concept": "ro-recist"
     },
     {
      "text": " a bone lesion counts as measurable only if it has a "
@@ -1413,7 +1448,16 @@
      "text": ", not the PET alone. The reverse also holds: an FDG-avid node in a region where tuberculosis is common may be granulomatous, so "
     },
     {
-     "text": "biopsy it (EBUS or EUS-FNA) when the result changes the field or the stage",
+     "text": "biopsy it (",
+     "bold": true
+    },
+    {
+     "text": "EBUS",
+     "bold": true,
+     "concept": "ro-ebus-tbna"
+    },
+    {
+     "text": " or EUS-FNA) when the result changes the field or the stage",
      "bold": true
     },
     {
@@ -1464,7 +1508,8 @@
    "content": [
     {
      "text": "Radiomics",
-     "bold": true
+     "bold": true,
+     "concept": "ro-radiomics"
     },
     {
      "text": " extracts many quantitative features (shape, intensity, texture) from CT, MRI or PET and looks for patterns linked to outcome or biology. It is promising for heterogeneity and hypoxia, but it is prone to "
@@ -1550,7 +1595,14 @@
      "bold": true
     },
     {
-     "text": ", or a new lesion. Anything between is stable disease. RECIST suits drugs that shrink tumours; it under-reads response after radiation, where a scar may persist, and after immunotherapy, where iRECIST allows a confirmatory scan for pseudoprogression."
+     "text": ", or a new lesion. Anything between is stable disease. RECIST suits drugs that shrink tumours; it under-reads response after radiation, where a scar may persist, and after immunotherapy, where iRECIST allows a confirmatory scan for "
+    },
+    {
+     "text": "pseudoprogression",
+     "concept": "ro-pseudoprogression"
+    },
+    {
+     "text": "."
     }
    ]
   },
@@ -1973,7 +2025,8 @@
     },
     {
      "text": "PET-NECK",
-     "bold": true
+     "bold": true,
+     "concept": "ro-pet-neck"
     },
     {
      "text": " (Mehanna, NEJM 2016; 564 patients with N2 to N3 disease) PET-CT surveillance, with neck dissection only for incomplete or equivocal response, gave "
@@ -2024,7 +2077,14 @@
      "bold": true
     },
     {
-     "text": " (Schwarz, JAMA 2007). In oesophageal cancer an early metabolic response to induction chemotherapy has been used to adapt therapy (MUNICON; CALGB 80803), and PET helps but does not reliably replace endoscopic biopsy for deciding on surgery after chemoradiation."
+     "text": " (Schwarz, JAMA 2007). In "
+    },
+    {
+     "text": "oesophageal cancer",
+     "concept": "ro-oesophageal-cancer-types"
+    },
+    {
+     "text": " an early metabolic response to induction chemotherapy has been used to adapt therapy (MUNICON; CALGB 80803), and PET helps but does not reliably replace endoscopic biopsy for deciding on surgery after chemoradiation."
     }
    ]
   },
@@ -2560,6 +2620,9 @@
    ],
    "teaches": [
     "b-oi1-deauville"
+   ],
+   "concepts": [
+    "ro-deauville-score"
    ]
   },
   {

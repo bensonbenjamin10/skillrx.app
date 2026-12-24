@@ -53,6 +53,38 @@
     "q-ts1-surv",
     "q-ts1-te19"
   ],
+  "concepts": [
+    {
+      "slug": "ro-seminoma",
+      "name": "Seminoma",
+      "definition": [
+        {
+          "text": "Radiosensitive germ cell tumour. About 80% are stage I; without adjuvant treatment 15 to 20% of these relapse, mostly in the retroperitoneum. Size over 4 cm and rete testis invasion raise risk."
+        }
+      ],
+      "block": "b-ts1-risk"
+    },
+    {
+      "slug": "ro-igcccg-classification",
+      "name": "IGCCCG classification",
+      "definition": [
+        {
+          "text": "Risk grouping that guides chemotherapy for metastatic germ cell tumours. Seminoma is never poor risk: it is good risk unless there are non-pulmonary visceral metastases, which make it intermediate."
+        }
+      ],
+      "block": "b-ts1-igcccg"
+    },
+    {
+      "slug": "ro-calvert-formula",
+      "name": "Calvert formula",
+      "definition": [
+        {
+          "text": "Carboplatin dosing by kidney function. For AUC 7 the dose in mg is 7 x (GFR + 25). Use a measured GFR where you can, since an estimated clearance can under-dose."
+        }
+      ],
+      "block": "b-ts1-carbo"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -992,7 +1024,16 @@
           "text": ". "
         },
         {
-          "text": "MRI was non-inferior to CT",
+          "text": "MRI was ",
+          "bold": true
+        },
+        {
+          "text": "non-inferior",
+          "bold": true,
+          "concept": "ro-non-inferiority"
+        },
+        {
+          "text": " to CT",
           "bold": true
         },
         {
@@ -1070,7 +1111,14 @@
               "bold": true
             },
             {
-              "text": ": dog-leg RT, chemotherapy (3 BEP or 4 EP), or a trial approach such as carboplatin plus RT (SAKK 01/10)."
+              "text": ": "
+            },
+            {
+              "text": "dog-leg",
+              "concept": "ro-dog-leg-field"
+            },
+            {
+              "text": " RT, chemotherapy (3 BEP or 4 EP), or a trial approach such as carboplatin plus RT (SAKK 01/10)."
             }
           ]
         },
@@ -1585,14 +1633,28 @@
           "text": " historically. Use "
         },
         {
-          "text": "parallel-opposed AP-PA photons",
+          "text": "parallel-opposed",
+          "bold": true,
+          "concept": "ro-parallel-opposed-fields"
+        },
+        {
+          "text": " AP-PA photons",
           "bold": true
         },
         {
           "text": " (6 to 18 MV by separation); IMRT does not help much at this dose and spreads low dose to more tissue, which matters for second cancers. Protons are being studied for the same reason. Prescribe to midplane and keep kidney dose low (QUANTEC: mean kidney dose under about 15 to 18 Gy for both kidneys; here it is usually far lower). "
         },
         {
-          "text": "Give an antiemetic (5-HT3 antagonist) before each fraction",
+          "text": "Give an antiemetic (",
+          "bold": true
+        },
+        {
+          "text": "5-HT3 antagonist",
+          "bold": true,
+          "concept": "ro-radiation-nausea-vomiting"
+        },
+        {
+          "text": ") before each fraction",
           "bold": true
         },
         {
@@ -1620,7 +1682,8 @@
         },
         {
           "text": "clamshell",
-          "bold": true
+          "bold": true,
+          "concept": "ro-testicular-shield"
         },
         {
           "text": " cup around it lowers that about four-fold. Sperm counts can fall from about 0.5 Gy, and above about 2 Gy the damage may be permanent. Field choice matters too: in a Norwegian series the testis received a median of about 0.1 Gy with a para-aortic field against about 0.3 Gy with a dog-leg."
@@ -1923,6 +1986,9 @@
       "teaches": [
         "b-ts1-risk",
         "b-ts1-eau-risk"
+      ],
+      "concepts": [
+        "ro-seminoma"
       ]
     },
     {
@@ -2157,6 +2223,9 @@
       ],
       "teaches": [
         "b-ts1-carbo"
+      ],
+      "concepts": [
+        "ro-calvert-formula"
       ]
     }
   ],

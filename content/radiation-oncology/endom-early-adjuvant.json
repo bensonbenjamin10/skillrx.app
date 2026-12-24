@@ -47,6 +47,58 @@
     "q-ea-portec2",
     "q-ea-pole"
   ],
+  "concepts": [
+    {
+      "slug": "ro-portec-1",
+      "name": "PORTEC-1",
+      "definition": [
+        {
+          "text": "Stage I endometrial cancer: pelvic radiation (46 Gy in 23) after hysterectomy cut 5-year locoregional recurrence from 14% to 4% but did not improve survival. Most relapses were vaginal."
+        }
+      ],
+      "block": "b-ea-portec1"
+    },
+    {
+      "slug": "ro-portec-2",
+      "name": "PORTEC-2",
+      "definition": [
+        {
+          "text": "High-intermediate risk endometrial cancer: vaginal brachytherapy (7 Gy x 3 at 5 mm) matched pelvic radiation for vaginal relapse (1.8% vs 1.6%) and survival, with better quality of life."
+        }
+      ],
+      "block": "b-ea-portec2"
+    },
+    {
+      "slug": "ro-portec-4a",
+      "name": "PORTEC-4a",
+      "definition": [
+        {
+          "text": "Trial of adjuvant treatment by molecular risk profile in high-intermediate risk endometrial cancer. Vaginal relapse was 4.5% vs 1.6% with standard brachytherapy, within the 7% non-inferiority margin."
+        }
+      ],
+      "block": "b-ea-portec4a"
+    },
+    {
+      "slug": "ro-gog-249",
+      "name": "GOG 249",
+      "definition": [
+        {
+          "text": "Vaginal brachytherapy plus three cycles of carboplatin-paclitaxel could not replace pelvic radiation in stage I-II endometrial cancer: nodal relapse was higher (9% vs 4%) and acute toxicity worse."
+        }
+      ],
+      "block": "b-ea-gog249"
+    },
+    {
+      "slug": "ro-vaginal-cuff-brachytherapy",
+      "name": "Vaginal vault brachytherapy",
+      "definition": [
+        {
+          "text": "Cylinder brachytherapy to the vault and upper 3 to 5 cm (or upper half) of the vagina after hysterectomy. Starts once the vault has healed, usually 4 to 6 weeks after surgery."
+        }
+      ],
+      "block": "b-ea-vbt-what"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -424,7 +476,8 @@
         },
         {
           "text": "substantial LVSI",
-          "bold": true
+          "bold": true,
+          "concept": "ro-lvsi-endometrial"
         },
         {
           "text": ", "
@@ -541,7 +594,8 @@
         },
         {
           "text": "POLEmut",
-          "bold": true
+          "bold": true,
+          "concept": "ro-endometrial-molecular-classes"
         },
         {
           "text": " tumours had no locoregional relapse, with or without RT. "
@@ -730,7 +784,14 @@
           "bold": true
         },
         {
-          "text": " (invasive stage I-III): chemoradiation with or without 2 years of the PARP inhibitor "
+          "text": " (invasive stage I-III): chemoradiation with or without 2 years of the "
+        },
+        {
+          "text": "PARP inhibitor",
+          "concept": "ro-parp-inhibitors"
+        },
+        {
+          "text": " "
         },
         {
           "text": "olaparib",
@@ -792,7 +853,8 @@
         },
         {
           "text": "PORTEC-3",
-          "bold": true
+          "bold": true,
+          "concept": "ro-portec-3"
         },
         {
           "text": " (high-risk disease), adding chemotherapy to pelvic RT raised 5-year recurrence-free survival in "
@@ -1136,7 +1198,16 @@
       "id": "b-ea-nonendo",
       "content": [
         {
-          "text": "Early serous and clear cell cancer and carcinosarcoma.",
+          "text": "Early serous and clear cell cancer and ",
+          "bold": true
+        },
+        {
+          "text": "carcinosarcoma",
+          "bold": true,
+          "concept": "ro-uterine-carcinosarcoma"
+        },
+        {
+          "text": ".",
           "bold": true
         },
         {
@@ -1147,7 +1218,14 @@
           "bold": true
         },
         {
-          "text": " and staging is negative (FIGO 2023 IC), observation or VBT is reasonable, with chemotherapy considered. With "
+          "text": " and staging is negative ("
+        },
+        {
+          "text": "FIGO 2023",
+          "concept": "ro-figo-2023-endometrial"
+        },
+        {
+          "text": " IC), observation or VBT is reasonable, with chemotherapy considered. With "
         },
         {
           "text": "myometrial invasion",
@@ -1209,7 +1287,14 @@
           "bold": true
         },
         {
-          "text": " found before surgery is handled either by radical hysterectomy or by preoperative chemoradiation and brachytherapy as for cervical cancer. Endocervical "
+          "text": " found before surgery is handled either by "
+        },
+        {
+          "text": "radical hysterectomy",
+          "concept": "ro-radical-hysterectomy"
+        },
+        {
+          "text": " or by preoperative chemoradiation and brachytherapy as for cervical cancer. Endocervical "
         },
         {
           "text": "glandular",
@@ -1306,8 +1391,13 @@
           "text": ", as PORTEC-2 did. Some centres tailor the length to risk: about 3.5 cm for a low-grade tumour with shallow invasion, up to about 7 cm of a 10 cm post-hysterectomy vagina for grade 3, serous or clear cell tumours, which can spread under the mucosa towards the lower vagina. The applicator is a "
         },
         {
-          "text": "single-channel vaginal cylinder",
+          "text": "single-channel ",
           "bold": true
+        },
+        {
+          "text": "vaginal cylinder",
+          "bold": true,
+          "concept": "ro-vaginal-cylinder"
         },
         {
           "text": ", chosen as the "
@@ -1972,6 +2062,9 @@
       ],
       "teaches": [
         "b-ea-portec1"
+      ],
+      "concepts": [
+        "ro-portec-1"
       ]
     },
     {
@@ -2098,6 +2191,9 @@
       ],
       "teaches": [
         "b-ea-portec2"
+      ],
+      "concepts": [
+        "ro-portec-2"
       ]
     },
     {
@@ -2341,6 +2437,9 @@
       "teaches": [
         "b-ea-portec4a",
         "b-ea-p4a-table"
+      ],
+      "concepts": [
+        "ro-portec-4a"
       ]
     },
     {
@@ -2591,6 +2690,9 @@
       ],
       "teaches": [
         "b-ea-gog249"
+      ],
+      "concepts": [
+        "ro-gog-249"
       ]
     },
     {

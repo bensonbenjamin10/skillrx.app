@@ -47,6 +47,28 @@
     "q-hodg3-nlphl",
     "q-hodg3-heart"
   ],
+  "concepts": [
+    {
+      "slug": "ro-nlphl",
+      "name": "Nodular lymphocyte-predominant Hodgkin lymphoma",
+      "definition": [
+        {
+          "text": "About 5% of Hodgkin lymphoma and really a B-cell lymphoma: CD20 positive, CD15 and CD30 negative. So rituximab works and brentuximab does not."
+        }
+      ],
+      "block": "b-hodg3-nlphl-bio"
+    },
+    {
+      "slug": "ro-dropped-head-syndrome",
+      "name": "Dropped-head syndrome",
+      "definition": [
+        {
+          "text": "Late weakness and wasting of the neck extensors, a decade or more after neck doses above about 36 Gy for Hodgkin lymphoma. It should not be seen with current doses."
+        }
+      ],
+      "block": "b-hodg3-other"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -122,7 +144,14 @@
           "bold": true
         },
         {
-          "text": ", more like follicular lymphoma than classic HL, yet survival is excellent. A minority "
+          "text": ", more like "
+        },
+        {
+          "text": "follicular lymphoma",
+          "concept": "ro-follicular-lymphoma"
+        },
+        {
+          "text": " than classic HL, yet survival is excellent. A minority "
         },
         {
           "text": "transform into an aggressive large B-cell lymphoma",
@@ -231,7 +260,16 @@
       "id": "b-hodg3-nlphl-ctv",
       "content": [
         {
-          "text": "When radiation is the only treatment, the NLPHL target is bigger than ISRT after chemotherapy.",
+          "text": "When radiation is the only treatment, the NLPHL target is bigger than ",
+          "bold": true
+        },
+        {
+          "text": "ISRT",
+          "bold": true,
+          "concept": "ro-involved-site-radiotherapy"
+        },
+        {
+          "text": " after chemotherapy.",
           "bold": true
         },
         {
@@ -252,7 +290,16 @@
           "text": " to the involved site and about 25 to 30 Gy to the extended region. "
         },
         {
-          "text": "Very low doses (2 x 2 Gy)",
+          "text": "Very low doses (",
+          "bold": true
+        },
+        {
+          "text": "2 x 2 Gy",
+          "bold": true,
+          "concept": "ro-low-dose-2x2-gy"
+        },
+        {
+          "text": ")",
           "bold": true
         },
         {
@@ -433,7 +480,14 @@
           "bold": true
         },
         {
-          "text": " (Lugano) defines response: Deauville 1 to 3 is a complete metabolic response. Residual CT masses without uptake need no further action. A Deauville 4 to 5 site needs either more treatment or a biopsy, because inflammation, thymic rebound in young adults, sarcoid-like reactions and changes after checkpoint inhibitors can all take up FDG."
+          "text": " (Lugano) defines response: "
+        },
+        {
+          "text": "Deauville",
+          "concept": "ro-deauville-score"
+        },
+        {
+          "text": " 1 to 3 is a complete metabolic response. Residual CT masses without uptake need no further action. A Deauville 4 to 5 site needs either more treatment or a biopsy, because inflammation, thymic rebound in young adults, sarcoid-like reactions and changes after checkpoint inhibitors can all take up FDG."
         }
       ]
     },
@@ -581,7 +635,14 @@
               "bold": true
             },
             {
-              "text": " yearly influenza vaccine; after splenic radiation or splenectomy, pneumococcal, meningococcal and Hib vaccines."
+              "text": " yearly influenza vaccine; after "
+            },
+            {
+              "text": "splenic radiation",
+              "concept": "ro-splenic-irradiation"
+            },
+            {
+              "text": " or splenectomy, pneumococcal, meningococcal and Hib vaccines."
             }
           ]
         },
@@ -666,7 +727,8 @@
         },
         {
           "text": "Lhermitte sign",
-          "bold": true
+          "bold": true,
+          "concept": "ro-lhermitte-sign"
         },
         {
           "text": " (transient electric shocks down the spine on neck flexion, 2 to 4 months after neck radiation; self-limiting) and "
@@ -717,7 +779,14 @@
           "bold": true
         },
         {
-          "text": " next; gastrointestinal cancers and non-Hodgkin lymphoma followed. In relative terms the biggest multipliers were for rarer tumours such as thyroid cancer, sarcoma and mesothelioma. Solid tumours appear "
+          "text": " next; gastrointestinal cancers and non-Hodgkin lymphoma followed. In relative terms the biggest multipliers were for rarer tumours such as thyroid cancer, sarcoma and "
+        },
+        {
+          "text": "mesothelioma",
+          "concept": "ro-pleural-mesothelioma"
+        },
+        {
+          "text": ". Solid tumours appear "
         },
         {
           "text": "10 years or more",
@@ -765,7 +834,14 @@
           "bold": true
         },
         {
-          "text": " (mantle more than mediastinum alone). Ovarian suppression from pelvic radiation or chemotherapy lowers it. Modern ISRT cuts breast dose sharply, but young women with axillary or low mediastinal disease still carry the most risk, which is why it shapes the decision to add radiation. Management of breast cancer after mantle radiation (mastectomy usually, re-irradiation selected) is in 'Breast radiation: toxicity, special situations and follow-up'."
+          "text": " (mantle more than mediastinum alone). Ovarian suppression from pelvic radiation or chemotherapy lowers it. Modern ISRT cuts breast dose sharply, but young women with axillary or low mediastinal disease still carry the most risk, which is why it shapes the decision to add radiation. Management of breast cancer after "
+        },
+        {
+          "text": "mantle radiation",
+          "concept": "ro-mantle-field"
+        },
+        {
+          "text": " (mastectomy usually, re-irradiation selected) is in 'Breast radiation: toxicity, special situations and follow-up'."
         }
       ]
     },
@@ -1260,6 +1336,9 @@
       ],
       "teaches": [
         "b-hodg3-nlphl-bio"
+      ],
+      "concepts": [
+        "ro-nlphl"
       ]
     },
     {
@@ -1584,6 +1663,9 @@
       ],
       "teaches": [
         "b-hodg3-other"
+      ],
+      "concepts": [
+        "ro-dropped-head-syndrome"
       ]
     }
   ],

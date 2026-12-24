@@ -48,6 +48,58 @@
     "q-ms-tg76",
     "q-ms-sgrt"
   ],
+  "concepts": [
+    {
+      "slug": "ro-four-d-ct",
+      "name": "4D CT",
+      "definition": [
+        {
+          "text": "CT sorted by a breathing signal into about ten bins, to show how far a target moves. It feeds an ITV that encloses every position, or a mid-position plan with a smaller PTV."
+        }
+      ],
+      "block": "b-ms-4dct"
+    },
+    {
+      "slug": "ro-breath-hold",
+      "name": "Breath-hold and DIBH",
+      "definition": [
+        {
+          "text": "The beam runs only while the patient holds a deep breath. The heart drops away from the chest wall, out of left breast tangents; the usual surface tolerance is 3 to 5 mm."
+        }
+      ],
+      "block": "b-ms-dibh"
+    },
+    {
+      "slug": "ro-abdominal-compression",
+      "name": "Abdominal compression",
+      "definition": [
+        {
+          "text": "A plate or belt pressed into the upper abdomen to limit breathing motion. It helps lower-lobe lung and liver targets most and upper lobes little; always re-scan and plan with the device on."
+        }
+      ],
+      "block": "b-ms-comp"
+    },
+    {
+      "slug": "ro-respiratory-gating",
+      "name": "Respiratory gating",
+      "definition": [
+        {
+          "text": "The patient breathes freely and the beam is on only while a signal lies in a window, usually near end-exhale. Beam-on time is often 30 to 50%; residual motion still needs a margin."
+        }
+      ],
+      "block": "b-ms-gating"
+    },
+    {
+      "slug": "ro-surface-guidance",
+      "name": "Surface-guided radiotherapy (SGRT)",
+      "definition": [
+        {
+          "text": "Cameras track the skin surface against a reference during set-up and treatment, with sub-millimetre accuracy and no imaging dose. The surface is only a surrogate for deep targets."
+        }
+      ],
+      "block": "b-ms-sgrt"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -137,7 +189,21 @@
           "bold": true
         },
         {
-          "text": " plan on the time-weighted average position, with breathing added as a random error in the margin recipe; for moderate motion the second gives a smaller PTV. The ITV, MIP and average-CT details are in SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients, and the margin arithmetic in Set-up error, PTV margins and image guidance: systematic and random error, the van Herk recipe, IGRT modalities and correction protocols."
+          "text": " plan on the time-weighted average position, with breathing added as a random error in the margin recipe; for moderate motion the second gives a smaller PTV. The ITV, MIP and average-CT details are in SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients, and the margin arithmetic in "
+        },
+        {
+          "text": "Set-up error",
+          "concept": "ro-set-up-error"
+        },
+        {
+          "text": ", PTV margins and image guidance: systematic and random error, the "
+        },
+        {
+          "text": "van Herk",
+          "concept": "ro-van-herk-margin"
+        },
+        {
+          "text": " recipe, IGRT modalities and correction protocols."
         }
       ]
     },
@@ -307,7 +373,21 @@
           "bold": true
         },
         {
-          "text": " In deep inspiration the heart drops and moves back from the anterior chest wall, out of the tangents; why that matters (the linear coronary risk per gray of mean heart dose) is in Whole-breast radiation: hypofractionation, the tumour-bed boost and planning. With surface guidance, as TG-302 describes, the system holds two reference surfaces from simulation: "
+          "text": " In deep inspiration the heart drops and moves back from the anterior chest wall, out of the tangents; why that matters (the linear coronary risk per gray of "
+        },
+        {
+          "text": "mean heart dose",
+          "concept": "ro-mean-heart-dose"
+        },
+        {
+          "text": ") is in Whole-breast radiation: hypofractionation, "
+        },
+        {
+          "text": "the tumour-bed boost",
+          "concept": "ro-tumour-bed-boost"
+        },
+        {
+          "text": " and planning. With surface guidance, as TG-302 describes, the system holds two reference surfaces from simulation: "
         },
         {
           "text": "free-breathing and DIBH",
@@ -597,7 +677,14 @@
           "bold": true
         },
         {
-          "text": " report position continuously: in one electromagnetic-tracking series the gland moved more than 3 mm for at least 30 seconds in about 40% of fractions, and more than 5 mm in about 15%. On an MR-linac the beam can be gated on the "
+          "text": " report position continuously: in one electromagnetic-tracking series the gland moved more than 3 mm for at least 30 seconds in about 40% of fractions, and more than 5 mm in about 15%. On an "
+        },
+        {
+          "text": "MR-linac",
+          "concept": "ro-mr-linac"
+        },
+        {
+          "text": " the beam can be gated on the "
         },
         {
           "text": "target itself",
@@ -807,7 +894,21 @@
           "bold": true
         },
         {
-          "text": " treated with stereotactic photons in a mask, the eye can still turn: one approach fixes the gaze on a small light and watches the eye with an infrared camera, holding the beam if it moves (the eye treatments themselves are in Uveal melanoma: COMS, plaque brachytherapy, protons and stereotactic radiation). "
+          "text": " treated with stereotactic photons in a mask, the eye can still turn: one approach fixes the gaze on a small light and watches the eye with an infrared camera, holding the beam if it moves (the eye treatments themselves are in Uveal melanoma: "
+        },
+        {
+          "text": "COMS",
+          "concept": "ro-coms-trial"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "plaque brachytherapy",
+          "concept": "ro-eye-plaque-brachytherapy"
+        },
+        {
+          "text": ", protons and stereotactic radiation). "
         },
         {
           "text": "Cherenkov imaging",
@@ -1190,6 +1291,9 @@
       "teaches": [
         "b-ms-comp",
         "b-ms-comp-workflow"
+      ],
+      "concepts": [
+        "ro-abdominal-compression"
       ]
     },
     {
@@ -1310,6 +1414,9 @@
       ],
       "teaches": [
         "b-ms-dibh"
+      ],
+      "concepts": [
+        "ro-breath-hold"
       ]
     },
     {
@@ -1438,6 +1545,9 @@
       ],
       "teaches": [
         "b-ms-gating"
+      ],
+      "concepts": [
+        "ro-respiratory-gating"
       ]
     },
     {

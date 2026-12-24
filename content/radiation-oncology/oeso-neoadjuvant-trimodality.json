@@ -44,6 +44,38 @@
     "q-oeso-cross",
     "q-oeso-nivo"
   ],
+  "concepts": [
+    {
+      "slug": "ro-cross-trial",
+      "name": "CROSS regimen",
+      "definition": [
+        {
+          "text": "41.4 Gy in 23 fractions with weekly carboplatin and paclitaxel before oesophagectomy. R0 resection 92% vs 69% and 10-year survival 38% vs 25% against surgery alone; largest benefit in squamous cancer."
+        }
+      ],
+      "block": "b-oeso-cross"
+    },
+    {
+      "slug": "ro-esopec-trial",
+      "name": "ESOPEC trial",
+      "definition": [
+        {
+          "text": "Perioperative FLOT against CROSS in resectable oesophageal or junction adenocarcinoma. FLOT won: 3-year survival about 57% vs 51%. It says nothing about squamous cancer."
+        }
+      ],
+      "block": "b-oeso-esopec"
+    },
+    {
+      "slug": "ro-checkmate-577",
+      "name": "CheckMate 577",
+      "definition": [
+        {
+          "text": "Up to a year of nivolumab when tumour remains in the specimen after chemoradiation and R0 oesophagectomy. Median disease-free survival 22.4 vs 11.0 months; no significant overall survival gain."
+        }
+      ],
+      "block": "b-oeso-cm577"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -108,8 +140,13 @@
       "id": "b-oeso-cervical",
       "content": [
         {
-          "text": "Cervical oesophageal cancer",
+          "text": "Cervical ",
           "bold": true
+        },
+        {
+          "text": "oesophageal cancer",
+          "bold": true,
+          "concept": "ro-oesophageal-cancer-types"
         },
         {
           "text": " is the exception to surgery. Resection usually means a "
@@ -142,7 +179,14 @@
           "bold": true
         },
         {
-          "text": " did not improve survival: the Oesophageal Cancer Collaborative Group meta-analysis of five trials found a hazard ratio of about 0.89 that "
+          "text": " did not improve survival: the Oesophageal Cancer Collaborative Group meta-analysis of five trials found a "
+        },
+        {
+          "text": "hazard ratio",
+          "concept": "ro-hazard-ratio"
+        },
+        {
+          "text": " of about 0.89 that "
         },
         {
           "text": "did not reach significance",
@@ -173,7 +217,16 @@
           "text": ". For resected junction adenocarcinoma, "
         },
         {
-          "text": "postoperative chemoradiation (INT 0116, Macdonald 2001)",
+          "text": "postoperative chemoradiation (",
+          "bold": true
+        },
+        {
+          "text": "INT 0116",
+          "bold": true,
+          "concept": "ro-int-0116"
+        },
+        {
+          "text": ", Macdonald 2001)",
           "bold": true
         },
         {
@@ -601,7 +654,8 @@
         },
         {
           "text": "MAGIC",
-          "bold": true
+          "bold": true,
+          "concept": "ro-magic-trial"
         },
         {
           "text": " (perioperative ECF; about a quarter lower oesophagus or junction) raised 5-year survival from 23% to 36%, and the French "
@@ -625,7 +679,14 @@
           "bold": true
         },
         {
-          "text": ", more pathological complete responses and more R0 resections. FLOT is now the perioperative chemotherapy of choice for fit patients."
+          "text": ", more pathological complete responses and more R0 resections. "
+        },
+        {
+          "text": "FLOT",
+          "concept": "ro-flot"
+        },
+        {
+          "text": " is now the perioperative chemotherapy of choice for fit patients."
         }
       ]
     },
@@ -696,7 +757,11 @@
           "cells": [
             [
               {
-                "text": "TOPGEAR (2024)"
+                "text": "TOPGEAR",
+                "concept": "ro-topgear-trial"
+              },
+              {
+                "text": " (2024)"
               }
             ],
             [
@@ -1475,6 +1540,9 @@
       ],
       "teaches": [
         "b-oeso-cross"
+      ],
+      "concepts": [
+        "ro-cross-trial"
       ]
     },
     {
@@ -1737,6 +1805,9 @@
       ],
       "teaches": [
         "b-oeso-esopec"
+      ],
+      "concepts": [
+        "ro-esopec-trial"
       ]
     },
     {
@@ -1882,6 +1953,9 @@
         "b-oeso-cross",
         "b-oeso-neocrtec",
         "b-oeso-choice-pearl"
+      ],
+      "concepts": [
+        "ro-cross-trial"
       ]
     },
     {
@@ -2012,6 +2086,9 @@
       ],
       "teaches": [
         "b-oeso-cm577"
+      ],
+      "concepts": [
+        "ro-checkmate-577"
       ]
     },
     {
@@ -2149,6 +2226,9 @@
       "teaches": [
         "b-oeso-nivo-trap",
         "b-oeso-cm577"
+      ],
+      "concepts": [
+        "ro-checkmate-577"
       ]
     }
   ],

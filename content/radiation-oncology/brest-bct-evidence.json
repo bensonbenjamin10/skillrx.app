@@ -46,6 +46,68 @@
     "q-brest-b06",
     "q-brest-margin"
   ],
+  "concepts": [
+    {
+      "slug": "ro-breast-conservation",
+      "name": "Breast-conserving therapy",
+      "definition": [
+        {
+          "text": "Lumpectomy with a clear margin, then radiation to the whole breast or, in selected low-risk women, part of it. Six randomised trials found the same survival as mastectomy."
+        }
+      ],
+      "block": "b-bct-what"
+    },
+    {
+      "slug": "ro-no-ink-on-tumour",
+      "name": "No ink on tumour",
+      "definition": [
+        {
+          "text": "The margin rule for invasive breast cancer after lumpectomy with whole-breast radiation: once no ink touches tumour, a wider margin adds nothing. Pure DCIS is different and needs 2 mm."
+        }
+      ],
+      "block": "b-bct-margin"
+    },
+    {
+      "slug": "ro-extensive-intraductal-component",
+      "name": "Extensive intraductal component (EIC)",
+      "definition": [
+        {
+          "text": "DCIS making up 25% or more of an invasive tumour and extending beyond it. A reason to check margins and residual calcifications; with negative margins it does not raise recurrence."
+        }
+      ],
+      "block": "b-bct-eic"
+    },
+    {
+      "slug": "ro-ebctcg-breast-radiation",
+      "name": "EBCTCG meta-analysis of breast radiation",
+      "definition": [
+        {
+          "text": "Pooled data on 10,801 women after breast-conserving surgery. Radiation cut 10-year recurrence from 35.0% to 19.3%: about one breast cancer death avoided for every four recurrences avoided."
+        }
+      ],
+      "block": "b-bct-ebctcg"
+    },
+    {
+      "slug": "ro-calgb-9343",
+      "name": "CALGB 9343",
+      "definition": [
+        {
+          "text": "Women aged 70 or over with T1 N0 ER-positive cancer on tamoxifen. Leaving out radiation gave 90% vs 98% freedom from locoregional recurrence at 10 years, with the same survival."
+        }
+      ],
+      "block": "b-bct-calgb"
+    },
+    {
+      "slug": "ro-prime-ii",
+      "name": "PRIME II",
+      "definition": [
+        {
+          "text": "Women aged 65 or over, node negative, up to 3 cm, on endocrine therapy. In-breast recurrence at 10 years was 9.5% without radiation and 0.9% with it; overall survival was the same."
+        }
+      ],
+      "block": "b-bct-prime"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -232,7 +294,14 @@
           "bold": true
         },
         {
-          "text": " that folds in grade, ER, PR and HER2 (and, for small node-negative ER-positive HER2-negative tumours, a low 21-gene recurrence score), so the same T and N can move up or down a stage. Radiation decisions are still made on the anatomic findings, age, margins and biology, not on the prognostic stage group."
+          "text": " that folds in grade, ER, PR and HER2 (and, for small node-negative ER-positive HER2-negative tumours, a low "
+        },
+        {
+          "text": "21-gene recurrence score",
+          "concept": "ro-recurrence-score"
+        },
+        {
+          "text": "), so the same T and N can move up or down a stage. Radiation decisions are still made on the anatomic findings, age, margins and biology, not on the prognostic stage group."
         }
       ]
     },
@@ -443,7 +512,14 @@
           "bold": true
         },
         {
-          "text": " can shrink it enough to make conservation possible. Some women will still choose mastectomy, and that is a valid choice, but they should know that mastectomy does not always avoid radiation: nodes or a close margin can still call for postmastectomy radiation."
+          "text": " can shrink it enough to make conservation possible. Some women will still choose mastectomy, and that is a valid choice, but they should know that mastectomy does not always avoid radiation: nodes or a close margin can still call for "
+        },
+        {
+          "text": "postmastectomy radiation",
+          "concept": "ro-postmastectomy-radiation"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -496,7 +572,14 @@
               "bold": true
             },
             {
-              "text": " (for example mantle fields for Hodgkin lymphoma) where full-dose retreatment is unsafe; partial-breast options exist for selected women."
+              "text": " (for example "
+            },
+            {
+              "text": "mantle fields",
+              "concept": "ro-mantle-field"
+            },
+            {
+              "text": " for Hodgkin lymphoma) where full-dose retreatment is unsafe; partial-breast options exist for selected women."
             }
           ]
         },
@@ -607,7 +690,16 @@
           "text": " pooled 33 studies with over 28,000 women treated with lumpectomy and whole-breast radiation for invasive cancer. A "
         },
         {
-          "text": "positive margin (ink on invasive cancer or DCIS) at least doubles",
+          "text": "positive margin (ink on invasive cancer or ",
+          "bold": true
+        },
+        {
+          "text": "DCIS",
+          "bold": true,
+          "concept": "ro-dcis"
+        },
+        {
+          "text": ") at least doubles",
           "bold": true
         },
         {
@@ -765,14 +857,16 @@
         },
         {
           "text": "Capecitabine",
-          "bold": true
+          "bold": true,
+          "concept": "ro-capecitabine-with-radiation"
         },
         {
           "text": " for residual triple-negative disease (CREATE-X) and "
         },
         {
           "text": "olaparib",
-          "bold": true
+          "bold": true,
+          "concept": "ro-parp-inhibitors"
         },
         {
           "text": " for BRCA carriers (OlympiA) were given before or after radiation in their trials, not with it."
@@ -1631,6 +1725,9 @@
       ],
       "teaches": [
         "b-bct-margin"
+      ],
+      "concepts": [
+        "ro-no-ink-on-tumour"
       ]
     },
     {
@@ -1683,6 +1780,9 @@
       ],
       "teaches": [
         "b-bct-ebctcg"
+      ],
+      "concepts": [
+        "ro-ebctcg-breast-radiation"
       ]
     },
     {
@@ -1745,6 +1845,10 @@
         "b-bct-calgb",
         "b-bct-prime",
         "b-bct-omit-rule"
+      ],
+      "concepts": [
+        "ro-calgb-9343",
+        "ro-prime-ii"
       ]
     },
     {

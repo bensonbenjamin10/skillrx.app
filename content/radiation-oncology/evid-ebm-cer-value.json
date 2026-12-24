@@ -52,6 +52,38 @@
     "q-evd-level",
     "q-evd-iv"
   ],
+  "concepts": [
+    {
+      "slug": "ro-grade-certainty",
+      "name": "GRADE certainty of evidence",
+      "definition": [
+        {
+          "text": "Rates certainty of evidence for each outcome as high, moderate, low or very low. Randomised trials start high and observational studies usually low; the rating then moves down or up."
+        }
+      ],
+      "block": "b-evd-grade-start"
+    },
+    {
+      "slug": "ro-confounding-by-indication",
+      "name": "Confounding by indication",
+      "definition": [
+        {
+          "text": "The reasons a patient received a treatment also affect the outcome. Worst when radiation is compared with surgery, because surgeons operate on the fit. Check with a negative control outcome."
+        }
+      ],
+      "block": "b-evd-selection"
+    },
+    {
+      "slug": "ro-health-technology-assessment",
+      "name": "Health technology assessment",
+      "definition": [
+        {
+          "text": "Asks whether a new technology works, for whom, at what cost and with what effect on equity, so a health system can decide whether to pay. HTAIn does this in India, NICE in England."
+        }
+      ],
+      "block": "b-evd-hta-def"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -103,7 +135,8 @@
             ],
             [
               {
-                "text": "EBCTCG overview of radiation after breast-conserving surgery"
+                "text": "EBCTCG overview of radiation after breast-conserving surgery",
+                "concept": "ro-ebctcg-breast-radiation"
               }
             ],
             [
@@ -531,7 +564,14 @@
           "bold": true
         },
         {
-          "text": " High-certainty evidence can still give a conditional recommendation when the trade-off is close: in PRIME II (Kunkler, NEJM 2023), omitting breast radiation in women aged 65 or more with low-risk hormone-sensitive disease raised 10-year local recurrence (about 9.5% vs 0.9%) without changing survival, so whether to irradiate depends on what the woman values. See Early breast cancer: breast conservation, local recurrence risk and when radiation can be omitted."
+          "text": " High-certainty evidence can still give a conditional recommendation when the trade-off is close: in "
+        },
+        {
+          "text": "PRIME II",
+          "concept": "ro-prime-ii"
+        },
+        {
+          "text": " (Kunkler, NEJM 2023), omitting breast radiation in women aged 65 or more with low-risk hormone-sensitive disease raised 10-year local recurrence (about 9.5% vs 0.9%) without changing survival, so whether to irradiate depends on what the woman values. See Early breast cancer: breast conservation, local recurrence risk and when radiation can be omitted."
         }
       ]
     },
@@ -1142,7 +1182,21 @@
       "id": "b-evd-response",
       "content": [
         {
-          "text": "Earlier signals are attractive because they arrive in months: imaging response (RECIST, PET), tumour markers (PSA, CEA, CA 19-9), radiomic features, and circulating tumour cells or tumour DNA. Each must be checked against the outcome it is meant to predict before it decides treatment. Response-adapted radiation shows why. In early favourable Hodgkin lymphoma, the GHSG HD16 trial (Fuchs, JCO 2019) omitted radiation after a negative PET following two cycles of chemotherapy, and 5-year progression-free survival fell (about 93% with radiation vs 86% without): a negative PET did not make radiation unnecessary (see Hodgkin lymphoma: staging, risk groups and early-stage treatment). In localised prostate cancer, PSA-based endpoints guide salvage treatment, but metastasis-free survival is the endpoint validated as a surrogate for survival."
+          "text": "Earlier signals are attractive because they arrive in months: imaging response ("
+        },
+        {
+          "text": "RECIST",
+          "concept": "ro-recist"
+        },
+        {
+          "text": ", PET), tumour markers (PSA, CEA, CA 19-9), "
+        },
+        {
+          "text": "radiomic",
+          "concept": "ro-radiomics"
+        },
+        {
+          "text": " features, and circulating tumour cells or tumour DNA. Each must be checked against the outcome it is meant to predict before it decides treatment. Response-adapted radiation shows why. In early favourable Hodgkin lymphoma, the GHSG HD16 trial (Fuchs, JCO 2019) omitted radiation after a negative PET following two cycles of chemotherapy, and 5-year progression-free survival fell (about 93% with radiation vs 86% without): a negative PET did not make radiation unnecessary (see Hodgkin lymphoma: staging, risk groups and early-stage treatment). In localised prostate cancer, PSA-based endpoints guide salvage treatment, but metastasis-free survival is the endpoint validated as a surrogate for survival."
         }
       ]
     },
@@ -1342,7 +1396,8 @@
         },
         {
           "text": "Financial toxicity",
-          "bold": true
+          "bold": true,
+          "concept": "ro-financial-toxicity"
         },
         {
           "text": " is a central outcome here: much cancer care is paid out of pocket, and for radiation the costs of travel, lodging and lost wages over a 5 to 7 week course can exceed the treatment fee. Studies comparing schedules or techniques in India should collect these costs and treatment completion, not only clinician-graded toxicity."
@@ -1383,7 +1438,8 @@
         },
         {
           "text": "510(k)",
-          "bold": true
+          "bold": true,
+          "concept": "ro-510k-clearance"
         },
         {
           "text": " route by showing they are substantially equivalent to an existing device, which tests safety and similarity, not benefit (device classes, clearance and billing codes are in \"Value and payment in radiation oncology: the value equation, payment models, regulation and India's schemes\"); a device with no equivalent can use the "
@@ -1585,7 +1641,12 @@
           "text": "A cost-effectiveness model counts effect in "
         },
         {
-          "text": "quality-adjusted life years (QALYs)",
+          "text": "quality-adjusted life years",
+          "bold": true,
+          "concept": "ro-qaly"
+        },
+        {
+          "text": " (QALYs)",
           "bold": true
         },
         {
@@ -1608,7 +1669,12 @@
           "text": "The result is the "
         },
         {
-          "text": "incremental cost-effectiveness ratio (ICER)",
+          "text": "incremental cost-effectiveness ratio",
+          "bold": true,
+          "concept": "ro-icer"
+        },
+        {
+          "text": " (ICER)",
           "bold": true
         },
         {
@@ -2307,6 +2373,9 @@
       "teaches": [
         "b-evd-grade-start",
         "b-evd-grade-table"
+      ],
+      "concepts": [
+        "ro-grade-certainty"
       ]
     },
     {
@@ -2546,6 +2615,9 @@
       "teaches": [
         "b-evd-selection",
         "b-evd-methods"
+      ],
+      "concepts": [
+        "ro-confounding-by-indication"
       ]
     },
     {
@@ -3132,6 +3204,9 @@
       ],
       "teaches": [
         "b-evd-hta-def"
+      ],
+      "concepts": [
+        "ro-health-technology-assessment"
       ]
     }
   ],

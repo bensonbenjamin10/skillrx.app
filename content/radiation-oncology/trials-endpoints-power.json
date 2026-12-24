@@ -50,6 +50,38 @@
   "q-te-events",
   "q-te-ni-ci"
  ],
+ "concepts": [
+  {
+   "slug": "ro-non-inferiority",
+   "name": "Non-inferiority trial",
+   "definition": [
+    {
+     "text": "Tests whether a shorter, gentler or cheaper treatment is not worse than standard by more than a preset margin. Read the upper bound of the 95% CI for harm against the margin."
+    }
+   ],
+   "block": "b-te-ni-def"
+  },
+  {
+   "slug": "ro-intention-to-treat",
+   "name": "Intention to treat (ITT)",
+   "definition": [
+    {
+     "text": "Everyone randomised is analysed in the arm assigned, whatever they received, which keeps the balance of randomisation. Per-protocol counts only those treated as planned and breaks it."
+    }
+   ],
+   "block": "b-te-itt"
+  },
+  {
+   "slug": "ro-recist",
+   "name": "RECIST 1.1",
+   "definition": [
+    {
+     "text": "Measures tumour response by the sum of diameters. Partial response: fall of 30% or more. Progression: rise of 20% or more from the smallest value and at least 5 mm, or a new lesion."
+    }
+   ],
+   "block": "b-te-recist"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -245,7 +277,14 @@
       ],
       [
        {
-        "text": "Depends on imaging (PSMA PET finds metastases earlier)"
+        "text": "Depends on imaging ("
+       },
+       {
+        "text": "PSMA PET",
+        "concept": "ro-psma-pet"
+       },
+       {
+        "text": " finds metastases earlier)"
        }
       ]
      ]
@@ -325,7 +364,8 @@
     },
     {
      "text": "pseudoprogression",
-     "bold": true
+     "bold": true,
+     "concept": "ro-pseudoprogression"
     },
     {
      "text": "); iRECIST asks for a confirmatory scan before calling progression, and brain tumours use RANO criteria."
@@ -451,7 +491,8 @@
     },
     {
      "text": "PRO-CTCAE",
-     "bold": true
+     "bold": true,
+     "concept": "ro-patient-reported-outcomes"
     },
     {
      "text": " and validated quality-of-life instruments (for example EORTC QLQ-C30 with its disease module). Radiation trials must also plan "
@@ -1470,7 +1511,11 @@
      "cells": [
       [
        {
-        "text": "CHHiP (Dearnaley, Lancet Oncol 2016), prostate"
+        "text": "CHHiP",
+        "concept": "ro-chhip-trial"
+       },
+       {
+        "text": " (Dearnaley, Lancet Oncol 2016), prostate"
        }
       ],
       [
@@ -1520,7 +1565,11 @@
      "cells": [
       [
        {
-        "text": "FAST-Forward (Murray Brunt, Lancet 2020), breast"
+        "text": "FAST-Forward",
+        "concept": "ro-fast-forward"
+       },
+       {
+        "text": " (Murray Brunt, Lancet 2020), breast"
        }
       ],
       [
@@ -1545,7 +1594,11 @@
      "cells": [
       [
        {
-        "text": "PROSPECT (Schrag, NEJM 2023), rectum"
+        "text": "PROSPECT",
+        "concept": "ro-prospect-trial"
+       },
+       {
+        "text": " (Schrag, NEJM 2023), rectum"
        }
       ],
       [
@@ -2157,6 +2210,9 @@
    ],
    "teaches": [
     "b-te-itt"
+   ],
+   "concepts": [
+    "ro-intention-to-treat"
    ]
   },
   {
@@ -2766,6 +2822,9 @@
    "teaches": [
     "b-te-ci",
     "b-te-ni-def"
+   ],
+   "concepts": [
+    "ro-non-inferiority"
    ]
   },
   {

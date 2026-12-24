@@ -47,6 +47,58 @@
     "q-hnla2-ece",
     "q-hnla2-1016"
   ],
+  "concepts": [
+    {
+      "slug": "ro-postoperative-cisplatin-rt",
+      "name": "Postoperative cisplatin-radiation (RTOG 9501, EORTC 22931)",
+      "definition": [
+        {
+          "text": "After head and neck surgery, add cisplatin 100 mg/m² every 3 weeks to radiation for extranodal extension or a positive margin. Node number alone did not predict a gain."
+        }
+      ],
+      "block": "b-hnla2-pooled"
+    },
+    {
+      "slug": "ro-bonner-trial",
+      "name": "Cetuximab with radiation (Bonner trial)",
+      "definition": [
+        {
+          "text": "Cetuximab plus radiation against radiation alone in head and neck cancer: 5-year survival 46% vs 36%. The control arm was radiation alone, not chemoradiation."
+        }
+      ],
+      "block": "b-hnla2-bonner"
+    },
+    {
+      "slug": "ro-cetuximab-replacing-cisplatin",
+      "name": "Cetuximab in place of cisplatin (RTOG 1016, De-ESCALaTE)",
+      "definition": [
+        {
+          "text": "In HPV-positive oropharynx cancer, swapping cisplatin for cetuximab with radiation worsened survival (RTOG 1016: 77.9% vs 84.6% at 5 years) and was no less toxic."
+        }
+      ],
+      "block": "b-hnla2-1016"
+    },
+    {
+      "slug": "ro-jcog1008",
+      "name": "Weekly cisplatin (JCOG1008)",
+      "definition": [
+        {
+          "text": "After head and neck surgery, weekly cisplatin 40 mg/m² with 66 Gy was non-inferior for survival to 100 mg/m² every 3 weeks, with less neutropenia, renal damage and hearing loss."
+        }
+      ],
+      "block": "b-hnla2-jcog"
+    },
+    {
+      "slug": "ro-tpf-induction",
+      "name": "TPF induction chemotherapy",
+      "definition": [
+        {
+          "text": "Docetaxel, cisplatin and 5-FU, the regimen used when induction is given in head and neck cancer. It beats cisplatin with 5-FU for response and survival (TAX 324: 62% vs 48% at 3 years)."
+        }
+      ],
+      "block": "b-hnla2-tpf"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -406,7 +458,14 @@
           "bold": true
         },
         {
-          "text": " (hazard ratio 0.76). It was reported at ASCO 2025; check current NCCN status and cost before offering it, because few Indian patients can pay for a year of full-dose nivolumab."
+          "text": " ("
+        },
+        {
+          "text": "hazard ratio",
+          "concept": "ro-hazard-ratio"
+        },
+        {
+          "text": " 0.76). It was reported at ASCO 2025; check current NCCN status and cost before offering it, because few Indian patients can pay for a year of full-dose nivolumab."
         }
       ]
     },
@@ -695,7 +754,8 @@
         },
         {
           "text": "cetuximab",
-          "bold": true
+          "bold": true,
+          "concept": "ro-cetuximab-with-radiation"
         },
         {
           "text": " (Bonner) and "
@@ -852,7 +912,14 @@
           "bold": true
         },
         {
-          "text": " cisplatin with cetuximab was worse. In HPV-positive oropharynx cancer, "
+          "text": " cisplatin with cetuximab was worse. In "
+        },
+        {
+          "text": "HPV-positive oropharynx cancer",
+          "concept": "ro-hpv-positive-oropharyngeal-cancer"
+        },
+        {
+          "text": ", "
         },
         {
           "text": "RTOG 1016",
@@ -1034,7 +1101,21 @@
           "bold": true
         },
         {
-          "text": " there. Other agents tested with radiation have not entered routine use: panitumumab, the hypoxic cytotoxin tirapazamine (HeadSTART, negative) and bevacizumab (bleeding and necrosis). The hypoxic radiosensitiser "
+          "text": " there. Other agents tested with radiation have not entered routine use: panitumumab, the hypoxic cytotoxin "
+        },
+        {
+          "text": "tirapazamine",
+          "concept": "ro-tirapazamine"
+        },
+        {
+          "text": " ("
+        },
+        {
+          "text": "HeadSTART",
+          "concept": "ro-trog-02-02"
+        },
+        {
+          "text": ", negative) and bevacizumab (bleeding and necrosis). The hypoxic radiosensitiser "
         },
         {
           "text": "nimorazole",
@@ -1178,7 +1259,8 @@
         },
         {
           "text": "RTOG 91-11",
-          "bold": true
+          "bold": true,
+          "concept": "ro-rtog-91-11"
         },
         {
           "text": " (Forastiere, NEJM 2003; JCO 2013) compared induction PF then radiation, concurrent cisplatin-radiation, and radiation alone in 520 patients. "
@@ -1188,7 +1270,14 @@
           "bold": true
         },
         {
-          "text": " Ten-year laryngectomy-free survival was similar for induction and concurrent (28.9% vs 23.5%) and lower with radiation alone (17.2%); overall survival did not differ. EORTC 24891 showed the same for hypopharynx cancer."
+          "text": " Ten-year laryngectomy-free survival was similar for induction and concurrent (28.9% vs 23.5%) and lower with radiation alone (17.2%); overall survival did not differ. "
+        },
+        {
+          "text": "EORTC 24891",
+          "concept": "ro-eortc-24891"
+        },
+        {
+          "text": " showed the same for hypopharynx cancer."
         },
         {
           "text": " Induction can also be used as a response test: in the Michigan trial a single cycle selected responders for chemoradiation and the rest for laryngectomy, preserving the larynx in about 70% overall. TPF induction is harder to follow with full chemoradiation (TREMPLIN: fewer than half of responders completed concurrent cisplatin)."
@@ -1204,7 +1293,14 @@
           "bold": true
         },
         {
-          "text": " is the exception where induction clearly helps. Intergroup 0099 (Al-Sarraf, JCO 1998) first showed that concurrent cisplatin with adjuvant cisplatin-5-FU beat radiation alone (3-year survival 78% vs 47%). Adjuvant chemotherapy is hard to tolerate, so trials moved it forward: induction "
+          "text": " is the exception where induction clearly helps. "
+        },
+        {
+          "text": "Intergroup 0099",
+          "concept": "ro-intergroup-0099"
+        },
+        {
+          "text": " (Al-Sarraf, JCO 1998) first showed that concurrent cisplatin with adjuvant cisplatin-5-FU beat radiation alone (3-year survival 78% vs 47%). Adjuvant chemotherapy is hard to tolerate, so trials moved it forward: induction "
         },
         {
           "text": "TPF",
@@ -1478,6 +1574,9 @@
         "b-hnla2-pooled",
         "b-hnla2-mn",
         "b-hnla2-eortc"
+      ],
+      "concepts": [
+        "ro-postoperative-cisplatin-rt"
       ]
     },
     {
@@ -1592,6 +1691,9 @@
         "b-hnla2-india-weekly",
         "b-hnla2-jcog",
         "b-hnla2-weekly-table"
+      ],
+      "concepts": [
+        "ro-jcog1008"
       ]
     },
     {
@@ -1703,6 +1805,9 @@
       "teaches": [
         "b-hnla2-1016",
         "b-hnla2-cetux-table"
+      ],
+      "concepts": [
+        "ro-cetuximab-replacing-cisplatin"
       ]
     },
     {
@@ -1759,6 +1864,9 @@
       ],
       "teaches": [
         "b-hnla2-bonner"
+      ],
+      "concepts": [
+        "ro-bonner-trial"
       ]
     },
     {

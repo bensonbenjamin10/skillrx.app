@@ -46,6 +46,48 @@
     "q-bh-keloid",
     "q-bh-desmoid"
   ],
+  "concepts": [
+    {
+      "slug": "ro-keloid",
+      "name": "Keloid: postoperative radiation",
+      "definition": [
+        {
+          "text": "Radiation must start within about 24 to 48 hours of excision. A BED of about 30 Gy or more keeps recurrence under about 10%; mature keloid barely responds."
+        }
+      ],
+      "block": "b-bh-keloid-rt"
+    },
+    {
+      "slug": "ro-dupuytren-disease",
+      "name": "Dupuytren and Ledderhose disease",
+      "definition": [
+        {
+          "text": "Nodules and cords of the palmar (Dupuytren) or plantar (Ledderhose) fascia. Radiation prevents progression in early disease, stage N and N/I; it does not straighten a bent finger."
+        }
+      ],
+      "block": "b-bh-dup-rx"
+    },
+    {
+      "slug": "ro-gynaecomastia-prophylaxis",
+      "name": "Gynaecomastia prophylaxis",
+      "definition": [
+        {
+          "text": "Bicalutamide 150 mg alone causes painful gynaecomastia in well over half of men. Prevent it: tamoxifen is more effective; a single 10 to 15 Gy to the breast bud suits men who cannot take it."
+        }
+      ],
+      "block": "b-bh-gyn"
+    },
+    {
+      "slug": "ro-desmoid-tumour",
+      "name": "Desmoid tumour",
+      "definition": [
+        {
+          "text": "Clonal fibroblastic tumour that never metastasises but infiltrates locally. About 85% carry a CTNNB1 mutation; the rest are mostly linked to APC (FAP). Many stop growing or shrink without treatment."
+        }
+      ],
+      "block": "b-bh-desmoid"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -190,7 +232,14 @@
           "bold": true
         },
         {
-          "text": ". Dose matters: a biological dose (BED, α/β 10) of "
+          "text": ". Dose matters: a biological dose (BED, "
+        },
+        {
+          "text": "α/β",
+          "concept": "ro-alpha-beta-ratio"
+        },
+        {
+          "text": " 10) of "
         },
         {
           "text": "about 30 Gy or more",
@@ -266,7 +315,14 @@
             ],
             [
               {
-                "text": "Electrons (about 4 to 6 MeV) with bolus, kilovoltage X-rays, or HDR brachytherapy through a catheter laid in the wound at closure"
+                "text": "Electrons (about 4 to 6 MeV) with bolus, "
+              },
+              {
+                "text": "kilovoltage X-rays",
+                "concept": "ro-orthovoltage"
+              },
+              {
+                "text": ", or HDR brachytherapy through a catheter laid in the wound at closure"
               }
             ]
           ]
@@ -494,7 +550,14 @@
             ],
             [
               {
-                "text": "Kilovoltage X-rays or electrons with bolus; hand or foot immobilised"
+                "text": "Kilovoltage X-rays or "
+              },
+              {
+                "text": "electrons with bolus",
+                "concept": "ro-bolus"
+              },
+              {
+                "text": "; hand or foot immobilised"
               }
             ]
           ]
@@ -710,10 +773,18 @@
       "content": [
         {
           "text": "Pterygium",
-          "bold": true
+          "bold": true,
+          "concept": "ro-pterygium"
         },
         {
-          "text": " (a wing of conjunctiva growing onto the cornea) was once treated with strontium-90 beta plaques after excision. It is covered in \"Eye and orbit: lens, retina and optic nerve tolerance, thyroid eye disease and benign ocular radiation\". In brief: beta radiation works, but "
+          "text": " (a wing of conjunctiva growing onto the cornea) was once treated with "
+        },
+        {
+          "text": "strontium-90",
+          "concept": "ro-strontium-90-applicator"
+        },
+        {
+          "text": " beta plaques after excision. It is covered in \"Eye and orbit: lens, retina and optic nerve tolerance, thyroid eye disease and benign ocular radiation\". In brief: beta radiation works, but "
         },
         {
           "text": "conjunctival autograft",
@@ -951,7 +1022,14 @@
           "bold": true
         },
         {
-          "text": ", who carry more late toxicity and the risk of a radiation-induced sarcoma. Children are covered in \"Paediatric NRSTS radiotherapy: indications, preop versus postop dose and volumes, desmoid, infantile fibrosarcoma and late effects\"."
+          "text": ", who carry more late toxicity and the risk of a "
+        },
+        {
+          "text": "radiation-induced sarcoma",
+          "concept": "ro-radiation-induced-sarcoma"
+        },
+        {
+          "text": ". Children are covered in \"Paediatric NRSTS radiotherapy: indications, preop versus postop dose and volumes, desmoid, infantile fibrosarcoma and late effects\"."
         }
       ]
     },
@@ -1028,7 +1106,12 @@
       "id": "b-bh-lch",
       "content": [
         {
-          "text": "Langerhans cell histiocytosis (LCH)",
+          "text": "Langerhans cell histiocytosis",
+          "bold": true,
+          "concept": "ro-langerhans-cell-histiocytosis"
+        },
+        {
+          "text": " (LCH)",
           "bold": true
         },
         {
@@ -1155,7 +1238,14 @@
             ],
             [
               {
-                "text": "Pain or neurological deficit, alone or after decompression; vertebroplasty and embolisation are alternatives"
+                "text": "Pain or neurological deficit, alone or after decompression; "
+              },
+              {
+                "text": "vertebroplasty",
+                "concept": "ro-vertebral-augmentation"
+              },
+              {
+                "text": " and embolisation are alternatives"
               }
             ],
             [
@@ -1419,6 +1509,9 @@
       ],
       "teaches": [
         "b-bh-keloid-rt"
+      ],
+      "concepts": [
+        "ro-keloid"
       ]
     },
     {
@@ -1477,6 +1570,9 @@
       "teaches": [
         "b-bh-dup-rx",
         "b-bh-dup-sched"
+      ],
+      "concepts": [
+        "ro-dupuytren-disease"
       ]
     },
     {
@@ -1537,6 +1633,9 @@
       ],
       "teaches": [
         "b-bh-gyn"
+      ],
+      "concepts": [
+        "ro-gynaecomastia-prophylaxis"
       ]
     },
     {

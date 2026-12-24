@@ -47,6 +47,28 @@
     "q-mol3-egfr",
     "q-mol3-csc"
   ],
+  "concepts": [
+    {
+      "slug": "ro-cancer-stem-cells",
+      "name": "Cancer stem cells",
+      "definition": [
+        {
+          "text": "The tumour cells able to re-form the tumour, so the ones radiotherapy must sterilise. They tend to resist radiation more than bulk cells; shrinkage is a poor measure of success."
+        }
+      ],
+      "block": "b-mol3-csc"
+    },
+    {
+      "slug": "ro-egfr",
+      "name": "EGFR",
+      "definition": [
+        {
+          "text": "Epidermal growth factor receptor family member (ErbB1), abundant in lung, breast, head and neck cancer and glioma. A 1 to 2 Gy fraction itself activates it, driving proliferation."
+        }
+      ],
+      "block": "b-mol3-egfr"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -137,7 +159,18 @@
             ],
             [
               {
-                "text": "Shifts killing towards mitotic catastrophe and senescence"
+                "text": "Shifts killing towards "
+              },
+              {
+                "text": "mitotic catastrophe",
+                "concept": "ro-mitotic-catastrophe"
+              },
+              {
+                "text": " and "
+              },
+              {
+                "text": "senescence",
+                "concept": "ro-senescence"
               }
             ]
           ]
@@ -374,7 +407,8 @@
         },
         {
           "text": "xeroderma pigmentosum",
-          "bold": true
+          "bold": true,
+          "concept": "ro-xeroderma-pigmentosum"
         },
         {
           "text": " (nucleotide excision repair), "
@@ -564,7 +598,14 @@
           "bold": true
         },
         {
-          "text": " (VEGFR-1/Flt-1, VEGFR-2/KDR, VEGFR-3/Flt-4, with neuropilins) drive tumour angiogenesis; outside wound healing and the menstrual cycle an adult makes few new vessels, which is what makes the target appealing. Irradiation "
+          "text": " (VEGFR-1/Flt-1, VEGFR-2/KDR, VEGFR-3/Flt-4, with neuropilins) drive tumour "
+        },
+        {
+          "text": "angiogenesis",
+          "concept": "ro-angiogenesis"
+        },
+        {
+          "text": "; outside wound healing and the menstrual cycle an adult makes few new vessels, which is what makes the target appealing. Irradiation "
         },
         {
           "text": "upregulates VEGF and VEGFR",
@@ -575,7 +616,8 @@
         },
         {
           "text": "vascular normalisation",
-          "bold": true
+          "bold": true,
+          "concept": "ro-vascular-normalisation"
         },
         {
           "text": ", briefly improving perfusion and oxygenation. The phase III test so far has disappointed: in newly diagnosed glioblastoma, bevacizumab added to temozolomide chemoradiation (AVAglio and RTOG 0825, 2014) lengthened progression-free survival without improving overall survival, and elsewhere bevacizumab with radiation has been limited by bowel perforation, fistula and wound problems."
@@ -709,7 +751,21 @@
           "bold": true
         },
         {
-          "text": " produce an oncometabolite that causes widespread DNA and histone hypermethylation, now define the WHO classification of adult diffuse glioma, and are themselves druggable (vorasidenib in grade 2 IDH-mutant glioma, INDIGO 2023, a change since the 8e text). EZH2 and BET inhibitors are in trials, and the IDH1 R132 mutation is being tested as a vaccine neoantigen."
+          "text": " produce an oncometabolite that causes widespread DNA and histone hypermethylation, now define the WHO classification of adult diffuse glioma, and are themselves druggable ("
+        },
+        {
+          "text": "vorasidenib",
+          "concept": "ro-vorasidenib"
+        },
+        {
+          "text": " in grade 2 "
+        },
+        {
+          "text": "IDH-mutant glioma",
+          "concept": "ro-idh-mutation"
+        },
+        {
+          "text": ", INDIGO 2023, a change since the 8e text). EZH2 and BET inhibitors are in trials, and the IDH1 R132 mutation is being tested as a vaccine neoantigen."
         }
       ]
     },
@@ -953,7 +1009,8 @@
         },
         {
           "text": "radiogenomics",
-          "bold": true
+          "bold": true,
+          "concept": "ro-radiogenomics"
         },
         {
           "text": " studies germline variants behind the wide variation in late toxicity at the same dose. Genome-wide association meta-analyses in prostate cancer have linked single nucleotide polymorphisms with late urinary frequency and decreased stream, and multicentre breast studies have linked variants with induration and lymphoedema. Each effect is small, none is used clinically, and the honest clinical summary is unchanged: constrain the dose, record the phenotype, and treat a severe reaction as information about that patient rather than as bad luck."
@@ -1551,6 +1608,9 @@
       "teaches": [
         "b-mol3-egfr",
         "b-mol3-egfr-clinic"
+      ],
+      "concepts": [
+        "ro-egfr"
       ]
     },
     {
@@ -1805,6 +1865,9 @@
       "teaches": [
         "b-mol3-csc",
         "b-mol3-csc-pearl"
+      ],
+      "concepts": [
+        "ro-cancer-stem-cells"
       ]
     },
     {

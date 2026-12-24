@@ -54,6 +54,58 @@
     "q-qm-output",
     "q-qm-gamma"
   ],
+  "concepts": [
+    {
+      "slug": "ro-tg-142",
+      "name": "AAPM TG-142 machine QA",
+      "definition": [
+        {
+          "text": "Linac QA tests and tolerances. Output: daily within 3%, monthly 2%, annual calibration 1%. Lasers and imaging isocentre 2 mm, or 1 mm for SRS and SBRT."
+        }
+      ],
+      "block": "b-qm-142-table"
+    },
+    {
+      "slug": "ro-tg-100-fmea",
+      "name": "TG-100 and FMEA",
+      "definition": [
+        {
+          "text": "Prospective risk analysis: map the process, list failure modes, score occurrence, severity and lack of detectability 1 to 10, multiply (RPN), and act on the highest and on any very severe failure."
+        }
+      ],
+      "block": "b-qm-fmea-steps"
+    },
+    {
+      "slug": "ro-in-vivo-dosimetry",
+      "name": "In vivo dosimetry",
+      "definition": [
+        {
+          "text": "Dose measured during treatment with diodes, OSLDs or TLDs on the skin, or EPID transit dosimetry. Catches gross errors: a missing MLC sequence, wrong energy or wrong patient."
+        }
+      ],
+      "block": "b-qm-invivo"
+    },
+    {
+      "slug": "ro-chart-rounds",
+      "name": "Chart rounds (peer review)",
+      "definition": [
+        {
+          "text": "Physician peer review that asks whether it was the right plan, not only whether it was carried out. Focus on target contours, dose and fractionation, and organ contours and sparing."
+        }
+      ],
+      "block": "b-qm-rounds"
+    },
+    {
+      "slug": "ro-aerb",
+      "name": "AERB (Atomic Energy Regulatory Board)",
+      "definition": [
+        {
+          "text": "India's radiotherapy regulator, working through e-LORA: type-approved equipment, layout approval, RSO approval, procurement permission, permission to commission, survey and QA, then the licence."
+        }
+      ],
+      "block": "b-qm-aerb"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -240,7 +292,14 @@
             ],
             [
               {
-                "text": "Absolute dose calibration (TG-51 or IAEA TRS-398); depth dose or TMR; flatness and symmetry against baseline; collimator, gantry and couch rotation isocentres; radiation versus mechanical isocentre; MU linearity; wedge and accessory factors; MLC transmission; imaging dose"
+                "text": "Absolute dose calibration (TG-51 or IAEA TRS-398); depth dose or "
+              },
+              {
+                "text": "TMR",
+                "concept": "ro-tissue-maximum-ratio"
+              },
+              {
+                "text": "; flatness and symmetry against baseline; collimator, gantry and couch rotation isocentres; radiation versus mechanical isocentre; MU linearity; wedge and accessory factors; MLC transmission; imaging dose"
               }
             ],
             [
@@ -339,8 +398,13 @@
           "text": ": an ion chamber calibrated in absorbed dose to water at a standards laboratory, used under "
         },
         {
-          "text": "AAPM TG-51",
+          "text": "AAPM ",
           "bold": true
+        },
+        {
+          "text": "TG-51",
+          "bold": true,
+          "concept": "ro-trs-398-tg-51"
         },
         {
           "text": " or "
@@ -538,7 +602,8 @@
         },
         {
           "text": "Surface guidance",
-          "bold": true
+          "bold": true,
+          "concept": "ro-surface-guidance"
         },
         {
           "text": " adds continuous monitoring and helps confirm patient identity and set-up."
@@ -626,7 +691,14 @@
           "bold": true
         },
         {
-          "text": " view of incident learning."
+          "text": " view of "
+        },
+        {
+          "text": "incident learning",
+          "concept": "ro-incident-learning-system"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -1230,7 +1302,14 @@
           "bold": true
         },
         {
-          "text": " for the routine items (software can compare plan with prescription and record-and-verify faster and more reliably than eyes), and keep human attention for judgement. "
+          "text": " for the routine items (software can compare plan with prescription and "
+        },
+        {
+          "text": "record-and-verify",
+          "concept": "ro-record-and-verify"
+        },
+        {
+          "text": " faster and more reliably than eyes), and keep human attention for judgement. "
         },
         {
           "text": "MPPG 11.a",
@@ -1298,7 +1377,8 @@
         },
         {
           "text": "CB-CHOP",
-          "bold": true
+          "bold": true,
+          "concept": "ro-cb-chop"
         },
         {
           "text": ". Even so, blinded studies show chart rounds catch about half of planted errors, so they complement the physics check rather than replace it."
@@ -1363,7 +1443,14 @@
           "bold": true
         },
         {
-          "text": " is entering QA: checking auto-contours and flagging contours that look wrong, flagging plans whose parameters (stage, dose, technique) rarely occur together, predicting IMRT QA results and machine faults. It adds a set of eyes but also new ways to fail, and "
+          "text": " is entering QA: checking "
+        },
+        {
+          "text": "auto-contours",
+          "concept": "ro-auto-contouring"
+        },
+        {
+          "text": " and flagging contours that look wrong, flagging plans whose parameters (stage, dose, technique) rarely occur together, predicting IMRT QA results and machine faults. It adds a set of eyes but also new ways to fail, and "
         },
         {
           "text": "automation bias",
@@ -1424,7 +1511,14 @@
           "bold": true
         },
         {
-          "text": " for radiation therapy sources, equipment and installations. The sequence for a new teletherapy or brachytherapy facility, all through AERB's online system "
+          "text": " for radiation therapy sources, equipment and installations. The sequence for a new "
+        },
+        {
+          "text": "teletherapy",
+          "concept": "ro-teletherapy"
+        },
+        {
+          "text": " or brachytherapy facility, all through AERB's online system "
         },
         {
           "text": "e-LORA",
@@ -1725,6 +1819,9 @@
       ],
       "teaches": [
         "b-qm-142-table"
+      ],
+      "concepts": [
+        "ro-tg-142"
       ]
     },
     {
@@ -1893,6 +1990,9 @@
       ],
       "teaches": [
         "b-qm-invivo"
+      ],
+      "concepts": [
+        "ro-in-vivo-dosimetry"
       ]
     },
     {
@@ -1945,6 +2045,9 @@
       ],
       "teaches": [
         "b-qm-fmea-steps"
+      ],
+      "concepts": [
+        "ro-tg-100-fmea"
       ]
     },
     {
@@ -2057,6 +2160,9 @@
       "teaches": [
         "b-qm-rounds",
         "b-qm-prospective"
+      ],
+      "concepts": [
+        "ro-chart-rounds"
       ]
     },
     {
@@ -2168,6 +2274,9 @@
       ],
       "teaches": [
         "b-qm-aerb"
+      ],
+      "concepts": [
+        "ro-aerb"
       ]
     },
     {

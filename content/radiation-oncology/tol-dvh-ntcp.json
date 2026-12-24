@@ -50,6 +50,58 @@
     "q-tol-serial",
     "q-tol-lkb-n"
   ],
+  "concepts": [
+    {
+      "slug": "ro-quantec-hytec",
+      "name": "QUANTEC, HyTEC and PENTEC",
+      "definition": [
+        {
+          "text": "Pooled reviews that link dose and volume to the risk of organ damage: QUANTEC (2010) for conventional fractions, HyTEC (2021) for SBRT and radiosurgery, PENTEC for children."
+        }
+      ],
+      "block": "b-tol1-eras"
+    },
+    {
+      "slug": "ro-tg-101",
+      "name": "AAPM TG-101 SBRT limits",
+      "definition": [
+        {
+          "text": "First widely used table of SBRT organ limits (2010), for 1, 3 and 5 fractions. A 2023 correction changed the 3-fraction critical volumes for lung, liver and kidney; check which version you use."
+        }
+      ],
+      "block": "b-tol1-tg101"
+    },
+    {
+      "slug": "ro-dose-volume-histogram",
+      "name": "Dose-volume histogram (DVH)",
+      "definition": [
+        {
+          "text": "Graph of the volume of a structure that receives at least each dose. V20 is the volume getting 20 Gy or more. It does not show where the hot spot lies."
+        }
+      ],
+      "block": "b-tol1-dvh-axes"
+    },
+    {
+      "slug": "ro-serial-parallel-organs",
+      "name": "Serial and parallel organs",
+      "definition": [
+        {
+          "text": "Serial organs (cord, brainstem, bowel) fail if one segment is destroyed, so the maximum dose matters. Parallel organs (lung, liver, kidney, parotid) depend on mean dose and volume."
+        }
+      ],
+      "block": "b-tol1-serpar"
+    },
+    {
+      "slug": "ro-ntcp",
+      "name": "Normal tissue complication probability (NTCP)",
+      "definition": [
+        {
+          "text": "A model that turns a dose-volume histogram into a risk of complication. The most used, Lyman-Kutcher-Burman, has three parameters: TD50, slope m and volume effect n."
+        }
+      ],
+      "block": "b-tol1-lkb"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -291,7 +343,14 @@
           "bold": true
         },
         {
-          "text": " QUANTEC and HyTEC give the dose-volume level at which a stated risk was seen. Whether 5% or 20% is acceptable depends on the disease: a 5% myelopathy risk may be reasonable for a primary cord tumour and unacceptable for a lung cancer passing near the cord."
+          "text": " QUANTEC and HyTEC give the dose-volume level at which a stated risk was seen. Whether 5% or 20% is acceptable depends on the disease: a 5% "
+        },
+        {
+          "text": "myelopathy risk",
+          "concept": "ro-radiation-myelopathy"
+        },
+        {
+          "text": " may be reasonable for a primary cord tumour and unacceptable for a lung cancer passing near the cord."
         }
       ]
     },
@@ -484,7 +543,14 @@
                 "bold": true
               },
               {
-                "text": " (for example D2cm³, D90%)"
+                "text": " (for example D2cm³, "
+              },
+              {
+                "text": "D90",
+                "concept": "ro-d90"
+              },
+              {
+                "text": "%)"
               }
             ],
             [
@@ -641,7 +707,8 @@
         },
         {
           "text": "D2cm³",
-          "bold": true
+          "bold": true,
+          "concept": "ro-d2cc"
         },
         {
           "text": " of a rectum, switch the y-axis to absolute volume, find 2 cm³ on the y-axis and read the dose where the curve crosses it. The mean is not read off the curve directly; the planning system calculates it."
@@ -706,7 +773,14 @@
           "id": "i-tol1-checklist-1",
           "text": [
             {
-              "text": "Check the contour first: right structure, continuous (no gaps in optic nerves or cord), drawn to the same definition as the limit (cord or thecal sac, rectum length, bowel loops or bowel bag)."
+              "text": "Check the contour first: right structure, continuous (no gaps in optic nerves or cord), drawn to the same definition as the limit (cord or thecal sac, rectum length, bowel loops or "
+            },
+            {
+              "text": "bowel bag",
+              "concept": "ro-bowel-bag"
+            },
+            {
+              "text": ")."
             }
           ]
         },
@@ -990,8 +1064,13 @@
           "text": " A fairly uniform whole-lung dose of 15 to 23 Gy in conventional fractions rarely causes symptomatic pneumonitis, yet a partial-lung plan with the "
         },
         {
-          "text": "same mean lung dose",
+          "text": "same ",
           "bold": true
+        },
+        {
+          "text": "mean lung dose",
+          "bold": true,
+          "concept": "ro-lung-v20"
         },
         {
           "text": " carries a 10 to 25% risk. The mean works as a limit because it tracks how much lung got a damaging dose, not because the average itself does harm."
@@ -1345,7 +1424,21 @@
               "bold": true
             },
             {
-              "text": " kills cells by apoptosis, mitotic catastrophe, senescence and necrosis. The free radicals made by the beam itself are small beside the cell's normal load."
+              "text": " kills cells by apoptosis, "
+            },
+            {
+              "text": "mitotic catastrophe",
+              "concept": "ro-mitotic-catastrophe"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "senescence",
+              "concept": "ro-senescence"
+            },
+            {
+              "text": " and necrosis. The free radicals made by the beam itself are small beside the cell's normal load."
             }
           ]
         },
@@ -1369,7 +1462,14 @@
               "bold": true
             },
             {
-              "text": ": NF-kappa-B and HIF-1 alpha, with cytokines TGF-beta, TNF-alpha, IL-1, PDGF and bFGF, driving inflammation and fibrosis."
+              "text": ": NF-kappa-B and "
+            },
+            {
+              "text": "HIF-1",
+              "concept": "ro-hypoxia-inducible-factor"
+            },
+            {
+              "text": " alpha, with cytokines TGF-beta, TNF-alpha, IL-1, PDGF and bFGF, driving inflammation and fibrosis."
             }
           ]
         },
@@ -1803,6 +1903,9 @@
       "teaches": [
         "b-tol1-eras",
         "b-tol1-gap-trap"
+      ],
+      "concepts": [
+        "ro-quantec-hytec"
       ]
     },
     {
@@ -1930,6 +2033,9 @@
       "teaches": [
         "b-tol1-dvh-axes",
         "b-tol1-read-example"
+      ],
+      "concepts": [
+        "ro-dose-volume-histogram"
       ]
     },
     {
@@ -2181,6 +2287,9 @@
       ],
       "teaches": [
         "b-tol1-serpar"
+      ],
+      "concepts": [
+        "ro-serial-parallel-organs"
       ]
     },
     {
@@ -2322,6 +2431,9 @@
       "teaches": [
         "b-tol1-lkb",
         "b-tol1-n"
+      ],
+      "concepts": [
+        "ro-ntcp"
       ]
     },
     {

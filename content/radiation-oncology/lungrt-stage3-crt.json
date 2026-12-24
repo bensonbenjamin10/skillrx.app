@@ -50,6 +50,38 @@
     "q-ls3-concurrent",
     "q-ls3-constraint"
   ],
+  "concepts": [
+    {
+      "slug": "ro-rtog-0617",
+      "name": "RTOG 0617",
+      "definition": [
+        {
+          "text": "Stage III NSCLC trial of 60 against 74 Gy with chemotherapy. 74 Gy was worse (median survival about 20 vs 29 months), so 60 Gy in 30 fractions is standard. Heart dose predicted death."
+        }
+      ],
+      "block": "b-ls3-0617"
+    },
+    {
+      "slug": "ro-pacific-trial",
+      "name": "PACIFIC: durvalumab after chemoradiation",
+      "definition": [
+        {
+          "text": "Stage III NSCLC without progression after concurrent chemoradiation: up to 12 months of durvalumab, started within 42 days, raised median survival from 29.1 to 47.5 months."
+        }
+      ],
+      "block": "b-ls3-pacific"
+    },
+    {
+      "slug": "ro-pancoast-tumour",
+      "name": "Pancoast (superior sulcus) tumour",
+      "definition": [
+        {
+          "text": "Lung apex cancer invading the chest wall: pain down the ulnar arm, Horner syndrome, weak hand. If resectable T3 to T4 N0 to N1: chemoradiation to 45 Gy, then surgery 3 to 5 weeks later."
+        }
+      ],
+      "block": "b-ls3-pancoast"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -98,7 +130,14 @@
           "bold": true
         },
         {
-          "text": ". Biomarkers (EGFR, ALK, PD-L1) are tested before treatment starts because they change both the operation and the consolidation."
+          "text": ". Biomarkers ("
+        },
+        {
+          "text": "EGFR",
+          "concept": "ro-egfr"
+        },
+        {
+          "text": ", ALK, PD-L1) are tested before treatment starts because they change both the operation and the consolidation."
         }
       ]
     },
@@ -224,7 +263,16 @@
           "text": " (better locoregional control, not fewer metastases), at the cost of "
         },
         {
-          "text": "more severe oesophagitis (about 4% to 18%)",
+          "text": "more severe ",
+          "bold": true
+        },
+        {
+          "text": "oesophagitis",
+          "bold": true,
+          "concept": "ro-radiation-oesophagitis"
+        },
+        {
+          "text": " (about 4% to 18%)",
           "bold": true
         },
         {
@@ -311,7 +359,8 @@
         },
         {
           "text": "Ayushman Bharat PM-JAY",
-          "bold": true
+          "bold": true,
+          "concept": "ro-pm-jay"
         },
         {
           "text": " and state schemes in empanelled centres, but durvalumab for a full year costs far more than most families can pay; access programmes and biosimilars are changing this slowly. Plan the full course before starting: "
@@ -409,7 +458,8 @@
         },
         {
           "text": "EBUS",
-          "bold": true
+          "bold": true,
+          "concept": "ro-ebus-tbna"
         },
         {
           "text": " results. Use "
@@ -519,7 +569,11 @@
             ],
             [
               {
-                "text": "Symptomatic pneumonitis (about 20% when MLD is about 20 Gy, QUANTEC)"
+                "text": "Symptomatic pneumonitis",
+                "concept": "ro-radiation-pneumonitis"
+              },
+              {
+                "text": " (about 20% when MLD is about 20 Gy, QUANTEC)"
               }
             ]
           ]
@@ -635,7 +689,14 @@
           "bold": true
         },
         {
-          "text": ", the remaining lung tolerates much less: fatal pneumonitis has followed V20 values that would be safe with two lungs, so keep the V20 under about 10% and the mean lung dose under about 8 Gy. And if the lung V20 cannot be brought under about 35% in a bulky tumour, options include "
+          "text": ", the remaining lung tolerates much less: fatal pneumonitis has followed V20 values that would be safe with two lungs, so keep the V20 under about 10% and the "
+        },
+        {
+          "text": "mean lung dose",
+          "concept": "ro-lung-v20"
+        },
+        {
+          "text": " under about 8 Gy. And if the lung V20 cannot be brought under about 35% in a bulky tumour, options include "
         },
         {
           "text": "induction chemotherapy to shrink it",
@@ -1118,7 +1179,14 @@
           "bold": true
         },
         {
-          "text": ", which gave similar results to 60 Gy in 30 in a randomised UT Southwestern trial. Be cautious with hypofractionation for central and ultracentral tumours."
+          "text": ", which gave similar results to 60 Gy in 30 in a randomised UT Southwestern trial. Be cautious with hypofractionation for central and "
+        },
+        {
+          "text": "ultracentral",
+          "concept": "ro-central-lung-tumour"
+        },
+        {
+          "text": " tumours."
         }
       ]
     },
@@ -1316,7 +1384,14 @@
           "bold": true
         },
         {
-          "text": " to judge the brachial plexus, subclavian vessels and vertebrae. For resectable T3 to T4 N0 to N1 tumours the standard is "
+          "text": " to judge the "
+        },
+        {
+          "text": "brachial plexus",
+          "concept": "ro-brachial-plexus-contouring"
+        },
+        {
+          "text": ", subclavian vessels and vertebrae. For resectable T3 to T4 N0 to N1 tumours the standard is "
         },
         {
           "text": "trimodality",
@@ -1663,6 +1738,9 @@
       ],
       "teaches": [
         "b-ls3-0617"
+      ],
+      "concepts": [
+        "ro-rtog-0617"
       ]
     },
     {
@@ -1835,6 +1913,9 @@
       ],
       "teaches": [
         "b-ls3-pancoast"
+      ],
+      "concepts": [
+        "ro-pancoast-tumour"
       ]
     }
   ],

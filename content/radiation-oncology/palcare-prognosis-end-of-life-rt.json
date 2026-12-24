@@ -52,6 +52,38 @@
     "q-pcp-chen",
     "q-pcp-o2"
   ],
+  "concepts": [
+    {
+      "slug": "ro-thirty-day-mortality",
+      "name": "30-day mortality after palliative radiation",
+      "definition": [
+        {
+          "text": "Quality indicator: 12.3% in 14,972 English palliative courses. A high rate suggests futile courses near death; a very low rate may mean dying patients are denied a quick, helpful fraction."
+        }
+      ],
+      "block": "b-pcp-30dm"
+    },
+    {
+      "slug": "ro-teachh",
+      "name": "TEACHH and other prognostic tools",
+      "definition": [
+        {
+          "text": "TEACHH uses tumour type, ECOG, age, prior chemotherapy, admissions and liver metastases to separate about 3 months from over a year. PPS 30% or less usually means days to a few weeks."
+        }
+      ],
+      "block": "b-pcp-tools"
+    },
+    {
+      "slug": "ro-delirium",
+      "name": "Delirium in advanced cancer",
+      "definition": [
+        {
+          "text": "Acute, fluctuating disturbance of attention and awareness. The quiet, hypoactive form is commonest and often missed. About half of episodes in palliative patients can be reversed, so look for causes."
+        }
+      ],
+      "block": "b-pcp-delir"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -450,7 +482,14 @@
           "bold": true
         },
         {
-          "text": " (Ariadne Labs); SPIKES is the older six-step model for breaking bad news and is taught, with Indian law on living wills, in the medicine note 'Breaking bad news, living wills in India, and the last days of life'. Two habits help most: "
+          "text": " (Ariadne Labs); SPIKES is the older six-step model for breaking bad news and is taught, with Indian law on "
+        },
+        {
+          "text": "living wills",
+          "concept": "ro-common-cause-living-will"
+        },
+        {
+          "text": ", in the medicine note 'Breaking bad news, living wills in India, and the last days of life'. Two habits help most: "
         },
         {
           "text": "ask before telling",
@@ -638,7 +677,8 @@
           "cells": [
             [
               {
-                "text": "Painful bone metastasis"
+                "text": "Painful bone metastasis",
+                "concept": "ro-painful-bone-metastases"
               }
             ],
             [
@@ -683,7 +723,14 @@
           "cells": [
             [
               {
-                "text": "Brain metastases, poor prognosis (low GPA, KPS under 70)"
+                "text": "Brain metastases, poor prognosis (low "
+              },
+              {
+                "text": "GPA",
+                "concept": "ro-graded-prognostic-assessment"
+              },
+              {
+                "text": ", KPS under 70)"
               }
             ],
             [
@@ -770,7 +817,16 @@
             ],
             [
               {
-                "text": "'Quad shot'",
+                "text": "'",
+                "bold": true
+              },
+              {
+                "text": "Quad shot",
+                "bold": true,
+                "concept": "ro-quad-shot"
+              },
+              {
+                "text": "'",
                 "bold": true
               },
               {
@@ -941,11 +997,19 @@
           "bold": true
         },
         {
-          "text": " (ASCO dyspnoea guideline, 2021): central airway obstruction (external radiation, endobronchial brachytherapy, stent), "
+          "text": " (ASCO dyspnoea guideline, 2021): central airway obstruction (external radiation, "
+        },
+        {
+          "text": "endobronchial brachytherapy",
+          "concept": "ro-endobronchial-brachytherapy"
+        },
+        {
+          "text": ", stent), "
         },
         {
           "text": "superior vena cava obstruction",
-          "bold": true
+          "bold": true,
+          "concept": "ro-svc-obstruction"
         },
         {
           "text": " (stent for severe symptoms, then radiation), pleural or pericardial effusion (drainage, pleurodesis, indwelling catheter), anaemia, pneumonia, pulmonary embolism, lymphangitis, and "
@@ -1032,7 +1096,14 @@
             ],
             [
               {
-                "text": "Low dose, for example oral morphine 2.5 to 5 mg as needed or a low regular dose; titrate. Not respiratory depressants at these doses"
+                "text": "Low dose, for example "
+              },
+              {
+                "text": "oral morphine",
+                "concept": "ro-oral-morphine"
+              },
+              {
+                "text": " 2.5 to 5 mg as needed or a low regular dose; titrate. Not respiratory depressants at these doses"
               }
             ]
           ]
@@ -1731,6 +1802,9 @@
       ],
       "teaches": [
         "b-pcp-30dm"
+      ],
+      "concepts": [
+        "ro-thirty-day-mortality"
       ]
     },
     {
@@ -2098,6 +2172,9 @@
       "teaches": [
         "b-pcp-delir",
         "b-pcp-delir-tx"
+      ],
+      "concepts": [
+        "ro-delirium"
       ]
     }
   ],

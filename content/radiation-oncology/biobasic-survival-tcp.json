@@ -46,6 +46,58 @@
   "q-bb1-tcp",
   "q-bb1-flex"
  ],
+ "concepts": [
+  {
+   "slug": "ro-clonogen",
+   "name": "Clonogen and clonogenic survival",
+   "definition": [
+    {
+     "text": "A cell that can still divide without limit; only clonogens can regrow a tumour. In the laboratory, survival is counted as colonies of 50 or more cells grown from single cells."
+    }
+   ],
+   "block": "b-bb1-clono"
+  },
+  {
+   "slug": "ro-tumour-control-probability",
+   "name": "Tumour control probability (TCP)",
+   "definition": [
+    {
+     "text": "The chance that no clonogen survives: TCP = e^(-N x SF). An average of one survivor per tumour gives 37% control, 0.1 gives 90%, so the dose-control curve is sigmoid."
+    }
+   ],
+   "block": "b-bb1-tcp"
+  },
+  {
+   "slug": "ro-therapeutic-ratio",
+   "name": "Therapeutic ratio",
+   "definition": [
+    {
+     "text": "Compares the dose curve for tumour control with the curve for a serious complication. If they lie close together, radiation alone cannot cure safely and surgery, drugs or a sensitiser must help."
+    }
+   ],
+   "block": "b-bb1-tr"
+  },
+  {
+   "slug": "ro-potential-doubling-time",
+   "name": "Potential doubling time (Tpot)",
+   "definition": [
+    {
+     "text": "How fast a tumour's cell number would double if no cells were lost: Tpot = lambda x Ts / LI, measured from a biopsy. The gap from the volume doubling time on imaging is the cell loss factor."
+    }
+   ],
+   "block": "b-bb1-kin"
+  },
+  {
+   "slug": "ro-alpha-beta-ratio",
+   "name": "Alpha/beta ratio",
+   "definition": [
+    {
+     "text": "Linear-quadratic measure of how much a tissue responds to fraction size. Late-responding tissues have a low value (about 3 Gy) and gain most from small fractions."
+    }
+   ],
+   "block": "b-bb1-lq-share"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -268,7 +320,14 @@
       ],
       [
        {
-        "text": "A practical index of intrinsic radiosensitivity; low in lymphoma and seminoma lines, high in glioma and melanoma lines"
+        "text": "A practical index of intrinsic radiosensitivity; low in lymphoma and "
+       },
+       {
+        "text": "seminoma",
+        "concept": "ro-seminoma"
+       },
+       {
+        "text": " lines, high in glioma and melanoma lines"
        }
       ]
      ]
@@ -461,7 +520,14 @@
      "bold": true
     },
     {
-     "text": ". Between those doses late tissues are still being spared while the tumour is not: the window that hyperfractionation at about 1.1 to 1.2 Gy uses."
+     "text": ". Between those doses late tissues are still being spared while the tumour is not: the window that "
+    },
+    {
+     "text": "hyperfractionation",
+     "concept": "ro-hyperfractionation"
+    },
+    {
+     "text": " at about 1.1 to 1.2 Gy uses."
     }
    ]
   },
@@ -598,7 +664,11 @@
      "cells": [
       [
        {
-        "text": "Lens: cataract"
+        "text": "Lens: "
+       },
+       {
+        "text": "cataract",
+        "concept": "ro-radiation-cataract"
        }
       ],
       [
@@ -661,7 +731,14 @@
    "title": "Where people go wrong: replacing the planning convention with 'the real' α/β",
    "content": [
     {
-     "text": "A published value for one endpoint in one model is not a better planning number. Organ-at-risk limits such as QUANTEC and EMBRACE II were derived with conventional values (3 Gy for late organ effects, 10 Gy for tumour). Swap in a different α/β and your EQD2 no longer matches the limit it is compared with. "
+     "text": "A published value for one endpoint in one model is not a better planning number. Organ-at-risk limits such as QUANTEC and "
+    },
+    {
+     "text": "EMBRACE II",
+     "concept": "ro-embrace-ii"
+    },
+    {
+     "text": " were derived with conventional values (3 Gy for late organ effects, 10 Gy for tumour). Swap in a different α/β and your EQD2 no longer matches the limit it is compared with. "
     },
     {
      "text": "Keep the convention when comparing with a published limit",
@@ -804,7 +881,14 @@
      "bold": true
     },
     {
-     "text": " than this single-tumour model predicts. Patients differ in clonogen number, intrinsic sensitivity, hypoxia and repopulation; adding together many steep curves with different positions gives one flat curve. Two practical messages follow. Dose escalation in a mixed population gains less per gray than the model suggests. And within one tumour, control is set by the region that leaves the most survivors: a "
+     "text": " than this single-tumour model predicts. Patients differ in clonogen number, intrinsic sensitivity, hypoxia and "
+    },
+    {
+     "text": "repopulation",
+     "concept": "ro-accelerated-repopulation"
+    },
+    {
+     "text": "; adding together many steep curves with different positions gives one flat curve. Two practical messages follow. Dose escalation in a mixed population gains less per gray than the model suggests. And within one tumour, control is set by the region that leaves the most survivors: a "
     },
     {
      "text": "cold spot",
@@ -854,7 +938,21 @@
      "bold": true
     },
     {
-     "text": " are arranged. If the organ fails when any one FSU fails (serial: spinal cord, bowel), the risk is P = 1 - (1 - p)^n for n subunits each with failure probability p: with p = 1%, irradiating 10 FSUs gives about 10%, and 100 FSUs about 63%. Parallel organs (lung, kidney, liver) fail only when enough subunits are lost, so the irradiated volume dominates. Volume effects and NTCP models are covered in 'Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models'."
+     "text": " are arranged. If the organ fails when any one FSU fails (serial: spinal cord, bowel), the risk is P = 1 - (1 - p)^n for n subunits each with failure probability p: with p = 1%, irradiating 10 FSUs gives about 10%, and 100 FSUs about 63%. "
+    },
+    {
+     "text": "Parallel organs",
+     "concept": "ro-serial-parallel-organs"
+    },
+    {
+     "text": " (lung, kidney, liver) fail only when enough subunits are lost, so the irradiated volume dominates. Volume effects and "
+    },
+    {
+     "text": "NTCP models",
+     "concept": "ro-ntcp"
+    },
+    {
+     "text": " are covered in 'Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models'."
     }
    ]
   },
@@ -1099,7 +1197,14 @@
      "bold": true
     },
     {
-     "text": " after head and neck chemoradiation (PET-NECK, Mehanna 2016)."
+     "text": " after head and neck chemoradiation ("
+    },
+    {
+     "text": "PET-NECK",
+     "concept": "ro-pet-neck"
+    },
+    {
+     "text": ", Mehanna 2016)."
     }
    ]
   },
@@ -1423,6 +1528,9 @@
    "teaches": [
     "b-bb1-tcp",
     "b-bb1-tcp-worked"
+   ],
+   "concepts": [
+    "ro-tumour-control-probability"
    ]
   },
   {
@@ -1534,6 +1642,9 @@
    ],
    "teaches": [
     "b-bb1-tr"
+   ],
+   "concepts": [
+    "ro-therapeutic-ratio"
    ]
   },
   {
@@ -1591,6 +1702,9 @@
    "teaches": [
     "b-bb1-kin",
     "b-bb1-kin-worked"
+   ],
+   "concepts": [
+    "ro-potential-doubling-time"
    ]
   },
   {

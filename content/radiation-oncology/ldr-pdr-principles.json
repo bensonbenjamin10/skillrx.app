@@ -48,6 +48,48 @@
   "q-ldp-pdr",
   "q-ldp-rate"
  ],
+ "concepts": [
+  {
+   "slug": "ro-ldr-brachytherapy",
+   "name": "Low dose rate (LDR) brachytherapy",
+   "definition": [
+    {
+     "text": "ICRU 38 class of 0.4 to 2 Gy per hour (in practice 0.4 to 1). Medium dose rate is 2 to 12 and HDR above 12 Gy per hour. Permanent seeds work below LDR."
+    }
+   ],
+   "block": "b-ldp-classes"
+  },
+  {
+   "slug": "ro-pdr-brachytherapy",
+   "name": "Pulsed dose rate (PDR) brachytherapy",
+   "definition": [
+    {
+     "text": "One stepping iridium-192 source gives small pulses, usually hourly, to the same total dose and overall time as the LDR course it replaces. Repair between pulses mimics LDR."
+    }
+   ],
+   "block": "b-ldp-pdr-how"
+  },
+  {
+   "slug": "ro-d90",
+   "name": "D90",
+   "definition": [
+    {
+     "text": "Dose received by the hottest 90% of the target, that is, the minimum dose to the best-covered 90%. Used to judge coverage of prostate seeds and the cervix HR-CTV."
+    }
+   ],
+   "block": "b-ldp-report"
+  },
+  {
+   "slug": "ro-d2cc",
+   "name": "D2cm³",
+   "definition": [
+    {
+     "text": "Minimum dose to the hottest 2 cm³ of an organ. Used for rectum, bladder, sigmoid and bowel in gynaecological and other pelvic implants."
+    }
+   ],
+   "block": "b-ldp-report"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -670,7 +712,11 @@
      "cells": [
       [
        {
-        "text": "Strontium-90 (with yttrium-90)"
+        "text": "Strontium-90",
+        "concept": "ro-strontium-90-applicator"
+       },
+       {
+        "text": " (with yttrium-90)"
        }
       ],
       [
@@ -685,7 +731,14 @@
       ],
       [
        {
-        "text": "Eye surface applicators (pterygium, conjunctival tumours)"
+        "text": "Eye surface applicators ("
+       },
+       {
+        "text": "pterygium",
+        "concept": "ro-pterygium"
+       },
+       {
+        "text": ", conjunctival tumours)"
        }
       ]
      ]
@@ -929,7 +982,14 @@
      "bold": true
     },
     {
-     "text": " of prescription across the PTV. A brachytherapy implant is the opposite: steep gradients around each source, from the inverse-square law, leave "
+     "text": " of prescription across the PTV. A brachytherapy implant is the opposite: steep gradients around each source, from the "
+    },
+    {
+     "text": "inverse-square law",
+     "concept": "ro-inverse-square-law"
+    },
+    {
+     "text": ", leave "
     },
     {
      "text": "small regions above 200%",
@@ -1060,7 +1120,11 @@
       ],
       [
        {
-        "text": "Urethral limits in prostate and penile implants"
+        "text": "Urethral limits in prostate and "
+       },
+       {
+        "text": "penile implants",
+        "concept": "ro-penile-brachytherapy"
        }
       ]
      ]
@@ -1192,7 +1256,14 @@
      "bold": true
     },
     {
-     "text": " (Lambin 1993; Haie-Meder 1994). Breast boost and oral tongue series from Paris showed similar dose-rate effects. Other series found no difference in control across a moderate range. The practical rule: keep the LDR or PDR-equivalent dose rate at about "
+     "text": " (Lambin 1993; Haie-Meder 1994). "
+    },
+    {
+     "text": "Breast boost",
+     "concept": "ro-tumour-bed-boost"
+    },
+    {
+     "text": " and oral tongue series from Paris showed similar dose-rate effects. Other series found no difference in control across a moderate range. The practical rule: keep the LDR or PDR-equivalent dose rate at about "
     },
     {
      "text": "0.3 to 1 Gy per hour",
@@ -1381,10 +1452,18 @@
     },
     {
      "text": "Image-guided adaptive brachytherapy",
-     "bold": true
+     "bold": true,
+     "concept": "ro-image-guided-adaptive-brachytherapy"
     },
     {
-     "text": " (volumes on MRI, dose to the HR-CTV and D2cm³ to the organs) depends on "
+     "text": " (volumes on MRI, dose to the "
+    },
+    {
+     "text": "HR-CTV",
+     "concept": "ro-high-risk-ctv-cervix"
+    },
+    {
+     "text": " and D2cm³ to the organs) depends on "
     },
     {
      "text": "dwell-time optimisation",
@@ -1428,7 +1507,14 @@
      "bold": true
     },
     {
-     "text": " trial (Charra-Brunaud 2022, 48 patients) aimed to escalate CTV dose with PDR but fell short of its 85 Gy goal, mostly because few parametrial needles were used; 5-year local control landed between the earlier French PDR cohort and retroEMBRACE. "
+     "text": " trial (Charra-Brunaud 2022, 48 patients) aimed to escalate CTV dose with PDR but fell short of its 85 Gy goal, mostly because few parametrial needles were used; 5-year local control landed between the earlier French PDR cohort and "
+    },
+    {
+     "text": "retroEMBRACE",
+     "concept": "ro-embrace-i"
+    },
+    {
+     "text": ". "
     },
     {
      "text": "Interstitial needles, not optimisation alone, deliver dose to bulky residual disease.",
@@ -1854,6 +1940,9 @@
    ],
    "teaches": [
     "b-ldp-pdr-how"
+   ],
+   "concepts": [
+    "ro-pdr-brachytherapy"
    ]
   },
   {

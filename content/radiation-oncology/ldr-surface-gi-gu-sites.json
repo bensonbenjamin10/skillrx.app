@@ -49,6 +49,38 @@
   "q-lds-stent",
   "q-lds-bladder"
  ],
+ "concepts": [
+  {
+   "slug": "ro-surface-mould",
+   "name": "Surface mould brachytherapy",
+   "definition": [
+    {
+     "text": "Catheters on a custom carrier, held at a fixed distance from the skin, for superficial targets. Dose is more even than with electrons on curved surfaces; thicker lesions need interstitial catheters."
+    }
+   ],
+   "block": "b-lds-mould"
+  },
+  {
+   "slug": "ro-strontium-90-applicator",
+   "name": "Strontium-90 eye applicator",
+   "definition": [
+    {
+     "text": "Curved beta applicator held on the globe for conjunctival tumours and to prevent pterygium recurrence. Dose falls to about 4% at 4 mm, so the lens is spared."
+    }
+   ],
+   "block": "b-lds-beta"
+  },
+  {
+   "slug": "ro-multicatheter-brachytherapy",
+   "name": "Multicatheter breast brachytherapy",
+   "definition": [
+    {
+     "text": "Needles or tubes across the lumpectomy cavity treat the cavity plus 1 to 2 cm. In the GEC-ESTRO trial it was non-inferior to whole-breast radiation in low-risk women."
+    }
+   ],
+   "block": "b-lds-breast"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -78,7 +110,14 @@
       ],
       [
        {
-        "text": "Prostate brachytherapy monotherapy: LDR seeds, TG-137 dosimetry, HDR and toxicity"
+        "text": "Prostate brachytherapy monotherapy: LDR seeds, "
+       },
+       {
+        "text": "TG-137",
+        "concept": "ro-aapm-tg-137"
+       },
+       {
+        "text": " dosimetry, HDR and toxicity"
        }
       ],
       [
@@ -118,7 +157,14 @@
       ],
       [
        {
-        "text": "Penile cancer: organ-preserving brachytherapy and external beam radiation; Female urethral cancer: surgery, brachytherapy, external beam, chemoradiation and toxicity"
+        "text": "Penile cancer: organ-preserving brachytherapy and external beam radiation; "
+       },
+       {
+        "text": "Female urethral cancer",
+        "concept": "ro-female-urethral-cancer"
+       },
+       {
+        "text": ": surgery, brachytherapy, external beam, chemoradiation and toxicity"
        }
       ],
       [
@@ -158,7 +204,14 @@
       ],
       [
        {
-        "text": "Benign hyperproliferative disease: keloid, Dupuytren and Ledderhose, Peyronie, gynaecomastia, desmoid tumour and benign bone lesions; Eye and orbit: lens, retina and optic nerve tolerance, thyroid eye disease and benign ocular radiation"
+        "text": "Benign hyperproliferative disease: keloid, "
+       },
+       {
+        "text": "Dupuytren",
+        "concept": "ro-dupuytren-disease"
+       },
+       {
+        "text": " and Ledderhose, Peyronie, gynaecomastia, desmoid tumour and benign bone lesions; Eye and orbit: lens, retina and optic nerve tolerance, thyroid eye disease and benign ocular radiation"
        }
       ],
       [
@@ -416,7 +469,8 @@
     },
     {
      "text": "pterygium",
-     "bold": true
+     "bold": true,
+     "concept": "ro-pterygium"
     },
     {
      "text": " recurrence. Strictly, Sr-90 is HDR: the surface dose rate is of the order of "
@@ -564,7 +618,21 @@
      "bold": true
     },
     {
-     "text": " failed: in the MERLOT trial, patients already on anti-VEGF did better with as-needed anti-VEGF alone than with added 24 Gy brachytherapy. Intraocular plaque toxicity (cataract, radiation retinopathy, neovascular glaucoma, optic neuropathy, scleral necrosis) is covered in the uveal melanoma note."
+     "text": " failed: in the MERLOT trial, patients already on anti-VEGF did better with as-needed anti-VEGF alone than with added 24 Gy brachytherapy. Intraocular plaque toxicity (cataract, "
+    },
+    {
+     "text": "radiation retinopathy",
+     "concept": "ro-radiation-retinopathy"
+    },
+    {
+     "text": ", neovascular glaucoma, optic neuropathy, scleral necrosis) is covered in the "
+    },
+    {
+     "text": "uveal melanoma",
+     "concept": "ro-uveal-melanoma"
+    },
+    {
+     "text": " note."
     }
    ]
   },
@@ -753,7 +821,8 @@
     },
     {
      "text": "gallbladder cancer",
-     "bold": true
+     "bold": true,
+     "concept": "ro-gallbladder-cancer"
     },
     {
      "text": " is common in the Gangetic plain, and stenting is the main palliation, so a cheap seed-loaded stent would be worth an Indian trial."
@@ -848,7 +917,8 @@
     },
     {
      "text": "penile cancer",
-     "bold": true
+     "bold": true,
+     "concept": "ro-penile-cancer"
     },
     {
      "text": ", the existing note covers selection, the Paris-system implant and outcomes. PDR adds a dose limit for the commonest complication: in a series of 65 patients (median 60 Gy, about 0.42 Gy per hourly pulse, about 150 pulses), grade 2 "
@@ -1624,6 +1694,9 @@
    "teaches": [
     "b-lds-beta",
     "b-lds-beta-steps"
+   ],
+   "concepts": [
+    "ro-strontium-90-applicator"
    ]
   },
   {

@@ -54,6 +54,28 @@
     "q-pcs-crf",
     "q-pcs-rinv"
   ],
+  "concepts": [
+    {
+      "slug": "ro-cancer-cachexia",
+      "name": "Cancer cachexia",
+      "definition": [
+        {
+          "text": "Cytokine-driven muscle loss not fully reversed by feeding. Weight loss over 5% in 6 months, or loss over 2% with BMI under 20 or sarcopenia. Refractory stage: life expectancy under about 3 months."
+        }
+      ],
+      "block": "b-pcs-cachexia-def"
+    },
+    {
+      "slug": "ro-cancer-related-fatigue",
+      "name": "Cancer-related fatigue",
+      "definition": [
+        {
+          "text": "Tiredness out of proportion to activity and not relieved by rest. Exercise and psychological interventions reduced fatigue better than drugs in a meta-analysis of 113 trials."
+        }
+      ],
+      "block": "b-pcs-crf-nonpharm"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -324,7 +346,14 @@
           "bold": true
         },
         {
-          "text": ", and then eases over weeks to a few months. It is generally milder and shorter than chemotherapy fatigue: women receiving adjuvant chemotherapy for breast cancer were more than twice as likely to report fatigue as those receiving radiation alone. In men having prostate radiation with ADT, moderate to severe fatigue rose from about 7% at baseline to about 32% at the end of radiation and was still above baseline 6 weeks later. Long-term breast cancer survivors generally return to their pre-treatment fatigue levels."
+          "text": ", and then eases over weeks to a few months. It is generally milder and shorter than chemotherapy fatigue: women receiving adjuvant chemotherapy for breast cancer were more than twice as likely to report fatigue as those receiving radiation alone. In men having prostate radiation with "
+        },
+        {
+          "text": "ADT",
+          "concept": "ro-androgen-deprivation-therapy"
+        },
+        {
+          "text": ", moderate to severe fatigue rose from about 7% at baseline to about 32% at the end of radiation and was still above baseline 6 weeks later. Long-term breast cancer survivors generally return to their pre-treatment fatigue levels."
         }
       ]
     },
@@ -347,7 +376,14 @@
           "bold": true
         },
         {
-          "text": ". Whole-breast radiation causes more fatigue than partial-breast radiation. In one survey of patients with brain metastases, about 69% reported severe fatigue after whole-brain radiation against about 5% after radiosurgery. In head and neck IMRT, dose to the "
+          "text": ". Whole-breast radiation causes more fatigue than "
+        },
+        {
+          "text": "partial-breast radiation",
+          "concept": "ro-partial-breast-irradiation"
+        },
+        {
+          "text": ". In one survey of patients with brain metastases, about 69% reported severe fatigue after whole-brain radiation against about 5% after radiosurgery. In head and neck IMRT, dose to the "
         },
         {
           "text": "posterior fossa (brainstem and cerebellum)",
@@ -705,7 +741,11 @@
       "id": "b-pcs-rinv-factors",
       "content": [
         {
-          "text": "Radiation-induced nausea and vomiting is "
+          "text": "Radiation-induced nausea and vomiting",
+          "concept": "ro-radiation-nausea-vomiting"
+        },
+        {
+          "text": " is "
         },
         {
           "text": "common and undertreated",
@@ -758,7 +798,8 @@
             ],
             [
               {
-                "text": "Total body irradiation"
+                "text": "Total body irradiation",
+                "concept": "ro-total-body-irradiation"
               }
             ],
             [
@@ -782,7 +823,14 @@
             ],
             [
               {
-                "text": "Upper abdomen, craniospinal axis (and half-body or large upper abdominal palliative fields)"
+                "text": "Upper abdomen, "
+              },
+              {
+                "text": "craniospinal axis",
+                "concept": "ro-craniospinal-irradiation"
+              },
+              {
+                "text": " (and half-body or large upper abdominal palliative fields)"
               }
             ],
             [
@@ -973,7 +1021,12 @@
                 "text": "Sips of water, saliva substitutes, sugar-free gum; "
               },
               {
-                "text": "pilocarpine 5 mg three times daily",
+                "text": "pilocarpine",
+                "bold": true,
+                "concept": "ro-pilocarpine"
+              },
+              {
+                "text": " 5 mg three times daily",
                 "bold": true
               },
               {
@@ -1006,7 +1059,14 @@
                 "bold": true
               },
               {
-                "text": ". Chlorhexidine does not prevent it. Palifermin only in transplant conditioning"
+                "text": ". Chlorhexidine does not prevent it. "
+              },
+              {
+                "text": "Palifermin",
+                "concept": "ro-palifermin"
+              },
+              {
+                "text": " only in transplant conditioning"
               }
             ],
             [
@@ -1119,7 +1179,8 @@
           "cells": [
             [
               {
-                "text": "Radiation cystitis"
+                "text": "Radiation cystitis",
+                "concept": "ro-radiation-cystitis"
               }
             ],
             [
@@ -1417,6 +1478,9 @@
       ],
       "teaches": [
         "b-pcs-crf-nonpharm"
+      ],
+      "concepts": [
+        "ro-cancer-related-fatigue"
       ]
     },
     {
@@ -1546,6 +1610,9 @@
       ],
       "teaches": [
         "b-pcs-cachexia-def"
+      ],
+      "concepts": [
+        "ro-cancer-cachexia"
       ]
     },
     {

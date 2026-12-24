@@ -50,6 +50,28 @@
     "q-sp-fewfx",
     "q-sp-algo"
   ],
+  "concepts": [
+    {
+      "slug": "ro-sbrt",
+      "name": "Stereotactic body radiotherapy (SBRT, SABR)",
+      "definition": [
+        {
+          "text": "Very high dose per fraction in 1 to 5 fractions outside the brain. Ablative intent (BED10 often about 100 Gy or more), steep fall-off, and target position verified before every fraction."
+        }
+      ],
+      "block": "b-sp-def"
+    },
+    {
+      "slug": "ro-small-field-dosimetry",
+      "name": "Small-field dosimetry",
+      "definition": [
+        {
+          "text": "Small fields lack lateral electronic equilibrium, so a large detector reads output too low. IAEA TRS-483: use small detectors with correction factors and cross-check two detector types."
+        }
+      ],
+      "block": "b-sp-smallfield"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -200,7 +222,8 @@
             [
               {
                 "text": "End-to-end test",
-                "bold": true
+                "bold": true,
+                "concept": "ro-end-to-end-test"
               }
             ],
             [
@@ -300,7 +323,21 @@
           "bold": true
         },
         {
-          "text": " (not at weekly chart rounds after the course is over), a physicist available at the machine, and reporting and analysis of near misses."
+          "text": " (not at weekly "
+        },
+        {
+          "text": "chart rounds",
+          "concept": "ro-chart-rounds"
+        },
+        {
+          "text": " after the course is over), a physicist available at the machine, and reporting and analysis of "
+        },
+        {
+          "text": "near misses",
+          "concept": "ro-near-miss"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -642,7 +679,14 @@
           "bold": true
         },
         {
-          "text": " unless breath-hold or compression is used. Spine SBRT uses a CTV by vertebral sector and a PTV of 0 to 2 mm (see 'Spinal metastases: SINS, NOMS, prognosis, spine SBRT and reirradiation'). Margin recipes such as van Herk's 2.5Σ + 0.7σ assume many fractions, in which random error blurs; with few fractions the random term deserves more weight."
+          "text": " unless breath-hold or compression is used. Spine SBRT uses a CTV by vertebral sector and a PTV of 0 to 2 mm (see 'Spinal metastases: SINS, NOMS, prognosis, spine SBRT and reirradiation'). Margin recipes such as "
+        },
+        {
+          "text": "van Herk",
+          "concept": "ro-van-herk-margin"
+        },
+        {
+          "text": "'s 2.5Σ + 0.7σ assume many fractions, in which random error blurs; with few fractions the random term deserves more weight."
         }
       ]
     },
@@ -891,7 +935,12 @@
           "text": " grows with time on the couch: the prostate drifts with rectal gas, patients relax and slide, and breathing baselines creep. Long sessions therefore need imaging before the beam, between arcs and sometimes after. "
         },
         {
-          "text": "Flattening-filter-free beams",
+          "text": "Flattening-filter-free",
+          "bold": true,
+          "concept": "ro-flattening-filter-free"
+        },
+        {
+          "text": " beams",
           "bold": true
         },
         {
@@ -926,7 +975,14 @@
           "bold": true
         },
         {
-          "text": " goes one step further: on an MR-linac, and now on some CBCT-based systems, the team re-contours the target and nearby bowel on the day's images and re-optimises the plan while the patient waits. Its value is greatest where hollow organs move around a fixed target, as in pancreatic and upper abdominal SBRT (see 'Locally advanced pancreatic cancer: LAP07, SBRT, MR-guided adaptive RT and palliation'), and where margins can shrink safely, as in the prostate MIRAGE trial (see 'External beam for low-risk prostate cancer: moderate hypofractionation, SBRT, technique, toxicity and spacers'). The chapter notes early MR-linac feasibility work in liver tumours as well."
+          "text": " goes one step further: on an MR-linac, and now on some CBCT-based systems, the team re-contours the target and nearby bowel on the day's images and re-optimises the plan while the patient waits. Its value is greatest where hollow organs move around a fixed target, as in pancreatic and upper abdominal SBRT (see 'Locally advanced pancreatic cancer: LAP07, SBRT, MR-guided adaptive RT and palliation'), and where margins can shrink safely, as in the prostate "
+        },
+        {
+          "text": "MIRAGE",
+          "concept": "ro-mirage-trial"
+        },
+        {
+          "text": " trial (see 'External beam for low-risk prostate cancer: moderate hypofractionation, SBRT, technique, toxicity and spacers'). The chapter notes early MR-linac feasibility work in liver tumours as well."
         }
       ]
     },
@@ -1066,7 +1122,8 @@
             [
               {
                 "text": "Paddick conformity index",
-                "bold": true
+                "bold": true,
+                "concept": "ro-gradient-index"
               }
             ],
             [
@@ -1183,7 +1240,14 @@
           "bold": true
         },
         {
-          "text": ". Use a type B algorithm (collapsed cone, convolution-superposition, AAA) or Monte Carlo or Acuros, with a dose grid of 2 mm or finer. History shows the size of the effect: RTOG 0236 prescribed 60 Gy in 3 without heterogeneity correction, which corresponds to roughly 54 Gy in 3 when correctly calculated (see 'Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology')."
+          "text": ". Use a type B algorithm (collapsed cone, convolution-superposition, AAA) or Monte Carlo or Acuros, with a dose grid of 2 mm or finer. History shows the size of the effect: "
+        },
+        {
+          "text": "RTOG 0236",
+          "concept": "ro-rtog-0236"
+        },
+        {
+          "text": " prescribed 60 Gy in 3 without heterogeneity correction, which corresponds to roughly 54 Gy in 3 when correctly calculated (see 'Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology')."
         }
       ]
     },
@@ -2572,6 +2636,9 @@
       "teaches": [
         "b-sp-smallfield",
         "b-sp-toulouse"
+      ],
+      "concepts": [
+        "ro-small-field-dosimetry"
       ]
     }
   ],

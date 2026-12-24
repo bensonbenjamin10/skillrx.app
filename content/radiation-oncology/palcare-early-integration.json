@@ -51,6 +51,28 @@
     "q-pce-temel",
     "q-pce-define"
   ],
+  "concepts": [
+    {
+      "slug": "ro-early-palliative-care",
+      "name": "Early palliative care",
+      "definition": [
+        {
+          "text": "Temel 2010: in metastatic NSCLC, palliative care from diagnosis gave better quality of life, less depression, less aggressive end-of-life care, longer median survival (11.6 vs 8.9 months)."
+        }
+      ],
+      "block": "b-pce-temel"
+    },
+    {
+      "slug": "ro-patient-reported-outcomes",
+      "name": "Patient-reported outcomes and PRO-CTCAE",
+      "definition": [
+        {
+          "text": "Questionnaires the patient fills in, such as the Edmonton system (nine symptoms, 0 to 10) and PRO-CTCAE. Doctors under-detect symptoms: patients usually score them worse than the doctor records."
+        }
+      ],
+      "block": "b-pce-proms"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -262,7 +284,11 @@
             ],
             [
               {
-                "text": "Records goals and resuscitation decisions; follows national law on advance directives"
+                "text": "Records goals and resuscitation decisions; follows national law on "
+              },
+              {
+                "text": "advance directives",
+                "concept": "ro-common-cause-living-will"
               }
             ]
           ]
@@ -623,7 +649,8 @@
           "text": [
             {
               "text": "Delirium",
-              "bold": true
+              "bold": true,
+              "concept": "ro-delirium"
             },
             {
               "text": ", a wish for hastened death, or a spiritual or existential crisis."
@@ -634,14 +661,24 @@
           "id": "i3",
           "text": [
             {
-              "text": "Brain or leptomeningeal metastases",
+              "text": "Brain or ",
               "bold": true
+            },
+            {
+              "text": "leptomeningeal metastases",
+              "bold": true,
+              "concept": "ro-leptomeningeal-metastases"
             },
             {
               "text": " and "
             },
             {
-              "text": "spinal cord compression or cauda equina syndrome",
+              "text": "spinal cord compression",
+              "bold": true,
+              "concept": "ro-metastatic-spinal-cord-compression"
+            },
+            {
+              "text": " or cauda equina syndrome",
               "bold": true
             },
             {
@@ -778,7 +815,14 @@
           "bold": true
         },
         {
-          "text": ", the patient-reported companion to CTCAE v5. Doctors under-detect symptoms: what the patient scores is usually worse than what the doctor records."
+          "text": ", the patient-reported companion to "
+        },
+        {
+          "text": "CTCAE",
+          "concept": "ro-ctcae"
+        },
+        {
+          "text": " v5. Doctors under-detect symptoms: what the patient scores is usually worse than what the doctor records."
         }
       ]
     },
@@ -845,7 +889,14 @@
           "bold": true
         },
         {
-          "text": " grades what the doctor observes and decides (for example dermatitis grade 2: moist desquamation in folds). "
+          "text": " grades what the doctor observes and decides (for example dermatitis grade 2: "
+        },
+        {
+          "text": "moist desquamation",
+          "concept": "ro-moist-desquamation"
+        },
+        {
+          "text": " in folds). "
         },
         {
           "text": "PRO-CTCAE",
@@ -908,14 +959,28 @@
           "bold": true
         },
         {
-          "text": " created 'essential narcotic drugs' (including morphine, fentanyl and methadone) and let a "
+          "text": " created 'essential narcotic drugs' (including morphine, fentanyl and "
+        },
+        {
+          "text": "methadone",
+          "concept": "ro-methadone"
+        },
+        {
+          "text": ") and let a "
         },
         {
           "text": "Recognised Medical Institution",
           "bold": true
         },
         {
-          "text": " obtain them through a single state-level approval, which removed much of the licensing that had kept oral morphine out of hospitals. Even so, only a small minority of Indians who need palliative care receive it."
+          "text": " obtain them through a single state-level approval, which removed much of the licensing that had kept "
+        },
+        {
+          "text": "oral morphine",
+          "concept": "ro-oral-morphine"
+        },
+        {
+          "text": " out of hospitals. Even so, only a small minority of Indians who need palliative care receive it."
         }
       ],
       "sources": [
@@ -1434,6 +1499,9 @@
       "teaches": [
         "b-pce-temel",
         "b-pce-trials"
+      ],
+      "concepts": [
+        "ro-early-palliative-care"
       ]
     },
     {
@@ -1796,6 +1864,9 @@
       "teaches": [
         "b-pce-proms",
         "b-pce-weekly"
+      ],
+      "concepts": [
+        "ro-patient-reported-outcomes"
       ]
     },
     {
