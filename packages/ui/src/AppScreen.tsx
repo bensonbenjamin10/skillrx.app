@@ -32,7 +32,7 @@ export interface AppScreenProps {
   /** Drawn over the main column's scrolling area, above the tab bar and the web's held island (a `Toast`); it takes no touches outside itself. */
   overlay?: ReactNode;
   /**
-   * A panel at the right, the window's full height (Plan with Rx beside the Path, boards PlanTablet and PlanWeb): the
+   * A panel at the right, the window's full height (Plan with Rx beside Today, boards PlanTablet and PlanWeb): the
    * page and its island are laid out for the window less the panel. Only where `usePanelFits()`. A page that can have
    * one passes `null` while it is closed, so opening it never mounts the page again.
    */
@@ -75,7 +75,7 @@ const FADE = 12;
 const fade = (ground: string): object => ({ position: 'absolute', left: 0, right: 0, top: -FADE, height: FADE, backgroundImage: `linear-gradient(to bottom, transparent, ${ground})` });
 
 /**
- * The signed-in app's screens (Today, Path, Library): safe area, navigation, gutters and the main column's width are
+ * The signed-in app's screens (Today, Library, a phone's Search): safe area, navigation, gutters and the main column's width are
  * inherited from the layout seam, never re-decided by a screen. On a tablet the floating island sits in its own strip
  * below the page (ADR-0013), so nothing scrolls under it; it steps aside while the keyboard is up. A page
  * with a second pane (`aside`) gets two panes on two columns: in the apps the list scrolls in its own column beside a

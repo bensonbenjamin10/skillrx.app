@@ -34,8 +34,8 @@ function Dots({ step }: { step: number }) {
 /**
  * The frame of Plan with Rx (boards PlanAsk*, PlanPreviewPhone): a top bar with the Rx mark, the title and ✕; the three
  * steps as dots (the current one long); the question; and its two buttons at the foot. One frame at every size: a
- * phone edge to edge (its own screen); beside the Path (a landscape tablet, a wide browser) the panel's own head and
- * foot, the question or the preview between them (boards PlanTablet, PlanWeb); over the Path (an upright tablet, a
+ * phone edge to edge (its own screen); beside Today (a landscape tablet, a wide browser) the panel's own head and
+ * foot, the question or the preview between them (boards PlanTablet, PlanWeb); over Today (an upright tablet, a
  * narrow browser) the same bar, dots and buttons inside the 640 sheet (board PlanPortrait).
  */
 export function PlanFrame({ title, mark, step, onClose, footer, overlay, below, children }: Props) {
@@ -43,7 +43,7 @@ export function PlanFrame({ title, mark, step, onClose, footer, overlay, below, 
   // the part between the bar and the buttons scrolls, so Cancel and Next are always in view (design pass, 14 Dec).
   const fits = useLayout('form').layoutClass !== 'phone';
   const place = usePlanPlace();
-  // Over the dimmed Path on an upright tablet (board PlanPortrait): the screen's bar, question or preview and buttons,
+  // Over the dimmed Today on an upright tablet (board PlanPortrait): the screen's bar, question or preview and buttons,
   // in the sheet's 640 card; only the part between the bar and the buttons scrolls.
   if (place === 'sheet')
     return (

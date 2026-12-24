@@ -7,17 +7,17 @@ vi.mock('@skillrx/ui', () => ({ usePageFocus: () => () => {} }));
 describe('the tabs\u2019 two-key shortcuts (ADR-0017)', () => {
   it('"g" then a tab\u2019s letter opens it; any other key drops the "g"', async () => {
     const { chordStep, TAB_KEYS } = await import('./useTabShortcuts');
-    expect(TAB_KEYS).toEqual({ today: 't', path: 'p', library: 'l', me: 'm', search: 's' });
+    expect(TAB_KEYS).toEqual({ today: 't', library: 'l', me: 'm', search: 's' });
     const armed = chordStep(0, 'g', 1000);
     expect(armed).toEqual({ armedAt: 1000, open: null });
-    expect(['t', 'P', 'l', 'm', 's'].map((k) => chordStep(1000, k, 1400).open)).toEqual(['t', 'p', 'l', 'm', 's']);
+    expect(['t', 'L', 'l', 'm', 's', 'p'].map((k) => chordStep(1000, k, 1400).open)).toEqual(['t', 'l', 'l', 'm', 's', null]);
     expect(chordStep(1000, 'x', 1400)).toEqual({ armedAt: 0, open: null });
     // A letter with no "g" before it is only a letter.
-    expect(chordStep(0, 'p', 1400)).toEqual({ armedAt: 0, open: null });
+    expect(chordStep(0, 'l', 1400)).toEqual({ armedAt: 0, open: null });
   });
   it('"g" waits a moment and no longer; after the wait a "g" starts again, and within it a second "g" drops the first', async () => {
     const { chordStep, CHORD_MS } = await import('./useTabShortcuts');
-    expect(chordStep(1000, 'p', 1000 + CHORD_MS)).toEqual({ armedAt: 0, open: null });
+    expect(chordStep(1000, 'l', 1000 + CHORD_MS)).toEqual({ armedAt: 0, open: null });
     expect(chordStep(1000, 'g', 1000 + CHORD_MS + 5)).toEqual({ armedAt: 1000 + CHORD_MS + 5, open: null });
     expect(chordStep(1000, 'g', 1200)).toEqual({ armedAt: 0, open: null });
   });
@@ -27,10 +27,10 @@ describe('the tabs\u2019 two-key shortcuts (ADR-0017)', () => {
       expect(chordStep(1000, held, 1200)).toEqual({ armedAt: 1000, open: null });
       expect(chordStep(0, held, 1200)).toEqual({ armedAt: 0, open: null });
     }
-    // "g", Shift, "P" as the listener reads them: the Path all the same.
+    // "g", Shift, "L" as the listener reads them: the Library all the same.
     const afterShift = chordStep(1000, letterOf('Shift', 'ShiftLeft'), 1100);
     expect(afterShift).toEqual({ armedAt: 1000, open: null });
-    expect(chordStep(afterShift.armedAt, letterOf('P', 'KeyP'), 1200).open).toBe('p');
+    expect(chordStep(afterShift.armedAt, letterOf('L', 'KeyL'), 1200).open).toBe('l');
   });
   it('a keyboard that types no Latin letter is read by the key\u2019s place; one that does, by what it types', async () => {
     const { letterOf } = await import('./useTabShortcuts');

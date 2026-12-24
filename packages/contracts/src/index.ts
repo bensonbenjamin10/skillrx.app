@@ -11,6 +11,7 @@ export * from './library-find';
 export * from './note-progress';
 export * from './book-map';
 export * from './path-plan';
+export * from './path-this-week';
 export * from './path-weeks';
 export * from './path-weeks-preview';
 export * from './path-weeks-say';

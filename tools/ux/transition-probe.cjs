@@ -1,5 +1,5 @@
 // UX pass helper (docs/canon/05_DESIGN_GATE.md item 7). Walks the learner web app from the opening (stage, exam, her
-// plan, save, the code; ADR-0034) to the taster, first win and Today, then the tabs (Today, Library, Path, a note and back), and prints, for each
+// plan, save, the code; ADR-0034) to the taster, first win and Today, then the tabs (Today, Library, Search on a phone, a note of the week and back), and prints, for each
 // step, every frame where the page showed nothing
 // (BLANK), only a loading skeleton (SKELETON), or the opening (WELCOME) when it wasn't asked for, plus page reloads. On the Library it
 // also presses Page Down, once as the tab opens and once after a click on the page: the page must move (ADR-0017).
@@ -165,17 +165,30 @@ function probe() {
       at('/library', 'part-back');
     }
   } else console.log('open-note'.padEnd(12), '(no notes listed for this doctor: skipped)');
-  // The Path (R1-37): Library → Path → a note of this week → Back → Today.
-  await step('path', () => tab('Path').click());
-  at('/path', 'path');
-  const week = p.getByRole('button', { name: /\. (Today, |Continue, |About \d+ min)/ });
-  if (await week.count()) {
-    await step('path-note', () => week.first().click());
-    await step('path-back', () => p.goBack());
-    at('/path', 'path-back');
-  } else console.log('path-note'.padEnd(12), '(no unread note in this week: skipped)');
-  await step('today-tab', () => tab('Today').click());
+  // Search is a tab on a phone (ADR-0036): Library → Search → Today, one tap each.
+  if (W < 600) {
+    await step('search-tab', () => p.getByRole('link', { name: 'Search', exact: true }).filter({ visible: true }).first().click());
+    at('/search', 'search-tab');
+  }
+  await step('today-tab', () => p.getByRole('link', { name: 'Today', exact: true }).filter({ visible: true }).first().click());
   at('/today', 'today-tab');
+  // The week on Today (ADR-0036): a note of the week → Back; Plan with Rx opens and closes over Today.
+  const week = p.getByRole('button', { name: /, about \d+ min$/ }).filter({ visible: true });
+  if (await week.count()) {
+    await step('week-note', () => week.first().click());
+    await step('week-back', () => p.goBack());
+    at('/today', 'week-back');
+  } else console.log('week-note'.padEnd(12), '(no other unread note on the plan: skipped)');
+  const change = p.getByRole('button', { name: 'Change your weeks with Rx' }).filter({ visible: true });
+  if (await change.count()) {
+    await step('plan-open', () => change.first().click());
+    await step('plan-close', () => p.getByRole('button', { name: /^Close/ }).filter({ visible: true }).first().click());
+    at('/today', 'plan-close');
+  } else console.log('plan-open'.padEnd(12), '(nothing left to plan: skipped)');
+  // The Path tab's old address still opens, on Today.
+  await p.goto(WEB + '/path');
+  await p.waitForTimeout(1500);
+  at('/today', 'old-path');
   // The same doctor in a new browser: sign in goes straight to Today, never through Welcome after the code.
   const again = await browser.newContext({ viewport: { width: W, height: H }, timezoneId: 'Asia/Kolkata' });
   await again.addInitScript(probe);
@@ -191,10 +204,10 @@ function probe() {
   const evAgain = await pp.evaluate(() => window.__ev);
   if (evAgain.some((e) => /BLANK|WHITE|WELCOME/.test(e)) || !pp.url().endsWith('/today')) failed = true;
   console.log('returning'.padEnd(12), evAgain.join('  |  '));
-  // Unchanged from the first walk: one page load, plus the reload step's own.
+  // Unchanged from the first walk: one page load, the reload step's own, and the Path tab's old address.
   console.log('page loads', loads, '| frames in', OUT);
   await browser.close();
-  const ok = !failed && loads === 2;
+  const ok = !failed && loads === 3;
   console.log(ok ? 'UX PASS: ok' : 'UX PASS: FAIL');
   process.exit(ok ? 0 : 1);
 })();

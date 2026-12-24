@@ -11,7 +11,7 @@ import { landLoad, lastLoad } from './lastLoad';
 export type TabLoad<T> = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; data: T; stale?: boolean };
 
 /**
- * What a tab's page loads from the server (Today, Path, Library: extracted on the third copy). Loads again on retry,
+ * What a tab's page loads from the server (Today, Library). Loads again on retry,
  * on pull to refresh, each time the screen comes back into focus (back from a note or another tab: things have moved)
  * and when the network returns, keeping what it shows until the new answer arrives. Opened again in this run of the
  * app, it starts from what it last showed under `key` (`lastLoad`), not the loading shapes. A reload that fails with a

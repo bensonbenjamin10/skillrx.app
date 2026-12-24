@@ -5,11 +5,13 @@ import { log } from '../../../platform/log';
 import { ListeningTodayService, ProgressService, RecallService } from '../../learning';
 import { planDates, type PlanDates, type PlannableGoal } from '../domain/laid';
 import type { ProfileState } from '../domain/profile';
+import { thisWeekOf } from '../domain/this-week';
 import { todayFrom } from '../domain/today';
 import { type NudgeWin, winOf } from '../domain/wins';
 import type { ReminderSettings } from '../repository/profiles';
 import { firstToday, offDates } from '../domain/weeks';
 import { LaidPlanService, type GoalPreview } from './laid-plan.service';
+import { laidWeeksOf } from './laid-weeks';
 import { PlanSources } from './plan-sources.service';
 import { TasterService } from './taster.service';
 
@@ -87,11 +89,23 @@ export class TodayService {
       offDates: off,
       chosen: firstToday(laid.weeks.kept, laid.weeks.topics, when.today),
     });
+    const weeks = laidWeeksOf(laid, goal, when);
+    const thisWeek = thisWeekOf({
+      plan: laid.plan,
+      today: when.today,
+      start: when.start,
+      exam: { name: goal.exam.name, date: goal.targetDate },
+      dailyMinutes: goal.dailyMinutes,
+      session: today.session?.topic.slug ?? null,
+      weeksLine: weeks.yours?.line ?? null,
+      weeksVersion: weeks.version,
+      setAhead: weeks.ahead,
+    });
     // "Resume listening from <section>" (R1-25 P7, v2 L7): today's topic's place first, so it is asked once the plan
     // has picked the topic. Left out of a goal-switch preview, which does not show it (PR 199 review L2).
     const offered = today.session?.topic.slug ?? today.next?.slug ?? null;
     const won = win ? winOf({ book: win.book, finished: laid.finished, tz: when.tz, day: win.day, active: new Set(active), off }) : null;
-    return { today: { ...today, listening: preview ? null : await this.listeningLine(doctorId, offered, now, laid.finished) }, win: won };
+    return { today: { ...today, thisWeek, listening: preview ? null : await this.listeningLine(doctorId, offered, now, laid.finished) }, win: won };
   }
 
   /** The line only offers to resume: any failure in it is null, never a failed Today (PR 199 review M2). */

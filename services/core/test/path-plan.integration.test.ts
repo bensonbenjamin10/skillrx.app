@@ -133,6 +133,10 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
     const t = await today();
     expect(t.session.topic).toMatchObject({ slug: CAP, minutes: 14 });
     expect(t.progress).toMatchObject({ topicsDone: 0, topicsTotal: 3, week: 1 });
+    // This week on Today (ADR-0036): the second note later today, the third tomorrow, whatever weekday the run falls on.
+    expect(t.thisWeek).toMatchObject({ read: 0, today: [{ slug: AKI, minutes: 14 }], next: { on: addDays(indiaDay(), 1), notes: [{ slug: DKA }] }, rest: [], weeksLine: null, weeksVersion: 0 });
+    expect(t.thisWeek.total).toBe(t.week.days[6].date === indiaDay() ? 2 : 3);
+    expect(t.thisWeek.line).toMatch(/^At 30 min a day you finish all 3 notes on \d+ [A-Z][a-z]{2} \d{4}, about \d+ months before your exit exam\.$/);
     const l = await library();
     for (const n of p.weeks[0].notes as Json[]) expect(l[n.slug]).toMatchObject({ state: n.state, minutes: n.minutes, minutesLeft: n.minutesLeft, planWeek: 1 });
   });

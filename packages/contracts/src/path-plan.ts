@@ -57,7 +57,8 @@ export const PathWeek = z.object({
 export type PathWeek = z.infer<typeof PathWeek>;
 
 /**
- * The Path tab (R1-37): the doctor's whole plan by week, the map that Today is one day of. Every number, date and the
+ * The doctor's whole plan by week (R1-37), the map that Today is one day of. The Path tab drew it until ADR-0036 put
+ * this week on Today; Plan with Rx still counts its weeks by it, and installed apps with that tab still read it. Every number, date and the
  * Rx line are the server's, from the same planner as Today and the Library.
  *
  * `status` is Today's: `ready`, `doneToday`, `noTopics` (nothing is published for the doctor's textbook yet: no weeks),

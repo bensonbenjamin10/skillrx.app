@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { askTip, tipTurn } from './tipTurn';
 
 afterEach(() => {
-  for (const id of ['me', 'library', 'path']) askTip(id, false);
+  for (const id of ['me', 'library', 'search']) askTip(id, false);
 });
 
 describe('one tip at a time', () => {
@@ -23,8 +23,8 @@ describe('one tip at a time', () => {
 
   it('keeps a tab in its place when it asks again while asking', () => {
     askTip('me', true);
-    askTip('path', true);
+    askTip('search', true);
     askTip('me', true);
-    expect(tipTurn()).toBe('path');
+    expect(tipTurn()).toBe('search');
   });
 });

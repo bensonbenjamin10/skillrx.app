@@ -37,7 +37,7 @@ export function withoutRow(settings: WeeksSettings, row: WeeksRow): WeeksSetting
 export const clearedToast = (row: WeeksRow): string =>
   row.kind === 'first' ? `${row.label} is no longer first.` : `${row.label} ${row.run.from === row.run.to ? 'is' : 'are'} back to your daily time.`;
 
-/** The toast after Path's Clear (board "Your weeks cleared"), or when the server cleared nothing (D-67 rule 10). */
+/** The toast after the week card's Clear (board "Your weeks cleared"), or when the server cleared nothing (D-67 rule 10). */
 export const pathClearedToast = (dailyMinutes: number, changed: boolean): string =>
   changed ? `Your weeks are back to ${dailyMinutes} min a day.` : 'Nothing was cleared.';
 
