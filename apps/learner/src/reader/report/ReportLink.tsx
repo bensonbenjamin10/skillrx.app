@@ -30,9 +30,11 @@ export function ReportLink({ report: r }: { report: QuestionReport }) {
   }, [state, writing]);
   if (r.state === 'none') return <Button ref={button} variant="link" label="Report an error" onPress={r.onReport} colors={colors} />;
   const failed = r.state === 'notUndone';
+  const unsent = r.state === 'notSent';
   return (
     <View style={styles.row}>
-      <Text {...announceProps('status', WEB)} style={[styles.said, { color: t.secondary }]}>{failed ? 'Not undone.' : 'Reported.'}</Text>
+      <Text {...announceProps('status', WEB)} style={[styles.said, { color: t.secondary }]}>{unsent ? 'Not sent.' : failed ? 'Not undone.' : 'Reported.'}</Text>
+      {unsent ? <Button ref={button} variant="link" label="Try again" accessibilityLabel="Try to send the report again" onPress={r.onReport} colors={colors} /> : null}
       {r.onUndo ? <Button ref={button} variant="link" label={failed ? 'Try again' : 'Undo'} accessibilityLabel={failed ? 'Try to undo the report again' : 'Undo the report'} disabled={r.state === 'undoing'} onPress={r.onUndo} colors={colors} /> : null}
     </View>
   );

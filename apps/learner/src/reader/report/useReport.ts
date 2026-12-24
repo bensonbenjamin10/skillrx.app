@@ -18,9 +18,9 @@ export interface OpenReport extends ReportDraft {
   fault: ReportFault | null;
 }
 
-/** A question's report, as its link shows it: none yet, kept (with Undo while this note stays open), or an Undo that did not go through. */
+/** A question's report, as its link shows it: none yet, one that failed after she closed it, kept (with Undo while this note stays open), or an Undo that did not go through. */
 export interface QuestionReport {
-  state: 'none' | 'kept' | 'undoing' | 'notUndone';
+  state: 'none' | 'notSent' | 'kept' | 'undoing' | 'notUndone';
   /** Being written now. */
   writing: boolean;
   onReport: () => void;
@@ -76,6 +76,8 @@ export function useReport({ slug, version, reported, say }: Args) {
     (target: ReportDraft['target'], about: string) => {
       const fresh: OpenReport = { id: newAttemptId(), slug, target, what: null, words: '', about, sending: false, fault: null };
       setOpen(fresh);
+      say(null);
+      setKept((all) => (all[target.id]?.state === 'notSent' ? Object.fromEntries(Object.entries(all).filter(([q]) => q !== target.id)) : all));
       if (!doctorId) return;
       void draftStore.load(doctorId).then((all) => {
         const d = all.find((x) => sameTarget(x, fresh));
@@ -83,7 +85,7 @@ export function useReport({ slug, version, reported, say }: Args) {
         if (d) setOpen((o) => (o?.id === fresh.id && !o.what && !o.words ? { ...o, ...d } : o));
       });
     },
-    [slug, doctorId],
+    [slug, doctorId, say],
   );
   const close = useCallback(() => {
     if (now.current) keep(now.current);
@@ -124,10 +126,15 @@ export function useReport({ slug, version, reported, say }: Args) {
       },
       (e: unknown) => {
         keep(r);
+        if (!mine(now.current) && alive.current) {
+          // Closed while it was going: she thinks it went.
+          if (r.target.kind === 'question') setKept((all) => ({ ...all, [r.target.id]: { id: null, state: 'notSent' } }));
+          say({ kind: 'amber', lead: 'Not sent.', text: 'Your report is kept.', action: { label: 'Try again', onPress: () => start(r.target, r.about) }, stays: true });
+        }
         setOpen((o) => (o && mine(o) ? { ...o, sending: false, fault: faultOf(e instanceof ApiCallError ? e.code : null) } : o));
       },
     );
-  }, [client, slug, version, doctorId, keep, say, undoPlace]);
+  }, [client, slug, version, doctorId, keep, say, start, undoPlace]);
 
   const writingOn = open?.target.kind === 'question' ? open.target.id : null;
   const ofQuestion = useCallback(

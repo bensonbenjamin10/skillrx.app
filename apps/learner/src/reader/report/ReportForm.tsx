@@ -15,6 +15,8 @@ const NO_WEB_OUTLINE = WEB ? ({ outlineStyle: 'none' } as unknown as TextStyle) 
 /** Once its sheet has come up (as the explanation's verdict). */
 const FOCUS_AFTER_MS = 350;
 const FOCUS_AGAIN_MS = 750;
+/** Under this height there is no room for the title, the field and Send. */
+const TIGHT = 220;
 
 interface Props {
   report: OpenReport;
@@ -34,6 +36,12 @@ export function ReportForm({ report: r, edit, onSend }: Props) {
   const title = useRef<ComponentRef<typeof Text>>(null);
   // The keyboard takes room from the list, whose last thing is the field she types in: it stays in sight.
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  // A phone on its side with its keyboard up: the title and Send step aside while she types, so she sees her words.
+  const [room, setRoom] = useState(TIGHT);
+  const aside = focused && room < TIGHT ? styles.aside : null;
+  const toField = () => {
+    if (focused) requestAnimationFrame(() => scroll.current?.scrollToEnd({ animated: false }));
+  };
   useEffect(() => {
     const ids = [
       setTimeout(() => focusOn(title.current), FOCUS_AFTER_MS),
@@ -45,10 +53,10 @@ export function ReportForm({ report: r, edit, onSend }: Props) {
   const again = r.fault === 'failed';
   const off = !r.what || r.fault === 'limit' || r.fault === 'gone';
   return (
-    <View style={styles.root}>
-      <Text ref={title} {...TAKES_FOCUS} accessibilityRole="header" style={[styles.title, { color: t.ink }, NO_RING]}>Report an error</Text>
-      <Text numberOfLines={3} style={[styles.about, { color: t.muted }]}>{r.about}</Text>
-      <ScrollView ref={scroll} onLayout={() => focused && scroll.current?.scrollToEnd({ animated: false })} style={styles.middle} contentContainerStyle={styles.middleIn} keyboardShouldPersistTaps="handled" bounces={false}>
+    <View style={styles.root} onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
+      <Text ref={title} {...TAKES_FOCUS} accessibilityRole="header" style={[styles.title, { color: t.ink }, NO_RING, aside]}>Report an error</Text>
+      <ScrollView ref={scroll} onLayout={toField} style={styles.middle} contentContainerStyle={styles.middleIn} keyboardShouldPersistTaps="handled" bounces={false}>
+        <Text numberOfLines={3} style={[styles.about, { color: t.muted }]}>{r.about}</Text>
         <Text style={[styles.label, { color: t.ink }]}>What looks wrong?</Text>
         <View accessibilityRole="radiogroup" accessibilityLabel="What looks wrong?" style={styles.choices}>
           {choicesFor(r.target.kind).map((c) => {
@@ -79,7 +87,7 @@ export function ReportForm({ report: r, edit, onSend }: Props) {
           {r.fault ? faultLine(r.fault, !!r.words.trim()) : 'Please leave out anything about a patient.'}
         </Text>
       </ScrollView>
-      <Button label={r.sending ? 'Sending…' : again ? 'Try again' : 'Send'} busy={r.sending} disabled={off} onPress={onSend} colors={readerButtons(t)} style={styles.send} />
+      <Button label={r.sending ? 'Sending…' : again ? 'Try again' : 'Send'} busy={r.sending} disabled={off} onPress={onSend} colors={readerButtons(t)} style={[styles.send, aside]} />
     </View>
   );
 }
@@ -105,5 +113,6 @@ const styles = StyleSheet.create({
   hint: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, marginTop: 6 },
   fault: { fontFamily: font.uiSemibold },
   send: { marginTop: 'auto' },
+  aside: { display: 'none' },
   pressed: { opacity: 0.6 },
 });

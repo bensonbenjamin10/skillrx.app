@@ -160,7 +160,7 @@ Boards https://claude.ai/artifact/9AXHRjR52QhqJm1mMeXjjv, approved by Benson 24 
 
 | Route | Does |
 | --- | --- |
-| `POST /v1/learning/reports` `{id, slug, version, target: {kind, id}, what, words?}` | Records a report: `{ id, created }`. `id` is the app's: sent again it is the same report, with the later line and words. A question already reported in that version returns the first (`created: false`). A part no longer in the live note is `NOT_FOUND`; more than 20 in 24 hours is `RATE_LIMITED`. Free: the meter is never asked. |
+| `POST /v1/learning/reports` `{id, slug, version, target: {kind, id}, what, words?}` | Records a report: `{ id, created }`. `id` is the app's: sent again it is the same report, with the later line and words. A question already reported in that version (on another device) is that report too, with the later line and words (`created: false`, the first `id`). A part no longer in the live note is `NOT_FOUND`; more than 20 in 24 hours is `RATE_LIMITED`. Free: the meter is never asked. |
 | `DELETE /v1/learning/reports/:id` | Undo: `{ id }`, also when it was already gone. Only her own. |
 | `GET /v1/admin/note-reports` | Admin: grouped by topic, version and target, the newest first: how many reports and doctors, the lines picked, the words. Never a doctor's id. Connector tool `list_note_reports`. |
 
@@ -171,13 +171,16 @@ Boards https://claude.ai/artifact/9AXHRjR52QhqJm1mMeXjjv, approved by Benson 24 
   migration 0064 have none and count only among all doctors.
 - **What is sent.** Whole percents that add up to 100 and the number of doctors to the nearest ten, never a count per
   option. Only for a question she has answered in the note (`others` in the state, or with the answer), so it never
-  gives the answer away. If the count cannot be read it is left out: the verdict never waits on it or fails for it.
+  gives the answer away. If the count cannot be read it is left out: the verdict never fails for it.
+  Only answers graded against the option that is right now count (as `stillApplies`).
 - **On the screen.** The options (`OptionList`: the explanation's Options tab, the margin's fold) say whose answers they
   are, then each option's share, a bar, and why it is right or not. "Report an error" is the last link of a question's
   explanation (`report/ReportLink`), and the last row of Contents for the place she is reading. From the explanation's
   sheet it is written in that sheet and closing it leads back to the same tab; elsewhere it has a sheet of its own.
   What she picks and types is kept on the device until it is sent (`report/draftStore`, deleted on sign-out). A
-  question then says "Reported." with Undo while the note stays open; a report from Contents, a toast with Undo.
+  question then says "Reported." with Undo while the note stays open; a report from Contents, a toast with Undo. One that fails after she closed it says so, with Try again (`say`, `notSent`).
+- **Known limits.** Undo deletes the row, so a first send still on its way when its retry was undone can bring the report
+  back. The shares are counted on each read (R1-270 review: 13 ms a question at 5,000 doctors); keep tallies before that hurts.
 
 ## Listening: spoken answers, resume and the finish (R1-25 P5; ADR-0028; server plan §5, §6, v2 L6)
 

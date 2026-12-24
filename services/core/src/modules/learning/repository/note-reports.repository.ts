@@ -28,7 +28,11 @@ export class DrizzleNoteReports implements NoteReports {
           .from(noteReports)
           .where(and(eq(noteReports.doctorId, r.doctorId), eq(noteReports.topicSlug, r.topicSlug), eq(noteReports.topicVersion, r.topicVersion), eq(noteReports.kind, 'question'), eq(noteReports.targetId, r.target.id)))
           .limit(1);
-        if (first) return { kind: 'existing', id: first.id };
+        if (first) {
+          // Reported on another device: it says "Reported." there with what she just wrote, so that is what is kept.
+          await tx.update(noteReports).set({ what: r.what, words: r.words }).where(eq(noteReports.id, first.id));
+          return { kind: 'existing', id: first.id };
+        }
       }
       const [n] = await tx
         .select({ n: count() })

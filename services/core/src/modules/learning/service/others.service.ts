@@ -19,15 +19,15 @@ export class OthersService {
 
   /** By question id, only those with enough answers. The caller names only questions this doctor has answered. */
   async of(doctorId: string, slug: string, key: AnswerKey, questionIds: readonly string[]): Promise<Record<string, OthersAnswered>> {
-    if (!questionIds.length) return {};
+    const questions = key.questions.filter((q) => questionIds.includes(q.id));
+    if (!questions.length) return {};
     try {
       const { residencyYear } = await this.study.studyOf(doctorId);
-      const tallies = await this.attempts.picks(slug, questionIds, residencyYear);
+      const tallies = await this.attempts.picks(slug, questions, residencyYear);
       return Object.fromEntries(
-        questionIds.flatMap((id) => {
-          const q = key.questions.find((x) => x.id === id);
-          const others = q && othersOf(q.options, tallies.filter((t) => t.questionId === id), residencyYear);
-          return others ? [[id, others] as const] : [];
+        questions.flatMap((q) => {
+          const others = othersOf(q.options, tallies.filter((t) => t.questionId === q.id), residencyYear);
+          return others ? [[q.id, others] as const] : [];
         }),
       );
     } catch {

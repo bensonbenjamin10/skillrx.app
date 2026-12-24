@@ -224,8 +224,8 @@ const listNoteReports = readTool({
   tier: 'read',
   input: z.object({ limit: z.number().int().min(1).max(100).optional() }),
   async run({ api }, { limit }) {
-    const { groups } = await callJson<NoteReportList>(api, { method: 'GET', path: '/v1/admin/note-reports' });
-    const rows = groups.slice(0, limit ?? 30);
+    const { groups } = await callJson<NoteReportList>(api, { method: 'GET', path: '/v1/admin/note-reports', query: { limit: limit ?? 30 } });
+    const rows = groups;
     return {
       summary: rows.length ? `${rows.length} reported place${rows.length === 1 ? '' : 's'}, newest first.` : 'No error has been reported.',
       view: {

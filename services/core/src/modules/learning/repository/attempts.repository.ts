@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { AnswerSource, AttemptPhase, Confidence, OptionKey } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { attempts } from '@skillrx/db/schema/learning';
-import { and, asc, count, eq, gte, inArray, sql } from 'drizzle-orm';
+import { and, asc, count, eq, gte, inArray, isNull, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { CountedAnswer, CountedCheck, NewAttempt, StoredAttempt } from '../domain/model';
 import type { PickTally } from '../domain/others';
@@ -101,13 +101,13 @@ export class DrizzleAttempts implements Attempts {
     return Object.fromEntries(rows.map((r) => [r.questionId, Number(r.n)]));
   }
 
-  async picks(topicSlug: string, questionIds: readonly string[], year: number | null): Promise<PickTally[]> {
-    if (!questionIds.length) return [];
+  async picks(topicSlug: string, questions: readonly { id: string; correct: OptionKey }[], year: number | null): Promise<PickTally[]> {
+    if (!questions.length) return [];
     const db = this.handle.db;
     const first = db
       .selectDistinctOn([attempts.questionId, attempts.doctorId], { questionId: attempts.questionId, chosen: attempts.chosen, residencyYear: attempts.residencyYear })
       .from(attempts)
-      .where(and(eq(attempts.topicSlug, topicSlug), eq(attempts.counted, true), inArray(attempts.questionId, [...questionIds])))
+      .where(and(eq(attempts.topicSlug, topicSlug), eq(attempts.counted, true), or(...questions.map((q) => and(eq(attempts.questionId, q.id), or(isNull(attempts.correctOption), eq(attempts.correctOption, q.correct)))))))
       .orderBy(attempts.questionId, attempts.doctorId, asc(attempts.answeredAt), asc(attempts.createdAt))
       .as('first');
     const rows = await db

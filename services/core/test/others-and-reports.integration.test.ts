@@ -75,11 +75,12 @@ afterAll(async () => {
 });
 
 const state = async (token = phone) => (await call('GET', `${L}/state`, undefined, token)).json;
+const RIGHT: Record<string, string> = Object.fromEntries((fixture.questions as Json[]).map((q) => [q.id, q.correct]));
 /** Answers of `n` doctors who are not signed in here, straight into the table: one counted answer each. */
 const others = async (n: number, chosen: string, year: number | null, questionId = 'q-definition') => {
   for (let i = 0; i < n; i++)
     await sql`insert into learning.attempts (id, doctor_id, topic_slug, topic_version, question_id, phase, chosen, confidence, correct, correct_option, counted, residency_year, answered_at)
-      values (${randomUUID()}, ${randomUUID()}, ${slug}, 1, ${questionId}, 'note', ${chosen}, 'sure', ${chosen === 'B'}, 'B', true, ${year}, now())`;
+      values (${randomUUID()}, ${randomUUID()}, ${slug}, 1, ${questionId}, 'note', ${chosen}, 'sure', ${chosen === RIGHT[questionId]}, ${RIGHT[questionId]!}, true, ${year}, now())`;
 };
 const shares = (o: Json) => Object.fromEntries(o.shares.map((s: Json) => [s.key, s.percent]));
 
@@ -119,6 +120,11 @@ describe('how others answered a question, and reporting an error (R1-270)', () =
     expect(shares((await answer({ questionId: 'q-order', phase: 'note', chosen: 'A', confidence: 'sure' })).json.others)).toEqual({ A: 0, B: 3, C: 97 });
   });
 
+  it('leaves out answers graded against another option', async () => {
+    await sql`update learning.attempts set correct_option = 'B' where topic_slug = ${slug} and question_id = 'q-order' and chosen = 'C'`;
+    expect((await state()).others).not.toHaveProperty('q-order');
+  });
+
   const report = (b: Json, token = phone) => call('POST', '/v1/learning/reports', { id: randomUUID(), slug, version: 1, target: { kind: 'question', id: 'q-definition' }, what: 'fact', ...b }, token);
   const undo = (id: string, token = phone) => call('DELETE', `/v1/learning/reports/${id}`, undefined, token);
 
@@ -127,7 +133,9 @@ describe('how others answered a question, and reporting an error (R1-270)', () =
     expect((await report({ id, words: '  The figure is not the one in the book.  ' })).json).toEqual({ id, created: true });
     expect((await report({ id, words: 'It should be 21.' })).json).toEqual({ id, created: false });
     expect(await sql`select what, words from learning.note_reports where id = ${id}`).toEqual([{ what: 'fact', words: 'It should be 21.' }]);
+    // From another device, under its own id: the same report, saying what she sent last.
     expect((await report({ what: 'answer' })).json).toEqual({ id, created: false });
+    expect(await sql`select what, words from learning.note_reports where id = ${id}`).toEqual([{ what: 'answer', words: null }]);
     expect((await state()).reported).toEqual(['q-definition']);
     expect((await state(other)).reported).toEqual([]);
     // Another doctor can neither take the id nor undo the report.
