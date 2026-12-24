@@ -24,8 +24,10 @@ The reviewed files are already in the repository under `content/`, and the serve
    it answers `CONFLICT`.
 4. **Nothing newer is written over.** A note with another draft open is passed over, and so is a file whose text the
    server held before and moved on from: the repository is behind there, not ahead.
-5. **The card tells links from wording.** For each note it says whether only concepts and their links differ from the
-   live version, compared word for word by the server.
+5. **In bulk, only links load.** The server compares each note with its last published version word for word. New notes
+   and notes where only concepts and their links differ load in bulk. A note whose wording differs may be older than a
+   correction signed off on the server, so it is left out and named, as is one that was withdrawn or discarded; each
+   loads only when an admin names it, and its card says the wording changes.
 
 ## Consequences
 
@@ -33,8 +35,8 @@ The reviewed files are already in the repository under `content/`, and the serve
 - A content change needs a deploy before it can be loaded. Railway builds `core` when `services/core/**` or
   `packages/**` change, not for `content/**` alone, so a content-only merge needs a redeploy of `core` by hand.
 - The server's image must hold `content/`. Without it the routes answer `DEPENDENCY_UNAVAILABLE`.
-- A file edited in the repository from an old copy, whose text was never on the server, reads as `changed`. The card's
-  wording warning is what shows it.
+- A correction made on the server must be brought back to the repository; until then its note is left out of every
+  bulk load, which is how the difference is noticed.
 
 ## Alternatives considered
 

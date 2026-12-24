@@ -131,7 +131,7 @@ describe('an admin loads the repository’s notes as drafts through the connecto
     expect((await press(await tool('publish_topics', { book, note: 'Read in full' }))).structuredContent.view.title).toBe('Done');
   });
 
-  it('a build whose notes only gain links says so, and one that changes words warns', async () => {
+  it('a build whose notes only gain links says so, and one that changes words waits to be named', async () => {
     const reworded = doc(b, 2);
     reworded.topic.title = 'Another title';
     ship([linked(a, 1, `pack-concept-${run}`), reworded]);
@@ -139,7 +139,9 @@ describe('an admin loads the repository’s notes as drafts through the connecto
     expect(list.map((t) => [t.slug, t.state])).toEqual([[a, 'changed'], [b, 'changed']]);
     const asked = await tool('load_topic_drafts', { book });
     expect(text(asked)).toContain('only concepts and their links change · 2 links');
-    expect(text(asked)).toContain(`The wording changes in 1: ${b}`);
+    expect(text(asked)).toContain('Load 1 note');
+    expect(text(asked)).toContain(`Left out ${b}: its wording differs`);
+    expect(text(await tool('load_topic_drafts', { slugs: [b] }))).toContain(`The wording changes in 1: ${b}`);
     expect((await tool('confirm_change', { confirmationId: id(asked) })).structuredContent.view.title).toBe('Done');
     expect((await stored(a)).topic).toMatchObject({ live: { version: 1 }, draft: { version: 2 } });
   });
@@ -156,6 +158,17 @@ describe('an admin loads the repository’s notes as drafts through the connecto
     expect((await press(await tool('publish_topics', { slugs: [a], note: 'Read' }))).structuredContent.view.title).toBe('Done');
     ship([doc(a, 1)]);
     expect(await state()).toBe('earlier');
+    const v2 = (await api('GET', `/v1/admin/content/pack/${a}`)).json;
+    expect((await api('POST', `/v1/admin/content/pack/${a}/draft`, { contentHash: v2.contentHash, liveHash: v2.live.contentHash })).status).toBe(409);
+    // b's correction is signed off, then a build ships b's old words with links added: a new text, and the older one.
+    const corrected = doc(b, 2);
+    corrected.topic.title = 'A corrected title';
+    ship([corrected]);
+    await tool('confirm_change', { confirmationId: id(await tool('load_topic_drafts', { slugs: [b] })) });
+    expect((await press(await tool('publish_topics', { slugs: [b], note: 'Read' }))).structuredContent.view.title).toBe('Done');
+    ship([linked(b, 2, `pack-concept-${run}`)]);
+    expect(await state()).toBe('changed');
+    expect(text(await tool('load_topic_drafts', { book }))).toContain('may be the newer one');
   });
 
   it('refuses a load when the build or the live version moved since the preview, and anyone but an admin', async () => {

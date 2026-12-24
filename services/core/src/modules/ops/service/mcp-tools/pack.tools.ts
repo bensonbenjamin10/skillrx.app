@@ -38,11 +38,23 @@ export function passedOver(topics: PackTopic[], slugs: string[] = []): string[] 
 
 /** What a note's load changes for a reader, in a few words. */
 export const loadLine = (d: PackTopicDetail): string => {
-  const what = d.onlyConcepts === null ? 'nothing live now' : d.onlyConcepts ? 'only concepts and their links change' : `WORDING CHANGES (${d.changes?.added.length ?? 0} blocks added, ${d.changes?.removed.length ?? 0} removed)`;
-  return `${d.title} · ${what} · ${d.links} link${d.links === 1 ? '' : 's'}, teaches ${d.concepts?.declared.length ?? 0} · ${shortHash(d.contentHash)}`;
+  const gone = d.learnerState === 'withdrawn' ? 'WITHDRAWN from learners now · ' : '';
+  const what = d.onlyConcepts === null ? 'never published' : d.onlyConcepts ? 'only concepts and their links change' : `WORDING CHANGES (${d.changes?.added.length ?? 0} blocks added, ${d.changes?.removed.length ?? 0} removed)`;
+  return `${d.title} · ${gone}${what} · ${d.links} link${d.links === 1 ? '' : 's'}, teaches ${d.concepts?.declared.length ?? 0} · ${shortHash(d.contentHash)}`;
 };
 
-async function collect(api: ApiCaller, queue: PackTopic[], limit: number) {
+/**
+ * Why a bulk load leaves a note for its own decision: the server may hold the newer words (a correction signed off
+ * there), or someone took the note away. Naming it in `slugs` is that decision.
+ */
+export function needsNaming(d: PackTopicDetail): string | null {
+  if (d.state === 'new') return null;
+  if (d.learnerState === 'withdrawn') return 'it was withdrawn from learners: name it in slugs to load it again';
+  if (d.learnerState === 'unpublished') return 'its earlier drafts were discarded: name it in slugs to load it';
+  return d.onlyConcepts ? null : 'its wording differs from the live version, which may be the newer one: compare them, then name it in slugs';
+}
+
+async function collect(api: ApiCaller, queue: PackTopic[], limit: number, named: boolean) {
   const picked: PackTopicDetail[] = [];
   const leftOut: string[] = [];
   let read = 0;
@@ -50,7 +62,9 @@ async function collect(api: ApiCaller, queue: PackTopic[], limit: number) {
     const next = queue.slice(read, read + Math.min(READS_AT_ONCE, limit - picked.length));
     read += next.length;
     for (const d of await Promise.all(next.map((t) => callJson<PackTopicDetail>(api, { method: 'GET', path: `${A}/${seg(t.slug)}` })))) {
-      if (d.issues.length) leftOut.push(`${d.slug}: ${d.issues[0]!.path}: ${d.issues[0]!.message}`);
+      const why = named ? null : needsNaming(d);
+      if (why) leftOut.push(`${d.slug}: ${why}`);
+      else if (d.issues.length) leftOut.push(`${d.slug}: ${d.issues[0]!.path}: ${d.issues[0]!.message}`);
       else picked.push(d);
     }
   }
@@ -61,7 +75,7 @@ const loadDrafts = writeTool({
   name: 'load_topic_drafts',
   title: 'Load notes from the repository as drafts',
   description:
-    `Loads up to ${MAX_LOAD} reviewed notes from the repository’s content folder, as this server ships it, as drafts: for a change merged across many notes, when nobody should resend whole documents. It takes the notes that differ from what is stored, in book order; narrow it with book or slugs, set some aside with except. The card says for each note whether only concept links change or the wording does. A note with a draft open is never overwritten. Learners see nothing until publish_topics. Run it again for the next batch. This only PREVIEWS the change; nothing changes until the admin confirms.`,
+    `Loads up to ${MAX_LOAD} reviewed notes from the repository’s content folder, as this server ships it, as drafts: for a change merged across many notes, when nobody should resend whole documents. It takes the notes that differ from what is stored, in book order; narrow it with book or slugs, set some aside with except. In bulk it loads new notes and those where only concept links change; one whose wording differs from the live version, or that was withdrawn, is left out and named, and loads only when named in slugs. A note with a draft open is never overwritten. Learners see nothing until publish_topics. Run it again for the next batch. This only PREVIEWS the change; nothing changes until the admin confirms.`,
   capability: 'content.write',
   tier: 'draft',
   input: z.object({
@@ -75,7 +89,7 @@ const loadDrafts = writeTool({
     const queue = toLoad(topics, input);
     const passed = passedOver(topics, input.slugs);
     if (!queue.length) throw new ToolRefusal('MCP_NOTHING_TO_LOAD', `No note there differs from what is stored.${passed.length ? ` ${capList(passed).join('; ')}.` : ''}`);
-    const { picked, leftOut, read } = await collect(api, queue, input.limit ?? MAX_LOAD);
+    const { picked, leftOut, read } = await collect(api, queue, input.limit ?? MAX_LOAD, Boolean(input.slugs?.length));
     if (!picked.length) throw new ToolRefusal('MCP_NOTHING_TO_LOAD', `None of the ${read} note(s) read can be loaded: ${capList(leftOut).join('; ')}`);
     const reworded = picked.filter((d) => d.onlyConcepts === false);
     return {
@@ -90,6 +104,7 @@ const loadDrafts = writeTool({
         ...capList(leftOut.map((l) => `Left out ${l}.`)),
         ...capList(passed.map((p) => `Not loaded: ${p}.`)),
         ...(unreadable.length ? [`${unreadable.length} file(s) do not pass this server’s rules: ${capList(unreadable, 5).join(', ')}.`] : []),
+        'If a step is refused, the batch stops there: ask again for the rest.',
       ],
       undo: 'discard_topic_draft removes a draft.',
       steps: picked.map((d) => ({

@@ -1,6 +1,6 @@
 import type { PackState, PackTopic, PackTopicDetail } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { loadLine, passedOver, toLoad } from './pack.tools';
+import { loadLine, needsNaming, passedOver, toLoad } from './pack.tools';
 
 const t = (slug: string, state: PackState, book = 'harrisons-21e'): PackTopic => ({ slug, title: slug, book, chapter: 1, order: 0, contentHash: 'a'.repeat(64), state });
 const pack = [t('a', 'changed'), t('b', 'new', 'other-book'), t('c', 'live'), t('d', 'waiting'), t('e', 'draft_open'), t('f', 'earlier'), t('g', 'changed')];
@@ -22,10 +22,18 @@ describe('which pack notes a load takes', () => {
 });
 
 describe('a note’s line on the card', () => {
-  const d = (over: Partial<PackTopicDetail>) => ({ ...t('a', 'changed'), live: null, onlyConcepts: null, links: 1, blocks: 3, issues: [], changes: { kept: [], added: [], removed: ['b-1'] }, concepts: null, ...over }) as PackTopicDetail;
+  const d = (over: Partial<PackTopicDetail>) => ({ ...t('a', 'changed'), live: null, learnerState: 'live', onlyConcepts: null, links: 1, blocks: 3, issues: [], changes: { kept: [], added: [], removed: ['b-1'] }, concepts: null, ...over }) as PackTopicDetail;
   it('tells links from wording', () => {
     expect(loadLine(d({ onlyConcepts: true }))).toContain('only concepts and their links change');
     expect(loadLine(d({ onlyConcepts: false }))).toContain('WORDING CHANGES (0 blocks added, 1 removed)');
-    expect(loadLine(d({}))).toContain('nothing live now');
+    expect(loadLine(d({}))).toContain('never published');
+    expect(loadLine(d({ learnerState: 'withdrawn', onlyConcepts: true }))).toContain('WITHDRAWN');
+  });
+  it('a bulk load takes new notes and links only; the rest waits to be named', () => {
+    expect(needsNaming(d({ state: 'new', learnerState: 'unpublished' }))).toBeNull();
+    expect(needsNaming(d({ onlyConcepts: true }))).toBeNull();
+    expect(needsNaming(d({ onlyConcepts: false }))).toContain('may be the newer one');
+    expect(needsNaming(d({ learnerState: 'withdrawn', onlyConcepts: true }))).toContain('withdrawn');
+    expect(needsNaming(d({ learnerState: 'unpublished' }))).toContain('discarded');
   });
 });

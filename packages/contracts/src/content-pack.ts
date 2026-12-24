@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { Slug } from './content-blocks';
-import { AdminDraft, BlockIdChanges, ContentHash, ImportIssue, SlugParams } from './content';
+import { AdminDraft, BlockIdChanges, ContentHash, ImportIssue, LearnerState, SlugParams } from './content';
 import { ConceptCheck } from './concepts';
 import { route } from './route';
 
@@ -37,7 +37,8 @@ export type PackList = z.infer<typeof PackList>;
 export const PackTopicDetail = PackTopic.extend({
   /** The live version it would replace: its number and hash. Null when nothing is live. */
   live: z.object({ version: z.number().int(), contentHash: ContentHash }).nullable(),
-  /** True when only concepts, concept links and the concepts questions name differ from the live version; null when nothing is live. */
+  learnerState: LearnerState,
+  /** Against the last published version, live or since withdrawn: true when only concepts, concept links and the concepts questions name differ; null when none was published. */
   onlyConcepts: z.boolean().nullable(),
   /** Concept links in the note. */
   links: z.number().int().min(0),
@@ -50,7 +51,7 @@ export const PackTopicDetail = PackTopic.extend({
 });
 export type PackTopicDetail = z.infer<typeof PackTopicDetail>;
 
-/** The hash and the live hash the preview showed: a different build, or a note signed off since, answers `409 CONFLICT`. */
+/** The hash and the live hash the preview showed: a different build, a note signed off since, or a note whose state is not `new` or `changed` answers `409 CONFLICT`. */
 export const PackLoadBody = z.object({ contentHash: ContentHash, liveHash: ContentHash.nullable() }).strict();
 export type PackLoadBody = z.infer<typeof PackLoadBody>;
 
