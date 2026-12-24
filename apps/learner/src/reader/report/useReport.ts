@@ -54,6 +54,8 @@ export function useReport({ slug, version, reported, say }: Args) {
   const now = useRef(open);
   now.current = open;
   const alive = useRef(true);
+  /** Sends on their way by report id, and the ids that went through: one that fails late says nothing of a report that was kept. */
+  const sends = useRef({ going: new Map<string, number>(), through: new Set<string>() });
 
   const keep = useCallback((d: OpenReport) => void (doctorId && draftStore.update(doctorId, (all) => withDraft(all, { id: d.id, slug: d.slug, target: d.target, what: d.what, words: d.words }))), [doctorId]);
   // Kept shortly after she stops typing, and at once as the report closes or the note is left.
@@ -115,8 +117,14 @@ export function useReport({ slug, version, reported, say }: Args) {
     const mine = (o: OpenReport | null) => o?.id === r.id;
     const typed = r.words.trim();
     setOpen({ ...r, sending: true, fault: null });
+    const { going, through } = sends.current;
+    going.set(r.id, (going.get(r.id) ?? 0) + 1);
+    const back = () => going.set(r.id, (going.get(r.id) ?? 1) - 1);
     client.noteReports.report({ id: r.id, slug, version, target: r.target, what: r.what, ...(typed ? { words: typed } : {}) }).then(
       ({ id }) => {
+        back();
+        if (through.has(r.id)) return;
+        through.add(r.id);
         if (doctorId) void draftStore.update(doctorId, (all) => withoutDraft(all, r));
         // Before the report closes, so nothing keeps the draft again.
         if (mine(now.current)) now.current = null;
@@ -125,6 +133,8 @@ export function useReport({ slug, version, reported, say }: Args) {
         else if (alive.current) say({ kind: 'toast', text: 'Reported. Thank you.', action: { label: 'Undo', onPress: () => undoPlace(id) } });
       },
       (e: unknown) => {
+        back();
+        if (through.has(r.id) || going.get(r.id)) return;
         keep(r);
         if (!mine(now.current) && alive.current) {
           // Closed while it was going: she thinks it went.

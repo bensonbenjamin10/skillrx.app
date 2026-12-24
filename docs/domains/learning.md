@@ -179,7 +179,8 @@ Boards https://claude.ai/artifact/9AXHRjR52QhqJm1mMeXjjv, approved by Benson 24 
   sheet it is written in that sheet and closing it leads back to the same tab; elsewhere it has a sheet of its own.
   What she picks and types is kept on the device until it is sent (`report/draftStore`, deleted on sign-out). A
   question then says "Reported." with Undo while the note stays open; a report from Contents, a toast with Undo. One that fails after she closed it says so, with Try again (`say`, `notSent`).
-- **Known limits.** Undo deletes the row, so a first send still on its way when its retry was undone can bring the report
+- **Known limits.** Wrong options that change places under a kept question id are not caught: give such a question a new
+  id, as for a changed answer. Undo deletes the row, so a first send still on its way when its retry was undone can bring the report
   back. The shares are counted on each read (R1-270 review: 13 ms a question at 5,000 doctors); keep tallies before that hurts.
 
 ## Listening: spoken answers, resume and the finish (R1-25 P5; ADR-0028; server plan §5, §6, v2 L6)

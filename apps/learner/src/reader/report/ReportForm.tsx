@@ -55,7 +55,7 @@ export function ReportForm({ report: r, edit, onSend }: Props) {
   return (
     <View style={styles.root} onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
       <Text ref={title} {...TAKES_FOCUS} accessibilityRole="header" style={[styles.title, { color: t.ink }, NO_RING, aside]}>Report an error</Text>
-      <ScrollView ref={scroll} onLayout={toField} style={styles.middle} contentContainerStyle={styles.middleIn} keyboardShouldPersistTaps="handled" bounces={false}>
+      <ScrollView ref={scroll} onLayout={toField} style={styles.middle} contentContainerStyle={[styles.middleIn, aside && styles.besideClose]} keyboardShouldPersistTaps="handled" bounces={false}>
         <Text numberOfLines={3} style={[styles.about, { color: t.muted }]}>{r.about}</Text>
         <Text style={[styles.label, { color: t.ink }]}>What looks wrong?</Text>
         <View accessibilityRole="radiogroup" accessibilityLabel="What looks wrong?" style={styles.choices}>
@@ -100,6 +100,8 @@ const styles = StyleSheet.create({
   // Room at the sides, so a focus ring is not cut by the scroller's edge.
   middle: { flexGrow: 0, flexShrink: 1, marginHorizontal: -4, marginBottom: 18 },
   middleIn: { paddingHorizontal: 4 },
+  // With the title away the field comes up beside the sheet's ✕.
+  besideClose: { paddingRight: 48 },
   label: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   choices: { marginTop: 4 },
   choice: { minHeight: touchTarget + 2, flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: 1 },

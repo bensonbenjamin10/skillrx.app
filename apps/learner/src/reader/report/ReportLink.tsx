@@ -23,8 +23,10 @@ export function ReportLink({ report: r }: { report: QuestionReport }) {
   useEffect(() => {
     const before = was.current;
     was.current = { state, writing };
-    // Sent, undone, or the report closed: not as it opens, nor while an Undo is on its way.
-    if ((before.state === state && before.writing === writing) || writing || state === 'undoing') return;
+    // Only for what she just did here: the report closed (sent or not), or her Undo came back. A send that ends after she
+    // closed it finds her reading, and the line is said without moving her.
+    const closed = before.writing && !writing;
+    if (!closed && (before.state !== 'undoing' || state === 'undoing')) return;
     const id = setTimeout(() => focusOn(button.current), FOCUS_AFTER_MS);
     return () => clearTimeout(id);
   }, [state, writing]);
