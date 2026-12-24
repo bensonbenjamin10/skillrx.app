@@ -1,0 +1,2125 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "protphys-dosimetry-qa",
+    "title": "Proton dosimetry and QA: beam range terms, TRS-398 calibration, the scanning nozzle and machine and patient QA",
+    "book": "perez-brady-8e",
+    "chapter": 11,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 31
+      },
+      {
+        "segment": "practice",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "TRS-398 proton calibration",
+      "Proton beam calibration",
+      "Residual range",
+      "Faraday cup proton",
+      "AAPM TG-224",
+      "Proton patient-specific QA",
+      "Proton nozzle range shifter"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1014,
+      "to": 1046
+    },
+    "guidelines": [
+      "IAEA TRS-398: Absorbed dose determination in external beam radiotherapy (2000; Rev. 1, 2024)",
+      "ICRU Report 78: Prescribing, recording and reporting proton-beam therapy (2007)",
+      "ICRU Report 90: Key data for ionizing-radiation dosimetry (2016)",
+      "AAPM TG-224: Comprehensive proton therapy machine quality assurance (Arjomandy et al., Med Phys 2019)",
+      "AAPM TG-185: Clinical commissioning of intensity-modulated proton therapy systems (Farr et al., Med Phys 2021)",
+      "Atomic Energy (Radiation Protection) Rules, 2004 (AERB)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-ppd-kq",
+    "q-ppd-rbe"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ppd-beam",
+      "level": 1,
+      "text": "Describing a proton beam: range, straggling, scatter and small fields",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-scope",
+      "content": [
+        {
+          "text": "This note is the physicist's side of proton therapy: how a beam is described, measured, calibrated, delivered and checked. The Bragg peak itself, the SOBP, LET and the RBE of 1.1 are taught in \"Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty\"; accelerators, scattering versus scanning and IMPT planning are in \"Delivering particle therapy: accelerators, pencil-beam scanning and IMPT, carbon and helium ions, neutrons, BNCT and FLASH\". Here we pick up what those notes leave out: "
+        },
+        {
+          "text": "the numbers a physicist measures and the tests that keep them true",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-interactions",
+      "content": [
+        {
+          "text": "Three things happen to a proton in tissue, and each leaves a mark on the dose. "
+        },
+        {
+          "text": "Collisions with atomic electrons",
+          "bold": true
+        },
+        {
+          "text": " take away energy in many small steps; their rate rises as the proton slows, which builds the Bragg peak. "
+        },
+        {
+          "text": "Nuclear interactions",
+          "bold": true
+        },
+        {
+          "text": " remove about 1% of the protons per centimetre of water (roughly a fifth of them over a 20 cm range), turning their energy into secondary protons, neutrons and gamma rays: they lower the peak relative to the entrance and create a "
+        },
+        {
+          "text": "low-dose halo",
+          "bold": true
+        },
+        {
+          "text": " around the beam. Some of these reactions emit "
+        },
+        {
+          "text": "prompt gammas",
+          "bold": true
+        },
+        {
+          "text": " and leave "
+        },
+        {
+          "text": "positron emitters",
+          "bold": true
+        },
+        {
+          "text": ", the signals used for in-vivo range checks. "
+        },
+        {
+          "text": "Multiple Coulomb scattering",
+          "bold": true
+        },
+        {
+          "text": " off nuclei costs almost no energy but steadily widens the beam."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ppd-range-table",
+      "caption": "The words a proton physicist uses for depth",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "What it means",
+        "Where you meet it"
+      ],
+      "rows": [
+        {
+          "id": "r-ppd-r80",
+          "cells": [
+            [
+              {
+                "text": "R80",
+                "bold": true
+              },
+              {
+                "text": " (distal 80% depth)"
+              }
+            ],
+            [
+              {
+                "text": "Depth on the far side of the peak where dose has fallen to 80% of maximum; it sits close to the mean depth at which protons stop"
+              }
+            ],
+            [
+              {
+                "text": "Physics papers and beam models; the most physically meaningful \"range\""
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-r90",
+          "cells": [
+            [
+              {
+                "text": "R90",
+                "bold": true
+              },
+              {
+                "text": " (distal 90% depth)"
+              }
+            ],
+            [
+              {
+                "text": "Depth where the distal dose falls to 90%; slightly shallower than R80"
+              }
+            ],
+            [
+              {
+                "text": "Most clinics state beam range and prescribe coverage this way"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-rp",
+          "cells": [
+            [
+              {
+                "text": "Practical range, Rp",
+                "bold": true
+              },
+              {
+                "text": " (distal 10%)"
+              }
+            ],
+            [
+              {
+                "text": "Depth where the dose beyond the peak falls to 10% of maximum"
+              }
+            ],
+            [
+              {
+                "text": "The TRS-398 calibration code"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-rres",
+          "cells": [
+            [
+              {
+                "text": "Residual range, Rres",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Rp minus the measurement depth: how far the protons still have to travel"
+              }
+            ],
+            [
+              {
+                "text": "TRS-398 uses it to choose the beam-quality factor kQ"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-mod",
+          "cells": [
+            [
+              {
+                "text": "Modulation width",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Length of the flat top of an SOBP, between proximal and distal reference levels (definitions differ between centres)"
+              }
+            ],
+            [
+              {
+                "text": "Scattered-beam prescriptions and output factors"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-wet",
+          "cells": [
+            [
+              {
+                "text": "Water-equivalent thickness (WET)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The thickness of water that would take the same energy out of the beam as a given material"
+              }
+            ],
+            [
+              {
+                "text": "Range shifters, couch tops, immobilisation and patient path lengths"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-energy",
+      "content": [
+        {
+          "text": "Range is set by energy and follows a power law: in water, range in cm is roughly "
+        },
+        {
+          "text": "0.0022 × E^1.77",
+          "bold": true
+        },
+        {
+          "text": " with E in MeV (the Bragg-Kleeman rule, as fitted by Bortfeld). Two anchor points are worth knowing: "
+        },
+        {
+          "text": "about 70 MeV reaches about 4 cm",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "about 230 MeV reaches about 33 cm",
+          "bold": true
+        },
+        {
+          "text": ". Most clinical machines span roughly 70 to 230-250 MeV. Because range grows faster than energy, the last few centimetres of depth cost the most energy, and targets shallower than about 4 cm need a plastic "
+        },
+        {
+          "text": "range shifter",
+          "bold": true
+        },
+        {
+          "text": " in the beam."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-straggle",
+      "content": [
+        {
+          "text": "Protons of one starting energy do not all stop at one depth: each takes a slightly different random sequence of collisions ("
+        },
+        {
+          "text": "range straggling",
+          "bold": true
+        },
+        {
+          "text": "). The spread grows roughly in proportion to the range, so a deep beam has a "
+        },
+        {
+          "text": "softer distal fall-off",
+          "bold": true
+        },
+        {
+          "text": " than a shallow one, and any energy spread in the beam from the machine adds to it. Practically: a 25 cm beam cannot have as sharp a distal edge as a 5 cm beam, which is one reason deep targets get less benefit from the \"sharp\" Bragg peak."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-smallfield",
+      "content": [
+        {
+          "text": "Scatter matters most in "
+        },
+        {
+          "text": "small fields",
+          "bold": true
+        },
+        {
+          "text": ". Protons scattered out of the central axis are normally replaced by protons scattered in from neighbouring parts of the field. In a narrow field there are no neighbours, so the axis loses dose with depth. For a field under about 1 cm across at a range beyond about 10 cm, the "
+        },
+        {
+          "text": "Bragg peak can disappear from the central axis altogether",
+          "bold": true
+        },
+        {
+          "text": ", and the output per monitor unit falls. Small fields (eye, radiosurgery, narrow skull base boosts) therefore need their own measurements and a dose engine that models scatter well."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ppd-small-pearl",
+      "content": [
+        {
+          "text": "Small and deep is where the proton advantage quietly erodes.",
+          "bold": true
+        },
+        {
+          "text": " Loss of lateral equilibrium flattens the peak, straggling softens the distal edge and the lateral penumbra widens with depth. Check the measured depth dose of the actual field size, not the broad-beam curve."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ppd-q-small",
+      "questionId": "q-ppd-small"
+    },
+    {
+      "type": "heading",
+      "id": "h-ppd-calib",
+      "level": 1,
+      "text": "Absolute dose: Faraday cups, calorimeters and the TRS-398 calibration",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-chain",
+      "content": [
+        {
+          "text": "Standards laboratories do not routinely calibrate chambers in proton beams. As for photons, the dose chain starts with an ionisation chamber that a standards laboratory has calibrated in "
+        },
+        {
+          "text": "absorbed dose to water in a cobalt-60 beam",
+          "bold": true
+        },
+        {
+          "text": ". The clinic then uses it in its proton beam under a code of practice that corrects for the difference between cobalt-60 and protons. Two other instruments sit beside the chamber. A "
+        },
+        {
+          "text": "Faraday cup",
+          "bold": true
+        },
+        {
+          "text": " counts the charge of the protons that stop in it, which gives the number of protons; dose follows from fluence times the stopping power, so its accuracy depends on stopping-power data and on suppressing stray electrons. A "
+        },
+        {
+          "text": "calorimeter",
+          "bold": true
+        },
+        {
+          "text": " measures the tiny temperature rise that dose produces and is the most direct method; national laboratories have built graphite and water calorimeters for proton beams, though TRS-398 Rev. 1 notes that no primary standard of absorbed dose to water in proton beams is yet available. In daily clinical work the "
+        },
+        {
+          "text": "chamber is the instrument of record",
+          "bold": true
+        },
+        {
+          "text": "; the cup is used mainly to relate monitor units to proton numbers in scanned beams."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-formula",
+      "content": [
+        {
+          "text": "The IAEA code of practice "
+        },
+        {
+          "text": "TRS-398",
+          "bold": true
+        },
+        {
+          "text": " (which ICRU Report 78 adopts for protons) gives the dose to water at the reference point as "
+        },
+        {
+          "text": "Dw,Q = MQ × ND,w,Q0 × kQ,Q0",
+          "bold": true
+        },
+        {
+          "text": ". MQ is the chamber reading corrected for "
+        },
+        {
+          "text": "temperature and pressure, polarity, and ion recombination",
+          "bold": true
+        },
+        {
+          "text": "; ND,w,Q0 is the cobalt-60 calibration coefficient; and "
+        },
+        {
+          "text": "kQ,Q0",
+          "bold": true
+        },
+        {
+          "text": " converts from cobalt-60 to the proton beam. For protons kQ is "
+        },
+        {
+          "text": "calculated, not measured",
+          "bold": true
+        },
+        {
+          "text": ", from water-to-air stopping-power ratios, the energy needed to make an ion pair in air and chamber perturbation factors. The beam quality index is the "
+        },
+        {
+          "text": "residual range",
+          "bold": true
+        },
+        {
+          "text": " at the measurement point: the further the protons still have to go, the closer their spectrum is to a clean high-energy beam."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ppd-ref-table",
+      "caption": "Reference conditions for a proton calibration (TRS-398, with the reasons)",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Requirement",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-ppd-ch",
+          "cells": [
+            [
+              {
+                "text": "Chamber"
+              }
+            ],
+            [
+              {
+                "text": "Cylindrical (Farmer type) or plane-parallel; plane-parallel when the residual range is very small (under about 0.5 g/cm²)"
+              }
+            ],
+            [
+              {
+                "text": "Cylindrical chambers have the best-known kQ; very near the end of range the gradient is too steep for them"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-depth",
+          "cells": [
+            [
+              {
+                "text": "Depth"
+              }
+            ],
+            [
+              {
+                "text": "Middle of the SOBP"
+              }
+            ],
+            [
+              {
+                "text": "Flat dose: small positioning errors barely change the reading"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-field",
+          "cells": [
+            [
+              {
+                "text": "Field"
+              }
+            ],
+            [
+              {
+                "text": "At least 10 × 10 cm²"
+              }
+            ],
+            [
+              {
+                "text": "Enough lateral scatter equilibrium; halo and volume-averaging effects become small"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-mod",
+          "cells": [
+            [
+              {
+                "text": "Modulation"
+              }
+            ],
+            [
+              {
+                "text": "Wide, about 10 cm (so the residual range at mid-SOBP is about 5 cm, as the 8e chapter suggests)"
+              }
+            ],
+            [
+              {
+                "text": "A broad plateau around the chamber"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-scan",
+          "cells": [
+            [
+              {
+                "text": "Scanned beams"
+              }
+            ],
+            [
+              {
+                "text": "A uniform single-energy layer of spots, large enough for lateral equilibrium, measured in its plateau at 2 g/cm² depth (1 g/cm² if Rp is under 5 g/cm²); a plane-parallel chamber unless Rres is at least 15 g/cm²; the middle of a uniform volume is also allowed (TRS-398 Rev. 1, 2024)"
+              }
+            ],
+            [
+              {
+                "text": "Scanned beams have no fixed SOBP; Rev. 1 added explicit conditions and updated data for them"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-rev1",
+      "content": [
+        {
+          "text": "The 8e chapter cites the original TRS-398 (2000). "
+        },
+        {
+          "text": "TRS-398 was revised in 2024 (Rev. 1)",
+          "bold": true
+        },
+        {
+          "text": ": it adopts the newer key data of ICRU Report 90 (stopping powers and the energy per ion pair in air), updates the kQ tables, and adds reference conditions for scanned proton beams. New calibrations should use the Rev. 1 tables; a centre switching codes should expect a "
+        },
+        {
+          "text": "small, documented change in output",
+          "bold": true
+        },
+        {
+          "text": " and record it. The combined standard uncertainty of a chamber-based proton calibration is about "
+        },
+        {
+          "text": "1.7%",
+          "bold": true
+        },
+        {
+          "text": " in the Rev. 1 estimate, larger than the about 1% for megavoltage photons, mainly because kQ has to be calculated."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-recomb",
+      "content": [
+        {
+          "text": "Two corrections behave differently in scanned beams. "
+        },
+        {
+          "text": "Ion recombination",
+          "bold": true
+        },
+        {
+          "text": ": inside a spot the instantaneous dose rate is far higher than in a scattered field, so more ions recombine before they are collected. Measure it (for example by the two-voltage method), use a chamber designed for high dose rates, or lower the beam current for calibration. "
+        },
+        {
+          "text": "Field size and halo",
+          "bold": true
+        },
+        {
+          "text": ": the low-dose halo of each spot reaches several centimetres, so the dose at the centre of a field depends on how many spots surround it; a small chamber in a small field misses it. Depth doses of single spots are therefore measured with "
+        },
+        {
+          "text": "large-area plane-parallel (\"Bragg peak\") chambers",
+          "bold": true
+        },
+        {
+          "text": " wide enough to catch the halo."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-mu",
+      "content": [
+        {
+          "text": "What a "
+        },
+        {
+          "text": "monitor unit",
+          "bold": true
+        },
+        {
+          "text": " means depends on the delivery. In a "
+        },
+        {
+          "text": "scattered beam",
+          "bold": true
+        },
+        {
+          "text": " the dose per MU at the reference point changes with range, modulation width, field size, air gap and source distance, so each field needs an output factor: centres either measure every field or use a validated output model. In "
+        },
+        {
+          "text": "pencil-beam scanning",
+          "bold": true
+        },
+        {
+          "text": " an MU is a fixed charge collected in the nozzle monitor chamber; how many protons that represents depends on energy, because slower protons ionise more. Commissioning therefore ties MU to proton number (often with a Faraday cup or by measuring the integral dose of a single spot), and the planning system converts spot weights to MU with that calibration."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ppd-rbe-trap",
+      "title": "Where people go wrong: putting the 1.1 in twice",
+      "content": [
+        {
+          "text": "The machine is calibrated in "
+        },
+        {
+          "text": "physical gray",
+          "bold": true
+        },
+        {
+          "text": ". The RBE factor of 1.1 belongs to the "
+        },
+        {
+          "text": "prescription and the planning system",
+          "bold": true
+        },
+        {
+          "text": ", which turn a prescription in Gy (RBE) into physical dose (2 Gy (RBE) = about 1.82 Gy physical). If a physicist also scales the output by 1.1, or a second-check tool applies it again, every patient is off by 10%. Report both quantities, as ICRU Report 78 asks: the RBE-weighted dose in Gy (RBE) and the absorbed dose in Gy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ppd-q-kq",
+      "questionId": "q-ppd-kq"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ppd-lesson",
+      "title": "Calibrate a proton beam by hand with TRS-398",
+      "minutes": 6,
+      "reason": "The calibration equation, the residual range and the place of the 1.1 are learnt by putting one set of numbers through them. It is also the independent hand check a physicist makes before signing off a new calibration.",
+      "intro": "Take one chamber reading in a scattered proton field through to cGy per MU, then decide what it means for a patient.",
+      "case": [
+        {
+          "text": "A Farmer-type chamber with a cobalt-60 calibration coefficient of "
+        },
+        {
+          "text": "ND,w = 0.0540 Gy/nC",
+          "bold": true
+        },
+        {
+          "text": " sits in water at "
+        },
+        {
+          "text": "15 g/cm²",
+          "bold": true
+        },
+        {
+          "text": " depth, the middle of a 10 cm SOBP whose "
+        },
+        {
+          "text": "practical range Rp is 20 g/cm²",
+          "bold": true
+        },
+        {
+          "text": ", in a 10 × 10 cm² field. For "
+        },
+        {
+          "text": "100 MU",
+          "bold": true
+        },
+        {
+          "text": " it reads "
+        },
+        {
+          "text": "18.00 nC",
+          "bold": true
+        },
+        {
+          "text": " at "
+        },
+        {
+          "text": "25.0 °C and 100.0 kPa",
+          "bold": true
+        },
+        {
+          "text": " (calibration reference 20 °C, 101.325 kPa). Measured kpol = 1.000 and ks = 1.005. From the TRS-398 table for this chamber at the residual range you will find, "
+        },
+        {
+          "text": "kQ = 1.032",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-ppd-rres",
+          "prompt": "Which residual range do you look up kQ for?",
+          "hint": "Residual range is measured from the measurement point to the practical range.",
+          "why": "Rres = Rp minus depth = 20 minus 15 = **5 g/cm²**. The quality index is how much travel the protons have left at the chamber, not the beam energy or the SOBP width.",
+          "options": [
+            {
+              "id": "op-rres-5",
+              "text": "5 g/cm²",
+              "right": true
+            },
+            {
+              "id": "op-rres-15",
+              "text": "15 g/cm²",
+              "why": "That is the depth of the chamber, not the distance left to the end of range."
+            },
+            {
+              "id": "op-rres-20",
+              "text": "20 g/cm²",
+              "why": "That is the practical range itself; it would describe a chamber at the surface."
+            },
+            {
+              "id": "op-rres-10",
+              "text": "10 g/cm²",
+              "why": "That is the modulation width, which is not the TRS-398 quality index."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-ppd-ktp",
+          "prompt": "Correct the reading for temperature and pressure, polarity and recombination.",
+          "why": "kTP = [(273.2 + 25.0) / (273.2 + 20.0)] × (101.325 / 100.0) = 1.0171 × 1.0133 = **1.0305**. Warmer air and lower pressure mean fewer air molecules in the cavity, so the raw reading is low and the factor is above 1.",
+          "answer": "M = 18.00 × 1.0305 × 1.000 × 1.005 = **about 18.64 nC** for 100 MU."
+        },
+        {
+          "kind": "pick",
+          "id": "st-ppd-dose",
+          "prompt": "What is the dose to water per MU at the reference point?",
+          "adds": "Dw = M × ND,w × kQ = 18.64 × 0.0540 × 1.032.",
+          "hint": "Multiply, then divide by 100 MU.",
+          "why": "18.64 × 0.0540 = 1.0067 Gy; × 1.032 = **1.039 Gy per 100 MU, about 1.039 cGy/MU**. Leaving out kQ would give 1.007 cGy/MU, a 3% error.",
+          "options": [
+            {
+              "id": "op-dose-1039",
+              "text": "About 1.039 cGy/MU",
+              "right": true
+            },
+            {
+              "id": "op-dose-1007",
+              "text": "About 1.007 cGy/MU",
+              "why": "That leaves out kQ, the step from cobalt-60 to protons."
+            },
+            {
+              "id": "op-dose-1143",
+              "text": "About 1.143 cGy/MU",
+              "why": "That multiplies by 1.1 for RBE. The calibration is in physical dose."
+            },
+            {
+              "id": "op-dose-0972",
+              "text": "About 0.972 cGy/MU",
+              "why": "That uses the uncorrected 18.00 nC and leaves out kQ (18.00 × 0.0540 = 0.972 Gy per 100 MU)."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ppd-act",
+          "prompt": "The beam is meant to give 1.000 cGy/MU under these conditions. What do you do?",
+          "hint": "How far off is it, and what kind of error is a calibration error?",
+          "why": "The output is **3.9% high**, beyond even the 3% daily output tolerance of TG-224. A calibration error is **systematic**: it reaches every patient on that beam. Stop clinical use, repeat with a second chamber and electrometer, find the cause, adjust the output and have it independently verified before treating.",
+          "options": [
+            {
+              "id": "op-act-stop",
+              "text": "Hold the beam, repeat with independent equipment, then adjust and get an independent check",
+              "right": true
+            },
+            {
+              "id": "op-act-tps",
+              "text": "Leave the machine and lower every plan's MU by 3.9%",
+              "why": "Patching plans hides a machine fault and fails for any plan made outside that correction."
+            },
+            {
+              "id": "op-act-ok",
+              "text": "Accept it: 3.9% is within the 5% tolerance for protons",
+              "why": "There is no 5% calibration tolerance; a few percent of systematic error matters for every patient."
+            },
+            {
+              "id": "op-act-rbe",
+              "text": "Accept it: the RBE uncertainty is larger than 3.9%",
+              "why": "Biological uncertainty does not excuse a physical dose error; the two add."
+            }
+          ]
+        }
+      ],
+      "fallback": "TRS-398: Dw = MQ × ND,w × kQ. Here the residual range is Rp minus depth = 20 minus 15 = 5 g/cm², which sets kQ (1.032). Correct the reading: kTP = (298.2/293.2) × (101.325/100.0) = 1.0305, so M = 18.00 × 1.0305 × 1.005 = 18.64 nC. Dose = 18.64 × 0.0540 × 1.032 = 1.039 Gy per 100 MU, about 1.039 cGy/MU: 3.9% high, a systematic error that reaches every patient. Hold the beam, repeat with independent equipment, adjust and get an independent check. The 1.1 RBE factor is never part of the machine calibration."
+    },
+    {
+      "type": "question",
+      "id": "b-ppd-q-rbe",
+      "questionId": "q-ppd-rbe"
+    },
+    {
+      "type": "question",
+      "id": "b-ppd-q-recomb",
+      "questionId": "q-ppd-recomb"
+    },
+    {
+      "type": "heading",
+      "id": "h-ppd-nozzle",
+      "level": 1,
+      "text": "Beam delivery hardware: from the accelerator to the nozzle",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-path",
+      "content": [
+        {
+          "text": "How the beam is made and steered (cyclotron or synchrotron, beam line, gantry) is in \"Delivering particle therapy: accelerators, pencil-beam scanning and IMPT, carbon and helium ions, neutrons, BNCT and FLASH\". The points that matter for dosimetry: a "
+        },
+        {
+          "text": "cyclotron",
+          "bold": true
+        },
+        {
+          "text": " gives one fixed energy, and an "
+        },
+        {
+          "text": "energy selection system",
+          "bold": true
+        },
+        {
+          "text": " (a graphite degrader with slits and magnets) lowers it to each layer. The degrader throws away most protons at low energies, "
+        },
+        {
+          "text": "widens the spot",
+          "bold": true
+        },
+        {
+          "text": " and is the main local source of "
+        },
+        {
+          "text": "neutrons and activation",
+          "bold": true
+        },
+        {
+          "text": ", so the shielding is heaviest around it. A "
+        },
+        {
+          "text": "synchrotron",
+          "bold": true
+        },
+        {
+          "text": " extracts the energy it is asked for, with no degrader, but delivers in "
+        },
+        {
+          "text": "spills",
+          "bold": true
+        },
+        {
+          "text": " with dead time between them; larger spills, extraction of several energies per spill and faster cycles have brought its treatment times close to those of cyclotrons."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ppd-nozzle-table",
+      "caption": "Inside a pencil-beam scanning nozzle: each part and what goes wrong if it fails",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "Job",
+        "If it drifts or fails"
+      ],
+      "rows": [
+        {
+          "id": "r-ppd-mag",
+          "cells": [
+            [
+              {
+                "text": "Scanning magnets",
+                "bold": true
+              },
+              {
+                "text": " (x and y)"
+              }
+            ],
+            [
+              {
+                "text": "Steer each spot to its planned position"
+              }
+            ],
+            [
+              {
+                "text": "Spots land in the wrong place: hot and cold spots, edge errors"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-ic",
+          "cells": [
+            [
+              {
+                "text": "Dose monitor chambers",
+                "bold": true
+              },
+              {
+                "text": " (two, independent)"
+              }
+            ],
+            [
+              {
+                "text": "Count MU for each spot and stop it when its MU is reached; the second is a redundant check"
+              }
+            ],
+            [
+              {
+                "text": "Spot weights wrong; a mismatch between the two chambers interlocks the beam"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-pos",
+          "cells": [
+            [
+              {
+                "text": "Spot position and size monitor",
+                "bold": true
+              },
+              {
+                "text": " (strip or pixel chamber)"
+              }
+            ],
+            [
+              {
+                "text": "Measures where each spot actually went and how wide it was"
+              }
+            ],
+            [
+              {
+                "text": "Position out of tolerance pauses the beam; the record feeds log-file QA"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-rs",
+          "cells": [
+            [
+              {
+                "text": "Range shifter",
+                "bold": true
+              },
+              {
+                "text": " (plastic plate of known WET)"
+              }
+            ],
+            [
+              {
+                "text": "Pulls the shallowest peaks up to the skin for targets shallower than the lowest energy reaches"
+              }
+            ],
+            [
+              {
+                "text": "Spots widen with the air gap downstream: keep the snout close to the patient"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-ap",
+          "cells": [
+            [
+              {
+                "text": "Aperture or dynamic collimator",
+                "bold": true
+              },
+              {
+                "text": " (optional)"
+              }
+            ],
+            [
+              {
+                "text": "Sharpens the lateral edge where spots are large: shallow targets, near the eye, optic nerves, skin"
+              }
+            ],
+            [
+              {
+                "text": "Wrong aperture, or aperture missing from the plan: underdosed target or overdosed organ"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-scatter-hw",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "scattered",
+          "bold": true
+        },
+        {
+          "text": " nozzle carries different hardware: one or two scatterers to flatten the beam (a single foil is enough for the small eye fields that early 70 MeV accelerators could treat), a "
+        },
+        {
+          "text": "modulator wheel",
+          "bold": true
+        },
+        {
+          "text": " or ridge filter that sweeps the peak through the target many times a second to build the SOBP, and two patient-specific devices per field: a machined "
+        },
+        {
+          "text": "brass aperture",
+          "bold": true
+        },
+        {
+          "text": " for the lateral edge and a milled "
+        },
+        {
+          "text": "range compensator",
+          "bold": true
+        },
+        {
+          "text": " for the distal edge. Each device is a manufactured object that must be checked for the right patient, the right field and the right orientation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-time",
+      "content": [
+        {
+          "text": "Delivery time is set by "
+        },
+        {
+          "text": "energy-layer switching",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "spot-to-spot travel",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "dose rate",
+          "bold": true
+        },
+        {
+          "text": " and, for synchrotrons, "
+        },
+        {
+          "text": "spill dead time",
+          "bold": true
+        },
+        {
+          "text": ". Layer switching takes from well under a second to about a second depending on the system. Time matters because longer deliveries give the patient more time to move, while some motion-management methods (repainting, gating, breath-hold) add time. High-current cyclotrons can reach the ultra-high dose rates of FLASH research with transmission beams."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ppd-shift-pearl",
+      "content": [
+        {
+          "text": "A range shifter fixes depth but costs sharpness.",
+          "bold": true
+        },
+        {
+          "text": " Every centimetre of air between the shifter and the skin widens the spots. Bring the snout in, or use a shifter mounted on the couch or the immobilisation, for shallow targets such as the parotid bed, skin and chest wall."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ppd-q-shifter",
+      "questionId": "q-ppd-shifter"
+    },
+    {
+      "type": "heading",
+      "id": "h-ppd-qa",
+      "level": 1,
+      "text": "Quality assurance: the machine, the plan and the patient",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-qa-why",
+      "content": [
+        {
+          "text": "Proton QA borrows photon QA for imaging, lasers, couch and mechanics (see \"QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules\") but needs its own tests for the beam. The 8e chapter names three difficulties: "
+        },
+        {
+          "text": "few proton-specific protocols",
+          "bold": true
+        },
+        {
+          "text": " (ICRU 78 for calibration and reporting, and two AAPM reports), "
+        },
+        {
+          "text": "two competing ways to verify plans",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "a diverse installed base",
+          "bold": true
+        },
+        {
+          "text": ": different vendors, accelerators, nozzles and planning systems, which makes common protocols, trials and credentialing harder. The two AAPM reports are "
+        },
+        {
+          "text": "TG-224",
+          "bold": true
+        },
+        {
+          "text": " (2019), on comprehensive machine QA, and "
+        },
+        {
+          "text": "TG-185",
+          "bold": true
+        },
+        {
+          "text": " (2021), on clinical commissioning of IMPT systems."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ppd-qa-table",
+      "caption": "What a scanning proton machine QA programme checks (after AAPM TG-224; local tolerances vary)",
+      "rowHeaders": true,
+      "columns": [
+        "Frequency",
+        "Beam tests",
+        "Typical tolerance and tool"
+      ],
+      "rows": [
+        {
+          "id": "r-ppd-daily",
+          "cells": [
+            [
+              {
+                "text": "Daily",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Output constancy; range (one or two energies); spot position; safety interlocks, door, beam-off; imaging and laser alignment"
+              }
+            ],
+            [
+              {
+                "text": "Output within about "
+              },
+              {
+                "text": "3%",
+                "bold": true
+              },
+              {
+                "text": ", range within about "
+              },
+              {
+                "text": "1 mm",
+                "bold": true
+              },
+              {
+                "text": "; multi-layer chamber or wedge device and a combined morning QA phantom"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-monthly",
+          "cells": [
+            [
+              {
+                "text": "Monthly",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Output at several energies; range across energies; spot position and size; dose linearity; imaging-to-beam isocentre coincidence"
+              }
+            ],
+            [
+              {
+                "text": "Tolerances from the TG-224 monthly table, set locally and no looser than the daily ones; scintillation screen or 2D array"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppd-annual",
+          "cells": [
+            [
+              {
+                "text": "Annual",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Absolute calibration by the code of practice; full depth-dose and spot-profile data against commissioning; field-size output; gantry-angle dependence; end-to-end test in a phantom"
+              }
+            ],
+            [
+              {
+                "text": "Calibration compared with baseline under the TG-224 annual tolerances; independent audit"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-tools",
+      "content": [
+        {
+          "text": "The tools are proton-specific. "
+        },
+        {
+          "text": "Large-area Bragg peak chambers",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "multi-layer ionisation chambers",
+          "bold": true
+        },
+        {
+          "text": " capture a whole depth dose in one shot, so range can be checked in seconds. "
+        },
+        {
+          "text": "Scintillating screens",
+          "bold": true
+        },
+        {
+          "text": " viewed by a camera show spot position, size and shape. "
+        },
+        {
+          "text": "2D ionisation chamber arrays",
+          "bold": true
+        },
+        {
+          "text": " in a water or plastic phantom measure planar dose at chosen depths. Chambers built for high dose rate limit recombination errors in scanned beams."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-psqa",
+      "content": [
+        {
+          "text": "For each patient plan there are two schools, as the 8e chapter notes. "
+        },
+        {
+          "text": "Measure every field",
+          "bold": true
+        },
+        {
+          "text": " before the first treatment: a 2D array at two or three depths in water, compared with the planning system by gamma analysis (criteria such as 3%/3 mm or 2%/2 mm, centre-defined). Or "
+        },
+        {
+          "text": "calculate independently",
+          "bold": true
+        },
+        {
+          "text": ": a separately commissioned "
+        },
+        {
+          "text": "Monte Carlo",
+          "bold": true
+        },
+        {
+          "text": " engine recomputes the plan, often fed with the machine's "
+        },
+        {
+          "text": "log files",
+          "bold": true
+        },
+        {
+          "text": " (the recorded position and MU of every spot), to reconstruct the dose actually delivered. Many centres now combine the two: measurement at commissioning and for unusual plans, independent calculation plus log files for routine ones. Either way, a measurement in water cannot reveal a wrong "
+        },
+        {
+          "text": "stopping-power conversion in the patient",
+          "bold": true
+        },
+        {
+          "text": "; that error lives in the CT calibration, which is a separate QA task (see \"Proton range uncertainty in practice: CT stopping-power calibration, robust optimisation, beam arrangements, adaptive therapy and in-vivo range verification\")."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ppd-psqa-trap",
+      "title": "Where people go wrong: trusting a passed water phantom",
+      "content": [
+        {
+          "text": "A plan can pass phantom QA and still miss in the patient, because the phantom is water and the patient is not. The phantom checks that the machine delivers what the planning system computed "
+        },
+        {
+          "text": "in water",
+          "bold": true
+        },
+        {
+          "text": ". It does not test the CT-to-stopping-power curve, metal artefacts, a changed sinus or a misplaced immobiliser. Those need CT calibration QA, robust evaluation and in-room imaging."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ppd-credential",
+      "content": [
+        {
+          "text": "Because proton systems differ so much, "
+        },
+        {
+          "text": "credentialing for trials",
+          "bold": true
+        },
+        {
+          "text": " is stricter than for photons. Centres joining NCI-funded proton trials must pass "
+        },
+        {
+          "text": "IROC Houston",
+          "bold": true
+        },
+        {
+          "text": " anthropomorphic phantom irradiations (for example head, spine, lung, liver and prostate phantoms with motion where relevant) and benchmark questionnaires. ICRU Report 78 also asks that proton treatments be "
+        },
+        {
+          "text": "recorded and reported",
+          "bold": true
+        },
+        {
+          "text": " in a way that allows comparison between centres: the RBE-weighted dose, the RBE value used, and the dose-volume quantities of the CTV and organs at risk."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ppd-india",
+      "content": [
+        {
+          "text": "India has two clinical proton centres: the "
+        },
+        {
+          "text": "Apollo Proton Cancer Centre",
+          "bold": true
+        },
+        {
+          "text": " in Chennai and the "
+        },
+        {
+          "text": "Tata Memorial Centre proton facility at ACTREC",
+          "bold": true
+        },
+        {
+          "text": ", Navi Mumbai, both with cyclotron-based "
+        },
+        {
+          "text": "pencil-beam scanning",
+          "bold": true
+        },
+        {
+          "text": " systems. Their beams are licensed by the "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": " under the Atomic Energy (Radiation Protection) Rules, 2004, which require commissioning and periodic QA records, a radiation safety officer and approved shielding; a high-energy cyclotron and its degrader also make "
+        },
+        {
+          "text": "neutrons and activated components",
+          "bold": true
+        },
+        {
+          "text": ", so the facility needs neutron-aware shielding, area monitoring and controlled disposal of activated parts. Calibration follows "
+        },
+        {
+          "text": "IAEA TRS-398",
+          "bold": true
+        },
+        {
+          "text": ", with chambers traceable to the "
+        },
+        {
+          "text": "BARC",
+          "bold": true
+        },
+        {
+          "text": " secondary standards laboratory in cobalt-60, the same chain Indian photon centres use. Residents rotating to these centres should learn the morning QA routine and how the patient-specific QA result is signed off before the first fraction."
+        }
+      ],
+      "sources": [
+        "IAEA TRS-398 (2000; Rev. 1, 2024)",
+        "Atomic Energy (Radiation Protection) Rules, 2004",
+        "AERB Safety Code for radiotherapy facilities (AERB/RF-MED/SC-1)",
+        "BARC Secondary Standards Dosimetry Laboratory"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ppd-q-psqa",
+      "questionId": "q-ppd-psqa"
+    },
+    {
+      "type": "question",
+      "id": "b-ppd-q-daily",
+      "questionId": "q-ppd-daily"
+    },
+    {
+      "type": "summary",
+      "id": "b-ppd-summary",
+      "points": [
+        {
+          "id": "p-ppd-1",
+          "text": [
+            {
+              "text": "Range words: "
+            },
+            {
+              "text": "R80",
+              "bold": true
+            },
+            {
+              "text": " about the mean stopping depth, "
+            },
+            {
+              "text": "R90",
+              "bold": true
+            },
+            {
+              "text": " for clinical range, "
+            },
+            {
+              "text": "Rp",
+              "bold": true
+            },
+            {
+              "text": " (distal 10%) and "
+            },
+            {
+              "text": "Rres = Rp minus depth",
+              "bold": true
+            },
+            {
+              "text": " for TRS-398."
+            }
+          ]
+        },
+        {
+          "id": "p-ppd-2",
+          "text": [
+            {
+              "text": "70 MeV reaches about 4 cm, 230 MeV about 33 cm (R ≈ 0.0022 E^1.77). Straggling softens deep distal edges."
+            }
+          ]
+        },
+        {
+          "id": "p-ppd-3",
+          "text": [
+            {
+              "text": "Small (under about 1 cm) deep fields lose the central Bragg peak and output: measure them."
+            }
+          ]
+        },
+        {
+          "id": "p-ppd-4",
+          "text": [
+            {
+              "text": "TRS-398: "
+            },
+            {
+              "text": "Dw = MQ × ND,w × kQ",
+              "bold": true
+            },
+            {
+              "text": ", chamber calibrated in cobalt-60; kQ calculated, chosen by residual range. Rev. 1 (2024) adds scanned beams and ICRU 90 data."
+            }
+          ]
+        },
+        {
+          "id": "p-ppd-5",
+          "text": [
+            {
+              "text": "Reference: mid-SOBP, at least 10 × 10 cm², wide modulation; scanned beams need recombination checks and halo-catching chambers."
+            }
+          ]
+        },
+        {
+          "id": "p-ppd-6",
+          "text": [
+            {
+              "text": "The machine is calibrated in physical Gy; the "
+            },
+            {
+              "text": "1.1",
+              "bold": true
+            },
+            {
+              "text": " lives only in the planning system."
+            }
+          ]
+        },
+        {
+          "id": "p-ppd-7",
+          "text": [
+            {
+              "text": "Nozzle: scanning magnets, two dose monitors, a spot position monitor, range shifter, optional aperture."
+            }
+          ]
+        },
+        {
+          "id": "p-ppd-8",
+          "text": [
+            {
+              "text": "TG-224 machine QA (about 3% daily output, 1 mm range); TG-185 IMPT commissioning; patient QA by measurement or Monte Carlo plus log files."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ppd-small",
+      "stem": "A physicist measures the central-axis depth dose of a 7 mm diameter proton field with a nominal range of 15 cm for a small skull base boost. Compared with the broad-field depth dose of the same energy, what will she most likely see?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A sharper, taller Bragg peak, because a small field has less scatter"
+        },
+        {
+          "key": "B",
+          "text": "A flattened or absent central Bragg peak and a lower output per MU"
+        },
+        {
+          "key": "C",
+          "text": "The same curve, because depth dose does not depend on field size for protons"
+        },
+        {
+          "key": "D",
+          "text": "A deeper range, because fewer nuclear interactions occur in a small field"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Less scatter sounds cleaner, but what is lost is scatter coming in from neighbouring parts of the field, which normally keeps the axis topped up.",
+          "C": "For broad fields depth dose is nearly independent of field size, which makes this feel right; the rule breaks down below about 1 cm at depth.",
+          "D": "Nuclear interactions do not depend on field size, and the range is set by energy."
+        },
+        "whyRight": "In a narrow, deep field, protons scattered **off** the axis are not replaced by protons scattered **in**, because there is no surrounding field. The central-axis dose falls with depth, so the **Bragg peak flattens or disappears** (under about 1 cm at ranges beyond about 10 cm) and the **output drops**. Small fields need their own measured data.",
+        "memoryCues": [
+          "Small and deep: the peak goes missing.",
+          "No neighbours, no scatter-in."
+        ],
+        "allOptions": {
+          "A": "Opposite: less lateral equilibrium.",
+          "B": "Correct.",
+          "C": "Only true for broad fields.",
+          "D": "Range is set by energy."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 11"
+          },
+          {
+            "source": "ICRU Report 78 (2007)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "dosimetry"
+      ],
+      "teaches": [
+        "b-ppd-smallfield"
+      ]
+    },
+    {
+      "id": "q-ppd-kq",
+      "stem": "Under TRS-398, a chamber sits at 12 g/cm² depth in an SOBP whose practical range (distal 10%) is 16 g/cm². Which quantity selects the beam-quality factor kQ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The beam energy at the nozzle"
+        },
+        {
+          "key": "B",
+          "text": "The residual range, 4 g/cm²"
+        },
+        {
+          "key": "C",
+          "text": "The modulation width of the SOBP"
+        },
+        {
+          "key": "D",
+          "text": "The depth of the chamber, 12 g/cm²"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Photon codes use a beam quality index too, and energy feels like the natural proton one, but the spectrum at the chamber depends on how far the protons still have to go.",
+          "C": "Modulation width changes the dose per MU, so it feels relevant, but it is not the TRS-398 quality index.",
+          "D": "Depth is part of the answer, but on its own it ignores the range of the beam."
+        },
+        "whyRight": "TRS-398 uses the **residual range**, Rres = Rp minus z = 16 minus 12 = **4 g/cm²**, as the quality index for protons. It describes the proton spectrum at the measurement point, which decides the water-to-air stopping-power ratio inside kQ. kQ itself is **calculated**, not measured, because standards laboratories do not offer routine proton-beam calibrations.",
+        "memoryCues": [
+          "Residual range: what the protons have left.",
+          "Rres = Rp minus depth."
+        ],
+        "allOptions": {
+          "A": "Not the index.",
+          "B": "Correct.",
+          "C": "Affects output, not kQ.",
+          "D": "Needs Rp too."
+        },
+        "references": [
+          {
+            "source": "IAEA TRS-398 (2000; Rev. 1, 2024)"
+          },
+          {
+            "source": "ICRU Report 78 (2007)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dosimetry",
+        "calibration"
+      ],
+      "teaches": [
+        "b-ppd-formula",
+        "b-ppd-range-table"
+      ]
+    },
+    {
+      "id": "q-ppd-rbe",
+      "stem": "A new proton centre is commissioning its planning system. The physicist calibrates the beam with TRS-398 and finds exactly 1.000 cGy/MU at reference. A colleague suggests setting the machine to 1.1 cGy/MU \"so the RBE is built in\". What is the right response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Agree: building in 1.1 at the machine makes every plan biologically correct"
+        },
+        {
+          "key": "B",
+          "text": "Decline: the machine stays in physical dose; the planning system applies 1.1 to the prescription"
+        },
+        {
+          "key": "C",
+          "text": "Agree, but only for scanned beams, where RBE is higher"
+        },
+        {
+          "key": "D",
+          "text": "Decline, because the proton RBE should be 1.0 for calibration and 1.2 for planning"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It sounds like a neat shortcut, but the planning system already converts Gy (RBE) to physical dose; doing it twice gives a 10% error.",
+          "C": "Scanned beams raise questions about dose-rate effects on RBE, but no protocol changes the calibration for them.",
+          "D": "There is a grain of truth that RBE varies, but no code uses two different values like this."
+        },
+        "whyRight": "Calibration is in **physical gray**. The RBE factor of **1.1** belongs to the **prescription in the planning system**, which computes physical dose = Gy (RBE) / 1.1. Building it into the output as well would overdose every patient by 10%. ICRU 78 asks for both the RBE-weighted and the absorbed dose to be reported.",
+        "memoryCues": [
+          "Machine: physical Gy. Plan: Gy (RBE).",
+          "Put the 1.1 in once."
+        ],
+        "allOptions": {
+          "A": "Double counting.",
+          "B": "Correct.",
+          "C": "No such rule.",
+          "D": "Invented split."
+        },
+        "references": [
+          {
+            "source": "ICRU Report 78 (2007)"
+          },
+          {
+            "source": "IAEA TRS-398 (2000; Rev. 1, 2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dosimetry",
+        "safety"
+      ],
+      "teaches": [
+        "b-ppd-rbe-trap"
+      ]
+    },
+    {
+      "id": "q-ppd-shifter",
+      "stem": "A parotid bed target starts 1 cm below the skin. The lowest energy of the scanning system reaches about 4 cm. The plan uses a range shifter in the nozzle with a 30 cm air gap to the skin, and the lateral edge near the ear canal is blurred. What is the best fix?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remove the range shifter and use the lowest energy"
+        },
+        {
+          "key": "B",
+          "text": "Reduce the air gap by moving the snout (or the shifter) close to the patient"
+        },
+        {
+          "key": "C",
+          "text": "Switch to the highest energy so spots are sharper"
+        },
+        {
+          "key": "D",
+          "text": "Add a second beam from the opposite side"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Removing the shifter would sharpen the spots, but the shallowest dose would then sit 4 cm deep and miss the target.",
+          "C": "High-energy spots are narrow at the nozzle, which tempts; but they would pass straight through the parotid bed into the brain.",
+          "D": "More beams add robustness, but an opposed beam would cross the oral cavity and the opposite gland."
+        },
+        "whyRight": "A range shifter is needed to bring the peaks up to 1 cm, but protons scattered in it spread out over the **air gap** before reaching the skin, so a long gap means **wide spots and a soft lateral edge**. Bring the snout, or a couch- or mask-mounted shifter, **close to the patient**; an aperture can sharpen the edge further.",
+        "memoryCues": [
+          "Shifter close, edge sharp.",
+          "Air gap blurs spots."
+        ],
+        "allOptions": {
+          "A": "Target missed shallowly.",
+          "B": "Correct.",
+          "C": "Wrong depth.",
+          "D": "Adds dose to the wrong tissues."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 11"
+          },
+          {
+            "source": "AAPM TG-185 (Farr et al., Med Phys 2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "delivery",
+        "planning"
+      ],
+      "teaches": [
+        "b-ppd-nozzle-table"
+      ]
+    },
+    {
+      "id": "q-ppd-psqa",
+      "stem": "An IMPT plan for a nasal cavity tumour passes patient-specific QA in a water phantom (gamma 98% at 3%/3 mm). On the first verification CT, the maxillary sinus that was full at simulation is now clear, and the distal edge of one beam now reaches the optic chiasm. Why did QA not catch this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The gamma criteria were too loose; 2%/2 mm would have caught it"
+        },
+        {
+          "key": "B",
+          "text": "Phantom QA checks delivery in water against the planning system; it cannot detect anatomy changes or CT conversion errors in the patient"
+        },
+        {
+          "key": "C",
+          "text": "The machine delivered the wrong energy layers"
+        },
+        {
+          "key": "D",
+          "text": "The array was placed at the wrong depth"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Tighter criteria feel safer, and they do catch smaller delivery errors, but this plan was delivered correctly; the patient changed.",
+          "C": "A wrong energy would also move the distal edge, but QA showed the machine matched the plan.",
+          "D": "Array depth matters for what QA samples, yet no phantom depth can show a change in the patient's sinus."
+        },
+        "whyRight": "Water-phantom QA confirms that the **machine delivers what the planning system computed in water**. It says nothing about **what lies upstream in the patient**: the sinus drained, so the beam travels further. That is caught by **in-room imaging, verification CTs, robust evaluation and replanning**, not by phantom QA.",
+        "memoryCues": [
+          "Phantom QA tests the machine, not the patient.",
+          "Changed anatomy needs imaging and adaptation."
+        ],
+        "allOptions": {
+          "A": "Delivery was correct.",
+          "B": "Correct.",
+          "C": "QA passed.",
+          "D": "Irrelevant to anatomy."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 11"
+          },
+          {
+            "source": "AAPM TG-185 (Farr et al., Med Phys 2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "qa",
+        "adaptive"
+      ],
+      "teaches": [
+        "b-ppd-psqa",
+        "b-ppd-psqa-trap"
+      ]
+    },
+    {
+      "id": "q-ppd-daily",
+      "stem": "Which result on the morning QA of a scanning proton machine should stop treatment until a physicist has investigated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Output 1.2% above baseline"
+        },
+        {
+          "key": "B",
+          "text": "Range at the test energy 2.5 mm shorter than baseline"
+        },
+        {
+          "key": "C",
+          "text": "Laser at isocentre 0.5 mm off"
+        },
+        {
+          "key": "D",
+          "text": "Spot position 0.4 mm off at one test point"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Any drift feels worrying, but 1.2% sits well inside a daily output tolerance of about 3%.",
+          "C": "Lasers matter for set-up, but 0.5 mm is within usual tolerances.",
+          "D": "Spot position is checked daily, and 0.4 mm is within about 1 mm."
+        },
+        "whyRight": "Daily range constancy is held to about **1 mm**. A **2.5 mm** shortfall means every distal edge on that beam may stop short of the target (or a dense structure may have been left in the beam). Hold treatment, repeat the measurement, check energy selection and the QA device. Output of 1.2%, a 0.5 mm laser offset and a 0.4 mm spot offset are within typical tolerances.",
+        "memoryCues": [
+          "Range: 1 mm. Output: 3% daily.",
+          "A range error moves every distal edge."
+        ],
+        "allOptions": {
+          "A": "Within 3%.",
+          "B": "Correct.",
+          "C": "Within tolerance.",
+          "D": "Within tolerance."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-224 (Arjomandy et al., Med Phys 2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "qa"
+      ],
+      "teaches": [
+        "b-ppd-qa-table"
+      ]
+    },
+    {
+      "id": "q-ppd-recomb",
+      "stem": "Commissioning a pencil-beam scanning system, a physicist finds that a standard Farmer chamber reads about 1.5% lower per MU at the highest beam current than at a low current, for the same uniform field. What is the most likely explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The kQ factor changes with beam current"
+        },
+        {
+          "key": "B",
+          "text": "Greater ion recombination at the high instantaneous dose rate inside each spot"
+        },
+        {
+          "key": "C",
+          "text": "More nuclear interactions at high current"
+        },
+        {
+          "key": "D",
+          "text": "The cobalt-60 calibration coefficient has drifted"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "kQ is a beam-quality correction, so it seems a place for any proton-specific effect; but it depends on the spectrum (residual range), not on how fast dose arrives.",
+          "C": "Nuclear interactions shape the halo, but their rate per proton does not depend on current.",
+          "D": "A drifting calibration coefficient would change readings at every current equally."
+        },
+        "whyRight": "Inside a scanned spot the **instantaneous dose rate** is very high, so more ions recombine before they are collected and the chamber **under-reads**. Measure the recombination correction (two-voltage method) at clinical currents, use a chamber designed for high dose rates, or calibrate at a lower current where the delivery system allows it.",
+        "memoryCues": [
+          "High dose rate, more recombination.",
+          "Spots are intense even when the field dose is modest."
+        ],
+        "allOptions": {
+          "A": "kQ follows residual range.",
+          "B": "Correct.",
+          "C": "Not current-dependent.",
+          "D": "Would affect all currents."
+        },
+        "references": [
+          {
+            "source": "IAEA TRS-398 (2000; Rev. 1, 2024)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 11"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "dosimetry",
+        "calibration"
+      ],
+      "teaches": [
+        "b-ppd-recomb"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ppd-r80",
+      "front": "Which distal depth sits near the mean stopping depth of protons?",
+      "back": "R80, the distal 80% point.",
+      "sourceBlockId": "b-ppd-range-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-rres",
+      "front": "Define residual range (TRS-398).",
+      "back": "Practical range (distal 10% depth) minus the measurement depth.",
+      "sourceBlockId": "b-ppd-range-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-energy",
+      "front": "Range in water of about 70 MeV and 230 MeV protons?",
+      "back": "About 4 cm and about 33 cm (R ≈ 0.0022 E^1.77).",
+      "sourceBlockId": "b-ppd-energy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-small",
+      "front": "What happens to a proton field under about 1 cm wide at depth?",
+      "back": "The central Bragg peak flattens or vanishes and output falls (lateral disequilibrium).",
+      "sourceBlockId": "b-ppd-smallfield",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-formula",
+      "front": "TRS-398 dose equation?",
+      "back": "Dw = MQ × ND,w,Q0 × kQ,Q0 (M corrected for T/P, polarity, recombination).",
+      "sourceBlockId": "b-ppd-formula",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-ref",
+      "front": "TRS-398 reference point in a scattered proton beam?",
+      "back": "Middle of the SOBP, field at least 10 × 10 cm².",
+      "sourceBlockId": "b-ppd-ref-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-rev1",
+      "front": "What did TRS-398 Rev. 1 (2024) add?",
+      "back": "ICRU 90 key data, updated kQ tables and reference conditions for scanned beams.",
+      "sourceBlockId": "b-ppd-rev1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-recomb",
+      "front": "Why check ion recombination carefully in scanned beams?",
+      "back": "Very high instantaneous dose rate inside each spot.",
+      "sourceBlockId": "b-ppd-recomb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-rbe",
+      "front": "Where does the 1.1 RBE factor go: machine output or planning system?",
+      "back": "Planning system only; the machine is calibrated in physical gray.",
+      "sourceBlockId": "b-ppd-rbe-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-degrader",
+      "front": "Main drawback of a cyclotron energy selection system?",
+      "back": "Loses protons and widens spots at low energy; main neutron and activation source.",
+      "sourceBlockId": "b-ppd-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-monitors",
+      "front": "Why two dose monitor chambers in a scanning nozzle?",
+      "back": "Independent redundancy: a mismatch interlocks the beam.",
+      "sourceBlockId": "b-ppd-nozzle-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-shifter",
+      "front": "What does a long air gap after a range shifter do?",
+      "back": "Widens the spots and blurs the lateral edge.",
+      "sourceBlockId": "b-ppd-nozzle-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-tg",
+      "front": "AAPM reports for proton machine QA and IMPT commissioning?",
+      "back": "TG-224 (2019) and TG-185 (2021).",
+      "sourceBlockId": "b-ppd-qa-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-daily",
+      "front": "Typical daily tolerances for proton output and range?",
+      "back": "Output about 3%; range about 1 mm.",
+      "sourceBlockId": "b-ppd-qa-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-psqa",
+      "front": "Two ways to verify a proton plan before treatment?",
+      "back": "Measure each field in a phantom, or independent Monte Carlo (often with log files).",
+      "sourceBlockId": "b-ppd-psqa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ppd-iroc",
+      "front": "Who credentials proton centres for NCI-funded trials?",
+      "back": "IROC Houston, with anthropomorphic phantoms.",
+      "sourceBlockId": "b-ppd-credential",
+      "kind": "manual"
+    }
+  ]
+}

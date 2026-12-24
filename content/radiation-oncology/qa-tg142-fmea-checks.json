@@ -1,0 +1,2362 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "qa-tg142-fmea-checks",
+    "title": "QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules",
+    "book": "perez-brady-8e",
+    "chapter": 13,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "AAPM TG-142",
+      "AAPM TG-100",
+      "FMEA radiotherapy",
+      "Physics chart check",
+      "Chart rounds",
+      "Peer review radiotherapy",
+      "AERB radiotherapy licence",
+      "IMRT QA gamma"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1148,
+      "to": 1199
+    },
+    "guidelines": [
+      "AAPM TG-142: Quality assurance of medical accelerators (Klein, Med Phys 2009)",
+      "AAPM MPPG 8.b: Linear accelerator performance tests (Krauss, JACMP 2023)",
+      "AAPM TG-100: Application of risk analysis methods to radiation therapy quality management (Huq, Med Phys 2016)",
+      "AAPM TG-275: Physics plan and chart review (Ford, Med Phys 2020)",
+      "AAPM MPPG 11.a: Plan and chart review (Xia, JACMP 2021)",
+      "AAPM TG-218: Tolerance limits and methodologies for IMRT verification QA (Miften, Med Phys 2018)",
+      "AAPM TG-219: Independent calculation-based dose/MU verification for IMRT (Zhu, Med Phys 2021)",
+      "ASTRO white paper on case-oriented peer review (Marks, PRO 2013)",
+      "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011",
+      "Atomic Energy (Radiation Protection) Rules, 2004"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-qm-output",
+    "q-qm-gamma"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-qm-machine",
+      "level": 1,
+      "text": "Machine QA: AAPM TG-142 and its successors",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-qm-why",
+      "content": [
+        {
+          "text": "Machine QA exists because a machine fault is a "
+        },
+        {
+          "text": "systematic",
+          "bold": true
+        },
+        {
+          "text": " error: it hits every patient treated on that machine until it is found. The programme starts at "
+        },
+        {
+          "text": "acceptance testing",
+          "bold": true
+        },
+        {
+          "text": " (the machine meets its purchase specification) and "
+        },
+        {
+          "text": "commissioning",
+          "bold": true
+        },
+        {
+          "text": " (the beam data that the planning system will use are measured). Commissioning sets the "
+        },
+        {
+          "text": "baseline",
+          "bold": true
+        },
+        {
+          "text": "; routine QA then checks "
+        },
+        {
+          "text": "constancy",
+          "bold": true
+        },
+        {
+          "text": " against that baseline. How often a test runs depends on how quickly a parameter can drift and how much harm a drift would do: output and safety interlocks daily, beam shape and mechanics monthly, the full dosimetric picture yearly."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-qm-142-table",
+      "caption": "Selected AAPM TG-142 linac tests and tolerances (check the report for the full list)",
+      "rowHeaders": true,
+      "columns": [
+        "Frequency",
+        "Examples of tests",
+        "Tolerance"
+      ],
+      "rows": [
+        {
+          "id": "r-qm-daily",
+          "cells": [
+            [
+              {
+                "text": "Daily",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Photon and electron output constancy; lasers; optical distance indicator; door interlock, beam-on light, audio-visual monitors; imaging position and image-to-treatment isocentre coincidence"
+              }
+            ],
+            [
+              {
+                "text": "Output "
+              },
+              {
+                "text": "3%",
+                "bold": true
+              },
+              {
+                "text": "; lasers and imaging isocentre "
+              },
+              {
+                "text": "2 mm",
+                "bold": true
+              },
+              {
+                "text": " ("
+              },
+              {
+                "text": "1 mm",
+                "bold": true
+              },
+              {
+                "text": " for SRS/SBRT); safety items functional"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qm-weekly",
+          "cells": [
+            [
+              {
+                "text": "Weekly",
+                "bold": true
+              },
+              {
+                "text": " (IMRT machines)"
+              }
+            ],
+            [
+              {
+                "text": "MLC picket fence, visual"
+              }
+            ],
+            [
+              {
+                "text": "No visible leaf error"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qm-monthly",
+          "cells": [
+            [
+              {
+                "text": "Monthly",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Output constancy; beam profile constancy; electron energy constancy; light versus radiation field; gantry and collimator angle readouts; couch position readouts; MLC leaf positions; gated output"
+              }
+            ],
+            [
+              {
+                "text": "Output "
+              },
+              {
+                "text": "2%",
+                "bold": true
+              },
+              {
+                "text": "; profile "
+              },
+              {
+                "text": "1%",
+                "bold": true
+              },
+              {
+                "text": "; light-radiation field "
+              },
+              {
+                "text": "2 mm or 1% per side",
+                "bold": true
+              },
+              {
+                "text": "; angle readouts "
+              },
+              {
+                "text": "1°",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qm-annual",
+          "cells": [
+            [
+              {
+                "text": "Annual",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Absolute dose calibration (TG-51 or IAEA TRS-398); depth dose or TMR; flatness and symmetry against baseline; collimator, gantry and couch rotation isocentres; radiation versus mechanical isocentre; MU linearity; wedge and accessory factors; MLC transmission; imaging dose"
+              }
+            ],
+            [
+              {
+                "text": "Calibration "
+              },
+              {
+                "text": "1%",
+                "bold": true
+              },
+              {
+                "text": "; beam quality "
+              },
+              {
+                "text": "1%",
+                "bold": true
+              },
+              {
+                "text": " from baseline; rotation isocentres "
+              },
+              {
+                "text": "1 mm",
+                "bold": true
+              },
+              {
+                "text": "; radiation-mechanical isocentre "
+              },
+              {
+                "text": "2 mm",
+                "bold": true
+              },
+              {
+                "text": " ("
+              },
+              {
+                "text": "1 mm",
+                "bold": true
+              },
+              {
+                "text": " SRS)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qm-later",
+      "content": [
+        {
+          "text": "TG-142 (2009) replaced the linac sections of "
+        },
+        {
+          "text": "TG-40",
+          "bold": true
+        },
+        {
+          "text": " (1994) to cover MLCs, on-board imaging, respiratory gating and stereotactic use, and set tighter tolerances for SRS/SBRT machines. It is not the last word. "
+        },
+        {
+          "text": "MPPG 8.b",
+          "bold": true
+        },
+        {
+          "text": " (2023) gives the minimum test set any clinic should run (monthly output within 2%, for example), and "
+        },
+        {
+          "text": "TG-198",
+          "bold": true
+        },
+        {
+          "text": " (2021) describes how to perform the TG-142 tests. Other machines have their own reports: TG-148 (helical tomotherapy), TG-135 (robotic radiosurgery), TG-179 (CT-based IGRT) and TG-224 (proton machines). Commissioning and QA of the planning system's dose calculation follow "
+        },
+        {
+          "text": "MPPG 5",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qm-calib",
+      "content": [
+        {
+          "text": "Absolute dose rests on a "
+        },
+        {
+          "text": "calibration chain",
+          "bold": true
+        },
+        {
+          "text": ": an ion chamber calibrated in absorbed dose to water at a standards laboratory, used under "
+        },
+        {
+          "text": "AAPM TG-51",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "IAEA TRS-398",
+          "bold": true
+        },
+        {
+          "text": " to set the machine's output. Because a calibration error is systematic (Exeter, Costa Rica), every calibration needs an "
+        },
+        {
+          "text": "independent check",
+          "bold": true
+        },
+        {
+          "text": ", and every department should take part in an "
+        },
+        {
+          "text": "external dosimetry audit",
+          "bold": true
+        },
+        {
+          "text": ": mailed dosimeters irradiated to a stated dose and read centrally, such as the "
+        },
+        {
+          "text": "IAEA/WHO postal audit",
+          "bold": true
+        },
+        {
+          "text": " (running since 1969) or IROC in the United States, typically with an acceptance window of about "
+        },
+        {
+          "text": "5%",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-qm-baseline-trap",
+      "title": "Where people go wrong: all QA passing means the dose is right",
+      "content": [
+        {
+          "text": "Routine QA checks "
+        },
+        {
+          "text": "constancy against the commissioning baseline",
+          "bold": true
+        },
+        {
+          "text": ". If the baseline itself is wrong (Toulouse's oversized detector, North Staffordshire's double correction), every daily and monthly test passes while every patient gets the wrong dose. Only an "
+        },
+        {
+          "text": "independent measurement",
+          "bold": true
+        },
+        {
+          "text": " (external audit, second physicist, different equipment) catches a wrong baseline."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qm-output",
+      "questionId": "q-qm-output"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qm-baseline",
+      "questionId": "q-qm-baseline"
+    },
+    {
+      "type": "heading",
+      "id": "h-qm-patient",
+      "level": 1,
+      "text": "Patient-specific checks: independent dose calculation, IMRT QA and in vivo dosimetry",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-qm-msc",
+      "content": [
+        {
+          "text": "Every plan should have an "
+        },
+        {
+          "text": "independent dose or MU calculation",
+          "bold": true
+        },
+        {
+          "text": " by a different algorithm from the planning system. For simple fields this is a hand or spreadsheet calculation (AAPM TG-114); for IMRT and VMAT, a separate calculation engine recomputes the plan on the patient's CT ("
+        },
+        {
+          "text": "AAPM TG-219",
+          "bold": true
+        },
+        {
+          "text": "). Disagreement beyond the clinic's action level (a few per cent at a meaningful point or volume, set per technique) stops the plan until explained. The Panama and Glasgow accidents would both have been caught by this step."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qm-imrtqa",
+      "content": [
+        {
+          "text": "Measurement-based IMRT/VMAT QA",
+          "bold": true
+        },
+        {
+          "text": " delivers the plan to a phantom or array and compares measured with calculated dose. "
+        },
+        {
+          "text": "AAPM TG-218",
+          "bold": true
+        },
+        {
+          "text": " standardised the method: deliver at the true treatment angles, compare "
+        },
+        {
+          "text": "absolute",
+          "bold": true
+        },
+        {
+          "text": " dose with "
+        },
+        {
+          "text": "global",
+          "bold": true
+        },
+        {
+          "text": " normalisation, ignore doses below "
+        },
+        {
+          "text": "10%",
+          "bold": true
+        },
+        {
+          "text": " of maximum, and use a "
+        },
+        {
+          "text": "gamma criterion of 3%/2 mm",
+          "bold": true
+        },
+        {
+          "text": ". Its "
+        },
+        {
+          "text": "tolerance limit is a passing rate of at least 95%",
+          "bold": true
+        },
+        {
+          "text": " and its "
+        },
+        {
+          "text": "action limit is at least 90%",
+          "bold": true
+        },
+        {
+          "text": ": below 90%, do not treat until the cause is found. Gamma passing rates are weak at detecting clinically important errors, so a failed plan needs analysis, not repeated measurement until it passes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qm-invivo",
+      "content": [
+        {
+          "text": "The last defences act during treatment. "
+        },
+        {
+          "text": "In vivo dosimetry",
+          "bold": true
+        },
+        {
+          "text": " (diodes, OSLDs or TLDs on the skin, or "
+        },
+        {
+          "text": "EPID transit dosimetry",
+          "bold": true
+        },
+        {
+          "text": " that compares exit dose with prediction) catches gross errors such as a missing MLC sequence, a wrong energy or a wrong patient; EPID dosimetry checks every fraction without extra set-up. "
+        },
+        {
+          "text": "IGRT",
+          "bold": true
+        },
+        {
+          "text": " catches position errors but not dose errors, and an imaging match can itself be wrong (automation bias with a narrow cone-beam field). "
+        },
+        {
+          "text": "Surface guidance",
+          "bold": true
+        },
+        {
+          "text": " adds continuous monitoring and helps confirm patient identity and set-up."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-qm-gamma-pearl",
+      "content": [
+        {
+          "text": "A passing gamma is not a good plan.",
+          "bold": true
+        },
+        {
+          "text": " It shows the machine delivered what the planning system calculated; it says nothing about whether the contours, dose or constraints were right."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qm-gamma",
+      "questionId": "q-qm-gamma"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qm-invivo",
+      "questionId": "q-qm-invivo"
+    },
+    {
+      "type": "heading",
+      "id": "h-qm-fmea",
+      "level": 1,
+      "text": "Risk-based QA: AAPM TG-100 and FMEA",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-qm-tg100",
+      "content": [
+        {
+          "text": "AAPM TG-100",
+          "bold": true
+        },
+        {
+          "text": " (Huq, 2016) changed the question from \"which device tests should we run?\" to \"where in our process can things go wrong, and how badly?\". It applies three industrial tools: a "
+        },
+        {
+          "text": "process map",
+          "bold": true
+        },
+        {
+          "text": " (every step from consultation to the end of treatment), "
+        },
+        {
+          "text": "failure mode and effects analysis (FMEA)",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "fault tree analysis",
+          "bold": true
+        },
+        {
+          "text": " (how failures combine and which barriers block them). Its worked IMRT example found that the highest-risk failures came mostly from "
+        },
+        {
+          "text": "human and process factors",
+          "bold": true
+        },
+        {
+          "text": " (training, communication, standardisation, lack of procedures) rather than from machine faults, so device QA alone protects little. FMEA is "
+        },
+        {
+          "text": "prospective",
+          "bold": true
+        },
+        {
+          "text": ": it looks for failures before they happen, complementing the "
+        },
+        {
+          "text": "retrospective",
+          "bold": true
+        },
+        {
+          "text": " view of incident learning."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-qm-fmea-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "b-qm-fmea-steps-i1",
+          "text": [
+            {
+              "text": "Form a multidisciplinary team",
+              "bold": true
+            },
+            {
+              "text": ": no single person knows the whole workflow."
+            }
+          ]
+        },
+        {
+          "id": "b-qm-fmea-steps-i2",
+          "text": [
+            {
+              "text": "Map the process",
+              "bold": true
+            },
+            {
+              "text": " for your own clinic, even if you start from a published map."
+            }
+          ]
+        },
+        {
+          "id": "b-qm-fmea-steps-i3",
+          "text": [
+            {
+              "text": "List failure modes",
+              "bold": true
+            },
+            {
+              "text": " at each step, with their causes and effects on the patient."
+            }
+          ]
+        },
+        {
+          "id": "b-qm-fmea-steps-i4",
+          "text": [
+            {
+              "text": "Score each",
+              "bold": true
+            },
+            {
+              "text": " from 1 to 10 for "
+            },
+            {
+              "text": "occurrence (O)",
+              "bold": true
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "severity (S)",
+              "bold": true
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "lack of detectability (D)",
+              "bold": true
+            },
+            {
+              "text": ", with everyone using the same scales."
+            }
+          ]
+        },
+        {
+          "id": "b-qm-fmea-steps-i5",
+          "text": [
+            {
+              "text": "Multiply",
+              "bold": true
+            },
+            {
+              "text": ": risk priority number "
+            },
+            {
+              "text": "RPN = O × S × D",
+              "bold": true
+            },
+            {
+              "text": " (1 to 1,000)."
+            }
+          ]
+        },
+        {
+          "id": "b-qm-fmea-steps-i6",
+          "text": [
+            {
+              "text": "Act",
+              "bold": true
+            },
+            {
+              "text": " on the highest RPNs, and on any failure with very high severity whatever its RPN; design the quality programme so checks sit where they catch the most."
+            }
+          ]
+        },
+        {
+          "id": "b-qm-fmea-steps-i7",
+          "text": [
+            {
+              "text": "Re-score",
+              "bold": true
+            },
+            {
+              "text": " after changes and repeat when the process changes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-qm-scales",
+      "caption": "The three FMEA scores on TG-100's example scales (our summary of TG-100 Table II)",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "Occurrence (O)",
+        "Severity (S)",
+        "Detectability (D)"
+      ],
+      "rows": [
+        {
+          "id": "r-qs-low",
+          "cells": [
+            [
+              {
+                "text": "1-3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Very rare: 0.01% to 0.05% of cases (up to about 1 in 2,000)"
+              }
+            ],
+            [
+              {
+                "text": "No effect, or inconvenience to staff or patient"
+              }
+            ],
+            [
+              {
+                "text": "Almost always caught: missed in 0.5% of cases or fewer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qs-mid",
+          "cells": [
+            [
+              {
+                "text": "4-8",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Occasional: about 0.1% to under 2% (1 in 1,000 to 1 in 50)"
+              }
+            ],
+            [
+              {
+                "text": "Suboptimal plan (about 4); wrong dose, volume or location enough to change outcomes across a population (5-8)"
+              }
+            ],
+            [
+              {
+                "text": "Missed in about 1% to 15% of cases"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qs-high",
+          "cells": [
+            [
+              {
+                "text": "9-10",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Repeated to near certain: 2% or more (over 5% scores 10)"
+              }
+            ],
+            [
+              {
+                "text": "Very wrong dose, volume or location, likely to harm this patient (9); catastrophic (10)"
+              }
+            ],
+            [
+              {
+                "text": "Missed in about 20% of cases or more"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qm-fmea-limits",
+      "content": [
+        {
+          "text": "FMEA has limits. It is "
+        },
+        {
+          "text": "time-hungry",
+          "bold": true
+        },
+        {
+          "text": "; streamlined versions cut the work by scoring only the most plausible failures. Scores are "
+        },
+        {
+          "text": "subjective",
+          "bold": true
+        },
+        {
+          "text": ", so the team must share one reading of the scales. And it "
+        },
+        {
+          "text": "misses",
+          "bold": true
+        },
+        {
+          "text": " things: in one SBRT study, FMEA and the clinic's incident reports each found failure modes the other missed, so the two are used together. A clinic adopting a new technology, including "
+        },
+        {
+          "text": "AI",
+          "bold": true
+        },
+        {
+          "text": " contouring or planning, should run a prospective risk analysis first and keep monitoring after."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-qm-lesson",
+      "title": "Score three failure modes and decide what to fix first",
+      "minutes": 6,
+      "reason": "FMEA is learnt by scoring. Working three failure modes shows how the RPN ranks risk, where it misleads, and how a fix changes the scores.",
+      "intro": "Your department is running an FMEA on its VMAT workflow. Score three failure modes and choose the actions.",
+      "case": [
+        {
+          "text": "The team has agreed these scores. "
+        },
+        {
+          "text": "FM1",
+          "bold": true
+        },
+        {
+          "text": ": another patient's CT is imported for planning (O 2, S 10, D 4). "
+        },
+        {
+          "text": "FM2",
+          "bold": true
+        },
+        {
+          "text": ": bolus is left off for a post-mastectomy chest wall fraction (O 6, S 5, D 5). "
+        },
+        {
+          "text": "FM3",
+          "bold": true
+        },
+        {
+          "text": ": a couch shift is entered in the wrong direction at the first fraction (O 4, S 8, D 3)."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "reveal",
+          "id": "st-qm-rpn",
+          "prompt": "Work out the RPN for each failure mode.",
+          "why": [
+            {
+              "text": "RPN = O × S × D. FM1: 2 × 10 × 4. FM2: 6 × 5 × 5. FM3: 4 × 8 × 3."
+            }
+          ],
+          "answer": [
+            {
+              "text": "FM1 = 80, FM2 = 150, FM3 = 96.",
+              "bold": true
+            },
+            {
+              "text": " FM2 ranks highest."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-qm-sev",
+          "prompt": "FM1 has the lowest RPN. What should the team do about it?",
+          "hint": "Look at its severity score.",
+          "why": [
+            {
+              "text": "FM1 has "
+            },
+            {
+              "text": "severity 10",
+              "bold": true
+            },
+            {
+              "text": ": a whole plan built on the wrong patient's anatomy. TG-100 warns that RPN alone can bury rare but catastrophic failures, so any failure with very high severity is addressed whatever its RPN."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-qm-sev-act",
+              "text": "Address it anyway, because its severity is maximal",
+              "right": true
+            },
+            {
+              "id": "op-qm-sev-ignore",
+              "text": "Leave it, because it has the lowest RPN",
+              "why": "Ranking by RPN alone hides rare catastrophic failures; severity 10 needs action."
+            },
+            {
+              "id": "op-qm-sev-later",
+              "text": "Revisit it only if it happens",
+              "why": "Waiting for the event defeats the point of a prospective analysis."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-qm-fix",
+          "prompt": "Which action for FM2 (missed bolus) sits highest on the hierarchy of interventions?",
+          "hint": "Which option makes the omission hard rather than asking people to remember?",
+          "why": [
+            {
+              "text": "Making the bolus a "
+            },
+            {
+              "text": "required accessory",
+              "bold": true
+            },
+            {
+              "text": " that the record-and-verify system checks before the beam is enabled is a "
+            },
+            {
+              "text": "forcing function",
+              "bold": true
+            },
+            {
+              "text": ". Signs, emails and training rely on memory and attention."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-qm-fix-rv",
+              "text": "Record-and-verify blocks the beam until the bolus is confirmed as an accessory",
+              "right": true
+            },
+            {
+              "id": "op-qm-fix-sign",
+              "text": "A sign on the console saying \"Bolus?\"",
+              "why": "Exhortation: the weakest intervention; people stop seeing signs."
+            },
+            {
+              "id": "op-qm-fix-train",
+              "text": "Re-train all therapists on bolus",
+              "why": "Education: low on the hierarchy; it does not stop a lapse on a busy day."
+            },
+            {
+              "id": "op-qm-fix-email",
+              "text": "An email to all staff after each missed bolus",
+              "why": "Exhortation again, and it tends to blame."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-qm-rescore",
+          "prompt": "Instead, the team adds a rule that the therapist photographs the bolus in place and the image is checked before each fraction. Which score mainly falls?",
+          "hint": "Does the photo stop the bolus being forgotten, or help catch it?",
+          "why": [
+            {
+              "text": "A check after set-up does not change how often the bolus is forgotten (O) or how much harm a miss does (S); it raises the chance of "
+            },
+            {
+              "text": "catching",
+              "bold": true
+            },
+            {
+              "text": " the miss, so "
+            },
+            {
+              "text": "D",
+              "bold": true
+            },
+            {
+              "text": " falls. Only a change to the process itself lowers O."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-qm-rs-d",
+              "text": "Detectability (D)",
+              "right": true
+            },
+            {
+              "id": "op-qm-rs-o",
+              "text": "Occurrence (O)",
+              "why": "The bolus is still forgotten as often; it is just found more often."
+            },
+            {
+              "id": "op-qm-rs-s",
+              "text": "Severity (S)",
+              "why": "A missed bolus does the same harm if it is not caught."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "RPN = occurrence × severity × detectability, each scored 1 to 10. FM1 (wrong CT) = 2 × 10 × 4 = 80; FM2 (missed bolus) = 6 × 5 × 5 = 150; FM3 (wrong shift direction) = 4 × 8 × 3 = 96. Rank by RPN, but act on any failure with severity 9 to 10 whatever its RPN (FM1). The strongest fix for FM2 is a forcing function (record-and-verify requires the bolus accessory); a photo check lowers detectability (D), not occurrence (O) or severity (S)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qm-rpn",
+      "questionId": "q-qm-rpn"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qm-tg100",
+      "questionId": "q-qm-tg100"
+    },
+    {
+      "type": "heading",
+      "id": "h-qm-review",
+      "level": 1,
+      "text": "Chart checks and peer review",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-qm-checks",
+      "caption": "The routine human checks of a treatment course (AAPM TG-275, MPPG 11.a)",
+      "rowHeaders": true,
+      "columns": [
+        "Check",
+        "When",
+        "What it looks at"
+      ],
+      "rows": [
+        {
+          "id": "r-qm-initial",
+          "cells": [
+            [
+              {
+                "text": "Initial physics plan and chart check",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Before the first fraction"
+              }
+            ],
+            [
+              {
+                "text": "Prescription and directive agree; plan meets prescription and constraints; dose per fraction × fractions; MU and independent calculation; plan and parameters correctly sent to record-and-verify; imaging and shift instructions; accessories, bolus, special instructions; prior radiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qm-first",
+          "cells": [
+            [
+              {
+                "text": "First-day checks",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "First fraction or any new field"
+              }
+            ],
+            [
+              {
+                "text": "Set-up, imaging match, shifts, aperture, in vivo dose where used"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qm-timeout",
+          "cells": [
+            [
+              {
+                "text": "Therapist time-out",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Every fraction"
+              }
+            ],
+            [
+              {
+                "text": "Right patient, right plan, right site, right accessories"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qm-weekly",
+          "cells": [
+            [
+              {
+                "text": "Weekly chart check",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "At least every five fractions"
+              }
+            ],
+            [
+              {
+                "text": "Delivered against planned dose, treatment record, overrides, imaging decisions, changes to the plan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qm-end",
+          "cells": [
+            [
+              {
+                "text": "End-of-treatment check",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "After the last fraction"
+              }
+            ],
+            [
+              {
+                "text": "Total delivered dose matches the prescription; course closed correctly"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qm-chartcheck",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "physics plan and chart review",
+          "bold": true
+        },
+        {
+          "text": " is among the most effective single checks in radiotherapy because it spans so many error types, yet in planted-error studies it still misses about a third. "
+        },
+        {
+          "text": "AAPM TG-275",
+          "bold": true
+        },
+        {
+          "text": " (2020) set a risk-based approach: put review effort on the failure modes most likely to cause harm, use "
+        },
+        {
+          "text": "checklists",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "automation",
+          "bold": true
+        },
+        {
+          "text": " for the routine items (software can compare plan with prescription and record-and-verify faster and more reliably than eyes), and keep human attention for judgement. "
+        },
+        {
+          "text": "MPPG 11.a",
+          "bold": true
+        },
+        {
+          "text": " (2021) gives the minimum elements for external beam and brachytherapy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qm-rounds",
+      "content": [
+        {
+          "text": "Chart rounds",
+          "bold": true
+        },
+        {
+          "text": " (physician peer review) are where most radiation oncologists engage with quality. Most checks ask whether the plan was carried out as written; rounds also ask whether it was the "
+        },
+        {
+          "text": "right plan",
+          "bold": true
+        },
+        {
+          "text": ". The items most often changed at review are "
+        },
+        {
+          "text": "target contours, dose and fractionation, organ-at-risk contours and normal-tissue sparing",
+          "bold": true
+        },
+        {
+          "text": ", so review should focus there. Rounds work best when the whole team speaks: a therapist may doubt that a patient in pain can hold the planned position for a long arc, a physicist may flag a hip prosthesis in the beam path that makes the calculation uncertain, a dosimetrist may ask whether an earlier field was summed, and a nurse may know the patient cannot travel daily for six weeks."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qm-prospective",
+      "content": [
+        {
+          "text": "Timing matters. "
+        },
+        {
+          "text": "Prospective review",
+          "bold": true
+        },
+        {
+          "text": ", before planning or before the first fraction, draws more suggestions, and they are more often acted on; once treatment has started, "
+        },
+        {
+          "text": "major",
+          "bold": true
+        },
+        {
+          "text": " changes are adopted less often than minor ones, a sunk-cost effect. "
+        },
+        {
+          "text": "Contouring rounds",
+          "bold": true
+        },
+        {
+          "text": ", which review targets before planning starts, push review earlier still. Make review efficient: a short structured case summary (age, stage, prior treatment, intent, prescription, target), protected time, standard structure names and colours, and a fixed order such as "
+        },
+        {
+          "text": "CB-CHOP",
+          "bold": true
+        },
+        {
+          "text": ". Even so, blinded studies show chart rounds catch about half of planted errors, so they complement the physics check rather than replace it."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-qm-cbchop",
+      "mnemonic": "CB-CHOP",
+      "expansion": [
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "ontours, "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": "eams, "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "overage, "
+        },
+        {
+          "text": "H",
+          "bold": true
+        },
+        {
+          "text": "eterogeneity (hot and cold spots), "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "rgans at risk, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "rescription: one fixed order for reviewing any plan."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qm-ai",
+      "content": [
+        {
+          "text": "AI",
+          "bold": true
+        },
+        {
+          "text": " is entering QA: checking auto-contours and flagging contours that look wrong, flagging plans whose parameters (stage, dose, technique) rarely occur together, predicting IMRT QA results and machine faults. It adds a set of eyes but also new ways to fail, and "
+        },
+        {
+          "text": "automation bias",
+          "bold": true
+        },
+        {
+          "text": " (trusting the tool over judgement) is well documented. Introduce such tools with a prospective risk analysis and ongoing monitoring, and keep humans in the checking loop."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qm-prospective",
+      "questionId": "q-qm-prospective"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qm-weekly",
+      "questionId": "q-qm-weekly"
+    },
+    {
+      "type": "heading",
+      "id": "h-qm-india",
+      "level": 1,
+      "text": "India: the AERB framework for radiotherapy",
+      "minutes": 6
+    },
+    {
+      "type": "india",
+      "id": "b-qm-aerb",
+      "content": [
+        {
+          "text": "Radiotherapy in India is regulated by the "
+        },
+        {
+          "text": "Atomic Energy Regulatory Board (AERB)",
+          "bold": true
+        },
+        {
+          "text": ", under the "
+        },
+        {
+          "text": "Atomic Energy Act, 1962",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "Atomic Energy (Radiation Protection) Rules, 2004",
+          "bold": true
+        },
+        {
+          "text": ". The governing code is "
+        },
+        {
+          "text": "AERB/RF-MED/SC-1 (Rev. 1), 2011",
+          "bold": true
+        },
+        {
+          "text": " for radiation therapy sources, equipment and installations. The sequence for a new teletherapy or brachytherapy facility, all through AERB's online system "
+        },
+        {
+          "text": "e-LORA",
+          "bold": true
+        },
+        {
+          "text": ": equipment that is "
+        },
+        {
+          "text": "type approved",
+          "bold": true
+        },
+        {
+          "text": " (or holds an AERB no-objection certificate); "
+        },
+        {
+          "text": "layout (shielding) approval",
+          "bold": true
+        },
+        {
+          "text": " of the room before construction; approval of the "
+        },
+        {
+          "text": "Radiological Safety Officer",
+          "bold": true
+        },
+        {
+          "text": ", which is needed before AERB grants "
+        },
+        {
+          "text": "permission to procure",
+          "bold": true
+        },
+        {
+          "text": " the equipment or source; installation and acceptance tests; AERB permission to "
+        },
+        {
+          "text": "commission",
+          "bold": true
+        },
+        {
+          "text": " before the beam is first switched on; a radiation survey and QA tests; and only then the "
+        },
+        {
+          "text": "licence for operation",
+          "bold": true
+        },
+        {
+          "text": ", after which patients may be treated. Routine QA, records and inspections follow. Each facility also needs enough qualified medical physicists, and staff wear "
+        },
+        {
+          "text": "personnel monitoring",
+          "bold": true
+        },
+        {
+          "text": " badges."
+        }
+      ],
+      "sources": [
+        "Atomic Energy Act, 1962",
+        "Atomic Energy (Radiation Protection) Rules, 2004",
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011",
+        "AERB e-LORA"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-qm-india-qa",
+      "content": [
+        {
+          "text": "Indian physicists calibrate with "
+        },
+        {
+          "text": "IAEA TRS-398",
+          "bold": true
+        },
+        {
+          "text": ", with chambers traceable to the secondary standards laboratory at "
+        },
+        {
+          "text": "BARC",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "BARC",
+          "bold": true
+        },
+        {
+          "text": " runs a postal TLD dose audit for teletherapy units alongside the international IAEA/WHO audit. Periodic QA follows AERB requirements and is commonly built on "
+        },
+        {
+          "text": "AAPM TG-142",
+          "bold": true
+        },
+        {
+          "text": " frequencies and tolerances. Sealed sources (cobalt-60 teletherapy, HDR iridium-192 or cobalt-60) must be returned to the supplier or disposed of only under AERB authorisation. Brachytherapy QA and the Indian HDR rules are in \"HDR afterloading: quality assurance, radiation protection and emergencies\"."
+        }
+      ],
+      "sources": [
+        "IAEA TRS-398",
+        "BARC postal TLD dose audit",
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-qm-mayapuri",
+      "content": [
+        {
+          "text": "India's best-known radiation accident shows why source control matters. In "
+        },
+        {
+          "text": "Mayapuri, Delhi (2010)",
+          "bold": true
+        },
+        {
+          "text": ", a cobalt-60 research irradiator that a university had disposed of as scrap was dismantled in a scrap market; several workers were seriously injured by radiation and "
+        },
+        {
+          "text": "one died",
+          "bold": true
+        },
+        {
+          "text": ". After it, source tracking and end-of-life rules were tightened. Every Indian department with a cobalt unit carries the same duty: a disused source is returned under regulatory control, never sold or stored without a licence."
+        }
+      ],
+      "sources": [
+        "AERB reports on the Mayapuri radiological incident (2010)",
+        "IAEA: radiological accident reports"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-qm-india-pearl",
+      "content": [
+        {
+          "text": "In India: type approval, layout approval, RSO, procurement, commissioning, licence (e-LORA), TRS-398 calibration, BARC postal audit, return of sources under AERB control.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qm-aerb",
+      "questionId": "q-qm-aerb"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qm-mayapuri",
+      "questionId": "q-qm-mayapuri"
+    },
+    {
+      "type": "summary",
+      "id": "b-qm-summary",
+      "points": [
+        {
+          "id": "p-qm-systematic",
+          "text": [
+            {
+              "text": "Machine faults are systematic; QA checks constancy against the commissioning baseline."
+            }
+          ]
+        },
+        {
+          "id": "p-qm-142",
+          "text": [
+            {
+              "text": "TG-142: output daily 3%, monthly 2%, annual calibration 1%; lasers and imaging isocentre 2 mm (1 mm SRS/SBRT)."
+            }
+          ]
+        },
+        {
+          "id": "p-qm-later",
+          "text": [
+            {
+              "text": "MPPG 8.b minimum tests; TG-198 procedures; TG-51 or TRS-398 calibration; external audit about 5%."
+            }
+          ]
+        },
+        {
+          "id": "p-qm-baseline",
+          "text": [
+            {
+              "text": "A wrong baseline passes every constancy test: independent measurement catches it."
+            }
+          ]
+        },
+        {
+          "id": "p-qm-218",
+          "text": [
+            {
+              "text": "TG-218: 3%/2 mm, 10% threshold, absolute and global; tolerance 95%, action 90%."
+            }
+          ]
+        },
+        {
+          "id": "p-qm-msc",
+          "text": [
+            {
+              "text": "Independent dose or MU calculation for every plan (TG-114, TG-219)."
+            }
+          ]
+        },
+        {
+          "id": "p-qm-fmea",
+          "text": [
+            {
+              "text": "TG-100: process map, FMEA, fault tree; RPN = O × S × D; act on high severity whatever the RPN."
+            }
+          ]
+        },
+        {
+          "id": "p-qm-human",
+          "text": [
+            {
+              "text": "Most high-risk failures are human and process failures, not machine faults."
+            }
+          ]
+        },
+        {
+          "id": "p-qm-chart",
+          "text": [
+            {
+              "text": "TG-275 and MPPG 11.a: initial, weekly (every five fractions) and end-of-treatment checks; automate routine items."
+            }
+          ]
+        },
+        {
+          "id": "p-qm-rounds",
+          "text": [
+            {
+              "text": "Peer review targets contours, dose-fractionation, OARs; prospective review works best; CB-CHOP."
+            }
+          ]
+        },
+        {
+          "id": "p-qm-aerb",
+          "text": [
+            {
+              "text": "AERB: Act 1962, AE(RP) Rules 2004, SC-1 2011; type and layout approval, licence, RSO; return sources."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-qm-output",
+      "stem": "Under AAPM TG-142, what is the tolerance for daily photon output constancy on a linac?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1%"
+        },
+        {
+          "key": "B",
+          "text": "2%"
+        },
+        {
+          "key": "C",
+          "text": "3%"
+        },
+        {
+          "key": "D",
+          "text": "5%"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "1% is the annual absolute calibration tolerance, the tightest figure in the table, so it comes to mind first.",
+          "B": "2% is the monthly output constancy tolerance.",
+          "D": "5% is a typical external postal audit window, not a daily tolerance."
+        },
+        "whyRight": "TG-142 sets **daily output constancy at 3%**, **monthly at 2%**, and the **annual** absolute calibration (TG-51 or TRS-398) at **1%**. Tolerances tighten as the test becomes more thorough.",
+        "memoryCues": [
+          "Daily 3, monthly 2, annual 1."
+        ],
+        "allOptions": {
+          "A": "Annual.",
+          "B": "Monthly.",
+          "C": "Correct.",
+          "D": "External audit."
+        },
+        "references": [
+          {
+            "source": "Klein EE et al. AAPM TG-142, Med Phys 2009;36:4197-212"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "machine qa"
+      ],
+      "teaches": [
+        "b-qm-142-table"
+      ]
+    },
+    {
+      "id": "q-qm-baseline",
+      "stem": "Every daily, monthly and annual TG-142 test on a new stereotactic unit passes, yet an external audit finds small-field doses about 10% too high. What is the likeliest explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The audit dosimeters are faulty"
+        },
+        {
+          "key": "B",
+          "text": "The commissioning baseline itself was wrong, so constancy tests reproduce the error"
+        },
+        {
+          "key": "C",
+          "text": "The machine output drifted between tests"
+        },
+        {
+          "key": "D",
+          "text": "The TG-142 tolerances are too loose"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Blaming the audit is the reflex, but the audit is the independent measurement designed to catch what internal checks cannot.",
+          "C": "Drift would show up in the daily and monthly tests.",
+          "D": "Looser tolerances would not produce a consistent 10% error across all tests."
+        },
+        "whyRight": "Routine QA confirms **constancy against the commissioning baseline**. A baseline measured wrongly (as in Toulouse, where a detector too large for small fields was used) makes every later test pass while every patient is overdosed. **Independent** checks and **external audit** catch this.",
+        "memoryCues": [
+          "Constancy is not correctness.",
+          "Audit catches a wrong baseline."
+        ],
+        "allOptions": {
+          "A": "Unlikely.",
+          "B": "Correct.",
+          "C": "Would fail daily tests.",
+          "D": "Not the mechanism."
+        },
+        "references": [
+          {
+            "source": "IAEA TRS-483 (small-field dosimetry, 2017)"
+          },
+          {
+            "source": "Klein EE et al. Med Phys 2009"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "machine qa",
+        "accidents"
+      ],
+      "teaches": [
+        "b-qm-why",
+        "b-qm-calib",
+        "b-qm-baseline-trap"
+      ]
+    },
+    {
+      "id": "q-qm-gamma",
+      "stem": "A VMAT plan's measurement QA, analysed by AAPM TG-218 methods at 3%/2 mm, shows an 88% gamma passing rate. What should happen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat; anything above 85% is acceptable"
+        },
+        {
+          "key": "B",
+          "text": "Do not treat until the cause is found; it is below the 90% action limit"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the measurement until it passes"
+        },
+        {
+          "key": "D",
+          "text": "Relax the criterion to 5%/5 mm"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Older local habits used looser cut-offs, but TG-218's action limit is 90%.",
+          "C": "Repeating until a pass feels pragmatic, but it hides a real problem.",
+          "D": "Loosening the criterion turns a failure into a pass without finding anything."
+        },
+        "whyRight": "TG-218 sets a **tolerance limit of 95%** and an **action limit of 90%** for 3%/2 mm, 10% threshold, absolute dose with global normalisation. Below 90%, the plan is **not treated** until the cause (plan complexity, measurement, model) is understood and fixed.",
+        "memoryCues": [
+          "TG-218: tolerance 95, action 90.",
+          "3%/2 mm, 10% threshold."
+        ],
+        "allOptions": {
+          "A": "Below the action limit.",
+          "B": "Correct.",
+          "C": "Masks error.",
+          "D": "Moves goalposts."
+        },
+        "references": [
+          {
+            "source": "Miften M et al. AAPM TG-218, Med Phys 2018;45:e53-83"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "patient qa"
+      ],
+      "teaches": [
+        "b-qm-imrtqa"
+      ]
+    },
+    {
+      "id": "q-qm-invivo",
+      "stem": "Which check would most directly have caught the New York 2005 accident, in which an IMRT plan was delivered with the MLC fully open?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Daily output constancy"
+        },
+        {
+          "key": "B",
+          "text": "In vivo or EPID transit dosimetry at the first fraction"
+        },
+        {
+          "key": "C",
+          "text": "Weekly picket fence test"
+        },
+        {
+          "key": "D",
+          "text": "Annual TG-51 calibration"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Output was correct; the aperture was wrong, which output checks cannot see.",
+          "C": "The MLC worked; the problem was the plan file, not the leaves.",
+          "D": "Calibration was correct."
+        },
+        "whyRight": "Exit or skin dose at the first fraction, or imaging of the treatment aperture, compares **what was delivered to this patient** with what was planned; an open field gives a grossly different dose. Machine QA tests the machine, not the plan file.",
+        "memoryCues": [
+          "Machine QA tests the machine; in vivo tests the delivery."
+        ],
+        "allOptions": {
+          "A": "Output fine.",
+          "B": "Correct.",
+          "C": "Leaves fine.",
+          "D": "Calibration fine."
+        },
+        "references": [
+          {
+            "source": "Mans A et al. Med Phys 2010 (EPID in vivo dosimetry)"
+          },
+          {
+            "source": "ICRP Publication 112 (2009)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "patient qa",
+        "accidents"
+      ],
+      "teaches": [
+        "b-qm-invivo"
+      ]
+    },
+    {
+      "id": "q-qm-rpn",
+      "stem": "In an FMEA, a failure mode scores occurrence 3, severity 9 and detectability 6. What is its risk priority number?",
+      "options": [
+        {
+          "key": "A",
+          "text": "18"
+        },
+        {
+          "key": "B",
+          "text": "54"
+        },
+        {
+          "key": "C",
+          "text": "162"
+        },
+        {
+          "key": "D",
+          "text": "27"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Adding the three scores gives 18; the RPN is a product.",
+          "B": "54 is severity × detectability only.",
+          "D": "27 is occurrence × severity only."
+        },
+        "whyRight": "**RPN = O × S × D** = 3 × 9 × 6 = **162** (range 1 to 1,000). With severity 9 it also deserves attention whatever its rank.",
+        "memoryCues": [
+          "RPN is a product of three 1-10 scores."
+        ],
+        "allOptions": {
+          "A": "Sum.",
+          "B": "Missing O.",
+          "C": "Correct.",
+          "D": "Missing D."
+        },
+        "references": [
+          {
+            "source": "Huq MS et al. AAPM TG-100, Med Phys 2016;43:4209-62"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fmea"
+      ],
+      "teaches": [
+        "b-qm-fmea-steps"
+      ]
+    },
+    {
+      "id": "q-qm-tg100",
+      "stem": "What was the main message of AAPM TG-100?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase the frequency of all TG-142 machine tests"
+        },
+        {
+          "key": "B",
+          "text": "Build quality management on a risk analysis of the clinic's own process, because most high-risk failures are human and process failures"
+        },
+        {
+          "key": "C",
+          "text": "Replace physics chart checks with automated software"
+        },
+        {
+          "key": "D",
+          "text": "Use incident reports instead of prospective analysis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More device tests feel safer, but TG-100 found most risk lay outside the machine.",
+          "C": "TG-100 supports automation, but it did not replace human review.",
+          "D": "TG-100 is prospective; incident learning is a complement, not a substitute."
+        },
+        "whyRight": "TG-100 moved QA from prescriptive device lists to **risk-based** design: map the process, run FMEA and fault trees, and place checks where failures are likely, severe and hard to detect. In its IMRT example most top-ranked failures came from **training, communication, standardisation and procedures**.",
+        "memoryCues": [
+          "TG-100: map, FMEA, fault tree, then design QA.",
+          "Risk lives in the process."
+        ],
+        "allOptions": {
+          "A": "Not the message.",
+          "B": "Correct.",
+          "C": "Not the message.",
+          "D": "Complementary."
+        },
+        "references": [
+          {
+            "source": "Huq MS et al. Med Phys 2016;43:4209-62"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fmea"
+      ],
+      "teaches": [
+        "b-qm-tg100"
+      ]
+    },
+    {
+      "id": "q-qm-prospective",
+      "stem": "A department wants peer review to change more plans for the better. Which single change is best supported by evidence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Review cases after treatment has finished, when outcomes are known"
+        },
+        {
+          "key": "B",
+          "text": "Move review before planning or before the first fraction, with contouring rounds"
+        },
+        {
+          "key": "C",
+          "text": "Review only cases the treating physician chooses to present"
+        },
+        {
+          "key": "D",
+          "text": "Shorten review to prescriptions only"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Knowing outcomes sounds informative, but nothing can be changed for that patient.",
+          "C": "Self-selection feels efficient, but it skips the cases most in need of review.",
+          "D": "Prescription is one item; contours and OAR sparing are what reviews change most."
+        },
+        "whyRight": "**Prospective** review draws more suggestions, and they are **more often implemented**; once treatment starts, major changes are often not adopted (sunk cost). **Contouring rounds** move review earlier still. Focus on contours, dose-fractionation and OAR sparing.",
+        "memoryCues": [
+          "Review before treatment; contour rounds earlier still."
+        ],
+        "allOptions": {
+          "A": "Too late to help.",
+          "B": "Correct.",
+          "C": "Selection bias.",
+          "D": "Misses the main changes."
+        },
+        "references": [
+          {
+            "source": "Marks LB et al. Pract Radiat Oncol 2013"
+          },
+          {
+            "source": "Walburn T et al. IJROBP 2019"
+          },
+          {
+            "source": "Cox BW et al. Pract Radiat Oncol 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "peer review"
+      ],
+      "teaches": [
+        "b-qm-rounds",
+        "b-qm-prospective"
+      ]
+    },
+    {
+      "id": "q-qm-weekly",
+      "stem": "According to AAPM TG-275 and MPPG 11.a, how often should a physicist review the treatment record during a course?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only before the first fraction"
+        },
+        {
+          "key": "B",
+          "text": "At least every five fractions (weekly), plus initial and end-of-treatment checks"
+        },
+        {
+          "key": "C",
+          "text": "Only at the end of treatment"
+        },
+        {
+          "key": "D",
+          "text": "Daily, by the physicist in person"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The initial check is the most thorough, but errors also arise during treatment (overrides, plan changes).",
+          "C": "An end-of-treatment check alone finds errors too late.",
+          "D": "Daily checks are the therapist time-out; a physicist's daily review is not the standard."
+        },
+        "whyRight": "The standard is an **initial** check before the first fraction, a **weekly** chart check (at least every **five fractions**), and an **end-of-treatment** check, with routine items automated where possible.",
+        "memoryCues": [
+          "Initial, weekly, end."
+        ],
+        "allOptions": {
+          "A": "Not enough.",
+          "B": "Correct.",
+          "C": "Too late.",
+          "D": "Not the standard."
+        },
+        "references": [
+          {
+            "source": "Ford E et al. AAPM TG-275, Med Phys 2020"
+          },
+          {
+            "source": "Xia P et al. MPPG 11.a, JACMP 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "chart check"
+      ],
+      "teaches": [
+        "b-qm-checks"
+      ]
+    },
+    {
+      "id": "q-qm-aerb",
+      "stem": "A hospital in India plans a new linac bunker. Which AERB step must come before construction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Licence for operation"
+        },
+        {
+          "key": "B",
+          "text": "Layout (shielding) approval of the installation"
+        },
+        {
+          "key": "C",
+          "text": "Personnel monitoring badges for therapists"
+        },
+        {
+          "key": "D",
+          "text": "Postal dose audit"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The operating licence is the final step after commissioning, so it comes to mind as the main approval.",
+          "C": "Badges are needed once staff work with radiation.",
+          "D": "The postal audit checks a working machine's dose."
+        },
+        "whyRight": "AERB requires **layout approval** of the room design and shielding **before construction**, after **type approval** of the equipment model; installation, commissioning and the **licence for operation** follow, all through e-LORA.",
+        "memoryCues": [
+          "Type approval, layout approval, build, commission, licence."
+        ],
+        "allOptions": {
+          "A": "Last step.",
+          "B": "Correct.",
+          "C": "Later.",
+          "D": "After commissioning."
+        },
+        "references": [
+          {
+            "source": "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011"
+          },
+          {
+            "source": "Atomic Energy (Radiation Protection) Rules, 2004"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "india",
+        "regulation"
+      ],
+      "teaches": [
+        "b-qm-aerb"
+      ]
+    },
+    {
+      "id": "q-qm-mayapuri",
+      "stem": "What is the main lesson of the Mayapuri (Delhi, 2010) radiation accident for a department with a cobalt-60 unit?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cobalt units should be replaced by linacs at once"
+        },
+        {
+          "key": "B",
+          "text": "A disused source must be returned or disposed of only under AERB authorisation"
+        },
+        {
+          "key": "C",
+          "text": "Scrap workers need personnel monitoring badges"
+        },
+        {
+          "key": "D",
+          "text": "Cobalt sources lose activity fast, so old ones are harmless"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Linacs remove the source problem, but the lesson is about control of sources, which applies until the last cobalt source leaves.",
+          "C": "The public cannot be protected by badges; the source should never reach them.",
+          "D": "A decayed cobalt source can still be lethal; that was the point."
+        },
+        "whyRight": "A research irradiator source disposed of outside regulatory control ended up in a scrap market, injured several people and killed one. Sources must be **tracked and returned** under **AERB** authorisation at the end of use.",
+        "memoryCues": [
+          "Old sources still kill: return them under control."
+        ],
+        "allOptions": {
+          "A": "Not the lesson.",
+          "B": "Correct.",
+          "C": "Wrong target.",
+          "D": "False."
+        },
+        "references": [
+          {
+            "source": "AERB reports on the Mayapuri radiological incident (2010)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "india",
+        "accidents"
+      ],
+      "teaches": [
+        "b-qm-mayapuri"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-qm-baseline",
+      "front": "Routine machine QA checks what?",
+      "back": "Constancy against the commissioning baseline.",
+      "sourceBlockId": "b-qm-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-output",
+      "front": "TG-142 output tolerances: daily, monthly, annual?",
+      "back": "3%, 2%, 1% (annual calibration).",
+      "sourceBlockId": "b-qm-142-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-laser",
+      "front": "TG-142 daily laser and imaging isocentre tolerance?",
+      "back": "2 mm; 1 mm for SRS/SBRT.",
+      "sourceBlockId": "b-qm-142-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-mppg8",
+      "front": "MPPG 8.b?",
+      "back": "AAPM minimum set of linac performance tests (2023).",
+      "sourceBlockId": "b-qm-later",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-audit",
+      "front": "Typical external postal audit window?",
+      "back": "About 5%.",
+      "sourceBlockId": "b-qm-calib",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-218",
+      "front": "TG-218 IMRT QA limits?",
+      "back": "3%/2 mm, 10% threshold; tolerance 95%, action 90%.",
+      "sourceBlockId": "b-qm-imrtqa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-219",
+      "front": "AAPM TG-219 covers?",
+      "back": "Independent calculation-based dose/MU check for IMRT and VMAT.",
+      "sourceBlockId": "b-qm-msc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-epid",
+      "front": "What does EPID transit dosimetry catch that machine QA cannot?",
+      "back": "Gross delivery errors for this patient (open MLC, wrong plan, wrong energy).",
+      "sourceBlockId": "b-qm-invivo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-tg100",
+      "front": "TG-100's three tools?",
+      "back": "Process map, FMEA, fault tree analysis.",
+      "sourceBlockId": "b-qm-tg100",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-rpn",
+      "front": "RPN?",
+      "back": "Occurrence × severity × detectability, each 1-10.",
+      "sourceBlockId": "b-qm-fmea-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-sev",
+      "front": "When to act on a low-RPN failure?",
+      "back": "When its severity is very high (9-10).",
+      "sourceBlockId": "b-qm-fmea-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-photo",
+      "front": "Adding a check after set-up mainly lowers which FMEA score?",
+      "back": "Detectability (D).",
+      "sourceBlockId": "b-qm-lesson",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-275",
+      "front": "TG-275 and MPPG 11.a cover?",
+      "back": "Physics plan and chart review.",
+      "sourceBlockId": "b-qm-chartcheck",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-weekly",
+      "front": "Weekly chart check frequency?",
+      "back": "At least every five fractions.",
+      "sourceBlockId": "b-qm-checks",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-cbchop",
+      "front": "CB-CHOP?",
+      "back": "Contours, Beams, Coverage, Heterogeneity, OARs, Prescription.",
+      "sourceBlockId": "b-qm-cbchop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-peerfocus",
+      "front": "What do peer reviews change most?",
+      "back": "Target contours, dose-fractionation, OAR contours, normal-tissue sparing.",
+      "sourceBlockId": "b-qm-rounds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-aerbcode",
+      "front": "AERB code for radiotherapy?",
+      "back": "AERB/RF-MED/SC-1 (Rev. 1), 2011, under the AE(RP) Rules 2004.",
+      "sourceBlockId": "b-qm-aerb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-aerbsteps",
+      "front": "AERB sequence for a new unit?",
+      "back": "Type-approved unit, layout approval, RSO approval, procurement permission, permission to commission, licence for operation (all on e-LORA).",
+      "sourceBlockId": "b-qm-aerb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qm-mayapuri",
+      "front": "Mayapuri 2010?",
+      "back": "Disposed Co-60 research irradiator reached a Delhi scrap market; one death; tighter source control.",
+      "sourceBlockId": "b-qm-mayapuri",
+      "kind": "manual"
+    }
+  ]
+}

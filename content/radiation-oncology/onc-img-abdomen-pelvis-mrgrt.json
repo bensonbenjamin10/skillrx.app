@@ -1,0 +1,2300 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "onc-img-abdomen-pelvis-mrgrt",
+  "title": "Oncologic anatomy and imaging of the abdomen and pelvis, and MR-guided radiotherapy",
+  "book": "perez-brady-8e",
+  "chapter": 30,
+  "order": 3,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 40
+   },
+   {
+    "segment": "practice",
+    "minutes": 20
+   }
+  ],
+  "aliases": [
+   "Pelvic lymph node contouring",
+   "Para-aortic nodal CTV",
+   "Inguinal nodal CTV",
+   "Testicular lymphatic drainage",
+   "Pancreatic resectability CT",
+   "Prostate zonal anatomy",
+   "PI-RADS",
+   "MR-linac",
+   "MR-guided adaptive radiotherapy",
+   "Electron return effect"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 2034,
+   "to": 2111
+  },
+  "guidelines": [
+   "Taylor A et al. pelvic node delineation (IJROBP 2005)",
+   "RTOG/NRG pelvic contouring atlases",
+   "NCCN Guidelines: Pancreatic Adenocarcinoma (current)",
+   "ACR LI-RADS v2018",
+   "PI-RADS v2.1 (Turkbey, Eur Urol 2019)",
+   "VI-RADS (Panebianco, Eur Urol 2018)",
+   "ESGAR rectal MRI consensus (Beets-Tan, Eur Radiol 2018)",
+   "GEC-ESTRO image-guided cervical brachytherapy recommendations"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-oi3-testis",
+  "q-oi3-adapt"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-oi3-abd",
+   "level": 1,
+   "text": "Upper abdomen: stomach, pancreas, liver and bile ducts",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-gastric",
+   "content": [
+    {
+     "text": "Stomach.",
+     "bold": true
+    },
+    {
+     "text": " The stomach has a cardia (at the gastro-oesophageal junction), fundus, body and antrum-pylorus. Distal cancers have fallen in the West while junctional cancers have risen; in India distal cancers remain common. Dense submucosal and subserosal lymphatics put "
+    },
+    {
+     "text": "every nodal basin around the stomach at some risk",
+     "bold": true
+    },
+    {
+     "text": " wherever the tumour sits. The first stop is the "
+    },
+    {
+     "text": "perigastric nodes",
+     "bold": true
+    },
+    {
+     "text": " along both curvatures (taken by a "
+    },
+    {
+     "text": "D1",
+     "bold": true
+    },
+    {
+     "text": " dissection); next come the nodes along the "
+    },
+    {
+     "text": "left gastric, common hepatic and splenic arteries and the coeliac trunk",
+     "bold": true
+    },
+    {
+     "text": " (added by a "
+    },
+    {
+     "text": "D2",
+     "bold": true
+    },
+    {
+     "text": " dissection); beyond them lie the hepatoduodenal, peripancreatic, mesenteric and para-aortic groups. Radiation volumes follow the same map, adjusted by the tumour's site: splenic hilar coverage can be dropped for distal tumours, and the duodenal-pancreatic nodes matter more for antral ones. See 'Gastric cancer radiotherapy: volumes, constraints, palliation and toxicity'."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-pancreas",
+   "content": [
+    {
+     "text": "Pancreas.",
+     "bold": true
+    },
+    {
+     "text": " Head, neck, body and tail; most cancers arise in the "
+    },
+    {
+     "text": "head",
+     "bold": true
+    },
+    {
+     "text": ", cradled by the duodenum, with the "
+    },
+    {
+     "text": "superior mesenteric vein and portal vein",
+     "bold": true
+    },
+    {
+     "text": " just behind the neck and the "
+    },
+    {
+     "text": "SMA",
+     "bold": true
+    },
+    {
+     "text": " to their left. Resectability is decided on a "
+    },
+    {
+     "text": "pancreatic-protocol CT",
+     "bold": true
+    },
+    {
+     "text": ": thin slices (3 mm or less) with an arterial (pancreatic parenchymal) phase and a portal venous phase. Adenocarcinoma is usually "
+    },
+    {
+     "text": "hypodense",
+     "bold": true
+    },
+    {
+     "text": " to normal pancreas and may show only as a cut-off duct. The CT is read for contact with the arteries (coeliac axis, common hepatic artery, SMA) and veins (SMV, portal vein) in degrees of circumference. CT misses small peritoneal and liver-surface deposits, which "
+    },
+    {
+     "text": "staging laparoscopy",
+     "bold": true
+    },
+    {
+     "text": " finds. MRI is a reasonable alternative when CT is equivocal or iodine is contraindicated (accuracy similar), and FDG PET is not routine."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi3-resect",
+   "caption": "Resectability on pancreatic-protocol CT (NCCN wording, simplified)",
+   "rowHeaders": true,
+   "columns": [
+    "Category",
+    "Arteries (coeliac, CHA, SMA)",
+    "Veins (SMV, portal vein)"
+   ],
+   "rows": [
+    {
+     "id": "r-oi3-resect-1",
+     "cells": [
+      [
+       {
+        "text": "Resectable"
+       }
+      ],
+      [
+       {
+        "text": "No tumour contact"
+       }
+      ],
+      [
+       {
+        "text": "No contact, or 180 degrees or less without contour irregularity"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi3-resect-2",
+     "cells": [
+      [
+       {
+        "text": "Borderline resectable"
+       }
+      ],
+      [
+       {
+        "text": "Head: CHA contact that can be reconstructed, or "
+       },
+       {
+        "text": "SMA contact of 180 degrees or less",
+        "bold": true
+       },
+       {
+        "text": "; body/tail: coeliac contact of 180 degrees or less"
+       }
+      ],
+      [
+       {
+        "text": "Contact over 180 degrees, contour irregularity or thrombosis, but "
+       },
+       {
+        "text": "reconstructable",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi3-resect-3",
+     "cells": [
+      [
+       {
+        "text": "Locally advanced"
+       }
+      ],
+      [
+       {
+        "text": "SMA or coeliac encasement over 180 degrees",
+        "bold": true
+       },
+       {
+        "text": " (head), or coeliac encasement with aortic involvement"
+       }
+      ],
+      [
+       {
+        "text": "Not reconstructable"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-liver",
+   "content": [
+    {
+     "text": "Liver.",
+     "bold": true
+    },
+    {
+     "text": " Many tumours have the same density as liver on a plain scan, so "
+    },
+    {
+     "text": "multiphase contrast CT or MRI",
+     "bold": true
+    },
+    {
+     "text": " is essential. "
+    },
+    {
+     "text": "Hepatocellular carcinoma",
+     "bold": true
+    },
+    {
+     "text": " enhances brightly in the "
+    },
+    {
+     "text": "late arterial phase",
+     "bold": true
+    },
+    {
+     "text": " and then "
+    },
+    {
+     "text": "washes out",
+     "bold": true
+    },
+    {
+     "text": " in the portal venous or delayed phase, often with an enhancing capsule; in a patient with cirrhosis or hepatitis B, that pattern on CT or MRI is enough for diagnosis without biopsy ("
+    },
+    {
+     "text": "LI-RADS LR-5",
+     "bold": true
+    },
+    {
+     "text": "). Look for "
+    },
+    {
+     "text": "tumour in the portal or hepatic veins",
+     "bold": true
+    },
+    {
+     "text": ". A "
+    },
+    {
+     "text": "haemangioma",
+     "bold": true
+    },
+    {
+     "text": " fills in from the edge in a nodular, discontinuous way and stays bright. "
+    },
+    {
+     "text": "Metastases",
+     "bold": true
+    },
+    {
+     "text": " from colorectal and most other cancers are best seen on the "
+    },
+    {
+     "text": "portal venous phase",
+     "bold": true
+    },
+    {
+     "text": "; hypervascular ones (renal, neuroendocrine, melanoma, thyroid, some breast) may show only in the arterial phase. "
+    },
+    {
+     "text": "MRI with diffusion and a liver-specific (hepatobiliary) agent",
+     "bold": true
+    },
+    {
+     "text": " is the most sensitive test for small metastases, clearly better than CT."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-biliary",
+   "content": [
+    {
+     "text": "Bile ducts.",
+     "bold": true
+    },
+    {
+     "text": " Bile flows from canaliculi to the right and left hepatic ducts, which join at the hilum as the common hepatic duct; the cystic duct joins to form the "
+    },
+    {
+     "text": "common bile duct",
+     "bold": true
+    },
+    {
+     "text": ", which ends at the ampulla. Cholangiocarcinoma is "
+    },
+    {
+     "text": "intrahepatic, perihilar (Klatskin, at the hepatic duct confluence) or distal",
+     "bold": true
+    },
+    {
+     "text": "; distal tumours are more often resectable. "
+    },
+    {
+     "text": "Ultrasound",
+     "bold": true
+    },
+    {
+     "text": " is the first test for jaundice (dilated ducts, stones, gallbladder wall, a pancreatic head mass). "
+    },
+    {
+     "text": "MRCP",
+     "bold": true
+    },
+    {
+     "text": " uses heavily T2-weighted images, needs no contrast and maps the level and length of a stricture, which is what the radiation oncologist needs. "
+    },
+    {
+     "text": "ERCP",
+     "bold": true
+    },
+    {
+     "text": " gives brushings and biopsies and can place a stent, but carries a few percent risk of pancreatitis."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi3-pancreas",
+   "questionId": "q-oi3-pancreas"
+  },
+  {
+   "type": "heading",
+   "id": "h-oi3-nodes",
+   "level": 1,
+   "text": "Pelvic, para-aortic and inguinal nodes: anatomy and the nodal CTV",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-lymph-system",
+   "content": [
+    {
+     "text": "The lymphatic system in one paragraph.",
+     "bold": true
+    },
+    {
+     "text": " Lymph vessels run wherever arteries and veins do, return interstitial fluid and absorbed fat to the blood, and pass through chains of nodes to larger trunks. These join as the "
+    },
+    {
+     "text": "thoracic duct",
+     "bold": true
+    },
+    {
+     "text": " (most of the body) or the "
+    },
+    {
+     "text": "right lymphatic duct",
+     "bold": true
+    },
+    {
+     "text": " (right arm, right side of head, neck and chest), which empty at the "
+    },
+    {
+     "text": "junction of the internal jugular and subclavian veins",
+     "bold": true
+    },
+    {
+     "text": " on each side; Virchow's left supraclavicular node sits at the end of the thoracic duct. The brain has no conventional lymph nodes in its tissue; fluid leaves by perivascular routes and the recently described meningeal lymphatics."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-atlases",
+   "content": [
+    {
+     "text": "Use the consensus atlases, and use judgement.",
+     "bold": true
+    },
+    {
+     "text": " Most sites now have published contouring guidance from NRG/RTOG, ESTRO and other groups: for example hippocampal avoidance, neck nodes (Grégoire 2014), brachial plexus (Hall 2008), breast (RTOG and ESTRO), lung OARs (RTOG 1106), oesophagus and junction (Wu 2015), upper abdominal OARs, pancreas, anorectum (Myerson 2009), postoperative and intact cervix (Small 2008, Lim 2011), the male and female pelvis, prostate pelvic nodes and extremity sarcoma. They make volumes reproducible, help describe patterns of failure and give surgeons and radiation oncologists a shared language. They are revised regularly, and they do "
+    },
+    {
+     "text": "not",
+     "bold": true
+    },
+    {
+     "text": " override the patient in front of you: prior surgery, unusual spread and anatomical variation can make an atlas wrong for one person."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-pelvic-routes",
+   "content": [
+    {
+     "text": "Pelvic lymph follows the "
+    },
+    {
+     "text": "iliac vessels",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "common iliac",
+     "bold": true
+    },
+    {
+     "text": " nodes collect from three feeders and pass on to the "
+    },
+    {
+     "text": "para-aortic",
+     "bold": true
+    },
+    {
+     "text": " chain: the "
+    },
+    {
+     "text": "external iliac",
+     "bold": true
+    },
+    {
+     "text": " chain (starting where the femoral vessels pass under the inguinal ligament), the "
+    },
+    {
+     "text": "internal iliac (hypogastric)",
+     "bold": true
+    },
+    {
+     "text": " chain, which runs with the visceral branches and drains most pelvic organs, and the "
+    },
+    {
+     "text": "presacral",
+     "bold": true
+    },
+    {
+     "text": " chain on the front of the sacrum, which drains the "
+    },
+    {
+     "text": "rectum, cervix, posterior vagina and prostate",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "obturator",
+     "bold": true
+    },
+    {
+     "text": " nodes belong to the internal iliac group; on CT they lie on the pelvic side wall "
+    },
+    {
+     "text": "medial to the acetabulum, just above the obturator foramen",
+     "bold": true
+    },
+    {
+     "text": ". Two exceptions skip this route: the "
+    },
+    {
+     "text": "rectum and sigmoid",
+     "bold": true
+    },
+    {
+     "text": " also drain up the "
+    },
+    {
+     "text": "inferior mesenteric",
+     "bold": true
+    },
+    {
+     "text": " chain to the pre-aortic nodes, and the "
+    },
+    {
+     "text": "gonads",
+     "bold": true
+    },
+    {
+     "text": " drain straight to the para-aortic nodes along their vessels."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-gonads",
+   "content": [
+    {
+     "text": "Gonads follow their veins.",
+     "bold": true
+    },
+    {
+     "text": " The "
+    },
+    {
+     "text": "right testicular (or ovarian) vein",
+     "bold": true
+    },
+    {
+     "text": " joins the inferior vena cava directly, so the right testis drains first to the "
+    },
+    {
+     "text": "interaortocaval and paracaval",
+     "bold": true
+    },
+    {
+     "text": " nodes around L1 to L3. The "
+    },
+    {
+     "text": "left",
+     "bold": true
+    },
+    {
+     "text": " vein empties into the "
+    },
+    {
+     "text": "left renal vein",
+     "bold": true
+    },
+    {
+     "text": ", so the left testis drains to the "
+    },
+    {
+     "text": "left para-aortic nodes just below the renal hilum",
+     "bold": true
+    },
+    {
+     "text": ". Right-sided disease crosses to the left more often than the reverse. The 8e text has a slip here (it sends the right testis along the left testicular vein); the anatomy above is the standard one. The ovarian arteries arise from the aorta just below the renal arteries and reach the ovary in the "
+    },
+    {
+     "text": "infundibulopelvic ligament",
+     "bold": true
+    },
+    {
+     "text": ", which is why ovarian cancer can involve para-aortic nodes without pelvic ones."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-7mm",
+   "content": [
+    {
+     "text": "Drawing the elective pelvic nodal CTV on CT",
+     "bold": true
+    },
+    {
+     "text": " (Taylor 2005; RTOG/NRG atlases). Contour the "
+    },
+    {
+     "text": "external and internal iliac vessels",
+     "bold": true
+    },
+    {
+     "text": " and add "
+    },
+    {
+     "text": "7 mm",
+     "bold": true
+    },
+    {
+     "text": ": in MRI studies with iron-oxide nanoparticles that light up normal nodes, 7 mm around vessels covered about 95% of nodes. Then "
+    },
+    {
+     "text": "trim",
+     "bold": true
+    },
+    {
+     "text": " the expansion off bone, psoas and other muscle, and bowel, and "
+    },
+    {
+     "text": "add any visible node",
+     "bold": true
+    },
+    {
+     "text": " even if it lies outside the margin. Where the "
+    },
+    {
+     "text": "presacral",
+     "bold": true
+    },
+    {
+     "text": " nodes are at risk (rectum, cervix with uterosacral spread), add a strip of about "
+    },
+    {
+     "text": "1 cm of tissue in front of the sacrum",
+     "bold": true
+    },
+    {
+     "text": " joining the two sides. The obturator region along the side wall needs its own care because it lies further from the vessels."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-oi3-sym-trap",
+   "title": "Where people go wrong: a ring around the vessels in the para-aortic and inguinal regions",
+   "content": [
+    {
+     "text": "A symmetric vessel expansion works in the pelvis but "
+    },
+    {
+     "text": "fails in two places",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Para-aortic",
+     "bold": true
+    },
+    {
+     "text": ": involved nodes cluster "
+    },
+    {
+     "text": "to the left of the aorta",
+     "bold": true
+    },
+    {
+     "text": ", out to the medial edge of the "
+    },
+    {
+     "text": "left psoas",
+     "bold": true
+    },
+    {
+     "text": ", so the CTV must be wider on the left than a ring gives. "
+    },
+    {
+     "text": "Inguinal",
+     "bold": true
+    },
+    {
+     "text": ": nodes sit mainly "
+    },
+    {
+     "text": "in front of and medial to the femoral vessels",
+     "bold": true
+    },
+    {
+     "text": ", often 2 cm or more away, so the CTV is the "
+    },
+    {
+     "text": "compartment bounded by the surrounding muscles",
+     "bold": true
+    },
+    {
+     "text": " (sartorius and iliopsoas laterally, pectineus and adductor longus behind and medially), not a ring."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-oi3-inguinal-img",
+   "kind": "scan",
+   "asset": {
+    "sha256": "0360f7d160bf053343cabdf68e271de62c709cef05c2a57f6ded8c9a5e598b23",
+    "width": 787,
+    "height": 835
+   },
+   "alt": "Six axial CT slices, A to F, from the top of the femoral heads to the lower edge of the lesser trochanter. In both groins a purple-red shaded area surrounds the front and inner side of the femoral vessels, with sartorius, iliopsoas, pectineus and adductor muscles labelled. In the patient's right groin green circles mark nodes, mostly in front of and medial to the femoral artery. Suggested distances in millimetres are printed under each slice.",
+   "caption": "Why the inguinal CTV is a compartment, not a ring. Nodes (green circles) gather in front of and medial to the femoral artery (red), many well over a centimetre from it; the shaded CTV follows the muscle boundaries down to the lesser trochanter.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Inguinal node positions and a compartment-shaped inguinal CTV on six axial CT levels (Figure 3)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11465914/",
+    "licence": "cc-by-4.0",
+    "credit": "Scan: BMC Cancer 2024;24:1254, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-bony",
+   "content": [
+    {
+     "text": "Bony-landmark fields miss nodes.",
+     "bold": true
+    },
+    {
+     "text": " The old four-field pelvic box drew its borders on bone. CT-based studies showed that standard borders often missed the external iliac nodes anteriorly and the presacral or uterosacral tissue posteriorly, with worse pelvic control (Kim, IJROBP 1995). With CT planning, fields are shaped to the contoured CTV, not to bony landmarks."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi3-testis",
+   "questionId": "q-oi3-testis"
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi3-7mm",
+   "questionId": "q-oi3-7mm"
+  },
+  {
+   "type": "heading",
+   "id": "h-oi3-organs",
+   "level": 1,
+   "text": "Rectum, bladder, uterus and cervix, and prostate",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-rectum",
+   "content": [
+    {
+     "text": "Rectum.",
+     "bold": true
+    },
+    {
+     "text": " It begins where the taeniae of the sigmoid spread into a continuous muscle coat and ends at the anorectal junction above the dentate line. It is outside the peritoneum behind; in front the "
+    },
+    {
+     "text": "peritoneal reflection",
+     "bold": true
+    },
+    {
+     "text": " lies roughly "
+    },
+    {
+     "text": "7 to 9 cm from the anal verge in men",
+     "bold": true
+    },
+    {
+     "text": " (behind the bladder) and "
+    },
+    {
+     "text": "5 to 8 cm in women",
+     "bold": true
+    },
+    {
+     "text": " (the pouch of Douglas), so the lower third is entirely extraperitoneal. The "
+    },
+    {
+     "text": "mesorectum",
+     "bold": true
+    },
+    {
+     "text": ", the fatty envelope behind and around it, carries the first nodes and is removed whole by total mesorectal excision; good TME did not make radiation unnecessary, as the Dutch TME trial showed. "
+    },
+    {
+     "text": "Pelvic MRI",
+     "bold": true
+    },
+    {
+     "text": " stages the tumour (T stage agreeing with pathology in about 90%) and finds the features that decide treatment: "
+    },
+    {
+     "text": "distance to the mesorectal fascia (threatened circumferential margin at 1 mm or less), extramural venous invasion, tumour deposits and lateral pelvic nodes",
+     "bold": true
+    },
+    {
+     "text": ". Endorectal ultrasound is good for small early tumours; "
+    },
+    {
+     "text": "contrast CT",
+     "bold": true
+    },
+    {
+     "text": " of chest and abdomen finds liver metastases, present at diagnosis in up to about a fifth. See 'Rectal cancer: defining the rectum, MRI staging and TME surgery'."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-bladder",
+   "content": [
+    {
+     "text": "Bladder and urethra.",
+     "bold": true
+    },
+    {
+     "text": " The "
+    },
+    {
+     "text": "trigone",
+     "bold": true
+    },
+    {
+     "text": " (between the two ureteric openings and the internal urethral meatus) is fixed; the "
+    },
+    {
+     "text": "dome",
+     "bold": true
+    },
+    {
+     "text": " rises into the abdomen as the bladder fills, which is why bladder filling is controlled and an ITV or plan-of-the-day is used. Loose fat surrounds it, with the "
+    },
+    {
+     "text": "retropubic space (of Retzius)",
+     "bold": true
+    },
+    {
+     "text": " in front. The lateral and upper walls drain to the "
+    },
+    {
+     "text": "external iliac",
+     "bold": true
+    },
+    {
+     "text": " nodes; the base and back wall to the "
+    },
+    {
+     "text": "internal iliac and obturator",
+     "bold": true
+    },
+    {
+     "text": " nodes; the neck also to the presacral nodes. The female urethra is about 4 cm long, the male about 20 cm. "
+    },
+    {
+     "text": "Cystoscopy with biopsy (TURBT)",
+     "bold": true
+    },
+    {
+     "text": " diagnoses and stages; "
+    },
+    {
+     "text": "CT urography",
+     "bold": true
+    },
+    {
+     "text": " looks for upper-tract tumours but cannot measure depth of wall invasion; "
+    },
+    {
+     "text": "MRI",
+     "bold": true
+    },
+    {
+     "text": " with the "
+    },
+    {
+     "text": "VI-RADS",
+     "bold": true
+    },
+    {
+     "text": " score (2018) predicts muscle invasion and is increasingly used; FDG PET is limited by tracer in urine. Nodal staging by CT or MRI is insensitive."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-gyn-anat",
+   "content": [
+    {
+     "text": "Uterus and cervix.",
+     "bold": true
+    },
+    {
+     "text": " The uterus lies between bladder and rectum under a fold of peritoneum that continues sideways as the "
+    },
+    {
+     "text": "broad ligament",
+     "bold": true
+    },
+    {
+     "text": ". The corpus (upper two thirds) has endometrium, myometrium and serosa; the cervix (lower third) is firm stroma, about half of it projecting into the vagina, with squamous ectocervix and columnar endocervix. Beside the cervix lies the "
+    },
+    {
+     "text": "parametrium",
+     "bold": true
+    },
+    {
+     "text": ": cardinal ligament, uterine vessels and the "
+    },
+    {
+     "text": "ureter",
+     "bold": true
+    },
+    {
+     "text": " passing forward to the bladder; it is what a rectovaginal examination feels for. Behind, the "
+    },
+    {
+     "text": "uterosacral ligaments",
+     "bold": true
+    },
+    {
+     "text": " run to the sacrum, classically to about S3, though MRI shows wide variation; this is why the posterior CTV must follow them. The ovaries hang from the ovarian ligament medially and the infundibulopelvic ligament laterally."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-gyn-img",
+   "content": [
+    {
+     "text": "Imaging gynaecological cancers.",
+     "bold": true
+    },
+    {
+     "text": " "
+    },
+    {
+     "text": "Pelvic MRI",
+     "bold": true
+    },
+    {
+     "text": " is the best test after examination for local extent (accuracy around 85%). On "
+    },
+    {
+     "text": "T2",
+     "bold": true
+    },
+    {
+     "text": ", normal cervical stroma is a "
+    },
+    {
+     "text": "dark ring",
+     "bold": true
+    },
+    {
+     "text": " and tumour is intermediate grey; an intact dark ring makes parametrial invasion very unlikely. For endometrial cancer, T2 and contrast T1 show the depth of myometrial invasion. "
+    },
+    {
+     "text": "T2 MRI with the applicator in place",
+     "bold": true
+    },
+    {
+     "text": " is the reference for image-guided cervical brachytherapy (GEC-ESTRO); "
+    },
+    {
+     "text": "CT overestimates the width of the target",
+     "bold": true
+    },
+    {
+     "text": ", mainly laterally, compared with MRI. "
+    },
+    {
+     "text": "Ultrasound",
+     "bold": true
+    },
+    {
+     "text": " (transabdominal or transrectal) during insertion confirms the tandem is in the canal and avoids perforation. "
+    },
+    {
+     "text": "FDG PET-CT",
+     "bold": true
+    },
+    {
+     "text": " is the best non-invasive test for "
+    },
+    {
+     "text": "pelvic and para-aortic nodes",
+     "bold": true
+    },
+    {
+     "text": " in cervical cancer (para-aortic sensitivity about 85%, specificity about 95%) and sets the upper border of the field; see 'Cervical cancer: HPV, pathology, FIGO 2018 staging and workup'."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi3-prostate-zones",
+   "caption": "Prostate zones on MRI and where cancers arise",
+   "rowHeaders": true,
+   "columns": [
+    "Zone",
+    "Share of glandular tissue",
+    "Share of cancers",
+    "MRI notes"
+   ],
+   "rows": [
+    {
+     "id": "r-oi3-prostate-zones-1",
+     "cells": [
+      [
+       {
+        "text": "Peripheral zone",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 70%"
+       }
+      ],
+      [
+       {
+        "text": "About 70%",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Bright on T2 normally; cancer is a dark focus with restricted diffusion. "
+       },
+       {
+        "text": "DWI/ADC decides PI-RADS here",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi3-prostate-zones-2",
+     "cells": [
+      [
+       {
+        "text": "Transition zone"
+       }
+      ],
+      [
+       {
+        "text": "About 5% (grows with BPH)"
+       }
+      ],
+      [
+       {
+        "text": "About 10 to 20%"
+       }
+      ],
+      [
+       {
+        "text": "Nodular BPH; cancer is a lens-shaped, smudgy dark area. "
+       },
+       {
+        "text": "T2 decides PI-RADS here",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi3-prostate-zones-3",
+     "cells": [
+      [
+       {
+        "text": "Central zone"
+       }
+      ],
+      [
+       {
+        "text": "About 25%"
+       }
+      ],
+      [
+       {
+        "text": "About 5 to 10%"
+       }
+      ],
+      [
+       {
+        "text": "Around the ejaculatory ducts at the base; normally dark, can mimic tumour"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi3-prostate-zones-4",
+     "cells": [
+      [
+       {
+        "text": "Anterior fibromuscular stroma"
+       }
+      ],
+      [
+       {
+        "text": "Non-glandular"
+       }
+      ],
+      [
+       {
+        "text": "Rare"
+       }
+      ],
+      [
+       {
+        "text": "Dark band in front"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi3-cervix-mri",
+   "questionId": "q-oi3-cervix-mri"
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-prostate",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "base",
+     "bold": true
+    },
+    {
+     "text": " sits under the bladder neck and the "
+    },
+    {
+     "text": "apex",
+     "bold": true
+    },
+    {
+     "text": " rests on the "
+    },
+    {
+     "text": "urogenital diaphragm",
+     "bold": true
+    },
+    {
+     "text": ", which contains the external sphincter. The "
+    },
+    {
+     "text": "neurovascular bundles",
+     "bold": true
+    },
+    {
+     "text": " run posterolaterally and are a route for extraprostatic extension; the "
+    },
+    {
+     "text": "seminal vesicles",
+     "bold": true
+    },
+    {
+     "text": " lie above and behind. Pelvic veins connect with the valveless "
+    },
+    {
+     "text": "vertebral (Batson) venous plexus",
+     "bold": true
+    },
+    {
+     "text": ", one explanation for lumbar and sacral spine metastases. T stage is clinical (DRE; a lost lateral sulcus suggests extension). "
+    },
+    {
+     "text": "Imaging:",
+     "bold": true
+    },
+    {
+     "text": " transrectal ultrasound guides biopsy but is poor for extension. "
+    },
+    {
+     "text": "CT",
+     "bold": true
+    },
+    {
+     "text": " cannot separate the prostate from the venous plexus, the urogenital diaphragm and the bladder wall, so it tends to "
+    },
+    {
+     "text": "overestimate the apex",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "T2 MRI",
+     "bold": true
+    },
+    {
+     "text": " shows zones and the apex clearly, which lets the plan spare the sphincter and penile bulb; MRI detects extraprostatic extension with moderate sensitivity and high specificity. "
+    },
+    {
+     "text": "Multiparametric MRI",
+     "bold": true
+    },
+    {
+     "text": " (T2, DWI, DCE) scored with "
+    },
+    {
+     "text": "PI-RADS v2.1",
+     "bold": true
+    },
+    {
+     "text": " (1 to 5) guides targeted biopsy, and the MRI-visible "
+    },
+    {
+     "text": "dominant lesion",
+     "bold": true
+    },
+    {
+     "text": " can be boosted: in "
+    },
+    {
+     "text": "FLAME",
+     "bold": true
+    },
+    {
+     "text": " (Kerkmeijer, JCO 2021) a focal boost up to 95 Gy on top of 77 Gy in 35 fractions improved 5-year biochemical disease-free survival (about 92% versus 85%) without more toxicity."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-psma",
+   "content": [
+    {
+     "text": "PSMA PET-CT",
+     "bold": true
+    },
+    {
+     "text": " has overtaken bone scan and CT for staging high-risk disease: in "
+    },
+    {
+     "text": "proPSMA",
+     "bold": true
+    },
+    {
+     "text": " (Hofman, Lancet 2020) accuracy was about "
+    },
+    {
+     "text": "92% versus 65%",
+     "bold": true
+    },
+    {
+     "text": " for conventional imaging, with fewer equivocal results. In biochemical recurrence it finds disease at low PSA levels, and imaging-guided salvage planning improves outcomes ("
+    },
+    {
+     "text": "EMPIRE-1",
+     "bold": true
+    },
+    {
+     "text": ", fluciclovine, Jani, Lancet 2021). It is still "
+    },
+    {
+     "text": "blind to micrometastases",
+     "bold": true
+    },
+    {
+     "text": ": pelvic node sensitivity is modest even though specificity is very high, so a negative PSMA scan does not by itself remove the pelvic nodes from a high-risk field. See 'Intermediate- and high-risk prostate cancer: risk groups, PSMA staging and definitive radiation'."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi3-pirads",
+   "questionId": "q-oi3-pirads"
+  },
+  {
+   "type": "heading",
+   "id": "h-oi3-mrgrt",
+   "level": 1,
+   "text": "MRI in planning and MR-guided radiotherapy",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-mr-reg",
+   "content": [
+    {
+     "text": "MRI-CT planning and its hidden error.",
+     "bold": true
+    },
+    {
+     "text": " In most departments the target is drawn on MRI and the dose calculated on CT. The registration between them adds a "
+    },
+    {
+     "text": "systematic error",
+     "bold": true
+    },
+    {
+     "text": " that is repeated every fraction: for the prostate, MR-to-CT fusion uncertainty of about 2 mm is often quoted, and it grows when bladder and rectal filling differ between scans. Scanning both on the same day with the same preparation, registering on the organ rather than bone, and fiducial markers reduce it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-mronly",
+   "content": [
+    {
+     "text": "MR-only planning",
+     "bold": true
+    },
+    {
+     "text": " removes the fusion step: a "
+    },
+    {
+     "text": "synthetic CT",
+     "bold": true
+    },
+    {
+     "text": " is generated from the MRI (by bulk density assignment, atlas methods or deep learning) to supply electron density. It is established for the "
+    },
+    {
+     "text": "prostate and pelvis",
+     "bold": true
+    },
+    {
+     "text": " and spreading to brain and head and neck. Its checks are geometric distortion of the MRI, correct density in bone and air, and a way to create reference images for daily cone-beam or kV matching."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi3-mrlinac",
+   "caption": "The two clinical MR-linac designs",
+   "rowHeaders": true,
+   "columns": [
+    "Feature",
+    "Low field (0.35 T)",
+    "High field (1.5 T)"
+   ],
+   "rows": [
+    {
+     "id": "r-oi3-mrlinac-1",
+     "cells": [
+      [
+       {
+        "text": "Beam"
+       }
+      ],
+      [
+       {
+        "text": "6 MV flattening-filter-free"
+       }
+      ],
+      [
+       {
+        "text": "7 MV flattening-filter-free"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi3-mrlinac-2",
+     "cells": [
+      [
+       {
+        "text": "Imaging strength"
+       }
+      ],
+      [
+       {
+        "text": "Fast cine imaging for gating; balanced steady-state sequence"
+       }
+      ],
+      [
+       {
+        "text": "Diagnostic-quality T1 and T2 contrast; more sequences"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi3-mrlinac-3",
+     "cells": [
+      [
+       {
+        "text": "Electron return effect"
+       }
+      ],
+      [
+       {
+        "text": "Small"
+       }
+      ],
+      [
+       {
+        "text": "Noticeable",
+        "bold": true
+       },
+       {
+        "text": " at tissue-air surfaces (skin exit, lung, rectal gas)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi3-mrlinac-4",
+     "cells": [
+      [
+       {
+        "text": "Typical uses"
+       }
+      ],
+      [
+       {
+        "text": "Gated SBRT of pancreas, liver, adrenal, lung"
+       }
+      ],
+      [
+       {
+        "text": "Prostate, rectum, cervix, oligometastases, pancreas"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi3-mrlinac-5",
+     "cells": [
+      [
+       {
+        "text": "Practical limits"
+       }
+      ],
+      [
+       {
+        "text": "Lower image signal-to-noise; maximum field about 27 x 24 cm"
+       }
+      ],
+      [
+       {
+        "text": "Field only about 22 cm long craniocaudally; long sessions"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi3-mrlinac-6",
+     "cells": [
+      [
+       {
+        "text": "Shared limits"
+       }
+      ],
+      [
+       {
+        "text": "70 cm bore; MR-safe set-up; no couch rotation"
+       }
+      ],
+      [
+       {
+        "text": "70 cm bore; MR-safe set-up; no couch rotation"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-ere",
+   "content": [
+    {
+     "text": "The electron return effect.",
+     "bold": true
+    },
+    {
+     "text": " In a magnetic field, secondary electrons travel in curved paths (Lorentz force). Where they leave tissue into air, as at the exit skin surface, a lung cavity or rectal gas, some curve back and deposit their energy at the interface, "
+    },
+    {
+     "text": "raising the local dose",
+     "bold": true
+    },
+    {
+     "text": "; electrons can also stream out along the field lines in air. The effect is strongest at 1.5 T, is included in the treatment-planning dose calculation, and is a reason to keep gas out of the rectum and to watch skin dose."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-adapt",
+   "content": [
+    {
+     "text": "Online adaptation.",
+     "bold": true
+    },
+    {
+     "text": " Each day the patient is imaged on the MR-linac and the team chooses one of two workflows. "
+    },
+    {
+     "text": "Adapt to position:",
+     "bold": true
+    },
+    {
+     "text": " the reference plan is re-optimised to the day's target position, keeping the original contours; it is quick and suits rigid targets. "
+    },
+    {
+     "text": "Adapt to shape:",
+     "bold": true
+    },
+    {
+     "text": " the target and nearby organs are "
+    },
+    {
+     "text": "re-contoured on the day's MRI",
+     "bold": true
+    },
+    {
+     "text": " (often only within about 2 cm of the PTV) and the plan is re-optimised, then checked by an independent dose calculation before delivery; this suits targets surrounded by moving bowel. During delivery, "
+    },
+    {
+     "text": "cine MRI",
+     "bold": true
+    },
+    {
+     "text": " tracks the target and can "
+    },
+    {
+     "text": "gate",
+     "bold": true
+    },
+    {
+     "text": " the beam (for example in breath-hold). Sessions take 30 to 60 minutes and need a radiation oncologist, physicist and therapist present, which is the main cost."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-oi3-adapt-img",
+   "kind": "scan",
+   "asset": {
+    "sha256": "c41958b17cce3c3df3144b2cfd92f8ffca69c139641d6d4febb3d125c2c29c3e",
+    "width": 659,
+    "height": 393
+   },
+   "alt": "A workflow figure built from sagittal pelvic MRI images with colour dose lines. On the left a reference plan with a dose colour legend from 30% to 150%. An upper row of three images, labelled position alignment for the first, second and third fractions, and a lower row of three images, labelled adaptive planning, each show the uterus and cervix target shaded green with dose lines around it; a box labelled Compare sits between the rows.",
+   "caption": "Two ways of treating on a 1.5 T MR-linac, compared for a three-fraction boost in cervical cancer when brachytherapy was not possible. Top: the reference plan is moved to the day's position (adapt to position). Bottom: the target and organs are redrawn on each day's MRI and the plan re-optimised (adapt to shape). In this five-patient planning study the re-optimised plans covered the target (green, the PTV) better and kept the sigmoid and rectum within their limits, which the shifted plans did not.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Position-alignment versus adaptive replanning on a 1.5 T MR-linac for cervical cancer, three fractions (Figure 1)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13202310/",
+    "licence": "cc-by-4.0",
+    "credit": "Diagram: J Radiat Res 2026;67(3):467-472, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "text",
+   "id": "b-oi3-mrgrt-evidence",
+   "content": [
+    {
+     "text": "Evidence so far.",
+     "bold": true
+    },
+    {
+     "text": " In "
+    },
+    {
+     "text": "MIRAGE",
+     "bold": true
+    },
+    {
+     "text": " (Kishan, JAMA Oncol 2023), prostate SBRT with MRI guidance and "
+    },
+    {
+     "text": "2 mm margins",
+     "bold": true
+    },
+    {
+     "text": " roughly halved acute grade 2 or worse urinary toxicity compared with CT guidance and 4 mm margins (about 24% versus 43%) and removed acute grade 2 bowel toxicity; see 'External beam for low-risk prostate cancer: moderate hypofractionation, SBRT, technique, toxicity and spacers'. In pancreatic cancer, the prospective "
+    },
+    {
+     "text": "SMART",
+     "bold": true
+    },
+    {
+     "text": " trial delivered "
+    },
+    {
+     "text": "50 Gy in 5 fractions",
+     "bold": true
+    },
+    {
+     "text": " with on-table adaptation and little serious bowel toxicity; see 'Locally advanced pancreatic cancer: LAP07, SBRT, MR-guided adaptive RT and palliation'. Most other uses (oligometastases, liver, adrenal, cervix boost when brachytherapy is impossible) rest on prospective registries and planning studies. Brachytherapy remains the standard boost for cervical cancer."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-oi3-mrgrt-trap",
+   "title": "Where people go wrong: assuming MR guidance fixes everything",
+   "content": [
+    {
+     "text": "MR guidance shows soft tissue but does not remove other errors: "
+    },
+    {
+     "text": "contouring variation",
+     "bold": true
+    },
+    {
+     "text": " each day (now by a team working against the clock), "
+    },
+    {
+     "text": "intrafraction motion",
+     "bold": true
+    },
+    {
+     "text": " during a long session (bladder filling, rectal gas), "
+    },
+    {
+     "text": "MRI distortion",
+     "bold": true
+    },
+    {
+     "text": ", and the "
+    },
+    {
+     "text": "electron return effect",
+     "bold": true
+    },
+    {
+     "text": ". Patients must be screened for implants, and long sessions in a narrow bore are hard for claustrophobic or breathless patients. A well-run CBCT programme with good margins is better than a hurried adaptive one."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi3-ere",
+   "questionId": "q-oi3-ere"
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi3-adapt",
+   "questionId": "q-oi3-adapt"
+  },
+  {
+   "type": "india",
+   "id": "b-oi3-india",
+   "content": [
+    {
+     "text": "Most Indian patients are treated on CT-based linacs and, in many centres, with CT- or "
+    },
+    {
+     "text": "ultrasound-based cervical brachytherapy",
+     "bold": true
+    },
+    {
+     "text": " because MRI with the applicator in place is not available; transrectal ultrasound, read with the clinical drawing, narrows the gap with MRI-based target volumes. Image guidance itself has Indian randomised evidence: "
+    },
+    {
+     "text": "PARCER",
+     "bold": true
+    },
+    {
+     "text": " (Tata Memorial, Chopra, JCO 2021) showed that image-guided IMRT after hysterectomy for cervical cancer reduced late bowel toxicity compared with 3D conformal radiation. MR-linacs are installed in a few large centres; where MRI access is limited, a diagnostic MRI in the treatment position fused to the planning CT is a practical middle path."
+    }
+   ],
+   "sources": [
+    "Chopra S et al. (PARCER) J Clin Oncol 2021",
+    "TMC evidence-based management guidelines: cervical cancer"
+   ]
+  },
+  {
+   "type": "summary",
+   "id": "b-oi3-summary",
+   "points": [
+    {
+     "id": "p1",
+     "text": [
+      {
+       "text": "Gastric nodes: D1 perigastric, D2 adds left gastric, common hepatic, splenic and coeliac."
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "text": [
+      {
+       "text": "Pancreas: thin-slice biphasic CT; SMA abutment 180 degrees or less is borderline, encasement over 180 locally advanced."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "text": [
+      {
+       "text": "HCC: arterial hyperenhancement and washout; MRI with hepatobiliary contrast and DWI is best for small liver metastases."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "text": [
+      {
+       "text": "Pelvic CTV: iliac vessels plus 7 mm, trimmed, plus visible nodes and 1 cm presacral strip when at risk."
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "text": [
+      {
+       "text": "Para-aortic CTV is wider on the left; inguinal CTV is a muscle-bounded compartment."
+      }
+     ]
+    },
+    {
+     "id": "p6",
+     "text": [
+      {
+       "text": "Left testis and ovary drain via the left renal vein to left para-aortic nodes; right via the IVC to interaortocaval nodes."
+      }
+     ]
+    },
+    {
+     "id": "p7",
+     "text": [
+      {
+       "text": "Rectal MRI: CRM 1 mm or less, EMVI and lateral nodes decide treatment; peritoneal reflection 7-9 cm (men), 5-8 cm (women)."
+      }
+     ]
+    },
+    {
+     "id": "p8",
+     "text": [
+      {
+       "text": "Cervix: T2 stromal ring for parametrium; CT overestimates brachytherapy target width; PET for nodes."
+      }
+     ]
+    },
+    {
+     "id": "p9",
+     "text": [
+      {
+       "text": "Prostate: PZ cancers scored on DWI, TZ on T2; MRI spares the apex; FLAME boost works; PSMA beats conventional staging."
+      }
+     ]
+    },
+    {
+     "id": "p10",
+     "text": [
+      {
+       "text": "MR-linac: adapt to position or shape, gate on cine MRI; watch the electron return effect at 1.5 T; MIRAGE halves acute GU toxicity."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-oi3-pancreas",
+   "stem": "A pancreatic head adenocarcinoma on pancreatic-protocol CT touches 120 degrees of the SMA circumference and 200 degrees of the SMV, which is narrowed but reconstructable. There are no metastases. How is it classified?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Resectable"
+    },
+    {
+     "key": "B",
+     "text": "Borderline resectable"
+    },
+    {
+     "key": "C",
+     "text": "Locally advanced"
+    },
+    {
+     "key": "D",
+     "text": "Metastatic"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Any arterial contact takes it out of the resectable group, even when the vein is reconstructable.",
+     "C": "Locally advanced needs SMA encasement over 180 degrees or an unreconstructable vein; 120 degrees is abutment.",
+     "D": "Vessel contact is local extent, not metastasis."
+    },
+    "whyRight": "**SMA contact of 180 degrees or less** and **venous contact over 180 degrees that can be reconstructed** both define **borderline resectable** disease, the group for neoadjuvant therapy. See 'Pancreatic cancer: workup, staging and NCCN resectability'.",
+    "memoryCues": [
+     "Abut 180 or less: borderline; encase over 180: locally advanced."
+    ],
+    "allOptions": {
+     "A": "Arterial contact excludes it.",
+     "B": "Correct.",
+     "C": "Not encased.",
+     "D": "No distant disease."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Pancreatic Adenocarcinoma (current version)"
+     },
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "pancreas",
+    "CT"
+   ],
+   "teaches": [
+    "b-oi3-pancreas",
+    "b-oi3-resect"
+   ]
+  },
+  {
+   "id": "q-oi3-testis",
+   "stem": "A 32-year-old with left testicular seminoma, stage IIA, is to have para-aortic radiation. Where is the first-echelon nodal disease most likely to be?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Interaortocaval nodes around L3"
+    },
+    {
+     "key": "B",
+     "text": "Left para-aortic nodes just below the left renal vein"
+    },
+    {
+     "key": "C",
+     "text": "Left external iliac nodes"
+    },
+    {
+     "key": "D",
+     "text": "Left inguinal nodes"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Interaortocaval and paracaval nodes are the landing zone of the right testis, whose vein drains into the IVC.",
+     "C": "Pelvic nodes are not first echelon unless the scrotum or pelvis has been operated on or there is bulky retroperitoneal disease.",
+     "D": "Inguinal nodes matter only after scrotal violation or scrotal skin involvement."
+    },
+    "whyRight": "The **left testicular vein drains into the left renal vein**, and the lymphatics follow it to the **left para-aortic nodes just below the renal hilum**. The 8e text has a slip on this point.",
+    "memoryCues": [
+     "Left testis: left renal vein, left para-aortic. Right testis: IVC, interaortocaval."
+    ],
+    "allOptions": {
+     "A": "Right testis.",
+     "B": "Correct.",
+     "C": "Not first echelon.",
+     "D": "Only after scrotal violation."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 30 (corrected)"
+     },
+     {
+      "source": "Donohue JP et al. J Urol 1982 (retroperitoneal mapping)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "anatomy",
+    "testis"
+   ],
+   "teaches": [
+    "b-oi3-gonads"
+   ]
+  },
+  {
+   "id": "q-oi3-7mm",
+   "stem": "You are contouring the elective pelvic nodal CTV for a cervical cancer on a contrast CT. Which approach follows the consensus method?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Expand the iliac vessels by 7 mm, trim off bone, muscle and bowel, add visible nodes and a presacral strip"
+    },
+    {
+     "key": "B",
+     "text": "Expand the iliac vessels by 2 cm in all directions without trimming"
+    },
+    {
+     "key": "C",
+     "text": "Draw the field on bony landmarks and skip vessel contouring"
+    },
+    {
+     "key": "D",
+     "text": "Expand the vessels by 7 mm and stop: nodes outside the margin are rare"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A large margin feels safe, but it adds bowel and bone marrow dose without covering more nodes.",
+     "C": "Bony borders were shown to miss nodes and pelvic control suffered.",
+     "D": "The 7 mm margin covers most, not all, nodes; seen nodes outside it must be added."
+    },
+    "whyRight": "**Vessels plus 7 mm**, **edited** off bone, muscle and bowel, **plus any visible node**, plus about **1 cm of presacral tissue** when presacral nodes are at risk. This is the Taylor method used in the RTOG/NRG atlases.",
+    "memoryCues": [
+     "7 mm, trim, add seen nodes, add presacral."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Too much normal tissue.",
+     "C": "Geographic miss.",
+     "D": "Misses outliers."
+    },
+    "references": [
+     {
+      "source": "Taylor A et al. IJROBP 2005"
+     },
+     {
+      "source": "Small W Jr et al. (RTOG postoperative atlas) IJROBP 2008"
+     },
+     {
+      "source": "Lim K et al. IJROBP 2011"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "contouring",
+    "pelvis"
+   ],
+   "teaches": [
+    "b-oi3-7mm"
+   ]
+  },
+  {
+   "id": "q-oi3-cervix-mri",
+   "stem": "On T2 MRI for a 5 cm cervical cancer, the dark ring of cervical stroma is preserved all round on the left but replaced by intermediate signal reaching the fat on the right. What does this mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "No parametrial invasion on either side"
+    },
+    {
+     "key": "B",
+     "text": "Right parametrial invasion; left parametrium very likely free"
+    },
+    {
+     "key": "C",
+     "text": "Bilateral parametrial invasion"
+    },
+    {
+     "key": "D",
+     "text": "MRI cannot assess the parametrium; only examination can"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "The right-sided break through the stromal ring into fat is the MRI sign of parametrial spread.",
+     "C": "An intact dark ring on the left has a high negative predictive value for parametrial invasion there.",
+     "D": "Examination remains essential, but MRI is the most accurate imaging test for the parametrium."
+    },
+    "whyRight": "A **preserved low-signal stromal ring** on T2 makes parametrial invasion on that side very unlikely; **tumour signal breaking through it into parametrial fat** indicates invasion. Here: right parametrial invasion (FIGO 2018 IIB), left side free.",
+    "memoryCues": [
+     "Dark ring intact: parametrium safe."
+    ],
+    "allOptions": {
+     "A": "Misses the right side.",
+     "B": "Correct.",
+     "C": "Left ring intact.",
+     "D": "MRI is the best imaging test."
+    },
+    "references": [
+     {
+      "source": "ESUR/ESGAR cervical MRI recommendations"
+     },
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "MRI",
+    "cervix"
+   ],
+   "teaches": [
+    "b-oi3-gyn-img"
+   ]
+  },
+  {
+   "id": "q-oi3-pirads",
+   "stem": "A 64-year-old has a 9 mm lesion in the left peripheral zone that is dark on T2, markedly restricted on DWI/ADC and shows early enhancement. Which sequence mainly sets its PI-RADS v2.1 score?",
+   "options": [
+    {
+     "key": "A",
+     "text": "T2-weighted imaging"
+    },
+    {
+     "key": "B",
+     "text": "Diffusion-weighted imaging and ADC"
+    },
+    {
+     "key": "C",
+     "text": "Dynamic contrast enhancement"
+    },
+    {
+     "key": "D",
+     "text": "T1-weighted imaging"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "T2 is the dominant sequence for the transition zone, which is why it feels central, but this lesion is peripheral.",
+     "C": "DCE only moves a peripheral-zone score of 3 up to 4; it never sets the score on its own.",
+     "D": "T1 is used for haemorrhage after biopsy, not scoring."
+    },
+    "whyRight": "In the **peripheral zone, DWI/ADC is the dominant sequence** for PI-RADS v2.1; **T2 dominates in the transition zone**; DCE can only upgrade a peripheral-zone 3 to 4.",
+    "memoryCues": [
+     "PZ: DWI; TZ: T2; DCE only nudges PZ 3 to 4."
+    ],
+    "allOptions": {
+     "A": "Transition zone rule.",
+     "B": "Correct.",
+     "C": "Modifier only.",
+     "D": "Not for scoring."
+    },
+    "references": [
+     {
+      "source": "Turkbey B et al. PI-RADS v2.1, Eur Urol 2019"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "prostate",
+    "MRI"
+   ],
+   "teaches": [
+    "b-oi3-prostate-zones"
+   ]
+  },
+  {
+   "id": "q-oi3-ere",
+   "stem": "On a 1.5 T MR-linac plan for a rectal tumour, a large pocket of rectal gas lies next to the target on the planning scan. Why does this matter more than on a conventional linac?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Gas distorts the MRI so badly that the target cannot be seen"
+    },
+    {
+     "key": "B",
+     "text": "Secondary electrons curve back at the tissue-gas interface (electron return effect), raising dose there"
+    },
+    {
+     "key": "C",
+     "text": "The magnetic field attenuates the beam in gas"
+    },
+    {
+     "key": "D",
+     "text": "Gas absorbs the radiofrequency pulse and heats the rectum"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Gas does cause some susceptibility artefact, which makes this feel plausible, but the dosimetric problem is the issue here.",
+     "C": "The field bends charged particles, not photons; attenuation in gas is unchanged.",
+     "D": "RF heating relates to conductive implants, not bowel gas."
+    },
+    "whyRight": "In a strong field, electrons leaving tissue into gas are bent back by the **Lorentz force** and deposit energy at the interface: the **electron return effect**, largest at 1.5 T. Changing gas also changes the plan, so rectal preparation and daily adaptation matter.",
+    "memoryCues": [
+     "Magnet bends electrons back at air: hot rim."
+    ],
+    "allOptions": {
+     "A": "Not the main concern.",
+     "B": "Correct.",
+     "C": "Photons are not bent.",
+     "D": "Not an effect of gas."
+    },
+    "references": [
+     {
+      "source": "Raaijmakers AJ et al. Phys Med Biol 2005"
+     },
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "MR-linac",
+    "physics"
+   ],
+   "teaches": [
+    "b-oi3-ere"
+   ]
+  },
+  {
+   "id": "q-oi3-adapt",
+   "stem": "A patient on a 0.35 T MR-linac for pancreatic SBRT has a loop of duodenum that has moved into the high-dose region today. What is the appropriate adaptive response?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Adapt to position: shift the reference plan to the tumour"
+    },
+    {
+     "key": "B",
+     "text": "Adapt to shape: re-contour the duodenum and target near the PTV and re-optimise before treating"
+    },
+    {
+     "key": "C",
+     "text": "Treat with the reference plan and gate on the tumour"
+    },
+    {
+     "key": "D",
+     "text": "Skip the fraction and re-simulate next week"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Shifting the plan moves dose with the tumour, but the duodenum has moved independently and would still be overdosed.",
+     "C": "Gating handles breathing motion of the target; it does nothing about a bowel loop now lying in the planned high-dose region.",
+     "D": "Re-simulation is the conventional fix; on an MR-linac the point is to adapt on the table."
+    },
+    "whyRight": "When **organs at risk change shape or position relative to the target**, the plan must be **re-optimised on the day's anatomy** (adapt to shape), with the duodenum re-contoured near the PTV so it stays under its limit.",
+    "memoryCues": [
+     "Organ moved independently: re-contour and re-plan."
+    ],
+    "allOptions": {
+     "A": "Ignores OAR change.",
+     "B": "Correct.",
+     "C": "Wrong tool.",
+     "D": "Loses the advantage."
+    },
+    "references": [
+     {
+      "source": "Parikh PJ et al. (SMART) IJROBP 2023"
+     },
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "MR-linac",
+    "adaptive"
+   ],
+   "teaches": [
+    "b-oi3-adapt"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-oi3-d2",
+   "front": "Which nodes does a D2 gastrectomy add to D1?",
+   "back": "Nodes along the left gastric, common hepatic and splenic arteries and the coeliac trunk.",
+   "sourceBlockId": "b-oi3-gastric",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-pctphase",
+   "front": "Two phases of a pancreatic-protocol CT?",
+   "back": "Arterial (pancreatic parenchymal) and portal venous, thin slices.",
+   "sourceBlockId": "b-oi3-pancreas",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-hcc",
+   "front": "Imaging hallmark of HCC?",
+   "back": "Arterial-phase hyperenhancement then washout (often with capsule): LI-RADS LR-5.",
+   "sourceBlockId": "b-oi3-liver",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-mrcp",
+   "front": "Why MRCP for a biliary stricture?",
+   "back": "Non-invasive, no contrast, maps level and length of the stricture.",
+   "sourceBlockId": "b-oi3-biliary",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-duct",
+   "front": "Where does the thoracic duct end?",
+   "back": "At the junction of the left internal jugular and subclavian veins.",
+   "sourceBlockId": "b-oi3-lymph-system",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-presacral",
+   "front": "Which organs drain to presacral nodes?",
+   "back": "Rectum, cervix, posterior vagina, prostate.",
+   "sourceBlockId": "b-oi3-pelvic-routes",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-7mm",
+   "front": "Vessel margin for the pelvic nodal CTV?",
+   "back": "7 mm around iliac vessels, trimmed off bone, muscle and bowel; add visible nodes.",
+   "sourceBlockId": "b-oi3-7mm",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-pa",
+   "front": "Where do para-aortic nodes cluster?",
+   "back": "Left of the aorta, out to the medial edge of the left psoas.",
+   "sourceBlockId": "b-oi3-sym-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-ing",
+   "front": "Where do inguinal nodes sit relative to the femoral vessels?",
+   "back": "In front and medial, often 2 cm or more away: use a muscle-bounded compartment.",
+   "sourceBlockId": "b-oi3-sym-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-reflect",
+   "front": "Anterior peritoneal reflection from the anal verge?",
+   "back": "About 7-9 cm in men, 5-8 cm in women.",
+   "sourceBlockId": "b-oi3-rectum",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-crm",
+   "front": "MRI threatened circumferential margin in rectal cancer?",
+   "back": "Tumour, deposit or node 1 mm or less from the mesorectal fascia.",
+   "sourceBlockId": "b-oi3-rectum",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-ct-brachy",
+   "front": "CT versus MRI for cervical brachytherapy target?",
+   "back": "CT overestimates target width, mainly laterally; T2 MRI is the reference.",
+   "sourceBlockId": "b-oi3-gyn-img",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-pz",
+   "front": "Where do most prostate cancers arise?",
+   "back": "Peripheral zone (about 70%).",
+   "sourceBlockId": "b-oi3-prostate-zones",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-flame",
+   "front": "FLAME result?",
+   "back": "MRI-guided focal boost to 95 Gy improved 5-year bDFS (about 92% vs 85%) without more toxicity.",
+   "sourceBlockId": "b-oi3-prostate",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-mronly",
+   "front": "What replaces CT in MR-only planning?",
+   "back": "A synthetic CT generated from the MRI for electron density.",
+   "sourceBlockId": "b-oi3-mronly",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-ere",
+   "front": "What is the electron return effect?",
+   "back": "Lorentz-force curving of secondary electrons back into tissue at tissue-air interfaces, raising dose there; strongest at 1.5 T.",
+   "sourceBlockId": "b-oi3-ere",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-atp",
+   "front": "Adapt to position versus adapt to shape?",
+   "back": "Position: re-optimise the reference plan to the new target position with old contours. Shape: re-contour on the day's MRI and re-optimise.",
+   "sourceBlockId": "b-oi3-adapt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi3-mirage",
+   "front": "MIRAGE result?",
+   "back": "MRI-guided prostate SBRT with 2 mm margins cut acute grade 2+ GU toxicity (about 24% vs 43%) and grade 2+ GI toxicity versus CT guidance with 4 mm.",
+   "sourceBlockId": "b-oi3-mrgrt-evidence",
+   "kind": "manual"
+  }
+ ]
+}

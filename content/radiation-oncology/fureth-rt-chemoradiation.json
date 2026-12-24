@@ -1,0 +1,2393 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "fureth-rt-chemoradiation",
+  "title": "Female urethral cancer: surgery, brachytherapy, external beam, chemoradiation and toxicity",
+  "book": "perez-brady-8e",
+  "chapter": 80,
+  "order": 2,
+  "highYield": false,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 42
+   },
+   {
+    "segment": "practice",
+    "minutes": 22
+   }
+  ],
+  "aliases": [
+   "Female urethral cancer radiotherapy",
+   "Urethral brachytherapy",
+   "Peri-urethral carcinoma brachytherapy",
+   "Female urethral cancer chemoradiation",
+   "Anterior exenteration urethral cancer"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 5378,
+   "to": 5414
+  },
+  "guidelines": [
+   "NCCN Guidelines: Bladder Cancer, Primary Carcinoma of the Urethra (Version 2.2025)",
+   "EAU Guidelines on Primary Urethral Carcinoma (2026)",
+   "EMBRACE II protocol (organ-at-risk limits borrowed for brachytherapy)",
+   "GEC-ESTRO/ACROP vaginal brachytherapy recommendations (Schmid 2020)",
+   "CTCAE v5.0"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-fu2-distal",
+  "q-fu2-ebrt"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-fu2-choose",
+   "level": 1,
+   "text": "Choosing treatment: distal versus proximal disease",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-principle",
+   "content": [
+    {
+     "text": "There are "
+    },
+    {
+     "text": "no randomised trials and no fixed guideline pathway",
+     "bold": true
+    },
+    {
+     "text": ": NCCN and EAU base their advice on retrospective series. The choice turns on "
+    },
+    {
+     "text": "site (distal versus proximal or whole urethra), size, depth, nodes, histology and the woman's fitness and wishes",
+     "bold": true
+    },
+    {
+     "text": ". The aim is cure with a working urethra and bladder where possible. Small distal tumours do well with one local treatment; proximal and bulky tumours need "
+    },
+    {
+     "text": "combined treatment",
+     "bold": true
+    },
+    {
+     "text": " (radiation with chemotherapy, with or without surgery), and still do poorly."
+    }
+   ]
+  },
+  {
+   "type": "algorithm",
+   "id": "b-fu2-alg",
+   "title": "Primary treatment of female urethral carcinoma by site and stage",
+   "nodes": [
+    {
+     "id": "n-site",
+     "text": "Where is the tumour, and how far has it spread (EUA, MRI, CT or PET-CT)?",
+     "branches": [
+      {
+       "label": "Distal, Tis, Ta or small superficial T1",
+       "outcome": "Local excision, electroresection, fulguration or laser (Nd:YAG or CO2), with close cystourethroscopic follow-up."
+      },
+      {
+       "label": "Distal, invasive T1 to T2",
+       "to": "n-distal"
+      },
+      {
+       "label": "Proximal or whole urethra, or T3 to T4, or node-positive",
+       "to": "n-adv"
+      },
+      {
+       "label": "Distant metastases",
+       "outcome": "Systemic therapy chosen by histology; palliative radiation for bleeding, pain or obstruction."
+      }
+     ]
+    },
+    {
+     "id": "n-distal",
+     "text": "Organ preservation wanted and feasible?",
+     "branches": [
+      {
+       "label": "Yes",
+       "outcome": "Brachytherapy alone for a small tumour, or EBRT to the groins, pelvis and urethra followed by a brachytherapy boost; elective groin radiation if nodes are clinically negative."
+      },
+      {
+       "label": "No, or radiation unsuitable",
+       "outcome": "Distal urethrectomy with clear margins (EAU: offer only if negative margins are achievable; removing more than about 2 cm risks incontinence); ipsilateral groin dissection or radiation for limited involved nodes; adjuvant radiation for close margins or nodes."
+      }
+     ]
+    },
+    {
+     "id": "n-adv",
+     "text": "Histology?",
+     "branches": [
+      {
+       "label": "Squamous cell carcinoma",
+       "outcome": "Definitive chemoradiation (cisplatin, or 5-FU with mitomycin) to primary, groins and pelvis with a brachytherapy or EBRT boost; surgery (anterior exenteration) for residual or recurrent disease."
+      },
+      {
+       "label": "Urothelial carcinoma",
+       "outcome": "Neoadjuvant cisplatin-based chemotherapy then anterior exenteration (EAU, following bladder practice), or chemoradiation with a bladder-cancer regimen, with surgery for residual disease (NCCN lists chemoradiation as preferred for T3 to T4 N0 of any histology)."
+      },
+      {
+       "label": "Adenocarcinoma",
+       "outcome": "Surgery-led multimodality: anterior exenteration with pre- or postoperative (chemo)radiation; fluoropyrimidine-based chemotherapy when needed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-distal",
+   "content": [
+    {
+     "text": "Distal tumours.",
+     "bold": true
+    },
+    {
+     "text": " Tis, Ta and small superficial T1 lesions at the meatus can be removed by open excision, electroresection, fulguration, laser or Mohs surgery. Larger invasive T1 to T2 distal tumours are treated either by "
+    },
+    {
+     "text": "resection of the distal part of the urethra",
+     "bold": true
+    },
+    {
+     "text": ", which can keep continence if only a short length goes (EAU notes incontinence in 42% after sleeve resections longer than 2 cm, and local recurrence of 22% to 60% after urethra-sparing surgery), or by "
+    },
+    {
+     "text": "brachytherapy, alone or after EBRT",
+     "bold": true
+    },
+    {
+     "text": ", which preserves the whole urethra. T3 to T4 or recurrent distal tumours after excision or radiation need "
+    },
+    {
+     "text": "anterior exenteration with urinary diversion",
+     "bold": true
+    },
+    {
+     "text": ", with adjuvant radiation guided by the pathology. "
+    },
+    {
+     "text": "Groins:",
+     "bold": true
+    },
+    {
+     "text": " if a few inguinal nodes are involved, ipsilateral dissection or radiation can still cure; if the groins are clinically negative, dissection is not advised but "
+    },
+    {
+     "text": "elective groin radiation is recommended for invasive tumours",
+     "bold": true
+    },
+    {
+     "text": " (Sailer 1988, Bracken 1976; Hahn 1991 showed why the groins should be treated)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-proximal",
+   "content": [
+    {
+     "text": "Proximal and whole-urethra tumours",
+     "bold": true
+    },
+    {
+     "text": " invade the bladder neck and vagina and often reach the nodes. A "
+    },
+    {
+     "text": "small tumour (under 2 cm)",
+     "bold": true
+    },
+    {
+     "text": " can be controlled by radical resection, definitive radiation or both. Larger tumours have done best with "
+    },
+    {
+     "text": "combined treatment",
+     "bold": true
+    },
+    {
+     "text": ": in older series, preoperative radiation then "
+    },
+    {
+     "text": "anterior exenteration",
+     "bold": true
+    },
+    {
+     "text": " (cystourethrectomy with the anterior vaginal wall, often with hysterectomy) and urinary diversion, with pelvic lymphadenectomy and groin dissection for involved groins. A "
+    },
+    {
+     "text": "transpubic approach",
+     "bold": true
+    },
+    {
+     "text": " that removes part of the symphysis and inferior rami widens the margin, and myocutaneous flaps close the perineum and rebuild the vagina. Today chemoradiation is the main organ-preserving route, preferred by NCCN for T3 to T4 N0 disease of any histology and by EAU for locally advanced squamous tumours; for urothelial tumours EAU favours neoadjuvant cisplatin-based chemotherapy before surgery, as in bladder cancer."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-fu2-pearl",
+   "content": [
+    {
+     "text": "Match the systemic drug to the histology",
+     "bold": true
+    },
+    {
+     "text": ", as in male urethral cancer: squamous cell carcinoma takes the anal and vulvar drugs (cisplatin, or 5-FU with mitomycin); urothelial carcinoma takes the bladder drugs (cisplatin-based combinations); adenocarcinoma is surgery-led with fluoropyrimidines. See \"Male urethral cancer: anatomy, AJCC staging, chemoradiation and surgery\"."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-fu2-distal",
+   "questionId": "q-fu2-distal"
+  },
+  {
+   "type": "question",
+   "id": "b-q-fu2-groin",
+   "questionId": "q-fu2-groin"
+  },
+  {
+   "type": "question",
+   "id": "b-q-fu2-uc",
+   "questionId": "q-fu2-uc"
+  },
+  {
+   "type": "heading",
+   "id": "h-fu2-evid",
+   "level": 1,
+   "text": "The evidence: surgery, radiation, brachytherapy and chemotherapy",
+   "minutes": 9
+  },
+  {
+   "type": "table",
+   "id": "b-fu2-series",
+   "caption": "Key series in female urethral cancer (all retrospective)",
+   "rowHeaders": true,
+   "columns": [
+    "Series",
+    "Women",
+    "Treatment",
+    "What it showed"
+   ],
+   "rows": [
+    {
+     "id": "b-fu2-series-r1",
+     "cells": [
+      [
+       {
+        "text": "Garden",
+        "bold": true
+       },
+       {
+        "text": ", MD Anderson (Cancer 1993)"
+       }
+      ],
+      [
+       {
+        "text": "97 (86 treated with radiation)"
+       }
+      ],
+      [
+       {
+        "text": "EBRT, brachytherapy or both, after excision or biopsy; median dose about 65 Gy"
+       }
+      ],
+      [
+       {
+        "text": "5-year local control "
+       },
+       {
+        "text": "64%",
+        "bold": true
+       },
+       {
+        "text": ", disease-specific survival 49%; complications in about half of women locally controlled"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-series-r2",
+     "cells": [
+      [
+       {
+        "text": "Grigsby",
+        "bold": true
+       },
+       {
+        "text": ", Mallinckrodt (IJROBP 1998)"
+       }
+      ],
+      [
+       {
+        "text": "44"
+       }
+      ],
+      [
+       {
+        "text": "Radiation, surgery or both"
+       }
+      ],
+      [
+       {
+        "text": "Size and site decided outcome; adenocarcinoma did badly"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-series-r3",
+     "cells": [
+      [
+       {
+        "text": "Milosevic",
+        "bold": true
+       },
+       {
+        "text": ", Princess Margaret (Radiother Oncol 2000)"
+       }
+      ],
+      [
+       {
+        "text": "34"
+       }
+      ],
+      [
+       {
+        "text": "Primary radiation, with or without brachytherapy"
+       }
+      ],
+      [
+       {
+        "text": "EBRT alone carried a "
+       },
+       {
+        "text": "4.2-fold higher risk of local recurrence",
+        "bold": true
+       },
+       {
+        "text": " than treatment including brachytherapy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-series-r4",
+     "cells": [
+      [
+       {
+        "text": "DiMarco",
+        "bold": true
+       },
+       {
+        "text": ", Mayo Clinic (Urol Oncol 2004)"
+       }
+      ],
+      [
+       {
+        "text": "53"
+       }
+      ],
+      [
+       {
+        "text": "Partial urethrectomy or radical surgery, some with adjuvant radiation"
+       }
+      ],
+      [
+       {
+        "text": "10-year cancer-specific survival 60%; adjuvant radiation showed no clear gain, but was given to worse tumours"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-series-r5",
+     "cells": [
+      [
+       {
+        "text": "Dalbagni",
+        "bold": true
+       },
+       {
+        "text": ", MSKCC (J Urol 2001)"
+       }
+      ],
+      [
+       {
+        "text": "6"
+       }
+      ],
+      [
+       {
+        "text": "Anterior exenteration with intraoperative HDR to the tumour bed (median 15 Gy), then pelvic EBRT 45 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Local control in 4 of 6 women with T2 to T4 disease"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-series-r6",
+     "cells": [
+      [
+       {
+        "text": "Andraud",
+        "bold": true
+       },
+       {
+        "text": ", Gustave Roussy (Cancers 2022)"
+       }
+      ],
+      [
+       {
+        "text": "44 (22 primary, 22 recurrent peri-urethral tumours)"
+       }
+      ],
+      [
+       {
+        "text": "LDR or PDR brachytherapy, alone (median 60 Gy) or after EBRT (median boost 20 Gy)"
+       }
+      ],
+      [
+       {
+        "text": "Local control about "
+       },
+       {
+        "text": "80%",
+        "bold": true
+       },
+       {
+        "text": ", 2-year overall survival 63%; metastases the main failure; 4 focal necroses"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-series-r7",
+     "cells": [
+      [
+       {
+        "text": "Son",
+        "bold": true
+       },
+       {
+        "text": ", NCDB (IJROBP 2018)"
+       }
+      ],
+      [
+       {
+        "text": "2,614 men and women"
+       }
+      ],
+      [
+       {
+        "text": "Mixed"
+       }
+      ],
+      [
+       {
+        "text": "Among 501 locally advanced cases, surgery plus radiation beat surgery alone (hazard ratio 0.58); the gain was seen in urothelial carcinoma and adenocarcinoma, while treatment type made no survival difference in squamous cell carcinoma; no gain in early-stage disease"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-rt-site",
+   "content": [
+    {
+     "text": "Radiation results follow the site.",
+     "bold": true
+    },
+    {
+     "text": " Meatal and distal tumours are often controlled by radiation alone: early meatal tumours are cured in "
+    },
+    {
+     "text": "70% to 90%",
+     "bold": true
+    },
+    {
+     "text": ", and Princess Margaret reported relapse-free survival of about 87% for stage I to II disease, most treated with brachytherapy as part of the course (median total about 65 Gy). "
+    },
+    {
+     "text": "Proximal and whole-urethra tumours",
+     "bold": true
+    },
+    {
+     "text": " fare far worse with radiation alone, with local control of only "
+    },
+    {
+     "text": "20% to 30%",
+     "bold": true
+    },
+    {
+     "text": " and 5-year survival of about a quarter or less for stage III to IV disease. That gap is the case for combining treatments in proximal disease."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-chemo",
+   "content": [
+    {
+     "text": "Chemotherapy.",
+     "bold": true
+    },
+    {
+     "text": " At MD Anderson (Dayyani, Urol Oncol 2013), platinum-based chemotherapy given definitively or before surgery produced responses in "
+    },
+    {
+     "text": "72% of 36 patients",
+     "bold": true
+    },
+    {
+     "text": " with locally advanced urethral cancer (median survival about 26 months). Gheiler (Urology 1998) reported 60% disease-free survival in selected T3 or higher tumours with neoadjuvant chemotherapy and radiation. Several small reports describe durable control of squamous tumours with "
+    },
+    {
+     "text": "concurrent 5-FU and mitomycin with radiation",
+     "bold": true
+    },
+    {
+     "text": ", borrowed from anal cancer. "
+    },
+    {
+     "text": "Yet most women with locally advanced disease do not receive combined treatment",
+     "bold": true
+    },
+    {
+     "text": ": a US cancer database study (Cahn, Urol Oncol 2017) found multimodality care in only a minority."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-newer",
+   "content": [
+    {
+     "text": "The 8e text notes no data on immunotherapy in urethral cancer. Current NCCN practice "
+    },
+    {
+     "text": "sends metastatic urethral cancer down its metastatic bladder pathway",
+     "bold": true
+    },
+    {
+     "text": ": for urothelial carcinoma, enfortumab vedotin with pembrolizumab became the preferred first-line regimen after EV-302 (2024). EV-302 enrolled advanced urothelial carcinoma of any primary site, reported only as upper versus lower tract, so urethral primaries are covered by extension rather than by their own data. Squamous cell carcinoma and adenocarcinoma get regimens chosen by histology. Evidence specific to the urethra remains case reports and small series."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-fu2-india",
+   "content": [
+    {
+     "text": "In India most women with urethral cancer present with locally advanced disease, often after months of treatment for 'infection'. Tertiary centres treat squamous tumours with "
+    },
+    {
+     "text": "chemoradiation using weekly cisplatin and IMRT",
+     "bold": true
+    },
+    {
+     "text": ", followed by a "
+    },
+    {
+     "text": "brachytherapy boost",
+     "bold": true
+    },
+    {
+     "text": ": HDR interstitial implants for peri-urethral cancer have been reported from AIIMS New Delhi, and Tata Memorial Centre treats urethral cancer within its genitourinary and gynaecological programmes. Many departments run "
+    },
+    {
+     "text": "cobalt-60 HDR",
+     "bold": true
+    },
+    {
+     "text": " units, which plan the same way as iridium-192. A simple "
+    },
+    {
+     "text": "Foley-catheter intraluminal HDR",
+     "bold": true
+    },
+    {
+     "text": " boost is an option where interstitial expertise is lacking, for thin tumours only."
+    }
+   ],
+   "sources": [
+    "Sharma DN et al. HDR interstitial brachytherapy for female peri-urethral cancer (J Contemp Brachytherapy 2016)",
+    "Tata Memorial Centre evidence-based management guidelines: genitourinary cancers",
+    "Thyavihally YB et al. Primary carcinoma of the female urethra: 18 cases (Jpn J Clin Oncol 2005)"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-fu2-brachy",
+   "questionId": "q-fu2-brachy"
+  },
+  {
+   "type": "question",
+   "id": "b-q-fu2-proxrt",
+   "questionId": "q-fu2-proxrt"
+  },
+  {
+   "type": "heading",
+   "id": "h-fu2-brachy",
+   "level": 1,
+   "text": "Brachytherapy technique and dose",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-bt-role",
+   "content": [
+    {
+     "text": "Brachytherapy is the backbone of organ-preserving treatment.",
+     "bold": true
+    },
+    {
+     "text": " It puts a high dose into the urethra and periurethral tissue, with a steep fall-off towards bladder, rectum and vagina, and series show it "
+    },
+    {
+     "text": "improves local control",
+     "bold": true
+    },
+    {
+     "text": " over EBRT alone (a 2022 multicentre Emory review also linked its use to longer recurrence-free survival). An implant on its own is enough only for a "
+    },
+    {
+     "text": "small tumour of the distal urethra",
+     "bold": true
+    },
+    {
+     "text": ". Once disease reaches the labia or vagina, runs the length of the urethra or touches the bladder base, the volume and the nodes are beyond what needles cover: give "
+    },
+    {
+     "text": "EBRT first and use brachytherapy as the boost",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-fu2-bt-kinds",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "b-fu2-bt-kinds-i1",
+     "text": [
+      {
+       "text": "Interstitial implant (the usual choice).",
+       "bold": true
+      },
+      {
+       "text": " About "
+      },
+      {
+       "text": "8 to 12 needles or catheters in an arc around the urethra",
+       "bold": true
+      },
+      {
+       "text": ", roughly 1 cm from it, placed through a perineal template (for example Syed-Neblett or MUPIT style) with a "
+      },
+      {
+       "text": "vaginal obturator",
+       "bold": true
+      },
+      {
+       "text": "; spread to the vagina, labia or suburethral tissue changes the needle pattern. Iridium-192 (or cobalt-60) afterloading, LDR, PDR or HDR, has replaced radium needles."
+      }
+     ]
+    },
+    {
+     "id": "b-fu2-bt-kinds-i2",
+     "text": [
+      {
+       "text": "Intraluminal HDR through a Foley catheter.",
+       "bold": true
+      },
+      {
+       "text": " A source travels in a catheter inside the urethra; no anaesthesia is needed. Suits thin tumours, usually after pelvic EBRT, or medically inoperable women (Kuettel 1997)."
+      }
+     ]
+    },
+    {
+     "id": "b-fu2-bt-kinds-i3",
+     "text": [
+      {
+       "text": "Vaginal cylinder or mould.",
+       "bold": true
+      },
+      {
+       "text": " After pelvic EBRT a cylinder can bring the whole urethra to about 60 Gy; a cylinder with posterior shielding spares the rectum. A vaginal mould with anterior channels, plus a few needles, is another way to cover a peri-urethral tumour."
+      }
+     ]
+    },
+    {
+     "id": "b-fu2-bt-kinds-i4",
+     "text": [
+      {
+       "text": "Planning.",
+       "bold": true
+      },
+      {
+       "text": " CT-based (ideally MRI-assisted) 3D planning with dwell-time optimisation is the standard. Contrast in the Foley balloon marks the bladder neck on films and CT."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-fu2-pdr-image",
+   "kind": "scan",
+   "asset": {
+    "sha256": "64cfa59f15b82aa53a9209fd7797022c4c06d7204a101f1ded13640762e1fd99",
+    "width": 778,
+    "height": 592
+   },
+   "alt": "Four panels from a brachytherapy plan: axial, sagittal and coronal pelvic MRI with coloured isodose lines encircling the urethra and the catheter dwell positions shown as red dots, and a 3D view of a yellow target volume with catheter tracks beside the bladder.",
+   "caption": "An MRI-guided pulsed-dose-rate boost for a para-urethral carcinoma, using a vaginal mould with source channels plus needles around the urethra. The prescription isodose (yellow) wraps the target with the 120% line (pink) inside it, and the 50% line (blue) shows how fast the dose falls away, which is how brachytherapy lifts the local dose while limiting bladder and rectal dose.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Image-guided pulsed-dose-rate brachytherapy plan for a para-urethral carcinoma (Figure 1)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8834286/",
+    "licence": "cc-by-4.0",
+    "credit": "Plan: Cancers (Basel) 2022;14(3):845, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-bt-dose",
+   "content": [
+    {
+     "text": "Doses.",
+     "bold": true
+    },
+    {
+     "text": " There is no urethra-specific guideline dose, so schedules come from series and from vaginal and vulvar practice. "
+    },
+    {
+     "text": "Implant alone (LDR):",
+     "bold": true
+    },
+    {
+     "text": " 60 to 70 Gy over 6 to 7 days at about 0.4 to 0.5 Gy per hour (8e text); Gustave Roussy used a median of 60 Gy. "
+    },
+    {
+     "text": "Boost after 45 to 50.4 Gy EBRT:",
+     "bold": true
+    },
+    {
+     "text": " the 8e authors (Emory) give "
+    },
+    {
+     "text": "interstitial HDR 5 to 6 Gy per fraction, two fractions a week, to 20 to 24 Gy",
+     "bold": true
+    },
+    {
+     "text": ", or "
+    },
+    {
+     "text": "intraluminal HDR 5 to 6 Gy to 24 to 25 Gy",
+     "bold": true
+    },
+    {
+     "text": ", as outpatient treatment; older LDR practice raised gross tumour to "
+    },
+    {
+     "text": "70 to 80 Gy",
+     "bold": true
+    },
+    {
+     "text": ". After surgery, the tumour bed can receive an extra 10 to 15 Gy by interstitial implant. The total aimed for in EQD2 matches the NCCN gross-disease dose of about "
+    },
+    {
+     "text": "66 to 70 Gy",
+     "bold": true
+    },
+    {
+     "text": " or more."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-fu2-eqd2",
+   "caption": "Total tumour EQD2 for common schedules (our calculation, alpha/beta 10)",
+   "rowHeaders": true,
+   "columns": [
+    "Schedule",
+    "EQD2 of the brachytherapy",
+    "Total after 45 Gy in 25",
+    "Total after 50.4 Gy in 28"
+   ],
+   "rows": [
+    {
+     "id": "b-fu2-eqd2-r1",
+     "cells": [
+      [
+       {
+        "text": "HDR 5 Gy x 4 (20 Gy)"
+       }
+      ],
+      [
+       {
+        "text": "25.0 Gy"
+       }
+      ],
+      [
+       {
+        "text": "About 69 Gy"
+       }
+      ],
+      [
+       {
+        "text": "About 75 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-eqd2-r2",
+     "cells": [
+      [
+       {
+        "text": "HDR 6 Gy x 4 (24 Gy)"
+       }
+      ],
+      [
+       {
+        "text": "32.0 Gy"
+       }
+      ],
+      [
+       {
+        "text": "About 76 Gy"
+       }
+      ],
+      [
+       {
+        "text": "About 82 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-eqd2-r3",
+     "cells": [
+      [
+       {
+        "text": "HDR 5 Gy x 5 (25 Gy)"
+       }
+      ],
+      [
+       {
+        "text": "31.3 Gy"
+       }
+      ],
+      [
+       {
+        "text": "About 76 Gy"
+       }
+      ],
+      [
+       {
+        "text": "About 81 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-eqd2-r4",
+     "cells": [
+      [
+       {
+        "text": "LDR implant alone 60 to 70 Gy at 0.4 to 0.5 Gy/h"
+       }
+      ],
+      [
+       {
+        "text": "Roughly 60 to 70 Gy (LDR at this rate is close to 2 Gy fractions)"
+       }
+      ],
+      [
+       {
+        "text": "Not applicable"
+       }
+      ],
+      [
+       {
+        "text": "Not applicable"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-bt-oar",
+   "content": [
+    {
+     "text": "Organs at risk.",
+     "bold": true
+    },
+    {
+     "text": " No validated limits exist for the urethra itself. Planners borrow the gynaecological brachytherapy limits used in vaginal cancer (EQD2, alpha/beta 3): "
+    },
+    {
+     "text": "rectum D2cm³ aim under 65 Gy, limit 75 Gy; bladder D2cm³ aim under 80 Gy, limit 90 Gy",
+     "bold": true
+    },
+    {
+     "text": " (EMBRACE II values), and watch the vaginal mucosa next to the needles. The vaginal obturator or cylinder pushes the posterior vagina and rectum away. Do "
+    },
+    {
+     "text": "not load a cylinder and interstitial needles at the same session",
+     "bold": true
+    },
+    {
+     "text": " without planning them together: their doses add at the mucosal interface and create a hot spot. Details are in \"Vaginal cancer: brachytherapy technique and dose, toxicity, recurrence and follow-up\"."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-fu2-bt-trap",
+   "title": "Where people go wrong: an implant alone for a big tumour",
+   "content": [
+    {
+     "text": "An implant covers only a few centimetres around the needles. A tumour reaching the labia, vagina, whole urethra or bladder base, or one with nodal risk, needs "
+    },
+    {
+     "text": "EBRT to the primary and the nodes first",
+     "bold": true
+    },
+    {
+     "text": ", then a boost. Using an implant alone in that setting leaves the nodes untreated and the edges of the tumour underdosed."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-fu2-eqd2",
+   "questionId": "q-fu2-eqd2"
+  },
+  {
+   "type": "question",
+   "id": "b-q-fu2-implant",
+   "questionId": "q-fu2-implant"
+  },
+  {
+   "type": "heading",
+   "id": "h-fu2-ebrt",
+   "level": 1,
+   "text": "External beam, chemoradiation and the inguinal and pelvic nodes",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-ebrt-why",
+   "content": [
+    {
+     "text": "EBRT treats what an implant cannot reach: the whole urethra, the periurethral tissue and the nodes.",
+     "bold": true
+    },
+    {
+     "text": " It is used before a brachytherapy boost, as definitive chemoradiation with an external boost when brachytherapy is not possible, and after surgery. Because the groins are at risk in invasive tumours and positive groin nodes are common, "
+    },
+    {
+     "text": "the inguinal nodes are treated in almost every case",
+     "bold": true
+    },
+    {
+     "text": "; Hahn (Manitoba, 1991) showed groin failures when they were left out, and NCCN names the "
+    },
+    {
+     "text": "inguinal and low pelvic nodes",
+     "bold": true
+    },
+    {
+     "text": " as the regional basins to cover in women (strongly considered even for cT2 N0, required for T3 to T4 or node-positive disease)."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-fu2-vol",
+   "caption": "Target volumes for female urethral cancer (no consensus atlas; adapted from vulvar, anal and bladder practice)",
+   "rowHeaders": true,
+   "columns": [
+    "Volume",
+    "What it includes"
+   ],
+   "rows": [
+    {
+     "id": "b-fu2-vol-r1",
+     "cells": [
+      [
+       {
+        "text": "GTV",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Primary tumour on examination, cystourethroscopy and MRI (vaginal gel, fused to the planning CT); involved nodes on CT, MRI or PET-CT"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-vol-r2",
+     "cells": [
+      [
+       {
+        "text": "CTV primary",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "The "
+       },
+       {
+        "text": "whole urethra",
+        "bold": true
+       },
+       {
+        "text": " from meatus to bladder neck with the periurethral tissue and a margin around the GTV; the "
+       },
+       {
+        "text": "anterior vaginal wall",
+        "bold": true
+       },
+       {
+        "text": " (more of the vagina if involved); the bladder neck for proximal tumours; the vestibule and vulva when involved"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-vol-r3",
+     "cells": [
+      [
+       {
+        "text": "CTV nodes",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Both inguinofemoral groins",
+        "bold": true
+       },
+       {
+        "text": " (drawn as the groin compartment, as for vulvar cancer), "
+       },
+       {
+        "text": "external and internal iliac and obturator",
+        "bold": true
+       },
+       {
+        "text": " nodes; presacral and common iliac nodes when pelvic nodes are involved. Older 2D fields ran from the L5-S1 interspace to below the perineum, wide enough for the groins"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-vol-r4",
+     "cells": [
+      [
+       {
+        "text": "PTV and IGRT",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Margin per institutional set-up data; "
+       },
+       {
+        "text": "daily cone-beam CT",
+        "bold": true
+       },
+       {
+        "text": ". Keep bladder filling consistent, because the bladder neck moves with it"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-vol-r5",
+     "cells": [
+      [
+       {
+        "text": "Skin and bolus",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Flash the perineum and vulva so the meatus is fully covered; "
+       },
+       {
+        "text": "bolus over involved skin and over positive groin nodes",
+        "bold": true
+       },
+       {
+        "text": ", so superficial disease is not underdosed"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-ebrt-dose",
+   "content": [
+    {
+     "text": "Doses (NCCN Bladder Cancer, urethral radiation principles, Version 2.2025; 1.8 to 2 Gy fractions):",
+     "bold": true
+    },
+    {
+     "text": " "
+    },
+    {
+     "text": "cT2 N0, definitive:",
+     "bold": true
+    },
+    {
+     "text": " 66 to 70 Gy to the gross tumour with a margin, with prophylactic inguinal and low pelvic nodes strongly considered. "
+    },
+    {
+     "text": "cT3 to T4 or node-positive:",
+     "bold": true
+    },
+    {
+     "text": " 45 to 50.4 Gy to the tumour and nodal basins, then "
+    },
+    {
+     "text": "boost the primary to 66 to 70 Gy and gross nodes to 54 to 66 Gy",
+     "bold": true
+    },
+    {
+     "text": " as normal tissues allow. "
+    },
+    {
+     "text": "After surgery:",
+     "bold": true
+    },
+    {
+     "text": " 45 to 50.4 Gy to the bed and at-risk nodes, "
+    },
+    {
+     "text": "54 to 60 Gy to involved margins or extranodal extension",
+     "bold": true
+    },
+    {
+     "text": ", and 66 to 70 Gy to gross residual tumour. "
+    },
+    {
+     "text": "Recurrence:",
+     "bold": true
+    },
+    {
+     "text": " 66 to 74 Gy to gross disease (the top of the range for larger and non-urothelial tumours). Where brachytherapy is used, it replaces the external boost to the primary. The 8e text adds a groin boost of 10 to 15 Gy to involved nodes after 45 to 50 Gy. "
+    },
+    {
+     "text": "IMRT with daily image guidance",
+     "bold": true
+    },
+    {
+     "text": " is now standard: it treats groins, pelvis and perineum in one plan while sparing bowel, bladder and femoral heads."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-crt",
+   "content": [
+    {
+     "text": "Concurrent chemotherapy",
+     "bold": true
+    },
+    {
+     "text": " has no urethra-specific trial, but NCCN asks for it with T3 to T4 or node-positive disease and encourages it for T2, naming regimens used for bladder cancer; for "
+    },
+    {
+     "text": "squamous cell carcinoma",
+     "bold": true
+    },
+    {
+     "text": ", weekly "
+    },
+    {
+     "text": "cisplatin 40 mg/m²",
+     "bold": true
+    },
+    {
+     "text": " (as in vulvar and cervical cancer) or "
+    },
+    {
+     "text": "5-FU with mitomycin",
+     "bold": true
+    },
+    {
+     "text": " (as in anal cancer). For "
+    },
+    {
+     "text": "urothelial carcinoma",
+     "bold": true
+    },
+    {
+     "text": ", a cisplatin-based or 5-FU-mitomycin schedule as in bladder preservation. Keep the "
+    },
+    {
+     "text": "overall treatment time short",
+     "bold": true
+    },
+    {
+     "text": ": plan the brachytherapy boost within one to two weeks of finishing EBRT, and avoid breaks for skin reaction where possible."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-fu2-groin-trap",
+   "title": "Where people go wrong: pelvis only for a proximal tumour",
+   "content": [
+    {
+     "text": "Because proximal tumours drain first to the pelvis, it is tempting to treat a pelvic field and leave the groins out. Whole-urethra and advanced tumours reach the groins too, and "
+    },
+    {
+     "text": "groin recurrence is hard to salvage",
+     "bold": true
+    },
+    {
+     "text": ". Unless the tumour is a small, very proximal one with a clear reason to omit them, include "
+    },
+    {
+     "text": "both groins",
+     "bold": true
+    },
+    {
+     "text": ". The groin CTV is drawn as in \"Vulvar cancer: adjuvant radiation, chemoradiation, target volumes and dose\"."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-fu2-ebrt",
+   "questionId": "q-fu2-ebrt"
+  },
+  {
+   "type": "question",
+   "id": "b-q-fu2-postop",
+   "questionId": "q-fu2-postop"
+  },
+  {
+   "type": "heading",
+   "id": "h-fu2-tox",
+   "level": 1,
+   "text": "Toxicity, recurrence and follow-up",
+   "minutes": 7
+  },
+  {
+   "type": "table",
+   "id": "b-fu2-toxtab",
+   "caption": "Effects of treatment and how to manage them (grade with CTCAE v5)",
+   "rowHeaders": true,
+   "columns": [
+    "Effect",
+    "When and why",
+    "What to do"
+   ],
+   "rows": [
+    {
+     "id": "b-fu2-toxtab-r1",
+     "cells": [
+      [
+       {
+        "text": "Moist desquamation of the perineum, vulva and groins",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Weeks 4 to 5 of EBRT, worse with chemotherapy and bolus; the main reason older women fail to finish"
+       }
+      ],
+      [
+       {
+        "text": "Daily gentle washing, sitz baths, barrier creams washed off before each fraction, treat candida; avoid breaks"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-toxtab-r2",
+     "cells": [
+      [
+       {
+        "text": "Cystitis, dysuria, frequency",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "During treatment; late haemorrhagic cystitis"
+       }
+      ],
+      [
+       {
+        "text": "Exclude infection; alkalinisers, analgesia; late bleeding may need bladder instillations or hyperbaric oxygen"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-toxtab-r3",
+     "cells": [
+      [
+       {
+        "text": "Urethral stricture or stenosis",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Months to years after high urethral dose"
+       }
+      ],
+      [
+       {
+        "text": "Dilatation or self-catheterisation; occasionally urinary diversion"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-toxtab-r4",
+     "cells": [
+      [
+       {
+        "text": "Fistula",
+        "bold": true
+       },
+       {
+        "text": " (urethrovaginal, vesicovaginal, rectovaginal)"
+       }
+      ],
+      [
+       {
+        "text": "From tumour necrosis in advanced disease or from high-dose brachytherapy"
+       }
+      ],
+      [
+       {
+        "text": "Biopsy to exclude recurrence; urinary diversion or repair after recovery"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-toxtab-r5",
+     "cells": [
+      [
+       {
+        "text": "Soft tissue necrosis",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "After interstitial boosts; ulcer at the implant site"
+       }
+      ],
+      [
+       {
+        "text": "Conservative care, antibiotics, pentoxifylline with vitamin E; biopsy only if recurrence is suspected"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "b-fu2-toxtab-r6",
+     "cells": [
+      [
+       {
+        "text": "Incontinence, vaginal stenosis, sexual dysfunction",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Late; after surgery or radiation"
+       }
+      ],
+      [
+       {
+        "text": "Pelvic floor therapy, "
+       },
+       {
+        "text": "vaginal dilators",
+        "bold": true
+       },
+       {
+        "text": " with lubricant and local oestrogen, counselling about body image and intercourse"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-tox-rates",
+   "content": [
+    {
+     "text": "Reported complication rates range from "
+    },
+    {
+     "text": "none to about 40%",
+     "bold": true
+    },
+    {
+     "text": ", rising with stage, extent of surgery and dose. In the MD Anderson series, "
+    },
+    {
+     "text": "27 of 55 women (49%) whose tumour was controlled had a complication",
+     "bold": true
+    },
+    {
+     "text": ", chiefly stenosis, fistula, necrosis, cystitis and bleeding. Removing or irradiating the female urethra does not carry the loss of sexual function seen in men, but vaginal and vulvar effects and body image still affect sexual life and need attention."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-recur",
+   "content": [
+    {
+     "text": "Recurrence.",
+     "bold": true
+    },
+    {
+     "text": " A local recurrence "
+    },
+    {
+     "text": "after surgery alone",
+     "bold": true
+    },
+    {
+     "text": " is treated with radiation (EBRT and, where possible, brachytherapy) plus wider resection. A local recurrence "
+    },
+    {
+     "text": "after radiation",
+     "bold": true
+    },
+    {
+     "text": " is treated with surgery, usually anterior exenteration. For a woman unfit for surgery, "
+    },
+    {
+     "text": "re-irradiation",
+     "bold": true
+    },
+    {
+     "text": " with hyperfractionated IMRT or brachytherapy is possible if normal-tissue tolerance allows. Metastatic disease is treated with systemic therapy by histology, and "
+    },
+    {
+     "text": "palliative radiation",
+     "bold": true
+    },
+    {
+     "text": " relieves bleeding, pain and obstruction well."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-fu2-fu",
+   "content": [
+    {
+     "text": "Follow-up.",
+     "bold": true
+    },
+    {
+     "text": " No study has tested a schedule. "
+    },
+    {
+     "text": "EAU sets no intervals",
+     "bold": true
+    },
+    {
+     "text": ": it asks for follow-up tailored to risk, and more intensive surveillance with "
+    },
+    {
+     "text": "urine cytology, urethrocystoscopy and cross-sectional imaging",
+     "bold": true
+    },
+    {
+     "text": " after urethra-sparing treatment. NCCN calls for follow-up imaging with cystoscopy. A practical schedule, borrowed from bladder and vulvar practice, is review "
+    },
+    {
+     "text": "every 3 to 6 months for 2 years, then every 6 to 12 months to 5 years",
+     "bold": true
+    },
+    {
+     "text": ", adjusted to stage and histology. The first response check after chemoradiation is examination and MRI about 3 months after treatment; biopsy any persisting or new lesion before salvage surgery. Ask about voiding, vaginal symptoms and sexual function at each visit."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-fu2-recur",
+   "questionId": "q-fu2-recur"
+  },
+  {
+   "type": "summary",
+   "id": "b-fu2-summary",
+   "points": [
+    {
+     "id": "b-fu2-summary-p1",
+     "text": [
+      {
+       "text": "No trials: decisions rest on site, size, depth, nodes, histology and the woman's wishes."
+      }
+     ]
+    },
+    {
+     "id": "b-fu2-summary-p2",
+     "text": [
+      {
+       "text": "Distal Tis to T1: local excision or laser. Distal T1 to T2: distal urethrectomy or brachytherapy (alone, or after EBRT)."
+      }
+     ]
+    },
+    {
+     "id": "b-fu2-summary-p3",
+     "text": [
+      {
+       "text": "Proximal or whole-urethra and T3 to T4: combined treatment; chemoradiation (NCCN preferred) or, for urothelial, neoadjuvant cisplatin then surgery (EAU); exenteration for residual or recurrent disease."
+      }
+     ]
+    },
+    {
+     "id": "b-fu2-summary-p4",
+     "text": [
+      {
+       "text": "Brachytherapy improves local control (4.2-fold more local recurrence with EBRT alone, Milosevic 2000); about 80% local control at Gustave Roussy."
+      }
+     ]
+    },
+    {
+     "id": "b-fu2-summary-p5",
+     "text": [
+      {
+       "text": "Implants: 8 to 12 needles in an arc about 1 cm around the urethra with a vaginal obturator; Foley intraluminal HDR for thin tumours."
+      }
+     ]
+    },
+    {
+     "id": "b-fu2-summary-p6",
+     "text": [
+      {
+       "text": "Doses: LDR implant alone 60 to 70 Gy; after 45 to 50.4 Gy EBRT, HDR 5 to 6 Gy x 4 (about 70 to 80 Gy EQD2 total); EBRT-only gross primary 66 to 70 Gy, gross nodes 54 to 66 Gy (NCCN)."
+      }
+     ]
+    },
+    {
+     "id": "b-fu2-summary-p7",
+     "text": [
+      {
+       "text": "Nodes: both groins and the pelvis for invasive tumours; 45 to 50.4 Gy elective; bolus positive groins; IMRT with daily IGRT."
+      }
+     ]
+    },
+    {
+     "id": "b-fu2-summary-p8",
+     "text": [
+      {
+       "text": "Concurrent chemotherapy (bladder-type regimens, or cisplatin or 5-FU-mitomycin for SCC); no guideline schedule for follow-up, so review every 3 to 6 months for 2 years is practical."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-fu2-distal",
+   "stem": "A 61-year-old woman has a 1.8 cm squamous cell carcinoma of the distal urethra invading the periurethral muscle (T2), with clinically and radiologically negative groins. She wants to keep her urethra. Which plan fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Anterior exenteration with urinary diversion"
+    },
+    {
+     "key": "B",
+     "text": "EBRT to the urethra, both groins and pelvis (45 to 50.4 Gy), then an interstitial brachytherapy boost"
+    },
+    {
+     "key": "C",
+     "text": "Interstitial brachytherapy to the urethra alone, with no nodal treatment"
+    },
+    {
+     "key": "D",
+     "text": "Bilateral inguinal lymph node dissection followed by observation of the primary"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Radical surgery gives the widest margin and is the classic primary treatment.",
+     "C": "Small distal tumours can be treated with an implant alone.",
+     "D": "Groin dissection is standard staging in vulvar cancer."
+    },
+    "whyRight": "An **invasive distal tumour** with organ preservation wanted is treated with **EBRT that includes the groins and pelvis, then a brachytherapy boost**. With negative groins, dissection is not advised but **elective groin radiation is recommended for invasive tumours**. An implant alone suits only small superficial tumours.",
+    "memoryCues": [
+     [
+      {
+       "text": "Invasive distal tumour: EBRT with groins, then implant.",
+       "bold": true
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": "Overtreatment for a small distal tumour.",
+     "B": "Correct.",
+     "C": "Leaves the at-risk groins untreated; reserve implant alone for small superficial lesions.",
+     "D": "Not advised for clinically negative groins, and leaves the primary untreated."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 80: Female Urethral"
+     },
+     {
+      "source": "NCCN Guidelines: Bladder Cancer, section on primary carcinoma of the urethra (current version)"
+     },
+     {
+      "source": "EAU Guidelines on Primary Urethral Carcinoma (Gakis et al., current update)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "treatment",
+    "distal"
+   ],
+   "teaches": [
+    "b-fu2-distal",
+    "b-fu2-alg"
+   ]
+  },
+  {
+   "id": "q-fu2-groin",
+   "stem": "A woman with distal urethral squamous cell carcinoma has one 1.5 cm proven metastatic node in the right groin and none elsewhere. How is the groin best managed?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Observe; treat only if it grows"
+    },
+    {
+     "key": "B",
+     "text": "Ipsilateral groin dissection or radiation, with the aim of cure"
+    },
+    {
+     "key": "C",
+     "text": "Systemic chemotherapy alone, because node-positive disease is incurable"
+    },
+    {
+     "key": "D",
+     "text": "Pelvic node dissection only"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Some reactive nodes settle with time.",
+     "C": "Nodal spread suggests systemic disease in many cancers.",
+     "D": "Pelvic nodes are the next station and could seem the priority."
+    },
+    "whyRight": "**Limited inguinal node disease is still curable**: treat the involved groin by dissection or radiation (with a boost and bolus to the node), along with the primary.",
+    "memoryCues": [
+     [
+      {
+       "text": "A few groin nodes: still curable; treat them.",
+       "bold": true
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": "Leaves proven tumour untreated.",
+     "B": "Correct.",
+     "C": "Not incurable; local treatment can cure.",
+     "D": "Misses the involved basin."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 80: Female Urethral"
+     },
+     {
+      "source": "EAU Guidelines on Primary Urethral Carcinoma (Gakis et al., current update)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "nodes",
+    "treatment"
+   ],
+   "teaches": [
+    "b-fu2-distal"
+   ]
+  },
+  {
+   "id": "q-fu2-uc",
+   "stem": "A fit 64-year-old woman has a 4 cm urothelial carcinoma of the proximal urethra invading the bladder neck, with one positive obturator node. Which approach best fits current guidance?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Distal urethrectomy"
+    },
+    {
+     "key": "B",
+     "text": "Neoadjuvant cisplatin-based chemotherapy, then anterior exenteration with pelvic lymphadenectomy"
+    },
+    {
+     "key": "C",
+     "text": "Foley intraluminal HDR brachytherapy alone"
+    },
+    {
+     "key": "D",
+     "text": "Concurrent 5-FU and mitomycin chemoradiation is the only option for urothelial histology"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Removing only part of the urethra preserves continence.",
+     "C": "Intraluminal HDR needs no anaesthesia and suits frail patients.",
+     "D": "Chemoradiation with 5-FU and mitomycin is used in bladder preservation."
+    },
+    "whyRight": "For locally advanced **urothelial** urethral cancer, EAU advises **cisplatin-based neoadjuvant chemotherapy followed by surgery**, as in muscle-invasive bladder cancer, here anterior exenteration with pelvic nodes. NCCN lists this alongside **chemoradiation with consolidative surgery if needed**, the alternative when surgery is declined or impossible.",
+    "memoryCues": [
+     [
+      {
+       "text": "Urothelial: treat like bladder cancer.",
+       "bold": true
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": "Inadequate for a proximal tumour at the bladder neck.",
+     "B": "Correct.",
+     "C": "An intraluminal source cannot cover a 4 cm tumour or nodes.",
+     "D": "Chemoradiation is a valid option, but with bladder-type regimens and not the only one; for a fit woman, chemotherapy then surgery is a standard choice."
+    },
+    "references": [
+     {
+      "source": "EAU Guidelines on Primary Urethral Carcinoma (Gakis et al., current update)"
+     },
+     {
+      "source": "NCCN Guidelines: Bladder Cancer, section on primary carcinoma of the urethra (current version)"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "treatment",
+    "histology"
+   ],
+   "teaches": [
+    "b-fu2-proximal",
+    "b-fu2-pearl"
+   ]
+  },
+  {
+   "id": "q-fu2-brachy",
+   "stem": "In the Princess Margaret series of women treated with primary radiation for urethral cancer (Milosevic 2000), what did including brachytherapy do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nothing measurable; EBRT alone gave the same local control"
+    },
+    {
+     "key": "B",
+     "text": "Reduced local recurrence: EBRT alone carried about a fourfold higher risk"
+    },
+    {
+     "key": "C",
+     "text": "Improved survival but doubled fistula rates"
+    },
+    {
+     "key": "D",
+     "text": "Helped only adenocarcinoma"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Modern IMRT can deliver high doses, so brachytherapy may seem optional.",
+     "C": "Brachytherapy is linked with necrosis and fistula.",
+     "D": "Histology changes treatment in many urethral studies."
+    },
+    "whyRight": "Women treated with **EBRT alone were about 4.2 times more likely to recur locally** than those who had brachytherapy as part of treatment, independent of other factors. Other series agree that brachytherapy improves local control and allows organ preservation.",
+    "memoryCues": [
+     [
+      {
+       "text": "Brachytherapy: 4.2 times fewer local failures.",
+       "bold": true
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": "The opposite was found.",
+     "B": "Correct.",
+     "C": "Not the finding.",
+     "D": "No histology-specific effect was reported."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 80: Female Urethral"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "evidence",
+    "brachytherapy"
+   ],
+   "teaches": [
+    "b-fu2-series"
+   ]
+  },
+  {
+   "id": "q-fu2-proxrt",
+   "stem": "What local control rate does radiation alone achieve for tumours of the proximal or whole urethra in the older series?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 80% to 90%"
+    },
+    {
+     "key": "B",
+     "text": "About 60% to 70%"
+    },
+    {
+     "key": "C",
+     "text": "About 20% to 30%"
+    },
+    {
+     "key": "D",
+     "text": "Under 5%"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "That is the cure rate for early meatal tumours.",
+     "B": "That is close to the overall MD Anderson local control figure.",
+     "D": "Proximal tumours have a very poor prognosis."
+    },
+    "whyRight": "Radiation alone controls only about **20% to 30%** of proximal or whole-urethra tumours, against **70% to 90%** cure for early meatal tumours. This is why proximal tumours get combined treatment.",
+    "memoryCues": [
+     [
+      {
+       "text": "Distal 70 to 90%; proximal 20 to 30%.",
+       "bold": true
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": "Early meatal tumours.",
+     "B": "Mixed series (MD Anderson 64%).",
+     "C": "Correct.",
+     "D": "Too low."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 80: Female Urethral"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "evidence",
+    "proximal"
+   ],
+   "teaches": [
+    "b-fu2-rt-site"
+   ]
+  },
+  {
+   "id": "q-fu2-eqd2",
+   "stem": "After 45 Gy in 25 fractions of EBRT (about 44 Gy EQD2), a woman receives an interstitial HDR boost of 6 Gy x 4. Using alpha/beta 10, what is the approximate total tumour EQD2?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 69 Gy"
+    },
+    {
+     "key": "B",
+     "text": "About 76 Gy"
+    },
+    {
+     "key": "C",
+     "text": "About 87 Gy"
+    },
+    {
+     "key": "D",
+     "text": "About 56 Gy"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Adding the physical doses (45 + 24) gives 69 Gy.",
+     "C": "Using alpha/beta 3, as for late-reacting organs, gives this larger figure.",
+     "D": "Large fractions can seem less effective if the formula is inverted."
+    },
+    "whyRight": "EQD2 of 6 Gy x 4 = 24 x (6 + 10) / (2 + 10) = **32 Gy**. Adding 44.3 Gy from EBRT gives **about 76 Gy**, above the 66 to 70 Gy gross-disease dose used with EBRT alone.",
+    "memoryCues": [
+     [
+      {
+       "text": "EQD2 = n d (d + alpha/beta) / (2 + alpha/beta).",
+       "bold": true
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": "Physical doses of different fraction sizes cannot simply be added.",
+     "B": "Correct.",
+     "C": "Alpha/beta 3 is for organs at risk, not tumour.",
+     "D": "Formula inverted; large fractions raise EQD2."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 80: Female Urethral"
+     },
+     {
+      "source": "GEC-ESTRO recommendations on EQD2 reporting (alpha/beta 10 for tumour)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dose",
+    "brachytherapy"
+   ],
+   "teaches": [
+    "b-fu2-eqd2"
+   ]
+  },
+  {
+   "id": "q-fu2-implant",
+   "stem": "A 75-year-old woman has a squamous cell carcinoma of the whole urethra extending onto the labia minora and anterior vaginal wall, groins clinically negative. A colleague suggests an interstitial implant alone to spare her EBRT. What is the main problem?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Implants cannot treat squamous cell carcinoma"
+    },
+    {
+     "key": "B",
+     "text": "An implant alone cannot cover a tumour of this extent or the at-risk groins and pelvis; she needs EBRT first and then a boost"
+    },
+    {
+     "key": "C",
+     "text": "Implants are contraindicated over 70 years"
+    },
+    {
+     "key": "D",
+     "text": "Labial involvement can only be treated by surgery"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Brachytherapy is often linked with gynaecological adenocarcinoma.",
+     "C": "Older women tolerate anaesthesia less well.",
+     "D": "Vulvar disease is often managed surgically."
+    },
+    "whyRight": "An implant covers only a few centimetres around its needles. Disease that has reached the **labia and vagina**, or runs the **whole urethra**, needs **EBRT** to the full primary volume and the at-risk nodes, and the implant then boosts what remains.",
+    "memoryCues": [
+     [
+      {
+       "text": "Big or spreading tumour: EBRT first, implant second.",
+       "bold": true
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": "Brachytherapy treats SCC well.",
+     "B": "Correct.",
+     "C": "Age alone is not a contraindication.",
+     "D": "Chemoradiation and brachytherapy treat it."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 80: Female Urethral"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "brachytherapy",
+    "technique"
+   ],
+   "teaches": [
+    "b-fu2-bt-role",
+    "b-fu2-bt-trap"
+   ]
+  },
+  {
+   "id": "q-fu2-ebrt",
+   "stem": "You are planning chemoradiation with IMRT for a 3 cm squamous cell carcinoma of the whole urethra with clinically negative nodes. Which nodal volume is appropriate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "No nodal volume; the urethra and a 2 cm margin only"
+    },
+    {
+     "key": "B",
+     "text": "Both inguinofemoral groins plus external iliac, internal iliac and obturator nodes, to 45 to 50.4 Gy"
+    },
+    {
+     "key": "C",
+     "text": "Para-aortic nodes up to the renal vessels"
+    },
+    {
+     "key": "D",
+     "text": "The pelvic nodes only, since proximal tumours drain to the pelvis"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Clinically negative nodes may seem not to need treatment.",
+     "C": "Extended fields are used in cervical cancer.",
+     "D": "Proximal tumours drain first to the pelvis."
+    },
+    "whyRight": "Whole-urethra tumours drain to **both the groins and the pelvis**. NCCN names the **inguinal and low pelvic nodes** as the basins to treat in women, at **45 to 50.4 Gy** electively, with the gross tumour taken to 66 to 70 Gy or boosted by brachytherapy.",
+    "memoryCues": [
+     [
+      {
+       "text": "Whole urethra: groins plus pelvis.",
+       "bold": true
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": "Leaves the nodal basins untreated; nodes are common.",
+     "B": "Correct.",
+     "C": "Para-aortic nodes are not treated electively; they are M1.",
+     "D": "Misses the groins."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Bladder Cancer, Primary Carcinoma of the Urethra, principles of radiation (Version 2.2025)"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 80: Female Urethral"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "target volumes",
+    "nodes"
+   ],
+   "teaches": [
+    "b-fu2-vol",
+    "b-fu2-ebrt-why"
+   ]
+  },
+  {
+   "id": "q-fu2-postop",
+   "stem": "After anterior exenteration for a proximal urethral squamous cell carcinoma, pathology shows a positive margin at the vaginal resection edge and one groin node with extranodal extension. What dose does NCCN practice give to these high-risk areas?",
+   "options": [
+    {
+     "key": "A",
+     "text": "45 Gy only"
+    },
+    {
+     "key": "B",
+     "text": "54 to 60 Gy"
+    },
+    {
+     "key": "C",
+     "text": "About 80 Gy"
+    },
+    {
+     "key": "D",
+     "text": "30 Gy in 10 fractions"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "45 to 50.4 Gy is the usual postoperative dose.",
+     "C": "Gross disease in brachytherapy totals can exceed 75 Gy.",
+     "D": "Short courses are used for palliation."
+    },
+    "whyRight": "NCCN after surgery: **45 to 50.4 Gy** to the bed and elective nodes, **54 to 60 Gy** to involved margins or extranodal extension, and **66 to 70 Gy** to gross residual disease. Concurrent chemotherapy with a bladder-type regimen should be considered.",
+    "memoryCues": [
+     [
+      {
+       "text": "Post-op: 45 to 50.4 elective, 54 to 60 margin or ENE, 66 to 70 gross.",
+       "bold": true
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": "Too low for a positive margin or ENE.",
+     "B": "Correct.",
+     "C": "Too high for microscopic disease by EBRT.",
+     "D": "Palliative only."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Bladder Cancer, Primary Carcinoma of the Urethra, principles of radiation (Version 2.2025)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dose",
+    "adjuvant"
+   ],
+   "teaches": [
+    "b-fu2-ebrt-dose"
+   ]
+  },
+  {
+   "id": "q-fu2-recur",
+   "stem": "A woman had definitive chemoradiation and an interstitial boost for distal urethral cancer 2 years ago. She now has a biopsy-proven isolated local recurrence and is fit. What is the usual treatment?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Repeat full-dose EBRT to 70 Gy"
+    },
+    {
+     "key": "B",
+     "text": "Surgical excision, usually anterior exenteration"
+    },
+    {
+     "key": "C",
+     "text": "Observation"
+    },
+    {
+     "key": "D",
+     "text": "Elective groin dissection only"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Radiation worked before, so more of it seems logical.",
+     "C": "Slow-growing recurrences are sometimes watched.",
+     "D": "The groins are a common site of spread."
+    },
+    "whyRight": "A local recurrence **after radiation is treated by surgery**. Re-irradiation (hyperfractionated IMRT or brachytherapy) is for women unfit for surgery and only within tolerance. A recurrence after surgery alone is treated with radiation and wider excision.",
+    "memoryCues": [
+     [
+      {
+       "text": "Failed radiation: operate. Failed surgery: radiate.",
+       "bold": true
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": "Unsafe after prior full-dose treatment.",
+     "B": "Correct.",
+     "C": "Recurrence progresses.",
+     "D": "Does not treat the recurrence."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 80: Female Urethral"
+     },
+     {
+      "source": "EAU Guidelines on Primary Urethral Carcinoma (Gakis et al., current update)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "recurrence"
+   ],
+   "teaches": [
+    "b-fu2-recur"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-fu2-tis",
+   "front": "Distal female urethral Tis, Ta or small superficial T1: treatment?",
+   "back": "Local excision, electroresection, fulguration or laser.",
+   "sourceBlockId": "b-fu2-distal",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-dt2",
+   "front": "Distal invasive T1 to T2: two options?",
+   "back": "Distal urethrectomy (distal third) or brachytherapy (alone or after EBRT).",
+   "sourceBlockId": "b-fu2-distal",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-cn0",
+   "front": "Clinically negative groins with an invasive female urethral tumour?",
+   "back": "No dissection; elective groin radiation.",
+   "sourceBlockId": "b-fu2-distal",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-prox",
+   "front": "Proximal or whole-urethra tumour over 2 cm: approach?",
+   "back": "Combined treatment: chemoradiation (NCCN preferred), or neoadjuvant cisplatin then exenteration for urothelial (EAU).",
+   "sourceBlockId": "b-fu2-proximal",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-drugs",
+   "front": "Concurrent drugs for female urethral SCC?",
+   "back": "Weekly cisplatin 40 mg/m², or 5-FU with mitomycin (NCCN: bladder-type regimens).",
+   "sourceBlockId": "b-fu2-pearl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-milos",
+   "front": "Milosevic 2000: local recurrence with EBRT alone versus with brachytherapy?",
+   "back": "About 4.2 times higher with EBRT alone.",
+   "sourceBlockId": "b-fu2-series",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-gr",
+   "front": "Gustave Roussy 2022 brachytherapy for peri-urethral cancer: local control?",
+   "back": "About 80% (44 women).",
+   "sourceBlockId": "b-fu2-series",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-lc",
+   "front": "Local control with radiation alone: meatal versus proximal tumours?",
+   "back": "Meatal 70% to 90% cure; proximal or whole urethra 20% to 30%.",
+   "sourceBlockId": "b-fu2-rt-site",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-dayy",
+   "front": "Response to platinum chemotherapy in locally advanced urethral cancer (Dayyani)?",
+   "back": "72% of 36 patients.",
+   "sourceBlockId": "b-fu2-chemo",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-needles",
+   "front": "Interstitial implant geometry for a urethral tumour?",
+   "back": "8 to 12 needles in an arc about 1 cm around the urethra, with a vaginal obturator.",
+   "sourceBlockId": "b-fu2-bt-kinds",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-foley",
+   "front": "Brachytherapy needing no anaesthesia for a thin urethral tumour?",
+   "back": "Intraluminal HDR through a Foley catheter.",
+   "sourceBlockId": "b-fu2-bt-kinds",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-ldr",
+   "front": "LDR implant-alone dose for a small distal tumour?",
+   "back": "60 to 70 Gy over 6 to 7 days (0.4 to 0.5 Gy/h).",
+   "sourceBlockId": "b-fu2-bt-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-hdr",
+   "front": "HDR boost after 45 to 50.4 Gy EBRT (8e)?",
+   "back": "5 to 6 Gy per fraction, twice a week, to 20 to 24 Gy.",
+   "sourceBlockId": "b-fu2-bt-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-oar",
+   "front": "Borrowed brachytherapy limits: rectum and bladder D2cm³ (EQD2)?",
+   "back": "Rectum aim under 65, limit 75 Gy; bladder aim under 80, limit 90 Gy.",
+   "sourceBlockId": "b-fu2-bt-oar",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-nodes",
+   "front": "Elective nodes in female urethral cancer (NCCN)?",
+   "back": "Inguinal and low pelvic nodes (external and internal iliac, obturator).",
+   "sourceBlockId": "b-fu2-ebrt-why",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-elect",
+   "front": "Elective nodal dose?",
+   "back": "45 to 50.4 Gy in 1.8 Gy fractions.",
+   "sourceBlockId": "b-fu2-ebrt-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-gross",
+   "front": "NCCN EBRT boost doses without brachytherapy: gross primary and gross nodes?",
+   "back": "Primary 66 to 70 Gy; gross nodes 54 to 66 Gy.",
+   "sourceBlockId": "b-fu2-ebrt-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-post",
+   "front": "NCCN postoperative doses: margin or ENE, and gross residual?",
+   "back": "54 to 60 Gy, and 66 to 70 Gy (45 to 50.4 Gy elsewhere at risk).",
+   "sourceBlockId": "b-fu2-ebrt-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-tox",
+   "front": "Commonest late urinary effect after urethral radiation?",
+   "back": "Urethral stricture or stenosis.",
+   "sourceBlockId": "b-fu2-toxtab",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-rec",
+   "front": "Local recurrence after radiation: treatment?",
+   "back": "Surgery (usually anterior exenteration); re-irradiation if unfit.",
+   "sourceBlockId": "b-fu2-recur",
+   "kind": "manual"
+  },
+  {
+   "id": "c-fu2-fu",
+   "front": "Does EAU give a follow-up schedule for urethral cancer?",
+   "back": "No; tailor to risk (cytology, urethrocystoscopy, imaging). Practical: every 3 to 6 months for 2 years.",
+   "sourceBlockId": "b-fu2-fu",
+   "kind": "manual"
+  }
+ ]
+}

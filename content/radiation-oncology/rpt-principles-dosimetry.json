@@ -1,0 +1,3564 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "rpt-principles-dosimetry",
+    "title": "Radiopharmaceutical therapy principles: emissions, radiobiology, targeting and dosimetry",
+    "book": "perez-brady-8e",
+    "chapter": 25,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 44
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Radiopharmaceutical therapy",
+      "RPT",
+      "Theranostics",
+      "Radioligand therapy",
+      "Molecular radiotherapy",
+      "MIRD dosimetry",
+      "Effective half-life",
+      "Alpha versus beta emitters",
+      "Internal dosimetry"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1822,
+      "to": 1868
+    },
+    "guidelines": [
+      "Perez and Brady 8e, chapter 25",
+      "MIRD Pamphlet No. 21 (J Nucl Med 2009)",
+      "EANM dosimetry guidance (EANM Dosimetry Committee)",
+      "EANM/SNMMI 177Lu-PSMA RLT procedure guideline (2023)",
+      "EANM PRRT procedure guideline (2018)",
+      "VISION dosimetry substudy (J Nucl Med 2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-rp-teff",
+    "q-rp-alpha"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rp-what",
+      "level": 1,
+      "text": "What radiopharmaceutical therapy is, and the words that go with it",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rp-define",
+      "content": [
+        {
+          "text": "Radiopharmaceutical therapy (RPT)",
+          "bold": true
+        },
+        {
+          "text": " gives radiation as a drug. A radioactive atom is injected or swallowed, travels in the blood, and is held where the target is: a gland that traps the element, bone that is turning over, or a molecule on the cancer cell. It is systemic radiation, so it reaches "
+        },
+        {
+          "text": "every site at once",
+          "bold": true
+        },
+        {
+          "text": ", including disease too small to see. The same idea run backwards is imaging: swap the therapeutic atom for one whose photons a camera can see, and the scan shows whether the target is there. That pairing of a "
+        },
+        {
+          "text": "diagnostic twin",
+          "bold": true
+        },
+        {
+          "text": " with a "
+        },
+        {
+          "text": "therapeutic twin",
+          "bold": true
+        },
+        {
+          "text": " is called "
+        },
+        {
+          "text": "theranostics",
+          "bold": true
+        },
+        {
+          "text": " (radiotheranostics, sometimes theragnostics). Other names for the same field are molecular radiotherapy, radioligand therapy (RLT) and, for peptides, peptide receptor radionuclide therapy (PRRT)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-history",
+      "content": [
+        {
+          "text": "The field is older than most of radiation oncology. In the 1930s and 1940s "
+        },
+        {
+          "text": "John Lawrence",
+          "bold": true
+        },
+        {
+          "text": " gave phosphorus-32 to patients with leukaemia, and "
+        },
+        {
+          "text": "Saul Hertz",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "Samuel Seidlin",
+          "bold": true
+        },
+        {
+          "text": " used radioiodine for hyperthyroidism and metastatic thyroid cancer (published 1946). Radioiodine was used for decades before its formal US approval in 1971. Bone seekers (strontium-89, samarium-153) followed in the 1990s, then two antibody agents for lymphoma (yttrium-90 ibritumomab, 2002; iodine-131 tositumomab, 2003), which failed commercially. The present revival rests on "
+        },
+        {
+          "text": "randomised trials",
+          "bold": true
+        },
+        {
+          "text": ": ALSYMPCA (radium-223, 2013), NETTER-1 (lutetium-177 DOTATATE, 2017) and VISION (lutetium-177 PSMA-617, 2021). The agents and trials are taught in *Lutetium-177 PSMA and DOTATATE: VISION, PSMAfore, NETTER-1 and NETTER-2, toxicity and alpha emitters* and *Radium-223, iodine-131, yttrium-90 radioembolisation and radiation safety in radiopharmaceutical therapy*."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rp-terms",
+      "caption": "Terms a radiation oncologist needs before reading an RPT trial (our definitions)",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "What it means",
+        "Example"
+      ],
+      "rows": [
+        {
+          "id": "r-rp-terms-1",
+          "cells": [
+            [
+              {
+                "text": "Passive targeting",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The atom goes where the body naturally takes it, with no carrier molecule"
+              }
+            ],
+            [
+              {
+                "text": "Iodine-131 in thyroid tissue; radium-223 in new bone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-terms-2",
+          "cells": [
+            [
+              {
+                "text": "Active targeting",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A carrier (peptide, small molecule, antibody) binds a target on the tumour or its stroma and brings the atom"
+              }
+            ],
+            [
+              {
+                "text": "Lutetium-177 DOTATATE on somatostatin receptor 2; lutetium-177 PSMA-617 on PSMA"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-terms-3",
+          "cells": [
+            [
+              {
+                "text": "Ligand / chelator",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The ligand binds the target; the chelator is the cage that holds a metal atom (DOTA holds lutetium, yttrium, gallium and actinium)"
+              }
+            ],
+            [
+              {
+                "text": "DOTA in DOTATATE and PSMA-617"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-terms-4",
+          "cells": [
+            [
+              {
+                "text": "Physical half-life (Tp)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Time for the activity to halve by decay alone"
+              }
+            ],
+            [
+              {
+                "text": "Lutetium-177: about 6.7 days"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-terms-5",
+          "cells": [
+            [
+              {
+                "text": "Biological half-life (Tb)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Time for the body or an organ to clear half the agent, ignoring decay"
+              }
+            ],
+            [
+              {
+                "text": "Peptides clear from blood in hours; whole antibodies in days"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-terms-6",
+          "cells": [
+            [
+              {
+                "text": "Effective half-life (Te)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Both together: how fast the activity actually falls in a tissue"
+              }
+            ],
+            [
+              {
+                "text": "Always shorter than either Tp or Tb"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-terms-7",
+          "cells": [
+            [
+              {
+                "text": "Activity vs absorbed dose",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Activity is what is injected (GBq or mCi; 1 mCi = 37 MBq). Absorbed dose (Gy) is what a tissue receives, and needs dosimetry"
+              }
+            ],
+            [
+              {
+                "text": "Lutetium-177 PSMA-617 7.4 GBq (200 mCi) per cycle"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-terms-8",
+          "cells": [
+            [
+              {
+                "text": "Tracer vs therapy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Imaging uses tiny activities and masses; therapy uses activities tens to hundreds of times higher"
+              }
+            ],
+            [
+              {
+                "text": "Diagnostic under about 0.37 GBq; therapeutic usually over 3.7 GBq"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rp-pearl-activity",
+      "content": [
+        {
+          "text": "In RPT the prescription is an activity, not a dose.",
+          "bold": true
+        },
+        {
+          "text": " A radiation oncologist prescribes gray; most RPT is still given as a fixed activity (or activity per kilogram) per cycle, like a chemotherapy dose. The absorbed dose to the tumour and organs is only known if someone measures it afterwards."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-halflife",
+      "content": [
+        {
+          "text": "The effective half-life combines decay and clearance: "
+        },
+        {
+          "text": "1/Te = 1/Tp + 1/Tb",
+          "bold": true
+        },
+        {
+          "text": ", so "
+        },
+        {
+          "text": "Te = (Tp x Tb) / (Tp + Tb)",
+          "bold": true
+        },
+        {
+          "text": ". Worked example: lutetium-177 (Tp 6.7 days) held in a tumour with a biological half-life of 2 days gives Te = (6.7 x 2) / 8.7, about "
+        },
+        {
+          "text": "1.5 days",
+          "bold": true
+        },
+        {
+          "text": ". The same atom in a tissue that holds it for 20 days gives Te of about 5 days. The effective half-life sets how long a tissue is irradiated, so it drives absorbed dose, the patient's dose rate to others, and how long precautions last. The design rule follows: the carrier's biological half-life and the atom's physical half-life should be "
+        },
+        {
+          "text": "of the same order",
+          "bold": true
+        },
+        {
+          "text": ". A fast-clearing peptide on a long-lived atom loses much of its activity in the urine before it decays; a slow antibody on a short-lived atom decays in the blood before it reaches the tumour."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rp-trap-halflife",
+      "title": "Where people go wrong: adding half-lives",
+      "content": [
+        {
+          "text": "Half-lives do not add. The effective half-life is "
+        },
+        {
+          "text": "shorter than both",
+          "bold": true
+        },
+        {
+          "text": " the physical and the biological half-life, because decay and clearance both remove activity. If a question offers a value longer than the physical half-life (for example 8.7 days for lutetium-177 with a 2-day biological half-life), it has added them, which is wrong."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp-teff",
+      "questionId": "q-rp-teff"
+    },
+    {
+      "type": "heading",
+      "id": "h-rp-emissions",
+      "level": 1,
+      "text": "Emissions and radiobiology: beta, alpha and Auger",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-rp-emit",
+      "caption": "The three therapeutic emissions compared (approximate values)",
+      "rowHeaders": true,
+      "columns": [
+        "Emission",
+        "Range in tissue",
+        "LET",
+        "What it means clinically",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-rp-emit-1",
+          "cells": [
+            [
+              {
+                "text": "Beta (electron)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 0.5 to 12 mm (tens to hundreds of cells)"
+              }
+            ],
+            [
+              {
+                "text": "Low, about 0.2 keV/µm"
+              }
+            ],
+            [
+              {
+                "text": "Crossfire",
+                "bold": true
+              },
+              {
+                "text": ": kills target-negative neighbours too, which covers uneven uptake; also irradiates normal tissue near the tumour; damage is sparse and partly repairable"
+              }
+            ],
+            [
+              {
+                "text": "Lutetium-177, yttrium-90, iodine-131, samarium-153, strontium-89"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-emit-2",
+          "cells": [
+            [
+              {
+                "text": "Alpha (helium nucleus)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 40 to 100 µm (a few cell diameters)"
+              }
+            ],
+            [
+              {
+                "text": "High, about 80 to 100 keV/µm"
+              }
+            ],
+            [
+              {
+                "text": "Dense, "
+              },
+              {
+                "text": "clustered double-strand breaks",
+                "bold": true
+              },
+              {
+                "text": ", hard to repair, little dependence on oxygen or cell cycle; a few hits can kill; small range spares marrow and normal tissue nearby but needs the agent close to every tumour cell"
+              }
+            ],
+            [
+              {
+                "text": "Radium-223, actinium-225, lead-212 (through its daughters), astatine-211"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-emit-3",
+          "cells": [
+            [
+              {
+                "text": "Auger electrons",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Nanometres to under 1 µm"
+              }
+            ],
+            [
+              {
+                "text": "Intermediate, about 4 to 26 keV/µm"
+              }
+            ],
+            [
+              {
+                "text": "Only lethal when the atom is "
+              },
+              {
+                "text": "inside the cell, near DNA",
+                "bold": true
+              },
+              {
+                "text": ", so the carrier must be internalised; membrane hits may also matter"
+              }
+            ],
+            [
+              {
+                "text": "Iodine-125, indium-111, terbium-161 (with its betas)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rp-nuclides",
+      "caption": "Therapeutic radionuclides you will meet (physical facts)",
+      "rowHeaders": true,
+      "columns": [
+        "Radionuclide",
+        "Half-life",
+        "Main emission",
+        "Imageable photon",
+        "Main use"
+      ],
+      "rows": [
+        {
+          "id": "r-rp-nuclides-1",
+          "cells": [
+            [
+              {
+                "text": "Lutetium-177",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "6.7 days"
+              }
+            ],
+            [
+              {
+                "text": "Beta, maximum about 0.5 MeV, mean range under 1 mm"
+              }
+            ],
+            [
+              {
+                "text": "Yes, 113 and 208 keV gamma (SPECT)"
+              }
+            ],
+            [
+              {
+                "text": "PSMA-617, PSMA-I&T, DOTATATE"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-nuclides-2",
+          "cells": [
+            [
+              {
+                "text": "Yttrium-90",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "64 hours (2.7 days)"
+              }
+            ],
+            [
+              {
+                "text": "Pure beta, maximum about 2.3 MeV, mean range about 2.5 mm, up to about 11 mm"
+              }
+            ],
+            [
+              {
+                "text": "Only bremsstrahlung and a tiny positron branch"
+              }
+            ],
+            [
+              {
+                "text": "Liver microspheres; ibritumomab"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-nuclides-3",
+          "cells": [
+            [
+              {
+                "text": "Iodine-131",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "8 days"
+              }
+            ],
+            [
+              {
+                "text": "Beta, maximum about 0.6 MeV"
+              }
+            ],
+            [
+              {
+                "text": "Yes, 364 keV gamma (needs isolation at high activity)"
+              }
+            ],
+            [
+              {
+                "text": "Thyroid cancer, hyperthyroidism, MIBG"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-nuclides-4",
+          "cells": [
+            [
+              {
+                "text": "Samarium-153",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 46 hours"
+              }
+            ],
+            [
+              {
+                "text": "Beta, maximum about 0.8 MeV"
+              }
+            ],
+            [
+              {
+                "text": "Yes, 103 keV"
+              }
+            ],
+            [
+              {
+                "text": "Painful osteoblastic bone metastases (EDTMP)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-nuclides-5",
+          "cells": [
+            [
+              {
+                "text": "Strontium-89",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 50 days"
+              }
+            ],
+            [
+              {
+                "text": "Pure beta, maximum about 1.5 MeV"
+              }
+            ],
+            [
+              {
+                "text": "No useful photon"
+              }
+            ],
+            [
+              {
+                "text": "Painful bone metastases (calcium analogue)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-nuclides-6",
+          "cells": [
+            [
+              {
+                "text": "Radium-223",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "11.4 days"
+              }
+            ],
+            [
+              {
+                "text": "Alpha (four alphas along its decay chain)"
+              }
+            ],
+            [
+              {
+                "text": "Weak photons only"
+              }
+            ],
+            [
+              {
+                "text": "Bone metastases of castration-resistant prostate cancer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-nuclides-7",
+          "cells": [
+            [
+              {
+                "text": "Actinium-225",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 10 days"
+              }
+            ],
+            [
+              {
+                "text": "Alpha (four net alphas along its chain)"
+              }
+            ],
+            [
+              {
+                "text": "Weak; imaged through daughters"
+              }
+            ],
+            [
+              {
+                "text": "PSMA and DOTATATE (trials)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-nuclides-8",
+          "cells": [
+            [
+              {
+                "text": "Lead-212",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 10.6 hours"
+              }
+            ],
+            [
+              {
+                "text": "Beta, then an alpha from its daughters (an in-body alpha generator)"
+              }
+            ],
+            [
+              {
+                "text": "Lead-203 is its SPECT twin"
+              }
+            ],
+            [
+              {
+                "text": "DOTAMTATE and other peptides (trials)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rp-ab-image",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "a8b94efccc6a7999cf0a91b3992d9a6b607fba5a42c95886c8bcdd553633e3c2",
+        "width": 1600,
+        "height": 1209
+      },
+      "alt": "Two rows of cartoon cells. Top, alpha therapy: a source among dark tumour cells with dense damage marks confined to the tumour; range 50 to 100 micrometres, high LET. Bottom, beta therapy: sparse damage marks spreading into paler healthy cells; range 2 to 12 millimetres, low LET of about 0.2 keV per micrometre.",
+      "longDescription": [
+        {
+          "text": "The picture contrasts the two main therapeutic particles in a sheet of cells, with the tumour cells shaded dark purple in the middle. In the top half, an alpha emitter sits in the tumour. Lightning marks, which stand for DNA breaks, are packed tightly around it and stay inside the tumour; the panel on the right shows the alpha particle as a helium nucleus, a short arrow for its range (50 to 100 micrometres, a few cell diameters) and a large energy symbol for high LET. In the bottom half, a beta emitter sits in the tumour. The breaks are fewer and spread out, and several fall in the pale healthy cells around the tumour; the panel shows an electron, a long arrow for its range (2 to 12 millimetres) and a small energy symbol for low LET. A small inset at the left gives the size of one cell. The figure's beta range is for an energetic beta such as yttrium-90; lutetium-177 reaches only about 2 millimetres."
+        }
+      ],
+      "caption": "Alpha particles deposit dense, clustered damage over a few cell diameters; beta particles deposit sparse damage over millimetres, which gives crossfire into target-negative tumour cells and into nearby normal tissue. (The beta range shown fits yttrium-90; lutetium-177 reaches about 2 mm.)",
+      "source": {
+        "origin": "open-licence",
+        "title": "Alpha versus beta particle therapy: range, LET and damage pattern in tumour and nearby tissue (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13701108/",
+        "licence": "cc-by-4.0",
+        "credit": "Figure: RSC Adv 2026 (online ahead of print), CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-rp-doserate",
+      "content": [
+        {
+          "text": "Dose rate is the biggest radiobiological difference from external beam.",
+          "bold": true
+        },
+        {
+          "text": " A linac gives about 1 Gy per minute or more, at a steady rate, for a few minutes. RPT gives roughly "
+        },
+        {
+          "text": "0.01 Gy per minute or less",
+          "bold": true
+        },
+        {
+          "text": ", and the rate "
+        },
+        {
+          "text": "falls exponentially",
+          "bold": true
+        },
+        {
+          "text": " with the effective half-life, so the dose accrues over days. Repair runs alongside damage the whole time, which, for low-LET betas, lowers the effect per gray, as in low dose rate brachytherapy. The linear-quadratic model handles this with a protraction factor; for an exponentially decaying source with instant uptake, "
+        },
+        {
+          "text": "BED = D x [1 + (D x lambda) / ((mu + lambda) x alpha/beta)]",
+          "bold": true
+        },
+        {
+          "text": ", where lambda = ln2/Te and mu is the repair rate constant. Two low dose rate effects are still argued: an "
+        },
+        {
+          "text": "inverse dose-rate effect",
+          "bold": true
+        },
+        {
+          "text": " in some cell lines (more kill per gray at rates below about 0.1 Gy/min, perhaps because repair signalling is not triggered) and a shift in the kind of cell death, with protracted exposure pushing cells into "
+        },
+        {
+          "text": "senescence",
+          "bold": true
+        },
+        {
+          "text": " (permanent arrest) more than immediate death."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-hetero",
+      "content": [
+        {
+          "text": "RPT dose is never uniform.",
+          "bold": true
+        },
+        {
+          "text": " Where the drug goes depends on blood flow, interstitial pressure and how much target each cell carries, and target expression varies between and within lesions. Dose from each atom falls steeply with distance. Long-range betas smooth this out through crossfire; short-range alphas cannot, so a cell without the target, or one far from a vessel, escapes an alpha agent. External beam, by contrast, gives a near-uniform dose to a planned volume whatever the biology. This is why RPT on its own is "
+        },
+        {
+          "text": "rarely curative",
+          "bold": true
+        },
+        {
+          "text": " and why it pairs naturally with external beam to bulky sites."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-immune",
+      "content": [
+        {
+          "text": "RPT can stir an immune response, like external beam, but in a different pattern. Because it treats "
+        },
+        {
+          "text": "every lesion at once",
+          "bold": true
+        },
+        {
+          "text": ", it can release antigens from all sites, and in mice even a "
+        },
+        {
+          "text": "low dose of RPT made 'cold' tumours respond to checkpoint inhibitors",
+          "bold": true
+        },
+        {
+          "text": " wherever they were (Patel, Sci Transl Med 2021). Proposed routes include immunogenic cell death and the "
+        },
+        {
+          "text": "cGAS-STING",
+          "bold": true
+        },
+        {
+          "text": " pathway (cytoplasmic DNA sensed as if from a virus, driving type I interferon). Low doses tend to be immune-modulating and high doses immunosuppressive. Trials now pair lutetium-177 PSMA with pembrolizumab or ipilimumab plus nivolumab; none has changed practice yet."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp-alpha",
+      "questionId": "q-rp-alpha"
+    },
+    {
+      "type": "pearl",
+      "id": "b-rp-pearl-crossfire",
+      "content": [
+        {
+          "text": "Beta covers heterogeneity; alpha punishes it.",
+          "bold": true
+        },
+        {
+          "text": " Crossfire lets a beta emitter kill a target-negative cell a few hundred microns away. An alpha emitter kills almost any cell it reaches, including beta-resistant ones, but only the cells it reaches."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp-doserate",
+      "questionId": "q-rp-doserate"
+    },
+    {
+      "type": "heading",
+      "id": "h-rp-targeting",
+      "level": 1,
+      "text": "Targeting and pharmacokinetics: how a radiopharmaceutical finds the tumour",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-rp-passive",
+      "content": [
+        {
+          "text": "Passive agents",
+          "bold": true
+        },
+        {
+          "text": " use the body's own handling of an element. Iodine-131 is trapped by the sodium-iodide symporter of thyroid cells and of differentiated thyroid cancer (see *Thyroid cancer: radioiodine therapy for differentiated disease (ATA 2025, HiLo, ESTIMABL)*). Strontium-89 (a calcium analogue), samarium-153 EDTMP (a phosphonate) and "
+        },
+        {
+          "text": "radium-223 (a calcium mimic)",
+          "bold": true
+        },
+        {
+          "text": " are laid down where bone is being made, so they treat "
+        },
+        {
+          "text": "osteoblastic",
+          "bold": true
+        },
+        {
+          "text": " metastases; the bone scan agents technetium-99m MDP and fluorine-18 sodium fluoride image the same process. Yttrium-90 microspheres are passive too, but mechanically: they lodge in the arterial bed of liver tumours. "
+        },
+        {
+          "text": "Active agents",
+          "bold": true
+        },
+        {
+          "text": " carry the atom on a molecule that binds a target, which widens RPT to soft tissue and visceral disease and to any tumour that expresses the target."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-anatomy",
+      "content": [
+        {
+          "text": "An actively targeted agent has four parts: a "
+        },
+        {
+          "text": "targeting molecule",
+          "bold": true
+        },
+        {
+          "text": " (peptide, small molecule, antibody or fragment), a "
+        },
+        {
+          "text": "linker",
+          "bold": true
+        },
+        {
+          "text": " that tunes how the molecule behaves in the body, a "
+        },
+        {
+          "text": "chelator",
+          "bold": true
+        },
+        {
+          "text": " (a cage such as DOTA that grips a radiometal) or a covalent bond (for iodine or astatine), and the "
+        },
+        {
+          "text": "radionuclide",
+          "bold": true
+        },
+        {
+          "text": ". Because the cage holds many metals, one molecule can carry gallium-68 for PET and lutetium-177 or actinium-225 for therapy. The two are close but not identical: changing the metal can change binding and clearance a little."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rp-scaffolds",
+      "caption": "Carrier size decides blood time and the organ that clears it (approximate)",
+      "rowHeaders": true,
+      "columns": [
+        "Carrier",
+        "Size",
+        "Blood time and clearance",
+        "Example and the toxicity it predicts"
+      ],
+      "rows": [
+        {
+          "id": "r-rp-scaffolds-1",
+          "cells": [
+            [
+              {
+                "text": "Whole antibody (IgG)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 150 kDa"
+              }
+            ],
+            [
+              {
+                "text": "Days to weeks; liver and reticuloendothelial system; not filtered by the kidney"
+              }
+            ],
+            [
+              {
+                "text": "Ibritumomab, J591: "
+              },
+              {
+                "text": "marrow",
+                "bold": true
+              },
+              {
+                "text": " toxicity from the long blood pool dose; little salivary or renal dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-scaffolds-2",
+          "cells": [
+            [
+              {
+                "text": "Antibody fragments",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 15 to 110 kDa (F(ab')2 110, Fab 50, scFv 25, single-domain 15)"
+              }
+            ],
+            [
+              {
+                "text": "Hours to a day; small ones filtered and taken back up by the kidney"
+              }
+            ],
+            [
+              {
+                "text": "Mostly trials and imaging"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-scaffolds-3",
+          "cells": [
+            [
+              {
+                "text": "Engineered proteins",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 6 to 20 kDa (affibodies, DARPins)"
+              }
+            ],
+            [
+              {
+                "text": "Hours; renal"
+              }
+            ],
+            [
+              {
+                "text": "HER2 affibody imaging in breast cancer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-scaffolds-4",
+          "cells": [
+            [
+              {
+                "text": "Peptides",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 1 to 2 kDa"
+              }
+            ],
+            [
+              {
+                "text": "Minutes to hours; "
+              },
+              {
+                "text": "renal",
+                "bold": true
+              },
+              {
+                "text": ", with reabsorption in the proximal tubule"
+              }
+            ],
+            [
+              {
+                "text": "DOTATATE: "
+              },
+              {
+                "text": "kidney",
+                "bold": true
+              },
+              {
+                "text": " and marrow"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-scaffolds-5",
+          "cells": [
+            [
+              {
+                "text": "Small molecules",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Under about 1 kDa"
+              }
+            ],
+            [
+              {
+                "text": "Minutes to hours; "
+              },
+              {
+                "text": "renal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "PSMA-617: kidney, "
+              },
+              {
+                "text": "salivary and lacrimal glands",
+                "bold": true
+              },
+              {
+                "text": " (normal PSMA there)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-pk",
+      "content": [
+        {
+          "text": "Three rules predict where a carrier ends up. "
+        },
+        {
+          "text": "Size",
+          "bold": true
+        },
+        {
+          "text": ": molecules smaller than about 50 to 60 kDa pass the glomerulus and leave in the urine; larger ones stay in the blood and are cleared by the liver and spleen, so they give more marrow dose. "
+        },
+        {
+          "text": "Charge",
+          "bold": true
+        },
+        {
+          "text": ": positively charged small proteins and peptides are taken back up in the proximal tubule and held in the kidney, which is why "
+        },
+        {
+          "text": "lysine and arginine (positively charged amino acids) are infused with lutetium-177 DOTATATE",
+          "bold": true
+        },
+        {
+          "text": ": they compete for tubular reuptake and cut the kidney dose. "
+        },
+        {
+          "text": "Normal expression of the target",
+          "bold": true
+        },
+        {
+          "text": ": PSMA is present in salivary and lacrimal glands, kidney tubules and small bowel, so a PSMA ligand irradiates them; somatostatin receptors are present in the spleen, pituitary and adrenals. A good RPT agent binds tightly, enters the cell, stays in the tumour and leaves everything else quickly."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-match",
+      "content": [
+        {
+          "text": "Matching half-lives is the textbook rule, yet the most successful agents bend it. Lutetium-177 (6.7 days) sits on small molecules and peptides that clear from blood within hours, and works because the fraction that binds the tumour is "
+        },
+        {
+          "text": "internalised and retained",
+          "bold": true
+        },
+        {
+          "text": " for days. Actinium-225 (about 10 days) on the same carriers is even more mismatched, yet active in tumours that resisted lutetium. Two newer tricks change the kinetics on purpose: "
+        },
+        {
+          "text": "albumin-binding",
+          "bold": true
+        },
+        {
+          "text": " versions of PSMA and DOTATATE ligands stay in the blood for days to raise tumour uptake, at the cost of more marrow dose; and "
+        },
+        {
+          "text": "bivalent or heterodimer",
+          "bold": true
+        },
+        {
+          "text": " ligands bind two copies of a target, or two targets, to hold on better."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp-pk",
+      "questionId": "q-rp-pk"
+    },
+    {
+      "type": "table",
+      "id": "b-rp-pairs",
+      "caption": "Theranostic pairs: the scan that selects and the drug that treats",
+      "rowHeaders": true,
+      "columns": [
+        "Target",
+        "Diagnostic twin",
+        "Therapeutic twin",
+        "Selection rule"
+      ],
+      "rows": [
+        {
+          "id": "r-rp-pairs-1",
+          "cells": [
+            [
+              {
+                "text": "Somatostatin receptor 2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Gallium-68 DOTATATE, DOTATOC or DOTANOC PET (or copper-64 DOTATATE)"
+              }
+            ],
+            [
+              {
+                "text": "Lutetium-177 DOTATATE (also lutetium-177 or yttrium-90 DOTATOC)"
+              }
+            ],
+            [
+              {
+                "text": "Uptake in all known lesions at least that of normal liver"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-pairs-2",
+          "cells": [
+            [
+              {
+                "text": "PSMA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Gallium-68 PSMA-11, fluorine-18 DCFPyL, rhPSMA-7.3 or PSMA-1007 PET"
+              }
+            ],
+            [
+              {
+                "text": "Lutetium-177 PSMA-617 or PSMA-I&T; actinium-225 PSMA (trials)"
+              }
+            ],
+            [
+              {
+                "text": "VISION: uptake above liver and no PSMA-negative measurable lesion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-pairs-3",
+          "cells": [
+            [
+              {
+                "text": "Sodium-iodide symporter",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Iodine-123 or iodine-124 (or a diagnostic iodine-131 dose)"
+              }
+            ],
+            [
+              {
+                "text": "Iodine-131"
+              }
+            ],
+            [
+              {
+                "text": "Iodine-avid disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-pairs-4",
+          "cells": [
+            [
+              {
+                "text": "Noradrenaline transporter",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Iodine-123 MIBG"
+              }
+            ],
+            [
+              {
+                "text": "Iodine-131 MIBG"
+              }
+            ],
+            [
+              {
+                "text": "MIBG-avid neuroblastoma or phaeochromocytoma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-pairs-5",
+          "cells": [
+            [
+              {
+                "text": "Bone turnover",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Technetium-99m MDP bone scan or sodium fluoride PET"
+              }
+            ],
+            [
+              {
+                "text": "Radium-223, samarium-153, strontium-89"
+              }
+            ],
+            [
+              {
+                "text": "Osteoblastic uptake on bone scan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-pairs-6",
+          "cells": [
+            [
+              {
+                "text": "Liver arterial flow",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Technetium-99m macroaggregated albumin (MAA), a surrogate particle"
+              }
+            ],
+            [
+              {
+                "text": "Yttrium-90 glass or resin microspheres"
+              }
+            ],
+            [
+              {
+                "text": "Tumour uptake, lung shunt and no gut deposition"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rp-trap-pet",
+      "title": "Where people go wrong: reading the PET as a dose map",
+      "content": [
+        {
+          "text": "A positive gallium-68 PSMA or DOTATATE scan says the "
+        },
+        {
+          "text": "target is present",
+          "bold": true
+        },
+        {
+          "text": "; it does not tell you the absorbed dose the lutetium will give. The PET is taken at about one hour with a 68-minute isotope, while lutetium irradiates for days, and retention, not early uptake, decides dose. Uptake intensity does correlate with response (high SUV did better in TheraP and VISION), but a dose estimate needs post-therapy imaging at several time points. The exception in development is a chemically identical pair (fluorine-18 / lutetium-177 rhPSMA), which could allow true dose planning in advance."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp-passive",
+      "questionId": "q-rp-passive"
+    },
+    {
+      "type": "heading",
+      "id": "h-rp-dosimetry",
+      "level": 1,
+      "text": "Dosimetry: from injected activity to absorbed dose",
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-rp-flat",
+      "content": [
+        {
+          "text": "Most approved RPT is given as a "
+        },
+        {
+          "text": "fixed activity per cycle",
+          "bold": true
+        },
+        {
+          "text": " (lutetium-177 PSMA-617 7.4 GBq every 6 weeks; lutetium-177 DOTATATE 7.4 GBq every 8 weeks) and reduced only for toxicity. Exceptions that did individualise were iodine-131 tositumomab and iodine-131 MIBG, and radioiodine at some centres. A fixed activity ignores "
+        },
+        {
+          "text": "tumour burden",
+          "bold": true
+        },
+        {
+          "text": ": in a man with little disease the few targets saturate and the excess circulates to the kidneys and salivary glands. A heavy burden does the reverse (the "
+        },
+        {
+          "text": "sink effect",
+          "bold": true
+        },
+        {
+          "text": "): widespread tumour soaks up activity and leaves less for normal organs, so salivary dose can fall as burden rises. A man with heavy disease may be underdosed, and a good responder may need less by the last cycle. Whether dosimetry should guide routine practice is "
+        },
+        {
+          "text": "debated",
+          "bold": true
+        },
+        {
+          "text": ": one camp argues that radiation oncology has always prescribed dose and RPT should too; the other wants trials showing that dosimetry-guided activity improves outcomes before paying for the extra scans."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-mird",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "MIRD schema",
+          "bold": true
+        },
+        {
+          "text": " (Medical Internal Radiation Dose committee, from the 1960s) is the backbone of internal dosimetry. The mean absorbed dose to a target region is the "
+        },
+        {
+          "text": "time-integrated activity",
+          "bold": true
+        },
+        {
+          "text": " in each source region multiplied by an "
+        },
+        {
+          "text": "S value",
+          "bold": true
+        },
+        {
+          "text": ", summed over sources: "
+        },
+        {
+          "text": "D(target) = sum of [A-tilde(source) x S(target from source)]",
+          "bold": true
+        },
+        {
+          "text": ". The time-integrated activity (formerly cumulated activity) is the area under the time-activity curve; for a single exponential it is "
+        },
+        {
+          "text": "A0 x Te / ln2 (about 1.44 x A0 x Te)",
+          "bold": true
+        },
+        {
+          "text": ". The S value is the dose to the target per decay in the source, and holds the energy per decay, the fraction of it absorbed in the target, and the target mass. Its assumptions are its limits: each organ is treated as uniform, of standard shape and density, with activity spread evenly, which ignores the patchy uptake that matters most in tumours."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rp-workflow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-rp-workflow-1",
+          "text": [
+            {
+              "text": "Record the "
+            },
+            {
+              "text": "exact activity and time",
+              "bold": true
+            },
+            {
+              "text": " given (assay in a calibrated dose calibrator)."
+            }
+          ]
+        },
+        {
+          "id": "i-rp-workflow-2",
+          "text": [
+            {
+              "text": "Image after treatment with "
+            },
+            {
+              "text": "quantitative SPECT/CT",
+              "bold": true
+            },
+            {
+              "text": ", ideally at "
+            },
+            {
+              "text": "three or more time points",
+              "bold": true
+            },
+            {
+              "text": " (for example about 4, 24 and 96 to 168 hours for lutetium-177)."
+            }
+          ]
+        },
+        {
+          "id": "i-rp-workflow-3",
+          "text": [
+            {
+              "text": "Contour",
+              "bold": true
+            },
+            {
+              "text": " tumours and organs at risk (kidneys, marrow, salivary glands, liver, spleen) on the CT, as for any plan."
+            }
+          ]
+        },
+        {
+          "id": "i-rp-workflow-4",
+          "text": [
+            {
+              "text": "Fit a "
+            },
+            {
+              "text": "time-activity curve",
+              "bold": true
+            },
+            {
+              "text": " for each region and integrate it."
+            }
+          ]
+        },
+        {
+          "id": "i-rp-workflow-5",
+          "text": [
+            {
+              "text": "Calculate dose by organ-level MIRD, or voxel by voxel with "
+            },
+            {
+              "text": "voxel S values, dose point kernel convolution or Monte Carlo",
+              "bold": true
+            },
+            {
+              "text": ", which give a 3D dose map and a "
+            },
+            {
+              "text": "DVH",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-rp-workflow-6",
+          "text": [
+            {
+              "text": "Compare with limits and response, and adjust the next cycle if the programme does so."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rp-methods",
+      "caption": "Dosimetry methods: what each gives",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "Gives",
+        "Trade-off"
+      ],
+      "rows": [
+        {
+          "id": "r-rp-methods-1",
+          "cells": [
+            [
+              {
+                "text": "Organ-level MIRD",
+                "bold": true
+              },
+              {
+                "text": " (MIRDcalc and similar)"
+              }
+            ],
+            [
+              {
+                "text": "Mean dose per organ from standard phantoms scaled to the patient"
+              }
+            ],
+            [
+              {
+                "text": "Quick and validated; ignores non-uniform uptake"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-methods-2",
+          "cells": [
+            [
+              {
+                "text": "Voxel S values / dose point kernel",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "3D dose map from convolving the activity map"
+              }
+            ],
+            [
+              {
+                "text": "Fast; less exact at tissue boundaries (lung, bone)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-methods-3",
+          "cells": [
+            [
+              {
+                "text": "Monte Carlo",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "3D dose map tracking each particle through the patient's CT"
+              }
+            ],
+            [
+              {
+                "text": "Most accurate; heavy computing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-methods-4",
+          "cells": [
+            [
+              {
+                "text": "Single time point",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dose estimate from one scan (often about 2 to 4 days) using a population clearance"
+              }
+            ],
+            [
+              {
+                "text": "Saves visits and camera time; less accurate when clearance is unusual"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-methods-5",
+          "cells": [
+            [
+              {
+                "text": "Pre-therapy prediction",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dose predicted from a diagnostic twin before treatment"
+              }
+            ],
+            [
+              {
+                "text": "Used for yttrium-90 (MAA) and iodine; for PSMA and DOTATATE awaits identical pairs"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp-mird",
+      "questionId": "q-rp-mird"
+    },
+    {
+      "type": "table",
+      "id": "b-rp-limits",
+      "caption": "Absorbed dose limits used in RPT, and where each comes from",
+      "rowHeaders": true,
+      "columns": [
+        "Organ or target",
+        "Limit or level used",
+        "Source and caveat"
+      ],
+      "rows": [
+        {
+          "id": "r-rp-limits-1",
+          "cells": [
+            [
+              {
+                "text": "Kidney (mean)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "23 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Borrowed from fractionated external beam (whole-kidney tolerance); applied to PSMA and PRRT as an imperfect ceiling"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-limits-2",
+          "cells": [
+            [
+              {
+                "text": "Kidney (BED)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "40 Gy BED",
+                "bold": true
+              },
+              {
+                "text": " without risk factors; about "
+              },
+              {
+                "text": "28 Gy BED",
+                "bold": true
+              },
+              {
+                "text": " with hypertension, diabetes or prior nephrotoxic drugs"
+              }
+            ],
+            [
+              {
+                "text": "PRRT series that converted kidney dose to BED (Bodei 2008; MIRD Pamphlet No. 20, Wessels 2008)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-limits-3",
+          "cells": [
+            [
+              {
+                "text": "Red marrow / blood",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "2 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "From iodine-131 dosimetry of thyroid cancer (blood dose), used for other agents"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-limits-4",
+          "cells": [
+            [
+              {
+                "text": "Lung (yttrium-90 microspheres)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "30 Gy",
+                "bold": true
+              },
+              {
+                "text": " per treatment, "
+              },
+              {
+                "text": "50 Gy",
+                "bold": true
+              },
+              {
+                "text": " cumulative"
+              }
+            ],
+            [
+              {
+                "text": "Radioembolisation guidance; uses the MAA lung shunt"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-limits-5",
+          "cells": [
+            [
+              {
+                "text": "Salivary and lacrimal glands",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No validated RPT limit"
+              }
+            ],
+            [
+              {
+                "text": "External beam mean parotid limits overpredict RPT xerostomia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp-limits-6",
+          "cells": [
+            [
+              {
+                "text": "Tumour",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Agent-specific; for example 35 Gy or more associated with longer PFS for lutetium-177 DOTATATE (LUMEN)"
+              }
+            ],
+            [
+              {
+                "text": "Dose-response best proven for yttrium-90 in HCC (DOSISPHERE-01)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-vision-dosim",
+      "content": [
+        {
+          "text": "The VISION dosimetry substudy (Herrmann, J Nucl Med 2024; 30 men, 10 of whom finished six cycles) shows why the borrowed numbers mislead. Cumulative kidney dose over six cycles of lutetium-177 PSMA-617 was about "
+        },
+        {
+          "text": "15 Gy measured and 19 Gy predicted",
+          "bold": true
+        },
+        {
+          "text": ", below the 23 Gy ceiling, so kidney dose alone would allow more activity. The glands told a different story: cumulative doses were about "
+        },
+        {
+          "text": "77 Gy to the lacrimal glands and 30 Gy to the salivary glands",
+          "bold": true
+        },
+        {
+          "text": ", doses that by external beam experience would predict permanent dryness, yet in the main VISION trial "
+        },
+        {
+          "text": "dry eye was reported in about 3% and dry mouth in about 39%",
+          "bold": true
+        },
+        {
+          "text": ", mostly grade 1 to 2. Low dose rate, uneven microscopic distribution and different target cells make "
+        },
+        {
+          "text": "gray from RPT and gray from a linac different currencies",
+          "bold": true
+        },
+        {
+          "text": ". The phase 2 "
+        },
+        {
+          "text": "LUMEN",
+          "bold": true
+        },
+        {
+          "text": " study (lutetium-177 DOTATATE, SPECT/CT at three time points each cycle) found that tumour doses of "
+        },
+        {
+          "text": "35 Gy or more",
+          "bold": true
+        },
+        {
+          "text": " and a 10% or greater fall in tumour volume after cycle 1 went with longer PFS."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rp-trap-ebrt",
+      "title": "Where people go wrong: applying QUANTEC to RPT",
+      "content": [
+        {
+          "text": "QUANTEC and Emami limits come from fractionated, uniform, high dose rate photons. RPT dose is protracted, non-uniform and, for alphas, high-LET. The kidney 23 Gy line is a "
+        },
+        {
+          "text": "cautious placeholder",
+          "bold": true
+        },
+        {
+          "text": ", the salivary glands tolerate much more RPT dose than the parotid constraint suggests, and an alpha emitter's gray needs an RBE weighting (often about 5) before any comparison. Use BED for low-LET agents and treat any external beam limit as a starting point, not a rule."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp-kidney",
+      "questionId": "q-rp-kidney"
+    },
+    {
+      "type": "text",
+      "id": "b-rp-tools",
+      "content": [
+        {
+          "text": "Practical barriers are camera time, software, staff and payment, not physics. Free tools exist ("
+        },
+        {
+          "text": "MIRDcalc",
+          "bold": true
+        },
+        {
+          "text": ", from the SNMMI MIRD committee), as do commercial voxel dosimetry packages, and the "
+        },
+        {
+          "text": "EANM dosimetry guidance",
+          "bold": true
+        },
+        {
+          "text": " sets out good practice. Medical physicists who already run brachytherapy have the right foundation, but RPT dosimetry needs its own training in quantitative SPECT. New hardware helps: modern SPECT cameras image much faster, and long axial field of view PET could measure an agent's kinetics precisely enough to plan the therapeutic activity in advance."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-rp-future",
+      "level": 1,
+      "text": "Where RPT is heading, and India",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-rp-future",
+      "content": [
+        {
+          "text": "The field is moving on four fronts. "
+        },
+        {
+          "text": "Earlier use",
+          "bold": true
+        },
+        {
+          "text": ": PSMA and DOTATATE agents are moving from last-line to first-line and hormone-sensitive settings, which makes late toxicity (kidney, therapy-related myeloid neoplasms) matter more. "
+        },
+        {
+          "text": "Alpha arming",
+          "bold": true
+        },
+        {
+          "text": ": the same carriers with actinium-225 or lead-212 for tumours that progress after lutetium. "
+        },
+        {
+          "text": "New targets",
+          "bold": true
+        },
+        {
+          "text": ": fibroblast activation protein (FAP, a pan-cancer stromal target), CXCR4 (lymphoma, myeloma), integrins, nectin-4, carbonic anhydrase IX, gastrin-releasing peptide receptor and others, many first seen as PET tracers. "
+        },
+        {
+          "text": "Combinations",
+          "bold": true
+        },
+        {
+          "text": ": with SBRT for oligometastases, with PARP or DNA-PK inhibitors, and with immunotherapy. Unusual uses include an anti-CD45 iodine-131 antibody as part of transplant conditioning and topical rhenium-188 for skin cancer. Further away, a "
+        },
+        {
+          "text": "PET-linac",
+          "bold": true
+        },
+        {
+          "text": " could steer external beam using the positron signal of a tracer (biology-guided radiotherapy)."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rp-india",
+      "content": [
+        {
+          "text": "India makes many of its own therapeutic isotopes. "
+        },
+        {
+          "text": "BARC",
+          "bold": true
+        },
+        {
+          "text": " produces "
+        },
+        {
+          "text": "lutetium-177",
+          "bold": true
+        },
+        {
+          "text": " in its research reactor (by the direct route, neutron capture on enriched lutetium-176, which also makes some long-lived lutetium-177m), and "
+        },
+        {
+          "text": "BRIT",
+          "bold": true
+        },
+        {
+          "text": " supplies iodine-131, "
+        },
+        {
+          "text": "samarium-153 EDTMP",
+          "bold": true
+        },
+        {
+          "text": " and lutetium-177 for DOTATATE and PSMA labelling in hospital radiopharmacies; gallium-68 generators make PSMA and DOTATATE PET widely available in larger cities. As a result PRRT and lutetium-177 PSMA cost much less in India than in Western countries, and large Indian series exist (for example from AIIMS New Delhi and Tata Memorial Centre). "
+        },
+        {
+          "text": "Personalised dosimetry is rarely routine",
+          "bold": true
+        },
+        {
+          "text": ": post-therapy whole-body or SPECT imaging is common, but multi-time-point SPECT/CT dosimetry is mostly limited to research and a few large centres. Unsealed-source therapy is licensed by the "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": ", which requires a nuclear medicine facility, a radiological safety officer and isolation rooms for high-activity iodine-131; in India the treating physician is usually a nuclear medicine specialist, so radiation oncologists most often meet RPT in the tumour board."
+        }
+      ],
+      "sources": [
+        "Dash A, Pillai MRA, Knapp FF. Nucl Med Mol Imaging 2015 (lutetium-177 production routes)",
+        "BRIT (Board of Radiation and Isotope Technology) radiopharmaceutical product list",
+        "AERB Safety Code for Nuclear Medicine Facilities (AERB/RF-MED/SC-2)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp-pairs",
+      "questionId": "q-rp-pairs"
+    },
+    {
+      "type": "summary",
+      "id": "b-rp-summary",
+      "points": [
+        {
+          "id": "p-rp-summary-1",
+          "text": [
+            {
+              "text": "RPT is radiation given as a drug: passive (iodine-131, bone seekers, microspheres) or active (peptide, small molecule, antibody on a chelator)."
+            }
+          ]
+        },
+        {
+          "id": "p-rp-summary-2",
+          "text": [
+            {
+              "text": "Theranostics: the diagnostic twin selects; the therapeutic twin treats. A positive scan shows target, not dose."
+            }
+          ]
+        },
+        {
+          "id": "p-rp-summary-3",
+          "text": [
+            {
+              "text": "Effective half-life: 1/Te = 1/Tp + 1/Tb; always shorter than both."
+            }
+          ]
+        },
+        {
+          "id": "p-rp-summary-4",
+          "text": [
+            {
+              "text": "Beta: mm range, low LET, crossfire. Alpha: 40 to 100 µm, high LET, clustered DSBs. Auger: nm, needs the nucleus."
+            }
+          ]
+        },
+        {
+          "id": "p-rp-summary-5",
+          "text": [
+            {
+              "text": "Lutetium-177: 6.7 days, beta plus imageable gammas. Yttrium-90: 64 hours, pure beta. Radium-223: 11.4 days, alpha."
+            }
+          ]
+        },
+        {
+          "id": "p-rp-summary-6",
+          "text": [
+            {
+              "text": "RPT dose rate about 0.01 Gy/min and falling; repair during exposure; BED needs a protraction term."
+            }
+          ]
+        },
+        {
+          "id": "p-rp-summary-7",
+          "text": [
+            {
+              "text": "Small carriers clear by kidney; whole antibodies stay in blood and hit marrow. Amino acids block tubular reuptake of DOTATATE."
+            }
+          ]
+        },
+        {
+          "id": "p-rp-summary-8",
+          "text": [
+            {
+              "text": "PSMA is normal in salivary and lacrimal glands and kidney: predicts PSMA RPT toxicity."
+            }
+          ]
+        },
+        {
+          "id": "p-rp-summary-9",
+          "text": [
+            {
+              "text": "MIRD: dose = time-integrated activity x S value; voxel methods need multi-time-point SPECT/CT."
+            }
+          ]
+        },
+        {
+          "id": "p-rp-summary-10",
+          "text": [
+            {
+              "text": "Kidney 23 Gy (or BED 28/40 Gy) and marrow 2 Gy are borrowed limits; external beam constraints do not transfer."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rp-teff",
+      "stem": [
+        {
+          "text": "A peptide labelled with lutetium-177 (physical half-life 6.7 days) is held in a liver metastasis with a biological half-life of 3 days. What is the approximate effective half-life in that lesion?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "9.7 days"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "About 2.1 days"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3 days"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "6.7 days"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Adding the two half-lives feels natural, but decay and clearance both remove activity, so the result must be shorter than either."
+            }
+          ],
+          "C": [
+            {
+              "text": "The biological half-life is the slower-looking limit, but decay removes activity as well, so the effective value is shorter still."
+            }
+          ],
+          "D": [
+            {
+              "text": "The physical half-life is the fixed property of the atom, but the tumour also clears the drug."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Te = (Tp x Tb) / (Tp + Tb) = (6.7 x 3) / 9.7, about "
+          },
+          {
+            "text": "2.1 days",
+            "bold": true
+          },
+          {
+            "text": ". The effective half-life is always "
+          },
+          {
+            "text": "shorter than both",
+            "bold": true
+          },
+          {
+            "text": " components."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "1/Te = 1/Tp + 1/Tb"
+            }
+          ],
+          [
+            {
+              "text": "Effective is shorter than either"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Sum, not the effective half-life."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Biological half-life alone."
+            }
+          ],
+          "D": [
+            {
+              "text": "Physical half-life alone."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "MIRD primer (Bolch, J Nucl Med 2009)"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 25"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "half-life"
+      ],
+      "teaches": [
+        "b-rp-halflife"
+      ]
+    },
+    {
+      "id": "q-rp-alpha",
+      "stem": [
+        {
+          "text": "A man whose PSMA-positive prostate cancer progressed after lutetium-177 PSMA-617 responds to actinium-225 PSMA. Which property of the alpha emission best explains this?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Longer range in tissue, giving more crossfire"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "High LET causing clustered double-strand breaks that are hard to repair and less oxygen dependent"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A higher dose rate than external beam"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Better imaging photons for dosimetry"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Crossfire is the beta particle's strength; alpha range is only tens of microns."
+            }
+          ],
+          "C": [
+            {
+              "text": "RPT dose rates of either kind are far below a linac's; the difference is in LET, not dose rate."
+            }
+          ],
+          "D": [
+            {
+              "text": "Actinium-225 is in fact hard to image; imaging does not kill cells."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Alpha particles deposit about 80 to 100 keV per micron, causing "
+          },
+          {
+            "text": "clustered, complex DNA breaks",
+            "bold": true
+          },
+          {
+            "text": " that cells repair poorly, with little dependence on oxygen or cell cycle. Cells that survived the sparse low-LET damage of lutetium-177 can still be killed, provided the agent reaches them."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Alpha: short, dense, clustered"
+            }
+          ],
+          [
+            {
+              "text": "Beta: long, sparse, crossfire"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Describes beta, not alpha."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "RPT is low dose rate."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the reason for kill."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "King AP et al. Eur J Nucl Med Mol Imaging 2021 (why alpha particles)"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 25"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "alpha"
+      ],
+      "teaches": [
+        "b-rp-emit"
+      ]
+    },
+    {
+      "id": "q-rp-doserate",
+      "stem": [
+        {
+          "text": "Compared with a course of external beam to the same absorbed dose, which statement about the dose delivered by lutetium-177 RPT is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It is given at a constant high dose rate over minutes"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It is given at a low and exponentially falling dose rate over days, with repair during exposure"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It is uniform across the tumour because the drug circulates everywhere"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It needs no BED correction because the alpha/beta ratio is the same"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That describes a linac fraction, which is the model most of us carry."
+            }
+          ],
+          "C": [
+            {
+              "text": "Circulation is everywhere, but uptake depends on perfusion and target expression, so dose is patchy."
+            }
+          ],
+          "D": [
+            {
+              "text": "The alpha/beta ratio may be similar, but protraction changes the quadratic term, so BED needs a dose-rate factor."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "RPT delivers roughly "
+          },
+          {
+            "text": "0.01 Gy/min or less",
+            "bold": true
+          },
+          {
+            "text": ", falling with the effective half-life, so dose accrues over days while repair proceeds, much like low dose rate brachytherapy. The BED formula therefore carries a protraction term, and the dose is "
+          },
+          {
+            "text": "heterogeneous",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "RPT is LDR brachytherapy from the inside"
+            }
+          ],
+          [
+            {
+              "text": "Falling rate, patchy dose"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "External beam."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "RPT dose is heterogeneous."
+            }
+          ],
+          "D": [
+            {
+              "text": "Protraction must be modelled."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Dale RG, Br J Radiol 1985 (BED for decaying sources)"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 25"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "dose rate"
+      ],
+      "teaches": [
+        "b-rp-doserate",
+        "b-rp-hetero"
+      ]
+    },
+    {
+      "id": "q-rp-pk",
+      "stem": [
+        {
+          "text": "Why are lysine and arginine infused with lutetium-177 DOTATATE?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "To block somatostatin receptors in the spleen"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "To compete with the peptide for reuptake in the proximal renal tubule and lower kidney dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "To prevent nausea"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "To speed up hepatic clearance"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Splenic uptake is real, but amino acids do not block receptors."
+            }
+          ],
+          "C": [
+            {
+              "text": "The infusion itself causes nausea; anti-emetics treat it."
+            }
+          ],
+          "D": [
+            {
+              "text": "Peptides are cleared by the kidney, not the liver."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Small, positively charged peptides are filtered and then "
+          },
+          {
+            "text": "reabsorbed in the proximal tubule",
+            "bold": true
+          },
+          {
+            "text": ", where the lutetium stays. "
+          },
+          {
+            "text": "Positively charged amino acids",
+            "bold": true
+          },
+          {
+            "text": " compete for that reuptake and cut the renal dose, keeping serious late kidney injury uncommon."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Positive charge in, positive charge competes"
+            }
+          ],
+          [
+            {
+              "text": "Amino acids protect the tubule"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the mechanism."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "They cause nausea."
+            }
+          ],
+          "D": [
+            {
+              "text": "Clearance is renal."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "EANM procedure guideline for PRRT with 177Lu-labelled somatostatin analogues (2018)"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 25"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pharmacokinetics",
+        "kidney"
+      ],
+      "teaches": [
+        "b-rp-pk"
+      ]
+    },
+    {
+      "id": "q-rp-passive",
+      "stem": [
+        {
+          "text": "Which of these is an example of passive targeting?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Lutetium-177 PSMA-617 in prostate cancer"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Lutetium-177 DOTATATE in a neuroendocrine tumour"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Radium-223 in osteoblastic bone metastases"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Yttrium-90 ibritumomab in follicular lymphoma"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Prostate cancer is a familiar RPT setting, but here a small molecule binds PSMA: active targeting."
+            }
+          ],
+          "B": [
+            {
+              "text": "DOTATATE binds the somatostatin receptor: active."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ibritumomab is an anti-CD20 antibody: active."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Radium behaves like calcium and is laid down where bone is forming, around "
+          },
+          {
+            "text": "osteoblastic metastases",
+            "bold": true
+          },
+          {
+            "text": ", with no carrier molecule. That is "
+          },
+          {
+            "text": "passive targeting",
+            "bold": true
+          },
+          {
+            "text": ", the same principle as iodine-131 in thyroid tissue."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "No carrier, natural tropism = passive"
+            }
+          ],
+          [
+            {
+              "text": "Radium follows calcium"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Active (PSMA ligand)."
+            }
+          ],
+          "B": [
+            {
+              "text": "Active (peptide)."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Active (antibody)."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Salerno KE et al. Int J Radiat Oncol Biol Phys 2023 (RPT primer)"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 25"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "targeting"
+      ],
+      "teaches": [
+        "b-rp-passive"
+      ]
+    },
+    {
+      "id": "q-rp-mird",
+      "stem": [
+        {
+          "text": "In the MIRD schema, the mean absorbed dose to the kidneys from activity held in the kidneys is calculated as:"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Injected activity divided by kidney mass"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Time-integrated activity in the kidneys multiplied by the kidney-to-kidney S value"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Peak SUV on the diagnostic PET multiplied by the physical half-life"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Physical half-life multiplied by the number of cycles"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Mass does enter, but through the S value, and the injected activity is not what the kidney holds."
+            }
+          ],
+          "C": [
+            {
+              "text": "The PET shows uptake at one early time point of a different isotope; it is not a dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "Number of cycles matters to cumulative dose, but each cycle's dose needs the time-integrated activity."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Dose = "
+          },
+          {
+            "text": "time-integrated activity (A-tilde) x S value",
+            "bold": true
+          },
+          {
+            "text": ", summed over source regions. A-tilde is the area under the time-activity curve from serial SPECT/CT; S holds the energy per decay, the absorbed fraction and the target mass."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "MIRD: A-tilde times S"
+            }
+          ],
+          [
+            {
+              "text": "A-tilde = area under the curve"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not a dose calculation."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not a dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a dose."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Bolch WE et al. MIRD Pamphlet No. 21, J Nucl Med 2009"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 25"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dosimetry",
+        "physics"
+      ],
+      "teaches": [
+        "b-rp-mird"
+      ]
+    },
+    {
+      "id": "q-rp-kidney",
+      "stem": [
+        {
+          "text": "During lutetium-177 PSMA-617 therapy, cumulative salivary gland dose estimates exceed external beam parotid limits, yet most patients have only mild dry mouth. What is the best lesson?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The salivary dose estimates must be wrong"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "External beam dose limits do not transfer directly to RPT because dose rate and microscopic distribution differ"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Salivary glands do not express PSMA"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The kidneys protect the salivary glands by clearing the drug"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Estimates carry uncertainty, but the same pattern appears across studies."
+            }
+          ],
+          "C": [
+            {
+              "text": "They do express PSMA, which is why they take it up."
+            }
+          ],
+          "D": [
+            {
+              "text": "Renal clearance shortens blood time but does not explain the gap between dose and effect."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Gray from protracted, uneven RPT is not equivalent to gray from fractionated photons. External beam limits ("
+          },
+          {
+            "text": "kidney 23 Gy",
+            "bold": true
+          },
+          {
+            "text": ", parotid mean limits) are "
+          },
+          {
+            "text": "placeholders",
+            "bold": true
+          },
+          {
+            "text": "; RPT needs its own dose-effect data. In the VISION dosimetry substudy cumulative kidney dose was about 15 to 19 Gy and salivary dose about 30 Gy (lacrimal about 77 Gy), yet dry mouth in VISION was mostly grade 1 to 2."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "RPT gray and linac gray are different currencies"
+            }
+          ],
+          [
+            {
+              "text": "23 Gy kidney: borrowed, imperfect"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the lesson."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "They do express PSMA."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the reason."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Herrmann K et al. J Nucl Med 2024 (VISION dosimetry substudy)"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 25"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "dosimetry",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-rp-limits",
+        "b-rp-vision-dosim"
+      ]
+    },
+    {
+      "id": "q-rp-pairs",
+      "stem": [
+        {
+          "text": "Which diagnostic study is used as the surrogate to plan yttrium-90 microsphere therapy?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Gallium-68 DOTATATE PET"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Technetium-99m macroaggregated albumin scan after hepatic arterial injection"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Iodine-123 MIBG scan"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Technetium-99m MDP bone scan"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It selects patients for PRRT, not for liver microspheres."
+            }
+          ],
+          "C": [
+            {
+              "text": "It selects patients for iodine-131 MIBG."
+            }
+          ],
+          "D": [
+            {
+              "text": "It shows bone turnover for bone seekers."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "MAA particles are similar in size to microspheres and are injected into the same hepatic artery branch, so they show "
+          },
+          {
+            "text": "tumour uptake, lung shunt fraction and any gut deposition",
+            "bold": true
+          },
+          {
+            "text": " before yttrium-90 is given. It is a surrogate particle, not the same molecule."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "MAA maps where the spheres will go"
+            }
+          ],
+          [
+            {
+              "text": "Lung shunt from MAA"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "PRRT selection."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "MIBG selection."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bone seekers."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Weber M et al. EANM procedure guideline for intra-arterial radioactive compounds in the liver, Eur J Nucl Med Mol Imaging 2022"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 25"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "theranostics",
+        "liver"
+      ],
+      "teaches": [
+        "b-rp-pairs"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rp-theranostic",
+      "front": [
+        {
+          "text": "What is theranostics?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pairing a scan and a treatment that share one target: the imaging twin shows the target is there and picks the patient, the therapeutic twin carries the killing atom to it (for example gallium-68 PSMA-11 PET before lutetium-177 PSMA-617)."
+        }
+      ],
+      "sourceBlockId": "b-rp-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-hertz",
+      "front": [
+        {
+          "text": "Who first treated thyroid disease with radioiodine?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Saul Hertz (hyperthyroidism) and Samuel Seidlin (metastatic thyroid cancer), 1940s; Lawrence used phosphorus-32 for leukaemia."
+        }
+      ],
+      "sourceBlockId": "b-rp-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-teff",
+      "front": [
+        {
+          "text": "Effective half-life formula?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1/Te = 1/Tp + 1/Tb, so Te = Tp x Tb / (Tp + Tb). Always shorter than both."
+        }
+      ],
+      "sourceBlockId": "b-rp-halflife",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-mci",
+      "front": [
+        {
+          "text": "Convert 200 mCi to GBq."
+        }
+      ],
+      "back": [
+        {
+          "text": "7.4 GBq (1 mCi = 37 MBq)."
+        }
+      ],
+      "sourceBlockId": "b-rp-terms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-beta",
+      "front": [
+        {
+          "text": "Range and LET of beta particles in RPT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 0.5 to 12 mm; low LET about 0.2 keV/µm; crossfire."
+        }
+      ],
+      "sourceBlockId": "b-rp-emit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-alpha",
+      "front": [
+        {
+          "text": "Range and LET of alpha particles?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 40 to 100 µm (a few cells); high LET about 80 to 100 keV/µm; clustered DSBs, oxygen independent."
+        }
+      ],
+      "sourceBlockId": "b-rp-emit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-auger",
+      "front": [
+        {
+          "text": "What must an Auger emitter do to kill a cell?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Get inside the cell near the DNA (range nanometres to under 1 µm)."
+        }
+      ],
+      "sourceBlockId": "b-rp-emit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-lu",
+      "front": [
+        {
+          "text": "Lutetium-177: half-life and photons?"
+        }
+      ],
+      "back": [
+        {
+          "text": "6.7 days; beta (max about 0.5 MeV); 113 and 208 keV gammas allow SPECT."
+        }
+      ],
+      "sourceBlockId": "b-rp-nuclides",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-rate",
+      "front": [
+        {
+          "text": "Typical RPT dose rate vs external beam?"
+        }
+      ],
+      "back": [
+        {
+          "text": "RPT about 0.01 Gy/min and falling exponentially; linac about 1 Gy/min or more, constant."
+        }
+      ],
+      "sourceBlockId": "b-rp-doserate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-size",
+      "front": [
+        {
+          "text": "Approximate size cut-off for renal clearance of a carrier?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 50 to 60 kDa: smaller is filtered by the kidney; larger (IgG 150 kDa) stays in blood, cleared by liver."
+        }
+      ],
+      "sourceBlockId": "b-rp-pk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-psma-normal",
+      "front": [
+        {
+          "text": "Normal tissues expressing PSMA?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Salivary and lacrimal glands, kidney tubules, small bowel: the toxicity sites of PSMA RPT."
+        }
+      ],
+      "sourceBlockId": "b-rp-pk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-aa",
+      "front": [
+        {
+          "text": "Why amino acids with lutetium-177 DOTATATE?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Lysine and arginine compete for proximal tubular reuptake and cut kidney dose."
+        }
+      ],
+      "sourceBlockId": "b-rp-pk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-chelator",
+      "front": [
+        {
+          "text": "What does DOTA do?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A chelator cage that holds a radiometal (lutetium, yttrium, gallium, actinium) on the targeting molecule."
+        }
+      ],
+      "sourceBlockId": "b-rp-anatomy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-mird",
+      "front": [
+        {
+          "text": "MIRD equation in words?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Absorbed dose = time-integrated activity in the source x S value (dose per decay), summed over sources."
+        }
+      ],
+      "sourceBlockId": "b-rp-mird",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-atilde",
+      "front": [
+        {
+          "text": "Time-integrated activity for a single exponential?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A0 x Te / ln2, about 1.44 x A0 x Te."
+        }
+      ],
+      "sourceBlockId": "b-rp-mird",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-kidney",
+      "front": [
+        {
+          "text": "Kidney dose limits used in RPT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mean 23 Gy (borrowed from external beam); PRRT BED about 40 Gy without risk factors, 28 Gy with."
+        }
+      ],
+      "sourceBlockId": "b-rp-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-marrow",
+      "front": [
+        {
+          "text": "Marrow (blood) dose limit traditionally used?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 2 Gy (from iodine-131 dosimetry)."
+        }
+      ],
+      "sourceBlockId": "b-rp-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-lumen",
+      "front": [
+        {
+          "text": "LUMEN: what predicted longer PFS with lutetium-177 DOTATATE?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumour dose of 35 Gy or more and a 10% or greater volume fall after cycle 1."
+        }
+      ],
+      "sourceBlockId": "b-rp-vision-dosim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-india-lu",
+      "front": [
+        {
+          "text": "Who makes lutetium-177 in India, and by what route?"
+        }
+      ],
+      "back": [
+        {
+          "text": "BARC, by direct neutron capture on enriched lutetium-176 (yields some lutetium-177m); BRIT supplies isotopes."
+        }
+      ],
+      "sourceBlockId": "b-rp-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-targets",
+      "front": [
+        {
+          "text": "Name three emerging RPT targets beyond PSMA and SSTR."
+        }
+      ],
+      "back": [
+        {
+          "text": "FAP, CXCR4, integrins, nectin-4, carbonic anhydrase IX, GRPR (any three)."
+        }
+      ],
+      "sourceBlockId": "b-rp-future",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,2898 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "tol-dvh-ntcp",
+    "title": "Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models",
+    "book": "perez-brady-8e",
+    "chapter": 12,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "QUANTEC and HyTEC",
+      "Reading a DVH",
+      "NTCP models",
+      "Serial and parallel organs",
+      "Lyman-Kutcher-Burman model",
+      "Emami tolerance doses",
+      "TD5/5",
+      "PENTEC"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1048,
+      "to": 1147
+    },
+    "guidelines": [
+      "QUANTEC (IJROBP 2010, special issue)",
+      "HyTEC (IJROBP 2021, special issue)",
+      "PENTEC (IJROBP 2021-2024)",
+      "AAPM TG-101: SBRT (Benedict, Med Phys 2010)",
+      "ICRU Report 83 (2010)",
+      "CTCAE version 5.0"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-tol-serial",
+    "q-tol-lkb-n"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tol1-history",
+      "level": 1,
+      "text": "From Emami to QUANTEC, HyTEC and PENTEC",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-why",
+      "content": [
+        {
+          "text": "Late effects appear months to years after treatment, so every planning decision about them is a decision about "
+        },
+        {
+          "text": "probability",
+          "bold": true
+        },
+        {
+          "text": ", not certainty. A dose limit is a statement of the form: in patients like these, treated like this, this dose to this volume carried roughly this risk of this end point. Read every number in this chapter with all four parts attached: the "
+        },
+        {
+          "text": "end point",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "fraction size",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "volume definition",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "clinical setting",
+          "bold": true
+        },
+        {
+          "text": " it came from."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol1-eras",
+      "caption": "Four generations of normal-tissue tolerance data",
+      "rowHeaders": true,
+      "columns": [
+        "Effort",
+        "Years and scope",
+        "What it gave us",
+        "What it lacked"
+      ],
+      "rows": [
+        {
+          "id": "r-tol1-eras-1",
+          "cells": [
+            [
+              {
+                "text": "Rubin and Casarett"
+              }
+            ],
+            [
+              {
+                "text": "1970s; whole and large-field 2D treatment"
+              }
+            ],
+            [
+              {
+                "text": "The "
+              },
+              {
+                "text": "TD5/5",
+                "bold": true
+              },
+              {
+                "text": " and "
+              },
+              {
+                "text": "TD50/5",
+                "bold": true
+              },
+              {
+                "text": " idea: the dose giving a 5% or 50% complication rate within 5 years"
+              }
+            ],
+            [
+              {
+                "text": "Almost no partial-volume information"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-eras-2",
+          "cells": [
+            [
+              {
+                "text": "Emami et al."
+              }
+            ],
+            [
+              {
+                "text": "1991; 26 organs; mostly 2D era with volumes estimated"
+              }
+            ],
+            [
+              {
+                "text": "One uniform format for every organ: TD5/5 and TD50/5 for one-third, two-thirds and the whole organ. Burman fitted Lyman model parameters to these tables"
+              }
+            ],
+            [
+              {
+                "text": "Largely expert opinion; no chemotherapy effect; partial-volume values often guessed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-eras-3",
+          "cells": [
+            [
+              {
+                "text": "QUANTEC (ASTRO and AAPM)"
+              }
+            ],
+            [
+              {
+                "text": "2010; 16 organs; 3D dose-volume outcome data from the 18 years after Emami"
+              }
+            ],
+            [
+              {
+                "text": "Organ-by-organ limits in whatever metric the data supported (mean, Vx, Dmax); notes on contouring and chemotherapy"
+              }
+            ],
+            [
+              {
+                "text": "Incomplete: only end points with real data. Example: small bowel has an acute but no late limit"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-eras-4",
+          "cells": [
+            [
+              {
+                "text": "HyTEC (AAPM working group)"
+              }
+            ],
+            [
+              {
+                "text": "2021; SBRT and SRS; 1 to 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "Pooled and modelled data for brain, optic pathway, cord, lung, liver and prostate-SBRT rectum, bladder and urethra; also "
+              },
+              {
+                "text": "tumour control",
+                "bold": true
+              },
+              {
+                "text": " for several sites"
+              }
+            ],
+            [
+              {
+                "text": "Few events, short follow-up; many organs still without a pooled model"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-eras-5",
+          "cells": [
+            [
+              {
+                "text": "PENTEC"
+              }
+            ],
+            [
+              {
+                "text": "2021 to 2024; children and adolescents"
+              }
+            ],
+            [
+              {
+                "text": "Systematic reviews (PRISMA) with physicists re-estimating old doses and grading the quality of the dosimetry; effect of age and chemotherapy built into the models"
+              }
+            ],
+            [
+              {
+                "text": "Much of the data predate CT planning"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-td55",
+      "content": [
+        {
+          "text": "TD5/5",
+          "bold": true
+        },
+        {
+          "text": " is the uniform dose to a stated fraction of an organ that gives a 5% risk of a stated severe complication within 5 years; "
+        },
+        {
+          "text": "TD50/5",
+          "bold": true
+        },
+        {
+          "text": " gives a 50% risk. They describe the bottom and middle of a sigmoid dose-response curve. The shape of that curve, and how it shifts with the irradiated volume, is the whole subject of this note."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tol1-limit-pearl",
+      "content": [
+        {
+          "text": "A limit is a risk, not a line between safe and unsafe.",
+          "bold": true
+        },
+        {
+          "text": " QUANTEC and HyTEC give the dose-volume level at which a stated risk was seen. Whether 5% or 20% is acceptable depends on the disease: a 5% myelopathy risk may be reasonable for a primary cord tumour and unacceptable for a lung cancer passing near the cord."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tol1-gap-trap",
+      "title": "Where people go wrong: no limit means no risk",
+      "content": [
+        {
+          "text": "QUANTEC listed only end points with usable data. It gives an "
+        },
+        {
+          "text": "acute",
+          "bold": true
+        },
+        {
+          "text": " small-bowel limit but "
+        },
+        {
+          "text": "no late",
+          "bold": true
+        },
+        {
+          "text": " one, no stomach SBRT limit and almost nothing for many structures (brachial plexus, femoral heads, skin). Missing from the table does not mean safe. Fill the gap with Emami, a trial protocol (RTOG/NRG), AAPM TG-101 or the UK SABR Consortium table, and say which you used."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-tg101",
+      "content": [
+        {
+          "text": "For SBRT the first widely used table was "
+        },
+        {
+          "text": "AAPM TG-101 (Benedict 2010)",
+          "bold": true
+        },
+        {
+          "text": ": point and volume limits for 1, 3 and 5 fractions, many drawn from institutional experience and early trial protocols rather than modelled outcome data. HyTEC (2021) re-examined several of these organs with pooled outcomes and sometimes lands on different numbers (for example the 5-fraction cord maximum). Other common sources are the "
+        },
+        {
+          "text": "UK SABR Consortium",
+          "bold": true
+        },
+        {
+          "text": " guidance and NRG/RTOG protocols. AAPM published a correction in 2023 that changed the 3-fraction critical-volume limits for lung, liver and renal cortex, so check which version a protocol copied. When two tables differ, quote the source and fraction number on the plan, and keep to one table per plan."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-tg101-note",
+      "content": [
+        {
+          "text": "HyTEC also differs from TG-101 in style: it states the risk that goes with a limit (for example 1 to 5% myelopathy) rather than a single pass or fail number. That makes it easier to choose a limit for the clinical situation, as long as the dose is reported the same way (HyTEC prefers "
+        },
+        {
+          "text": "D0.03cc",
+          "bold": true
+        },
+        {
+          "text": " to a single-voxel maximum)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-quantec-gap",
+      "questionId": "q-tol-quantec-gap"
+    },
+    {
+      "type": "heading",
+      "id": "h-tol1-dvh",
+      "level": 1,
+      "text": "Reading a dose-volume histogram",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-dvh-axes",
+      "content": [
+        {
+          "text": "A plan is a 3D dose grid; a "
+        },
+        {
+          "text": "dose-volume histogram (DVH)",
+          "bold": true
+        },
+        {
+          "text": " squeezes it into two dimensions for one structure. In the usual "
+        },
+        {
+          "text": "cumulative DVH",
+          "bold": true
+        },
+        {
+          "text": ", the x-axis is dose and the y-axis is the volume (as a percentage of the structure or in cm³) that receives "
+        },
+        {
+          "text": "at least",
+          "bold": true
+        },
+        {
+          "text": " that dose. Every curve therefore starts at 100% at zero dose and falls to zero at the structure's maximum dose. A "
+        },
+        {
+          "text": "differential DVH",
+          "bold": true
+        },
+        {
+          "text": " instead plots how much volume receives each narrow dose bin; it shows the spread of dose but is rarely used for limits."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tol1-dvh-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "f5663d9514f3afef2cce745a185166181928614cdfa5568a1b463dbae99d1afa",
+        "width": 1600,
+        "height": 470
+      },
+      "alt": "Three cumulative dose-volume histogram panels from a planning system, dose in cGy on the x-axis up to 8000 and normalised volume on the y-axis. Left: two target curves stay near full volume until about 5000 cGy (one) and 6800 cGy (the other), then drop. Middle and right: many organ-at-risk curves for brainstem, cord, optic nerves, chiasm, lenses, corneas, temporal lobes, cochleae and parotids fall away at much lower doses, some with long tails.",
+      "caption": "Cumulative DVHs from a head and neck VMAT plan. Targets (left) hold full volume until near the prescription and then fall steeply: a sharp shoulder means even coverage. Organs at risk (middle, right) fall off early; a long tail to the right is a small volume receiving high dose, which is what a maximum-dose limit controls. The statistics panel under each graph lists the minimum, maximum and mean dose for each structure.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Dose-volume histograms of targets and ocular, neural and salivary organs at risk in a lacrimal gland cancer VMAT plan (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627049/",
+        "licence": "cc-by-4.0",
+        "credit": "DVH: Front Oncol 2026;16:1900973, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-tol1-metrics",
+      "caption": "The DVH metrics used in dose limits",
+      "rowHeaders": true,
+      "columns": [
+        "Metric",
+        "Meaning",
+        "Typical use"
+      ],
+      "rows": [
+        {
+          "id": "r-tol1-metrics-1",
+          "cells": [
+            [
+              {
+                "text": "V"
+              },
+              {
+                "text": "x",
+                "bold": true
+              },
+              {
+                "text": " (for example V20)"
+              }
+            ],
+            [
+              {
+                "text": "Volume receiving "
+              },
+              {
+                "text": "at least x Gy",
+                "bold": true
+              },
+              {
+                "text": ", as % of the structure or in cm³"
+              }
+            ],
+            [
+              {
+                "text": "Parallel organs: lung V20, rectum V70, liver V30"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-metrics-2",
+          "cells": [
+            [
+              {
+                "text": "D"
+              },
+              {
+                "text": "x",
+                "bold": true
+              },
+              {
+                "text": " (for example D2cm³, D90%)"
+              }
+            ],
+            [
+              {
+                "text": "The "
+              },
+              {
+                "text": "minimum dose to the hottest x",
+                "bold": true
+              },
+              {
+                "text": " (cm³ or %) of the structure"
+              }
+            ],
+            [
+              {
+                "text": "Brachytherapy D2cm³ of rectum and bladder; target D95% or D98%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-metrics-3",
+          "cells": [
+            [
+              {
+                "text": "Dmax, D0.03cm³"
+              }
+            ],
+            [
+              {
+                "text": "Highest dose; D0.03cm³ is the hottest 0.03 cm³, a more stable stand-in for a single voxel"
+              }
+            ],
+            [
+              {
+                "text": "Serial organs: cord, brainstem, optic pathway"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-metrics-4",
+          "cells": [
+            [
+              {
+                "text": "Dmean"
+              }
+            ],
+            [
+              {
+                "text": "Average dose to the structure; equals the area under the relative cumulative DVH"
+              }
+            ],
+            [
+              {
+                "text": "Parotid, lung, liver, cochlea, heart"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-metrics-5",
+          "cells": [
+            [
+              {
+                "text": "Critical volume (TG-101 style)"
+              }
+            ],
+            [
+              {
+                "text": "A volume that must stay "
+              },
+              {
+                "text": "below",
+                "bold": true
+              },
+              {
+                "text": " a dose, for example 700 cm³ of liver under a threshold"
+              }
+            ],
+            [
+              {
+                "text": "Parallel organs in SBRT: liver, lung, renal cortex"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-metrics-6",
+          "cells": [
+            [
+              {
+                "text": "gEUD"
+              }
+            ],
+            [
+              {
+                "text": "One uniform dose said to have the same effect as the uneven dose, weighted by the organ's volume effect"
+              }
+            ],
+            [
+              {
+                "text": "Model-based comparison and optimisation"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-read",
+      "content": [
+        {
+          "text": "How to read the curves. For a "
+        },
+        {
+          "text": "target",
+          "bold": true
+        },
+        {
+          "text": ", you want a flat line at 100% right up to the prescription and then a near-vertical fall: the steeper the shoulder, the more uniform the dose. For an "
+        },
+        {
+          "text": "organ at risk",
+          "bold": true
+        },
+        {
+          "text": ", you want the curve pulled down and to the left. When two plans are compared, a curve that sits wholly below the other is better for that organ; when they "
+        },
+        {
+          "text": "cross",
+          "bold": true
+        },
+        {
+          "text": ", one plan gives more low dose and the other more high dose, and the organ's volume effect decides which matters (a parallel organ often cares more about the low-dose spread, a serial organ about the tail)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-read-example",
+      "content": [
+        {
+          "text": "Worked reading: on a lung DVH, find 20 Gy on the x-axis, go up to the curve, then across to the y-axis: if it reads 28%, the "
+        },
+        {
+          "text": "V20 is 28%",
+          "bold": true
+        },
+        {
+          "text": ". To read "
+        },
+        {
+          "text": "D2cm³",
+          "bold": true
+        },
+        {
+          "text": " of a rectum, switch the y-axis to absolute volume, find 2 cm³ on the y-axis and read the dose where the curve crosses it. The mean is not read off the curve directly; the planning system calculates it."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tol1-relvol-trap",
+      "title": "Where people go wrong: a percentage of what?",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "relative",
+          "bold": true
+        },
+        {
+          "text": " Vx depends on how much of the organ was contoured. Contour a longer rectum, include the GTV in the lung, or stop the bladder at a different level, and the percentage changes with no change in dose. Use the "
+        },
+        {
+          "text": "same definition",
+          "bold": true
+        },
+        {
+          "text": " as the source of the limit (QUANTEC rectum: rectum plus contents from the anus to the sigmoid turn; lung: both lungs minus the GTV), or use "
+        },
+        {
+          "text": "absolute volumes",
+          "bold": true
+        },
+        {
+          "text": " (cm³), which are less sensitive to contouring length."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-dvh-read",
+      "questionId": "q-tol-dvh-read"
+    },
+    {
+      "type": "pearl",
+      "id": "b-tol1-spatial-pearl",
+      "content": [
+        {
+          "text": "A DVH has no address.",
+          "bold": true
+        },
+        {
+          "text": " It cannot show where the hot spot sits: on one side of the cord or across its whole width, in eloquent brain or a silent lobe, in the central airway or the lung periphery. It also hides fraction size. Always look at the isodose lines slice by slice, and convert to EQD2 before adding doses from different schedules."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tol1-checklist",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-tol1-checklist-1",
+          "text": [
+            {
+              "text": "Check the contour first: right structure, continuous (no gaps in optic nerves or cord), drawn to the same definition as the limit (cord or thecal sac, rectum length, bowel loops or bowel bag)."
+            }
+          ]
+        },
+        {
+          "id": "i-tol1-checklist-2",
+          "text": [
+            {
+              "text": "Match the limit to the "
+            },
+            {
+              "text": "fraction number",
+              "bold": true
+            },
+            {
+              "text": " and its "
+            },
+            {
+              "text": "source",
+              "bold": true
+            },
+            {
+              "text": " (QUANTEC for 1.8 to 2 Gy; HyTEC, TG-101 or a trial for SBRT)."
+            }
+          ]
+        },
+        {
+          "id": "i-tol1-checklist-3",
+          "text": [
+            {
+              "text": "Read serial organs by D0.03cm³ or Dmax, parallel organs by mean and Vx, and SBRT parallel organs by the spared critical volume too."
+            }
+          ]
+        },
+        {
+          "id": "i-tol1-checklist-4",
+          "text": [
+            {
+              "text": "Look at where the hot spots lie on the slices, not only at the numbers."
+            }
+          ]
+        },
+        {
+          "id": "i-tol1-checklist-5",
+          "text": [
+            {
+              "text": "Add patient modifiers: concurrent drugs, prior radiation (convert and sum), baseline organ function, age."
+            }
+          ]
+        },
+        {
+          "id": "i-tol1-checklist-6",
+          "text": [
+            {
+              "text": "Record the trade-off when a limit is broken on purpose to cover tumour."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-dmax",
+      "content": [
+        {
+          "text": "Why D0.03cm³ instead of Dmax? A single-voxel maximum depends on the grid size and the calculation noise, and in small structures with steep gradients a 1 mm contour change can move it by several gray. "
+        },
+        {
+          "text": "ICRU 83",
+          "bold": true
+        },
+        {
+          "text": " recommends near-maximum and near-minimum doses (D2% and D98%) for targets, and HyTEC argues for "
+        },
+        {
+          "text": "D0.03cm³",
+          "bold": true
+        },
+        {
+          "text": " for the cord and other small serial organs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-relvol",
+      "questionId": "q-tol-relvol"
+    },
+    {
+      "type": "heading",
+      "id": "h-tol1-volume",
+      "level": 1,
+      "text": "Volume effects: serial and parallel organs",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-fsu",
+      "content": [
+        {
+          "text": "Organs behave as if built from "
+        },
+        {
+          "text": "functional subunits",
+          "bold": true
+        },
+        {
+          "text": ". In a "
+        },
+        {
+          "text": "serial",
+          "bold": true
+        },
+        {
+          "text": " organ the subunits are linked in a chain, so destroying one segment breaks the whole (a transected cord, a strictured length of bowel). In a "
+        },
+        {
+          "text": "parallel",
+          "bold": true
+        },
+        {
+          "text": " organ the subunits work side by side, so the organ fails only when too many are lost (alveoli, nephrons, hepatocyte lobules, salivary acini). Most real organs sit somewhere between, and the same organ can act serially for one end point and in parallel for another."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol1-serpar",
+      "caption": "Serial and parallel behaviour in practice",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Serial organ",
+        "Parallel organ"
+      ],
+      "rows": [
+        {
+          "id": "r-tol1-serpar-1",
+          "cells": [
+            [
+              {
+                "text": "Examples"
+              }
+            ],
+            [
+              {
+                "text": "Spinal cord, brainstem, optic nerves and chiasm, oesophagus, small bowel, rectal wall for ulceration"
+              }
+            ],
+            [
+              {
+                "text": "Lung, liver, kidney, parotid"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-serpar-2",
+          "cells": [
+            [
+              {
+                "text": "What predicts injury"
+              }
+            ],
+            [
+              {
+                "text": "The "
+              },
+              {
+                "text": "maximum dose",
+                "bold": true
+              },
+              {
+                "text": " to a small volume (Dmax, D0.03cm³)"
+              }
+            ],
+            [
+              {
+                "text": "Mean dose",
+                "bold": true
+              },
+              {
+                "text": " and the volume above a threshold (Vx); in SBRT the spared critical volume"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-serpar-3",
+          "cells": [
+            [
+              {
+                "text": "Shape of the dose-response"
+              }
+            ],
+            [
+              {
+                "text": "Steep, beyond an apparent threshold"
+              }
+            ],
+            [
+              {
+                "text": "Shallow and graded, with no clear threshold"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-serpar-4",
+          "cells": [
+            [
+              {
+                "text": "Dose at which injury starts"
+              }
+            ],
+            [
+              {
+                "text": "High for neural tissue: about 55 to 60 Gy in 2 Gy fractions"
+              }
+            ],
+            [
+              {
+                "text": "Lower: whole-organ injury from about 15 to 30 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-serpar-5",
+          "cells": [
+            [
+              {
+                "text": "Planning lesson"
+              }
+            ],
+            [
+              {
+                "text": "Keep the hot spot out; small volume above limit is not safe"
+              }
+            ],
+            [
+              {
+                "text": "Spread dose is acceptable if enough organ is spared"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-neural",
+      "content": [
+        {
+          "text": "Laid side by side, the QUANTEC curves show that brain, brainstem, optic nerve and cord all start to fail at about "
+        },
+        {
+          "text": "55 to 60 Gy",
+          "bold": true
+        },
+        {
+          "text": " in 2 Gy fractions (a BED of about 100 Gy with alpha/beta 3). A shared threshold hints at a shared target, most likely the "
+        },
+        {
+          "text": "small vessels",
+          "bold": true
+        },
+        {
+          "text": " these tissues depend on. Parallel organs fail at much lower doses with gentler slopes, which suggests their key cells (alveolar, renal tubular, hepatocyte) are themselves more radiosensitive."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tol1-mld-pearl",
+      "content": [
+        {
+          "text": "Mean dose is often a surrogate.",
+          "bold": true
+        },
+        {
+          "text": " A fairly uniform whole-lung dose of 15 to 23 Gy in conventional fractions rarely causes symptomatic pneumonitis, yet a partial-lung plan with the "
+        },
+        {
+          "text": "same mean lung dose",
+          "bold": true
+        },
+        {
+          "text": " carries a 10 to 25% risk. The mean works as a limit because it tracks how much lung got a damaging dose, not because the average itself does harm."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-critvol",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "critical-volume",
+          "bold": true
+        },
+        {
+          "text": " rule used for SBRT expresses the parallel idea directly: protect enough functioning organ to keep the patient well, whatever happens to the rest. TG-101, for example, asks that at least "
+        },
+        {
+          "text": "700 cm³ of normal liver",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "200 cm³ of combined renal cortex",
+          "bold": true
+        },
+        {
+          "text": " stay below set doses, and keeps "
+        },
+        {
+          "text": "1,000 to 1,500 cm³ of lung",
+          "bold": true
+        },
+        {
+          "text": " under low thresholds. In a small or diseased organ (cirrhosis, a single kidney, poor lung function) the same rule protects a larger share of what is left."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-serial",
+      "questionId": "q-tol-serial"
+    },
+    {
+      "type": "heading",
+      "id": "h-tol1-ntcp",
+      "level": 1,
+      "text": "NTCP models and their limits",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-lkb",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "normal tissue complication probability (NTCP)",
+          "bold": true
+        },
+        {
+          "text": " model turns a DVH into a risk. The most used is the "
+        },
+        {
+          "text": "Lyman-Kutcher-Burman (LKB)",
+          "bold": true
+        },
+        {
+          "text": " model. It first collapses the DVH to one "
+        },
+        {
+          "text": "generalised equivalent uniform dose (gEUD)",
+          "bold": true
+        },
+        {
+          "text": ", the uniform dose with the same effect, then reads the risk off a sigmoid curve. Three parameters define it: "
+        },
+        {
+          "text": "TD50",
+          "bold": true
+        },
+        {
+          "text": " (the uniform whole-organ dose giving 50% risk), "
+        },
+        {
+          "text": "m",
+          "bold": true
+        },
+        {
+          "text": " (the steepness: small m means a steep curve) and "
+        },
+        {
+          "text": "n",
+          "bold": true
+        },
+        {
+          "text": " (the volume effect)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol1-n",
+      "caption": "What the LKB volume parameter n does",
+      "rowHeaders": true,
+      "columns": [
+        "Value of n",
+        "gEUD behaves like",
+        "Organ type",
+        "Examples from published fits"
+      ],
+      "rows": [
+        {
+          "id": "r-tol1-n-1",
+          "cells": [
+            [
+              {
+                "text": "Close to 1"
+              }
+            ],
+            [
+              {
+                "text": "The "
+              },
+              {
+                "text": "mean dose",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Parallel"
+              }
+            ],
+            [
+              {
+                "text": "Lung, liver (n near 1 in most fits)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-n-2",
+          "cells": [
+            [
+              {
+                "text": "Close to 0"
+              }
+            ],
+            [
+              {
+                "text": "The "
+              },
+              {
+                "text": "maximum dose",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Serial"
+              }
+            ],
+            [
+              {
+                "text": "Cord, brainstem (n about 0.16), optic nerve (n about 0.25)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-n-3",
+          "cells": [
+            [
+              {
+                "text": "In between"
+              }
+            ],
+            [
+              {
+                "text": "A weighted mix"
+              }
+            ],
+            [
+              {
+                "text": "Mixed"
+              }
+            ],
+            [
+              {
+                "text": "Rectum, oesophagus"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-params",
+      "content": [
+        {
+          "text": "Burman fitted LKB parameters to the Emami tables in 1991, which is why those early parameters carry Emami's caution. For the "
+        },
+        {
+          "text": "optic nerve",
+          "bold": true
+        },
+        {
+          "text": " the fit gave TD50 65 Gy, n 0.25, m 0.14; clinical series since suggest a TD50 nearer 70 to 75 Gy. For the "
+        },
+        {
+          "text": "brainstem",
+          "bold": true
+        },
+        {
+          "text": ", n 0.16, m 0.14 and TD50 65 Gy predict a 12% risk for 54 Gy to the whole brainstem, which clinical experience does not bear out. For "
+        },
+        {
+          "text": "acute oesophagitis",
+          "bold": true
+        },
+        {
+          "text": " grade 2 or more, newer fits give TD50 about 47 to 51 Gy. A pooled "
+        },
+        {
+          "text": "mean-lung-dose",
+          "bold": true
+        },
+        {
+          "text": " logistic fit for pneumonitis gave a TD50 of about 31 Gy. Other models exist: "
+        },
+        {
+          "text": "relative seriality",
+          "bold": true
+        },
+        {
+          "text": " (Källman), used by the Stockholm group for heart, and "
+        },
+        {
+          "text": "critical-volume",
+          "bold": true
+        },
+        {
+          "text": " models for parallel organs."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tol1-simpson-trap",
+      "title": "Where people go wrong: pooling hides or invents a dose-response",
+      "content": [
+        {
+          "text": "Pooling patients from several studies can mislead ("
+        },
+        {
+          "text": "Simpson's paradox",
+          "bold": true
+        },
+        {
+          "text": "). If each study shows a clear dose-response but studies differ in how they scored toxicity or in how sensitive their patients were, the pooled scatter can look flat. The reverse also happens: pooling can create an apparent dose-response that exists in none of the studies. HyTEC met this with lung SBRT: individual series linked mean lung dose with pneumonitis, while a meta-analysis did not. Compare slopes within studies before trusting a pooled line."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-lkb-n",
+      "questionId": "q-tol-lkb-n"
+    },
+    {
+      "type": "pearl",
+      "id": "b-tol1-lq-pearl",
+      "content": [
+        {
+          "text": "Conventional limits do not stretch to SBRT.",
+          "bold": true
+        },
+        {
+          "text": " The linear-quadratic model is reliable for comparing schedules near 2 Gy per fraction; at 8 to 10 Gy or more per fraction its use is debated, and QUANTEC warns against extrapolating conventional data to doses of 10 Gy or more per fraction. Use limits derived for the fraction number you are giving. For the arithmetic, see "
+        },
+        {
+          "text": "BED, EQD2 and overall treatment time: calculations and treatment gaps",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-model-limits",
+      "content": [
+        {
+          "text": "Why models disappoint at the bedside: end points differ between studies (grade 2 versus grade 3, imaging versus symptoms), contours differ, follow-up is short for late effects, few events drive most fits, and most data come from patients without the drugs used today. Treat a model's output as one more piece of evidence and check its parameters came from patients like yours. In future, machine-learning tools may combine dose with imaging, genomics and drugs, but only if complete and accurate dose and outcome data are recorded."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-simpson",
+      "questionId": "q-tol-simpson"
+    },
+    {
+      "type": "heading",
+      "id": "h-tol1-biology",
+      "level": 1,
+      "text": "Why late effects happen, and how to score them",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-target",
+      "content": [
+        {
+          "text": "The old "
+        },
+        {
+          "text": "target-cell",
+          "bold": true
+        },
+        {
+          "text": " view held that radiation kills dividing cells and the organ fails when too few are left to repopulate it. That explains acute effects well but not the slow, progressive course of late injury. The current view is of an "
+        },
+        {
+          "text": "ongoing process",
+          "bold": true
+        },
+        {
+          "text": " that starts on day one and never fully stops."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tol1-cascade",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-tol1-cascade-1",
+          "text": [
+            {
+              "text": "Direct and indirect DNA damage",
+              "bold": true
+            },
+            {
+              "text": " kills cells by apoptosis, mitotic catastrophe, senescence and necrosis. The free radicals made by the beam itself are small beside the cell's normal load."
+            }
+          ]
+        },
+        {
+          "id": "i-tol1-cascade-2",
+          "text": [
+            {
+              "text": "Cells then make more reactive oxygen species for weeks to months",
+              "bold": true
+            },
+            {
+              "text": ", from membrane NADPH oxidases (Nox4 helps drive TGF-beta effects) and leaky mitochondria. Superoxide with nitric oxide gives peroxynitrite, which spreads oxidative damage."
+            }
+          ]
+        },
+        {
+          "id": "i-tol1-cascade-3",
+          "text": [
+            {
+              "text": "Redox-sensitive signals stay switched on",
+              "bold": true
+            },
+            {
+              "text": ": NF-kappa-B and HIF-1 alpha, with cytokines TGF-beta, TNF-alpha, IL-1, PDGF and bFGF, driving inflammation and fibrosis."
+            }
+          ]
+        },
+        {
+          "id": "i-tol1-cascade-4",
+          "text": [
+            {
+              "text": "Endothelium is injured",
+              "bold": true
+            },
+            {
+              "text": ": vessels leak, perfusion falls, tissue becomes hypoxic, HIF-1 alpha drives VEGF and disordered new vessels, and macrophages gather and add more oxidants. The loop feeds itself."
+            }
+          ]
+        },
+        {
+          "id": "i-tol1-cascade-5",
+          "text": [
+            {
+              "text": "Experimental mitigators",
+              "bold": true
+            },
+            {
+              "text": " act on this loop: superoxide dismutase mimetics, early TGF-beta blockade in lung, and ACE inhibitors or angiotensin receptor blockers in kidney injury."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-biomarker",
+      "content": [
+        {
+          "text": "No test yet tells which patient will get a late effect. Predictive biomarkers (for example TGF-beta levels during lung radiation, or genetic variants) would let us individualise dose, but none is validated for routine use."
+        }
+      ],
+      "segments": [
+        "resident"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol1-modifiers",
+      "caption": "Things that move an organ's tolerance",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples",
+        "Effect"
+      ],
+      "rows": [
+        {
+          "id": "r-tol1-modifiers-1",
+          "cells": [
+            [
+              {
+                "text": "Patient"
+              }
+            ],
+            [
+              {
+                "text": "Older age, diabetes, hypertension, smoking, baseline organ dysfunction (interstitial lung disease, cirrhosis, poor hearing, low GFR), connective tissue disease"
+              }
+            ],
+            [
+              {
+                "text": "Usually lowers tolerance; interstitial lung disease sharply raises SBRT pneumonitis risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-modifiers-2",
+          "cells": [
+            [
+              {
+                "text": "Drugs"
+              }
+            ],
+            [
+              {
+                "text": "Concurrent chemotherapy (cisplatin for hearing, anthracyclines for heart, gemcitabine for oesophagus, methotrexate for brain); targeted agents and immunotherapy (effect still being defined)"
+              }
+            ],
+            [
+              {
+                "text": "Raises risk; PENTEC models give some drug effects as an equivalent dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-modifiers-3",
+          "cells": [
+            [
+              {
+                "text": "Surgery"
+              }
+            ],
+            [
+              {
+                "text": "Prior abdominal or pelvic surgery, repeated skull-base surgery"
+              }
+            ],
+            [
+              {
+                "text": "Adhesions and devascularisation raise bowel, bladder and brainstem risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-modifiers-4",
+          "cells": [
+            [
+              {
+                "text": "Prior radiation"
+              }
+            ],
+            [
+              {
+                "text": "Dose, volume and the interval since the first course"
+              }
+            ],
+            [
+              {
+                "text": "Neural tissue recovers partly over months; most other late-reacting tissues recover little"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol1-modifiers-5",
+          "cells": [
+            [
+              {
+                "text": "Children"
+              }
+            ],
+            [
+              {
+                "text": "Developing brain, bone, cochlea, heart, kidney"
+              }
+            ],
+            [
+              {
+                "text": "Lower doses cause measurable harm; age at treatment is part of the PENTEC models"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tol1-india",
+      "content": [
+        {
+          "text": "Two patient factors common in Indian clinics lower tolerance and should change the plan. "
+        },
+        {
+          "text": "Diabetes",
+          "bold": true
+        },
+        {
+          "text": ": the ICMR-INDIAB study found about 11% of Indian adults have diabetes, and diabetes was an independent risk factor for brainstem injury in skull-base series and is linked with rectal toxicity and pneumonitis. "
+        },
+        {
+          "text": "Post-tuberculosis lung damage",
+          "bold": true
+        },
+        {
+          "text": ": fibrosis, bronchiectasis and cavities reduce lung reserve before any radiation, so a plan that meets the V20 limit can still be unsafe. Record glycaemic control and prior TB, get pulmonary function tests before thoracic radiation, and aim below the standard limits when either is present."
+        }
+      ],
+      "sources": [
+        "Anjana RM et al. ICMR-INDIAB, Lancet Diabetes Endocrinol 2023",
+        "Debus J et al. Brainstem tolerance, IJROBP 1997",
+        "Index-TB guidelines (Central TB Division, India)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol1-scoring",
+      "content": [
+        {
+          "text": "Score late effects with "
+        },
+        {
+          "text": "CTCAE version 5.0",
+          "bold": true
+        },
+        {
+          "text": " (the 8e text cites version 4.0; most trials now use 5.0). QUANTEC suggested "
+        },
+        {
+          "text": "LENT-SOMA",
+          "bold": true
+        },
+        {
+          "text": " for lung and heart because it records symptoms, function and imaging separately; RTOG/EORTC late scales remain in older trials. Add a validated "
+        },
+        {
+          "text": "patient-reported",
+          "bold": true
+        },
+        {
+          "text": " tool where one exists (for example a xerostomia questionnaire, the International Index of Erectile Function, MDADI for swallowing). When you report, give the dose per fraction, the contour definition and the DVH metric, not just the prescription."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-mechanism",
+      "questionId": "q-tol-mechanism"
+    },
+    {
+      "type": "summary",
+      "id": "b-tol1-summary",
+      "points": [
+        {
+          "id": "p-tol1-summary-1",
+          "text": [
+            {
+              "text": "Every limit carries an end point, a fraction size, a volume definition and a setting."
+            }
+          ]
+        },
+        {
+          "id": "p-tol1-summary-2",
+          "text": [
+            {
+              "text": "Emami (1991) was uniform but opinion-based; QUANTEC (2010) is data-based but incomplete; HyTEC (2021) covers SBRT and SRS; PENTEC covers children."
+            }
+          ]
+        },
+        {
+          "id": "p-tol1-summary-3",
+          "text": [
+            {
+              "text": "TG-101 and the UK SABR Consortium tables fill SBRT gaps; quote the source on the plan."
+            }
+          ]
+        },
+        {
+          "id": "p-tol1-summary-4",
+          "text": [
+            {
+              "text": "Cumulative DVH: volume receiving at least each dose; Vx, Dx, D0.03cm³ and mean are read from it."
+            }
+          ]
+        },
+        {
+          "id": "p-tol1-summary-5",
+          "text": [
+            {
+              "text": "Relative Vx depends on the contour; use the source's definition or absolute volume."
+            }
+          ]
+        },
+        {
+          "id": "p-tol1-summary-6",
+          "text": [
+            {
+              "text": "Serial organs: limit the maximum. Parallel organs: limit mean, Vx and keep a critical volume."
+            }
+          ]
+        },
+        {
+          "id": "p-tol1-summary-7",
+          "text": [
+            {
+              "text": "LKB: TD50 (position), m (slope), n (volume: near 1 mean, near 0 max)."
+            }
+          ]
+        },
+        {
+          "id": "p-tol1-summary-8",
+          "text": [
+            {
+              "text": "Pooling can hide or invent a dose-response (Simpson's paradox)."
+            }
+          ]
+        },
+        {
+          "id": "p-tol1-summary-9",
+          "text": [
+            {
+              "text": "Late injury is an ongoing oxidative, inflammatory and vascular process."
+            }
+          ]
+        },
+        {
+          "id": "p-tol1-summary-10",
+          "text": [
+            {
+              "text": "Score with CTCAE v5 plus a patient-reported tool; report dose per fraction and contour rules."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tol-quantec-gap",
+      "stem": [
+        {
+          "text": "A resident reviewing a pelvic IMRT plan notes that QUANTEC gives a small-bowel limit only for grade 3 acute toxicity. She concludes that late small-bowel injury does not depend on dose-volume. What is the best response?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "She is right: late bowel injury depends only on surgery and chemotherapy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "QUANTEC left late injury out because the data were too thin to model, so late risk still rises with dose and needs another source"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The acute limit also guarantees a low late risk, so nothing more is needed"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Emami tables should never be used now that QUANTEC exists"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Surgery and chemotherapy do raise late risk, which makes this feel plausible, but dose and volume matter too; doses above about 40 to 50 Gy clearly raise late bowel risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "Acute and late toxicity are linked in some organs, which makes this tempting, but an acute-volume limit was not derived to predict late obstruction or fistula."
+            }
+          ],
+          "D": [
+            {
+              "text": "QUANTEC is newer, so replacing Emami feels modern, but Emami remains a reasonable source for end points QUANTEC did not cover."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "QUANTEC summarised only end points with meaningful dose-volume outcome data. For small bowel that meant "
+          },
+          {
+            "text": "acute grade 3 toxicity",
+            "bold": true
+          },
+          {
+            "text": "; it was silent on late injury because the data were insufficient, "
+          },
+          {
+            "text": "not because there is no dose effect",
+            "bold": true
+          },
+          {
+            "text": ". Use another named source (Emami, trial protocol) for late risk and say which one."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Missing from QUANTEC is not the same as safe."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong: dose matters for late injury too."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong: different end point."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong: Emami still fills gaps."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Marks LB et al. Use of NTCP models in the clinic (QUANTEC), IJROBP 2010"
+          },
+          {
+            "source": "Kavanagh BD et al. Stomach and small bowel (QUANTEC), IJROBP 2010"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 12"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tolerance",
+        "QUANTEC"
+      ],
+      "teaches": [
+        "b-tol1-eras",
+        "b-tol1-gap-trap"
+      ]
+    },
+    {
+      "id": "q-tol-dvh-read",
+      "stem": [
+        {
+          "text": "On a cumulative DVH for the combined lungs (minus GTV), the curve passes through 20 Gy at 31% volume and through 5 Gy at 62%. What does the 31% mean?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "31% of the lungs receive exactly 20 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "31% of the lungs receive 20 Gy or more"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The hottest 31% of the lungs receive at most 20 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The mean lung dose is 20 Gy"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Reading a point off a line suggests a single value, but a cumulative DVH counts all volume at or above the dose; exact-dose bins belong to the differential DVH."
+            }
+          ],
+          "C": [
+            {
+              "text": "This reverses the definition; the hottest 31% receive at least 20 Gy, not at most."
+            }
+          ],
+          "D": [
+            {
+              "text": "20 Gy is a familiar mean lung dose limit, which is why it feels linked, but the mean is the area under the curve and cannot be read from one point."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A cumulative DVH gives, at each dose, the volume receiving "
+          },
+          {
+            "text": "that dose or more",
+            "bold": true
+          },
+          {
+            "text": ". So this lung has a "
+          },
+          {
+            "text": "V20 of 31%",
+            "bold": true
+          },
+          {
+            "text": " and a V5 of 62%. That V20 is just above the usual 30% aim for conventional fractionation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cumulative = at least this dose."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Differential DVH idea."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Reversed."
+            }
+          ],
+          "D": [
+            {
+              "text": "Mean is the area under the curve."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ICRU Report 83 (2010)"
+          },
+          {
+            "source": "Marks LB et al. Lung (QUANTEC), IJROBP 2010"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "DVH",
+        "physics"
+      ],
+      "teaches": [
+        "b-tol1-dvh-axes",
+        "b-tol1-read-example"
+      ]
+    },
+    {
+      "id": "q-tol-relvol",
+      "stem": [
+        {
+          "text": "Two centres report rectal V70 for identical prostate plans: one gives 18%, the other 11%. The dose distributions are the same. What is the most likely reason?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "One centre used a different alpha/beta ratio"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "One centre contoured a longer rectum, so the same high-dose volume is a smaller percentage"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "One centre used a differential DVH"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "One centre included rectal contents and the other did not, so the dose itself changed"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Alpha/beta changes EQD2 conversion, which makes it feel relevant, but both plans are 2 Gy-equivalent here and the physical V70 does not depend on it."
+            }
+          ],
+          "C": [
+            {
+              "text": "A differential DVH looks different, but V70 is a cumulative metric and would be the same value if correctly read."
+            }
+          ],
+          "D": [
+            {
+              "text": "Including contents does change the percentage, which is why this tempts, but it changes the denominator, not the delivered dose."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A relative Vx is a fraction of the contoured organ. "
+          },
+          {
+            "text": "Extending the rectal contour",
+            "bold": true
+          },
+          {
+            "text": " adds low-dose volume to the denominator and shrinks the percentage at 70 Gy without any change in dose. This is why QUANTEC fixed a definition and why absolute volumes are often preferred."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Vx%: check the denominator."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the cause."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Same metric."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dose unchanged; denominator changes."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Michalski JM et al. Rectum (QUANTEC), IJROBP 2010"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 12"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DVH",
+        "contouring"
+      ],
+      "teaches": [
+        "b-tol1-relvol-trap"
+      ]
+    },
+    {
+      "id": "q-tol-serial",
+      "stem": [
+        {
+          "text": "Which pair is matched correctly to the dose metric that best predicts injury?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Spinal cord: mean dose"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Parotid gland: maximum point dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Optic chiasm: maximum dose to a tiny volume"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Liver after conventional radiation: D0.03cm³"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The cord is a large structure, so averaging feels natural, but it is serial: a high dose to one segment can cause myelopathy whatever the mean."
+            }
+          ],
+          "B": [
+            {
+              "text": "Parotids sit close to targets and a hot spot looks worrying, but they are parallel; salivary loss tracks the mean dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "D0.03cm³ is a modern reporting standard, but for a parallel organ like liver the mean dose to normal liver predicts RILD."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Serial organs (cord, brainstem, "
+          },
+          {
+            "text": "optic chiasm",
+            "bold": true
+          },
+          {
+            "text": ") fail when a small segment gets too much dose, so limits are written as "
+          },
+          {
+            "text": "Dmax or D0.03cm³",
+            "bold": true
+          },
+          {
+            "text": ". Parallel organs (parotid, lung, liver, kidney) are limited by "
+          },
+          {
+            "text": "mean dose and Vx",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Serial: watch the tail. Parallel: watch the bulk."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Serial organ: max matters."
+            }
+          ],
+          "B": [
+            {
+              "text": "Parallel: mean matters."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Parallel: mean matters."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Marks LB et al. QUANTEC overview, IJROBP 2010"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 12"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "volume effect"
+      ],
+      "teaches": [
+        "b-tol1-serpar"
+      ]
+    },
+    {
+      "id": "q-tol-lkb-n",
+      "stem": [
+        {
+          "text": "In the Lyman-Kutcher-Burman model, an organ is fitted with n = 0.95. Which statement follows?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The organ behaves serially; its maximum dose predicts toxicity"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The organ behaves in parallel; its gEUD is close to its mean dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The dose-response curve is very steep"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The organ has a TD50 of about 95% of the prescription"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "n is the volume parameter, which makes a serial reading tempting, but small n (near 0) means serial; n near 1 means parallel."
+            }
+          ],
+          "C": [
+            {
+              "text": "Steepness is set by m, not n; mixing the two is the common slip."
+            }
+          ],
+          "D": [
+            {
+              "text": "A number close to 1 can look like a fraction of dose, but n is a dimensionless volume exponent, unrelated to TD50."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With "
+          },
+          {
+            "text": "n near 1",
+            "bold": true
+          },
+          {
+            "text": " the gEUD approaches the "
+          },
+          {
+            "text": "mean dose",
+            "bold": true
+          },
+          {
+            "text": ": the organ acts in parallel (lung, liver). With n near 0 the gEUD approaches the maximum dose (serial organs such as cord). "
+          },
+          {
+            "text": "m",
+            "bold": true
+          },
+          {
+            "text": " sets the slope; "
+          },
+          {
+            "text": "TD50",
+            "bold": true
+          },
+          {
+            "text": " sets the position."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "n: volume. m: slope. TD50: position."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "That is n near 0."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "That is m."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unrelated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Burman C et al. Fitting of normal tissue tolerance data to an analytic function, IJROBP 1991"
+          },
+          {
+            "source": "Marks LB et al. QUANTEC overview, IJROBP 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "NTCP",
+        "models"
+      ],
+      "teaches": [
+        "b-tol1-lkb",
+        "b-tol1-n"
+      ]
+    },
+    {
+      "id": "q-tol-simpson",
+      "stem": [
+        {
+          "text": "Three single-centre lung SBRT series each show pneumonitis rising with mean lung dose. A meta-analysis pooling their patients finds no relation. What is the most likely explanation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Mean lung dose truly has no effect in SBRT"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Differences between centres in toxicity scoring and lung contouring offset the curves, hiding the within-study dose-response"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The pooled analysis had more patients and is therefore correct"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The linear-quadratic model fails at high doses per fraction"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A null meta-analysis feels authoritative, but every individual series showed a dose-response; the pooling, not the biology, is the likely problem."
+            }
+          ],
+          "C": [
+            {
+              "text": "Bigger numbers usually win, which is the trap: size does not correct a systematic offset between studies."
+            }
+          ],
+          "D": [
+            {
+              "text": "LQ doubts at high dose per fraction are real, but mean lung dose here is a physical metric and LQ does not explain why each study shows an effect."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "Simpson's paradox",
+            "bold": true
+          },
+          {
+            "text": ". If centres score toxicity differently or define lung differently, each study's curve is shifted up or down. Pooled points then form a cloud with no slope even though "
+          },
+          {
+            "text": "each study has a clear dose-response",
+            "bold": true
+          },
+          {
+            "text": ". HyTEC described exactly this for mean lung dose after SBRT."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Compare slopes within studies, not pooled dots."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Contradicted by every series."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Size does not fix bias."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the explanation."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Kong FM et al. HyTEC lung SBRT toxicity, IJROBP 2021"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 12"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "statistics",
+        "SBRT"
+      ],
+      "teaches": [
+        "b-tol1-simpson-trap"
+      ]
+    },
+    {
+      "id": "q-tol-mechanism",
+      "stem": [
+        {
+          "text": "Why does late radiation injury often keep progressing for years after treatment ends?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Slowly dividing cells only express their DNA damage when they eventually divide"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Ongoing oxidative stress, cytokine signalling, vascular injury and hypoxia form a self-sustaining loop"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Residual radioactivity in the tissue keeps irradiating it"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Late injury is mostly caused by recurrent tumour"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "This is the target-cell hypothesis; it explains part of the latency but not the persistent inflammation, fibrosis and vascular change seen in late injury."
+            }
+          ],
+          "C": [
+            {
+              "text": "Brachytherapy sources and radiopharmaceuticals do leave activity, which makes this feel possible, but external beam leaves none."
+            }
+          ],
+          "D": [
+            {
+              "text": "Recurrence can mimic injury, especially in brain, but true late effects occur without tumour."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Late injury is now seen as an "
+          },
+          {
+            "text": "ongoing process",
+            "bold": true
+          },
+          {
+            "text": ": cells keep making reactive oxygen species, NF-kappa-B and HIF-1 alpha stay active, TGF-beta and other cytokines drive fibrosis, and "
+          },
+          {
+            "text": "endothelial damage causes hypoxia",
+            "bold": true
+          },
+          {
+            "text": " that recruits macrophages and makes more oxidants. The loop sustains itself long after the last fraction."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "ROS, cytokines, vessels, hypoxia: a loop."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Partial, older view."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No residual activity."
+            }
+          ],
+          "D": [
+            {
+              "text": "A mimic, not the cause."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 12"
+          },
+          {
+            "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "late effects"
+      ],
+      "teaches": [
+        "b-tol1-target",
+        "b-tol1-cascade"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tol1-td55",
+      "front": [
+        {
+          "text": "What is TD5/5?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The uniform dose to a stated organ volume that gives a 5% risk of a stated severe complication within 5 years (TD50/5: 50%)."
+        }
+      ],
+      "sourceBlockId": "b-tol1-td55",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-emami",
+      "front": [
+        {
+          "text": "Emami 1991: how many organs, and what format?"
+        }
+      ],
+      "back": [
+        {
+          "text": "26 organs; TD5/5 and TD50/5 for one-third, two-thirds and the whole organ, largely expert opinion from 2D data."
+        }
+      ],
+      "sourceBlockId": "b-tol1-eras",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-quantec",
+      "front": [
+        {
+          "text": "QUANTEC: when, how many organs, and its main weakness?"
+        }
+      ],
+      "back": [
+        {
+          "text": "2010, 16 organs, 3D data; incomplete, giving limits only for end points with real data."
+        }
+      ],
+      "sourceBlockId": "b-tol1-eras",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-hytec",
+      "front": [
+        {
+          "text": "What did HyTEC add that QUANTEC lacked?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pooled SBRT and SRS data (1 to 5 fractions) for normal tissues, and tumour control probability for several sites."
+        }
+      ],
+      "sourceBlockId": "b-tol1-eras",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-pentec",
+      "front": [
+        {
+          "text": "What is PENTEC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Paediatric Normal Tissue Effects in the Clinic: systematic reviews with re-checked doses and age and chemotherapy built into the models."
+        }
+      ],
+      "sourceBlockId": "b-tol1-eras",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-cumdvh",
+      "front": [
+        {
+          "text": "On a cumulative DVH, what does the point (20 Gy, 30%) mean?"
+        }
+      ],
+      "back": [
+        {
+          "text": "30% of the structure receives at least 20 Gy (V20 = 30%)."
+        }
+      ],
+      "sourceBlockId": "b-tol1-dvh-axes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-dx",
+      "front": [
+        {
+          "text": "What does D2cm³ mean?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The minimum dose received by the hottest 2 cm³ of the structure."
+        }
+      ],
+      "sourceBlockId": "b-tol1-metrics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-mean",
+      "front": [
+        {
+          "text": "Where is the mean dose on a relative cumulative DVH?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It equals the area under the curve; it is calculated, not read from a single point."
+        }
+      ],
+      "sourceBlockId": "b-tol1-metrics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-nospace",
+      "front": [
+        {
+          "text": "Two things a DVH cannot show?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Where in the organ the dose falls, and the fraction size."
+        }
+      ],
+      "sourceBlockId": "b-tol1-spatial-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-d003",
+      "front": [
+        {
+          "text": "Why report D0.03cm³ rather than a point maximum?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A single voxel is unstable with grid size and contouring; D0.03cm³ is a reproducible near-maximum (HyTEC for cord)."
+        }
+      ],
+      "sourceBlockId": "b-tol1-dmax",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-serial",
+      "front": [
+        {
+          "text": "Serial organ: what predicts injury, and examples?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Maximum dose to a small volume; cord, brainstem, optic pathway, bowel."
+        }
+      ],
+      "sourceBlockId": "b-tol1-serpar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-parallel",
+      "front": [
+        {
+          "text": "Parallel organ: what predicts injury, and examples?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mean dose and Vx (critical volume in SBRT); lung, liver, kidney, parotid."
+        }
+      ],
+      "sourceBlockId": "b-tol1-serpar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-neural",
+      "front": [
+        {
+          "text": "Common threshold for neural tissue injury in 2 Gy fractions?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 55 to 60 Gy (BED about 100 Gy3), for brain, brainstem, optic nerve and cord."
+        }
+      ],
+      "sourceBlockId": "b-tol1-neural",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-critvol",
+      "front": [
+        {
+          "text": "TG-101 critical volumes for liver and kidney?"
+        }
+      ],
+      "back": [
+        {
+          "text": "At least 700 cm³ of normal liver and 200 cm³ of combined renal cortex kept below set doses."
+        }
+      ],
+      "sourceBlockId": "b-tol1-critvol",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-lkbparams",
+      "front": [
+        {
+          "text": "LKB model: what do TD50, m and n set?"
+        }
+      ],
+      "back": [
+        {
+          "text": "TD50: position (50% risk dose); m: slope; n: volume effect (near 1 mean-like, near 0 max-like)."
+        }
+      ],
+      "sourceBlockId": "b-tol1-lkb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-optic-lkb",
+      "front": [
+        {
+          "text": "Burman LKB parameters for optic nerve?"
+        }
+      ],
+      "back": [
+        {
+          "text": "TD50 65 Gy, n 0.25, m 0.14 (clinical data suggest TD50 about 70 to 75 Gy)."
+        }
+      ],
+      "sourceBlockId": "b-tol1-params",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-simpson",
+      "front": [
+        {
+          "text": "What is Simpson's paradox in pooled toxicity data?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pooling studies with offset curves can hide a real dose-response or create a false one."
+        }
+      ],
+      "sourceBlockId": "b-tol1-simpson-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-lq",
+      "front": [
+        {
+          "text": "Can conventional-fraction limits be converted to SBRT by LQ?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Not reliably at 10 Gy or more per fraction; use limits derived for that fraction number."
+        }
+      ],
+      "sourceBlockId": "b-tol1-lq-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-cascade",
+      "front": [
+        {
+          "text": "Main drivers of late radiation injury?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Persistent reactive oxygen species, cytokines (TGF-beta, TNF-alpha, IL-1), endothelial damage and hypoxia with HIF-1 alpha and VEGF."
+        }
+      ],
+      "sourceBlockId": "b-tol1-cascade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-ctcae",
+      "front": [
+        {
+          "text": "Which toxicity scale for late effects now, and what to add?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CTCAE v5.0, plus a validated patient-reported measure; LENT-SOMA where function and imaging matter."
+        }
+      ],
+      "sourceBlockId": "b-tol1-scoring",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol1-modifiers",
+      "front": [
+        {
+          "text": "Patient factors that lower tolerance?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Older age, diabetes, baseline organ dysfunction (ILD, cirrhosis), prior surgery, concurrent drugs, prior radiation."
+        }
+      ],
+      "sourceBlockId": "b-tol1-modifiers",
+      "kind": "manual"
+    }
+  ]
+}

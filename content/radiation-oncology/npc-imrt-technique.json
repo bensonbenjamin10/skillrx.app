@@ -1,0 +1,2299 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "npc-imrt-technique",
+    "title": "Nasopharyngeal carcinoma: IMRT target volumes, dose and organ limits",
+    "book": "perez-brady-8e",
+    "chapter": 47,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "NPC contouring",
+      "NPC CTV guideline",
+      "Nasopharynx IMRT dose",
+      "NPC organ at risk constraints",
+      "Upper neck irradiation NPC"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2895,
+      "to": 2959
+    },
+    "guidelines": [
+      "International guideline for CTV delineation in NPC (Lee, Radiother Oncol 2018)",
+      "International guideline on dose prioritisation and acceptance criteria in NPC (Lee, IJROBP 2019)",
+      "NCCN Guidelines: Head and Neck Cancers (current version)",
+      "RTOG 0615 protocol",
+      "QUANTEC (IJROBP 2010)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-npc-fx",
+    "q-npc-ctvp2"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-npc-dose",
+      "level": 1,
+      "text": "Simulation, dose and fractionation",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-npc-sim",
+      "content": [
+        {
+          "text": "Treat supine with the "
+        },
+        {
+          "text": "neck moderately extended",
+          "bold": true
+        },
+        {
+          "text": ", so the primary and retropharyngeal nodes separate from the upper neck nodes and the oral cavity drops out of the beam path. A "
+        },
+        {
+          "text": "thermoplastic mask covering head, neck and shoulders",
+          "bold": true
+        },
+        {
+          "text": " fixes the position; a mouth bite is optional. Planning CT with contrast runs from above the skull vertex to below the clavicles in 2 to 3 mm slices. "
+        },
+        {
+          "text": "Register a contrast MRI (T1 with contrast, T2) to the planning CT",
+          "bold": true
+        },
+        {
+          "text": " for the primary and skull base, and use PET-CT for nodes. Mark palpable nodes on the skin only if it helps you find them on CT."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-npc-dose-history",
+      "content": [
+        {
+          "text": "Three lessons from the 2D era still shape the prescription. "
+        },
+        {
+          "text": "Total dose matters",
+          "bold": true
+        },
+        {
+          "text": ": local control of T1 to T2 tumours was clearly better above about 67 to 70 Gy, while T3 to T4 control stayed poor even at 70 Gy because 2D fields could not cover the disease, a problem of geometry rather than dose. "
+        },
+        {
+          "text": "Fraction size matters for the brain",
+          "bold": true
+        },
+        {
+          "text": ": in a Hong Kong series of about 1,000 T1 patients treated with four schedules, local control depended on total dose, but "
+        },
+        {
+          "text": "temporal lobe necrosis rose steeply with larger fractions",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Time matters",
+          "bold": true
+        },
+        {
+          "text": ": an interruption of three weeks or more halved local control in one series, and prolongation is now treated as harmful even in non-keratinising NPC (see \"BED, EQD2 and overall treatment time: calculations and treatment gaps\")."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-npc-rx",
+      "caption": "Standard IMRT prescriptions for NPC (simultaneous integrated boost, once daily, 5 days a week)",
+      "rowHeaders": true,
+      "columns": [
+        "Volume",
+        "International guideline, 35 fractions",
+        "International guideline, 33 fractions",
+        "RTOG 0615 and MSKCC, 33 fractions"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "High risk: gross tumour and nodes (PTV70)"
+              }
+            ],
+            [
+              {
+                "text": "70 Gy (2.0 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "69.96 Gy (2.12 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "70 Gy (2.12 Gy)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Intermediate risk (CTVp2, CTVn2)"
+              }
+            ],
+            [
+              {
+                "text": "60 to 63 Gy"
+              }
+            ],
+            [
+              {
+                "text": "59.4 to 63 Gy"
+              }
+            ],
+            [
+              {
+                "text": "59.4 Gy (1.8 Gy)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Low risk: elective lower neck"
+              }
+            ],
+            [
+              {
+                "text": "56 Gy"
+              }
+            ],
+            [
+              {
+                "text": "54 Gy"
+              }
+            ],
+            [
+              {
+                "text": "54 Gy (1.64 Gy)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-npc-fx-pearl",
+      "content": [
+        {
+          "text": "Keep the dose per fraction to the gross tumour at about 2.0 to 2.12 Gy.",
+          "bold": true
+        },
+        {
+          "text": " Larger fractions have been paid for in the brain and the vessels. A dose-painting schedule of 70.2 Gy in 2.34 Gy fractions produced "
+        },
+        {
+          "text": "temporal lobe necrosis in about 12%",
+          "bold": true
+        },
+        {
+          "text": ", and escalation to 76 Gy at 2.17 Gy with chemotherapy was followed by "
+        },
+        {
+          "text": "life-threatening carotid bleeding and temporal lobe necrosis, each in about 4%",
+          "bold": true
+        },
+        {
+          "text": ", within about two years. Concurrent cisplatin, not a bigger dose, is how the tumour dose is intensified."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-npc-boosts",
+      "content": [
+        {
+          "text": "Boosting beyond 70 Gy is not standard. "
+        },
+        {
+          "text": "Intracavitary brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " (an applicator placed through the nose, now HDR) and "
+        },
+        {
+          "text": "stereotactic boosts",
+          "bold": true
+        },
+        {
+          "text": " improved local control in 2D-era series of small T1 to T2 tumours, but an "
+        },
+        {
+          "text": "IAEA randomised trial (Rosenblatt 2014)",
+          "bold": true
+        },
+        {
+          "text": " of about 270 patients found that a brachytherapy boost after induction and chemoradiation to 70 Gy added nothing. With IMRT, both are now kept for persistent or recurrent disease. Altered fractionation (six fractions a week, or twice daily) added toxicity without a clear gain once cisplatin was given; the 1.6 Gy twice-daily accelerated arm of one trial was stopped for neurological damage."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-npc-fx",
+      "questionId": "q-npc-fx"
+    },
+    {
+      "type": "text",
+      "id": "b-npc-paeds",
+      "content": [
+        {
+          "text": "Children and adolescents",
+          "bold": true
+        },
+        {
+          "text": " have the same disease biology but carry decades of late-effect risk. Paediatric trials give induction chemotherapy and then "
+        },
+        {
+          "text": "lower the radiation dose for good responders",
+          "bold": true
+        },
+        {
+          "text": ": 54 Gy after complete response in GPOH NPC-2003 (59.4 Gy otherwise), and 61.2 Gy after complete or partial response in COG ARAR0331 (70.2 Gy for stable disease). Hypopituitarism, growth, hearing and second cancers dominate their follow-up."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-npc-ctvp",
+      "level": 1,
+      "text": "The primary: GTV and the two primary CTVs",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-npc-gtv",
+      "content": [
+        {
+          "text": "GTVp",
+          "bold": true
+        },
+        {
+          "text": " is the primary tumour on fused MRI and CT, checked against endoscopy. "
+        },
+        {
+          "text": "GTVn",
+          "bold": true
+        },
+        {
+          "text": " is every involved node: retropharyngeal nodes of 5 mm or more, other nodes with a short axis of 10 mm or more, any necrotic node, any node with extranodal extension, and PET-avid nodes. If induction chemotherapy was given, draw the GTV from the "
+        },
+        {
+          "text": "pre-induction scans",
+          "bold": true
+        },
+        {
+          "text": "."
+        },
+        {
+          "text": " Before sparing a parotid, look for intraparotid nodes: in patients with nodes at several levels, including level II, PET can miss them, so a suspicious parotid node needs FNA or a core biopsy first."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-npc-ctvp",
+      "caption": "Primary CTVs in the international guideline (Lee, Radiother Oncol 2018)",
+      "rowHeaders": true,
+      "columns": [
+        "Volume",
+        "What it covers"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "CTVp1 (high dose, with GTVp)"
+              }
+            ],
+            [
+              {
+                "text": "GTVp plus 5 mm",
+                "bold": true
+              },
+              {
+                "text": ", cut back to 1 mm next to the brainstem, cord, chiasm or optic nerves; bone and air not at risk trimmed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "CTVp2 (intermediate dose)"
+              }
+            ],
+            [
+              {
+                "text": "CTVp1 plus 5 mm",
+                "bold": true
+              },
+              {
+                "text": ", and always the "
+              },
+              {
+                "text": "whole nasopharynx",
+                "bold": true
+              },
+              {
+                "text": ", both retropharyngeal node regions, "
+              },
+              {
+                "text": "the anterior third of the clivus",
+                "bold": true
+              },
+              {
+                "text": " (the whole clivus if involved), the "
+              },
+              {
+                "text": "foramina ovale, rotundum and lacerum on both sides",
+                "bold": true
+              },
+              {
+                "text": ", the pterygoid fossae, the parapharyngeal spaces, the "
+              },
+              {
+                "text": "inferior sphenoid sinus",
+                "bold": true
+              },
+              {
+                "text": " (the whole sinus in T3 to T4), the vomer and the "
+              },
+              {
+                "text": "posterior 5 mm of the nasal cavity and maxillary sinuses",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Added for T3 to T4"
+              }
+            ],
+            [
+              {
+                "text": "The "
+              },
+              {
+                "text": "ipsilateral cavernous sinus",
+                "bold": true
+              },
+              {
+                "text": " and the whole sphenoid sinus; the jugular foramen and hypoglossal canal only when there is extensive posterolateral spread or high jugular nodes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "PTV"
+              }
+            ],
+            [
+              {
+                "text": "CTV plus 3 to 5 mm (depends on the centre's set-up error with daily image guidance), cut to about 1 mm against the brainstem or cord PRV if needed"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-npc-ctv-book",
+      "content": [
+        {
+          "text": "The 8e chapter shows a single-centre example (MSKCC, as used in RTOG 0615): a CTV70 of GTV plus 5 to 10 mm and a CTV59.4 that reaches 25 to 33% of the way forward into the nasal cavity and maxillary sinuses and covers the lower half of the sphenoid. "
+        },
+        {
+          "text": "The 2018 international guideline is newer and more economical",
+          "bold": true
+        },
+        {
+          "text": ": it takes only 5 mm of the posterior nasal cavity and maxillary sinus and only the anterior third of an uninvolved clivus. Use the international guideline for new plans, and expect older trial plans to be larger."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-npc-skullbase-pearl",
+      "content": [
+        {
+          "text": "The skull base foramina are always in CTVp2",
+          "bold": true
+        },
+        {
+          "text": ", whatever the T category. Foramen lacerum, ovale and rotundum are the doorways to the cavernous sinus and the trigeminal branches; a recurrence there is almost never curable."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-npc-postic",
+      "content": [
+        {
+          "text": "After induction, tumour often shrinks away from the brainstem, chiasm and temporal lobes. The guideline's rules: "
+        },
+        {
+          "text": "the pre-induction GTV should still get the full dose wherever organ limits allow",
+          "bold": true
+        },
+        {
+          "text": "; where they do not, the full dose can follow the "
+        },
+        {
+          "text": "post-induction volume",
+          "bold": true
+        },
+        {
+          "text": " next to the critical organ, provided the "
+        },
+        {
+          "text": "pre-induction volume is at least in CTVp2",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Skull base bone involved before induction gets the full dose",
+          "bold": true
+        },
+        {
+          "text": ", because the MRI change there persists and the bone is at risk. A Chinese randomised trial (Yang 2018) that gave the full dose to the post-induction volume and at least 64 Gy to the pre-induction volume found no loss of control."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-npc-ctvp2",
+      "questionId": "q-npc-ctvp2"
+    },
+    {
+      "type": "trap",
+      "id": "b-npc-postic-trap",
+      "title": "Where people go wrong: contouring the shrunken tumour",
+      "content": [
+        {
+          "text": "Drawing the GTV on the post-induction MRI alone "
+        },
+        {
+          "text": "leaves the original extent at elective dose or less",
+          "bold": true
+        },
+        {
+          "text": ", and that is where marginal recurrences appear. Fuse the pre-induction MRI and start from it; trim only where a priority 1 organ forces it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-npc-postic",
+      "questionId": "q-npc-postic"
+    },
+    {
+      "type": "heading",
+      "id": "h-npc-neck",
+      "level": 1,
+      "text": "The neck: which levels, how much dose",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-npc-ctvn",
+      "caption": "Nodal CTVs in the international guideline (Lee 2018)",
+      "rowHeaders": true,
+      "columns": [
+        "Volume",
+        "Rule"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "CTVn1 (high dose)"
+              }
+            ],
+            [
+              {
+                "text": "GTVn plus 5 mm",
+                "bold": true
+              },
+              {
+                "text": ", or 10 mm if there is extranodal extension"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "CTVn2: always, both sides"
+              }
+            ],
+            [
+              {
+                "text": "Lateral retropharyngeal nodes",
+                "bold": true
+              },
+              {
+                "text": " (skull base to the hyoid or C3), "
+              },
+              {
+                "text": "levels II, III and VA",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Levels IV and VB"
+              }
+            ],
+            [
+              {
+                "text": "Covered on a side "
+              },
+              {
+                "text": "only if that side has involved cervical nodes",
+                "bold": true
+              },
+              {
+                "text": "; retropharyngeal nodes alone do not count"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Level IB (ipsilateral)"
+              }
+            ],
+            [
+              {
+                "text": "Covered only if the submandibular nodes are involved, the tumour reaches structures that drain to IB (oral cavity, front half of the nasal cavity), or level II nodes show extranodal extension (some add level II nodes over 2 cm)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Upper border of level II"
+              }
+            ],
+            [
+              {
+                "text": "Up to the skull base, to include the retrostyloid nodes"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-npc-upperneck",
+      "content": [
+        {
+          "text": "The randomised proof for sparing the lower neck came from "
+        },
+        {
+          "text": "Tang (Lancet Oncol 2022)",
+          "bold": true
+        },
+        {
+          "text": ". About 450 patients with "
+        },
+        {
+          "text": "N0 to N1",
+          "bold": true
+        },
+        {
+          "text": " disease received elective radiation to the "
+        },
+        {
+          "text": "upper neck only",
+          "bold": true
+        },
+        {
+          "text": " (retropharyngeal, II, III, VA) on uninvolved sides, or to the whole neck. Regional relapse-free survival was "
+        },
+        {
+          "text": "about 97% to 98% in both arms",
+          "bold": true
+        },
+        {
+          "text": ", and upper-neck treatment caused "
+        },
+        {
+          "text": "less hypothyroidism, dysphagia and neck fibrosis",
+          "bold": true
+        },
+        {
+          "text": ". Orderly top-down spread is why this works."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-npc-n0-trap",
+      "title": "Where people go wrong: no elective neck for a node-negative patient",
+      "content": [
+        {
+          "text": "Leaving the neck untreated in N0 NPC was tried in the 2D era: "
+        },
+        {
+          "text": "nodal relapse rose from about 11% to 40%",
+          "bold": true
+        },
+        {
+          "text": ", and patients who relapsed in the neck went on to more distant metastases even after salvage. N0 disease still needs "
+        },
+        {
+          "text": "bilateral elective treatment of the retropharyngeal nodes and levels II, III and VA",
+          "bold": true
+        },
+        {
+          "text": "; what can be spared is the lower neck and level IB."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-npc-neck",
+      "questionId": "q-npc-neck"
+    },
+    {
+      "type": "text",
+      "id": "b-npc-field",
+      "content": [
+        {
+          "text": "Two older ways of treating the lower neck may appear in plans. "
+        },
+        {
+          "text": "Split-field IMRT",
+          "bold": true
+        },
+        {
+          "text": " treats above the larynx with IMRT and the lower neck with a matched anterior field that shields the larynx (about 50 Gy); it spares the larynx but risks match-line errors. "
+        },
+        {
+          "text": "Whole-field IMRT or VMAT",
+          "bold": true
+        },
+        {
+          "text": " includes everything in one plan, with no match line but more larynx dose unless the larynx is drawn as an avoidance structure. Modern VMAT with a constrained larynx is the usual choice."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-npc-ib",
+      "questionId": "q-npc-ib"
+    },
+    {
+      "type": "heading",
+      "id": "h-npc-oar",
+      "level": 1,
+      "text": "Organs at risk and plan priorities",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-npc-priority",
+      "content": [
+        {
+          "text": "The 2019 "
+        },
+        {
+          "text": "international guideline on dose prioritisation",
+          "bold": true
+        },
+        {
+          "text": " (Lee, IJROBP 2019) ranks what wins when the tumour and an organ compete. "
+        },
+        {
+          "text": "Priority 1",
+          "bold": true
+        },
+        {
+          "text": ": brainstem, spinal cord, optic chiasm and the optic nerve on the less involved side. "
+        },
+        {
+          "text": "Priority 2",
+          "bold": true
+        },
+        {
+          "text": ": the PTVs and GTV, and the temporal lobes. "
+        },
+        {
+          "text": "Priority 3",
+          "bold": true
+        },
+        {
+          "text": ": the optic nerve on the involved side (only with the patient's consent to a risk of one-sided vision loss), brachial plexus, pituitary and hypothalamus, eyes and lenses. "
+        },
+        {
+          "text": "Priority 4",
+          "bold": true
+        },
+        {
+          "text": ": parotid and submandibular glands, cochleae, oral cavity, larynx, pharynx and oesophagus, mandible and temporomandibular joints, thyroid. Each organ gets a "
+        },
+        {
+          "text": "desirable",
+          "bold": true
+        },
+        {
+          "text": " and a "
+        },
+        {
+          "text": "maximum acceptable",
+          "bold": true
+        },
+        {
+          "text": " dose, with a planning organ-at-risk volume (PRV) for serial organs."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-npc-oar",
+      "caption": "Organ limits for NPC IMRT (international guideline 2019 unless named)",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Desirable",
+        "Maximum acceptable"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Brainstem (PRV)"
+              }
+            ],
+            [
+              {
+                "text": "D0.03cc 54 Gy or less"
+              }
+            ],
+            [
+              {
+                "text": "60 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Spinal cord (PRV)"
+              }
+            ],
+            [
+              {
+                "text": "D0.03cc 45 Gy or less"
+              }
+            ],
+            [
+              {
+                "text": "50 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Optic chiasm and nerves (PRV)"
+              }
+            ],
+            [
+              {
+                "text": "D0.03cc 54 Gy or less"
+              }
+            ],
+            [
+              {
+                "text": "60 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Temporal lobes"
+              }
+            ],
+            [
+              {
+                "text": "D0.03cc 65 Gy (T1 to T2); 70 Gy (T3 to T4)"
+              }
+            ],
+            [
+              {
+                "text": "72 Gy, T3 to T4 only"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Cochlea"
+              }
+            ],
+            [
+              {
+                "text": "Mean 45 Gy or less"
+              }
+            ],
+            [
+              {
+                "text": "Mean 55 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            [
+              {
+                "text": "Parotid"
+              }
+            ],
+            [
+              {
+                "text": "Mean under 26 Gy (at least one gland)"
+              }
+            ],
+            [
+              {
+                "text": "Mean under 30 Gy, or half of one gland under 30 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            [
+              {
+                "text": "Oral cavity, glottic larynx (MSKCC example in the 8e)"
+              }
+            ],
+            [
+              {
+                "text": "Mean under 40 Gy (oral cavity), under 45 Gy (larynx)"
+              }
+            ],
+            [
+              {
+                "text": "Not set"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-npc-temporal-pearl",
+      "content": [
+        {
+          "text": "Temporal lobe limits are T-dependent.",
+          "bold": true
+        },
+        {
+          "text": " For T1 to T2 tumours there is no reason to accept more than 65 Gy to 0.03 cc; for T3 to T4 tumours touching the middle cranial fossa, up to 70 Gy (and at most 72 Gy) is accepted to avoid underdosing the tumour. Patients must be told that this trade carries a real necrosis risk."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-npc-priority",
+      "questionId": "q-npc-priority"
+    },
+    {
+      "type": "india",
+      "id": "b-npc-india-imrt",
+      "content": [
+        {
+          "text": "NPC is among the strongest indications for IMRT. Two Hong Kong randomised trials in early NPC (Pow 2006, Kam 2007) showed "
+        },
+        {
+          "text": "far less xerostomia with IMRT than 2D radiation",
+          "bold": true
+        },
+        {
+          "text": ", and the skull base targets wrap around the brainstem in a way that 2D or 3D fields cannot spare. Many Indian centres in the north-east and elsewhere now have linacs with IMRT or VMAT, though some patients are still treated with 2D or 3D techniques on cobalt units or older linacs. "
+        },
+        {
+          "text": "Where only 2D or 3D is available, referring an NPC patient to an IMRT centre is reasonable",
+          "bold": true
+        },
+        {
+          "text": "; schemes such as PMJAY cover IMRT in empanelled hospitals. Dental extraction before radiation and fluoride trays are essential, as follow-up dental care is hard to reach in hill districts."
+        }
+      ],
+      "sources": [
+        "Kam MK et al. J Clin Oncol 2007",
+        "Pow EH et al. IJROBP 2006",
+        "National Cancer Grid resource-stratified guidelines",
+        "Ayushman Bharat PMJAY health benefit packages"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-npc-igrt",
+      "content": [
+        {
+          "text": "Deliver with "
+        },
+        {
+          "text": "daily image guidance",
+          "bold": true
+        },
+        {
+          "text": " (kV images or cone-beam CT). Weight loss and node shrinkage over seven weeks loosen the mask and shift parotids into the high-dose region; "
+        },
+        {
+          "text": "re-plan when the mask no longer fits or the neck contour changes",
+          "bold": true
+        },
+        {
+          "text": ", commonly around the fourth week. Proton therapy lowers dose to the brain, oral cavity and posterior fossa and is most valuable for re-irradiation and for children."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-npc-parotid",
+      "questionId": "q-npc-parotid"
+    },
+    {
+      "type": "summary",
+      "id": "b-npc-summary3",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Supine, neck extended, head-neck-shoulder mask; register contrast MRI for the primary."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "70 Gy in 33 to 35 fractions to gross disease, about 60 to 63 Gy intermediate, 54 to 56 Gy low risk; keep fractions at 2.0 to 2.12 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "No routine boost beyond 70 Gy; the IAEA brachytherapy boost trial was negative."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "CTVp1 = GTVp + 5 mm; CTVp2 = CTVp1 + 5 mm plus nasopharynx, RP nodes, anterior clivus, skull base foramina, pterygoid fossae, parapharyngeal space, inferior sphenoid, posterior 5 mm of nose and maxillary sinus."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Cavernous sinus and whole sphenoid only for T3 to T4."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "After induction, start from the pre-induction GTV; trim only next to priority 1 organs; involved skull base keeps full dose."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Neck: RP, II, III, VA always and bilaterally; IV and VB only on a side with cervical nodes (Tang 2022); IB only for specific risks."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Priority 1: brainstem 54 (60), cord 45 (50), chiasm 54 (60) Gy to 0.03 cc PRV; temporal lobes 65 Gy in T1-2, 70 (72) Gy in T3-4."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-npc-fx",
+      "stem": [
+        {
+          "text": "A physicist proposes treating a T4 NPC with 70.2 Gy in 30 fractions (2.34 Gy) to the gross tumour to shorten the course. What is the main concern?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Temporal lobe necrosis, which rose to about 12% with fractions of this size"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Lower local control because the total dose is too low"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "More acute mucositis only, which is temporary"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No concern: dose per fraction does not affect late effects in NPC"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "70.2 Gy is a full total dose; the problem is the fraction size, not the total."
+            }
+          ],
+          "C": [
+            {
+              "text": "Acute effects would rise too, but the serious worry is a permanent late effect in the brain."
+            }
+          ],
+          "D": [
+            {
+              "text": "Large fractions were the strongest predictor of temporal lobe necrosis in the 2D era and in IMRT series."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In NPC the temporal lobes sit beside the target. "
+          },
+          {
+            "text": "Fractions above about 2.12 Gy raise temporal lobe necrosis steeply",
+            "bold": true
+          },
+          {
+            "text": ": a 2.34 Gy dose-painting schedule produced necrosis in about 12% (Bakst 2011). Keep fractions at 2.0 to 2.12 Gy."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Big fractions burn the temporal lobes."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Total dose is adequate."
+            }
+          ],
+          "C": [
+            {
+              "text": "Underestimates the risk."
+            }
+          ],
+          "D": [
+            {
+              "text": "False."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Bakst RL et al. IJROBP 2011"
+          },
+          {
+            "source": "Lee AW et al. (fractionation and temporal lobe necrosis, Hong Kong)"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 47"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fractionation",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-npc-fx-pearl",
+        "b-npc-dose-history"
+      ]
+    },
+    {
+      "id": "q-npc-ctvp2",
+      "stem": [
+        {
+          "text": "A T1N1 nasopharyngeal tumour is confined to the right fossa of Rosenmüller. Which structure is left out of CTVp2 under the 2018 international guideline?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The right cavernous sinus"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The foramen ovale and foramen lacerum on both sides"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The anterior third of the clivus"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The posterior 5 mm of the nasal cavity and maxillary sinuses"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The foramina are in CTVp2 for every T category; they are the classic route of skull base spread."
+            }
+          ],
+          "C": [
+            {
+              "text": "The anterior third of an uninvolved clivus is always covered; the whole clivus only if involved."
+            }
+          ],
+          "D": [
+            {
+              "text": "The posterior 5 mm of nasal cavity and maxillary sinus is covered for all T categories, to include the pterygopalatine fossa route."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "cavernous sinus is covered only in T3 to T4",
+            "bold": true
+          },
+          {
+            "text": " disease (ipsilateral). Everything else listed is part of CTVp2 regardless of T category."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Foramina always; cavernous sinus only for T3 to T4."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: spared in T1 to T2."
+            }
+          ],
+          "B": [
+            {
+              "text": "Always covered."
+            }
+          ],
+          "C": [
+            {
+              "text": "Always covered."
+            }
+          ],
+          "D": [
+            {
+              "text": "Always covered."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Lee AW et al. Radiother Oncol 2018;126:25-36"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "target volumes"
+      ],
+      "teaches": [
+        "b-npc-ctvp",
+        "b-npc-skullbase-pearl"
+      ]
+    },
+    {
+      "id": "q-npc-postic",
+      "stem": [
+        {
+          "text": "After three cycles of GP, a T4 tumour that touched the left temporal lobe and optic chiasm has shrunk by 1 cm away from both. How should the high-dose volume be drawn?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Start from the pre-induction GTV; near the chiasm and temporal lobe the full dose may follow the post-induction edge, with the original extent kept at least in CTVp2"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Use only the post-induction MRI, since the tumour is gone from those areas"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Give 70 Gy to the whole pre-induction volume even if the chiasm then exceeds 60 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Leave the original skull base erosion out because it no longer enhances"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "This leaves the original extent at low dose, where marginal recurrences occur."
+            }
+          ],
+          "C": [
+            {
+              "text": "Priority 1 organs such as the chiasm are protected first; exceeding their limit to cover regressed tumour is not advised."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bone involved before induction keeps its full dose; MRI change there persists and is not a reliable sign of clearance."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The international guideline starts from the "
+          },
+          {
+            "text": "pre-induction volume",
+            "bold": true
+          },
+          {
+            "text": ", lets the "
+          },
+          {
+            "text": "post-induction edge",
+            "bold": true
+          },
+          {
+            "text": " set the full-dose border only next to critical organs, and keeps the "
+          },
+          {
+            "text": "original extent in CTVp2",
+            "bold": true
+          },
+          {
+            "text": " at least. Involved skull base bone keeps the full dose."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Pre-induction first; trim only for a priority 1 organ."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Risks marginal failure."
+            }
+          ],
+          "C": [
+            {
+              "text": "Breaches priority 1 limits."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bone keeps full dose."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Lee AW et al. Radiother Oncol 2018"
+          },
+          {
+            "source": "Yang H et al. Eur J Cancer 2018"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "target volumes",
+        "induction"
+      ],
+      "teaches": [
+        "b-npc-postic"
+      ]
+    },
+    {
+      "id": "q-npc-neck",
+      "stem": [
+        {
+          "text": "A patient has T2N1 NPC with a single right level II node and bilateral retropharyngeal nodes. The left neck has no cervical nodes. Which left-sided levels belong in the elective volume?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Left retropharyngeal, II, III and VA, but not IV or VB"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Left II to V including IV and VB, because retropharyngeal nodes are involved"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No left neck, because there are no left cervical nodes"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Left IB to V, the whole neck"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Retropharyngeal involvement alone does not count as cervical involvement for the lower-neck rule."
+            }
+          ],
+          "C": [
+            {
+              "text": "The contralateral upper neck and retropharyngeal region are always treated."
+            }
+          ],
+          "D": [
+            {
+              "text": "IB is added only for specific high-risk features, none of which is present on the left."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "On a side with no cervical nodes, the guideline and the "
+          },
+          {
+            "text": "Tang 2022 trial",
+            "bold": true
+          },
+          {
+            "text": " support treating only the "
+          },
+          {
+            "text": "upper neck (retropharyngeal, II, III, VA)",
+            "bold": true
+          },
+          {
+            "text": ". Levels IV and VB are covered on the right, where there is a cervical node."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Uninvolved side: upper neck only. RP nodes alone do not open the lower neck."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "RP nodes do not count."
+            }
+          ],
+          "C": [
+            {
+              "text": "Upper neck always treated."
+            }
+          ],
+          "D": [
+            {
+              "text": "IB not indicated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Tang LL et al. Lancet Oncol 2022"
+          },
+          {
+            "source": "Lee AW et al. Radiother Oncol 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "target volumes",
+        "neck"
+      ],
+      "teaches": [
+        "b-npc-ctvn",
+        "b-npc-upperneck"
+      ]
+    },
+    {
+      "id": "q-npc-ib",
+      "stem": [
+        {
+          "text": "In which patient should ipsilateral level IB be included in the elective nodal volume?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A tumour that reaches the front half of the nasal cavity"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A tumour with a single 8 mm retropharyngeal node"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Any N1 patient"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A T3 tumour eroding the clivus"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "A retropharyngeal node does not drain to IB and does not change the IB rule."
+            }
+          ],
+          "C": [
+            {
+              "text": "Most N1 patients do not need IB; it is added only for specific features."
+            }
+          ],
+          "D": [
+            {
+              "text": "Clival erosion spreads backwards and upwards, not towards the submandibular nodes."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Level IB is added when the tumour involves "
+          },
+          {
+            "text": "structures that drain first to IB",
+            "bold": true
+          },
+          {
+            "text": " (oral cavity, front half of the nasal cavity), when "
+          },
+          {
+            "text": "submandibular nodes",
+            "bold": true
+          },
+          {
+            "text": " are involved, or when "
+          },
+          {
+            "text": "level II nodes show extranodal extension",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "IB: front of nose, mouth, IB nodes, or ENE in II."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Irrelevant to IB."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too broad."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong direction."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Lee AW et al. Radiother Oncol 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "target volumes",
+        "neck"
+      ],
+      "teaches": [
+        "b-npc-ctvn"
+      ]
+    },
+    {
+      "id": "q-npc-priority",
+      "stem": [
+        {
+          "text": "A T4 tumour wraps around the right side of the brainstem. To reach full PTV70 coverage, the brainstem PRV would receive 63 Gy to 0.03 cc. What does the international guideline advise?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Accept underdosing of the PTV next to the brainstem, keeping the brainstem PRV at 60 Gy or less"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Accept 63 Gy to the brainstem because tumour control comes first"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Reduce the whole prescription to 60 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Add a brachytherapy boost to make up the dose"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The brainstem is priority 1 and ranks above the gross tumour PTV, which is priority 2."
+            }
+          ],
+          "C": [
+            {
+              "text": "Underdosing the whole tumour is not needed; only the part abutting the brainstem gives way."
+            }
+          ],
+          "D": [
+            {
+              "text": "Brachytherapy cannot reach a tumour wrapping the brainstem and adds risk."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "brainstem is priority 1",
+            "bold": true
+          },
+          {
+            "text": ", above the PTV70. Its PRV may receive at most "
+          },
+          {
+            "text": "60 Gy to 0.03 cc",
+            "bold": true
+          },
+          {
+            "text": " (54 Gy desirable), so the PTV is allowed to be underdosed just where it touches the brainstem."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Priority 1 organs beat the tumour PTV."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Breaks priority order."
+            }
+          ],
+          "C": [
+            {
+              "text": "Unnecessary."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not feasible or useful."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Lee AW et al. IJROBP 2019;105(3):567-580"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "organs at risk",
+        "planning"
+      ],
+      "teaches": [
+        "b-npc-priority",
+        "b-npc-oar"
+      ]
+    },
+    {
+      "id": "q-npc-parotid",
+      "stem": [
+        {
+          "text": "In early NPC, what did the Hong Kong randomised trials of IMRT against 2D radiation show?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Much less xerostomia and better salivary flow with IMRT"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Better overall survival with IMRT"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No difference in any outcome"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "More temporal lobe necrosis with IMRT"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The trials were powered for salivary outcomes; survival was not the endpoint and early NPC does well either way."
+            }
+          ],
+          "C": [
+            {
+              "text": "Salivary outcomes were clearly better with IMRT."
+            }
+          ],
+          "D": [
+            {
+              "text": "IMRT lowered brain dose compared with 2D fields."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Pow 2006 and Kam 2007 showed "
+          },
+          {
+            "text": "less xerostomia and better parotid flow",
+            "bold": true
+          },
+          {
+            "text": " with parotid-sparing IMRT in early NPC; this is one of the clearest randomised proofs of IMRT in head and neck cancer."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "IMRT in NPC: proven for saliva."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not shown."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Kam MK et al. J Clin Oncol 2007"
+          },
+          {
+            "source": "Pow EH et al. IJROBP 2006"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "IMRT",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-npc-india-imrt",
+        "b-npc-oar"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-npc-sim",
+      "front": [
+        {
+          "text": "Head position and immobilisation for NPC IMRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Supine, neck moderately extended, head-neck-shoulder thermoplastic mask; MRI registered to planning CT."
+        }
+      ],
+      "sourceBlockId": "b-npc-sim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-rx",
+      "front": [
+        {
+          "text": "Standard NPC IMRT prescription (international guideline, 33 fractions)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "69.96 Gy to high risk, 59.4 to 63 Gy intermediate, 54 Gy low risk."
+        }
+      ],
+      "sourceBlockId": "b-npc-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-fx",
+      "front": [
+        {
+          "text": "Main danger of fractions above about 2.12 Gy in NPC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Temporal lobe necrosis (about 12% at 2.34 Gy per fraction)."
+        }
+      ],
+      "sourceBlockId": "b-npc-fx-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-iaea",
+      "front": [
+        {
+          "text": "Did a brachytherapy boost after chemoradiation help (IAEA trial)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No."
+        }
+      ],
+      "sourceBlockId": "b-npc-boosts",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-paeds",
+      "front": [
+        {
+          "text": "Dose in paediatric NPC responding well to induction?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Reduced: 54 Gy after complete response (GPOH NPC-2003); 61.2 Gy after complete or partial response (COG ARAR0331)."
+        }
+      ],
+      "sourceBlockId": "b-npc-paeds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-gtvn",
+      "front": [
+        {
+          "text": "Size thresholds for GTVn in NPC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Retropharyngeal 5 mm or more; other nodes 10 mm short axis; or necrosis, ENE or PET avidity."
+        }
+      ],
+      "sourceBlockId": "b-npc-gtv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-ctvp1",
+      "front": [
+        {
+          "text": "CTVp1 in the 2018 international NPC guideline?"
+        }
+      ],
+      "back": [
+        {
+          "text": "GTVp plus 5 mm (1 mm next to brainstem, cord, chiasm)."
+        }
+      ],
+      "sourceBlockId": "b-npc-ctvp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-ctvp2",
+      "front": [
+        {
+          "text": "Core contents of CTVp2 for every T category?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Whole nasopharynx, RP nodes, anterior third of clivus, foramina ovale/rotundum/lacerum, pterygoid fossae, parapharyngeal space, inferior sphenoid, posterior 5 mm of nasal cavity and maxillary sinus."
+        }
+      ],
+      "sourceBlockId": "b-npc-ctvp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-cav",
+      "front": [
+        {
+          "text": "When is the cavernous sinus in the NPC CTV?"
+        }
+      ],
+      "back": [
+        {
+          "text": "T3 to T4 (ipsilateral)."
+        }
+      ],
+      "sourceBlockId": "b-npc-ctvp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-postic",
+      "front": [
+        {
+          "text": "Which volume decides the full dose after induction chemotherapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The pre-induction GTV, trimmed to the post-induction edge only next to critical organs."
+        }
+      ],
+      "sourceBlockId": "b-npc-postic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-ctvn1",
+      "front": [
+        {
+          "text": "CTVn1 margin in NPC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "GTVn plus 5 mm; 10 mm with extranodal extension."
+        }
+      ],
+      "sourceBlockId": "b-npc-ctvn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-ctvn2",
+      "front": [
+        {
+          "text": "Elective nodal levels covered on both sides in every NPC patient?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Lateral retropharyngeal, II, III and VA."
+        }
+      ],
+      "sourceBlockId": "b-npc-ctvn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-iv",
+      "front": [
+        {
+          "text": "When can levels IV and VB be spared on one side?"
+        }
+      ],
+      "back": [
+        {
+          "text": "When that side has no involved cervical nodes (RP nodes alone do not count)."
+        }
+      ],
+      "sourceBlockId": "b-npc-ctvn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-tang-neck",
+      "front": [
+        {
+          "text": "Tang 2022 upper-neck trial result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "N0-1: upper-neck elective RT non-inferior to whole neck (regional RFS about 97 to 98%), less late toxicity."
+        }
+      ],
+      "sourceBlockId": "b-npc-upperneck",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-n0",
+      "front": [
+        {
+          "text": "Nodal relapse in N0 NPC without elective neck RT (2D era)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 40%, against about 11% with elective neck RT."
+        }
+      ],
+      "sourceBlockId": "b-npc-n0-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-prio1",
+      "front": [
+        {
+          "text": "Priority 1 organs in the international NPC planning guideline?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Brainstem, spinal cord, optic chiasm (and the less involved optic nerve)."
+        }
+      ],
+      "sourceBlockId": "b-npc-priority",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-bs",
+      "front": [
+        {
+          "text": "Brainstem PRV limit (desirable / acceptable) in NPC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "D0.03cc 54 Gy / 60 Gy."
+        }
+      ],
+      "sourceBlockId": "b-npc-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-cord",
+      "front": [
+        {
+          "text": "Spinal cord PRV limit in NPC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "D0.03cc 45 Gy / 50 Gy."
+        }
+      ],
+      "sourceBlockId": "b-npc-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-tl",
+      "front": [
+        {
+          "text": "Temporal lobe limit in NPC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "D0.03cc 65 Gy for T1-2; 70 Gy (up to 72) for T3-4."
+        }
+      ],
+      "sourceBlockId": "b-npc-temporal-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-npc-coch",
+      "front": [
+        {
+          "text": "Cochlea mean dose limit in NPC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "45 Gy desirable, 55 Gy acceptable."
+        }
+      ],
+      "sourceBlockId": "b-npc-oar",
+      "kind": "manual"
+    }
+  ]
+}

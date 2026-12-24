@@ -1,0 +1,1775 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "biobasic-survival-tcp",
+  "title": "Cell survival curves and tumour control probability: target theory, LQ curvature, clonogen kinetics and the therapeutic ratio",
+  "book": "perez-brady-8e",
+  "chapter": 3,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 32
+   },
+   {
+    "segment": "practice",
+    "minutes": 15
+   }
+  ],
+  "aliases": [
+   "D0 and Dq",
+   "Multitarget model",
+   "Tumour control probability",
+   "Flexure dose",
+   "Potential doubling time",
+   "Cell loss factor"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 431,
+   "to": 490
+  },
+  "guidelines": [
+   "Perez and Brady's Principles and Practice of Radiation Oncology, 8th ed., chapter 3",
+   "ICRU Report 83 (2010): prescribing, recording and reporting IMRT",
+   "QUANTEC (2010)",
+   "ICMR-NCDIR National Cancer Registry Programme report 2020"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-bb1-tcp",
+  "q-bb1-flex"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-bb1-assay",
+   "level": 1,
+   "text": "Counting survivors: the clonogenic assay and hit statistics",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-clono",
+   "content": [
+    {
+     "text": "For a radiation oncologist a cell is 'dead' once it has "
+    },
+    {
+     "text": "lost the ability to divide without limit",
+     "bold": true
+    },
+    {
+     "text": ", even if it still looks normal, makes protein or divides a few more times before stopping. This is reproductive (clonogenic) death. Puck and Marcus (1956) measured it by seeding single cells and counting the colonies of 50 or more cells that grew. The "
+    },
+    {
+     "text": "surviving fraction",
+     "bold": true
+    },
+    {
+     "text": " is the colonies counted divided by the cells seeded, corrected for the plating efficiency of unirradiated cells. Only clonogens can regrow a tumour, so clonogen survival, not tumour shrinkage, is what decides cure."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-poisson",
+   "content": [
+    {
+     "text": "Energy is deposited at random, so lethal events follow "
+    },
+    {
+     "text": "Poisson statistics",
+     "bold": true
+    },
+    {
+     "text": ". If a dose gives on average one lethal event per cell, the chance that a given cell escapes all of them is e^-1, or "
+    },
+    {
+     "text": "37%",
+     "bold": true
+    },
+    {
+     "text": ". That dose is called "
+    },
+    {
+     "text": "D0",
+     "bold": true
+    },
+    {
+     "text": ". Each further D0 multiplies survival by 0.37 again, so survival falls by a constant proportion per unit dose and plots as a straight line on a log scale. A handy derived number is "
+    },
+    {
+     "text": "D10 = 2.3 × D0",
+     "bold": true
+    },
+    {
+     "text": ", the dose that cuts survival tenfold (one decade)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-mt",
+   "content": [
+    {
+     "text": "Real mammalian survival curves for X-rays bend: a "
+    },
+    {
+     "text": "shoulder",
+     "bold": true
+    },
+    {
+     "text": " at low dose, then a nearly straight terminal slope. The "
+    },
+    {
+     "text": "multitarget model",
+     "bold": true
+    },
+    {
+     "text": " fits this with S = 1 - (1 - e^(-D/D0))^n. D0 sets the terminal slope. Extend that straight portion back to zero dose and it meets the survival axis at "
+    },
+    {
+     "text": "n, the extrapolation number",
+     "bold": true
+    },
+    {
+     "text": "; the dose at which it crosses 100% survival is "
+    },
+    {
+     "text": "Dq, the quasi-threshold dose",
+     "bold": true
+    },
+    {
+     "text": ", with Dq = D0 × ln n. A modified version adds an initial single-event slope (often written D1) so that the curve is not flat at zero dose. n and Dq measure how wide the shoulder is; they say little about its shape."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bb1-param-table",
+   "caption": "Survival-curve parameters and what each one tells you",
+   "rowHeaders": true,
+   "columns": [
+    "Parameter",
+    "Definition",
+    "What it tells you clinically"
+   ],
+   "rows": [
+    {
+     "id": "r-p-d0",
+     "cells": [
+      [
+       {
+        "text": "D0",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dose for a 63% kill (survival to 37%) on the straight part of the curve"
+       }
+      ],
+      [
+       {
+        "text": "Sensitivity at high single doses; for X-rays most mammalian cells lie roughly between 1 and 2 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-p-n",
+     "cells": [
+      [
+       {
+        "text": "n",
+        "bold": true
+       },
+       {
+        "text": " (extrapolation number)"
+       }
+      ],
+      [
+       {
+        "text": "Where the terminal slope, extended back, meets the survival axis"
+       }
+      ],
+      [
+       {
+        "text": "Width of the shoulder; large n means much sublethal damage that can be repaired"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-p-dq",
+     "cells": [
+      [
+       {
+        "text": "Dq",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "D0 × ln n: dose 'wasted' before the terminal slope begins"
+       }
+      ],
+      [
+       {
+        "text": "The dose regained each time cells repair between fractions"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-p-d1",
+     "cells": [
+      [
+       {
+        "text": "D1",
+        "bold": true
+       },
+       {
+        "text": " (initial slope)"
+       }
+      ],
+      [
+       {
+        "text": "Dose for a 63% kill on the low-dose part of the curve"
+       }
+      ],
+      [
+       {
+        "text": "What actually governs kill at 1.8 to 2 Gy per fraction"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-p-sf2",
+     "cells": [
+      [
+       {
+        "text": "SF2",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Surviving fraction after a single 2 Gy dose"
+       }
+      ],
+      [
+       {
+        "text": "A practical index of intrinsic radiosensitivity; low in lymphoma and seminoma lines, high in glioma and melanoma lines"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-p-ab",
+     "cells": [
+      [
+       {
+        "text": "α/β",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dose at which linear and quadratic kill are equal (LQ model)"
+       }
+      ],
+      [
+       {
+        "text": "How much a tissue cares about fraction size"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-worked",
+   "content": [
+    {
+     "text": "Worked example. A cell line has D0 = 1.5 Gy and n = 4. Dq = 1.5 × ln 4 = 1.5 × 1.39 = "
+    },
+    {
+     "text": "2.1 Gy",
+     "bold": true
+    },
+    {
+     "text": ". After a single 6 Gy dose: e^(-6/1.5) = e^-4 = 0.018; 1 - 0.018 = 0.982; 0.982^4 = 0.929; S = 1 - 0.929 = "
+    },
+    {
+     "text": "0.071",
+     "bold": true
+    },
+    {
+     "text": ", about 7%. At high doses the formula simplifies to S ≈ n × e^(-D/D0): here 4 × 0.018 = 0.073, almost the same. So on the terminal slope every 2.3 × 1.5 = 3.5 Gy removes another decade."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bb1-d10-pearl",
+   "content": [
+    {
+     "text": "One D10 = 2.3 × D0 = one log of kill.",
+     "bold": true
+    },
+    {
+     "text": " Counting decades of kill is the bridge from survival curves to cure rates."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb1-q-dq",
+   "questionId": "q-bb1-dq"
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-let",
+   "content": [
+    {
+     "text": "The shape of the curve depends on the radiation and the cell. For "
+    },
+    {
+     "text": "densely ionising (high-LET)",
+     "bold": true
+    },
+    {
+     "text": " radiation such as alpha particles and low-energy neutrons the curve is steep and almost straight: one track usually causes damage that cannot be repaired, so there is little shoulder and little to gain from splitting the dose (see the note 'Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty'). For "
+    },
+    {
+     "text": "sparsely ionising",
+     "bold": true
+    },
+    {
+     "text": " X-rays and gamma rays the shoulder is broad. The "
+    },
+    {
+     "text": "cell-cycle phase",
+     "bold": true
+    },
+    {
+     "text": " also matters: synchronised cells in late S phase show a broad shoulder, while cells in G2 and mitosis give steep, nearly straight curves, and after 2 Gy their survival can differ several-fold."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bb1-n-trap",
+   "title": "Where people go wrong: judging a tissue's response to 2 Gy fractions from n or Dq",
+   "content": [
+    {
+     "text": "n and Dq come from the high-dose part of the curve. At 1.8 to 2 Gy per fraction the cell is still on the "
+    },
+    {
+     "text": "initial slope",
+     "bold": true
+    },
+    {
+     "text": ", which the plain multitarget model wrongly makes flat (it predicts no kill at very low dose). Two cell lines with the same n can have very different SF2. For clinical fractions think in "
+    },
+    {
+     "text": "initial slope, SF2 and α/β",
+     "bold": true
+    },
+    {
+     "text": ", not in extrapolation numbers."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-bb1-lq",
+   "level": 1,
+   "text": "The LQ curve in detail: curvature, flexure dose and the fractionated survival curve",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-lq-share",
+   "content": [
+    {
+     "text": "The linear-quadratic model and the meaning of α/β are set out in 'Fractionation radiobiology: the five Rs and the linear-quadratic model'. One consequence is worth working out. In a fraction of size d, the share of the log cell kill that comes from the β (quadratic) term is "
+    },
+    {
+     "text": "d / (α/β + d)",
+     "bold": true
+    },
+    {
+     "text": ". At 2 Gy that is 2/12, about "
+    },
+    {
+     "text": "17%",
+     "bold": true
+    },
+    {
+     "text": ", for a tissue with α/β 10, but 2/5, "
+    },
+    {
+     "text": "40%",
+     "bold": true
+    },
+    {
+     "text": ", for a tissue with α/β 3. The β share is the part that repair between fractions can remove, which is why late-responding (low α/β) tissues gain far more from small fractions."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-flex",
+   "content": [
+    {
+     "text": "If fractions are made smaller and smaller, the sparing eventually stops: once almost all kill is from the α term, splitting further removes nothing. Withers called the dose where the curve first visibly departs from its initial straight slope the "
+    },
+    {
+     "text": "flexure dose, Df",
+     "bold": true
+    },
+    {
+     "text": ", and it is roughly "
+    },
+    {
+     "text": "one tenth of α/β",
+     "bold": true
+    },
+    {
+     "text": ". Below Df, further fractionation gives no detectable sparing. For a late-responding tissue (α/β about 3) Df is about "
+    },
+    {
+     "text": "0.3 Gy",
+     "bold": true
+    },
+    {
+     "text": "; for a tumour or acute tissue (α/β about 10) it is about "
+    },
+    {
+     "text": "1 Gy",
+     "bold": true
+    },
+    {
+     "text": ". Between those doses late tissues are still being spared while the tumour is not: the window that hyperfractionation at about 1.1 to 1.2 Gy uses."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-eff",
+   "content": [
+    {
+     "text": "In a course of equal fractions with full repair between them, each fraction removes the same proportion of cells, so the "
+    },
+    {
+     "text": "effective survival curve",
+     "bold": true
+    },
+    {
+     "text": " is a straight line on the log plot, shallower than the single-dose curve. Its slope is set by the surviving fraction per fraction: "
+    },
+    {
+     "text": "effective D0 = d / (-ln SFd)",
+     "bold": true
+    },
+    {
+     "text": ". If SF2 is 0.5, the effective D0 for 2 Gy fractions is 2 / 0.693 = "
+    },
+    {
+     "text": "2.9 Gy",
+     "bold": true
+    },
+    {
+     "text": ", the effective D10 is 2.3 × 2.9 = "
+    },
+    {
+     "text": "6.6 Gy",
+     "bold": true
+    },
+    {
+     "text": ", and it takes about 3.3 fractions to kill each decade. With continuous low-dose-rate irradiation the curve approaches its shallowest limit, the pure α slope (effective D0 = 1/α)."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bb1-ab-endpoint",
+   "caption": "α/β depends on the endpoint, not just the organ: reported ranges from animal and human data (approximate; use conventions for planning)",
+   "rowHeaders": true,
+   "columns": [
+    "Tissue and endpoint",
+    "Reported α/β",
+    "What follows"
+   ],
+   "rows": [
+    {
+     "id": "r-ab-mucosa",
+     "cells": [
+      [
+       {
+        "text": "Skin and mucosa: desquamation, ulceration"
+       }
+      ],
+      [
+       {
+        "text": "Mostly about 7 to 12 Gy or higher"
+       }
+      ],
+      [
+       {
+        "text": "Acute reactions depend more on overall time and total dose than on fraction size"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ab-late",
+     "cells": [
+      [
+       {
+        "text": "Skin and soft tissue: fibrosis, contraction, telangiectasia"
+       }
+      ],
+      [
+       {
+        "text": "About 2 to 3.5 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Large fractions show up as late fibrosis even when the acute reaction looked mild"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ab-cord",
+     "cells": [
+      [
+       {
+        "text": "Spinal cord: myelopathy"
+       }
+      ],
+      [
+       {
+        "text": "About 2 to 5 Gy (lower for cervical than lumbar cord in rodent studies)"
+       }
+      ],
+      [
+       {
+        "text": "Use the conservative convention (2 Gy) for re-irradiation sums"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ab-lung",
+     "cells": [
+      [
+       {
+        "text": "Lung: pneumonitis and fibrosis"
+       }
+      ],
+      [
+       {
+        "text": "About 2 to 4.5 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Fraction size matters for both the subacute and the late lung endpoint"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ab-lens",
+     "cells": [
+      [
+       {
+        "text": "Lens: cataract"
+       }
+      ],
+      [
+       {
+        "text": "Low, about 1 to 2 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Very sensitive to fraction size"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ab-bladder",
+     "cells": [
+      [
+       {
+        "text": "Bladder: late frequency and contraction (animal data)"
+       }
+      ],
+      [
+       {
+        "text": "Reported higher than the convention, about 5 to 10 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Planning still uses 3 Gy for organs at risk so sums match published limits (EMBRACE II, ICRU 89)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ab-tumour",
+     "cells": [
+      [
+       {
+        "text": "Most carcinomas; prostate cancer; melanoma and some sarcomas"
+       }
+      ],
+      [
+       {
+        "text": "Mostly about 6 to 25 Gy; prostate about 1.5 Gy; melanoma, liposarcoma and other sarcomas reported low"
+       }
+      ],
+      [
+       {
+        "text": "Low-α/β tumours are candidates for hypofractionation"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bb1-ab-trap",
+   "title": "Where people go wrong: replacing the planning convention with 'the real' α/β",
+   "content": [
+    {
+     "text": "A published value for one endpoint in one model is not a better planning number. Organ-at-risk limits such as QUANTEC and EMBRACE II were derived with conventional values (3 Gy for late organ effects, 10 Gy for tumour). Swap in a different α/β and your EQD2 no longer matches the limit it is compared with. "
+    },
+    {
+     "text": "Keep the convention when comparing with a published limit",
+     "bold": true
+    },
+    {
+     "text": ", and state the α/β you used."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb1-q-flex",
+   "questionId": "q-bb1-flex"
+  },
+  {
+   "type": "question",
+   "id": "b-bb1-q-eff",
+   "questionId": "q-bb1-eff"
+  },
+  {
+   "type": "heading",
+   "id": "h-bb1-tcp",
+   "level": 1,
+   "text": "Tumour control probability: why cure depends on the last clonogen",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-tcp",
+   "content": [
+    {
+     "text": "A tumour is controlled only if "
+    },
+    {
+     "text": "every clonogen",
+     "bold": true
+    },
+    {
+     "text": " is sterilised. Because survival is random, the number of clonogens left in a set of identical tumours follows a Poisson distribution, and the chance that a tumour has none left is "
+    },
+    {
+     "text": "TCP = e^(-N × SF)",
+     "bold": true
+    },
+    {
+     "text": ", where N is the starting number of clonogens and SF the surviving fraction. An average of "
+    },
+    {
+     "text": "one survivor per tumour gives a TCP of 37%",
+     "bold": true
+    },
+    {
+     "text": "; 0.69 gives 50%; 0.1 gives 90%; 0.01 gives 99%. The dose-control curve is therefore sigmoid: nothing for a long way, then a steep rise, then a slow approach to 100%."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-tcp-worked",
+   "content": [
+    {
+     "text": "Worked example. A tumour holds "
+    },
+    {
+     "text": "10^9 clonogens",
+     "bold": true
+    },
+    {
+     "text": " and every 2 Gy fraction halves them (SF2 = 0.5). After 30 fractions (60 Gy) the mean survivors are 10^9 / 2^30 = 0.93, so TCP = e^-0.93 = "
+    },
+    {
+     "text": "39%",
+     "bold": true
+    },
+    {
+     "text": ". After 32 fractions (64 Gy): 0.23 survivors, TCP "
+    },
+    {
+     "text": "79%",
+     "bold": true
+    },
+    {
+     "text": ". After 34 fractions (68 Gy): 0.058 survivors, TCP "
+    },
+    {
+     "text": "94%",
+     "bold": true
+    },
+    {
+     "text": ". Four more gray took control from 39% to 79%: in a uniform population the curve is very steep near its middle. The numbers are illustrative; real clonogen counts and SF2 are not known for any patient."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bb1-steep-pearl",
+   "content": [
+    {
+     "text": "Cure is decided by the last few clonogens.",
+     "bold": true
+    },
+    {
+     "text": " That is why a few gray at the top of the course, or a cold spot, can matter more than its size suggests."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-size",
+   "content": [
+    {
+     "text": "Bigger tumours need more dose. Doubling the diameter of a sphere multiplies its volume, and so its clonogens, by "
+    },
+    {
+     "text": "8",
+     "bold": true
+    },
+    {
+     "text": "; with SF2 = 0.5 that takes log2(8) = "
+    },
+    {
+     "text": "3 more fractions (6 Gy)",
+     "bold": true
+    },
+    {
+     "text": " for the same TCP. Ten times more clonogens needs 3.3 more fractions (about 6.6 Gy, one effective D10). In short, clonogen number rises exponentially while the extra dose rises only linearly. This is also why subclinical disease (perhaps 10^5 to 10^6 cells) is controlled in most patients by about 45 to 50 Gy, while gross disease needs 60 to 70 Gy or more."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-hetero",
+   "content": [
+    {
+     "text": "Clinical dose-response curves are much "
+    },
+    {
+     "text": "shallower",
+     "bold": true
+    },
+    {
+     "text": " than this single-tumour model predicts. Patients differ in clonogen number, intrinsic sensitivity, hypoxia and repopulation; adding together many steep curves with different positions gives one flat curve. Two practical messages follow. Dose escalation in a mixed population gains less per gray than the model suggests. And within one tumour, control is set by the region that leaves the most survivors: a "
+    },
+    {
+     "text": "cold spot",
+     "bold": true
+    },
+    {
+     "text": " in a small part of the volume can dominate the result."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bb1-cold-trap",
+   "title": "Where people go wrong: judging a plan by the mean tumour dose",
+   "content": [
+    {
+     "text": "Because survivors in an underdosed region outnumber those elsewhere by orders of magnitude, a good mean dose can hide a cold spot that loses the tumour. Read coverage at the low end of the dose-volume histogram (for example D98% of the PTV, as ICRU 83 asks), especially where gross tumour abuts a spared organ."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb1-q-tcp",
+   "questionId": "q-bb1-tcp"
+  },
+  {
+   "type": "question",
+   "id": "b-bb1-q-size",
+   "questionId": "q-bb1-size"
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-tr",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "therapeutic ratio",
+     "bold": true
+    },
+    {
+     "text": " compares the curve for tumour control with the curve for a serious complication; both are sigmoid. When the tumour curve lies well to the left, high control comes with little harm. When it lies at or to the right of the complication curve, radiation alone cannot cure safely and surgery, chemotherapy or a sensitiser must help. Normal organs behave according to how their "
+    },
+    {
+     "text": "functional subunits (FSUs)",
+     "bold": true
+    },
+    {
+     "text": " are arranged. If the organ fails when any one FSU fails (serial: spinal cord, bowel), the risk is P = 1 - (1 - p)^n for n subunits each with failure probability p: with p = 1%, irradiating 10 FSUs gives about 10%, and 100 FSUs about 63%. Parallel organs (lung, kidney, liver) fail only when enough subunits are lost, so the irradiated volume dominates. Volume effects and NTCP models are covered in 'Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models'."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-bb1-india",
+   "content": [
+    {
+     "text": "Most Indian patients with head and neck and cervical cancer reach a radiation oncologist with "
+    },
+    {
+     "text": "locally advanced disease",
+     "bold": true
+    },
+    {
+     "text": " (ICMR-NCDIR National Cancer Registry Programme report 2020). In TCP terms a T4 or stage IIIB tumour may carry tens to hundreds of times more clonogens than an early one, which needs several extra effective D10s of dose that normal tissues will not allow. So the levers that cut clonogen burden or add dose locally matter most here: "
+    },
+    {
+     "text": "concurrent cisplatin, brachytherapy boost for cervix, and keeping the course on time",
+     "bold": true
+    },
+    {
+     "text": ". Do not lower the dose to gross disease to the levels used for microscopic disease to save machine time."
+    }
+   ],
+   "sources": [
+    "ICMR-NCDIR. Report of National Cancer Registry Programme 2020, Bengaluru"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb1-q-tr",
+   "questionId": "q-bb1-tr"
+  },
+  {
+   "type": "heading",
+   "id": "h-bb1-kinetics",
+   "level": 1,
+   "text": "Tumour growth kinetics: growth fraction, potential doubling time and cell loss",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-kin",
+   "content": [
+    {
+     "text": "Four numbers describe how a tumour grows. The "
+    },
+    {
+     "text": "cell-cycle time (Tc)",
+     "bold": true
+    },
+    {
+     "text": " is the time a dividing cell takes to divide again. The "
+    },
+    {
+     "text": "growth fraction (GF)",
+     "bold": true
+    },
+    {
+     "text": " is the share of cells that are cycling: P / (P + Q), proliferating over proliferating plus quiescent; hypoxia and differentiation keep many cells quiescent. The "
+    },
+    {
+     "text": "potential doubling time (Tpot)",
+     "bold": true
+    },
+    {
+     "text": " is how fast the cell number would double if no cells were lost; it can be measured from a biopsy as "
+    },
+    {
+     "text": "Tpot = λ × Ts / LI",
+     "bold": true
+    },
+    {
+     "text": ", where Ts is the length of S phase, LI the labelling index (share of cells in S) and λ a correction of about 0.67 to 1 for the age distribution of cells. The "
+    },
+    {
+     "text": "volume doubling time (Td)",
+     "bold": true
+    },
+    {
+     "text": " is what serial imaging shows. Their gap is the "
+    },
+    {
+     "text": "cell loss factor: φ = 1 - Tpot / Td",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bb1-kin-table",
+   "caption": "Growth kinetics of human carcinomas: typical orders of magnitude",
+   "rowHeaders": true,
+   "columns": [
+    "Measure",
+    "How it is obtained",
+    "Typical value in carcinomas"
+   ],
+   "rows": [
+    {
+     "id": "r-k-tc",
+     "cells": [
+      [
+       {
+        "text": "Cell-cycle time (Tc)"
+       }
+      ],
+      [
+       {
+        "text": "Labelled mitoses or flow cytometry"
+       }
+      ],
+      [
+       {
+        "text": "About 1 to 3 days, much the same as many normal dividing cells"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-k-gf",
+     "cells": [
+      [
+       {
+        "text": "Growth fraction"
+       }
+      ],
+      [
+       {
+        "text": "Ki-67 or similar proliferation markers"
+       }
+      ],
+      [
+       {
+        "text": "Often well under half of cells"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-k-tpot",
+     "cells": [
+      [
+       {
+        "text": "Tpot"
+       }
+      ],
+      [
+       {
+        "text": "Single injection of a thymidine analogue (BrdU or IdU) and flow cytometry of a biopsy"
+       }
+      ],
+      [
+       {
+        "text": "Days: about 2 to 10 in head and neck cancer, often 4 to 5"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-k-td",
+     "cells": [
+      [
+       {
+        "text": "Volume doubling time (Td)"
+       }
+      ],
+      [
+       {
+        "text": "Serial imaging"
+       }
+      ],
+      [
+       {
+        "text": "Weeks to months, commonly about 2 to 3 months"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-k-phi",
+     "cells": [
+      [
+       {
+        "text": "Cell loss factor (φ)"
+       }
+      ],
+      [
+       {
+        "text": "1 - Tpot / Td"
+       }
+      ],
+      [
+       {
+        "text": "High: often over 70%, sometimes over 90%"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb1-kin-worked",
+   "content": [
+    {
+     "text": "Worked example. A biopsy gives Ts = 10 hours and LI = 10%; take λ = 0.8. Tpot = 0.8 × 10 / 0.1 = 80 hours, about "
+    },
+    {
+     "text": "3.3 days",
+     "bold": true
+    },
+    {
+     "text": ". CT shows the mass doubles in about 60 days. φ = 1 - 3.3/60 = "
+    },
+    {
+     "text": "0.94",
+     "bold": true
+    },
+    {
+     "text": ": about 94% of new cells are lost by death, shedding or differentiation. Such a tumour makes cells quickly but grows slowly. If treatment lowers the loss, surviving clonogens can regrow at close to Tpot, which is the basis of accelerated repopulation during a long course (see 'BED, EQD2 and overall treatment time: calculations and treatment gaps')."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bb1-regress-pearl",
+   "content": [
+    {
+     "text": "How fast a tumour shrinks is not how likely it is to be cured.",
+     "bold": true
+    },
+    {
+     "text": " Fast regression reflects rapid turnover and cell loss; slowly regressing tumours (prostate, many sarcomas, some nodes) can still be controlled. Judge response at the time the evidence sets, for example PET-CT about "
+    },
+    {
+     "text": "12 weeks",
+     "bold": true
+    },
+    {
+     "text": " after head and neck chemoradiation (PET-NECK, Mehanna 2016)."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bb1-tpot-trap",
+   "title": "Where people go wrong: expecting a kinetic marker to pick patients for acceleration",
+   "content": [
+    {
+     "text": "Tpot looked like the ideal test to find fast-repopulating tumours for accelerated schedules. A multicentre analysis of nearly 500 head and neck patients (Begg 1999) found that pretreatment Tpot did "
+    },
+    {
+     "text": "not",
+     "bold": true
+    },
+    {
+     "text": " significantly predict local control after radiotherapy, and no kinetic measure proved strong enough to choose patients for acceleration. Kinetic numbers explain biology; they have not become a treatment selector."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb1-q-phi",
+   "questionId": "q-bb1-phi"
+  },
+  {
+   "type": "question",
+   "id": "b-bb1-q-regress",
+   "questionId": "q-bb1-regress"
+  },
+  {
+   "type": "summary",
+   "id": "b-bb1-summary",
+   "points": [
+    {
+     "id": "p-bb1-clono",
+     "text": [
+      {
+       "text": "Clonogenic death is loss of unlimited division; only clonogens regrow a tumour."
+      }
+     ]
+    },
+    {
+     "id": "p-bb1-d0",
+     "text": [
+      {
+       "text": "D0: dose for survival to 37% on the straight slope; D10 = 2.3 × D0; Dq = D0 × ln n."
+      }
+     ]
+    },
+    {
+     "id": "p-bb1-share",
+     "text": [
+      {
+       "text": "β share of log kill = d/(α/β + d): 17% at 2 Gy for α/β 10, 40% for α/β 3."
+      }
+     ]
+    },
+    {
+     "id": "p-bb1-df",
+     "text": [
+      {
+       "text": "Flexure dose Df is about α/β divided by 10: about 0.3 Gy for late tissue, 1 Gy for tumour."
+      }
+     ]
+    },
+    {
+     "id": "p-bb1-eff",
+     "text": [
+      {
+       "text": "Effective D0 = d / (-ln SFd): 2.9 Gy when SF2 = 0.5."
+      }
+     ]
+    },
+    {
+     "id": "p-bb1-tcp",
+     "text": [
+      {
+       "text": "TCP = e^(-N × SF): one survivor on average means 37% control; 0.1 means 90%."
+      }
+     ]
+    },
+    {
+     "id": "p-bb1-size",
+     "text": [
+      {
+       "text": "Doubling diameter = 8 times the clonogens = about 3 more 2 Gy fractions when SF2 is 0.5."
+      }
+     ]
+    },
+    {
+     "id": "p-bb1-kin",
+     "text": [
+      {
+       "text": "Tpot = λTs/LI; φ = 1 - Tpot/Td, often over 70% in carcinomas; pretreatment Tpot did not predict local control (Begg 1999)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-bb1-dq",
+   "stem": "A cell line's survival curve has a terminal slope with D0 = 2 Gy; extended back, it meets the survival axis at n = 5. What is Dq?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.4 Gy"
+    },
+    {
+     "key": "B",
+     "text": "2.5 Gy"
+    },
+    {
+     "key": "C",
+     "text": "3.2 Gy"
+    },
+    {
+     "key": "D",
+     "text": "10 Gy"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "This is D0 divided by n; Dq uses the natural log of n, multiplied by D0.",
+     "B": "This is n divided by D0, mixing up the two parameters.",
+     "D": "This multiplies D0 by n itself rather than by ln n."
+    },
+    "whyRight": "**Dq = D0 × ln n** = 2 × ln 5 = 2 × 1.61 = **3.2 Gy**. Dq is the dose at which the extrapolated terminal slope crosses 100% survival: the width of the shoulder.",
+    "memoryCues": [
+     "Dq = D0 × ln n.",
+     "ln 5 is about 1.6."
+    ],
+    "allOptions": {
+     "A": "D0/n: wrong formula.",
+     "B": "n/D0: wrong formula.",
+     "C": "Correct.",
+     "D": "D0 × n: wrong formula."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "survival curve",
+    "multitarget model"
+   ],
+   "teaches": [
+    "b-bb1-mt",
+    "b-bb1-worked"
+   ]
+  },
+  {
+   "id": "q-bb1-flex",
+   "stem": "Why does hyperfractionation use about 1.1 to 1.2 Gy per fraction rather than, say, 0.3 Gy?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Below about 1 Gy the tumour no longer gains extra sparing, but late tissues keep gaining down to about 0.3 Gy, so the useful window lies between"
+    },
+    {
+     "key": "B",
+     "text": "Fractions below 1 Gy cannot be delivered accurately by a linear accelerator"
+    },
+    {
+     "key": "C",
+     "text": "Below 1 Gy per fraction tumour cells stop redistributing through the cell cycle"
+    },
+    {
+     "key": "D",
+     "text": "At 0.3 Gy the β term dominates, so cells are killed more efficiently"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Delivery accuracy is not the limit; small fractions are delivered routinely. The reason is biological.",
+     "C": "Redistribution does not stop at small doses; the limit comes from the shape of the survival curve.",
+     "D": "At small doses the α term dominates, not β; that is exactly why further splitting stops sparing."
+    },
+    "whyRight": "The **flexure dose** (about α/β ÷ 10) marks where further fractionation stops sparing. For tumour (α/β about 10) it is about **1 Gy**; for late tissue (α/β about 3) about **0.3 Gy**. Fractions of about 1.1 to 1.2 Gy keep sparing late tissues while the tumour has already lost its β sparing. Going much lower would only add fractions (and treatment time) for little extra gain.",
+    "memoryCues": [
+     "Df ≈ α/β ÷ 10.",
+     "Hyperfractionation lives between the two flexure doses."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not a delivery limit.",
+     "C": "Wrong mechanism.",
+     "D": "α dominates at low dose."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "Withers HR. Cancer 1985;55:2086-95"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "flexure dose",
+    "hyperfractionation"
+   ],
+   "teaches": [
+    "b-bb1-flex"
+   ]
+  },
+  {
+   "id": "q-bb1-eff",
+   "stem": "If each 2 Gy fraction leaves 50% of clonogens alive, roughly how much dose in 2 Gy fractions reduces the clonogen number tenfold?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.0 Gy"
+    },
+    {
+     "key": "B",
+     "text": "4.6 Gy"
+    },
+    {
+     "key": "C",
+     "text": "6.6 Gy"
+    },
+    {
+     "key": "D",
+     "text": "10 Gy"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "One fraction only halves the cells; a tenfold kill needs more than three halvings.",
+     "B": "4.6 Gy is 2.3 × 2 Gy, using the fraction size instead of the effective D0.",
+     "D": "Ten gray would give 2^5 = 32-fold kill, more than a decade."
+    },
+    "whyRight": "Effective D0 = d / (-ln SF2) = 2 / 0.693 = **2.9 Gy**; effective **D10 = 2.3 × 2.9 = 6.6 Gy**, about 3.3 fractions. Check: 2^3.3 is about 10.",
+    "memoryCues": [
+     "Effective D10 = 2.3 × d / (-ln SFd).",
+     "Halving three times and a bit is a decade."
+    ],
+    "allOptions": {
+     "A": "One halving.",
+     "B": "Uses d, not effective D0.",
+     "C": "Correct.",
+     "D": "About 1.5 decades."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "fractionation",
+    "effective survival curve"
+   ],
+   "teaches": [
+    "b-bb1-eff"
+   ]
+  },
+  {
+   "id": "q-bb1-tcp",
+   "stem": "A model tumour has 10^8 clonogens. After treatment the average number of surviving clonogens per tumour is 1. What tumour control probability does the Poisson model predict?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0%"
+    },
+    {
+     "key": "B",
+     "text": "37%"
+    },
+    {
+     "key": "C",
+     "text": "50%"
+    },
+    {
+     "key": "D",
+     "text": "63%"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "An average of one survivor still leaves some tumours with none, because survivors are spread randomly.",
+     "C": "50% control needs an average of about 0.69 survivors, not 1.",
+     "D": "63% is the chance that a tumour has at least one survivor, the failure rate."
+    },
+    "whyRight": "**TCP = e^(-mean survivors)**. With a mean of 1, TCP = e^-1 = **37%**. The starting number only matters for how much dose it takes to get there.",
+    "memoryCues": [
+     "One survivor on average: 37% control.",
+     "0.1 survivors: 90%."
+    ],
+    "allOptions": {
+     "A": "Ignores Poisson spread.",
+     "B": "Correct.",
+     "C": "Needs 0.69 survivors.",
+     "D": "This is the failure rate."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "tumour control probability"
+   ],
+   "teaches": [
+    "b-bb1-tcp",
+    "b-bb1-tcp-worked"
+   ]
+  },
+  {
+   "id": "q-bb1-size",
+   "stem": "Two otherwise identical tumours are 2 cm and 4 cm in diameter. If each 2 Gy fraction halves the clonogens, about how much more dose does the 4 cm tumour need for the same control?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2 Gy"
+    },
+    {
+     "key": "B",
+     "text": "4 Gy"
+    },
+    {
+     "key": "C",
+     "text": "6 Gy"
+    },
+    {
+     "key": "D",
+     "text": "16 Gy"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Doubling the diameter does not just double the cells; volume rises with the cube.",
+     "B": "4 Gy would cover a fourfold rise in clonogens, which is the change in cross-sectional area, not volume.",
+     "D": "16 Gy assumes dose must rise in proportion to cell number; it rises with its logarithm."
+    },
+    "whyRight": "Doubling the diameter multiplies the volume and clonogens by **8 = 2^3**. Each 2 Gy fraction halves them, so **3 more fractions, 6 Gy**, restore the same expected survivors. Cell number grows exponentially; dose grows linearly.",
+    "memoryCues": [
+     "Diameter × 2 = cells × 8.",
+     "Three halvings = three fractions."
+    ],
+    "allOptions": {
+     "A": "Ignores volume.",
+     "B": "Area, not volume.",
+     "C": "Correct.",
+     "D": "Proportional, not logarithmic."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "tumour size",
+    "TCP"
+   ],
+   "teaches": [
+    "b-bb1-size"
+   ]
+  },
+  {
+   "id": "q-bb1-tr",
+   "stem": "Irradiating a serial organ, each functional subunit has a 1% chance of failing. Roughly what is the chance of a complication if 100 subunits are in the field?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1%"
+    },
+    {
+     "key": "B",
+     "text": "10%"
+    },
+    {
+     "key": "C",
+     "text": "37%"
+    },
+    {
+     "key": "D",
+     "text": "63%"
+    }
+   ],
+   "correct": "D",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "That is the risk for one subunit; a serial organ fails if any of them fails.",
+     "B": "About 10% is the answer for 10 subunits, not 100.",
+     "C": "37% is the chance that none of the 100 fail (0.99^100), the opposite."
+    },
+    "whyRight": "For a serial organ **P = 1 - (1 - p)^n** = 1 - 0.99^100 = 1 - 0.37 = **63%**. Length of a serial organ in the field matters, as with spinal cord or bowel.",
+    "memoryCues": [
+     "Serial: any one FSU fails, the organ fails.",
+     "1 - 0.99^n."
+    ],
+    "allOptions": {
+     "A": "One subunit.",
+     "B": "Ten subunits.",
+     "C": "Chance of no failure.",
+     "D": "Correct."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "Withers HR, Taylor JM, Maciejewski B. Int J Radiat Oncol Biol Phys 1988;14:751-9"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "functional subunits",
+    "volume effect"
+   ],
+   "teaches": [
+    "b-bb1-tr"
+   ]
+  },
+  {
+   "id": "q-bb1-phi",
+   "stem": "A tumour's potential doubling time is 4 days, but on serial CT it doubles in volume every 80 days. What is its cell loss factor?",
+   "options": [
+    {
+     "key": "A",
+     "text": "5%"
+    },
+    {
+     "key": "B",
+     "text": "20%"
+    },
+    {
+     "key": "C",
+     "text": "80%"
+    },
+    {
+     "key": "D",
+     "text": "95%"
+    }
+   ],
+   "correct": "D",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "5% is Tpot/Td, the share of new cells kept, not lost.",
+     "B": "20 is Td/Tpot (80/4), the ratio turned upside down and read as a percentage; φ is 1 minus Tpot/Td.",
+     "C": "80% is a common carcinoma value, but the arithmetic here gives a higher figure."
+    },
+    "whyRight": "**φ = 1 - Tpot/Td** = 1 - 4/80 = 1 - 0.05 = **0.95**. The tumour loses 95% of the cells it makes. If treatment reduces that loss, it can regrow far faster than its clinical doubling time suggests.",
+    "memoryCues": [
+     "φ = 1 - Tpot/Td.",
+     "Fast making, slow growing: high cell loss."
+    ],
+    "allOptions": {
+     "A": "Share kept.",
+     "B": "Wrong arithmetic.",
+     "C": "Too low here.",
+     "D": "Correct."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "Steel GG. Growth Kinetics of Tumours. Oxford, 1977"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "tumour kinetics"
+   ],
+   "teaches": [
+    "b-bb1-kin",
+    "b-bb1-kin-worked"
+   ]
+  },
+  {
+   "id": "q-bb1-regress",
+   "stem": "Four weeks after 70 Gy for an oropharyngeal cancer, a neck node that measured 3 cm before treatment is still 2 cm. What is the best course?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Plan a neck dissection now, because slow regression means radioresistance"
+    },
+    {
+     "key": "B",
+     "text": "Give a further 10 Gy boost to the node"
+    },
+    {
+     "key": "C",
+     "text": "Reassess with PET-CT at about 12 weeks and operate only if it shows residual disease"
+    },
+    {
+     "key": "D",
+     "text": "Assume cure, because the node has shrunk from 3 cm"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Slow shrinkage reflects slow clearance of sterilised cells, not survival of clonogens; PET-NECK showed surveillance by PET-CT is as good as planned dissection, with fewer operations.",
+     "B": "Extra dose at this point adds late toxicity without evidence that the node holds viable tumour.",
+     "D": "Shrinkage alone does not prove control; the node needs proper assessment at the right time."
+    },
+    "whyRight": "Regression speed tells you about turnover, not about the last clonogen. **PET-CT at about 12 weeks** decides: PET-NECK (Mehanna, NEJM 2016) found PET-CT-guided surveillance gave survival similar to planned neck dissection with far fewer operations.",
+    "memoryCues": [
+     "Shrinkage speed is not cure.",
+     "PET-CT at 12 weeks."
+    ],
+    "allOptions": {
+     "A": "Too early, unnecessary surgery.",
+     "B": "Unproven extra dose.",
+     "C": "Correct.",
+     "D": "Premature reassurance."
+    },
+    "references": [
+     {
+      "source": "Mehanna H et al. N Engl J Med 2016;374:1444-54 (PET-NECK)"
+     },
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "response assessment",
+    "regression"
+   ],
+   "teaches": [
+    "b-bb1-regress-pearl"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-bb1-clono",
+   "front": "What counts as cell death in radiobiology?",
+   "back": "Loss of the ability to divide indefinitely (clonogenic death), measured by colony formation.",
+   "sourceBlockId": "b-bb1-clono",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-d0",
+   "front": "Define D0.",
+   "back": "The dose that cuts survival to 37% (e^-1) on the straight part of the curve: on average one lethal event per cell.",
+   "sourceBlockId": "b-bb1-poisson",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-d10",
+   "front": "How does D10 relate to D0?",
+   "back": "D10 = 2.3 × D0 (ln 10 × D0): one decade of kill.",
+   "sourceBlockId": "b-bb1-poisson",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-dq",
+   "front": "Formula linking Dq, D0 and n?",
+   "back": "Dq = D0 × ln n.",
+   "sourceBlockId": "b-bb1-mt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-sf2",
+   "front": "What is SF2 used for?",
+   "back": "Surviving fraction after 2 Gy: a practical index of intrinsic radiosensitivity.",
+   "sourceBlockId": "b-bb1-param-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-share",
+   "front": "Share of log kill from the β term at dose d?",
+   "back": "d / (α/β + d): 17% at 2 Gy for α/β 10; 40% for α/β 3.",
+   "sourceBlockId": "b-bb1-lq-share",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-df",
+   "front": "What is the flexure dose and its rough value?",
+   "back": "The fraction size below which further splitting gives no sparing; about α/β ÷ 10 (0.3 Gy late tissue, 1 Gy tumour).",
+   "sourceBlockId": "b-bb1-flex",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-effd0",
+   "front": "Effective D0 of a fractionated course?",
+   "back": "d / (-ln SFd); with SF2 0.5 it is 2.9 Gy, so effective D10 is 6.6 Gy.",
+   "sourceBlockId": "b-bb1-eff",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-conv",
+   "front": "Which α/β to use when comparing with QUANTEC or EMBRACE II limits?",
+   "back": "The convention they were built on: 3 Gy for late organ effects, 10 Gy for tumour.",
+   "sourceBlockId": "b-bb1-ab-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-tcp",
+   "front": "Poisson TCP formula and the key values?",
+   "back": "TCP = e^(-N × SF); 1 survivor on average = 37%, 0.69 = 50%, 0.1 = 90%.",
+   "sourceBlockId": "b-bb1-tcp",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-size",
+   "front": "Extra dose for a tumour twice the diameter (SF2 0.5)?",
+   "back": "8 times the clonogens: 3 more 2 Gy fractions, about 6 Gy.",
+   "sourceBlockId": "b-bb1-size",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-cold",
+   "front": "Why can a small cold spot lose the tumour?",
+   "back": "Survivors in the underdosed region outnumber those elsewhere by orders of magnitude; TCP is set by the worst region.",
+   "sourceBlockId": "b-bb1-cold-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-serial",
+   "front": "Complication risk for a serial organ with n FSUs?",
+   "back": "P = 1 - (1 - p)^n; 100 FSUs at 1% each gives about 63%.",
+   "sourceBlockId": "b-bb1-tr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-tpot",
+   "front": "How is Tpot measured from a biopsy?",
+   "back": "Tpot = λ × Ts / LI, from a thymidine-analogue (BrdU/IdU) label and flow cytometry; λ about 0.67 to 1.",
+   "sourceBlockId": "b-bb1-kin",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-phi",
+   "front": "Cell loss factor formula?",
+   "back": "φ = 1 - Tpot / Td; often over 70% in carcinomas.",
+   "sourceBlockId": "b-bb1-kin",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-begg",
+   "front": "Did pretreatment Tpot predict outcome in head and neck radiotherapy?",
+   "back": "No: Begg 1999 multicentre analysis (nearly 500 patients) found that pretreatment Tpot did not significantly predict local control.",
+   "sourceBlockId": "b-bb1-tpot-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb1-pet",
+   "front": "When is response assessed after head and neck chemoradiation?",
+   "back": "PET-CT at about 12 weeks (PET-NECK).",
+   "sourceBlockId": "b-bb1-regress-pearl",
+   "kind": "manual"
+  }
+ ]
+}

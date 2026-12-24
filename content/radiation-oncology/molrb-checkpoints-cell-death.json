@@ -1,0 +1,2507 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "molrb-checkpoints-cell-death",
+    "title": "Cell cycle checkpoints and how irradiated cells die: p53, G2 arrest, mitotic catastrophe and senescence",
+    "book": "perez-brady-8e",
+    "chapter": 2,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "G2/M checkpoint",
+      "Mitotic catastrophe",
+      "Radiation cell death",
+      "p53 and p21",
+      "E6 E7 p16",
+      "Genomic instability"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 370,
+      "to": 430
+    },
+    "guidelines": [
+      "NCCN Guidelines: Head and Neck Cancers (current version)",
+      "ICMR Consensus Document for Management of Cervical Cancer",
+      "WHO position paper on HPV vaccines (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T09:00:00Z"
+  },
+  "warmup": [
+    "q-mol2-g1",
+    "q-mol2-death"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mol2-cycle",
+      "level": 1,
+      "text": "The cell cycle: engines, brakes and the restriction point",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-phases",
+      "content": [
+        {
+          "text": "A dividing cell passes through "
+        },
+        {
+          "text": "G1",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": " (DNA synthesis), "
+        },
+        {
+          "text": "G2",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": " (mitosis), with "
+        },
+        {
+          "text": "G0",
+          "bold": true
+        },
+        {
+          "text": " as the resting state outside the cycle. The engine is a series of "
+        },
+        {
+          "text": "cyclin-dependent kinases (CDKs)",
+          "bold": true
+        },
+        {
+          "text": " whose activity depends on a partner "
+        },
+        {
+          "text": "cyclin",
+          "bold": true
+        },
+        {
+          "text": " that is made and destroyed on schedule: cyclin D with CDK4 and CDK6 early in G1, cyclin E with CDK2 at the G1/S boundary, cyclin A with CDK2 through S, and cyclin B with "
+        },
+        {
+          "text": "CDK1",
+          "bold": true
+        },
+        {
+          "text": " to enter mitosis. Inhibitor proteins (p21, p27, p16) switch the engine off."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-rb",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "restriction point",
+          "bold": true
+        },
+        {
+          "text": " late in G1 is where a cell stops needing growth factors and commits to divide. It is enforced by the "
+        },
+        {
+          "text": "retinoblastoma protein (pRb)",
+          "bold": true
+        },
+        {
+          "text": ": while pRb is unphosphorylated it holds the "
+        },
+        {
+          "text": "E2F",
+          "bold": true
+        },
+        {
+          "text": " transcription factors shut, and the genes for S phase stay silent. Cyclin D-CDK4/6 and then cyclin E-CDK2 phosphorylate pRb, E2F is released, and S phase begins. Loss of pRb function, found in many cancers, means an uncontrolled G1/S transition, genomic instability and loss of differentiation. This is also the lever that CDK4/6 inhibitors pull in breast cancer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-sensitivity",
+      "content": [
+        {
+          "text": "Radiosensitivity changes around the cycle: cells are most sensitive in "
+        },
+        {
+          "text": "mitosis and late G2",
+          "bold": true
+        },
+        {
+          "text": " and most resistant in "
+        },
+        {
+          "text": "late S",
+          "bold": true
+        },
+        {
+          "text": ", with a resistant period in early G1 in cells with a long G1. A fraction therefore kills the sensitive cells first and leaves survivors partly synchronised in resistant phases, which is the basis of redistribution between fractions. The fractionation side of this is taught in \"Fractionation radiobiology: the five Rs and the linear-quadratic model\"; here we follow what the damage does to the cycle machinery itself."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mol2-cdk",
+      "caption": "Cyclin-CDK pairs and what stops them after irradiation",
+      "rowHeaders": true,
+      "columns": [
+        "Transition",
+        "Cyclin-CDK",
+        "Brake applied after radiation damage"
+      ],
+      "rows": [
+        {
+          "id": "r-m2-g1",
+          "cells": [
+            [
+              {
+                "text": "G1 to S"
+              }
+            ],
+            [
+              {
+                "text": "Cyclin D-CDK4/6, then cyclin E-CDK2"
+              }
+            ],
+            [
+              {
+                "text": "p53 drives p21, which binds cyclin E-CDK2 and keeps pRb unphosphorylated"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2-s",
+          "cells": [
+            [
+              {
+                "text": "Through S"
+              }
+            ],
+            [
+              {
+                "text": "Cyclin A-CDK2"
+              }
+            ],
+            [
+              {
+                "text": "ATM-CHK2 and ATR-CHK1 destroy or sequester CDC25A, so CDK2 stays inhibited: DNA synthesis slows"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2-g2",
+          "cells": [
+            [
+              {
+                "text": "G2 to M"
+              }
+            ],
+            [
+              {
+                "text": "Cyclin B-CDK1"
+              }
+            ],
+            [
+              {
+                "text": "CHK1 and CHK2 phosphorylate CDC25C, which is bound by 14-3-3 and held in the cytoplasm, so CDK1 stays phosphorylated and inactive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2-m",
+          "cells": [
+            [
+              {
+                "text": "Through M"
+              }
+            ],
+            [
+              {
+                "text": "Cyclin B-CDK1, then anaphase-promoting complex"
+              }
+            ],
+            [
+              {
+                "text": "Spindle assembly checkpoint holds metaphase while kinetochores are unattached"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol2-q-rb",
+      "questionId": "q-mol2-rb"
+    },
+    {
+      "type": "heading",
+      "id": "h-mol2-checkpoints",
+      "level": 1,
+      "text": "Checkpoints after irradiation: G1, intra-S and G2/M",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-g1",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "G1 checkpoint",
+          "bold": true
+        },
+        {
+          "text": " stops damaged DNA from being replicated, and it is the best understood of the three. ATM (with ATR and DNA-PK) stabilises "
+        },
+        {
+          "text": "p53",
+          "bold": true
+        },
+        {
+          "text": ", p53 transcribes "
+        },
+        {
+          "text": "p21 (CDKN1A)",
+          "bold": true
+        },
+        {
+          "text": ", p21 inhibits cyclin E-CDK2, pRb stays unphosphorylated and the cell holds in G1. The arrest is slow to establish, because it depends on new transcription and translation, and in a damaged cell it is often permanent: p21 also drives entry into senescence."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-p53-loss",
+      "content": [
+        {
+          "text": "Because the G1 checkpoint runs entirely through p53, the "
+        },
+        {
+          "text": "majority of tumours, which have lost p53 function, have no G1 arrest at all",
+          "bold": true
+        },
+        {
+          "text": ". They show only a dose-dependent block in G2 and M. That single fact explains much of what follows: p53-null tumours depend on the S and G2 checkpoints to survive radiation, which is exactly why WEE1, CHK1 and ATR inhibitors are tested as selective radiosensitisers, and it is one reason the apoptotic response of most solid tumours to radiation is modest."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-s",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "intra-S checkpoint",
+          "bold": true
+        },
+        {
+          "text": " slows the firing of replication origins. ATM phosphorylates CHK2 (at threonine 68), CHK2 marks "
+        },
+        {
+          "text": "CDC25A",
+          "bold": true
+        },
+        {
+          "text": " for ubiquitination and degradation, and CDK2 in complex with cyclin E or A stays inhibited, so synthesis slows and the cell does not enter G2 with half-replicated DNA. ATM also phosphorylates NBS1, SMC1 and BRCA1 in this arm; ATR works through CHK1 on the same CDC25A target at stalled forks. Cells that cannot slow synthesis after irradiation show "
+        },
+        {
+          "text": "radioresistant DNA synthesis",
+          "bold": true
+        },
+        {
+          "text": ", the laboratory hallmark of ataxia telangiectasia and Nijmegen breakage syndrome."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-g2",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "G2/M checkpoint",
+          "bold": true
+        },
+        {
+          "text": " is the final gate, and unlike the G1 checkpoint it needs no p53: it is seen in "
+        },
+        {
+          "text": "essentially all irradiated mammalian cells, normal or malignant",
+          "bold": true
+        },
+        {
+          "text": ". Entry into mitosis needs active cyclin B-CDK1, which is kept off by inhibitory phosphorylation (WEE1 and MYT1 put it on, CDC25C takes it off). After irradiation ATM and ATR activate CHK2 and CHK1, which phosphorylate CDC25C; 14-3-3 proteins bind it and carry it out of the nucleus, so CDK1 stays phosphorylated and mitosis is barred. ATM dominates the first minutes of the arrest, ATR the sustained part. The "
+        },
+        {
+          "text": "spindle assembly checkpoint",
+          "bold": true
+        },
+        {
+          "text": " then provides one more hold inside mitosis itself."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mol2-g2-pearl",
+      "content": [
+        {
+          "text": "Everyone arrests in G2; only p53-competent cells arrest in G1.",
+          "bold": true
+        },
+        {
+          "text": " So a G2 block after irradiation tells you nothing about p53, while an absent G1 block tells you a great deal."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-arrest-fate",
+      "content": [
+        {
+          "text": "An arrest is not a cure. Double-strand breaks can be found in all phases after irradiation, which means cells regularly carry unrepaired damage across a checkpoint; gamma-H2AX foci made in G1 have been tracked into daughter cells. A checkpoint buys time, and what happens in that time, repair, adaptation, senescence or death, decides the fate of the colony."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mol2-trap-checkpoint",
+      "title": "Where people go wrong: \"checkpoint arrest protects the tumour, so block it\"",
+      "content": [
+        {
+          "text": "Blocking a checkpoint does radiosensitise cells in the laboratory, but normal tissues use the same checkpoints. A checkpoint inhibitor only widens the therapeutic window where the tumour has lost a parallel checkpoint (p53-null tumours depending on G2) or has high replication stress. Patient selection, not the drug, is what makes this strategy work, and none of these agents is standard of care with radiotherapy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol2-q-g1",
+      "questionId": "q-mol2-g1"
+    },
+    {
+      "type": "question",
+      "id": "b-mol2-q-g2",
+      "questionId": "q-mol2-g2"
+    },
+    {
+      "type": "heading",
+      "id": "h-mol2-death",
+      "level": 1,
+      "text": "How irradiated cells actually die",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-mitotic",
+      "content": [
+        {
+          "text": "For the solid tumours we treat, the dominant mode of radiation cell death is "
+        },
+        {
+          "text": "mitotic catastrophe",
+          "bold": true
+        },
+        {
+          "text": ". The cell survives the fraction, enters mitosis once or a few times, and then fails: lethal chromosome aberrations cause missegregation, chromosome bridges, failure of cytoplasmic division and multinucleate giant cells. Fragments that are left out of the daughter nuclei appear as "
+        },
+        {
+          "text": "micronuclei",
+          "bold": true
+        },
+        {
+          "text": ", and with them goes essential genetic information. The cell may remain metabolically alive for days, but it has lost its "
+        },
+        {
+          "text": "clonogenicity",
+          "bold": true
+        },
+        {
+          "text": ", which is the only definition of death that matters in radiotherapy."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mol2-clono-pearl",
+      "content": [
+        {
+          "text": "Dead means unable to form a colony.",
+          "bold": true
+        },
+        {
+          "text": " A cell that is still breathing but can no longer divide indefinitely is dead for our purpose, and a tumour that has not shrunk may already be sterilised. Shrinkage is not sterilisation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-apoptosis",
+      "content": [
+        {
+          "text": "Apoptosis",
+          "bold": true
+        },
+        {
+          "text": " is programmed, orderly and caspase-dependent: chromatin condenses, the nucleus fragments, the membrane blebs, and the pieces are cleared without inflammation. Radiation drives it through the "
+        },
+        {
+          "text": "intrinsic, caspase-9 route",
+          "bold": true
+        },
+        {
+          "text": ". Two forms are distinguished: "
+        },
+        {
+          "text": "early (premitotic) apoptosis",
+          "bold": true
+        },
+        {
+          "text": ", within hours, p53-dependent, a direct consequence of DNA damage; and "
+        },
+        {
+          "text": "late (postmitotic) apoptosis",
+          "bold": true
+        },
+        {
+          "text": ", one manifestation of lethal chromosome aberrations after a failed mitosis. Early apoptosis matters clinically mainly in "
+        },
+        {
+          "text": "lymphoid and haematopoietic cells",
+          "bold": true
+        },
+        {
+          "text": ", in germ cells and in some paediatric tumours, which is why a lymphoma can melt away after a few gray while a squamous carcinoma treated to 70 Gy regresses over months. In most carcinomas apoptosis is not the main mechanism of radiation killing."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-senescence",
+      "content": [
+        {
+          "text": "Senescence",
+          "bold": true
+        },
+        {
+          "text": " is a permanent, metabolically active arrest with a characteristic flat enlarged shape and senescence-associated beta-galactosidase activity, usually p53 and p21 dependent. It is a real contributor to tumour response, and in normal tissue it is central to late effects: senescent fibroblasts, endothelial cells and pneumocytes secrete a cocktail of cytokines and growth factors (the senescence-associated secretory phenotype) that drives "
+        },
+        {
+          "text": "fibrosis",
+          "bold": true
+        },
+        {
+          "text": ". Senescence can also be "
+        },
+        {
+          "text": "transitory",
+          "bold": true
+        },
+        {
+          "text": ": cells that escape it and resume proliferation are one proposed source of late recurrence and treatment resistance."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-other",
+      "content": [
+        {
+          "text": "Several other regulated forms of death are recognised, and the chapter lists them because drugs are being built around each. "
+        },
+        {
+          "text": "Necroptosis",
+          "bold": true
+        },
+        {
+          "text": " is caspase-independent programmed necrosis, triggered through death receptors (TNF, FAS, TRAIL) and by radiation itself; knocking out necroptotic genes increases radiosensitivity in models. "
+        },
+        {
+          "text": "Ferroptosis",
+          "bold": true
+        },
+        {
+          "text": " is iron-dependent death from lipid peroxidation, held in check by GPX4 and by the cystine transporter "
+        },
+        {
+          "text": "SLC7A11",
+          "bold": true
+        },
+        {
+          "text": "; higher ferroptosis after radiotherapy has been associated with better survival in some series, and SLC7A11 is being explored as a target. "
+        },
+        {
+          "text": "Pyroptosis",
+          "bold": true
+        },
+        {
+          "text": " is inflammatory, gasdermin-mediated death. "
+        },
+        {
+          "text": "Autophagy",
+          "bold": true
+        },
+        {
+          "text": " is lysosomal self-digestion that can protect a cell under stress or kill it, and its net effect on radiotherapy response remains unsettled. "
+        },
+        {
+          "text": "Necrosis",
+          "bold": true
+        },
+        {
+          "text": " proper is unregulated destruction, which after radiotherapy follows mitotic catastrophe or vascular damage; the massive necrosis seen in some tumours after neoadjuvant chemoradiation correlates with better prognosis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mol2-death-table",
+      "caption": "Modes of radiation cell death: how to recognise and where each matters",
+      "rowHeaders": true,
+      "columns": [
+        "Mode",
+        "What you see",
+        "Mechanism and clinical home"
+      ],
+      "rows": [
+        {
+          "id": "r-m2-mit",
+          "cells": [
+            [
+              {
+                "text": "Mitotic catastrophe"
+              }
+            ],
+            [
+              {
+                "text": "Giant multinucleate cells, chromosome bridges, micronuclei"
+              }
+            ],
+            [
+              {
+                "text": "Lethal chromosome aberrations; caspase-independent; the main mode in solid tumours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2-apop",
+          "cells": [
+            [
+              {
+                "text": "Apoptosis"
+              }
+            ],
+            [
+              {
+                "text": "Condensed chromatin, nuclear fragments, membrane blebs, no inflammation"
+              }
+            ],
+            [
+              {
+                "text": "Intrinsic caspase-9 route; early form p53-dependent; prominent in lymphoid tissue, germ cells, some paediatric tumours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2-sen",
+          "cells": [
+            [
+              {
+                "text": "Senescence"
+              }
+            ],
+            [
+              {
+                "text": "Flat enlarged cells, beta-galactosidase positive, alive but not dividing"
+              }
+            ],
+            [
+              {
+                "text": "p53 and p21 driven; drives late fibrosis through its secretory phenotype; may be reversible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2-necrop",
+          "cells": [
+            [
+              {
+                "text": "Necroptosis"
+              }
+            ],
+            [
+              {
+                "text": "Early membrane permeability, swollen mitochondria"
+              }
+            ],
+            [
+              {
+                "text": "Caspase-independent programmed necrosis via death receptors and RIPK-MLKL"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2-ferro",
+          "cells": [
+            [
+              {
+                "text": "Ferroptosis"
+              }
+            ],
+            [
+              {
+                "text": "Shrunken mitochondria, lipid peroxidation products"
+              }
+            ],
+            [
+              {
+                "text": "Iron-dependent; restrained by GPX4 and SLC7A11; candidate target"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2-auto",
+          "cells": [
+            [
+              {
+                "text": "Autophagy"
+              }
+            ],
+            [
+              {
+                "text": "Double-membrane vesicles, partial chromatin condensation"
+              }
+            ],
+            [
+              {
+                "text": "Lysosomal degradation; cytoprotective or cytotoxic, unsettled in radiotherapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2-necr",
+          "cells": [
+            [
+              {
+                "text": "Necrosis"
+              }
+            ],
+            [
+              {
+                "text": "Swollen organelles, ruptured membranes, necrotic mass"
+              }
+            ],
+            [
+              {
+                "text": "Unregulated; after radiotherapy from mitotic catastrophe or vascular injury"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-vessels",
+      "content": [
+        {
+          "text": "Not all of the killing is in the tumour cell. Radiation also injures "
+        },
+        {
+          "text": "endothelium and the microvasculature",
+          "bold": true
+        },
+        {
+          "text": ", and at the ablative doses used in SBRT and radiosurgery a vascular and stromal contribution to tumour death has been proposed. How large that contribution is remains contested; the argument and its counter-evidence are set out in \"SBRT radiobiology and site evidence: the high-dose LQ debate, vascular and immune effects, and liver, pancreas, prostate and kidney data\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-immuno",
+      "content": [
+        {
+          "text": "The way a cell dies also decides whether the immune system notices. Mitotic catastrophe, necroptosis and necrosis release danger signals and tumour antigens and can make the death "
+        },
+        {
+          "text": "immunogenic",
+          "bold": true
+        },
+        {
+          "text": "; classical apoptosis is quiet and tends to be tolerogenic. Radiation-induced cytoplasmic DNA activates the cGAS-STING sensor and type I interferon, the link between a dying tumour cell and a T cell response; this is developed in \"Radiation and the immune system: in situ vaccination, immunogenic cell death, cGAS-STING and the abscopal effect\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol2-q-death",
+      "questionId": "q-mol2-death"
+    },
+    {
+      "type": "question",
+      "id": "b-mol2-q-apop",
+      "questionId": "q-mol2-apop"
+    },
+    {
+      "type": "question",
+      "id": "b-mol2-q-sen",
+      "questionId": "q-mol2-sen"
+    },
+    {
+      "type": "heading",
+      "id": "h-mol2-hpv",
+      "level": 1,
+      "text": "A virus that dismantles the checkpoints: HPV",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-hpv-life",
+      "content": [
+        {
+          "text": "High-risk "
+        },
+        {
+          "text": "human papillomavirus",
+          "bold": true
+        },
+        {
+          "text": " types, chiefly "
+        },
+        {
+          "text": "HPV16 and HPV18",
+          "bold": true
+        },
+        {
+          "text": ", cause cervical, oropharyngeal and anal cancers. The virus is a small non-enveloped double-stranded circular DNA virus with no replication machinery of its own, so it must keep the host cell cycling. It enters proliferating "
+        },
+        {
+          "text": "basal keratinocytes",
+          "bold": true
+        },
+        {
+          "text": " through a microtrauma and persists as an episome; as the infected cell differentiates and moves up the epithelium the virus forces suprabasal cells to re-enter S phase to copy the viral genome, and virions are shed from the surface layer. More than 200 genotypes are known, of which a minority are high risk."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-e6e7",
+      "content": [
+        {
+          "text": "Two viral oncoproteins do the damage. "
+        },
+        {
+          "text": "E6 degrades p53",
+          "bold": true
+        },
+        {
+          "text": ", so the G1/S and G2/M checkpoints lose their controller, DNA damage no longer triggers arrest or apoptosis, and mutations accumulate. "
+        },
+        {
+          "text": "E7 degrades pRb",
+          "bold": true
+        },
+        {
+          "text": ", releasing E2F and driving S-phase entry. E7-driven loss of pRb also breaks the negative feedback that normally keeps "
+        },
+        {
+          "text": "p16 (CDKN2A)",
+          "bold": true
+        },
+        {
+          "text": " low, so p16 accumulates: that is why strong, diffuse "
+        },
+        {
+          "text": "p16 immunostaining",
+          "bold": true
+        },
+        {
+          "text": " is used as the surrogate marker of a transcriptionally active HPV infection. Integration of viral DNA into the host genome raises E6 and E7 expression, but cancers also arise with the genome still episomal."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-mol2-hpv-mn",
+      "mnemonic": "E6 eats p53, E7 eats pRb",
+      "expansion": [
+        {
+          "text": "E6",
+          "bold": true
+        },
+        {
+          "text": " to p"
+        },
+        {
+          "text": "5",
+          "bold": true
+        },
+        {
+          "text": "3, "
+        },
+        {
+          "text": "E7",
+          "bold": true
+        },
+        {
+          "text": " to p"
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "b, and the broken Rb feedback pushes "
+        },
+        {
+          "text": "p16",
+          "bold": true
+        },
+        {
+          "text": " up: the stain in the report."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-hpv-radio",
+      "content": [
+        {
+          "text": "HPV-driven head and neck cancer is "
+        },
+        {
+          "text": "more radiosensitive",
+          "bold": true
+        },
+        {
+          "text": " than HPV-negative disease, and the molecular reason sits in this chapter: cell cycle control is dismantled, so damaged cells cannot arrest properly, and double-strand break repair capacity is impaired. Add a younger, less comorbid population with fewer field-change mutations and you get the excellent locoregional control that made de-escalation worth testing. The staging consequences (AJCC 8th edition) and the de-escalation trials are in \"Oropharyngeal cancer: HPV, subsites, spread and AJCC 8th edition staging\" and \"Locally advanced head and neck cancer: HPV-positive oropharynx, de-escalation, immunotherapy and toxicity\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mol2-india-hpv",
+      "content": [
+        {
+          "text": "India has about a fifth of the world's new cervical cancers and nearly a quarter of its cervical cancer deaths (GLOBOCAN 2022), almost all HPV-driven, so this biology is not academic here. On "
+        },
+        {
+          "text": "28 February 2026 India began free, single-dose HPV vaccination of 14-year-old girls",
+          "bold": true
+        },
+        {
+          "text": " in the Universal Immunisation Programme: a 90-day national campaign, then routine immunisation days, repeated each year for the cohort turning 14. The programme vaccine is the quadrivalent "
+        },
+        {
+          "text": "Gardasil",
+          "bold": true
+        },
+        {
+          "text": " (HPV 6, 11, 16, 18), procured with Gavi support; the Indian quadrivalent vaccine "
+        },
+        {
+          "text": "CERVAVAC",
+          "bold": true
+        },
+        {
+          "text": " (Serum Institute of India) is licensed but is not the programme vaccine so far. By November 2026 about 1 crore girls had been vaccinated, roughly 87% of the annual target. The single dose rests on the WHO 2022 position and on long-term follow-up of the IARC India multicentre cohort. Screening in the national NCD programme is by "
+        },
+        {
+          "text": "visual inspection with acetic acid (VIA) for women aged 30 to 65",
+          "bold": true
+        },
+        {
+          "text": " at Ayushman Arogya Mandirs, with HPV testing preferred by WHO where it can be afforded. Oropharyngeal cancer in India remains mostly tobacco and areca-nut related rather than HPV-driven, so do not assume a p16-positive rate like the West: test, and read the stain with the clinical picture."
+        }
+      ],
+      "sources": [
+        "Ministry of Health and Family Welfare (PIB), launch of the national HPV vaccination campaign, 28 February 2026",
+        "Gavi VaccinesWork, India launches nationwide HPV vaccination, March 2026",
+        "All India Radio News, 1 crore HPV vaccine doses milestone, 21 November 2026",
+        "Ministry of Health and Family Welfare (PIB), population-based screening of women aged 30 to 65 by VIA",
+        "WHO position paper on HPV vaccines (2022): one-dose schedule",
+        "IARC India multicentre HPV vaccine cohort (Basu et al.)",
+        "GLOBOCAN 2022 (IARC Global Cancer Observatory)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol2-q-hpv",
+      "questionId": "q-mol2-hpv"
+    },
+    {
+      "type": "heading",
+      "id": "h-mol2-instability",
+      "level": 1,
+      "text": "Survivors: mutation, genomic instability and second cancers",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-mutation",
+      "content": [
+        {
+          "text": "Some cells survive with damage that was never repaired or was repaired wrongly: point mutations, deletions, translocations, aneuploidy. Directly induced radiation mutations tend to be "
+        },
+        {
+          "text": "large losses",
+          "bold": true
+        },
+        {
+          "text": ", often losing a whole gene and showing up as loss of heterozygosity, which is one reason radiation is a poor inducer of point mutations compared with many chemicals."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-instability",
+      "content": [
+        {
+          "text": "Separately, radiation can set off "
+        },
+        {
+          "text": "genomic instability",
+          "bold": true
+        },
+        {
+          "text": ": a heritable, genome-wide increase in the rate of new genetic change among the "
+        },
+        {
+          "text": "progeny",
+          "bold": true
+        },
+        {
+          "text": " of an irradiated cell, appearing many generations later. These delayed mutations are mostly point mutations and small deletions, the opposite pattern to directly induced ones. Instability is often discussed with the "
+        },
+        {
+          "text": "bystander effect",
+          "bold": true
+        },
+        {
+          "text": ", in which unirradiated neighbouring cells show damage signals, mediated by gap junctions and secreted factors. (This is a local laboratory phenomenon; the abscopal effect, regression of a distant unirradiated tumour, is immune-mediated and taught in the immune notes.)"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol2-second",
+      "content": [
+        {
+          "text": "Mutations in survivors are the mechanism behind radiation-induced "
+        },
+        {
+          "text": "second primary cancers",
+          "bold": true
+        },
+        {
+          "text": ", the risk that shapes decisions in children, in young women with lymphoma or breast cancer and in long survivors generally. Two cautions. First, "
+        },
+        {
+          "text": "there is no molecular fingerprint",
+          "bold": true
+        },
+        {
+          "text": " that proves a given tumour was caused by radiation; attribution is statistical, from latency, dose and field. Studies of childhood thyroid cancer after Chernobyl suggested non-random patterns of chromosomal damage, but nothing that identifies an individual case. Second, germline cancer-predisposition variants raise the risk: RB1 (hereditary retinoblastoma, with a marked excess of sarcomas in the field) and TP53 (Li-Fraumeni), and the repair syndromes such as ataxia telangiectasia, so these survivors need particular care. The clinical side by site sits in the late effects notes, for example \"Radiation side effects: fatigue, nervous system, fibrosis, lymphoedema, bone and hormones\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol2-q-instab",
+      "questionId": "q-mol2-instab"
+    },
+    {
+      "type": "summary",
+      "id": "b-mol2-sum",
+      "points": [
+        {
+          "id": "p-m2-engine",
+          "text": [
+            {
+              "text": "Cyclin-CDK pairs drive the cycle; pRb holds E2F until it is phosphorylated at the restriction point."
+            }
+          ]
+        },
+        {
+          "id": "p-m2-sens",
+          "text": [
+            {
+              "text": "Most sensitive in M and late G2, most resistant in late S."
+            }
+          ]
+        },
+        {
+          "id": "p-m2-g1",
+          "text": [
+            {
+              "text": "G1 checkpoint: ATM to p53 to p21, inhibiting cyclin E-CDK2; slow, transcription-dependent, often permanent."
+            }
+          ]
+        },
+        {
+          "id": "p-m2-p53",
+          "text": [
+            {
+              "text": "p53-null tumours have no G1 arrest and rely on the S and G2 checkpoints: the rationale for WEE1, CHK1 and ATR inhibitors."
+            }
+          ]
+        },
+        {
+          "id": "p-m2-s",
+          "text": [
+            {
+              "text": "Intra-S: ATM-CHK2 (and ATR-CHK1) degrade CDC25A; failure gives radioresistant DNA synthesis, as in ataxia telangiectasia."
+            }
+          ]
+        },
+        {
+          "id": "p-m2-g2",
+          "text": [
+            {
+              "text": "G2/M: CHK1 and CHK2 phosphorylate CDC25C, 14-3-3 exports it, CDK1 stays inactive. Present in every cell."
+            }
+          ]
+        },
+        {
+          "id": "p-m2-mit",
+          "text": [
+            {
+              "text": "Mitotic catastrophe is the main mode of death in solid tumours: micronuclei, giant cells, loss of clonogenicity."
+            }
+          ]
+        },
+        {
+          "id": "p-m2-apop",
+          "text": [
+            {
+              "text": "Early apoptosis is p53-dependent and matters in lymphoid and germ cells; it is not the main mode in carcinomas."
+            }
+          ]
+        },
+        {
+          "id": "p-m2-sen",
+          "text": [
+            {
+              "text": "Senescence drives late fibrosis through its secretory phenotype and may be reversible."
+            }
+          ]
+        },
+        {
+          "id": "p-m2-modes",
+          "text": [
+            {
+              "text": "Necroptosis, ferroptosis, pyroptosis and autophagy are recognised modes with drug targets but no clinical practice yet."
+            }
+          ]
+        },
+        {
+          "id": "p-m2-hpv",
+          "text": [
+            {
+              "text": "HPV E6 degrades p53 and E7 degrades pRb, which lifts p16 (the stain) and explains impaired repair and radiosensitivity."
+            }
+          ]
+        },
+        {
+          "id": "p-m2-instab",
+          "text": [
+            {
+              "text": "Radiation causes large deletions directly and delayed instability in progeny; no fingerprint identifies a radiation-induced cancer."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mol2-rb",
+      "stem": [
+        {
+          "text": "In a cell with functional pRb, which event allows entry into S phase?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Phosphorylation of pRb by cyclin-CDK complexes, releasing E2F"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Binding of p21 to cyclin E-CDK2"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Export of CDC25C from the nucleus by 14-3-3 proteins"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Degradation of cyclin B by the anaphase-promoting complex"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "p21 binding is the brake, not the accelerator: it keeps CDK2 inactive and pRb unphosphorylated, holding the cell in G1."
+            }
+          ],
+          "C": [
+            {
+              "text": "That is the G2/M checkpoint mechanism, which keeps CDK1 inactive and bars mitosis, not S-phase entry."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cyclin B destruction belongs to exit from mitosis."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Unphosphorylated "
+          },
+          {
+            "text": "pRb sequesters E2F",
+            "bold": true
+          },
+          {
+            "text": " and keeps S-phase genes silent. Cyclin D-CDK4/6 and then cyclin E-CDK2 phosphorylate pRb, E2F is freed, and the cell passes the restriction point into S phase. HPV E7 achieves the same end by degrading pRb outright, and CDK4/6 inhibitors work by preventing the phosphorylation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "pRb holds E2F; phosphorylation lets go."
+            }
+          ],
+          [
+            {
+              "text": "Restriction point equals pRb phosphorylation."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "The brake."
+            }
+          ],
+          "C": [
+            {
+              "text": "G2/M mechanism."
+            }
+          ],
+          "D": [
+            {
+              "text": "Mitotic exit."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "cell-cycle"
+      ],
+      "teaches": [
+        "b-mol2-phases",
+        "b-mol2-rb"
+      ]
+    },
+    {
+      "id": "q-mol2-g1",
+      "stem": [
+        {
+          "text": "A tumour cell line with mutant TP53 is irradiated with 4 Gy. Flow cytometry at 8 hours is compared with a p53 wild-type line. What do you expect?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "No arrest of any kind in the mutant line"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Loss of G1 arrest in the mutant line, with G2 arrest preserved"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Loss of G2 arrest in the mutant line, with G1 arrest preserved"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Identical arrest profiles, since checkpoints are p53-independent"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It is tempting to equate p53 loss with no damage response, but ATM, ATR, CHK1 and CHK2 all function and the G2 gate still closes."
+            }
+          ],
+          "C": [
+            {
+              "text": "The G2/M checkpoint does not need p53 and closes in essentially all irradiated mammalian cells, normal or malignant."
+            }
+          ],
+          "D": [
+            {
+              "text": "The G1 checkpoint runs entirely through p53, so the profiles cannot be identical."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "G1 checkpoint depends on p53",
+            "bold": true
+          },
+          {
+            "text": " (p53 to p21 to inhibition of cyclin E-CDK2), so p53-mutant cells, the majority of human tumours, show "
+          },
+          {
+            "text": "no G1 arrest",
+            "bold": true
+          },
+          {
+            "text": " and only a dose-dependent block in "
+          },
+          {
+            "text": "G2 and M",
+            "bold": true
+          },
+          {
+            "text": ". Their dependence on the remaining checkpoints is the rationale for combining WEE1, CHK1 or ATR inhibitors with radiation in p53-deficient tumours."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "No p53, no G1 arrest. Everyone still arrests in G2."
+            }
+          ],
+          [
+            {
+              "text": "p53-null plus G2 dependence equals checkpoint inhibitor rationale."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Other checkpoints work."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "G2 arrest is p53-independent."
+            }
+          ],
+          "D": [
+            {
+              "text": "G1 arrest needs p53."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "cell-cycle"
+      ],
+      "teaches": [
+        "b-mol2-g1",
+        "b-mol2-p53-loss"
+      ]
+    },
+    {
+      "id": "q-mol2-g2",
+      "stem": [
+        {
+          "text": "Which molecular event keeps an irradiated cell out of mitosis at the G2/M checkpoint?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "p21 inhibits cyclin E-CDK2"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "CDC25A is degraded, slowing replication origin firing"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "CDC25C is phosphorylated by CHK1 and CHK2, bound by 14-3-3 and exported, so CDK1 stays phosphorylated"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The spindle assembly checkpoint holds metaphase until kinetochores attach"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That is the G1 checkpoint output, and it depends on p53."
+            }
+          ],
+          "B": [
+            {
+              "text": "CDC25A degradation is the intra-S checkpoint, which slows DNA synthesis rather than barring mitosis."
+            }
+          ],
+          "D": [
+            {
+              "text": "The spindle assembly checkpoint acts inside mitosis, after entry; it is a separate control from the G2 gate."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Mitotic entry needs "
+          },
+          {
+            "text": "cyclin B-CDK1",
+            "bold": true
+          },
+          {
+            "text": " to be dephosphorylated by "
+          },
+          {
+            "text": "CDC25C",
+            "bold": true
+          },
+          {
+            "text": ". After irradiation ATM and ATR activate "
+          },
+          {
+            "text": "CHK2 and CHK1",
+            "bold": true
+          },
+          {
+            "text": ", which phosphorylate CDC25C; "
+          },
+          {
+            "text": "14-3-3",
+            "bold": true
+          },
+          {
+            "text": " proteins bind and export it, so CDK1 remains inhibitory-phosphorylated and the cell cannot enter mitosis. WEE1 puts that inhibitory phosphate on, which is why WEE1 inhibitors abolish the arrest."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "CHK phosphorylates CDC25C, 14-3-3 removes it, CDK1 stays off."
+            }
+          ],
+          [
+            {
+              "text": "WEE1 on, CDC25 off: the G2 switch."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "G1 output."
+            }
+          ],
+          "B": [
+            {
+              "text": "Intra-S output."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Inside mitosis, separate control."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "radiobiology",
+        "cell-cycle"
+      ],
+      "teaches": [
+        "b-mol2-g2",
+        "b-mol2-cdk"
+      ]
+    },
+    {
+      "id": "q-mol2-death",
+      "stem": [
+        {
+          "text": "A squamous carcinoma treated to 70 Gy regresses slowly over three months, while biopsies during treatment show giant multinucleate cells and micronuclei. Which mode of cell death does this describe?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Early p53-dependent apoptosis"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Mitotic catastrophe"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Ferroptosis"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Autophagic cell death"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Early apoptosis is fast and silent on morphology within hours, and it dominates in lymphoid and germ cells, not in squamous carcinoma."
+            }
+          ],
+          "C": [
+            {
+              "text": "Ferroptosis is defined by iron-dependent lipid peroxidation and shrunken mitochondria, not by giant cells and micronuclei."
+            }
+          ],
+          "D": [
+            {
+              "text": "Autophagy shows double-membrane vesicles and has an unsettled role; it does not produce multinucleate giant cells."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Giant multinucleate cells and "
+          },
+          {
+            "text": "micronuclei",
+            "bold": true
+          },
+          {
+            "text": " containing unrepaired chromosome fragments are the signature of "
+          },
+          {
+            "text": "mitotic catastrophe",
+            "bold": true
+          },
+          {
+            "text": ", the dominant mode of radiation death in solid tumours. The cell passes through one or a few divisions before chromosome missegregation ends its clonogenicity, which is why regression is slow even when the tumour is already sterilised."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Micronuclei and giant cells mean mitotic catastrophe."
+            }
+          ],
+          [
+            {
+              "text": "Slow regression does not mean failure."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Hours, and lymphoid tissue."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lipid peroxidation, different morphology."
+            }
+          ],
+          "D": [
+            {
+              "text": "Vesicles, unsettled role."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "cell-death"
+      ],
+      "teaches": [
+        "b-mol2-mitotic",
+        "b-mol2-death-table"
+      ]
+    },
+    {
+      "id": "q-mol2-apop",
+      "stem": [
+        {
+          "text": "Why does a low-grade lymphoma often respond within days to 4 Gy in 2 fractions, while a squamous carcinoma needs 70 Gy over seven weeks?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Lymphoma cells have a lower alpha/beta ratio"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Lymphoid cells readily undergo early p53-dependent apoptosis, so they die before mitosis"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Lymphoma cells have no DNA repair pathways"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Lymphomas are better oxygenated, so the oxygen enhancement ratio is higher"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A low alpha/beta would predict sensitivity to large fractions, not a dramatic response to a very small total dose, and indolent lymphoma is not characterised that way."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lymphoid cells repair DNA normally; it is their death programme, not their repair, that is unusual."
+            }
+          ],
+          "D": [
+            {
+              "text": "Oxygenation influences the dose needed, but no degree of oxygenation explains a 4 Gy response in one tumour and a 70 Gy requirement in another."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Lymphoid and haematopoietic cells, germ cells and some paediatric tumours die by "
+          },
+          {
+            "text": "early (premitotic), p53-dependent apoptosis",
+            "bold": true
+          },
+          {
+            "text": " within hours of irradiation, so very low doses clear them. Most carcinomas die by mitotic catastrophe after several divisions, which needs far more dose and shows itself slowly. The palliative 2 x 2 Gy schedule for indolent lymphoma rests on this biology (24 Gy remains the curative dose)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Lymphoid cells apoptose early; carcinomas die at mitosis."
+            }
+          ],
+          [
+            {
+              "text": "4 Gy in 2 works because of how the cell dies."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the explanation."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Repair is intact."
+            }
+          ],
+          "D": [
+            {
+              "text": "Does not explain the scale."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          },
+          {
+            "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th edition"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "cell-death",
+        "lymphoma"
+      ],
+      "teaches": [
+        "b-mol2-apoptosis"
+      ]
+    },
+    {
+      "id": "q-mol2-sen",
+      "stem": [
+        {
+          "text": "Which mode of radiation response contributes most directly to late radiation fibrosis in normal tissue?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Apoptosis of parenchymal cells"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cellular senescence with its secretory phenotype"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Pyroptosis of infiltrating macrophages"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Mitotic catastrophe of endothelial cells"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Apoptosis removes cells cleanly and without inflammation, which is the opposite of the sustained signalling that builds fibrosis."
+            }
+          ],
+          "C": [
+            {
+              "text": "Pyroptosis is inflammatory and real, but it is not the established driver of the chronic matrix deposition of radiation fibrosis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Endothelial loss contributes to late injury, but the fibrotic programme itself is driven by persisting, secreting cells rather than by cells that have died at mitosis."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Senescent",
+            "bold": true
+          },
+          {
+            "text": " fibroblasts, endothelial cells and epithelial cells survive, stop dividing and keep secreting cytokines, growth factors and matrix modifiers (the senescence-associated secretory phenotype), with TGF-beta prominent. That sustained signalling, not cell loss, drives collagen deposition and late fibrosis."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Fibrosis is driven by cells that will not die and will not stop talking."
+            }
+          ],
+          [
+            {
+              "text": "Senescence plus TGF-beta equals fibrosis."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Clean removal, no inflammation."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the established driver."
+            }
+          ],
+          "D": [
+            {
+              "text": "Contributes to injury, not the fibrotic programme."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-mol2-senescence",
+        "b-mol2-death-table"
+      ]
+    },
+    {
+      "id": "q-mol2-hpv",
+      "stem": [
+        {
+          "text": "A p16-positive oropharyngeal carcinoma is said to be more radiosensitive than a p16-negative one. Which molecular explanation is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "E6 degrades pRb and E7 degrades p53, which increases apoptosis"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "E6 degrades p53 and E7 degrades pRb, leaving dysregulated cell cycle control and impaired double-strand break repair"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "HPV integration increases homologous recombination capacity"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "p16 overexpression directly scavenges free radicals"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The partners are the right pair but the wrong way round: E6 acts on p53, E7 on pRb. The mnemonic is E6 to p53, E7 to pRb."
+            }
+          ],
+          "C": [
+            {
+              "text": "Integration raises E6 and E7 expression; HPV-driven cancers show impaired, not enhanced, double-strand break repair."
+            }
+          ],
+          "D": [
+            {
+              "text": "p16 is a CDK4/6 inhibitor used as a surrogate marker; it has no radical scavenging function."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "E6 degrades p53",
+            "bold": true
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "E7 degrades pRb",
+            "bold": true
+          },
+          {
+            "text": ". Cell cycle control is dismantled, so damaged cells cannot arrest properly, and double-strand break repair capacity is reduced; together with a younger, less field-damaged population this gives the high locoregional control that prompted de-escalation trials. The broken pRb feedback also lifts "
+          },
+          {
+            "text": "p16",
+            "bold": true
+          },
+          {
+            "text": ", the stain used as the surrogate for active HPV infection."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "E6 to p53, E7 to pRb, p16 up on the stain."
+            }
+          ],
+          [
+            {
+              "text": "Broken checkpoints and poorer repair equal radiosensitivity."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Partners reversed."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Repair is impaired, not enhanced."
+            }
+          ],
+          "D": [
+            {
+              "text": "p16 is a marker, not a scavenger."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "hpv",
+        "head-neck"
+      ],
+      "teaches": [
+        "b-mol2-e6e7",
+        "b-mol2-hpv-radio"
+      ]
+    },
+    {
+      "id": "q-mol2-instab",
+      "stem": [
+        {
+          "text": "A patient asks whether a tumour found 18 years after mantle field radiotherapy can be proved to have been caused by the radiation. What is the accurate answer?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Yes, a radiation-specific mutational signature identifies such tumours"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "No molecular fingerprint exists; attribution rests on latency, dose and the treated volume"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Yes, because radiation-induced cancers always show loss of heterozygosity at TP53"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No, because radiation does not cause second cancers"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Sequencing of radiation-associated second cancers has found an excess of small deletions and balanced structural changes, but these are group patterns; no signature attributes an individual tumour to radiation."
+            }
+          ],
+          "C": [
+            {
+              "text": "Directly induced radiation mutations do tend to be large deletions showing loss of heterozygosity, which is a population-level pattern and not diagnostic in one patient."
+            }
+          ],
+          "D": [
+            {
+              "text": "Radiation-induced second cancers are well established, which is exactly why the question is asked."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Attribution is "
+          },
+          {
+            "text": "statistical, not molecular",
+            "bold": true
+          },
+          {
+            "text": ": a long latency, a plausible dose and a tumour arising in or at the edge of the treated volume. Radiation causes large deletions directly and delayed "
+          },
+          {
+            "text": "genomic instability",
+            "bold": true
+          },
+          {
+            "text": " in the progeny of irradiated cells, but studies, including the childhood thyroid cancers after Chernobyl, have found no fingerprint that marks an individual cancer as radiation-induced."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Latency, dose, field: no fingerprint."
+            }
+          ],
+          [
+            {
+              "text": "Direct mutations are large losses; delayed instability gives point mutations."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No accepted signature."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "A population pattern, not diagnostic."
+            }
+          ],
+          "D": [
+            {
+              "text": "Second cancers are real."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "late-effects"
+      ],
+      "teaches": [
+        "b-mol2-mutation",
+        "b-mol2-instability"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mol2-cyclins",
+      "front": [
+        {
+          "text": "Which cyclin-CDK pairs drive each transition?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cyclin D-CDK4/6 in early G1, cyclin E-CDK2 at G1/S, cyclin A-CDK2 through S, cyclin B-CDK1 into mitosis."
+        }
+      ],
+      "sourceBlockId": "b-mol2-phases",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-rb",
+      "front": [
+        {
+          "text": "What does pRb do at the restriction point?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Unphosphorylated pRb holds E2F shut; phosphorylation by cyclin-CDK releases E2F and S-phase genes switch on."
+        }
+      ],
+      "sourceBlockId": "b-mol2-rb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-sens",
+      "front": [
+        {
+          "text": "Most and least radiosensitive phases of the cycle?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Most sensitive in mitosis and late G2; most resistant in late S."
+        }
+      ],
+      "sourceBlockId": "b-mol2-sensitivity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-g1",
+      "front": [
+        {
+          "text": "The G1 checkpoint in one chain?"
+        }
+      ],
+      "back": [
+        {
+          "text": "ATM stabilises p53, p53 transcribes p21, p21 inhibits cyclin E-CDK2, pRb stays unphosphorylated."
+        }
+      ],
+      "sourceBlockId": "b-mol2-g1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-p53",
+      "front": [
+        {
+          "text": "What happens to the checkpoints when p53 is lost?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No G1 arrest at all; only a dose-dependent G2 and M block. The tumour then depends on the S and G2 checkpoints."
+        }
+      ],
+      "sourceBlockId": "b-mol2-p53-loss",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-s",
+      "front": [
+        {
+          "text": "The intra-S checkpoint, and the defect that reveals it?"
+        }
+      ],
+      "back": [
+        {
+          "text": "ATM-CHK2 (and ATR-CHK1) degrade CDC25A so CDK2 stays off; failure gives radioresistant DNA synthesis, as in ataxia telangiectasia."
+        }
+      ],
+      "sourceBlockId": "b-mol2-s",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-g2",
+      "front": [
+        {
+          "text": "The G2/M checkpoint in one chain?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CHK1 and CHK2 phosphorylate CDC25C, 14-3-3 exports it from the nucleus, CDK1 stays inhibitory-phosphorylated, mitosis is barred."
+        }
+      ],
+      "sourceBlockId": "b-mol2-g2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-g2-univ",
+      "front": [
+        {
+          "text": "Which checkpoint operates in every mammalian cell after irradiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "G2/M. The G1 checkpoint needs p53 and is absent in most tumours."
+        }
+      ],
+      "sourceBlockId": "b-mol2-g2-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-mit",
+      "front": [
+        {
+          "text": "Signature of mitotic catastrophe?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Giant multinucleate cells, chromosome bridges and micronuclei after one or a few divisions; the main mode of death in solid tumours."
+        }
+      ],
+      "sourceBlockId": "b-mol2-mitotic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-clono",
+      "front": [
+        {
+          "text": "What counts as cell death in radiotherapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Loss of clonogenicity: the cell can no longer form a colony, whether or not it is still metabolically alive."
+        }
+      ],
+      "sourceBlockId": "b-mol2-clono-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-apop",
+      "front": [
+        {
+          "text": "Early versus late radiation apoptosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Early (premitotic): within hours, p53-dependent, direct from DNA damage, prominent in lymphoid and germ cells. Late (postmitotic): after a failed mitosis, one outcome of lethal chromosome aberrations."
+        }
+      ],
+      "sourceBlockId": "b-mol2-apoptosis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-sen",
+      "front": [
+        {
+          "text": "Why does senescence matter in normal tissue?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Senescent cells stay alive and secrete cytokines and growth factors (TGF-beta among them), driving late fibrosis; senescence may also be reversible."
+        }
+      ],
+      "sourceBlockId": "b-mol2-senescence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-modes",
+      "front": [
+        {
+          "text": "Name the other regulated modes of radiation cell death."
+        }
+      ],
+      "back": [
+        {
+          "text": "Necroptosis (caspase-independent, death receptors, RIPK-MLKL), ferroptosis (iron-dependent lipid peroxidation, restrained by GPX4 and SLC7A11), pyroptosis (gasdermin, inflammatory) and autophagy (protective or lethal, unsettled)."
+        }
+      ],
+      "sourceBlockId": "b-mol2-other",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-immuno",
+      "front": [
+        {
+          "text": "Which deaths are immunogenic?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mitotic catastrophe, necroptosis and necrosis release danger signals and antigens; classical apoptosis is quiet and tolerogenic."
+        }
+      ],
+      "sourceBlockId": "b-mol2-immuno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-hpv-types",
+      "front": [
+        {
+          "text": "Which HPV types cause most HPV-driven cancers, and which cells do they infect?"
+        }
+      ],
+      "back": [
+        {
+          "text": "HPV16 and HPV18, infecting proliferating basal keratinocytes through a microtrauma."
+        }
+      ],
+      "sourceBlockId": "b-mol2-hpv-life",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-e6e7",
+      "front": [
+        {
+          "text": "What do HPV E6 and E7 do?"
+        }
+      ],
+      "back": [
+        {
+          "text": "E6 degrades p53, E7 degrades pRb; the broken pRb feedback raises p16, the surrogate stain for active HPV infection."
+        }
+      ],
+      "sourceBlockId": "b-mol2-e6e7",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-hpv-rad",
+      "front": [
+        {
+          "text": "Why is HPV-driven head and neck cancer more radiosensitive?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dismantled cell cycle control and impaired double-strand break repair, in a younger population with less field change."
+        }
+      ],
+      "sourceBlockId": "b-mol2-hpv-radio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-mut",
+      "front": [
+        {
+          "text": "What kind of mutations does radiation cause directly?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mostly large deletions, often losing a whole gene and showing loss of heterozygosity, rather than point mutations."
+        }
+      ],
+      "sourceBlockId": "b-mol2-mutation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-instab",
+      "front": [
+        {
+          "text": "What is radiation-induced genomic instability?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A heritable, genome-wide rise in the rate of new genetic change in the progeny of an irradiated cell, appearing generations later, mostly as point mutations and small deletions."
+        }
+      ],
+      "sourceBlockId": "b-mol2-instability",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol2-second",
+      "front": [
+        {
+          "text": "Can a second cancer be proved to be radiation-induced?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. There is no molecular fingerprint; attribution rests on latency, dose and the treated volume."
+        }
+      ],
+      "sourceBlockId": "b-mol2-second",
+      "kind": "manual"
+    }
+  ]
+}

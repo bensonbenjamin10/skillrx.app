@@ -1,0 +1,1587 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ai-contouring-planning",
+    "title": "AI auto-contouring, knowledge-based planning and AI in radiotherapy QA",
+    "book": "perez-brady-8e",
+    "chapter": 32,
+    "order": 2,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Auto-contouring",
+      "Auto-segmentation",
+      "Dice similarity coefficient",
+      "Knowledge-based planning",
+      "RapidPlan",
+      "TotalSegmentator",
+      "Automated treatment planning"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2156,
+      "to": 2209
+    },
+    "guidelines": [
+      "AI in radiotherapy: recommendations for implementation and QA (Vandewinckele, Radiother Oncol 2020)",
+      "Auto-segmentation evaluation metrics review (Sherer, Radiother Oncol 2021)",
+      "AAPM TG-218: Tolerance limits for IMRT verification QA (Miften, Med Phys 2018)",
+      "AAPM TG-263: Standardizing nomenclatures in radiation oncology (Mayo, IJROBP 2018)",
+      "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011: Radiation Therapy Sources, Equipment and Installations"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-aic-dice",
+    "q-aic-kbp"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-aic-contour",
+      "level": 1,
+      "text": "Auto-contouring: how it works and what it can and cannot do",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-aic-why",
+      "content": [
+        {
+          "text": "Contouring is slow and "
+        },
+        {
+          "text": "varies between observers",
+          "bold": true
+        },
+        {
+          "text": ", even among experienced radiation oncologists, and the variation shows up in plan quality and can change outcomes. Consensus atlases and teaching reduce it but do not remove it. Auto-contouring aims at both problems: "
+        },
+        {
+          "text": "time",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "consistency",
+          "bold": true
+        },
+        {
+          "text": ". The clinician's job shifts from drawing every slice to "
+        },
+        {
+          "text": "reviewing and editing",
+          "bold": true
+        },
+        {
+          "text": " what the software proposes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aic-atlas-dl",
+      "caption": "Atlas-based versus deep-learning auto-contouring (our comparison)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Atlas-based (older)",
+        "Deep learning (current)"
+      ],
+      "rows": [
+        {
+          "id": "r-aic-atlas-dl-1",
+          "cells": [
+            [
+              {
+                "text": "How it works"
+              }
+            ],
+            [
+              {
+                "text": "Deforms one or more stored, already-contoured reference scans onto the new CT and carries their contours across"
+              }
+            ],
+            [
+              {
+                "text": "A trained network (usually a U-Net variant) labels each voxel of the new scan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-atlas-dl-2",
+          "cells": [
+            [
+              {
+                "text": "Speed"
+              }
+            ],
+            [
+              {
+                "text": "Minutes; slower with multiple atlases"
+              }
+            ],
+            [
+              {
+                "text": "Seconds to about a minute"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-atlas-dl-3",
+          "cells": [
+            [
+              {
+                "text": "Weak points"
+              }
+            ],
+            [
+              {
+                "text": "Fails when anatomy differs from the atlas: big tumours, post-operative changes, unusual body habitus; low-contrast organs"
+              }
+            ],
+            [
+              {
+                "text": "Fails on inputs unlike its training data: other scanners, contrast phases, implants, rare anatomy; errors can look plausible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-atlas-dl-4",
+          "cells": [
+            [
+              {
+                "text": "Editing needed"
+              }
+            ],
+            [
+              {
+                "text": "Often substantial"
+              }
+            ],
+            [
+              {
+                "text": "Usually less, mainly at organ ends and low-contrast borders"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-atlas-dl-5",
+          "cells": [
+            [
+              {
+                "text": "What the user must know"
+              }
+            ],
+            [
+              {
+                "text": "Which atlases are in the library"
+              }
+            ],
+            [
+              {
+                "text": "What data it was trained on, whose contouring style, and its intended use"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aic-oar-target",
+      "content": [
+        {
+          "text": "OARs are easier than targets.",
+          "bold": true
+        },
+        {
+          "text": " An organ has visible edges and a consensus definition, so expert contours agree well and a model can learn them. A "
+        },
+        {
+          "text": "GTV",
+          "bold": true
+        },
+        {
+          "text": " depends on information outside the planning CT (endoscopy, examination, MRI, PET, biopsy). A "
+        },
+        {
+          "text": "CTV",
+          "bold": true
+        },
+        {
+          "text": " depends on clinical judgement about microscopic spread, guideline choice and institutional style. Models for nodal CTVs and some GTVs (for example brain metastases on multi-sequence MRI) are improving, but target contours from AI need the "
+        },
+        {
+          "text": "closest review",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aic-total",
+      "content": [
+        {
+          "text": "Open tools now segment the whole body. "
+        },
+        {
+          "text": "TotalSegmentator",
+          "bold": true
+        },
+        {
+          "text": ", an open-source nnU-Net model trained on about "
+        },
+        {
+          "text": "1,200 CT scans",
+          "bold": true
+        },
+        {
+          "text": " including planning CTs, labels "
+        },
+        {
+          "text": "over 100 structures",
+          "bold": true
+        },
+        {
+          "text": " (the 2023 paper segmented 104: organs, bones, muscles and vessels; version 2 lists 117). Fine-grained structures that no one had time to draw before, such as "
+        },
+        {
+          "text": "cardiac substructures",
+          "bold": true
+        },
+        {
+          "text": " like the left anterior descending artery, or lung lobes, can now be contoured routinely and optimised against, which matters as evidence links substructure dose to toxicity."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aic-intended",
+      "content": [
+        {
+          "text": "Before using a model, know "
+        },
+        {
+          "text": "what it learned from",
+          "bold": true
+        },
+        {
+          "text": ". Was it trained on real clinical contours with their natural variation, or on contours drawn to a published atlas? For which sites, scanners, contrast phases and patient groups? Proposals for an "
+        },
+        {
+          "text": "\"AI label\"",
+          "bold": true
+        },
+        {
+          "text": ", like a drug label, would state training data, intended use and known failure modes; few products publish this yet. A model trained to RTOG definitions will not match a department that follows a different atlas, and the mismatch is not an error of the model."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aic-review-pearl",
+      "content": [
+        {
+          "text": "You sign the contour, not the software.",
+          "bold": true
+        },
+        {
+          "text": " Auto-contours are a first draft. The clinician who approves them carries the responsibility, so review every slice of every target and every OAR near the high-dose region."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aic-target",
+      "questionId": "q-aic-target"
+    },
+    {
+      "type": "question",
+      "id": "b-q-aic-atlas",
+      "questionId": "q-aic-atlas"
+    },
+    {
+      "type": "heading",
+      "id": "h-aic-metrics",
+      "level": 1,
+      "text": "Judging an auto-contour: Dice and beyond",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-aic-metric-table",
+      "caption": "Metrics for comparing an auto-contour (A) with a reference contour (B) (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Metric",
+        "What it measures",
+        "Reading it"
+      ],
+      "rows": [
+        {
+          "id": "r-aic-metric-table-1",
+          "cells": [
+            [
+              {
+                "text": "Dice similarity coefficient (DSC)"
+              }
+            ],
+            [
+              {
+                "text": "Overlap: 2 times the shared volume divided by the sum of the two volumes"
+              }
+            ],
+            [
+              {
+                "text": "0 = no overlap, 1 = identical; large organs score high easily, small or thin ones (chiasm, cochlea) score low even when close"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-metric-table-2",
+          "cells": [
+            [
+              {
+                "text": "Jaccard index"
+              }
+            ],
+            [
+              {
+                "text": "Shared volume divided by the combined volume"
+              }
+            ],
+            [
+              {
+                "text": "Lower than Dice for the same pair (equal only at 0 and 1)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-metric-table-3",
+          "cells": [
+            [
+              {
+                "text": "Hausdorff distance (HD), 95th percentile HD"
+              }
+            ],
+            [
+              {
+                "text": "The largest gap between the two surfaces (95th percentile ignores the worst 5% of points)"
+              }
+            ],
+            [
+              {
+                "text": "In mm; catches a stray island or a missed tip that Dice hides"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-metric-table-4",
+          "cells": [
+            [
+              {
+                "text": "Mean surface distance"
+              }
+            ],
+            [
+              {
+                "text": "Average gap between surfaces"
+              }
+            ],
+            [
+              {
+                "text": "In mm; a summary of edge agreement"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-metric-table-5",
+          "cells": [
+            [
+              {
+                "text": "Surface Dice"
+              }
+            ],
+            [
+              {
+                "text": "Share of the surface lying within a set tolerance (for example 1 to 3 mm)"
+              }
+            ],
+            [
+              {
+                "text": "Closer to how a clinician judges an edge"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-metric-table-6",
+          "cells": [
+            [
+              {
+                "text": "Added path length"
+              }
+            ],
+            [
+              {
+                "text": "Length of contour the clinician had to redraw"
+              }
+            ],
+            [
+              {
+                "text": "Tracks editing time better than overlap"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-metric-table-7",
+          "cells": [
+            [
+              {
+                "text": "Dosimetric difference"
+              }
+            ],
+            [
+              {
+                "text": "Change in DVH metrics when the plan is evaluated on A instead of B"
+              }
+            ],
+            [
+              {
+                "text": "What matters to the patient"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-aic-overlay-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "7865989ae3eb5d34ee326beb84d3e3fb76fbdbcb6b9f6fdabe2f598fa1709bc3",
+        "width": 794,
+        "height": 444
+      },
+      "alt": "Four planning CT panels with two sets of coloured outlines on each organ: an axial upper-abdomen slice with stomach, duodenum, kidneys and bowel bag; a coronal view of the bowel bag; an axial pelvic slice with genitalia, femora and rectum; and an axial slice with the bladder and femoral heads filled in colour.",
+      "caption": "Deep-learning contours laid over manual ones on a cervix planning CT. Where the outlines sit almost on top of each other (kidneys, femora) Dice is high; look instead at the ends and thin borders, such as duodenum and bowel bag edges, where small gaps change the dose to the organ.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Auto-segmented and manual OAR contours on a pelvic and abdominal planning CT (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13373109/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: J Egypt Natl Canc Inst 2026;38:46, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-aic-dice-limits",
+      "content": [
+        {
+          "text": "A high Dice is not a good contour.",
+          "bold": true
+        },
+        {
+          "text": " Dice compares the model with one reference contour, which may itself be wrong or follow a different guideline. It is dominated by volume, so a large organ reaches 0.9 while missing its clinically important tip, and a 2 mm shift in a small organ drops it sharply. It also ignores information the contour should have used (PET, endoscopy, examination). Judge a model by "
+        },
+        {
+          "text": "geometry and dosimetry together",
+          "bold": true
+        },
+        {
+          "text": ", and best by "
+        },
+        {
+          "text": "clinical acceptability and editing time",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aic-commission",
+      "content": [
+        {
+          "text": "Commissioning follows the same logic as any planning tool. Test the model on "
+        },
+        {
+          "text": "your own",
+          "bold": true
+        },
+        {
+          "text": " recent cases (include the hard ones: post-operative anatomy, large tumours, implants), compare with your clinicians' contours using geometric and dosimetric measures, record failure modes, write a local review protocol, and repeat the test after "
+        },
+        {
+          "text": "every software update",
+          "bold": true
+        },
+        {
+          "text": ". Ongoing QA samples cases, tracks edit rates, and watches for drift when scanners, protocols or the patient mix change. Published recommendations (for example Vandewinckele and colleagues, 2020) set out this process."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aic-automation-trap",
+      "title": "Where people go wrong: automation bias",
+      "content": [
+        {
+          "text": "When a contour arrives looking finished, reviewers check less carefully and accept errors they would never have drawn themselves. The danger grows with a good model, because rare errors become unexpected. "
+        },
+        {
+          "text": "Review auto-contours as actively as a junior's",
+          "bold": true
+        },
+        {
+          "text": ", with a fixed order and attention to the slices where models fail: organ ends, near implants, after surgery and where tumour abuts the organ."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aic-qa-ai",
+      "content": [
+        {
+          "text": "Manual review of every auto-contour is costly, so "
+        },
+        {
+          "text": "AI-based contour QA",
+          "bold": true
+        },
+        {
+          "text": " is being developed: a second model flags slices or structures where the first one is likely wrong, so attention goes where it is needed. Future target models may draw on pathology, radiology and operative reports to define post-operative CTVs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aic-dice",
+      "questionId": "q-aic-dice"
+    },
+    {
+      "type": "question",
+      "id": "b-q-aic-update",
+      "questionId": "q-aic-update"
+    },
+    {
+      "type": "heading",
+      "id": "h-aic-planning",
+      "level": 1,
+      "text": "Knowledge-based and AI treatment planning",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-aic-plan-var",
+      "content": [
+        {
+          "text": "Manual inverse planning is trial and error: the planner adjusts objectives and priorities until the plan meets the clinician's goals. Plan quality therefore depends on the planner's skill and time, and it "
+        },
+        {
+          "text": "varies within and between centres",
+          "bold": true
+        },
+        {
+          "text": ". Rule-based automation (scripts, protocol templates, automatic objective tuning) reduces some variation; learned methods aim to set the target of the optimisation from data."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-aic-two-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "b-aic-two-steps-i1",
+          "text": [
+            {
+              "text": "Predict the achievable dose.",
+              "bold": true
+            },
+            {
+              "text": " From the patient's CT and contours, estimate what a good plan could achieve: DVH points, a whole DVH, or a full 3D dose distribution."
+            }
+          ]
+        },
+        {
+          "id": "b-aic-two-steps-i2",
+          "text": [
+            {
+              "text": "Make it deliverable.",
+              "bold": true
+            },
+            {
+              "text": " Turn that prediction into objectives for the optimiser, or directly into fluence maps and machine parameters (MLC, monitor units, arcs), then calculate the true dose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aic-kbp",
+      "content": [
+        {
+          "text": "Knowledge-based planning (KBP)",
+          "bold": true
+        },
+        {
+          "text": " is the established clinical form of step 1. A model is trained on a library of previous good plans for one site. For a new patient it uses geometry, chiefly how much of each OAR lies at each distance from the target, to "
+        },
+        {
+          "text": "predict an achievable DVH band for every OAR",
+          "bold": true
+        },
+        {
+          "text": ", then sets optimisation objectives from it. The commercial example is RapidPlan in Eclipse. Benefits shown in planning studies: "
+        },
+        {
+          "text": "more consistent plans",
+          "bold": true
+        },
+        {
+          "text": ", fewer poor outliers, shorter planning and a reference to judge a manual plan against."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aic-kbp-limits",
+      "caption": "Where knowledge-based planning goes wrong (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Why",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-aic-kbp-limits-1",
+          "cells": [
+            [
+              {
+                "text": "Model only as good as its library"
+              }
+            ],
+            [
+              {
+                "text": "Suboptimal plans in the library teach suboptimal targets"
+              }
+            ],
+            [
+              {
+                "text": "Curate: use the best plans, remove outliers, re-train as practice improves"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-kbp-limits-2",
+          "cells": [
+            [
+              {
+                "text": "Out-of-scope patient"
+              }
+            ],
+            [
+              {
+                "text": "Unusual anatomy, different prescription or fractionation, new technique"
+              }
+            ],
+            [
+              {
+                "text": "Check that the case resembles the training set; plan manually if not"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-kbp-limits-3",
+          "cells": [
+            [
+              {
+                "text": "Site and technique specific"
+              }
+            ],
+            [
+              {
+                "text": "A prostate VMAT model does not transfer to head and neck or protons"
+              }
+            ],
+            [
+              {
+                "text": "One model per site, technique and dose schedule"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aic-kbp-limits-4",
+          "cells": [
+            [
+              {
+                "text": "Conservative by design"
+              }
+            ],
+            [
+              {
+                "text": "Predicts what was achieved, not what is possible"
+              }
+            ],
+            [
+              {
+                "text": "Push beyond the prediction where clinically useful"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aic-dl-dose",
+      "content": [
+        {
+          "text": "Deep-learning dose prediction",
+          "bold": true
+        },
+        {
+          "text": " predicts the whole "
+        },
+        {
+          "text": "3D dose",
+          "bold": true
+        },
+        {
+          "text": " from contours and CT, and has matched clinical DVH metrics within a few per cent in prostate and lung studies. "
+        },
+        {
+          "text": "Pareto-front prediction",
+          "bold": true
+        },
+        {
+          "text": " shows the trade-off options (more parotid sparing for slightly less target coverage) so the clinician chooses before planning starts. Further models predict "
+        },
+        {
+          "text": "fluence maps and machine parameters",
+          "bold": true
+        },
+        {
+          "text": ", cutting an optimisation that takes minutes to well under a second, and choose "
+        },
+        {
+          "text": "beam angles",
+          "bold": true
+        },
+        {
+          "text": " per patient instead of a fixed template. These remain mostly research."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aic-rl-proton",
+      "content": [
+        {
+          "text": "Reinforcement learning",
+          "bold": true
+        },
+        {
+          "text": ", the method behind game-playing AI, treats planning as a sequence of decisions: adjust a parameter, see the plan, get a reward. In retrospective studies it tuned planning parameters for external beam and "
+        },
+        {
+          "text": "HDR cervix brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " as well as or better than human planners. In "
+        },
+        {
+          "text": "protons",
+          "bold": true
+        },
+        {
+          "text": ", a U-Net trained to correct fast pencil-beam dose toward "
+        },
+        {
+          "text": "Monte Carlo",
+          "bold": true
+        },
+        {
+          "text": " accuracy improves calculation in heterogeneous regions without Monte Carlo's run time."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-aic-india-plan",
+      "content": [
+        {
+          "text": "Indian departments treat many patients per linac with few dosimetrists and physicists, and a large share of plans are head and neck and cervix, the sites where contouring and IMRT/VMAT planning take longest. Auto-contouring and KBP can raise "
+        },
+        {
+          "text": "consistency",
+          "bold": true
+        },
+        {
+          "text": " between busy shifts and between centres, which the chapter names as a benefit for resource-limited settings. Two cautions: models trained abroad must be tested on "
+        },
+        {
+          "text": "Indian patients",
+          "bold": true
+        },
+        {
+          "text": " (body habitus, advanced tumour bulk, local contouring conventions), and the time saved should go into review, not into skipping it. AERB's radiotherapy safety code requires a QA programme run by qualified medical physicists; it has no AI-specific rule, so commission and check AI tools within that programme."
+        }
+      ],
+      "sources": [
+        "Perez & Brady 8e, chapter 32",
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011: Radiation Therapy Sources, Equipment and Installations",
+        "ICMR Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare, 2023"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aic-kbp",
+      "questionId": "q-aic-kbp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-aic-proton",
+      "questionId": "q-aic-proton"
+    },
+    {
+      "type": "heading",
+      "id": "h-aic-qa",
+      "level": 1,
+      "text": "AI in peer review and quality assurance",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-aic-peer",
+      "content": [
+        {
+          "text": "Prospective "
+        },
+        {
+          "text": "peer review",
+          "bold": true
+        },
+        {
+          "text": " of contours and plans before treatment is a core quality measure, but humans miss errors. AI can help in two ways: run auto-contouring and auto-planning silently in the background and "
+        },
+        {
+          "text": "flag cases where the clinical version differs",
+          "bold": true
+        },
+        {
+          "text": " from the AI version, or learn from historical data what an outlier looks like and flag it directly. The reverse also holds: as AI produces more of the plan, QA must be designed so humans can "
+        },
+        {
+          "text": "catch AI errors",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aic-psqa",
+      "content": [
+        {
+          "text": "Patient-specific QA.",
+          "bold": true
+        },
+        {
+          "text": " Automated chart checks long used hand-written rules; learned models now flag rare errors in plan parameters. Measurement-based IMRT/VMAT QA is required to show that a plan delivers what was planned. Models that "
+        },
+        {
+          "text": "predict the gamma passing rate",
+          "bold": true
+        },
+        {
+          "text": " from plan complexity could focus measurement on plans likely to fail, but they are still developmental and tested in few centres, so they do not replace measurement. See \"QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aic-machine",
+      "content": [
+        {
+          "text": "Machine QA",
+          "bold": true
+        },
+        {
+          "text": " generates years of well-recorded data, ideal for learning. Models have predicted "
+        },
+        {
+          "text": "drift in CBCT image quality",
+          "bold": true
+        },
+        {
+          "text": ", beam asymmetry and "
+        },
+        {
+          "text": "MLC positional errors",
+          "bold": true
+        },
+        {
+          "text": " before they cross tolerance, which could move QA from fixed schedules toward prediction."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aic-psqa",
+      "questionId": "q-aic-psqa"
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-aic-mn",
+      "mnemonic": "TIDE before you trust a tool",
+      "expansion": [
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "raining data (whose contours, which scanners), "
+        },
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": "ntended use (sites, techniques), "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "osimetric validation on local cases, "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "diting and review protocol in place, repeated after every update."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-aic-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Auto-contouring saves time and reduces interobserver variation; clinicians review and sign."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Atlas methods deform stored contours; deep learning labels voxels and fails on unfamiliar inputs."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "OARs are easier than CTVs, which depend on information and judgement outside the CT."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Dice is volume-weighted; add HD95, surface Dice, editing time and dosimetric effect."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Commission locally, recommission after every update, and guard against automation bias."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "KBP predicts achievable OAR DVHs from geometry and a plan library; only valid in scope."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "DL predicts 3D dose and machine parameters; RL tunes planning; DL corrects proton pencil-beam dose."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "QA prediction triages but does not replace measurement."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-aic-target",
+      "stem": "Why do AI models perform worse on clinical target volumes than on organs at risk?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Targets are always smaller than organs"
+        },
+        {
+          "key": "B",
+          "text": "CTV extent depends on information and judgement outside the planning CT"
+        },
+        {
+          "key": "C",
+          "text": "CT does not show soft tissue"
+        },
+        {
+          "key": "D",
+          "text": "Regulators do not allow target auto-contouring"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Size alone is not the issue: small OARs such as the lens or cochlea are auto-contoured acceptably, while large CTVs remain hard.",
+          "C": "CT shows soft tissue well enough for most OARs; the limit for CTVs is that microscopic spread is invisible on any scan.",
+          "D": "Commercial products do include some target models; the barrier is technical and clinical, not regulatory."
+        },
+        "whyRight": "An OAR has a visible boundary. A **CTV** encodes **microscopic spread** and clinical choices drawn from examination, endoscopy, pathology and guidelines, none of which a CT-only model sees, and practice varies between institutions.",
+        "memoryCues": [
+          "Organs have edges; CTVs have judgement."
+        ],
+        "allOptions": {
+          "A": "Irrelevant.",
+          "B": "Correct.",
+          "C": "CT is adequate for many OARs.",
+          "D": "Not a regulatory ban."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          },
+          {
+            "source": "Vandewinckele L et al. Radiother Oncol 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "contouring"
+      ],
+      "teaches": [
+        "b-aic-oar-target"
+      ]
+    },
+    {
+      "id": "q-aic-atlas",
+      "stem": "An atlas-based auto-contouring tool performs well for most pelvic patients but badly after an abdominoperineal resection. Why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atlas methods cannot contour the bladder"
+        },
+        {
+          "key": "B",
+          "text": "The atlas library contains no anatomy like the post-operative pelvis, so deformation carries contours to the wrong places"
+        },
+        {
+          "key": "C",
+          "text": "Post-operative CT has too little contrast for any contouring"
+        },
+        {
+          "key": "D",
+          "text": "Atlas methods need MRI input"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The bladder is one of the easier pelvic organs for atlas methods in normal anatomy.",
+          "C": "Clinicians contour post-operative pelvises on CT every day; the problem is the mismatch with the stored references.",
+          "D": "Atlas methods commonly run on CT; they deform stored CTs."
+        },
+        "whyRight": "Atlas contouring **deforms stored reference scans** onto the new patient. When anatomy differs sharply from every atlas (surgery, large tumour, unusual habitus) the deformation fails and the carried contours land wrongly. Deep-learning tools fail for a similar reason when an input is unlike their training data.",
+        "memoryCues": [
+          "Atlas: no matching anatomy, no matching contour."
+        ],
+        "allOptions": {
+          "A": "Not a general limit.",
+          "B": "Correct.",
+          "C": "CT is adequate.",
+          "D": "CT-based."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "contouring"
+      ],
+      "teaches": [
+        "b-aic-atlas-dl"
+      ]
+    },
+    {
+      "id": "q-aic-dice",
+      "stem": "An auto-contouring model reaches a mean Dice of 0.93 for the rectum and 0.55 for the optic chiasm against expert contours. What is the best interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The chiasm model is unusable and the rectum model needs no review"
+        },
+        {
+          "key": "B",
+          "text": "Dice depends on organ size; check surface distances and dose before judging either"
+        },
+        {
+          "key": "C",
+          "text": "The rectum model is twice as accurate as the chiasm model in mm"
+        },
+        {
+          "key": "D",
+          "text": "A Dice below 0.7 always means a clinically unacceptable contour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The numbers invite this reading, but a small organ's Dice falls steeply with tiny shifts, and a large organ can score well while missing its clinically important end.",
+          "C": "Dice is a ratio of volumes, not a distance; it cannot be converted to mm.",
+          "D": "No fixed Dice cut-off defines acceptability; it depends on organ size and the dose gradient nearby."
+        },
+        "whyRight": "**Dice is volume-weighted.** Small structures score low with millimetre errors; large ones score high despite important misses. Add **surface distances (HD95, surface Dice)** and the **dosimetric effect**, then judge clinical acceptability.",
+        "memoryCues": [
+          "Small organ, low Dice, maybe fine; big organ, high Dice, maybe not."
+        ],
+        "allOptions": {
+          "A": "Over-reads Dice.",
+          "B": "Correct.",
+          "C": "Dice is not a distance.",
+          "D": "No universal threshold."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          },
+          {
+            "source": "Sherer MV et al. Metrics to evaluate the performance of auto-segmentation for radiation treatment planning: a critical review. Radiother Oncol 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "contouring",
+        "metrics"
+      ],
+      "teaches": [
+        "b-aic-metric-table",
+        "b-aic-dice-limits"
+      ]
+    },
+    {
+      "id": "q-aic-update",
+      "stem": "Your department's auto-contouring vendor releases a new model version. What should happen before clinical use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing; the vendor has validated it"
+        },
+        {
+          "key": "B",
+          "text": "Re-test on a local set of cases and update the review protocol if failure modes change"
+        },
+        {
+          "key": "C",
+          "text": "Use it, but only for targets"
+        },
+        {
+          "key": "D",
+          "text": "Switch off clinician review for structures that scored well before"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Vendor validation used the vendor's data, not your scanners, protocols and contouring style.",
+          "C": "Targets are the hardest structures; restricting a new model to them increases risk.",
+          "D": "Removing review is the opposite of what an update calls for, because behaviour may have changed."
+        },
+        "whyRight": "A new version is a **new model**. Recommissioning on **local cases** checks that it still fits your scanners and conventions and reveals new failure modes before patients are exposed to them.",
+        "memoryCues": [
+          "New version, new commissioning."
+        ],
+        "allOptions": {
+          "A": "Not your data.",
+          "B": "Correct.",
+          "C": "Riskier.",
+          "D": "Unsafe."
+        },
+        "references": [
+          {
+            "source": "Vandewinckele L et al. Radiother Oncol 2020"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "qa"
+      ],
+      "teaches": [
+        "b-aic-commission"
+      ]
+    },
+    {
+      "id": "q-aic-kbp",
+      "stem": "A knowledge-based planning model trained on 80 prostate-only VMAT plans (78 Gy in 39 fractions) is applied to a patient receiving prostate plus pelvic nodes in 5 fractions. What is the main problem?",
+      "options": [
+        {
+          "key": "A",
+          "text": "KBP cannot be used for VMAT"
+        },
+        {
+          "key": "B",
+          "text": "The patient is outside the model's training scope, so its predictions are unreliable"
+        },
+        {
+          "key": "C",
+          "text": "80 plans is too many and causes overfitting"
+        },
+        {
+          "key": "D",
+          "text": "KBP predicts target coverage only, not OAR dose"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "KBP is widely used for VMAT; that is not the issue.",
+          "C": "More curated plans generally help a KBP model; 80 is not excessive.",
+          "D": "It is the reverse: classic KBP predicts achievable OAR DVHs from geometry."
+        },
+        "whyRight": "KBP models learn from a library of one site, volume set and dose schedule. Pelvic nodes and SBRT fractionation change the target geometry and dose levels, so the patient is **out of scope** and the predicted OAR DVHs do not apply.",
+        "memoryCues": [
+          "KBP knows only the plans it was fed."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Correct.",
+          "C": "Wrong direction.",
+          "D": "KBP predicts OAR DVHs."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          },
+          {
+            "source": "Ge Y, Wu QJ. Knowledge-based planning for IMRT: a review. Med Phys 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "planning"
+      ],
+      "teaches": [
+        "b-aic-kbp",
+        "b-aic-kbp-limits"
+      ]
+    },
+    {
+      "id": "q-aic-proton",
+      "stem": "Why was a deep-learning model trained to correct pencil-beam proton dose calculations?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pencil-beam is accurate but slow, and the model speeds it up"
+        },
+        {
+          "key": "B",
+          "text": "Pencil-beam is fast but inaccurate in heterogeneous tissue; the model approaches Monte Carlo accuracy at pencil-beam speed"
+        },
+        {
+          "key": "C",
+          "text": "Monte Carlo cannot model protons"
+        },
+        {
+          "key": "D",
+          "text": "The model replaces the need for CT"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This reverses the two algorithms: Monte Carlo is the slow accurate one.",
+          "C": "Monte Carlo is the reference standard for proton dose.",
+          "D": "The model takes CT and pencil-beam dose as its inputs."
+        },
+        "whyRight": "Analytical **pencil-beam** algorithms are fast but err in heterogeneous regions (lung, bone, air cavities); **Monte Carlo** is accurate but slow. A U-Net trained on the difference gives near-Monte Carlo dose quickly.",
+        "memoryCues": [
+          "Fast but rough plus a learned correction gives fast and close."
+        ],
+        "allOptions": {
+          "A": "Reversed.",
+          "B": "Correct.",
+          "C": "False.",
+          "D": "Uses CT."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "planning",
+        "protons"
+      ],
+      "teaches": [
+        "b-aic-rl-proton"
+      ]
+    },
+    {
+      "id": "q-aic-psqa",
+      "stem": "A centre's model predicts VMAT QA gamma passing rates from plan complexity with good accuracy. The physicist proposes stopping measurement for plans predicted to pass. What is the correct response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Agree: the model makes measurement redundant"
+        },
+        {
+          "key": "B",
+          "text": "Keep measurement; the model can prioritise attention but is not yet validated to replace it"
+        },
+        {
+          "key": "C",
+          "text": "Measure only plans the model predicts to pass"
+        },
+        {
+          "key": "D",
+          "text": "Replace measurement with a second model's prediction"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The prediction is attractive, but these models are developmental and tested in few centres; measurement remains the requirement.",
+          "C": "This inverts the logic: the model's value is in finding plans likely to fail.",
+          "D": "Two unvalidated models do not make one validated check."
+        },
+        "whyRight": "Predicting QA outcomes can **triage** where physicists look, but measurement-based verification remains the standard (AAPM TG-218 tolerance framework) until such models are prospectively validated.",
+        "memoryCues": [
+          "Prediction triages; measurement verifies."
+        ],
+        "allOptions": {
+          "A": "Premature.",
+          "B": "Correct.",
+          "C": "Backwards.",
+          "D": "Not validation."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          },
+          {
+            "source": "Miften M et al. AAPM TG-218. Med Phys 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "qa"
+      ],
+      "teaches": [
+        "b-aic-psqa"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-aic-why",
+      "front": "Two problems auto-contouring addresses?",
+      "back": "Time and interobserver variation.",
+      "sourceBlockId": "b-aic-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-atlas",
+      "front": "How does atlas-based contouring work?",
+      "back": "Deforms stored contoured reference scans onto the new CT and carries the contours across.",
+      "sourceBlockId": "b-aic-atlas-dl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-oar",
+      "front": "Why are CTVs harder for AI than OARs?",
+      "back": "CTVs encode microscopic spread and judgement from data outside the CT.",
+      "sourceBlockId": "b-aic-oar-target",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-total",
+      "front": "TotalSegmentator: architecture and scope?",
+      "back": "Open-source nnU-Net; trained on about 1,200 CTs; over 100 structures.",
+      "sourceBlockId": "b-aic-total",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-sign",
+      "front": "Who is responsible for an approved auto-contour?",
+      "back": "The clinician who approves it.",
+      "sourceBlockId": "b-aic-review-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-dice",
+      "front": "Dice formula?",
+      "back": "2 times the overlap volume divided by the sum of both volumes; 0 to 1.",
+      "sourceBlockId": "b-aic-metric-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-hd",
+      "front": "What does the 95th percentile Hausdorff distance catch that Dice misses?",
+      "back": "Large local gaps: a missed tip or stray island, in mm.",
+      "sourceBlockId": "b-aic-metric-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-dicelim",
+      "front": "Why can a small organ have low Dice yet a good contour?",
+      "back": "Dice is volume-weighted: millimetre shifts cut a small organ's overlap sharply.",
+      "sourceBlockId": "b-aic-dice-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-commission",
+      "front": "When must an auto-contouring model be recommissioned?",
+      "back": "Before first use and after every software update, on local cases.",
+      "sourceBlockId": "b-aic-commission",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-autobias",
+      "front": "What is automation bias?",
+      "back": "Accepting machine output with less scrutiny than one's own work.",
+      "sourceBlockId": "b-aic-automation-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-kbp",
+      "front": "What does knowledge-based planning predict, and from what?",
+      "back": "Achievable OAR DVHs, from target-OAR geometry and a library of prior plans.",
+      "sourceBlockId": "b-aic-kbp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-steps",
+      "front": "Two steps of automated planning?",
+      "back": "Predict the achievable dose, then make it deliverable (objectives or machine parameters).",
+      "sourceBlockId": "b-aic-two-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-kbplim",
+      "front": "Main KBP limit?",
+      "back": "Valid only for patients like its training plans (site, technique, fractionation).",
+      "sourceBlockId": "b-aic-kbp-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-proton",
+      "front": "How has deep learning helped proton dose calculation?",
+      "back": "Corrects fast pencil-beam dose toward Monte Carlo accuracy.",
+      "sourceBlockId": "b-aic-rl-proton",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-psqa",
+      "front": "Can a gamma passing rate prediction replace IMRT QA measurement?",
+      "back": "No; it can triage plans, but it is not validated to replace measurement.",
+      "sourceBlockId": "b-aic-psqa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-peer",
+      "front": "How can AI support peer review?",
+      "back": "Background AI contours and plans flag cases where clinical versions differ; outlier detection from past data.",
+      "sourceBlockId": "b-aic-peer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aic-machine",
+      "front": "Machine QA uses of AI?",
+      "back": "Predicting CBCT image quality drift, beam asymmetry and MLC errors.",
+      "sourceBlockId": "b-aic-machine",
+      "kind": "manual"
+    }
+  ]
+}

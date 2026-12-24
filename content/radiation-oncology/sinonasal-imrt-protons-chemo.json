@@ -1,0 +1,2507 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "sinonasal-imrt-protons-chemo",
+    "title": "Sinonasal cancer: IMRT and proton planning near the optic apparatus, induction chemotherapy and late effects",
+    "book": "perez-brady-8e",
+    "chapter": 48,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 40
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Sinonasal IMRT",
+      "Optic nerve dose constraint",
+      "Proton therapy paranasal sinus",
+      "SNUC induction chemotherapy",
+      "Radiation optic neuropathy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2960,
+      "to": 3021
+    },
+    "guidelines": [
+      "QUANTEC (IJROBP 2010): optic nerve and chiasm, brainstem, cochlea",
+      "NCCN Guidelines: Head and Neck Cancers, ethmoid and maxillary sinus tumours (current version)",
+      "PTCOG head and neck subcommittee consensus on proton therapy (2021)",
+      "National Cancer Grid resource-stratified guidelines (head and neck)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-sn3-contra",
+    "q-sn3-gtv"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sn3-vol",
+      "level": 1,
+      "text": "Simulation and target volumes",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sn3-sim",
+      "content": [
+        {
+          "text": "Treat supine in a "
+        },
+        {
+          "text": "head, neck and shoulder thermoplastic mask",
+          "bold": true
+        },
+        {
+          "text": ", with the hard palate roughly vertical to the couch (or the head slightly extended so the orbital floor lines up with an anterior beam). A "
+        },
+        {
+          "text": "mouth-opening, tongue-depressing stent",
+          "bold": true
+        },
+        {
+          "text": " moves the tongue and lower lip out of the beams and steadies the jaw. Large air spaces left by surgery are a dose problem: "
+        },
+        {
+          "text": "fill them with water",
+          "bold": true
+        },
+        {
+          "text": ". A balloon carried on the palatal stent fills a maxillectomy cavity, and a balloon placed in an exenterated socket does the same for the orbit, which also takes dose off the temporal lobe behind it. Wire scars, scan the whole head (so vertex and non-coplanar beams can be used) down to the upper mediastinum in thin slices, and "
+        },
+        {
+          "text": "fuse contrast MRI",
+          "bold": true
+        },
+        {
+          "text": ", including the pre-treatment and pre-surgery scans."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sn3-ctv",
+      "caption": "Target volumes and doses for IMRT, VMAT or protons (2 Gy-equivalent, 30 to 35 fractions)",
+      "rowHeaders": true,
+      "columns": [
+        "Volume",
+        "Definitive treatment",
+        "After surgery"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Highest dose"
+              }
+            ],
+            [
+              {
+                "text": "GTV (pre-chemotherapy extent) plus 1 to 1.5 cm: 66 to 70 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Positive margins, gross residual tumour, nodes with ENE: 66 to 70 Gy",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Intermediate"
+              }
+            ],
+            [
+              {
+                "text": "A further 1 to 1.5 cm, the rest of the involved sinus and its neighbours: about 59 to 63 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Tumour bed with 1 to 1.5 cm: about 60 Gy",
+                "bold": true
+              },
+              {
+                "text": "; whole operative bed (all sinuses opened, the bony orbit after exenteration): about 57 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Elective"
+              }
+            ],
+            [
+              {
+                "text": "Nerve path if perineural spread, skull base margin, elective nodes: 54 to 57 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Nerve path, extra skull base margin, elective nodes if indicated: about 54 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Always include for ethmoid or olfactory tumours"
+              }
+            ],
+            [
+              {
+                "text": "The cribriform plate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The cribriform plate",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn3-ctv-notes",
+      "content": [
+        {
+          "text": "Three rules come from the patterns of failure. "
+        },
+        {
+          "text": "First, perineural spread is followed to the skull base",
+          "bold": true
+        },
+        {
+          "text": ": for V2, the infraorbital canal, pterygopalatine fossa and foramen rotundum, and Meckel's cave when the nerve is grossly involved; for V3, the foramen ovale; the vidian canal for pterygopalatine fossa disease. MD Anderson's maxillary series found fewer local failures once fields covered the skull base in perineural cases. "
+        },
+        {
+          "text": "Second, after induction chemotherapy the GTV is the pre-chemotherapy extent",
+          "bold": true
+        },
+        {
+          "text": ", trimmed only where it has pushed rather than invaded and where an optic structure forces it. "
+        },
+        {
+          "text": "Third, CTV margins are anatomical",
+          "bold": true
+        },
+        {
+          "text": ": they stop at intact bone barriers and air, and extend along fissures, foramina and soft tissue planes. The sequential 3D era equivalents (50 Gy elective, 56 Gy operative bed, 60 Gy tumour bed, 66 Gy for positive margins) map onto the same logic."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sn3-trap-air",
+      "title": "Where people go wrong: forgetting the air",
+      "content": [
+        {
+          "text": "The sinuses are a mix of air, thin bone and soft tissue. "
+        },
+        {
+          "text": "Calculate with heterogeneity correction",
+          "bold": true
+        },
+        {
+          "text": " (a Monte Carlo or collapsed-cone type algorithm), check coverage at tissue-air edges, and watch for build-up under-dosing at the surface of an air cavity. Bolus or filling is used where the target reaches the skin or lines a surgical cavity."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn3-pni",
+      "questionId": "q-sn3-pni"
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn3-gtv",
+      "questionId": "q-sn3-gtv"
+    },
+    {
+      "type": "heading",
+      "id": "h-sn3-oar",
+      "level": 1,
+      "text": "Planning around the eyes and the optic pathway",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-sn3-oar-intro",
+      "content": [
+        {
+          "text": "The defining challenge of sinonasal radiation is that "
+        },
+        {
+          "text": "the target wraps around the optic apparatus",
+          "bold": true
+        },
+        {
+          "text": ". The aim is never to make a patient blind in both eyes. That means "
+        },
+        {
+          "text": "the contralateral optic nerve and the chiasm are protected first",
+          "bold": true
+        },
+        {
+          "text": ", the ipsilateral eye second, and coverage of the target is compromised only where those limits force it. Decide the trade-offs before planning, write them in the prescription, and discuss them with the patient: an ipsilateral nerve inside the tumour may have to take full dose, with consent for possible loss of vision in that eye."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sn3-limits",
+      "caption": "Usual limits for the eye and neighbouring organs (conventional fractions; adapt to your protocol)",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Common limit",
+        "Basis and what happens above it"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Optic nerves and chiasm"
+              }
+            ],
+            [
+              {
+                "text": "Maximum under 54 Gy",
+                "bold": true
+              },
+              {
+                "text": " (D0.03 cc); up to about 55 to 60 Gy to the ipsilateral nerve or chiasm only by informed choice when the tumour abuts it"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC: optic neuropathy rare below 55 Gy, about 3 to 7% at 55 to 60 Gy, higher above 60 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Retina"
+              }
+            ],
+            [
+              {
+                "text": "Maximum about 45 to 50 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Retinopathy rare below 45 Gy and frequent above about 50 Gy; appears 1.5 to 5 years later"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Lacrimal gland"
+              }
+            ],
+            [
+              {
+                "text": "As low as possible; dry eye becomes likely above about 30 to 40 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Severe dry eye and keratitis can cost the eye even if the nerve is spared"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Cornea"
+              }
+            ],
+            [
+              {
+                "text": "Planning avoidance structure; keep well below the target dose"
+              }
+            ],
+            [
+              {
+                "text": "Keratitis, ulceration"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Lens"
+              }
+            ],
+            [
+              {
+                "text": "As low as achievable, often under about 6 to 10 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Cataract; treatable, so never under-cover the target for the lens"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            [
+              {
+                "text": "Brainstem, spinal cord"
+              }
+            ],
+            [
+              {
+                "text": "Brainstem maximum 54 Gy (small volumes to 59 to 60 Gy); cord 45 to 50 Gy"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            [
+              {
+                "text": "Cochlea"
+              }
+            ],
+            [
+              {
+                "text": "Mean 45 Gy or less, lower if achievable"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC; sensorineural hearing loss"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r8",
+          "cells": [
+            [
+              {
+                "text": "Pituitary and hypothalamus"
+              }
+            ],
+            [
+              {
+                "text": "As low as achievable"
+              }
+            ],
+            [
+              {
+                "text": "Hormone deficits, mainly growth hormone, gonadotrophins, TSH and ACTH; check yearly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r9",
+          "cells": [
+            [
+              {
+                "text": "Parotids"
+              }
+            ],
+            [
+              {
+                "text": "Mean under about 25 Gy for at least one"
+              }
+            ],
+            [
+              {
+                "text": "Xerostomia"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn3-fx",
+      "content": [
+        {
+          "text": "Fraction size and hot spots matter as much as total dose for the optic nerve.",
+          "bold": true
+        },
+        {
+          "text": " In a University of Florida series of 273 patients whose fields included the optic nerves or chiasm (Bhandare and colleagues), freedom from optic neuropathy at 5 years was about 95% at 63 Gy or less once daily and 98% twice daily, but fell to about 78% above 63 Gy once daily against 91% twice daily. The same group found "
+        },
+        {
+          "text": "twice-daily (hyperfractionated) treatment lowered retinopathy",
+          "bold": true
+        },
+        {
+          "text": ", which ran at about 20% in the ipsilateral eye at 5 and 10 years with older techniques. Keep the dose per fraction to the chiasm and nerves at or below the prescription fraction, and keep "
+        },
+        {
+          "text": "hot spots out of the optic structures",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sn3-imrt",
+      "content": [
+        {
+          "text": "IMRT made sinonasal radiation safer, not obviously more curative. At UCSF, across treatments from the 1960s to the 2000s, 5-year survival and local control did not change much with technique, but "
+        },
+        {
+          "text": "severe late toxicity fell from about 54% with conventional fields to 22% with 3D conformal and 13% with IMRT, and grade 3 to 4 eye toxicity from about 20% to 0%",
+          "bold": true
+        },
+        {
+          "text": ". In a Ghent IMRT series of patients treated mostly to 70 Gy, 5-year local control was about 71% and survival about 59%, with no radiation-induced blindness; invasion of the cribriform plate predicted local failure. Across the IMRT series collected in the 8e, no radiation-induced blindness was reported in about 300 patients."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn3-beams",
+      "content": [
+        {
+          "text": "Choose beams that "
+        },
+        {
+          "text": "reach the target through as little tissue as possible",
+          "bold": true
+        },
+        {
+          "text": ", that "
+        },
+        {
+          "text": "never pass through the eye that must be saved",
+          "bold": true
+        },
+        {
+          "text": " (above all when the other orbit has been exenterated), and that are spread far apart, which usually means "
+        },
+        {
+          "text": "non-coplanar angles including vertex beams",
+          "bold": true
+        },
+        {
+          "text": ". A small planning study found VMAT gave slightly better conformity and homogeneity than 7 to 15-beam non-coplanar IMRT with similar sparing of nerves, chiasm and brainstem, fewer monitor units and shorter delivery, though non-coplanar IMRT spared unconstrained lacrimal glands better: "
+        },
+        {
+          "text": "contour and constrain the lacrimal glands",
+          "bold": true
+        },
+        {
+          "text": ". Judge the plan slice by slice as well as on the DVH, since a small hot spot on the chiasm can hide in a good-looking histogram."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sn3-trap-eye",
+      "title": "Where people go wrong: protecting the eye that is already lost",
+      "content": [
+        {
+          "text": "When the ipsilateral optic nerve sits inside the tumour, spending the plan on its constraint leaves the target under-dosed and buys no vision. "
+        },
+        {
+          "text": "Agree beforehand which structures are to be spared and which are to be accepted",
+          "bold": true
+        },
+        {
+          "text": ", give the contralateral nerve and chiasm absolute priority, and document the patient's consent. If tumour lies right against the chiasm, some teams let it reach about 60 Gy, judging the gain in control worth a small risk to sight; this is a decision the patient makes with you, in writing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn3-contra",
+      "questionId": "q-sn3-contra"
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn3-bid",
+      "questionId": "q-sn3-bid"
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn3-lacrimal",
+      "questionId": "q-sn3-lacrimal"
+    },
+    {
+      "type": "heading",
+      "id": "h-sn3-proton",
+      "level": 1,
+      "text": "Protons and other particles",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sn3-pt-why",
+      "content": [
+        {
+          "text": "Protons stop at the end of their range, so they can treat a skull base target with "
+        },
+        {
+          "text": "less low and intermediate dose to the brain, optic apparatus, brainstem and the opposite side",
+          "bold": true
+        },
+        {
+          "text": ". This matters most when photon IMRT cannot reach full dose without breaking optic or brainstem limits, for re-irradiation, and for long-lived patients (young, low-grade or ENB) where late effects count. The 8e text treats protons as evolving; current NCCN guidance lists proton therapy as an option for sinonasal tumours where it lowers dose to critical structures."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sn3-pt-data",
+      "caption": "Particle therapy data for sinonasal cancers",
+      "rowHeaders": true,
+      "columns": [
+        "Study",
+        "What it showed"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Patel, meta-analysis (Lancet Oncol 2014)"
+              }
+            ],
+            [
+              {
+                "text": "Charged particles vs photons, all non-randomised: "
+              },
+              {
+                "text": "5-year survival higher (relative risk about 1.5)",
+                "bold": true
+              },
+              {
+                "text": " and disease-free survival higher; against IMRT alone, better disease-free survival and locoregional control, but more neurological toxicity. Selection bias cannot be excluded"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Dagan, University of Florida (84 patients)"
+              }
+            ],
+            [
+              {
+                "text": "Mostly postoperative, hyperfractionated "
+              },
+              {
+                "text": "1.2 Gy (RBE) twice daily to about 74 Gy (RBE)",
+                "bold": true
+              },
+              {
+                "text": ", chemotherapy in three quarters: 3-year local control about 83%, survival about 68%; grade 3 or worse late toxicity about 24%, unilateral vision loss about 2%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Resto, Massachusetts General (102 patients after surgery)"
+              }
+            ],
+            [
+              {
+                "text": "5-year local control about 95% after complete resection, lower with partial resection or biopsy only"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Russo, sinonasal SCC (54 patients)"
+              }
+            ],
+            [
+              {
+                "text": "5-year locoregional control about 73%; wound complications such as fistulas were the commonest severe late effect"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "ENB with protons (Nakamura, 42 patients)"
+              }
+            ],
+            [
+              {
+                "text": "5-year survival about 100%, 86% and 76% for Kadish A, B and C"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            [
+              {
+                "text": "Carbon ions (Japanese series)"
+              }
+            ],
+            [
+              {
+                "text": "Used for adenoid cystic carcinoma and mucosal melanoma; local control good, distant failure unchanged"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sn3-pt-range",
+      "content": [
+        {
+          "text": "Range is the weak point of protons in the sinuses.",
+          "bold": true
+        },
+        {
+          "text": " A sinus that fills with mucus or fluid, a cavity that shrinks, a crust that comes and goes, or swelling during treatment all change the water-equivalent path and shift where the beam stops. Use "
+        },
+        {
+          "text": "robust optimisation",
+          "bold": true
+        },
+        {
+          "text": " for setup and range errors, avoid beams that stop just in front of the optic chiasm or brainstem (the biological effect rises at the end of range), check "
+        },
+        {
+          "text": "weekly verification CTs",
+          "bold": true
+        },
+        {
+          "text": " and re-plan when anatomy changes. Titanium mesh and dental metal add range uncertainty and need artefact correction."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sn3-india",
+      "content": [
+        {
+          "text": "Proton therapy in India is available at only a few centres, including the Apollo Proton Cancer Centre in Chennai and the proton facility of the Tata Memorial Centre at ACTREC, Navi Mumbai. For most patients, "
+        },
+        {
+          "text": "IMRT or VMAT with daily image guidance is the realistic standard",
+          "bold": true
+        },
+        {
+          "text": ", and good contouring and plan review deliver most of the benefit. Where a plan cannot meet the contralateral optic and chiasm limits with photons, refer for a proton comparison plan rather than accept the risk of bilateral blindness. Where only cobalt or 3D conformal treatment is available, refer sinonasal cancers to an IMRT centre: the gain in eye safety over older techniques is large."
+        }
+      ],
+      "sources": [
+        "National Cancer Grid resource-stratified guidelines (head and neck)",
+        "Tata Memorial Centre, ACTREC proton therapy facility",
+        "Apollo Proton Cancer Centre, Chennai"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn3-range",
+      "questionId": "q-sn3-range"
+    },
+    {
+      "type": "heading",
+      "id": "h-sn3-chemo",
+      "level": 1,
+      "text": "Induction and concurrent chemotherapy",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sn3-ic-why",
+      "content": [
+        {
+          "text": "Chemotherapy does three jobs here. "
+        },
+        {
+          "text": "Induction",
+          "bold": true
+        },
+        {
+          "text": " can shrink a tumour away from the chiasm or brain so the radiation plan works, can reduce the surgery needed (including keeping an eye), and "
+        },
+        {
+          "text": "tests the tumour's biology",
+          "bold": true
+        },
+        {
+          "text": ": a responder may be spared surgery, a non-responder goes to surgery. "
+        },
+        {
+          "text": "Concurrent",
+          "bold": true
+        },
+        {
+          "text": " cisplatin is given with definitive radiation for unresectable or medically inoperable SCC and after surgery for positive margins or ENE. Systemic therapy addresses distant failure in the undifferentiated and neuroendocrine tumours. None of these roles has been proven in a randomised trial specific to sinonasal cancer."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sn3-ic-data",
+      "caption": "Key induction data",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "What was found"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "SNUC (Amit, MD Anderson, J Clin Oncol 2019)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "After induction, "
+              },
+              {
+                "text": "responders treated with chemoradiation had 5-year disease-specific survival about 81%",
+                "bold": true
+              },
+              {
+                "text": ", against about 54% for responders treated with surgery then radiation. "
+              },
+              {
+                "text": "Non-responders did about 39% with surgery then radiation, and 0% with chemoradiation alone",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Advanced sinonasal SCC (Hanna, MD Anderson, Arch Otolaryngol Head Neck Surg 2011; 46 patients)"
+              }
+            ],
+            [
+              {
+                "text": "Mostly taxane-platinum induction: about two thirds had at least a partial response. "
+              },
+              {
+                "text": "Two-year survival was about 77% in patients whose tumour responded or held steady, against about 36% when it progressed",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Orbital preservation (Yusuf)"
+              }
+            ],
+            [
+              {
+                "text": "20 patients judged to need exenteration: with neoadjuvant chemoradiation, about a third had complete response at surgery and the eye was kept in most; 2-year exenteration-free survival about 62%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "ENB (Modesto, 43 patients)"
+              }
+            ],
+            [
+              {
+                "text": "Platinum induction response about 70%, but no effect on control or survival after allowing for stage"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "EA3163 (ECOG-ACRIN, randomised phase II; Saba, Clin Cancer Res 2025)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "T3 to T4a (and selected T4b) sinonasal SCC needing orbit or skull base resection: three cycles of docetaxel with cisplatin (or carboplatin) then surgery and PORT, against surgery and PORT. Closed in 2023 for slow accrual (29 of 82 planned). "
+              },
+              {
+                "text": "Orbit and skull base kept in about half after induction against about 15% with surgery first",
+                "bold": true
+              },
+              {
+                "text": ", not statistically significant in the whole group; 2-year survival about 90% in both arms, immature. Hypothesis-generating: supports discussing induction when surgery would cost the eye."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn3-regimens",
+      "content": [
+        {
+          "text": "Regimens follow the histology. "
+        },
+        {
+          "text": "SCC and SNUC",
+          "bold": true
+        },
+        {
+          "text": ": docetaxel, cisplatin and 5-FU (TPF) or a platinum-taxane doublet for 2 to 3 cycles, response judged on MRI; then chemoradiation with cisplatin (100 mg/m² three-weekly, or weekly 40 mg/m²) for responders or surgery for non-responders. "
+        },
+        {
+          "text": "Neuroendocrine and small cell carcinoma",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "etoposide with cisplatin or carboplatin",
+          "bold": true
+        },
+        {
+          "text": ", induction and concurrent. "
+        },
+        {
+          "text": "Mucosal melanoma",
+          "bold": true
+        },
+        {
+          "text": ": immunotherapy for metastatic disease. Carboplatin replaces cisplatin when kidney function or hearing rules it out. Watch for cisplatin toxicity: renal failure and deaths have been reported in these older, often frail patients."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sn3-snuc-alg",
+      "title": "SNUC and other high-grade undifferentiated sinonasal carcinomas (MD Anderson approach)",
+      "nodes": [
+        {
+          "id": "n-ic",
+          "text": "Give 2 to 3 cycles of induction chemotherapy; repeat MRI. Partial or complete response?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Definitive chemoradiation (66 to 70 Gy with cisplatin), target from the pre-induction extent; elective neck."
+            },
+            {
+              "label": "No",
+              "to": "n-res"
+            }
+          ]
+        },
+        {
+          "id": "n-res",
+          "text": "Is the tumour resectable with a clear margin?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Surgery, then postoperative chemoradiation."
+            },
+            {
+              "label": "No",
+              "outcome": "Chemoradiation or a trial; prognosis is poor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sn3-pall",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "palliation",
+          "bold": true
+        },
+        {
+          "text": ", larger fractions shorten the course (for example 30 Gy in 10 fractions or 20 Gy in 5), but "
+        },
+        {
+          "text": "if chemotherapy is given at the same time, stay with about 2 Gy fractions",
+          "bold": true
+        },
+        {
+          "text": " to avoid severe acute reactions. Radiation reliably relieves bleeding, pain, nasal obstruction, proptosis and fungating masses. Put pain control first: nerve pain from skull base disease often needs neuropathic agents as well as opioids."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn3-snuc",
+      "questionId": "q-sn3-snuc"
+    },
+    {
+      "type": "heading",
+      "id": "h-sn3-late",
+      "level": 1,
+      "text": "Late effects, follow-up and recurrence",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-sn3-late",
+      "caption": "Late effects and how to prevent or manage them",
+      "rowHeaders": true,
+      "columns": [
+        "Effect",
+        "Timing and risk",
+        "Prevention and care"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Nasal crusting, dryness, synechiae, choanal stenosis"
+              }
+            ],
+            [
+              {
+                "text": "During and after treatment"
+              }
+            ],
+            [
+              {
+                "text": "Saline sprays and douches",
+                "bold": true
+              },
+              {
+                "text": "; gently separating raw surfaces during mucositis prevents adhesions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Soft tissue, cartilage or bone necrosis (including maxilla)"
+              }
+            ],
+            [
+              {
+                "text": "About 5 to 10%"
+              }
+            ],
+            [
+              {
+                "text": "Dental care before treatment, avoid large fractions, hyperbaric oxygen or surgery for established necrosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Dry eye, keratitis"
+              }
+            ],
+            [
+              {
+                "text": "Months to years; dose-related above about 30 to 40 Gy to the lacrimal gland"
+              }
+            ],
+            [
+              {
+                "text": "Lubricants, early ophthalmology review"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Retinopathy"
+              }
+            ],
+            [
+              {
+                "text": "1.5 to 5 years"
+              }
+            ],
+            [
+              {
+                "text": "Fundus checks; anti-VEGF or laser for leaking or new vessels"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Optic neuropathy"
+              }
+            ],
+            [
+              {
+                "text": "Usually 2 to 4 years, reported up to 14"
+              }
+            ],
+            [
+              {
+                "text": "Sudden painless loss of vision; no proven cure; prevention is the plan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            [
+              {
+                "text": "Hearing loss, middle ear effusion"
+              }
+            ],
+            [
+              {
+                "text": "Months to years"
+              }
+            ],
+            [
+              {
+                "text": "Audiology; grommet for effusion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            [
+              {
+                "text": "Pituitary and hypothalamic deficits"
+              }
+            ],
+            [
+              {
+                "text": "Years"
+              }
+            ],
+            [
+              {
+                "text": "Yearly hormone tests; thyroid tests if the neck was treated"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r8",
+          "cells": [
+            [
+              {
+                "text": "Brain necrosis, cognitive change"
+              }
+            ],
+            [
+              {
+                "text": "Years"
+              }
+            ],
+            [
+              {
+                "text": "MRI for new symptoms; steroids or bevacizumab for symptomatic necrosis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn3-fu",
+      "content": [
+        {
+          "text": "Get a "
+        },
+        {
+          "text": "new baseline MRI (or PET-CT) about 3 months after treatment",
+          "bold": true
+        },
+        {
+          "text": ". Then examine with endoscopy and image as needed roughly every 3 to 4 months for 3 years, every 6 months in years 4 and 5, and yearly after that, longer for ENB and adenoid cystic carcinoma. Each visit checks the eyes, hearing, endocrine function, teeth and nose as well as the tumour. "
+        },
+        {
+          "text": "Salvage is possible",
+          "bold": true
+        },
+        {
+          "text": ": nasal vestibule cancers after radiation are often cured surgically, neck relapses can be dissected, and selected local recurrences after combined treatment can be re-irradiated, often with protons, when the "
+        },
+        {
+          "text": "cumulative dose to the optic pathway, brainstem and cord",
+          "bold": true
+        },
+        {
+          "text": " allows."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-sn3-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Mask, mouth stent, cavity filling with a water balloon, whole-head CT and fused MRI."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Definitive: GTV plus 1 to 1.5 cm to 66 to 70 Gy, 59 to 63 Gy intermediate, 54 to 57 Gy elective; GTV after induction = pre-chemotherapy extent."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Postoperative: about 60 Gy tumour bed, about 57 Gy operative bed, 66 to 70 Gy for positive margins or residual disease, about 54 Gy elective; cribriform plate for ethmoid and olfactory tumours; follow named nerves to the skull base."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Contralateral optic nerve and chiasm under about 54 Gy first; ipsilateral nerve by informed consent; lacrimal gland, retina, cochlea, pituitary contoured."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Twice-daily fractions lowered optic neuropathy and retinopathy above 63 Gy; IMRT cut severe and eye toxicity sharply."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Protons: less dose bath, meta-analytic survival gain (non-randomised); range changes with sinus filling need weekly CTs and robust plans."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Induction tests biology: SNUC responders do best with chemoradiation, non-responders with surgery; EA3163 (closed early) hinted that induction keeps more orbits and skull bases in SCC."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Palliation: large fractions alone, 2 Gy with concurrent chemotherapy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn3-pall",
+      "questionId": "q-sn3-pall"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sn3-pni",
+      "stem": [
+        {
+          "text": "After resection of an adenoid cystic carcinoma of the maxillary sinus, pathology shows perineural invasion of the infraorbital nerve. Which structure must the elective CTV follow?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The V2 path through the pterygopalatine fossa to the foramen rotundum"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The facial nerve through the parotid to the stylomastoid foramen"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The optic nerve to the chiasm"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Nothing beyond the operative bed, because the margins were clear"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The facial nerve is a classic perineural route for parotid and skin cancers, which makes it familiar, but the infraorbital nerve is a branch of V2."
+            }
+          ],
+          "C": [
+            {
+              "text": "The optic nerve is an organ at risk here, not a route of perineural spread from the infraorbital nerve."
+            }
+          ],
+          "D": [
+            {
+              "text": "Clear mucosal margins do not clear a nerve; perineural tumour tracks well beyond the resection."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The infraorbital nerve is V2. "
+          },
+          {
+            "text": "Cover its path back through the infraorbital canal and pterygopalatine fossa to the foramen rotundum",
+            "bold": true
+          },
+          {
+            "text": ", adding Meckel's cave when the nerve is grossly involved. Covering the skull base for perineural invasion reduced local failure in the MD Anderson maxillary series."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Infraorbital = V2 = rotundum."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong nerve."
+            }
+          ],
+          "C": [
+            {
+              "text": "OAR, not route."
+            }
+          ],
+          "D": [
+            {
+              "text": "Nerve tracks beyond."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 48"
+          },
+          {
+            "source": "Bristol IJ et al. IJROBP 2007"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "volumes",
+        "perineural"
+      ],
+      "teaches": [
+        "b-sn3-ctv",
+        "b-sn3-ctv-notes"
+      ]
+    },
+    {
+      "id": "q-sn3-gtv",
+      "stem": [
+        {
+          "text": "A T4a SNUC shrinks by 70% after three cycles of induction chemotherapy. How is the high-dose target drawn for chemoradiation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "From the pre-chemotherapy extent of tumour, trimmed only where it had pushed rather than invaded or where an optic structure forces it"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "From the residual tumour only, with a 5 mm margin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "From the residual tumour, with the old extent at 40 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The whole cranial fossa, because the tumour responded"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The smaller volume looks attractive next to the chiasm, but microscopic tumour remains where the tumour used to be; contouring the remnant leaves those cells under-dosed."
+            }
+          ],
+          "C": [
+            {
+              "text": "40 Gy does not control microscopic SNUC."
+            }
+          ],
+          "D": [
+            {
+              "text": "A response does not justify a bigger volume."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The GTV after induction is the pre-chemotherapy extent",
+            "bold": true
+          },
+          {
+            "text": ", fused from the baseline MRI. Induction can pull the tumour edge away from the chiasm, which helps the plan, but the tissue it vacated still gets the high or intermediate dose."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Contour where it was, not where it is."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Under-treats."
+            }
+          ],
+          "C": [
+            {
+              "text": "Dose too low."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too big."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 48"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "volumes",
+        "induction"
+      ],
+      "teaches": [
+        "b-sn3-ctv-notes"
+      ]
+    },
+    {
+      "id": "q-sn3-contra",
+      "stem": [
+        {
+          "text": "A T4a ethmoid carcinoma abuts the right optic nerve. Which planning priority protects against the worst outcome?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Keep the left optic nerve and the chiasm under about 54 Gy, ahead of target coverage near them"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Keep the right optic nerve under 50 Gy even if the adjacent tumour is under-dosed"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Keep both lenses under 2 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Lower the whole prescription to 54 Gy so no optic structure exceeds tolerance"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The right nerve may be lost anyway; under-dosing tumour beside it risks local failure without saving vision in both eyes."
+            }
+          ],
+          "C": [
+            {
+              "text": "Cataracts are treatable; the lenses are a low priority compared with the contralateral nerve and chiasm."
+            }
+          ],
+          "D": [
+            {
+              "text": "A 54 Gy prescription under-treats a gross T4 carcinoma."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The disaster is "
+          },
+          {
+            "text": "bilateral blindness",
+            "bold": true
+          },
+          {
+            "text": ". The contralateral optic nerve and the chiasm are the first priority, kept below about 54 Gy; the ipsilateral nerve inside or against tumour may be accepted at higher dose with the patient's informed consent."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Save the other eye first."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong priority."
+            }
+          ],
+          "C": [
+            {
+              "text": "Low priority."
+            }
+          ],
+          "D": [
+            {
+              "text": "Under-treats."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mayer R, Sminia P. IJROBP 2010 (QUANTEC optic nerve and chiasm)"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 48"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "organs at risk",
+        "optic"
+      ],
+      "teaches": [
+        "b-sn3-oar-intro",
+        "b-sn3-limits"
+      ]
+    },
+    {
+      "id": "q-sn3-bid",
+      "stem": [
+        {
+          "text": "In the University of Florida optic neuropathy series, which change most lowered the risk at doses above 63 Gy?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Twice-daily hyperfractionation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Higher energy photons"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Larger fractions to shorten treatment"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Adding concurrent cisplatin"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Beam energy changes build-up and penetration, not the biological effect of dose on the nerve."
+            }
+          ],
+          "C": [
+            {
+              "text": "Larger fractions increase late damage to nerves."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cisplatin is a radiosensitiser and would not lower optic toxicity."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Above 63 Gy, 5-year freedom from optic neuropathy was about "
+          },
+          {
+            "text": "91% with twice-daily fractions against 78% once daily",
+            "bold": true
+          },
+          {
+            "text": ". Smaller fractions spare late-reacting neural tissue; the same group showed less retinopathy with hyperfractionation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Small fractions, safer nerves."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not the factor."
+            }
+          ],
+          "C": [
+            {
+              "text": "Increases risk."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not protective."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Bhandare N et al. IJROBP 2005 (University of Florida)"
+          },
+          {
+            "source": "Monroe AT et al. IJROBP 2005 (retinopathy)"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 48"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "optic",
+        "fractionation"
+      ],
+      "teaches": [
+        "b-sn3-fx"
+      ]
+    },
+    {
+      "id": "q-sn3-lacrimal",
+      "stem": [
+        {
+          "text": "A maxillary sinus carcinoma involves the orbital floor without needing exenteration. Which organ must be contoured and kept low to prevent a painful, sometimes sight-losing complication even when the optic nerve is spared?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The lacrimal gland"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The lens"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The pituitary"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The parotid gland"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The lens is close and easy to remember, but cataract is treatable and rarely costs the eye."
+            }
+          ],
+          "C": [
+            {
+              "text": "Pituitary dose causes hormone deficits, not eye loss."
+            }
+          ],
+          "D": [
+            {
+              "text": "Parotid sparing matters for xerostomia, not the eye."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Dose to the "
+          },
+          {
+            "text": "lacrimal gland above about 30 to 40 Gy",
+            "bold": true
+          },
+          {
+            "text": " brings severe dry eye and keratitis that can destroy the cornea. Plans optimised without a lacrimal constraint can give it far more dose than needed."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "No tears, no cornea."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Treatable."
+            }
+          ],
+          "C": [
+            {
+              "text": "Different harm."
+            }
+          ],
+          "D": [
+            {
+              "text": "Different harm."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 48"
+          },
+          {
+            "source": "Parsons JT et al. (University of Florida, dry eye)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "organs at risk",
+        "eye"
+      ],
+      "teaches": [
+        "b-sn3-limits",
+        "b-sn3-beams"
+      ]
+    },
+    {
+      "id": "q-sn3-range",
+      "stem": [
+        {
+          "text": "During proton therapy for an ethmoid carcinoma, the weekly verification CT shows the right maxillary sinus, empty at simulation, is now filled with fluid. What is the main concern?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The proton range has shifted, so dose may now fall short of the target or overshoot into critical structures; review and re-plan"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "None, because protons are unaffected by tissue density"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Only the skin dose will change"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The fluid means progression and treatment should stop"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Protons are more sensitive to density changes than photons, because their stopping point depends on it."
+            }
+          ],
+          "C": [
+            {
+              "text": "The whole depth-dose pattern along affected beams changes, not only the skin."
+            }
+          ],
+          "D": [
+            {
+              "text": "Sinus fluid is usually obstruction or mucositis, not tumour; it needs a plan review, not cessation."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Fluid in a previously air-filled sinus "
+          },
+          {
+            "text": "changes the water-equivalent path length",
+            "bold": true
+          },
+          {
+            "text": ", moving the proton stopping point. Weekly CTs, robust plans and re-planning protect target coverage and the optic structures."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Protons read density: new fluid, new range."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Opposite is true."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too narrow."
+            }
+          ],
+          "D": [
+            {
+              "text": "Over-reading."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 48"
+          },
+          {
+            "source": "Lin A et al. PTCOG Head and Neck Subcommittee consensus guidelines on particle therapy for the management of head and neck tumors. Int J Part Ther 2021;8(1):84-94"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "protons",
+        "technique"
+      ],
+      "teaches": [
+        "b-sn3-pt-range"
+      ]
+    },
+    {
+      "id": "q-sn3-snuc",
+      "stem": [
+        {
+          "text": "A patient with T4a SNUC has a partial response to induction chemotherapy. Based on the MD Anderson experience, what is the preferred next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Definitive chemoradiation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Craniofacial resection followed by radiation"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Two more cycles of chemotherapy and observation"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Palliative radiation 20 Gy in 5 fractions"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Surgery is the default for most sinonasal carcinomas, so it feels standard, but in SNUC responders, surgery-first did worse (about 54% vs 81% disease-specific survival)."
+            }
+          ],
+          "C": [
+            {
+              "text": "Chemotherapy alone does not control SNUC; local therapy must follow."
+            }
+          ],
+          "D": [
+            {
+              "text": "The aim is cure; a response to induction is a good sign."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In SNUC, "
+          },
+          {
+            "text": "response to induction selects for chemoradiation",
+            "bold": true
+          },
+          {
+            "text": ": responders treated with chemoradiation had about 81% 5-year disease-specific survival. Non-responders should go to surgery if possible, since chemoradiation alone failed in all of them."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "SNUC: shrinks, then irradiate; stubborn, then operate."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Worse in responders."
+            }
+          ],
+          "C": [
+            {
+              "text": "No local therapy."
+            }
+          ],
+          "D": [
+            {
+              "text": "Curable."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Amit M et al. J Clin Oncol 2019"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 48"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "induction",
+        "SNUC"
+      ],
+      "teaches": [
+        "b-sn3-ic-data",
+        "b-sn3-snuc-alg"
+      ]
+    },
+    {
+      "id": "q-sn3-pall",
+      "stem": [
+        {
+          "text": "A frail patient with an incurable maxillary carcinoma and heavy bleeding is to have palliative radiation with weekly carboplatin. Which fractionation is most sensible?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "About 2 Gy fractions, because chemotherapy is given at the same time"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "8 Gy in one fraction"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "70 Gy in 35 fractions with cisplatin"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No radiation; chemotherapy alone controls bleeding"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "A single large fraction works well for bleeding without chemotherapy, which is why it is tempting, but with concurrent drugs acute reactions are severe."
+            }
+          ],
+          "C": [
+            {
+              "text": "This is a curative schedule; the patient is frail and the intent is palliation."
+            }
+          ],
+          "D": [
+            {
+              "text": "Radiation is the most reliable treatment for tumour bleeding."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Large palliative fractions are fine alone, but "
+          },
+          {
+            "text": "with concurrent chemotherapy use about 2 Gy fractions",
+            "bold": true
+          },
+          {
+            "text": " to avoid severe mucositis and skin reactions."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Chemo with it: keep the fractions small."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Too big with chemo."
+            }
+          ],
+          "C": [
+            {
+              "text": "Curative dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "Radiation works."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 48"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "palliation"
+      ],
+      "teaches": [
+        "b-sn3-pall"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sn3-sim",
+      "front": [
+        {
+          "text": "Simulation set-up for sinonasal IMRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Head-neck-shoulder mask, mouth-opening tongue-depressing stent, water balloon in surgical cavities, whole-head CT, fused MRI."
+        }
+      ],
+      "sourceBlockId": "b-sn3-sim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-defdose",
+      "front": [
+        {
+          "text": "Definitive sinonasal IMRT doses?"
+        }
+      ],
+      "back": [
+        {
+          "text": "GTV + 1 to 1.5 cm 66 to 70 Gy; intermediate 59 to 63 Gy; elective (nodes, nerves, skull base margin) 54 to 57 Gy."
+        }
+      ],
+      "sourceBlockId": "b-sn3-ctv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-podose",
+      "front": [
+        {
+          "text": "Postoperative sinonasal doses?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumour bed about 60 Gy, operative bed about 57 Gy, positive margin or residual 66 to 70 Gy, elective about 54 Gy."
+        }
+      ],
+      "sourceBlockId": "b-sn3-ctv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-ic-gtv",
+      "front": [
+        {
+          "text": "GTV after induction chemotherapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The pre-chemotherapy extent, trimmed only where tumour pushed rather than invaded or where an optic structure forces it."
+        }
+      ],
+      "sourceBlockId": "b-sn3-ctv-notes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-optic",
+      "front": [
+        {
+          "text": "Optic nerve and chiasm limit and risk (QUANTEC)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Maximum under about 54 to 55 Gy; neuropathy about 3 to 7% at 55 to 60 Gy, more above 60 Gy."
+        }
+      ],
+      "sourceBlockId": "b-sn3-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-retina",
+      "front": [
+        {
+          "text": "Retina dose and timing of retinopathy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Keep maximum about 45 to 50 Gy; retinopathy appears 1.5 to 5 years after treatment."
+        }
+      ],
+      "sourceBlockId": "b-sn3-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-lacrimal",
+      "front": [
+        {
+          "text": "Lacrimal gland dose that causes dry eye?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Above about 30 to 40 Gy."
+        }
+      ],
+      "sourceBlockId": "b-sn3-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-bid",
+      "front": [
+        {
+          "text": "Optic neuropathy above 63 Gy: once vs twice daily (Florida)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "5-year freedom about 78% once daily vs 91% twice daily."
+        }
+      ],
+      "sourceBlockId": "b-sn3-fx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-imrt",
+      "front": [
+        {
+          "text": "Severe late toxicity by technique (UCSF)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Conventional about 54%, 3D about 22%, IMRT about 13%; eye grade 3 to 4 about 20% to 0%."
+        }
+      ],
+      "sourceBlockId": "b-sn3-imrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-patel",
+      "front": [
+        {
+          "text": "Patel 2014 meta-analysis of particles vs photons for sinonasal cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Higher 5-year survival (relative risk about 1.5) and disease-free survival with particles; non-randomised."
+        }
+      ],
+      "sourceBlockId": "b-sn3-pt-data",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-range",
+      "front": [
+        {
+          "text": "Why weekly CTs during sinonasal proton therapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Sinus filling, cavity change and swelling shift the proton range."
+        }
+      ],
+      "sourceBlockId": "b-sn3-pt-range",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-amit",
+      "front": [
+        {
+          "text": "SNUC induction response and outcome (Amit 2019)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Responders: chemoradiation about 81% 5-year DSS; non-responders: surgery about 39%, chemoradiation alone 0%."
+        }
+      ],
+      "sourceBlockId": "b-sn3-ic-data",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-ep",
+      "front": [
+        {
+          "text": "Chemotherapy for sinonasal neuroendocrine and small cell carcinoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Etoposide with cisplatin or carboplatin."
+        }
+      ],
+      "sourceBlockId": "b-sn3-regimens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-fu",
+      "front": [
+        {
+          "text": "Follow-up schedule after sinonasal radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Baseline MRI at about 3 months; every 3 to 4 months to year 3, 6-monthly to year 5, then yearly."
+        }
+      ],
+      "sourceBlockId": "b-sn3-fu",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn3-synech",
+      "front": [
+        {
+          "text": "How to prevent nasal synechiae after radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Saline douches and gently separating raw mucosal surfaces during mucositis."
+        }
+      ],
+      "sourceBlockId": "b-sn3-late",
+      "kind": "manual"
+    }
+  ]
+}
